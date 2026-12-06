@@ -1,0 +1,4748 @@
+description: Index of problems stated in Jean Bourgain's papers. Status is the literature verdict of 5
+  December 2026. Sheets exist for every problem that is not solved and not excluded.
+areas:
+- Harmonic analysis
+- Geometric measure theory
+- Partial differential equations and mathematical physics
+- Number theory
+- Ergodic theory
+- Additive combinatorics
+- Banach spaces and functional analysis
+- Convex and metric geometry
+- Complex analysis
+- Operator theory
+- Probability
+- Combinatorics, Boolean analysis, and theoretical computer science
+- Real analysis
+- Descriptive set theory
+- Other
+problems:
+- id: P001
+  title: 'Baire class of sections: S_alpha = F_alpha?'
+  area: Descriptive set theory
+  year: 1979
+  paper: Bourgain, Fund. Math. 105 (1979)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Louveau, Trans. AMS 260 (1980), Section 3, Thm 1
+- id: P002
+  title: Stegall's tree question (RNP vs tree property)
+  area: Banach spaces and functional analysis
+  year: 1980
+  paper: Bourgain, Stud. Math. 68 (1980)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Studia Math. 68 (1980); Bourgain–Rosenthal, Israel J. Math. 37 (1980)
+- id: P003
+  title: RNP/PCP determined by subspaces with a Schauder basis?
+  area: Banach spaces and functional analysis
+  year: 1980
+  paper: Bourgain, Stud. Math. 67 (1980)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: rnp-pcp-determined-subspaces-schauder-basis
+  pdf: problems/p003-rnp-pcp-determined-subspaces-schauder-basis/problem.pdf
+  solution: ''
+- id: P004
+  title: property (∗) ⇒ dentability?
+  area: Banach spaces and functional analysis
+  year: 1980
+  paper: Bourgain, Stud. Math. 67 (1980)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain–Rosenthal (added in proof)
+- id: P005
+  title: separable reflexive space universal for superreflexive spaces
+  area: Banach spaces and functional analysis
+  year: 1980
+  paper: Bourgain, Proc. Am. Math. Soc. 79 (1980)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Odell–Schlumprecht, arXiv:math/0507509 (Math. Ann. 2006); Tokarev, arXiv:math/0206010
+- id: P006
+  title: L∞-space without ℓ1, c0 or reflexive subspace
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, LNM 889 (1981)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Argyros–Motakis, arXiv:1608.01962
+- id: P007
+  title: L∞-space failing RNP without c0
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, LNM 889 (1981)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain–Pisier, Bol. Soc. Brasil. Mat. 14 (1983)
+- id: P008
+  title: Dor's complementation constant for L^1-isomorphs
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, Compos. Math. 43 (1981)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: dor-s-complementation-constant-l-isomorphs
+  pdf: problems/p008-dor-s-complementation-constant-l-isomorphs/problem.pdf
+  solution: ''
+- id: P009
+  title: Projection constants of near-l^1_n subspaces of L^1
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, Compos. Math. 43 (1981)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: projection-constants-near-l-n-subspaces-l
+  pdf: problems/p009-projection-constants-near-l-n-subspaces-l/problem.pdf
+  solution: ''
+- id: P010
+  title: 'Translation-invariant L¹-isomorphs: complemented?'
+  area: Harmonic analysis
+  year: 1981
+  paper: Bourgain, Compos. Math. 43 (1981)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: translation-invariant-l1-isomorphs-complemented
+  pdf: problems/p010-translation-invariant-l1-isomorphs-complemented/problem.pdf
+  solution: ''
+- id: P011
+  title: 'Walsh chaos (order ≥ 2) in L¹: L¹-space? ≅ L¹?'
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, Compos. Math. 43 (1981)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Kalton–Pełczyński, Math. Ann. 309 (1997)
+- id: P012
+  title: cotype of L¹/H¹₀
+  area: Complex analysis
+  year: 1981
+  paper: Bourgain, Sém. Anal. Fonct. (1981)
+  status: SOLVED
+  status_label: SOLVED (cotype 2)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Acta Math. 152 (1984)
+- id: P013
+  title: DPP of C(K,X), L¹(X) for X with DPP
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, Proc. Am. Math. Soc. 81 (1981)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Talagrand, Israel J. Math. 44 (1983)
+- id: P014
+  title: ℓ∞(X_n) with DPP ⇒ ℓ∞(X_n*) with DPP?
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, Proc. Am. Math. Soc. 81 (1981)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: l-x-n-dpp-l-x-n-dpp
+  pdf: problems/p014-l-x-n-dpp-l-x-n-dpp/problem.pdf
+  solution: ''
+- id: P015
+  title: uniqueness of unconditional structure in classes 𝔛_n
+  area: Banach spaces and functional analysis
+  year: 1981
+  paper: Bourgain, Semin. Anal. Fonct. (1981)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: BCLT, Mem. AMS 322 (1985)
+- id: P016
+  title: complete-graph L^1 cutoff for repeated averages
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 1982
+  paper: none (process attributed to Bourgain in arXiv:2205.04535)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Chatterjee-Diaconis-Sly-Zhang, Ann. Probab. 50 (2022), arXiv:1911.02756
+- id: P017
+  title: Type p > 1 and distance to Hilbert space
+  area: Harmonic analysis
+  year: 1982
+  paper: Bourgain, Pac. J. Math. 101 (1982)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: type-p-distance-hilbert-space
+  pdf: problems/p017-type-p-distance-hilbert-space/problem.pdf
+  solution: ''
+- id: P018
+  title: finite-dim P_λ spaces uniformly close to ℓ∞^d?
+  area: Banach spaces and functional analysis
+  year: 1982
+  paper: Bourgain, Studia Math. 72 (1982)
+  status: OPEN
+  status_label: OPEN (famous)
+  our_progress: No progress yet.
+  slug: finite-dim-p-spaces-uniformly-close-l-d
+  pdf: problems/p018-finite-dim-p-spaces-uniformly-close-l-d/problem.pdf
+  solution: ''
+- id: P019
+  title: Complemented translation-invariant subspaces of L^p(G)
+  area: Harmonic analysis
+  year: 1982
+  paper: Bourgain, Stud. Math. 75 (1982)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: complemented-translation-invariant-subspaces-l-p
+  pdf: problems/p019-complemented-translation-invariant-subspaces-l-p/problem.pdf
+  solution: ''
+- id: P020
+  title: Sine-sum problem (Bohr; "Bourgain–Konyagin")
+  area: Harmonic analysis
+  year: 1983
+  paper: Bourgain, Publ. Math. Orsay (1983)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: sine-sum-problem-bohr-bourgain-konyagin
+  pdf: problems/p020-sine-sum-problem-bohr-bourgain-konyagin/problem.pdf
+  solution: ''
+- id: P021
+  title: 'complemented subspaces of H∞: ℓ∞ or H∞?'
+  area: Complex analysis
+  year: 1983
+  paper: Bourgain, Stud. Math. 75 (1983)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: complemented-subspaces-h-l-h
+  pdf: problems/p021-complemented-subspaces-h-l-h/problem.pdf
+  solution: ''
+- id: P022
+  title: α(n) → constant in "H∞ is a Grothendieck space", Thm 3
+  area: Complex analysis
+  year: 1983
+  paper: Bourgain, Stud. Math. 75 (1983)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: n-constant-h-grothendieck-space-thm
+  pdf: problems/p022-n-constant-h-grothendieck-space-thm/problem.pdf
+  solution: ''
+- id: P023
+  title: Sidon sets = finite unions of quasi-independent sets?
+  area: Harmonic analysis
+  year: 1983
+  paper: Bourgain, Bull. Soc. Math. Fr. 111 (1983)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: sidon-sets-finite-unions-quasi-independent-sets
+  pdf: problems/p023-sidon-sets-finite-unions-quasi-independent-sets/problem.pdf
+  solution: ''
+- id: P024
+  title: Worst Hilbert-transform bound in dimension d
+  area: Harmonic analysis
+  year: 1983
+  paper: Bourgain, Ark. Mat. 21 (1983)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: worst-hilbert-transform-bound-dimension-d
+  pdf: problems/p024-worst-hilbert-transform-bound-dimension-d/problem.pdf
+  solution: ''
+- id: P025
+  title: C_Λ failing the Dunford–Pettis property
+  area: Harmonic analysis
+  year: 1984
+  paper: Bourgain, Acta Math. 152 (1984)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: c-failing-dunford-pettis-property
+  pdf: problems/p025-c-failing-dunford-pettis-property/problem.pdf
+  solution: ''
+- id: P026
+  title: does min-norm lifting from L¹/H¹₀ preserve Rademacher means?
+  area: Complex analysis
+  year: 1984
+  paper: Bourgain, Acta Math. 152 (1984)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: min-norm-lifting-l1-h10-preserve-rademacher-mean
+  pdf: problems/p026-min-norm-lifting-l1-h10-preserve-rademacher-mean/problem.pdf
+  solution: ''
+- id: P027
+  title: operators A → B(ℓ²) extend to C(𝕋)?
+  area: Operator theory
+  year: 1984
+  paper: Bourgain, Acta Math. 152 (1984)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: operators-b-l2-extend-c-t
+  pdf: problems/p027-operators-b-l2-extend-c-t/problem.pdf
+  solution: ''
+- id: P028
+  title: Converse of Bourgain's sign-sequence theorem for Sidon sets
+  area: Harmonic analysis
+  year: 1984
+  paper: Bourgain, J. Lond. Math. Soc., II. Ser. 29 (1984)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: converse-bourgain-s-sign-sequence-theorem-sidon
+  pdf: problems/p028-converse-bourgain-s-sign-sequence-theorem-sidon/problem.pdf
+  solution: ''
+- id: P029
+  title: H∞ → (H∞)* operators factor through Hilbert space
+  area: Complex analysis
+  year: 1984
+  paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Trans. AMS 286 (1984) (cat.)
+- id: P030
+  title: approximation property of H∞
+  area: Banach spaces and functional analysis
+  year: 1984
+  paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
+  status: OPEN
+  status_label: OPEN (famous)
+  our_progress: No progress yet.
+  slug: approximation-property-h
+  pdf: problems/p030-approximation-property-h/problem.pdf
+  solution: ''
+- id: P031
+  title: local structure of several-variable analytic algebras
+  area: Complex analysis
+  year: 1984
+  paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (vague programme)
+  our_progress: No progress yet.
+  slug: local-structure-several-variable-analytic-algebr
+  pdf: problems/p031-local-structure-several-variable-analytic-algebr/problem.pdf
+  solution: ''
+- id: P032
+  title: Grothendieck property of U*
+  area: Harmonic analysis
+  year: 1984
+  paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: grothendieck-property-u
+  pdf: problems/p032-grothendieck-property-u/problem.pdf
+  solution: ''
+- id: P033
+  title: three-space problem for L¹
+  area: Banach spaces and functional analysis
+  year: 1984
+  paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Talagrand, J. Amer. Math. Soc. 3 (1990)
+- id: P034
+  title: 'Pigno–Saeki problem: A(Λ) = B₀(Λ) forces Sidon?'
+  area: Harmonic analysis
+  year: 1984
+  paper: Bourgain, Bull. Soc. Math. Belg., Sér. B 36 (1984)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: pigno-saeki-problem-b0-forces-sidon
+  pdf: problems/p034-pigno-saeki-problem-b0-forces-sidon/problem.pdf
+  solution: ''
+- id: P035
+  title: DPP of biduals / weak completeness of duals (ball/polydisc algebras, C¹ spaces)
+  area: Complex analysis
+  year: 1984
+  paper: Bourgain, Stud. Math. 77 (1984)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: dpp-biduals-weak-completeness-duals-ball-polydis
+  pdf: problems/p035-dpp-biduals-weak-completeness-duals-ball-polydis/problem.pdf
+  solution: ''
+- id: P036
+  title: Sidon sets in the dual of ∏ℤ(4)
+  area: Harmonic analysis
+  year: 1985
+  paper: Bourgain, LNM 1153 (1985)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Lewko, arXiv:2606.06669 (2026), Thm 1.1
+- id: P037
+  title: subspaces of ℓ∞^N of dim ≫ log N contain ℓ∞^k uniformly?
+  area: Banach spaces and functional analysis
+  year: 1985
+  paper: Bourgain, LNM 1153 (1985)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: subspaces-l-n-dim-log-n-contain-l-k-uniformly
+  pdf: problems/p037-subspaces-l-n-dim-log-n-contain-l-k-uniformly/problem.pdf
+  solution: ''
+- id: P038
+  title: 'BCLT: unique unconditional basis passes from X to c0(X)'
+  area: Banach spaces and functional analysis
+  year: 1985
+  paper: Bourgain et al., Mem. Am. Math. Soc. 322 (1985)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Casazza–Kalton, arXiv:math/9811145
+- id: P039
+  title: BCLT spreading-model problem (Memoir Problem 11.6)
+  area: Banach spaces and functional analysis
+  year: 1985
+  paper: Bourgain et al., Mem. Am. Math. Soc. 322 (1985)
+  status: SOLVED
+  status_label: SOLVED (negative; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Albiac–Ansorena, arXiv:2603.07324 (2026)
+- id: P040
+  title: BCLT Memoir §11 open problems
+  area: Banach spaces and functional analysis
+  year: 1985
+  paper: Bourgain et al., Mem. Am. Math. Soc. 322 (1985)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: bclt-memoir-open-problems
+  pdf: problems/p040-bclt-memoir-open-problems/problem.pdf
+  solution: ''
+- id: P041
+  title: is K(E) needed in log N ≥ βK^{-q}n?
+  area: Convex and metric geometry
+  year: 1985
+  paper: Bourgain–Milman, C. R. Acad. Sci. Paris 300 (1985)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: k-e-needed-log-n-k-q-n
+  pdf: problems/p041-k-e-needed-log-n-k-q-n/problem.pdf
+  solution: ''
+- id: P042
+  title: 'Wolff: f^2 in I(f_1,...,f_N) when abs(f) <= C max abs(f_j)?'
+  area: Complex analysis
+  year: 1985
+  paper: Bourgain, Ann. Inst. Fourier 35 (1985)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Treil, J. Anal. Math. 87 (2002)
+- id: P043
+  title: embeddings into low-dimensional normed spaces
+  area: Convex and metric geometry
+  year: 1985
+  paper: Bourgain, Israel J. Math. 52 (1985)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Matoušek, Israel J. Math. 93 (1996); Naor, arXiv:1905.01280
+- id: P044
+  title: 'Euclidean distortion: log n vs log n/log log n'
+  area: Convex and metric geometry
+  year: 1985
+  paper: Bourgain, Israel J. Math. 52 (1985)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Linial–London–Rabinovich, Combinatorica 15 (1995)
+- id: P045
+  title: Weights Δ₁ admitting the bidisc projection
+  area: Harmonic analysis
+  year: 1985
+  paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: weights-admitting-bidisc-projection
+  pdf: problems/p045-weights-admitting-bidisc-projection/problem.pdf
+  solution: ''
+- id: P046
+  title: ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection
+  area: Harmonic analysis
+  year: 1985
+  paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: l1-multipliers-d3-fold-riesz-projection
+  pdf: problems/p046-l1-multipliers-d3-fold-riesz-projection/problem.pdf
+  solution: ''
+- id: P047
+  title: cotype / finite cotype of A(D²)*
+  area: Banach spaces and functional analysis
+  year: 1985
+  paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: cotype-finite-cotype-d2
+  pdf: problems/p047-cotype-finite-cotype-d2/problem.pdf
+  solution: ''
+- id: P048
+  title: dimension conjecture for polydisc algebras
+  area: Complex analysis
+  year: 1985
+  paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Israel J. Math. 48 (1984)
+- id: P049
+  title: Improving the n log n covering estimate (weak (1,1) for convex bodies)
+  area: Convex and metric geometry
+  year: 1986
+  paper: Bourgain, preprint IHES/M/86/17 (1986)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: improving-n-log-n-covering-estimate-weak-convex
+  pdf: problems/p049-improving-n-log-n-covering-estimate-weak-convex/problem.pdf
+  solution: ''
+- id: P050
+  title: Large dilates of triangles / simplices in positive-density sets
+  area: Convex and metric geometry
+  year: 1986
+  paper: Bourgain, Israel J. Math. 54 (1986)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed) (claimed)
+  our_progress: No progress yet.
+  slug: large-dilates-triangles-simplices-positive-densi
+  pdf: problems/p050-large-dilates-triangles-simplices-positive-densi/problem.pdf
+  solution: ''
+- id: P051
+  title: '"Random" subspaces versus "random" quotients'
+  area: Probability
+  year: 1986
+  paper: Bourgain–Milman, Integral Equations Oper. Theory 9 (1986)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Litvak-Milman-Tomczak-Jaegermann, J. Funct. Anal. 213 (2004)
+- id: P052
+  title: slicing problem
+  area: Convex and metric geometry
+  year: 1986
+  paper: Bourgain, Am. J. Math. 108 (1986)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Klartag–Lehec, arXiv:2412.15044; Guan, arXiv:2412.09075
+- id: P053
+  title: Bourgain–Figiel–Milman metric Ramsey problem
+  area: Convex and metric geometry
+  year: 1986
+  paper: Bourgain–Figiel–Milman, Israel J. Math. 55 (1986)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bartal–Linial–Mendel–Naor, Ann. of Math. 162 (2005); Mendel–Naor, arXiv:cs/0511084
+- id: P054
+  title: Dimension-free maximal bounds for all symmetric convex bodies, 1 < p ≤ 3/2
+  area: Convex and metric geometry
+  year: 1986
+  paper: Bourgain, Israel J. Math. 54 (1986)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: dimension-free-maximal-bounds-all-symmetric-conv
+  pdf: problems/p054-dimension-free-maximal-bounds-all-symmetric-conv/problem.pdf
+  solution: ''
+- id: P055
+  title: Halmos similarity problem
+  area: Operator theory
+  year: 1986
+  paper: Bourgain, Israel J. Math. 54 (1986)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Pisier, J. Amer. Math. Soc. 10 (1997)
+- id: P056
+  title: Chowla's cosine problem
+  area: Additive combinatorics
+  year: 1986
+  paper: Bourgain, Acta Arith. 45 (1986)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: chowla-s-cosine-problem
+  pdf: problems/p056-chowla-s-cosine-problem/problem.pdf
+  solution: ''
+- id: P057
+  title: 'Translation-invariant forms: is J > q needed for q > 3?'
+  area: Harmonic analysis
+  year: 1986
+  paper: Bourgain, Ann. Inst. Fourier 36 (1986)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: translation-invariant-forms-j-q-needed-q
+  pdf: problems/p057-translation-invariant-forms-j-q-needed-q/problem.pdf
+  solution: ''
+- id: P058
+  title: Erdős similarity beyond three summands
+  area: Geometric measure theory
+  year: 1987
+  paper: Bourgain, Israel J. Math. 60 (1987)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: erdos-similarity-beyond-three-summands
+  pdf: problems/p058-erdos-similarity-beyond-three-summands/problem.pdf
+  solution: ''
+- id: P059
+  title: Dichotomy conjecture for restriction algebras
+  area: Harmonic analysis
+  year: 1987
+  paper: Bourgain, Proc. Int. Congr. Math., Berkeley/Calif. (1987)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: dichotomy-conjecture-restriction-algebras
+  pdf: problems/p059-dichotomy-conjecture-restriction-algebras/problem.pdf
+  solution: ''
+- id: P060
+  title: infinite-dimensional restricted invertibility
+  area: Operator theory
+  year: 1987
+  paper: Bourgain–Tzafriri, Israel J. Math. 57 (1987)
+  status: UNCLEAR
+  status_label: UNCLEAR (formulation-dependent)
+  our_progress: No progress yet.
+  slug: infinite-dimensional-restricted-invertibility
+  pdf: problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf
+  solution: ''
+- id: P061
+  title: Mahler conjecture / reverse Santaló constant
+  area: Convex and metric geometry
+  year: 1987
+  paper: Bourgain–Milman, Invent. Math. 88 (1987)
+  status: OPEN
+  status_label: OPEN (n ≥ 4)
+  our_progress: No progress yet.
+  slug: mahler-conjecture-reverse-santalo-constant
+  pdf: problems/p061-mahler-conjecture-reverse-santalo-constant/problem.pdf
+  solution: ''
+- id: P062
+  title: Dimension drop of harmonic measure in R^d, d >= 3
+  area: Geometric measure theory
+  year: 1987
+  paper: Bourgain, Invent. Math. 87 (1987)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: dimension-drop-harmonic-measure-r-d-d
+  pdf: problems/p062-dimension-drop-harmonic-measure-r-d-d/problem.pdf
+  solution: ''
+- id: P063
+  title: 'Nonlinear Roth on the real line: which maps α?'
+  area: Harmonic analysis
+  year: 1988
+  paper: Bourgain, J. Anal. Math. 50 (1988)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: nonlinear-roth-real-line-which-maps
+  pdf: problems/p063-nonlinear-roth-real-line-which-maps/problem.pdf
+  solution: ''
+- id: P064
+  title: Wiener–Wintner theorem for arithmetic sets (squares)
+  area: Ergodic theory
+  year: 1988
+  paper: Bourgain, LNM 1317 (1988)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed for primes; squares open) (claimed)
+  our_progress: No progress yet.
+  slug: wiener-wintner-theorem-arithmetic-sets-squares
+  pdf: problems/p064-wiener-wintner-theorem-arithmetic-sets-squares/problem.pdf
+  solution: ''
+- id: P065
+  title: 'random rotations: dropping the log(1/eps) factor'
+  area: Convex and metric geometry
+  year: 1988
+  paper: Bourgain–Lindenstrauss–Milman, LNM 1317 (1988)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Schmuckenschlaeger, LNM 1469 (1991)
+- id: P066
+  title: cn Minkowski symmetrizations suffice?
+  area: Convex and metric geometry
+  year: 1988
+  paper: Bourgain–Lindenstrauss–Milman, LNM 1317 (1988)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Klartag, Ann. of Math. 156 (2002); GAFA 14 (2004)
+- id: P067
+  title: 'Milman''s averaged norm: Euclidean up to log n?'
+  area: Convex and metric geometry
+  year: 1988
+  paper: Bourgain et al., LNM 1317 (1988)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: milman-s-averaged-norm-euclidean-up-log-n
+  pdf: problems/p067-milman-s-averaged-norm-euclidean-up-log-n/problem.pdf
+  solution: ''
+- id: P068
+  title: stability exponent for projection bodies / zonoids
+  area: Convex and metric geometry
+  year: 1988
+  paper: Bourgain–Lindenstrauss, LNM 1317 (1988)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: stability-exponent-projection-bodies-zonoids
+  pdf: problems/p068-stability-exponent-projection-bodies-zonoids/problem.pdf
+  solution: ''
+- id: P069
+  title: isometric fixed points of the projection-body map
+  area: Convex and metric geometry
+  year: 1988
+  paper: Bourgain–Lindenstrauss, LNM 1317 (1988)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: isometric-fixed-points-projection-body-map
+  pdf: problems/p069-isometric-fixed-points-projection-body-map/problem.pdf
+  solution: ''
+- id: P070
+  title: max Banach–Mazur distance to the cube
+  area: Convex and metric geometry
+  year: 1988
+  paper: Bourgain–Szarek, Israel J. Math. 62 (1988)
+  status: OPEN
+  status_label: OPEN (n^{5/8} vs n^{2/3})
+  our_progress: No progress yet.
+  slug: max-banach-mazur-distance-cube
+  pdf: problems/p070-max-banach-mazur-distance-cube/problem.pdf
+  solution: ''
+- id: P071
+  title: nonsymmetric cube-distance problem
+  area: Convex and metric geometry
+  year: 1988
+  paper: Bourgain–Szarek, Israel J. Math. 62 (1988)
+  status: SOLVED
+  status_label: SOLVED (order exactly n)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Lassak, Bull. Polish Acad. Sci. Math. 39 (1991), Zbl 0756.52007
+- id: P072
+  title: Differentiation along C^∞ vector fields (Zygmund/Stein problem)
+  area: Harmonic analysis
+  year: 1989
+  paper: Bourgain, LMS Lect. Note Ser. 137 (1989)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: differentiation-along-c-vector-fields-zygmund-st
+  pdf: problems/p072-differentiation-along-c-vector-fields-zygmund-st/problem.pdf
+  solution: ''
+- id: P073
+  title: Open-problem list in "Almost sure convergence in ergodic theory"
+  area: Ergodic theory
+  year: 1989
+  paper: Bourgain, Almost everywhere convergence (1989)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: open-problem-list-almost-sure-convergence-ergodi
+  pdf: problems/p073-open-problem-list-almost-sure-convergence-ergodi/problem.pdf
+  solution: ''
+- id: P074
+  title: exact order of N(B³, ε)
+  area: Convex and metric geometry
+  year: 1989
+  paper: Bourgain–Lindenstrauss–Milman, Acta Math. 162 (1989)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Siegel, arXiv:2307.15285 (Constr. Approx. 62 (2025))
+- id: P075
+  title: True Λ(2) sets
+  area: Harmonic analysis
+  year: 1989
+  paper: Queffelec–Hervé, Publ. Math. Orsay (1989)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: true-sets
+  pdf: problems/p075-true-sets/problem.pdf
+  solution: ''
+- id: P076
+  title: finite-dimensional P_λ problem
+  area: Banach spaces and functional analysis
+  year: 1989
+  paper: Bourgain, Israel J. Math. 68 (1989)
+  status: OPEN
+  status_label: OPEN (famous; = P018)
+  our_progress: No progress yet.
+  slug: finite-dimensional-p-problem
+  pdf: problems/p076-finite-dimensional-p-problem/problem.pdf
+  solution: ''
+- id: P077
+  title: homogeneous polynomial spaces on S(ℂ^d), d ≥ 3, vs ℓ∞
+  area: Complex analysis
+  year: 1989
+  paper: Bourgain, Israel J. Math. 68 (1989)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: homogeneous-polynomial-spaces-s-c-d-d-l
+  pdf: problems/p077-homogeneous-polynomial-spaces-s-c-d-d-l/problem.pdf
+  solution: ''
+- id: P078
+  title: Kolmogorov's rearrangement problem and Garsia's conjecture
+  area: Harmonic analysis
+  year: 1989
+  paper: Bourgain, LNM 1376 (1989)
+  status: SOLVED
+  status_label: SOLVED (negative; claimed, unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Lewko, arXiv:2609.18491 (2026)
+- id: P079
+  title: Pietsch's entropy-duality conjecture
+  area: Operator theory
+  year: 1989
+  paper: Bourgain et al., LNM 1376 (1989)
+  status: UNCLEAR
+  status_label: UNCLEAR (claimed NO, unrefereed Sep 2026) (claimed answer)
+  our_progress: No progress yet.
+  slug: pietsch-s-entropy-duality-conjecture
+  pdf: problems/p079-pietsch-s-entropy-duality-conjecture/problem.pdf
+  solution: ''
+- id: P080
+  title: similar asymptotics of e_k(u), e_k(u*) in symmetric norms
+  area: Banach spaces and functional analysis
+  year: 1989
+  paper: Bourgain et al., LNM 1376 (1989)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: similar-asymptotics-e-k-u-e-k-u-symmetric-norms
+  pdf: problems/p080-similar-asymptotics-e-k-u-e-k-u-symmetric-norms/problem.pdf
+  solution: ''
+- id: P081
+  title: combinatorial dual separation in ℓ∞^n / ℓ1^n
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 1989
+  paper: Bourgain et al., LNM 1376 (1989)
+  status: UNCLEAR
+  status_label: UNCLEAR (claimed NO, same preprint) (claimed answer)
+  our_progress: No progress yet.
+  slug: combinatorial-dual-separation-l-n-l1-n
+  pdf: problems/p081-combinatorial-dual-separation-l-n-l1-n/problem.pdf
+  solution: ''
+- id: P082
+  title: Ergodic averages along squares in L¹
+  area: Ergodic theory
+  year: 1989
+  paper: Bourgain, Publ. Math. IHES 69 (1989)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Buczolich–Mauldin, Ann. of Math. 171 (2010)
+- id: P083
+  title: 'Bourgain''s multi-frequency lemma: sharp K-dependence'
+  area: Ergodic theory
+  year: 1989
+  paper: Bourgain, Publ. Math. IHES 69 (1989)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bourgain-s-multi-frequency-lemma-sharp-k-depende
+  pdf: problems/p083-bourgain-s-multi-frequency-lemma-sharp-k-depende/problem.pdf
+  solution: ''
+- id: P084
+  title: Bourgain–Wolff boundary unique continuation, smooth case
+  area: Harmonic analysis
+  year: 1990
+  paper: Bourgain–Wolff, Colloq. Math. 60/61 (1990)
+  status: SOLVED
+  status_label: SOLVED (negative; claimed, unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Qin–Zhan, arXiv:2608.01683 (2026)
+- id: P085
+  title: Double recurrence a.e. for two commuting transformations
+  area: Ergodic theory
+  year: 1990
+  paper: Bourgain, J. Reine Angew. Math. 404 (1990)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guo–Xiao–Zhang, arXiv:2610.26388 (2026)
+- id: P086
+  title: 'long APs in A+A'': the exponent'
+  area: Additive combinatorics
+  year: 1990
+  paper: Bourgain, A tribute to Paul Erdős (1990)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: long-aps-exponent
+  pdf: problems/p086-long-aps-exponent/problem.pdf
+  solution: ''
+- id: P087
+  title: Absolute continuity of Bernoulli convolutions
+  area: Harmonic analysis
+  year: 1990
+  paper: Bourgain, Israel J. Math. 71 (1990)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: absolute-continuity-bernoulli-convolutions
+  pdf: problems/p087-absolute-continuity-bernoulli-convolutions/problem.pdf
+  solution: ''
+- id: P088
+  title: 'Marcinkiewicz-Salem: Cesaro means of Riemann sums a.e.'
+  area: Number theory
+  year: 1990
+  paper: Bourgain, Israel J. Math. 71 (1990)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: marcinkiewicz-salem-cesaro-means-riemann-sums-e
+  pdf: problems/p088-marcinkiewicz-salem-cesaro-means-riemann-sums-e/problem.pdf
+  solution: ''
+- id: P089
+  title: Riesz-Raikov a.e. theorem for non-algebraic theta
+  area: Ergodic theory
+  year: 1990
+  paper: Bourgain, Israel J. Math. 71 (1990)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: riesz-raikov-e-theorem-non-algebraic-theta
+  pdf: problems/p089-riesz-raikov-e-theorem-non-algebraic-theta/problem.pdf
+  solution: ''
+- id: P090
+  title: General conditions for L²-maximal inequalities for multiplier sequences
+  area: Harmonic analysis
+  year: 1990
+  paper: Bourgain, Israel J. Math. 71 (1990)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: general-conditions-l2-maximal-inequalities-multi
+  pdf: problems/p090-general-conditions-l2-maximal-inequalities-multi/problem.pdf
+  solution: ''
+- id: P091
+  title: Kakeya conjectures (set and maximal)
+  area: Geometric measure theory
+  year: 1991
+  paper: Bourgain, GAFA 1 (1991)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed in general; R³ set case by Wang–Zahl 2025) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Wang–Zahl arXiv:2502.17655 (R³); Oct 2026 manuscript, Cor 9.1
+- id: P092
+  title: (d,2)-Besicovitch sets, d ≥ 5
+  area: Geometric measure theory
+  year: 1991
+  paper: Bourgain, GAFA 1 (1991)
+  status: OPEN
+  status_label: OPEN
+  our_progress: gap found
+  slug: besicovitch-52
+  pdf: problems/p092-besicovitch-52/problem.pdf
+  solution: ''
+- id: P093
+  title: Nikodym sets and the radial multiplier fact
+  area: Geometric measure theory
+  year: 1991
+  paper: Bourgain, GAFA 1 (1991)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed) for the Nikodym conjecture; radial-multiplier fact (5.5)
+    not checked (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Oct 2026 manuscript, (9.7)
+- id: P094
+  title: Bochner–Riesz square function in d ≥ 3
+  area: Harmonic analysis
+  year: 1991
+  paper: Bourgain, GAFA 1 (1991)
+  status: SOLVED
+  status_label: SOLVED (claimed; conditional on unrefereed manuscripts; logarithmic loss) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Temur, arXiv:2611.07085 (2026)
+- id: P095
+  title: Replacing the factorization measure by Lebesgue measure
+  area: Harmonic analysis
+  year: 1991
+  paper: Bourgain, GAFA 1 (1991)
+  status: SOLVED
+  status_label: SOLVED (in substance; superseded)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guth–Hickman–Iliopoulou, Acta Math. 223 (2019)
+- id: P096
+  title: Bourgain–Tzafriri conjecture (⇔ Kadison–Singer)
+  area: Operator theory
+  year: 1991
+  paper: Bourgain–Tzafriri, J. Reine Angew. Math. 420 (1991)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Marcus–Spielman–Srivastava, Ann. of Math. 182 (2015)
+- id: P097
+  title: paving for Hankel/Laurent operators
+  area: Operator theory
+  year: 1991
+  paper: Bourgain–Tzafriri, J. Reine Angew. Math. 420 (1991)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Marcus–Spielman–Srivastava 2015
+- id: P098
+  title: 'covering diameter-1 sets by diameter-1 balls: exponential base'
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 1991
+  paper: Bourgain–Lindenstrauss, LNM 1469 (1991)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: covering-diameter-sets-diameter-balls-exponentia
+  pdf: problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf
+  solution: ''
+- id: P099
+  title: Busemann–Petty (local) problem in dims 4, 5, 6
+  area: Convex and metric geometry
+  year: 1991
+  paper: Bourgain, GAFA 1 (1991)
+  status: SOLVED
+  status_label: SOLVED (global; local caveat)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Zhang, Ann. of Math. 149 (1999); Gardner–Koldobsky–Schlumprecht 1999; Papadimitrakis 1992
+- id: P100
+  title: Stein's restriction conjecture in R³ (μ̂ ∈ L^p, p > 3)
+  area: Harmonic analysis
+  year: 1991
+  paper: Bourgain, LNM 1469 (1991)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Oct 2026 manuscript, Cor 9.3; Wang–Wu arXiv:2411.08871
+- id: P101
+  title: Montgomery's large values conjecture (N^eps form)
+  area: Number theory
+  year: 1991
+  paper: Bourgain, LNM 1469 (1991)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: montgomery-s-large-values-conjecture-n-eps-form
+  pdf: problems/p101-montgomery-s-large-values-conjecture-n-eps-form/problem.pdf
+  solution: ''
+- id: P102
+  title: Arithmetic Kakeya / Bourgain-Kakeya for Dirichlet polynomials
+  area: Number theory
+  year: 1991
+  paper: Bourgain, LNM 1469 (1991)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: arithmetic-kakeya-bourgain-kakeya-dirichlet-poly
+  pdf: problems/p102-arithmetic-kakeya-bourgain-kakeya-dirichlet-poly/problem.pdf
+  solution: ''
+- id: P103
+  title: Improving the large-values counterexample (1.11)
+  area: Number theory
+  year: 1991
+  paper: Bourgain, LNM 1469 (1991)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: improving-large-values-counterexample
+  pdf: problems/p103-improving-large-values-counterexample/problem.pdf
+  solution: ''
+- id: P104
+  title: Carleson's pointwise convergence problem, n >= 2
+  area: Partial differential equations and mathematical physics
+  year: 1992
+  paper: Bourgain, Israel J. Math. 77 (1992)
+  status: SOLVED
+  status_label: SOLVED (up to the endpoint)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Du-Zhang, Ann. of Math. 189 (2019) (arXiv:1805.02775); Bourgain, J. Anal. Math. 130 (2016)
+    (arXiv:1609.05744)
+- id: P105
+  title: 'Discrete restriction: largest p with N^eps loss'
+  area: Number theory
+  year: 1993
+  paper: Bourgain, GAFA 3 (1993)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: discrete-restriction-largest-p-n-eps-loss
+  pdf: problems/p105-discrete-restriction-largest-p-n-eps-loss/problem.pdf
+  solution: ''
+- id: P106
+  title: Periodic Strichartz / lattice-paraboloid restriction
+  area: Partial differential equations and mathematical physics
+  year: 1993
+  paper: Bourgain, GAFA 3 (1993)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: periodic-strichartz-lattice-paraboloid-restricti
+  pdf: problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf
+  solution: ''
+- id: P107
+  title: L^2 LWP of quadratic NLS (|u|^2) on T^2
+  area: Partial differential equations and mathematical physics
+  year: 1993
+  paper: Bourgain, GAFA 3 (1993)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Liu-Oh arXiv:2203.15389 (2022)
+- id: P108
+  title: Global well-posedness for fractional-s data, periodic NLS
+  area: Partial differential equations and mathematical physics
+  year: 1993
+  paper: Bourgain, GAFA 3 (1993)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: I-method (CKSTT); De Silva-Pavlovic-Staffilani-Tzirakis, DCDS 19 (2007); Herr-Kwak, Forum
+    Math. Pi 12 (2024) e14
+- id: P109
+  title: Periodic Airy (KdV) Strichartz estimate in L^8
+  area: Partial differential equations and mathematical physics
+  year: 1993
+  paper: Bourgain, GAFA 3 (1993)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: periodic-airy-kdv-strichartz-estimate-l
+  pdf: problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf
+  solution: ''
+- id: P110
+  title: 'equal-length segments: the log factor'
+  area: Convex and metric geometry
+  year: 1993
+  paper: Bourgain–Lindenstrauss, Discrete Comput. Geom. 9 (1993)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (dims 3, 4 open)
+  our_progress: No progress yet.
+  slug: equal-length-segments-log-factor
+  pdf: problems/p110-equal-length-segments-log-factor/problem.pdf
+  solution: ''
+- id: P111
+  title: Large eigenfunctions generic under integrable perturbations of flat T^2
+  area: Partial differential equations and mathematical physics
+  year: 1993
+  paper: Bourgain, IHES preprint IHES/M/93/49 (1993)
+  status: SOLVED
+  status_label: SOLVED (integrable reading)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Toth-Zelditch, Duke Math. J. 111 (2002) (math-ph/0002038); Ann. Henri Poincare 4 (2003) (math/0208045)
+- id: P112
+  title: uniform L^p bounds for toral eigenfunctions
+  area: Partial differential equations and mathematical physics
+  year: 1993
+  paper: Bourgain, IMRN (1993)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: uniform-l-p-bounds-toral-eigenfunctions
+  pdf: problems/p112-uniform-l-p-bounds-toral-eigenfunctions/problem.pdf
+  solution: ''
+- id: P113
+  title: Bourgain's discrete restriction conjecture on T^n, n >= 3
+  area: Partial differential equations and mathematical physics
+  year: 1993
+  paper: Bourgain, IMRN (1993)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: bourgain-s-discrete-restriction-conjecture-t-n-n
+  pdf: problems/p113-bourgain-s-discrete-restriction-conjecture-t-n-n/problem.pdf
+  solution: ''
+- id: P114
+  title: L¹ norms of L²-normalized exponential sums (Israel J. Math. 84, 1993)
+  area: Ergodic theory
+  year: 1993
+  paper: Bourgain, Israel J. Math. 84 (1993)
+  status: EXCLUDED
+  status_label: EXCLUDED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: ''
+- id: P115
+  title: Rank-one transformations with a.c. spectrum (Banach's problem)
+  area: Ergodic theory
+  year: 1993
+  paper: Bourgain, Israel J. Math. 84 (1993)
+  status: EXCLUDED
+  status_label: EXCLUDED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: ''
+- id: P116
+  title: Rokhlin's multiple mixing problem
+  area: Ergodic theory
+  year: 1993
+  paper: Bourgain, Israel J. Math. 84 (1993)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: rokhlin-s-multiple-mixing-problem
+  pdf: problems/p116-rokhlin-s-multiple-mixing-problem/problem.pdf
+  solution: ''
+- id: P117
+  title: Falconer distance set conjecture (n/2 threshold)
+  area: Harmonic analysis
+  year: 1994
+  paper: Bourgain, Israel J. Math. 87 (1994)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: falconer-distance-set-conjecture-n-threshold
+  pdf: problems/p117-falconer-distance-set-conjecture-n-threshold/problem.pdf
+  solution: ''
+- id: P118
+  title: Negative Sobolev indices for 2D invariant measures
+  area: Partial differential equations and mathematical physics
+  year: 1994
+  paper: Bourgain, Commun. Math. Phys. 166 (1994)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Comm. Math. Phys. 176 (1996)
+- id: P119
+  title: '"Structure of the space of uniformly convergent Fourier series" (problem book)'
+  area: Harmonic analysis
+  year: 1994
+  paper: Bourgain, LNM 1573 (1994)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: structure-space-uniformly-convergent-fourier-ser
+  pdf: problems/p119-structure-space-uniformly-convergent-fourier-ser/problem.pdf
+  solution: ''
+- id: P120
+  title: Quasi-periodic solutions of NLW in dimension >= 2
+  area: Partial differential equations and mathematical physics
+  year: 1995
+  paper: Bourgain, GAFA 5 (1995)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Ann. of Math. Studies 158 (2005); Berti-Bolle, Nonlinearity 25 (2012)
+- id: P121
+  title: 'Cone multipliers: for which surfaces is (μ*μ)^∧ ρ in L^p, p < 2?'
+  area: Harmonic analysis
+  year: 1995
+  paper: Bourgain, Oper. Theory, Adv. Appl. 77 (1995)
+  status: UNCLEAR
+  status_label: UNCLEAR (programmatic)
+  our_progress: No progress yet.
+  slug: cone-multipliers-which-surfaces-l-p-p
+  pdf: problems/p121-cone-multipliers-which-surfaces-l-p-p/problem.pdf
+  solution: ''
+- id: P122
+  title: 'Exponential H^s growth bound: true behaviour?'
+  area: Partial differential equations and mathematical physics
+  year: 1995
+  paper: Bourgain, Proc. ICM Zürich (1995)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: exponential-h-s-growth-bound-true-behaviour
+  pdf: problems/p122-exponential-h-s-growth-bound-true-behaviour/problem.pdf
+  solution: ''
+- id: P123
+  title: Gibbs measure for 2D focusing cubic NLS
+  area: Partial differential equations and mathematical physics
+  year: 1995
+  paper: Bourgain, Proc. ICM Zürich (1995)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Brydges-Slade, Comm. Math. Phys. 182 (1996)
+- id: P124
+  title: Lyapunov-Schmidt method for the 2D QP problem
+  area: Partial differential equations and mathematical physics
+  year: 1995
+  paper: Bourgain, Proc. ICM Zürich (1995)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Ann. of Math. 148 (1998)
+- id: P125
+  title: KAM stability of KdV solutions
+  area: Partial differential equations and mathematical physics
+  year: 1995
+  paper: Bourgain, J. Fourier Anal. Appl. Spec. Iss. (1995)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Kuksin (2000); Kappeler-Poschel, KdV & KAM (2003)
+- id: P126
+  title: Deterministic set with the Halasz-Montgomery property
+  area: Number theory
+  year: 1995
+  paper: Bourgain, Oper. Theory, Adv. Appl. 77 (1995)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: deterministic-set-halasz-montgomery-property
+  pdf: problems/p126-deterministic-set-halasz-montgomery-property/problem.pdf
+  solution: ''
+- id: P127
+  title: 'ABGHV: b_0(E) ~ log(1/por E)?'
+  area: Complex analysis
+  year: 1995
+  paper: Aleksandrov et al., GAFA 5 (1995)
+  status: OPEN
+  status_label: OPEN (literature); the roots-of-unity case E_n was settled by Vymenets (1995)
+  our_progress: verified (passed hostile audit and blind reconstruction)
+  slug: abghv-interp
+  pdf: problems/p127-abghv-interp/problem.pdf
+  solution: ''
+- id: P128
+  title: Structure of uniqueness classes U and S_3
+  area: Complex analysis
+  year: 1995
+  paper: Aleksandrov et al., GAFA 5 (1995)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: structure-uniqueness-classes-u-s
+  pdf: problems/p128-structure-uniqueness-classes-u-s/problem.pdf
+  solution: ''
+- id: P129
+  title: 'Gelfand: local quasi-invariance of the free Gaussian measure, focusing 1D NLS, p > 6'
+  area: Partial differential equations and mathematical physics
+  year: 1996
+  paper: Bourgain, The Gelfand Mathematical Seminars, 1993-1995 (1996)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: gelfand-local-quasi-invariance-free-gaussian-mea
+  pdf: problems/p129-gelfand-local-quasi-invariance-free-gaussian-mea/problem.pdf
+  solution: ''
+- id: P130
+  title: Almost-periodic solutions / KAM tori under realistic decay
+  area: Partial differential equations and mathematical physics
+  year: 1996
+  paper: Bourgain, GAFA 6 (1996)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: almost-periodic-solutions-kam-tori-realistic-dec
+  pdf: problems/p130-almost-periodic-solutions-kam-tori-realistic-dec/problem.pdf
+  solution: ''
+- id: P131
+  title: KAM persistence for finitely differentiable nonlinearities
+  area: Partial differential equations and mathematical physics
+  year: 1997
+  paper: Bourgain, Contemp. Math. 208 (1997)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Berti-Bolle, JEMS 15 (2013) (arXiv:1012.1427)
+- id: P132
+  title: Problems paper on lattice points on surfaces
+  area: Partial differential equations and mathematical physics
+  year: 1997
+  paper: Bourgain, Contemp. Math. 208 (1997)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: problems-paper-lattice-points-surfaces
+  pdf: problems/p132-problems-paper-lattice-points-surfaces/problem.pdf
+  solution: ''
+- id: P133
+  title: mass quantization for L^2-critical NLS; stability of Bourgain-Wang solutions
+  area: Partial differential equations and mathematical physics
+  year: 1997
+  paper: Bourgain–Wang, Ann. Sc. Norm. Pisa 25 (1997)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: mass-quantization-l-critical-nls-stability-bourg
+  pdf: problems/p133-mass-quantization-l-critical-nls-stability-bourg/problem.pdf
+  solution: ''
+- id: P134
+  title: sum-free subsets beyond abs(B)/3
+  area: Additive combinatorics
+  year: 1997
+  paper: Bourgain, Israel J. Math. 97 (1997)
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bedert arXiv:2502.08624 (2025 preprint)
+- id: P135
+  title: Problems in the Gross-Pitaevskii paper (JMPA 1997)
+  area: Partial differential equations and mathematical physics
+  year: 1997
+  paper: Bourgain, J. Math. Pures Appl., IX. Sér. 76 (1997)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: problems-gross-pitaevskii-paper-jmpa
+  pdf: problems/p135-problems-gross-pitaevskii-paper-jmpa/problem.pdf
+  solution: ''
+- id: P136
+  title: Nekhoroshev-type stability for Hamiltonian PDE under convexity
+  area: Partial differential equations and mathematical physics
+  year: 1997
+  paper: Bourgain, Lect. Notes Pure Appl. Math. 186 (1997)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: nekhoroshev-type-stability-hamiltonian-pde-conve
+  pdf: problems/p136-nekhoroshev-type-stability-hamiltonian-pde-conve/problem.pdf
+  solution: ''
+- id: P137
+  title: GWP for defocusing energy-critical NLS in 3D and 4D
+  area: Partial differential equations and mathematical physics
+  year: 1998
+  paper: Bourgain, The relations between mathematics and theoretical physics (1998)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: CKSTT, Ann. of Math. 167 (2008); Ryckman-Visan, Amer. J. Math. 129 (2007)
+- id: P138
+  title: Invariant measures on smooth phase spaces
+  area: Partial differential equations and mathematical physics
+  year: 1998
+  paper: Bourgain, The relations between mathematics and theoretical physics (1998)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: invariant-measures-smooth-phase-spaces
+  pdf: problems/p138-invariant-measures-smooth-phase-spaces/problem.pdf
+  solution: ''
+- id: P139
+  title: Normalization of the Gibbs measure and dynamics on its support
+  area: Partial differential equations and mathematical physics
+  year: 1998
+  paper: Bourgain, The relations between mathematics and theoretical physics (1998)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: normalization-gibbs-measure-dynamics-support
+  pdf: problems/p139-normalization-gibbs-measure-dynamics-support/problem.pdf
+  solution: ''
+- id: P140
+  title: Wick ordering substitute for abs(phi)^p, p not even
+  area: Partial differential equations and mathematical physics
+  year: 1998
+  paper: Bourgain, The relations between mathematics and theoretical physics (1998)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: wick-ordering-substitute-abs-phi-p-p-even
+  pdf: problems/p140-wick-ordering-substitute-abs-phi-p-p-even/problem.pdf
+  solution: ''
+- id: P141
+  title: Invariant tori filling a set of positive Gibbs measure
+  area: Partial differential equations and mathematical physics
+  year: 1998
+  paper: Bourgain, The relations between mathematics and theoretical physics (1998)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: invariant-tori-filling-set-positive-gibbs-measur
+  pdf: problems/p141-invariant-tori-filling-set-positive-gibbs-measur/problem.pdf
+  solution: ''
+- id: P142
+  title: Quasi-periodic solutions of NLS in D > 2
+  area: Partial differential equations and mathematical physics
+  year: 1998
+  paper: Bourgain, Ann. Math. 148 (1998)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Ann. of Math. Studies 158 (2005); Eliasson-Kuksin, Ann. of Math. 172 (2010)
+- id: P143
+  title: Open problems in "Global solutions of NLS" (AMS Colloq. 46, 1999)
+  area: Partial differential equations and mathematical physics
+  year: 1999
+  paper: Bourgain, AMS Colloquium Publications 46 (1999)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: open-problems-global-solutions-nls-ams-colloq
+  pdf: problems/p143-open-problems-global-solutions-nls-ams-colloq/problem.pdf
+  solution: ''
+- id: P144
+  title: Bourgain–Zhang 2-dim section inequality (1.2)
+  area: Convex and metric geometry
+  year: 1999
+  paper: Bourgain–Zhang, MSRI Publ. 34 (1999)
+  status: UNCLEAR
+  status_label: UNCLEAR (claimed YES, unrefereed Aug 2026) (claimed answer)
+  our_progress: No progress yet.
+  slug: bourgain-zhang-dim-section-inequality
+  pdf: problems/p144-bourgain-zhang-dim-section-inequality/problem.pdf
+  solution: ''
+- id: P145
+  title: Sums–differences exponent (Bourgain's arithmetic Kakeya route)
+  area: Additive combinatorics
+  year: 1999
+  paper: Bourgain, GAFA 9 (1999)
+  status: OPEN
+  status_label: OPEN (optimal exponent)
+  our_progress: No progress yet.
+  slug: sums-differences-exponent-bourgain-s-arithmetic
+  pdf: problems/p145-sums-differences-exponent-bourgain-s-arithmetic/problem.pdf
+  solution: ''
+- id: P146
+  title: Topics of the "Frontiers" survey
+  area: Additive combinatorics
+  year: 2000
+  paper: 'Bourgain, Mathematics: frontiers and perspectives (2000)'
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: topics-frontiers-survey
+  pdf: problems/p146-topics-frontiers-survey/problem.pdf
+  solution: ''
+- id: P147
+  title: Bourgain's three comments (LMP 2000) on Holder IDS / Green's functions
+  area: Partial differential equations and mathematical physics
+  year: 2000
+  paper: Bourgain, Lett. Math. Phys. 51 (2000)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: bourgain-s-three-comments-lmp-holder-ids-green-s
+  pdf: problems/p147-bourgain-s-three-comments-lmp-holder-ids-green-s/problem.pdf
+  solution: ''
+- id: P148
+  title: lifting example in W^{s,4}(R^3;S^1), s < 3/4
+  area: Other
+  year: 2000
+  paper: Bourgain–Brézis–Mironescu, J. Anal. Math. 80 (2000)
+  status: SOLVED
+  status_label: SOLVED (no such example) (worker)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Brezis-Mironescu factorization (book 2021; Mironescu, CRAS 346 (2008)) plus worker's embedding
+    check
+- id: P149
+  title: 'Haar/martingale characterization of H^{s,p}: cases left by Proposition F.1'
+  area: Harmonic analysis
+  year: 2000
+  paper: Bourgain–Brézis–Mironescu, J. Anal. Math. 80 (2000)
+  status: SOLVED
+  status_label: SOLVED (in substance)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Garrigós–Seeger–Ullrich, arXiv:1907.03738; Seeger–Ullrich (2017)
+- id: P150
+  title: Other PDEs via Hamiltonian perturbations of non-resonant linear systems
+  area: Partial differential equations and mathematical physics
+  year: 2000
+  paper: Bourgain, J. Anal. Math. 80 (2000)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: other-pdes-hamiltonian-perturbations-non-resonan
+  pdf: problems/p150-other-pdes-hamiltonian-perturbations-non-resonan/problem.pdf
+  solution: ''
+- id: P151
+  title: Unbounded H^s orbits / true growth for cubic NLS on T^2
+  area: Partial differential equations and mathematical physics
+  year: 2000
+  paper: Bourgain, GAFA 2000 Visions in Math., Part I (2000)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: unbounded-h-s-orbits-true-growth-cubic-nls-t
+  pdf: problems/p151-unbounded-h-s-orbits-true-growth-cubic-nls-t/problem.pdf
+  solution: ''
+- id: P152
+  title: Subpolynomial growth conjecture
+  area: Partial differential equations and mathematical physics
+  year: 2000
+  paper: Bourgain, GAFA 2000 Visions in Math., Part I (2000)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: subpolynomial-growth-conjecture
+  pdf: problems/p152-subpolynomial-growth-conjecture/problem.pdf
+  solution: ''
+- id: P153
+  title: GWP/scattering for defocusing energy-supercritical NLS and NLW
+  area: Partial differential equations and mathematical physics
+  year: 2000
+  paper: Bourgain, GAFA 2000 Visions in Math., Part I (2000)
+  status: SOLVED
+  status_label: SOLVED (negative) (part claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Merle-Raphael-Rodnianski-Szeftel arXiv:1912.11005; Buck-Carballeira-Gomez-Serrano-Shi arXiv:2609.23685;
+    Shao-Wei-Zhang arXiv:2405.19674, 2610.19757
+- id: P154
+  title: Improve the self-similar lower bound on the blow-up rate
+  area: Partial differential equations and mathematical physics
+  year: 2000
+  paper: Bourgain, GAFA 2000 Visions in Math., Part I (2000)
+  status: SOLVED
+  status_label: SOLVED (claimed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Kwak-Kwon arXiv:2602.21968 (2026)
+- id: P155
+  title: Nonperturbative localization for T^d shifts, d arbitrary
+  area: Partial differential equations and mathematical physics
+  year: 2000
+  paper: Bourgain–Goldstein, Ann. of Math. 152 (2000)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Ann. of Math. Studies 158 (2005) (as stated in Goldstein-Schlag-Voda arXiv:1610.00380)
+- id: P156
+  title: Better IDS regularity for Z^2 QP / skew-shift models
+  area: Partial differential equations and mathematical physics
+  year: 2001
+  paper: Bourgain–Goldstein–Schlag, Commun. Math. Phys. 220 (2001)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: better-ids-regularity-z-qp-skew-shift-models
+  pdf: problems/p156-better-ids-regularity-z-qp-skew-shift-models/problem.pdf
+  solution: ''
+- id: P157
+  title: BBM limit formula for BV in dimension N >= 2
+  area: Other
+  year: 2001
+  paper: Bourgain–Brezis–Mironescu, Optimal control and partial differential equations (2001)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Davila, Calc. Var. PDE 15 (2002)
+- id: P158
+  title: Squares are Lambda(p) for p < 4 (Rudin)
+  area: Number theory
+  year: 2001
+  paper: Bourgain, Handbook Geom. Banach Spaces I (2001)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: squares-lambda-p-p-rudin
+  pdf: problems/p158-squares-lambda-p-p-rudin/problem.pdf
+  solution: ''
+- id: P159
+  title: √q growth of the smooth Littlewood–Paley square-function constant
+  area: Harmonic analysis
+  year: 2002
+  paper: Bourgain–Brezis–Mironescu, J. Anal. Math. 87 (2002)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: q-growth-smooth-littlewood-paley-square-function
+  pdf: problems/p159-q-growth-smooth-littlewood-paley-square-function/problem.pdf
+  solution: ''
+- id: P160
+  title: removing eps in Bourgain's Fourier-tail theorem
+  area: Harmonic analysis
+  year: 2002
+  paper: Bourgain, Israel J. Math. 131 (2002)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Kindler-Kirshner-O'Donnell, Israel J. Math. 225 (2018)
+- id: P161
+  title: Direct proof of the dual div-estimate for d > 2
+  area: Partial differential equations and mathematical physics
+  year: 2002
+  paper: Bourgain–Brezis, C. R. Math. Acad. Sci. Paris 334 (2002)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: direct-proof-dual-div-estimate-d
+  pdf: problems/p161-direct-proof-dual-div-estimate-d/problem.pdf
+  solution: ''
+- id: P162
+  title: Log growth for smooth potentials random in time
+  area: Partial differential equations and mathematical physics
+  year: 2002
+  paper: Bourgain, PNAS 99 (2002)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: log-growth-smooth-potentials-random-time
+  pdf: problems/p162-log-growth-smooth-potentials-random-time/problem.pdf
+  solution: ''
+- id: P163
+  title: '"Nonlinear analogues?"'
+  area: Partial differential equations and mathematical physics
+  year: 2002
+  paper: Bourgain, PNAS 99 (2002)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: nonlinear-analogues
+  pdf: problems/p163-nonlinear-analogues/problem.pdf
+  solution: ''
+- id: P164
+  title: Ergodic properties of Gibbs measures
+  area: Ergodic theory
+  year: 2002
+  paper: Bourgain, PNAS 99 (2002)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: ergodic-properties-gibbs-measures
+  pdf: problems/p164-ergodic-properties-gibbs-measures/problem.pdf
+  solution: ''
+- id: P165
+  title: Invariant measures on the line (infinite volume)
+  area: Partial differential equations and mathematical physics
+  year: 2002
+  paper: Bourgain, PNAS 99 (2002)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: invariant-measures-line-infinite-volume
+  pdf: problems/p165-invariant-measures-line-infinite-volume/problem.pdf
+  solution: ''
+- id: P166
+  title: explicit dependence of k on b in Bourgain-Chang
+  area: Additive combinatorics
+  year: 2003
+  paper: Bourgain–Chang, C. R. Math. Acad. Sci. Paris 337 (2003)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Palvolgyi-Zhelezov, Adv. Math. 392 (2021)
+- id: P167
+  title: H^{1/2}+W^{1,1} control by the H^{−1/2}+L¹ norm of the gradient (JAMS (1.16))
+  area: Harmonic analysis
+  year: 2003
+  paper: Bourgain–Brezis, J. Am. Math. Soc. 16 (2003)
+  status: SOLVED
+  status_label: SOLVED (negative; claimed; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: C. Zhang, arXiv:2610.35882 (2026)
+- id: P168
+  title: Which spaces X, W^{1,d} ⊂ X ⊂ BMO, admit F = Σ R_j Y_j with Y_j ∈ L^∞ ∩ X?
+  area: Harmonic analysis
+  year: 2003
+  paper: Bourgain–Brezis, J. Am. Math. Soc. 16 (2003)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x
+  pdf: problems/p168-which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x/problem.pdf
+  solution: ''
+- id: P169
+  title: optimal sum-product exponent in F_p
+  area: Additive combinatorics
+  year: 2003
+  paper: Bourgain–Katz–Tao, GAFA 14 (2004)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: optimal-sum-product-exponent-f-p
+  pdf: problems/p169-optimal-sum-product-exponent-f-p/problem.pdf
+  solution: ''
+- id: P170
+  title: sum-product structure in arbitrary finite fields, delta-free constants
+  area: Additive combinatorics
+  year: 2003
+  paper: Bourgain–Katz–Tao, GAFA 14 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Tao, Contrib. Discrete Math. 4 (2009); Tao-Vu, Thm 2.55
+- id: P171
+  title: Szemerédi–Trotter ε = 1/6 in F_p²
+  area: Additive combinatorics
+  year: 2003
+  paper: Bourgain–Katz–Tao, GAFA 14 (2004)
+  status: OPEN
+  status_label: OPEN (famous)
+  our_progress: No progress yet.
+  slug: szemeredi-trotter-f-p2
+  pdf: problems/p171-szemeredi-trotter-f-p2/problem.pdf
+  solution: ''
+- id: P172
+  title: Erdős distinct distances
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2003
+  paper: Bourgain–Katz–Tao, GAFA 14 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guth–Katz, Ann. of Math. 181 (2015)
+- id: P173
+  title: Finite-field Kakeya set conjecture in F_q³
+  area: Geometric measure theory
+  year: 2003
+  paper: Bourgain–Katz–Tao, GAFA 14 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Dvir, JAMS 22 (2009)
+- id: P174
+  title: Kakeya in R^3 via the discretized sum-product theorem
+  area: Additive combinatorics
+  year: 2003
+  paper: Bourgain–Katz–Tao, GAFA 14 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Katz-Zahl, JAMS 32 (2019); Wang-Zahl arXiv:2502.17655
+- id: P175
+  title: Erdos-Szemeredi over Z, k-fold version
+  area: Additive combinatorics
+  year: 2003
+  paper: Bourgain–Chang, J. Amer. Math. Soc. 17 (2004)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: erdos-szemeredi-z-k-fold-version
+  pdf: problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf
+  solution: ''
+- id: P176
+  title: Bourgain-Chang k-fold theorem for real sets
+  area: Additive combinatorics
+  year: 2003
+  paper: Bourgain–Chang, J. Amer. Math. Soc. 17 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Mudgal arXiv:2308.04191 with Gowers-Green-Manners-Tao, Ann. Math. 201 (2025)
+- id: P177
+  title: Bourgain's point–line conjecture in ℝ³
+  area: Banach spaces and functional analysis
+  year: 2004
+  paper: none (question recorded in Croot–Lev, AIM problem list 2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guth–Katz, arXiv:0812.1043; Elekes–Kaplan–Sharir, arXiv:0905.1583
+- id: P178
+  title: 'BBM IHES Open Problem 1: L^1 bound on Jacobians'
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bbm-ihes-open-problem-l-bound-jacobians
+  pdf: problems/p178-bbm-ihes-open-problem-l-bound-jacobians/problem.pdf
+  solution: ''
+- id: P179
+  title: 'BBM IHES Open Problem 2: W^{1,3/2} bound and compactness'
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: bbm-ihes-open-problem-w-bound-compactness
+  pdf: problems/p179-bbm-ihes-open-problem-w-bound-compactness/problem.pdf
+  solution: ''
+- id: P180
+  title: 'BBM IHES Open Problem 3: weak Jacobian bound'
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bethuel-Orlandi-Smets, C. R. Acad. Sci. Paris 337 (2003) 381-385
+- id: P181
+  title: H^1 bound on abs(u_eps) up to the boundary (IHES OP 4)
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: h-bound-abs-u-eps-up-boundary-ihes-op
+  pdf: problems/p181-h-bound-abs-u-eps-up-boundary-ihes-op/problem.pdf
+  solution: ''
+- id: P182
+  title: 'BBM IHES Section 9 conjecture: Proposition 1 for q = 3'
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bethuel-Orlandi-Smets 2003
+- id: P183
+  title: Lipschitz IDS for Anderson-Bernoulli at small disorder
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, LNM 1850 (2004)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: lipschitz-ids-anderson-bernoulli-small-disorder
+  pdf: problems/p183-lipschitz-ids-anderson-bernoulli-small-disorder/problem.pdf
+  solution: ''
+- id: P184
+  title: Point spectrum near the edge, lattice Anderson-Bernoulli, every d
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, LNM 1850 (2004)
+  status: SOLVED
+  status_label: SOLVED (d >= 4 claimed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Ding-Smart, Invent. Math. 219 (2020); Li-Zhang (d = 3); Li-Liu-Zhang arXiv:2609.30209
+- id: P185
+  title: 'Skew-shift: positive Lyapunov exponent and localization at all couplings'
+  area: Ergodic theory
+  year: 2004
+  paper: Bourgain, Discrete Contin. Dyn. Syst. 10 (2004)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: skew-shift-positive-lyapunov-exponent-localizati
+  pdf: problems/p185-skew-shift-positive-lyapunov-exponent-localizati/problem.pdf
+  solution: ''
+- id: P186
+  title: Localization under Gevrey regularity
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, Discrete Contin. Dyn. Syst. 10 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Klein, J. Funct. Anal. 218 (2005)
+- id: P187
+  title: Cantor spectrum for the almost Mathieu operator
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, Discrete Contin. Dyn. Syst. 10 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Avila-Jitomirskaya, Ann. of Math. 170 (2009)
+- id: P188
+  title: Extension of Theorem 3.5 beyond d = 2 (QP localization on Z^d)
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, Discrete Contin. Dyn. Syst. 10 (2004)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, GAFA 17 (2007)
+- id: P189
+  title: 'Random discrete NLS: nonlinear localization vs diffusion'
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, Russian Math. Surveys 59 (2004)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: random-discrete-nls-nonlinear-localization-diffu
+  pdf: problems/p189-random-discrete-nls-nonlinear-localization-diffu/problem.pdf
+  solution: ''
+- id: P190
+  title: KAM persistence for perturbations of KP-II (D >= 2)
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, Russian Math. Surveys 59 (2004)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: kam-persistence-perturbations-kp-ii-d
+  pdf: problems/p190-kam-persistence-perturbations-kp-ii-d/problem.pdf
+  solution: ''
+- id: P191
+  title: Bourgain's optimal Nekhoroshev-type stability time
+  area: Partial differential equations and mathematical physics
+  year: 2004
+  paper: Bourgain, Ergodic Theory Dyn. Syst. 24 (2004)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: bourgain-s-optimal-nekhoroshev-type-stability-ti
+  pdf: problems/p191-bourgain-s-optimal-nekhoroshev-type-stability-ti/problem.pdf
+  solution: ''
+- id: P192
+  title: Is the spectrum of the Chapter 15 (skew-shift) model an interval?
+  area: Partial differential equations and mathematical physics
+  year: 2005
+  paper: Bourgain, Ann. of Math. Studies 158 (2005)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: spectrum-chapter-skew-shift-model-interval
+  pdf: problems/p192-spectrum-chapter-skew-shift-model-interval/problem.pdf
+  solution: ''
+- id: P193
+  title: optimality of the threshold sqrt(2) in the degree estimate
+  area: Other
+  year: 2005
+  paper: Bourgain–Brezis–Nguyen, C. R. Math. Acad. Sci. Paris 340 (2005)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Nguyen, J. Anal. Math. 101 (2007): sharp threshold sqrt(2+2/(N+1))'
+- id: P194
+  title: Phase decomposition in W^{1/p,p} + W^{1,1} for p > 2 (CPAM Open Problem 1)
+  area: Harmonic analysis
+  year: 2005
+  paper: Bourgain–Brezis–Mironescu, CPAM 58 (2005)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: H.-M. Nguyen, C. R. 346 (2008) (N = 1); P. Mironescu, hal-00747663 (2008) (all N)
+- id: P195
+  title: degree estimate with threshold 1/10 (CPAM Open Problem 2)
+  area: Other
+  year: 2005
+  paper: Bourgain–Brezis–Mironescu, CPAM 58 (2005)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain-Brezis-Nguyen, CRAS 340 (2005), Thm 1.1
+- id: P196
+  title: Kronecker's degree bound as the limit p -> N
+  area: Other
+  year: 2005
+  paper: Bourgain–Brezis–Mironescu, CPAM 58 (2005)
+  status: SOLVED
+  status_label: SOLVED (claimed) (worker)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Nguyen, CRAS 355 (2017) plus layer cake (N >= 2); Martino-Mazowiecka-Schikorra arXiv:2606.15713
+    (N = 1)
+- id: P197
+  title: 'Bourgain''s 2005 F_p questions: curves, A(A+1), expanders'
+  area: Additive combinatorics
+  year: 2005
+  paper: Bourgain, Int. J. Number Theory 1 (2005)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: bourgain-s-f-p-questions-curves-expanders
+  pdf: problems/p197-bourgain-s-f-p-questions-curves-expanders/problem.pdf
+  solution: ''
+- id: P198
+  title: Full-dimensional KAM tori for NLS
+  area: Partial differential equations and mathematical physics
+  year: 2005
+  paper: Bourgain, J. Funct. Anal. 229 (2005)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Cong-Wu-Wu arXiv:2106.13160; Tong-Li arXiv:2405.01864
+- id: P199
+  title: Diffusion bound for the nonlinear Anderson model
+  area: Partial differential equations and mathematical physics
+  year: 2006
+  paper: Bourgain, Ill. J. Math. 50 (2006)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Cong-Shi arXiv:2008.10171
+- id: P200
+  title: multilinear sums S_k(xi, A) with abs(A) > p^{1/k}
+  area: Number theory
+  year: 2006
+  paper: Bourgain–Glibichuk–Konyagin, J. Lond. Math. Soc., II. Ser. 73 (2006)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, GAFA 18 (2009)
+- id: P201
+  title: uniform expansion of SL_2(Z/qZ), composite q
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2006
+  paper: Bourgain–Gamburd, C. R. Math. Acad. Sci. Paris 342 (2006)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain-Varju, Invent. Math. 188 (2012)
+- id: P202
+  title: Affine-sieve prime asymptotics (non-Abelian Schinzel)
+  area: Number theory
+  year: 2006
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 343 (2006)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: affine-sieve-prime-asymptotics-non-abelian-schin
+  pdf: problems/p202-affine-sieve-prime-asymptotics-non-abelian-schin/problem.pdf
+  solution: ''
+- id: P203
+  title: Zariski density of prime points in thin orbits
+  area: Number theory
+  year: 2006
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 343 (2006)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: zariski-density-prime-points-thin-orbits
+  pdf: problems/p203-zariski-density-prime-points-thin-orbits/problem.pdf
+  solution: ''
+- id: P204
+  title: Affine sieve for semisimple Zariski closure
+  area: Number theory
+  year: 2006
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 343 (2006)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Salehi Golsefidy-Sarnak, JAMS 26 (2013)
+- id: P205
+  title: '"Hearing the winding number" in W^{1/p,p} for all p'
+  area: Harmonic analysis
+  year: 2006
+  paper: Bourgain–Kozma, JEMS 9 (2007)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: hearing-winding-number-w-p-p-all-p
+  pdf: problems/p205-hearing-winding-number-w-p-p-all-p/problem.pdf
+  solution: ''
+- id: P206
+  title: Pauli partners with hat f = +- hat g and different winding numbers
+  area: Harmonic analysis
+  year: 2006
+  paper: Bourgain–Kozma, JEMS 9 (2007)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: pauli-partners-hat-f-hat-g-different-winding-num
+  pdf: problems/p206-pauli-partners-hat-f-hat-g-different-winding-num/problem.pdf
+  solution: ''
+- id: P207
+  title: Tail decay of the limiting Frobenius distribution
+  area: Number theory
+  year: 2007
+  paper: Bourgain–Sinai, Russ. Math. Surv. 62 (2007)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Marklof, Invent. Math. 181 (2010); Strombergsson, Acta Arith. 152 (2012)
+- id: P208
+  title: growth of (1/M) sum 1/abs(e(m alpha) - 1) for typical alpha
+  area: Number theory
+  year: 2007
+  paper: Bourgain–Sinai, Russ. Math. Surv. 62 (2007)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Beresnevich-Haynes-Velani, Memoirs AMS (2020); Borda, Acta Arith. 212 (2024); Borda-Fruhwirth-Hauke,
+    Selecta 31 (2025)
+- id: P209
+  title: Frobenius limit law for other ensembles
+  area: Number theory
+  year: 2007
+  paper: Bourgain–Sinai, Russ. Math. Surv. 62 (2007)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Marklof, Invent. Math. 181 (2010), Thm 1
+- id: P210
+  title: 'BB JEMS Open Problem 2: bounded primitives in critical W^{s,p}'
+  area: Partial differential equations and mathematical physics
+  year: 2007
+  paper: Bourgain–Brezis, JEMS 9 (2007)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: bb-jems-open-problem-bounded-primitives-critical
+  pdf: problems/p210-bb-jems-open-problem-bounded-primitives-critical/problem.pdf
+  solution: ''
+- id: P211
+  title: 'BB JEMS Open Problem 1: Lorentz L^{3/2,1}'
+  area: Partial differential equations and mathematical physics
+  year: 2007
+  paper: Bourgain–Brezis, JEMS 9 (2007)
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Hernandez-Spector arXiv:2008.05639; Goodman-Hernandez-Spector arXiv:2606.12891
+- id: P212
+  title: Minimal number r(n) of singular matrices (BB JEMS Open Problem 3)
+  area: Partial differential equations and mathematical physics
+  year: 2007
+  paper: Bourgain–Brezis, JEMS 9 (2007)
+  status: OPEN
+  status_label: OPEN
+  our_progress: verified (passed hostile audit and blind reconstruction)
+  slug: bb-singular
+  pdf: problems/p212-bb-singular/problem.pdf
+  solution: ''
+- id: P213
+  title: When is a matrix subspace generated by its singular elements? (BB JEMS Open Problem 4)
+  area: Partial differential equations and mathematical physics
+  year: 2007
+  paper: Bourgain–Brezis, JEMS 9 (2007)
+  status: OPEN
+  status_label: OPEN (literature; open-ended)
+  our_progress: verified (passed hostile audit and blind reconstruction), partial answers only
+  slug: bb-singular-op4
+  pdf: problems/p213-bb-singular-op4/problem.pdf
+  solution: ''
+- id: P214
+  title: 'Klainerman''s conjecture: wave maps into hyperbolic targets'
+  area: Partial differential equations and mathematical physics
+  year: 2007
+  paper: Bourgain, Notices Amer. Math. Soc. 54 (2007)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Sterbenz-Tataru, CMP 298 (2010); Krieger-Schlag (2012); Tao (2008-09)
+- id: P215
+  title: Joint distribution of consecutive modular roots
+  area: Number theory
+  year: 2008
+  paper: Bourgain–Shparlinski, Acta Arith. 134 (2008)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: joint-distribution-consecutive-modular-roots
+  pdf: problems/p215-joint-distribution-consecutive-modular-roots/problem.pdf
+  solution: ''
+- id: P216
+  title: Spectral gap / non-commutative Diophantine property in SU(2) for generic or non-algebraic generators
+  area: Partial differential equations and mathematical physics
+  year: 2008
+  paper: Bourgain–Gamburd, Invent. Math. 171 (2008)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: spectral-gap-non-commutative-diophantine-propert
+  pdf: problems/p216-spectral-gap-non-commutative-diophantine-propert/problem.pdf
+  solution: ''
+- id: P217
+  title: Long–Lubotzky–Reid conjecture
+  area: Banach spaces and functional analysis
+  year: 2008
+  paper: Bourgain–Gamburd, C. R. Math. Acad. Sci. Paris 346 (2008)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: long-lubotzky-reid-conjecture
+  pdf: problems/p217-long-lubotzky-reid-conjecture/problem.pdf
+  solution: ''
+- id: P218
+  title: Almost-periodic solutions for nonlinear random Schrodinger
+  area: Partial differential equations and mathematical physics
+  year: 2008
+  paper: Bourgain–Wang, JEMS 10 (2008)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: almost-periodic-solutions-nonlinear-random-schro
+  pdf: problems/p218-almost-periodic-solutions-nonlinear-random-schro/problem.pdf
+  solution: ''
+- id: P219
+  title: Bourgain-Clozel-Kahane sign uncertainty constant
+  area: Harmonic analysis
+  year: 2008
+  paper: Bourgain–Clozel–Kahane, Ann. Inst. Fourier 60 (2010)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: bourgain-clozel-kahane-sign-uncertainty-constant
+  pdf: problems/p219-bourgain-clozel-kahane-sign-uncertainty-constant/problem.pdf
+  solution: ''
+- id: P220
+  title: Does the BCK constant change when f is restricted to the Schwartz class?
+  area: Harmonic analysis
+  year: 2008
+  paper: Bourgain–Clozel–Kahane, Ann. Inst. Fourier 60 (2010)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: bck-constant-change-when-f-restricted-schwartz-c
+  pdf: problems/p220-bck-constant-change-when-f-restricted-schwartz-c/problem.pdf
+  solution: ''
+- id: P221
+  title: Is (d+2)/(2π) the optimal BCK constant for d ≥ 2?
+  area: Harmonic analysis
+  year: 2008
+  paper: Bourgain–Clozel–Kahane, Ann. Inst. Fourier 60 (2010)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Cohn–Gonçalves, Invent. Math. 217 (2019); S. Lee arXiv:2608.15415
+- id: P222
+  title: Goresky-Klapper decimation conjecture
+  area: Number theory
+  year: 2009
+  paper: Bourgain et al., SIAM J. Discrete Math. 23 (2009)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Cochrane-Konyagin, SIAM J. Discrete Math. 25 (2011)
+- id: P223
+  title: Ultraflat polynomials beyond error exponent 7/18
+  area: Harmonic analysis
+  year: 2009
+  paper: Bombieri–Bourgain, JEMS 11 (2009)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: ultraflat-polynomials-beyond-error-exponent
+  pdf: problems/p223-ultraflat-polynomials-beyond-error-exponent/problem.pdf
+  solution: ''
+- id: P224
+  title: Primes or squarefrees in [t_0, t_0 + N^eps]
+  area: Number theory
+  year: 2009
+  paper: Bombieri–Bourgain, JEMS 11 (2009)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: primes-squarefrees-t-t-n-eps
+  pdf: problems/p224-primes-squarefrees-t-t-n-eps/problem.pdf
+  solution: ''
+- id: P225
+  title: Uniform distribution of x-pseudopowers
+  area: Number theory
+  year: 2009
+  paper: Bourgain et al., Acta Arith. 140 (2009)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniform-distribution-x-pseudopowers
+  pdf: problems/p225-uniform-distribution-x-pseudopowers/problem.pdf
+  solution: ''
+- id: P226
+  title: Furstenberg's ×2 ×3 measure conjecture (context only)
+  area: Ergodic theory
+  year: 2009
+  paper: Bourgain et al., Ergodic Theory Dyn. Syst. 29 (2009)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: furstenberg-s-measure-conjecture-context-only
+  pdf: problems/p226-furstenberg-s-measure-conjecture-context-only/problem.pdf
+  solution: ''
+- id: P227
+  title: 'few products, many sums over R and C: (0.4'')'
+  area: Additive combinatorics
+  year: 2009
+  paper: Bourgain–Chang, J. Anal. Math. 109 (2009)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Mudgal arXiv:2308.04191 and arXiv:2411.10404 with GGMT
+- id: P228
+  title: Bourgain-Chang Prop. 8 for complex A with small|A.A|
+  area: Additive combinatorics
+  year: 2009
+  paper: Bourgain–Chang, J. Anal. Math. 109 (2009)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: bourgain-chang-prop-complex-small
+  pdf: problems/p228-bourgain-chang-prop-complex-small/problem.pdf
+  solution: ''
+- id: P229
+  title: Bernoulli singularity probability (1/2+o(1))^n
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2009
+  paper: Bourgain–Vu–Wood, J. Funct. Anal. 258 (2010)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Tikhomirov, Ann. Math. 191 (2020)
+- id: P230
+  title: exact singularity rate P(mu) for sparse +-1 matrices
+  area: Probability
+  year: 2009
+  paper: Bourgain–Vu–Wood, J. Funct. Anal. 258 (2010)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Jain-Sah-Sawhney, GAFA 31 (2021)
+- id: P231
+  title: Uniform L^2 restriction on T^2 for all curves
+  area: Partial differential equations and mathematical physics
+  year: 2009
+  paper: Bourgain–Rudnick, C. R. Math. Acad. Sci. Paris 347 (2009)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniform-l-restriction-t-all-curves
+  pdf: problems/p231-uniform-l-restriction-t-all-curves/problem.pdf
+  solution: ''
+- id: P232
+  title: 'Cilleruelo-Granville: lattice points on short arcs'
+  area: Number theory
+  year: 2009
+  paper: Bourgain–Rudnick, C. R. Math. Acad. Sci. Paris 347 (2009)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: cilleruelo-granville-lattice-points-short-arcs
+  pdf: problems/p232-cilleruelo-granville-lattice-points-short-arcs/problem.pdf
+  solution: ''
+- id: P233
+  title: Bourgain-Rudnick uniform L^2 restriction in every dimension
+  area: Partial differential equations and mathematical physics
+  year: 2009
+  paper: Bourgain–Rudnick, C. R. Math. Acad. Sci. Paris 347 (2009)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: bourgain-rudnick-uniform-l-restriction-every-dim
+  pdf: problems/p233-bourgain-rudnick-uniform-l-restriction-every-dim/problem.pdf
+  solution: ''
+- id: P234
+  title: uniform resonance-free strip for congruence covers
+  area: Partial differential equations and mathematical physics
+  year: 2009
+  paper: Bourgain–Gamburd–Sarnak, Acta Math. 207 (2011)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Oh-Winter, JAMS 29 (2016)
+- id: P235
+  title: BGS saturation number r_0 = t
+  area: Number theory
+  year: 2010
+  paper: Bourgain–Gamburd–Sarnak, Invent. Math. 179 (2010)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bgs-saturation-number-r-t
+  pdf: problems/p235-bgs-saturation-number-r-t/problem.pdf
+  solution: ''
+- id: P236
+  title: 'BGS Conjecture 1.5: expansion modulo square-free q'
+  area: Other
+  year: 2010
+  paper: Bourgain–Gamburd–Sarnak, Invent. Math. 179 (2010)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Salehi Golsefidy-Varju, GAFA 22 (2012)
+- id: P237
+  title: An orbit with provably infinite saturation number
+  area: Number theory
+  year: 2010
+  paper: Bourgain–Gamburd–Sarnak, Invent. Math. 179 (2010)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: orbit-provably-infinite-saturation-number
+  pdf: problems/p237-orbit-provably-infinite-saturation-number/problem.pdf
+  solution: ''
+- id: P238
+  title: Burgess bound for multilinear sums over unequal boxes
+  area: Number theory
+  year: 2010
+  paper: Bourgain–Chang, C. R. Math. Acad. Sci. Paris 348 (2010)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: burgess-bound-multilinear-sums-unequal-boxes
+  pdf: problems/p238-burgess-bound-multilinear-sums-unequal-boxes/problem.pdf
+  solution: ''
+- id: P239
+  title: Explicit n_0(eps) in the Fermat-quotient squarefree test
+  area: Number theory
+  year: 2010
+  paper: Bourgain et al., Mich. Math. J. 59 (2010)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: explicit-n-eps-fermat-quotient-squarefree-test
+  pdf: problems/p239-explicit-n-eps-fermat-quotient-squarefree-test/problem.pdf
+  solution: ''
+- id: P240
+  title: 'Smallest l_p with q_p(l_p) != 0: beyond 463/252'
+  area: Number theory
+  year: 2010
+  paper: Bourgain et al., Mich. Math. J. 59 (2010)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: smallest-l-p-q-p-l-p-beyond
+  pdf: problems/p240-smallest-l-p-q-p-l-p-beyond/problem.pdf
+  solution: ''
+- id: P241
+  title: Unconditional Ihara-type bound for Fermat-quotient zeros
+  area: Number theory
+  year: 2010
+  paper: Bourgain et al., Mich. Math. J. 59 (2010)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Shparlinski, Kodai Math. J. 36 (2013), arXiv:1104.3910
+- id: P242
+  title: 'Bourgain''s 2010 suggestion: power Fourier decay of multiplicative convolutions'
+  area: Additive combinatorics
+  year: 2010
+  paper: Bourgain, J. Anal. Math. 112 (2010)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Orponen–de Saxcé–Shmerkin, arXiv:2309.03068
+- id: P243
+  title: Finite local-global exceptional sets for thin SL_2(Z)
+  area: Number theory
+  year: 2010
+  paper: Bourgain–Kontorovich, GAFA 20 (2010)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: finite-local-global-exceptional-sets-thin-sl-z
+  pdf: problems/p243-finite-local-global-exceptional-sets-thin-sl-z/problem.pdf
+  solution: ''
+- id: P244
+  title: optimal error term in sector counts for thin groups
+  area: Partial differential equations and mathematical physics
+  year: 2010
+  paper: Bourgain–Kontorovich–Sarnak, GAFA 20 (2010)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: optimal-error-term-sector-counts-thin-groups
+  pdf: problems/p244-optimal-error-term-sector-counts-thin-groups/problem.pdf
+  solution: ''
+- id: P245
+  title: Restriction lower bound on segments of irrational geodesics, T^2
+  area: Partial differential equations and mathematical physics
+  year: 2010
+  paper: Bourgain–Rudnick, Invent. Math. 185 (2011)
+  status: SOLVED
+  status_label: SOLVED (negative; worker's note) (worker)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: elementary two-term counterexample (this file)
+- id: P246
+  title: 'Bourgain-Rudnick: a fixed hypersurface on infinitely many nodal sets'
+  area: Partial differential equations and mathematical physics
+  year: 2010
+  paper: Bourgain–Rudnick, Invent. Math. 185 (2011)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: bourgain-rudnick-fixed-hypersurface-infinitely-m
+  pdf: problems/p246-bourgain-rudnick-fixed-hypersurface-infinitely-m/problem.pdf
+  solution: ''
+- id: P247
+  title: Stieltjes conjectures on Legendre polynomials
+  area: Number theory
+  year: 2010
+  paper: Bourgain–Rudnick, Invent. Math. 185 (2011)
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Deng arXiv:2609.22336 (2026, unrefereed)
+- id: P248
+  title: uniform expansion of SL_n(Z/qZ), arbitrary generators
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2010
+  paper: Bourgain–Varjú, Invent. Math. 188 (2012)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniform-expansion-sl-n-z-qz-arbitrary-generators
+  pdf: problems/p248-uniform-expansion-sl-n-z-qz-arbitrary-generators/problem.pdf
+  solution: ''
+- id: P249
+  title: Hyperbolic prime number theorem without Elliott-Halberstam
+  area: Number theory
+  year: 2010
+  paper: Bourgain–Kontorovich, arXiv:1008.0825 (2010)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: hyperbolic-prime-number-theorem-without-elliott
+  pdf: problems/p249-hyperbolic-prime-number-theorem-without-elliott/problem.pdf
+  solution: ''
+- id: P250
+  title: norm-squares of SL_2(O_K) for other imaginary quadratic K
+  area: Other
+  year: 2010
+  paper: Bourgain–Kontorovich, arXiv:1008.0825 (2010)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: norm-squares-sl-o-k-other-imaginary-quadratic-k
+  pdf: problems/p250-norm-squares-sl-o-k-other-imaginary-quadratic-k/problem.pdf
+  solution: ''
+- id: P251
+  title: Explicit RIP matrices beyond the square-root barrier
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2010
+  paper: Bourgain et al., Duke Math. J. 159 (2011)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: explicit-rip-matrices-beyond-square-root-barrier
+  pdf: problems/p251-explicit-rip-matrices-beyond-square-root-barrier/problem.pdf
+  solution: ''
+- id: P252
+  title: optimal c_0 in Bourgain's Theorem C
+  area: Additive combinatorics
+  year: 2010
+  paper: Bourgain et al., Duke Math. J. 159 (2011)
+  status: OPEN
+  status_label: OPEN
+  our_progress: conditional on Lewko's sharp prime-field Szemeredi--Trotter theorem (arXiv:2609.27023v3)
+  slug: bdfkk-c0
+  pdf: problems/p252-bdfkk-c0/problem.pdf
+  solution: ''
+- id: P253
+  title: BDFKK sharp sumset exponent in {0,...,M-1}^r
+  area: Additive combinatorics
+  year: 2010
+  paper: Bourgain et al., Duke Math. J. 159 (2011)
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Goncalves-Radchenko arXiv:2607.01458 (deep-status pointer)
+- id: P254
+  title: Bochner–Riesz conjecture
+  area: Harmonic analysis
+  year: 2010
+  paper: Bourgain–Guth, GAFA 21 (2011)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Oct 2026 manuscript, Thm 10.1; S. Wu arXiv:2008.13043
+- id: P255
+  title: 'Expected extensions: Bochner–Riesz in 3D for max(p,p′) ≥ 3 3/10; improving 3 3/10; higher-dimensional
+    analogue'
+  area: Harmonic analysis
+  year: 2010
+  paper: Bourgain–Guth, GAFA 21 (2011)
+  status: SOLVED
+  status_label: SOLVED (superseded)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: S. Wu arXiv:2008.13043; Wang–Wu arXiv:2411.08871
+- id: P256
+  title: Width of regular nodal arcs on T^2
+  area: Partial differential equations and mathematical physics
+  year: 2010
+  paper: Bourgain–Rudnick, Ann. Henri Poincare 12 (2011)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: width-regular-nodal-arcs-t
+  pdf: problems/p256-width-regular-nodal-arcs-t/problem.pdf
+  solution: ''
+- id: P257
+  title: Total curvature of nodal sets on real-analytic surfaces
+  area: Partial differential equations and mathematical physics
+  year: 2010
+  paper: Bourgain–Rudnick, Ann. Henri Poincare 12 (2011)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: total-curvature-nodal-sets-real-analytic-surface
+  pdf: problems/p257-total-curvature-nodal-sets-real-analytic-surface/problem.pdf
+  solution: ''
+- id: P258
+  title: Anderson localization for Delta + lambda mu
+  area: Partial differential equations and mathematical physics
+  year: 2010
+  paper: Bourgain, arXiv:1012.5217 (2010)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: anderson-localization-delta-lambda-mu
+  pdf: problems/p258-anderson-localization-delta-lambda-mu/problem.pdf
+  solution: ''
+- id: P259
+  title: 'Lehmer parity OP1: s needed for Phi(k) = o(p)'
+  area: Number theory
+  year: 2011
+  paper: Bourgain et al., Acta Arith. 147 (2011)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: lehmer-parity-op1-s-needed-phi-k-o-p
+  pdf: problems/p259-lehmer-parity-op1-s-needed-phi-k-o-p/problem.pdf
+  solution: ''
+- id: P260
+  title: 'Lehmer parity OP2: when is N_k = 0?'
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2011
+  paper: Bourgain et al., Acta Arith. 147 (2011)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: lehmer-parity-op2-when-n-k
+  pdf: problems/p260-lehmer-parity-op2-when-n-k/problem.pdf
+  solution: ''
+- id: P261
+  title: 'Lehmer parity OP3: parity bias for large s'
+  area: Number theory
+  year: 2011
+  paper: Bourgain et al., Acta Arith. 147 (2011)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: lehmer-parity-op3-parity-bias-large-s
+  pdf: problems/p261-lehmer-parity-op3-parity-bias-large-s/problem.pdf
+  solution: ''
+- id: P262
+  title: A.c. Furstenberg measure for Anderson-Bernoulli at small lambda
+  area: Partial differential equations and mathematical physics
+  year: 2011
+  paper: Bourgain, J. Anal. Math. 117 (2012)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: c-furstenberg-measure-anderson-bernoulli-small-l
+  pdf: problems/p262-c-furstenberg-measure-anderson-bernoulli-small-l/problem.pdf
+  solution: ''
+- id: P263
+  title: Uniform high-frequency contraction for the A-B cocycle measure
+  area: Partial differential equations and mathematical physics
+  year: 2011
+  paper: Bourgain, J. Anal. Math. 117 (2012)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniform-high-frequency-contraction-b-cocycle-mea
+  pdf: problems/p263-uniform-high-frequency-contraction-b-cocycle-mea/problem.pdf
+  solution: ''
+- id: P264
+  title: Zaremba's conjecture with A = 5
+  area: Number theory
+  year: 2011
+  paper: Bourgain–Kontorovich, C. R. Math. Acad. Sci. Paris 349 (2011)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: zaremba-s-conjecture
+  pdf: problems/p264-zaremba-s-conjecture/problem.pdf
+  solution: ''
+- id: P265
+  title: 'Holden-Moree: fixed points of the discrete logarithm'
+  area: Number theory
+  year: 2011
+  paper: Bourgain–Konyagin–Shparlinski, IMRN (2012)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: holden-moree-fixed-points-discrete-logarithm
+  pdf: problems/p265-holden-moree-fixed-points-discrete-logarithm/problem.pdf
+  solution: ''
+- id: P266
+  title: Lattice points in small caps on the 2-sphere
+  area: Number theory
+  year: 2011
+  paper: Bourgain–Rudnick, GAFA 22 (2012)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: lattice-points-small-caps-sphere
+  pdf: problems/p266-lattice-points-small-caps-sphere/problem.pdf
+  solution: ''
+- id: P267
+  title: Apollonian local-global principle (and density (A))
+  area: Number theory
+  year: 2011
+  paper: Bourgain, J. Anal. Math. 118 (2012)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Disproved: Haag-Kertzer-Rickards-Stange, Ann. of Math. 200 (2024), arXiv:2307.02749'
+- id: P268
+  title: Bourgain-Kontorovich local-global for CF denominators
+  area: Number theory
+  year: 2011
+  paper: Bourgain–Kontorovich, Ann. of Math. 180 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: bourgain-kontorovich-local-global-cf-denominator
+  pdf: problems/p268-bourgain-kontorovich-local-global-cf-denominator/problem.pdf
+  solution: ''
+- id: P269
+  title: McMullen's trace question for CF semigroups
+  area: Number theory
+  year: 2011
+  paper: Bourgain–Kontorovich, Ann. of Math. 180 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: mcmullen-s-trace-question-cf-semigroups
+  pdf: problems/p269-mcmullen-s-trace-question-cf-semigroups/problem.pdf
+  solution: ''
+- id: P270
+  title: monotone expanders by any other method
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2011
+  paper: Bourgain–Yehudayoff, GAFA 23 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: monotone-expanders-any-other-method
+  pdf: problems/p270-monotone-expanders-any-other-method/problem.pdf
+  solution: ''
+- id: P271
+  title: SU(d) spectral-gap method for other simple Lie groups
+  area: Partial differential equations and mathematical physics
+  year: 2011
+  paper: Bourgain–Gamburd, JEMS 14 (2012)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Benoist-de Saxce, Invent. Math. 205 (2016)
+- id: P272
+  title: Moebius-Walsh saving beyond 2^{-lambda^{1/10}}
+  area: Probability
+  year: 2011
+  paper: Bourgain, J. Anal. Math. 119 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: moebius-walsh-saving-beyond-lambda
+  pdf: problems/p272-moebius-walsh-saving-beyond-lambda/problem.pdf
+  solution: ''
+- id: P273
+  title: Deterministic HSP algorithm faster than interpolation
+  area: Number theory
+  year: 2011
+  paper: Bourgain et al., SIAM J. Comput. 41 (2012)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: deterministic-hsp-algorithm-faster-interpolation
+  pdf: problems/p273-deterministic-hsp-algorithm-faster-interpolation/problem.pdf
+  solution: ''
+- id: P274
+  title: Explicit constants in the HSP theorems
+  area: Additive combinatorics
+  year: 2011
+  paper: Bourgain et al., SIAM J. Comput. 41 (2012)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: explicit-constants-hsp-theorems
+  pdf: problems/p274-explicit-constants-hsp-theorems/problem.pdf
+  solution: ''
+- id: P275
+  title: hidden shift of a dense set with p^{o(1)} queries
+  area: Additive combinatorics
+  year: 2011
+  paper: Bourgain et al., SIAM J. Comput. 41 (2012)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: hidden-shift-dense-set-p-o-queries
+  pdf: problems/p275-hidden-shift-dense-set-p-o-queries/problem.pdf
+  solution: ''
+- id: P276
+  title: HSP over F_q, quantum speed-up, noisy oracles
+  area: Number theory
+  year: 2011
+  paper: Bourgain et al., SIAM J. Comput. 41 (2012)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: hsp-f-q-quantum-speed-up-noisy-oracles
+  pdf: problems/p276-hsp-f-q-quantum-speed-up-noisy-oracles/problem.pdf
+  solution: ''
+- id: P277
+  title: Sarnak's Moebius disjointness conjecture
+  area: Ergodic theory
+  year: 2011
+  paper: Bourgain–Sarnak–Ziegler, Dev. Math. 28 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: sarnak-s-moebius-disjointness-conjecture
+  pdf: problems/p277-sarnak-s-moebius-disjointness-conjecture/problem.pdf
+  solution: ''
+- id: P278
+  title: Do all mildly mixing rank-one transformations have minimal self-joinings?
+  area: Ergodic theory
+  year: 2011
+  paper: Bourgain–Sarnak–Ziegler, Dev. Math. 28 (2013)
+  status: SOLVED
+  status_label: SOLVED (negative)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Chaika–Robertson, arXiv:2411.08180
+- id: P279
+  title: Moebius disjointness for typical IETs
+  area: Ergodic theory
+  year: 2011
+  paper: Bourgain–Sarnak–Ziegler, Dev. Math. 28 (2013)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Kanigowski-Lemanczyk-Radziwill arXiv:1905.13256
+- id: P280
+  title: Rate in BSZ; horocycle orbits at primes
+  area: Ergodic theory
+  year: 2011
+  paper: Bourgain–Sarnak–Ziegler, Dev. Math. 28 (2013)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: rate-bsz-horocycle-orbits-primes
+  pdf: problems/p280-rate-bsz-horocycle-orbits-primes/problem.pdf
+  solution: ''
+- id: P281
+  title: Moebius orthogonality for general rank-one maps
+  area: Ergodic theory
+  year: 2011
+  paper: Bourgain, J. Anal. Math. 120 (2013)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: moebius-orthogonality-general-rank-one-maps
+  pdf: problems/p281-moebius-orthogonality-general-rank-one-maps/problem.pdf
+  solution: ''
+- id: P282
+  title: Raise the Walsh-level cutoff n^{2/3}
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2011
+  paper: Bourgain, arXiv:1112.1423 (2011)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, J. Anal. Math. 128 (2016) 355-367
+- id: P283
+  title: Real-potential quantitative UCP with Q^{1+}
+  area: Partial differential equations and mathematical physics
+  year: 2011
+  paper: Bourgain–Klein, Invent. Math. 194 (2013)
+  status: SOLVED
+  status_label: SOLVED (claimed) (worker)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Disproved for d >= 3: Frank-Ivanisvili arXiv:2608.00802 (2026, unrefereed)'
+- id: P284
+  title: Continuity of the IDS, continuum ergodic operators, d >= 4
+  area: Ergodic theory
+  year: 2011
+  paper: Bourgain–Klein, Invent. Math. 194 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: continuity-ids-continuum-ergodic-operators-d
+  pdf: problems/p284-continuity-ids-continuum-ergodic-operators-d/problem.pdf
+  solution: ''
+- id: P285
+  title: h-range in the quadratic-congruence lemma, nu >= 7
+  area: Number theory
+  year: 2012
+  paper: Bourgain et al., Proc. Steklov Inst. Math. 280 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: h-range-quadratic-congruence-lemma-nu
+  pdf: problems/p285-h-range-quadratic-congruence-lemma-nu/problem.pdf
+  solution: ''
+- id: P286
+  title: Ripley statistic for lattice points on the sphere
+  area: Number theory
+  year: 2012
+  paper: Bourgain–Sarnak–Rudnick, Contemp. Math. 661 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: ripley-statistic-lattice-points-sphere
+  pdf: problems/p286-ripley-statistic-lattice-points-sphere/problem.pdf
+  solution: ''
+- id: P287
+  title: Nearest-neighbour spacing on the sphere is exponential
+  area: Number theory
+  year: 2012
+  paper: Bourgain–Sarnak–Rudnick, Contemp. Math. 661 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: nearest-neighbour-spacing-sphere-exponential
+  pdf: problems/p287-nearest-neighbour-spacing-sphere-exponential/problem.pdf
+  solution: ''
+- id: P288
+  title: Minimal spacing of lattice points on S^2
+  area: Number theory
+  year: 2012
+  paper: Bourgain–Sarnak–Rudnick, Contemp. Math. 661 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: minimal-spacing-lattice-points-s
+  pdf: problems/p288-minimal-spacing-lattice-points-s/problem.pdf
+  solution: ''
+- id: P289
+  title: Covering radius N^{-1/2+o(1)} on S^2
+  area: Real analysis
+  year: 2012
+  paper: Bourgain–Sarnak–Rudnick, Contemp. Math. 661 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: covering-radius-n-o-s
+  pdf: problems/p289-covering-radius-n-o-s/problem.pdf
+  solution: ''
+- id: P290
+  title: BRS Poisson number variance in caps
+  area: Number theory
+  year: 2012
+  paper: Bourgain–Sarnak–Rudnick, Contemp. Math. 661 (2016)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: brs-poisson-number-variance-caps
+  pdf: problems/p290-brs-poisson-number-variance-caps/problem.pdf
+  solution: ''
+- id: P291
+  title: DKS uniform resolvent bounds on abs(Im zeta) >= delta
+  area: Partial differential equations and mathematical physics
+  year: 2012
+  paper: Bourgain et al., Comm. Math. Phys. 333 (2015)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: dks-uniform-resolvent-bounds-abs-im-zeta-delta
+  pdf: problems/p291-dks-uniform-resolvent-bounds-abs-im-zeta-delta/problem.pdf
+  solution: ''
+- id: P292
+  title: Uniform resolvent region on T^n
+  area: Harmonic analysis
+  year: 2012
+  paper: Bourgain et al., Comm. Math. Phys. 333 (2015)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: uniform-resolvent-region-t-n
+  pdf: problems/p292-uniform-resolvent-region-t-n/problem.pdf
+  solution: ''
+- id: P293
+  title: Kloosterman-type kernel bound Q^{(n-2)/2}
+  area: Harmonic analysis
+  year: 2012
+  paper: Bourgain–Demeter, Illinois J. Math. 57 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: kloosterman-type-kernel-bound-q-n
+  pdf: problems/p293-kloosterman-type-kernel-bound-q-n/problem.pdf
+  solution: ''
+- id: P294
+  title: Varju's bounded-generation constant 10^13 (72 after a check mod 384)
+  area: Partial differential equations and mathematical physics
+  year: 2012
+  paper: Bourgain–Kontorovich, Invent. Math. 196 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: varju-s-bounded-generation-constant-after-check
+  pdf: problems/p294-varju-s-bounded-generation-constant-after-check/problem.pdf
+  solution: ''
+- id: P295
+  title: Kenyon's Hall-type question for rationals
+  area: Additive combinatorics
+  year: 2012
+  paper: Bourgain, C. R. Math. Acad. Sci. Paris 350 (2012)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: kenyon-s-hall-type-question-rationals
+  pdf: problems/p295-kenyon-s-hall-type-question-rationals/problem.pdf
+  solution: ''
+- id: P296
+  title: Best exponent of h, shifted algebraic relations
+  area: Number theory
+  year: 2012
+  paper: Bourgain et al., J. Anal. Math. 124 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: best-exponent-h-shifted-algebraic-relations
+  pdf: problems/p296-best-exponent-h-shifted-algebraic-relations/problem.pdf
+  solution: ''
+- id: P297
+  title: Which (d, nu) admit relations for every sigma
+  area: Number theory
+  year: 2012
+  paper: Bourgain et al., J. Anal. Math. 124 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: which-d-nu-admit-relations-every-sigma
+  pdf: problems/p297-which-d-nu-admit-relations-every-sigma/problem.pdf
+  solution: ''
+- id: P298
+  title: Karatsuba's short Kloosterman claim
+  area: Number theory
+  year: 2012
+  paper: Bourgain–Garaev, Izv. Math. 78 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: karatsuba-s-short-kloosterman-claim
+  pdf: problems/p298-karatsuba-s-short-kloosterman-claim/problem.pdf
+  solution: ''
+- id: P299
+  title: PNT for monotone Boolean functions
+  area: Number theory
+  year: 2012
+  paper: Bourgain, J. Anal. Math. 124 (2014)
+  status: OPEN
+  status_label: OPEN (literature); the sharp lower bound is already in the journal version (2014)
+  our_progress: conditional on Bourgain's Proposition 2
+  slug: monotone-pnt
+  pdf: problems/p299-monotone-pnt/problem.pdf
+  solution: ''
+- id: P300
+  title: 'Points in thin strips: n points in the unit square, O(1) in every 1/n-strip'
+  area: Harmonic analysis
+  year: 2013
+  paper: none (oral, 2013; reported in Notices AMS 68 (2021))
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: points-thin-strips-n-points-unit-square-o-every
+  pdf: problems/p300-points-thin-strips-n-points-unit-square-o-every/problem.pdf
+  solution: ''
+- id: P301
+  title: Schroedinger observability on T^n, L^infty potential
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain–Burq–Zworski, JEMS 15 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: schroedinger-observability-t-n-l-infty-potential
+  pdf: problems/p301-schroedinger-observability-t-n-l-infty-potential/problem.pdf
+  solution: ''
+- id: P302
+  title: Lipschitz dependence of the propagator on rough potentials, other manifolds
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain–Burq–Zworski, JEMS 15 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: lipschitz-dependence-propagator-rough-potentials
+  pdf: problems/p302-lipschitz-dependence-propagator-rough-potentials/problem.pdf
+  solution: ''
+- id: P303
+  title: Eigenvalue doubling, 2D quantum walks
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain et al., arXiv:1302.7286 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: eigenvalue-doubling-2d-quantum-walks
+  pdf: problems/p303-eigenvalue-doubling-2d-quantum-walks/problem.pdf
+  solution: ''
+- id: P304
+  title: Angular equidistribution vs nodal count on T^2
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1303.2881 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: angular-equidistribution-nodal-count-t
+  pdf: problems/p304-angular-equidistribution-nodal-count-t/problem.pdf
+  solution: ''
+- id: P305
+  title: Subexponential bound for unit equations
+  area: Number theory
+  year: 2013
+  paper: Bourgain, arXiv:1303.2881 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: subexponential-bound-unit-equations
+  pdf: problems/p305-subexponential-bound-unit-equations/problem.pdf
+  solution: ''
+- id: P306
+  title: Deterministic random wave model beyond tori
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1303.2881 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: deterministic-random-wave-model-beyond-tori
+  pdf: problems/p306-deterministic-random-wave-model-beyond-tori/problem.pdf
+  solution: ''
+- id: P307
+  title: Bogomolny-Schmit value of the nodal-domain constant
+  area: Probability
+  year: 2013
+  paper: Bourgain, arXiv:1303.2881 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bogomolny-schmit-value-nodal-domain-constant
+  pdf: problems/p307-bogomolny-schmit-value-nodal-domain-constant/problem.pdf
+  solution: ''
+- id: P308
+  title: Polynomial-in-W lower bound for strip Lyapunov exponents
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1305.0176 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: polynomial-w-lower-bound-strip-lyapunov-exponent
+  pdf: problems/p308-polynomial-w-lower-bound-strip-lyapunov-exponent/problem.pdf
+  solution: ''
+- id: P309
+  title: Localization length O(W^2) for 1D random band matrices
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1305.0176 (2013)
+  status: SOLVED
+  status_label: SOLVED (claimed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Drogin arXiv:2508.05802; Yau-Yin arXiv:2501.01718; Erdos-Riabov arXiv:2506.06441
+- id: P310
+  title: 'Thin hypotenuses: level beyond 7/24, delta_0'
+  area: Number theory
+  year: 2013
+  paper: Bourgain–Kontorovich, arXiv:1307.3535 (2013)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: thin-hypotenuses-level-beyond-delta
+  pdf: problems/p310-thin-hypotenuses-level-beyond-delta/problem.pdf
+  solution: ''
+- id: P311
+  title: Restricted spectral gap for A-B transfer matrices without arithmetic assumptions
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1307.6867 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: restricted-spectral-gap-b-transfer-matrices-with
+  pdf: problems/p311-restricted-spectral-gap-b-transfer-matrices-with/problem.pdf
+  solution: ''
+- id: P312
+  title: which mu make the parabolic pair generate a free group
+  area: Number theory
+  year: 2013
+  paper: Bourgain, arXiv:1307.6867 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: which-mu-make-parabolic-pair-generate-free-group
+  pdf: problems/p312-which-mu-make-parabolic-pair-generate-free-group/problem.pdf
+  solution: ''
+- id: P313
+  title: Lifespan of smooth solutions of 3D Euler
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain–Li, arXiv:1307.7090 (2013)
+  status: SOLVED
+  status_label: SOLVED (claimed, negative) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: F. Zheng arXiv:2610.02509 (Oct 2026 exposition of a Sept 2026 manuscript)
+- id: P314
+  title: Euler local well-posedness in borderline Besov spaces
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain–Li, arXiv:1307.7090 (2013)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guo-Li-Yin, JFA 276 (2019)
+- id: P315
+  title: Nodal intersections with curved curves >> lambda
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain–Rudnick, arXiv:1308.4247 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: nodal-intersections-curved-curves-lambda
+  pdf: problems/p315-nodal-intersections-curved-curves-lambda/problem.pdf
+  solution: ''
+- id: P316
+  title: Uniform lower bound for the restriction L¹ norm of toral eigenfunctions on curved curves
+  area: Harmonic analysis
+  year: 2013
+  paper: Bourgain–Rudnick, arXiv:1308.4247 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniform-lower-bound-restriction-l1-norm-toral-ei
+  pdf: problems/p316-uniform-lower-bound-restriction-l1-norm-toral-ei/problem.pdf
+  solution: ''
+- id: P317
+  title: Optimal Pleijel constant 2/pi (Polterovich)
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1308.4422 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: optimal-pleijel-constant-pi-polterovich
+  pdf: problems/p317-optimal-pleijel-constant-pi-polterovich/problem.pdf
+  solution: ''
+- id: P318
+  title: Faber-Krahn-type improvements for nodal counts of random models
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1308.4422 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: faber-krahn-type-improvements-nodal-counts-rando
+  pdf: problems/p318-faber-krahn-type-improvements-nodal-counts-rando/problem.pdf
+  solution: ''
+- id: P319
+  title: Poisson eigenvalue statistics for A-B at all small coupling
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1308.4562 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: poisson-eigenvalue-statistics-b-all-small-coupli
+  pdf: problems/p319-poisson-eigenvalue-statistics-b-all-small-coupli/problem.pdf
+  solution: ''
+- id: P320
+  title: 'Relax #S h > p^{1/2+delta} in double character sums'
+  area: Number theory
+  year: 2013
+  paper: Bourgain–Konyagin–Shparlinski, arXiv:1308.4803 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: relax-s-h-p-delta-double-character-sums
+  pdf: problems/p320-relax-s-h-p-delta-double-character-sums/problem.pdf
+  solution: ''
+- id: P321
+  title: Legendre sums of quadratics, root finding below p^{1/2}
+  area: Number theory
+  year: 2013
+  paper: Bourgain–Konyagin–Shparlinski, arXiv:1308.4803 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: legendre-sums-quadratics-root-finding-below-p
+  pdf: problems/p321-legendre-sums-quadratics-root-finding-below-p/problem.pdf
+  solution: ''
+- id: P322
+  title: Minami-type estimate for 1D A-B at small disorder
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain, arXiv:1308.4905 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: minami-type-estimate-1d-b-small-disorder
+  pdf: problems/p322-minami-type-estimate-1d-b-small-disorder/problem.pdf
+  solution: ''
+- id: P323
+  title: Optimal L^2 cutoff for focusing mass-critical Gibbs measures
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain–Bulut, Ann. Inst. H. Poincaré Anal. Non Linéaire 31 (2014)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Oh-Sosoe-Tolomeo, Invent. Math. 227 (2022) (arXiv:1709.02045); Xian arXiv:2204.09561
+- id: P324
+  title: additive energy of lattice points on S^3 and of sphere subsets
+  area: Additive combinatorics
+  year: 2013
+  paper: Bourgain–Demeter, IMRN (2015)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: additive-energy-lattice-points-s-sphere-subsets
+  pdf: problems/p324-additive-energy-lattice-points-s-sphere-subsets/problem.pdf
+  solution: ''
+- id: P325
+  title: ℓ² decoupling for the sphere and paraboloid for p ≥ 2(n+1)/(n−1)
+  area: Harmonic analysis
+  year: 2013
+  paper: Bourgain–Demeter, IMRN (2015)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain–Demeter, Ann. of Math. 182 (2015)
+- id: P326
+  title: McMullen's Arithmetic Chaos
+  area: Number theory
+  year: 2013
+  paper: Bourgain–Kontorovich, arXiv:1310.7190 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: mcmullen-s-arithmetic-chaos
+  pdf: problems/p326-mcmullen-s-arithmetic-chaos/problem.pdf
+  solution: ''
+- id: P327
+  title: Local-global conjecture for traces
+  area: Number theory
+  year: 2013
+  paper: Bourgain–Kontorovich, arXiv:1310.7190 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: local-global-conjecture-traces
+  pdf: problems/p327-local-global-conjecture-traces/problem.pdf
+  solution: ''
+- id: P328
+  title: Additive energy of SL_2(Z)
+  area: Number theory
+  year: 2013
+  paper: Bourgain–Kontorovich, arXiv:1310.7190 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: verified (passed hostile audit and blind reconstruction) for the exponent 13/3; the endpoint
+    4+eps is claimed, audit pending
+  slug: sl2-energy
+  pdf: problems/p328-sl2-energy/problem.pdf
+  solution: ''
+- id: P329
+  title: quantitative sharpness of sparse JL bounds
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2013
+  paper: Bourgain–Dirksen–Nelson, arXiv:1311.2542 (2013)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: quantitative-sharpness-sparse-jl-bounds
+  pdf: problems/p329-quantitative-sharpness-sparse-jl-bounds/problem.pdf
+  solution: ''
+- id: P330
+  title: 'Sodin''s question: biregular random signing as sparse JL'
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2013
+  paper: Bourgain–Dirksen–Nelson, arXiv:1311.2542 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: sodin-s-question-biregular-random-signing-sparse
+  pdf: problems/p330-sodin-s-question-biregular-random-signing-sparse/problem.pdf
+  solution: ''
+- id: P331
+  title: Bounded partial quotients with small unit, full alpha range
+  area: Number theory
+  year: 2013
+  paper: Bourgain, arXiv:1311.5909 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bounded-partial-quotients-small-unit-full-alpha
+  pdf: problems/p331-bounded-partial-quotients-small-unit-full-alpha/problem.pdf
+  solution: ''
+- id: P332
+  title: Hooley's Pell conjecture, alpha > 1/2
+  area: Number theory
+  year: 2013
+  paper: Bourgain, arXiv:1311.5911 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: hooley-s-pell-conjecture-alpha
+  pdf: problems/p332-hooley-s-pell-conjecture-alpha/problem.pdf
+  solution: ''
+- id: P333
+  title: Short Kloosterman sums, square moduli
+  area: Number theory
+  year: 2013
+  paper: Bourgain, arXiv:1311.5911 (2013)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: short-kloosterman-sums-square-moduli
+  pdf: problems/p333-short-kloosterman-sums-square-moduli/problem.pdf
+  solution: ''
+- id: P334
+  title: Positive Lyapunov exponents at intermediate coupling, expanding base
+  area: Partial differential equations and mathematical physics
+  year: 2013
+  paper: Bourgain–Bourgain-Chang, arXiv:1312.6164 (2013)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: positive-lyapunov-exponents-intermediate-couplin
+  pdf: problems/p334-positive-lyapunov-exponents-intermediate-couplin/problem.pdf
+  solution: ''
+- id: P335
+  title: 'Sum-free multiplicative subgroups: p^{1/3} vs q^{3/4}'
+  area: Additive combinatorics
+  year: 2014
+  paper: Alon–Bourgain, GAFA 24 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: sum-free-multiplicative-subgroups-p-q
+  pdf: problems/p335-sum-free-multiplicative-subgroups-p-q/problem.pdf
+  solution: ''
+- id: P336
+  title: 'Prime divisors of A(xi): 1/phi(d) heuristic'
+  area: Additive combinatorics
+  year: 2014
+  paper: Alon–Bourgain, GAFA 24 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: prime-divisors-xi-phi-d-heuristic
+  pdf: problems/p336-prime-divisors-xi-phi-d-heuristic/problem.pdf
+  solution: ''
+- id: P337
+  title: Hamilton cycles in subgroups vs x+y=1
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2014
+  paper: Alon–Bourgain, GAFA 24 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: hamilton-cycles-subgroups-x-y
+  pdf: problems/p337-hamilton-cycles-subgroups-x-y/problem.pdf
+  solution: ''
+- id: P338
+  title: Main conjectures on oscillatory integral operators (Stein-volume survey)
+  area: Harmonic analysis
+  year: 2014
+  paper: Bourgain, Princeton Math. Ser. 50 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: main-conjectures-oscillatory-integral-operators
+  pdf: problems/p338-main-conjectures-oscillatory-integral-operators/problem.pdf
+  solution: ''
+- id: P339
+  title: uniform expansion of SL_2(p) Cayley graphs
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2014
+  paper: Bourgain, MSRI Publ. 61 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniform-expansion-sl-p-cayley-graphs
+  pdf: problems/p339-uniform-expansion-sl-p-cayley-graphs/problem.pdf
+  solution: ''
+- id: P340
+  title: Niederreiter (A=3) and Hensley (A=2)
+  area: Number theory
+  year: 2014
+  paper: Bourgain, MSRI Publ. 61 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: niederreiter-hensley
+  pdf: problems/p340-niederreiter-hensley/problem.pdf
+  solution: ''
+- id: P341
+  title: Selberg's eigenvalue conjecture
+  area: Partial differential equations and mathematical physics
+  year: 2014
+  paper: Bourgain, MSRI Publ. 61 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: selberg-s-eigenvalue-conjecture
+  pdf: problems/p341-selberg-s-eigenvalue-conjecture/problem.pdf
+  solution: ''
+- id: P342
+  title: explicit affine extractors with optimal parameters
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2014
+  paper: Bourgain–Dvir–Leeman, arXiv:1401.6189 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: explicit-affine-extractors-optimal-parameters
+  pdf: problems/p342-explicit-affine-extractors-optimal-parameters/problem.pdf
+  solution: ''
+- id: P343
+  title: Square function estimate for the paraboloid/sphere in dimensions n ≥ 3
+  area: Harmonic analysis
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1403.5335 (2014)
+  status: SOLVED
+  status_label: SOLVED (claimed; conditional on unrefereed manuscripts; logarithmic loss) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Temur, arXiv:2611.07085 (2026)
+- id: P344
+  title: Removing the δ^{−ε} loss in subcritical ℓ² decoupling
+  area: Harmonic analysis
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1403.5335 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: removing-loss-subcritical-l2-decoupling
+  pdf: problems/p344-removing-loss-subcritical-l2-decoupling/problem.pdf
+  solution: ''
+- id: P345
+  title: Additive energy of finite subsets of S² (and P^{n−1}, S^{n−1})
+  area: Additive combinatorics
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1403.5335 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (S² case claimed) (claimed)
+  our_progress: No progress yet.
+  slug: additive-energy-finite-subsets-s2-p-n-s-n
+  pdf: problems/p345-additive-energy-finite-subsets-s2-p-n-s-n/problem.pdf
+  solution: ''
+- id: P346
+  title: E_3 << abs(Lambda)^{3+eps} on the circle and the parabola
+  area: Additive combinatorics
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1403.5335 (2014)
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Cushman-Demeter-Wu arXiv:2608.12316 (unrefereed)
+- id: P347
+  title: Asymptotic for the 3+3 system of k-th powers
+  area: Number theory
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1403.5335 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: asymptotic-system-k-th-powers
+  pdf: problems/p347-asymptotic-system-k-th-powers/problem.pdf
+  solution: ''
+- id: P348
+  title: Finitary Hasse principle for general curves
+  area: Number theory
+  year: 2014
+  paper: Bourgain–Larsen, arXiv:1404.2849 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: finitary-hasse-principle-general-curves
+  pdf: problems/p348-finitary-hasse-principle-general-curves/problem.pdf
+  solution: ''
+- id: P349
+  title: Infinitely many fundamental Markov geodesics
+  area: Number theory
+  year: 2014
+  paper: Bourgain–Kontorovich, arXiv:1406.1366 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: infinitely-many-fundamental-markov-geodesics
+  pdf: problems/p349-infinitely-many-fundamental-markov-geodesics/problem.pdf
+  solution: ''
+- id: P350
+  title: 'Thin continued-fraction semigroups: spectral gap uniform in the alphabet'
+  area: Partial differential equations and mathematical physics
+  year: 2014
+  paper: Bourgain–Kontorovich, arXiv:1406.1366 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: thin-continued-fraction-semigroups-spectral-gap
+  pdf: problems/p350-thin-continued-fraction-semigroups-spectral-gap/problem.pdf
+  solution: ''
+- id: P351
+  title: Average class number of real quadratic fields
+  area: Number theory
+  year: 2014
+  paper: Bourgain–Kontorovich, arXiv:1406.1366 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: average-class-number-real-quadratic-fields
+  pdf: problems/p351-average-class-number-real-quadratic-fields/problem.pdf
+  solution: ''
+- id: P352
+  title: Sharp 8th/10th moments, first spacing problem
+  area: Number theory
+  year: 2014
+  paper: Bourgain, arXiv:1406.7862 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: sharp-8th-10th-moments-first-spacing-problem
+  pdf: problems/p352-sharp-8th-10th-moments-first-spacing-problem/problem.pdf
+  solution: ''
+- id: P353
+  title: BMO-type functionals for SBV and Γ-limit
+  area: Geometric measure theory
+  year: 2014
+  paper: Ambrosio et al., CPAM 69 (2016)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Fusco–Moscariello–Sbordone, JFA 270 (2016); Arroyo-Rabasa–Bonicatto–Del Nin, arXiv:2112.03832
+- id: P354
+  title: Second spacing problem behind 13/84
+  area: Number theory
+  year: 2014
+  paper: Bourgain, arXiv:1408.5794 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: second-spacing-problem-behind
+  pdf: problems/p354-second-spacing-problem-behind/problem.pdf
+  solution: ''
+- id: P355
+  title: 'Hyperbolic Strichartz on irrational tori: constants and epsilon-removal'
+  area: Partial differential equations and mathematical physics
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1409.1634 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: hyperbolic-strichartz-irrational-tori-constants
+  pdf: problems/p355-hyperbolic-strichartz-irrational-tori-constants/problem.pdf
+  solution: ''
+- id: P356
+  title: l^2 decoupling for curves up to n(n+1)
+  area: Number theory
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1409.1634 (2014)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain-Demeter-Guth, Ann. Math. 184 (2016)
+- id: P357
+  title: (4n-2,4n-2,1/2,m) decoupling, moment curve
+  area: Number theory
+  year: 2014
+  paper: Bourgain–Demeter, arXiv:1409.1634 (2014)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: 4n-4n-m-decoupling-moment-curve
+  pdf: problems/p357-4n-4n-m-decoupling-moment-curve/problem.pdf
+  solution: ''
+- id: P358
+  title: 'Influential coalitions: largest density t with no influential (1/2 − δ)n coalition'
+  area: Harmonic analysis
+  year: 2014
+  paper: Bourgain–Kahn–Kalai, arXiv:1409.3033 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: influential-coalitions-largest-density-t-influen
+  pdf: problems/p358-influential-coalitions-largest-density-t-influen/problem.pdf
+  solution: ''
+- id: P359
+  title: half-size coalitions for sparse Boolean functions
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2014
+  paper: Bourgain–Kahn–Kalai, arXiv:1409.3033 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: half-size-coalitions-sparse-boolean-functions
+  pdf: problems/p359-half-size-coalitions-sparse-boolean-functions/problem.pdf
+  solution: ''
+- id: P360
+  title: Random-restriction Claim D above 2^{-n/k}
+  area: Harmonic analysis
+  year: 2014
+  paper: Bourgain–Kahn–Kalai, arXiv:1409.3033 (2014)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: random-restriction-claim-d-above-n-k
+  pdf: problems/p360-random-restriction-claim-d-above-n-k/problem.pdf
+  solution: ''
+- id: P361
+  title: Chor, Kalai and Bollobas-Radcliffe conjectures in BKK
+  area: Other
+  year: 2014
+  paper: Bourgain–Kahn–Kalai, arXiv:1409.3033 (2014)
+  status: SOLVED
+  status_label: SOLVED (all disproved)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: BKK Thms 1.1, 1.2; JCTA 72 (1995) (deep-status pointer)
+- id: P362
+  title: BBM limit formula (2.5)
+  area: Geometric measure theory
+  year: 2015
+  paper: Bourgain–Brezis–Mironescu, JEMS 17 (2015)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Ambrosio–Bourgain–Brezis–Figalli, C. R. Math. 352 (2014); arXiv:1407.2023
+- id: P363
+  title: 'Bombieri-Bourgain: J_3(P_n), trivial solutions, J_k for k >= 4'
+  area: Number theory
+  year: 2015
+  paper: Bombieri–Bourgain, IMRN (2015)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: bombieri-bourgain-j-p-n-trivial-solutions-j-k-k
+  pdf: problems/p363-bombieri-bourgain-j-p-n-trivial-solutions-j-k-k/problem.pdf
+  solution: ''
+- id: P364
+  title: 'Bombieri-Bourgain curves: bounded rank, Runge'
+  area: Number theory
+  year: 2015
+  paper: Bombieri–Bourgain, IMRN (2015)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bombieri-bourgain-curves-bounded-rank-runge
+  pdf: problems/p364-bombieri-bourgain-curves-bounded-rank-runge/problem.pdf
+  solution: ''
+- id: P365
+  title: Mixing time of random walks on large compact groups ("continuous Babai–Seress")
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain, arXiv:1501.01597 (2015)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: mixing-time-random-walks-large-compact-groups-co
+  pdf: problems/p365-mixing-time-random-walks-large-compact-groups-co/problem.pdf
+  solution: ''
+- id: P366
+  title: 'Lubotzky: SU(d) generators with uniform gap'
+  area: Partial differential equations and mathematical physics
+  year: 2015
+  paper: Bourgain, arXiv:1501.01597 (2015)
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: arXiv:2609.01605 (unrefereed); Baer-Haah arXiv:2607.20919
+- id: P367
+  title: 'Bourgain–Lewko: a (1−ε)-proportional Sidon subsystem'
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bourgain-lewko-proportional-sidon-subsystem
+  pdf: problems/p367-bourgain-lewko-proportional-sidon-subsystem/problem.pdf
+  solution: ''
+- id: P368
+  title: Tensor powers of ψ₂ / Rademacher–Sidon systems
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: tensor-powers-rademacher-sidon-systems
+  pdf: problems/p368-tensor-powers-rademacher-sidon-systems/problem.pdf
+  solution: ''
+- id: P369
+  title: 'E2-Ave: reverse of (radMaj) (BL Problem 10.3)'
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: verified (passed hostile audit and blind reconstruction)
+  slug: sidon-ave
+  pdf: problems/p369-sidon-ave/problem.pdf
+  solution: ''
+- id: P370
+  title: Is a uniformly bounded ψ₂ orthonormal system a finite union of Sidon systems?
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniformly-bounded-orthonormal-system-finite-unio
+  pdf: problems/p370-uniformly-bounded-orthonormal-system-finite-unio/problem.pdf
+  solution: ''
+- id: P371
+  title: E2-StrongElton partition problem (BL Problem 10.5)
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2015
+  paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: e2-strongelton-partition-problem-bl-problem
+  pdf: problems/p371-e2-strongelton-partition-problem-bl-problem/problem.pdf
+  solution: ''
+- id: P372
+  title: Rademacher-Sidon implies 2- or 3-fold tensor Sidon?
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: rademacher-sidon-implies-fold-tensor-sidon
+  pdf: problems/p372-rademacher-sidon-implies-fold-tensor-sidon/problem.pdf
+  solution: ''
+- id: P373
+  title: First-spacing estimate for the unperturbed cone
+  area: Number theory
+  year: 2015
+  paper: Bourgain–Watt, arXiv:1505.04161 (2015)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: first-spacing-estimate-unperturbed-cone
+  pdf: problems/p373-first-spacing-estimate-unperturbed-cone/problem.pdf
+  solution: ''
+- id: P374
+  title: conditional exponent 2811/8951 under H(133/457,0)
+  area: Number theory
+  year: 2015
+  paper: Bourgain–Watt, arXiv:1505.04161 (2015)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: conditional-exponent-h
+  pdf: problems/p374-conditional-exponent-h/problem.pdf
+  solution: ''
+- id: P375
+  title: Markoff strong approximation for every prime
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2015
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 354 (2016)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: markoff-strong-approximation-every-prime
+  pdf: problems/p375-markoff-strong-approximation-every-prime/problem.pdf
+  solution: ''
+- id: P376
+  title: Markoff mod-p graphs are expanders
+  area: Partial differential equations and mathematical physics
+  year: 2015
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 354 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: markoff-mod-p-graphs-expanders
+  pdf: problems/p376-markoff-mod-p-graphs-expanders/problem.pdf
+  solution: ''
+- id: P377
+  title: Strong approximation for Markoff-type surfaces
+  area: Number theory
+  year: 2015
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 354 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: strong-approximation-markoff-type-surfaces
+  pdf: problems/p377-strong-approximation-markoff-type-surfaces/problem.pdf
+  solution: ''
+- id: P378
+  title: Frobenius (Markov) uniqueness
+  area: Number theory
+  year: 2015
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 354 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: frobenius-markov-uniqueness
+  pdf: problems/p378-frobenius-markov-uniqueness/problem.pdf
+  solution: ''
+- id: P379
+  title: Chang-Poonen-type hypothesis
+  area: Number theory
+  year: 2015
+  paper: Bourgain–Gamburd–Sarnak, C. R. Math. Acad. Sci. Paris 354 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: chang-poonen-type-hypothesis
+  pdf: problems/p379-chang-poonen-type-hypothesis/problem.pdf
+  solution: ''
+- id: P380
+  title: Uniformly bounded orthonormal bases of homogeneous polynomials on B_d (Rudin's problem, d ≥ 4)
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain, arXiv:1506.05694 (2015)
+  status: SOLVED
+  status_label: SOLVED (claimed; two independent unrefereed preprints) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: status_early.md (arXiv:2610.14160; arXiv:2610.29946)
+- id: P381
+  title: bounded ONB of holomorphic polynomials on S_d
+  area: Other
+  year: 2015
+  paper: Bourgain, arXiv:1506.05694 (2015)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Bourgain, Amer. J. Math. 138 (2016), Prop 2 (deep-status pointer)
+- id: P382
+  title: Uniform exponential mixing (Oh-Winter) for arbitrary moduli
+  area: Partial differential equations and mathematical physics
+  year: 2015
+  paper: Bourgain–Kontorovich–Magee, arXiv:1507.07993 (2015)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: uniform-exponential-mixing-oh-winter-arbitrary-m
+  pdf: problems/p382-uniform-exponential-mixing-oh-winter-arbitrary-m/problem.pdf
+  solution: ''
+- id: P383
+  title: BD decoupling conjecture for M_{2,k}
+  area: Harmonic analysis
+  year: 2015
+  paper: Bourgain–Demeter, J. Lond. Math. Soc. 94 (2016)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guo-Zhang arXiv:1804.02488 (Invent. Math. 218 (2019))
+- id: P384
+  title: Bourgain-Demeter isotropic-subspace conjecture
+  area: Convex and metric geometry
+  year: 2015
+  paper: Bourgain–Demeter, J. Lond. Math. Soc. 94 (2016)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guo-Zhang, Invent. Math. 218 (2019), Thm 2.1
+- id: P385
+  title: 'Erdős–Szekeres products: improve the lower bound f(n) ≥ √(2n)'
+  area: Harmonic analysis
+  year: 2015
+  paper: Chang–Bourgain, arXiv:1509.08411 (2015)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: erdos-szekeres-products-improve-lower-bound-f-n
+  pdf: problems/p385-erdos-szekeres-products-improve-lower-bound-f-n/problem.pdf
+  solution: ''
+- id: P386
+  title: Asymptotic Waring threshold G~(k) = k+1
+  area: Number theory
+  year: 2016
+  paper: Bourgain, Proc. Steklov Inst. Math. 296 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: asymptotic-waring-threshold-g-k-k
+  pdf: problems/p386-asymptotic-waring-threshold-g-k-k/problem.pdf
+  solution: ''
+- id: P387
+  title: Large k (depending on N) in Vinogradov-type estimates
+  area: Harmonic analysis
+  year: 2016
+  paper: Bourgain, Proc. Steklov Inst. Math. 296 (2017)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: large-k-depending-n-vinogradov-type-estimates
+  pdf: problems/p387-large-k-depending-n-vinogradov-type-estimates/problem.pdf
+  solution: ''
+- id: P388
+  title: Optimal Parsell-Vinogradov mean values
+  area: Harmonic analysis
+  year: 2016
+  paper: Bourgain, Proc. Steklov Inst. Math. 296 (2017)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guo-Zhang arXiv:1804.02488; Guo-Zorin-Kranich arXiv:1811.02207
+- id: P389
+  title: Quantitative Oppenheim, one-parameter diagonal
+  area: Number theory
+  year: 2016
+  paper: Bourgain, Israel J. Math. (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: quantitative-oppenheim-one-parameter-diagonal
+  pdf: problems/p389-quantitative-oppenheim-one-parameter-diagonal/problem.pdf
+  solution: ''
+- id: P390
+  title: Small gaps for alpha m^2+n^2, all quadratic alpha
+  area: Partial differential equations and mathematical physics
+  year: 2016
+  paper: Blomer et al., arXiv:1604.02413 (2016)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Carmon arXiv:1612.00382 (Israel J. Math. 223 (2017))
+- id: P391
+  title: Arbitrarily large gaps for Diophantine alpha
+  area: Partial differential equations and mathematical physics
+  year: 2016
+  paper: Blomer et al., arXiv:1604.02413 (2016)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: arbitrarily-large-gaps-diophantine-alpha
+  pdf: problems/p391-arbitrarily-large-gaps-diophantine-alpha/problem.pdf
+  solution: ''
+- id: P392
+  title: minimal GOE gap of size N^{-1/2}
+  area: Probability
+  year: 2016
+  paper: Blomer et al., arXiv:1604.02413 (2016)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Feng-Tian-Wei, GAFA 29 (2019)
+- id: P393
+  title: Linnik's conjecture for shrinking regions
+  area: Number theory
+  year: 2016
+  paper: Bourgain–Rudnick–Sarnak, Bull. Iranian Math. Soc. 43 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: linnik-s-conjecture-shrinking-regions
+  pdf: problems/p393-linnik-s-conjecture-shrinking-regions/problem.pdf
+  solution: ''
+- id: P394
+  title: Gaps between sums of two squares << n^eps
+  area: Number theory
+  year: 2016
+  paper: Bourgain–Rudnick–Sarnak, Bull. Iranian Math. Soc. 43 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: gaps-between-sums-two-squares-n-eps
+  pdf: problems/p394-gaps-between-sums-two-squares-n-eps/problem.pdf
+  solution: ''
+- id: P395
+  title: Sharp exponent, Bourgain-Chang nonlinear Roth
+  area: Additive combinatorics
+  year: 2016
+  paper: Bourgain–Chang, Israel J. Math. (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: sharp-exponent-bourgain-chang-nonlinear-roth
+  pdf: problems/p395-sharp-exponent-bourgain-chang-nonlinear-roth/problem.pdf
+  solution: ''
+- id: P396
+  title: Questions 1 and 1' (general polynomial pairs)
+  area: Additive combinatorics
+  year: 2016
+  paper: Bourgain–Chang, Israel J. Math. (2017)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Peluse; Dong-Li-Sawin arXiv:1709.00080
+- id: P397
+  title: power saving for x, x+y, x+y^2, x+y^3 (Question 2)
+  area: Additive combinatorics
+  year: 2016
+  paper: Bourgain–Chang, Israel J. Math. (2017)
+  status: SOLVED
+  status_label: SOLVED (worker)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Peluse, Duke 168 (2019)
+- id: P398
+  title: Bourgain-Demeter-Guo transversality conjecture
+  area: Harmonic analysis
+  year: 2016
+  paper: Bourgain–Demeter–Guo, Adv. Math. 320 (2017)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guo-Zhang, Invent. Math. 218 (2019), Thm 2.1
+- id: P399
+  title: Zworski's essential spectral gap conjecture
+  area: Partial differential equations and mathematical physics
+  year: 2016
+  paper: Bourgain–Dyatlov, Ann. of Math. 187 (2018)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: zworski-s-essential-spectral-gap-conjecture
+  pdf: problems/p399-zworski-s-essential-spectral-gap-conjecture/problem.pdf
+  solution: ''
+- id: P400
+  title: 'Jakobson-Naud conjecture: gap (1-delta)/2'
+  area: Partial differential equations and mathematical physics
+  year: 2016
+  paper: Bourgain–Dyatlov, Ann. of Math. 187 (2018)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: jakobson-naud-conjecture-gap-delta
+  pdf: problems/p400-jakobson-naud-conjecture-gap-delta/problem.pdf
+  solution: ''
+- id: P401
+  title: Resonances near Re s = 1/2 for generic finite-area surfaces
+  area: Partial differential equations and mathematical physics
+  year: 2016
+  paper: Bourgain–Dyatlov, Ann. of Math. 187 (2018)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: resonances-near-re-s-generic-finite-area-surface
+  pdf: problems/p401-resonances-near-re-s-generic-finite-area-surface/problem.pdf
+  solution: ''
+- id: P402
+  title: Kleinian-group extension of the Fourier-dimension / gap results
+  area: Partial differential equations and mathematical physics
+  year: 2017
+  paper: Bourgain–Dyatlov, GAFA 27 (2017)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: kleinian-group-extension-fourier-dimension-gap-r
+  pdf: problems/p402-kleinian-group-extension-fourier-dimension-gap-r/problem.pdf
+  solution: ''
+- id: P403
+  title: Bourgain-Spencer conjecture
+  area: Other
+  year: 2017
+  paper: Bourgain, J. Stat. Phys. 172 (2018)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bourgain-spencer-conjecture
+  pdf: problems/p403-bourgain-spencer-conjecture/problem.pdf
+  solution: ''
+- id: P404
+  title: Dimension-free r-variational bounds for general convex bodies outside 3/2 < p < 4
+  area: Convex and metric geometry
+  year: 2017
+  paper: Bourgain et al., GAFA 28 (2018)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: dimension-free-r-variational-bounds-general-conv
+  pdf: problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf
+  solution: ''
+- id: P405
+  title: Dimension-free bounds in the discrete setting (G_t ∩ Z^d)
+  area: Harmonic analysis
+  year: 2017
+  paper: Bourgain et al., GAFA 28 (2018)
+  status: SOLVED
+  status_label: 'SOLVED (answered: negative for general bodies, positive for cubes and balls) (part claimed)'
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: BMSW AJM 141 (2019) (counterexample); 2026 ball/cube preprints
+- id: P406
+  title: BW II Proposition 3 for the perturbed phase
+  area: Harmonic analysis
+  year: 2017
+  paper: Bourgain–Watt, arXiv:1709.04340 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bw-ii-proposition-perturbed-phase
+  pdf: problems/p406-bw-ii-proposition-perturbed-phase/problem.pdf
+  solution: ''
+- id: P407
+  title: 'BW II: regime eta < 1/K'
+  area: Harmonic analysis
+  year: 2017
+  paper: Bourgain–Watt, arXiv:1709.04340 (2017)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: bw-ii-regime-eta-k
+  pdf: problems/p407-bw-ii-regime-eta-k/problem.pdf
+  solution: ''
+- id: P408
+  title: Dimension-free discrete maximal bounds for B^q
+  area: Harmonic analysis
+  year: 2018
+  paper: Bourgain et al., Amer. J. Math. 141 (2019)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: dimension-free-discrete-maximal-bounds-b-q
+  pdf: problems/p408-dimension-free-discrete-maximal-bounds-b-q/problem.pdf
+  solution: ''
+- id: P409
+  title: 'Discrete cubes: extend the dimension-free maximal bound to p ∈ (1, 3/2]'
+  area: Harmonic analysis
+  year: 2018
+  paper: Bourgain et al., Amer. J. Math. 141 (2019)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Mirek–Szarek–Wróbel, arXiv:2609.24030 (2026)
+- id: P410
+  title: 'Discrete cubes: r-variational bounds for p ∈ (1, 3/2] or p ∈ [4, ∞)'
+  area: Ergodic theory
+  year: 2018
+  paper: Bourgain et al., Amer. J. Math. 141 (2019)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: discrete-cubes-r-variational-bounds-p-p
+  pdf: problems/p410-discrete-cubes-r-variational-bounds-p-p/problem.pdf
+  solution: ''
+- id: P411
+  title: QP analogue of multi-particle decoupling localization
+  area: Partial differential equations and mathematical physics
+  year: 2018
+  paper: Bourgain–Kachkovskiy, GAFA 29 (2019)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: qp-analogue-multi-particle-decoupling-localizati
+  pdf: problems/p411-qp-analogue-multi-particle-decoupling-localizati/problem.pdf
+  solution: ''
+- id: P412
+  title: FIKS conjecture (interaction-induced delocalization, AMO)
+  area: Partial differential equations and mathematical physics
+  year: 2018
+  paper: Bourgain–Kachkovskiy, GAFA 29 (2019)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: fiks-conjecture-interaction-induced-delocalizati
+  pdf: problems/p412-fiks-conjecture-interaction-induced-delocalizati/problem.pdf
+  solution: ''
+- id: P413
+  title: Localization at excluded energies inside the non-interacting spectrum
+  area: Partial differential equations and mathematical physics
+  year: 2018
+  paper: Bourgain–Kachkovskiy, GAFA 29 (2019)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: localization-excluded-energies-inside-non-intera
+  pdf: problems/p413-localization-excluded-energies-inside-non-intera/problem.pdf
+  solution: ''
+- id: P414
+  title: Rudin's conjecture and k-th power analogue
+  area: Number theory
+  year: 2018
+  paper: Bourgain–Demeter, arXiv:1811.11919 (2018)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: rudin-s-conjecture-k-th-power-analogue
+  pdf: problems/p414-rudin-s-conjecture-k-th-power-analogue/problem.pdf
+  solution: ''
+- id: P415
+  title: 'Refined Rudin: 24n+1 maximizes squares'
+  area: Number theory
+  year: 2018
+  paper: Bourgain–Demeter, arXiv:1811.11919 (2018)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: refined-rudin-24n-maximizes-squares
+  pdf: problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf
+  solution: ''
+- id: P416
+  title: Lower the exponent of d(q) (Bourgain-Demeter)
+  area: Combinatorics, Boolean analysis, and theoretical computer science
+  year: 2018
+  paper: Bourgain–Demeter, arXiv:1811.11919 (2018)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: lower-exponent-d-q-bourgain-demeter
+  pdf: problems/p416-lower-exponent-d-q-bourgain-demeter/problem.pdf
+  solution: ''
+- id: P417
+  title: Siegel-mass cap conjecture, n >= 5
+  area: Number theory
+  year: 2018
+  paper: Bourgain–Demeter, LNM 2256 (2020)
+  status: OPEN
+  status_label: OPEN (literature; n = 3 and n = 4 known)
+  our_progress: claimed, audit pending
+  slug: siegel-caps
+  pdf: problems/p417-siegel-caps/problem.pdf
+  solution: ''
+- id: P418
+  title: Dimension-free weak type (1,1) for the Euclidean-ball maximal function
+  area: Harmonic analysis
+  year: 2018
+  paper: Bourgain et al., arXiv:1812.00153 (2018)
+  status: OPEN
+  status_label: OPEN (partial progress claimed)
+  our_progress: No progress yet.
+  slug: dimension-free-weak-type-euclidean-ball-maximal
+  pdf: problems/p418-dimension-free-weak-type-euclidean-ball-maximal/problem.pdf
+  solution: ''
+- id: P419
+  title: Multiplier estimates (eq:49) for q-balls
+  area: Number theory
+  year: 2018
+  paper: Bourgain et al., arXiv:1812.00153 (2018)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
+  our_progress: No progress yet.
+  slug: multiplier-estimates-eq-q-balls
+  pdf: problems/p419-multiplier-estimates-eq-q-balls/problem.pdf
+  solution: ''
+- id: P420
+  title: pure decay estimate (eq:121) for the discrete ball multiplier
+  area: Harmonic analysis
+  year: 2018
+  paper: Bourgain et al., LNM 2256 (2020)
+  status: SOLVED
+  status_label: SOLVED (goal reached; (eq:121) itself false by worker's check) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Jin-Su arXiv:2609.08433; Hormozi-Niksinski-Wrobel arXiv:2609.10763; Mao arXiv:2609.10083
+- id: P421
+  title: 'Small-scale case: can the Krawtchouk-type bound (eq:123) give ℓ^p, p < 2?'
+  area: Harmonic analysis
+  year: 2018
+  paper: Bourgain et al., LNM 2256 (2020)
+  status: SOLVED
+  status_label: SOLVED (superseded; claimed in three independent unrefereed 2026 preprints) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Mao 2609.10083; Jin–Su 2609.08433; HNW 2609.10763
+- id: P422
+  title: 'Galilean boost: more examples; functional set-up for singular drifts'
+  area: Partial differential equations and mathematical physics
+  year: 2019
+  paper: Bourgain–Li, Commun. Math. Phys. 372 (2019)
+  status: UNCLEAR
+  status_label: UNCLEAR
+  our_progress: No progress yet.
+  slug: galilean-boost-more-examples-functional-set-up-s
+  pdf: problems/p422-galilean-boost-more-examples-functional-set-up-s/problem.pdf
+  solution: ''
+- id: P423
+  title: 'Euler: L^2 non-continuity and L^p-vorticity well-posedness'
+  area: Partial differential equations and mathematical physics
+  year: 2019
+  paper: Bourgain–Li, Commun. Math. Phys. 372 (2019)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
+  our_progress: No progress yet.
+  slug: euler-l-non-continuity-l-p-vorticity-well-posedn
+  pdf: problems/p423-euler-l-non-continuity-l-p-vorticity-well-posedn/problem.pdf
+  solution: ''
+- id: P424
+  title: 'Bourgain–Demeter–Kemp Conjecture 9: ℓ⁴ decoupling for arbitrary real-analytic surfaces in R³'
+  area: Harmonic analysis
+  year: 2019
+  paper: Bourgain–Demeter–Kemp, LNM 2256 (2020)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Li–Yang, Amer. J. Math. 147 (2025)
+- id: P425
+  title: Decoupling the cone in R³ into square-like caps for 2 ≤ p ≤ 4
+  area: Harmonic analysis
+  year: 2019
+  paper: Bourgain–Demeter–Kemp, LNM 2256 (2020)
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Guth–Maldague, arXiv:2206.01093 (small caps)
+- id: P426
+  title: Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages,
+    nilpotent actions)
+  area: Ergodic theory
+  year: 2022
+  paper: Bourgain et al., Forum Math. Pi 11 (2023)
+  status: OPEN
+  status_label: OPEN (partial progress)
+  our_progress: No progress yet.
+  slug: furstenberg-bergelson-leibman-conjecture-pointwi
+  pdf: problems/p426-furstenberg-bergelson-leibman-conjecture-pointwi/problem.pdf
+  solution: ''
+- id: P427
+  title: 'Multi-parameter linear polynomial averages: Conjecture con:1, and characterize the good polynomials'
+  area: Ergodic theory
+  year: 2022
+  paper: Bourgain et al., Forum Math. Pi 11 (2023)
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed) (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: Hejna-Łyżwa et al., arXiv:2607.18160 (2026)
+- id: P428
+  title: Partially complete exponential sums, P = m_1^2 m_2
+  area: Ergodic theory
+  year: 2022
+  paper: Bourgain et al., Forum Math. Pi 11 (2023)
+  status: OPEN
+  status_label: OPEN
+  our_progress: No progress yet.
+  slug: partially-complete-exponential-sums-p-m-m
+  pdf: problems/p428-partially-complete-exponential-sums-p-m-m/problem.pdf
+  solution: ''
+- id: P429
+  title: Sharp multi-parameter Vinogradov via decoupling
+  area: Harmonic analysis
+  year: 2022
+  paper: Bourgain et al., Forum Math. Pi 11 (2023)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: sharp-multi-parameter-vinogradov-decoupling
+  pdf: problems/p429-sharp-multi-parameter-vinogradov-decoupling/problem.pdf
+  solution: ''

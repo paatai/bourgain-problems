@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{PNT for monotone Boolean functions}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Monotone Boolean functions capture their primes", J. Anal. Math. 124 (2014) 297-307; arXiv:1211.6760, 2012. Link:  \url{https://arxiv.org/abs/1211.6760} 
+\paragraph{Location.} Section 1 (Introduction): Theorem Theorem0 and the last paragraph before the Acknowledgement; quantitative form (3.19) at the end of Section 3.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, "Monotone Boolean functions capture their primes", J. Anal. Math. 124 (2014) 297-307; arXiv:1211.6760v1 (2012-11-28)
+\paragraph{Link.} \url{https://arxiv.org/abs/1211.6760}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {theorem}\label{Theorem0} Let $f$ be a monotone Boolean function on \hfill\textbackslash break  $\{0, 1\}^n \cap [x_0=1]$ and assume $\mathbb E[f]> c>0$, with $c$ some constant taken independent of $n$. [...] Denote $\Lambda$ the Von Mangold function. Then \textbackslash be \label{1.1} \textbackslash sum $_{0< x<2^n}$ \textbackslash Lambda (x) f(x)> \textbackslash big (1-o(1)\textbackslash big )2$^{n}$ \textbackslash mathbb  E[f]. \textbackslash ee  \textbackslash end {theorem}" ... "As pointed out earlier, \eqref{1.1} does not provide an asymptotic formula and it may be unreasonable to expect one in this generality." ... "$$ \langle f, \Lambda\rangle \geq \mathbb E[f]+O(n^{-\frac 1{28}}\log n). \textbackslash eqno {(3.19)} $$"
+\end{quote}
+
+
+\subsection{Restatement}
+
+Identify \(0\le x<2^n\) with its binary digits \((x_0,\dots,x_{n-1})\in\{0,1\}^n\), where \(x=\sum_j x_j 2^j\). A function \(f\) on the cube is monotone if \(x_j\le y_j\) for every \(j\) implies \(f(x)\le f(y)\). Let \(\Lambda\) be the von Mangoldt function, with \(\Lambda(0)=0\), and write
+\[
+\mu(f)=2^{-n}\lvert f^{-1}(1)\rvert
+\]
+for the mean of a Boolean \(f\) over the whole cube. All primes but \(2\) are odd, so one extends a monotone function on the odd subcube \(\{x_0=1\}\) by zero; the extension is monotone, and \(\mu\) is the mean of that extension.
+
+Bourgain's theorem in the journal is a lower bound: if \(f\) is monotone, supported on the odds, and \(\mu(f)>c>0\), then
+\[
+\sum_{0<x<2^n}\Lambda(x)\,f(x)>2\big(1-o(1)\big)\,2^n\,\mu(f).
+\]
+The mean of \(\Lambda\) on the odds is \(2+o(1)\), so decorrelation would give the two-sided formula \(2^{n+1}\mu\). On p.~298 he writes that (1.1) is only a lower bound, that an asymptotic formula in this generality is not obvious, and that he leaves it as an open problem.
+
+The Walsh functions are \(w_S(x)=\prod_{j\in S}(1-2x_j)\) for \(S\subseteq\{0,\dots,n-1\}\), and \(\hat g(S)=2^{-n}\sum_x g(x)w_S(x)\).
+
+
+\section{Previous results}
+
+The lower bound above is Bourgain, J.\ Anal.\ Math.\ 124 (2014), Theorem~1; the arXiv version (arXiv:1211.6760) has a weaker constant. Asymptotic formulas were already known for intervals, for subcubes (prescribed binary digits), and for thresholds of the binary digit sum near \(n/2\). The general monotone case was open on 5~December 2026.
+
+The proof of the lower bound uses a smallness statement for the low-degree Walsh mass of \(\Lambda\), Proposition~2 of the paper. In the normalization of the arXiv text: if \(n_0<n^{4/7}(\log n)^{-2}\), then for large \(n\),
+\[
+\sum_{\substack{|S|\le n_0\\ S\neq\emptyset,\{0\}}}\lvert\hat\Lambda(S)\rvert^2<e^{-n^{3/7}}.
+\]
+The journal pages that would contain the proof of this proposition were not available for the audit. The proposition is treated as a hypothesis. It is the same hypothesis Bourgain's own theorem depends on.
+
+
+\section{Our progress}
+
+\textbf{Label: conditional on Bourgain's Proposition~2.}
+
+\texttt{source/targets/monotone-pnt/AUDIT.md} records Theorem~A, conditional on that proposition, as proved: hostile audit valid, blind reconstruction valid, and a second hostile audit valid for the random-restriction proof that became the primary argument. The error constant in the audit is \(6\). An unconditional floor on the error was added in the paper and was re-audited; the audit calls that floor proved. The asymptotic formula itself is not unconditional.
+
+Write \((P2)\) for the hypothesis that the Walsh tail above, up to degree \(n^{4/7}(\log n)^{-2}\), is \(<e^{-n^{3/7}}\) for all large \(n\).
+
+\begin{theorem}[conditional asymptotic formula]
+Assume \((P2)\). For every large \(n\) and every monotone \(f:\{0,1\}^n\to\{0,1\}\) supported on the odd integers,
+\[
+\Big\lvert\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu(f)\Big\rvert
+\le 6\cdot 2^n\,n^{-1/14}(\log n)^3.
+\]
+There is no density assumption. The threshold \(n_1\) depends on the threshold in \((P2)\) and on the prime number theorem, and may be ineffective.
+\end{theorem}
+
+\begin{theorem}[decorrelation, unconditional]
+On the cube \(\{0,1\}^m\), for \(G\ge 0\), monotone \(F\) with values in \([0,1]\), and \(\delta\in[0,1]\),
+\begin{align*}
+\big\lvert\mathbb{E}[GF]-\mathbb{E} G\,\mathbb{E} F\big\rvert
+&\le\tfrac12\,\mathbb{E}[G]\big((1+\delta^2)^m-1\big)^{1/2}\\
+&\qquad+\tfrac12\Big(\sum_{T\neq\emptyset}(1-\delta)^{|T|}\hat G(T)^2\Big)^{1/2}.
+\end{align*}
+If \(\delta^2 m\le 1\), the first term is at most \(\mathbb{E}[G]\,\delta\sqrt{m/2}\).
+\end{theorem}
+
+The conditional theorem applies this inequality to a smoothed von Mangoldt function. Monotonicity lets one replace \(f\) by a function of a randomly restricted cube; \((P2)\) kills the Walsh mass of \(\Lambda\) up to degree about \(n^{4/7}\); the prime number theorem controls the mean. A second argument, also audited, compares Bourgain's down-shadow with an up-shadow and gives the error \(O\big(2^n\sqrt{I(f)}\,n^{-2/7}\log n\big)\), where \(I(f)\) is the total influence. For monotone \(f\) one has \(I(f)\le\sqrt{n}\).
+
+\begin{proposition}[error floor, unconditional]
+For \(n\ge 250\), some explicit monotone \(f\) supported on the odds has error at least \(2^n/(10\sqrt{n})\). More precisely, one of two explicit sets has error at least \((1+o(1))\,2^n/\sqrt{2\pi n}\). The proof uses only Chebyshev's bound on the middle binomial coefficient. So, with or without Proposition~2, the error cannot be \(o(2^n/\sqrt{n})\).
+\end{proposition}
+
+Extensions to unate functions and to functions with few negations were rated valid by the first audit, conditionally on \((P2)\), and were not blind-reconstructed. They are not stated as theorems here.
+
+Bourgain's per-pair sieve bound in the arXiv text, display~(3.4), is not uniform. Only an average over pairs is used, and that average is proved. The pointwise form should not be quoted as a theorem.
+
+The full write-up is \texttt{source/paper/monotone\_pnt/monotone\_pnt.pdf}. The audit marks that PDF as final.
+
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

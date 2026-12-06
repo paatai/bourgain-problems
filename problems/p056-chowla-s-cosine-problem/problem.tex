@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Chowla's cosine problem}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} (a) J. Bourgain, "Sur le minimum d'une somme de cosinus", Acta Arith. 45, 1986 [printed 1985], 381--389. Link:  \url{http://matwbn.icm.edu.pl/ksiazki/aa/aa45/aa45410.pdf} . (b) J. Bourgain, "On the minimum of certain cosine sums", Publ. Math. Orsay 84-01, expos{\'{e}} 2, 1984 (not read).
+\paragraph{Location.} (a) p. 381, \S{}0 "Notations"
+\paragraph{Year.} 1986.
+\paragraph{How the text was read.} journal pdf (matwbn; image-checked); secondary review for (b)
+\paragraph{Catalog heading.} J. Bourgain, "Sur le minimum d'une somme de cosinus", Acta Arith. 45, 1986 [printed 1985], 381--389
+\paragraph{Link.} \url{http://matwbn.icm.edu.pl/ksiazki/aa/aa45/aa45410.pdf.}
+
+\subsection{Verbatim quotation}
+\noindent\emph{Where the catalog records a worker's English translation, it is included after the quotation. That translation is not Bourgain's text.}
+
+\begin{quote}
+(a) "0. Notations. f est un polyn{\^{o}}me trigonom{\'{e}}trique fix{\'{e}} t.q. $\hat f$ est {\`{a}} valeurs 0,1, $\hat f(0)=0$ et $\hat f(k)=\hat f(-k)$ (donc $\tfrac{1}{2}$f est une somme de cosinus). Soit $f^+=f\vee0$, $f^-=(-f)\vee0$. Le probl{\`{e}}me consiste {\`{a}} d{\'{e}}montrer une minoration $\|f^-\|_\infty\ge2^{(\log N)^\varepsilon}$ o{\`{u}} N = |Spec f| et $\varepsilon{}$ > 0 une constante num{\'{e}}rique." Translation (worker's): "0. Notation. f is a fixed trigonometric polynomial such that f takes the values 0, 1, f(0) = 0 and f(k) = f($-$k) (so $\tfrac{1}{2}$f is a sum of cosines). Let f$^{+}$ = f $\vee{}$ 0 and f$^{-}$ = ($-$f) $\vee{}$ 0. The problem is to prove a lower bound $\Vert$f$^{-}\Vert$\_$\infty{}$ $\ge{}$ 2$^{(log N)^\varepsilon{}}$, where N = |Spec f| and $\varepsilon{}$ > 0 is a numerical constant." (b) "This paper concerns the problem of obtaining an upper estimate on quantities of the form $M(k_ 1,...,k_ n):=\min_{0\leq \theta \leq 2\pi}\sum^{n}_{j=1}\cos (k_ j\theta)$ where $1\leq k_ 1<...<k_ n$ are positive integers." (secondary: zbMATH review by H. N. Mhaskar)
+\end{quote}
+
+\paragraph{Further quotation (AX3-022).} Location: \S{}1 (l.115--131).
+\begin{quote}
+"Define $$ M_2(n) =\inf \{-\min_\theta \sum^n_{j=1} \cos a_j\theta\}\textbackslash eqno {(1.8)} $$ with infinum taken over integer sets $a_1<\cdots <a_n$." [...] "The problem of determining $M_2(n)$ was put forward by Ankeny and Chowla \cite {C1} motivated by questions on zeta functions. It is known that $M_2(n)= O (n^{\frac 12})$ and conjectured by Chowla that in fact $M_2(n)\sim n^{\frac 12}$ \cite{C2}. The current best lower bound is due to Ruzsa \cite{R} $$ M_2(n)>\exp (c\sqrt{\log n})\textbackslash eqno {(1.10)} $$ for some $c>0$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Let f$^{+}$ = f $\vee{}$ 0 and f$^{-}$ = ($-$f) $\vee{}$ 0.
+\item The problem is to prove a lower bound $\Vert$f$^{-}\Vert$\_$\infty{}$ $\ge{}$ 2$^{(log N)^\varepsilon{}}$, where N = |Spec f| and $\varepsilon{}$ > 0 is a numerical constant." (b) "This paper concerns the problem of obtaining an upper estimate on quantities of the form $M(k_ 1,...,k_ n):=\min_{0\leq \theta \leq 2\pi}\sum^{n}_{j=1}\cos (k_ j\theta)$ where $1\leq k_ 1<...<k_ n$ are positive integers." (secondary: zbMATH review by H.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Chowla's cosine problem: lower bounds for $-$min$_{\theta{}}$ $\Sigma{}$ cos(a$_{j}$ $\theta{}$) over n distinct integers (Bourgain 1986: 2$^{(log N)^\varepsilon{}}$; Chowla: $\sim$ n$^{1/2}$)
+\end{question}
+The catalog's one-line summary of the same question is: Chowla's cosine problem: lower bounds for $-$min$_{\theta{}}$ $\Sigma{}$ cos(a$_{j}$ $\theta{}$) over n distinct integers (Bourgain 1986: 2$^{(log N)^\varepsilon{}}$; Chowla: $\sim$ n$^{1/2}$).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: Bedert arXiv:2509.05260 (n$^{1/5}$); Yip arXiv:2610.01657.
+
+\paragraph{Catalog}
+J. Bourgain, "Sur le minimum d'une somme de cosinus", Acta Arith. 45 (1986) 381--389 (lower bound 2$^{(log N)^\varepsilon{}}$); Chowla conjectured $\gg{}$ n$^{1/2}$.
+\paragraph{Evidence}
+\begin{itemize}
+\item Polynomial bounds are now known. B. Bedert, arXiv:2509.05260v3 (2025, updated July 2026): [abs] "We prove that $$\min_x f_A(x)\leqslant -n^{ 1/5-o(1)},$$ thereby establishing polynomial bounds for the Chowla cosine problem."
+\item Z. Jin, A. Milojevi{\'{c}}, I. Tomon, S. Zhang, arXiv:2509.03490 (2025) prove an independent polynomial bound.
+\item F. Yip, arXiv:2610.01657 (Oct 2026), Theorem: [TeX] "$\mathfrak{m}(n)\geq \Omega(n^{1/6.43})$" (graph-spectral route; weaker than Bedert's 1/5).
+\end{itemize}
+\paragraph{What remains}
+the exponent 1/2 (Chowla's conjecture), now with the gap [1/5, 1/2].
+\paragraph{Most recent source confirming openness}
+Yip, arXiv:2610.01657 (Oct 2026): [TeX] "This problem, stated as Problem$\sim$\ref{chowla problem} below, has come to be known as Chowla's cosine problem and culminates in Conjecture$\sim$\ref{chowla}, which remains open." (Conjecture: $\mathfrak{m}(n)\gg \sqrt{n}$.)
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

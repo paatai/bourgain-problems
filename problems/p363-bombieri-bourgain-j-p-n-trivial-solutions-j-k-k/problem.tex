@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bombieri-Bourgain: J$_{3}$(P$_{n}$), trivial solutions, J$_{k}$ for k >= 4}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} E. Bombieri, J. Bourgain, "A problem on sums of two squares", Int. Math. Res. Not. IMRN 2015 (11) 3343-3407, 2015. Link:  \url{https://doi.org/10.1093/imrn/rnu005} 
+\paragraph{Location.} Section 1 ("Problem", system (1)); Theorem 8 in Section 5.
+\paragraph{Year.} 2015.
+\paragraph{How the text was read.} full text from the DOI landing page
+\paragraph{Catalog heading.} Bombieri, Enrico; Bourgain, Jean, "A problem on sums of two squares", Int. Math. Res. Not. 2015, No. 11, 3343-3407 (2015) (zbMATH 1364.11091)
+\paragraph{Link.} \url{https://doi.org/10.1093/imrn/rnu005}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Problem. Give a nontrivial upper bound for the number of integer solutions (x$_{i}$, y$_{i}$) (i = 1, 2,..., 6) of the system of equations x$_{i}${}$^{2}$ + y$_{i}${}$^{2}$ = m (i = 1, 2,..., 6), $\xi{}${}$_{i}$ = x$_{i}$ + $\sqrt{}-$1 y$_{i}$, $\xi{}${}$_{1}$ + $\xi{}${}$_{2}$ + $\xi{}${}$_{3}$ = $\xi{}${}$_{4}$ + $\xi{}${}$_{5}$ + $\xi{}${}$_{6}$. (1)" and "Theorem 8. At least one of the two following statements holds. (I) If log N/ log log m $\to{}$ $\infty{}$, the number of solutions of the system of Equations (1) is O(N$^{3+o(1)}$). (II) There exist elliptic curves E/Q of unbounded rank."
+\end{quote}
+
+\paragraph{Further quotation (AX2-046).} Location: Section 2.4, Question 2.14 (qqqqdfkhernvvt834u2vrny45y1); Theorem 2.17 on annular sets in Section 2.5..
+\begin{quote}
+"A positive answer to Question \ref{qqqq1} would have surprising applications to Number Theory. In particular it would answer the following  question posed in \cite{BoBo}. \textbackslash begin {question} \label{qqqqdfkhernvvt834u2vrny45y1} Let $N$ be a positive integer.  Does \eqref{dvhgu34otiu549m1uye78656w14} hold when $\Lambda$ are the lattice points on the circle $N^{1/2}S^1$? \textbackslash end {question} Note that Theorem \ref{thmmmm2} is too weak to answer this question." ... "The analysis in \cite{BoBo} establishes some partial results as well as some intriguing connections to the theory of elliptic curves, see for example Theorem 8 there."
+\end{quote}
+
+\paragraph{Further quotation (MEM-013).} Location: original not read..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"We prove the sharp bound $J_3(P_n)\le C|P_n|^3$ for the threefold additive energy of every lattice circle $P_n=\{z\in\mathbb{Z}^2:|z|^2=n\}$, with an absolute constant. This establishes the optimal bound suggested by Krishnapur--Kurlberg--Wigman and Bombieri--Bourgain. $\ldots{}$ For all $k\ge4$, we obtain the fixed power saving for the $k$-fold additive energy $J_k(P_n)\le C|P_n|^{2k-3-\delta{}}$, with absolute constants $C,\delta{}>0$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Bombieri--Bourgain: lattice points on circles x$^{2}$+y$^{2}$=n: J$_{3}$(P$_{n}$) << |P$_{n}$|$^{3+eps}$ (nontrivial bound for the six-term system), almost all solutions trivial, and J$_{k}$ for k >= 4
+\end{question}
+The catalog's one-line summary of the same question is: Bombieri--Bourgain: lattice points on circles x$^{2}$+y$^{2}$=n: J$_{3}$(P$_{n}$) << |P$_{n}$|$^{3+eps}$ (nontrivial bound for the six-term system), almost all solutions trivial, and J$_{k}$ for k >= 4.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: Cushman-Demeter-Wu arXiv:2608.12316; Xie-Zhang arXiv:2610.37423.
+
+\paragraph{Evidence}
+J$_{3}$ is done. Cushman-Demeter-Wu, arXiv:2608.12316 (Aug 2026, unrefereed): J$_{3}$(P$_{n}$) << |P$_{n}$|$^{3+eps}$ ("we settle a conjecture from Krishnapur-Kurlberg-Wigman and Bombieri-Bourgain"). G. Xie, C. Zhang, arXiv:2610.37423 (v2 Nov 2026, unrefereed): J$_{3}$(P$_{n}$) <= C|P$_{n}$|$^{3}$ with an absolute constant, plus J$_{k}$(P$_{n}$) <= C|P$_{n}$|$^{2k-3-delta}$ for all k >= 4.
+\paragraph{What remains}
+J$_{k}$(P$_{n}$) <= C$_{k}$ |P$_{n}$|$^{k}$ for k >= 4; the statement that almost all solutions of the six-term system are trivial, i.e. the asymptotic count, which these papers do not claim.
+\paragraph{Most recent source confirming openness}
+Xie-Zhang (Nov 2026): "For k >= 4, the conjecture remains open. ... Proving (eq:higher:conjecture) may require new ideas."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

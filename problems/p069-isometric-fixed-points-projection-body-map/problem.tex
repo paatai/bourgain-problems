@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{isometric fixed points of the projection-body map}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, J. Lindenstrauss, "Projection bodies", LNM 1317, 1988. Link:  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_88_04/M_88_04_web.pdf} 
+\paragraph{Location.} \S{}1, Remark (v) (IHES/M/88/04, PDF p. 7, printed p. 6)
+\paragraph{Year.} 1988.
+\paragraph{How the text was read.} IHES preprint (the formula was read from the page image)
+\paragraph{Catalog heading.} Bourgain, J.; Lindenstrauss, J., "Projection bodies", Geometric aspects of functional analysis, Isr. Semin. 1986-87, Lect. Notes Math. 1317, 250-270 (1988) (zbMATH 0645.52002)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0081746}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"This method of proof breaks down if we pass to general convex bodies. This leads to some interesting open questions in the isometric theory of Banach spaces (which we did not study). For which Banach space X is the space isometric to Y where B$_{Y}$ = Z(B$_{X}$)? For which Banach space X is B$_{X}$ = Z(Z($\cdots{}$(Z(K$_{k}$)))) [k-fold] for some body K$_{k}$ and every k = 1,2,$\ldots{}$?"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+For which Banach space X is the space isometric to Y where B$_{Y}$ = Z(B$_{X}$)?
+\end{question}
+\begin{question}
+For which Banach space X is B$_{X}$ = Z(Z($\cdots{}$(Z(K$_{k}$)))) [k-fold] for some body K$_{k}$ and every k = 1,2,$\ldots{}$?"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Isometric characterization of the zonotope/projection map.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Weil 1971 (polytopes); Ivaki, Mathematika 64 (2018).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item The question asks for which X the space with ball Z(B$_{X}$) is isometric to X, i.e. fixed points of the projection-body map modulo GL(n).
+\item Polytopes: Weil (1971). Local uniqueness near the ball for $\Pi{}${}$^{2}$K = cK: Ivaki, Mathematika 64 (2018). Related: Ortega-Moreno--Schuster, arXiv:2104.11552; arXiv:2605.25666 (2026, L$_{p}$ versions).
+\item For the intersection-body operator, the analogous question was solved by Milman--Shabelman--Yehudayoff, arXiv:2408.08171. No projection-body analogue was found.
+\end{itemize}
+\paragraph{What remains}
+the general classification.
+\paragraph{Most recent source confirming openness}
+arXiv:2605.25666 (2026), L$_{p}$ variant.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

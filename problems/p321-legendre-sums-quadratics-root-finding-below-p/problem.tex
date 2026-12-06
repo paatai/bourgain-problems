@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Legendre sums of quadratics, root finding below p$^{1/2}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, S. Konyagin, I. Shparlinski, "Character sums and deterministic polynomial root finding in finite fields", arXiv:1308.4803, 2013. Link: https://arxiv.org/abs/1308.4803
+\paragraph{Location.} Section 4 ("Comments"), after the first sentence.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Sergei Konyagin, Igor Shparlinski, "Character Sums and Deterministic Polynomial Root Finding in Finite Fields"; arXiv:1308.4803v2 (2013-08-22)
+\paragraph{Link.} \url{https://arxiv.org/abs/1308.4803}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"Furthermore, such an improvement does not immediately propagate into improvements of Theorems\textasciitilde{}\textbackslash{}ref\{thm:Factor\} and\textasciitilde{}\textbackslash{}ref\{thm:one root\}. It seems that within the method of Shoup\textasciitilde{}\textbackslash{}cite\{Shoup\} the only plausible way to reduce the complexity below \$p\^{}\{1/2\}\$ is to obtain nontrivial bounds of single sums of Legendre sympbols \$\$ \textbackslash{}left| \textbackslash{}sum\_\{x=1\}\^{}H   \textbackslash{}(\textbackslash{}frac\{(x +  s\_1)(x+s\_2)\}\{p\}\textbackslash{}) \textbackslash{}right| \textbackslash{}le H p\^{}\{-\textbackslash{}eta\} \$\$ for intervals of length \$H \textbackslash{}ge p\^{}\{\textbackslash{}alpha\}\$ with some fixed \$\textbackslash{}alpha < 1/2\$, uniformly over \$s\_1,s\_2 \textbackslash{}in \textbackslash{}F\_p\$, \$s\_1 \textbackslash{}ne s\_2\$. It seems that even the Generalised Riemann Hypothesis (GRH) does not immediately imply such a statement. In fact, even in the case of linear polynomials, it is not known how to use the GRH to get an improvement  of the Burgess bound\textasciitilde{}\textbackslash{}cite\{Burg1,Burg2\} (for intervals away from the origin)."
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Burgess-range bounds for Legendre sums of quadratic polynomials over short intervals; deterministic root finding below p\^{}\{1/2\}
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BKS arXiv:1308.4803.
+
+\begin{quote}
+- Evidence: BKS 2015, Section 4. Deterministic root finding in time p\^{}\{1/2-eps\} remains a known open problem in
+  computational number theory, and no bound in the needed range was found.
+- Searches done: S2 citers of arXiv:1308.4803.
+- Most recent source confirming openness: BKS 2015: "the only plausible way to reduce the complexity below p\^{}\{1/2\}
+  is to obtain nontrivial bounds of single sums of Legendre sympbols" [sic]. No later paper was found.
+- Attackability: 1.
+
+
+<a id="p322"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

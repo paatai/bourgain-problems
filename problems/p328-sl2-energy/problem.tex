@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Additive energy of SL$_{2}$(Z)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Kontorovich, "Beyond Expansion IV: Traces of Thin Semigroups", arXiv:1310.7190, 2013. Link:  \url{https://arxiv.org/abs/1310.7190} 
+\paragraph{Location.} Section 6 (proof of the Theorem labelled theorem1.32), the Conjecture labelled conj:addEn after the Remark on contributions; the Theorem labelled theorem1.32 (Section 1.4) gives the substitute; Remark at the end of Section 6.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Alex Kontorovich, "Beyond Expansion IV: Traces of Thin Semigroups"; arXiv:1310.7190v3 (2013-10-27)
+\paragraph{Link.} \url{https://arxiv.org/abs/1310.7190}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {conj}\label{conj:addEn} The additive energy of $\textbackslash SL _{2}(\Z)$ is as small as possible, $$ E(\textbackslash cS _{N})\ll N^{4+\textbackslash vep }. $$ \textbackslash end {conj} While we are not able to prove this full conjecture, \textbackslash thmref {theorem1.32} will be a sufficiently strong substitute in our applications." with $\textbackslash cS _{N}=\{\textbackslash g \in\textbackslash SL _{2}(\Z):\|\textbackslash g \|<N\}$ and $E(\textbackslash cS _{N}) = \#\{\textbackslash g _{1},\textbackslash g _{2},\textbackslash g _{3},\textbackslash g _{4}\in\textbackslash cS _{N} : \textbackslash g _{1}+\textbackslash g _{2}=\textbackslash g _{3}+\textbackslash g _{4}\}$; the Theorem labelled theorem1.32: "For any sufficiently small $\kappa>0$ and $\textbackslash gep >0$, there is a subset $\textbackslash cS _N' \subset \textbackslash cS _N$ satisfying \textbackslash be \label{eq:AddEn} |\textbackslash cS $_{N}$ \textbackslash setminus  \textbackslash cS $_{N}$'|< N$^{2-\kappa}$, \textbackslash ee  having additive energy \textbackslash be \label{1.34} E(\textbackslash cS $_{N}$')=\#\{(\textbackslash gamma $_{1}$, \textbackslash gamma $_{2}$, \textbackslash gamma $_{3}$, \textbackslash gamma $_{4}$)\textbackslash in  (\textbackslash cS $_{N}$')$^{4}$: \textbackslash gamma $_{1}$+ \textbackslash gamma $_{2}$= \textbackslash gamma $_{3}$+ \textbackslash gamma $_{4}$ \} \textbackslash ll  N$^{4+2\kappa+\textbackslash gep }$. \textbackslash ee " Also: "While we believe \textbackslash conjref {conj:addEn} for the full set $\textbackslash cS _{N}$, our use of $L^{2}$-decoupling makes it absolutely essential to excise certain regions of $\textbackslash cS _{N}$".
+\end{quote}
+
+
+\subsection{Restatement}
+
+Let \(\|\,\cdot\,\|\) be a norm on \(M_2(\R)\cong\R^4\). The statements are independent of the choice up to the value of the implied constant, because any two norms are comparable and the counting function is monotone. The Frobenius norm is the one used in the proofs. Set
+\[
+S_N=\{\gamma\in\mathrm{SL}_2(\Z):\ \|\gamma\|<N\}
+\]
+and write \(E(A)\) for the additive energy
+\[
+E(A)=\#\{(a,b,c,d)\in A^4:a+b=c+d\}.
+\]
+The conjecture of Bourgain and Kontorovich (Discrete Analysis 2018:6, arXiv:1310.7190, \S6) is that the energy is as small as a four-term arithmetic progression count allows:
+\[
+E(S_N)\ll_\varepsilon N^{4+\varepsilon}\qquad\text{for every }\varepsilon>0.
+\]
+The trivial bound, from \(|S_N|\ll N^{2+\varepsilon}\) and the observation that three elements determine the fourth up to a divisor, is \(E(S_N)\ll_\varepsilon N^{5+\varepsilon}\). Their Theorem~1.32 removes a small exceptional set: for every small \(\kappa>0\) there is \(S_N'\) with \(|S_N\setminus S_N'|<N^{2-\kappa}\) and \(E(S_N')\ll N^{4+2\kappa+\varepsilon}\).
+
+
+\section{Previous results}
+
+On 5~December 2026 the full-ball bound in print was the trivial \(N^{5+\varepsilon}\). Nothing with an exponent strictly below \(5\), for the whole ball \(S_N\), was found. The excised bound of Bourgain--Kontorovich is the published substitute for the conjecture. The cone decoupling used below is Guo--Oh, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 168 (2020), Theorem~1.2.
+
+
+\section{Our progress}
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction) for the exponent \(13/3\). The endpoint \(4+\varepsilon\) is claimed, audit pending.}
+
+\texttt{source/targets/sl2-energy/AUDIT.md} records as proved:
+\begin{itemize}
+\item \(E(S_N)\ll_\varepsilon N^{13/3+\varepsilon}\) for the full ball, in any norm;
+\item \(N^4\ll E(\Gamma\cap B_N)\ll_\varepsilon N^{4+\varepsilon}\) when \(\Gamma\) is the norm-one group of an order in a quaternion division algebra over \(\Q\), split at infinity, and the same shape for commensurable groups, conjugates, and the cocompact arithmetic Fuchsian groups obtained from totally real fields;
+\item for non-cocompact arithmetic groups, only the upper bound \(N^{13/3+\varepsilon}\);
+\item the only rational lines on the quadric sections \(\{g:M-g\in\mathrm{SL}_2(\Z)\}\) occur for \(\det M\in\{0,4\}\), and those classes contribute \(N^{3+o(1)}\).
+\end{itemize}
+The hostile audit closed a gap in the application of Guo--Oh's hypothesis (A) to the determinant cone, with explicit constants (\(\delta\le 10^{-4}\)). The blind reconstruction is valid and gives a second proof by a weighted inequality. A remark in the blind reconstruction, not audited as a separate theorem, extends the excised Bourgain--Kontorovich bound from a small \(\kappa\) to every \(\kappa\in(0,1)\), with exponent \(4+\kappa+\varepsilon\).
+
+\paragraph{Sketch of the \(13/3\) bound.}
+Cut \(S_N\) into \(O(\log N)\) dyadic shells. On a shell, excise the matrices that lie on rich cosets of unipotent subgroups, in layers indexed by a density parameter \(\kappa\). A layer at level \(\kappa\) has spacing about \(N^{1-\kappa}\), hence \(\lesssim N^{2-\kappa}\) points, and each decoupling slab holds \(\lesssim N^\kappa\) of them. Cone decoupling costs \(N^{4+\kappa}\) on that layer. The deep set beyond a level \(\kappa_*\) has \(\lesssim N^{2-\kappa_*}\) points, and the representation function \(\max_{M\neq 0}r(M)\ll N^{1+\varepsilon}\) costs \(N^{5-2\kappa_*}\). The maximum of \(N^{4+\kappa_*}\) and \(N^{5-2\kappa_*}\) is minimized at \(\kappa_*=1/3\), which is \(N^{13/3}\). Both inputs are sharp separately: the cone decoupling exponent is sharp, and \(r(2I)\gg N\log N\).
+
+\paragraph{The endpoint, not audited.}
+An alternate argument claims the full conjecture \(E(S_N)\ll_\varepsilon N^{4+\varepsilon}\). Every matrix lies on a canonical line \(\{B:Bx=Ax\}\) for a short primitive vector \(x\) given by Minkowski's theorem. The shell splits into layers according to the lengths of \(x\) and \(Ax\). The same cone decoupling is applied at two scales on each layer; the product of the two bounds is \(N^{8}\), so the minimum is \(N^{4+\varepsilon}\). The author's own header on that write-up says it is not proved until a hostile audit and a blind reconstruction are both recorded in \texttt{AUDIT.md}. A blind reconstruction of this two-scale argument was rated valid. No hostile audit of it is in the snapshot, and \texttt{AUDIT.md} does not include it. The endpoint stays \textbf{claimed, audit pending}.
+
+No compiled paper PDF for this target is in the snapshot.
+
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

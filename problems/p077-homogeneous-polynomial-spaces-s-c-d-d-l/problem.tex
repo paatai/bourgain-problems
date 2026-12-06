@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{homogeneous polynomial spaces on S($\mathbb{C}${}$^{d}$), d $\ge{}$ 3, vs $\ell{}\infty{}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} Bourgain, Israel J. Math. 68, 1989. Link: as ZB-017
+\paragraph{Location.} Introduction, after the Theorem (PDF p. 4)
+\paragraph{Year.} 1989.
+\paragraph{How the text was read.} IHES preprint
+\paragraph{Catalog heading.} Bourgain, J., "Homogeneous polynomials on the ball and polynomial bases", Isr. J. Math. 68, No. 3, 327-347 (1989) (zbMATH 0724.46016)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02764988}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"THEOREM: There is an absolute constant C (independent of N) such that d(W$_{N}$\^{}$\infty{}$, $\ell{}$\_$\infty{}${}$^{N+1}$) $\le{}$ C. I do not intend to investigate the case of several variables here."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Several-variable homogeneous polynomial spaces versus $\ell{}$\_$\infty{}$
+\end{question}
+The catalog's one-line summary of the same question is: Several-variable homogeneous polynomial spaces versus $\ell{}$\_$\infty{}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Defant et al., arXiv:2208.06467.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Defant, Garc{\'{i}}a, Maestre, Masty{\l}o, Sevilla-Peris, arXiv:2208.06467: "Bourgain [29] gave an affirmative solution to a problem considered in [157], showing that sup$_{m}$ d(X$_{m}$, $\ell{}\infty{}${}$^{dim X_m}$) < $\infty{}$". This is one variable only.
+\item The same source gives the Ryll--Wojtaszczyk-type bound $\lambda{}$(P$_{m}$($\ell{}$2$^{n}$)) $\le{}$ 2$^{n-1}$. So for fixed d these spaces are uniformly P$_{\lambda{}}$, but uniform isomorphism to $\ell{}\infty{}${}$^{dim}$ is not known for d $\ge{}$ 3.
+\end{itemize}
+\paragraph{What remains}
+d $\ge{}$ 3 variables. These are a natural test case for P076.
+\paragraph{Most recent source confirming openness}
+arXiv:2208.06467 (2022). It records only the one-variable result.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

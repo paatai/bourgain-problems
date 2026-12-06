@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Polynomial-in-W lower bound for strip Lyapunov exponents}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "A lower bound for the Lyapounov exponents of the random Schrodinger operator on a strip", arXiv:1305.0176 (J. Stat. Phys. 153 (2013)), 2013. Link:  \url{https://arxiv.org/abs/1305.0176} 
+\paragraph{Location.} Introduction (Section 1), paragraph describing the result; Abstract.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, "A lower bound for the Lyapounov exponents of the random Schrodinger operator on a strip"; arXiv:1305.0176v1 (2013-05-01)
+\paragraph{Link.} \url{https://arxiv.org/abs/1305.0176}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"We settle here for the modest goal of establishing an explicit upper bound on the localization length for random $SO$ on a $W$-strip, assuming for simplicity that the site distribution of the potential has a bounded density. It is possible to adjust the argument to treat other (continuous) densities, but definitively the Bernoulli model is not captured (mainly due to the lack of a quantitative Wegner estimate in the Bernoulli-setting). Our estimate is roughly exponential in $W$ (while one could again conjecture that a powerlike behavior is the true answer)."
+\end{quote}
+
+\paragraph{Further quotation (AX3-003).} Location: \S{}1, "Comment" paragraph (l.140--150).
+\begin{quote}
+"The issue here is how the localization length (or equivalently, the Lyapounov exponents in the transfer matrix approach) depend on $d$ when $d\to\infty$." [...] "In fact, the first explicit lower bound on Lyapounov exponents seems to appear in \cite {B} (using different techniques based on Green's function analysis), with, roughly speaking exponential dependence on $d$ (while the true' behaviour is believed to be rather of the form $d^{-C}$)."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item It is possible to adjust the argument to treat other (continuous) densities, but definitively the Bernoulli model is not captured (mainly due to the lack of a quantitative Wegner estimate in the Bernoulli-setting).
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Polynomial-in-W lower bound for Lyapunov exponents of the Anderson model on a strip
+\end{question}
+The catalog's one-line summary of the same question is: Polynomial-in-W lower bound for Lyapunov exponents of the Anderson model on a strip.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Binder-Goldstein-Voda arXiv:1408.0538.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain (J. Stat. Phys. 153 (2013), arXiv:1305.0176) proves a bound "roughly exponential in $W$ (while one could again conjecture that a powerlike behavior is the true answer)", for bounded densities only.
+\item Binder-Goldstein-Voda arXiv:1408.0538 bound the sum of the non-negative exponents, not the smallest one.
+\item Localization-length results for random band matrices (P309) do not cover the strip Anderson model at fixed disorder.
+\item The Bernoulli case has no explicit bound.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+none states it explicitly. The newest relevant result found (BGV 2014) concerns sums only.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Exponential H$^{s}$ growth bound: true behaviour?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Harmonic analysis and nonlinear partial differential equations", Proc. ICM Z{\"{u}}rich 1994, Vol. I, 31-44, 1995. Link:  \url{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1994.1/ICM1994.1.ocr.pdf} 
+\paragraph{Location.} pp. 31-32, Section 1 (iii) "Behavior of the flow in phase space"
+\paragraph{Year.} 1995.
+\paragraph{How the text was read.} journal pdf (IMU open ICM archive; page image checked)
+\paragraph{Catalog heading.} Bourgain, Jean, "Harmonic analysis and nonlinear partial differential equations", Chatterji, S. D. (ed.), Proceedings of the international congress of mathematicians, ICM '94, August 3-11, 1994, Z{\"{u}}rich, Switzerland. Vol. I. 31-44 (1995) (zbMATH 0846.35117)
+\paragraph{Link.} \url{https://zbmath.org/?q=an:0846.35117}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"This procedure leads to estimates on higher smoothness norms that are exponential in time, thus $\|u(t)\|_{H^s} < C^{|t|}$, for some $C > 1$ depending on the initial data. A natural problem is whether this is the "true" behavior or only a crude estimate, and the lack of a rigorous mathematical approach here is in sharp contrast to the situation in integrable models." (image-checked)
+\end{quote}
+
+\paragraph{Further quotation (ZB-051).} Location: ICM \S{}1, p. 32.
+\begin{quote}
+"are exponential in time, thus ||u(t)||$_{H^s}$ < C$^{|t|}$, for some C > 1 depending on the initial data. A natural problem is whether this is the "true" behavior or only a crude estimate, and the lack of a rigorous mathematical approach here is in sharp contrast to the situation in integrable models." Rao volume: "||u(t)||$_{H^s}$ < C$^{|t|}$ hence with exponential time dependence. It seems reasonable to expect improvements on this crude estimate, but essentially nothing more is known so far."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Is exponential growth of higher Sobolev norms the true behavior?
+\end{question}
+The catalog's one-line summary of the same question is: Is exponential growth of higher Sobolev norms the true behavior?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Bourgain, IMRN 1996 (polynomial bounds); CKSTT, Invent. Math. 181 (2010).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item The exponential bound C$^{\|t\|}$ was shown to be crude in many cases. Polynomial bounds hold: Bourgain, IMRN 1996 ("On the growth in time of higher Sobolev norms of smooth solutions of Hamiltonian PDE"); Staffilani, Duke Math. J. 86 (1997); later work, e.g. Planchon-Tzvetkov-Visciglia on T$^{2}$.
+\item Lower-bound constructions: CKSTT, Invent. Math. 181 (2010) (arbitrarily large finite growth); Guardia-Kaloshin, JEMS 17 (2015).
+\item Unbounded orbits are claimed on the square T$^{2}$ in X. Chen arXiv:2611.24906 (2026; see P151).
+\end{itemize}
+\paragraph{What remains}
+the true (optimal) growth rate. The gap between the known polynomial upper bounds and the (arbitrarily slow) known growth is wide.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

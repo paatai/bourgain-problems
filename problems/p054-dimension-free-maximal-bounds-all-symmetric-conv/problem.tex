@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Dimension-free maximal bounds for all symmetric convex bodies, 1 < p $\le{}$ 3/2}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} - (a) J. Bourgain, "On the $L^p$-bounds for maximal functions associated to convex bodies in $\mathbb R^n$", Israel J. Math. 54, 1986, 257--265; preprint IHES/M/85/50. Link:  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_85_50/M_85_50_web.pdf}  (published version:  \url{https://doi.org/10.1007/BF02764955} )
+  - (b) J. Bourgain, "Estimations de certaines fonctions maximales", preprint IHES/M/85/38, July 1985 (probably the note in C. R. Acad. Sci. Paris 301 (1985), from memory; not among the 145 records). Link:  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_85_38/M_85_38_web.pdf} 
+  - (c) ICM 1986, p. 872 (quoted in PL-006).
+\paragraph{Location.} (a) Remark 1 (PDF p. 3) and Remark 4 (PDF p. 9); (b) preprint pp. 4--5
+\paragraph{Year.} 1986.
+\paragraph{How the text was read.} IHES preprints (image-checked; published wording not compared); ICM text via PL-006
+\paragraph{Catalog heading.} Bourgain, J., "On the $L^ p$-bounds for maximal functions associated to convex bodies in ${\mathbb{R}}^ n$", Isr. J. Math. 54, 257-265 (1986) (zbMATH 0616.42013)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02764955}
+
+\subsection{Verbatim quotation}
+\noindent\emph{Where the catalog records a worker's English translation, it is included after the quotation. That translation is not Bourgain's text.}
+
+\begin{quote}
+(a) "The method applied above in itself does not allow one to remove the restriction p > 3/2 appearing in the statement of Th.2. Indeed, only properties on the kernel K [...] were exploited. If K now stands for the normalized surface measure of the 2-sphere S(2) in $\mathbb{R}${}$^{3}$ previous conditions are fulfilled while the maximal operator [...] is unbounded on the space L$^{3/2}$($\mathbb{R}${}$^{3}$) (see [5])." Also: "In several cases, the restriction p > [...] in Lemma 1 can be relaxed, improving on the condition p >3/2 in Th.2." (b) "En ce moment, l'extension de (6), donc pour B un corps sym{\'{e}}trique g{\'{e}}n{\'{e}}ral, ne semble pas connue pour p < 2 ." and "THEOREME 5 (voir [3]). Pour p > 3/2 , il existe une constante $C_p$ ind{\'{e}}pendant de k telle que si $B=[-\frac12,\frac12]^k$ , on a $\|M_Bf\|_p\le C_p\|f\|_p$ . Il est vraisemblable que la restriction p > 3/2 est seulement de nature technique. Par contre, il semble plus difficile d'adapter l'argument {\`{a}} des convexes g{\'{e}}n{\'{e}}raux, car la g{\'{e}}om{\'{e}}trie du cube est fortement utilis{\'{e}}e." Translation (worker's) of (b): "At the moment, the extension of (6), i.e. to a general symmetric body B, does not seem to be known for p < 2." / "Theorem 5 (see [3]). For p > 3/2 there is a constant C$_{p}$ independent of k such that if B = [$-\tfrac{1}{2}$, $\tfrac{1}{2}$]$^{k}$, then $\Vert$M$_{B}$ f$\Vert${}$_{p}$ $\le{}$ C$_{p}\Vert$f$\Vert${}$_{p}$. It is likely that the restriction p > 3/2 is only of a technical nature. On the other hand, it seems more difficult to adapt the argument to general convex bodies, since the geometry of the cube is used heavily."
+\end{quote}
+
+\paragraph{Further quotation (AX1-085).} Location: Section 1 (Introduction), the paragraph right after the Theorem..
+\begin{quote}
+"{\textbackslash bf  Theorem.} \ {\textbackslash sl  $C_p(B_\infty)<C_p$ for all $p>1$. } While it is reasonable to believe that this statement holds in general, our argument is based on a very explicit analysis which does not immediately carry over to other convex symmetric bodies. But the results of \cite{Al} and \cite{Au} are certainly inviting to a further study of $M_{B_\infty}$ which after all, together with $M_{B_2}$, is the most natural setting of the Hardy-Littlewood maximal operator."
+\end{quote}
+
+\paragraph{Further quotation (AX3-048).} Location: 1708.04639 \S{}1 (l.396--398); 1804.07679 \S{}1 (l.256).
+\begin{quote}
+[1708.04639:] "The question whether $\|M_{\star}^G\|_{L^p\to L^p}$ with $p\in(1, 3/2]$ can be controlled by a constant independent of the dimension for  general symmetric convex bodies remains still open." [1804.07679:] "It is conjectured that the inequality in \eqref{eq:113} holds for all $p\in(1, \infty]$ and for all convex symmetric bodies $G\subset\textbackslash RR ^d$ with the implied constant independent of $d$. It is reasonable to believe that this is true, since it has been verified for a large class of convex symmetric bodies."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Par contre, il semble plus difficile d'adapter l'argument {\`{a}} des convexes g{\'{e}}n{\'{e}}raux, car la g{\'{e}}om{\'{e}}trie du cube est fortement utilis{\'{e}}e." Translation (worker's) of (b): "At the moment, the extension of (6), i.e. to a general symmetric body B, does not seem to be known for p < 2." / "Theorem 5 (see [3]).
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Dimension-free L$^{p}$ bounds for maximal averages over all symmetric convex bodies when 1 < p <= 3/2
+\end{question}
+The catalog's one-line summary of the same question is: Dimension-free L$^{p}$ bounds for maximal averages over all symmetric convex bodies when 1 < p <= 3/2.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BMSW arXiv:1812.00153; Niksi{\'{n}}ski arXiv:2608.17302 (2026).
+
+\paragraph{Catalog}
+J. Bourgain, Israel J. Math. 54 (1986) 257--265, and later restatements (quoted in catalog ZA-047).
+\paragraph{Evidence}
+\begin{itemize}
+\item Positive: p > 3/2 for all bodies (Bourgain 1986; Carbery 1986); all p > 1 for $\ell{}${}$^{q}$ balls (M{\"{u}}ller 1990; cubes by Bourgain 2014).
+\item J. Niksi{\'{n}}ski, arXiv:2608.17302 (Aug 2026), restates this history: [TeX] "Consequently Bourgain \cite{B2} and independently Carbery \cite{Car1} extended this result to $C(p,G) \le C_p$ for all $p>3/2$."
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Bourgain--Mirek--Stein--Wr{\'{o}}bel, arXiv:1812.00153 (2018): [TeX] "Therefore, new methods will need to be invented to understand the growth of $C_p(d, G)$, as $d\to\infty$, in inequality \eqref{eq:109} for general symmetric convex bodies $G\subset\textbackslash RR ^d$  when $p\in(1, 3/2]$." The 2026 Niksi{\'{n}}ski paper still lists only the p > 3/2 general result.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{(d,2)-Besicovitch sets, d $\ge{}$ 5}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} Bourgain, GAFA 1, 1991, 147--187. Link: as ZB-027
+\paragraph{Location.} Remarks (3.5), p. 161 (checked on the page image)
+\paragraph{Year.} 1991.
+\paragraph{How the text was read.} journal pdf (GDZ scan, page image)
+\paragraph{Catalog heading.} Bourgain, J., "Besicovitch type maximal operators and applications to Fourier analysis", Geom. Funct. Anal. 1, No. 2, 147-187 (1991) (zbMATH 0756.42014)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF01896376}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"In [Fa2] it is claimed that (d, 2) Besicovitch sets do not exist in any dimension d. Unfortunately, the proof is incorrect and although the statement is most likely true, the problem is open in general (the case d $\ge{}$ 5 is open, to the best of the author's knowledge)."
+\end{quote}
+
+
+\subsection{Restatement}
+
+An \((n,k)\)-Besicovitch set in \(\R^n\) is a set that contains a translate of every \(k\)-dimensional affine subspace. The question on p.~161 of the paper is whether every such set has positive Lebesgue measure. The case \(k>n/2\) is due to Falconer. Bourgain writes that the statement is most likely true, and that the case \(d\ge 5\) was open. The smallest open case in that list is \((n,k)=(5,2)\): a subset of \(\R^5\) containing a translate of every \(2\)-plane.
+
+The quantitative form used in the attack is a bound for the \(2\)-plane maximal operator on \(\R^5\). Write \(G(5,2)\) for the Grassmannian of \(2\)-planes, with Haar measure. For a nonnegative function \(f\) on \(\R^5\) and a scale \(\delta\), the operator takes the supremum, over rigid motions, of the average of \(f\) on a \(\delta\)-neighborhood of a unit \(2\)-disc, and is then viewed as a function of the direction. Positive measure of every \((5,2)\)-set follows from an \(L^p\) bound for this operator for some finite \(p\), by the usual covering argument.
+
+
+\section{Previous results}
+
+The literature verdict recorded on 5~December 2026 is still open.
+
+\begin{itemize}
+\item Positive measure is known when \((1+\sqrt{2})^{k-1}+k>n\), by R.~Oberlin, Math.\ Z.\ (2010), arXiv:math/0610942. This range does not contain \((5,2)\).
+\item Li, arXiv:2610.33734v2 (1~December 2026), records the same range as the best positive-measure result.
+\item Full Hausdorff dimension of \((5,2)\)-sets is known: R.~Oberlin, Math.\ Res.\ Lett.\ 14 (2007).
+\item The reduction from a Kakeya maximal estimate in \(\R^4\) to positive measure in \(\R^5\) is classical (Bourgain's lift; Wolff's survey; Oberlin's Proposition~3.1 in the 2007 paper; Li's formulation). No published source found in the search applies a post-2017 \(\R^4\) maximal bound to close \((5,2)\).
+\end{itemize}
+
+
+\section{Our progress}
+
+\textbf{Label: gap found.}
+
+There is no file \texttt{AUDIT.md} for this target. The hostile audit of the \(\R^4\) input and the hostile audit of the lift were written separately. They do not combine into a proof.
+
+\paragraph{What was checked.}
+Auditor~B re-derived the lift, the conversion from a tube estimate to the maximal inequality the lift needs, and the measure theory. The verdict is valid, and it is conditional only on two cited inputs from Katz--Zahl: display~(111) and Proposition~11 of their paper on the Kakeya maximal function in four dimensions. The same auditor checked Oberlin's published proof of the lift (Math.\ Res.\ Lett.\ 14 (2007), pp.~94--96) and found the \(L^\infty\) step correct there. The corresponding step fails only in the 2005 arXiv version of Oberlin's note, which uses sharp cutoffs; the journal version uses smooth cutoffs. A blind reconstruction of the whole chain was rated valid, with the same dependence on the Katz--Zahl input.
+
+\paragraph{The gap.}
+Auditor~A's verdict on that Katz--Zahl input is: unprovable from the texts as cited. Every iteration step of display~(111) passes through Katz--Zahl's Proposition~34. Its proof needs Proposition~37, and the paper omits the step from Proposition~32 to Proposition~37, calling it nearly identical to Proposition~14. That comparison does not work as described: the anisotropic rescaling destroys the per-cube planiness that Proposition~32 uses. Corollary~36 is false as stated (a low-density gap). No fatal error was found, and the auditor sketched a repair (one random cell in each stack, and a trivial bound in a degenerate regime). The sketch was not written out as a proof, and it was not checked by a second reader. The repair is not in this snapshot.
+
+\paragraph{What is not claimed.}
+Positive Lebesgue measure of \((5,2)\)-Besicovitch sets is not proved here. A conditional route through an unrefereed local-smoothing manuscript was not used.
+
+The records are \texttt{source/targets/besicovitch-52/AUDITOR\_A.md} and \texttt{AUDITOR\_B.md}.
+
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

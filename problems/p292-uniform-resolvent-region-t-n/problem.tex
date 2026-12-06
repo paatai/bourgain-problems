@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Uniform resolvent region on T$^{n}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, P. Shao, C. D. Sogge, X. Yao, "On $L^p$-resolvent estimates and the density of eigenvalues for compact Riemannian manifolds", Comm. Math. Phys. 333 (2015); arXiv:1204.3927 (v3), 2012. Link:  \url{https://arxiv.org/abs/1204.3927} 
+\paragraph{Location.} Section 1 (Introduction), remark after Theorem theorem1.3.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Peng Shao, Christopher D. Sogge, Xiaohua Yao, "On $L^p$-resolvent estimates and the density of eigenvalues for compact Riemannian manifolds", Comm. Math. Phys. 333 (2015) 1483-1527; arXiv:1204.3927v3 (2012-04-17)
+\paragraph{Link.} \url{https://arxiv.org/abs/1204.3927}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"We remark that even though the argument of Hlawka$\sim$\cite{Hlawka} shows that \eqref{1.9} is valid for $p=\infty$ with $\textbackslash e (\textbackslash la )=\textbackslash la ^{-\frac{n-1}{n+1}}$, the best we are able to do for $p=\frac{2n}{n-2}$ is $\textbackslash e (\textbackslash la )=\textbackslash la ^{-{\textbackslash e _n}}$, with $\textbackslash e _n\to 0$ as $n\to \infty$. It would be interesting whether for the torus there can be further improvements. In the case of $2$-dimensions, this may be related to a theorem of Zygmund$\sim$\cite{Zygmund}, which says that $L^2({\mathbb T}^2)$-normalized eigenfunctions have bounded $L^4$-norms, while in higher dimensions further improvements might be related to recent work of the first author \cite{B2}."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Further improvement of the uniform resolvent region on the flat torus (the exponent eps$_{n}$)
+\end{question}
+The catalog's one-line summary of the same question is: Further improvement of the uniform resolvent region on the flat torus (the exponent eps$_{n}$).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Hickman arXiv:1907.08131; Germain-Myerson arXiv:2104.13274.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain-Shao-Sogge-Yao, arXiv:1204.3927: exponent eps$_{n}$ -> 0.
+\item Hickman, arXiv:1907.08131: uniform resolvent bound on T$^{n}$ for every n >= 3 in the region |mu| >= lambda$^{-1/3+eps}$, and lambda$^{-beta_n+eps}$ with beta$_{n}$ = 1/3 + (n/3)/(21n$^{2}$-n-24) (checked in the TeX source). So the exponent no longer tends to 0.
+\item Germain-Myerson, arXiv:2104.13274: "We formulate a conjecture, and partially prove it." This is the spectral projector conjecture behind the resolvent problem.
+\item Pezzi, arXiv:2405.02746 (J. Geom. Anal. 2025) and arXiv:2603.10927 (2026); Germain-Myerson-Pezzi, arXiv:2508.05573 (Ars Inveniendi Analytica 2026): further sharp cases.
+\end{itemize}
+\paragraph{What remains}
+the optimal exponent (the largest alpha with eps(lambda) = lambda$^{-alpha}$), which is tied to the Germain-Myerson conjecture.
+\paragraph{Most recent source confirming openness}
+Germain-Myerson-Pezzi 2026 abstract: "For the three-dimensional torus we prove new cases of a previous conjecture of the first two authors concerning the size of these norms".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

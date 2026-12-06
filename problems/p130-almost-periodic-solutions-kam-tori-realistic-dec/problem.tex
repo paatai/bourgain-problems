@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Almost-periodic solutions / KAM tori under realistic decay}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Construction of approximative and almost periodic solutions of perturbed linear Schr{\"{o}}dinger and wave equations", GAFA 6, 1996, 201--230. Link:  \url{https://gdz.sub.uni-goettingen.de/download/pdf/PPN359089402_0006/LOG_0014.pdf} 
+\paragraph{Location.} final Remark, p. 230; Introduction, p. 202
+\paragraph{Year.} 1996.
+\paragraph{How the text was read.} journal pdf (GDZ scan, OCR)
+\paragraph{Catalog heading.} Bourgain, Jean, "Construction of approximative and almost periodic solutions of perturbed linear Schr{\"{o}}dinger and wave equations", Geom. Funct. Anal. 6, No. 2, 201-230 (1996) (zbMATH 0872.35007)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02247885}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"However, there are strong decay conditions on the initial sequence of amplitudes {a$_{j}$} in (6.3), which we did not attempt to make more explicit in previous argument. It looks worthwhile to try to reorganize it in order to get results for a less restrictive assumption." and (p. 202) "The argument would need to be considerably refined to reach a more realistic decay."
+\end{quote}
+
+\paragraph{Further quotation (PL-018).} Location: p. 20, Section III "Invariant KAM tori".
+\begin{quote}
+"In both constructions, there is a very rapidly (hardly explicit) decay of the amplitudes, hence leading to strong compactness properties. Imposing such fast decay appears here as trade-off for the severe small divisor issues. Refining the techniques to reach a more realistic decay condition is certainly a most interesting project."
+\end{quote}
+
+\paragraph{Further quotation (ZC-038).} Location: \S{}3, after (3.24)--(3.28), p. 243.
+\begin{quote}
+"Weaker restrictions were later suggested in P{\"{o}}schel's paper [47]; these conditions are of the form I$_{j}$ < e$^{-(log |j|)^{1+\tau{}}}$ for some $\tau{}$ > 0 (3.28) (the problem is apparently open under the assumption of polynomial decay)." (Superscripts reconstructed from the text extraction.)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Almost-periodic solutions / KAM tori for Hamiltonian PDE under realistic (polynomial) decay of the amplitudes
+\end{question}
+The catalog's one-line summary of the same question is: Almost-periodic solutions / KAM tori for Hamiltonian PDE under realistic (polynomial) decay of the amplitudes.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Biasco-Massetti-Procesi arXiv:2106.00499; Biasco-Corsi-Gentile-Procesi arXiv:2412.02648; Tong-Li arXiv:2610.22072.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain, J. Funct. Anal. 229 (2005): almost-periodic solutions with fast (Gevrey-type) decay.
+\item Biasco-Massetti-Procesi arXiv:1903.07576, 2009.04312, 2106.00499: almost-periodic solutions with sub-exponential decay.
+\item Corsi-Gentile-Procesi arXiv:2309.14276: "for most choices of potentials with polynomially decreasing Fourier coefficients, there exist almost-periodic solutions in the Gevrey class".
+\item Biasco-Corsi-Gentile-Procesi arXiv:2412.02648: "an asymptotically full measure set of small-amplitude time almost-periodic solutions" for Gevrey data.
+\item Negative direction: Tong-Li arXiv:2610.22072 (2026) construct multipliers for which full-dimensional tori with polynomially decaying actions do not persist near I$_{j}$ = A$\langle{}$j$\rangle{}${}$^{-M}$.
+\end{itemize}
+\paragraph{What remains}
+almost-periodic solutions with polynomially decaying actions (Sobolev regularity) for natural NLS. The 2026 nonpersistence result shows this is delicate.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{DKS uniform resolvent bounds on abs(Im zeta) >= delta}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, P. Shao, C. D. Sogge, X. Yao, "On $L^p$-resolvent estimates and the density of eigenvalues for compact Riemannian manifolds", Comm. Math. Phys. 333 (2015) 1483-1527; arXiv:1204.3927 (v3), 2012. Link:  \url{https://arxiv.org/abs/1204.3927} 
+\paragraph{Location.} Abstract; Section 1 (Introduction), (1.5) and the paragraph after Theorem theorem1.2.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Peng Shao, Christopher D. Sogge, Xiaohua Yao, "On $L^p$-resolvent estimates and the density of eigenvalues for compact Riemannian manifolds", Comm. Math. Phys. 333 (2015) 1483-1527; arXiv:1204.3927v3 (2012-04-17)
+\paragraph{Link.} \url{https://arxiv.org/abs/1204.3927}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"In addition to proving the aforementioned results Dos Santos Ferreira, Kenig and Salo in \cite{Kenig} also asked whether \eqref{1.1} can hold for larger regions than the one in \eqref{1.4}, and in particular if ${\mathcal R}$ is the region \textbackslash begin {equation}\label{1.5} {\textbackslash mathcal  R}$_{opt}$= \{ \textbackslash zeta \textbackslash in  \textbackslash C : \, |\textbackslash text {Im} \, \textbackslash zeta |\textbackslash ge  \textbackslash delta  \} \textbackslash cup  {\textbackslash mathcal  R}\^{}-\_\textbackslash delta . \textbackslash end {equation}" ... "Based on this, for there to be positive results for the problem posed in \cite{Kenig} for a given $(M,g)$, one would need that $N(\textbackslash la +1/\textbackslash la )-N(\textbackslash la -1/\textbackslash la )=O(\textbackslash la ^{n-2})$, as $\textbackslash la \to +\infty$, which appears to be an almost impossibly strong condition (cf. \cite{Jac}, \cite{Szego})."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Dos Santos Ferreira-Kenig-Salo question: uniform L$^{2n/(n+2)}$ -> L$^{2n/(n-2)}$ resolvent bounds on the region |Im zeta| >= delta
+\end{question}
+The catalog's one-line summary of the same question is: Dos Santos Ferreira-Kenig-Salo question: uniform L$^{2n/(n+2)}$ -> L$^{2n/(n-2)}$ resolvent bounds on the region |Im zeta| >= delta.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Bourgain-Shao-Sogge-Yao, CMP 333 (2015) (negative for spheres and Zoll manifolds).
+
+\paragraph{Evidence}
+negative for the round sphere and Zoll manifolds: Bourgain-Shao-Sogge-Yao, Comm. Math. Phys. 333 (2015) 1483-1527, arXiv:1204.3927, Thm 1.1; a positive answer for any (M,g) would need N(lambda + 1/lambda) - N(lambda - 1/lambda) = O(lambda$^{n-2}$), "an almost impossibly strong condition". Flat tori, best known: J. Hickman, Math. Res. Rep. 1 (2020), arXiv:1907.08131 ("A new range of uniform L$^{p}$ resolvent estimates is obtained in the setting of the flat torus"; per the cataloger, writing zeta = (lambda + i mu)$^{2}$, it needs |mu| >= lambda$^{-1/3+eps}$, i.e. |Im zeta| >$\sim$ lambda$^{2/3+eps}$, far from |Im zeta| >= delta); Germain-Myerson, Forum Math. Sigma 2022, arXiv:2104.13274, and Math. Ann., arXiv:2207.02967 (spectral projectors on thin shells; conjectures partly proved); D. Pezzi, arXiv:2603.10927 (2026, unrefereed): loss-free discrete restriction on T$^{d}$ only for p > 2d/(d-4), d >= 5.
+\paragraph{What remains}
+tori (and any manifold with sharp spectral counting in windows of width 1/lambda). Per the cataloger, on T$^{n}$ with n >= 5 a positive answer is equivalent to the eps-free critical discrete restriction bound at p = 2n/(n-2), which is stronger than Bourgain's conjecture (P113).
+\paragraph{Most recent source confirming openness}
+Pezzi (2026) obtains sharp bounds only for p > 2d/(d-4), short of the critical exponent; no paper claims the region |Im zeta| >= delta on any torus.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

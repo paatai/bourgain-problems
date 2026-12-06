@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Montgomery's large values conjecture (N$^{e}$ps form)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as PL-039. Link: as PL-039
+\paragraph{Location.} Section 7, Conjectures 7.4 and 7.6, Propositions 7.5, 7.7, 7.10 (numbering from the review)
+\paragraph{Year.} 1991.
+\paragraph{How the text was read.} secondary source (zbMATH review)
+\paragraph{Catalog heading.} Bourgain, J., "Remarks on Montgomery's conjectures on Dirichlet sums", Geometric aspects of functional analysis, Proc. Isr. Semin., GAFA, Isr. 1989-90, Lect. Notes Math. 1469, 153-165 (1991) (zbMATH 0776.30003)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0089222}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+SECONDARY (zbMATH review, D. Li): "Montgomery's conjecture on Dirichlet sums (Conjecture 7.4) which, as mentioned by the author on page 220, implies the Conjecture 6.7 on Besicovitch sets (see Proposition 7.10); this conjecture implies the density hypothesis'', [...] another conjecture (Conjecture 7.6) is shown to imply Conjecture 7.4; comments on the meaning of Conjecture 7.6 are then given with a sketched proof of Proposition 7.7, which is a probabilistic counterpart of Conjecture 7.6 with other consequences."
+\end{quote}
+
+\paragraph{Further quotation (MEM-009).} Location: original not read. Demeter (S4) \S{}4, Conjecture 4.1..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"The following (slight modification of Montgomery's) conjecture is discussed in Reference 18. $\ldots{}$ Conjecture 4.1. Let $T\le N^2$ and let $a_n\in \mathbb{C}$ be arbitrary complex coefficients with modulus less than $1$. We consider the associated Dirichlet series $D(t)=\sum _{n=1}^Na_nn^{it}.$ For each $1$-separated set $\mathcal{T}$ in $[0,T]$ and each $\epsilon >0$, we have (uniformly over $a_n)$ $\sum _{t\in \mathcal{T}}|D(t)|^2\lesssim _\epsilon N^{1+\epsilon }(N+|\mathcal{T}|).$" Context (P. Sarnak, Notices 2021): Bourgain "show[ed] that as stated the conjecture was false" (Montgomery's original form) and that the corrected form implies Kakeya.
+\end{quote}
+
+\paragraph{Further quotation (ZB-033).} Location: \S{}1, (1.6), PDF pp. 3--4 (read from images).
+\begin{quote}
+"$\Sigma{}${}$_{t\in{}T}$ |$\Sigma{}${}$_{1}${}$^{N}$ a$_{n}$ n$^{it}$|$^{2}$ $\ll{}$ N$^{\varepsilon{}}$ (N + |T|) N for |a$_{n}$| $\le{}$ 1 (1.6)"; also "This fact is true for d = 2 but open for d $\ge{}$ 3." and "it seems that new ideas are needed to make the distinction between $\ell{}\infty{}$ and $\ell{}${}$^{2}$-domain of D."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Montgomery's large values conjecture for Dirichlet polynomials in Bourgain's modified (N$^{e}$ps) form; Bourgain's stronger Conjecture 7.6 (Lambda$_{p}$ survey)
+\end{question}
+The catalog's one-line summary of the same question is: Montgomery's large values conjecture for Dirichlet polynomials in Bourgain's modified (N$^{e}$ps) form; Bourgain's stronger Conjecture 7.6 (Lambda$_{p}$ survey).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Guth-Maynard arXiv:2405.20552; Guth arXiv:2503.07410.
+
+\paragraph{Evidence}
+Famous. Best progress: L. Guth, J. Maynard, "New large value estimates for Dirichlet polynomials", arXiv:2405.20552 (2024): improved large-value bounds near N$^{3/4}$, giving N(sigma,T) <= T$^{30(1-sigma)/13+o(1)}$; follow-ups (Chen-Gupta-Li; R. Li arXiv:2610.18923, Oct 2026; Matomaki-Pandey-Pliego-Teravainen-Wang arXiv:2610.09567) use it but do not approach the conjecture.
+\paragraph{Most recent source confirming openness}
+L. Guth, "Large value estimates in number theory, harmonic analysis, and computer science", arXiv:2503.07410 (Mar 2025), Sec. 3.4: "both Conjecture 3.3 and Conjecture 3.4 are far out of reach of current techniques"; Sec. 3.5: "Conjectures 3.3 and 3.4, in their current form, date from the late 1980s, when Bourgain found the example based on approximate geometric series. In that time, no one has found a counterexample."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

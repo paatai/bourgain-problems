@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{quantitative sharpness of sparse JL bounds}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, S. Dirksen, J. Nelson, "Toward a unified theory of sparse dimensionality reduction in Euclidean space", arXiv:1311.2542 (GAFA 25 (2015)), 2013. Link:  \url{https://arxiv.org/abs/1311.2542} 
+\paragraph{Location.} Section 9 ("Discussion", the final section before the appendices), paragraphs 1, 2 and 4.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Sjoerd Dirksen, Jelani Nelson, "Toward a unified theory of sparse dimensionality reduction in Euclidean space"; arXiv:1311.2542v4 (2013-11-11)
+\paragraph{Link.} \url{https://arxiv.org/abs/1311.2542}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"There is still much room though for quantitative improvement. We here list some known quantitative shortcomings of our bounds and discuss some avenues for improvement in future work. First, our dependence on $1/\textbackslash eps $ in $s$ in all our theorems is, up to logarithmic factors, quadratic. Meanwhile the works \cite{KN14,NN13b} show that the correct dependence in the case of small $m$ should be linear." ... "We have also lost logarithmic factors in our use of dual Sudakov minoration, which bounds $\sup_{t>0} t [\log \mathcal{N}(B_E, \|\cdot\|_X, t)]^{1/2}$ by a constant times $\E_g \|P_E g\|_X$ for any norm $\|\cdot\|_X$ even though what we actually wish to bound is the $\gamma_2$ functional. ... The majorizing measures theory (see \cite{Talagrand05}) shows that the loss can be avoided when $\|\cdot\|_X$ is the $\ell_2$ norm; it would be interesting to explore how the loss can be avoided in our case."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Quantitative sharpness of sparse Johnson-Lindenstrauss bounds (linear 1/eps sparsity, removing log losses)
+\end{question}
+The catalog's one-line summary of the same question is: Quantitative sharpness of sparse Johnson-Lindenstrauss bounds (linear 1/eps sparsity, removing log losses).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Chenakkod-Derezinski-Dong arXiv:2411.08773, arXiv:2508.14234.
+
+\paragraph{Evidence}
+subspace embeddings are essentially settled: S. Chenakkod, M. Derezinski, X. Dong, arXiv:2411.08773 (ICALP 2025): optimal m = Theta(d/eps$^{2}$) with O$\sim$(1/eps) non-zeros per column, "the first result to nearly match the conjecture of Nelson and Nguyen"; the same authors, arXiv:2508.14234 (v2 Nov 2025), "a proof of the conjecture of Nelson and Nguyen ... up to sub-polylogarithmic factors" (O$\sim$(d/eps$^{2}$) rows, O$\sim$(log(d)/eps) non-zeros per column). Finite point sets: Hogsgaard-Kamma-Larsen-Nelson-Schwiegelshohn, arXiv:2302.06165 (2023), sparser embeddings when d = o(n) and a matching lower bound. Earlier: Chenakkod-Derezinski-Dong-Rudelson, arXiv:2311.10680 (STOC 2024).
+\paragraph{What remains}
+BDN's general program, i.e. sparsity linear in 1/eps and no logarithmic losses for an arbitrary set T (via the gamma$_{2}$ functional instead of dual Sudakov).
+\paragraph{Most recent source confirming openness}
+arXiv:2508.14234 (2025) still has sub-polylogarithmic losses and treats only subspaces.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

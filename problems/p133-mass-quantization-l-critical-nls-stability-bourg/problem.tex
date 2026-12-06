@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{mass quantization for L$^{2}$-critical NLS; stability of Bourgain-Wang solutions}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, W. Wang, "Construction of blowup solutions for the nonlinear Schr{\"{o}}dinger equation with critical nonlinearity", Ann. Sc. Norm. Super. Pisa 25, 1997, 197--215. Link:  \url{http://www.numdam.org/item/ASNSP_1997_4_25_1-2_197_0/} 
+\paragraph{Location.} Introduction p. 198; Remarks (3)--(4), p. 201
+\paragraph{Year.} 1997.
+\paragraph{How the text was read.} journal pdf (numdam)
+\paragraph{Catalog heading.} Bourgain, Jean; Wang, W., "Construction of blowup solutions for the nonlinear Schr{\"{o}}dinger equation with critical nonlinearity", Ann. Sc. Norm. Super. Pisa, Cl. Sci., IV. Ser. 25, No. 1-2, 197-215 (1997) (zbMATH 1043.35137)
+\paragraph{Link.} \url{http://www.numdam.org/item?id=ASNSP_1997_4_25_1-2_197_0}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"However, a mathematically rigorous understanding of the blowup is largely open." / "Among the several conjectures (based in particular on numerics), one believes that the L2-mass going into the blowup is quantized and the blowup solution looks like a superposition of finitely many solutions blowing up at single points and outside which it remains smooth." / "There is no doubt that elaborating the techniques presented here and an appropriate scattering theory should also lead to general stability of solutions of (1.1) nearby R, provided we restrict data to appropriate finite codimensional spaces."
+\end{quote}
+
+\paragraph{Further quotation (PL-029).} Location: unknown section (presumably Section 4, singularity formation).
+\begin{quote}
+SECONDARY. V. Barbu, M. R{\"{o}}ckner and D. Zhang (survey), arXiv:2210.17010: "In [10], Bourgain raised an open problem on the quantization property of blow-up solutions, namely, whether the concentration of mass is of the form $k\|Q\|^2_{L^2}$, $k \in \mathbb{Z}^+$. See also [11]."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Mass quantization at blow-up for L$^{2}$-critical NLS (concentrated mass k||Q||$_{2}${}$^{2}$), and stability of the constructed blow-up solutions
+\end{question}
+The catalog's one-line summary of the same question is: Mass quantization at blow-up for L$^{2}$-critical NLS (concentrated mass k||Q||$_{2}${}$^{2}$), and stability of the constructed blow-up solutions.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Krieger-Schlag, JEMS 11 (2009); Merle-Raphael-Szeftel, Amer. J. Math. 135 (2013).
+
+\paragraph{Evidence}
+stability part: J. Krieger, W. Schlag, "Non-generic blow-up solutions for the critical focusing NLS in 1-d", JEMS 11 (2009), arXiv:math/0508576 (codimension-one stable manifolds, "albeit only in the measurable category"); F. Merle, P. Raphael, J. Szeftel, "The instability of Bourgain-Wang solutions for the L$^{2}$ critical NLS", Amer. J. Math. 135 (2013), arXiv:1010.5168 (BW solutions lie on the boundary between blow-up and scattering). Multi-bubble BW-type solutions: Roeckner-Su-Zhang arXiv:2110.04107.
+\paragraph{What remains}
+the quantization conjecture itself (mass concentrating at blow-up equals k||Q||$_{2}${}$^{2}$) for general solutions.
+\paragraph{Most recent source confirming openness}
+Barbu-Roeckner-Zhang survey arXiv:2210.17010 (2022): BW-type multi-bubbles "provide new examples for the mass quantization conjecture"; no 2023-2026 resolution found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

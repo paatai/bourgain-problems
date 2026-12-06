@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Projection constants of near-l$^{1}${}$_{n}$ subspaces of L$^{1}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as ZA-005 (a) and (b). Links: as ZA-005
+\paragraph{Location.} (a) p. 142, Problem 4, followed by Proposition 10; (b) pp. XXVII.6--7, Remarques 3), question 2
+\paragraph{Year.} 1981.
+\paragraph{How the text was read.} journal pdf and seminar pdf (numdam; both image-checked)
+\paragraph{Catalog heading.} Bourgain, J., "A counterexample to a complementation problem", Compos. Math. 43, 133-144 (1981) (zbMATH 0437.46016)
+\paragraph{Link.} \url{http://www.numdam.org/item?id=CM_1981__43_1_133_0}
+
+\subsection{Verbatim quotation}
+\noindent\emph{Where the catalog records a worker's English translation, it is included after the quotation. That translation is not Bourgain's text.}
+
+\begin{quote}
+(a) "$\pi{}$(E) = inf{$\Vert$P$\Vert$; P : L$^{1}\to{}$E is a projection}. Take further for fixed n = 1, 2, $\ldots{}$ and $\lambda{}$ < $\infty{}$ $\gamma{}$(n, $\lambda{}$) = sup{$\pi{}$(E); dim E = n and d(E, $\ell{}${}$^{1}$(n)) $\le{}$ $\lambda{}$}. PROBLEM 4: Find estimations on the numbers $\gamma{}$(n, $\lambda{}$). At this point, it does not seem even clear that for fixed $\lambda{}$ < $\infty{}$ the following holds $\lim_{n\to\infty}\gamma(n,\lambda)/\sqrt n=0$." (b) "2. Pour $\lambda{}$ < $\infty{}$ et d fix{\'{e}}s, posons p($\lambda{}$,d) = sup{p(E) ; E $\hookrightarrow{}$ L$^{1}$ , dim E = d et $\Delta{}$(E, $\ell{}${}$^{1}$(d)) $\le{}$ $\lambda{}$} o{\`{u}} p(E) = inf{$\Vert$P$\Vert$ ; P : L$^{1}$ $\to{}$ E projection} . On ne semble pas avoir de bonnes estimations pour p($\lambda{}$,d). Est-il vrai que $\lim_{d\to\infty} p(\lambda,d)/\sqrt d = 0$ pour tout $\lambda{}$ < $\infty{}$ ?" Translation (worker's): "2. For fixed $\lambda{}$ < $\infty{}$ and d, put p($\lambda{}$,d) = sup{p(E) : E $\subset{}$ L$^{1}$, dim E = d and $\Delta{}$(E, $\ell{}${}$^{1}$(d)) $\le{}$ $\lambda{}$}, where p(E) = inf{$\Vert$P$\Vert$ : P: L$^{1}$ $\to{}$ E projection}. There do not seem to be good estimates for p($\lambda{}$,d). Is it true that lim$_{d\to{}\infty{}}$ p($\lambda{}$,d)/$\sqrt{}$d = 0 for every $\lambda{}$ < $\infty{}$?"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item For fixed $\lambda{}$ < $\infty{}$ and d, put p($\lambda{}$,d) = sup{p(E) : E $\subset{}$ L$^{1}$, dim E = d and $\Delta{}$(E, $\ell{}${}$^{1}$(d)) $\le{}$ $\lambda{}$}, where p(E) = inf{$\Vert$P$\Vert$ : P: L$^{1}$ $\to{}$ E projection}.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Est-il vrai que $\lim_{d\to\infty} p(\lambda,d)/\sqrt d = 0$ pour tout $\lambda{}$ < $\infty{}$ ?" Translation (worker's): "2.
+\end{question}
+\begin{question}
+Is it true that lim$_{d\to{}\infty{}}$ p($\lambda{}$,d)/$\sqrt{}$d = 0 for every $\lambda{}$ < $\infty{}$?"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Projection constants of near-$\ell^1_n$ subspaces of L$^{1}$: is $\gamma(n,\lambda)=o(\sqrt n)$?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Kadec-Snobar bound; Bourgain, Compositio Math. 43 (1981).
+
+\paragraph{Evidence}
+Only the Kadec-Snobar bound gamma(n,lambda) <= sqrt n and Bourgain's own Proposition 10 (a proportional, uniformly complemented l$^{1}$-subspace) were found; Bourgain's uncomplemented l$^{1}$ (Compositio 1981) shows gamma(n,lambda) is unbounded for suitable fixed lambda. No paper giving o(sqrt n), or a near-l$^{1}${}$_{n}$ subspace with relative projection constant >= c sqrt n, was found.
+\paragraph{Most recent source confirming openness}
+none found (no paper restates the problem); openness inferred from absence.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

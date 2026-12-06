@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{max Banach--Mazur distance to the cube}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, S. J. Szarek, "The Banach--Mazur distance to the cube and the Dvoretzky--Rogers factorization", Israel J. Math. 62, 1988, 169--180. Link:  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_87_45/M_87_45_web.pdf} 
+\paragraph{Location.} Remark (4) after Theorem 1 (IHES/M/87/45, PDF p. 4)
+\paragraph{Year.} 1988.
+\paragraph{How the text was read.} IHES preprint
+\paragraph{Catalog heading.} Bourgain, J.; Szarek, S. J., "The Banach-Mazur distance to the cube and the Dvoretzky-Rogers factorization", Isr. J. Math. 62, No. 2-3, 169-180 (1988) (zbMATH 0654.46018)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02787120}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The estimate Cn exp(-c(log n)$^{1/2}$) in Theorem 1 is apparently not sharp. However, one can not hope for the same asymptotics n$^{1/2}$ as in the John's theorem: it was shown recently by the second named author that max {d(X, $\ell{}${}$^{n}$\_$\infty{}$) : X $\in{}$ B$_{n}$} $\ge{}$ c n$^{1/2}$ log n ([Sza])."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Asymptotics of the maximal Banach--Mazur distance to the cube
+\end{question}
+The catalog's one-line summary of the same question is: Asymptotics of the maximal Banach--Mazur distance to the cube.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN (n$^{5/8}$ vs n$^{2/3}$)}.
+
+Pointer in the status table: Friedland--Naor--Youssef, arXiv:2608.21112; Friedland, arXiv:2608.17743.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item CATALOG CORRECTION: Youssef (Mathematika 60 (2014), arXiv:1206.0654) gives the upper bound (2n)$^{5/6}$, not n$^{5/9}$. His abstract: "the distance of every n-dimensional normed space from \textbackslash ell $_{\infty}${}$^{n}$ is at most (2n)\^{}(5/6)".
+\item Current upper bound: Friedland--Naor--Youssef, arXiv:2608.21112 (Aug 2026, unrefereed): "We prove that any $n$-dimensional normed space is at Banach--Mazur distance $O(n^{2/3})$ from $\ell_\infty^n$."
+\item Lower bounds:
+\item Szarek: $\sqrt{}$n log n.
+\item Tikhomirov, Adv. Math. 345 (2019), arXiv:1804.08212: n$^{5/9}$ log$^{-C}$ n.
+\item Friedland, arXiv:2602.10665: n$^{4/7}$.
+\item Friedland, arXiv:2608.17743v2 (Aug 2026): c n$^{5/8}$(log n)$^{-1/8}$.
+\item Hmadi, arXiv:2609.27796: n$^{5/8}$(ln n)$^{-5/8}$.
+\end{itemize}
+\paragraph{What remains}
+the exponent between 5/8 and 2/3. Friedland: "Thus the remaining gap between the polynomial exponents in the lower and upper bounds is 1/24."
+\paragraph{Most recent source confirming openness}
+Friedland, arXiv:2608.17743v2 (2026), quote above.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

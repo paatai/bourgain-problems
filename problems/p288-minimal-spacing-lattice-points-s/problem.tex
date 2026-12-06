@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Minimal spacing of lattice points on S$^{2}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, P. Sarnak, Z. Rudnick, "Local statistics of lattice points on the sphere", Contemp. Math. 661 (2016); arXiv:1204.0134 (v3), 2012. Link: https://arxiv.org/abs/1204.0134
+\paragraph{Location.} Section 1, subsection "Minimum spacing and covering radius": Conjecture conj: minimal spacing, Corollary 1.8 and the paragraph after it.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Peter Sarnak, Ze[latin-small-letter-e-with-acute]v Rudnick, "Local statistics of lattice points on the sphere", in: Modern Trends in Constructive Function Theory, Contemp. Math. 661 (2016) 269-282; arXiv:1204.0134v3 (2012-03-31)
+\paragraph{Link.} \url{https://arxiv.org/abs/1204.0134}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"Based on the random point model as well as number theoretic considerations which involve a nonlinear and shifted variation of Vinogradov's least quadratic residue conjecture \textbackslash{}cite\{Vinogradov\}, we pose \textbackslash{}begin\{conjecture\}\textbackslash{}label\{conj: minimal spacing\} \$m(\textbackslash{}\^{}\textbackslash{}vE(n)) = N\^{}\{-1+o(1)\}\$ as \$n\textbackslash{}to \textbackslash{}infty\$. \textbackslash{}end\{conjecture\} The lower bound in Conjecture\textasciitilde{}\textbackslash{}ref\{conj: minimal spacing\} is an immediate consequence of the integrality of the points in \$\textbackslash{}\^{}\textbackslash{}vE(n)\$ [...] It is the upper bound that appears difficult even assuming GRH." ... "Note that Conjecture\textasciitilde{}\textbackslash{}ref\{conj: minimal spacing\} would follow from the stronger conjecture of Linnik \textbackslash{}cite\{Linnikbook\}, that for \$\textbackslash{}epsilon>0\$ and \$n\$ odd and square-free (and \$n\textbackslash{}neq 7\textbackslash{}mod 8\$) there are \$x\_1,x\_2,x\_3\$ with \$|x\_3|\textbackslash{}leq n\^{}\textbackslash{}epsilon\$ and \$x\_1\^{}2+x\_2\^{}2+x\_3\^{}2=n\$, as such a representation provides a pair of points \$(x\_1,x\_2,\textbackslash{}pm x\_3)/\textbackslash{}sqrt\{n\}\textbackslash{}in \textbackslash{}\^{}\textbackslash{}vE(n)\$ at distance \$\textbackslash{}leq n\^{}\{-1/2+o(1)\} \textbackslash{}ll N\^{}\{-1+ \textbackslash{}epsilon\}\$ from each other."
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Minimal spacing of lattice points on the sphere is N\^{}\{-1+o(1)\} (upper bound; follows from Linnik's "microsquares" conjecture)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BRS arXiv:1204.0134; Sun-Zhao arXiv:2609.13894 (almost all n).
+
+\begin{quote}
+- Evidence: Bourgain-Rudnick-Sarnak (BRS), arXiv:1204.0134 (Contemp. Math. 661 (2016)), conjecture conj: minimal
+  spacing. The lower bound is trivial. The upper bound follows from Linnik's microsquare conjecture and is known
+  only for almost all n:
+  - BRS Corollary 1.8.
+  - Wooley, IMRN 2014 (arXiv:1302.1454): a microsquare of size (log n)\^{}\{1+eps\} for almost all n.
+  - Sun-Zhao, arXiv:2609.13894 (Sep 2026): almost all n are x\^{}2+y\^{}2+z\^{}2 with 1 <= z < sqrt(log n) Psi(n), for any
+    Psi -> infinity, and this scale is optimal.
+  No result exists for individual n.
+- Searches done: `abs:Linnik AND abs:"three squares"`; `abs:"microsquare" OR abs:"mini-square" OR
+  abs:"minisquare"`; `abs:"minimal spacing" AND abs:"lattice points"` (0 hits); S2 citers of arXiv:1204.0134 (45)
+  and arXiv:1910.01360 (17).
+- Most recent source confirming openness: Sun-Zhao 2026 proves only the almost-all statement. Abstract: "This
+  improves Wooley's bound, and we show that the result is best possible." BRS on the individual-n upper bound: "It
+  is the upper bound that appears difficult even assuming GRH."
+- Attackability: 1. The individual-n case is beyond GRH-level technology.
+
+
+<a id="p289"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Periodic Airy (KdV) Strichartz estimate in L$^{8}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Fourier transform restriction phenomena$\ldots{}$ Part II: The KdV-equation", GAFA 3, 1993, 209--262. Link:  \url{https://gdz.sub.uni-goettingen.de/download/pdf/PPN359089402_0003/LOG_0013.pdf} 
+\paragraph{Location.} \S{}7, end of Remark (v), p. 222
+\paragraph{Year.} 1993.
+\paragraph{How the text was read.} journal pdf (GDZ scan, OCR). The IHES preprint reads only "seems an interesting problem".
+\paragraph{Catalog heading.} Bourgain, J., "Fourier transform restriction phenomena for certain lattice subsets and applications to nonlinear evolution equations. II: The KdV-equation", Geom. Funct. Anal. 3, No. 3, 209-262 (1993) (zbMATH 0787.35098)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF01895688}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"For x$^{3}$, the power in Strichartz's inequality is 8. Verifying this inequality (up to N$^{\varepsilon{}}$) in the periodic case seems an interesting and difficult problem."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Periodic Airy (KdV) Strichartz estimate in L$^{8}$
+\end{question}
+The catalog's one-line summary of the same question is: Periodic Airy (KdV) Strichartz estimate in L$^{8}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Hughes-Wooley, IMRN 2022.
+
+\paragraph{Evidence}
+Sharp bound N$^{1/2-4/p+eps}$ known for p >= 14 (Hu-Li, Anal. PDE 2013), p >= 12 (Lai-Ding, PAMS 2018), p >= 10 (Hughes-Wooley, IMRN 2022; eps-free for p > 10). L$^{8}$ with eps-loss remains conjectural; H. Takaoka arXiv:2208.04453 (2022) exhibits counterexamples to certain loss-free/frequency-localized L$^{8}$ variants.
+\paragraph{Most recent source confirming openness}
+R. McConnell, arXiv:2307.11231 (2023): well-posedness "contingent upon the conjectured L$^{8}$ Strichartz estimate"; Y. Chen, arXiv:2606.16174 (June 2026) treats (n,n$^{k}$) only via decoupling-type (lossy) bounds.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

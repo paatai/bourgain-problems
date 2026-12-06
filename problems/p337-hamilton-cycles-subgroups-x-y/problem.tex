@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Hamilton cycles in subgroups vs x+y=1}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} N. Alon, J. Bourgain, "Additive patterns in multiplicative subgroups", Geom. Funct. Anal. 24 (2014) 721-739, 2014. Link:  \url{https://doi.org/10.1007/s00039-014-0270-y} 
+\paragraph{Location.} Section 4, first paragraph (after the q$^{1/2}$ heuristic).
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} preprint on coauthor's page
+\paragraph{Catalog heading.} Alon, Noga; Bourgain, Jean, "Additive patterns in multiplicative subgroups", Geom. Funct. Anal. 24, No. 3, 721-739 (2014) (zbMATH 1377.11013)
+\paragraph{Link.} \url{https://doi.org/10.1007/s00039-014-0270-y}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The threshold size for ensuring the existence of a Hamilton cycle in a subgroup, as in Theorem 1.2, may well be close to that ensuring a single relation x + y = 1, as random graphs with degrees logarithmic in the number of vertices are already hamiltonian with high probability."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Hamilton cycles in subgroups versus a single relation x + y = 1
+\end{question}
+The catalog's one-line summary of the same question is: Hamilton cycles in subgroups versus a single relation x + y = 1.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Glock-Munha Correia-Sudakov arXiv:2303.05356.
+
+\paragraph{Evidence}
+Glock-Munha Correia-Sudakov, arXiv:2303.05356 (2023), TeX source: "We improve on this result by showing that the additional polylog-factor can be avoided." Every subgroup with |A| >= c q$^{3/4}$ has a cyclic ordering with consecutive sums in A. This matches, up to a constant, the classical q$^{3/4}$ threshold for x + y $\in{}$ A.
+\paragraph{What remains}
+the true thresholds. The heuristic is q$^{1/2}$ for x + y = 1, and the question is whether Hamiltonicity needs comparable size.
+\paragraph{Most recent source confirming openness}
+no source claims the true threshold. Wu-Ni 2026 give "lower and upper bounds for the optimal threshold" in their variant.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

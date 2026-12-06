@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{DPP of biduals / weak completeness of duals (ball/polydisc algebras, C$^{1}$ spaces)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "The Dunford-Pettis property for the ball-algebras, the polydisc-algebras and the Sobolev spaces", Studia Math. 77, 1984, 245--253. Link:  \url{http://matwbn.icm.edu.pl/ksiazki/sm/sm77/sm77123.pdf}  (EuDML 218532)
+\paragraph{Location.} p. 245, introduction; \S{}5, remark 2
+\paragraph{Year.} 1984.
+\paragraph{How the text was read.} journal pdf (matwbn)
+\paragraph{Catalog heading.} Bourgain, J., "The Dunford-Pettis property for the ball-algebras, the polydisc-algebras and the Sobolev spaces", Stud. Math. 77, 245-253 (1984) (zbMATH 0576.46040)
+\paragraph{Link.} \url{https://doi.org/10.4064/sm-77-3-246-253}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The proof of Th. 1, which is rather soft, is based on sequence arguments and at this point it is not clear how they can be localized in order to show DPP of the bidual spaces." and "2. Closely related to the results presented here is the problem whether or not the duals of these spaces are weakly complete."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+DPP of the biduals, and weak completeness of the duals, of ball/polydisc algebras and smooth-function spaces
+\end{question}
+The catalog's one-line summary of the same question is: DPP of the biduals, and weak completeness of the duals, of ball/polydisc algebras and smooth-function spaces.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Gonz{\'{a}}lez--Kania, arXiv:2102.03838; Saccone, Studia 114 (1995).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Weak completeness of duals is settled. Gonz{\'{a}}lez--Kania, arXiv:2102.03838 (Japan. J. Math. 2021): "In [18], Bourgain proved that for every n $\in{}$ N the dual space of E$_{n}$ is weakly sequentially complete." Here E$_{n}$ = C$^{1}$([0,1]$^{n}$). Saccone (Studia Math. 114 (1995)) treats the ball/polydisc algebras.
+\item DPP of the biduals is not settled. Gonz{\'{a}}lez--Kania pose "Problem 18. Let n $\geqslant{}$ 2. Is E$_{n}${}$^{}$ a Grothendieck space?"
+\item Kazaniecki--Tselishchev--Wojciechowski, "Schur property for jump parts of gradient measures", arXiv:2307.08396v2 (2024), work on DPP of W$^{1,1}$: DPP of SBV $\Leftrightarrow{}$ DPP of W$^{1,1}$, "establishing Dunford--Pettis property (or its absence), which is our ultimate goal".
+\end{itemize}
+\paragraph{What remains}
+DPP of the biduals; DPP of W$^{1,1}$($\mathbb{R}${}$^{n}$), n $\ge{}$ 2; the Grothendieck property of E$_{n}$.
+\paragraph{Most recent source confirming openness}
+KTW arXiv:2307.08396v2 (2024), quote above.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

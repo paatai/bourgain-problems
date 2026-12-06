@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Wiener--Wintner theorem for arithmetic sets (squares)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "An approach to pointwise ergodic theorems", LNM 1317, 1988, 204[en-dash]223. Link: https://repo-archives.ihes.fr/FONDS\_IHES/I\_Prepublications/BOURGAIN/1984-1989/M\_87\_41/M\_87\_41\_web.pdf
+\paragraph{Location.} final Remarks, item (3) (IHES/M/87/41, PDF p. 27)
+\paragraph{Year.} 1988.
+\paragraph{How the text was read.} IHES preprint
+\paragraph{Catalog heading.} Bourgain, J., "An approach to pointwise ergodic theorems", Geometric aspects of functional analysis, Isr. Semin. 1986-87, Lect. Notes Math. 1317, 204-223 (1988) (zbMATH 0662.47006)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0081742}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"The Wiener-Wintner theorem is the following "strong form" of Birkhoff's theorem. Given a dynamical system ([greek-capital-letter-omega], B, [greek-small-letter-mu], T), f say a bounded [greek-small-letter-mu]-measurable function on [greek-capital-letter-omega], the ergodic means (|z| = 1) [(80)] converge pointwise except on a [greek-small-letter-mu] negligible set which is independent of the point z on the unit circle (at least may be taken as such). The reader may find a proof of this result in [B-L, 2]. Presently, I do not know of an analogue result for "arithmetic sets" [greek-capital-letter-lamda], as considered in [B2] or this paper. The question was brought to my attention by B. Weiss."
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Wiener[en-dash]Wintner theorem for arithmetic sets (e.g. squares)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed for primes; squares open) (claimed)}.
+
+Pointer in the status table: Fornal et al., arXiv:2601.10459 (primes); BJT arXiv:2601.03999.
+
+\begin{quote}
+- Catalog: J. Bourgain, "An approach to pointwise ergodic theorems", LNM 1317 (1988) 204[en-dash]223, final Remarks (3). The question is the Wiener[en-dash]Wintner ("strong form" of Birkhoff) theorem along arithmetic sets such as squares.
+- Evidence:
+  - Primes, claimed: J. Fornal, A. Fragkos, B. Krause, M. Lacey, H. Mousavi, Y.-C. Sun, "The Wiener Wintner Theorem Along the Primes", arXiv:2601.10459 (Jan 2026, updated July 2026, unrefereed): [abs] "We prove the following Wiener-Wintner Theorem along the sequence of prime times, the first extension of the Wiener-Wintner Theorem to arithmetic sequences: ... \textbackslash{}[ \textbackslash{}frac\{1\}\{N\} \textbackslash{}sum\_\{n \textbackslash{}leq N\} e\^{}\{ 2 [greek-small-letter-pi]i p\_n [greek-small-letter-theta]\} f(T\^{}\{p\_n\} [greek-small-letter-omega]) \textbackslash{}] converges for all \$[greek-small-letter-theta]\textbackslash{}in [0,1]\$".
+  - Polynomial-phase (linear-time) Wiener[en-dash]Wintner: B. Krause, arXiv:2511.02786 (2025); L. Becker, A. Jamneshan, C. Thiele, arXiv:2601.03999 (2026, flows on nilpotent groups).
+- What remains: squares (and general polynomial times) on [double-struck-capital-z]. BJT, arXiv:2601.03999v3 (July 2026): [TeX] "On the other hand, already for non-linear polynomials and the lattice \$\textbackslash{}mathbb\{Z\}\^{}d\$, such transference arguments fail. An easier open problem is the quadratic Carleson theorem on the integers".
+- Searches done: arXiv API `abs:"Wiener-Wintner" AND abs:squares` (0 hits); arXiv API `abs:"Wiener-Wintner" AND abs:polynomial AND abs:"return times"` (3 hits; first listed: 2510.19082, 1701.00101, 1302.0794); arXiv `ti:"Wiener-Wintner" AND au:Krause` (finds 2601.10459 and 2511.02786).
+- Most recent source confirming openness (squares): BJT 2026 (quoted), and the primes paper's "first extension ... to arithmetic sequences" (Jan 2026).
+- Attackability: 2. The squares case needs maximally modulated discrete averages along n[superscript-two], which is harder than the quadratic Carleson theorem on [double-struck-capital-z], itself open.
+
+
+<a id="p065"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

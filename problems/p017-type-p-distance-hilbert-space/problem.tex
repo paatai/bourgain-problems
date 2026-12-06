@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Type p > 1 and distance to Hilbert space}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "A Hausdorff-Young inequality for B-convex Banach spaces", Pacific J. Math. 101, 1982, 255--262. Link:  \url{https://doi.org/10.2140/pjm.1982.101.255} 
+\paragraph{Location.} p. 262, "Remarks and questions", remark 3
+\paragraph{Year.} 1982.
+\paragraph{How the text was read.} journal pdf (open archive; text layer)
+\paragraph{Catalog heading.} Bourgain, J., "A Hausdorff-Young inequality for B-convex Banach spaces", Pac. J. Math. 101, 255-262 (1982) (zbMATH 0498.46014)
+\paragraph{Link.} \url{https://doi.org/10.2140/pjm.1982.101.255}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"3. One may ask the question whether or not Th. 1 remains valid for arbitrary ortonormal [sic] systems. Using results of [11], a positive solution should solve the following conjecture affirmatively. Question. Does there exist for all p > 1 and C < $\infty{}$ some $\varepsilon{}$ > 0 and K < $\infty{}$ such that $d(E,\ell^2(\dim E))\le K(\dim E)^{1/2-\varepsilon}$ holds if E is a finite dimensional normed space of type p with type constant C? (d is the Banach-Mazur distance). The fact that the characters is heavily used in our argument [sic]. Using Prop. 3 and Prop. 4, one can show estimates for general ortonormal [sic] systems, but these are only of logarithmic order."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Does there exist for all p > 1 and C < $\infty{}$ some $\varepsilon{}$ > 0 and K < $\infty{}$ such that $d(E,\ell^2(\dim E))\le K(\dim E)^{1/2-\varepsilon}$ holds if E is a finite dimensional normed space of type p with type constant C?
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Does type p > 1 give $d(E,\ell^2(\dim E))\le K(\dim E)^{1/2-\varepsilon}$?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Milman--Wolfson, Israel J. Math. 29 (1978) (qualitative only).
+
+\paragraph{Catalog}
+J. Bourgain, "A Hausdorff-Young inequality for B-convex Banach spaces", Pacific J. Math. 101 (1982) 255--262, p. 262, remark 3: "Question. Does there exist for all p > 1 ..." The question asks whether type p > 1 gives d(E, $\ell{}${}$^{2}$(dim E)) $\le{}$ K (dim E)$^{1/2-\varepsilon{}}$.
+\paragraph{Evidence}
+\begin{itemize}
+\item The best general result found is qualitative. V. D. Milman, H. Wolfson, "Minkowski spaces with extremal distance from the Euclidean space", Israel J. Math. 29 (1978) 113--131: [abs] "It is proved that if the Banach-Mazur distance between ann-dimensional Minkowski spaceB andl n2 satisfiesd (B 1 l n2 ) $\geqq{}$c $\sqrt{}$n (for some constantc>0 and for bign) thenB contains anA(c)-isomorphic copy ofl k1 (fork $\sim{}$ log log logn)."
+\item Hence nontrivial type gives only d(E, $\ell{}${}$_{2}${}$^{n}$) = o($\sqrt{}$n). No polynomial gain n$^{1/2-\varepsilon{}}$ was found in the literature.
+\item The vector-valued Hausdorff--Young survey (J. Garc{\'{i}}a-Cuerva, K. S. Kazarian, V. I. Kolyada, J. L. Torrea, Russian Math. Surveys 53:3 (1998) 435--513) covers Bourgain's theorem but does not discuss the distance question.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+no explicit recent statement was found. The status rests on the absence of any polynomial bound beyond Milman--Wolfson-type o($\sqrt{}$n) results. Treat as "open, unverified by an explicit recent quote".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

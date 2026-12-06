@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Direct proof of the dual div-estimate for d > 2}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, H. Brezis, "On the equation div u = f", C. R. Math. Acad. Sci. Paris 334 (2002) 973--976. Link:  \url{https://doi.org/10.1016/S1631-073X(02)02344-0} 
+\paragraph{Location.} after (8), p. 975
+\paragraph{Year.} 2002.
+\paragraph{How the text was read.} journal pdf (Comptes Rendus open archive)
+\paragraph{Catalog heading.} Bourgain, Jean; Brezis, Ha{\"{i}}m, "On the equation $\text{div }u=f$", C. R., Math., Acad. Sci. Paris 334, No. 11, 973-976 (2002) (zbMATH 0999.35020)
+\paragraph{Link.} \url{https://doi.org/10.1016/S1631-073X(02)02344-0}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"When d = 2 there is a rather elementary proof of (8) by L$^{2}$-Fourier methods (see [1]). But we have no direct proof of (8) when d > 2."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Direct proof of the dual div-estimate for d > 2
+\end{question}
+The catalog's one-line summary of the same question is: Direct proof of the dual div-estimate for d > 2.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Arsenio arXiv:2608.04237 (2026); Van Schaftingen JEMS 15 (2013).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item The cataloger's SOLVED is not supported. Bourgain-Brezis say so three times:
+\item CRAS 2002: "nous ne connaissons pas de preuve directe de (8) lorsque d > 2".
+\item JAMS 2003: "We have no direct proof of (1.7)".
+\item JEMS 2007: Theorem 4' "requires a much more involved argument".
+\item Van Schaftingen gave elementary proofs of the div-free L$^{1}$ estimates, not of the dual (L\^{}$\infty{}$ selection) statement.
+\item Maz'ya proved the Hilbertian cases (2, n-1) and (2, 1) by the dual method.
+\item Arsenio arXiv:2608.04237 (Aug 2026, full text) completes the Hilbertian case for all n, l and the case p = 2k/(2k-1). The critical case p = d >= 3 (the one Bourgain-Brezis meant) is not covered.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+\begin{itemize}
+\item Arsenio arXiv:2608.04237 (2026): "In all known applications, however, the dual method remained confined to the Hilbertian setting p = 2."
+\item Van Schaftingen, JEMS 15 (2013), Section 9: "its proof relies on a difficult construction of J. Bourgain and H. Brezis [9] ... the result of J. Bourgain and H. Brezis has not been extended to other critical Sobolev spaces."
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

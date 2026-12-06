@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Furstenberg--Bergelson--Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Mirek, E. M. Stein, J. Wright, "On a multi-parameter variant of the Bellow-Furstenberg problem", Forum Math. Pi 11 (2023) e23; arXiv:2209.07358, 2022. Link:  \url{https://arxiv.org/abs/2209.07358} 
+\paragraph{Location.} \S{}1, Conjecture con:3 (l.643--658); comment in subsection "More about Conjecture con:3" (l.865--866)
+\paragraph{Year.} 2022.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mariusz Mirek, Elias M. Stein, James Wright, "On a multi-parameter variant of the Bellow-Furstenberg problem", Forum Math. Pi 11 (2023) e23; arXiv:2209.07358v4 (2022-09-15)
+\paragraph{Link.} \url{https://arxiv.org/abs/2209.07358}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {conjecture}[Furstenberg--Bergelson--Leibman conjecture {\cite[Section 5.5, p. 468]{BL}}] \label{con:3} For given parameters $d, k, n\in\textbackslash NN $, let $T_1,\ldots, T_d:X\to X$ be a family of invertible measure-preserving transformations of a probability measure space $(X, \mathcal B(X), \mu)$ that generates a nilpotent group of step $l\in\textbackslash ZZ _{+}$, and assume that $P_{1, 1},\ldots,P_{i, j},\ldots, P_{d, n}\in \textbackslash ZZ [\mathrm m_1,\ldots, \mathrm m_k]$. Then for any $f_1, \ldots, f_n\in L^{\infty}(X)$, the non-conventional multiple polynomial averages \textbackslash begin {align} \label{eq:43} A$_{M; X, T_1,\ldots, T_d}${}$^{P_{1, 1}, \ldots, P_{d, n}}$(f$_{1}$,\ldots, f$_{n}$)(x) =\textbackslash EE $_{m\in\prod_{j=1}^k[M_j]}$\textbackslash prod $_{j=1}${}$^{n}$f$_{j}$(T$_{1}${}$^{P_{1, j}(m)}$\textbackslash cdots  T$_{d}${}$^{P_{d, j}(m)}$ x) \textbackslash end {align} converge for $\mu$-almost every $x\in X$ as $\min\{M_1,\ldots, M_k\}\to\infty$. \textbackslash end {conjecture}" [...] "Conjecture \ref{con:3} is one of the major open problems in pointwise ergodic theory, which seems to be very difficult due to its multilinear nature."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "\textbackslash begin {conjecture}[Furstenberg--Bergelson--Leibman conjecture {\cite[Section 5.5, p. 468]{BL}}] \label{con:3} For given parameters $d, k, n\in\textbackslash NN $, let $T_1,\ldots, T_d:X\to X$ be a family of invertible measure-preserving transformations of a probability measure space $(X, \mathcal B(X), \mu)$ that generates a nilpotent group of step $l\in\textbackslash ZZ _{+}$, and assume that $P_{1, 1},\ldots,P_{i, j},\ldots, P_{d, n}\in \textbackslash ZZ [\mathrm m_1,\ldots, \mathrm m_k]$.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Furstenberg--Bergelson--Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions)
+\end{question}
+The catalog's one-line summary of the same question is: Furstenberg--Bergelson--Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN (partial progress)}.
+
+Pointer in the status table: KMPWW arXiv:2411.09478v4; Guo--Xiao--Zhang arXiv:2610.26388.
+
+\paragraph{Catalog}
+Bourgain--Mirek--Stein--Wright, Forum Math. Pi 11 (2023), Conjecture con:3 ("Furstenberg--Bergelson--Leibman conjecture"), with the comment "Conjecture \ref{con:3} is one of the major open problems in pointwise ergodic theory, which seems to be very difficult due to its multilinear nature."
+\paragraph{Evidence}
+\begin{itemize}
+\item D. Kosz, M. Mirek, S. Peluse, R. Wan, J. Wright, arXiv:2411.09478v4 (rev. Sept 2026): pointwise convergence for commuting T$_{1}$,$\ldots{}$,T$_{k}$ and polynomials of distinct degrees; [abs] "This answers a question of Bergelson from 1996 in the affirmative for any polynomials with distinct degrees, and makes progress on the Furstenberg--Bergelson--Leibman conjecture."
+\item Z. Guo, R. Xiao, S. Zhang, arXiv:2610.26388 (Oct 2026, unrefereed): [abs] "We prove that, for every fixed $F\in L^p(\mu{})$ and $G\in L^q(\mu{})$, the averages $$ \frac1N\sum_{n=1}^N F(S^nx)G(Q^nx) $$ converge almost everywhere as $N\to\infty$." This is the linear bilinear case for two commuting maps.
+\end{itemize}
+\paragraph{What remains}
+the general multilinear polynomial and nilpotent case.
+\paragraph{Most recent source confirming openness}
+KMPWW v4 (Sept 2026), "makes progress on" the conjecture.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

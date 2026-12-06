@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Siegel-mass cap conjecture, n >= 5}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "Three applications of the Siegel mass formula", in GAFA Seminar 2017--2019, LNM 2256 (2020) 99--111; arXiv:1811.12828, 2018. Link:  \url{https://arxiv.org/abs/1811.12828} 
+\paragraph{Location.} \S{}4 (l.395--400). n=3 is Bourgain--Rudnick--Sarnak; n=4 is proved in the paper right after the conjecture.
+\paragraph{Year.} 2018.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "Three applications of the Siegel mass formula", in GAFA Seminar 2017--2019, LNM 2256 (2020) 99--111; arXiv:1811.12828v2 (2018-11-30)
+\paragraph{Link.} \url{https://arxiv.org/abs/1811.12828}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"This is a statement on the average distribution of the lattice points on $\F_{3,\lambda}$ in caps of size $\lambda^{1/4}$. Roughly speaking it states that most such caps contain at most $O(\lambda^\epsilon)$ lattice points. It seems reasonable to conjecture that for $n\ge 3$ \textbackslash begin {equation} \label{ababeq1} |\{(\textbackslash x $^{1}$,\ldots,\textbackslash x $^{n-1}$)\textbackslash in (\textbackslash Z $^{n}$)$^{n-1}$:\;|\textbackslash x $^{i}$|$^{2}$=\textbackslash lambda ,\;|\textbackslash x $^{i}$-\textbackslash x $^{j}$|<\textbackslash lambda $^{\frac1{2(n-1)}}$\textbackslash text { for }i\textbackslash not = j\}|\textbackslash lesssim \_\textbackslash epsilon \textbackslash lambda $^{\frac{n-2}{2}+\epsilon}$. \textbackslash end {equation} We next prove this conjecture for $n=4$."
+\end{quote}
+
+
+\subsection{Restatement}
+
+For an integer \(\lambda\ge 1\) and a dimension \(n\ge 3\), write \(N_n(\lambda)\) for the number of \((n-1)\)-tuples of lattice points on the sphere of radius \(\sqrt{\lambda}\) in \(\Z^n\) that all lie in some common cap of Euclidean radius \(\lambda^{1/(2(n-1))}\):
+\begin{align*}
+N_n(\lambda)=\#\big\{(x^1,\dots,x^{n-1})\in(\Z^n)^{n-1}:\
+&|x^i|^2=\lambda\text{ for all }i,\\
+&|x^i-x^j|<\lambda^{1/(2(n-1))}\text{ for all }i\neq j\big\}.
+\end{align*}
+The conjecture of Bourgain and Demeter, display~(11) of the paper, is that for every \(\varepsilon>0\),
+\[
+N_n(\lambda)\ll_\varepsilon\lambda^{(n-2)/2+\varepsilon}.
+\]
+They prove it for \(n=4\). The case \(n=3\) is earlier (Bourgain--Rudnick--Sarnak). For \(n=5\) the conjectured bound is \(\lambda^{3/2+\varepsilon}\), and the trivial bound recorded in the notes is \(\lambda^{7/4+\varepsilon}\).
+
+The exponent \((n-2)/2\) is the size of the full sphere: the representation number \(r_n(\lambda)\) is already of that order on average, and for \(n=5\) the diagonal tuples give \(N_5(\lambda)\ge r_5(\lambda)\gg\lambda^{3/2}\). The \(\varepsilon\) cannot be removed from the conjecture by a power saving.
+
+
+\section{Previous results}
+
+Proved before this project: \(n=3\) (Bourgain--Rudnick--Sarnak, 2017) and \(n=4\) (Bourgain--Demeter, 2020, the paper cited above). The search through 5~December 2026 found no proof, claim, or restatement of the case \(n\ge 5\).
+
+The \(n=4\) argument uses local densities of \(4\times 4\) Gram matrices represented by the identity form. Those densities are quoted from Bourgain--Demeter, Int.\ Math.\ Res.\ Not.\ (2015), Propositions~4.2 and~4.6. The constructor records a gap at the prime \(2\): the Hensel step in that paper needs a Jacobian that vanishes identically at \(p=2\). The gap is in an input to the published \(n=4\) proof. It is not hidden below.
+
+
+\section{Our progress}
+
+\textbf{Label: claimed, audit pending.}
+
+The constructor claims the case \(n=5\), and a second proof of the case \(n=4\) that does not use the Chinese-remainder count of Bourgain--Demeter. A killer report says that every load-bearing step survives, including a \(2\)-adic lemma meant to replace the missing Jacobian. No hostile audit and no blind reconstruction are in the snapshot. There is no \texttt{AUDIT.md}. The claims are not proved.
+
+\begin{quote}
+\textbf{Claim.} For every \(\varepsilon>0\) and every integer \(\lambda\ge 1\),
+\[
+N_5(\lambda)\ll_\varepsilon\lambda^{3/2+\varepsilon}.
+\]
+The argument is unconditional modulo classical inputs that the constructor lists as cited: Siegel's mass formula for the pairs of signatures \((m,n)=(5,4)\) and \((5,2)\); point counts for quadrics over \(\mathbb{F}_p\); Banaszczyk's transference theorem; splitting of primes in quadratic fields; the divisor bound; Hermite and Smith forms over the \(p\)-adics.
+\end{quote}
+
+The steps, as claimed and not audited, are: reduce a close tuple to a Gram matrix; bound the number of representations of that Gram matrix by the mass formula and a local-density estimate that is uniform in the matrix and includes \(p=2\); away from a bad plane, bound the gcd of the last column by a character sum and transference; switch rows so that the bad planes of the several choices meet only on degenerate tuples; estimate the degenerate tuples (coincidences, rank \(2\) and \(3\)) by a lower-dimensional mass formula, a circle lemma, and a complement. The bookkeeping is aimed at \(\lambda^{3/2+\varepsilon}\).
+
+The killer's numerical counts, up to \(\lambda\) about \(4\cdot 10^6\), are consistent with this power and are not a proof. The \(2\)-adic lemma is part of the claim. It also supplies a substitute for the \(p=2\) input of the published \(n=4\) theorem; the constructor gives a separate \(n=4\) argument that does not rely on the gapped paragraph. Neither substitute has been audited.
+
+No compiled paper PDF for this claim is in the snapshot. The records are \texttt{source/targets/siegel-caps/CONSTRUCTOR.md} and \texttt{KILLER.md}.
+
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

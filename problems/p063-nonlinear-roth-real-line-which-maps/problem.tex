@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Nonlinear Roth on the real line: which maps $\alpha{}$?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "A nonlinear version of Roth's theorem for sets of positive density in the real line", J. Anal. Math. 50, 1988, 169--181. Link:  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_87_03/M_87_03_web.pdf} 
+\paragraph{Location.} final remarks, item (2) (IHES/M/87/03, PDF p. 15, printed p. 14)
+\paragraph{Year.} 1988.
+\paragraph{How the text was read.} IHES preprint (formula checked on the page image)
+\paragraph{Catalog heading.} Bourgain, J., "A nonlinear version of Roth's theorem for sets of positive density in the real line", J. Anal. Math. 50, 169-181 (1988) (zbMATH 0675.42010)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02796120}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Consider more generally, for $\alpha{}$ a smooth map from $\Re{}$ into itself, the bilinear operator T$_{\alpha{}}$(f,g) = $\int{}$ f(x+$\alpha{}$(y)) g(x+y) $\tau{}$(y) dy where $\tau{}$ is a fixed bump function. It may be interesting to decide when the compactness property, obtained here for $\alpha{}$(y) = y$^{2}$, holds. If $\alpha{}$(y) = y$^{t}$, t = 3,4,..., the previous considerations remain valid."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Consider more generally, for $\alpha{}$ a smooth map from $\Re{}$ into itself, the bilinear operator T$_{\alpha{}}$(f,g) = $\int{}$ f(x+$\alpha{}$(y)) g(x+y) $\tau{}$(y) dy where $\tau{}$ is a fixed bump function.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+For which maps $\alpha{}$ does the nonlinear Roth bilinear form have the compactness property?
+\end{question}
+The catalog's one-line summary of the same question is: For which maps $\alpha{}$ does the nonlinear Roth bilinear form have the compactness property?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Durcik--Guo--Roos, TAMS 371 (2019); Gaitan--Lie (2020).
+
+\paragraph{Catalog}
+J. Bourgain, "A nonlinear version of Roth's theorem for sets of positive density in the real line", J. Anal. Math. 50 (1988) 169--181, final remarks (2): "Consider more generally, for $\alpha{}$ a smooth map from $\Re{}$ into itself, the bilinear operator T$_{\alpha{}}$(f,g) = $\int{}$ f(x+$\alpha{}$(y)) g(x+y) $\tau{}$(...)". The question is for which $\alpha{}$ the compactness (Roth-type) property holds.
+\paragraph{Evidence}
+\begin{itemize}
+\item Polynomials: P. Durcik, S. Guo, J. Roos, "A polynomial Roth theorem on the real line", Trans. AMS 371 (2019) 6973--6993, arXiv:1704.01546.
+\item Non-flat smooth curves: A. Gaitan, V. Lie, "The boundedness of the (sub)bilinear maximal function along 'non-flat' smooth curves", arXiv:1903.11002 (J. Fourier Anal. Appl. 2020).
+\item Related smoothing inequalities: M. Christ, P. Durcik, J. Roos, Adv. Math. 390 (2021), arXiv:2008.10140; P. Durcik, J. Roos, "A new proof of an inequality of Bourgain", Math. Res. Lett. 31 (2024), arXiv:2210.01326.
+\item Linear $\alpha{}$ fails (Bourgain's 3-AP counterexample).
+\end{itemize}
+\paragraph{What remains}
+a characterization of the admissible $\alpha{}$, for example curves with flat points or infinitely many degeneracies, and sharp quantitative forms.
+\paragraph{Most recent source confirming openness}
+no source states a full characterization. The partial results above cover polynomial and "non-flat" classes only.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

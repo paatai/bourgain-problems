@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{HSP over F$_{q}$, quantum speed-up, noisy oracles}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Z. Garaev, S. V. Konyagin, I. E. Shparlinski, "On the hidden shifted power problem", SIAM J. Comput. 41 (2012); arXiv:1110.0812, 2011. Link:  \url{https://arxiv.org/abs/1110.0812} 
+\paragraph{Location.} final section ("Comments and Open Questions"), last three paragraphs.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Moubariz Z. Garaev, Sergei V. Konyagin, Igor E. Shparlinski, "On the Hidden Shifted Power Problem", SIAM J. Comput. 41 (2012) 1524-1557; arXiv:1110.0812v2 (2011-10-04)
+\paragraph{Link.} \url{https://arxiv.org/abs/1110.0812}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is also important for applications to pairing based cryptography to extend our results to arbitrary finite fields." ... "However analogues of many other results, such as Lemmas$\sim$\ref{lem:CillGar},$\sim$\ref{lem:ShkVyu} and$\sim$\ref{lem:TripleSums} are not known for arbitrary finite fields." ... "It is certainly natural to investigate how much speed-up quantum algorithms can provide in the case of a {\textbackslash it  classically\/} given oracle $\textbackslash Oes $ (that is, as in all results of this work)." ... "Finally, it is also interesting to consider similar problems in the case when the noisy'' oracles, which, with a certain probability, for a given input does not return any answer or even may return a wrong answer."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Hidden shifted power problem: arbitrary finite fields, quantum speed-up with a classical oracle, noisy oracles
+\end{question}
+The catalog's one-line summary of the same question is: Hidden shifted power problem: arbitrary finite fields, quantum speed-up with a classical oracle, noisy oracles.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: arXiv:1502.06631; Kopparty arXiv:2601.07137 (2026).
+
+\paragraph{Evidence}
+arbitrary F$_{q}$: Ivanyos-Karpinski-Santha-Saxena-Shparlinski, Algorithmica (2018), doi:10.1007/s00453-016-0273-1, arXiv:1502.06631 (interpolation and identity testing from f(x)$^{e}$ over general F$_{q}$, including randomized and quantum interpolation with O(d log q) queries); high-degree extensions and low-dimensional affine spaces: Shparlinski, J. Symbolic Comput. 64 (2014), doi:10.1016/j.jsc.2013.12.005, and Merai, arXiv:1907.02302 (2019). Noisy oracle in the special case e = (q-1)/2 (quadratic character): Kopparty, "Recovering polynomials over finite fields from noisy character values", arXiv:2601.07137 (Jan 2026): polynomial-time recovery of g with deg g = o(q$^{1/2}$) from chi(g(x)) with up to a constant fraction of errors ("This was previously unknown even for the case of no errors").
+\paragraph{What remains}
+finite-field analogues at full strength of the specific prime-field lemmas the authors cite (Cilleruelo-Garaev, Shkredov-Vyugin, triple sums); a quantum speed-up with a classically given oracle for general e; noisy oracles for general e.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

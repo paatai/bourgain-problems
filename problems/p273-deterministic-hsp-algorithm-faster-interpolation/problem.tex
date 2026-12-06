@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Deterministic HSP algorithm faster than interpolation}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Z. Garaev, S. V. Konyagin, I. E. Shparlinski, "On the hidden shifted power problem", SIAM J. Comput. 41 (2012) 1524-1557; arXiv:1110.0812, 2011. Link:  \url{https://arxiv.org/abs/1110.0812} 
+\paragraph{Location.} final section ("Comments and Open Questions"), first paragraph.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Moubariz Z. Garaev, Sergei V. Konyagin, Igor E. Shparlinski, "On the Hidden Shifted Power Problem", SIAM J. Comput. 41 (2012) 1524-1557; arXiv:1110.0812v2 (2011-10-04)
+\paragraph{Link.} \url{https://arxiv.org/abs/1110.0812}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Probably the most challenging question is to design a deterministic algorithm for the Hidden Shifted Power Problem which is faster than interpolation."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Deterministic algorithm for the Hidden Shifted Power Problem faster than interpolation
+\end{question}
+The catalog's one-line summary of the same question is: Deterministic algorithm for the Hidden Shifted Power Problem faster than interpolation.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Ivanyos-Karpinski-Santha-Saxena-Shparlinski arXiv:1502.06631.
+
+\paragraph{Evidence}
+Bourgain-Garaev-Konyagin-Shparlinski, SIAM J. Comput. 41 (2012), arXiv:1110.0812: deterministic algorithms in time about e$^{1+eps}$(log p)$^{O(1)}$ or e p$^{eps}$. Later work: Ivanyos-Karpinski-Santha-Saxena-Shparlinski, Algorithmica (2018), doi:10.1007/s00453-016-0273-1, arXiv:1502.06631: deterministic identity testing in time e$^{o(1)}$ when e = p$^{o(1)}$, and randomized/quantum interpolation with O(d log q) queries, but no deterministic recovery in time o(e); Karpinski-Merai-Shparlinski, J. Complexity (2018), arXiv:1708.09095 (identity testing from shifted powers).
+\paragraph{Most recent source confirming openness}
+Ivanyos et al. (2018) treat only identity testing and randomized/quantum interpolation; no deterministic o(e) recovery appears in any citing work through 2026.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Unbounded H$^{s}$ orbits / true growth for cubic NLS on T$^{2}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Problems in Hamiltonian PDE's", Geom. Funct. Anal., Special Volume GAFA 2000, Part I, 32-56, 2000. Link:  \url{https://doi.org/10.1007/978-3-0346-0422-2_2} 
+\paragraph{Location.} Section 5 (periodic boundary conditions), p. 43 (page given by the secondary sources)
+\paragraph{Year.} 2000.
+\paragraph{How the text was read.} secondary sources quoting it (named above)
+\paragraph{Catalog heading.} Bourgain, J., "Problems in Hamiltonian PDE's", Alon, N. (ed.) et al., GAFA 2000. Visions in mathematics---Towards 2000. Proceedings of a meeting, Tel Aviv, Israel, August 25--September 3, 1999. Part I. 32-56 (2000) (zbMATH 1050.35016)
+\paragraph{Link.} \url{https://zbmath.org/?q=an:1050.35016}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+SECONDARY. X. Chen, arXiv:2611.24906 (v3, Nov 2026): "In Section 5 of his survey of Hamiltonian PDE, Bourgain asked whether a solution of the periodic equation with data in $H^s$ can exhibit unbounded Sobolev growth and how fast the growth can be [6, p. 43]." M. Guardia and V. Kaloshin, arXiv:1205.5188: "This is an indication of absence of a polynomial growth and motivated Bourgain [Bou00b] to pose the following question: Are there solutions in dimension 2 or higher with unbounded growth of $H^s$-norm for $s > 1$?"
+\end{quote}
+
+\paragraph{Further quotation (PL-020).} Location: Section 9 "IVP for NLS with Periodic Boundary Conditions", after the theorem on global wellposedness (d = 1, 2, 3).
+\begin{quote}
+"Problem. True growth of Sobolev norms for $s > 1$ ? Remark: Possible powerlike growth in IVP for 1D nonlinear wave equations of the form [formula (9.3) not displayed in the HTML] where $B$ = [formula not displayed] + o(1) is a selfadjoint multiplier. No such examples are known for NLSs."
+\end{quote}
+
+\paragraph{Further quotation (MEM-005).} Location: \S{}5, p. 43 (per the secondary sources below; original not read)..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"In Section 5 of his survey of Hamiltonian PDE, Bourgain asked whether a solution of the periodic equation with data in $H^{s}$ can exhibit unbounded Sobolev growth and how fast the growth can be [6, p. 43]."
+  Secondary (M. Guardia, Z. Hani, E. Haus, A. Maspero, M. Procesi, "Strong nonlinear instability and growth of Sobolev norms near quasiperiodic finite-gap tori for the 2D cubic NLS equation", J. Eur. Math. Soc.): "Despite all that, Bourgain's question about solutions exhibiting (1.4) remains open on T d (however a positive answer holds for the cylindrical domain R$\times{}$T d , [HPTV15] )."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Kaloshin, arXiv:1205.5188: "This is an indication of absence of a polynomial growth and motivated Bourgain [Bou00b] to pose the following question: Are there solutions in dimension 2 or higher with unbounded growth of $H^s$-norm for $s > 1$?"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Growth of Sobolev norms for periodic NLS (cubic defocusing NLS on T$^{2}$): are there solutions with unbounded H$^{s}$ growth, and what is the true growth?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: CKSTT 2010; Guardia-Kaloshin JEMS 2015; X. Chen arXiv:2611.24906 (claimed).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Large finite growth: CKSTT, Invent. Math. 181 (2010); Guardia-Kaloshin, JEMS 17 (2015).
+\item Unbounded orbits on R x T$^{2}$: Hani-Pausader-Tzvetkov-Visciglia, Forum Math. Pi 3 (2015).
+\item X. Chen arXiv:2611.24906 (v3, Nov 2026, unrefereed): "For each finite $s>1$ we construct a solution of the defocusing cubic nonlinear Schr{\"{o}}dinger equation on the square two-torus with initial data in $H^s$ whose $H^s$ norm tends to infinity as $t\to+\infty$. The growth can be arbitrarily slow."
+\item Half-wave analogue: Chen arXiv:2609.24930.
+\end{itemize}
+\paragraph{What remains}
+\begin{itemize}
+\item Refereeing of Chen's claim.
+\item Irrational tori.
+\item The "true growth" part (fast growth rates; see P152).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

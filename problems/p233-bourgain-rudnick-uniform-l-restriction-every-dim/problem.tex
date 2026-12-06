@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain-Rudnick uniform L$^{2}$ restriction in every dimension}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Z. Rudnick, "Restriction of toral eigenfunctions to hypersurfaces", C. R. Acad. Sci. Paris 347 (2009); arXiv:0907.4824, 2009. Link:  \url{https://arxiv.org/abs/0907.4824} 
+\paragraph{Location.} Section 1, paragraph after Theorem 1 (d = 2, 3: c||phi||$_{2}$ <= ||phi||$_{L^2(Sigma)}$ <= C||phi||$_{2}$ for curved Sigma) and before Theorem 2 (d >= 4: exponent rho(d) < 1/6).
+\paragraph{Year.} 2009.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Zeev Rudnick, "Restriction of toral eigenfunctions to hypersurfaces", C. R. Math. Acad. Sci. Paris 347 (2009) 1249-1253; arXiv:0907.4824v2 (2009-07-28)
+\paragraph{Link.} \url{https://arxiv.org/abs/0907.4824}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is reasonable to believe that Theorem$\sim$\ref{thm 1} holds in any dimension, and one could further conjecture an upper bound without curvature assumptions. At this point, we may only state an improvement of the exponent $1/6$:"
+\end{quote}
+
+\paragraph{Further quotation (AX1-046).} Location: Section 1 (Introduction), Conjecture after Lemma IntLemma3.3 and the following paragraphs; Section 10 ("Higher Dimension"), first subsection..
+\begin{quote}
+"Extending the Main Theorem to arbitrary dimension $d$ remains unsettled at this point. We make the following \textbackslash begin {conjecture}\label{Conjecture} Let $d\geq 2$ be arbitrary and $\Sigma\subset\mathbb T^d$ a real analytic hypersurface. Then, for some constant $C_\Sigma$, all eigenfunctions $\textbackslash vp _\lambda$ of $\mathbb T^d$ satisfy \textbackslash be \label{eq23} \textbackslash Vert \textbackslash vp \_\textbackslash lambda \textbackslash Vert $_{L^2(\Sigma)}$ \textbackslash leq  C\_\textbackslash Sigma  \textbackslash Vert \textbackslash vp \_\textbackslash lambda \textbackslash Vert $_{2}$. \textbackslash ee  If moreover $\Sigma$ has nowhere vanishing curvature and $\lambda>\lambda_\Sigma$, for some $c_\Sigma>0$, also \textbackslash be \label{eq24} \textbackslash Vert  \textbackslash vp \_\textbackslash lambda \textbackslash Vert $_{L^2(\Sigma)}$ \textbackslash geq  c\_\textbackslash Sigma  \textbackslash Vert \textbackslash vp \_\textbackslash lambda \textbackslash Vert $_{2}$. \textbackslash ee  \textbackslash end {conjecture}" ... "As said earlier, even for $d=2$ and $\Sigma$ a straight line segment in $\mathbb T^2$, \eqref{eq23} remains open and is roughly equivalent with the arithmetic statement that the number of lattice points on an arc of size $\sqrt\lambda$ on the circle $|x|=\lambda$ is bounded by an absolute constant." ... "We are not able at the time of this writing to prove either Theorem$\sim$ \ref{Theorem1} or Theorem$\sim$\ref{Theorem2x} in dimension $\geq 4$."
+\end{quote}
+
+\paragraph{Further quotation (MEM-015).} Location: original not read..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"In particular, we verify the conjecture of Bourgain-Rudnick on $L^2$-restriction estimates for rational hyperplanes." Secondary (C. Zhang, Z. Zhu, arXiv:2606.08650): "In particular, they provide new progress toward a conjecture of Bourgain-Rudnick." Secondary (X. Wu, X. Xiao, arXiv:2610.23836): "The examples address a question asked by Bourgain-Rudnick \cite{BR11}, $\ldots{}$" Secondary (J. Toth, S. Zelditch, arXiv:1708.05754): "This gives a partial answer to a question of Bourgain-Rudnick of characterizing hypersurfaces $H$ on which a sequence of eigenfunctions vanishes."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Bourgain--Rudnick: uniform L$^{2}$ restriction bounds of toral eigenfunctions to (real-analytic, curved) hypersurfaces in every dimension
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain--Rudnick: uniform L$^{2}$ restriction bounds of toral eigenfunctions to (real-analytic, curved) hypersurfaces in every dimension.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Bourgain-Rudnick, GAFA 22 (2012); Demeter arXiv:2611.29806 (paraboloid in T$^{4}$).
+
+\paragraph{Evidence}
+d = 2, 3 (and partial results in higher d): J. Bourgain, Z. Rudnick, GAFA 22 (2012) 878-937, arXiv:1105.0018. New in four dimensions: C. Demeter, "On the Bourgain-Rudnick eigenfunction restriction conjecture in four dimensions", arXiv:2611.29806 (Nov 2026, unrefereed): "a uniform upper L$^{2}$ bound for eigenfunctions of the four-dimensional flat torus on the compact paraboloid P$^{3}$", via the Du-Zhang fractal restriction theorem. Related restriction bounds: Zhang-Zhu arXiv:2606.08650 (2026).
+\paragraph{What remains}
+general curved real-analytic hypersurfaces in T$^{d}$ for d >= 4 (Demeter treats one model surface in d = 4 and lists "further possible extensions"); matching lower bounds.
+\paragraph{Most recent source confirming openness}
+Demeter (Nov 2026), whose title and abstract present the four-dimensional paraboloid case as progress on the conjecture.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

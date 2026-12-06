@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{A.c. Furstenberg measure for Anderson-Bernoulli at small lambda}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "On the Furstenberg measure and density of states for the Anderson-Bernoulli model at small disorder", J. Anal. Math. 117 (2012); arXiv:1101.2148, 2011. Link:  \url{https://arxiv.org/abs/1101.2148} 
+\paragraph{Location.} Section 0 (Summary); Section 5 ("Further comments"), first paragraph.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, "On the Furstenberg measure and density of states for the Anderson-Bernoulli model at small disorder", J. Anal. Math. 117 (2012) 273-295; arXiv:1101.2148v1 (2011-01-11)
+\paragraph{Link.} \url{https://arxiv.org/abs/1101.2148}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Related is the question whether the Furstenberg measure on projective space is absolutely continuous when $\lambda$ is small (or even better)." ... "If one aims at going further and prove the Lipschitz regularity of the IDS, it seems reasonable to prove that the Furstenberg measures on the projective line $P_1(\textbackslash Bbb  R)\simeq \textbackslash Bbb  T$ are at least absolutely continuous.  This is far from an obvious issue."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Absolute continuity of the Furstenberg measure for Anderson-Bernoulli cocycles at small lambda
+\end{question}
+The catalog's one-line summary of the same question is: Absolute continuity of the Furstenberg measure for Anderson-Bernoulli cocycles at small lambda.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Bourgain arXiv:1307.6867 (special lambda); Kittle arXiv:2305.05757 (criterion).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain, GAFA 24 (2014) (arXiv:1307.6867, full text): C$^{k}$ Furstenberg density for special algebraic $\lambda{}$: "if $\lambda{}${}$^{-1}$ is a sufficiently large Pisot number ... the Furstenberg measure is absolutely continuous with C$^{k}$-density".
+\item Bourgain arXiv:1101.2148: dimension $\to{}$ 1 for generic $\lambda{}$.
+\item Kittle arXiv:2305.05757 (full text, Theorem 1.6) gives a general criterion for finitely supported, Zariski-dense, ($\alpha{}${}$_{0}$,t)-non-degenerate $\mu{}$ with M$_{\mu{}}$ < $\infty{}$: if h$_{R}$W/$\chi{}$ > C max(1, log(log M$_{\mu{}}$ / h$_{R}$W))$^{2}$, then the Furstenberg measure is absolutely continuous. Kittle does not mention Anderson-Bernoulli.
+\end{itemize}
+\paragraph{What remains}
+a.c. for generic small $\lambda{}$; more algebraic $\lambda{}$.
+\paragraph{Worker's note}
+for A-B at small $\lambda{}$ one has $\chi{}$ $\sim$ c$\lambda{}${}$^{2}$ (Figotin-Pastur), h$_{R}$W <= log 2, and for algebraic (E, $\lambda{}$) log M$_{\mu{}}$ is controlled by heights. So Kittle's condition plausibly holds for many algebraic (E, $\lambda{}$) with $\lambda{}$ small and moderate height. To check: h$_{R}$W bounded below, non-degeneracy, and energies away from anomalies.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

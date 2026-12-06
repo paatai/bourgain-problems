@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Improving the n log n covering estimate (weak (1,1) for convex bodies)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as ZA-048 (b), the survey IHES/M/86/17; also ICM 1986, p. 874 (quoted in PL-008). Link: as ZA-048 (b)
+\paragraph{Location.} \S{}8, after Proposition 8.3, p. 16
+\paragraph{Year.} 1986.
+\paragraph{How the text was read.} IHES preprint (image-checked)
+\paragraph{Catalog heading.} J. Bourgain, "Some recent discoveries related to high dimensional convex symmetric bodies", preprint IHES/M/86/17, April 1986 (survey).
+\paragraph{Link.} \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_86_17/M_86_17_web.pdf}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"(2) $\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*}\le C\,n\log n$ (C = constant) and $I_j=B_j\setminus(B_1\cup\cdots\cup B_{j-1})$ . One could hope to improve the second inequality." (image-checked; $B_j^*$ is the ball with the same centre and n-fold radius)
+\end{quote}
+
+\paragraph{Further quotation (PL-008).} Location: p. 874, after Theorem 2 ($C_{1,\infty}(B)\le Cn\log n$, Stein-Str{\"{o}}mberg) and Lemma 4.
+\begin{quote}
+Lemma 4 ends with "$\sum_{j=1}^N \frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*} \le C n\log n$ (2.13) ($C$ = constant) where $I_j = B_j\backslash(B_1\cup\cdots\cup B_{j-1})$." followed by: "One might hope to improve the estimate (2.13)." (image-checked; $B_j^*$ is the ball with the same center and n-fold radius)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Improving the n log n covering estimate behind the weak (1,1) bound
+\end{question}
+The catalog's one-line summary of the same question is: Improving the n log n covering estimate behind the weak (1,1) bound.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BMSW arXiv:1812.00153; Spector--Stockdale arXiv:2609.05377.
+
+\paragraph{Catalog}
+Bourgain, survey IHES/M/86/17 \S{}8 (also ICM 1986 p. 874): "(2) $\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*}\le C\,n\log n$ ... One could hope to improve the second inequality."
+\paragraph{Evidence}
+\begin{itemize}
+\item J. Bourgain, M. Mirek, E. M. Stein, B. Wr{\'{o}}bel, arXiv:1812.00153 (survey, 2018), \S{}3: [TeX] "In \cite{SteinStro} the third author and Str\"omberg proved that for general symmetric convex bodies $G\subset\textbackslash RR ^d$ one has ... $C_1(d,G)\le Cd\log d$ ... This is the best known result to date".
+\item For Euclidean balls, Stein--Str{\"{o}}mberg's O(d) has now been improved (claimed) to O($\sqrt{}$d log d) by Spector--Stockdale, arXiv:2609.05377 (Sept 2026; see P418). That proof goes through the heat semigroup, not through the covering estimate.
+\item For cubes the weak (1,1) constant is $\gtrsim{}$ d$^{1/4}$ (Iakovlev--Str{\"{o}}mberg, per 1812.00153), so no dimension-free covering bound can hold for all bodies.
+\end{itemize}
+\paragraph{What remains}
+any o(n log n) bound for general symmetric convex bodies, or an improved covering inequality (2).
+\paragraph{Most recent source confirming openness}
+Spector--Stockdale, arXiv:2609.05377 (2026): [TeX] "to our knowledge, the order of growth in the general $O(n)$ Euclidean ball weak-type $(1,1)$ upper bound has not previously improved, and no lower bound diverging with the dimension is known." This concerns balls; for general bodies, 1812.00153 (2018) says d log d is "the best known result to date".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

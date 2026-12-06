@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Hooley's Pell conjecture, alpha > 1/2}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "A remark on solutions of the Pell equation", arXiv:1311.5911, 2013 (also J. Bourgain, "On quadratic irrationals with bounded partial quotients", arXiv:1311.5909, Remark 1). Link: https://arxiv.org/abs/1311.5911
+\paragraph{Location.} arXiv:1311.5911, Section 0 (Introduction), (0.2)-(0.5); end of Section 3, (3.30). arXiv:1311.5909, Remark 1, (1.2).
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, "A remark on solutions of the Pell equation"; arXiv:1311.5911v1 (2013-11-22)
+\paragraph{Link.} \url{https://arxiv.org/abs/1311.5911}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"For \$0<\textbackslash{}ve\_0\textbackslash{}leq\textbackslash{}alpha\textbackslash{}leq \textbackslash{}frac 12\$, Hooley established the asymptotic formula \textbackslash{}be\textbackslash{}label\{0.3\} S\^{}f(x, \textbackslash{}alpha)\textbackslash{}sim \textbackslash{}frac \{4\textbackslash{}alpha\^{}2\}\{\textbackslash{}pi\^{}2\} x\^{}\{\textbackslash{}frac 12\} (\textbackslash{}log x)\^{}2 \textbackslash{}text \{ for \} x\textbackslash{}to\textbackslash{}infty \textbackslash{}ee (see also Theorem A in \textbackslash{}cite \{F\}). For \$\textbackslash{}alpha >\textbackslash{}frac 12\$, he went on making several further conjectures on the size of this set, in particular the behavior. \textbackslash{}be\textbackslash{}label\{0.4\} S\^{}f(x, \textbackslash{}alpha)\textbackslash{}sim B(\textbackslash{}alpha) x\^{}\{\textbackslash{}frac 12\} (\textbackslash{}log x)\^{}2 \textbackslash{}ee with \textbackslash{}be\textbackslash{}label\{0.5\} B(\textbackslash{}alpha)= \textbackslash{}begin\{cases\} \&\textbackslash{}frac 4\{\textbackslash{}pi\^{}2\} \textbackslash{}Big(\textbackslash{}alpha -\textbackslash{}frac 14\textbackslash{}Big) \textbackslash{}text \{ for \} \textbackslash{}frac 12 <\textbackslash{}alpha\textbackslash{}leq 1\textbackslash{}\textbackslash{} \&\textbackslash{}frac 4\{\textbackslash{}pi\^{}2\} \textbackslash{}Big(\textbackslash{}alpha -\textbackslash{}frac 14\textbackslash{}Big) +\textbackslash{}frac 1\{18\textbackslash{}pi\^{}2\}(\textbackslash{}alpha - 1)\^{}2 \textbackslash{}text \{ for \} 1\textbackslash{}leq \textbackslash{}alpha \textbackslash{}leq \textbackslash{}frac 52\textbackslash{}\textbackslash{} \&\textbackslash{}frac 4\{\textbackslash{}pi\^{}2\}\textbackslash{}Big(\textbackslash{}alpha -\textbackslash{}frac 14\textbackslash{}Big)+\textbackslash{}frac 1\{6 \textbackslash{}pi\^{}2\}\textbackslash{}Big(\textbackslash{}alpha - \textbackslash{}frac 74\textbackslash{}Big) \textbackslash{}text \{ for \} \textbackslash{}alpha >\textbackslash{}frac 52. \textbackslash{}end\{cases\} \textbackslash{}ee" where \$S\^{}f(x, \textbackslash{}alpha) =|\textbackslash{}\{(\textbackslash{}ve\_D, D); 2\textbackslash{}leq D\textbackslash{}leq x, D \textbackslash{}text \{ non square and \$\textbackslash{}ve\_D\textbackslash{}leq D\^{}\{\textbackslash{}frac 12+\textbackslash{}alpha\}\textbackslash{}\}|\$\}\$.
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Hooley's conjecture on the size of fundamental solutions of the Pell equation (alpha > 1/2)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Xi arXiv:1704.04916.
+
+\begin{quote}
+- Evidence:
+  - Fouvry's lower bound for 1/2 <= alpha <= 1.
+  - Bourgain, arXiv:1311.5911: an improvement near 1/2.
+  - Xi, arXiv:1704.04916 (Compositio Math. 154 (2018) 2379-2402): improved lower bounds for alpha in [1/2, 1]. The
+    asymptotics are not proved.
+  - Dousselin, arXiv:2408.01401 (Trans. AMS, DOI 10.1090/tran/9568): only 0 < alpha < 1/2.
+- Searches done: S2 citers of arXiv:1311.5911 (11); `abs:"Pell equation" AND abs:"fundamental solution" AND
+  (abs:Hooley OR abs:Fouvry OR abs:size)`.
+- Most recent source confirming openness: Xi 2018 abstract, "certain lower bounds are obtained, improving previous
+  results of Fouvry". These are lower bounds only.
+- Attackability: 2 (a quantitative lower-bound improvement near 1/2 is conceivable).
+
+
+<a id="p333"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

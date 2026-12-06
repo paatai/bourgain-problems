@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Dimension-free discrete maximal bounds for B$^{q}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Mirek, E. M. Stein, B. Wr{\'{o}}bel, "Dimension-free estimates for discrete Hardy-Littlewood averaging operators over the cubes in Z$^{d}$", Amer. J. Math. 141 (2019) 857--905; arXiv:1804.07679, 2018. Link:  \url{https://arxiv.org/abs/1804.07679} 
+\paragraph{Location.} \S{}1, after Theorem thm:9 (l.351--361)
+\paragraph{Year.} 2018.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mariusz Mirek, Elias M. Stein, B{\l}a{\.{z}}ej Wr{\'{o}}bel, "Dimension-free estimates for discrete Hardy-Littlewood averaging operators over the cubes in $\mathbb Z^d$", Amer. J. Math. 141 (2019) 857--905; arXiv:1804.07679v2 (2018-04-20)
+\paragraph{Link.} \url{https://arxiv.org/abs/1804.07679}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Theorem \ref{thm:9} shows that the question about the dimension-free estimates in the discrete setting for the Hardy-Littlewood maximal functions is much more delicate and there is no obvious conjecture to prove.  So, it is interesting to know whether we can expect bounds independent of the dimension on $\ell^p(\textbackslash ZZ ^d)$ with $p\in(1, \infty)$ for the discrete maximal function $\sup_{t>0}|\mathcal M_t^{B^q}f|$, where $B^q$ is a ball as in \eqref{eq:114} with $q\in[1, \infty)$. This question is considerably harder due to the lack of reasonable error estimates depending on $d$ for the number of lattice points in the sets $B^q$ and new methods will surely need to be invented.  Therefore, even the $\ell^2$ theory is very intriguing."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item So, it is interesting to know whether we can expect bounds independent of the dimension on $\ell^p(\textbackslash ZZ ^d)$ with $p\in(1, \infty)$ for the discrete maximal function $\sup_{t>0}|\mathcal M_t^{B^q}f|$, where $B^q$ is a ball as in \eqref{eq:114} with $q\in[1, \infty)$.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Discrete dimension-free maximal bounds for $\ell{}${}$^{q}$ balls B$^{q}$, q $\in{}$ [1, $\infty{}$)
+\end{question}
+The catalog's one-line summary of the same question is: Discrete dimension-free maximal bounds for $\ell{}${}$^{q}$ balls B$^{q}$, q $\in{}$ [1, $\infty{}$).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Mao arXiv:2609.10083; Kosz-Niksinski-Wrobel arXiv:2604.15844.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item q = 2 is solved (2026, three concurrent preprints):
+\item Mao, arXiv:2609.10083: "bounded on l$^{p}$(Z$^{d}$), for every 1<p$\le{}\infty{}$, with a constant independent of the dimension. In particular, this resolves a question of E.M. Stein";
+\item Jin-Su, arXiv:2609.08433;
+\item Hormozi-Niksinski-Wrobel, arXiv:2609.10763.
+\item q = 1 (cross-polytopes): Kosz-Niksinski-Wrobel, arXiv:2604.15844. They prove all l$^{p}$ for radii R > C d$^{3/2}$, the full maximal function on l$^{2}$ for R <= d$^{1-eps}$, and the dyadic maximal function for all radii.
+\item General q:
+\item Kosz-Mirek-Plewa-Wrobel, arXiv:2010.07379: scales t >= C$_{q}$ d, q in [2, infinity);
+\item Niksinski, arXiv:2410.23993: dyadic, p >= 2, q >= 2;
+\item Niksinski, arXiv:2608.17302: dyadic and small-scale bounds for 1-symmetric bodies.
+\item The cubes case q = infinity (outside this question) is done for all p > 1: Mirek-Szarek-Wrobel, arXiv:2609.24030.
+\end{itemize}
+\paragraph{What remains}
+\begin{itemize}
+\item full (non-dyadic) maximal bounds for B$^{q}$ with q not in {2, infinity}, on all l$^{p}$, p > 1;
+\item for q = 1, intermediate radii d$^{1-eps}$ < R < C d$^{3/2}$ and p $\neq{}$ 2 at small radii.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Hormozi-Niksinski-Wrobel 2026 (TeX introduction): Niksinski "conjectured an analogue of Stein's question for 1-symmetric convex bodies". They add: "It seems unlikely that the methods of our work, without significant new ideas, can be used towards attacking the aforementioned conjecture".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Nearest-neighbour spacing on the sphere is exponential}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, P. Sarnak, Z. Rudnick, "Local statistics of lattice points on the sphere", Contemp. Math. 661 (2016); arXiv:1204.0134 (v3), 2012. Link:  \url{https://arxiv.org/abs/1204.0134} 
+\paragraph{Location.} Section 1, subsection "Nearest neighbour statistics": the unnumbered Conjecture, plus Corollary cor:absolute continuity.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Peter Sarnak, Ze{\'{e}}v Rudnick, "Local statistics of lattice points on the sphere", in: Modern Trends in Constructive Function Theory, Contemp. Math. 661 (2016) 269-282; arXiv:1204.0134v3 (2012-03-31)
+\paragraph{Link.} \url{https://arxiv.org/abs/1204.0134}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Based on this and numerical experiments (see figure$\sim$\ref{hist10000001}) we conjecture: \textbackslash begin {conjecture} As $n\to \infty$ along square-free integers, $n\neq 7\bmod 8$, \textbackslash begin {equation} \textbackslash mu (\^\textbackslash vE (n)) \textbackslash to  e$^{-x}$dx \;. \textbackslash end {equation} \textbackslash end {conjecture}"
+\end{quote}
+
+\paragraph{Further quotation (AX3-031).} Location: \S{}1, subsection "Nearest neighbour statistics" (l.353--361).
+\begin{quote}
+"Based on this and on  numerical experiments we conjecture: \textbackslash begin {conjecture} As $n\to \infty$ along square-free integers, $n\neq 7\bmod 8$, \textbackslash begin {equation*} \textbackslash mu (\^\textbackslash vE (n)) \textbackslash to  e$^{-x}$dx \;. \textbackslash end {equation*} \textbackslash end {conjecture}"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Nearest-neighbour spacing distribution of lattice points on the sphere is exponential
+\end{question}
+The catalog's one-line summary of the same question is: Nearest-neighbour spacing distribution of lattice points on the sphere is exponential.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BRS arXiv:1606.05880; Kurlberg-Lester, Invent. Math. (2025).
+
+\paragraph{Evidence}
+Bourgain-Rudnick-Sarnak, arXiv:1606.05880 (Conjecture 1.4) and arXiv:1204.0134: under GRH every weak limit nu of the spacing measures satisfies nu <= c$_{4}$ dx (Corollary 1.5), so the points are not rigid. Wooley arXiv:1302.1454 sharpens a nearest-neighbour conclusion for almost all n (via Linnik's microsquares). The two-dimensional analogue is now known along a density-one sequence of radii: Kurlberg-Lester, "Poisson spacing statistics for lattice points on circles", Invent. Math. (2025), arXiv:2112.08522; nothing comparable on the 2-sphere.
+\paragraph{Most recent source confirming openness}
+Kurlberg-Lester (Invent. Math. 2025), introduction: "Bourgain, Rudnick, and Sarnak [7] initiated the study of the spacing of lattice points lying on the sphere and conjectured that their nearest neighbor spacing is Poissonian".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

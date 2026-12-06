@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{BGS saturation number r$_{0}$ = t}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Gamburd, P. Sarnak, "Affine linear sieve, expanders, and sum-product", Invent. Math. 179 (2010) 559-644, 2010. Link:  \url{https://doi.org/10.1007/s00222-009-0225-3} 
+\paragraph{Location.} Section 1, Conjecture 1.4, p. 562.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} journal pdf (open access); the symbol $\Lambda{}$ is lost in the PDF text layer and restored here
+\paragraph{Catalog heading.} Bourgain, Jean; Gamburd, Alex; Sarnak, Peter, "Affine linear sieve, expanders, and sum-product", Invent. Math. 179, No. 3, 559-644 (2010) (zbMATH 1239.11103)
+\paragraph{Link.} \url{https://doi.org/10.1007/s00222-009-0225-3}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Conjecture 1.4 Let G $\subset{}$ GL$_{n}$ be connected, simply connected, absolutely almost simple and defined over Q. Let $\Lambda{}$ be a subgroup of G $\cap{}$ GL$_{n}$(Z) such that G = Zcl($\Lambda{}$). Fix f $\in{}$ Q[G] which is neither a unit nor zero and which factors into t irreducibles in Q[G]. Let O = $\Lambda{}$ (in the affine space of n $\times{}$ n matrices) and assume that (O, f) is primitive. Then r$_{0}$(O, f) = t."
+\end{quote}
+
+\paragraph{Further quotation (LD-050).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"Three of these families are instances of a conjecture by Bourgain, Gamburd and Sarnak regarding prime points in orbits of simple algebraic groups." (arXiv:1707.04746 abs)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Conjecture 1.4 Let G $\subset{}$ GL$_{n}$ be connected, simply connected, absolutely almost simple and defined over Q.
+\item Let $\Lambda{}$ be a subgroup of G $\cap{}$ GL$_{n}$(Z) such that G = Zcl($\Lambda{}$).
+\item Let O = $\Lambda{}$ (in the affine space of n $\times{}$ n matrices) and assume that (O, f) is primitive.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+BGS Conjecture 1.4: saturation number r$_{0}$(O,f) = t
+\end{question}
+The catalog's one-line summary of the same question is: BGS Conjecture 1.4: saturation number r$_{0}$(O,f) = t.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BGS Invent. Math. 179 (2010); Horesh-Nevo arXiv:1707.04746.
+
+\paragraph{Evidence}
+Bourgain-Gamburd-Sarnak, Invent. Math. 179 (2010) 559-644, prove finite saturation (r$_{0}$ < infinity) for many orbits but not r$_{0}$ = t; the conjecture is a Schinzel-type statement for orbits (contains twin-prime-strength cases). Partial: Horesh-Nevo arXiv:1707.04746 (2017) prove Zariski density of prime points (r$_{0}$ = t) for several families (matrices of fixed determinant / norm forms with coordinate functions, via Vinogradov-Vaughan type methods); "three of these families are instances of a conjecture by Bourgain, Gamburd and Sarnak". Salehi Golsefidy-Sarnak (JAMS 26 (2013)) extend finite saturation to general (non-simply-connected) groups. No proof of r$_{0}$ = t for any genuinely thin orbit.
+\paragraph{What remains}
+the conjecture in general; in particular any thin (infinite-index) orbit with r$_{0}$(O,f) = t.
+\paragraph{Most recent source confirming openness}
+Kontorovich-Lagarias arXiv:1808.03235 (2018) treat saturation only heuristically; Sarkar arXiv:2606.18674 (2026) gives spectral gap/almost-prime inputs only; no source claims the conjecture.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

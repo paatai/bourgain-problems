@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Lehmer parity OP3: parity bias for large s}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, T. Cochrane, J. Paulhus, C. Pinner, "On the parity of k-th powers modulo p. A generalization of a problem of Lehmer", Acta Arith. 147 (2011) 173-203, 2011. Link:  \url{https://doi.org/10.4064/aa147-2-6} 
+\paragraph{Location.} Section 1, "Open problem 3", p. 178.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} journal pdf (IMPAN free download)
+\paragraph{Catalog heading.} Bourgain, Jean; Cochrane, Todd; Paulhus, Jennifer; Pinner, Christopher, "On the parity of $k$-th powers modulo $p$. A generalization of a problem of Lehmer", Acta Arith. 147, No. 2, 173-203 (2011) (zbMATH 1239.11106)
+\paragraph{Link.} \url{https://doi.org/10.4064/aa147-2-6}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Open problem 3. How large can s be and still have a disproportionate number of even or odd values in the set of k-th powers? This has direct implications on a lower bound for $\Phi{}$(k). Indeed, if (k$_{n}$, p$_{n}$) is a sequence of exponents k$_{n}$ and prime moduli p$_{n}$ $\to{}$ $\infty{}$ such that N$_{k_n}$ $\nrightarrow{}$ p$_{n}$/4, then $\Phi{}$(k$_{n}$)/p$_{n}$ $\nrightarrow{}$ 0."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+How large can s be and still have a disproportionate number of even or odd values in the set of k-th powers?
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Lehmer parity, Open problem 3: largest s with a parity bias among k-th powers.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BCPP, Acta Arith. 147 (2011).
+
+\paragraph{Evidence}
+Bourgain-Cochrane-Paulhus-Pinner, Acta Arith. 147 (2011) 173-203, doi:10.4064/aa147-2-6: a parity bias (N$_{k}$ not $\sim$ p/4) along a sequence forces Phi(k$_{n}$)/p$_{n}$ not -> 0, so bias can only occur for s <= p$^{c/log log p}$; biased examples exist at s $\sim$ log p. No later construction or upper bound found. Note: a bias at s = (log p)$^{A}$ with A > 1 would contradict the Montgomery-Vaughan-Wooley-type bound Phi(k) << sqrt(dp log p), so constructions beyond s $\sim$ log p are not expected.
+\paragraph{Most recent source confirming openness}
+none after 2011; see Kowalski arXiv:2401.04756 (2024) for the openness of the underlying small-subgroup Gauss-sum problem (P259).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

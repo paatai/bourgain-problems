@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Skew-shift: positive Lyapunov exponent and localization at all couplings}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "On quasi-periodic lattice Schr{\"{o}}dinger operators", Discrete Contin. Dyn. Syst. 10 (2004) 75--88 (doi:10.3934/dcds.2004.10.75); also J. Bourgain, Russian Math. Surveys 59:2 (2004) 231--246. Link:  \url{https://doi.org/10.3934/dcds.2004.10.75} 
+\paragraph{Location.} DCDS \S{}5 (p. 80); RMS \S{}2 after (2.2), p. 237
+\paragraph{Year.} 2004.
+\paragraph{How the text was read.} journal pdf (DCDS open site; Math-Net.Ru English)
+\paragraph{Catalog heading.} Bourgain, Jean, "On quasi-periodic lattice Schr{\"{o}}dinger operators", Discrete Contin. Dyn. Syst. 10, No. 1-2, 75-88 (2004) (zbMATH 1059.35091)
+\paragraph{Link.} \url{https://doi.org/10.3934/dcds.2004.10.75}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+DCDS: "(Models such as (5.2) were studied by Fishman and coauthors, who conjectured (and provided certain numerical and analytical evidence in it's favor, see [B-F]) that the spectral behaviour of (5.2) is however quite different, in that there is typically AL for any $\lambda{}$ > 0 (also if $\lambda{}$ is small).)" RMS: "It has been conjectured (with some numerical evidence (W. Schlag, private communication)) that the spectral behaviour of (2.2) is however quite different, and it is unclear whether or not this operator is typically AL for any $\lambda{}$ > 0 (or if $\lambda{}$ is small)."
+\end{quote}
+
+\paragraph{Further quotation (MEM-003).} Location: original not read..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"The key problem of positive Lyapunov exponents for any disorder for the skew shift remains open."
+  Secondary (arXiv:2606.23316, 2026): "A central conjecture for this model, as outlined in B1 , posits the positivity of the Lyapunov exponent and the occurrence of Anderson localization for all coupling strengths $\lambda$."
+  Secondary (arXiv:1904.08871, Conjecture 1): "Let $\omega$ be irrational. For every $\lambda>0$ and every $E\in\mathbb{R}$, it holds that $L(\lambda,E)>0.$"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Skew-shift Schr{\"{o}}dinger operators: positive Lyapunov exponent and Anderson localization at small (all) coupling
+\end{question}
+The catalog's one-line summary of the same question is: Skew-shift Schr{\"{o}}dinger operators: positive Lyapunov exponent and Anderson localization at small (all) coupling.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Wang-Peng-Piao arXiv:2606.23316 (2026, large coupling only).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Positivity and localization are known only for large coupling, or with frequency/parameter exclusions: Bourgain-Goldstein-Schlag CMP 220 (2001); K. Tao arXiv:1712.07900; Han-Lemm-Schlag (2018); Kruger arXiv:1206.1362 (special examples).
+\item The conjecture that L(E) > 0 for all coupling $\lambda{}$ $\neq{}$ 0 (and all E) is open.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Wang-Peng-Piao arXiv:2606.23316 (2026). They obtain positivity only "for frequencies in a fixed vector Diophantine class and sufficiently large coupling".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{half-size coalitions for sparse Boolean functions}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, J. Kahn, G. Kalai, "Influential coalitions for Boolean functions", arXiv:1409.3033, 2014. Link:  \url{https://arxiv.org/abs/1409.3033} 
+\paragraph{Location.} Section 2, subsection "Two problems", Question (prop5).
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Jeff Kahn, Gil Kalai, "Influential coalitions for Boolean Functions"; arXiv:1409.3033v1 (2014-09-10)
+\paragraph{Link.} \url{https://arxiv.org/abs/1409.3033}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The influence of sets of half the variables is of special interest: \textbackslash begin {question}\label{prop5} Given $\mathbb E f \ll 1$ what can be said about the maximum of $J_S^+(f)$ for $|S|=n/2$? What is the smallest $t$ such that for each $f$ with $\mathbb E f=t$ there is some $S$ of size $n/2$ with $J_S^+(f) \ge 1/2 ?$ \textbackslash end {question}"
+\end{quote}
+
+\paragraph{Further quotation (E3-prop5).} Location: not recorded.
+\begin{quote}
+"Given $\mathbb E f \ll 1$ what can be said about the maximum of
+  $J_S^+(f)$ for $|S|=n/2$? What is the smallest $t$ such that for each $f$ with $\mathbb E f=t$ there is some
+  $S$ of size $n/2$ with $J_S^+(f) \ge 1/2 ?$"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+"The influence of sets of half the variables is of special interest: \textbackslash begin {question}\label{prop5} Given $\mathbb E f \ll 1$ what can be said about the maximum of $J_S^+(f)$ for $|S|=n/2$?
+\end{question}
+\begin{question}
+What is the smallest $t$ such that for each $f$ with $\mathbb E f=t$ there is some $S$ of size $n/2$ with $J_S^+(f) \ge 1/2 ?$ \textbackslash end {question}"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Influence of coalitions of half the variables for sparse Boolean functions.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BKK, Theory of Computing 20 (2024), Question 2.2 (deep-status pointer).
+
+\paragraph{Deep-status pointer}
+catalog/status$_{e}$arly.md, entry E3-prop5 (verdict copied). No later work found. Worker notes there bound the threshold t*$_{h}$alf between 2$^{-0.189n}$ (Hamming balls) and n$^{-omega(1)}$ (BKK Thm 1.3).
+\paragraph{Most recent source confirming openness}
+Bourgain-Kahn-Kalai, Theory of Computing 20 (2024), art. 4, Question 2.2: "What is the smallest t such that for each f with mu(f) = t there is some S of size n/2 with J+$_{S}$(f) >= 1/2?"
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Eigenvalue doubling, 2D quantum walks}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, F. A. Grunbaum, L. Velazquez, J. Wilkening, "Quantum recurrence of a subspace and operator-valued Schur functions", arXiv:1302.7286 (Comm. Math. Phys. 329 (2014)), 2013. Link:  \url{https://arxiv.org/abs/1302.7286} 
+\paragraph{Location.} Section 4.2 ("Site recurrence in two dimensions"), last paragraph before Appendix A, after the table of eigenvalues.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} J. Bourgain, F. A. Gr{\"{u}}nbaum, L. Vel{\'{a}}zquez, J. Wilkening, "Quantum recurrence of a subspace and operator-valued Schur functions"; arXiv:1302.7286v1 (2013-02-28)
+\paragraph{Link.} \url{https://arxiv.org/abs/1302.7286}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Each of these two-dimensional coined walks has a constant coin and no boundary conditions; thus, the site return probability operator $\textbackslash bs {R}=\textbackslash bs {R}_x$ is independent of the site $x$. The computation of its eigenvalues reveals a curious doubling effect: there is always an eigenvalue with multiplicity two." ... [table: Square/$C_G^4$: 0.6593, 0.4069, 0.4069, 0.2878; Square/$C_F^4$: 0.5517, 0.3882, 0.3882, 0.2880; Hexagonal/$C_G^3$: 0.8017, 0.2411, 0.2411; Hexagonal/$C_0^3$: 0.6365, 0.6365, 0.5462] ... "This points to a general property whose explanation and implications deserve future research."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Doubling of eigenvalues of the site return-probability operator for 2D coined quantum walks
+\end{question}
+The catalog's one-line summary of the same question is: Doubling of eigenvalues of the site return-probability operator for 2D coined quantum walks.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: targets/candidates/qw$_{d}$oubling/SCOUT.md.
+
+\paragraph{Evidence}
+verdict copied from targets/candidates/qw$_{d}$oubling/SCOUT.md. Literature status: STILL OPEN; no paper explains or refutes the observation. The scout explains the doubling by a symmetry lemma. The remaining item is the simplicity of R for generic coins, which needs a computer-assisted proof.
+\paragraph{Most recent source confirming openness}
+the scout file found no paper explaining or refuting the observation (no quote available).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

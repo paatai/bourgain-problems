@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain-Chang Prop. 8 for complex A with small|A.A|}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M.-C. Chang, "Sum-product theorems in algebraic number fields", J. Anal. Math. 109 (2009) 253-277, 2009. Link:  \url{https://doi.org/10.1007/s11854-009-0033-0} 
+\paragraph{Location.} Section 0, paragraph after Proposition 10 (with Theorem 11 stated earlier in Section 0).
+\paragraph{Year.} 2009.
+\paragraph{How the text was read.} preprint on coauthor's page
+\paragraph{Catalog heading.} Bourgain, Jean; Chang, Mei-Chu, "Sum-product theorems in algebraic number fields", J. Anal. Math. 109, 253-277 (2009) (zbMATH 1246.11021)
+\paragraph{Link.} \url{https://doi.org/10.1007/s11854-009-0033-0}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Theorem 11. Let A $\subset{}$ O$_{K}$, |A| = N be a finite set of algebraic integers of bounded degree d. Assume |A.A| < R|A|. Then for any B $\subset{}$ A and D $\subset{}$ C $|B+D|\ge R^{-C(d,\varepsilon)}N^{-\varepsilon}|B|\,|D|^{1-\varepsilon}$." [re-typeset] ... "It seems reasonable to expect statements such as Proposition 8 and Theorem 11 to be true for arbitrary finite subsets A of C with |A.A| < R|A|. But at this point our method does not allow to avoid the dependence on the degree d."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Let A $\subset{}$ O$_{K}$, |A| = N be a finite set of algebraic integers of bounded degree d.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Bourgain-Chang Proposition 8 / Theorem 11 for arbitrary complex sets
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain-Chang Proposition 8 / Theorem 11 for arbitrary complex sets.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Mudgal arXiv:2411.10404.
+
+\paragraph{Evidence}
+The degree-d dependence has been removed in two directions, using Gowers-Green-Manners-Tao weak PFR over Z: (i) A. Mudgal, arXiv:2411.10404, Proposition 1.5/"diag": for finite A in R (stated for C in later citations) with |A.A| = M|A| and weights nu on A, sum nu(a$_{1}$)...nu(a$_{4}$) 1$_{a_1+a_2=a_3+a_4}$ << (M log(4/||nu||$_{2}$))$^{O(1)}$ ||nu||$_{2}${}$^{4}$, i.e. the weighted L$^{4}$ (q = 2) case of Proposition 8, for all subsets of A; (ii) Harrison-Mudgal-Schmidt, arXiv:2603.06483 (Mar 2026): for all X in A with |A.A| <= K|A|, |pi$_{2}$((X$^{g}$ x B) cap V)| >> |X|$^{g}$/K$^{O(1)}$, in particular |P(A,...,A)| >> |A|$^{g}$/K$^{O(1)}$, and unbounded expansion over C.
+\paragraph{What remains}
+Proposition 8 for every q (weighted Lambda(2q)-constants for subsets of A with R$^{C}$ N$^{e}$ps loss), and Theorem 11's |B+D| >= R$^{-C}$ N$^{-eps}$ |B| |D|$^{1-eps}$ with D an ARBITRARY finite subset of C (the energy bound gives only |B+D| >> |B||D|$^{1/2}$-type information). Neither paper states these.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

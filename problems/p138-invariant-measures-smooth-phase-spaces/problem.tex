@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Invariant measures on smooth phase spaces}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as PL-014. Link: as PL-014
+\paragraph{Location.} p. 15, beginning of Section II "Invariant measures"
+\paragraph{Year.} 1998.
+\paragraph{How the text was read.} journal pdf (numdam)
+\paragraph{Catalog heading.} Bourgain, Jean, "On nonlinear Schr{\"{o}}dinger equations", The relations between mathematics and theoretical physics. Festschrift for the 40th anniversary of the IHES. Bures-sur-Yvette: Institut des Hautes {\'{E}}tudes Scientifiques. 11-21 (1998) (zbMATH 1103.35362)
+\paragraph{Link.} \url{http://www.numdam.org/item?id=PMIHES_1998__S88__11_0}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"From a classical point of view, the most desirable situation could be to construct such a measure on smooth functions. Except for the integrable model of the 1D cubic NLS $iu_t+u_{xx}\pm u|u|^2=0$, whether this may be done or not is unknown."
+\end{quote}
+
+\paragraph{Further quotation (PL-023).} Location: Section 11 "Invariant Measures for NLS", "Problems." item (i).
+\begin{quote}
+"Problems. ( i ) Existence of invariant measures on smooth phase spaces. Unknown except in integrable case ( 1D cubic NLS ) and Kolmogorov--Arnold--Moser-type results ."
+\end{quote}
+
+\paragraph{Further quotation (ZB-064).} Location: \S{}2, opening.
+\begin{quote}
+"From a classical point of view, the most desirable situation could be to construct such a measure on smooth functions. Except for the integrable model of the 1D cubic NLS iu$_{t}$ + u$_{x}$x $\pm{}$ u|u|$^{2}$ = 0, whether this may be done or not is unknown."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Existence of invariant measures for NLS on smooth phase spaces (known only for integrable models)
+\end{question}
+The catalog's one-line summary of the same question is: Existence of invariant measures for NLS on smooth phase spaces (known only for integrable models).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Kuksin-Shirikyan; Sy arXiv:1905.03866.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Integrable cases: measures on smooth spaces exist for 1D cubic NLS, KdV and Benjamin-Ono (Sy, APDE 2018, for Benjamin-Ono).
+\item Non-integrable cases: fluctuation-dissipation (inviscid-limit) measures of Kuksin-Shirikyan type live on H$^{s}$ with finite s.
+\item Sy arXiv:1905.03866: "We construct non-trivial probability measures supported on Sobolev spaces and show that the equations are globally well-posed on the supports of these measures ... these measures are invariant" (energy-supercritical NLS on T$^{3}$).
+\item Gueye-Longmou-Moffo-Sy arXiv:2502.08812 (s <= d/2 regime).
+\end{itemize}
+\paragraph{What remains}
+invariant measures concentrated on C\^{}$\infty{}$ (or Sobolev spaces of every order) for a non-integrable NLS.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

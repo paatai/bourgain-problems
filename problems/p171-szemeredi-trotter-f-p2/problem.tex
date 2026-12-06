@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Szemer{\'{e}}di--Trotter $\varepsilon{}$ = 1/6 in F$_{p}${}$^{2}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, N. Katz, T. Tao, "A sum-product estimate in finite fields, and applications", GAFA 14 (2004); arXiv:math/0301343, 2003. Link:  \url{https://arxiv.org/abs/math/0301343} 
+\paragraph{Location.} Section 6 ("A Szemer\'edi-Trotter type theorem in finite fields"), Remark after Theorem \ref{sz} (N points, N lines in F$_{p}${}$^{2}$, N = |F|$^{a}$lpha, 0<alpha<2: at most O(N$^{3/2-eps}$) incidences).
+\paragraph{Year.} 2003.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Nets Katz, Terence Tao, "A sum-product estimate in finite fields, and applications", Geom. Funct. Anal. 14 (2004) 27-57; arXiv:math/0301343v3 (2003-01-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/math/0301343}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"{\textbackslash bf  Remark.}  The corresponding statement for $N$ points and $N$ lines in the Euclidean plane $\R^2$ (or $P\R^3$) is due to Szem\'eredi and Trotter \cite{Szemeredi:trotter}, with $\textbackslash eps  := 1/6$.  This bound is sharp.  It may be that one could similarly take $\textbackslash eps  = 1/6$ in the finite field case when $\alpha$ is sufficiently small, but we do not know how to do so; certainly the argument in \cite{Szemeredi:trotter} relies crucially on the ordering properties of $\R$ and so does not carry over to finite fields."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Szemeredi-Trotter exponent 4/3 (eps = 1/6) for small point-line configurations in F$_{p}${}$^{2}$
+\end{question}
+The catalog's one-line summary of the same question is: Szemeredi-Trotter exponent 4/3 (eps = 1/6) for small point-line configurations in F$_{p}${}$^{2}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN (famous)}.
+
+Pointer in the status table: Stevens--de Zeeuw, Bull. LMS 49 (2017).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Famous. The question is in Bourgain--Katz--Tao (GAFA 2004), \S{}6 Remark: "It may be that one could similarly take $\textbackslash eps  = 1/6$ in the finite field case when $\alpha$ is sufficiently small, but we do not know how to do so".
+\item Best known: $\varepsilon{}$ = 1/30, from I $\ll{}$ m$^{11/15}$n$^{11/15}$ (Stevens--de Zeeuw, Bull. LMS 49 (2017)).
+\item No improvement found in 2024--2026 arXiv incidence papers. Examples: Lund--Pham--Vinh, arXiv:2311.05148; Tartarotti, arXiv:2610.37532 (other fields).
+\end{itemize}
+\paragraph{What remains}
+$\varepsilon{}$ = 1/6.
+\paragraph{Most recent source confirming openness}
+no 2026 statement found. Stevens--de Zeeuw's 11/15 remains the record in all papers seen.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

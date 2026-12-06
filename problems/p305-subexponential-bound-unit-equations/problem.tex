@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Subexponential bound for unit equations}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "On toral eigenfunctions and the random wave model", arXiv:1303.2881, 2013. Link:  \url{https://arxiv.org/abs/1303.2881} 
+\paragraph{Location.} Section 4, Remark 1 (label remark1), after Lemma 5 (Evertse-Schlickewei-Schmidt bound exp((4l)$^{3l}$(r+1))).
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, "On toral eigenfunctions and the random wave model"; arXiv:1303.2881v1 (2013-03-12)
+\paragraph{Link.} \url{https://arxiv.org/abs/1303.2881}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It has been suggested that the true upper bound for the number of non-degenerate solutions of \eqref{4.7} may be subexponential in the rank, possibly bounded by \textbackslash be \label{4.11} \textbackslash exp \textbackslash big (c(\textbackslash ell ) r$^{\beta(\ell)}$\textbackslash big ) \textbackslash text  { for some } \textbackslash beta (\textbackslash ell )<1. \textbackslash ee  If this were true, $I(\gamma, B)$ would hold with any $\gamma>\frac 13$, for all sufficiently large $E$." Context for (4.7): "The result of \cite {E-S-S} states that any unit equation \textbackslash be \label{4.7} a$_{1}$g$_{1}$+\textbackslash cdots + a\_\textbackslash ell  g\_\textbackslash ell  =1 \textbackslash ee  with $g_1, \ldots, g_\ell$ taken in a multiplicative group $G$ over $\mathbb C$ of $\mathbb Q$-rank $r$, has at most exp $\big(c(\ell)(r+1)\big)$ non-degenerate solutions."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Subexponential-in-rank bound for non-degenerate solutions of unit equations (quoted suggestion)
+\end{question}
+The catalog's one-line summary of the same question is: Subexponential-in-rank bound for non-degenerate solutions of unit equations (quoted suggestion).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Evertse-Gyory-Stewart arXiv:1806.00355.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item The upper bounds remain exponential in the rank: c$^{t+1}$ for x+y=z in S-units (Lewis-Mahler, Evertse, Beukers-Schlickewei).
+\item The lower bound is exp(t$^{2-sqrt2-eps}$) (Konyagin-Soundararajan 2007).
+\item Both are surveyed in Evertse-Gyory-Stewart, arXiv:1806.00355 (2018).
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Evertse-Gyory-Stewart 2018: "In 2007 Konyagin and Soundararajan [KS] improved the lower bound to exp(t$^{2-sqrt2-eps}$)", with no subexponential upper bound reported.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

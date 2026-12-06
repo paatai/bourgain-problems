@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Kloosterman-type kernel bound Q$^{(n-2)/2}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "Improved estimates for the discrete Fourier restriction to the higher dimensional sphere", Illinois J. Math. 57 (2013); arXiv:1205.2414 (v2), 2012. Link: https://arxiv.org/abs/1205.2414
+\paragraph{Location.} Section 8 ("Closing remarks").
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "Improved estimates for the discrete Fourier restriction to the higher dimensional sphere", Illinois J. Math. 57 (2013) 213-227; arXiv:1205.2414v2 (2012-05-11)
+\paragraph{Link.} \url{https://arxiv.org/abs/1205.2414}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"Improving further the range in Theorem \textbackslash{}ref\{thm1\} may rely on exploiting cancelations occurring in sums of Kloosterman sums. Such an example is the Selberg conjecture, which states that \$\$|\textbackslash{}sum\_\{q\textbackslash{}le X\}\textbackslash{}frac\{K(m,n,q)\}\{q\}|\textbackslash{}lesssim (mnX)\^{}\{\textbackslash{}epsilon\}.\$\$" ... "It is possible that the correct bound for such a variant of \$K\^{}Q\$ to be \textbackslash{}begin\{equation\} \textbackslash{}label\{kldfjverf9043i8g56igp[k\} \textbackslash{}|K\^{}Q\textbackslash{}|\_\{\textbackslash{}infty\}\textbackslash{}lesssim Q\^{}\{\textbackslash{}frac\{n-2\}\{2\}\}. \textbackslash{}end\{equation\} This amounts to an additional square root cancelation over the result in Proposition \textbackslash{}ref\{prop1\}. If \textbackslash{}eqref\{kldfjverf9043i8g56igp[k\} held true, the approach described in this paper would imply precisely the sharp level set estimate \$\$|E\_\textbackslash{}alpha|\textbackslash{}le \textbackslash{}frac\{1\}\{\textbackslash{}alpha\^{}\{\textbackslash{}frac\{2n\}\{n-2\}\}\},\$\$ albeit only for \$\textbackslash{}alpha\textbackslash{}gtrsim N\^{}\{\textbackslash{}frac\{n-2\}\{4\}\}.\$"
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Square-root cancellation for the Kloosterman-type kernel: ||K\^{}Q||\_infty <\textasciitilde{} Q\^{}\{(n-2)/2\}
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Demeter 2013; Pezzi arXiv:2603.10927, Section 4.
+
+\begin{quote}
+- Evidence: no paper claims the bound. Bourgain-Demeter (Illinois J. Math. 57 (2013), arXiv:1205.2414) prove
+  ||K\^{}Q||\_infty <\textasciitilde{} Q\^{}\{(n-1)/2+eps\}; the conjectured extra sqrt(Q) needs Linnik-Selberg-type cancellation in sums of
+  Kloosterman sums over moduli q \textasciitilde{} Q. The closest recent work, D. Pezzi, arXiv:2603.10927 (Mar/Apr 2026,
+  unrefereed), reaches sharp discrete restriction for p > 2d/(d-4) by a refined circle method and explains (Section
+  4) why the available Kloosterman and Salie bounds for general q, with their sqrt(gcd(lambda,q)) loss, are
+  insufficient.
+- Searches done: Semantic Scholar citations of arXiv:1205.2414 (43 citing papers, keyword-filtered); TeX of
+  arXiv:2603.10927 (Sections 1 and 4).
+- Most recent source confirming openness: Pezzi (2026), Section 4: "There is also an additional summation over m
+  that may assist in proving better bounds. We intend to explore this in future work to prove both sharp bounds and
+  bounds with an eps-loss."
+- Attackability: 2 (the conjecture is hard, but sup\_x |K\^{}Q(x)| is cheap to compute for moderate Q and n as a
+  plausibility test).
+
+
+<a id="p294"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

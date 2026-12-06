@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Uniform L$^{2}$ restriction on T$^{2}$ for all curves}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Z. Rudnick, "Restriction of toral eigenfunctions to hypersurfaces", C. R. Math. Acad. Sci. Paris 347 (2009) 1249-1253; arXiv:0907.4824, 2009. Link:  \url{https://arxiv.org/abs/0907.4824} 
+\paragraph{Location.} Section 1 (introduction), paragraph after (BGT curved) / (torus epsilon).
+\paragraph{Year.} 2009.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Zeev Rudnick, "Restriction of toral eigenfunctions to hypersurfaces", C. R. Math. Acad. Sci. Paris 347 (2009) 1249-1253; arXiv:0907.4824v2 (2009-07-28)
+\paragraph{Link.} \url{https://arxiv.org/abs/0907.4824}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"In \cite{BGT} it is observed that for the flat torus $M=\textbackslash TT ^2$, \eqref{BGT all} can be improved to \textbackslash begin {equation}\label{torus epsilon} ||\textbackslash varphi \_\textbackslash lambda ||$_{L^2(\Sigma)}$ \textbackslash ll  \textbackslash lambda $^{\epsilon}$ ||\textbackslash varphi \_\textbackslash lambda ||$_{L^2(M)}$,\quad \textbackslash forall  \textbackslash epsilon >0 \textbackslash end {equation} due to the fact that there is a corresponding bound on the supremum of the eigenfunctions. They raise the question whether in \eqref{torus epsilon}  the factor $\lambda^{\epsilon} $  can be replaced by a constant, that is whether there is a uniform $L^2$ restriction bound. As pointed out by Sarnak \cite{Sarnak}, if we take $\Sigma$ to be a geodesic segment on the torus, this particular problem is essentially equivalent to the currently open question of whether on the circle $|x|=\lambda$, the number of lattice points  on an arc of size $ \lambda^{1/2}$ admits a uniform bound." (TeX comments omitted)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Uniform L$^{2}$ restriction bound on T$^{2}$ for all curves (Burq-Gerard-Tzvetkov question); geodesic segments vs lattice points on arcs of length lambda$^{1/2}$
+\end{question}
+The catalog's one-line summary of the same question is: Uniform L$^{2}$ restriction bound on T$^{2}$ for all curves (Burq-Gerard-Tzvetkov question); geodesic segments vs lattice points on arcs of length lambda$^{1/2}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Rudnick arXiv:0907.4824; Burq-Germain-Sorella-Zhu arXiv:2507.16599.
+
+\paragraph{Evidence}
+The curved case is settled in the source note itself (Bourgain-Rudnick, C. R. Math. 347 (2009) 1249-1253, arXiv:0907.4824: uniform bound for curves with nonvanishing curvature on T$^{2}$, analytic surfaces with nonvanishing Gaussian curvature on T$^{3}$). Geodesic segments in rational directions: the uniform trace inequality holds (Huang-Zhang, "Restriction of toral eigenfunctions to totally geodesic submanifolds", Anal. PDE 14 (2021) 861-880, as listed in the "State of the art" of Burq-Germain-Sorella-Zhu arXiv:2507.16599, 2025). The remaining case (general geodesic segments) is, as Sarnak observed, equivalent to a uniform bound for lattice points on arcs of length lambda$^{1/2}$ of the circle of radius lambda. Best known: Cilleruelo-Cordoba, Proc. AMS 115 (1992) 899-905: an arc of length sqrt2 R$^{1/2-1/(4[m/2]+2)}$ contains at most m lattice points (so only arcs R$^{1/2-delta}$); Cilleruelo-Granville (arXiv:math/0608109, CRM Proc. 43, 2007, Conjectures 13-15) conjecture boundedness even for arcs R$^{1-eps}$ and state Theorem 13 (= Cilleruelo-Cordoba) as the best known for k >= 4. The claimed disproof of the Cilleruelo-Granville conjecture (Oganesyan, arXiv:2107.09991, unboundedness for arcs R$^{a}$lpha, alpha in (1/2,1)) was WITHDRAWN (v2, 22 Aug 2021: "The paper is withdrawn because of a mistake in Lemma 2").
+\paragraph{Most recent source confirming openness}
+Burq-Germain-Sorella-Zhu arXiv:2507.16599 (2025) list as known trace-inequality cases only curved hypersurfaces (d = 2, 3) and rational hyperplanes, not irrational geodesic segments; the arcs conjecture is still stated as open (Cilleruelo-Granville 2007; withdrawal note of arXiv:2107.09991v2, 2021).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{equal-length segments: the log factor}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, J. Lindenstrauss, "Approximating the ball by a Minkowski sum of segments with equal length", Discrete Comput. Geom. 9, 1993, 131--144. Link:  \url{https://eudml.org/doc/131239} 
+\paragraph{Location.} Introduction, after (1.2)
+\paragraph{Year.} 1993.
+\paragraph{How the text was read.} publisher text (DOI 10.1007/BF02189313) + IHES/M/92/54
+\paragraph{Catalog heading.} Bourgain, Jean; Lindenstrauss, Joram, "Approximating the ball by a Minkowski sum of segments with equal length", Discrete Comput. Geom. 9, No. 2, 131-144 (1993) (zbMATH 0770.52005)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02189313}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Thus up to a possible logarithmic factor (1.2) gives the best result."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Equal-length segments: the logarithmic factor
+\end{question}
+The catalog's one-line summary of the same question is: Equal-length segments: the logarithmic factor.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (dims 3, 4 open)}.
+
+Pointer in the status table: Siegel, arXiv:2307.15285.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain--Lindenstrauss (DCG 9 (1993)) have equal-length summands for the ball, with log factors.
+\item Matou{\v{s}}ek removed the log with equal lengths in ambient dimension $\ge{}$ 5 (d $\ge{}$ 4). Siegel, arXiv:2307.15285: "Moreover, it was shown that the upper bound when d $\ge{}$ 4 can be achieved using summands of equal length for all zonoids Z."
+\item Siegel removes the log in d = 2, 3 only with unequal lengths: "We remark that our method produces summands of unequal length (i.e. a non-uniform distribution $\tau{}'$) and we do not know whether this approximation can be achieved using summands of equal length (even for the ball $B^{d+1}$) when d < 4."
+\end{itemize}
+\paragraph{What remains}
+equal-length optimal approximation, n$^{-1/2-3/(2d)}$ without log, for B$^{3}$ and B$^{4}$ (d = 2, 3).
+\paragraph{Most recent source confirming openness}
+Siegel (Constr. Approx. 2025, arXiv v. Mar 2025), quote above.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Smallest l$_{p}$ with q$_{p}$(l$_{p}$) != 0: beyond 463/252}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, K. Ford, S. V. Konyagin, I. E. Shparlinski, "On the divisibility of Fermat quotients", Michigan Math. J. 59 (2010) 313-328, 2010. Link:  \url{https://doi.org/10.1307/mmj/1281531459} 
+\paragraph{Location.} Section 1 (after (3) and (4)) and Section 9 ("Comments"), second paragraph.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} preprint on coauthor's page
+\paragraph{Catalog heading.} Bourgain, Jean; Ford, Kevin; Konyagin, Sergei V.; Shparlinski, Igor E., "On the divisibility of Fermat quotients", Mich. Math. J. 59, No. 2, 313-328 (2010) (zbMATH 1223.11116)
+\paragraph{Link.} \url{https://doi.org/10.1307/mmj/1281531459}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It has been conjectured by A. Granville [7, Conjecture 10] that $\ell{}${}$_{p}$ = o((log p)$^{1/4}$). (4) It is quite reasonable to expect a much stronger bound on $\ell{}${}$_{p}$. For example, H. W. Lenstra [15] conjectures that in fact $\ell{}${}$_{p}$ $\le{}$ 3; this has been supported by extensive computation, see [4, 13]." ... "improving the bounds (1) and (2) is still of interest and may have some other applications." ... "It is interesting to establish the limits of our approach. For example, the bound N$_{p}$(k) $\ll{}$ kp$^{-1+o(1)}$ for values of k = p$^{1+o(1)}$ (or larger), which is the best possible result about N$_{p}$(k), leads only to the estimate $\ell{}${}$_{p}$ $\le{}$ (log p)$^{1+o(1)}$ which is still much higher than the expected size of $\ell{}${}$_{p}$." [N$_{p}$(k) bound re-typeset]
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Smallest l$_{p}$ with q$_{p}$(l$_{p}$) not 0 mod p: improving 463/252 (Granville, Lenstra)
+\end{question}
+The catalog's one-line summary of the same question is: Smallest l$_{p}$ with q$_{p}$(l$_{p}$) not 0 mod p: improving 463/252 (Granville, Lenstra).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Shkredov-Solodkova-Vyugin arXiv:1302.3839.
+
+\paragraph{Evidence}
+The all-p exponent 463/252 = 1.8373 of Bourgain-Ford-Konyagin-Shparlinski (Michigan Math. J. 59 (2010)) has been improved: Shkredov, "On Heilbronn's exponential sum", arXiv:1208.6124 (2012), Theorem 12: l$_{p}$ <= (log p)$^{7829/4284+o(1)}$ (7829/4284 = 1.8275); Shkredov-Solodkova-Vyugin, arXiv:1302.3839 (published as "On the additive energy of the Heilbronn subgroup", Math. Notes 101 (2017)), Theorem 28: l$_{p}$ <= (log p)$^{5977/3276+o(1)}$ (5977/3276 = 1.8245). Shteinikov, Math. Notes 98 (2015) 667-684, applies new subgroup sum bounds "to the divisibility problem for Fermat quotients" (exponent not checked). Almost all p: (log p)$^{3/2+eps}$ (Shteinikov, Math. Notes 92 (2012) 116-122).
+\paragraph{What remains}
+Granville's l$_{p}$ = o((log p)$^{1/4}$) and Lenstra's l$_{p}$ <= 3 (both far out of reach; the method's limit is (log p)$^{1+o(1)}$ per BFKS Sec. 9); any further improvement of the all-p exponent 5977/3276.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

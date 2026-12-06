@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{additive energy of lattice points on S$^{3}$ and of sphere subsets}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "New bounds for the discrete Fourier restriction to the sphere in four and five dimensions", arXiv:1310.5244, 2013. Link:  \url{https://arxiv.org/abs/1310.5244} 
+\paragraph{Location.} Section 3, Theorem 3.1 (t$_{i}$ncfour) and Remark 3.2 (remarkmayb1); see also Section 7.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "New bounds for the discrete Fourier restriction to the sphere in four and five dimensions", IMRN 2015; arXiv:1310.5244v1 (2013-10-19)
+\paragraph{Link.} \url{https://arxiv.org/abs/1310.5244}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {theorem} \label{t$_{i}$ncfour} Let $\Lambda$ be an arbitrary subset of $\F_{4,\lambda}$. Then its energy satisfies for each $\epsilon>0$ \textbackslash begin {equation} \label{partialenergestfourdim} \textbackslash E (\textbackslash Lambda )\textbackslash lesssim \_\textbackslash epsilon  N$^{\epsilon}$|\textbackslash Lambda |$^{7/3}$. \textbackslash end {equation} \textbackslash end {theorem}" and "Note that the expected result is $$\E(\Lambda)\lesssim_\epsilon N^\epsilon |\Lambda|^2.$$ To prove \eqref{partialenergestfourdim} we have relied on the incidence bound \eqref{fjerhugiretut8gtutg}. This bound holds for any collection of hyperplanes in $\R^4$ subject to the only requirement that any two of them share at most $O(N^\epsilon)$ points in $\Lambda$. We now show that \eqref{fjerhugiretut8gtutg} can not in general  be improved unless this requirement is strengthened in some way." and (Section 7) "It may be possible that by using finer properties about the distribution of lattice points on spheres, one might gain additional information about the relevant hyperplanes, and possibly further improve the estimates on the energy."
+\end{quote}
+
+\paragraph{Further quotation (LD-008).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- Lattice S$^{3}$: "Remark 3.2. Note that the expected result is" [E($\Lambda{}$) $\lesssim{}${}$_{\varepsilon{}}$ N$^{\varepsilon{}}$|$\Lambda{}$|$^{2}$ for sets $\Lambda{}$ of lattice points on the sphere of radius N in R$^{4}$] (arXiv:1310.5244 \S{}3). And: "when n = 4, L4 is precisely the right space to consider; getting the sharp L4 estimate would completely solve Conjecture 1.1." (arXiv:1310.5244 \S{}1)
+  - Arbitrary finite sets: "We thus ask Question 2.12. Is it true that" [E$_{2}$($\Lambda{}$) $\lesssim{}${}$_{\varepsilon{}}$ |$\Lambda{}$|$^{2+\varepsilon{}}$ for each finite $\Lambda{}$ $\subset{}$ S$^{2}$]"? One can ask the same question for" [P$^{n-1}$ and S$^{n-1}$] "when n $\ge{}$ 4. The right conjecture seems to be" [E$_{2}$($\Lambda{}$) $\lesssim{}${}$_{\varepsilon{}}$ |$\Lambda{}$|$^{(3n-5)/(n-1)+\varepsilon{}}$ (17)] (arXiv:1403.5335 \S{}2). The same passage adds that for $\Lambda{}$ $\subset{}$ P$^{3}$ this "follows from the aforementioned result in [1], and in fact there is no $\Lambda{}${\k{o}} loss this time."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "\textbackslash begin {theorem} \label{t$_{i}$ncfour} Let $\Lambda$ be an arbitrary subset of $\F_{4,\lambda}$.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Bourgain--Demeter: additive energy of sets of lattice points on the 3-sphere in Z$^{4}$: E(Lambda) << N$^{e}$ps |Lambda|$^{2}$ (and the related questions for finite subsets of spheres)
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain--Demeter: additive energy of sets of lattice points on the 3-sphere in Z$^{4}$: E(Lambda) << N$^{e}$ps |Lambda|$^{2}$ (and the related questions for finite subsets of spheres).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: Jing-Wu arXiv:2608.14467 (S$^{2}$ question answered); Mudgal, JLMS 2022 (S$^{3}$).
+
+\paragraph{Evidence}
+finite subsets of S$^{2}$ in R$^{3}$ (Bourgain-Demeter's question about the unit sphere): Y. Jing, S. Wu, "Near diagonal additive energy bound for points on algebraic surfaces", arXiv:2608.14467 (Aug 2026, unrefereed): E(X) <<$_{deg F, eps}$ |X|$^{2+eps}$ for finite X on an irreducible surface Z(F) in R$^{3}$ not concentrating on lines; "In particular, this answers a question of Bourgain and Demeter concerning finite subsets of the unit sphere." Lattice points on S$^{3}$ in Z$^{4}$: A. Mudgal, "Additive energies on spheres", J. London Math. Soc. 2022, arXiv:2105.06925: E(A) << m$^{e}$ps |A|$^{2 + 1/3 - 1/1392}$, "progress towards one of their conjectures". X. Hu, arXiv:2608.18956 (Aug 2026, unrefereed): general varieties, recovering Jing-Wu.
+\paragraph{What remains}
+the conjecture E(Lambda) << N$^{e}$ps |Lambda|$^{2}$ for lattice points on the 3-sphere in Z$^{4}$ (exponent now 7/3 - 1/1392) and the analogous questions in higher dimension.
+\paragraph{Most recent source confirming openness}
+Mudgal (2022) and Hu (Aug 2026), neither of which reaches exponent 2 for S$^{3}$; Jing-Wu's method is for surfaces in R$^{3}$.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

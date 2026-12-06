@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Hyperbolic Strichartz on irrational tori: constants and epsilon-removal}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "Decouplings for curves and hypersurfaces with nonzero Gaussian curvature", arXiv:1409.1634 (J. Anal. Math. 133 (2017)), 2014. Link:  \url{https://arxiv.org/abs/1409.1634} 
+\paragraph{Location.} Section 1, two paragraphs after Corollary (Strichartz estimates for irrational tori: the hyperbolic case, eq. (EE52)).
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "Decouplings for curves and hypersurfaces with nonzero Gaussian curvature"; arXiv:1409.1634v2 (2014-09-05)
+\paragraph{Link.} \url{https://arxiv.org/abs/1409.1634}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"This exponent is sharp  in the case when $|\upsilon_i|=1$ for all $i$. To see this, use $\phi$ Fourier supported on the lattice points of a vector subspace of dimension $d(\upsilon)$ of $H^{n-1}_{\upsilon}$. This example does not exist in the case when $\upsilon$ has rationally independent entries. Our method here does not seem to shed any light on the issue of  whether one can improve the constant $K^{(2)}_{n,p,\upsilon}(N^{-2})$ in \eqref{EE52} in the irrational case. It is possible that the term $N^\epsilon$ is not necessary in \eqref{EE52} when $p>\frac{2(n+1-d(\upsilon))}{n-1-d(\upsilon)}$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Strichartz estimates for the hyperbolic Schrodinger equation on irrational tori: better constants and epsilon-removal
+\end{question}
+The catalog's one-line summary of the same question is: Strichartz estimates for the hyperbolic Schrodinger equation on irrational tori: better constants and epsilon-removal.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: Basakoglu-Wang arXiv:2510.03211 (epsilon-removal); Liu-Zheng arXiv:2604.00403.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item $\varepsilon{}$-removal, solved (claimed). Ba{\c{s}}ako{\u{g}}lu-Wang arXiv:2510.03211 (2025, full text checked), Theorem 1.4. Fix d $\ge{}$ 2 and arbitrary $\varepsilon{}${}$_{1}$, ..., $\varepsilon{}${}$_{d}$ $\in{}$ (0,1], which covers both rational and irrational tori. For p > 2(d+2-$\delta{}$(j$_{0}$))/(d-$\delta{}$(j$_{0}$)), $\Vert$e$^{it\Delta{}\pm{}}$ P$_{\le{}N}$ $\varphi{}\Vert${}$_{L^p}$ $\lesssim{}$ N$^{d/2-(d+2)/p}$ $\Vert$P$_{\le{}N}\varphi{}\Vert${}$_{2}$. They write: "Bourgain and Demeter [8] conjectured that the loss N$^{\varepsilon{}}$ in (1.10) could be removed for p > 2(d+2$-\delta{}$(j0))/(d$-\delta{}$(j0)). We confirm this". This is exactly the source's "It is possible that the term $N^\epsilon$ is not necessary".
+\item Constants on irrational tori, open. Liu-Zheng arXiv:2604.00403 (2026) prove "full range Strichartz estimates on general tori ... sharp for rational tori". No improvement exploiting irrationality was found.
+\end{itemize}
+\paragraph{What remains}
+beating the rational-sharp bound K$^{(2)}${}$_{n,p,\upsilon{}}$(N$^{-2}$) when $\upsilon{}$ has rationally independent entries, below the critical exponent.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

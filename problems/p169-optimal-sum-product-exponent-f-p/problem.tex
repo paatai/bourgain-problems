@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{optimal sum-product exponent in F$_{p}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, N. Katz, T. Tao, "A sum-product estimate in finite fields, and applications", Geom. Funct. Anal. 14 (2004) 27-57; arXiv:math/0301343, 2003. Link:  \url{https://arxiv.org/abs/math/0301343} 
+\paragraph{Location.} Section 1 (Introduction), paragraph right after Theorem "Sum-product estimate" (|A+A|+|A.A| >= c(delta)|A|$^{1+eps}$).
+\paragraph{Year.} 2003.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Nets Katz, Terence Tao, "A sum-product estimate in finite fields, and applications", Geom. Funct. Anal. 14 (2004) 27-57; arXiv:math/0301343v3 (2003-01-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/math/0301343}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"We do not know what the optimal value of $\textbackslash eps $ should be.  If the finite field $F$ were replaced with the integers $\Z$, then it is an old conjecture of Erd\"os that one indeed has $\max(|A+A|, |A \cdot A|) \geq c(\textbackslash eps ) |A|^{2-\textbackslash eps }$ for any $\textbackslash eps  > 0$, and in analogy with this integer problem one might conjecture that $\max(|A+A|, |A \cdot A|) \geq c(\textbackslash eps ) \min(|A|^{2-\textbackslash eps }, |F|^{1-\textbackslash eps })$ for all subsets $A$ of $F$.   However such an estimate, if true, is likely to be extremely difficult."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Optimal sum-product exponent in F$_{p}$ (finite-field Erdos-Szemeredi)
+\end{question}
+The catalog's one-line summary of the same question is: Optimal sum-product exponent in F$_{p}$ (finite-field Erdos-Szemeredi).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: BSSZ arXiv:2605.28781 (conjectured form false); Lewko arXiv:2609.27023 (49/38).
+
+\paragraph{Evidence}
+the conjectural form "max(|A+A|,|AA|) >= c(eps) min(|A|$^{2-eps}$, |F|$^{1-eps}$)" is FALSE: Bloom-Sawin-Schildkraut-Zhelezov, arXiv:2605.28781 (May 2026, unrefereed), Thm (finite-field-main): constants c > 0, f < 1 such that for each delta in (0,1) and p large there is A in F$_{p}$ with p$^{f delta}$ < |A| < p$^{d}$elta and max(|A+A|,|AA|) <= |A|$^{2-c}$. Lower bounds: Mohammadi-Stevens, IMRN 2023: |A|$^{5/4-o(1)}$ for |A| < p$^{1/2}$; after the sharp prime-field Szemeredi-Trotter theorems of Sep 2026 (both unrefereed): Miao-Xie arXiv:2609.35190, max(|A+A|,|AA|) >> min{(p|A|)$^{1/2}$, |A|$^{5/4}$}; A. Lewko arXiv:2609.27023, max(|A+A|,|AA|) >>$_{e}$ps |A|$^{52/41-eps}$ for |A| <= p$^{41/71}$ and |A|$^{49/38-eps}$ for |A| <= p$^{1/3}$ (the real-number exponent of Bloom's method, transferred to F$_{p}$).
+\paragraph{What remains}
+"the optimal value of eps": with |A| = p$^{delta}$ small, the exponent of |A| is now known to lie between 49/38 (up to eps) and 2 - c.
+\paragraph{Most recent source confirming openness}
+Lewko (Sep 2026) and BSSZ (2026); the gap between 49/38 and 2 - c is explicit in both.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

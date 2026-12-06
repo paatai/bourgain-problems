@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{subspaces of $\ell{}\infty{}${}$^{N}$ of dim $\gg{}$ log N contain $\ell{}\infty{}${}$^{k}$ uniformly?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as ZA-032 (b) (IHES/M/85/11). Link: as ZA-032 (b)
+\paragraph{Location.} preprint p. 20 (PDF p. 21), Remarks after the proof of Proposition 8, remark 2
+\paragraph{Year.} 1985.
+\paragraph{How the text was read.} IHES preprint (image-checked; published wording not compared)
+\paragraph{Catalog heading.} Bourgain, J., "Subspaces of $\ell _ N^{\infty}$, arithmetical diameter and Sidon sets", Probability in Banach spaces V, Proc. 5th Int. Conf., Medford/Mass. 1984, Lect. Notes Math. 1153, 96-127 (1985) (zbMATH 0583.43008)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0074947}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"2. It is a conjecture that if E is a subspace of $\ell^\infty_N$ and $\frac{\dim E}{\log N}\to\infty$, then E has to contain uniformly $\ell^\infty_k$-spaces of increasing dimension k . In this context, proposition 8 gives information as long as $\dim E>(\log N)^4$ . For "small" dimensions, the technique explained below provides better estimations and will eventually permit to prove Theorem 2." (formulas image-checked)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Subspaces of $\ell^\infty_N$ of dimension much larger than log N: do they contain $\ell^\infty_k$'s uniformly?
+\end{question}
+The catalog's one-line summary of the same question is: Subspaces of $\ell^\infty_N$ of dimension much larger than log N: do they contain $\ell^\infty_k$'s uniformly?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Schechtman--Tomczak-Jaegermann, arXiv:1812.03678 (LNM 2266, 2020).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item G. Schechtman, N. Tomczak-Jaegermann, arXiv:1812.03678 (LNM 2266, 2020) prove that n > (log N log log N)$^{2}$ suffices; Bourgain's bound was (log N)$^{4}$.
+\item Their framing: "The dichotomy problem of Pisier asks ... This is equivalent to the question of whether ... n$_{N}$/log N $\to{}$ $\infty{}$ ... every subspace of $\ell{}\infty{}${}$^{N}$ of dimension n$_{N}$ contains a subspace of dimension m$_{N}$ K-isomorphic to $\ell{}\infty{}${}$^{m}$ where m$_{N}$ $\to{}$ $\infty{}$".
+\item Also: "Our result was essentially achieved a long time ago, circa 1990 ... with the hope that more modern methods (and younger minds) may be able to improve it farther."
+\item OpenAlex shows 0 citing works.
+\end{itemize}
+\paragraph{What remains}
+closing the gap between (log N log log N)$^{2}$ and $\omega{}$(log N), i.e. Pisier's dichotomy problem.
+\paragraph{Most recent source confirming openness}
+Schechtman--Tomczak-Jaegermann (2020), quotes above.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

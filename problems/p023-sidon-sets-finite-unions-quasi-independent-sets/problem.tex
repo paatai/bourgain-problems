@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Sidon sets = finite unions of quasi-independent sets?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Propri{\'{e}}t{\'{e}}s de d{\'{e}}composition pour les ensembles de Sidon", Bull. Soc. Math. France 111, 1983, 421--428. Link:  \url{http://www.numdam.org/item?id=BSMF_1983__111__421_0} 
+\paragraph{Location.} \S{}1, p. 422
+\paragraph{Year.} 1983.
+\paragraph{How the text was read.} journal pdf (numdam)
+\paragraph{Catalog heading.} Bourgain, J., "Propri{\'{e}}t{\'{e}}s de d{\'{e}}composition pour les ensembles de Sidon", Bull. Soc. Math. Fr. 111, 421-428 (1983) (zbMATH 0546.43006)
+\paragraph{Link.} \url{https://doi.org/10.24033/bsmf.1996}
+
+\subsection{Verbatim quotation}
+\noindent\emph{Where the catalog records a worker's English translation, it is included after the quotation. That translation is not Bourgain's text.}
+
+\begin{quote}
+"Le probl{\`{e}}me de savoir si tout ensemble de Sidon est une r{\'{e}}union finie d'ensembles quasi-ind{\'{e}}pendants est ouvert. {\'{E}}non{\c{c}}ons deux r{\'{e}}sultats dans cette direction." Translation (worker's): "The problem of whether every Sidon set is a finite union of quasi-independent sets is open. Let us state two results in this direction."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Le probl{\`{e}}me de savoir si tout ensemble de Sidon est une r{\'{e}}union finie d'ensembles quasi-ind{\'{e}}pendants est ouvert. {\'{E}}non{\c{c}}ons deux r{\'{e}}sultats dans cette direction." Translation (worker's): "The problem of whether every Sidon set is a finite union of quasi-independent sets is open.
+\item Let us state two results in this direction."
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Is every Sidon set a finite union of quasi-independent sets?
+\end{question}
+The catalog's one-line summary of the same question is: Is every Sidon set a finite union of quasi-independent sets?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: Lewko, arXiv:2606.06669 (2026): bounded torsion; $\mathbb{Z}$ open.
+
+\paragraph{Catalog}
+J. Bourgain, "Propri{\'{e}}t{\'{e}}s de d{\'{e}}composition pour les ensembles de Sidon", Bull. Soc. Math. France 111 (1983) 421--428, p. 422: [pdf] "Le probl{\`{e}}me de savoir si tout ensemble de Sidon est une r{\'{e}}union finie d'ensembles quasi-ind{\'{e}}pendants est ouvert."
+\paragraph{Evidence}
+\begin{itemize}
+\item Bounded torsion, claimed: M. Lewko, "The Sidon Decomposition Problem in Abelian Groups of Bounded Torsion", arXiv:2606.06669 (June 2026, unrefereed), Theorem 1.1: [TeX] "Let \(G\) be a compact abelian group whose dual group \(\textbackslash Gamma =\textbackslash widehat  G\) has bounded torsion. Then a set \(\textbackslash Lambda \textbackslash subseteq \textbackslash Gamma \textbackslash setminus \{0\}\) is Sidon if and only if \(\textbackslash Lambda \) is a finite union of quasi-independent sets."
+\item Earlier cases: prime exponent (Malliavin-Brameret--Malliavin 1967) and squarefree exponent (Varopoulos; Bourgain 1983).
+\end{itemize}
+\paragraph{What remains}
+$\Gamma{}$ = $\mathbb{Z}$ (and general groups with elements of infinite order). Lewko: [TeX] "The analogous problem with \(\textbackslash Gamma =\textbackslash Z \) is perhaps the most well-known open problem in the subject and is not addressed by our arguments."
+\paragraph{Most recent source confirming openness}
+Lewko, arXiv:2606.06669 (2026), quoted above.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

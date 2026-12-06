@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Influential coalitions: largest density t with no influential (1/2 $-$ $\delta{}$)n coalition}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, J. Kahn, G. Kalai, "Influential coalitions for Boolean functions", arXiv:1409.3033, 2014. Link: https://arxiv.org/abs/1409.3033
+\paragraph{Location.} Section 1 (paragraph after Theorem prop3) and Section 2, subsection "Two problems", Question (prop4).
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Jeff Kahn, Gil Kalai, "Influential coalitions for Boolean Functions"; arXiv:1409.3033v1 (2014-09-10)
+\paragraph{Link.} \url{https://arxiv.org/abs/1409.3033}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"Note that the gap between Theorems \textbackslash{}ref\{prop2\} and \textbackslash{}ref \{prop3\} is substantial and our modest progress is likely not the final word on the problem. For example, could it be that there is some fixed \$\textbackslash{}gb\$ such that there are \$f\$'s with \$\textbackslash{}mathbb E f> n\^{}\{-\textbackslash{}gb\}\$ for which no \$S\$ of size \$0.1 n\$ has influence \$\textbackslash{}gO(1)\$?" and "\textbackslash{}begin\{question\}\textbackslash{}label\{prop4\} For fixed \$\textbackslash{}alpha,\textbackslash{}delta >0\$, what is the largest \$t\textbackslash{}in (0,1/2)\$ for which one can find Boolean functions \$f\$ with \$\textbackslash{}mathbb E f=t\$ and \$I\^{}+\_S(f)<\textbackslash{}ga\$ for every \$S\textbackslash{}sub [n]\$ of size \$(1/2-\textbackslash{}gd)n\$? \textbackslash{}end\{question\} \textbackslash{}nin As far as we know \$t> n\^{}\{-\textbackslash{}gb\}\$ (with \$\textbackslash{}gb\$ depending on \$\textbackslash{}ga,\textbackslash{}gd\$) is possible."
+\end{quote}
+\paragraph{Further quotation (E3-prop4).} Location: not recorded.
+\begin{quote}
+"For fixed \$\textbackslash{}alpha,\textbackslash{}delta >0\$, what is the largest \$t\textbackslash{}in (0,1/2)\$ for which
+  one can find Boolean functions \$f\$ with \$\textbackslash{}mathbb E f=t\$ and \$I\^{}+\_S(f)<\textbackslash{}ga\$ for every \$S\textbackslash{}sub [n]\$ of size
+  \$(1/2-\textbackslash{}gd)n\$?" followed by "As far as we know \$t> n\^{}\{-\textbackslash{}gb\}\$ (with \$\textbackslash{}gb\$ depending on \$\textbackslash{}ga,\textbackslash{}gd\$) is possible."
+  The ToC 2024 Question 2.1 [pdf] has the same text with "of size at most (1/2 [minus-sign] [greek-small-letter-delta])n".
+- Evidence (known bounds; no later progress found). Write t*(alpha, delta).
+  - Lower bound: BKK Thm 1.2 (arXiv prop2) gives E f > (1-eps)\^{}n with J\^{}+\_S <= exp(-n\^{}a) for all |S| =
+    (1/2-delta)n, and by their remark [TeX] "This can be strengthened a bit to require \$\textbackslash{}mathbb E f >
+    \textbackslash{}exp[-n\^{}\{1-c\}]\$ for some fixed \$c=c\_\textbackslash{}gd>0\$." So t* >= exp(-n\^{}\{1-c\_delta\}).
+  - Upper bound: the KKL consequence, BKK Thm 2.4 (arXiv t:ra2) [TeX]: "For every \$\textbackslash{}delta, \textbackslash{}epsilon >0\$, there
+    is an \$\textbackslash{}ga>0\$ such that for large enough \$n\$ and any \$f\$ with \$\textbackslash{}mathbb E f\textbackslash{}geq n\^{}\{-\textbackslash{}ga\}\$, there is an
+    \$S\textbackslash{}sub [n]\$ with \$|S|=\textbackslash{}delta n\$ and \$\$J\^{}+\_S(f) \textbackslash{}ge 1-\textbackslash{}epsilon.\$\$" With delta' = 1/2 - delta this gives
+    t* <= n\^{}\{-beta(alpha,delta)\} (for alpha < 1/2).
+  - BKK Thm 1.3 (arXiv prop3; proof in the arXiv version, "part II" in ToC): for each C there is delta(C) > 0
+    such that E f > n\^{}\{-C\} gives an S with |S| <= (1/2 - delta)n and J\^{}+\_S > .9. This only helps when
+    delta < delta(C).
+  - Gap: exp(-n\^{}\{1-c\}) <= t* <= n\^{}\{-beta\}. BKK [TeX]: "Note that the gap between Theorems \textbackslash{}ref\{prop2\} and \textbackslash{}ref
+    \{prop3\} is substantial and our modest progress is likely not the final word on the problem."
+  - Commented-out line in the arXiv TeX source (NOT in the compiled paper or the ToC version), placed after
+    prop5: "\%; but we guess the truth is \$t=\textbackslash{}exp[-\textbackslash{}Theta\{(\textbackslash{}log\^{}cn\})]\$, for some \$c>1\$, perhaps \$c=2\$." It is
+    followed by a co-author's comment questioning the guess. Treat it as an informal hint only.
+\end{quote}
+\paragraph{Further quotation (E3-q01).} Location: not recorded.
+\begin{quote}
+"For example, could it be that there is some fixed \$\textbackslash{}gb\$ such that there are \$f\$'s with \$\textbackslash{}mathbb
+  E f> n\^{}\{-\textbackslash{}gb\}\$ for which no \$S\$ of size \$0.1 n\$ has influence \$\textbackslash{}gO(1)\$?" Same sentence in ToC 2024, Section 1.
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Influential coalitions: largest density t with no influential (1/2 - delta)n-coalition
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: status\_early.md (BKK, ToC 20 (2024)).
+
+\begin{quote}
+- Copied from `catalog/status\_early.md`, entries E3-prop4 and E3-q01 (both STILL OPEN, attackability 2). Key citation: Bourgain[en-dash]Kahn[en-dash]Kalai, "Influential Coalitions for Boolean Functions I: Constructions", Theory of Computing 20 (2024), art. 4, Question 2.1 and [section-sign]1.
+- Catalog: [TeX] "\textbackslash{}begin\{question\}\textbackslash{}label\{prop4\} For fixed \$\textbackslash{}alpha,\textbackslash{}delta >0\$, what is the largest \$t\textbackslash{}in (0,1/2)\$ for which one can find Boolean functions \$f\$ with \$\textbackslash{}mathbb E f=t\$ and \$I\^{}+\_S(f)<\textbackslash{}ga\$ for every \$S\textbackslash{}sub [n]\$ of size \$(1/2-\textbackslash{}gd)n\$? \textbackslash{}end\{question\}"
+- Searches done: see status\_early.md.
+- Most recent source confirming openness: the 2024 journal version (status\_early.md).
+- Searches re-run in this batch: arXiv API `abs:"influential coalitions"` (0 hits); arXiv API `abs:"coalitions" AND abs:influence AND abs:Boolean` (7 hits; first listed: 2609.16401, 2406.19467, 2404.00084).
+- Attackability: 2 (from status\_early.md).
+
+
+<a id="p359"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain's multi-frequency lemma: sharp K-dependence}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Publ. Math. IHES 69, 1989. Link: as ZB-015. A related remark appears in the long return-times preprint IHES/M/88/15.
+\paragraph{Location.} \S{}4, Remark after Lemma 4.1 (inequality (4.3)), p. 18. IHES/M/88/15 \S{}7, Remarks.
+\paragraph{Year.} 1989.
+\paragraph{How the text was read.} journal pdf (numdam); IHES preprint for the second quote
+\paragraph{Catalog heading.} Bourgain, Jean, "Pointwise ergodic theorems for arithmetic sets. With an appendix on return-time sequences, jointly with Harry Furstenberg, Yitzhak Katznelson and Donald S. Ornstein", Publ. Math., Inst. Hautes {\'{E}}tud. Sci. 69, 5-45 (1989) (zbMATH 0705.28008)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02698838}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Remark. --- It is an interesting question whether there needs to be a dependence on the number K of base points in (4.3). The logarithmic dependence will suffice for our purpose." IHES/M/88/15: "The estimate (1) is not optimal concerning dependence on K but suffices for our purpose. In fact, any estimate K$^{(1/2)-\delta{}}$||f||$_{2}$ (better than the "trivial" estimate K$^{1/2}$||f||$_{2}$) would do as well."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Bourgain's multi-frequency lemma: is K-dependence necessary, and what is the sharp order?
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain's multi-frequency lemma: is K-dependence necessary, and what is the sharp order?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Demeter RMI 26 (2010) (log$^{1/4}$ lower bd); JFAA (2026).
+
+\paragraph{Catalog}
+Bourgain, Publ. Math. IHES 69 (1989), \S{}4, Remark after Lemma 4.1: "Remark. --- It is an interesting question whether there needs to be a dependence on the number K of base points in (4.3). The logarithmic dependence will suffice for our purpose."
+\paragraph{Evidence}
+\begin{itemize}
+\item Upper bound O((log K)$^{2}$) (Bourgain 1989).
+\item Some growth is necessary. C. Demeter, "On some maximal multipliers in L$^{p}$", Rev. Mat. Iberoam. 26 (2010), arXiv:0901.4084: [pdf] "In [4] it was proved that at least a factor of (log N) 1/4 is needed on the right hand side."
+\item B. Krause, arXiv:1402.1804: [pdf] "We further remark that this result is essentially sharp [2], since it has been shown that at least a power of log 1/4 N is needed on the right-hand side."
+\item The answer to the first question ("needs to be a dependence?") is yes. The sharp order (exponent between 1/4 and 2) is undetermined.
+\item A. Fragkos, B. Krause, N. Miheisi, Y.-C. Sun, arXiv:2607.05560v2 (Nov 2026), use "a variable-coefficient multi-frequency principle in the spirit of Bourgain" for the prime Carleson operator, but do not address the log-power. Hit 2611.29278 in the search below is unrelated.
+\end{itemize}
+\paragraph{What remains}
+the exact power of log K in the L$^{2}$ multi-frequency maximal inequality.
+\paragraph{Most recent source confirming openness}
+"Multi-Frequency Oscillation Estimates Arising in Pointwise Ergodic Theory", J. Fourier Anal. Appl. (2026), DOI 10.1007/s00041-026-10297-5. It restates the bound $C \log ^2 N$ and says "Theorem 1.1 is known to be essentially sharp [2]", with "essentially sharp" meaning up to the power of log.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Lipschitz dependence of the propagator on rough potentials, other manifolds}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, N. Burq, M. Zworski, "Control for Schrodinger equations on 2-tori: rough potentials", arXiv:1301.1282, 2013. Link: https://arxiv.org/abs/1301.1282
+\paragraph{Location.} Section 2.2, Remark following the Proposition labelled p:VV ("continuity result").
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Nicolas Burq, Maciej Zworski, "Control for Schr[latin-small-letter-o-with-diaeresis]dinger equations on 2-tori: rough potentials", JEMS 15 (2013) 1597-1628 (reference [20] of; arXiv:1301.1282v1 (2013-01-07)
+\paragraph{Link.} \url{https://arxiv.org/abs/1301.1282}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"The result in Proposition\textasciitilde{}\textbackslash{}ref\{p:VV\} can be stated more generally: for a compact subset of \$\textbackslash{}mathcal\{V\}\textbackslash{}subset L\^{}2( \textbackslash{}T\^{}2)\$ and is equivalent to the Lipschitz continuity of the map \$\$V\textbackslash{}in \textbackslash{}mathcal\{V\}\textbackslash{}subset L\^{}2( \textbackslash{}T\^{}2) \textbackslash{}longmapsto e\^{}\{-it (-\textbackslash{}Delta + V)\}\textbackslash{}in L\^{}\textbackslash{}infty((0,T); \textbackslash{}mathcal\{L\}(L\^{}2( \textbackslash{}T\^{}2)).\$\$ A slight modification of the proof presented here shows that it is in fact also Lipschitz on bounded subsets of \$L\^{}p\$, \$ p>2\$. It would be interesting to investigate such properties on other manifolds, as they seem to depend strongly on the geometry. Indeed, the analysis in\textasciitilde{}\textbackslash{}cite[Theorem 2]\{BuGeTz\} is likely to give that on spheres,  there exists a sequence of potentials \$\textbackslash{}\{V\_n\textbackslash{}\}\_\{n\textbackslash{}in \textbackslash{}NN\} \$ such the that for any \$T>0\$, any \$p<+\textbackslash{}infty\$, \$\$\textbackslash{}lim\_\{n\textbackslash{}rightarrow + \textbackslash{}infty \} \textbackslash{}| V\_n\textbackslash{}|\_\{L\^{}p( \textbackslash{}mathbb\{S\}\^{}2)\} =0, \textbackslash{}quad \textbackslash{}text\{ but \}  \textbackslash{}lim\_\{n\textbackslash{}rightarrow + \textbackslash{}infty \}\textbackslash{}| e\^{}\{it \textbackslash{}Delta\} - e\^{}\{it (\textbackslash{}Delta - V\_n) \}\textbackslash{}|\_\{L\^{}\textbackslash{}infty((0,T);\textbackslash{}mathcal\{L\}(L\^{}2 ( \textbackslash{}mathbb\{S\}\^{}2)))\} >0. \$\$"
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Lipschitz dependence of the Schrodinger propagator on rough potentials on other manifolds
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Burq-Zworski (source).
+
+\begin{quote}
+- Evidence:
+  - Source (Bourgain-Burq-Zworski): Lipschitz on compact sets of L\^{}2(T\^{}2) and on bounded sets of L\^{}p, p > 2. "It would be interesting to investigate such properties on other manifolds". The S\^{}2 counterexample is claimed only as "likely" (via Burq-Gerard-Tzvetkov concentration).
+  - No paper studies this. Hits are observability and propagation papers.
+- Worker's note on the S\^{}2 sub-claim:
+  - Take zonal V\_n = 1 on an M k\_n\^{}\{-1/2\}-neighbourhood of the equator, so \textbackslash{}|\textbackslash{}|V\_n\textbackslash{}|\textbackslash{}|\_p [rightwards-arrow] 0 for every p < [infinity].
+  - V\_n commutes with L\_z, so [greek-capital-letter-pi]\_k V\_n [greek-capital-letter-pi]\_k is diagonal in \{Y\_k\^{}m\}. The highest-weight Y\_k\^{}k is an eigenvector with eigenvalue a [almost-equal-to] 1.
+  - One averaging step against the cluster gaps \textasciitilde{}2k gives \textbackslash{}|\textbackslash{}|(e\^{}\{it[greek-capital-letter-delta]\} - e\^{}\{it([greek-capital-letter-delta]-V\_n)\})Y\_k\^{}k\textbackslash{}|\textbackslash{}| [almost-equal-to] \textbackslash{}|1 - e\^{}\{-ita\}\textbackslash{}| + O(t/k).
+  - So the claim seems provable in a few pages.
+- Searches done: arXiv `abs:"Bourgain" AND abs:"Burq" AND abs:"Zworski"` (1); `(abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND (abs:"rough potential" OR abs:"rough potentials" ...)` (18); `abs:"observability" AND (abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND (abs:"sphere" OR abs:"Zoll" OR ...)` (28); `(abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND abs:"propagator" AND abs:"potential" AND (abs:"continuity" OR abs:"Lipschitz") AND (...)` (2).
+- Most recent source confirming openness: none found (not studied).
+- Attackability: 4. The S\^{}2 sub-claim is short and checkable; the T\^{}d (d >= 3) or negatively curved cases are harder.
+
+
+<a id="p303"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

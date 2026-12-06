@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Gelfand: local quasi-invariance of the free Gaussian measure, focusing 1D NLS, p > 6}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Gelfand Seminars 1993[en-dash]95, 1996. Link: https://repo-archives.ihes.fr/FONDS\_IHES/I\_Prepublications/BOURGAIN/1990-1995/M\_95\_13/M\_95\_13\_web.pdf
+\paragraph{Location.} [section-sign]1, after the discussion of normalization (PDF p. 6)
+\paragraph{Year.} 1996.
+\paragraph{How the text was read.} IHES preprint ("th" sic)
+\paragraph{Catalog heading.} Bourgain, Jean, "Gibbs measures and quasi-periodic solutions for nonlinear Hamiltonian partial differential equations", Gelfand, I. M. (ed.) et al., The Gelfand Mathematical Seminars, 1993-1995. Papers from the seminars, held at Rutgers University, New Brunswick, New Jersey, USA and at IHES, Bures-sur-Yvette, France. The Gelfand Mathematical Seminars. 23-43 (1996) (zbMATH 0866.35109)
+\paragraph{Link.} \url{https://zbmath.org/?q=an:0866.35109}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"I. Gelfand proposed th investigate this fact directly. Such approach would avoid normalization problems. For instance, in 1D, one may consider the focusing equation iu\_t + u\_xx + u|u|\^{}\{p[minus-sign]2\} = 0 with p > 6 and prove this quasi-invariance local in time."
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Quasi-invariance of Gaussian measures for focusing supercritical 1D NLS (Gelfand's proposal)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Planchon-Tzvetkov-Visciglia, Math. Ann. 378 (2020) (arXiv:1810.00526); Knezevitch arXiv:2502.17094, 2506.12582.
+
+\begin{quote}
+- Evidence:
+  - Source (IHES M/95/13, full text): "I. Gelfand proposed th investigate this fact directly ... in 1D, one may consider the focusing equation iu\_t + u\_xx + u\textbackslash{}|u\textbackslash{}|\^{}\{p[minus-sign]2\} = 0 with p > 6 and prove this quasi-invariance local in time." The free (Wiener) measure is mu\_1 in the normalization below.
+  - Planchon-Tzvetkov-Visciglia, Math. Ann. 378 (2020) (arXiv:1810.00526): "In the defocusing case, we prove global in time quasi-invariance while in the focusing case because of a blow-up obstruction we only get local in time quasi-invariance. Our results extend as well to generic odd power nonlinearities." This covers smoother Gaussian measures, not the free measure.
+  - Knezevitch, AIHP C (2025) (arXiv:2502.17094): quintic, measures mu\_s with covariance (1-[greek-capital-letter-delta])\^{}\{-s\}, full range s > 9/10. Quintic is the critical p = 6 in Gelfand's notation.
+  - Knezevitch arXiv:2506.12582 (2025): odd powers >= 5, s in (s\_p, 3/2], defocusing sign only. Full text checked: the equation is i[partial-differential]\_t u + [partial-differential]\_x\^{}2 u = \textbackslash{}|u\textbackslash{}|\^{}\{p[minus-sign]1\}u.
+  - Defocusing (any power) and focusing p < 6: quasi-invariance of mu\_1 follows from Bourgain's invariant Gibbs measures (1994).
+- What remains: the exact case asked (mu\_1, focusing, p > 6, local in time) is not stated in any paper found.
+- Worker's note: it plausibly follows from the sigma-finite "Gibbs" density e\^{}\{(2/p)[integral]\textbackslash{}|u\textbackslash{}|\^{}p\} dmu\_1. Liouville invariance of e\^{}\{-H\_N\} dL\_N for the Galerkin truncations is exact. On H\^{}[greek-small-letter-sigma]-balls ([greek-small-letter-sigma] < 1/2, [greek-small-letter-sigma] > 1/2 [minus-sign] 2/(p[minus-sign]2), where the local flow exists) the density is bounded above and below by e\^{}\{[plus-minus-sign]CR\^{}p\}. Then pass to the limit N [rightwards-arrow] [infinity] using the local well-posedness approximation, as in Bourgain's argument.
+- Searches done: arXiv `abs:"quasi-invariance" AND abs:"focusing"` (6); `ti:"transport of gaussian measures"` (4); `abs:"quasi-invariant" AND (abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND abs:"Gaussian"` (17); id lookups 1810.00526, 2502.17094, 2506.12582 (full text of the last).
+- Attackability: 4. Precise, short, checkable; the risk is that it is folklore.
+
+
+<a id="p130"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

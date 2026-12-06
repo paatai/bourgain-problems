@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Improving the large-values counterexample (1.11)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} Bourgain, LNM 1469, 1991. Link: as ZB-033
+\paragraph{Location.} \S{}1, after (1.11) (PDF p. 3)
+\paragraph{Year.} 1991.
+\paragraph{How the text was read.} IHES preprint (page image)
+\paragraph{Catalog heading.} Bourgain, J., "Remarks on Montgomery's conjectures on Dirichlet sums", Geometric aspects of functional analysis, Proc. Isr. Semin., GAFA, Isr. 1989-90, Lect. Notes Math. 1469, 153-165 (1991) (zbMATH 0776.30003)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0089222}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"(1.11) $\Sigma{}${}$_{t\in{}T}$ |S(it)|$^{2}$ > exp(log N)$^{\rho{}}$ (N + |T|$\cdot{}$N$^{\varepsilon{}(\rho{})}$) N where $\varepsilon{}$($\rho{}$) > 0. Improving this example seems a combinatorial problem."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "(1.11) $\Sigma{}${}$_{t\in{}T}$ |S(it)|$^{2}$ > exp(log N)$^{\rho{}}$ (N + |T|$\cdot{}$N$^{\varepsilon{}(\rho{})}$) N where $\varepsilon{}$($\rho{}$) > 0.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Improving the large-values counterexample (1.11)
+\end{question}
+The catalog's one-line summary of the same question is: Improving the large-values counterexample (1.11).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain, LNM 1469 (1991); Guth arXiv:2503.07410.
+
+\paragraph{Evidence}
+Bourgain, "Remarks on Montgomery's conjectures on Dirichlet sums", LNM 1469 (1991) 153-165 (doi 10.1007/BFb0089222): approximate-geometric-series example shows the N$^{e}$ps factor must multiply the whole bound, (1.11) with loss exp((log N)$^{r}$ho); "Improving this example seems a combinatorial problem." No later paper improves (1.11): Guth's survey still presents Bourgain's short-interval example as the only known obstruction.
+\paragraph{Most recent source confirming openness}
+Guth arXiv:2503.07410 (2025), Sec. 3.5: "no one has found a counterexample" (to the modified conjectures; Bourgain's example remains the benchmark).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

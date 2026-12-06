@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Dor's complementation constant for L$^{1}$-isomorphs}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} (a) J. Bourgain, "A counterexample to a complementation problem", Compositio Math. 43, 1981, 133--144. Link:  \url{http://www.numdam.org/item?id=CM_1981__43_1_133_0} . (b) J. Bourgain, "Compl{\'{e}}mentation de sous-espaces L$^{1}$ dans les espaces L$^{1}$", S{\'{e}}m. Anal. Fonct. 1979--80, expos{\'{e}} 27, 1980. Link:  \url{http://www.numdam.org/item?id=SAF_1979-1980____A24_0} 
+\paragraph{Location.} (a) p. 133 (Problem 1 and Dor's theorem) and p. 141 (\S{}3, Problem 3); (b) p. XXVII.6, Remarques 3), question 1
+\paragraph{Year.} 1981.
+\paragraph{How the text was read.} journal pdf and seminar pdf (numdam; both image-checked)
+\paragraph{Catalog heading.} Bourgain, J., "A counterexample to a complementation problem", Compos. Math. 43, 133-144 (1981) (zbMATH 0437.46016)
+\paragraph{Link.} \url{http://www.numdam.org/item?id=CM_1981__43_1_133_0}
+
+\subsection{Verbatim quotation}
+\noindent\emph{Where the catalog records a worker's English translation, it is included after the quotation. That translation is not Bourgain's text.}
+
+\begin{quote}
+(a) "PROBLEM 1: Let $\mu{}$ and $\nu{}$ be measures and T : L$^{1}$($\mu{}$)$\to{}$L$^{1}$($\nu{}$) an isomorphic embedding. Does there always exist a projection of L$^{1}$($\nu{}$) onto the range of T?" and "In [4], L. Dor obtained a positive solution to problem 1 provided $\Vert$T$\Vert\Vert$T$^{-}${}$^{1}\Vert$ < $\sqrt{}$2." and "3. Our example leaves the following questions unanswered PROBLEM 3: What is the biggest $\lambda{}$ such that problem 1 has a positive solution provided $\Vert$T$\Vert\Vert$T$^{-}${}$^{1}\Vert$ > $\lambda{}$?" [sic: the sense requires "<"]. (b) "3) Le contre-exemple d{\'{e}}crit ci-dessus laisse les deux questions suivantes ouvertes : 1. Quel est le supremum des $\lambda{}$ < $\infty{}$ tels que pour tout isomorphisme T : L$^{1}$($\mu{}$) $\to{}$ L$^{1}$($\nu{}$) {\`{a}} image R, la condition $\Vert$T$\Vert$ $\Vert$T$^{-}${}$^{1}\Vert$ $\le{}$ $\lambda{}$ entra{\^{i}}ne la compl{\'{e}}mentation de R ?" Translation (worker's): "3) The counterexample described above leaves the following two questions open: 1. What is the supremum of the $\lambda{}$ < $\infty{}$ such that, for every isomorphism T: L$^{1}$($\mu{}$) $\to{}$ L$^{1}$($\nu{}$) with range R, the condition $\Vert$T$\Vert\Vert$T$^{-}${}$^{1}\Vert$ $\le{}$ $\lambda{}$ implies that R is complemented?"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item (a) "PROBLEM 1: Let $\mu{}$ and $\nu{}$ be measures and T : L$^{1}$($\mu{}$)$\to{}$L$^{1}$($\nu{}$) an isomorphic embedding.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Does there always exist a projection of L$^{1}$($\nu{}$) onto the range of T?" and "In [4], L.
+\end{question}
+\begin{question}
+Our example leaves the following questions unanswered PROBLEM 3: What is the biggest $\lambda{}$ such that problem 1 has a positive solution provided $\Vert$T$\Vert\Vert$T$^{-}${}$^{1}\Vert$ > $\lambda{}$?" [sic: the sense requires "<"].
+\end{question}
+\begin{question}
+Quel est le supremum des $\lambda{}$ < $\infty{}$ tels que pour tout isomorphisme T : L$^{1}$($\mu{}$) $\to{}$ L$^{1}$($\nu{}$) {\`{a}} image R, la condition $\Vert$T$\Vert$ $\Vert$T$^{-}${}$^{1}\Vert$ $\le{}$ $\lambda{}$ entra{\^{i}}ne la compl{\'{e}}mentation de R ?" Translation (worker's): "3) The counterexample described above leaves the following two questions open: 1.
+\end{question}
+\begin{question}
+What is the supremum of the $\lambda{}$ < $\infty{}$ such that, for every isomorphism T: L$^{1}$($\mu{}$) $\to{}$ L$^{1}$($\nu{}$) with range R, the condition $\Vert$T$\Vert\Vert$T$^{-}${}$^{1}\Vert$ $\le{}$ $\lambda{}$ implies that R is complemented?"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Best distortion constant in Dor's complementation theorem for L$^{1}$-isomorphs.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Dor, Ann. of Math. 102 (1975); Godefroy-Kalton-Li (2000).
+
+\paragraph{Evidence}
+L. Dor, "On projections in L1", Ann. of Math. 102 (1975) 463-474: an into-isomorphism T: L$^{1}$ -> L$^{1}$ with ||T|| ||T$^{-1}$|| < sqrt 2 has complemented range, and Dor has the better constant 1.6 in the real case (as recorded by G. Godefroy, N. Kalton, D. Li, "Operators between subspaces and quotients of L$^{1}$", Indiana Univ. Math. J. 49 (2000) 245-286, arXiv:math/9902007, Sec. II: "Note that we do not have the better constant 1.6 obtained by L. Dor in the real case"). Bourgain (Compositio 1981) gives an uncomplemented copy of l$^{1}$ in L$^{1}$, so the threshold is finite. No determination of the supremum, and no improvement of sqrt 2 (complex) or 1.6 (real), was found. Context only: A. Acuaviva, arXiv:2609.17283 (Sept 2026) answers the Lindenstrauss-Rosenthal question negatively (complemented subspaces of L$_{1}$ not isomorphic to l$_{1}$ or L$_{1}$) and does not address the distortion threshold.
+\paragraph{Most recent source confirming openness}
+Godefroy-Kalton-Li (2000), Introduction: "if the limiting constant of 2$^{1/2}$ obtained by L. Dor is not increased, our approach provides a quantitative improvement of Alspach's theorem" (the constant is treated as the current limit). No later statement found; openness is inferred from absence of any improvement.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

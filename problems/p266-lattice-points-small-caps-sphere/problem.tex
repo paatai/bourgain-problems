@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Lattice points in small caps on the 2-sphere}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Z. Rudnick, "Restriction of toral eigenfunctions to hypersurfaces and nodal sets", GAFA 22 (2012); arXiv:1105.0018, 2011. Link:  \url{https://arxiv.org/abs/1105.0018} 
+\paragraph{Location.} Section 1 (Introduction), paragraph before Lemma IntLemma5.6; Section 2.2 ("Lattice points in spherical caps: Statement of results"), item ii).
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Zeev Rudnick, "Restriction of toral eigenfunctions to hypersurfaces and nodal sets", Geom. Funct. Anal. 22 (2012) 878-937; arXiv:1105.0018v2 (2011-04-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/1105.0018}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Partition the sphere $\lambda S^{2}$ into sets $C_\alpha$ of size $\lambda^{ 1/2}$, for instance by intersecting with cubes of that size. Since $\#\textbackslash vE \ll \lambda^{1+\epsilon}$, one may expect that $\#C_\alpha\cap \textbackslash vE \ll \lambda^\epsilon$." ... "ii) For any $\eta<\frac 1{15}$, \textbackslash be \label{eq8.2} F$_{3}$(R, r)\textbackslash ll  R\^{}\textbackslash epsilon  \textbackslash Big (1+r\textbackslash Big ( \textbackslash frac  r R\textbackslash big )\^{}\textbackslash eta \textbackslash Big ). \textbackslash ee  It is natural to conjecture that $F_3(R, r)\ll R^\epsilon\big(1+\frac{r^2}R\big)$ for $r< R^{1-\delta}$."
+\end{quote}
+
+\paragraph{Further quotation (AX3-035).} Location: \S{}2, subsection "Linnik's fundamental lemma", before Theorem thm:mean equidist (l.815--816).
+\begin{quote}
+"To do so, divide the sphere $\sqrt{n}S^2$  into boxes $\{A_j\}$ of size $\approx n^{1/4}$ (so there are about $n^{1/2}$ such boxes); so one expects that there should be at most $n^\epsilon$ lattice points in each such box.   We show that this expectation is met in the mean square"
+\end{quote}
+
+\paragraph{Further quotation (LD-018).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- Original: "It is natural to conjecture that" [F$_{3}$(R,r) $\ll{}$ R$^{\varepsilon{}}$(1 + r$^{2}$/R)] "for r < R1$-\delta{}$ ." (arXiv:1105.0018 \S{}2.2). [F$_{3}$(R,r) is the maximal number of lattice points in a cap of size r on the sphere of radius R in R$^{3}$.]
+  - Lead: "a conjecture of Bourgain and Rudnick on the number of lattice points lying in small balls on the surface of the sphere" (arXiv:1910.01360 abs)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Lattice points in spherical caps on the 2-sphere: F$_{3}$(R,r) << R$^{e}$ps (1 + r$^{2}$/R) for r < R$^{1-delta}$; caps of size lambda$^{1/2}$ contain lambda$^{e}$ps points
+\end{question}
+The catalog's one-line summary of the same question is: Lattice points in spherical caps on the 2-sphere: F$_{3}$(R,r) << R$^{e}$ps (1 + r$^{2}$/R) for r < R$^{1-delta}$; caps of size lambda$^{1/2}$ contain lambda$^{e}$ps points.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Humphries-Radziwill arXiv:1910.01360.
+
+\paragraph{Evidence}
+Bourgain-Rudnick, GAFA 22 (2012), arXiv:1105.0018: F$_{3}$(R,r) << R$^{e}$ps (1 + r (r/R)$^{e}$ta) for eta < 1/15, the R$^{e}$ps(1 + r$^{2}$/R$^{1/2}$) bound for small caps, and the mean-square version of the "R$^{e}$ps points per cap of size R$^{1/2}$" statement (with Sarnak). Bourgain-Rudnick-Sarnak, arXiv:1606.05880 (2016): the pointwise n$^{e}$ps-per-box statement is only "met in the mean square". Humphries-Radziwill, Comm. Pure Appl. Math. (2022), arXiv:1910.01360: \#(E(n) $\cap{}$ B$_{R}$(w)) << n$^{1/2+eps}$ R$^{2}$ + n$^{5/12+eps}$ R$^{1-eps}$ (5/12 -> 1/4 under GLH), which "establishes for R >> n$^{-1/24+eps}$ a case of a conjecture of Bourgain-Rudnick"; Lutsko arXiv:2402.12822 (2024): variance bounds of the conjectured order after averaging over n.
+\paragraph{What remains}
+the individual-cap bound for caps between about R$^{1/2}$ and R$^{1-1/24}$ (in particular the critical caps of size R$^{1/2}$, i.e. normalized radius n$^{-1/4}$).
+\paragraph{Most recent source confirming openness}
+Lutsko arXiv:2402.12822 (2024): "Although the full conjecture remains out of reach" (for the Bourgain-Rudnick-Sarnak cap-variance conjecture); Humphries-Radziwill only treat R >> n$^{-1/24+eps}$.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

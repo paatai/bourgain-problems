@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{First-spacing estimate for the unperturbed cone}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, N. Watt, "Decoupling for perturbed cones and mean square of |$\zeta{}$(1/2+it)|", arXiv:1505.04161, 2015 (journal version: IMRN 2018, unverified). Link:  \url{https://arxiv.org/abs/1505.04161} 
+\paragraph{Location.} \S{}1 Introduction (l.134--138)
+\paragraph{Year.} 2015.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Nigel Watt, "Decoupling for perturbed cones and mean square of $|\zeta{}(\frac 12+it)|$"; arXiv:1505.04161v1 (2015-05-15)
+\paragraph{Link.} \url{https://arxiv.org/abs/1505.04161}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is important to point out that this improvement uses essentially the perturbative terms $ck^{-3/2}\ell^3+\cdots $ in (1.1) and that we are unable to establish a similar result for the case $\omega(k, \ell)= k^{3/2} \ell$ of the unperturbed cone."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+First-spacing (decoupling) estimate for the unperturbed cone
+\end{question}
+The catalog's one-line summary of the same question is: First-spacing (decoupling) estimate for the unperturbed cone.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Li-Yang arXiv:2308.14859.
+
+\paragraph{Evidence}
+Li-Yang, arXiv:2308.14859 (2023), TeX source, Section "Improvement on the first spacing problem":
+\begin{itemize}
+\item they follow Bourgain-Watt's Hoelder idea with q slightly larger than 4;
+\item they bound the unperturbed vector (l, kl, l sqrt k, l/sqrt k) by Guth-Maldague small-cap decoupling for the truncated cone;
+\item this gives new circle- and divisor-problem exponents. This is a decoupling first-spacing estimate for the unperturbed cone, which BW could not obtain.
+\end{itemize}
+\paragraph{What remains}
+I did not check whether Li-Yang's gain matches what Bourgain-Watt obtain in the perturbed case. An optimal first-spacing bound for the cone is open.
+\paragraph{Most recent source confirming openness}
+Li-Yang 2023 is the latest such improvement found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

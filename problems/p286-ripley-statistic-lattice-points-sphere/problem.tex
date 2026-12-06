@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Ripley statistic for lattice points on the sphere}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, P. Sarnak, Z. Rudnick, "Local statistics of lattice points on the sphere", in: Modern Trends in Constructive Function Theory, Contemp. Math. 661 (2016) 269-282; arXiv:1204.0134 (v3), 2012. Link: https://arxiv.org/abs/1204.0134
+\paragraph{Location.} Section 1 (Statement of results), subsection "Point pair statistics", (neweq1.10); Theorems thm:poisson and thm: lowerbd.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Peter Sarnak, Ze[latin-small-letter-e-with-acute]v Rudnick, "Local statistics of lattice points on the sphere", in: Modern Trends in Constructive Function Theory, Contemp. Math. 661 (2016) 269-282; arXiv:1204.0134v3 (2012-03-31)
+\paragraph{Link.} \url{https://arxiv.org/abs/1204.0134}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"Based on the results below as well as some numerical experimentation, we conjecture that for \$n\$ square-free the points \$\textbackslash{}\^{}\textbackslash{}vE(n)\$ behave randomly w.r.t. Ripley's statistic at scales \$N\_n\^{}\{-1+\textbackslash{}epsilon\}\textbackslash{}leq r\textbackslash{}leq 2\$; that is \textbackslash{}begin\{equation\}\textbackslash{}label\{neweq1.10\} \textbackslash{}\^{}K\_r(\textbackslash{}\^{}\textbackslash{}vE(n)) \textbackslash{}sim \textbackslash{}frac\{N\^{}2r\^{}2\}4, \textbackslash{}quad \textbackslash{}mbox\{as \} n\textbackslash{}to \textbackslash{}infty \textbackslash{};. \textbackslash{}end\{equation\}" ... "We have not succeeded in giving individual lower bounds for \$\textbackslash{}\^{}K\_r(\textbackslash{}\^{}\textbackslash{}vE(n))\$."
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Ripley's point-pair statistic of normalized lattice points on the sphere is Poissonian down to scale N\^{}\{-1+eps\}
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BRS arXiv:1606.05880; Lutsko arXiv:2402.12822.
+
+\begin{quote}
+- Evidence: Bourgain-Sarnak-Rudnick, Contemp. Math. 661 (2016), arXiv:1204.0134, and Bourgain-Rudnick-Sarnak, Bull. Iranian Math. Soc. 43 (2017), arXiv:1606.05880 (Conjecture 1.2): under GRH (no Siegel zeros suffices) K\_r(E(n)) << N\^{}2 r\^{}2 for N\^{}\{-1+eps\} <= r <= 2 (Theorem 1.3); the asymptotic for almost all n at scale r = n\^{}\{delta-1/2\}; "We have not succeeded in giving individual lower bounds". Later: variance results for caps (Humphries-Radziwill arXiv:1910.01360; Shubin arXiv:2108.00726; Lutsko arXiv:2402.12822), not the pair statistic at scale N\^{}\{-1+eps\}.
+- Searches done: arXiv API (abs:Ripley AND abs:sphere) OR ((abs:"nearest neighbour" OR abs:"nearest neighbor" OR abs:"point pair") AND abs:"lattice points" AND abs:sphere) (only 1204.0134 and 1606.05880); Semantic Scholar citations of arXiv:1204.0134 (45) and arXiv:1606.05880 (26; 2025-2026 items 2502.17678 and 2605.28614 treat other questions); web search "lattice points on the sphere Ripley nearest neighbour Poisson conjecture".
+- Most recent source confirming openness: Lutsko arXiv:2402.12822 (2024): "Although the full conjecture remains out of reach" (for the companion cap-variance conjecture); no individual Ripley asymptotic has appeared.
+- Attackability: 1 (numerics are easy; the asymptotic needs input beyond GRH-conditional upper bounds).
+
+
+<a id="p287"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Dichotomy conjecture for restriction algebras}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as PL-006. Link: as PL-006
+\paragraph{Location.} pp. 875-876, Section 4
+\paragraph{Year.} 1987.
+\paragraph{How the text was read.} journal pdf (IMU open ICM archive, OCR)
+\paragraph{Catalog heading.} Bourgain, J., "Geometry of Banach spaces and harmonic analysis", Proc. Int. Congr. Math., Berkeley/Calif. 1986, Vol. 2, 871-878 (1987) (zbMATH 0681.46019)
+\paragraph{Link.} \url{https://zbmath.org/?q=an:0681.46019}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"A still open problem in Harmonic Analysis is the dichotomy conjecture for restriction algebras (see [G-M] for a discussion). Here we will consider the following version of it. [...] CONJECTURE (*). Either $\Lambda$ is a Sidon set or any function operating on $A(\Lambda)$ is analytic." and (p. 876) "Despite the counterexamples of M. Zafran [Z] and G. Pisier [P2] to the dichotomy problem in the context of homogeneous Banach algebras, I think that the results mentioned in this section give significant support to the conjecture stated above." ($A(\Lambda)=\{\hat f|_\Lambda: f\in L^1(G)\}$, G compact abelian, $\Lambda\subset\Gamma=\hat G$)
+\end{quote}
+
+\paragraph{Further quotation (ZA-051).} Location: (a) preprint p. 4.
+\noindent\emph{Where the catalog records a worker's English translation, it is included after the quotation. That translation is not Bourgain's text.}
+
+\begin{quote}
+(a) "Cette dichotomie est voisine du probl{\`{e}}me de dichotomie concernant l'analyticit{\'{e}} des alg{\`{e}}bres de restriction A($\Lambda{}$) et B($\Lambda{}$) expos{\'{e}} dans [3] (cette question semble actuellement non-r{\'{e}}solue)." Translation (worker's): "This dichotomy is close to the dichotomy problem for the analyticity of the restriction algebras A($\Lambda{}$) and B($\Lambda{}$) discussed in [3] (this question seems at present unresolved)." (b) "The dichotomy conjecture of Katznelson (1959) is that either $\Lambda{}$ is a Sidon set or A($\Lambda{}$) is analytic. I believe that the truth or falsity of this conjecture is not known for any infinite group." (secondary: zbMATH review by F. Forelli)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Either $\Lambda$ is a Sidon set or any function operating on $A(\Lambda)$ is analytic." and (p. 876) "Despite the counterexamples of M.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Dichotomy conjecture for restriction algebras
+\end{question}
+The catalog's one-line summary of the same question is: Dichotomy conjecture for restriction algebras.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Kahane--Katznelson, C. R. 345 (2007).
+
+\paragraph{Catalog}
+Bourgain, ICM 1986 pp. 875--876: "A still open problem in Harmonic Analysis is the dichotomy conjecture for restriction algebras ... CONJECTURE (*). Either $\Lambda$ is a Sidon set or any function operating on $A(\Lambda)$ is analytic."
+\paragraph{Evidence}
+\begin{itemize}
+\item J.-P. Kahane, Y. Katznelson, C. R. Acad. Sci. Paris Ser. I 345 (2007) 21--24, prove the dichotomy for random sets: [pdf] "Theorem 1. If nwn = O(1) then $\Lambda{}$ is a.s. a Sidon set and is non-dense in B." and "Theorem 2. If limn$\to{}\infty{}$ nwn = $\infty{}$ then $\Lambda{}$ is a.s. a set of analyticity dense in B."
+\item They also state: [pdf] "Ces r{\'{e}}sultats sont {\`{a}} comparer aux deux probl{\`{e}}mes toujours ouverts : 1) (probl{\`{e}}me de `` dichotomie '') une partie de Z est-elle n{\'{e}}cessairement soit un ensemble de Sidon, soit un ensemble d'analyticit{\'{e}} ?"
+\item Bourgain proved the Banach-space (cotype) version (IHES/M/85/11, Theorem 2) and the tensor-algebra version (Trans. AMS 293 (1986)).
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Kahane--Katznelson 2007 (quoted). A later problem-collection listing also states it as open; it is not cited here because its provenance is unclear.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

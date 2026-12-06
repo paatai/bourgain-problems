@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Explicit RIP matrices beyond the square-root barrier}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, S. J. Dilworth, K. Ford, S. Konyagin, D. Kutzarova, "Explicit constructions of RIP matrices and related problems", Duke Math. J. 159 (2011) 145-185; arXiv:1008.4535, 2010. Link:  \url{https://arxiv.org/abs/1008.4535} 
+\paragraph{Location.} Section 1 (Introduction), paragraph after (kP) and the Nelson-Temlyakov upper bound for k; see also the paragraph after (mulower).
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, S. J. Dilworth, Kevin Ford, Sergei Konyagin, Denka Kutzarova, "Explicit constructions of RIP matrices and related problems", Duke Math. J. 159 (2011) 145-185; arXiv:1008.4535v3 (2010-08-26)
+\paragraph{Link.} \url{https://arxiv.org/abs/1008.4535}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is an open problem to find good \emph{explicit} constructions of RIP matrices; see T. Tao's Weblog \cite{Tao} for a discussion of the problem." ... "Therefore, by estimating RIP parameters in terms of the coherence parameter we cannot construct $n \times N$ RIP matrices of order larger than $\sqrt{n}$ and constant $\delta<1$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Explicit (deterministic) RIP matrices beyond the square-root barrier
+\end{question}
+The catalog's one-line summary of the same question is: Explicit (deterministic) RIP matrices beyond the square-root barrier.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: Kummerle-Mixon arXiv:2611.14475 (2026, unrefereed).
+
+\paragraph{Evidence}
+Bourgain-Dilworth-Ford-Konyagin-Kutzarova, Duke Math. J. 159 (2011), arXiv:1008.4535: explicit n x N RIP matrices of order k = n$^{1/2+eps_0}$ for N$^{1-c}$ < n < N (first to beat sqrt n); Mixon arXiv:1403.3427 (2014): eps$_{0}$ made explicit (tiny) and conditional improvements; Satake-Gu arXiv:2010.11179 and Satake arXiv:2405.08608: Paley-type constructions conditional on Paley-graph conjectures; Gamarnik arXiv:1805.11238: explicit RIP in the regime n = log$^{O(1)}$ p is "Ramsey-hard". New (unrefereed): Kummerle-Mixon, "Explicit restricted isometries with k = m$^{2/3-o(1)}$", arXiv:2611.14475 (10 Nov 2026): explicit real m x n RIP family with m/n -> 0, delta$_{k}$ -> 0, k = m$^{2/3-o(1)}$ (Gershgorin + flat RIP + Zahl's incidence bound in a strongly regular graph); they also prove that m$^{2/3}$ is the barrier for proofs using only the entrywise absolute value of the Gram matrix.
+\paragraph{What remains}
+explicit constructions with k >= m$^{2/3+c}$ (requires sign/cancellation information), and anything near the random-matrix order k $\sim$ m/log(n/m); explicit RIP when n is much larger than m (polynomially or more).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

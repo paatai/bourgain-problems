@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Marcinkiewicz-Salem: Cesaro means of Riemann sums a.e.}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} Bourgain, Israel J. Math. 71, 1990. Link: as ZB-020
+\paragraph{Location.} Introduction, after Theorem 1.10 (PDF p. 4, printed p. 3)
+\paragraph{Year.} 1990.
+\paragraph{How the text was read.} IHES preprint (page image)
+\paragraph{Catalog heading.} Bourgain, J., "Problems of almost everywhere convergence related to harmonic analysis and number theory", Isr. J. Math. 71, No. 1, 97-127 (1990) (zbMATH 0743.42003)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02807252}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Theorem 1.10. Let f $\in{}$ L$^{2}$(T). Then, at almost every point x, R$_{n}$ f(x) has logarithmic density, i.e. (1/log N) $\Sigma{}${}$_{1}${}$^{N}$ (1/n) R$_{n}$ f $\to{}$ $\int{}${}$_{0}${}$^{1}$ f a.e. (1.11) Deciding whether Theorem 1.10 is also valid for the usual averages (1.7) seems an interesting and difficult problem."
+\end{quote}
+
+\paragraph{Further quotation (PL-044).} Location: Section 4 (Riemann sums, per the abstract); the log-density result is cited as "Theorem 1.10, page 100" by the secondary source.
+\begin{quote}
+Publisher's abstract (Bourgain's wording): "In section 4, a.e. convergence of Riemann sums of periodic $L^2$-functions is investigated. It is shown that almost surely $R_nf$ has a logarithmic density, where $R_nf(x)=\frac1n\sum_{0}^{n-1}f\left(x+\frac jn\right)$. This result complements the work of R. Salem on the subject." SECONDARY (J.-J. Ruch and M. Weber, "On Riemann sums", Note Mat. 26 (2006), p. 11): "Finally, the authors conjecture that the expressions $A_n(f)$ converge a.e. for every $f \in L^2(\mathbb{T})$. This is a famous open conjecture. Related to that conjecture a difficult Theorem of Bourgain [5, Theorem 1.10, page 100] asserts [...] Let $f \in L^2(\mathbb{T})$. Then $R_n(f)$ has logarithmic density" ("the authors" = Marcinkiewicz and Salem; $A_n(f)=\frac1n\sum_{k=1}^n R_k(f)$).
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Let f $\in{}$ L$^{2}$(T).
+\item Then, at almost every point x, R$_{n}$ f(x) has logarithmic density, i.e.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Riemann sums: does the Ces{\`{a}}ro mean (1/N) sum$_{n<=N}$ R$_{n}$ f converge a.e. for f in L$^{2}$(T) (Marcinkiewicz--Salem), beyond Bourgain's logarithmic density theorem?
+\end{question}
+The catalog's one-line summary of the same question is: Riemann sums: does the Ces{\`{a}}ro mean (1/N) sum$_{n<=N}$ R$_{n}$ f converge a.e. for f in L$^{2}$(T) (Marcinkiewicz--Salem), beyond Bourgain's logarithmic density theorem?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Ruch-Weber, Note Mat. 26 (2006).
+
+\paragraph{Evidence}
+Bourgain (Israel J. Math. 71 (1990), Thm 1.10) proves logarithmic density for every f in L$^{2}$. Partial results on the usual averages A$_{N}$ f under extra regularity: Marcinkiewicz-Salem (int |f(x+t)-f(x)|$^{2}$ dx = O(1/log$^{2}$|log t|) suffices); M. Weber, "A theorem related to Marcinkiewicz-Salem conjecture", Results Math. 45 (2004) 169-184, doi 10.1007/BF03323005; M. Weber, "Almost sure convergence and square functions of averages of Riemann sums", Results Math. (2005), doi 10.1007/BF03323034; C. Aistleitner, I. Berkes, K. Seip, M. Weber, Acta Arith. 168 (2015) 221-246 (GCD-matrix spectral norms; dilated-function series). No proof or disproof for all f in L$^{2}$ found.
+\paragraph{Most recent source confirming openness}
+J.-J. Ruch, M. Weber, "On Riemann sums", Note Mat. 26 (2006) 1-50, Sec. 3: "the authors conjecture that the expressions A$_{n}$(f) converge a.e. for every f in L$^{2}$(T). This is a famous open conjecture." Nothing after 2015 claims a resolution.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

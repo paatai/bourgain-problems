@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Discrete restriction: largest p with N$^{e}$ps loss}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Fourier transform restriction phenomena for certain lattice subsets and applications to nonlinear evolution equations I", Geom. Funct. Anal. 3 (1993) 107--156; also Bourgain's 1993 papers on lattice points on spheres.
+\paragraph{Location.} original not read. Demeter (S4) \S{}3, Question 3.1.
+\paragraph{Year.} 1993.
+\paragraph{How the text was read.} secondary
+\paragraph{Catalog heading.} Bourgain, J., "Fourier transform restriction phenomena for certain lattice subsets and applications to nonlinear evolution equations. I: Schr{\"{o}}dinger equations", Geom. Funct. Anal. 3, No. 2, 107-156 (1993) (zbMATH 0787.35097)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF01896020}
+
+\subsection{Verbatim quotation}
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"Question 3.1 (Discrete restriction). For each $N\ge 1$, let $S_N\subset \mathbb{Z}^n$ be a finite collection of lattice points with cardinality satisfying $\log |S_N|\sim \log N$. Find the largest $p\ge 2$ such that for each $\epsilon >0$ and each $a_s\in \mathbb{C}$, $\|\sum _{s\in S_N}a_se(s\cdot x)\|_{L^p(\mathbb{T}^n)}\lesssim _\epsilon N^\epsilon \|a_s\|_{l^2(S_N)}.$" (Demeter calls the formulation "somewhat vague".)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item For each $N\ge 1$, let $S_N\subset \mathbb{Z}^n$ be a finite collection of lattice points with cardinality satisfying $\log |S_N|\sim \log N$.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Discrete restriction question (largest p with N$^{\varepsilon{}}$ loss)
+\end{question}
+The catalog's one-line summary of the same question is: Discrete restriction question (largest p with N$^{\varepsilon{}}$ loss).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Bourgain-Demeter, Ann. of Math. 182 (2015).
+
+\paragraph{Evidence}
+Framework question (Demeter, Bull. AMS survey, Question 3.1, "somewhat vague"). Paraboloid lattice points: sharp up to N$^{e}$ps by Bourgain-Demeter l$^{2}$ decoupling (Ann. of Math. 182 (2015)); T$^{1}$ parabola now sharp without loss (Deng-Fan-Guo-Guo-Luo arXiv:2609.18670, Sept 2026). Spheres / toral eigenfunctions: partial (see P106, P256, P266 and the Bourgain-Demeter sphere results). Euclidean restriction is claimed in the interior range by the unrefereed Oct 2026 local smoothing manuscript (see P102 note) but that does not address lattice sets.
+\paragraph{What remains}
+no general answer for arbitrary S$_{N}$; spheres (lattice points on spheres, d >= 3 at the critical exponent without additional loss) and cubic/degenerate curves (P109) open.
+\paragraph{Most recent source confirming openness}
+Burq-Zhu arXiv:2509.23965 (2025) for the no-loss periodic Strichartz part; Chen arXiv:2606.16174 (2026) for curves (n,n$^{k}$).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain-Rudnick: a fixed hypersurface on infinitely many nodal sets}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Z. Rudnick, "On the nodal sets of toral eigenfunctions", Invent. Math. 185 (2011); arXiv:1003.1743, 2010. Link:  \url{https://arxiv.org/abs/1003.1743} 
+\paragraph{Location.} Section 1.4 ("The sphere and Legendre polynomials"), first and last paragraphs.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Zeev Rudnick, "On the nodal sets of toral eigenfunctions", Invent. Math. 185 (2011) 199-237; arXiv:1003.1743v2 (2010-03-08)
+\paragraph{Link.} \url{https://arxiv.org/abs/1003.1743}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"One may investigate corresponding questions for the nodal sets of eigenfunctions on other manifolds. However even in seemingly simple situations the problem is as yet open." ... "A simple version of our results for the flat torus is to ask whether the other parallels (besides the equator) lie on nodal sets of infinitely many eigenfunctions."
+\end{quote}
+
+\paragraph{Further quotation (LD-019).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- "The question we address is: Can a fixed hypersurface lie on the nodal sets of eigenfunctions with arbitrarily large eigenvalue?" (arXiv:1003.1743 abs)
+  - "One may investigate corresponding questions for the nodal sets of eigenfunctions on other manifolds. However even in seemingly simple situations the problem is as yet open." (\S{}1.4)
+  - "As a special case, one can conjecture that a parallel (other than the equator) cannot lie within the nodal set of more than one zonal spherical harmonic. This special case is equivalent to the conjecture of Stieltjes [15] that Pm (x) and Pn (x) have no common roots except x = 0 when m, n are both odd." (\S{}1.4)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Bourgain-Rudnick question: can a fixed hypersurface lie on nodal sets of eigenfunctions with arbitrarily large eigenvalue?
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain-Rudnick question: can a fixed hypersurface lie on nodal sets of eigenfunctions with arbitrarily large eigenvalue?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Toth-Zelditch, J. Differential Geom. 117 (2021); Wu-Xiao arXiv:2610.23836 (claimed).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Positive (no-containment) results: Toth-Zelditch, "Nodal intersections and Geometric Control", J. Differential Geom. 117 (2021) (arXiv:1708.05754). On real-analytic manifolds of any dimension, "good" hypersurfaces have restrictions bounded below by e$^{-C\lambda{}}$, so they are not nodal for large $\lambda{}$. They give "a dynamical or geometric control condition for goodness'".
+\item Negative examples: Wu-Xiao arXiv:2610.23836 (Oct 2026, unrefereed) "construct a family of real analytic metrics on the two-torus, for which a fixed embedded nongeodesic circle is a nodal component of infinitely many real Laplace eigenfunctions. The examples address a question asked by Bourgain-Rudnick".
+\end{itemize}
+\paragraph{What remains}
+concrete cases, e.g. the sphere-parallels question ("whether the other parallels (besides the equator) lie on nodal sets of infinitely many eigenfunctions"). This is equivalent to asking whether a fixed t$_{0}$ $\neq{}$ 0 is a zero of infinitely many associated Legendre functions P$_{l}${}$^{m}$. A complete characterization on general manifolds is also open.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

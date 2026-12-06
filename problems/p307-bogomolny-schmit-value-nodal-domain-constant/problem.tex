@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bogomolny-Schmit value of the nodal-domain constant}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "On toral eigenfunctions and the random wave model", arXiv:1303.2881, 2013. Link:  \url{https://arxiv.org/abs/1303.2881} 
+\paragraph{Location.} Section 1 (Introduction), first paragraph, display (1.1).
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, "On toral eigenfunctions and the random wave model"; arXiv:1303.2881v1 (2013-03-12)
+\paragraph{Link.} \url{https://arxiv.org/abs/1303.2881}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"According to the Bogomolny-Schmit \cite{B-S1}, \cite{B-S2} prediction, this number $\sigma$ can be computed based on a bond percolation model leading to a conjectured value \textbackslash be \label{1.1} \textbackslash sigma  =\textbackslash frac  {3\textbackslash sqrt  3-5}\textbackslash pi  \textbackslash approx  0.0624... \textbackslash ee  While the \cite{N-S} work establishes in particular the positivity of $\sigma$, it does not shed any light on its actual value."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Bogomolny-Schmit value of the nodal-domain constant (quoted conjecture)
+\end{question}
+The catalog's one-line summary of the same question is: Bogomolny-Schmit value of the nodal-domain constant (quoted conjecture).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Beliaev, Probab. Surveys 20 (2023) (numerics: 0.0589, not 0.0624).
+
+\paragraph{Evidence}
+no rigorous determination of the Nazarov-Sodin constant; numerics contradict the predicted value (3 sqrt(3) - 5)/pi = 0.0624. Simulations (Nastasescu 2011, Konrad 2012) give about 0.0589 for the random plane wave; Beliaev-Kereta, J. Phys. A 46 (2013), arXiv:1310.2747, note that "the mean number of clusters per vertex and the mean number of nodal domains per unit area are very close but different" and still give "numerical evidence in favour of the percolation model". Nazarov-Sodin, "Fluctuations in the number of nodal domains", J. Math. Phys. 61 (2020) 123302, arXiv:2006.07730, describe their loop-ensemble argument as "a step towards justification of the Bogomolny-Schmit heuristics".
+\paragraph{Most recent source confirming openness}
+D. Beliaev, "Smooth Gaussian fields and percolation", Probability Surveys 20 (2023) 897-937, doi:10.1214/23-PS24: "the number 0.06243 is not quite right, the real value is approximately 0.0589".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

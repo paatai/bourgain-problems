@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Asymptotic for the 3+3 system of k-th powers}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "The proof of the $l^2$ Decoupling Conjecture", arXiv:1403.5335, 2014. Link:  \url{https://arxiv.org/abs/1403.5335} 
+\paragraph{Location.} Section 2.6 ("Counting solutions of Diophantine inequalities"), first paragraph.
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "The proof of the $l^2$ Decoupling Conjecture"; arXiv:1403.5335v3 (2014-03-21)
+\paragraph{Link.} \url{https://arxiv.org/abs/1403.5335}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is easy to see that there are $6N^3$ trivial solutions. The question here is to determine the correct asymptotic for the number $U_k(N)$ of nontrivial solutions. This is in part motivated by connections to the Waring problem, see \cite{Bok}. The case $k=3$ known as the Segre cubic has been intensely studied. Vaughan and Wooley have proved in \cite{VauWol} that $U_3(N)\sim N^2(\log N)^5$ , see also \cite{Bre} for a more precise result. For $k\ge 4$, Greaves \cite{Gre} (see also \cite{SkW}) has proved that $U_k(N)=O(N^{\frac{17}{6}+\epsilon})$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Asymptotic for nontrivial solutions of the system n$_{1}${}$^{k}$+n$_{2}${}$^{k}$+n$_{3}${}$^{k}$ = n$_{4}${}$^{k}$+n$_{5}${}$^{k}$+n$_{6}${}$^{k}$, n$_{1}$+n$_{2}$+n$_{3}$ = n$_{4}$+n$_{5}$+n$_{6}$
+\end{question}
+The catalog's one-line summary of the same question is: Asymptotic for nontrivial solutions of the system n$_{1}${}$^{k}$+n$_{2}${}$^{k}$+n$_{3}${}$^{k}$ = n$_{4}${}$^{k}$+n$_{5}${}$^{k}$+n$_{6}${}$^{k}$, n$_{1}$+n$_{2}$+n$_{3}$ = n$_{4}$+n$_{5}$+n$_{6}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Browning-Heath-Brown math/0509152.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Browning-Heath-Brown, math/0509152 (2005): paucity of nontrivial solutions, via Salberger.
+\item Bruedern-Wooley, arXiv:1902.05155: an asymptotic for a sliced Segre-cubic hypersurface, i.e. related to k = 3.
+\item Wooley's later paucity papers treat other systems: arXiv:2211.10500, arXiv:2601.05121.
+\item No asymptotic for U$_{k}$(N), k >= 4, was found.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Bourgain-Demeter (Ann. Math. 2015), Section 2.6: "The question here is to determine the correct asymptotic for the number U$_{k}$(N) of nontrivial solutions." No later paper gives it.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain-Kontorovich local-global for CF denominators}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Kontorovich, "On Zaremba's conjecture", Ann. of Math. (2) 180 (2014) 137-196; arXiv:1107.3776 (v2), 2011. Link:  \url{https://arxiv.org/abs/1107.3776} 
+\paragraph{Location.} Section 1 (Introduction): Conjecture conj:Z (Zaremba), Conjecture conj:Hensley (shown false as stated), Conjecture conj:BK, and the remarks after Theorem thm:mainN (rmk:allQ and the remark on delta$_{0}$).
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} arXiv full text (TeX, v2)
+\paragraph{Catalog heading.} Jean Bourgain, Alex Kontorovich, "On Zaremba's Conjecture", Ann. of Math. (2) 180 (2014) 137-196; arXiv:1107.3776v2 (2011-07-19)
+\paragraph{Link.} \url{https://arxiv.org/abs/1107.3776}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {conj}\label{conj:BK} If the dimension $\textbackslash gd _{\textbackslash cA }$ exceeds $1/2$, then the set of denominators $ \textbackslash fD _{\textbackslash cA } $ contains every sufficiently large admissible integer. \textbackslash end {conj} We interpret this conjecture as a local-global principle, where the dimension condition and sufficiently large'' are local obstructions at infinity." ... "Conjecture \ref{conj:BK} then implies that $\textbackslash fD _{\{1,2\}}$ already contains every sufficiently large number, as was conjectured by Hensley \cite{Hensley1996}." ... "It does not seem likely that our methods can achieve the full range $\textbackslash gd _{0}=1/2$ without significant new ideas." (TeX comments omitted). Zaremba's conjecture is restated as "\textbackslash begin {conj}[{Zaremba \cite[p. 76]{Zaremba1972}}]\label{conj:Z} Every positive integer is the denominator of a reduced absolutely Diophantine fraction. \textbackslash end {conj}"
+\end{quote}
+
+\paragraph{Further quotation (LD-051).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- "Bourgain and Kontorovich conjectured the following in various forms" ... "Local-Global Conjecture for Continued Fraction Alphabets ([Kon16, Conjecture 6.3.1], [BK18, Conjecture 1.11]]). Let A $\subseteq{}$ N, and consider a linear functional L. Suppose $\Gamma{}$A is Zariski dense in SL(2), has Hausdorff dimension $\delta{}$A > 1/2, and that L($\Gamma{}$A v) is infinite." (arXiv:2401.01860 \S{}1; the doubled bracket is in the source). [The conclusion: every admissible n $\asymp{}$ X has multiplicity X$^{2\delta{}_A-1-o(1)}$.]
+  - "Bourgain and Kontorovich proposed a generalization of Zaremba's conjecture in the context of semigroups associated to finite alphabets. We disprove their conjecture." (abs)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "\textbackslash begin {conj}\label{conj:BK} If the dimension $\textbackslash gd _{\textbackslash cA }$ exceeds $1/2$, then the set of denominators $ \textbackslash fD _{\textbackslash cA } $ contains every sufficiently large admissible integer. \textbackslash end {conj} We interpret this conjecture as a local-global principle, where the dimension condition and sufficiently large'' are local obstructions at infinity." ...
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Bourgain-Kontorovich local-global conjecture for continued-fraction denominators (contains Zaremba and Hensley's {1,2} conjecture)
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain-Kontorovich local-global conjecture for continued-fraction denominators (contains Zaremba and Hensley's {1,2} conjecture).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Rickards-Stange, Duke Math. J. 174 (2025), arXiv:2401.01860.
+
+\paragraph{Evidence}
+the general linear-functional form ([Kon16, Conj. 6.3.1], [BK18, Conj. 1.11]) is DISPROVED: Rickards-Stange, Duke Math. J. 174 (2025), arXiv:2401.01860, give reciprocity obstructions for L(x,y) = 3x+5y and A = {4,8,...,128} ("rational numbers with continued fractions of the form [0; a$_{1}$,...,a$_{n}$,1,1,2], where the a$_{i}$ $\in{}$ A, cannot have square denominators"); they note "Kontorovich assures us the level of generality given here is that which was intended" and "We do not disprove Zaremba's conjecture itself." The plain-denominator form of the Annals paper (arXiv:1107.3776, conj:BK: delta$_{A}$ > 1/2 implies all large admissible d occur) is neither proved nor disproved; density one is known for delta$_{A}$ > 5/6 (Huang 2015; Bourgain-Kontorovich had 0.9837). Zaremba with an absolute A is claimed in unrefereed 2026 preprints (Shkredov arXiv:2603.14116, Zhang arXiv:2605.02518; see P264).
+\paragraph{What remains}
+the denominator form for delta$_{A}$ > 1/2 (in particular Hensley's D$_{1,2}$ contains all large d, delta$_{1,2}$ $\sim$ 0.531), and Zaremba with A = 5.
+\paragraph{Most recent source confirming openness}
+Rickards-Stange (2025): "We do not disprove Zaremba's conjecture itself"; Stange arXiv:2412.02050 (2024), Conjecture 6.11.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

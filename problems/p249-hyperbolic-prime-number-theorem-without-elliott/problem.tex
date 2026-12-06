@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Hyperbolic prime number theorem without Elliott-Halberstam}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Kontorovich, "On a theorem of Friedlander and Iwaniec", arXiv:1008.0825, 2010. Link:  \url{https://arxiv.org/abs/1008.0825} 
+\paragraph{Location.} Section 1 (Introduction), first paragraph.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Alex Kontorovich, "On a Theorem of Friedlander and Iwaniec"; arXiv:1008.0825v1 (2010-08-04)
+\paragraph{Link.} \url{https://arxiv.org/abs/1008.0825}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Friedlander and Iwaniec \cite{FriedlanderIwaniec2009} considered the case of the full modular group $\textbackslash G =\textbackslash SL (2,\Z)$, with the function being the norm-square. [...] They proved, assuming an approximation to the Elliott-Halberstam conjecture, that $S$ contains infinitely many primes." (TeX comments omitted)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Friedlander-Iwaniec hyperbolic prime number theorem without Elliott-Halberstam (implicit)
+\end{question}
+The catalog's one-line summary of the same question is: Friedlander-Iwaniec hyperbolic prime number theorem without Elliott-Halberstam (implicit).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Sedunova arXiv:2609.28200 (2026).
+
+\paragraph{Evidence}
+Friedlander-Iwaniec, Acta Math. 202 (2009) 1-19: the upper bound for \#{gamma in SL$_{2}$(Z): ||gamma||$^{2}$ = p <= x} is unconditional, the lower bound needs a strong Elliott-Halberstam-type hypothesis. Unconditional substitutes only: Sedunova, "On the hyperbolic prime number theorem", arXiv:2609.28200 (23 Sep 2026): asymptotic for squarefree distances, and squarefree distances with at most 7 prime factors contribute >> x/log x (7 corresponds to level theta = 1/6). Shparlinski-Xiao arXiv:2609.21460 (18 Sep 2026): squarefree values of a$^{2}$+b$^{2}$+c$^{2}$+d$^{2}$ in boxes, and at least c N(X)/log X matrices with R(gamma) squarefree with at most nine prime factors. Petridis-Risager arXiv:2402.06006 (2024) obtain equidistribution "at least if we assume sufficiently good lower bounds in the hyperbolic prime number theorem".
+\paragraph{Most recent source confirming openness}
+Sedunova arXiv:2609.28200 (Sep 2026), abstract: "the upper bound is unconditional, while the lower one rests on a strong hypothesis concerning the distribution of primes in arithmetic progressions"; Shparlinski-Xiao arXiv:2609.21460: "conditional on a very strong form of the Elliott--Halberstam conjecture".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

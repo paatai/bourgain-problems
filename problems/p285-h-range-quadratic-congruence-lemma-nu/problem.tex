@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{h-range in the quadratic-congruence lemma, nu >= 7}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Z. Garaev, S. V. Konyagin, I. E. Shparlinski, "On Congruences with Products of Variables from Short Intervals and Applications", Proc. Steklov Inst. Math. 280 (2013) 61-90; arXiv:1203.0017, 2012. Link:  \url{https://arxiv.org/abs/1203.0017} 
+\paragraph{Location.} Section 8 ("Common Solutions to Many Quadratic Congruences with Small Coefficients"), Remark after the proof of Lemma lem:CommonSols2. The lemma's hypothesis is $h\le \eta p^{1/\max\{\nu^2-2\nu-2,\nu^2-3\nu+4\}}$.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Moubariz Garaev, Sergei Konyagin, Igor Shparlinski, "On Congruences with Products of Variables from Short Intervals and Applications", Proc. Steklov Inst. Math. 280 (2013) 61-90; arXiv:1203.0017v1 (2012-02-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/1203.0017}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"One can try to separate the case $$\lambda_{\nu-2}\le h^{-1}2^{-\nu},\quad \lambda_{\nu-1}>1$$ and to use the same arguments as in Case$\sim$2. We expect that by this way it is possible to improve slightly the exponent in the restriction on $h$ for $\nu\ge7$, however we have not attempted to do so."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Slightly better h-range in the "many quadratic congruences with small coefficients" lemma for nu >= 7 (authors' remark)
+\end{question}
+The catalog's one-line summary of the same question is: Slightly better h-range in the "many quadratic congruences with small coefficients" lemma for nu >= 7 (authors' remark).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BGKS arXiv:1203.0017 and arXiv:1210.6429.
+
+\paragraph{Evidence}
+Bourgain-Garaev-Konyagin-Shparlinski, Proc. Steklov Inst. Math. 280 (2013), arXiv:1203.0017, Section 8: hypothesis h <= eta p$^{1/e_nu}$ with e$_{n}$u = max{nu$^{2}$-2nu-2, nu$^{2}$-3nu+4} (the first term is binding for nu >= 7); remark: separating the case lambda$_{nu-2}$ <= h$^{-1}$2$^{-nu}$, lambda$_{nu-1}$ > 1 should "improve slightly the exponent ... for nu >= 7, however we have not attempted to do so". The same e$_{n}$u is used unchanged in the sequel arXiv:1210.6429 (Section 3.3 and Theorem with e$_{n}$u) and in Theorem 19 of 1203.0017 (K$_{n}$u(p,h,s) bounds for all primes). No later paper revisits the lemma.
+\paragraph{Most recent source confirming openness}
+arXiv:1210.6429 (2012) keeps e$_{n}$u = max{nu$^{2}$-2nu-2, nu$^{2}$-3nu+4}; nothing later.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Milman's averaged norm: Euclidean up to log n?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Meyer, V. Milman, A. Pajor, "On a geometric inequality", LNM 1317, 1988, 271--282. Link:  \url{https://doi.org/10.1007/bfb0081747} 
+\paragraph{Location.} main topic (review)
+\paragraph{Year.} 1988.
+\paragraph{How the text was read.} secondary: zbMATH review by Hermann K{\"{o}}nig
+\paragraph{Catalog heading.} Bourgain, J.; Meyer, M.; Milman, V.; Pajor, A., "On a geometric inequality", Geometric aspects of functional analysis, Isr. Semin. 1986-87, Lect. Notes Math. 1317, 271-282 (1988) (zbMATH 0653.46015)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0081747}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The authors give (partial) results on the general question by V. Milman whether the norm |||$\cdot{}$|||$_{K}$ is, up to (log n)-factors, close to the standard Euclidean norm on R$^{m}$." (secondary: zbMATH review by Hermann K{\"{o}}nig)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Milman's question on the averaged norm |||$\cdot{}$|||$_{K}$
+\end{question}
+The catalog's one-line summary of the same question is: Milman's question on the averaged norm |||$\cdot{}$|||$_{K}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Gluskin-Milman, LNM 1850 (2004) (lower bound); Skarmogiannis arXiv:2208.06365 with 2025-26 isotropic M-bounds (upper bound, worker's combination).
+
+\paragraph{Statement (zbMATH review 0653.46015, H. Koenig)}
+|||t|||$_{K}$ = int$_{K}$...int$_{K}$ ||sum$_{i<=m}$ t$_{i}$ x$_{i}$|| dx$_{1}$..dx$_{m}$/|K|$^{m}$ on R$^{m}$; "general question by V. Milman whether the norm |||.|||$_{K}$ is, up to (log n)-factors, close to the standard Euclidean norm on R$^{m}$." BMMP prove |||(1,..,1)||| >= c sqrt(m) (m >= n) via Steiner symmetrization.
+\paragraph{Evidence}
+\begin{itemize}
+\item Lower bound SOLVED: E. Gluskin, V. Milman, "Geometric probability and random cotype 2", GAFA Seminar 2002-2003, LNM 1850 (2004) 123-138, doi:10.1007/978-3-540-44489-3$_{1}$2: |||t|||$_{A,K}$ >= c (sum t$_{j}${}$^{2}$ (|A$_{j}$|/|K|)$^{2/n}$)$^{1/2}$; for A$_{j}$ = K this is |||t|||$_{K}$ >= c|t|$_{2}$ (as restated in Chasapis-Giannopoulos-Skarmogiannis, Comm. Contemp. Math. 2020, arXiv:1906.03719, Thm 1.1).
+\item Upper bound: CGS (arXiv:1906.03719) state Milman's question and prove partial upper bounds (2-convex, cotype 2, unconditional: c log n max(|t|$_{2}$, sqrt(log n)|t|$_{i}$nf)); the cube shows a sqrt(log n) loss is necessary. N. Skarmogiannis, arXiv:2208.06365 (2022): |||t|||$_{C^s,K}$ <= c L$_{C}$ (log n)$^{5}$ sqrt(n) M(K) |t|$_{2}$ for isotropic C, "This reduces a question of V. Milman to the problem of estimating from above the parameter M(K) of an isotropic convex body."
+\item New (2025-26 preprints): isotropic mean-norm bound M(K) <= C log(n)/sqrt(n) for K with covariance Id: S. Brazitikos, C. Pandis, arXiv:2608.07216 (Aug 2026, unrefereed); also P. Bizeul, B. Klartag, arXiv:2510.20511 ("a new isotropic M-bound"), made sharp in P. Bizeul, arXiv:2607.29458 (MM* <= C log n). Worker's deduction (not stated in any paper found): with C = K isotropic, L$_{K}$ sqrt(n) M(K) = sqrt(n) M(K/L$_{K}$) <= C log n, so Skarmogiannis gives c|t|$_{2}$ <= |||t|||$_{K}$ <= C (log n)$^{6}$ |t|$_{2}$ for every symmetric convex body K (the norm is affine invariant). Using instead the gauge comparison E phi(X) <= C sqrt(log n) E phi(G) (Hmadi-Liakopoulos arXiv:2608.10853) in the CGS identity |||t||| = |t|$_{2}$ L$_{K}$ E||Y$_{t}$||$_{K}$ gives (log n)$^{3/2}$.
+\end{itemize}
+\paragraph{What remains}
+(i) a written, checked proof of the polylog upper bound (the combination above, which depends on unrefereed 2025-26 preprints); (ii) the sharp power of log n (>= 1/2 by the cube); (iii) Milman's secondary question: log-free equivalence under a cotype-2 assumption (CGS Thm 1.5 still carries L$_{K}$ C$_{2}$(X$_{K}$) sqrt(n) M(K$_{i}$so)).
+\paragraph{Most recent source treating the upper bound as open}
+Skarmogiannis arXiv:2208.06365 (2022) (reduction to M(K)).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Finite local-global exceptional sets for thin SL$_{2}$(Z)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Kontorovich, "On representations of integers in thin subgroups of SL(2,Z)", Geom. Funct. Anal. 20 (2010) 1144-1174; arXiv:1001.4534, 2010. Link:  \url{https://arxiv.org/abs/1001.4534} 
+\paragraph{Location.} Section 1 ("Methods"), Remark right after showing that "no exceptions at all" (falseConj) is false (the entry c$_{g}$amma never equals 0 when Gamma has no parabolics).
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Alex Kontorovich, "On representations of integers in thin subgroups of SL(2,Z)", Geom. Funct. Anal. 20 (2010) 1144-1174; arXiv:1001.4534v1 (2010-01-25)
+\paragraph{Link.} \url{https://arxiv.org/abs/1001.4534}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {rmk} It may still be the case that the exceptional set  is finite. One example of such is the question of curvatures in an integral Apollonian gasket, cf. \cite{GrahamEtAl2003, SarnakToLagarias, KontorovichOh2008, BourgainFuchs2010}, where it is expected that every sufficiently large admissible number appears. \textbackslash end {rmk}"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "\textbackslash begin {rmk} It may still be the case that the exceptional set is finite.
+\item One example of such is the question of curvatures in an integral Apollonian gasket, cf. \cite{GrahamEtAl2003, SarnakToLagarias, KontorovichOh2008, BourgainFuchs2010}, where it is expected that every sufficiently large admissible number appears. \textbackslash end {rmk}"
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Is the local-global exceptional set finite for entries of thin subgroups of SL$_{2}$(Z)? (and Apollonian curvatures)
+\end{question}
+The catalog's one-line summary of the same question is: Is the local-global exceptional set finite for entries of thin subgroups of SL$_{2}$(Z)? (and Apollonian curvatures).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Haag-Kertzer-Rickards-Stange arXiv:2307.02749; Rickards-Stange arXiv:2401.01860.
+
+\paragraph{Evidence}
+Apollonian part: negative. Haag-Kertzer-Rickards-Stange, "The local-global conjecture for Apollonian circle packings is false", Ann. of Math. 200 (2024) 749-770, arXiv:2307.02749: quadratic and quartic families of admissible curvatures are missed (reciprocity obstructions). Semigroup analogue: negative. Rickards-Stange, "Reciprocity obstructions in semigroup orbits in SL(2,Z)", Duke Math. J. 174 (2025) 3197-3244, arXiv:2401.01860: thin semigroups (limit set dimension > 1/2) whose orbits miss all squares; they disprove the Bourgain-Kontorovich local-global conjecture for continued-fraction alphabets. Thin subgroups (the actual question of Bourgain-Kontorovich, GAFA 20 (2010)): open. Rickards-Stange explain that their method fails for groups ("the inevitable involvement of the place at infinity") and ask "Do there exist subgroups of SL(2,Z) that exhibit reciprocity obstructions?" (arXiv:2401.01860, final section).
+\paragraph{What remains}
+for a finitely generated thin Gamma < SL$_{2}$(Z) (no parabolics or delta near 1), is the set of admissible integers missed by the entries/orbit finite? Equivalently, find a thin subgroup with infinitely many non-congruence exceptions, or prove finiteness for one.
+\paragraph{Most recent source confirming openness}
+Rickards-Stange, Duke Math. J. 174 (2025), Question in the final section: "Do there exist subgroups of SL(2, Z) that exhibit reciprocity obstructions? A response to this question would require a precise formulation of the notion of reciprocity obstruction."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

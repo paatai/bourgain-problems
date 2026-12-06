@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Minimal number r(n) of singular matrices (BB JEMS Open Problem 3)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, H. Brezis, "New estimates for elliptic equations and Hodge type systems", J. Eur. Math. Soc. 9 (2007) 277--315. Link:  \url{https://doi.org/10.4171/JEMS/80} 
+\paragraph{Location.} \S{}5, Theorem 25 (p. 306--307), Remark 16 and Open Problem 3 (p. 308)
+\paragraph{Year.} 2007.
+\paragraph{How the text was read.} journal pdf (author-page copy)
+\paragraph{Catalog heading.} Bourgain, Jean; Brezis, Ha{\"{i}}m, "New estimates for elliptic equations and Hodge type systems", J. Eur. Math. Soc. (JEMS) 9, No. 2, 277-315 (2007) (zbMATH 1176.35061)
+\paragraph{Link.} \url{https://doi.org/10.4171/JEMS/80}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Theorem 25. Assume L = (L$^{(s)}$)$_{1\le{}s\le{}r}$ $\subset{}$ R$^{n\times{}n}$ satisfies max$_{s}$ |$\langle{}$L$^{(s)}\xi{}$, $\eta{}\rangle{}$| $\neq{}$ 0 if $\xi{}$, $\eta{}$ $\in{}$ R$^{n}\setminus{}${0}, (5.29) det L$^{(s)}$ = 0 for each s = 1, . . . , r. (5.30) Define L$^{(s)}$(D)u = $\Sigma{}${}$_{i,j=1}${}$^{n}$ L$^{(s)}${}$_{ij}$ $\partial{}${}$_{j}$ u$_{i}$. Then $\Vert$u$\Vert${}$_{n/(n-1)}$ $\le{}$ C max$_{s}$ $\Vert$L$^{(s)}$(D)u$\Vert${}$_{1}$. (5.31)" $\ldots{}$ "Open Problem 3. What is the smallest r = r(n) for which there is a system (L$^{(s)}$)$_{1\le{}s\le{}r}$ $\subset{}$ R$^{n\times{}n}$ satisfying the assumptions of Theorem 25? Obviously r(n) $\ge{}$ n + 1 and from the preceding r(n) $\le{}$ 2n $-$ 1."
+\end{quote}
+
+
+\subsection{Restatement}
+
+For \(L=(L_{ij})\in\R^{n\times n}\) and a vector field \(u=(u_1,\dots,u_n)\) write \(L(D)u=\sum_{i,j}L_{ij}\partial_j u_i\), and \(\langle L\xi,\eta\rangle=\eta^T L\xi\).
+
+Bourgain and Brezis prove: if \(L^{(1)},\dots,L^{(r)}\) satisfy
+\begin{align*}
+\max_{1\le s\le r}\lvert\langle L^{(s)}\xi,\eta\rangle\rvert&\neq 0
+&&\text{for all }\xi,\eta\in\R^n\setminus\{0\},\\
+\det L^{(s)}&=0&&\text{for all }s,
+\end{align*}
+then \(\|u\|_{L^{n/(n-1)}(\R^n)}\le C\max_s\|L^{(s)}(D)u\|_{L^1}\). Call these conditions \((N)\) and \((S)\). Open Problem~3 asks for the smallest \(r=r(n)\) for which some \(r\)-tuple of matrices satisfies both. The paper gives \(n+1\le r(n)\le 2n-1\).
+
+Condition \((N)\) for a basis of a subspace \(V\subseteq\R^{n\times n}\) means that
+\[
+(\xi,\eta)\mapsto\big(\langle L^{(s)}\xi,\eta\rangle\big)_{s}
+\]
+is a nonsingular bilinear map \(\R^n\times\R^n\to\R^{\dim V}\): it vanishes only if \(\xi=0\) or \(\eta=0\). Write \(n\# n\) for the smallest dimension of the target of any nonsingular bilinear map \(\R^n\times\R^n\to\R^k\). Then \(n\# n=n\) if and only if \(n\in\{1,2,4,8\}\), by the theorem of Hopf, Bott--Milnor, Kervaire and Adams. For \(n\ge 3\), Lam's construction gives \(n\# n\le 2n-2\).
+
+
+\section{Previous results}
+
+Before this argument, the published bounds were \(n+1\le r(n)\le 2n-1\) (Bourgain--Brezis, 2007). Van Schaftingen, J.\ Eur.\ Math.\ Soc.\ 15 (2013), \S6.3.5, restates Open Problem~3 and introduces \(\ell^*(n,m)\), the minimal number of components of an elliptic canceling first-order operator on \(\R^n\) from \(\R^m\) to some \(\R^\ell\). He proves \(\max(n,m+1)\le\ell^*(n,m)\le n+m-1\), notes \(7\le\ell^*(4,6)\le 8\), and that \(r(n)=\ell^*(n,n)\). No other paper was found that determines \(r(n)\).
+
+The values of \(n\# n\) are a classical problem. They are known for small \(n\) from the Hopf--Stiefel condition, nonimmersion theorems, and explicit multiplications, and unknown in general. For example the tables give only \(33\le 20\# 20\le 35\).
+
+
+\section{Our progress}
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+\texttt{source/targets/bb-singular/AUDIT.md}, final status: T1, T2 and T3 proved; the value table is verified as a cited table, with the in-project values certified directly. Three independent proofs of T1 were checked (a smooth-point argument, a maximal-minors argument, and a Bertini argument). The hostile audits are valid with minor fixes. Both blind reconstructions are valid for T1, and the second is valid for the rectangular formula and for the partial answers to Open Problem~4 listed under P213.
+
+\begin{theorem}
+For every \(n\ge 2\), \(r(n)=\max(n\# n,\, n+1)\). Thus \(r(n)=n+1\) for \(n\in\{2,4,8\}\), and \(r(n)=n\# n\) otherwise. Open Problem~3 is equivalent to computing \(n\# n\).
+\end{theorem}
+
+\begin{theorem}
+For first-order operators, \(\ell^*(n,m)=\max(n\# m,\, m+1)\) when \(n\ge 2\) and \(m\ge 1\). In particular \(\ell^*(4,6)=8\), and \(\ell^*(n,m)=n\# m\) whenever \(m<n\).
+\end{theorem}
+
+The certified values are \(r(2),\dots,r(10)=3,4,5,8,8,8,9,16,16\). Upper bounds in the tables for larger \(n\) that were not rebuilt from the original constructions are cited, not re-proved. The identity itself does not require those tables.
+
+\paragraph{Sketch of the minors proof.}
+The lower bound is elementary. Condition \((N)\) forces \(\dim V\ge n\# n\). A space of dimension \(n\) satisfying \((N)\) has no nonzero singular matrix, so condition \((S)\) forces \(\dim V\ge n+1\).
+
+For the upper bound, let \(M_1,\dots,M_{n+1}\in\R^{n\times n}\) and let \(G(\xi)\) be the \((n+1)\times n\) matrix with rows \((M_s\xi)^T\). The signed maximal minors \(\nu_s(\xi)\) satisfy
+\[
+\sum_{s=1}^{n+1}\nu_s(\xi)\,M_s\xi=0
+\]
+for every \(\xi\), by the Laplace expansion of a repeated column. Each matrix \(N(\xi)=\sum_s\nu_s(\xi)M_s\) is therefore singular. If the \(n+1\) homogeneous polynomials \(\nu_s\) are linearly independent, the matrices \(N(\xi)\) span \(\operatorname{span}\{M_s\}\). Independence is a nonempty Zariski-open condition: it holds for an explicit bidiagonal tuple, whose minors are monomials \(\xi_1^{s-1}\xi_2^{n+1-s}\). Thus a generic subspace of every dimension \(d\ge n+1\) is spanned by its singular elements. Starting from any nonsingular bilinear map into dimension \(\max(n\# n,n+1)\) and moving into that open set gives a space of that dimension satisfying both \((N)\) and \((S)\).
+
+The full write-up, including the rectangular theorem and the fixes required by the audits, is \texttt{source/paper/bb\_singular/bb\_singular.pdf}. The audit record marks that PDF as final.
+
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

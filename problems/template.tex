@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Copy this file to problems/<id>-<slug>/problem.tex
+% and add a matching entry to problems.yaml. Then run scripts/build.sh.
+% Author on the document: Paata Ivanisvili.
+% Progress labels, and no others:
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+% If there is no new work, write: No progress yet.
+
+\title{Short title of the problem}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} Author, coauthors, title, journal, volume, year, pages.
+\paragraph{Location.} Section and page of the statement.
+\paragraph{Year.} Year.
+
+\subsection{Verbatim quotation}
+\begin{quote}
+The sentence or paragraph as printed, with the notation of the paper.
+\end{quote}
+
+\subsection{Restatement}
+State the question in the notation just fixed. Define every symbol the question uses.
+
+\begin{question}
+The question.
+\end{question}
+
+\section{Previous results}
+What is known, with citations and the exact exponents. Do not upgrade a partial result.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip
+\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{ABGHV: b$_{0}$(E) $\sim$ log(1/por E)?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} A. Aleksandrov, J. Bourgain, M. Giesecke, V. Havin, Yu. Vymenets, "Uniqueness and free interpolation for logarithmic potentials and the Cauchy problem for the Laplace equation in R$^{2}$", GAFA 5, 1995, 529--571. Link:  \url{https://gdz.sub.uni-goettingen.de/download/pdf/PPN359089402_0005/LOG_0026.pdf} 
+\paragraph{Location.} \S{}0.3.2, pp. 531--532 (page images checked); \S{}1.5.1, p. 540
+\paragraph{Year.} 1995.
+\paragraph{How the text was read.} journal pdf (GDZ scan; page images). "c$_{k}$(E)" sic in the display, evidently meaning b$_{k}$(E).
+\paragraph{Catalog heading.} Aleksandrov, A. B.; Bourgain, Jean; Giesecke, M.; Havin, V.; Vymenets, Yu., "Uniqueness and free interpolation for logarithmic potentials and the Cauchy problem for the Laplace equation in $\mathbb{R}^ 2$", Geom. Funct. Anal. 5, No. 3, 529-571 (1995) (zbMATH 0833.31001)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF01895831}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is an interesting problem to get satisfactory upper and lower estimates of b$_{k}$(E) in terms of geometric characteristics of E. To be more precise, it would be nice to find functions $\psi{}$ and $\Psi{}$ such that $\psi{}$(por(E)) $\le{}$ c$_{k}$(E) $\le{}$ $\Psi{}$(por(E)), $\psi{}$($\delta{}$) $\asymp{}$ $\Psi{}$($\delta{}$) ($\delta{}$ $\downarrow{}$ 0) (we have a partial solution). [$\ldots{}$] As to the general case, we show in 3.4 that (for small values of por(E)) b$_{0}$(E) $\ge{}$ A log(1/por(E)). (4) The question of whether the opposite estimate is true remains open." and (p. 540) "It would be interesting to find an honest "harmonic" proof with good estimates of b$_{0}$(E). We believe that b$_{0}$(E) $\asymp{}$ log(1/por(E)) which is corroborated by the result of 3.4 (see below) and experiments with E$_{n}$ = {exp(2$\pi{}$ik/n)}$_{k=0}${}$^{n-1}$ in [Vy]."
+\end{quote}
+
+
+\subsection{Restatement}
+
+Let \(\mathbb{D}\) be the open unit disc and \(\mathbb{T}=\partial\mathbb{D}\). Let \(\mathcal{H}^1\) be the space of real functions harmonic in \(\mathbb{D}\) whose gradient extends continuously to the closure, with the norm
+\[
+\|u\|_{\mathcal{H}^1}=\max\big(|u(1)|,\ \|\partial_\tau u\|_{C(\mathbb{T})},\ \|\partial_n u\|_{C(\mathbb{T})}\big),
+\]
+where \(\partial_\tau\) and \(\partial_n\) are the tangential and inward normal derivatives. For a closed set \(E\subset\mathbb{T}\), the trace space of \((u|_E,\partial_n u|_E)\) is compared with \(C^1(E)\times C(E)\). The interpolation constant \(b_0(E)\) is the least constant in the corresponding estimate; the paper proves \(b_0(E)=b_1(E)=b_2(E)\) for porous \(E\).
+
+Porosity is normalized arc length: \(E\) is porous if some \(c>0\) has the property that every arc \(I\subset\mathbb{T}\) contains an \(E\)-free subarc \(J\) with \(m(J)\ge c\,m(I)\). The porosity \(\operatorname{por}(E)\) is the largest such \(c\).
+
+The paper proves \(b_0(E)\ge c_0\log(1/\operatorname{por} E)\) for an absolute \(c_0>0\), and asks whether the matching upper bound holds. The conjecture in \S1.5.1 and \S3.4 is
+\[
+b_0(E)\asymp\log\frac1{\operatorname{por} E}.
+\]
+Section~0.3.2 asks for functions \(\psi,\Psi\) with \(\psi(\operatorname{por} E)\le b_0(E)\le\Psi(\operatorname{por} E)\) and \(\psi\asymp\Psi\) as the argument tends to \(0\). Vymenets conjectured, for the analytic class \(A^1\), the bound \(O(1/\operatorname{por} E)\).
+
+
+\section{Previous results}
+
+The literature verdict recorded on 5~December 2026, before this argument was counted, is still open. No paper after 1995 was found that settles the comparison of \(b_0\) with \(\log(1/\operatorname{por})\).
+
+The order \(b_0(E_n)\asymp\log n\) for the \(n\)th roots of unity \(E_n=\{\exp(2\pi i k/n)\}\) is Vymenets' theorem (Algebra i Analiz~7 (1995)), not a new result. The sharp coefficient \(2/\pi\) is discussed in the progress section; its novelty against the literature was not checked.
+
+
+\section{Our progress}
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+\texttt{source/targets/abghv-interp/AUDIT.md} records the status PROVED. The hostile audit of the constructor's argument is valid, with trivial fixes (one of them replaces an equality by an inequality). The blind reconstruction is valid for the claim and for Theorems~A, B, D and~E. The conjecture is false.
+
+The constants below are those in that audit record. A later write-up states sharper porosities. The audit lists those sharper constants as optional and not separately audited, and no separate audit of the PDF is recorded.
+
+\begin{theorem}[two-sided grids]
+For the set built by placing \(N+1\) equally spaced points in each dyadic arc \(\{2^{-j}\le|\theta|\le 2^{1-j}\}\), the porosity lies in \([1/(8N),\,1/(4N+2)]\) and \(b_0\ge 4N\log 2\). Thus \(b_0\) is at least a constant times \(1/\operatorname{por}\), which is larger than any constant times \(\log(1/\operatorname{por})\).
+\end{theorem}
+
+\begin{theorem}[Cantor blocks]
+Filling those arcs with middle-\(\delta\) Cantor sets gives porosity comparable to \(\delta\) and \(b_0\ge (\log 2)\,\delta^{-2}\), hence
+\[
+b_0\ge\frac{\log 2}{400}\,\operatorname{por}^{-2}.
+\]
+In particular Vymenets' proposed bound \(O(1/\operatorname{por})\) for the analytic constant is false, and no pair \(\psi\asymp\Psi\) in the sense of \S0.3.2 exists.
+\end{theorem}
+
+\begin{theorem}[roots of unity, two statements]
+The \(n\)th roots of unity satisfy \(b_0(E_n)=(2/\pi)\log n+O(\log\log n)\). Adding the Cantor blocks above produces sets of porosity exactly \(1/n\) with \(b_0\ge(\log 2/400)\,n^2\). Porosity does not determine \(b_0\) up to a constant factor.
+\end{theorem}
+
+\paragraph{Sketch.}
+The lower bounds come from an explicit conjugate-function test. A harmonic function and its conjugate give a quotient whose \(L^1\) size is a lower bound for \(b_0\). On a union of gaps one takes a truncated cotangent, uses \(\cot x-\cot 2x=1/\sin 2x\) to sum the oscillations, and compares the resulting gap energy with the porosity. The upper bound on the roots of unity is a separate computation with the same constant \(2/\pi\); the audit flags that this coefficient was not checked for novelty.
+
+The write-up is \texttt{source/paper/abghv\_interp/abghv\_interp.pdf}. It states the sharper comparisons \(\operatorname{por}=1/(4N+2)\) and \(\operatorname{por}=\delta/6\), and the constant \((\log 2)/36\). Those improvements are not the constants certified in \texttt{AUDIT.md}.
+
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

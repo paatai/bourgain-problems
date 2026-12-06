@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{An orbit with provably infinite saturation number}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Gamburd, P. Sarnak, "Affine linear sieve, expanders, and sum-product", Invent. Math. 179 (2010) 559-644, 2010. Link:  \url{https://doi.org/10.1007/s00222-009-0225-3} 
+\paragraph{Location.} Section 2.1 (torus actions; Fibonacci example), p. 567.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} journal pdf (open access)
+\paragraph{Catalog heading.} Bourgain, Jean; Gamburd, Alex; Sarnak, Peter, "Affine linear sieve, expanders, and sum-product", Invent. Math. 179, No. 3, 559-644 (2010) (zbMATH 1239.11103)
+\paragraph{Link.} \url{https://doi.org/10.1007/s00222-009-0225-3}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"A precise conjecture along these lines is put forward in [12] (see Conjecture 5.1). In our language this asserts that if O is as above and f(x$_{1}$, x$_{2}$) = x$_{1}$ then r$_{0}$(O, f) = $\infty{}$. It would be very interesting to produce an example of a pair (O, f) for which one can prove that r$_{0}$(O, f) is infinite."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "A precise conjecture along these lines is put forward in [12] (see Conjecture 5.1).
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Produce an orbit with provably infinite saturation number
+\end{question}
+The catalog's one-line summary of the same question is: Produce an orbit with provably infinite saturation number.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Kontorovich-Lagarias arXiv:1808.03235.
+
+\paragraph{Evidence}
+BGS (Invent. Math. 179 (2010), Sec. 2.1) cite the Fibonacci-type torus orbit conjecture (r$_{0}$(O, x$_{1}$) = infinity) and ask for any (O,f) with provably infinite r$_{0}$. Kontorovich-Lagarias, "On toric orbits in the affine sieve", arXiv:1808.03235 (2018): "a heuristic model for the failure of saturation in instances of the Affine Sieve having toral Zariski closure ... we formulate precise conjectures ... and test these against empirical data" (no proof). The obstruction is unchanged: for torus orbits, values like u$^{n}$ - 1 factor cyclotomically but for n prime only the primitive part remains, and nothing forces it to have many prime factors.
+\paragraph{Most recent source confirming openness}
+Kontorovich-Lagarias arXiv:1808.03235 (2018), conjectural only; nothing later found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{(4n-2,4n-2,1/2,m) decoupling, moment curve}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "Decouplings for curves and hypersurfaces with nonzero Gaussian curvature", arXiv:1409.1634, 2014. Link:  \url{https://arxiv.org/abs/1409.1634} 
+\paragraph{Location.} Section 6 ("A more general perspective on decouplings for curves"), paragraphs after the example ruling out large p.
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "Decouplings for curves and hypersurfaces with nonzero Gaussian curvature"; arXiv:1409.1634v2 (2014-09-05)
+\paragraph{Link.} \url{https://arxiv.org/abs/1409.1634}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The case $\alpha=\frac12$ is particularly interesting.  It seems reasonable to expect $(4n-2,4n-2,\frac12,m)$ decoupling for some $m>1$, at least for $m=n$. The exponent $4n-2$ is again suggested by the example above but also by interpolation heuristics. In \cite{Bo1}, the first author proved the $(3n,6,\frac12,\frac{n}2)$ decoupling when $n$ is even. This was the key step in improving the upper  bound on the Riemann zeta function on the critical line."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Multilinear decoupling (4n-2, 4n-2, 1/2, m) for the moment curve at the parabolic scale
+\end{question}
+The catalog's one-line summary of the same question is: Multilinear decoupling (4n-2, 4n-2, 1/2, m) for the moment curve at the parabolic scale.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Jung arXiv:2011.10539; Guth-Maldague arXiv:2206.01574; Glidewell arXiv:2605.27065.
+
+\paragraph{Evidence}
+the definition was checked in the TeX of arXiv:1409.1634: m-linear l$^{4n-2}$L$^{4n-2}$ decoupling at frequency scale N$^{-1/2}$ on N-balls.
+\begin{itemize}
+\item n = 3 (p = 10): Jung, arXiv:2011.10539 (J. Anal. Math. 149 (2023) 563-609), "a sharp l$^{10}$(L$^{10}$) decoupling for the moment curve in R$^{3}$". This is linear, hence implies every m. The small-cap theory for R$^{3}$ is in Guth-Maldague, arXiv:2206.01574.
+\item n = 4: only partial results. Demeter, arXiv:2101.08220 (L$^{1}$2 square-root cancellation framework); Glidewell, arXiv:2605.27065 (May 2026), new small-cap decouplings in R$^{4}$, verifying Demeter's L$^{1}$2 conjecture. Neither gives p = 14.
+\end{itemize}
+\paragraph{What remains}
+n >= 4 (p = 14 for n = 4), even for m = n.
+\paragraph{Most recent source confirming openness}
+Glidewell 2026 abstract: "a continuum of square-root cancellation estimates that connects the Vinogradov MVT in R$^{3}$ with a result of Bourgain". This reaches L$^{1}$2, not L$^{1}$4.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

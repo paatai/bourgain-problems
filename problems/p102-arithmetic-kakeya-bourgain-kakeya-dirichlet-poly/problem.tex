@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Arithmetic Kakeya / Bourgain-Kakeya for Dirichlet polynomials}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Remarks on Montgomery's conjectures on Dirichlet sums", in *Geometric Aspects of Functional Analysis (1989--90)*, Lecture Notes in Math. 1469 (1991) 153--165.
+\paragraph{Location.} original not read. Statements as in Demeter (S4) \S{}4, Conjecture 4.2, and Guth (S18) \S{}9, Conjecture 9.3.
+\paragraph{Year.} 1991.
+\paragraph{How the text was read.} secondary (Demeter; Guth arXiv full text)
+\paragraph{Catalog heading.} Bourgain, J., "Remarks on Montgomery's conjectures on Dirichlet sums", Geometric aspects of functional analysis, Proc. Isr. Semin., GAFA, Isr. 1989-90, Lect. Notes Math. 1469, 153-165 (1991) (zbMATH 0776.30003)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0089222}
+
+\subsection{Verbatim quotation}
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"Conjecture 4.2 (Arithmetic Kakeya conjecture (mild form)). Let $k,N$ be positive integers. Write $F_k(N)$ for the size of the smallest set of integers containing, for each $d\in \{1,...,N\}$, a $k$-term arithmetic progression with common difference $d$. Then for each $\eta >0$, $\lim _{N\to \infty }\frac{\log F_{N^\eta }(N)}{\log N}\ge 1.$" $\ldots{}$ "Essentially, Bourgain proved that Conjecture 4.1 $\implies$ Conjecture 4.2 $\implies$ Conjecture 2.1."
+  Secondary (Guth, arXiv:2503.07410, Conjecture 9.3): "Fix $\alpha\in(1,2)$ and suppose that $T=N^{\alpha}$. Divide $\{N+1,...,2N\}$ into intervals $I$ of length $\sim NT^{-1/2}$. Let $I^{*}$ be as above. There is a constant $C(\epsilon,\alpha)$ so that for every $N$ and every $p\geq 1$ and every choice of $t_{I}\in[0,T]$, $\int_{0}^{T}\left(\sum_{I}1_{I^{*}+t_{I}}\right)^{p/2}\leq C(\epsilon)N^{\epsilon}\int_{0}^{T}\left(\sum_{I}1_{I^{*}}\right)^{p/2}.$" $\ldots{}$ "Because of Bourgain's work introducing this problem, I propose to call this question the Bourgain-Kakeya problem and to call Conjecture 9.3 the Bourgain-Kakeya conjecture."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Let $k,N$ be positive integers.
+\item Write $F_k(N)$ for the size of the smallest set of integers containing, for each $d\in \{1,...,N\}$, a $k$-term arithmetic progression with common difference $d$.
+\item Let $I^{*}$ be as above.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Arithmetic Kakeya conjecture; the "Bourgain--Kakeya" conjecture for Dirichlet polynomials
+\end{question}
+The catalog's one-line summary of the same question is: Arithmetic Kakeya conjecture; the "Bourgain--Kakeya" conjecture for Dirichlet polynomials.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Tao arXiv:2511.15135 (2025).
+
+\paragraph{Evidence}
+Bourgain's chain: Montgomery's conjecture => arithmetic Kakeya (mild form) => Kakeya (Minkowski) in all dimensions. Partial progress on the Katz-Tao arithmetic Kakeya conjecture: sum-difference exponents (best infimum 1.67513..., T. Tao arXiv:2511.15135, Nov 2025); C. Pohoata, D. Zakharov, "Generalized arithmetic Kakeya", arXiv:2411.13395 (2024); Green-Ruzsa arXiv:1712.02108 (lower bounds, finite-field variant true); Cowen-Breen et al. arXiv:2011.07056 (equivalent pattern forms). 2026 side work: P. Saengrungkongka arXiv:2609.02041 (sparse k-AP covering sets, disproves a Kiss-Sandor-Yang conjecture for k >= 6); G. Dahia arXiv:2610.18859 (Szemeredi with random differences, uses Green-Ruzsa construction). None proves either conjecture.
+\paragraph{Context (flag for the coordinator)}
+an unrefereed manuscript "Local smoothing for the Euclidean wave equation" dated 25 Oct 2026 (not on arXiv; described in arXiv:2611.41538 and arXiv:2610.17752 as a recent proof) claims Sogge's local smoothing conjecture in all dimensions and, as corollaries, the Bochner-Riesz conjecture, restriction for sphere/paraboloid/cone in the interior of the range, and the Kakeya maximal conjecture. Euclidean Kakeya is only a CONSEQUENCE of the arithmetic statements, so P102 is unaffected; but this claim matters for every Kakeya/restriction/Bochner-Riesz entry in other batches.
+\paragraph{Most recent source confirming openness}
+Tao, arXiv:2511.15135 (Nov 2025): "the arithmetic Kakeya conjecture, which implies the Kakeya conjecture in all dimensions, asserts that the infimum of such exponents is 1. The best upper bound on this infimum currently is 1.67513..."; Guth arXiv:2503.07410, Conj. 9.3 (2025).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

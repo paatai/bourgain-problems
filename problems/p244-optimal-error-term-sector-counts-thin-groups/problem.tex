@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{optimal error term in sector counts for thin groups}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Kontorovich, P. Sarnak, "Sector estimates for hyperbolic isometries", Geom. Funct. Anal. 20 (2010) 1175-1200; arXiv:1001.4541, 2010. Link:  \url{https://arxiv.org/abs/1001.4541} 
+\paragraph{Location.} Section 1, Remark \ref{rmkLoss1} after the main theorem (error O(T$^{1/4 + 2 delta 3/4}$(log T)$^{1/4}$(1+|n|+|k|)$^{3/4}$)).
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Alex Kontorovich, Peter Sarnak, "Sector estimates for hyperbolic isometries", Geom. Funct. Anal. 20 (2010) 1175-1200; arXiv:1001.4541v1 (2010-01-25)
+\paragraph{Link.} \url{https://arxiv.org/abs/1001.4541}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"We make no attempt to obtain a best-possible error term; the above can surely be improved with some effort. The natural remainder term  here would be the one which corresponds to Lax-Phillips \cite{LaxPhillips1982} when $n=k=0$, namely $T^{1\cdot\frac23+2\textbackslash gd \cdot\frac13}$, ignoring logs."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Optimal error term in sector/lattice-point counts for thin Fuchsian groups (implicit)
+\end{question}
+The catalog's one-line summary of the same question is: Optimal error term in sector/lattice-point counts for thin Fuchsian groups (implicit).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}.
+
+Pointer in the status table: BKS, GAFA 20 (2010); no paper with the Lax-Phillips remainder found.
+
+\paragraph{Evidence}
+Bourgain-Kontorovich-Sarnak, GAFA 20 (2010), arXiv:1001.4541, prove error O(T$^{1/4 + 2delta(3/4)}$...) and call the Lax-Phillips-type remainder T$^{2/3 + 2delta/3}$ "natural". Later effective counting for thin and geometrically finite groups: S. Edwards, H. Oh, Duke Math. J. 170 (2021) 3417-3458, arXiv:2001.03377 (exponential mixing with a rate tied to the spectral gap); P. Sarkar, D. Winter, Compositio 157 (2021), arXiv:2004.14551; I. Vinogradov, arXiv:1204.5498 (effective bisector counting, delta > 1 in PSL$_{2}$(C)); A. Kontorovich, C. Lutsko, arXiv:2205.13004 and arXiv:2401.07740 (Lax-Phillips-style orbit counting). None of these states the sector estimate with characters (n,k) and the remainder T$^{2/3 + 2delta/3}$.
+\paragraph{What remains (if open)}
+BKS's sector estimate with the Lax-Phillips remainder, uniformly in (n,k).
+\paragraph{Most recent source confirming openness}
+none found; the remark is soft ("can surely be improved with some effort"), so a later paper may contain the improvement implicitly.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

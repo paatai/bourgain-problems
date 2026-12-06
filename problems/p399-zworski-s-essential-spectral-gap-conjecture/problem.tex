@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Zworski's essential spectral gap conjecture}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, S. Dyatlov, "Spectral gaps without the pressure condition", Ann. of Math. 187 (2018) 825--867; arXiv:1612.09040, 2016. Link:  \url{https://arxiv.org/abs/1612.09040} 
+\paragraph{Location.} \S{}1, conj* citing Zworski's review (l.184--195)
+\paragraph{Year.} 2016.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Semyon Dyatlov, "Spectral gaps without the pressure condition", Ann. of Math. 187 (2018) 825--867; arXiv:1612.09040v2 (2016-12-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/1612.09040}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {conj*} \cite[\S3.2, Conjecture 3]{ZworskiReview} Suppose that $P$ is an operator for which the scattering resolvent admits a meromorphic continuation (e.g. $P=-\Delta_M$ where $(M,g)$ is a complete Riemannian manifold with Euclidean or asymptotically hyperbolic infinite ends). Assume that the underlying classical flow (e.g. the geodesic flow on $(M,g)$) has a compact hyperbolic trapped set. Then there exists $\beta>0$ such that $(M,g)$ has an essential spectral gap of size $\beta$, that is the scattering resolvent has only finitely many poles with $\Im\lambda>-\beta$. \textbackslash end {conj*}"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "\textbackslash begin {conj*} \cite[\S3.2, Conjecture 3]{ZworskiReview} Suppose that $P$ is an operator for which the scattering resolvent admits a meromorphic continuation (e.g. $P=-\Delta_M$ where $(M,g)$ is a complete Riemannian manifold with Euclidean or asymptotically hyperbolic infinite ends).
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Zworski's essential spectral gap conjecture
+\end{question}
+The catalog's one-line summary of the same question is: Zworski's essential spectral gap conjecture.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Dyatlov, Ann. of Math. 187 (2018); Cohen-Dyatlov arXiv:2609.30261.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Known cases:
+\item All convex co-compact hyperbolic surfaces: Bourgain-Dyatlov, Ann. of Math. 187 (2018).
+\item Planar obstacle scattering (Vacossin).
+\item Higher-dimensional hyperbolic quotients with line-porous limit sets: Cohen arXiv:2305.05022; quasi-Fuchsian: Tao 2025, Jin-Zhang-Zhang arXiv:2601.19663.
+\item Complex hyperbolic: Cunningham arXiv:2609.28853.
+\item The general conjecture (variable curvature, arbitrary dimension, any compact hyperbolic trapped set) is open.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Cohen-Dyatlov arXiv:2609.30261 (2026) still prove special cases: "any convex co-compact hyperbolic surface with exponent ... $\delta{}\in (\frac25,\frac{14}{27})$ has an essential spectral gap of size $\beta{}=\tfrac78(\tfrac12-\delta{})+\tfrac{1}{32}\delta{}-\varepsilon{}$". Cunningham 2026 works "under the hypothesis that the limit set does not contain a complex circle".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

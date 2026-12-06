@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Refined Rudin: 24n+1 maximizes squares}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "On the number of kth powers inside arithmetic progressions", arXiv:1811.11919, 2018. Link:  \url{https://arxiv.org/abs/1811.11919} 
+\paragraph{Location.} \S{}1 (l.86--87)
+\paragraph{Year.} 2018.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "On the number of $k$th powers inside arithmetic progressions"; arXiv:1811.11919v2 (2018-11-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/1811.11919}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The papers \cite{Gra} and \cite{CG} contain a nice discussion on the problem. In particular, they mention a refined version of  Rudin's conjecture, according to which the progression $\{24n+1:\;0\le n\le N-1\}$ contains the largest number of squares."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Refined Rudin conjecture: {24n+1} maximizes the number of squares
+\end{question}
+The catalog's one-line summary of the same question is: Refined Rudin conjecture: {24n+1} maximizes the number of squares.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bombieri-Granville-Pintz 1992; Gonzalez-Jimenez-Xarles arXiv:1301.5122.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bombieri-Granville-Pintz, Duke 66 (1992): Q(N; q, a) <= sqrt((8/3)N) + o(sqrt N), with the maximum attained only by 24n-23, provided q << exp(c log N log log N) and N is large (quoted in the deep-status file).
+\item Gonzalez-Jimenez-Xarles, arXiv:1301.5122 (LMS J. Comput. Math. 17 (2014)): verified for 6 <= N <= 52.
+\item The Zenodo preprint 10.5281/zenodo.24711079 (Dec 2026; unrefereed) claims the strong and super-strong forms for q with at most (1-eta) log$_{2}$ N odd prime factors, and for all q under abc (k >= 4 form).
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+the Zenodo preprint (Dec 2026) lists as its open problem (3): "Show unconditionally that Q$_{k}$(N;q,a) $\le{}$ $\rho{}${}$_{k}$(q,a)|J$_{k}$(N;q,a)| + o(N$^{1/k}$) also when $\kappa{}${}$_{k}$(d) $\ge{}$ N$^{1-o(1)}$" (quoted in the deep-status file).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

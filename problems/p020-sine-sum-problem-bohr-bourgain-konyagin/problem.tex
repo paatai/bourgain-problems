@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Sine-sum problem (Bohr; "Bourgain--Konyagin")}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Sur les sommes de sinus", Publ. Math. Orsay 83-01, expos{\'{e}} 3, 1983. Link: none found
+\paragraph{Location.} per review
+\paragraph{Year.} 1983.
+\paragraph{How the text was read.} secondary: zbMATH review by Mikl{\'{o}}s Mikol{\'{a}}s
+\paragraph{Catalog heading.} J. Bourgain, "Sur les sommes de sinus", Publ. Math. Orsay 83-01 (1983).
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"The paper deals with the estimation of the $L_\infty$-norm of a sine polynomial $\sum_{k\in \Lambda}\sin k\theta$ for certain sets $\Lambda{}$, in connection with a problem of H. Bohr on exponential polynomials [...] and with a recent conjecture of B. Virot on vector- valued Hilbert transforms in $L_p$." (secondary: zbMATH review by Mikl{\'{o}}s Mikol{\'{a}}s)
+\end{quote}
+
+\paragraph{Further quotation (LD-002).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- "We refer to the problem of determining the order of msin (N ) as the Bourgain--Konyagin sine-sum problem, in recognition of the upper and lower bounds of Bourgain and Konyagin discussed below. The original question is attributed to Harald Bohr" (arXiv:2612.02554 \S{}I.1). [msin(N) = inf over N-element sets A of positive integers of max$_{t}$ |$\Sigma{}${}$_{a\in{}A}$ sin(2$\pi{}$at)|.]
+  - "In 1983, Bourgain used a probabilistic construction to produce sets of positive integer frequencies satisfying" [msin(N) $\ll{}$ N$^{2/3}$] (\S{}I.1).
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Sine-sum problem (Bohr; named the Bourgain--Konyagin sine-sum problem)
+\end{question}
+The catalog's one-line summary of the same question is: Sine-sum problem (Bohr; named the Bourgain--Konyagin sine-sum problem).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: X. Hu, arXiv:2612.02554 (2026): N$^{4/7-o(1)}$; exact order open.
+
+\paragraph{Catalog}
+X. Hu, arXiv:2612.02554 \S{}I.1: [TeX] "We refer to the problem of determining the order of msin (N ) as the Bourgain--Konyagin sine-sum problem, in recognition of the upper and lower bounds of Bourgain and Konyagin discussed below. The original question is attributed to Harald Bohr".
+\begin{itemize}
+\item Here msin(N) = inf over N-element sets A of max$_{t}$ |$\Sigma{}${}$_{a\in{}A}$ sin(2$\pi{}$at)|.
+\item Bourgain (Publ. Math. Orsay 83-01, 1983) proved msin(N) $\ll{}$ N$^{2/3}$.
+\end{itemize}
+\paragraph{Evidence}
+\begin{itemize}
+\item Konyagin (East J. Approx. 1997) proved msin(N) $\gg{}$ (N log N / log log N)$^{1/2}$, as reported in 2612.02554.
+\item X. Hu, arXiv:2612.02554 (2026-12-01, unrefereed): [abs] "for every set $A$ of $N$ distinct positive integers, we obtain $\max_{t\in\mathbb R/\mathbb Z}|\sum_{a\in A}\sin(2\pi{}at)|\gg N^{4/7}/(\log(2N))^{9/7}$, a fixed power improvement over the square-root bound in the Bourgain--Konyagin sine-sum problem".
+\end{itemize}
+\paragraph{What remains}
+the exact exponent, between 4/7 (claimed) and 2/3. Hu: [TeX, \S{}I.1, via catalog] "The exact order remains undetermined." The author believes 2/3 may be optimal.
+\paragraph{Most recent source confirming openness}
+Hu, arXiv:2612.02554 (Dec 2026): "The exact order remains undetermined."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

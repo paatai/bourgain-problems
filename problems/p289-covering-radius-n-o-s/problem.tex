@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Covering radius N$^{-1/2+o(1)}$ on S$^{2}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, P. Sarnak, Z. Rudnick, "Local statistics of lattice points on the sphere", Contemp. Math. 661 (2016); arXiv:1204.0134 (v3), 2012. Link: https://arxiv.org/abs/1204.0134
+\paragraph{Location.} Section 1, subsection "Minimum spacing and covering radius", last Conjecture of the subsection.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Peter Sarnak, Ze[latin-small-letter-e-with-acute]v Rudnick, "Local statistics of lattice points on the sphere", in: Modern Trends in Constructive Function Theory, Contemp. Math. 661 (2016) 269-282; arXiv:1204.0134v3 (2012-03-31)
+\paragraph{Link.} \url{https://arxiv.org/abs/1204.0134}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"Based on this we conjecture the following, though admittedly with much less evidence than the previous conjectures. \textbackslash{}begin\{conjecture\} \$M(\textbackslash{}\^{}\textbackslash{}vE(n)) = N\^{}\{-1/2+o(1)\}\$ as \$n\textbackslash{}to \textbackslash{}infty\$. \textbackslash{}end\{conjecture\} An effective version of the equidistribution of \$\textbackslash{}\^{}\textbackslash{}vE(n)\$ given in \textbackslash{}cite\{GF, Duke-SP\}, which is needed in the proof of Theorem\textasciitilde{}\textbackslash{}ref\{thm:electrostatic energy\}, yields an \$\textbackslash{}alpha>0\$ such that \$M(\textbackslash{}\^{}\textbackslash{}vE(n)) \textbackslash{}ll N\^{}\{-\textbackslash{}alpha\}\$."
+\end{quote}
+\paragraph{Further quotation (AX3-034).} Location: [section-sign]1, subsection "The covering radius", Conjecture conj:covering (l.511[en-dash]515).
+\begin{quote}
+"Linnik's  conjecture in particular gives \textbackslash{}begin\{conjecture\}\textbackslash{}label\{conj:covering\} \$M(\textbackslash{}\^{}\textbackslash{}vE(n)) = N\_n\^{}\{-1/2+o(1)\}\$ as \$n\textbackslash{}to \textbackslash{}infty\$. \textbackslash{}end\{conjecture\}"
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Covering radius of lattice points on the sphere is N\^{}\{-1/2+o(1)\} (covering exponent 1)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BRS arXiv:1606.05880; Burrin-Groebner arXiv:2502.17678.
+
+\begin{quote}
+- Evidence:
+  - BRS, arXiv:1606.05880 (Bull. Iranian Math. Soc. 43 (2017)): covering exponent 2 conditionally on the
+    generalized Lindeloef hypothesis (catalog note: Corollary 1.10).
+  - Humphries-Radziwill, arXiv:1910.01360 (CPAM 75 (2022)): the abstract lists consequences for "the covering
+    radius of the sphere".
+  - Burrin-Groebner, arXiv:2502.17678 (v2 Jul 2026): for primitive square-level Linnik sets, "pointwise
+    equidistribution down to R >> n\^{}\{-1/4+o(1)\}", plus applications to covering.
+  - The S\^{}3 analogue is conditional (Browning-Kumaraswamy-Steiner, arXiv:1609.06097: twisted Linnik implies the
+    optimal covering exponent for S\^{}3).
+  - No proof of N\^{}\{-1/2+o(1)\} exists, even conditionally.
+- Searches done: `abs:"covering radius" AND abs:sphere AND abs:lattice`; `abs:"covering exponent"`; S2 citers of
+  arXiv:1204.0134 and arXiv:1910.01360.
+- Most recent source confirming openness: Burrin-Groebner 2026 (v2) reach only R >> n\^{}\{-1/4+o(1)\} pointwise. The
+  conjecture is BRS's: "Based on this we conjecture the following, though admittedly with much less evidence than
+  the previous conjectures."
+- Attackability: 1.
+
+
+<a id="p290"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

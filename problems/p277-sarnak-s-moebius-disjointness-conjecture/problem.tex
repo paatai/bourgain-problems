@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Sarnak's Moebius disjointness conjecture}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, P. Sarnak, T. Ziegler, "Disjointness of Moebius from horocycle flows", in: From Fourier Analysis and Number Theory to Radon Transforms and Geometry, Dev. Math. 28 (2013) 67-83; arXiv:1110.0992, 2011. Link:  \url{https://arxiv.org/abs/1110.0992} 
+\paragraph{Location.} Section 1 (Introduction), first paragraph.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Peter Sarnak, Tamar Ziegler, "Distjointness of Mobius from horocycle flows", in: From Fourier Analysis and Number Theory to Radon Transforms and Geometry, Dev. Math. 28 (2013) 67-83; arXiv:1110.0992v1 (2011-10-05)
+\paragraph{Link.} \url{https://arxiv.org/abs/1110.0992}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"In this note we establish a new case of the disjointness conjecture [Sa1] concerning the Mobius function $\mu(n)$. The conjecture asserts that for any deterministic topological dynamical system $(X, T)$ (that is a compact metric space $X$ with a continuous map $T$ of zero entropy) as $N\to \infty$, $$ \sum_{n\leq N} \mu(n) f(T^n x)=o(N)\textbackslash tag  1.1 $$ where $x\in X$ and $f\in C(X)$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item The conjecture asserts that for any deterministic topological dynamical system $(X, T)$ (that is a compact metric space $X$ with a continuous map $T$ of zero entropy) as $N\to \infty$, $$ \sum_{n\leq N} \mu(n) f(T^n x)=o(N)\textbackslash tag  1.1 $$ where $x\in X$ and $f\in C(X)$."
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Sarnak's Moebius disjointness conjecture (cited)
+\end{question}
+The catalog's one-line summary of the same question is: Sarnak's Moebius disjointness conjecture (cited).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Survey arXiv:1710.04039; arXiv:2604.21392 (2026).
+
+\paragraph{Evidence}
+famous; implied by Chowla; the logarithmic version is equivalent to log-Chowla (Tao), and log-Sarnak holds for zero-entropy systems with countably many ergodic measures (Frantzikinakis-Host, arXiv:1708.00677). Survey: Ferenczi-Kulaga-Przymus-Lemanczyk, "Sarnak's Conjecture -- what's new", arXiv:1710.04039. Recent special cases: Huang-Tan-Xu arXiv:2511.04419 (2025; log-Sarnak for systems with almost countable spectrum); Lau-Ma arXiv:2602.03399; He-Liu-Ma arXiv:2604.16840; Liu-Ma arXiv:2611.40968 (short intervals); Aaronson-Danilenko-Kulaga-Przymus-Lemanczyk arXiv:2604.21392 (Sarnak along a subsequence of full logarithmic density when the eigenvalue set is countable); El Abdalaoui-Lin arXiv:2607.15960.
+\paragraph{Most recent source confirming openness}
+Aaronson-Danilenko-Kulaga-Przymus-Lemanczyk arXiv:2604.21392 (Apr 2026), "Motivated by Sarnak's conjecture on M{\"{o}}bius orthogonality", prove only class and subsequence results; Liu-Ma arXiv:2611.40968 (Nov 2026) still treat individual flows.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

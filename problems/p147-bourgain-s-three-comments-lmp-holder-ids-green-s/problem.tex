@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain's three comments (LMP 2000) on Holder IDS / Green's functions}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "H{\"{o}}lder regularity of integrated density of states for the almost Mathieu operator in a perturbative regime", Lett. Math. Phys. 51 (2000) [Bou00], p. 89 (not opened; page per arXiv:2209.03808).
+\paragraph{Location.} not recorded
+\paragraph{Year.} 2000.
+\paragraph{Catalog heading.} Bourgain, Jean, "H{\"{o}}lder regularity of integrated density of states for the almost Mathieu operator in a perturbative regime", Lett. Math. Phys. 51, No. 2, 83-118 (2000) (zbMATH 0960.34071)
+\paragraph{Link.} \url{https://doi.org/10.1023/A:1007641323456}
+
+\subsection{Verbatim quotation}
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"In fact, in [Bou00] (cf. Page 89), Bourgain made three comments on the possible extensions of his method: (1) In fact, one may also recover the Anderson localization results from [Sin87] and [FSW90] in the perturbative case; (2) One may hope that it may be combined with nonperturbative arguments in the spirit of [BG00, GS01] to establish" [(1/2$-$)-]"H{\"{o}}lder regularity assuming positivity of the Lyapunov exponent only; (3) It may also allow progress in the multi-frequency case (perturbative or nonperturbative)" (arXiv:2209.03808 \S{}1). Abstract: "This gives an affirmative answer to Bourgain's problem in\cite{Bou00}."
+\end{quote}
+
+\paragraph{Further quotation (MEM-033).} Location: original not read..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"we prove both the arithmetic version of Anderson localization and the $(\frac 12-)$-H{\"{o}}lder continuity of the integrated density of states (IDS) for such QP Schr{\"{o}}dinger operators. This gives an affirmative answer to Bourgain's problem in\cite{Bou00}."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Bourgain's problem on quantitative Green's function estimates for lattice quasi-periodic operators
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain's problem on quantitative Green's function estimates for lattice quasi-periodic operators.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Cao-Shi-Zhang arXiv:2209.03808; Goldstein-Schlag GAFA 18 (2008); Ge-You-Zhao arXiv:2009.08004.
+
+\paragraph{Evidence}
+per Cao-Shi-Zhang arXiv:2209.03808, Bourgain made three comments in LMP 51 (2000), p. 89. The original was not read.
+\begin{itemize}
+\item (1) Recovering localization in the perturbative case, extended to Z$^{d}$. Cao-Shi-Zhang 2209.03808 (Sci. China Math. 2023): "This gives an affirmative answer to Bourgain's problem in [Bou00]". Also arXiv:2303.01071 (C$^{2}$-cosine-like) and 2603.07180 (any non-constant analytic potential, perturbative).
+\item (2) (1/2-)-Holder under positive Lyapunov exponent only: Goldstein-Schlag, GAFA 18 (2008).
+\item (3) Multi-frequency: Ge-You-Zhao arXiv:2009.08004 prove Holder IDS for multi-frequency operators (via Aubry duality with long-range operators on Z$^{d}$) with large trigonometric-polynomial potentials, "which improves, in the perturbative regime, the result obtained by Goldstein and Schlag". Powell arXiv:2310.10472 gives pointwise moduli of continuity.
+\end{itemize}
+\paragraph{What remains}
+the sharp (1/2-) exponent in the multi-frequency case, perturbative or nonperturbative.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Points in thin strips: n points in the unit square, O(1) in every 1/n-strip}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} No Bourgain paper found. The problem was communicated orally (Jerusalem, Dec 2013) and is reported by P. Varj{\'{u}} in "Remembering Jean Bourgain (1954--2018)", Notices AMS 68 (2021) no. 6, p. 957. Link:  \url{https://www.ams.org/notices/202106/rnoti-p942.pdf}  . Formal modern statement: C. Demeter, R. Zhang, "On the N-set occupancy problem", arXiv:2403.10678 (2024), Question 1.2. Link:  \url{https://arxiv.org/abs/2403.10678} 
+\paragraph{Location.} Notices 2021, Varj{\'{u}}'s contribution (final paragraph), p. 957. Demeter--Zhang \S{}1, Question 1.2.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} secondary (Notices pdf text; Demeter--Zhang arXiv HTML full text)
+\paragraph{Catalog heading.} No Bourgain paper: communicated orally (Jerusalem, Dec 2013), reported by P. Varj{\'{u}} in "Remembering Jean Bourgain (1954--2018)", Notices AMS 68 (2021) no. 6, p. 957.
+\paragraph{Link.} \url{https://www.ams.org/notices/202106/rnoti-p942.pdf}
+
+\subsection{Verbatim quotation}
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"He told me there the following problem, which to the best of my knowledge, is still open. Is it possible to find [n] points in the unit square such that the 1/[n]-neighborhood of any line contains no more than [C] of them for some absolute constant [C]? The motivation for this problem comes from a possible construction of spherical harmonics as a combination of Gaussian beams, which would have [L]$\infty{}$ norm bounded by a constant independently of the degree."
+  Quote (Demeter--Zhang, verbatim): "The following elegant question is deceivingly easy-looking, but open. Question 1.2. Is it true that $C({\mathcal{T}}_{N})$ is $O(1)$ as $N\to\infty$? If not, what is its asymptotic growth as $N\to\infty$?" They also write: "This connection has been observed earlier by Jean Bourgain, cf. [5], who popularized Question 1.2 as an attractive toy model." Here $[5]$ is Varj{\'{u}}'s Notices text and $C(\mathcal{T}_N)=\min_{|S'|=N}\max_{T}|T\cap S'|$ over the $N$-sets $S'$ of the $N^2$ grid squares, with $T$ ranging over the tubes (grid squares meeting a line).
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Is it possible to find [n] points in the unit square such that the 1/[n]-neighborhood of any line contains no more than [C] of them for some absolute constant [C]?
+\end{question}
+\begin{question}
+Is it true that $C({\mathcal{T}}_{N})$ is $O(1)$ as $N\to\infty$?
+\end{question}
+\begin{question}
+If not, what is its asymptotic growth as $N\to\infty$?" They also write: "This connection has been observed earlier by Jean Bourgain, cf. [5], who popularized Question 1.2 as an attractive toy model." Here $[5]$ is Varj{\'{u}}'s Notices text and $C(\mathcal{T}_N)=\min_{|S'|=N}\max_{T}|T\cap S'|$ over the $N$-sets $S'$ of the $N^2$ grid squares, with $T$ ranging over the tubes (grid squares meeting a line).
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Points in thin strips: n points in the unit square, O(1) of them in every 1/n-strip (tube occupancy).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Demeter--Zhang, arXiv:2403.10678 (2024).
+
+\paragraph{Catalog}
+oral problem, reported by P. Varj{\'{u}}, Notices AMS 68 (2021), p. 957 (secondary; symbols lost in extraction): "Is it possible to find [n] points in the unit square such that the 1/[n]-neighborhood of any line contains no more than [C] of them for some absolute constant [C]?" Formal version: C. Demeter, R. Zhang, arXiv:2403.10678, Question 1.2.
+\paragraph{Evidence}
+\begin{itemize}
+\item Best upper bound O(log N / log log N), by random choice (A. Carbery, J. LMS 79 (2009)).
+\item Demeter--Zhang (2024) show that AD-regular sets must put $\gtrsim{}$ log N points in some tube.
+\item Spherical analogue: X. Han, arXiv:2209.03403.
+\item Semantic Scholar lists 4 citing works of Demeter--Zhang (2209.03403, 2411.08146, 2502.06137, 2506.05624). None addresses Question 1.2 directly; 2506.05624 concerns random weights for Mizohata--Takeuchi estimates.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Demeter--Zhang, arXiv:2403.10678v2 (2024): [abs] "We explore variants of the following open question: Split $[0,1]^2$ into $N^2$ squares with side length $1/N$. Is there a way to select $N$ such squares such that each line intersects only $O(1)$ of them?"
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

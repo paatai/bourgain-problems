@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Karatsuba's short Kloosterman claim}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Z. Garaev, "Sumsets of reciprocals in prime fields and multilinear Kloosterman sums", Izv. Math. 78 (2014) 656-707; arXiv:1211.4184, 2012. Link:  \url{https://arxiv.org/abs/1211.4184} 
+\paragraph{Location.} Section 2 ("Statement of results"), subsection "Incomplete multilinear Kloosterman sums": Theorem thm:linear sqrt log p and the remark after it.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} J. Bourgain, M. Z. Garaev, "Sumsets of reciprocals in prime fields and multilinear Kloosterman sums", Izv. Math. 78 (2014) 656-707; arXiv:1211.4184v1 (2012-11-18)
+\paragraph{Link.} \url{https://arxiv.org/abs/1211.4184}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"\textbackslash begin {theorem} \label{thm:linear sqrt log p} The following bound holds: $$ \max_{(a,p)=1}\Bigl|\sum_{n\le N}e_p(an^*)\Bigr|\ll \frac{(\log\log p)^3\log p}{(\log N)^{3/2}}\,N, $$ where the implied constant is absolute. \textbackslash end {theorem}" ... "We remark that in$\sim$\cite{KarKKR} it is claimed that if $\varepsilon>0$ is fixed, then for $p^{\varepsilon}<N<p^{4/7}$ one has the bound $$ \Bigl|\sum_{n=1}^{N}e_p(an^*)\Bigr|<\frac{N}{(\log N)^{1-\varepsilon}}, $$ but the proof given there is in doubt." ([KarKKR] is A. A. Karatsuba, "New estimates of short Kloosterman sums", Math. Notes 88 (2010) 347-359, prepared by E. A. Karatsuba, M. A. Korolev and I. S. Rezvyakova from his notes.)
+\end{quote}
+
+\paragraph{Further quotation (AX2-026).} Location: Section 2 ("Statement of our results"), remark right after the Theorem labelled thm:linear sqrt log m..
+\begin{quote}
+"\textbackslash begin {theorem} \label{thm:linear sqrt log m} Let $N>m^{c}$ where $c$ is a small fixed positive constant. Then we have the bound $$ \max_{(a,m)=1}\Bigl|\sum_{n\le N}e_m(an^*)\Bigr|< \frac{(\log\log m)^{O(1)}}{(\log m)^{1/2}}\,N, $$ where the implied constants may depend only on $c$. \textbackslash end {theorem} This improves some results of Korolev$\sim$\cite{Kor}. We also refer the reader to$\sim$\cite{Kor1} for some variants of the problem. We remark that a stronger bound is claimed in$\sim$\cite{KarKKR}, but the proof there is in doubt."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "\textbackslash begin {theorem} \label{thm:linear sqrt log p} The following bound holds: $$ \max_{(a,p)=1}\Bigl|\sum_{n\le N}e_p(an^*)\Bigr|\ll \frac{(\log\log p)^3\log p}{(\log N)^{3/2}}\,N, $$ where the implied constant is absolute. \textbackslash end {theorem}" ...
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Karatsuba's claimed short Kloosterman bound N/(log N)$^{1-eps}$ for p$^{e}$ps < N < p$^{4/7}$ (proof "in doubt")
+\end{question}
+The catalog's one-line summary of the same question is: Karatsuba's claimed short Kloosterman bound N/(log N)$^{1-eps}$ for p$^{e}$ps < N < p$^{4/7}$ (proof "in doubt").
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Garaev arXiv:1211.4184.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain-Garaev, arXiv:1211.4184 (Izv. Math. 78 (2014)): a saving of about (log log p)$^{3}$ log p/(log N)$^{3/2}$. They say of the Karatsuba claim (Math. Notes 88 (2010)): "but the proof given there is in doubt."
+\item Korolev (Math. Notes 100 (2016); Sb. Math. 2022, "Vinogradov's sieve and an estimate for an incomplete Kloosterman sum") refines the method for very short sums. Neither abstract, which I checked on mathnet before writing, claims the (log N)$^{-1+eps}$ saving in the stated range.
+\item Garaev-Shparlinski, arXiv:2304.07953 (2023): lower bounds showing no saving for N $\asymp{}$ (log p)$^{A}$. These do not contradict the claim for N > p$^{e}$ps.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+no later source states the claim as proved. The latest relevant paper is Garaev-Shparlinski 2023 (lower bounds only).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

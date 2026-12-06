@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Sharp multi-parameter Vinogradov via decoupling}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Mirek, E. M. Stein, J. Wright, "On a multi-parameter variant of the Bellow-Furstenberg problem", Forum Math. Pi 11 (2023) e23; arXiv:2209.07358, 2022. Link:  \url{https://arxiv.org/abs/2209.07358} 
+\paragraph{Location.} final remarks / history paragraph (l.944--951)
+\paragraph{Year.} 2022.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mariusz Mirek, Elias M. Stein, James Wright, "On a multi-parameter variant of the Bellow-Furstenberg problem", Forum Math. Pi 11 (2023) e23; arXiv:2209.07358v4 (2022-09-15)
+\paragraph{Link.} \url{https://arxiv.org/abs/2209.07358}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is interesting whether a sharp multi-parameter variant of Vinogradov's mean value theorem can be proved using the recent developments in the decoupling theory from \cite{BDG}.  A multi-parameter Vinogradov's mean value theorem was investigated in \cite{ACK}, but the bounds are not optimal. So the question is about adapting the methods from \cite{BDG} to the multi-parameter setting in order to obtain sharp bounds, and their applications in the exponential sum estimates."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Sharp multi-parameter Vinogradov mean value theorem via decoupling
+\end{question}
+The catalog's one-line summary of the same question is: Sharp multi-parameter Vinogradov mean value theorem via decoupling.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Guo-Zorin-Kranich arXiv:1811.02207 (Adv. Math. 360 (2020)).
+
+\paragraph{Evidence}
+Guo-Zorin-Kranich, arXiv:1811.02207 (Adv. Math. 360 (2020)), prove l$^{p}$L$^{p}$ decoupling for moment manifolds of Arkhipov-Chubarikov-Karatsuba systems. Their Corollary gives the sharp J$_{s}$(X; D(k, <= k)) $\lesssim{}$ X$^{2s gamma + eps}$. This is the sharp ACK-type mean value theorem over cubes [1, X]$^{d}$.
+\begin{itemize}
+\item BMSW (2022/2023) do not cite it.
+\item The sharp version for boxes with independent side lengths (M$_{1}$, M$_{2}$), uniform in their ratio, was not found. This is the genuinely multi-parameter setting of BMSW's two-parameter Weyl inequality (their Proposition 22).
+\end{itemize}
+\paragraph{What remains}
+sharp mean values over anisotropic boxes [M$_{1}$] x [M$_{2}$], with uniform dependence on both parameters.
+\paragraph{Most recent source confirming openness}
+BMSW v4 (2023): "A multi-parameter Vinogradov's mean value theorem was investigated in [ACK], but the bounds are not optimal." This was written without reference to GZK, so its remaining content is the anisotropic case.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

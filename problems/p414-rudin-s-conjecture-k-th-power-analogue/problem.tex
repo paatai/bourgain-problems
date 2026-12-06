@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Rudin's conjecture and k-th power analogue}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "On the number of kth powers inside arithmetic progressions", arXiv:1811.11919, 2018. Link:  \url{https://arxiv.org/abs/1811.11919} 
+\paragraph{Location.} \S{}1 (l.73--78)
+\paragraph{Year.} 2018.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "On the number of $k$th powers inside arithmetic progressions"; arXiv:1811.11919v2 (2018-11-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/1811.11919}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Rudin \cite{Ru} has conjectured that $\textbackslash Qc _2(N)\sim N^{\frac12}$. We may similarly conjecture that  for each $k\ge 2$ \textbackslash begin {equation} \label{ucuycfiedoie} \textbackslash Qc $_{k}$(N)\textbackslash les  N$^{\frac1k}$, \textbackslash end {equation} where $\textbackslash les $ denotes logarithmic losses of the form $(\log N)^{O(1)}$. The logarithmic loss here is added for extra safety, it is not clear whether it is really needed."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item We may similarly conjecture that for each $k\ge 2$ \textbackslash begin {equation} \label{ucuycfiedoie} \textbackslash Qc $_{k}$(N)\textbackslash les  N$^{\frac1k}$, \textbackslash end {equation} where $\textbackslash les $ denotes logarithmic losses of the form $(\log N)^{O(1)}$.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Rudin's conjecture and its k-th power analogue: Q$_{k}$(N) $\lesssim{}$ N$^{1/k}$
+\end{question}
+The catalog's one-line summary of the same question is: Rudin's conjecture and its k-th power analogue: Q$_{k}$(N) $\lesssim{}$ N$^{1/k}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: targets/kth-powers-ap/STATUS.md; Croot-Mao-Yip arXiv:2603.14654.
+
+\paragraph{Evidence}
+from targets/kth-powers-ap/STATUS.md, Sections 3.6 and 3.9.
+\begin{itemize}
+\item Unconditionally, Bombieri-Zannier N$^{3/5+o(1)}$ (k = 2) is the best uniform bound.
+\item Conditional on abc:
+\item Kravatskiy, arXiv:2611.37753 (Nov 2026): Q$_{2}$(N) << sqrt N;
+\item Croot-Mao-Yip, arXiv:2603.14654: Q$_{k}$(N) <= N$^{1/k}$ exp(C k log N/log log N) for k >= 4;
+\item Zenodo preprint 10.5281/zenodo.24711079 (Dec 2026; unrefereed): exact maxima for k >= 4.
+\item The deep-status worker's unaudited Theorem A gives Q$_{2}$ <= 32(sqrt N + omega(q)).
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Croot-Mao-Yip 2026, as quoted in the deep-status file: "It is widely believed that Q$_{k}$(N) $\ll{}$ N$^{1/k+o(1)}$ for each fixed k $\ge{}$ 2, however this conjecture is widely open."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

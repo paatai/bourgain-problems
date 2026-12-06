@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Sharp exponent, Bourgain-Chang nonlinear Roth}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M.-C. Chang, "Nonlinear Roth type theorems in finite fields", arXiv:1608.05448, 2016 (journal version: Israel J. Math. 2017, unverified). Link:  \url{https://arxiv.org/abs/1608.05448} 
+\paragraph{Location.} \S{}2, Remark (l.366) and the end of Example 3 (l.417). Theorem 1.1 (1.2) reads: for F(x) = p$^{-1}\Sigma{}${}$_{y}$ f$_{1}$(x+y)f$_{2}$(x+y$^{2}$), $\Vert$F $-$ E[f$_{1}$]E[f$_{2}$]$\Vert${}$_{2}$ $\le{}$ c p$^{-1/10}\Vert$f$_{1}\Vert${}$_{2}\Vert$f$_{2}\Vert${}$_{2}$.
+\paragraph{Year.} 2016.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mei-Chu Chang, "Nonlinear Roth type theorems in finite fields", Israel J. Math. 2017; arXiv:1608.05448v1 (2016-08-18)
+\paragraph{Link.} \url{https://arxiv.org/abs/1608.05448}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"{\textbackslash bf  Remark.} One may wonder about the sharpness of inequality \eqref{1.2} in Theorem 1.1. Although we did not attempt to optimize our approach, it almost surely will not answer this presumably difficult question." [...] "Hence this example shows that the exponent $\frac 1{10}$ in \eqref{1.2} cannot be replaced by a clean $\frac 12$, though we are unable to rule out the validity of this inequality with exponent $\frac 12+\epsilon$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Sharp exponent in the Bourgain--Chang nonlinear Roth inequality over F$_{p}$
+\end{question}
+The catalog's one-line summary of the same question is: Sharp exponent in the Bourgain--Chang nonlinear Roth inequality over F$_{p}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Lewko arXiv:2604.27501 (delta = 1/4).
+
+\paragraph{Evidence}
+the exponent has been improved four times, against a conjectured 1/2 - eps:
+\begin{itemize}
+\item Bourgain-Chang: 1/10;
+\item Dong-Li-Sawin: 1/8;
+\item Kavrut-Wu, arXiv:2401.07925: 3/16;
+\item Lewko, arXiv:2604.27501 (Apr 2026; unrefereed), TeX Theorem thm:bilinear: delta = 1/4 over every F$_{q}$ of odd characteristic, using one-variable Weil-type bounds only. Lewko also constructs progression-free sets of size c|F|$^{2/3}$ over certain non-prime fields.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Lewko 2026, Theorem: the bound "holds for delta = 1/4". The sharp exponent (1/2 - eps, Bourgain-Chang Example 3) is not reached.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

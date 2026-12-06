@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain's 2005 F$_{p}$ questions: curves, A(A+1), expanders}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "More on the sum-product phenomenon in prime fields and its applications", Int. J. Number Theory 1 (2005) 1-32 (reference verified in arXiv:1609.06284; not opened).
+\paragraph{Location.} not recorded
+\paragraph{Year.} 2005.
+\paragraph{Catalog heading.} Bourgain, J., "More on the sum-product phenomenon in prime fields and its applications", Int. J. Number Theory 1, No. 1, 1-32 (2005) (zbMATH 1173.11310)
+\paragraph{Link.} \url{https://doi.org/10.1142/S1793042105000108}
+
+\subsection{Verbatim quotation}
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- "Another interesting open problem, first posed by Bourgain [6], is whether similar bounds can be obtained for non-linear objects, like circles, conics, or other algebraic curves." (arXiv:1609.06284 \S{}1)
+  - "As a second application, we prove a lower bound on the size of the set A $\cdot{}$ (A + 1), a question raised by Bourgain [6]." (arXiv:1609.06284 \S{}5)
+  - "We give several applications, to sum-product-type problems, an expander problem of Bourgain, the distinct distance problem and Beck's theorem." (abs)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item - "Another interesting open problem, first posed by Bourgain [6], is whether similar bounds can be obtained for non-linear objects, like circles, conics, or other algebraic curves." (arXiv:1609.06284 \S{}1) - "As a second application, we prove a lower bound on the size of the set A $\cdot{}$ (A + 1), a question raised by Bourgain [6]." (arXiv:1609.06284 \S{}5) - "We give several applications, to sum-product-type problems, an expander problem of Bourgain, the distinct distance problem and Beck's theorem." (abs)
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Bourgain's 2005 prime-field questions: incidences for curves, |A(A+1)|, two-variable expanders
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain's 2005 prime-field questions: incidences for curves, |A(A+1)|, two-variable expanders.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Stevens-de Zeeuw arXiv:1609.06284; Le Quang-Ham arXiv:2609.33327; Yao Zhi arXiv:2611.24034.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Incidences: sharp Szemeredi-Trotter-type bounds over F$_{p}$ are now claimed for lines (A. Lewko, arXiv:2609.27023; Miao-Xie, arXiv:2609.35190; both Sep 2026, unrefereed) and for two-parameter curve families: Le Quang-Ham, arXiv:2609.33327 (Sep 2026, unrefereed): K$_{k,k}$-free incidence graphs on F$^{2}$ x F$^{2}$ defined by bounded-complexity polynomial conditions have O((mn)$^{2/3}$ + m + n + mn/p) edges; "We also prove this bound for incidences between points and distinct geometrically irreducible components of a two-parameter polynomial family". Earlier, non-sharp: conics (Mohammadi-Pham-Warren, Eur. J. Combin. 107 (2023), arXiv:2111.04072), cubics (Warren, arXiv:2211.09465).
+\item |A(A+1)|: >> |A|$^{6/5}$ (Stevens-de Zeeuw, arXiv:1609.06284); >$\sim$ |A|$^{11/9}$ for |A| < p$^{1/4}$ (Warren, Moscow J. Comb. Number Th. 8 (2019) 247-261, arXiv:1812.01981); Yao Zhi, arXiv:2611.24034 (Nov 2026, unrefereed): "bounds with exponent 49/38 for shifted products and shifted quotients".
+\item Two-variable expander: |f(A,B)| >> N$^{5/4}$ for f = x$^{2}$ + xy, improving Bourgain's exponent (Stevens-de Zeeuw).
+\end{itemize}
+\paragraph{What remains}
+optimal exponents (|A(A+1)| is expected to be |A|$^{2-o(1)}$ for |A| <= p$^{1/2}$); incidence bounds over F$_{p}$ for curve families with three or more parameters (e.g. arbitrary circles).
+\paragraph{Most recent source confirming openness}
+Yao Zhi (Nov 2026) improves the shifted-product exponent only to 49/38; Le Quang-Ham (Sep 2026) covers only two-parameter families.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

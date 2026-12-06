@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{operators A $\to{}$ B($\ell{}${}$^{2}$) extend to C(T)?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as ZA-022 (b). Link: as ZA-022 (b)
+\paragraph{Location.} \S{}2, Remarks (4)
+\paragraph{Year.} 1984.
+\paragraph{How the text was read.} journal text (OCR via the DOI)
+\paragraph{Catalog heading.} Bourgain, J., "New Banach space properties of the disc algebra and $H^{\infty}$", Acta Math. 152, 1-48 (1984) (zbMATH 0574.46039)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02392189}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"(4) It should be mostly interesting to determine for what spaces X it is true that any operator from A into X can be extended to $C(\Pi)$. This property is obviously true for $X=\ell^\infty$ and, by our results, if X has a finite cotype (the extreme case in the other sense). The case $X=B(\ell^2,\ell^2)$ is unsettled and a positive solution will have applications in operator theory." (The text layer has "C(II)", "l |", "B (I 2,12)"; restored.)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Do operators from the disc algebra into $B(\ell^2)$ extend to $C(\Pi)$?
+\end{question}
+The catalog's one-line summary of the same question is: Do operators from the disc algebra into $B(\ell^2)$ extend to $C(\Pi)$?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}.
+
+Pointer in the status table: Bourgain, Acta Math. 152 (1984); Pisier, Michigan Math. J. 39 (1992).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Question verified in Acta Math. 152 (1984), \S{}2, Remarks (4). No later paper answers it.
+\item Known: every rank-n operator on A extends with norm C log n. Pisier, Michigan Math. J. 39 (1992): "every rank n operator on A extends to the whole of C(T) with norm at most C Log n".
+\item Haagerup--Pisier, Canad. J. Math. 41 (1989) do not answer it.
+\end{itemize}
+\paragraph{WORKER REMARK (unaudited)}
+\begin{itemize}
+\item By w*-compactness the question is equivalent to uniform extension constants for operators A $\to{}$ M$_{n}$, i.e. to A $\otimes{}${}$_{\pi{}}$ S$_{1}${}$^{n}$ embedding uniformly into C(T) $\otimes{}${}$_{\pi{}}$ S$_{1}${}$^{n}$. The O(log n) bound above is the trivial bound.
+\item A natural test case: does the functional calculus $\rho{}${}$_{T}$: A $\to{}$ B($\ell{}${}$^{2}$) of Pisier's polynomially bounded, non-similar operator T (JAMS 1997) have a bounded linear extension to C(T)? (Bounded, not completely bounded.) A web-search synthesis conflated the two notions; ignored.
+\end{itemize}
+\paragraph{What remains}
+the question.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

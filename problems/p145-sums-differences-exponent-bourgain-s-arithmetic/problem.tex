@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Sums--differences exponent (Bourgain's arithmetic Kakeya route)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "On the dimension of Kakeya sets and related maximal inequalities", Geom. Funct. Anal. 9 (1999) 256--282.
+\paragraph{Location.} original not read. Statement as in Demeter (S4), \S{}4, "Restricted sums-differences principle", eq. (5).
+\paragraph{Year.} 1999.
+\paragraph{How the text was read.} secondary (Demeter, Bull. AMS LaTeX text)
+\paragraph{Catalog heading.} Bourgain, Jean, "On the dimension of Kakeya sets and related maximal inequalities", Geom. Funct. Anal. 9, No. 2, 256-282 (1999) (zbMATH 0930.43005)
+\paragraph{Link.} \url{https://doi.org/10.1007/s000390050087}
+
+\subsection{Verbatim quotation}
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"Assume $A,B$ are subsets of a torsion-free abelian group, and let $G\subset A\times B$ be such that $|A|, \;\;|B|, \;\;|\{a+b:\;(a,b)\in G\}|\le N.$ Then there is $\alpha <2$ (independent of $A,B,G$) such that $|\{a-b:\;(a,b)\in G\}|\le N^{\alpha }.$" $\ldots{}$ "In Reference 16 Bourgain has verified this principle with $\alpha =\frac{25}{13}$" $\ldots{}$ "What emerges is that if, subject to as many linear constraints as needed, one managed to lower the value of $\alpha$ in Equation 5 arbitrarily close to 1, this would completely solve the Kakeya conjecture!"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Assume $A,B$ are subsets of a torsion-free abelian group, and let $G\subset A\times B$ be such that $|A|, \;\;|B|, \;\;|\{a+b:\;(a,b)\in G\}|\le N.$ Then there is $\alpha <2$ (independent of $A,B,G$) such that $|\{a-b:\;(a,b)\in G\}|\le N^{\alpha }.$" $\ldots{}$ "In Reference 16 Bourgain has verified this principle with $\alpha =\frac{25}{13}$" $\ldots{}$ "What emerges is that if, subject to as many linear constraints as needed, one managed to lower the value of $\alpha$ in Equation 5 arbitrarily close to 1, this would completely solve the Kakeya conjecture!"
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Sums--differences exponent (Bourgain's arithmetic route to Kakeya)
+\end{question}
+The catalog's one-line summary of the same question is: Sums--differences exponent (Bourgain's arithmetic route to Kakeya).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN (optimal exponent)}.
+
+Pointer in the status table: Farnamfar, arXiv:2611.19594 (2026): $\le{}$ 1.82635; lower $\approx{}$ 1.779.
+
+\paragraph{Catalog}
+C. Demeter, Bull. AMS 58 (2021) 191--204, \S{}4: "Then there is $\alpha <2$ (independent of $A,B,G$) such that $|\{a-b:\;(a,b)\in G\}|\le N^{\alpha }.$" $\ldots{}$ "In Reference 16 Bourgain has verified this principle with $\alpha =\frac{25}{13}$" (Bourgain, GAFA 9 (1999)).
+\paragraph{Evidence}
+\begin{itemize}
+\item Katz--Tao (1999): 11/6.
+\item A. Farnamfar, "A New Record for the Katz-Tao Sum-Difference Exponent", arXiv:2611.19594 (Nov 2026, unrefereed, computer-certified): [abs] "We prove the record bound $C_{3b}\le 209357544569848128/114631769327023765=1.8263483657186\ldots$ for the Katz-Tao sum-difference exponent, valid in every abelian group without $2$-torsion."
+\item Context for the many-slope route: T. Tao, "Sum-difference exponents for boundedly many slopes, and rational complexity", arXiv:2511.15135 (2025): [abs] "the arithmetic Kakeya conjecture, which implies the Kakeya conjecture in all dimensions, asserts that the infimum of such exponents is $1$. The best upper bound on this infimum currently is $1.67513\dots$." For boundedly many slopes he shows "these exponents converge to $2$ at a rate controlled by the \emph{rational complexity} of $s$ relative to $R$".
+\item Lower bound $\approx{}$ 1.779. The paper's table (main.tex l.56) reads "Lower (rounded) \& Lemm; [2025 computer-search study] \& 2015/2025 \& $\approx1.779$" (brackets replace a product name). So this unconstrained principle cannot reach $\alpha{}$ $\to{}$ 1. Demeter's remark concerns versions with added linear constraints.
+\end{itemize}
+\paragraph{What remains}
+the exact exponent C$_{3b}$ $\in{}$ [$\approx{}$1.779, 1.82635] (claimed), and the constrained versions relevant to Kakeya.
+\paragraph{Most recent source confirming openness}
+Farnamfar (Nov 2026). It improves the upper bound, so the exact value is not known.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

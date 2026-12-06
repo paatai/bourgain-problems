@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain--Zhang 2-dim section inequality (1.2)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, G. Zhang, "On a generalization of the Busemann--Petty problem", Convex Geometric Analysis, MSRI Publ. 34, 1999, 65--76. Link:  \url{https://library.slmath.org/books/Book34/files/bourzhang.pdf} 
+\paragraph{Location.} \S{}1, after Corollary 1.2, p. 66
+\paragraph{Year.} 1999.
+\paragraph{How the text was read.} MSRI book pdf
+\paragraph{Catalog heading.} Bourgain, Jean; Zhang, Gaoyong, "On a generalization of the Busemann-Petty problem", Ball, Keith M. (ed.) et al., Convex geometric analysis. Math. Sci. Res. Inst. Publ. 34, 65-76 (1999) (zbMATH 0929.52003)
+\paragraph{Link.} \url{http://www.msri.org/communications/books/Book34/}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"vol$_{n}$(K)$^{2/n}$ $\le{}$ ($\omega{}${}$_{n}${}$^{2/n}$/$\pi{}$) max$_{\xi{}\in{}G_{2,n}}$ vol$_{2}$(K $\cap{}$ $\xi{}$). (1.2) Inequality (1.2) is proved for any centered convex bodies in R$^{3}$ in [G3]. It might be still true for any centered convex bodies in all dimensions as well."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Maximal 2-dimensional section inequality (1.2) for all centered convex bodies
+\end{question}
+The catalog's one-line summary of the same question is: Maximal 2-dimensional section inequality (1.2) for all centered convex bodies.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR (claimed YES, unrefereed Aug 2026) (claimed answer)}.
+
+Pointer in the status table: Lin--Liu--Xiong, arXiv:2608.05621.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item The question: Bourgain--Zhang (MSRI Publ. 34, 1999): "Inequality (1.2) is proved for any centered convex bodies in R$^{3}$ in [G3]. It might be still true for any centered convex bodies in all dimensions as well."
+\item (1.2) is the generalized Busemann--Petty problem for 2-dimensional sections with L = ball. Scale the ball until its central disc area equals max$_{\xi{}}$ vol$_{2}$(K$\cap{}\xi{}$). "Centered" means origin-symmetric (Gardner's usage).
+\item Claimed YES: C. Lin, Y.-D. Liu, G. Xiong, arXiv:2608.05621 (v1 2026-08-06, v2 2026-08-20; 12 pages; unrefereed). Theorem 1.1: for origin-symmetric K, L in $\mathbb{R}${}$^{n}$, n $\ge{}$ 4, m = 2, 3, smaller m-sections imply smaller volume. Text: "Until now, the GBP problem for m = 2, 3 remained open." and "In this article, the long-standing GBP problem is definitively resolved."
+\item Their method:
+\item Reduce m = 2 to m = 3 using BP in $\mathbb{R}${}$^{3}$.
+\item Prove every origin-symmetric convex body is a 3-intersection body (Zhang's sense) via the weight w$_{f}$(E) = det($-$D$^{2}$P$_{f,E}$(0)) of the parallel-section function.
+\item No response or citing work found yet.
+\end{itemize}
+\paragraph{What remains}
+verification of arXiv:2608.05621.
+\paragraph{Most recent source confirming openness before the claim}
+Dann, arXiv:1307.7420 (2013): "The problem is still open for k=2,3." Also E. Milman, arXiv:math/0512208.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

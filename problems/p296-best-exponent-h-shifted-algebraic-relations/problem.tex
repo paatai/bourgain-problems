@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Best exponent of h, shifted algebraic relations}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Z. Garaev, S. V. Konyagin, I. E. Shparlinski, "Multiplicative congruences with variables from short intervals", J. Anal. Math. 124 (2014) 117-147; arXiv:1210.6429, 2012. Link: https://arxiv.org/abs/1210.6429
+\paragraph{Location.} Section 3 ("Multiplicative and Polynomial Congruences and Equations"), subsection "Products with variables from intervals": Theorem thm:IrratProdSet s and the remarks after Corollary cor:IrratProdSet s. Equation (eq:eq x,y) is in Section 1.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Moubariz Z. Garaev, Sergei V. Konyagin, Igor E. Shparlinski, "Multiplicative Congruences with Variables from Short Intervals", J. Anal. Math. 124 (2014) 117-147; arXiv:1210.6429v1 (2012-10-24)
+\paragraph{Link.} \url{https://arxiv.org/abs/1210.6429}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"\textbackslash{}begin\{theorem\} \textbackslash{}label\{thm:IrratProdSet s\} For every \$\textbackslash{}nu\textbackslash{}ge d\textbackslash{}ge2\$, \$h\textbackslash{}ge3\$ and algebraic number \$\textbackslash{}sigma\$ of degree \$d\$ the number \$M\_\textbackslash{}nu(h,\textbackslash{}sigma)\$ of nontrivial solutions of\textasciitilde{}\textbackslash{}eqref\{eq:eq x,y\} satisfies the inequality \$\$M\_\textbackslash{}nu(h,\textbackslash{}sigma)\textbackslash{}le h\^{}\{\textbackslash{}nu-d+1\}\textbackslash{}exp\textbackslash{}(O\textbackslash{}(\textbackslash{}frac\{\textbackslash{}log h\}\{\textbackslash{}log\textbackslash{}log h\}\textbackslash{})\textbackslash{}).\$\$ \textbackslash{}end\{theorem\}" ... "\textbackslash{}begin\{rem\} It is certainly interesting to find best possible value of the exponent of \$h\$ in Theorem\textasciitilde{}\textbackslash{}ref\{thm:IrratProdSet s\}. \textbackslash{}end\{rem\}" ... "\textbackslash{}begin\{rem\} One can try to get more precise forms of Theorem\textasciitilde{}\textbackslash{}ref\{thm:IrratProdSet s\} and Lemma\textasciitilde{}\textbackslash{}ref\{lem:fix\_s2\} depending on the coefficients of the minimal polynomial \$P\$ for \$\textbackslash{}sigma\$ (similarly to the estimates in Lemma\textasciitilde{}\textbackslash{}ref\{lem:fix\_s,x\}). Such an improvement is of independent interest, however does not help the main goal of this work. \textbackslash{}end\{rem\}" Here (eq:eq x,y) is "(x\_1+\textbackslash{}sigma)\textbackslash{}ldots(x\_\{\textbackslash{}nu\}+\textbackslash{}sigma)= \&(y\_1+\textbackslash{}sigma)\textbackslash{}ldots(y\_\{\textbackslash{}nu\}+\textbackslash{}sigma)\textbackslash{}neq0,\textbackslash{}\textbackslash{} 1\textbackslash{}le x\_1,\textbackslash{}ldots,\&x\_\{\textbackslash{}nu\}, y\_1,\textbackslash{}ldots,y\_\{\textbackslash{}nu\}\textbackslash{}le h." and a solution is trivial when the y's are a permutation of the x's.
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Best possible exponent of h for multiplicative relations among shifted algebraic numbers x + sigma (and dependence on the minimal polynomial)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BGKS arXiv:1210.6429.
+
+\begin{quote}
+- Evidence:
+  - Bourgain-Garaev-Konyagin-Shparlinski (BGKS), arXiv:1210.6429 (J. Anal. Math. 124 (2014)), Theorem: M\_nu(h,
+    sigma) <= h\^{}\{nu-d+1\} exp(O(log h / log log h)).
+  - Lower bounds come from padding one relation of length nu\_0 (catalog note).
+  - Follow-up work studies lengths and existence, not the counting exponent: Dubickas-Sha, arXiv:1608.05458;
+    Andersson, arXiv:1606.02524; Drungilas-Dubickas, Axioms 15 (2026) 765.
+  - None of the 31 S2 citers of BGKS addresses the exponent of h.
+- Searches done: S2 citers of arXiv:1210.6429 (31); `abs:"multiplicatively dependent" AND abs:shifted`;
+  `au:Dubickas AND abs:"multiplicative"`; full text of Drungilas-Dubickas 2026 read.
+- Most recent source confirming openness: the original remark (BGKS 2014): "It is certainly interesting to find best
+  possible value of the exponent of h in Theorem". No later paper treats it.
+- Attackability: 3. The problem is elementary and precise, and d = 2 (factorizations in quadratic orders) is
+  numerically testable. A sharp exponent for d = 2, nu = 3 looks plausible.
+
+
+<a id="p297"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

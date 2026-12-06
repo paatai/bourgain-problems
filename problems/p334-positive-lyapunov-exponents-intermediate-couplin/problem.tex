@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Positive Lyapunov exponents at intermediate coupling, expanding base}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, E. Bourgain-Chang, "A note on Lyapunov exponents of deterministic strongly mixing potentials", arXiv:1312.6164 (J. Spectral Theory 5 (2015)), 2013. Link:  \url{https://arxiv.org/abs/1312.6164} 
+\paragraph{Location.} Section 1 (Summary), paragraphs 2-4; Section 4, Remarks 1-2; Section 6.
+\paragraph{Year.} 2013.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Eric Bourgain-Chang, "A Note on Lyapunov Exponents of Deterministic Strongly Mixing Potentials"; arXiv:1312.6164v1 (2013-12-20)
+\paragraph{Link.} \url{https://arxiv.org/abs/1312.6164}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"For small coupling $\lambda\not= 0$, positivity of the Lyapunov exponents was established in \cite {C-S} using the Figotin-Pastur perturbative method." ... "At the other end, if  we assume for instance $f$ a non-constant trigonometric polynomial and $|\lambda|>\lambda_f$, M.$\sim$Herman subharmonicity technique applies to prove positivity of the exponents" ... "These seemed to be the only available strategies, which do not cover intermediate ranges of $\lambda$ (note also that Herman's method is quite restrictive for the function $f$)." and (Section 6) "As pointed out already, the required positivity of \eqref{2.6} at some scale $N_0$ may be verifiable numerically, short of a theoretical reason, and in this way extensions of Theorems 1 and 2 could be obtained in  situations where a former transference to a random setting is not possible."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "These seemed to be the only available strategies, which do not cover intermediate ranges of $\lambda$ (note also that Herman's method is quite restrictive for the function $f$)." and (Section 6) "As pointed out already, the required positivity of \eqref{2.6} at some scale $N_0$ may be verifiable numerically, short of a theoretical reason, and in this way extensions of Theorems 1 and 2 could be obtained in situations where a former transference to a random setting is not possible."
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Positive Lyapunov exponents at intermediate coupling for weakly expanding deterministic potentials
+\end{question}
+The catalog's one-line summary of the same question is: Positive Lyapunov exponents at intermediate coupling for weakly expanding deterministic potentials.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Avila-Damanik-Zhang arXiv:2011.10146.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Avila-Damanik-Zhang arXiv:2011.10146: for non-constant H{\"{o}}lder f over a subshift of finite type with a local-product ergodic measure and a fixed point (this includes the doubling map), "the Lyapunov exponent is positive away from a discrete set of energies", for every coupling. It is positive everywhere for a residual set of f, and uniformly positive for an open dense set in the locally constant / fiber-bunched classes.
+\item Z. Zhang arXiv:1610.02137: uniform positivity for monotone doubling-map potentials at large coupling.
+\end{itemize}
+\paragraph{What remains}
+positivity at every energy (uniform positivity) for specific f, e.g. f = cos 2$\pi{}$x over the doubling map, at intermediate $\lambda{}$. The source suggests a numerically verifiable finite-scale condition.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

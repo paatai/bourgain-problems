@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Explicit n$_{0}$(eps) in the Fermat-quotient squarefree test}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, K. Ford, S. V. Konyagin, I. E. Shparlinski, "On the divisibility of Fermat quotients", Michigan Math. J. 59 (2010) 313-328, 2010. Link:  \url{https://doi.org/10.1307/mmj/1281531459} 
+\paragraph{Location.} Section 9 ("Comments"), first paragraph; Corollary 2 in Section 1.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} preprint on coauthor's page ( \url{https://www.ford126.web.illinois.edu/wwwpapers/FermatQuot.pdf} )
+\paragraph{Catalog heading.} Bourgain, Jean; Ford, Kevin; Konyagin, Sergei V.; Shparlinski, Igor E., "On the divisibility of Fermat quotients", Mich. Math. J. 59, No. 2, 313-328 (2010) (zbMATH 1223.11116)
+\paragraph{Link.} \url{https://doi.org/10.1307/mmj/1281531459}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Lemmas 6, 8 and 9 can easily be obtained in fully explicit forms with concrete constants. Thus, the bound of Theorem 1 can also be obtained in a fully explicit form, which can be important for algorithmic applications. For example, it would be interesting to get an explicit formula for n0 ($\varepsilon{}$) such that for n $\ge{}$ n0 the conclusion of Corollary 2 holds." Corollary 2 (preprint): "Corollary 2. For every $\varepsilon{}$ > 0 and a sufficiently large integer n, if a$^{n-1}$ $\equiv{}$ 1 (mod n) for every positive integer a $\le{}$ (log p)$^{463/252+\varepsilon{}}$ then n is squarefree." [sic: "(log p)" in the preprint; the zbMATH review by Florin Nicolae has (log n)]
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Explicit n$_{0}$(eps) in the Fermat-quotient squarefreeness test
+\end{question}
+The catalog's one-line summary of the same question is: Explicit n$_{0}$(eps) in the Fermat-quotient squarefreeness test.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Shkredov arXiv:1208.6124.
+
+\paragraph{Evidence}
+Bourgain-Ford-Konyagin-Shparlinski, Michigan Math. J. 59 (2010) 313-328, Corollary 2 (if a$^{n-1}$ = 1 mod n for all a <= (log n)$^{463/252+eps}$ then n is squarefree, for n >= n$_{0}$(eps), ineffective/unspecified). Shkredov arXiv:1208.6124 (2012), Corollary 13, re-proves it with exponent 7829/4284, again only "for a sufficiently large integer n"; Shkredov-Solodkova-Vyugin arXiv:1302.3839 (Math. Notes 101 (2017)) improve the exponent to 5977/3276 (via l$_{p}$), still non-explicit. No explicit n$_{0}$(eps) found.
+\paragraph{Most recent source confirming openness}
+none explicit; Shkredov 2012/2017 versions still state "sufficiently large n".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{uniform L$^{p}$ bounds for toral eigenfunctions}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Moment inequalities for trigonometric polynomials with spectrum in curved hypersurfaces", Israel J. Math. 193 (2013) 441-458; arXiv:1107.1129, 2011. Link:  \url{https://arxiv.org/abs/1107.1129} 
+\paragraph{Location.} Section 0 (Summary), (0.7)-(0.9); Remark after Corollary 4, (3.8).
+\paragraph{Year.} 1993.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Bourgain, J., "Eigenfunction bounds for the Laplacian on the $n$-torus", Int. Math. Res. Not. 1993, No. 3, 61-66 (1993) (zbMATH 0779.58039)
+\paragraph{Link.} \url{https://doi.org/10.1155/S1073792893000066}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Recall also that it is {\textbackslash it  conjectured} that one has uniform bounds $$ \Vert f\Vert_{L^q(\textbackslash Bbb  T^n)} \leq C_q \Vert f\Vert_{L^2(\textbackslash Bbb  T^n)} \text { if } q<\frac {2n}{n-2}\textbackslash tag  0.7 $$ and $$ \Vert f\Vert_{L^q(\textbackslash Bbb  T^n)} \leq C_q E^{\frac 12(\frac {n-2}2 -\frac nq)}\Vert f\Vert_{L^2(\textbackslash Bbb  T^n)} \text { if } q>\frac {2n}{n-2} \textbackslash tag  0.8 $$ if $f$ satisfies (0.3)." ... "It is conjectured that for eigenfunctions of $\textbackslash Bbb  T^n, n\geq 2$, there is a uniform bound $$ \Vert\textbackslash vp \Vert_p\leq C(p) \Vert\textbackslash vp \Vert_2\text { for } p<\frac {2n}{n-2}.\textbackslash tag  3.8 $$ If $n=2$, (3.8) is known to hold for $p\leq 4$ (due to Zygmund-Cook) but for no exponent $p>4$."
+\end{quote}
+
+\paragraph{Further quotation (MEM-012).} Location: original not read..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"We also prove a uniform weak $L^6$ estimate for eigenfunctions on $\mathbb{T}^2$, and hence uniform $L^p$ bounds for $1\le p<6$. This extends the classical uniform $L^4$ bounds of Cooke and Zygmund and confirms Bourgain's conjecture in this range."
+\end{quote}
+
+\paragraph{Further quotation (LD-004).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- Bourgain: "It is conjectured that for eigenfunctions of Tn , n $\ge{}$ 2, there is a uniform bound" [$\Vert\varphi{}\Vert${}$_{p}$ $\le{}$ C(p)$\Vert\varphi{}\Vert${}$_{2}$ for p < 2n/(n$-$2) (3.8)] "If n = 2, (3.8) is known to hold for p $\le{}$ 4 (due to Zygmund-Cook) but for no exponent p > 4." (arXiv:1107.1129, remark after Cor. 4)
+  - Lead: "Bourgain [7] conjectured" [$\Vert$F$\Vert${}$_{p}$ $\le{}$ C$_{p}\Vert$F$\Vert${}$_{2}$, 1 $\le{}$ p < $\infty{}$ (1.10), for eigenfunctions F on T$^{2}$] "Theorem 1.2 confirms (1.10) for 1 $\le{}$ p < 6 and reaches p = 6 in weak form." (arXiv:2610.37423 \S{}1). Its abstract: "This extends the classical uniform $L^4$ bounds of Cooke and Zygmund and confirms Bourgain's conjecture in this range."
+  - On the additive-energy form [J$_{k}$(P$_{n}$) $\le{}$ C$_{k}$|P$_{n}$|$^{k}$ (1.13)]: "For k = 3, Theorem 1.1 proves (1.13). For k $\ge{}$ 4, the conjecture remains open." (arXiv:2610.37423 \S{}1)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Uniform L$^{p}$ bounds for toral eigenfunctions: ||phi||$_{p}$ <= C$_{p}$ ||phi||$_{2}$ for p < 2n/(n-2) (on T$^{2}$: all p < infinity)
+\end{question}
+The catalog's one-line summary of the same question is: Uniform L$^{p}$ bounds for toral eigenfunctions: ||phi||$_{p}$ <= C$_{p}$ ||phi||$_{2}$ for p < 2n/(n-2) (on T$^{2}$: all p < infinity).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Xie-Zhang arXiv:2610.37423 (T$^{2}$, p < 6; unrefereed).
+
+\paragraph{Evidence}
+T$^{2}$: G. Xie, C. Zhang, arXiv:2610.37423 (v2, Nov 2026; unrefereed), Thm (lp:weak): ||F||$_{6,inf}$ <= C||F||$_{2}$ and ||F||$_{p}$ <= C$_{p}$||F||$_{2}$ for 1 <= p < 6, for every eigenfunction on T$^{2}$ (extends Cooke-Zygmund p = 4); their text: "Theorem ... confirms (T2uniform) for 1 <= p < 6 and reaches p = 6 in weak form"; for J$_{k}$(P$_{n}$) <= C$_{k}$|P$_{n}$|$^{k}$ "For k >= 4, the conjecture remains open." n >= 3: subcritical uniform bounds (0.7) are known only with N$^{e}$ps losses (l$^{2}$ decoupling, Bourgain-Demeter, Ann. Math. 2015, for p <= 2(n+1)/(n-1)); see Germain-Myerson-Pezzi arXiv:2508.05573 (Ars Inveniendi Analytica 2026), which notes that on T$^{3}$ the p = 4 bound "incurs an eps-loss".
+\paragraph{What remains}
+T$^{2}$: strong L$^{6}$ and all p > 6 (equivalently J$_{k}$(P$_{n}$) << |P$_{n}$|$^{k}$ for k >= 4 for p = 2k); n >= 3: uniform (loss-free) bounds for p < 2n/(n-2).
+\paragraph{Most recent source confirming openness}
+Xie-Zhang arXiv:2610.37423v2 (2026): "For k >= 4, the conjecture remains open ... Proving (eq:higher:conjecture) may require new ideas."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

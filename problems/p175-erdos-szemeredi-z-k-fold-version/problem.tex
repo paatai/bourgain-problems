@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Erdos-Szemeredi over Z, k-fold version}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M.-C. Chang, "On the size of k-fold sum and product sets of integers", J. Amer. Math. Soc. 17 (2004) 473-497; arXiv:math/0309055, 2003. Link: https://arxiv.org/abs/math/0309055
+\paragraph{Location.} Section 1 ("Statement of the result and outline of argument"), after the Theorem.
+\paragraph{Year.} 2003.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mei-Chu Chang, "On the size of \$k\$-fold sum and product sets of integers", J. Amer. Math. Soc. 17 (2004) 473-497; arXiv:math/0309055v1 (2003-09-03)
+\paragraph{Link.} \url{https://arxiv.org/abs/math/0309055}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"They conjectured that if \$A \textbackslash{}subset \textbackslash{}Bbb Z\$, with \$|A| =N\$, then \$\$ |2A|+|A\^{}\{(2)\}| > c\_\{\textbackslash{}varepsilon\} N\^{}\{2-\textbackslash{}varepsilon\}, \textbackslash{}quad \textbackslash{}text \{for all \} \textbackslash{}varepsilon > 0, \textbackslash{}tag i \$\$ and more generally, for \$k\textbackslash{}geq 2\$ an integer, \$\$ |kA|+|A\^{}\{(k)\}| > c\_\{\textbackslash{}varepsilon\} N\^{}\{k-\textbackslash{}varepsilon\}, \textbackslash{}quad \textbackslash{}text \{for all \} \textbackslash{}varepsilon > 0, \textbackslash{}tag ii \$\$ Already (i) is open."
+\end{quote}
+\paragraph{Further quotation (ZD-026).} Location: not determined (full text requires a subscription)..
+\begin{quote}
+Exact wording of the survey NOT read (subscription). Secondary: "A classical problem in this context is the following conjecture due to Erd[latin-small-letter-o-with-double-acute]s and Szemer[latin-small-letter-e-with-acute]di. For every \textbackslash{}(\textbackslash{}varepsilon > 0\textbackslash{}), there exists some \textbackslash{}(c\_\{\textbackslash{}varepsilon\}>0\textbackslash{}) such that for each \textbackslash{}(A \textbackslash{}subset \textbackslash{}mathbb\{Z\}\textbackslash{}) one has \textbackslash{}(|A + A| + |A \textbackslash{}cdot A|> c\_\{\textbackslash{}varepsilon\} |A|\^{}\{2 - \textbackslash{}varepsilon\}\textbackslash{})." (secondary: zbMATH review by Wolfgang A. Schmid)
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Erdos-Szemeredi conjecture for integers, k-fold version (cited)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BSSZ arXiv:2605.28781 (false over R; open over Z).
+
+\begin{quote}
+- Evidence: false over R (Bloom-Sawin-Schildkraut-Zhelezov arXiv:2605.28781, 2026, unrefereed: max(|A+A|,|AA|) <=
+  |A|\^{}\{2-c\}; for k >= 3, max(|kA|,|A\^{}(k)|) <= |A|\^{}\{C log k/log log k\}), but the constructions use number fields of
+  degree \textasciitilde{} log|A|. Best lower bound for A in R (hence Z): |A|\^{}\{4/3 + 10/4407 - eps\} (A. Cushman, arXiv:2512.13849,
+  2025 preprint).
+- Most recent source confirming openness: BSSZ (2026): the conjecture "may still be true in number fields of bounded
+  degree (and, in particular, the original setting of Z)".
+- Searches done: arXiv au:Cushman AND abs:"sum-product"; BSSZ TeX introduction.
+- Attackability: 1.
+
+
+<a id="p176"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

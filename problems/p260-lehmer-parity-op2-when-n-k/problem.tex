@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Lehmer parity OP2: when is N$_{k}$ = 0?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, T. Cochrane, J. Paulhus, C. Pinner, "On the parity of k-th powers modulo p. A generalization of a problem of Lehmer", Acta Arith. 147 (2011) 173-203, 2011. Link:  \url{https://doi.org/10.4064/aa147-2-6} 
+\paragraph{Location.} Section 1, "Open problem 2", p. 178.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} journal pdf (IMPAN free download)
+\paragraph{Catalog heading.} Bourgain, Jean; Cochrane, Todd; Paulhus, Jennifer; Pinner, Christopher, "On the parity of $k$-th powers modulo $p$. A generalization of a problem of Lehmer", Acta Arith. 147, No. 2, 173-203 (2011) (zbMATH 1239.11106)
+\paragraph{Link.} \url{https://doi.org/10.4064/aa147-2-6}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Open problem 2. When does N$_{k}$ = 0? More specifically, when is k even and x$^{k}$ odd for all nonzero x? Example: If p = (3$^{s}$ $-$ 1)/2 and k = (p $-$ 1)/s then the group of k-th powers G$_{k}$ is just $\langle{}$3$\rangle{}$ = {1, 3, 3$^{2}$, . . . , 3$^{s-1}$}, all odd, and s $\approx{}$ log p. More can be said if G$_{k}$ contains a pair of multiplicatively independent integers a, b. In this case, by the work of Furstenberg [13] and more specifically Bourgain, Lindenstrauss, Michel and Venkatesh [8, Theorem 1.10] there exists a constant c(a, b) such that if p > c(a, b) then every coset of the subgroup $\langle{}$a, b$\rangle{}$ contains both even and odd residues, and therefore so does every coset of G$_{k}$. Indeed, for any integer x with p $\nmid{}$ x there will exist both even and odd residues of the type x a$^{i}$ b$^{j}$ with 0 < i, j < 3 log p."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+When does N$_{k}$ = 0?
+\end{question}
+\begin{question}
+More specifically, when is k even and x$^{k}$ odd for all nonzero x?
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Lehmer parity, Open problem 2: when is N$_{k}$ = 0 (all k-th powers odd)?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BCPP, Acta Arith. 147 (2011).
+
+\paragraph{Evidence}
+Bourgain-Cochrane-Paulhus-Pinner, Acta Arith. 147 (2011) 173-203, doi:10.4064/aa147-2-6: examples p = (3$^{s}$-1)/2 with G$_{k}$ = <3> (s $\sim$ log p); if G$_{k}$ contains two fixed multiplicatively independent integers a, b then by Bourgain-Lindenstrauss-Michel-Venkatesh every coset of G$_{k}$ meets both parities for p > c(a,b). No classification or later work found. By Bourgain's bound (Open problem 1), N$_{k}$ = 0 forces s <= p$^{c/log log p}$.
+\paragraph{Most recent source confirming openness}
+no restatement found after 2011; none of the 18 citing works addresses it.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

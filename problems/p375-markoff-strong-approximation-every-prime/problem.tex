@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Markoff strong approximation for every prime}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Gamburd, P. Sarnak, "Markoff Triples and Strong Approximation", C. R. Math. Acad. Sci. Paris 354 (2016) 131[en-dash]135; arXiv:1505.06411, 2015. Link: https://arxiv.org/abs/1505.06411 . Restated in BGS, "Markoff Surfaces and Strong Approximation: 1", arXiv:1607.01530 (https://arxiv.org/abs/1607.01530).
+\paragraph{Location.} 1505.06411 Conjecture 1 (l.112[en-dash]114), with X: x\_1\^{}2+x\_2\^{}2+x\_3\^{}2[minus-sign]3x\_1x\_2x\_3=0 (l.88[en-dash]90); 1607.01530 Conjecture Mcon (l.429[en-dash]431)
+\paragraph{Year.} 2015.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Alex Gamburd, Peter Sarnak, "Markoff Triples and Strong Approximation", C. R. Math. Acad. Sci. Paris 354 (2016) 131[en-dash]135; arXiv:1505.06411v2 (2015-05-24)
+\paragraph{Link.} \url{https://arxiv.org/abs/1505.06411}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"\{\textbackslash{}bf Conjecture 1.\} \{\textbackslash{}sl For \$p\$ a prime, \$\textbackslash{}Gamma\$ acts on \$X(p): = X(\textbackslash{}mathbb Z/ p\textbackslash{}mathbb Z)\$ with two orbits: \$\textbackslash{}\{0\textbackslash{}\}\$ and \$X\^{}*(p) =X(p)\textbackslash{}backslash \textbackslash{}\{0\textbackslash{}\}\$.\}" [1607.01530:] "\textbackslash{}begin\{conjecture\}[Strong Approximation Conjecture] \textbackslash{}label\{Mcon\} For any prime \$p\$, \$\textbackslash{}mv(\textbackslash{}zed/p\textbackslash{}zed)\$ consists of two \$\textbackslash{}Gamma\$ orbits, namely \$\textbackslash{}\{(0,0,0)\textbackslash{}\}\$ and \$\textbackslash{}xx(\textbackslash{}zed/p\textbackslash{}zed) =\textbackslash{}mv(\textbackslash{}zed/p\textbackslash{}zed) \textbackslash{}bs \textbackslash{}\{(0, 0, 0)\textbackslash{}\}\$ \textbackslash{}end\{conjecture\}"
+\end{quote}
+\paragraph{Further quotation (MEM-019).} Location: original not read..
+\begin{quote}
+"Conjecture 1.1 (Baragar [1]; Bourgain, Gamburd, and Sarnak [2, 3]) For every prime p, we have C[\_p] = M[\_p]."
+\end{quote}
+\paragraph{Further quotation (LD-048).} Location: not recorded.
+\begin{quote}
+- "For p a prime, [greek-capital-letter-gamma] acts on X(p) := X(Z/pZ) with two orbits: \{0\} and X [asterisk-operator] (p) = X(p)\textbackslash{}\{0\}." (arXiv:1505.06411, Conjecture 1)
+  - Lead: "With possibly finitely many exceptions, this resolves a conjecture of Bourgain, Gamburd, and Sarnak, first posed by Baragar in 1991." (arXiv:2011.12940 abs)
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Markoff strong approximation conjecture (transitivity mod every prime)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Chen (Ann. Math. 2024); Eddy et al. arXiv:2308.07579; Brown arXiv:2401.00630.
+
+\begin{quote}
+- Evidence:
+  - Bourgain-Gamburd-Sarnak (giant component; journal version "Strong approximation and Diophantine properties of
+    Markoff triples", JAMS 2025, DOI 10.1090/jams/1061) plus Chen's divisibility theorem give all sufficiently
+    large p.
+  - Eddy-Fuchs-Litman-Martin-Tripeny, arXiv:2308.07579: connectivity "for all p > 3.448[middle-dot]10\^{}\{392\}".
+  - Brown, arXiv:2401.00630: all p < 10\^{}6.
+  - Martin, arXiv:2502.15960: a new proof of Chen's corollary.
+- What remains: the primes between 10\^{}6 and 3.448[middle-dot]10\^{}\{392\}.
+- Searches done: S2 citers of arXiv:1505.06411 (67) and arXiv:1607.01530; `abs:"Markoff numbers" OR abs:"Markov
+  numbers"` (56); abstracts of arXiv:2308.07579, arXiv:2401.00630 and arXiv:2502.15960; Crossref metadata of the
+  JAMS paper.
+- Most recent source confirming openness: Brown 2024 abstract: "it is conjectured that these graphs are connected
+  for all primes."
+- Attackability: 2. Lowering the 10\^{}\{392\} threshold is plausible incremental work, while closing the gap is not.
+
+
+<a id="p376"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

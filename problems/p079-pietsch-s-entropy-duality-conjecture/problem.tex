@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Pietsch's entropy-duality conjecture}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Pajor, S. J. Szarek, N. Tomczak-Jaegermann, "On the duality problem for entropy numbers of operators", LNM 1376, 1989, 50--63. Link:  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_89_01/M_89_01_web.pdf} 
+\paragraph{Location.} Introduction (IHES/M/89/01, PDF p. 3)
+\paragraph{Year.} 1989.
+\paragraph{How the text was read.} IHES preprint
+\paragraph{Catalog heading.} Bourgain, J.; Pajor, A.; Szarek, S. J.; Tomczak-Jaegermann, N., "On the duality problem for entropy numbers of operators", Geometric aspects of functional analysis, Isr. Semin., GAFA, Isr. 1987-88, Lect. Notes Math. 1376, 50-63 (1989) (zbMATH 0678.47015)
+\paragraph{Link.} \url{https://zbmath.org/?q=an:0678.47015}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"the problem of the equivalence of the metric entropies is still wide open; even in the form requiring one of the constants a or b (but not both) to be equal to 1."
+\end{quote}
+
+\paragraph{Further quotation (AX2-035).} Location: Section 9 ("Discussion"), paragraph 3; also Section 3 ("Overview of proof of main theorem")..
+\begin{quote}
+"It is believed that in general if $K,D$ are symmetric convex bodies and $\mathcal{N}(K,D)$ is the number of translations of $D$ needed to cover $K$ then $$ \mathcal{N}(D^\circ, a K^\circ)\lesssim \mathcal{N}(K, D) \lesssim \mathcal{N}(D^\circ, a^{-1} K^\circ) $$ for some universal constant $a>0$. This is known as Pietsch's duality conjecture \cite[p.\ 38]{P72}, and unfortunately resolving it has been a challenging open problem in convex geometry for over 40 years."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Duality of entropy numbers (Pietsch's question)
+\end{question}
+The catalog's one-line summary of the same question is: Duality of entropy numbers (Pietsch's question).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR (claimed NO, unrefereed Sep 2026) (claimed answer)}.
+
+Pointer in the status table: preprint "Counterexamples to the duality conjecture for metric entropy" (2026-09-24).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item The question: BPST, LNM 1376 (1989): "the problem of the equivalence of the metric entropies is still wide open; even in the form requiring one of the constants a or b (but not both) to be equal to 1."
+\item Known positive cases: Artstein--Milman--Szarek, Ann. of Math. (2004) (one body an ellipsoid); Artstein--Milman--Szarek--Tomczak-Jaegermann (2004) (convexified packing; bounded K-convexity); E. Milman, arXiv:math/0603461 (log n losses).
+\item Claimed NO: the preprint "Counterexamples to the duality conjecture for metric entropy", dated 2026-09-24. It is not on arXiv; it was found by web search by its title, hosted in an organizational preprint repository. Abstract: "We disprove Pietsch's dimension-free duality conjecture for metric entropy." Its Theorem 1.1 holds "already when the covering body is a cube": for all a, b $\ge{}$ 1 there is K with log N(K, L) > b log N(L$^{\circ}$, a$^{-1}$K$^{\circ}$), where L = [$-$1,1]$^{n}$.
+\item Mechanism of the claimed proof:
+\item Lemma 2.1 converts a matrix to a pair of bodies. Its rows are pairwise 1-separated in sup norm, and the absolute convex hull of its columns has an M-element $\varepsilon{}$-net in sup norm.
+\item Prop. 3.2 is a partition-based compression with a logarithmic distance profile.
+\item Sec. 4 builds the partitions from symmetric multilinear forms over F$_{p}$.
+\item WORKER REMARK: I read \S{}\S{}1--3 in a degraded text layer. The structure is coherent and Lemma 2.1 looks correct, but nothing was verified line by line.
+\end{itemize}
+\paragraph{What remains}
+verification of the preprint. If it is correct, the conjecture is false. The one-sided "weak duality" forms with dimension-dependent losses (Milman's log n) remain, as does the K-convex case.
+\paragraph{Most recent source confirming openness before the claim}
+Hu--Peale--Reingold (2022): "While the conjecture remains open, many weaker versions of it have been proved".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

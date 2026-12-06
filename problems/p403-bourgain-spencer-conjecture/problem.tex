@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Bourgain-Spencer conjecture}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} Formulated in M. Duerinckx, A. Gloria, M. Lemm, arXiv:1903.05247 (2019), building on J. Bourgain, "On a homogenization problem", J. Stat. Phys. 172 (2018), arXiv:1705.06174. Bourgain's paper (opened) states no conjecture; it thanks "T. Spencer for bringing the problem to his attention". The name records origin, not a statement by Bourgain.
+\paragraph{Location.} not recorded
+\paragraph{Year.} 2017.
+\paragraph{Catalog heading.} Jean Bourgain, "On a homogenization problem", J. Stat. Phys. 172 (2018); arXiv:1705.06174v1 (2017-05-17)
+\paragraph{Link.} \url{https://arxiv.org/abs/1705.06174}
+
+\subsection{Verbatim quotation}
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- "Conjecture 1 (Bourgain, Spencer). Let d > 1. There exists a collection" [{{\={a}}$_{n}$}$_{1\le{}n\le{}2d}$] "of constant tensors such that" [for all f $\in{}$ C$_{c}$\^{}$\infty{}$(R$^{d}$)$^{d}$ and $\eta{}$ > 0, $\Vert$E[$\nabla{}$u$_{\varepsilon{},f}$] $-$ $\nabla{}${\={U}}$^{2d}${}$_{\varepsilon{}}$[f]$\Vert${}$_{L^{2}(R^d)}$ $\lesssim{}${}$_{f,\eta{}}$ $\varepsilon{}${}$^{2d-\eta{}}$, where {\={U}}$^{2d}${}$_{\varepsilon{}}$ is the 2d-th order homogenized proxy] (arXiv:2102.06319 \S{}1)
+  - "the Bourgain-Spencer conjecture states that the ensemble-averaged solution of a divergence-form linear elliptic equation with random coefficients admits an intrinsic description in terms of higher-order homogenized equations with an accuracy four times better than the almost sure solution itself" (arXiv:2102.06319 abs)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Let d > 1.
+\item There exists a collection" [{{\={a}}$_{n}$}$_{1\le{}n\le{}2d}$] "of constant tensors such that" [for all f $\in{}$ C$_{c}$\^{}$\infty{}$(R$^{d}$)$^{d}$ and $\eta{}$ > 0, $\Vert$E[$\nabla{}$u$_{\varepsilon{},f}$] $-$ $\nabla{}${\={U}}$^{2d}${}$_{\varepsilon{}}$[f]$\Vert${}$_{L^{2}(R^d)}$ $\lesssim{}${}$_{f,\eta{}}$ $\varepsilon{}${}$^{2d-\eta{}}$, where {\={U}}$^{2d}${}$_{\varepsilon{}}$ is the 2d-th order homogenized proxy] (arXiv:2102.06319 \S{}1) - "the Bourgain-Spencer conjecture states that the ensemble-averaged solution of a divergence-form linear elliptic equation with random coefficients admits an intrinsic description in terms of higher-order homogenized equations with an accuracy four times better than the almost sure solution itself" (arXiv:2102.06319 abs)
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Bourgain-Spencer conjecture (higher-order homogenization of ensemble averages)
+\end{question}
+The catalog's one-line summary of the same question is: Bourgain-Spencer conjecture (higher-order homogenization of ensemble averages).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Duerinckx arXiv:2102.06319v2 (2023).
+
+\paragraph{Evidence}
+perturbative regime: Bourgain, J. Stat. Phys. 172 (2018), arXiv:1705.06174; Kim-Lemm, arXiv:1804.10260 (decay rate improved "from -2d+eps to -3d+eps"); Duerinckx-Gloria-Lemm, arXiv:1903.05247 (statement of the conjecture). Non-perturbative: M. Duerinckx, arXiv:2102.06319 (v2 May 2023), "establishing half of the conjectured optimal accuracy". Continuum and Gaussian setting: Duerinckx-Lemm-Pagano, arXiv:2406.09909 (2024).
+\paragraph{Most recent source confirming openness}
+Duerinckx (v2 2023): "The validity of the full conjecture remains an open question and might in fact fail in general."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

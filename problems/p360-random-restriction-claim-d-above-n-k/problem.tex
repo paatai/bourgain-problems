@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Random-restriction Claim D above 2$^{-n/k}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, J. Kahn, G. Kalai, "Influential coalitions for Boolean functions", arXiv:1409.3033, 2014. Link:  \url{https://arxiv.org/abs/1409.3033} 
+\paragraph{Location.} Section 3 (Boolean functions without influential coalitions), Remark after Claim D.
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Jeff Kahn, Gil Kalai, "Influential coalitions for Boolean Functions"; arXiv:1409.3033v1 (2014-09-10)
+\paragraph{Link.} \url{https://arxiv.org/abs/1409.3033}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"{\textbackslash em  Claim D.} If $\mu(X) > \exp[-o(n/\log^2n)]$ and $x$ is uniform from $X$, then $\Pr(T(x)\in X) < (1+o(1))\mu(X)$." ... "So Claim D fails for $\mu(X) = 2^{-n/k}$ and, as earlier, it's natural to guess that it holds if $\mu(X)$ is much bigger than this." (Here $T(x)$ is obtained from $x$ by choosing $K$ uniformly from $\C{[n]}{k}$ and re-randomizing the coordinates outside $K$.)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Random-restriction claim for sets of density much larger than 2$^{-n/k}$ (technical guess)
+\end{question}
+The catalog's one-line summary of the same question is: Random-restriction claim for sets of density much larger than 2$^{-n/k}$ (technical guess).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Kahn-Kalai arXiv:1409.3033.
+
+\paragraph{Evidence}
+Bourgain-Kahn-Kalai, arXiv:1409.3033 (Claim D and the remark after it). None of its 4 S2 citers addresses Claim D. One of them is Kopparty-Sha, arXiv:2410.22040 (partitions, KKL-type conjecture), which is unrelated.
+\paragraph{Most recent source confirming openness}
+BKK 2015: "it's natural to guess that it holds if mu(X) is much bigger than this." No later source was found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

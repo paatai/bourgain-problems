@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{covering diameter-1 sets by diameter-1 balls: exponential base}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, J. Lindenstrauss, "On covering a set in R$^{N}$ by balls of the same diameter", LNM 1469, 1991, 138--144. Link:  \url{https://doi.org/10.1007/bfb0089220} 
+\paragraph{Location.} main result (review)
+\paragraph{Year.} 1991.
+\paragraph{How the text was read.} secondary: zbMATH review by Heinz Junek (the paper was not accessible)
+\paragraph{Catalog heading.} Bourgain, J.; Lindenstrauss, J., "On covering a set in $R^ N$ by balls of the same diameter", Geometric aspects of functional analysis, Proc. Isr. Semin., GAFA, Isr. 1989-90, Lect. Notes Math. 1469, 138-144 (1991) (zbMATH 0815.46017)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0089220}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Then for each $\varepsilon{}$>0 and large n $\ge{}$ n($\varepsilon{}$) we have ($\sqrt{}$(9/8) $-$ $\varepsilon{}$)$^{n}$ $\le{}$ c$_{n}$ $\le{}$ ($\sqrt{}$(3/2) + $\varepsilon{}$)$^{n}$." (secondary: zbMATH review by Heinz Junek)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Covering sets of diameter 1 by balls of radius 1/2
+\end{question}
+The catalog's one-line summary of the same question is: Covering sets of diameter 1 by balls of radius 1/2.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Arman--Bondarenko--Prymak--Radchenko, arXiv:2607.22032 (2026).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain--Lindenstrauss (LNM 1469, 1991): ($\sqrt{}$(9/8)$-\varepsilon{}$)$^{n}$ $\le{}$ g$_{n}$ $\le{}$ ($\sqrt{}$(3/2)+$\varepsilon{}$)$^{n}$.
+\item Lower bound later raised to (2/$\sqrt{}$3$-$o(1))$^{n}$.
+\item Arman--Bondarenko--Prymak--Radchenko, arXiv:2607.22032 (Jul 2026). Abstract: g$_{n}$ $\ge{}$ (1.160235457$\ldots{}-$o(1))$^{n}$, "improving the previous best bound $(2/\sqrt3-o(1))^n$". A numerical three-point construction exceeds 1.160497831.
+\item Their introduction (2026) still cites the Bourgain--Lindenstrauss upper bound ($\sqrt{}$(3/2)+o(1))$^{n}$ as the known upper bound.
+\end{itemize}
+\paragraph{What remains}
+the exponential base, between 1.1605 and $\sqrt{}$(3/2) $\approx{}$ 1.2247.
+\paragraph{Most recent source confirming openness}
+arXiv:2607.22032 (2026). Its "Open problem 1" concerns the symmetric rate-distortion constant $\alpha{}${}$_{0}$.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

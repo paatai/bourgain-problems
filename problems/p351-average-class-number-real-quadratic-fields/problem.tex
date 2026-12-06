@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Average class number of real quadratic fields}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Kontorovich, "Beyond Expansion II: Low-Lying Fundamental Geodesics", arXiv:1406.1366, 2014. Link:  \url{https://arxiv.org/abs/1406.1366} 
+\paragraph{Location.} Section 1.1, Example I discussion and the paragraph before (eq:fewDs).
+\paragraph{Year.} 2014.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Alex Kontorovich, "Beyond Expansion II: Low-Lying Fundamental Geodesics"; arXiv:1406.1366v2 (2014-06-05)
+\paragraph{Link.} \url{https://arxiv.org/abs/1406.1366}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Assuming the Lindel\"of hypothesis (which is a consequence of GRH) for such $L$-functions,  Popa's work implies that the exponent $\eta$ can be taken as large as $1/4-\textbackslash vep $. Meanwhile, it is widely believed  that the same individual equidistribution holds with $\eta$ as large as $1/2-\textbackslash vep $, for any fixed $\textbackslash vep >0$." ... "On the other hand, such discriminants should be quite rare. Indeed, it is a long-standing open problem  that the average class number satisfies, crudely, $$ \sum_{0<D<T\atop \text{fundamental}}h_{D}\ \overset{?}=  \ T^{1+o(1)},\qquad\qquad{(T\to\infty)}. $$"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Indeed, it is a long-standing open problem that the average class number satisfies, crudely, $$ \sum_{0<D<T\atop \text{fundamental}}h_{D}\ \overset{?}= \ T^{1+o(1)},\qquad\qquad{(T\to\infty)}. $$"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Average class number of real quadratic fields; individual equidistribution of fundamental geodesics up to h$_{D}$ < D$^{1/2-eps}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BK II arXiv:1406.1366; Dousselin arXiv:2408.01401.
+
+\paragraph{Evidence}
+Bourgain-Kontorovich II, arXiv:1406.1366 (JEMS 2017).
+\begin{itemize}
+\item The individual equidistribution exponent is 1/4 under Lindeloef (Popa).
+\item Dousselin, arXiv:2408.01401 (2024), gives complex moments of h(d) with fundamental-unit restrictions, which is not the full average by discriminant.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+BK II: "Meanwhile, it is widely believed that the same individual equidistribution holds with eta as large as 1/2-eps". No later proof was found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Random discrete NLS: nonlinear localization vs diffusion}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Recent progress on quasi-periodic lattice Schr{\"{o}}dinger operators and Hamiltonian partial differential equations", Russian Math. Surveys 59:2 (2004) 231--246. Link:  \url{https://doi.org/10.1070/RM2004v059n02ABEH000716} 
+\paragraph{Location.} \S{}3, after (3.15), pp. 241--242
+\paragraph{Year.} 2004.
+\paragraph{How the text was read.} journal pdf (Math-Net.Ru English)
+\paragraph{Catalog heading.} J. Bourgain, "Recent progress on quasi-periodic lattice Schr{\"{o}}dinger operators and Hamiltonian partial differential equations", Russian Math. Surveys 59:2 (2004) 231--246
+\paragraph{Link.} \url{https://doi.org/10.1070/RM2004v059n02ABEH000716}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"If $\delta{}$ [$\neq{}$] 0 in (3.15), then natural questions concern `non-linear localization', diffusion rate, and so on. These problems seem to be largely unresolved." Here (3.15) is i $\partial{}$u/$\partial{}$t = ($\varepsilon{}\Delta{}$ + V)u + $\delta{}$|u|$^{2p}$u on Z$^{D}$ with random V. The text extraction renders the symbol as "=", but the preceding sentence treats $\delta{}$ = 0 (the Anderson model), so $\neq{}$ is meant.
+\end{quote}
+
+\paragraph{Further quotation (AX1-012).} Location: Section 1 (Introduction), display (1.4)..
+\begin{quote}
+"Given an initial condition $u(0)$ in $\ell^2(\textbackslash Bbb  Z^d)$, one of the central questions is whether $u(t)$ remains localized for all $t$, i.e., if $u(0)\in \ell^2(\textbackslash Bbb  Z^d)$, $\forall \kappa$, can one find $R$, such that $$\Vert u(t)\Vert_{\ell^2(\{\textbackslash Bbb  Z\backslash[-R,R]\}^d)}<\kappa, \,\forall t?\textbackslash tag  1.4$$"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Nonlinear localization and diffusion for the random discrete NLS (3.15)
+\end{question}
+The catalog's one-line summary of the same question is: Nonlinear localization and diffusion for the random discrete NLS (3.15).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Liu-Wang arXiv:2201.00173; Shi-Wang arXiv:2405.17513.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Only long-time (not all-time) or partial-measure results are known: Bourgain-Wang, JEMS 10 (2008) (quasi-periodic solutions).
+\item Liu-Wang arXiv:2201.00173 (nonlinear Anderson localized states at arbitrary disorder; "a KAM-type persistence result").
+\item Shi-Wang arXiv:2405.17513 (localized states, quasi-periodic NLS on Z$^{d}$).
+\item Cong-Shi arXiv:2008.10171 (power-law diffusion bound, P199).
+\item Whether typical localized initial data stay localized for all time, or diffuse, is open.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Shi-Wang arXiv:2405.17513 (2024). They construct "large sets of Anderson localized states" only, not all-time localization of general data.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

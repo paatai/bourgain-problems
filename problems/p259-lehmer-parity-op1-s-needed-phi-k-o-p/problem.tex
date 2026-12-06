@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Lehmer parity OP1: s needed for Phi(k) = o(p)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, T. Cochrane, J. Paulhus, C. Pinner, "On the parity of k-th powers modulo p. A generalization of a problem of Lehmer", Acta Arith. 147 (2011) 173-203, 2011. Link:  \url{https://doi.org/10.4064/aa147-2-6} 
+\paragraph{Location.} Section 1, "Open problem 1", p. 174.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} journal pdf (IMPAN free download)
+\paragraph{Catalog heading.} Bourgain, Jean; Cochrane, Todd; Paulhus, Jennifer; Pinner, Christopher, "On the parity of $k$-th powers modulo $p$. A generalization of a problem of Lehmer", Acta Arith. 147, No. 2, 173-203 (2011) (zbMATH 1239.11106)
+\paragraph{Link.} \url{https://doi.org/10.4064/aa147-2-6}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Open problem 1. How large must s be in order to have $\Phi{}$(k) = o(p) (where s, as defined above, denotes the number of k-th powers in Z$_{p}$\^{}*)? It is known, by the work of Bourgain [4], that there exists a constant c such that $\Phi{}$(k) = o(p) for s > p$^{c/log log p}$; see Section 5. It is also known that with s $\approx{}$ log p one has $\Phi{}$(k) $\approx{}$ p. The conjectured bound of Montgomery, Vaughan and Wooley [25], $\Phi(k)\ll\sqrt{dp\log p}$, gives $\Phi{}$(k) = o(p) provided (log p)/s $\to{}$ 0 as p $\to{}$ $\infty{}$." [the bound re-typeset]
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+How large must s be in order to have $\Phi{}$(k) = o(p) (where s, as defined above, denotes the number of k-th powers in Z$_{p}$\^{}*)?
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Lehmer parity, Open problem 1: how large must s be for Phi(k) = o(p)?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BCPP, Acta Arith. 147 (2011); Kowalski arXiv:2401.04756.
+
+\paragraph{Evidence}
+Bourgain-Cochrane-Paulhus-Pinner, Acta Arith. 147 (2011) 173-203, doi:10.4064/aa147-2-6: Phi(k) = o(p) for s > p$^{c/log log p}$ (Bourgain's small-subgroup sum-product bound); s $\sim$ log p can give Phi(k) $\sim$ p; the Montgomery-Vaughan-Wooley conjecture would give the threshold (log p)/s -> 0. No improvement of the p$^{c/log log p}$ range found.
+\paragraph{Most recent source confirming openness}
+Kowalski, arXiv:2401.04756 (2024), on Gauss sums over subgroups: "It would be interesting to see if one could say something interesting for subgroups H of size $\asymp{}$ (log p)$^{C}$ for some constant C>0."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

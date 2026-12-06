@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Erd{\H{o}}s similarity beyond three summands}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Construction of sets of positive measure not containing an affine image of a given infinite structure", Israel J. Math. 60, 1987, 333--344. Link:  \url{https://doi.org/10.1007/BF02780397} 
+\paragraph{Location.} per review
+\paragraph{Year.} 1987.
+\paragraph{How the text was read.} secondary: zbMATH review by Viktor Losert
+\paragraph{Catalog heading.} Bourgain, J., "Construction of sets of positive measure not containing an affine image of a given infinite structure", Isr. J. Math. 60, No. 3, 333-344 (1987) (zbMATH 0647.28001)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02780397}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Erd{\H{o}}s asked the question whether there exists an infinite set in $\mathbb{R}$ with property (E). In this paper the author shows that if S is an infinite subset of $\mathbb{R}$, then the set $S\times S\times S$ in $\mathbb{R}^ 3$ fails to have property (E). By similar arguments, the author says that he can prove that $S_ 1+S_ 2+S_ 3$ fails (E) for arbitrary infinite subsets $S_ 1$, $S_ 2$, $S_ 3$ of $\mathbb{R}$." (secondary: zbMATH review by Viktor Losert)
+\end{quote}
+
+\paragraph{Further quotation (MEM-020).} Location: original not read. Main theorem as presented in Tao (S2) \S{}7 and in Jung--Lai--Mooroogen (S19), Theorem 1.4..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"(It is at this point that it is essential that we have at least three summands in the set S1 + S2 + S3.)"
+  Secondary (N. Mora Cuellar, A. Iosevich, N. Kulkarni, I. Rojas Aravena, A. Yavicoli, arXiv:2607.03584, abstract): "Bourgain proved non-universality for sums of three arbitrary infinite sets, whereas the two-set regime is one of the principal remaining cases. Crucially, our conclusion applies to $\{2^{-n}\}+A$ for every infinite $A$, even though the non-universality of $\{2^{-n}\}$ itself remains open."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Erd{\H{o}}s asked the question whether there exists an infinite set in $\mathbb{R}$ with property (E).
+\item In this paper the author shows that if S is an infinite subset of $\mathbb{R}$, then the set $S\times S\times S$ in $\mathbb{R}^ 3$ fails to have property (E).
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Erd{\H{o}}s similarity problem beyond Bourgain's three-summand theorem
+\end{question}
+The catalog's one-line summary of the same question is: Erd{\H{o}}s similarity problem beyond Bourgain's three-summand theorem.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: arXiv:2607.03584 (2026); arXiv:2611.02454 (2026, exposition).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain, Israel J. Math. 60 (1987): S1+S2+S3 is never universal.
+\item N. Mora Cuellar, A. Iosevich, N. Kulkarni, I. Rojas Aravena, A. Yavicoli, arXiv:2607.03584 (Jul 2026): {ar$^{n}$}+A is never measure universal for any infinite A. Abstract: "Bourgain proved non-universality for sums of three arbitrary infinite sets, whereas the two-set regime is one of the principal remaining cases." Also: "even though the non-universality of $\{2^{-n}\}$ itself remains open."
+\item The geometric-sequence case {q$^{n}$} is claimed by a non-arXiv release dated 2026-10-06. Its exposition is A. Iosevich, A. Yavicoli, arXiv:2611.02454 (Nov 2026), whose title names the releasing organization and is therefore not reproduced here. Unrefereed.
+\item Related 2026 work: arXiv:2609.04456 (Rajchman measures); arXiv:2611.14056 (Yip, "in the large").
+\item Caution: arXiv:2001.02395, titled "A proof of the Erd{\H{o}}s similarity conjecture", was withdrawn by its authors. arXiv comment: "A gap was found in Proposition 3.3 of the paper."
+\end{itemize}
+\paragraph{What remains}
+the conjecture for general infinite sets. Examples: super-lacunary sequences such as {2$^{-2^n}$} or {2$^{-n^{2}}$}, and two-fold sums S1+S2 outside the counting criterion of 2607.03584.
+\paragraph{Most recent source confirming openness}
+Jung--Lai--Mooroogen, arXiv:2412.11062 (2024): "The conjecture remains open for exponentially decaying sequences as well as Cantor sets that have both Newhouse thickness and Hausdorff dimension zero." Plus the 2607.03584 quote above (Jul 2026).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{hidden shift of a dense set with p$^{o(1)}$ queries}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Z. Garaev, S. V. Konyagin, I. E. Shparlinski, "On the hidden shifted power problem", SIAM J. Comput. 41 (2012); arXiv:1110.0812, 2011. Link:  \url{https://arxiv.org/abs/1110.0812} 
+\paragraph{Location.} final section ("Comments and Open Questions"), Open Question \ref{Arbset} and the preceding paragraph.
+\paragraph{Year.} 2011.
+\paragraph{How the text was read.} arXiv full text (TeX); "outputs $1$ is" is a typo for "if" in the source
+\paragraph{Catalog heading.} Jean Bourgain, Moubariz Z. Garaev, Sergei V. Konyagin, Igor E. Shparlinski, "On the Hidden Shifted Power Problem", SIAM J. Comput. 41 (2012) 1524-1557; arXiv:1110.0812v2 (2011-10-04)
+\paragraph{Link.} \url{https://arxiv.org/abs/1110.0812}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"We have proven that for any $e\le(p-1)/2$ the minimal number of calls to oracle $\textbackslash Oes $ to find $s$ is $p^{o(1)}$. However, one can study a more general problem. Let $\textbackslash cA \subseteq\F_p$. We define  $\textbackslash OAs $ as an oracle that on every input $x \in \F_p$ outputs $1$ is $x+s\in \textbackslash cA $ and $0$ otherwise, where $s$ is a hidden'' element $s \in \F_p$. \textbackslash begin {question} \label{Arbset} Is it true that for any fixed $\delta\in(0,1/2)$ and for any set $\textbackslash cA \subseteq\F_p$ with $\delta p\le \# A\le(1-\delta)p$ there is a deterministic algorithm that finds $s$ after $p^{o(1)}$ calls (or even $O(\log p)$ calls) to the oracle $\textbackslash OAs $ as $p\to\infty$? \textbackslash end {question}"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Let $\textbackslash cA \subseteq\F_p$.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+We define $\textbackslash OAs $ as an oracle that on every input $x \in \F_p$ outputs $1$ is $x+s\in \textbackslash cA $ and $0$ otherwise, where $s$ is a hidden'' element $s \in \F_p$. \textbackslash begin {question} \label{Arbset} Is it true that for any fixed $\delta\in(0,1/2)$ and for any set $\textbackslash cA \subseteq\F_p$ with $\delta p\le \# A\le(1-\delta)p$ there is a deterministic algorithm that finds $s$ after $p^{o(1)}$ calls (or even $O(\log p)$ calls) to the oracle $\textbackslash OAs $ as $p\to\infty$? \textbackslash end {question}"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Hidden shift of an arbitrary dense set: identify s from p$^{o(1)}$ (or O(log p)) deterministic membership queries "is x + s in A?".
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: BGKS, SIAM J. Comput. 41 (2012), Open Question 51.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item BGKS, SIAM J. Comput. 41 (2012), arXiv:1110.0812, Open Question 51 (numbered 51 in the journal version): "Is it true that for any fixed $\delta\in(0,1/2)$ and for any set $\textbackslash cA \subseteq\F_p$ with $\delta p\le \# A\le(1-\delta)p$ there is a deterministic algorithm that finds $s$ after $p^{o(1)}$ calls (or even $O(\log p)$ calls) to the oracle $\textbackslash OAs $ as $p\to\infty$?"
+\item None of the 53 works citing BGKS (OpenAlex) addresses arbitrary sets. They concern character sums, identity testing and power residues; e.g. Kopparty, arXiv:2601.07137, and Ivanyos--Karpinski--Santha--Saxena 2017.
+\end{itemize}
+\paragraph{What remains}
+the question.
+\paragraph{WORKER REMARK (unaudited)}
+\begin{itemize}
+\item With unlimited computation, determinism is free and only query complexity matters, so the question becomes combinatorial: the depth of an adaptive decision tree identifying s.
+\item Suppose no query splits the current candidate set S $\eta{}$-evenly. Then g(x) = |S $\cap{}$ (A$-$x)|/|S| is {0,1}-valued up to $\eta{}$, and the Fourier mass of 1$_{A}$ concentrates on Spec$_{1-\varepsilon{}}$(S). So S lies mostly in a translate of the $\eta{}$-almost-period set of A.
+\item Intervals, Bohr sets and periodic-mod-m sets all admit balanced splits through "boundary/wrap-around" queries, using that p is prime. The crux is small, Sidon-like S.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+BGKS (2012) itself. No later mention found. A web-search synthesis also reports it unanswered, which is not independent evidence.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

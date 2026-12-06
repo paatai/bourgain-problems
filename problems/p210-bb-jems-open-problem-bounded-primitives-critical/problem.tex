@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{BB JEMS Open Problem 2: bounded primitives in critical W$^{s,p}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, H. Brezis, "New estimates for elliptic equations and Hodge type systems", J. Eur. Math. Soc. 9 (2007) 277--315. Link:  \url{https://doi.org/10.4171/JEMS/80} 
+\paragraph{Location.} \S{}3, after Corollary 12--Remark 11 (p. 291)
+\paragraph{Year.} 2007.
+\paragraph{How the text was read.} journal pdf (author-page copy)
+\paragraph{Catalog heading.} Bourgain, Jean; Brezis, Ha{\"{i}}m, "New estimates for elliptic equations and Hodge type systems", J. Eur. Math. Soc. (JEMS) 9, No. 2, 277-315 (2007) (zbMATH 1176.35061)
+\paragraph{Link.} \url{https://doi.org/10.4171/JEMS/80}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Turning to differential forms, this shows that if X $\in{}$ W$^{s,p}$($\Lambda{}${}$^{1}$), there exists some Y $\in{}$ L\^{}$\infty{}$($\Lambda{}${}$^{1}$) such that dX = dY. Here we do not claim that this Y is in W$^{s,p}$. In fact we leave it as Open Problem 2. Let 0 < s < n, s $\neq{}$ 1, p = n/s and 1 $\le{}$ $\ell{}$ $\le{}$ n $-$ 1. Is it true that given X $\in{}$ W$^{s,p}$($\Lambda{}${}$^{\ell{}}$), there is Y $\in{}$ (W$^{s,p}$ $\cap{}$ L\^{}$\infty{}$)($\Lambda{}${}$^{\ell{}}$) such that dX = dY? The question can be asked in particular when s is an integer, for example s = 2, and p = n/2."
+\end{quote}
+
+\paragraph{Further quotation (LD-043).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+- "The general Bourgain--Brezis conjecture asks whether the same phenomenon holds throughout the critical Sobolev scale. Specifically, in [BB07], they conjectured that" [d({\.{W}}$^{n/p,p}\Lambda{}${}$^{l}$) = d(({\.{W}}$^{n/p,p}$ $\cap{}$ L\^{}$\infty{}$)$\Lambda{}${}$^{l}$), 1 < p < $\infty{}$, 1 $\le{}$ l $\le{}$ n$-$1 (1.2)] "again with equivalent induced norms." (arXiv:2608.04237 \S{}1)
+  - "Bourgain and Brezis also asked whether this result can be extended to differential forms with coefficients in the fractional Sobolev space $\dot{W}^{s,p}$ with $sp=d$." (arXiv:1709.01762 abs)
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item Let 0 < s < n, s $\neq{}$ 1, p = n/s and 1 $\le{}$ $\ell{}$ $\le{}$ n $-$ 1.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Is it true that given X $\in{}$ W$^{s,p}$($\Lambda{}${}$^{\ell{}}$), there is Y $\in{}$ (W$^{s,p}$ $\cap{}$ L\^{}$\infty{}$)($\Lambda{}${}$^{\ell{}}$) such that dX = dY?
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Bounded primitives dX = dY in critical W$^{s,p}$, s $\neq{}$ 1 (JEMS Open Problem 2).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+
+Pointer in the status table: Bousquet-Russ-Wang-Yung arXiv:1709.01762; Arsenio arXiv:2609.33876.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bousquet-Russ-Wang-Yung arXiv:1709.01762 give "a positive answer to this question, in the more general context of Triebel-Lizorkin spaces, provided that $d-\kappa{}\leq l\leq d-1$, where $\kappa{}$ is the largest positive integer such that $\kappa{}<\min(p,d)$".
+\item Arsenio arXiv:2609.33876 (Sep 2026, unrefereed): selection maps in critical $\dot B^{n/p}_{p,q}$ for $1\le q\le p\le 2$ and $\dot F^{n/p}_{p,q}$ for $1<p\le q\le 2$, all n >= 2 and 1 <= l <= n-1. This covers W$^{s,p}$ = B$^{s}${}$_{p,p}$ (fractional s) and W$^{s,p}$ = F$^{s}${}$_{p,2}$ (integer s) whenever p <= 2.
+\item Earlier: Bousquet-Mironescu-Russ (2013); Arsenio arXiv:2608.04237 (Hilbertian case).
+\end{itemize}
+\paragraph{What remains}
+2 < p <= d - l, i.e. 0 < s < d/2 with form degree l <= d - 3. Example: s = 2, p = n/2 with l small and n >= 6.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

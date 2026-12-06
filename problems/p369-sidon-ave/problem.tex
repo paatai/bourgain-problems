@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{E2-Ave: reverse of (radMaj) (BL Problem 10.3)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Lewko, "Sidonicity and variants of Kaczmarz's problem", Ann. Inst. Fourier 67 (2017) 1321--1352; arXiv:1504.05290, 2015. Link:  \url{https://arxiv.org/abs/1504.05290} 
+\paragraph{Location.} \S{}"Some related problems", Problem pro:Ave (l.616); (radMaj) is Theorem RadMajor (l.126--129)
+\paragraph{Year.} 2015.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mark Lewko, "Sidonicity and variants of Kaczmarz's problem", Ann. Inst. Fourier 67 (2017) 1321--1352; arXiv:1504.05290v3 (2015-04-21)
+\paragraph{Link.} \url{https://arxiv.org/abs/1504.05290}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Are all orthonormal $\psi_2(C)$ averages equivalent? In other words, if $\phi_1,\phi_2,\ldots,\phi_n$ are uniformly bounded, orthonormal and $\psi_2(C)$ can the inequality \eqref{eq:radMaj} be reversed?" with (radMaj): "\textbackslash int  || \textbackslash sum $_{j=1}${}$^{n}$ \textbackslash phi $_{j}$(\textbackslash omega ) x$_{j}$ || d\textbackslash omega  \textbackslash lesssim  C M \textbackslash int  || \textbackslash sum $_{j=1}${}$^{n}$ r$_{j}$(\textbackslash omega ) x$_{j}$ || d\textbackslash omega ."
+\end{quote}
+
+
+\subsection{Restatement}
+
+Let \((\Omega,\mu)\) be a probability space. A system \(\phi_1,\dots,\phi_n\in L^2(\mu)\) is orthonormal and \(\psi_2(C)\) when
+\[
+\Big\|\sum_j a_j\phi_j\Big\|_{\psi_2}\le C\Big(\sum_j|a_j|^2\Big)^{1/2}
+\]
+for all scalars \(a_j\), with \(\|F\|_{\psi_2}=\inf\{t>0:\mathbb{E}\exp(F^2/t^2)\le 2\}\) (Orlicz norm; the choice of the constant \(2\) only changes \(C\) by a factor). The system is uniformly bounded by \(M\) when \(\|\phi_j\|_\infty\le M\).
+
+Let \(r_j\) be independent random signs, and let \(x_j\) be vectors in a normed space \(X\). Bourgain and Lewko prove
+\[
+\int\Big\|\sum_j\phi_j\,x_j\Big\|\,d\mu
+\lesssim CM\int\Big\|\sum_j r_j\,x_j\Big\|.
+\]
+Problem~10.3 asks whether, for an orthonormal \(\psi_2(C)\) system that is uniformly bounded by \(M\), this inequality reverses: whether a finite constant \(K=K(C,M)\), independent of \(n\), of the system, and of the vectors, satisfies
+\[
+\mathbb{E}\Big\|\sum_j r_j x_j\Big\|
+\le K\int\Big\|\sum_j\phi_j x_j\Big\|\,d\mu.
+\]
+The scalar case \(X=\R\) is not a counterexample. The vectors have to be allowed to lie in an arbitrary normed space. A note added to the paper records that an affirmative answer would imply that a Rademacher--Sidon system has Sidon two-fold and three-fold tensors. That tensor question is not settled by a negative answer to the literal inequality.
+
+
+\section{Previous results}
+
+Problem~10.3 is stated in Bourgain--Lewko, Ann.\ Inst.\ Fourier 67 (2017), arXiv:1504.05290. The status search on 5~December 2026 found no published answer. Pisier proved that the two-fold tensor of a \(\psi_2\) orthonormal system is Sidon, which is a different statement (their Problem~10.2). The same paper of Bourgain--Lewko contains orthonormal \(\psi_2\) systems that fail to be Sidon, with \(\|\sum a_j\phi_j\|_\infty\lesssim(\log n)^{-1/2}\sum|a_j|\).
+
+
+\section{Our progress}
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+\texttt{source/targets/sidon-ave/AUDIT.md} records the status PROVED. The hostile audit is valid, with eleven minor fixes, and the blind reconstruction is valid. The literal Problem~10.3 has a negative answer.
+
+\begin{theorem}
+For every \(n\ge 2\) there is a real orthonormal system of \(n\) functions, bounded by \(\sqrt{2}\), satisfying the \(\psi_2\) condition with constant \(4/\sqrt{3}\), and vectors in a unit ball of \(\ell_\infty^m\) with \(m\le n\), such that the best reverse constant is at least
+\[
+0.08385\sqrt{\log_2 n}\ge 0.1007\sqrt{\ln n}.
+\]
+The complex form of the same system has \(\psi_2\) constant \(\sqrt{128/15}\). No finite \(K(C,M)\) works for all \(n\) and all normed spaces.
+\end{theorem}
+
+The matching upper bound of order \(\sqrt{\log n}\) is known for this family, and in general one has the following audited bounds. In a Hilbert space, in \(L^p\) for \(1\le p\le 2\), and for scalars, the reverse constant is at most \(\sqrt{2}\,C^2\). On real \(\ell_\infty^m\) it is at most \(2C^2\sqrt{\ln(2m)}\), which is sharp in \(m\) up to the constant because of the theorem above. For a general normed space,
+\[
+K_n(C,M)\le\min\Big(M\sqrt{n},\ 2C^2\sqrt{(n+1)\ln 2}\Big)
+\]
+in the real case, and with \(4C^2\) in place of \(2C^2\) in the complex case. The conjecture that the true order is \(\sqrt{\log n}\) for every system is stated in the write-up and is not proved.
+
+\paragraph{Sketch.}
+The system is a sequence of independent copies of a stopped random walk, tested against a Walsh--Hadamard matrix of signs, with the vectors equal to the coordinate basis of \(\ell_\infty^m\). The \(\psi_2\) bound and orthonormality are computed directly. The Rademacher side sees the \(\ell_\infty\) norm of a random sign vector, of size about \(\sqrt{\log m}\), while the orthonormal side stays bounded. A second proof, also audited, derives a qualitative negative answer from the non-Sidon \(\psi_2\) systems already constructed by Bourgain and Lewko: a uniform reverse inequality would force every bounded \(\psi_2\) orthonormal system to be Sidon.
+
+The failure persists inside systems that are Sidon for real coefficients, with Sidon constant \(1\). The weaker converses that would bear on the two-fold and three-fold tensor question are formulated in the notes and left open. The deduction ``a negative answer to Problem~10.3 kills the tensor question'' is false, because that deduction used the literal inequality in the wrong direction.
+
+The TeX of a write-up is \texttt{source/paper/sidon\_ave/sidon\_ave.tex}. No compiled PDF of that write-up is in the snapshot. The constants above are those certified in \texttt{AUDIT.md}, after the minor fixes (in particular the constant \(0.08385\), not a larger provisional value).
+
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

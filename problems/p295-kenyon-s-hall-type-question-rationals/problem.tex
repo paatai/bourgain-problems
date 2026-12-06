@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Kenyon's Hall-type question for rationals}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Partial quotients and representation of rational numbers", C. R. Math. Acad. Sci. Paris 350 (2012) 727-730; arXiv:1208.3402, 2012. Link:  \url{https://arxiv.org/abs/1208.3402} 
+\paragraph{Location.} Section 1 ("Some background"), second paragraph (questions of R. Kenyon), just before Proposition 1.
+\paragraph{Year.} 2012.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, "Partial quotients and representation of rational numbers", C. R. Math. Acad. Sci. Paris 350 (2012) 727-730; arXiv:1208.3402v1 (2012-08-16)
+\paragraph{Link.} \url{https://arxiv.org/abs/1208.3402}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Recently, R.$\sim$Kenyon brought to the author's attention the problem of obtaining a result in the flavor of Hall's theorem for the rational numbers. There are several possible formulations. One could ask for instance if there is an absolute constant $C$ such that given $\frac bq\in\mathbb Q_+\cap I$, $I$ a suitable interval, there is a representation of $b$ as a sum of at most $C$ positive integers $b_i$ such that each of the fractions $\frac {b_i}q$ has its partial quotients bounded by $C$. To be mentioned here is the (still unsolved) conjecture of Zaremba, according to which for all $q\in\mathbb Z_+$, there is some $(b, q)=1$ such that $\frac bq$ has partial quotients bounded by five (or some absolute constant). [...] While we will leave these questions unanswered here, our aim is to prove the following property in a similar spirit."
+\end{quote}
+
+\paragraph{Further quotation (AX1-080).} Location: Section 1 ("Some background"), same paragraph, and Proposition 1 (the weaker result actually proved)..
+\begin{quote}
+"Alternatively, one can ask if any element in $\mathbb Q_+\cap I$ is sum of two (or at most $C$) rationals with partial quotients bounded by $C$. While we will leave these questions unanswered here, our aim is to prove the following property in a similar spirit." ... "{\textbackslash bf  Proposition 1.} {\textbackslash it  There is an absolute constant $C$ such that any rational $\frac bq\in]0, 1[, (b, q)=1$, admits a representation as a finite sum \textbackslash begin {equation}\label{1.1} \textbackslash frac  bq =\textbackslash sum \_\textbackslash alpha  \textbackslash pm  \textbackslash frac  {b\_\textbackslash alpha }{q\_\textbackslash alpha } \qquad (b\_\textbackslash alpha , q\_\textbackslash alpha )=1 \textbackslash end {equation} such that \textbackslash begin {equation}\label{1.2} \textbackslash sum \_\textbackslash alpha \textbackslash sum $_{i}$ a$_{i}$\textbackslash Big (\textbackslash frac  {b\_\textbackslash alpha }{q\_\textbackslash alpha }\textbackslash Big ) \textbackslash leq  C\textbackslash log  q \textbackslash end {equation} where $\{a_i(x)\}$ denotes the sequence of partial quotients of $x\in ]0, 1[$.}"
+\end{quote}
+
+\paragraph{Further quotation (PL-035).} Location: MSRI survey p. 19, end of Section 5 (before Theorem 23); CRAS note Section 1 (before Proposition 1).
+\begin{quote}
+MSRI p. 19: "A natural problem would be to obtain a result of the flavor of Hall's theorem for the rational numbers. There are several possible formulations. One could ask for instance if there is an absolute constant $C$ such that given $b/q \in \mathbb{Q}\cap I$, $I$ a suitable interval, there is a representation of $b$ as a sum of at most $C$ positive integers $b_i$ such that each of the fractions $b_i/q$ has its partial quotients bounded by $C$. Of course, if we require moreover that $(b, q) = 1$, Zaremba's conjecture ought to be proven first. While we are not able to contribute directly to this question, the methods from [Bourgain and Kontorovich 2011] permit to show the following." CRAS 2012 adds: "Alternatively, one can ask if any element in $\mathbb{Q}_+\cap I$ is sum of two (or at most $C$) rationals with partial quotients bounded by $C$. While we will leave these questions unanswered here, our aim is to prove the following property in a similar spirit."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Kenyon's question (Hall-type theorem for rationals): is every b/q in an interval a sum of at most C fractions b$_{i}$/q (or of at most C rationals) with all partial quotients at most C?
+\end{question}
+The catalog's one-line summary of the same question is: Kenyon's question (Hall-type theorem for rationals): is every b/q in an interval a sum of at most C fractions b$_{i}$/q (or of at most C rationals) with all partial quotients at most C?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: targets/kenyon-hall/STATUS.md.
+
+\paragraph{Evidence}
+verdict copied from targets/kenyon-hall/STATUS.md ("STILL OPEN (every formulation)").
+\begin{itemize}
+\item No bounded-summand result with bounded partial quotients exists for any infinite family of q.
+\item Two 2026 Zaremba claims bear only on single numerators: Shkredov, arXiv:2603.14116, and Zhang, arXiv:2605.02518. Both are unrefereed. Neither mentions sums or Kenyon.
+\item The Lucas conjecture (ANZIAM J. 45(E) (2004)) is an independent formulation, still open.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+Bourgain, MSRI Publ. 61 (2014), p. 19, as quoted in the deep-status file: "While we are not able to contribute directly to this question".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

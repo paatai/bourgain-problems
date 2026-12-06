@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Lower the exponent of d(q) (Bourgain-Demeter)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, C. Demeter, "On the number of kth powers inside arithmetic progressions", arXiv:1811.11919, 2018. Link:  \url{https://arxiv.org/abs/1811.11919} 
+\paragraph{Location.} \S{}1 (l.90). The main theorem (l.93--97) says the number of t with P$_{k}$(t) $\in{}$ {a+q,$\ldots{}$,a+Nq} is $\lesssim{}$ d(q)$^{k-1}$N$^{1/k}$.
+\paragraph{Year.} 2018.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "On the number of $k$th powers inside arithmetic progressions"; arXiv:1811.11919v2 (2018-11-29)
+\paragraph{Link.} \url{https://arxiv.org/abs/1811.11919}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"We verify the conjectured inequality \eqref{ucuycfiedoie} in the case when the step $q$ of the progression has $O(1)$ divisors. In fact we observe that the argument extends to arbitrary polynomials. It would be of  interest to lower the exponent of $d(q)$ as much as possible."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Lower the exponent of d(q) in the bound for k-th powers in progressions
+\end{question}
+The catalog's one-line summary of the same question is: Lower the exponent of d(q) in the bound for k-th powers in progressions.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: targets/kth-powers-ap/STATUS.md (Konyagin-Steger 1994; Letendre arXiv:1810.11436).
+
+\paragraph{Evidence}
+verdict copied from targets/kth-powers-ap/STATUS.md ("PARTIALLY SOLVED").
+\begin{itemize}
+\item Exponent 0 times log d(q) is already in the literature, which Bourgain-Demeter and later papers missed:
+\item Konyagin-Steger, Math. Notes 55 (1994) 596-600, Theorem 1: count <= C$_{k}$ N$^{1/k}$ + 2k$^{omega(q)+1}$;
+\item Letendre, arXiv:1810.11436, Corollary 2.8: count <= C$_{k}$ N$^{1/k}$ log(2 d(q)).
+\item The deep-status worker adds an unaudited additive form, C$_{k}$(N$^{1/k}$ + omega(q)).
+\item Novakovic, arXiv:2607.15895, is a 2026 variant note.
+\end{itemize}
+\paragraph{What remains}
+removing omega(q) entirely (BD conjecture (1); for k = 2 this is Rudin's conjecture).
+\paragraph{Most recent source confirming openness}
+per the deep-status file, the Zenodo preprint 10.5281/zenodo.24711079 (1 Dec 2026) and Kravatskiy, arXiv:2611.37753 (27 Nov 2026), both treat the 2$^{omega(q)}$ root count or BD as the state of the art.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

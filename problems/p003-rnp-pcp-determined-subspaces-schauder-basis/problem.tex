@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{RNP/PCP determined by subspaces with a Schauder basis?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Dentability and finite-dimensional decompositions", Studia Math. 67, 1980, 135--148. Link:  \url{http://matwbn.icm.edu.pl/ksiazki/sm/sm67/sm6719.pdf}  (EuDML 218310)
+\paragraph{Location.} p. 136, Problem 1
+\paragraph{Year.} 1980.
+\paragraph{How the text was read.} journal pdf (matwbn; image-checked)
+\paragraph{Catalog heading.} Bourgain, J., "Dentability and finite-dimensional decompositions", Stud. Math. 67, 135-148 (1980) (zbMATH 0434.46017)
+\paragraph{Link.} \url{https://doi.org/10.4064/sm-67-2-135-148}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"PROBLEM 1. If every subspace of X possessing a Schauder basis possesses the RNP, then need X also possess it? To the best of my knowledge, this problem is still open."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+If every subspace of X possessing a Schauder basis possesses the RNP, then need X also possess it?
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Is the RNP determined by the subspaces with a Schauder basis?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: L{\'{o}}pez-P{\'{e}}rez--Soler-Arias, Studia Math. 219 (2013), arXiv:1309.3862.
+
+\paragraph{Evidence}
+\begin{itemize}
+\item G. L{\'{o}}pez P{\'{e}}rez, J. A. Soler Arias, "Weak-star point of continuity property and Schauder bases", Studia Math. 219 (2013) 225--236, arXiv:1309.3862: "It is a well known open problem [1] if PCP (resp. RNP) is determined by subspaces with a Schauder basis."
+\item Partial results there: Cor. 2.10 shows w*-PCP is determined by subspaces with a basis inside duals of separable spaces. Cor. 2.11: "Let X be a separable Banach space. Then X* has RNP if, and only if, every subspace of X* with a Schauder basis has w*-PCP."
+\item L{\'{o}}pez-P{\'{e}}rez--Mena-Jurado, Rocky Mountain J. Math. 27 (1997) 1177--1185 (DOI 10.1216/rmjm/1181071867): PCP is determined by subspaces with a shrinking FDD. The abstract says "it is unknown if RNP (PCP) is determined by subspaces with a Schauder basis".
+\end{itemize}
+\paragraph{What remains}
+the general question, i.e. whether a space failing RNP contains a subspace with a basis failing RNP. It is open even for PCP. It is known for FDDs (Bourgain--Rosenthal) and in separable dual settings (above).
+\paragraph{Most recent source confirming openness}
+L{\'{o}}pez-P{\'{e}}rez--Soler-Arias (2013), quote above. Nothing later found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Multiplier estimates (eq:49) for q-balls}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Mirek, E. M. Stein, B. Wr{\'{o}}bel, "On the Hardy--Littlewood maximal functions in high dimensions: Continuous and discrete perspective", arXiv:1812.00153, 2018. Link:  \url{https://arxiv.org/abs/1812.00153} 
+\paragraph{Location.} \S{}4 "Discrete perspective" (l.950--971, l.986--987)
+\paragraph{Year.} 2018.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mariusz Mirek, Elias M. Stein, B{\l}a{\.{z}}ej Wr{\'{o}}bel, "On the Hardy--Littlewood maximal functions in high dimensions: Continuous and discrete perspective"; arXiv:1812.00153v2 (2018-12-01)
+\paragraph{Link.} \url{https://arxiv.org/abs/1812.00153}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"If we could prove that there exists a constant $C_q>0$ independent of the dimension $d\in\textbackslash NN $ such that for every $N\in\textbackslash NN $ and $\xi\in\textbackslash TT ^d$ we have \textbackslash begin {align} \label{eq:49} \textbackslash begin {split} |\textbackslash mathfrak  m$_{N}${}$^{B^{q}}$(\textbackslash xi )-1|\&\textbackslash le  C$_{q}$\textbackslash kappa $_{q}$(d, N)|\textbackslash xi |,\\ |\textbackslash mathfrak  m$_{N}${}$^{B^{q}}$(\textbackslash xi )|\&\textbackslash le  C$_{q}$(\textbackslash kappa $_{q}$(d, N)|\textbackslash xi |)$^{-1}$,\\ |\textbackslash mathfrak  m$_{N+1}${}$^{B^{q}}$(\textbackslash xi )-\textbackslash mathfrak  m$_{N}${}$^{B^{q}}$(\textbackslash xi )|\&\textbackslash le  C$_{q}$N$^{-1}$," [...] "Now it is desirable to understand whether inequalities \eqref{eq:49} hold for $q\in[1, \infty)$." [...] "Our aim now is to understand whether the second estimate can be improved. If we succeeded in doing so, we could extend inequality \eqref{eq:90} to $\ell^p(\textbackslash ZZ ^d)$ spaces  for all $p\in(1, \infty]$. The second task, which seems to be quite challenging, is to obtain  the third inequality in \eqref{eq:49} for the multiplier $\mathfrak m_N^{B^{2}}$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Discrete multiplier estimates (eq:49) for q-balls, and the difference estimate for B$^{2}$
+\end{question}
+The catalog's one-line summary of the same question is: Discrete multiplier estimates (eq:49) for q-balls, and the difference estimate for B$^{2}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+
+Pointer in the status table: Mao arXiv:2609.10083; Jin-Su arXiv:2609.08433.
+
+\paragraph{Evidence}
+the goal behind the B$^{2}$ difference estimate has been reached by other means. Dimension-free l$^{p}$ bounds for the full B$^{2}$ maximal function for all p > 1 are in Mao, arXiv:2609.10083; Jin-Su, arXiv:2609.08433; and Hormozi-Niksinski-Wrobel, arXiv:2609.10763.
+\begin{itemize}
+\item These papers use asymptotic expansions of the multiplier for t $\lesssim{}$ d and finite differences. Grepping their TeX sources found no proof of the third inequality of (eq:49), |m$_{N+1}$ - m$_{N}$| $\lesssim{}$ 1/N-type, as stated by BMSW.
+\item Mirek-Szarek-Wrobel, arXiv:2609.24030, prove dimension-free bounds for differences of cube averages (q = infinity).
+\end{itemize}
+\paragraph{What remains}
+(eq:49) for B$^{q}$, q in [1, infinity), including the B$^{2}$ difference inequality as stated.
+\paragraph{Most recent source confirming openness}
+no source states (eq:49) for B$^{q}$. The 2026 papers bypass it.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{stability exponent for projection bodies / zonoids}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, J. Lindenstrauss, "Projection bodies", Geometric Aspects of Functional Analysis (Israel Seminar 1986--87), LNM 1317, 1988, 250--270 (announced in "Nouveaux r{\'{e}}sultats sur les zono{\"{i}}des et les corps de projection", C. R. Acad. Sci. Paris 306 (1988) 377--380). Link:  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_88_04/M_88_04_web.pdf}  ;  \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_87_54/M_87_54_web.pdf} 
+\paragraph{Location.} LNM version, end of \S{}1, comments on Theorem 4 (IHES/M/88/04, PDF p. 12). CRAS version, \S{}5 (a) (IHES/M/87/54, PDF p. 6).
+\paragraph{Year.} 1988.
+\paragraph{How the text was read.} IHES preprints (both). The published wording was not checked.
+\paragraph{Catalog heading.} Bourgain, J.; Lindenstrauss, J., "Projection bodies", Geometric aspects of functional analysis, Isr. Semin. 1986-87, Lect. Notes Math. 1317, 250-270 (1988) (zbMATH 0645.52002)
+\paragraph{Link.} \url{https://doi.org/10.1007/bfb0081746}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"It is very likely that the exponent appearing in Theorem 4 can be improved. The discussion above as well as other facts indicate that the right exponent should be of the order of n$^{-1}$ and not n$^{-2}$ as in the statement of the theorem. [$\ldots{}$] It would also be of interest to obtain good estimates for the exponent for small values of n. For example, in view of the example mentioned before the statement of Theorem 4 it is natural to ask whether the right exponent for n = 3 is 2/3." CRAS: "L'exposant $\gamma{}$ = 2/(d(4+d)) n'est pas optimale. En fait, il est vraisemblable qu'on ait $\gamma{}${}$_{d}$ $\sim{}$ 1/d asymptotiquement."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Stability exponent for zonoids / projection bodies
+\end{question}
+The catalog's one-line summary of the same question is: Stability exponent for zonoids / projection bodies.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Kiderlen, Indiana Univ. Math. J. 57 (2008).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain--Lindenstrauss (LNM 1317) conjectured exponent $\sim$1/n and asked whether it is 2/3 for n = 3.
+\item Campi (1986) has exponent 1/9 for n = 3.
+\item M. Kiderlen, Indiana Univ. Math. J. 57 (2008) (DOI 10.1512/iumj.2008.57.3348; preprint read): "a special case of Theorem 4 states that 2/(n(n + 4)) can be replaced by 2/(n(n + 1)), which yields 1/6 in R$^{3}$". He adds "As the exponent in (8) is not known to be optimal"; that remark concerns his Theorem 2.
+\item Related: Goodey--Groemer, PAMS 109 (1990); Hug--Schneider (2002; not obtained); Schneider, Monatsh. Math. 150 (2007).
+\end{itemize}
+\paragraph{What remains}
+closing 2/(n(n+1)) $\to{}$ $\sim$1/n, and the n = 3 value 2/3 (best known 1/6).
+\paragraph{Most recent source confirming openness}
+Kiderlen (2008). Nothing later on the exponent found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

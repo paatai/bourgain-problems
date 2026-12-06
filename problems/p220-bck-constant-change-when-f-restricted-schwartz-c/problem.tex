@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Does the BCK constant change when f is restricted to the Schwartz class?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, L. Clozel, J.-P. Kahane, "Principe d'Heisenberg et fonctions positives", Ann. Inst. Fourier 60 (2010); arXiv:0811.4360, 2008. Link:  \url{https://arxiv.org/abs/0811.4360} 
+\paragraph{Location.} Section 1, after Theorem 1; they prove (1.7): B$_{1}$ <= \textbackslash mathcal  B$_{1}$ <= 2 B$_{1}$ (and Theorem 4 for all d).
+\paragraph{Year.} 2008.
+\paragraph{How the text was read.} arXiv full text (TeX, French)
+\paragraph{Catalog heading.} Jean Bourgain, Laurent Clozel, Jean-Pierre Kahane, "Principe d'Heisenberg et fonctions positives", Ann. Inst. Fourier 60 (2010) 1215-1232; arXiv:0811.4360v1 (2008-11-26)
+\paragraph{Link.} \url{https://arxiv.org/abs/0811.4360}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Plus loin, nous aurons besoin de consid\'erer aussi des fonctions assez r\'eguli\textbackslash eres . Une classe naturelle est l'espace $\textbackslash Ss $ de Schwartz. Il n'est point \'evident que la borne $A$ d\'efinie par (1.1), quand on impose de surcro\^{i}t \textbackslash a  $f$ d'appartenir \textbackslash a  $\textbackslash Ss $, co\"{i}ncide avec celle d\'efinie pour $f$ parcourant $L^1$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Does the BCK constant change when f is restricted to the Schwartz class?
+\end{question}
+The catalog's one-line summary of the same question is: Does the BCK constant change when f is restricted to the Schwartz class?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Gon{\c{c}}alves--Oliveira e Silva--Ramos, arXiv:2003.10765.
+
+\paragraph{Catalog}
+Bourgain--Clozel--Kahane, Ann. Inst. Fourier 60 (2010), \S{}1: "Il n'est point \'evident que la borne $A$ d\'efinie par (1.1), quand on impose de surcro\^{i}t \textbackslash a  $f$ d'appartenir \textbackslash a  $\textbackslash Ss $, co\"{i}ncide avec celle d\'efinie pour $f$ parcourant $L^1$."
+\paragraph{Evidence}
+F. Gon{\c{c}}alves, D. Oliveira e Silva, J. P. G. Ramos, "On regularity and mass concentration phenomena for the sign uncertainty principle", arXiv:2003.10765 (2020).
+\begin{itemize}
+\item They prove A$_{+}$(1) = A$_{+}${}$^{S}$(1): [TeX] "Proof of $\mathbb{A}_+(1) = \mathbb{A}_+^{\mathcal{S}}(1)$".
+\item Known cases: [TeX] "The identities $\mathbb{A}_-(8)=\mathbb{A}_-^{\mathcal{S}}(8)$, $\mathbb{A}_-(24)=\mathbb{A}_-^{\mathcal{S}}(24)$, and $\mathbb{A}_+(12)=\mathbb{A}_+^{\mathcal{S}}(12)$ are known, simply because the corresponding minimizers in $\mathcal S(\R^d)$ have been explicitly constructed."
+\item In general d: A$_{+}${}$^{S}$(d) $\le{}$ (2 $-$ $\delta{}${}$_{d}$) A$_{+}$(d).
+\end{itemize}
+\paragraph{What remains}
+[TeX] "the following conjecture  remains open in its full generality" (equality A$_{s}$(d) = A$_{s}${}$^{S}$(d)). The authors add: "This is the main reason why our methods do not seem sufficient to establish Conjecture \ref{conj1} for the Schwartz class" for (s,d) $\neq{}$ (+,1).
+\paragraph{Most recent source confirming openness}
+GOSR (arXiv:2003.10765v2, 2020), quoted above. No 2021--2026 paper resolving it was found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

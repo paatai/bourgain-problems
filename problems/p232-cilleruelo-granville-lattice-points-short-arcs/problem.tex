@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Cilleruelo-Granville: lattice points on short arcs}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Z. Rudnick, "Restriction of toral eigenfunctions to hypersurfaces", C. R. Acad. Sci. Paris 347 (2009); arXiv:0907.4824, 2009. Link:  \url{https://arxiv.org/abs/0907.4824} 
+\paragraph{Location.} Section 2 ("Proof of Theorem$\sim$\ref{thm 1} for $d=2$"), parenthetical after Jarnik's theorem.
+\paragraph{Year.} 2009.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Zeev Rudnick, "Restriction of toral eigenfunctions to hypersurfaces", C. R. Math. Acad. Sci. Paris 347 (2009) 1249-1253; arXiv:0907.4824v2 (2009-07-28)
+\paragraph{Link.} \url{https://arxiv.org/abs/0907.4824}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"(Cilleruelo and Cordoba \cite{CC} showed that for any $\delta<\frac 12$, arcs of length $\lambda^{\delta}$ contain at most $M(\delta)$ lattice points and in \cite{CG} it is conjectured that this remains true for any $\delta<1$)."
+\end{quote}
+
+\paragraph{Further quotation (AX1-038).} Location: Section 2 (lattice points), Conjecture 2; consequences stated in Section 1.1 (after Theorem 2) and at the end of the proof of Theorem 2..
+\begin{quote}
+"\textbackslash begin {conjecture}\label{Conjecture2}\cite[Conjecture 14]{C-G} Let $0<\epsilon<1$. Then there is some $B_\epsilon >0$ so that the number of lattice points on any arc  $C\subset \{|x|=\lambda\}$ of length $r<\lambda^{1-\epsilon}$ is at most $B_\epsilon$. \textbackslash end {conjecture}"
+\end{quote}
+
+\paragraph{Further quotation (AX2-019).} Location: Section 1.1 (after Theorem 1.1) and Section 2.1 (Lattice points in short arcs)..
+\begin{quote}
+"According to the conjecture of Cilleruelo and Granville \cite{CG}, $B_\lambda=O(1)$ is bounded, which in view of Theorem$\sim$\ref{thm lower bd for N}, implies conjecture \eqref{conj N}. The conjecture of Cilleruelo and Granville  is known for "almost all" $\lambda$ \cite{BRAHP}, but individually we only know a bound of $B_\lambda\ll \log \lambda$" and "Cilleruelo and C\'ordoba \cite{CC} showed that for fixed $\delta>0$, any arc of length $\lambda^{1/2-\delta}$ contains at most $M(\delta)$ lattice points. The natural conjecture here \cite{CG} is that the same statement holds for arcs of length $\lambda^{1-\delta}$. However this is still open even for arcs of size $\sqrt{\lambda}$."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Cilleruelo-Granville conjecture: arcs of length lambda$^{d}$elta (delta<1) on |x| = lambda contain O$_{d}$elta(1) lattice points (cited)
+\end{question}
+The catalog's one-line summary of the same question is: Cilleruelo-Granville conjecture: arcs of length lambda$^{d}$elta (delta<1) on |x| = lambda contain O$_{d}$elta(1) lattice points (cited).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Zhang-Zhu arXiv:2606.08650 (remark).
+
+\paragraph{Evidence}
+known for delta < 1/2 (Cilleruelo-Cordoba, PAMS 115 (1992) 899-905; delta = 1/3 Jarnik); at delta = 1/2 only O(log lambda) (Bourgain-Rudnick, Lemma 2.1 of the 2015 nodal intersections paper, arXiv:1308.4247). A claimed disproof for every delta in (1/2, 1), K. Oganesyan arXiv:2107.09991 (2021), was withdrawn by its author ("withdrawn because of a mistake in Lemma 2").
+\paragraph{Most recent source confirming openness}
+C. Zhang, Z. Zhu, arXiv:2606.08650 (Jun 2026), Remark after the endpoint bounds: "For 1 <= L <= lambda$^{1/2}$, we conjecture that the correct bounds should be T$_{d,1}$(lambda,L;C) <$\sim$ 1 ... Cilleruelo-Cordoba proved that T$_{2,1}$(lambda,lambda$^{d}$elta;C) <$\sim${}$_{d}$elta 1, delta < 1/2 ... Bourgain-Rudnick proved that T$_{2,1}$(lambda,lambda$^{1/2}$;C) <$\sim$ log lambda."
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

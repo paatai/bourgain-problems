@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Worst Hilbert-transform bound in dimension d}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Some remarks on Banach spaces in which martingale difference sequences are unconditional", Ark. Mat. 21, 1983, 163--168. Link:  \url{https://doi.org/10.1007/BF02384306} 
+\paragraph{Location.} \S{}3 "Some further remarks", p. 167
+\paragraph{Year.} 1983.
+\paragraph{How the text was read.} journal pdf (open archive; formulas image-checked)
+\paragraph{Catalog heading.} Bourgain, J., "Some remarks on Banach spaces in which martingale difference sequences are unconditional", Ark. Mat. 21, 163-168 (1983) (zbMATH 0533.46008)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02384306}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Assuming X a UMD-space and denoting $\|\mathscr H\|_{\infty,1}$ the $L^\infty_X\to L^1_X$ norm of the Hilbert-transform, one obtains in terms of the Hilbert-matrix $\big|\sum_{i,j=1,\,i\neq j}^{n}\frac{\langle x_i,x_j^*\rangle}{i-j}\big|\le n\|\mathscr H\|_{\infty,1}\max\|x_i\|\max\|x_j^*\|$ for each n and all sequences $(x_i)_{1\le i\le n}$, $(x_j^*)_{1\le j\le n}$ in X and X* (resp.). Fixing $\delta{}$>0, define $N_\delta$ as the largest positive integer for which there exists a sequence $(x_i)_{1\le i\le n=N_\delta}$ in the unit ball of X such that $\mathrm{dist}(\mathrm{conv}(x_1,\dots,x_j),\mathrm{conv}(x_{j+1},\dots,x_n))\ge\delta$ for each j = 1, $\ldots{}$, n. From the preceding, we get $\delta\log N_\delta\le\|\mathscr H\|_{\infty,1}$. ($\ast{}$) Since in particular $N_\delta<\infty$ for each $\delta{}$>0, X must be superreflexive (cfr. [5]). In [7], interpolation is used to construct a superreflexive space for which left hand side of ($\ast{}$) is unbounded for $\delta{}\to{}$0. It might be interesting to determine the worse bound on the Hilbert transform for dim X=d<$\infty{}$. In particular, what is $\sup_{\dim X=d}\sup_{\delta>0}(\delta\log N_\delta)$?"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Assuming X a UMD-space and denoting $\|\mathscr H\|_{\infty,1}$ the $L^\infty_X\to L^1_X$ norm of the Hilbert-transform, one obtains in terms of the Hilbert-matrix $\big|\sum_{i,j=1,\,i\neq j}^{n}\frac{\langle x_i,x_j^*\rangle}{i-j}\big|\le n\|\mathscr H\|_{\infty,1}\max\|x_i\|\max\|x_j^*\|$ for each n and all sequences $(x_i)_{1\le i\le n}$, $(x_j^*)_{1\le j\le n}$ in X and X* (resp.).
+\item Fixing $\delta{}$>0, define $N_\delta$ as the largest positive integer for which there exists a sequence $(x_i)_{1\le i\le n=N_\delta}$ in the unit ball of X such that $\mathrm{dist}(\mathrm{conv}(x_1,\dots,x_j),\mathrm{conv}(x_{j+1},\dots,x_n))\ge\delta$ for each j = 1, $\ldots{}$, n.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+In particular, what is $\sup_{\dim X=d}\sup_{\delta>0}(\delta\log N_\delta)$?"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Worst Hilbert-transform bound in dimension d: what is $\sup_{\dim X=d}\sup_{\delta>0}\delta\log N_\delta$?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Lorist--van Neerven, arXiv:2609.10444 (2026); $\sqrt{}$d upper bound.
+
+\paragraph{Catalog}
+J. Bourgain, "Some remarks on Banach spaces in which martingale difference sequences are unconditional", Ark. Mat. 21 (1983) 163--168, p. 167: [pdf] "It might be interesting to determine the worse bound on the Hilbert transform for dim X=d<$\infty{}$. In particular, what is $\sup_{\dim X=d}\sup_{\delta>0}(\delta\log N_\delta)$?"
+\paragraph{Evidence}
+\begin{itemize}
+\item Upper bound: S(d) $\le{}$ $\Vert$H$\Vert${}$_{\infty{},1}$ $\le{}$ C d(X, $\ell{}${}$_{2}${}$^{d}$) $\le{}$ C$\sqrt{}$d (John's theorem).
+\item Lower bound, sharpness of the UMD/Hilbert-transform comparison: E. Lorist, J. van Neerven, arXiv:2609.10444 (Sept 2026, unrefereed): [abs] "we construct explicit $2^n$-dimensional Banach spaces for which the Hilbert transform constant grows like $n$ and the UMD constant like $\sqrt n$, and a second family with the reverse behaviour."
+\item This gives Hilbert-transform constants $\gtrsim{}$ log d in dimension d. It does not determine the worst constant, nor S(d) itself.
+\item The cataloger sketches an unverified lower bound S(d) $\gtrsim{}$ d$^{1/3}$ via approximate-rank factorizations of the half-graph matrix.
+\item The same question (growth of the worst UMD/Hilbert constant in dimension d) is MathOverflow question 401621, which was unanswered when checked during this run.
+\end{itemize}
+\paragraph{Most recent source confirming openness}
+no paper determining the order of S(d), or of the worst d-dimensional Hilbert-transform constant, was found. The latest related work (Lorist--van Neerven 2026) treats only the $\beta{}$ versus $\hbar{}$ comparison.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Long--Lubotzky--Reid conjecture}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, A. Gamburd, "Random walks and expansion in SL$_{d}$(Z/p$^{n}$Z)", C. R. Math. Acad. Sci. Paris 346 (2008) 619-623, 2008; and "Expansion and random walks in SL$_{d}$(Z/p$^{n}$Z): II", J. Eur. Math. Soc. 11 (2009) 1057-1103. Link:  \url{https://doi.org/10.1016/j.crma.2008.04.006}  (also  \url{https://doi.org/10.4171/JEMS/175} )
+\paragraph{Location.} CRAS note, Section 1, p. 621; JEMS II, Section 1 (last paragraph of the introduction).
+\paragraph{Year.} 2008.
+\paragraph{How the text was read.} journal pdf (CRAS open archive; EMS)
+\paragraph{Catalog heading.} Bourgain, Jean; Gamburd, Alex, "Random walks and expansion in $\text{SL}_d(\mathbb{Z}/p^n\mathbb{Z})$", C. R., Math., Acad. Sci. Paris 346, No. 11-12, 619-623 (2008) (zbMATH 1150.20035)
+\paragraph{Link.} \url{https://doi.org/10.1016/j.crma.2008.04.006}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Long et al. [10] also put forward the conjecture that any finitely generated subgroup $\Gamma{}$ of GL(n, C) with semi-simple Zariski closure has a co-final (nested) L = {N$_{i}$} of finite index normal subgroups for which $\Gamma{}$ has property $\tau{}$ with respect to L. It seems reasonable to believe that moduli q = p$^{n}$ and the proof of our theorem may provide an approach." (CRAS). The JEMS II version ends: "It seems reasonable to believe that the moduli q = p$^{n}$ and the proof of our theorem may provide an approach to this last conjecture."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Long et al. [10] also put forward the conjecture that any finitely generated subgroup $\Gamma{}$ of GL(n, C) with semi-simple Zariski closure has a co-final (nested) L = {N$_{i}$} of finite index normal subgroups for which $\Gamma{}$ has property $\tau{}$ with respect to L.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Long-Lubotzky-Reid conjecture (property tau along a cofinal nested family) via moduli p$^{n}$
+\end{question}
+The catalog's one-line summary of the same question is: Long-Lubotzky-Reid conjecture (property tau along a cofinal nested family) via moduli p$^{n}$.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Salehi Golsefidy, arXiv:1602.00403 (IMRN 2017); Bourgain--Gamburd, JEMS 11 (2009).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item The conjecture: Long--Lubotzky--Reid, J. Topol. 1 (2008), \S{}4. They proved a cofinal (not nested) $\tau{}$-family for Kleinian groups: "Although Theorem 1.2 provides a co-final family, it does not provide a family which is co-final and nested."
+\item Bourgain--Gamburd (CRAS 2008; JEMS 11 (2009)) suggested the p$^{n}$ route.
+\item Salehi Golsefidy, arXiv:1602.00403 (IMRN 2017), "Super-approximation, I: p-adic semisimple case": for $\Gamma{}$ $\subset{}$ GL$_{n0}$(k), k a number field, "Assuming that the Zariski-closure of $\Gamma{}$ is semisimple, we prove that the family of left translation actions $\{\Gamma{}\textbackslash curvearrowright  \Gamma{}_{\mathfrak{p}}\}_{\mathfrak{p}\in C(\Gamma{})}$ has {\textbackslash em  uniform spectral gap}."
+\item WORKER REMARK: this gives property $\tau{}$ along the nested cofinal p-adic congruence family, i.e. the conjecture for $\Gamma{}$ with algebraic entries.
+\item See also Salehi Golsefidy, arXiv:1602.00409; Lubotzky--Meiri, Prop. 3.7 ($\Gamma{}$ $\le{}$ GL$_{n}$($\mathbb{Q}$)).
+\end{itemize}
+\paragraph{What remains}
+$\Gamma{}$ $\le{}$ GL$_{n}$($\mathbb{C}$) with transcendental entries. WORKER REMARK: this seems to reduce to p-adic spectral gap for non-algebraic dense subgroups, which is open. No source found that states the general case either way.
+\paragraph{Most recent source confirming openness}
+none explicit found. LLR (2008) \S{}4 states the conjecture.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

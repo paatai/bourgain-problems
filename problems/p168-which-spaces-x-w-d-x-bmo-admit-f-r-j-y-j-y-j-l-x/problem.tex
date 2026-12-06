@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Which spaces X, W$^{1,d}$ $\subset{}$ X $\subset{}$ BMO, admit F = $\Sigma{}$ R$_{j}$ Y$_{j}$ with Y$_{j}$ $\in{}$ L\^{}$\infty{}$ $\cap{}$ X?}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, H. Brezis, "On the equation div Y = f and application to control of phases", J. Amer. Math. Soc. 16 (2003) 393--426. Link:  \url{https://doi.org/10.1090/S0894-0347-02-00411-3} 
+\paragraph{Location.} Introduction, after Theorem 3/Remark 2, pp. 395--396
+\paragraph{Year.} 2003.
+\paragraph{How the text was read.} journal pdf (author-page copy)
+\paragraph{Catalog heading.} Bourgain, Jean; Brezis, Ha{\"{i}}m, "On the equation $\operatorname{div}Y=f$ and application to control of phases", J. Am. Math. Soc. 16, No. 2, 393-426 (2003) (zbMATH 1075.35006)
+\paragraph{Link.} \url{https://doi.org/10.1090/S0894-0347-02-00411-3}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"This raises the question what are the function spaces X, W$^{1,d}$ $\subset{}$ X $\subset{}$ BMO, such that every F $\in{}$ X has a decomposition (1.10) F = $\Sigma{}${}$_{j=1}${}$^{d}$ R$_{j}$ Y$_{j}$ where Y$_{j}$ $\in{}$ L\^{}$\infty{}$ or (assuming the Riesz transforms bounded on X) the stronger property Y$_{j}$ $\in{}$ L\^{}$\infty{}$ $\cap{}$ X."
+\end{quote}
+
+\paragraph{Further quotation (LD-046).} Location: not recorded.
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"What are the function spaces $X, W^{1,n}\subset X\subset \mathrm{BMO}$, such that every $F\in X$ has a decomposition $F=\sum_{j=1}^n R_j Y_j$ where $Y_j\in L^\infty$?" (posed in their 2003 {\textbackslash it  J." (arXiv:1904.03994 abs)}
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "This raises the question what are the function spaces X, W$^{1,d}$ $\subset{}$ X $\subset{}$ BMO, such that every F $\in{}$ X has a decomposition (1.10) F = $\Sigma{}${}$_{j=1}${}$^{d}$ R$_{j}$ Y$_{j}$ where Y$_{j}$ $\in{}$ L\^{}$\infty{}$ or (assuming the Riesz transforms bounded on X) the stronger property Y$_{j}$ $\in{}$ L\^{}$\infty{}$ $\cap{}$ X."
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Which spaces X between W$^{1,d}$ and BMO admit F = $\Sigma{}$ R$_{j}$ Y$_{j}$ with bounded Y$_{j}$?
+\end{question}
+The catalog's one-line summary of the same question is: Which spaces X between W$^{1,d}$ and BMO admit F = $\Sigma{}$ R$_{j}$ Y$_{j}$ with bounded Y$_{j}$?.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+
+Pointer in the status table: Bousquet--Russ--Wang--Yung, arXiv:1709.01762.
+
+\paragraph{Catalog}
+Bourgain--Brezis, JAMS 16 (2003), pp. 395--396: "This raises the question what are the function spaces X, W$^{1,d}$ $\subset{}$ X $\subset{}$ BMO, such that every F $\in{}$ X has a decomposition (1.10) F = $\Sigma{}${}$_{j=1}${}$^{d}$ R$_{j}$ Y$_{j}$ where Y$_{j}$ $\in{}$ L\^{}$\infty{}$ or (assuming the Riesz transforms bounded on X) the stronger property Y$_{j}$ $\in{}$ L\^{}$\infty{}$ $\cap{}$ X."
+\paragraph{Evidence}
+\begin{itemize}
+\item The weak form (Y$_{j}$ $\in{}$ L\^{}$\infty{}$) holds for all of BMO by the Fefferman--Stein decomposition.
+\item The strong form for X = W$^{1,d}$ is Bourgain--Brezis (2003, 2007).
+\item Critical fractional and Triebel--Lizorkin spaces: P. Bousquet, E. Russ, Y. Wang, P.-L. Yung, arXiv:1709.01762: [abs] "Bourgain and Brezis also asked whether this result can be extended to differential forms with coefficients in the fractional Sobolev space $\dot{W}^{s,p}$ with $sp=d$. We give a positive answer to this question, in the more general context of Triebel-Lizorkin spaces, provided that $d-\kappa{}\leq l\leq d-1$".
+\item A. Cohen, R. DeVore, E. Tadmor, arXiv:2405.12703 (2024): constructive bounded solutions of div u = f in critical spaces.
+\end{itemize}
+\paragraph{What remains}
+there is no characterization of the admissible X.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

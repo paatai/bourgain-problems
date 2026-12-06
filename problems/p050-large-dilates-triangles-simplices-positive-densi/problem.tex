@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Large dilates of triangles / simplices in positive-density sets}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} as PL-006. Link: as PL-006
+\paragraph{Location.} p. 875, after Theorem 7 (A in R$^{k}$ with positive upper density, V a set of k points spanning a (k-1)-dimensional hyperplane: A contains an isometric copy of l$\cdot{}$V for all large l)
+\paragraph{Year.} 1986.
+\paragraph{How the text was read.} journal pdf (IMU open ICM archive, OCR)
+\paragraph{Catalog heading.} Bourgain, J., "A Szemer{\'{e}}di type theorem for sets of positive density in $\mathbb R^k$", Isr. J. Math. 54, 307-316 (1986) (zbMATH 0609.10043)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF02764959}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Some problems arising in this context are open. For instance, does the statement in Theorem 7 hold when $k = 2$ and $V$ is a nondegenerate triangle?"
+\end{quote}
+
+\paragraph{Further quotation (MEM-021).} Location: original not read. Bourgain proved the result for k-point non-degenerate simplices in R$^{k}$ (spanning a hyperplane) and gave the 3-AP counterexample..
+\noindent\emph{This quotation is not taken from Bourgain's own sentence in the catalog entry. It is the wording recorded from a later source, as marked there.}
+
+\begin{quote}
+"It is an open question whether every plane set of positive upper density contains all large copies of every non-degenerate triangle." Secondary (V. Kova{\v{c}}, slides, CMS Winter Meeting 2021): "Open question (Bourgain?): When n $\ge{}$ 2, does the same hold for subsets of R n?" (that is, n-simplices in R$^{n}$).
+\end{quote}
+
+\paragraph{Further quotation (ZA-050).} Location: (a) Remark (a), preprint p. 2 (PDF p. 3); (b) after Theorem 7.
+\begin{quote}
+(a) "Although the method presented here requires an increasing dimension, the exact role of the dimension k does not seem well understood yet." (b) "Some problems arising in this context are open. For instance, does the statement in Theorem 7 hold when k = 2 and V is a nondegenerate triangle?"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+For instance, does the statement in Theorem 7 hold when $k = 2$ and $V$ is a nondegenerate triangle?"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Large dilates of simplices in positive-density sets: triangles in R$^{2}$ (and n-simplices in R$^{n}$).
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed) (claimed)}.
+
+Pointer in the status table: unrefereed 2026 note (planar triangles; not on arXiv).
+
+\paragraph{Catalog}
+Bourgain, ICM 1986 p. 875: "Some problems arising in this context are open. For instance, does the statement in Theorem 7 hold when $k = 2$ and $V$ is a nondegenerate triangle?" Also K. Falconer, V. Kova{\v{c}}, A. Yavicoli, J. Anal. Math. (2022), arXiv:2007.03493: "It is an open question whether every plane set of positive upper density contains all large copies of every non-degenerate triangle."
+\paragraph{Evidence}
+a note "Triangles in sets of positive upper density in the plane", attributed to P. Durcik, dated 2026-11-10. It is not on arXiv, is unrefereed, declares machine generation, and comes with a machine-checked formal proof. Its Theorem 1.1: [pdf] "Let $\Delta{}$ $\subset{}$ R 2 consist of three noncollinear points, and let E $\subset{}$ R 2 be measurable with d$\ast{}$(E) > 0. There exists $\lambda{}$0 > 0 such that for every $\lambda{}$ $\ge{}$ $\lambda{}$0 the set E contains a translate of a rotation of $\lambda{}\Delta{}$."
+\paragraph{What remains}
+n-simplices (n+1 points) in R$^{n}$ for n $\ge{}$ 3. Bourgain's theorem covers k points spanning a (k$-$1)-dimensional hyperplane in R$^{k}$, so tetrahedra in R$^{3}$ are the next open case. Independent verification of the planar note, including that the formal statement matches, is also outstanding.
+\paragraph{Most recent source confirming openness (n $\ge{}$ 3)}
+Falconer--Kova{\v{c}}--Yavicoli (2022). No 2023--2026 paper treating simplices in R$^{3}$ was found.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

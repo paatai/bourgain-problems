@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Burgess bound for multilinear sums over unequal boxes}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M.-C. Chang, "On a multilinear character sum of Burgess", C. R. Math. Acad. Sci. Paris 348 (2010) 115-120, 2010. Link:  \url{https://doi.org/10.1016/j.crma.2009.12.013} 
+\paragraph{Location.} Section 6 ("Remark"), p. 120; numbered "5 Remark" in the preprint on the coauthor's page.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} journal pdf (CRAS open archive)
+\paragraph{Catalog heading.} Bourgain, Jean; Chang, Mei-Chu, "On a multilinear character sum of Burgess", C. R., Math., Acad. Sci. Paris 348, No. 3-4, 115-120 (2010) (zbMATH 1225.11102)
+\paragraph{Link.} \url{https://doi.org/10.1016/j.crma.2009.12.013}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"One expects the analogue of the theorem to remain valid when summing over arbitrary boxes $B_{H_1,\dots,H_n}=\{a_i\leqslant x_i\leqslant a+i+H_i\ (1\leqslant i\leqslant n)\}$ where $0<H_i<p$ and $\prod_{i=1}^n H_i>p^{\frac n4+\varepsilon}$ (it is easily seen that it suffices to consider the case $H_i\leqslant\sqrt p$). The methods described above permit to prove such statement for small values of n, but the general case remains to be settled." [formulas re-typeset; "a+i+H$_{i}$" is as printed, presumably meaning a$_{i}$+H$_{i}$]
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "One expects the analogue of the theorem to remain valid when summing over arbitrary boxes $B_{H_1,\dots,H_n}=\{a_i\leqslant x_i\leqslant a+i+H_i\ (1\leqslant i\leqslant n)\}$ where $0<H_i<p$ and $\prod_{i=1}^n H_i>p^{\frac n4+\varepsilon}$ (it is easily seen that it suffices to consider the case $H_i\leqslant\sqrt p$).
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Burgess bound for the multilinear character sum over arbitrary (unequal-sided) boxes
+\end{question}
+The catalog's one-line summary of the same question is: Burgess bound for the multilinear character sum over arbitrary (unequal-sided) boxes.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Chang, C. R. Math. 348 (2010); Kerr arXiv:1410.3587.
+
+\paragraph{Evidence}
+Bourgain-Chang, C. R. Math. 348 (2010) 115-120, prove the bound for cubes of side H > p$^{1/4+eps}$ and say the unequal-box version (prod H$_{i}$ > p$^{n/4+eps}$, H$_{i}$ < sqrt p) is known by their methods only for small n. Later work does not cover it: Kerr arXiv:1410.3587 (mixed sums; extends the products-of-linear-forms bound to mixed sums, equal boxes); Heath-Brown-Pierce arXiv:1404.6994 (multidimensional mixed sums); Pierce-Xu arXiv:2002.03435 (Algebra Number Theory 14 (2020); forms); Chang arXiv:1206.0521 (GAPs); Chu arXiv:2501.12325 (J. London Math. Soc. 2025; a class of homogeneous polynomials over boxes with every side >= p$^{1/4+kappa}$); Chu arXiv:2609.04092 (2026; inhomogeneous polynomials, sides p$^{1/(k-1)+eps}$). None allows individual sides below p$^{1/4}$ under only the product condition.
+\paragraph{Most recent source confirming openness}
+no explicit statement found; the newest citing works (Chu 2025, 2026) still require each side >= p$^{1/4+kappa}$ (or larger).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

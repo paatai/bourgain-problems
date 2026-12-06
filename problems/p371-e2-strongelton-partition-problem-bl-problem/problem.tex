@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{E2-StrongElton partition problem (BL Problem 10.5)}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, M. Lewko, "Sidonicity and variants of Kaczmarz's problem", Ann. Inst. Fourier 67 (2017) 1321--1352; arXiv:1504.05290, 2015. Link:  \url{https://arxiv.org/abs/1504.05290} 
+\paragraph{Location.} \S{}"Some related problems", Problem pro:StrongElton (l.621--624)
+\paragraph{Year.} 2015.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Mark Lewko, "Sidonicity and variants of Kaczmarz's problem", Ann. Inst. Fourier 67 (2017) 1321--1352; arXiv:1504.05290v3 (2015-04-21)
+\paragraph{Link.} \url{https://arxiv.org/abs/1504.05290}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"Let $x_1,x_2,\ldots,x_n$ be a set of unit vectors in a Banach space $X$. Assume that $$ \gamma \sum_{i=1}^{n}|\lambda_i| \leq \int \left|\left| \sum_{i=1}^{n} \lambda_i r_i(\omega) x_i \right|\right|d\omega $$ for all scalar sequences $\{\lambda_i\}$ and $\gamma>0$. Does there exists a $M:=M(\gamma)$ and $\beta:=\beta(\gamma)>0$ such that $\{1,2,\ldots,n\}$ may be partitioned into $M$ sets $\{A_j\}_{j=1}^M$ such that $$\beta \sum_{i \in A_j}|\lambda_i| \leq  \left|\left| \sum_{i\in A_j} \lambda_i x_i \right|\right|?$$"
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item "Let $x_1,x_2,\ldots,x_n$ be a set of unit vectors in a Banach space $X$.
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Does there exists a $M:=M(\gamma)$ and $\beta:=\beta(\gamma)>0$ such that $\{1,2,\ldots,n\}$ may be partitioned into $M$ sets $\{A_j\}_{j=1}^M$ such that $$\beta \sum_{i \in A_j}|\lambda_i| \leq \left|\left| \sum_{i\in A_j} \lambda_i x_i \right|\right|?$$"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} "Strong Elton" partition problem.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain--Lewko 2017; targets/sidon-union/STATUS.md.
+
+\paragraph{Record}
+\begin{itemize}
+\item Copied from the deep status targets/sidon-union/STATUS.md (row E2-StrongElton and \S{}3).
+\end{itemize}
+\paragraph{Evidence}
+\begin{itemize}
+\item Bourgain--Lewko (2017), Problem 10.5. No literature beyond BL.
+\item [WORKER-CLAIM, elementary] A positive answer to 10.5 implies a positive answer to 10.4, so any counterexample to 10.4 refutes 10.5. The deep status calls 10.5 "the 'easier to refute' of the two".
+\end{itemize}
+\paragraph{What remains}
+the problem.
+\paragraph{Most recent source confirming openness}
+Bourgain--Lewko (2017). No later mention found (deep status).
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

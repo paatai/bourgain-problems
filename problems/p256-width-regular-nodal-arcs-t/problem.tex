@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Width of regular nodal arcs on T$^{2}$}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, Z. Rudnick, "On the geometry of the nodal lines of eigenfunctions of the two-dimensional torus", Ann. Henri Poincare 12 (2011) 1027-1053; arXiv:1012.3843, 2010. Link: https://arxiv.org/abs/1012.3843
+\paragraph{Location.} Section 1.1 ("The width of nodal lines"), Conjecture 1; compare Theorems 1-3.
+\paragraph{Year.} 2010.
+\paragraph{How the text was read.} arXiv full text (TeX)
+\paragraph{Catalog heading.} Jean Bourgain, Zeev Rudnick, "On the Geometry of the Nodal Lines of Eigenfunctions of the Two-Dimensional Torus", Ann. Henri Poincare 12 (2011) 1027-1053; arXiv:1012.3843v2 (2010-12-17)
+\paragraph{Link.} \url{https://arxiv.org/abs/1012.3843}
+
+\subsection{Verbatim quotation}
+\noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
+
+\begin{quote}
+"\textbackslash{}begin\{conjecture\}\textbackslash{}label\{Conjecture1\} For all \$\textbackslash{}ve>0\$, there is \$c\_\textbackslash{}ve>0\$ such that if \$\textbackslash{}vp\$ is an eigenfunction of \$\textbackslash{}mathbb T\^{}2\$ of eigenvalue \$E=\textbackslash{}lambda\^{}2\$ and \$C\$ any regular arc contained in \$\textbackslash{}nodal\_\textbackslash{}vp\$, then \textbackslash{}be\textbackslash{}label\{1.12\} w(C)<c\_\textbackslash{}ve \textbackslash{}lambda\^{}\{-1+\textbackslash{}ve\}. \textbackslash{}ee \textbackslash{}end\{conjecture\} \textbackslash{}noindent This is our substitute for the phenomenon M.\textasciitilde{}Berry pointed out for random plane waves. The above conjecture seems to be consistent with numerics and we will moreover prove its validity for `most' eigenvalues \$E\$."
+\end{quote}
+
+\subsection{Restatement}
+\begin{quote}
+Width of regular nodal arcs on T\^{}2 is at most lambda\^{}\{-1+eps\} (Bourgain-Rudnick conjecture)
+\end{quote}
+
+The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
+
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Rudnick, Ann. Henri Poincare 12 (2011), arXiv:1012.3843.
+
+\begin{quote}
+- Evidence: Bourgain-Rudnick, Ann. Henri Poincare 12 (2011) 1027-1053, arXiv:1012.3843: w(C) << lambda\^{}\{-1/3+eps\} for every regular arc (Thm 1, via Jarnik: arcs of length about lambda\^{}\{1/3\} carry at most 2 lattice points; the authors note this step can be saturated); exponent 1/2 off a lambda\^{}\{1-delta\} portion of the nodal length (Thm 2; exponent 1 there under Cilleruelo-Granville); exponent 1 on a positive proportion of the nodal length (Thm 3); the conjecture holds for almost all E. No later improvement of the uniform exponent 1/3 found.
+- Searches done: arXiv API abs:nodal AND (abs:width OR abs:thickness) AND (abs:torus OR abs:toral) (only 1012.3843 itself); Semantic Scholar citations of arXiv:1012.3843 (37 citing works; none studies arc width); full-text grep ("width", "1/3", "Bourgain-Rudnick") of the newest related works Xie-Zhang arXiv:2610.37423 (Oct 2026, L\^{}p bounds for toral eigenfunctions), Cherubini-Laaksonen arXiv:2007.12143, Sartori arXiv:1911.06247 (no width result).
+- Most recent source confirming openness: no explicit restatement found; the evidence is that none of the 37 citing works (through Oct 2026) improves Theorem 1.
+- Attackability: 2 (precise and numerically testable, but lattice-point separation alone is saturated at 1/3; a conditional uniform statement under Cilleruelo-Granville or numerics are the realistic targets).
+
+
+<a id="p257"></a>
+\end{quote}
+
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

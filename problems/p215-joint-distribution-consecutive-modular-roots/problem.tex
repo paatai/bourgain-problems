@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Joint distribution of consecutive modular roots}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, I. E. Shparlinski, "Distribution of consecutive modular roots of an integer", Acta Arith. 134 (2008) 83-91, 2008. Link:  \url{https://doi.org/10.4064/aa134-1-6} 
+\paragraph{Location.} Section 5 ("Remarks"), pp. 89-90.
+\paragraph{Year.} 2008.
+\paragraph{How the text was read.} journal pdf (IMPAN free download)
+\paragraph{Catalog heading.} Bourgain, Jean; Shparlinski, Igor E., "Distribution of consecutive modular roots of an integer", Acta Arith. 134, No. 1, 83-91 (2008) (zbMATH 1231.11095)
+\paragraph{Link.} \url{https://doi.org/10.4064/aa134-1-6}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+"In this context it would also be interesting to extend our method to the sums $\sum_{n=M+1,\ \gcd((n+1)\cdots(n+s),t)=1}^{M+N} e_p\big(\sum_{j=1}^{s} a_j\vartheta^{1/(n+i)}\big)$, which are necessary to study the joint distribution of s consecutive terms of the sequence z$_{n}$." [re-typeset; the exponent index is printed "i" in the source, presumably meaning j]
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Joint distribution of consecutive modular roots theta\^{}(1/n), theta\^{}(1/(n+1)), ...
+\end{question}
+The catalog's one-line summary of the same question is: Joint distribution of consecutive modular roots theta\^{}(1/n), theta\^{}(1/(n+1)), ....
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+
+Pointer in the status table: Bourgain-Shparlinski, Acta Arith. 134 (2008); Mefenza-Vergnaud 2016.
+
+\paragraph{Evidence}
+Single-root bound t$^{1-delta}$ for t >= p$^{e}$ps: Bourgain-Shparlinski, Acta Arith. 134 (2008) 83-91; explicit for t >= p$^{1/2+eps}$: Shparlinski, Q. J. Math. 62 (2011) 207-213 (t$^{127/128+o(1)}$ for t = p$^{1+o(1)}$); extension to F$_{p^r}$: T. Mefenza, D. Vergnaud, WAIFI 2016 (doi 10.1007/978-3-319-55227-9$_{1}$0). None of the 11 citing works treats the multidimensional sums sum$_{n}$ e$_{p}$(sum$_{j}$ a$_{j}$ theta$^{1/(n+j)}$).
+\paragraph{Most recent source confirming openness}
+Mefenza-Vergnaud, WAIFI 2016, Conclusion: "As future works, it would be interesting to study the distribution of k-tuples (V$_{x}$(m), ..., V$_{x}$(m+k))$_{m}$".
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

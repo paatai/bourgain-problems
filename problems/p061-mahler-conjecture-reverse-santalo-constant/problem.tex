@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Mahler conjecture / reverse Santal{\'{o}} constant}
+\author{Paata Ivanisvili\\ Department of Mathematics, University of California, Irvine}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} (a) J. Bourgain, V. D. Milman, "New volume ratio properties for convex symmetric bodies in $\mathbb R^n$", Invent. Math. 88, 1987, 319--340. Link:  \url{https://eudml.org/doc/143456} . (b) the survey IHES/M/86/17 (as ZA-048 (b)). (c) the Bourgain--Milman preprint "On Mahler's conjecture on the volume of a convex symmetric body and its polar", IHES/M/85/17 (March 1985), superseded by (a).
+\paragraph{Location.} (a) \S{}1, pp. 319--320; (b) \S{}2, p. 6
+\paragraph{Year.} 1987.
+\paragraph{How the text was read.} journal scan (EuDML; formulas image-checked); IHES preprint
+\paragraph{Catalog heading.} Bourgain, J.; Milman, V. D., "New volume ratio properties for convex symmetric bodies in ${\mathbb{R}}^ n$", Invent. Math. 88, 319-340 (1987) (zbMATH 0617.52006)
+\paragraph{Link.} \url{https://doi.org/10.1007/BF01388911}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+(a) "Mahler also conjectured that $\mathrm{Vol}\,K\cdot\mathrm{Vol}\,K^\circ\ge4^n(n!)^{-1}$ (1.3) which means that the minimum is attained for $K=\{x\in\mathbb R^n;\sum|x_i|\le1\}$ (then K is the unit ball of the normed space $\ell^1_n$ and $K^\circ=\{x\in\mathbb R^n;\max|x_i|\le1\}$ is the symmetric unit cube). He proved this fact for n = 2." and "The proof of Theorem 1 permits to make the following remark on Mahler's conjecture about the optimal value of the constant c in (1.4)." (b) "Although the validity of (2.3) in general remains unsettled, we have shown in [B-M] the following converse to Sentalo's inequality" [sic: Santalo; image-checked]
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions in the quotation.}
+\begin{itemize}
+\item (a) "Mahler also conjectured that $\mathrm{Vol}\,K\cdot\mathrm{Vol}\,K^\circ\ge4^n(n!)^{-1}$ (1.3) which means that the minimum is attained for $K=\{x\in\mathbb R^n;\sum|x_i|\le1\}$ (then K is the unit ball of the normed space $\ell^1_n$ and $K^\circ=\{x\in\mathbb R^n;\max|x_i|\le1\}$ is the symmetric unit cube).
+\end{itemize}
+\paragraph{Question.}
+\begin{question}
+Mahler's conjecture (cited) and the optimal constant in the reverse Santal{\'{o}} inequality
+\end{question}
+The catalog's one-line summary of the same question is: Mahler's conjecture (cited) and the optimal constant in the reverse Santal{\'{o}} inequality.
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{OPEN (n $\ge{}$ 4)}.
+
+Pointer in the status table: Iriyeh--Shibata, Duke 169 (2020); arXiv:2605.09334 (2026, 3D general, unrefereed).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item n = 3 symmetric case: Iriyeh--Shibata, Duke Math. J. 169 (2020).
+\item General 3D case claimed by Chen--Li--Xi--Xu, arXiv:2605.09334 (May 2026, unrefereed), which "solves the conjecture for general convex bodies in three dimensions". A new symmetric 3D proof is in arXiv:2605.13795.
+\item Best general constant: Kuperberg, GAFA 18 (2008). The Fradelizi--Meyer--Zvavitch survey (2023) presents the conjecture as open.
+\end{itemize}
+\paragraph{What remains}
+n $\ge{}$ 4, and the optimal reverse-Santal{\'{o}} constant.
+\paragraph{Most recent source confirming openness}
+arXiv:2605.09334 (2026), which treats only dimension three.
+
+\section{Our progress}
+No progress yet.
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}
