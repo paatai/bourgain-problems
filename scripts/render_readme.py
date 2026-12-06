@@ -8,6 +8,7 @@ The default lists every non-solved, non-excluded problem.
 from __future__ import annotations
 
 import argparse
+import json
 from collections import defaultdict
 from pathlib import Path
 
@@ -45,6 +46,45 @@ def load_project_status() -> dict[str, str]:
     return out
 
 
+# Run of no-break spaces in the header of the disk column. It gives the column a minimum width that GitHub's
+# table layout cannot shrink below 56 px, so every disk keeps its size (images alone can be squeezed).
+DISK_HEADER = "&nbsp;" * 16
+
+
+def link_url(url: str) -> str:
+    return url.replace("(", "%28").replace(")", "%29").replace(" ", "%20")
+
+
+def load_solution_links() -> dict[str, list]:
+    path = ROOT / "solution_links.json"
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def linked_solution(rec: dict, links: dict[str, list]) -> str:
+    sol = (rec.get("solution") or "").replace("\n", " ").strip()
+    if rec["id"] not in links:
+        raise SystemExit(
+            f"solution_links.json has no entry for the solved problem {rec['id']}: every reference in the "
+            "Solution column must be a link (journal page or DOI, else arXiv abs page, else another stable URL)"
+        )
+    out, pos = [], 0
+    for text, url in links[rec["id"]]:
+        i = sol.find(text, pos)
+        if i < 0:
+            raise SystemExit(f"solution_links.json: {rec['id']}: {text!r} not found in the solution text")
+        out.append(esc_part(sol[pos:i]))
+        out.append(f"[{esc_part(text)}]({link_url(url)})")
+        pos = i + len(text)
+    out.append(esc_part(sol[pos:]))
+    return "".join(out).strip()
+
+
+def esc_part(text: str) -> str:
+    return text.replace("\n", " ").replace("|", "/").replace("[", "(").replace("]", ")")
+
+
 def load_recorded() -> dict[str, dict]:
     path = ROOT / "recorded_results.yaml"
     if not path.is_file():
@@ -73,7 +113,7 @@ def disk_kind(rec: dict, project: dict[str, str]) -> str:
 
 def disk(rec: dict, project: dict[str, str]) -> str:
     kind = disk_kind(rec, project)
-    return f'<img src="assets/status/{kind}.svg" width="42" alt="{DISK_ALT[kind]}">'
+    return f'<img src="assets/status/{kind}.svg" width="56" height="56" alt="{DISK_ALT[kind]}">'
 
 
 def anchor(area: str) -> str:
@@ -94,6 +134,7 @@ def main() -> None:
     problems = data["problems"]
     project = load_project_status()
     recorded = load_recorded()
+    solution_links = load_solution_links()
 
     def have_pdf(rec: dict) -> bool:
         if not rec.get("pdf"):
@@ -142,10 +183,10 @@ def main() -> None:
     lines.append("")
     lines.append(
         'Status disks at the end of each problem line: '
-        '<img src="assets/status/solved.svg" width="42" alt="solved"> solved by this project (passed hostile audit and blind reconstruction) · '
-        '<img src="assets/status/partial.svg" width="42" alt="partial"> partial progress by this project · '
-        '<img src="assets/status/open.svg" width="42" alt="open"> still open · '
-        '<img src="assets/status/known.svg" width="42" alt="known"> solved before, in the literature.'
+        '<img src="assets/status/solved.svg" width="56" height="56" alt="solved"> solved by this project (passed hostile audit and blind reconstruction) · '
+        '<img src="assets/status/partial.svg" width="56" height="56" alt="partial"> partial progress by this project · '
+        '<img src="assets/status/open.svg" width="56" height="56" alt="open"> still open · '
+        '<img src="assets/status/known.svg" width="56" height="56" alt="known"> solved before, in the literature.'
     )
     lines.append("")
     lines.append("## Counts")
@@ -175,7 +216,7 @@ def main() -> None:
         "(date: when the result shown was recorded in the project's audit records, Pacific time):"
     )
     lines.append("")
-    lines.append("| Date (PT) | ID | Title | Keywords | Our progress |  |")
+    lines.append(f"| Date (PT) | ID | Title | Keywords | Our progress | {DISK_HEADER} |")
     lines.append("| --- | --- | --- | --- | --- | :---: |")
     entries = [(p, recorded_entry(p["id"], recorded)) for p in attacked]
     entries.sort(key=lambda e: e[0]["id"])
@@ -200,7 +241,7 @@ def main() -> None:
     )
     lines.append("")
 
-    header = "| ID | Title | Source | Year | Status | Our progress |  |"
+    header = f"| ID | Title | Source | Year | Status | Our progress | {DISK_HEADER} |"
     sep = "| --- | --- | --- | ---: | --- | --- | :---: |"
     for area in ordered:
         lines.append(f"## {area}")
@@ -232,7 +273,7 @@ def main() -> None:
         "The last column cites the solution recorded in the status table. No problem sheet is kept for them."
     )
     lines.append("")
-    sheader = "| ID | Title | Source | Year | Solution |  |"
+    sheader = f"| ID | Title | Source | Year | Solution | {DISK_HEADER} |"
     ssep = "| --- | --- | --- | ---: | --- | :---: |"
     for area in solved_ordered:
         lines.append(f"### {area}")
@@ -242,10 +283,8 @@ def main() -> None:
         for p in sorted(solved_by[area], key=sort_key):
             year = str(p["year"]) if p.get("year") else ""
             lines.append(
-                plain_row(
-                    [p["id"], p["title"], p["paper"], year, p.get("solution") or ""]
-                )[:-1]
-                + f"| {disk(p, project)} |"
+                plain_row([p["id"], p["title"], p["paper"], year])
+                + f" {linked_solution(p, solution_links)} | {disk(p, project)} |"
             )
         lines.append("")
 
