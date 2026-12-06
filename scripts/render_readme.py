@@ -45,6 +45,26 @@ def load_project_status() -> dict[str, str]:
     return out
 
 
+def load_recorded() -> dict[str, dict]:
+    path = ROOT / "recorded_results.yaml"
+    if not path.is_file():
+        return {}
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def recorded_entry(pid: str, recorded: dict[str, dict]) -> dict:
+    rec = recorded.get(pid) or {}
+    date = str(rec.get("date") or "").strip()
+    title = str(rec.get("title") or "").strip()
+    keywords = [str(k).strip() for k in (rec.get("keywords") or []) if str(k).strip()]
+    if not date or not title or len(keywords) < 5:
+        raise SystemExit(
+            f"recorded_results.yaml: {pid} needs a date, a short title and at least five keywords "
+            "(see the comment at the top of that file)"
+        )
+    return {"date": date, "title": title, "keywords": keywords}
+
+
 def disk_kind(rec: dict, project: dict[str, str]) -> str:
     if rec["id"] in project:
         return project[rec["id"]]
@@ -53,7 +73,7 @@ def disk_kind(rec: dict, project: dict[str, str]) -> str:
 
 def disk(rec: dict, project: dict[str, str]) -> str:
     kind = disk_kind(rec, project)
-    return f'<img src="assets/status/{kind}.svg" width="14" alt="{DISK_ALT[kind]}">'
+    return f'<img src="assets/status/{kind}.svg" width="42" alt="{DISK_ALT[kind]}">'
 
 
 def anchor(area: str) -> str:
@@ -73,6 +93,7 @@ def main() -> None:
     areas = data.get("areas") or []
     problems = data["problems"]
     project = load_project_status()
+    recorded = load_recorded()
 
     def have_pdf(rec: dict) -> bool:
         if not rec.get("pdf"):
@@ -121,10 +142,10 @@ def main() -> None:
     lines.append("")
     lines.append(
         'Status disks at the end of each problem line: '
-        '<img src="assets/status/solved.svg" width="14" alt="solved"> solved by this project (passed hostile audit and blind reconstruction) · '
-        '<img src="assets/status/partial.svg" width="14" alt="partial"> partial progress by this project · '
-        '<img src="assets/status/open.svg" width="14" alt="open"> still open · '
-        '<img src="assets/status/known.svg" width="14" alt="known"> solved before, in the literature.'
+        '<img src="assets/status/solved.svg" width="42" alt="solved"> solved by this project (passed hostile audit and blind reconstruction) · '
+        '<img src="assets/status/partial.svg" width="42" alt="partial"> partial progress by this project · '
+        '<img src="assets/status/open.svg" width="42" alt="open"> still open · '
+        '<img src="assets/status/known.svg" width="42" alt="known"> solved before, in the literature.'
     )
     lines.append("")
     lines.append("## Counts")
@@ -149,12 +170,21 @@ def main() -> None:
         f"Sheets with no work in this collection: **{len(sheets) - len(attacked)}** (our progress: No progress yet.)."
     )
     lines.append("")
-    lines.append("Sheets where this collection has a recorded argument:")
+    lines.append(
+        "Sheets where this collection has a recorded argument, newest first "
+        "(date: when the result shown was recorded in the project's audit records, Pacific time):"
+    )
     lines.append("")
-    lines.append("| ID | Our progress |  |")
-    lines.append("| --- | --- | :---: |")
-    for p in sorted(attacked, key=lambda r: r["id"]):
-        lines.append(f"| [{p['id']}]({p['pdf']}) | {esc(p.get('our_progress') or '')} | {disk(p, project)} |")
+    lines.append("| Date (PT) | ID | Title | Keywords | Our progress |  |")
+    lines.append("| --- | --- | --- | --- | --- | :---: |")
+    entries = [(p, recorded_entry(p["id"], recorded)) for p in attacked]
+    entries.sort(key=lambda e: e[0]["id"])
+    entries.sort(key=lambda e: e[1]["date"], reverse=True)
+    for p, r in entries:
+        lines.append(
+            f"| {esc(r['date'])} | [{p['id']}]({p['pdf']}) | {esc(r['title'])} | {esc(', '.join(r['keywords']))} | "
+            f"{esc(p.get('our_progress') or '')} | {disk(p, project)} |"
+        )
     lines.append("")
     lines.append("## Areas")
     lines.append("")
