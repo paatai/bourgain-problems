@@ -1,0 +1,31 @@
+  validate type (1, 1) p=2: brute=5 birkhoff=5
+  validate type (2, 1) p=2: brute=8 birkhoff=8
+  validate type (1, 1, 1) p=2: brute=16 birkhoff=16
+  validate type (2, 2) p=2: brute=15 birkhoff=15
+  validate type (3, 1) p=2: brute=11 birkhoff=11
+  validate type (2, 1, 1) p=2: brute=27 birkhoff=27
+  validate type (1, 1, 1, 1) p=2: brute=67 birkhoff=67
+  validate type (2, 2, 1) p=2: brute=54 birkhoff=54
+  validate type (3, 2) p=2: brute=22 birkhoff=22
+  validate type (1, 1) p=3: brute=6 birkhoff=6
+  validate type (2, 1) p=3: brute=10 birkhoff=10
+  validate type (1, 1, 1) p=3: brute=28 birkhoff=28
+  validate type (2, 2) p=3: brute=23 birkhoff=23
+  validate type (1, 1) p=5: brute=8 birkhoff=8
+  validate type (2, 1, 1, 1) p=2: brute=118 birkhoff=118
+  validate type (3, 3) p=2: brute=37 birkhoff=37
+  validate type (2, 2, 2) p=2: brute=129 birkhoff=129
+Birkhoff formula validated against brute force: True
+n=2 p=2: 91 types (e_j <= 12); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0); max s/p^Phi = 21.50 at (3, 12)
+n=2 p=3: 91 types (e_j <= 12); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0); max s/p^Phi = 17.00 at (2, 12)
+n=2 p=5: 91 types (e_j <= 12); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0); max s/p^Phi = 14.80 at (1, 12)
+n=2 p=7: 91 types (e_j <= 12); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0); max s/p^Phi = 14.00 at (1, 12)
+n=3 p=2: 286 types (e_j <= 10); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0); max s/p^Phi = 77.11 at (6, 6, 10)
+n=3 p=3: 286 types (e_j <= 10); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0); max s/p^Phi = 54.98 at (5, 5, 10)
+n=3 p=5: 286 types (e_j <= 10); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0); max s/p^Phi = 45.21 at (5, 5, 10)
+n=3 p=7: 286 types (e_j <= 10); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0); max s/p^Phi = 42.06 at (5, 5, 10)
+n=4 p=2: 495 types (e_j <= 8); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0, 0); max s/p^Phi = 78.15 at (2, 5, 5, 8)
+n=4 p=3: 495 types (e_j <= 8); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0, 0); max s/p^Phi = 46.19 at (1, 5, 5, 8)
+n=4 p=5: 495 types (e_j <= 8); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0, 0); max s/p^Phi = 32.59 at (1, 5, 5, 8)
+n=4 p=7: 495 types (e_j <= 8); max s/((1+e)^n p^Phi) = 1.0000 at (0, 0, 0, 0); max s/p^Phi = 29.18 at (0, 4, 4, 8)
+sharpness of Phi_4 (s_p((Z/p^k)^4) / p^{4k}): [2.617, 3.663, 4.182, 4.413, 4.508]

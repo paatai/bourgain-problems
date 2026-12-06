@@ -1,0 +1,18 @@
+[quat] N=50  #=2740  #/N^2=1.0960  E=60804948  E/#^2=8.099119  E/N^4=9.7288  sum r=7507600 (ok)  r(0)=2740  time=0.0s
+[quat]   nrd(M)=4 class: sum r^2=2740 (/#=1.0000)  sum r=2740;  max_{M!=0} r=232 (=4.640 N) at x=(0,0,0,-4) nrd=-48;  max r primitive=104 at (0,0,-1,1)
+[quat]   histogram (j: #M!=0 with r in [2^j,2^j+1)): 0:2740 1:1186784 2:649712 3:169112 4:26028 5:3988 6:524 7:24
+[quat] N=100  #=9972  #/N^2=0.9972  E=855381396  E/#^2=8.601917  E/N^4=8.5538  sum r=99440784 (ok)  r(0)=9972  time=0.1s
+[quat]   nrd(M)=4 class: sum r^2=9972 (/#=1.0000)  sum r=9972;  max_{M!=0} r=504 (=5.040 N) at x=(0,0,0,-24) nrd=-1728;  max r primitive=160 at (0,0,-1,1)
+[quat]   histogram (j: #M!=0 with r in [2^j,2^j+1)): 0:9972 1:15827440 2:8136592 3:2238044 4:377988 5:51056 6:7484 7:1008 8:64
+[quat] N=200  #=40100  #/N^2=1.0025  E=14054173380  E/#^2=8.740103  E/N^4=8.7839  sum r=1608010000 (ok)  r(0)=40100  time=1.8s
+[quat]   nrd(M)=4 class: sum r^2=40100 (/#=1.0000)  sum r=40100;  max_{M!=0} r=1064 (=5.320 N) at x=(0,0,0,-24) nrd=-1728;  max r primitive=336 at (0,0,-1,1)
+[quat]   histogram (j: #M!=0 with r in [2^j,2^j+1)): 0:40100 1:263863696 2:127949488 3:35068360 4:6099380 5:856712 6:111488 7:14832 8:2184 9:144 10:4
+[quat] N=300  #=88580  #/N^2=0.9842  E=68243368356  E/#^2=8.697393  E/N^4=8.4251  sum r=7846416400 (ok)  r(0)=88580  time=7.7s
+[quat]   nrd(M)=4 class: sum r^2=88580 (/#=1.0000)  sum r=88580;  max_{M!=0} r=1608 (=5.360 N) at x=(0,0,0,-24) nrd=-1728;  max r primitive=464 at (0,0,-1,1)
+[quat]   histogram (j: #M!=0 with r in [2^j,2^j+1)): 0:88580 1:1322969472 2:616396952 3:167539728 4:29038856 5:4124048 6:542388 7:70436 8:9944 9:1136 10:48
+[quat] N=400  #=161508  #/N^2=1.0094  E=230009249028  E/#^2=8.817739  E/N^4=8.9847  sum r=26084834064 (ok)  r(0)=161508  time=24.3s
+[quat]   nrd(M)=4 class: sum r^2=161508 (/#=1.0000)  sum r=161508;  max_{M!=0} r=2248 (=5.620 N) at x=(0,0,0,-24) nrd=-1728;  max r primitive=664 at (0,0,-1,1)
+[quat]   histogram (j: #M!=0 with r in [2^j,2^j+1)): 0:161508 1:4340185248 2:2042773112 3:562364156 4:98261312 5:14120328 6:1847936 7:238012 8:32260 9:4020 10:316 11:4
+[quat-slab] N=100 #=9972 c=0.500: pairs in window (c/N,c,c/N)=0 (max|nrd|=0);  window x2: pairs=0 min|nrd|=0;  window x4: pairs=1736
+[quat-slab] N=200 #=40100 c=0.500: pairs in window (c/N,c,c/N)=0 (max|nrd|=0);  window x2: pairs=0 min|nrd|=0;  window x4: pairs=11112
+[quat-slab] N=400 #=161508 c=0.500: pairs in window (c/N,c,c/N)=0 (max|nrd|=0);  window x2: pairs=0 min|nrd|=0;  window x4: pairs=31784

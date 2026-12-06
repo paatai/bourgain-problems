@@ -1,0 +1,47 @@
+p | set | |A| | #b tested | E1=E2=E3=E4 | lines sum/max ok | BKT lhs | BKT rhs | BKT ok
+101 | interval[1..10] | 10 | 12 | True | True | 18100 | 18100 | True
+101 | interval[1..sqrt p] | 10 | 12 | True | True | 18100 | 18100 | True
+101 | interval[1..p/4] | 25 | 12 | True | True | 422500 | 422500 | True
+101 | random(12) | 12 | 12 | True | True | 31824 | 31824 | True
+101 | random(sqrt p) | 10 | 10 | True | True | 18100 | 18100 | True
+101 | random(p/3) | 33 | 12 | True | True | 1224036 | 1224036 | True
+101 | GP(10) | 10 | 11 | True | True | 18100 | 18100 | True
+101 | GP(sqrt p) | 10 | 12 | True | True | 18100 | 18100 | True
+101 | subgroup(order 10) | 10 | 11 | True | True | 18100 | 18100 | True
+101 | subgroup(order 50) | 50 | 12 | True | True | 6252500 | 6252500 | True
+101 | AP-union | 20 | 12 | True | True | 184400 | 184400 | True
+211 | interval[1..10] | 10 | 12 | True | True | 29100 | 29100 | True
+211 | interval[1..sqrt p] | 14 | 12 | True | True | 74284 | 74284 | True
+211 | interval[1..p/4] | 52 | 12 | True | True | 7600944 | 7600944 | True
+211 | random(12) | 12 | 12 | True | True | 47664 | 47664 | True
+211 | random(sqrt p) | 14 | 12 | True | True | 74284 | 74284 | True
+211 | random(p/3) | 70 | 12 | True | True | 24357900 | 24357900 | True
+211 | GP(10) | 10 | 12 | True | True | 29100 | 29100 | True
+211 | GP(sqrt p) | 14 | 12 | True | True | 74284 | 74284 | True
+211 | subgroup(order 14) | 14 | 12 | True | True | 74284 | 74284 | True
+211 | subgroup(order 105) | 105 | 12 | True | True | 121561650 | 121561650 | True
+211 | AP-union | 28 | 12 | True | True | 736176 | 736176 | True
+503 | interval[1..10] | 10 | 13 | True | True | 58300 | 58300 | True
+503 | interval[1..sqrt p] | 22 | 13 | True | True | 456412 | 456412 | True
+503 | interval[1..p/4] | 125 | 13 | True | True | 248093750 | 248093750 | True
+503 | random(12) | 12 | 13 | True | True | 89712 | 89712 | True
+503 | random(sqrt p) | 22 | 13 | True | True | 456412 | 456412 | True
+503 | random(p/3) | 167 | 13 | True | True | 782509562 | 782509562 | True
+503 | GP(10) | 10 | 13 | True | True | 58300 | 58300 | True
+503 | GP(sqrt p) | 22 | 13 | True | True | 456412 | 456412 | True
+503 | subgroup(order 2) | 2 | 13 | True | True | 2012 | 2012 | True
+503 | subgroup(order 251) | 251 | 13 | True | True | 3969189002 | 3969189002 | True
+503 | AP-union | 44 | 13 | True | True | 4551536 | 4551536 | True
+1009 | interval[1..10] | 10 | 12 | True | True | 108900 | 108900 | True
+1009 | interval[1..sqrt p] | 31 | 13 | True | True | 1833588 | 1833588 | True
+1009 | interval[1..p/4] | 252 | 13 | True | True | 4064827536 | 4064827536 | True
+1009 | random(12) | 12 | 13 | True | True | 162576 | 162576 | True
+1009 | random(sqrt p) | 31 | 13 | True | True | 1833588 | 1833588 | True
+1009 | random(p/3) | 336 | 13 | True | True | 12783552768 | 12783552768 | True
+1009 | GP(10) | 10 | 13 | True | True | 108900 | 108900 | True
+1009 | GP(sqrt p) | 31 | 13 | True | True | 1833588 | 1833588 | True
+1009 | subgroup(order 28) | 28 | 13 | True | True | 1361808 | 1361808 | True
+1009 | subgroup(order 504) | 504 | 13 | True | True | 64524382272 | 64524382272 | True
+1009 | AP-union | 62 | 13 | True | True | 18178276 | 18178276 | True
+(D) p=101, B=F_p^*: distinct lines l_(b,c) = 10100 = |B| p = 10100: True
+ALL CHECKS PASSED

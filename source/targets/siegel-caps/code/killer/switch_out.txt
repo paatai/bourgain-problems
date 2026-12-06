@@ -1,0 +1,7 @@
+symbolic (flag, (adj M u)_1 = +-mu_{A,234}, rows of adj(L)e1 equal to +-mu):
+    ((0, 1, 2), True, [4])
+    ((0, 1, 3), True, [3])
+    ((0, 2, 3), True, [2])
+lam=97: positive-definite L in box a<=4,|G|<=8: #with 0/1/2/3 vanishing mu's = [np.int64(33629), np.int64(2085), np.int64(96), np.int64(0)]; examples with >=2: [((1, 1, 2, 1, 2, 2), [0, 0, -2]), ((1, 1, 3, 0, 2, 2), [0, 0, -4]), ((1, 1, 3, 1, 2, 2), [0, 0, -5])]
+lam=10007: positive-definite L in box a<=4,|G|<=8: #with 0/1/2/3 vanishing mu's = [np.int64(34079), np.int64(2085), np.int64(96), np.int64(0)]; examples with >=2: [((1, 1, 2, 1, 2, 2), [0, 0, -2]), ((1, 1, 3, 0, 2, 2), [0, 0, -4]), ((1, 1, 3, 1, 2, 2), [0, 0, -5])]
+lam=100000000: positive-definite L in box a<=4,|G|<=8: #with 0/1/2/3 vanishing mu's = [np.int64(34079), np.int64(2085), np.int64(96), np.int64(0)]; examples with >=2: [((1, 1, 2, 1, 2, 2), [0, 0, -2]), ((1, 1, 3, 0, 2, 2), [0, 0, -4]), ((1, 1, 3, 1, 2, 2), [0, 0, -5])]

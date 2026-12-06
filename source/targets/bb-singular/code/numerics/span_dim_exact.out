@@ -1,0 +1,11 @@
+quaternion Im H x Im H (n=3)                                   r=4  dim span(singular) = 3  NOT spanned (codim 1)
+octonion <e0..e4> x <e0..e4> (n=5)                             r=8  dim span(singular) = 7  NOT spanned (codim 1)
+octonion <e0..e5> x <e0..e5> (n=6)                             r=8  dim span(singular) = 6  NOT spanned (codim 2)
+octonion <e0..e6> x <e0..e6> (n=7)                             r=8  dim span(singular) = 7  NOT spanned (codim 1)
+octonion Im O x Im O (n=7)                                     r=8  dim span(singular) = 7  NOT spanned (codim 1)
+octonion <e0..e4> x <e1..e4,(3e0+4e7)/5> (n=5, used in r_n05)  r=8  dim span(singular) = 8  SPANNED
+octonion <e0..e5> x <e1..e5,(3e0+4e7)/5> (n=6, used in r_n06)  r=8  dim span(singular) = 8  SPANNED
+[10,10,16] map (n=10)                                          r=16 dim span(singular) = 14 NOT spanned (codim 2)
+[9,9,16] coordinate restrictions of the [10,10,16] map (drop xi_i, eta_j), 100 cases: dim span(singular) distribution {15: 20, 16: 80}
+  not spanned exactly for (i, j) with {i, j} inside one of the pairs {0,1},{2,3},{4,5},{6,7},{8,9}: True  (20 cases: [(0, 0), (0, 1), (1, 0), (1, 1), (2, 2), (2, 3), (3, 2), (3, 3), (4, 4), (4, 5), (5, 4), (5, 5), (6, 6), (6, 7), (7, 6), (7, 7), (8, 8), (8, 9), (9, 8), (9, 9)])
+  (drop xi_0, eta_2) used in r_n09.json is spanned: True

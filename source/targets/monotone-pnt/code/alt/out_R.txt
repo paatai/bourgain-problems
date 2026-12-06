@@ -1,0 +1,11 @@
+Part R (NUMERICAL): Romanoff averages, c = 3.0
+   D=  50  avg_lower=2.4704  avg_upper=2.4704  max_d<=D=7.534
+   D= 100  avg_lower=2.5619  avg_upper=2.5619  max_d<=D=9.121
+   D= 200  avg_lower=2.6185  avg_upper=2.6185  max_d<=D=12.478
+   D= 400  avg_lower=2.6495  avg_upper=2.6495  max_d<=D=14.967
+   D= 600  avg_lower=2.6647  avg_upper=2.6647  max_d<=D=14.967
+   (2^d+1 handled via 2^d+1 | 2^{2d}-1 in ALT.md)
+
+real	0m1.259s
+user	0m1.612s
+sys	0m0.004s

@@ -1,0 +1,11 @@
+mean_(m<=10) F(m) = 1.7669   max = 2.8444 (at m = 8)
+mean_(m<=100) F(m) = 1.9145   max = 4.2293 (at m = 60)
+mean_(m<=1000) F(m) = 1.9333   max = 5.1891 (at m = 720)
+mean_(m<=10000) F(m) = 1.9363   max = 5.7885 (at m = 5040)
+mean_(m<=20000) F(m) = 1.9365   max = 5.8560 (at m = 15120)
+n=20: average over 1<=j!=k<=n-1 of S(2^k-2^j) = 2C_2 * 1.7574 = 2.3203;  heuristic ||U Lam||_2^2/n^2 -> (log2 + C_2*avgF)/2 = 0.9266
+n=24: average over 1<=j!=k<=n-1 of S(2^k-2^j) = 2C_2 * 1.7801 = 2.3503;  heuristic ||U Lam||_2^2/n^2 -> (log2 + C_2*avgF)/2 = 0.9341
+n=50: average over 1<=j!=k<=n-1 of S(2^k-2^j) = 2C_2 * 1.8491 = 2.4414;  heuristic ||U Lam||_2^2/n^2 -> (log2 + C_2*avgF)/2 = 0.9569
+n=100: average over 1<=j!=k<=n-1 of S(2^k-2^j) = 2C_2 * 1.8870 = 2.4914;  heuristic ||U Lam||_2^2/n^2 -> (log2 + C_2*avgF)/2 = 0.9694
+n=1000: average over 1<=j!=k<=n-1 of S(2^k-2^j) = 2C_2 * 1.9296 = 2.5477;  heuristic ||U Lam||_2^2/n^2 -> (log2 + C_2*avgF)/2 = 0.9835
+n=10000: average over 1<=j!=k<=n-1 of S(2^k-2^j) = 2C_2 * 1.9358 = 2.5558;  heuristic ||U Lam||_2^2/n^2 -> (log2 + C_2*avgF)/2 = 0.9855

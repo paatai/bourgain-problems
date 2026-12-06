@@ -1,0 +1,102 @@
+== certs/r_n02.json : n=2 r=3  (enlarged C: span(L_e0..L_e1, E11))
+   (S) det M^t = 0 for all t=1..3: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 3 (need 3): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=2, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: exactly zero; tr(sum E^T E) = 0 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.00s
+   VERDICT: VALID  =>  r(2) <= 3 certified
+== certs/r_n03.json : n=3 r=4  (quaternion product on Im H x Im H, one entry perturbed)
+   (S) det M^t = 0 for all t=1..4: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 4 (need 4): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=4, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: nonzero; tr(sum E^T E) = 2.50000e-1 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.00s
+   VERDICT: VALID  =>  r(3) <= 4 certified
+== certs/r_n04.json : n=4 r=5  (enlarged H: span(L_e0..L_e3, E11))
+   (S) det M^t = 0 for all t=1..5: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 5 (need 5): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=4, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: exactly zero; tr(sum E^T E) = 0 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.00s
+   VERDICT: VALID  =>  r(4) <= 5 certified
+== certs/r_n05.json : n=5 r=8  (octonion product on U1 x U2 (rational orthonormal bases), unperturbed)
+   (S) det M^t = 0 for all t=1..8: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 8 (need 8): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=8, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: exactly zero; tr(sum E^T E) = 0 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.01s
+   VERDICT: VALID  =>  r(5) <= 8 certified
+== certs/r_n06.json : n=6 r=8  (octonion product on U1 x U2 (rational orthonormal bases), unperturbed)
+   (S) det M^t = 0 for all t=1..8: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 8 (need 8): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=8, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: exactly zero; tr(sum E^T E) = 0 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.02s
+   VERDICT: VALID  =>  r(6) <= 8 certified
+== certs/r_n07.json : n=7 r=8  (octonion product on Im O x Im O, one entry perturbed)
+   (S) det M^t = 0 for all t=1..8: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 8 (need 8): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=8, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: nonzero; tr(sum E^T E) = 2.50000e-1 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.02s
+   VERDICT: VALID  =>  r(7) <= 8 certified
+== certs/r_n08.json : n=8 r=9  (enlarged O: span(L_e0..L_e7, E11))
+   (S) det M^t = 0 for all t=1..9: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 9 (need 9): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=8, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: exactly zero; tr(sum E^T E) = 0 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.03s
+   VERDICT: VALID  =>  r(8) <= 9 certified
+== certs/r_n09.json : n=9 r=16  ([10,10,16] normed map restricted to coordinates (drop xi_0, eta_2), unperturbed)
+   (S) det M^t = 0 for all t=1..16: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 16 (need 16): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=16, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: exactly zero; tr(sum E^T E) = 0 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.08s
+   VERDICT: VALID  =>  r(9) <= 16 certified
+== certs/r_n10.json : n=10 r=16  ([10,10,16] normed map, one entry perturbed)
+   (S) det M^t = 0 for all t=1..16: OK
+       explicit kernel vectors M^t x_t = 0, x_t != 0: OK
+   (I) rank of {M^t} = 16 (need 16): OK
+   (N.a) identity sum_s (eta^T N^s xi)^2 = (xi^T A xi)(eta^T B eta), R=16, A=I, B=I: OK
+   (N.b) A - aI > 0, B - bI > 0 with a=1, b=1: OK
+   (N.c) E = W M - N: nonzero; tr(sum E^T E) = 2.50000e-1 (ab = 1); abI - sum E^T E > 0: True; abI - sum E E^T > 0: (not needed)
+   (N) CERTIFIED
+   time 0.13s
+   VERDICT: VALID  =>  r(10) <= 16 certified
+
+SUMMARY
+  n=2   r=3   VALID    certs/r_n02.json
+  n=3   r=4   VALID    certs/r_n03.json
+  n=4   r=5   VALID    certs/r_n04.json
+  n=5   r=8   VALID    certs/r_n05.json
+  n=6   r=8   VALID    certs/r_n06.json
+  n=7   r=8   VALID    certs/r_n07.json
+  n=8   r=9   VALID    certs/r_n08.json
+  n=9   r=16  VALID    certs/r_n09.json
+  n=10  r=16  VALID    certs/r_n10.json
+ALL VALID

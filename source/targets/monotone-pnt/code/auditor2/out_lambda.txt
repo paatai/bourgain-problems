@@ -1,0 +1,44 @@
+(a) Lemma 1 exact check on random integer functions
+    passed for n = 2..14 (3 random functions each)
+    true Lambda, n=20: max |hatG(T) - (hatL(T) - hatL(T u 0))| = 1.67e-16
+    hatLambda(empty) = 0.999861, hatLambda({0}) = -0.999835, sum = 2.51e-05 (even part: 2^(1-n)(n-1)log2 = 2.51e-05)
+(b) E G and E G^2 (G = Lambda on odd x < 2^n, uniform on 2^(n-1) points)
+     n    E G        E G^2     2n log2   2(n log2 - 1)   2n    EG^2 <= 2n?
+     8  1.921468     8.5646   11.0904    9.0904      16   True
+     9  1.986562    10.2712   12.4766   10.4766      18   True
+    10  1.988545    11.6437   13.8629   11.8629      20   True
+    11  1.985535    13.0233   15.2492   13.2492      22   True
+    12  2.001131    14.5384   16.6355   14.6355      24   True
+    13  1.994130    15.8795   18.0218   16.0218      26   True
+    14  2.001808    17.3570   19.4081   17.4081      28   True
+    15  1.997468    18.7118   20.7944   18.7944      30   True
+    16  1.997538    20.1136   22.1807   20.1807      32   True
+    17  2.000103    21.5370   23.5670   21.5670      34   True
+    18  1.999073    22.9181   24.9533   22.9533      36   True
+    19  2.000661    24.3308   26.3396   24.3396      38   True
+    20  1.999696    25.7086   27.7259   25.7259      40   True
+    21  2.000043    27.1032   29.1122   27.1122      42   True
+    22  2.000058    28.4922   30.4985   28.4985      44   True
+    23  1.999943    29.8785   31.8848   29.8848      46   True
+    24  1.999919    31.2658   33.2711   31.2711      48   True
+    25  2.000121    32.6566   34.6574   32.6574      50   True
+    26  2.000007    34.0417   36.0437   34.0437      52   True
+    27  1.999976    35.4280   37.4299   35.4299      54   True
+(c) Prop. A right-hand side with the true G, minimised over delta; level profile of hatG
+    n=12: EG=2.0011 VarG= 10.534 trivial CS bound sqrt(VarG)/2=1.623  min_delta RHS=1.522 at delta=0.116;  W_1..W_4=[0.01 0.11 0.5  1.21]
+    n=14: EG=2.0018 VarG= 13.350 trivial CS bound sqrt(VarG)/2=1.827  min_delta RHS=1.625 at delta=0.134;  W_1..W_4=[0.   0.04 0.24 0.87]
+    n=16: EG=1.9975 VarG= 16.123 trivial CS bound sqrt(VarG)/2=2.008  min_delta RHS=1.697 at delta=0.143;  W_1..W_4=[0.   0.02 0.12 0.46]
+    n=18: EG=1.9991 VarG= 18.922 trivial CS bound sqrt(VarG)/2=2.175  min_delta RHS=1.752 at delta=0.146;  W_1..W_4=[0.   0.01 0.05 0.22]
+    n=20: EG=1.9997 VarG= 21.710 trivial CS bound sqrt(VarG)/2=2.330  min_delta RHS=1.793 at delta=0.147;  W_1..W_4=[0.   0.   0.02 0.11]
+    n=22: EG=2.0001 VarG= 24.492 trivial CS bound sqrt(VarG)/2=2.474  min_delta RHS=1.824 at delta=0.147;  W_1..W_4=[6.48e-05 9.29e-04 9.73e-03 5.16e-02]
+(d) normalised error e(F) = E[GF] - EG*EF for monotone F, true G, n = 22
+    majority |y|>=m/2                  EF=0.5000  e(F)=-0.00658  ratio sumLf/(2^(n+1)mu)=0.9934
+    top digit y_{n-1}                  EF=0.5000  e(F)=+0.00001  ratio sumLf/(2^(n+1)mu)=1.0000
+    low digit y_1                      EF=0.5000  e(F)=-0.00031  ratio sumLf/(2^(n+1)mu)=0.9997
+    AND of top 5 digits                EF=0.0312  e(F)=-0.00001  ratio sumLf/(2^(n+1)mu)=0.9999
+    AND of low 5 digits                EF=0.0312  e(F)=+0.00002  ratio sumLf/(2^(n+1)mu)=1.0003
+    threshold sum_j j*y_j >= half      EF=0.5000  e(F)=-0.00366  ratio sumLf/(2^(n+1)mu)=0.9964
+    tribes (width 4)                   EF=0.6379  e(F)=-0.00035  ratio sumLf/(2^(n+1)mu)=0.9998
+    prime layer k=10                   EF=0.5249  e(F)=+0.29602  ratio sumLf/(2^(n+1)mu)=1.2820   compare binom(m,k)2^-m*(E[G|layer]-EG*P(prime|layer)) = 0.3026;  n^(-1/2)=0.2132
+    prime layer k=12                   EF=0.2120  e(F)=+0.24565  ratio sumLf/(2^(n+1)mu)=1.5793   compare binom(m,k)2^-m*(E[G|layer]-EG*P(prime|layer)) = 0.2541;  n^(-1/2)=0.2132
+time 4.2s

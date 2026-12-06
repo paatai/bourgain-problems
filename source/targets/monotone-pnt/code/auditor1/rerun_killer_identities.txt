@@ -1,0 +1,21 @@
+(a) exact integer Walsh identities for U and D (max |lhs - rhs|, should be 0)
+  n=8: random ints -> (0, 0); prime indicator -> (0, 0)
+  n=12: random ints -> (0, 0); prime indicator -> (0, 0)
+  n=16: random ints -> (0, 0); prime indicator -> (0, 0)
+  n=18: random ints -> (0, 0); prime indicator -> (0, 0)
+(b) digit flips vs integer arithmetic (number of mismatches / out of range, should be 0)
+  n=10: 0
+  n=20: 0
+(c) substitution identity and comparison inequalities on monotone f supported on odd x
+  n=14 closure   mu=0.4008: |<UL,f>-phys|=1.46e-11 U-slack=+0.8184 (>=0)  |<DL,f>-phys|=0.00e+00 D-slack=+1.6047 (>=0)
+  n=14 wthresh   mu=0.2490: |<UL,f>-phys|=0.00e+00 U-slack=+1.1319 (>=0)  |<DL,f>-phys|=7.28e-12 D-slack=+1.8395 (>=0)
+  n=14 majodd    mu=0.3547: |<UL,f>-phys|=0.00e+00 U-slack=+0.9444 (>=0)  |<DL,f>-phys|=0.00e+00 D-slack=+2.1383 (>=0)
+  n=14 lowjunta  mu=0.1250: |<UL,f>-phys|=3.64e-12 U-slack=+0.4980 (>=0)  |<DL,f>-phys|=0.00e+00 D-slack=+0.7548 (>=0)
+  n=18 closure   mu=0.3656: |<UL,f>-phys|=2.33e-10 U-slack=+1.1574 (>=0)  |<DL,f>-phys|=2.33e-10 D-slack=+1.8706 (>=0)
+  n=18 wthresh   mu=0.3223: |<UL,f>-phys|=2.33e-10 U-slack=+1.4271 (>=0)  |<DL,f>-phys|=0.00e+00 D-slack=+2.0353 (>=0)
+  n=18 majodd    mu=0.3427: |<UL,f>-phys|=0.00e+00 U-slack=+1.4704 (>=0)  |<DL,f>-phys|=0.00e+00 D-slack=+2.2281 (>=0)
+  n=18 lowjunta  mu=0.1250: |<UL,f>-phys|=1.16e-10 U-slack=+0.4996 (>=0)  |<DL,f>-phys|=1.75e-10 D-slack=+0.7494 (>=0)
+  n=20 closure   mu=0.3843: |<UL,f>-phys|=9.31e-10 U-slack=+1.1047 (>=0)  |<DL,f>-phys|=9.31e-10 D-slack=+1.8797 (>=0)
+  n=20 wthresh   mu=0.2871: |<UL,f>-phys|=9.31e-10 U-slack=+1.4310 (>=0)  |<DL,f>-phys|=9.31e-10 D-slack=+2.0127 (>=0)
+  n=20 majodd    mu=0.3381: |<UL,f>-phys|=9.31e-10 U-slack=+1.6540 (>=0)  |<DL,f>-phys|=0.00e+00 D-slack=+2.1209 (>=0)
+  n=20 lowjunta  mu=0.1250: |<UL,f>-phys|=9.31e-10 U-slack=+0.4995 (>=0)  |<DL,f>-phys|=9.31e-10 D-slack=+0.7508 (>=0)

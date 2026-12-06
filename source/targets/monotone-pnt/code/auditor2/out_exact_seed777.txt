@@ -1,0 +1,16 @@
+seed=777  (G,F,delta) instances=10971  time=120.2s
+per-J exact checks, number of FAILURES (expected 0): {'S0': 0, 'S2': 0, 'S3': 0, 'S3q': 0, 'S4': 0}
+per-(G,F,delta) checks [pass, fail]:
+  S1           [10971, 0]
+  S4L2         [10971, 0]
+  S5           [10971, 0]
+  S6           [10971, 0]
+  S7           [10971, 0]
+  S8           [10971, 0]
+  C3_detects   [10971, 0]
+  C4_detects   [10971, 0]
+certified genuine violations of Prop A (expected 0): 0
+max ratio LHS/RHS of Prop A: 0.9387 at (m, F, G, delta) = (3, 'majority', 'corr_F', '1/20')
+C1 parity control m=10: LHS=1/2; certified violations of Prop A at delta in ['1/20', '3/50', '7/100']..['9/50'] (14 values); averaged sandwich holds at delta=0.15? False
+C2 signed-G control: averaged sandwich S1 FAILED in 151/200 random instances
+EXIT=0

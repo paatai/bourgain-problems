@@ -1,0 +1,7 @@
+====================================================================================================
+PART S (pair sieve and Romanoff average)
+  S1 exact g(2^r-1) for r <= 72 (sympy factorint): (1/R) sum_(r<=R) g = R=10:1.7669, R=20:1.8556, R=40:1.8946, R=60:1.9121, R=72:1.9159; max g = 4.229 at r = 60;  identity g = sum_(d|m sqfree) w(d) checked r<=30 (0.3s)
+  S2 Lemma C2(c) bound prod_{p|Q_E}(p-1)/(p-2): E=5: k=4, prod=3.310, prod/log(E+1)=1.848; E=10: k=8, prod=4.010, prod/log(E+1)=1.672; E=20: k=19, prod=5.213, prod/log(E+1)=1.712; E=30: k=34, prod=5.689, prod/log(E+1)=1.657; E=40: k=48, prod=6.097, prod/log(E+1)=1.642; E=50: k=67, prod=6.246, prod/log(E+1)=1.589; E=60: k=89, prod=6.723, prod/log(E+1)=1.635
+  S3 n=20: max_(k) T(0,k) = 89.3 <= 2(n-1)(n log2)^2 = 7302.9: OK
+      over 1<=j<k<n: T/(N g(2^(k-j)-1)) in [0.657, 1.332] (HL predicts ~2C2(1-h/N) <= 1.3203); #{p<=N: p+h prime} / (8 C2 g N/log^2 N) in [0.270, 0.299] (sieve bound needs <= 1+o(1))
+      (2/N) sum_(j<k) T(j,k) / n^2 = 1.789

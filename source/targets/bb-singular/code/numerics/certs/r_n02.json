@@ -1,0 +1,92 @@
+{
+ "name": "enlarged C: span(L_e0..L_e1, E11)",
+ "claim": "r(2) <= 3",
+ "n": 2,
+ "r": 3,
+ "M": [
+  [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "0",
+    "0"
+   ]
+  ],
+  [
+   [
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "-1"
+   ]
+  ],
+  [
+   [
+    "1",
+    "-1"
+   ],
+   [
+    "1",
+    "-1"
+   ]
+  ]
+ ],
+ "kernel_vectors": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ],
+ "witness": {
+  "type": "normed_reference_perturbation",
+  "N": [
+   [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ]
+   ],
+   [
+    [
+     "0",
+     "-1"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ]
+  ],
+  "A": null,
+  "B": null,
+  "W": [
+   [
+    "1",
+    "-1",
+    "0"
+   ],
+   [
+    "-1",
+    "-1",
+    "1"
+   ]
+  ]
+ },
+ "provenance": "V = span of left multiplications L_{e_p} of the 2-dim Cayley-Dickson algebra and E_11; singular basis E_11, E_11 - I, 2E_11 - I + L_{e_i}; (N) inherited from the normed subfamily L_{e_p} (W M = L exactly)."
+}

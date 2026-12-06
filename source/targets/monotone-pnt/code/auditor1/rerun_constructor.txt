@@ -1,0 +1,96 @@
+[1,2] Walsh identities for hat(Dg), hat(Ug) and adjointness <Ug,f> = <g,Df> (n=12, exact integers, 3 random g): OK
+[4] U Lambda_0 = 2a x_0(|x|-1), D Lambda_0 = 2a(x_0(n-|x|) + 1 - x_0) and level<=2 table (hat U, hat D) at empty,{0},{j},{0,j} = ((n-1)/2,(n+1)/2), (-(n-1)/2,-(n-3)/2), (-1/2,1/2), (1/2,-1/2), zero elsewhere (n=12, exact): OK
+
+=== n = 14  (N = 16384) ===
+[5] a = hat Lambda(empty) = 1.001454;  beta = hat Lambda({0}) + a = 1.100e-03 (exact 2^(1-n)(n-1)log2 = 1.100e-03)
+    eta(k) := sum_{1<=|S|<=k, S != {0}} hat Lambda(S)^2 for k = 1..: 6.89e-04, 1.24e-02, 8.45e-02, 3.64e-01, 1.01e+00, 2.03e+00, 3.29e+00, 4.46e+00
+    ||U Lambda||_2 / n = 0.8554,  ||D Lambda||_2 / n = 0.8859  (normalized L2; ||U Lambda||_1/n = 0.4652)
+    level<=2 table check: hat U Lambda(empty) = 6.5134 vs a(n-1)/2 = 6.5095; hat D Lambda(empty) = 7.5070 vs a(n+1)/2 = 7.5109
+[6] monotone test functions (all supported on odd x; '<=': inequality holds):
+    f                       mu    I(f)  S1  S2  <UE,f>/n  <DE,f>/n <L,f>/2mu  |err|/(sqrtI n^-2/7 logn)
+    thr|x|>=5           0.4769   1.303  <=  <=    0.0007   -0.0054    1.0028                     0.0019
+    thr|x|>=7           0.3547   1.966  <=  <=   -0.0107   -0.0018    1.0324                     0.0132
+    thr|x|>=9           0.1453   1.547  <=  <=   -0.0005   -0.0096    1.0036                     0.0007
+    thr|x|>=11          0.0231   0.395  <=  <=   -0.0050   -0.0019    1.1924                     0.0114
+    x>=3N/4             0.1250   0.750  <=  <=    0.0010    0.0005    1.0099                     0.0023
+    x>=N/2+N/8          0.1875   1.000  <=  <=    0.0009   -0.0002    1.0025                     0.0008
+    weighted-thr        0.2592   1.831  <=  <=    0.0048   -0.0052    1.0091                     0.0028
+    tribes(w=4)         0.0880   0.835  <=  <=    0.0002   -0.0018    0.9833                     0.0026
+    rand-4DNF           0.3182   1.811  <=  <=    0.0003   -0.0014    1.0002                     0.0001
+    subcube{1,5,n-1}    0.0625   0.500  <=  <=    0.0015    0.0026    1.0508                     0.0072
+    maj(high half)      0.2500   1.594  <=  <=    0.0011   -0.0021    1.0029                     0.0009
+    low-bit DNF         0.3418   1.527  <=  <=    0.0005    0.0009    1.0072                     0.0032
+    sparse thr          0.0056   0.116  <=  <=    0.0020    0.0010    0.7790                     0.0059
+    odd (f=x_0)         0.5000   1.000  <=  <=   -0.0002   -0.0003    1.0009                     0.0007
+    exact E[f|x|] = (n/2)mu + I/4 and Inf_0 = 2mu; tail <= I/(4(m+1)) (m in [2, 3, 4, 6]); I <= 2 sqrt(n mu(1-mu)); level-1 <= 6 mu^2 ln(1/mu); low/high split bounds (U and D) at m=3: all OK
+[6b] pair sums T(j,k) = sum_(u+h<N) Lambda(u)Lambda(u+h), h = 2^k - 2^j: max_(j=0) T = 49.2 (odd h);  over 1<=j<k<n: max T/(N-h) = 4.604, min T/(N-h) = 1.263, max T/((N-h) g) = 1.384, min T/((N-h) g) = 1.237;  (1/N) avg_(all pairs) T = 1.661
+    (elapsed 3.6s)
+
+=== n = 18  (N = 262144) ===
+[5] a = hat Lambda(empty) = 0.999581;  beta = hat Lambda({0}) + a = 8.990e-05 (exact 2^(1-n)(n-1)log2 = 8.990e-05)
+    eta(k) := sum_{1<=|S|<=k, S != {0}} hat Lambda(S)^2 for k = 1..: 7.69e-05, 2.40e-03, 1.76e-02, 8.64e-02, 3.16e-01, 8.61e-01, 1.83e+00, 3.19e+00
+    ||U Lambda||_2 / n = 0.8829,  ||D Lambda||_2 / n = 0.9055  (normalized L2; ||U Lambda||_1/n = 0.4724)
+    level<=2 table check: hat U Lambda(empty) = 8.5028 vs a(n-1)/2 = 8.4964; hat D Lambda(empty) = 9.4897 vs a(n+1)/2 = 9.4960
+[6] monotone test functions (all supported on odd x; '<=': inequality holds):
+    f                       mu    I(f)  S1  S2  <UE,f>/n  <DE,f>/n <L,f>/2mu  |err|/(sqrtI n^-2/7 logn)
+    thr|x|>=7           0.4641   1.495  <=  <=   -0.0024   -0.0012    1.0048                     0.0029
+    thr|x|>=9           0.3427   2.169  <=  <=   -0.0011   -0.0041    0.9979                     0.0008
+    thr|x|>=11          0.1573   1.798  <=  <=   -0.0042   -0.0029    1.0242                     0.0045
+    thr|x|>=13          0.0359   0.638  <=  <=   -0.0017   -0.0016    1.0467                     0.0033
+    x>=3N/4             0.1250   0.750  <=  <=   -0.0000   -0.0002    0.9983                     0.0004
+    x>=N/2+N/8          0.1875   1.000  <=  <=    0.0001   -0.0004    0.9989                     0.0003
+    weighted-thr        0.2648   2.056  <=  <=   -0.0013    0.0003    0.9965                     0.0010
+    tribes(w=4)         0.1138   1.051  <=  <=   -0.0003   -0.0003    0.9963                     0.0006
+    rand-4DNF           0.3721   1.845  <=  <=    0.0005   -0.0015    0.9987                     0.0006
+    subcube{1,5,n-1}    0.0625   0.500  <=  <=   -0.0008   -0.0007    0.9837                     0.0023
+    maj(high half)      0.2500   1.730  <=  <=   -0.0004   -0.0004    0.9994                     0.0002
+    low-bit DNF         0.3418   1.527  <=  <=   -0.0002   -0.0001    0.9994                     0.0003
+    sparse thr          0.0032   0.079  <=  <=   -0.0006    0.0003    1.0794                     0.0014
+    odd (f=x_0)         0.5000   1.000  <=  <=    0.0003   -0.0004    0.9995                     0.0004
+    exact E[f|x|] = (n/2)mu + I/4 and Inf_0 = 2mu; tail <= I/(4(m+1)) (m in [2, 3, 4, 6]); I <= 2 sqrt(n mu(1-mu)); level-1 <= 6 mu^2 ln(1/mu); low/high split bounds (U and D) at m=3: all OK
+[6b] pair sums T(j,k) = sum_(u+h<N) Lambda(u)Lambda(u+h), h = 2^k - 2^j: max_(j=0) T = 78.5 (odd h);  over 1<=j<k<n: max T/(N-h) = 4.676, min T/(N-h) = 1.295, max T/((N-h) g) = 1.355, min T/((N-h) g) = 1.288;  (1/N) avg_(all pairs) T = 1.821
+    (elapsed 7.2s)
+
+=== n = 22  (N = 4194304) ===
+[5] a = hat Lambda(empty) = 1.000032;  beta = hat Lambda({0}) + a = 6.941e-06 (exact 2^(1-n)(n-1)log2 = 6.941e-06)
+    eta(k) := sum_{1<=|S|<=k, S != {0}} hat Lambda(S)^2 for k = 1..: 1.62e-05, 2.65e-04, 2.93e-03, 1.83e-02, 7.60e-02, 2.54e-01, 6.69e-01, 1.47e+00
+    ||U Lambda||_2 / n = 0.9023,  ||D Lambda||_2 / n = 0.9205  (normalized L2; ||U Lambda||_1/n = 0.4773)
+    level<=2 table check: hat U Lambda(empty) = 10.4995 vs a(n-1)/2 = 10.5003; hat D Lambda(empty) = 11.5012 vs a(n+1)/2 = 11.5004
+[6] monotone test functions (all supported on odd x; '<=': inequality holds):
+    f                       mu    I(f)  S1  S2  <UE,f>/n  <DE,f>/n <L,f>/2mu  |err|/(sqrtI n^-2/7 logn)
+    thr|x|>=9           0.4527   1.682  <=  <=   -0.0001   -0.0009    1.0015                     0.0008
+    thr|x|>=11          0.3341   2.350  <=  <=   -0.0014   -0.0016    1.0071                     0.0024
+    thr|x|>=13          0.1659   2.014  <=  <=   -0.0015   -0.0024    1.0092                     0.0017
+    thr|x|>=15          0.0473   0.871  <=  <=   -0.0016   -0.0001    1.0119                     0.0009
+    x>=3N/4             0.1250   0.750  <=  <=    0.0001   -0.0000    1.0004                     0.0001
+    x>=N/2+N/8          0.1875   1.000  <=  <=    0.0000    0.0000    1.0003                     0.0001
+    weighted-thr        0.2654   2.009  <=  <=    0.0003   -0.0002    1.0010                     0.0003
+    tribes(w=4)         0.1379   1.241  <=  <=    0.0000   -0.0000    1.0003                     0.0000
+    rand-4DNF           0.4151   1.777  <=  <=    0.0000   -0.0001    0.9994                     0.0003
+    subcube{1,5,n-1}    0.0625   0.500  <=  <=   -0.0000   -0.0001    0.9992                     0.0001
+    maj(high half)      0.2500   1.854  <=  <=    0.0001    0.0002    1.0009                     0.0003
+    low-bit DNF         0.3418   1.527  <=  <=    0.0001    0.0000    1.0003                     0.0001
+    sparse thr          0.0018   0.052  <=  <=    0.0002    0.0002    0.9140                     0.0011
+    odd (f=x_0)         0.5000   1.000  <=  <=   -0.0000    0.0000    1.0000                     0.0000
+    exact E[f|x|] = (n/2)mu + I/4 and Inf_0 = 2mu; tail <= I/(4(m+1)) (m in [2, 3, 4, 6]); I <= 2 sqrt(n mu(1-mu)); level-1 <= 6 mu^2 ln(1/mu); low/high split bounds (U and D) at m=3: all OK
+[6b] pair sums T(j,k) = sum_(u+h<N) Lambda(u)Lambda(u+h), h = 2^k - 2^j: max_(j=0) T = 99.4 (odd h);  over 1<=j<k<n: max T/(N-h) = 4.622, min T/(N-h) = 1.314, max T/((N-h) g) = 1.333, min T/((N-h) g) = 1.311;  (1/N) avg_(all pairs) T = 1.933
+    (elapsed 62.2s)
+
+[7] Romanoff averages, g(r) = prod_(p | 2^r-1) (p-1)/(p-2), bracket from primes <= 200000 (bracket checked against exact factorization for r <= 40):
+    R =    10: (1/R) sum_(r<=R) g(r) in [1.76693, 1.76694];  max_(r<=R) g(r) <= 2.8445 (at r = 8)
+    R =    50: (1/R) sum_(r<=R) g(r) in [1.89096, 1.89098];  max_(r<=R) g(r) <= 3.8915 (at r = 36)
+    R =   100: (1/R) sum_(r<=R) g(r) in [1.91452, 1.91455];  max_(r<=R) g(r) <= 4.2294 (at r = 60)
+    R =   500: (1/R) sum_(r<=R) g(r) in [1.92989, 1.93004];  max_(r<=R) g(r) <= 5.0990 (at r = 360)
+    R =  1000: (1/R) sum_(r<=R) g(r) in [1.93334, 1.93362];  max_(r<=R) g(r) <= 5.1901 (at r = 720)
+    R =  2000: (1/R) sum_(r<=R) g(r) in [1.93490, 1.93545];  max_(r<=R) g(r) <= 5.2866 (at r = 1260)
+    n =    20: average over 1<=j<k<n of g(k-j) <= 1.7574
+    n =    24: average over 1<=j<k<n of g(k-j) <= 1.7801
+    n =    40: average over 1<=j<k<n of g(k-j) <= 1.8319
+    n =   100: average over 1<=j<k<n of g(k-j) <= 1.8870
+    n =  1000: average over 1<=j<k<n of g(k-j) <= 1.9298
+
+SUMMARY: ALL CHECKS PASSED
+
+real	1m14.652s
+user	0m53.989s
+sys	0m3.845s

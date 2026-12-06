@@ -1,0 +1,57 @@
+theta = sqrt(2 ln 4) = 1.665109
+
+== EXACT single-block checks ==
+L= 4 floor(T)=3  min_k p_k^2 = 1 = 1.000000  (>=1/2: True)  max|S_k| = 4 <= floor(T)+1 = 4
+       Gram matrix E[f_i f_j]: max |off-diagonal| = 0 (exact), diagonal = p_k^2 exactly: True
+L= 6 floor(T)=4  min_k p_k^2 = 15/16 = 0.937500  (>=1/2: True)  max|S_k| = 5 <= floor(T)+1 = 5
+       Gram matrix E[f_i f_j]: max |off-diagonal| = 0 (exact), diagonal = p_k^2 exactly: True
+L= 8 floor(T)=4  min_k p_k^2 = 55/64 = 0.859375  (>=1/2: True)  max|S_k| = 5 <= floor(T)+1 = 5
+       Gram matrix E[f_i f_j]: max |off-diagonal| = 0 (exact), diagonal = p_k^2 exactly: True
+L=10 floor(T)=5  min_k p_k^2 = 59/64 = 0.921875  (>=1/2: True)  max|S_k| = 6 <= floor(T)+1 = 6
+       Gram matrix E[f_i f_j]: max |off-diagonal| = 0 (exact), diagonal = p_k^2 exactly: True
+L=12 floor(T)=5  min_k p_k^2 = 445/512 = 0.869141  (>=1/2: True)  max|S_k| = 6 <= floor(T)+1 = 6
+       Gram matrix E[f_i f_j]: max |off-diagonal| = 0 (exact), diagonal = p_k^2 exactly: True
+L=14 floor(T)=6  min_k p_k^2 = 1813/2048 = 0.885254  (>=1/2: True)  max|S_k| = 7 <= floor(T)+1 = 7
+       Gram matrix E[f_i f_j]: max |off-diagonal| = 0 (exact), diagonal = p_k^2 exactly: True
+L=16 floor(T)=6  min_k p_k^2 = 13867/16384 = 0.846375  (>=1/2: True)  max|S_k| = 7 <= floor(T)+1 = 7
+L=18 floor(T)=7  min_k p_k^2 = 14777/16384 = 0.901917  (>=1/2: True)  max|S_k| = 8 <= floor(T)+1 = 8
+L=20 floor(T)=7  min_k p_k^2 = 14301/16384 = 0.872864  (>=1/2: True)  max|S_k| = 8 <= floor(T)+1 = 8
+L=24 floor(T)=8  min_k p_k^2 = 3658149/4194304 = 0.872171  (>=1/2: True)  max|S_k| = 9 <= floor(T)+1 = 9
+L=30 floor(T)=9  min_k p_k^2 = 58864091/67108864 = 0.877143  (>=1/2: True)  max|S_k| = 10 <= floor(T)+1 = 10
+L=40 floor(T)=10  min_k p_k^2 = 230517863873/274877906944 = 0.838619  (>=1/2: True)  max|S_k| = 11 <= floor(T)+1 = 11
+
+== Ratio: Rademacher side / phi side, m = 2^L blocks, x_{R,k} = p_k e_R in l_inf^m ==
+ L    m        phi-side E max|S_L|  bound floor(T)+1   Rad-side (NUMERICAL)  proven lower   ratio   ratio/sqrtL  proven 0.1677
+ 6       64      4.98392            5                 5.71338           3.78992    1.1464    0.4680       0.1677
+ 8      256      5.00000            5                 7.61308           4.97635    1.5226    0.5383       0.1677
+10     1024      6.00000            6                 9.62929           6.25268    1.6049    0.5075       0.1677
+12     4096      6.00000            6                11.50099           7.43006    1.9168    0.5533       0.1677
+14    16384      7.00000            7                13.54768           8.72535    1.9354    0.5173       0.1677
+16    65536      7.00000            7                15.41414           9.90153    2.2020    0.5505       0.1677
+18   262144      8.00000            8                17.49382          11.22075    2.1867    0.5154       0.1677
+20  1048576      8.00000            8                19.36654          12.40189    2.4208    0.5413       0.1677
+
+== psi_2 Orlicz norms (m = 1, real coefficients), proven bound 4/sqrt(3) = 2.3094 ==
+  L= 8 all ones    ||sum a_k phi_k||_psi2 / |a|_2 = 1.4010
+  L= 8 e_last      ||sum a_k phi_k||_psi2 / |a|_2 = 1.2279
+  L= 8 gaussian 0  ||sum a_k phi_k||_psi2 / |a|_2 = 1.4857
+  L= 8 gaussian 1  ||sum a_k phi_k||_psi2 / |a|_2 = 1.5037
+  L= 8 gaussian 2  ||sum a_k phi_k||_psi2 / |a|_2 = 1.4405
+  L=12 all ones    ||sum a_k phi_k||_psi2 / |a|_2 = 1.4028
+  L=12 e_last      ||sum a_k phi_k||_psi2 / |a|_2 = 1.2258
+  L=12 gaussian 0  ||sum a_k phi_k||_psi2 / |a|_2 = 1.4863
+  L=12 gaussian 1  ||sum a_k phi_k||_psi2 / |a|_2 = 1.4393
+  L=12 gaussian 2  ||sum a_k phi_k||_psi2 / |a|_2 = 1.5454
+
+== Proposition D: mixture with prob delta of independent signs (Sidon constant <= 1 for real coefficients) ==
+  L=10  A=9.6293  B=6  delta=B/A=0.6231  ratio=1.1656  ratio/sqrtL=0.3686  (proven >= A/(2B) = 0.8024)
+  L=14  A=13.5477  B=7  delta=B/A=0.5167  ratio=1.3048  ratio/sqrtL=0.3487  (proven >= A/(2B) = 0.9677)
+  L=18  A=17.4938  B=8  delta=B/A=0.4573  ratio=1.4175  ratio/sqrtL=0.3341  (proven >= A/(2B) = 1.0934)
+  L=20  A=19.3665  B=8  delta=B/A=0.4131  ratio=1.5255  ratio/sqrtL=0.3411  (proven >= A/(2B) = 1.2104)
+
+constant check: (1-1/e)/sqrt2 = 0.446977; /(theta+1) = 0.167714; /theta = 0.268437
+psi2 constants: real 4/sqrt3 = 2.309401 ; complex sqrt(128/15) = 2.921187
+Lemma P: binom(2k,k) >= 2^k checked exactly for k <= 2000; b = 1/2
+Prop A: C0 real/real = sqrt(8/3) = 1.632993 ; real system, complex coeff = sqrt(64/15) = 2.065591 ; complex system = 4/sqrt3 = 2.309401
+Lemma P sanity (NUMERICAL): symmetric 3-point laws {0, +-y} with E e^{Y^2} <= 2: max log E e^{lam Y}/(lam^2/2) = 0.6819 (<= 1)
+Thm B: 2 exp(-(theta-1/4)^2/2) = 0.734827  (must be <= 3/4)

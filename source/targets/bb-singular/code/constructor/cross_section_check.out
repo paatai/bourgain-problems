@@ -1,0 +1,17 @@
+(A) identity sum_s nu_s(xi) M_s xi = 0 on random integer data
+    True
+(B) bidiagonal tuple: nu_s = +- xi1^(s-1) xi2^(m+1-s)
+    True
+(C) hyperplane restrictions of H (n=3) and O (n=7): nu dependent; perturbation: independent
+    n=3: rank(nu coefficients) = 3 (dependent iff < 4); perturbed: 4
+    n=7: rank(nu coefficients) = 7 (dependent iff < 8); perturbed: 8
+(D) certificates r(n) <= max(n#n, n+1), n = 2..9, via the Key Lemma
+  C + one matrix: n=2, d=3: eps=1/3, eps^2*sum||B||_F^2 = 4/9 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(2) <= 3
+  H restricted: n=3, d=4: eps=1/3, eps^2*sum||B||_F^2 = 2/3 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(3) <= 4
+  H + one matrix: n=4, d=5: eps=1/3, eps^2*sum||B||_F^2 = 8/9 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(4) <= 5
+  O restricted: n=5, d=8: eps=1/4, eps^2*sum||B||_F^2 = 3/4 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(5) <= 8
+  O restricted: n=6, d=8: eps=1/4, eps^2*sum||B||_F^2 = 13/16 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(6) <= 8
+  O restricted: n=7, d=8: eps=1/4, eps^2*sum||B||_F^2 = 7/8 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(7) <= 8
+  O + one matrix: n=8, d=9: eps=1/5, eps^2*sum||B||_F^2 = 16/25 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(8) <= 9
+  Spin(9) map restricted: n=9, d=16: eps=1/5, eps^2*sum||B||_F^2 = 24/25 < 1 so (N) holds; nu independent for all subtuples (1..n,k): span is (N)+(S) -> r(9) <= 16
+ALL VALID

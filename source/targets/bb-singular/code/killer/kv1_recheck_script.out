@@ -1,0 +1,20 @@
+division algebra + one integer matrix: n=2: 3 rational singular matrices spanning a (5.29) space: True
+restriction of H perturbed, q^2=169>122: n=3: 4 rational singular matrices spanning a (5.29) space: True
+division algebra + one integer matrix: n=4: 5 rational singular matrices spanning a (5.29) space: True
+restriction of O perturbed, q^2=900>810: n=5: 8 rational singular matrices spanning a (5.29) space: True
+restriction of O perturbed, q^2=1225>1106: n=6: 8 rational singular matrices spanning a (5.29) space: True
+restriction of O perturbed, q^2=1681>1554: n=7: 8 rational singular matrices spanning a (5.29) space: True
+division algebra + one integer matrix: n=8: 9 rational singular matrices spanning a (5.29) space: True
+Spin(9) map restricted to a coordinate 9-space: n=9: 16 rational singular matrices spanning a (5.29) space: True
+script verdicts: [True, True, True, True, True, True, True, True]
+[division algebra + one integer matrix] n=2 r=3: composition identity True; sum||L-L0||_F^2 = 0.0000 < 1: True; #S=3, all det S_k = 0: True; rank S = 3, rank L = 3, rank [S;L] = 3; ranks of S_k = [1, 1, 1]; numerical min sigma_min = 1.0000 -> OK
+[restriction of H perturbed, q^2=169>122] n=3 r=4: composition identity True; sum||L-L0||_F^2 = 0.7219 < 1: True; #S=4, all det S_k = 0: True; rank S = 4, rank L = 4, rank [S;L] = 4; ranks of S_k = [2, 2, 2, 2]; numerical min sigma_min = 0.5854 -> OK
+[division algebra + one integer matrix] n=4 r=5: composition identity True; sum||L-L0||_F^2 = 0.0000 < 1: True; #S=5, all det S_k = 0: True; rank S = 5, rank L = 5, rank [S;L] = 5; ranks of S_k = [3, 3, 3, 3, 3]; numerical min sigma_min = 1.0000 -> OK
+[restriction of O perturbed, q^2=900>810] n=5 r=8: composition identity True; sum||L-L0||_F^2 = 0.9000 < 1: True; #S=8, all det S_k = 0: True; rank S = 8, rank L = 8, rank [S;L] = 8; ranks of S_k = [4, 4, 4, 4, 4, 4, 4, 4]; numerical min sigma_min = 0.6887 -> OK
+[restriction of O perturbed, q^2=1225>1106] n=6 r=8: composition identity True; sum||L-L0||_F^2 = 0.9029 < 1: True; #S=8, all det S_k = 0: True; rank S = 8, rank L = 8, rank [S;L] = 8; ranks of S_k = [5, 5, 5, 5, 5, 5, 5, 5]; numerical min sigma_min = 0.7783 -> OK
+[restriction of O perturbed, q^2=1681>1554] n=7 r=8: composition identity True; sum||L-L0||_F^2 = 0.9244 < 1: True; #S=8, all det S_k = 0: True; rank S = 8, rank L = 8, rank [S;L] = 8; ranks of S_k = [6, 6, 6, 6, 6, 6, 6, 6]; numerical min sigma_min = 0.7550 -> OK
+[division algebra + one integer matrix] n=8 r=9: composition identity True; sum||L-L0||_F^2 = 0.0000 < 1: True; #S=9, all det S_k = 0: True; rank S = 9, rank L = 9, rank [S;L] = 9; ranks of S_k = [7, 7, 7, 7, 7, 7, 7, 7, 7]; numerical min sigma_min = 1.0000 -> OK
+[Spin(9) map restricted to a coordinate 9-space] n=9 r=16: composition identity True; sum||L-L0||_F^2 = 0.0000 < 1: True; #S=16, all det S_k = 0: True; rank S = 16, rank L = 16, rank [S;L] = 16; ranks of S_k = [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; numerical min sigma_min = 1.0000 -> OK
+(n,m,l)=(3,4,5): elliptic, and the lines A(xi)[V]^perp span Q^5, so canceling: True
+[rect (3,4,5)] ellipticity (composition on first 4 comps): True; perp lines span Q^5 after 5 random xi: True
+INDEPENDENT RECHECK: ALL OK

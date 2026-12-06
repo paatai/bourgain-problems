@@ -1,0 +1,13 @@
+(a) n=22: per-pair sums 2^-n sum_z Lam(z) Lam(z+2^k-2^j)
+   j= 1 k= 2 (k-j= 1): 1.3326   2C_2 F(k-j) = 1.3203
+   j= 3 k= 4 (k-j= 1): 1.3192   2C_2 F(k-j) = 1.3203
+   j= 5 k= 9 (k-j= 4): 3.5291   2C_2 F(k-j) = 3.5209
+   j= 2 k=14 (k-j=12): 4.6111   2C_2 F(k-j) = 4.6091
+   j= 1 k=13 (k-j=12): 4.6041   2C_2 F(k-j) = 4.6091
+   j= 6 k=18 (k-j=12): 4.6174   2C_2 F(k-j) = 4.6091
+   j= 0 k= 5 (k-j= 5): 0.0000   2C_2 F(k-j) = 0.0000
+   j= 0 k=11 (k-j=11): 0.0000   2C_2 F(k-j) = 0.0000
+   j= 4 k=16 (k-j=12): 4.6084   2C_2 F(k-j) = 4.6091
+   sum over j != k of the pair sums / n^2 = 1.9364
+(b) max_S |hatLam'(S) - (-1)^|S-0| hatLam(S)| = 6.280e-06 (n 2^-n = 5.245e-06)
+    max over odd y of |D(Lam')(2^n - y) - U Lam(y) + Lam(y-1)| = 0.000e+00

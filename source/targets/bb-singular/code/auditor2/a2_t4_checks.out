@@ -1,0 +1,15 @@
+(1) n o n = 2^ceil(log2 n), n<=64: True; definition == F2-polynomial computation (n,m<=24): True
+    4o6, 3o4, 3o3, 5o5 = (8, 4, 4, 8) (expected (8, 4, 4, 8))
+    Thm B(iv): n o m = n+m-1 iff C(n+m-2,n-1) odd, n,m<=64: True
+    Thm B(vi) consistency: n <= rho(m) => n o m = m, m<=128: True
+    max(n o m, m+1) for (n,m) = [((2, 5), 6), ((2, 6), 7), ((3, 4), 5), ((4, 3), 4), ((4, 6), 8), ((5, 9), 13), ((8, 7), 8), ((9, 9), 16)]
+(2) Adem table re-parsed from /agent/work/bbsing/adem1971.txt: matches embedded values and stars: True
+    every CONSTRUCTOR row (n=2..33) equals max(HS, Davis+2) / Adem (or 2n-2 at n=33), and every unstarred Adem entry equals the lower bound: True
+    Davis, P^24: largest nonimmersion R^37 [AG] (so (Imm) gives 25#25 >= 39); Cassese Table 2 lists 25#25 >= 40
+(3) Dominguez-Lam Prop. 6.2 improves Adem's diagonal bounds at n -> new upper bound: {29: 51, 27: 49}
+    CONSTRUCTOR uses 27#27 <= 50 and 29#29 <= 52; Cassese Table 2 upper bounds: 27 -> 49, 29 -> 51
+    Cassese vs CONSTRUCTOR lower bounds, n=25..31: 25: 40 vs 39, 26: 42 vs 47, 27: 46 vs 47, 28: 46 vs 47, 29: 47 vs 48, 30: 47 vs 48, 31: 47 vs 48
+(4) Cor 8.1 arithmetic (n<=20000, n != 1 mod 8): True; table upper bounds <= 2n-2 for 3<=n<=33: True; (2^k+1) o (2^k+1) = 2^(k+1), k<=11: True
+(5) Cor 8.2 chain for 2 <= N <= 2000000: True (smallest slack 8.000 at N=2); 2n - 6 log2 n - 4 <= r(n) lower bounds of the table: True
+(6) Cor 8.3: k <= 10000 passing the KO-divisibility test: [1, 2, 3, 6, 7] (expected [1, 2, 3, 6, 7]); phi(8..15) = [4, 5, 6, 6, 7, 7, 7, 7]
+ALL VALID

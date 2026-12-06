@@ -1,0 +1,27 @@
+(a) SYMBOLIC Gaussian-trick constants
+   real      t/sigma = 2*sqrt(6)/3 = 1.632993161855452
+   complex   t/sigma = 8*sqrt(15)/15 = 2.065591117977289
+   full-prox t/sigma = 4*sqrt(3)/3 = 2.309401076758503
+   Lemma A3 (sigma = sqrt2 |a|): real 2.309401, complex 2.921187  (CONSTRUCTOR: 2.3094, 2.9212)
+   Pisier '<= e' normalisation: real 2.150830, complex 2.854691  (CONSTRUCTOR: 2.1509, 2.8547)
+
+(b) endpoint convexity of g(x) = -(1/4)[ln(1-x) + ln(1-c+x)] on [0,c]
+   max_c [max_x g - max(g(0), g(c))] = 0.000e+00  (<= 0 up to rounding)
+
+(c) Lemma A3 MGF bound: sup_{a,lam} log E exp(lam <a,phi>)/(lam^2 |a|^2)  (claim <= 1)
+   L= 6 m=1 floor(T)=4 min p^2=0.9375 : sup = 0.5001
+   L= 8 m=1 floor(T)=4 min p^2=0.8594 : sup = 0.5001
+   L=10 m=1 floor(T)=5 min p^2=0.9219 : sup = 0.5001
+   L=12 m=1 floor(T)=5 min p^2=0.8691 : sup = 0.5001
+   L= 6 m=2 floor(T)=4 min p^2=0.9375 : sup = 0.5001
+   L= 7 m=2 floor(T)=4 min p^2=0.9375 : sup = 0.5001
+
+(d) adversarial psi_2 norm ratios (Luxemburg, E exp(|f|^2/t^2) <= 2)
+   L= 6 m=1 : worst real-coeff ratio found 1.5085 (<= 2.3094) ; complex-coeff 1.5085 (<= 2.9212)
+   L= 8 m=1 : worst real-coeff ratio found 1.5491 (<= 2.3094) ; complex-coeff 1.5491 (<= 2.9212)
+   L=10 m=1 : worst real-coeff ratio found 1.5590 (<= 2.3094) ; complex-coeff 1.5590 (<= 2.9212)
+   L=12 m=1 : worst real-coeff ratio found 1.5831 (<= 2.3094) ; complex-coeff 1.5830 (<= 2.9212)
+   L= 6 m=2 : worst real-coeff ratio found 1.5624 (<= 2.3094) ; complex-coeff 1.5624 (<= 2.9212)
+
+(e) Lemma P on random symmetric discrete laws with E exp(Y^2) = 2 (s = 1)
+   sup log E cosh(lam Y) / (lam^2/2) over 3000 random laws and lam grid = 0.6930 (claim <= 1)

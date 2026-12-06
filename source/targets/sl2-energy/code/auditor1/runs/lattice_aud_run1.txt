@@ -1,0 +1,40 @@
+N=10 #S_N=580 E(S_N)=2435844 E/#S^2=7.2409  max_{M!=0} r(M)=63 (=6.300 N) at M=(-2,-2,0,-2) det=4; max r over det M notin{0,4}: 44 (=4.400 N)
+  generic M (det notin {0,4}): pairs checked=662116, pairs with det(g1-g2)=0: 0 (must be 0)
+  det M = 0 (M!=0): pairs with det(g1-g2)=0: 38128;  det M = 4: 46440
+  Lemma 5.1: max r(M) = 63 <= 4N*T+6N = 5820 with T = max_{n<=13N^4} tau(n) = 144: OK
+N=14 #S_N=1156 E(S_N)=10337412 E/#S^2=7.7356  max_{M!=0} r(M)=109 (=7.786 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 68 (=4.857 N)
+  generic M (det notin {0,4}): pairs checked=3087268, pairs with det(g1-g2)=0: 0 (must be 0)
+  det M = 0 (M!=0): pairs with det(g1-g2)=0: 126704;  det M = 4: 147400
+  Lemma 5.1: max r(M) = 109 <= 4N*T+6N = 11284 with T = max_{n<=13N^4} tau(n) = 200: OK
+N=20 #S_N=2356 E(S_N)=45261972 E/#S^2=8.1542  max_{M!=0} r(M)=161 (=8.050 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 120 (=6.000 N)
+  generic M (det notin {0,4}): pairs checked=14641620, pairs with det(g1-g2)=0: 0 (must be 0)
+  det M = 0 (M!=0): pairs with det(g1-g2)=0: 411232;  det M = 4: 462560
+  Lemma 5.1: max r(M) = 161 <= 4N*T+6N = 23160 with T = max_{n<=13N^4} tau(n) = 288: OK
+N=28 #S_N=4756 E(S_N)=193276980 E/#S^2=8.5447  max_{M!=0} r(M)=257 (=9.179 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 192 (=6.857 N)
+  generic M (det notin {0,4}): pairs checked=66349620, pairs with det(g1-g2)=0: 0 (must be 0)
+  det M = 0 (M!=0): pairs with det(g1-g2)=0: 1261344;  det M = 4: 1384800
+  Lemma 5.1: max r(M) = 257 <= 4N*T+6N = 48552 with T = max_{n<=13N^4} tau(n) = 432: OK
+N=36 #S_N=7700 E(S_N)=516551508 E/#S^2=8.7123  max_{M!=0} r(M)=353 (=9.806 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 264 (=7.333 N)
+  generic M (det notin {0,4}): pairs checked=182392420, pairs with det(g1-g2)=0: 0 (must be 0)
+  det M = 0 (M!=0): pairs with det(g1-g2)=0: 2742016;  det M = 4: 2965568
+  Lemma 5.1: max r(M) = 353 <= 4N*T+6N = 83160 with T = max_{n<=13N^4} tau(n) = 576: OK
+N=44 #S_N=11636 E(S_N)=1203390132 E/#S^2=8.8879  max_{M!=0} r(M)=441 (=10.023 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 336 (=7.636 N)
+  generic M (det notin {0,4}): pairs checked=434416324, pairs with det(g1-g2)=0: 0 (must be 0)
+  det M = 0 (M!=0): pairs with det(g1-g2)=0: 5278656;  det M = 4: 5648160
+  Lemma 5.1: max r(M) = 441 <= 4N*T+6N = 118536 with T = max_{n<=13N^4} tau(n) = 672: OK
+N=30 L=21 (kappa=0.1049) #S_N=5156 #X''=5156 #X_BK=5156 #(X''\X_BK)=0  Lemma3.3 bound=1.620e+07  #X''/(N L log2 N)=1.6679
+N=30 L=10 (kappa=0.3230) #S_N=5156 #X''=5140 #X_BK=5156 #(X''\X_BK)=0  Lemma3.3 bound=7.712e+06  #X''/(N L log2 N)=3.4917
+N=30 L=5 (kappa=0.5268) #S_N=5156 #X''=3636 #X_BK=5004 #(X''\X_BK)=0  Lemma3.3 bound=3.856e+06  #X''/(N L log2 N)=4.9400
+N=64 L=16 (kappa=0.3333) #S_N=24852 #X''=24004 #X_BK=24796 #(X''\X_BK)=0  Lemma3.3 bound=3.120e+07  #X''/(N L log2 N)=3.9069
+N=64 L=8 (kappa=0.5000) #S_N=24852 #X''=16628 #X_BK=23032 #(X''\X_BK)=0  Lemma3.3 bound=1.560e+07  #X''/(N L log2 N)=5.4128
+N=125 L=25 (kappa=0.3333) #S_N=93508 #X''=88068 #X_BK=92960 #(X''\X_BK)=0  Lemma3.3 bound=1.083e+08  #X''/(N L log2 N)=4.0457
+N=125 L=11 (kappa=0.5034) #S_N=93508 #X''=51284 #X_BK=81688 #(X''\X_BK)=0  Lemma3.3 bound=4.767e+07  #X''/(N L log2 N)=5.3544
+N=216 L=36 (kappa=0.3333) #S_N=279156 #X''=255300 #X_BK=276000 #(X''\X_BK)=0  Lemma3.3 bound=2.963e+08  #X''/(N L log2 N)=4.2337
+N=216 L=15 (kappa=0.4962) #S_N=279156 #X''=141684 #X_BK=228800 #(X''\X_BK)=0  Lemma3.3 bound=1.234e+08  #X''/(N L log2 N)=5.6390
+N=343 L=49 (kappa=0.3333) #S_N=706788 #X''=621364 #X_BK=693916 #(X''\X_BK)=0  Lemma3.3 bound=6.892e+08  #X''/(N L log2 N)=4.3897
+N=12 #S_N=788 pairs with det(A-B)=0: 12544; violations of |A-B|^2>=max sigma^2: 0; of transposed form: 0; equality cases: 864; min |A-B|^2/max(sigma^2) = 1.0000
+N=20 #S_N=2356 pairs with det(A-B)=0: 51328; violations of |A-B|^2>=max sigma^2: 0; of transposed form: 0; equality cases: 2512; min |A-B|^2/max(sigma^2) = 1.0000
+N=30 #S_N=5156 pairs with det(A-B)=0: 137112; violations of |A-B|^2>=max sigma^2: 0; of transposed form: 0; equality cases: 5424; min |A-B|^2/max(sigma^2) = 1.0000
+N=25 #S_N=3700 E(S_N)=114881748 E/#S^2=8.3917  max_{M!=0} r(M)=209 (=8.360 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 160 (=6.400 N)
+N=40 #S_N=9460 E(S_N)=786888180 E/#S^2=8.7929  max_{M!=0} r(M)=393 (=9.825 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 304 (=7.600 N)
+N=50 #S_N=14788 E(S_N)=1955586372 E/#S^2=8.9425  max_{M!=0} r(M)=485 (=9.700 N) at M=(-2,0,0,-2) det=4; max r over det M notin{0,4}: 392 (=7.840 N)

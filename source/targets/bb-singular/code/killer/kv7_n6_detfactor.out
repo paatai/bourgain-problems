@@ -1,0 +1,4 @@
+n=6 non-generated U=W : det|_V = -1 * (c0**2 + c2**2)^1 * (c0**2 + c1**2 + c2**2 + c3**2 + c4**2 + c5**2 + c6**2 + c7**2)^2
+n=6 generated : det|_V = -1 * (c0*c7 - c2*c6)^1 * (c0**2 + c1**2 + c2**2 + c3**2 + c4**2 + c5**2 + c6**2 + c7**2)^2
+n=5 generated (kv2 pair) : det|_V = -1 * (c0**2 + c1**2 + c2**2 + c3**2 + c4**2 + c5**2 + c6**2 + c7**2)^1 * (c0**2*c7 + c0*c1*c3 - c0*c4*c5 - c1*c2*c5 + c2**2*c7 - c2*c3*c4)^1
+n=7 hyperplanes (never generated) : det|_V = 1 * (c7)^1 * (c0**2 + c1**2 + c2**2 + c3**2 + c4**2 + c5**2 + c6**2 + c7**2)^3

@@ -1,0 +1,46 @@
+Prop. A vs exact sup over monotone F (ratio must be <= 1)
+  m= 6 uniform              sup_F LHS=1.37354  min_delta RHS=3.02199 (delta=0.0001)  ratio=0.4545
+  m= 6 sparse_heavy         sup_F LHS=0.89673  min_delta RHS=2.52210 (delta=0.2650)  ratio=0.3555
+  m= 6 pareto               sup_F LHS=1.64795  min_delta RHS=5.35566 (delta=0.1450)  ratio=0.3077
+  m= 6 lambda_odd(n=m+1)    sup_F LHS=0.31730  min_delta RHS=0.94073 (delta=0.0001)  ratio=0.3373
+  m= 6 1+0.9*(2Maj-1)       sup_F LHS=0.40605  min_delta RHS=0.42758 (delta=0.0001)  ratio=0.9497
+  m= 6 1+0.9*w_{1}          sup_F LHS=0.45000  min_delta RHS=0.45010 (delta=0.0001)  ratio=0.9998
+  m= 6 1+w_[m] (parity)     sup_F LHS=0.15625  min_delta RHS=0.48808 (delta=0.0844)  ratio=0.3201
+  m= 6 point mass           sup_F LHS=0.98438  min_delta RHS=2.42367 (delta=0.5655)  ratio=0.4062
+  m= 8 uniform              sup_F LHS=0.90445  min_delta RHS=3.09590 (delta=0.0001)  ratio=0.2921
+  m= 8 sparse_heavy         sup_F LHS=0.60889  min_delta RHS=1.92058 (delta=0.3137)  ratio=0.3170
+  m= 8 pareto               sup_F LHS=0.99084  min_delta RHS=4.13706 (delta=0.2139)  ratio=0.2395
+  m= 8 lambda_odd(n=m+1)    sup_F LHS=0.40775  min_delta RHS=1.25100 (delta=0.0442)  ratio=0.3259
+  m= 8 1+0.9*(2Maj-1)       sup_F LHS=0.41635  min_delta RHS=0.43298 (delta=0.0001)  ratio=0.9616
+  m= 8 1+0.9*w_{1}          sup_F LHS=0.45000  min_delta RHS=0.45012 (delta=0.0001)  ratio=0.9997
+  m= 8 1+w_[m] (parity)     sup_F LHS=0.13672  min_delta RHS=0.47189 (delta=0.0951)  ratio=0.2897
+  m= 8 point mass           sup_F LHS=0.99609  min_delta RHS=3.48483 (delta=0.5821)  ratio=0.2858
+  m=10 uniform              sup_F LHS=0.84338  min_delta RHS=2.98852 (delta=0.0001)  ratio=0.2822
+  m=10 sparse_heavy         sup_F LHS=0.84246  min_delta RHS=2.69438 (delta=0.2638)  ratio=0.3127
+  m=10 pareto               sup_F LHS=1.17710  min_delta RHS=6.03972 (delta=0.2733)  ratio=0.1949
+  m=10 lambda_odd(n=m+1)    sup_F LHS=0.37974  min_delta RHS=1.44601 (delta=0.1011)  ratio=0.2626
+  m=10 1+0.9*(2Maj-1)       sup_F LHS=0.42275  min_delta RHS=0.43630 (delta=0.0001)  ratio=0.9689
+  m=10 1+0.9*w_{1}          sup_F LHS=0.45000  min_delta RHS=0.45014 (delta=0.0001)  ratio=0.9997
+  m=10 1+w_[m] (parity)     sup_F LHS=0.12305  min_delta RHS=0.45684 (delta=0.0951)  ratio=0.2693
+  m=10 point mass           sup_F LHS=0.99902  min_delta RHS=4.91071 (delta=0.5904)  ratio=0.2034
+  m=12 uniform              sup_F LHS=0.73101  min_delta RHS=3.03865 (delta=0.0001)  ratio=0.2406
+  m=12 sparse_heavy         sup_F LHS=0.84675  min_delta RHS=3.28790 (delta=0.2353)  ratio=0.2575
+  m=12 pareto               sup_F LHS=1.36843  min_delta RHS=8.97102 (delta=0.3042)  ratio=0.1525
+  m=12 lambda_odd(n=m+1)    sup_F LHS=0.40885  min_delta RHS=1.57323 (delta=0.1272)  ratio=0.2599
+  m=12 1+0.9*(2Maj-1)       sup_F LHS=0.42710  min_delta RHS=0.43855 (delta=0.0001)  ratio=0.9739
+  m=12 1+0.9*w_{1}          sup_F LHS=0.45000  min_delta RHS=0.45015 (delta=0.0001)  ratio=0.9997
+  m=12 1+w_[m] (parity)     sup_F LHS=0.11279  min_delta RHS=0.44333 (delta=0.0916)  ratio=0.2544
+  m=12 point mass           sup_F LHS=0.99976  min_delta RHS=6.85395 (delta=0.5952)  ratio=0.1459
+  max ratio = 0.9998
+Exact worst-case error for the true Lambda: max_f |sum Lambda f - 2^{n+1} mu| / 2^n (monotone f, odd support)
+  n= 8: worst error/2^n = 0.2161   (n^-1/2 = 0.3536, ratio 0.611);  maximiser: mu=0.1719, min |y| on support=3
+  n= 9: worst error/2^n = 0.2039   (n^-1/2 = 0.3333, ratio 0.612);  maximiser: mu=0.2578, min |y| on support=3
+  n=10: worst error/2^n = 0.1830   (n^-1/2 = 0.3162, ratio 0.579);  maximiser: mu=0.1416, min |y| on support=5
+  n=11: worst error/2^n = 0.1899   (n^-1/2 = 0.3015, ratio 0.630);  maximiser: mu=0.1802, min |y| on support=5
+  n=12: worst error/2^n = 0.2086   (n^-1/2 = 0.2887, ratio 0.723);  maximiser: mu=0.1721, min |y| on support=5
+  n=13: worst error/2^n = 0.2044   (n^-1/2 = 0.2774, ratio 0.737);  maximiser: mu=0.2097, min |y| on support=6
+  n=14: worst error/2^n = 0.1998   (n^-1/2 = 0.2673, ratio 0.748);  maximiser: mu=0.2615, min |y| on support=6
+  n=15: worst error/2^n = 0.1908   (n^-1/2 = 0.2582, ratio 0.739);  maximiser: mu=0.2898, min |y| on support=6
+  n=16: worst error/2^n = 0.1968   (n^-1/2 = 0.2500, ratio 0.787);  maximiser: mu=0.2491, min |y| on support=6
+  n=17: worst error/2^n = 0.1868   (n^-1/2 = 0.2425, ratio 0.770);  maximiser: mu=0.2932, min |y| on support=7
+time 2.7s

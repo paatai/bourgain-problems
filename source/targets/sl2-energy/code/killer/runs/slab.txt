@@ -1,0 +1,36 @@
+[slab] N=100 norm=F c=0.500  #S=60260  bins: 1257 x 1257 x 13
+[slab] lem:slab window (c/N,c,c/N): ordered pairs=137280  det(A-B)!=0: 0  max|det|=0
+[slab] doubled window (2c/N,2c,2c/N): ordered pairs=270560  max|det|=1
+[slab] F2 kappa=0.3333: pairs (A in S',B in window)=4  min ||A-B||/N^(1-kappa)=1.3461 ok
+[slab] F2 kappa=0.5000: pairs (A in S',B in window)=1792  min ||A-B||/N^(1-kappa)=1.1402 ok
+[slab] F2 kappa=0.6667: pairs (A in S',B in window)=8512  min ||A-B||/N^(1-kappa)=1.0986 ok
+[slab] F2 kappa=0.8000: pairs (A in S',B in window)=23004  min ||A-B||/N^(1-kappa)=1.2589 ok
+[slab] max points of S_N in one bin = 16 (N=100)
+[slab] kappa=0.3333: max points of S'(kappa) in one bin = 1  (N^kappa=4.64)
+[slab] kappa=0.5000: max points of S'(kappa) in one bin = 1  (N^kappa=10.00)
+[slab] kappa=0.6667: max points of S'(kappa) in one bin = 3  (N^kappa=21.54)
+[slab] kappa=0.8000: max points of S'(kappa) in one bin = 3  (N^kappa=39.81)
+[slab] N=200 norm=F c=0.500  #S=239796  bins: 2514 x 2514 x 14
+[slab] lem:slab window (c/N,c,c/N): ordered pairs=659776  det(A-B)!=0: 0  max|det|=0
+[slab] doubled window (2c/N,2c,2c/N): ordered pairs=1280384  max|det|=1
+[slab] F2 kappa=0.3333: pairs (A in S',B in window)=232  min ||A-B||/N^(1-kappa)=1.0854 ok
+[slab] F2 kappa=0.5000: pairs (A in S',B in window)=17044  min ||A-B||/N^(1-kappa)=1.1402 ok
+[slab] F2 kappa=0.6667: pairs (A in S',B in window)=65040  min ||A-B||/N^(1-kappa)=1.0401 ok
+[slab] F2 kappa=0.8000: pairs (A in S',B in window)=158912  min ||A-B||/N^(1-kappa)=1.0960 ok
+[slab] max points of S_N in one bin = 39 (N=200)
+[slab] kappa=0.3333: max points of S'(kappa) in one bin = 1  (N^kappa=5.85)
+[slab] kappa=0.5000: max points of S'(kappa) in one bin = 3  (N^kappa=14.14)
+[slab] kappa=0.6667: max points of S'(kappa) in one bin = 5  (N^kappa=34.20)
+[slab] kappa=0.8000: max points of S'(kappa) in one bin = 8  (N^kappa=69.31)
+[slab] N=120 norm=S c=0.500  #S=140340  bins: 1508 x 1508 x 13
+[slab] lem:slab window (c/N,c,c/N): ordered pairs=506880  det(A-B)!=0: 0  max|det|=0
+[slab] doubled window (2c/N,2c,2c/N): ordered pairs=957760  max|det|=2
+[slab] F2 kappa=0.3333: pairs (A in S',B in window)=728  min ||A-B||/N^(1-kappa)=1.1920 ok
+[slab] F2 kappa=0.5000: pairs (A in S',B in window)=18800  min ||A-B||/N^(1-kappa)=1.1902 ok
+[slab] F2 kappa=0.6667: pairs (A in S',B in window)=68476  min ||A-B||/N^(1-kappa)=1.0338 ok
+[slab] F2 kappa=0.8000: pairs (A in S',B in window)=132228  min ||A-B||/N^(1-kappa)=1.2138 ok
+[slab] max points of S_N in one bin = 40 (N=120)
+[slab] kappa=0.3333: max points of S'(kappa) in one bin = 2  (N^kappa=4.93)
+[slab] kappa=0.5000: max points of S'(kappa) in one bin = 2  (N^kappa=10.95)
+[slab] kappa=0.6667: max points of S'(kappa) in one bin = 4  (N^kappa=24.33)
+[slab] kappa=0.8000: max points of S'(kappa) in one bin = 9  (N^kappa=46.06)

@@ -1,0 +1,15 @@
+smallest L = ln n (grid step 1/4) from which each requirement holds through L = 1200:
+  R1: L >= 6.75   (n >= e^6.75)
+  R2: L >= 16.75   (n >= e^16.75)
+  R3: L >= 246.75   (n >= e^246.75)
+  R4: L >= 6.75   (n >= e^6.75)
+  R5: L >= 6.75   (n >= e^6.75)
+  R6: L >= 258.5   (n >= e^258.5)
+  R7: L >= 323.75   (n >= e^323.75)
+effective constant C(n) in |error| <= C 2^n n^{-1/14} L^3 with EG = 2 (BLIND1 claims C = 6):
+  L=300: C(n) = 2.12132   (limit 3/sqrt(2) = 2.12132)
+  L=400: C(n) = 2.12132   (limit 3/sqrt(2) = 2.12132)
+  L=600: C(n) = 2.12132   (limit 3/sqrt(2) = 2.12132)
+  L=1000: C(n) = 2.12132   (limit 3/sqrt(2) = 2.12132)
+  L=1200: C(n) = 2.12132   (limit 3/sqrt(2) = 2.12132)
+check e^t - 1 <= 2t on [0,1]: max over grid of (e^t-1-2t) = 0.0

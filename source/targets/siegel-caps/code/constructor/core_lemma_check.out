@@ -1,0 +1,66 @@
+d=3 core lemma: lam, L, trials, worst S_off/bound, max S_off/(|B| g2 d)
+     10007   6  worst=3.25e-04  max_norm=0.499  max S_on/S_off=891.3
+     10007  12  worst=4.58e-04  max_norm=0.613  max S_on/S_off=431.9
+     10007  20  worst=5.15e-04  max_norm=0.654  max S_on/S_off=265.0
+      5040   6  worst=2.07e-04  max_norm=0.318  max S_on/S_off=276.0
+      5040  12  worst=2.82e-04  max_norm=0.377  max S_on/S_off=169.6
+      5040  20  worst=3.38e-04  max_norm=0.429  max S_on/S_off=80.7
+      9240   6  worst=2.18e-04  max_norm=0.335  max S_on/S_off=530.0
+      9240  12  worst=3.01e-04  max_norm=0.403  max S_on/S_off=309.9
+      9240  20  worst=3.70e-04  max_norm=0.470  max S_on/S_off=107.1
+      8192   6  worst=2.98e-04  max_norm=0.459  max S_on/S_off=729.6
+      8192  12  worst=3.03e-04  max_norm=0.406  max S_on/S_off=274.8
+      8192  20  worst=4.38e-04  max_norm=0.555  max S_on/S_off=157.4
+      6561   6  worst=3.25e-04  max_norm=0.500  max S_on/S_off=616.8
+      6561  12  worst=4.12e-04  max_norm=0.552  max S_on/S_off=192.8
+      6561  20  worst=5.75e-04  max_norm=0.729  max S_on/S_off=114.2
+    720720   6  worst=2.11e-04  max_norm=0.325  max S_on/S_off=39481.6
+    720720  12  worst=2.57e-04  max_norm=0.344  max S_on/S_off=17222.9
+    720720  20  worst=2.61e-04  max_norm=0.331  max S_on/S_off=19037.7
+   1081080   6  worst=2.16e-04  max_norm=0.332  max S_on/S_off=76037.8
+   1081080  12  worst=2.67e-04  max_norm=0.357  max S_on/S_off=26781.1
+   1081080  20  worst=2.66e-04  max_norm=0.337  max S_on/S_off=7964.1
+      8748   6  worst=2.17e-04  max_norm=0.334  max S_on/S_off=615.2
+      8748  12  worst=3.27e-04  max_norm=0.438  max S_on/S_off=377.5
+      8748  20  worst=3.44e-04  max_norm=0.436  max S_on/S_off=222.7
+    210210   6  worst=2.43e-04  max_norm=0.373  max S_on/S_off=12061.1
+    210210  12  worst=2.67e-04  max_norm=0.358  max S_on/S_off=3306.2
+    210210  20  worst=2.83e-04  max_norm=0.360  max S_on/S_off=2192.0
+d=2 core lemma: lam, L, worst S_off/bound, max S_off/(|B| g1 d)
+     10007   6  worst=8.74e-03  max_norm=0.387
+     10007  12  worst=1.02e-02  max_norm=0.401
+     10007  20  worst=1.32e-02  max_norm=0.497
+     10007  40  worst=1.34e-02  max_norm=0.490
+      5040   6  worst=1.08e-02  max_norm=0.478
+      5040  12  worst=1.28e-02  max_norm=0.506
+      5040  20  worst=1.40e-02  max_norm=0.529
+      5040  40  worst=1.38e-02  max_norm=0.502
+      9240   6  worst=7.76e-03  max_norm=0.343
+      9240  12  worst=1.01e-02  max_norm=0.399
+      9240  20  worst=1.40e-02  max_norm=0.529
+      9240  40  worst=1.45e-02  max_norm=0.530
+      8192   6  worst=8.74e-03  max_norm=0.387
+      8192  12  worst=1.13e-02  max_norm=0.446
+      8192  20  worst=1.17e-02  max_norm=0.441
+      8192  40  worst=1.34e-02  max_norm=0.490
+      6561   6  worst=1.08e-02  max_norm=0.478
+      6561  12  worst=1.24e-02  max_norm=0.489
+      6561  20  worst=1.40e-02  max_norm=0.529
+      6561  40  worst=1.38e-02  max_norm=0.502
+    720720   6  worst=1.08e-02  max_norm=0.478
+    720720  12  worst=1.24e-02  max_norm=0.489
+    720720  20  worst=1.32e-02  max_norm=0.497
+    720720  40  worst=1.36e-02  max_norm=0.497
+   1081080   6  worst=5.40e-03  max_norm=0.239
+   1081080  12  worst=6.21e-03  max_norm=0.245
+   1081080  20  worst=1.15e-02  max_norm=0.435
+   1081080  40  worst=1.34e-02  max_norm=0.490
+      8748   6  worst=1.01e-02  max_norm=0.448
+      8748  12  worst=1.18e-02  max_norm=0.465
+      8748  20  worst=1.40e-02  max_norm=0.529
+      8748  40  worst=1.38e-02  max_norm=0.502
+    210210   6  worst=1.08e-02  max_norm=0.478
+    210210  12  worst=1.24e-02  max_norm=0.489
+    210210  20  worst=1.31e-02  max_norm=0.494
+    210210  40  worst=1.45e-02  max_norm=0.530
+OVERALL worst ratio d=3: 5.75e-04  d=2: 1.45e-02 (Lemma 4 needs <= 1)

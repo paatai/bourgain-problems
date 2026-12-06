@@ -1,0 +1,13 @@
+own octonion table is a composition algebra: True
+n=6: coordinate pairs (I,J): spanning 672, non-spanning 112; non-spanning span dims: [6]
+n=5: coordinate pairs (I,J): spanning 2688, non-spanning 448; non-spanning span dims: [7]
+[coordinate U=e0..e5, W=e0,e1,e3,e4,e5,e6] n=6: (5.29) exact (octonion restriction); 12 singular L_c with explicit kernel vector: kernel ok True, det=0 True; rank of their coefficient vectors = 8 (need 8)
+[non-spanning coordinate pair I=(0, 1, 2, 3, 4, 5) J=(0, 1, 2, 3, 4, 5)] n=6: (5.29) exact (octonion restriction); 12 singular L_c with explicit kernel vector: kernel ok True, det=0 True; rank of their coefficient vectors = 6 (need 8)
+  structural span of U.W^perp for that pair: 6; exact nullspace span over 60 random xi: 6  (both < 8: this 8-dim (N)-space is NOT generated)
+  span over 60 random xi for the spanning pair: 8
+[coordinate I=(0, 1, 2, 3, 4) J=(0, 1, 2, 3, 5)] n=5: (5.29) exact (octonion restriction); 15 singular L_c with explicit kernel vector: kernel ok True, det=0 True; rank of their coefficient vectors = 8 (need 8)
+[random rational U, W, n=6] n=6: (5.29) exact (octonion restriction); 12 singular L_c with explicit kernel vector: kernel ok True, det=0 True; rank of their coefficient vectors = 8 (need 8)
+[random rational U, W, n=5] n=5: (5.29) exact (octonion restriction); 15 singular L_c with explicit kernel vector: kernel ok True, det=0 True; rank of their coefficient vectors = 8 (need 8)
+  (n=3, r=8 is far from optimal; included only as a sanity check of the mechanism)
+[random rational U, W, n=3] n=3: (5.29) exact (octonion restriction); 15 singular L_c with explicit kernel vector: kernel ok True, det=0 True; rank of their coefficient vectors = 8 (need 8)
+KV2 RESULT: r(6) <= 8 and r(5) <= 8 certified without perturbation | random-subspace certificates: True

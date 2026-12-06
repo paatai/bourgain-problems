@@ -1,0 +1,52 @@
+OK  E: polarisation det(x+y)=det x+det y+x.Ry
+OK  E: R symmetric
+OK  E: R orthogonal (|Rx|=|x|)
+OK  E: R^2 = I
+OK  E: det(Rx) = det x
+OK  E: grad det(x) = Rx
+OK  E: |x|^2-2det x = SOS
+OK  E: |x|^2+2det x = SOS  => |det x|<=|x|^2/2
+OK  E: R e(u) = Re(u)
+OK  E: Re(u).e(v) = (u1-v1)(u2-v2)   [exact normal offset]
+OK  E: |e(u)|^2 = (1+u1^2)(1+u2^2) = |Re(u)|^2
+OK  E: e(u).Re(u) = 0
+OK  E: d1 e(u).Re(u) = 0 (tangency)
+OK  E: d2 e(u).Re(u) = 0 (tangency)
+OK  E: det e(u) = 0
+OK  E: e(u)-e(v) = (0,D1,D2,v2 D1+v1 D2+D1 D2)  [exact quadratic expansion]
+OK  E: x - x1 e(pi(x)) = (0,0,0,det(x)/x1)   [dist(x, cone) <= |det x|/x1]
+OK  E: det(alpha n + gamma f + m) = det m + alpha*gamma + (terms vanishing when |a|=1, det a=0, m in mid-plane)
+OK  E: det Hess F = -1/h^2 != 0 (E_0 has nonvanishing Gaussian curvature)
+OK  E: Gaussian curvature of E_0 at h e(u) = -h^-2 (1+|u|^2)^-2
+OK  E: LP printed condition |<v,D^2F v>| >= c0|v|^2 FAILS at v=(1,0) (value 0): E_0 is NOT LP-"nondegenerate" as printed
+OK  E: |D^2F w| = |w|/h (nonsingular Hessian; the condition LP evidently intend)
+---- numerics (evidence only) ----
+N0 frames: max |F F^T - I| = 1.78e-15; mid vectors tangent: max|f_i.Re| = 2.89e-15
+   max|R n - f_r| = 0.00e+00, max|det n| = 8.33e-17
+Lipschitz: |n(u)-n(v)|/|u-v| in [0.1029,0.9995] (proof: >= 1/35.75 = 0.028); |f_r(u)-f_r(v)|/|u-v| in [0.1029,0.9995]; |e(u)-e(v)|/|u-v| in [1.0000,3.1605] (proof: [1, 4.36])
+A1 delta=1e-02: x1 in [29.9546,30.0454] (need [28.5,31.5]); max|pi(x)| = 2.998172 (need <=3); max |det x|/(x1 delta) = 0.2473 (need <1; proof: <=0.249); max (x-a).n_a/delta = 0.0450
+A1 delta=1e-04: x1 in [29.9550,30.0450] (need [28.5,31.5]); max|pi(x)| = 2.999817 (need <=3); max |det x|/(x1 delta) = 0.2475 (need <1; proof: <=0.249); max (x-a).n_a/delta = 0.0450
+A1 delta=1e-06: x1 in [29.9550,30.0450] (need [28.5,31.5]); max|pi(x)| = 2.999982 (need <=3); max |det x|/(x1 delta) = 0.2476 (need <1; proof: <=0.249); max (x-a).n_a/delta = 0.0450
+A1 delta=1e-08: x1 in [29.9550,30.0450] (need [28.5,31.5]); max|pi(x)| = 2.999998 (need <=3); max |det x|/(x1 delta) = 0.2476 (need <1; proof: <=0.249); max (x-a).n_a/delta = 0.0450
+A2 delta=1e-03: normalised |normal| max 0.1109, |mid| (Euclidean) max 0.3770, |long| max 0.9350  (all < 0.95 => x in 0.95 Pi_a; constructor: 0.12 / 0.65 / 0.92)
+A2 delta=1e-04: normalised |normal| max 0.1108, |mid| (Euclidean) max 0.3767, |long| max 0.9223  (all < 0.95 => x in 0.95 Pi_a; constructor: 0.12 / 0.65 / 0.92)
+A2 delta=1e-06: normalised |normal| max 0.1111, |mid| (Euclidean) max 0.3779, |long| max 0.9172  (all < 0.95 => x in 0.95 Pi_a; constructor: 0.12 / 0.65 / 0.92)
+A2 delta=1e-08: normalised |normal| max 0.1113, |mid| (Euclidean) max 0.3759, |long| max 0.9167  (all < 0.95 => x in 0.95 Pi_a; constructor: 0.12 / 0.65 / 0.92)
+Overlap delta=1e-04: max #{a: x in 2Pi_a} = 3580, max #{a: x in Pi_a} = 498 (grid centre set, densest admissible); max |pi(x)-u_a|/delta^1/2 = 2.133 (proof bound 9.1)
+Overlap delta=1e-06: max #{a: x in 2Pi_a} = 4399, max #{a: x in Pi_a} = 434 (grid centre set, densest admissible); max |pi(x)-u_a|/delta^1/2 = 2.127 (proof bound 9.1)
+Overlap delta=1e-08: max #{a: x in 2Pi_a} = 2510, max #{a: x in Pi_a} = 374 (grid centre set, densest admissible); max |pi(x)-u_a|/delta^1/2 = 1.768 (proof bound 9.1)
+A3 delta=1e-04: max #{b in grid set: |n_a - n_b| <= delta^1/2} = 60895 (delta-independent => O(1))
+A3 delta=1e-06: max #{b in grid set: |n_a - n_b| <= delta^1/2} = 73518 (delta-independent => O(1))
+A3 delta=1e-08: max #{b in grid set: |n_a - n_b| <= delta^1/2} = 69126 (delta-independent => O(1))
+A4 delta=1e-04 sigma=1e-04: intersecting pairs sampled = 2244, empirical C3 = 4.168
+A4 delta=1e-06 sigma=1e-06: intersecting pairs sampled = 2227, empirical C3 = 4.667
+A4 delta=1e-06 sigma=1e-04: intersecting pairs sampled = 2295, empirical C3 = 2.506
+A4 delta=1e-08 sigma=1e-04: intersecting pairs sampled = 2257, empirical C3 = 2.375
+A4 delta=1e-08 sigma=1e-02: intersecting pairs sampled = 2235, empirical C3 = 2.649
+A4 delta=1e-06 sigma=1e-02: intersecting pairs sampled = 2343, empirical C3 = 2.402
+A4 delta=1e-08 sigma=1e-08: intersecting pairs sampled = 2261, empirical C3 = 4.349
+(4.1) N=720: max N^2|det(x-y)| sampled = 0.5625; constructor bound = 0.7915; sharpened bound N^2(l_m^2 + l_n l_r) = 0.5625; max |Q(w) - [Q(w_mid) + w_n w_r]|*N^2 = 5.6e-16
+(4.1) N=2000: max N^2|det(x-y)| sampled = 0.5625; constructor bound = 0.6377; sharpened bound N^2(l_m^2 + l_n l_r) = 0.5625; max |Q(w) - [Q(w_mid) + w_n w_r]|*N^2 = 1.7e-15
+(4.1) N=10000: max N^2|det(x-y)| sampled = 0.5625; constructor bound = 0.5769; sharpened bound N^2(l_m^2 + l_n l_r) = 0.5625; max |Q(w) - [Q(w_mid) + w_n w_r]|*N^2 = 3.2e-14
+(4.1) N=1000000: max N^2|det(x-y)| sampled = 0.5625; constructor bound = 0.5626; sharpened bound N^2(l_m^2 + l_n l_r) = 0.5625; max |Q(w) - [Q(w_mid) + w_n w_r]|*N^2 = 3.1e-10
+DONE

@@ -1,0 +1,33 @@
+15323 positive definite T (diag <= 200); 8829 with A > 0
+(S) Siegel normalisation + p=2 device: 2843/2843 exact matches A = (M_2/64) prod c_q
+(L2) det T = 2^k, k >= 1: 508 matrices; max alpha_2/s_2 = 3.3984 (Lemma 2(c) allows C_2 = 2^24); max alpha_2 = 1370.625; max alpha_2/2^Phi4 = 54.3750
+     alpha_2=435/8 (54.3750) s_2=16 Phi4=0 e=[0, 0, 0, 15] YG2
+     alpha_2=435/8 (54.3750) s_2=16 Phi4=0 e=[0, 0, 0, 15] YG2
+     alpha_2=345/8 (43.1250) s_2=13 Phi4=0 e=[0, 0, 0, 12] random3
+     alpha_2=315/8 (39.3750) s_2=12 Phi4=0 e=[0, 0, 0, 11] YG2
+     alpha_2=315/8 (39.3750) s_2=12 Phi4=0 e=[0, 0, 0, 11] YG2
+     largest alpha_2: 10965/8 (1370.625) s_2=3894505 2^Phi4=65536 e=[4, 4, 4, 10] scaled16
+     largest alpha_2: 9045/8 (1130.625) s_2=3382310 2^Phi4=65536 e=[4, 4, 4, 9] scaled16
+     largest alpha_2: 7125/8 (890.625) s_2=2870115 2^Phi4=65536 e=[4, 4, 4, 8] scaled16
+(Lp) p=3: 170 matrices with det = p^k (x 2^{0,1}); max alpha_p/s_p = 0.8779 (Lemma 2(c) allows C_p = 32); max alpha_p = 2535.418; max e = 14
+     alpha_p=3200/729 (4.3896) s_p=5 Phi4=0 e=[0, 0, 0, 4] random2
+     alpha_p=3200/729 (4.3896) s_p=5 Phi4=0 e=[0, 0, 0, 4] random2
+     alpha_p=1280/243 (5.2675) s_p=6 Phi4=0 e=[0, 0, 0, 5] random2
+(Lp) p=5: 71 matrices with det = p^k (x 2^{0,1}); max alpha_p/s_p = 0.9585 (Lemma 2(c) allows C_p = 32); max alpha_p = 2575.393; max e = 10
+     alpha_p=59904/15625 (3.8339) s_p=4 Phi4=0 e=[0, 0, 0, 3] random2
+     alpha_p=14976/3125 (4.7923) s_p=5 Phi4=0 e=[0, 0, 0, 4] random2
+     alpha_p=29952/15625 (1.9169) s_p=2 Phi4=0 e=[0, 0, 0, 1] random2
+(Lp) p=7: 14 matrices with det = p^k (x 2^{0,1}); max alpha_p/s_p = 0.9792 (Lemma 2(c) allows C_p = 32); max alpha_p = 3.917; max e = 3
+     alpha_p=345600/117649 (2.9376) s_p=3 Phi4=0 e=[0, 0, 0, 2] random2
+     alpha_p=230400/117649 (1.9584) s_p=2 Phi4=0 e=[0, 0, 0, 1] random2
+     alpha_p=460800/117649 (3.9167) s_p=4 Phi4=0 e=[0, 0, 0, 3] random2
+(Lp) p=11: 8 matrices with det = p^k (x 2^{0,1}); max alpha_p/s_p = 0.9917 (Lemma 2(c) allows C_p = 32); max alpha_p = 2.975; max e = 3
+     alpha_p=5270400/1771561 (2.9750) s_p=3 Phi4=0 e=[0, 0, 0, 2] random2
+     alpha_p=5270400/1771561 (2.9750) s_p=3 Phi4=0 e=[0, 0, 0, 2] random2
+     alpha_p=3513600/1771561 (1.9833) s_p=2 Phi4=0 e=[0, 0, 0, 1] random2
+(Lp) p=13: 11 matrices with det = p^k (x 2^{0,1}); max alpha_p/s_p = 0.9940 (Lemma 2(c) allows C_p = 32); max alpha_p = 3.976; max e = 3
+     alpha_p=9596160/4826809 (1.9881) s_p=2 Phi4=0 e=[0, 0, 0, 1] random2
+     alpha_p=9596160/4826809 (1.9881) s_p=2 Phi4=0 e=[0, 0, 0, 1] random2
+     alpha_p=14394240/4826809 (2.9821) s_p=3 Phi4=0 e=[0, 0, 0, 2] random2
+(G) max A/(g1 g3) = 259200.0 at random3 A=259200 g1=1 g3=1 det=88200
+    max A/(g1 g3 d(det)^2) = 1920.00 at random2 A=1920 g1=1 g3=1 det=1

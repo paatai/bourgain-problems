@@ -1,0 +1,25 @@
+== Stopped-walk toys (CONSTRUCTOR Sec. 7.6 values: (3,1,1) 1.70711; (5,1,1) 2.41421; (6,4,1) 1.06455; (7,2,1) 1.43647; (8,3,1) 1.21600; (3,1,2) 1.70711; (4,1,2) 1.70711)
+walk (L,T,m)=(3,1,1)   n= 3  dual LP 1.707107  primal LP 1.707107  certified K in [1.707107, 1.707107]  K_+ (float) 1.707107  kappa_R in [1.707107, 1.707107]  ThmA-test 0.9024  1/p_L^{2m}=2.0000  (0s)
+walk (L,T,m)=(4,1,1)   n= 4  dual LP 1.707107  primal LP 1.707107  certified K in [1.707107, 1.707107]  K_+ (float) 1.707107  kappa_R in [1.707107, 1.707107]  ThmA-test 0.9024  1/p_L^{2m}=2.0000  (0s)
+walk (L,T,m)=(5,1,1)   n= 5  dual LP 2.414214  primal LP 2.414214  certified K in [2.414214, 2.414214]  K_+ (float) 2.414214  kappa_R in [2.207107, 2.207107]  ThmA-test 0.8449  1/p_L^{2m}=4.0000  (0s)
+walk (L,T,m)=(6,1,1)   n= 6  dual LP 2.414214  primal LP 2.414214  certified K in [2.414214, 2.414214]  K_+ (float) 2.414214  kappa_R in [2.207107, 2.207107]  ThmA-test 0.8597  1/p_L^{2m}=4.0000  (0s)
+walk (L,T,m)=(6,4,1)   n= 6  dual LP 1.064550  primal LP 1.064550  certified K in [1.064550, 1.064550]  K_+ (float) 1.064550  kappa_R in [1.387298, 1.387298]  ThmA-test 1.0000  1/p_L^{2m}=1.0667  (1s)
+walk (L,T,m)=(7,2,1)   n= 7  dual LP 1.436467  primal LP 1.436467  certified K in [1.436467, 1.436467]  kappa_R in [2.077350, 2.077350]  ThmA-test 0.9032  1/p_L^{2m}=1.7778  (6s)
+walk (L,T,m)=(8,3,1)   n= 8  dual LP 1.216001  primal LP 1.216001  certified K in [1.216001, 1.216001]  kappa_R in [1.900720, 1.900720]  ThmA-test 0.9661  1/p_L^{2m}=1.3333  (135s)
+walk (L,T,m)=(3,1,2)   n= 6  dual LP 1.707107  primal LP 1.707107  certified K in [1.707107, 1.707107]  ThmA-test 1.0087  1/p_L^{2m}=4.0000  (0s)
+   (8,3): certified K < kappa_R : True
+   (5,1): certified K > kappa_R : True
+   (6,4): certified K < kappa_R : True ;  K_+ (float) = 1.06455 vs kappa_R >= 1.38730
+
+== Lemma ST for random stopping times (claim K <= 1/p_L^2)
+random tau L=5 #0      n= 5  dual LP 1.493365  primal LP 1.493365  certified K in [1.493365, 1.493365]  1/p_L^2=2.0000  (0s)
+random tau L=5 #3      n= 5  dual LP 2.025798  primal LP 2.025798  certified K in [2.025798, 2.025798]  1/p_L^2=3.2000  (0s)
+random tau L=6 #4      n= 6  dual LP 2.488034  primal LP 2.488034  certified K in [2.488034, 2.488034]  1/p_L^2=5.3333  (0s)
+
+== Lemma C for random MDS d_k = omega_k g_k(omega_<k) (claim K <= M/sigma^2)  [float LP]
+   L=4 #0: K = 1.10850  <=  M/sigma^2 = 4.81041 : True
+   L=4 #1: K = 1.17373  <=  M/sigma^2 = 5.41293 : True
+   L=4 #2: K = 1.09885  <=  M/sigma^2 = 5.52684 : True
+   L=5 #3: K = 1.11848  <=  M/sigma^2 = 8.35434 : True
+   L=5 #4: K = 1.21130  <=  M/sigma^2 = 8.29706 : True
+   L=5 #5: K = 1.17910  <=  M/sigma^2 = 8.74295 : True

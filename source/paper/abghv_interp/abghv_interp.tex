@@ -1,0 +1,614 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hc}{\mathcal{H}}
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Lc}{\mathcal{L}}
+\newcommand{\HT}{\mathbf{H}}
+\newcommand{\Eh}{\widehat{E}}
+\DeclareMathOperator{\por}{por}
+\DeclareMathOperator{\Step}{Step}
+\DeclareMathOperator{\Jet}{Jet}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\interior}{int}
+
+\begin{document}
+
+\title[The interpolation constant is not logarithmic in the porosity]{Free interpolation for harmonic functions on porous sets:\\ the interpolation constant is not logarithmic in the porosity}
+
+\author{Paata Ivanisvili}
+\address{Department of Mathematics, University of California, Irvine, CA 92697, USA}
+
+\subjclass[2020]{Primary 31A25, 30E05; Secondary 31A05, 42A50}
+\keywords{Free interpolation, Cauchy problem for the Laplace equation, porous sets, porosity, conjugate function, roots of unity}
+
+\begin{abstract}
+Aleksandrov, Bourgain, Giesecke, Havin and Vymenets proved that a closed set $E$ on the unit circle is a set of free interpolation for the Cauchy problem for harmonic functions in the disc that are $C^1$ up to the boundary if and only if $E$ is porous, and that the interpolation constant satisfies $b_0(E)\ge A\log(1/\por E)$. They conjectured that $b_0(E)\asymp\log(1/\por E)$; Vymenets conjectured moreover that the analogous constant for the analytic class $A^1$ is $O(1/\por E)$. We disprove both conjectures. If the dyadic arcs $\{2^{-j}\le|\theta|\le2^{1-j}\}$ are filled with $N+1$ equally spaced points, the resulting set has porosity exactly $1/(4N+2)$ and $b_0\ge4N\log2$; if they are filled with middle-$\delta$ Cantor sets, the porosity is exactly $\delta/6$ and $b_0\ge(\log2)\,\delta^{-2}$, so that $b_0\ge\frac{\log2}{36}\por^{-2}$. Adding such blocks to the $n$-th roots of unity $\Ec_n$ gives sets of porosity exactly $1/n$ with $b_0\ge\frac{\log2}{36}n^2$, whereas we show that $b_0(\Ec_n)=(\frac2\pi+o(1))\log n$. Thus the porosity does not determine $b_0$, even up to bounded factors. The lower bounds come from an explicit conjugate pair and yield a general multi-scale lower bound in terms of the gap energy of $E$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Free interpolation and porosity}
+Let $\D$ be the open unit disc, $\T=\partial\D$, and let $\Hc^1$ be the space of real functions harmonic in $\D$ whose gradient extends continuously to $\overline\D$. For a closed set $E\subset\T$, Aleksandrov, Bourgain, Giesecke, Havin and Vymenets \cite{ABGHV} studied the Cauchy problem
+\[
+u|E=f_1,\qquad D_nu|E=f_2,\qquad u\in\Hc^1,
+\]
+where $D_n$ is the normal derivative, and asked when it is freely solvable, i.e.\ when the traces $(u|E,D_nu|E)$, $u\in\Hc^1$, fill $C^1(E)\times C(E)$; here $C^1(E)$ is the space of restrictions to $E$ of $C^1$ functions on $\T$. They introduced three quantitative forms $(S_0),(S_1),(S_2)$ of this property, with interpolation constants $b_0(E),b_1(E),b_2(E)$ (see \S\ref{subsec:defs}); for instance, $b_2(E)$ is the infimum of the numbers $c$ such that every $f\in C^1(E)$ equals $u|E$ for some $u\in\Hc^1$ with $\|u\|_{\Hc^1}\le c\|f\|_{C^1(E)}$. They proved that each of these properties holds exactly for the porous sets \cite[Theorem~1]{ABGHV}, where \cite[\S0.3]{ABGHV}
+\begin{quote}
+``$E$ is porous if there is a positive $c$ such that any arc $I\subset\T$ contains a subarc $J$ free of $E$ and satisfying $m(J)\ge cm(I)$; the maximal of such $c$, $\por(E)$, is called the porosity of $E$'',
+\end{quote}
+$m$ being normalized Lebesgue measure on $\T$. They also proved that $b_0(E)=b_1(E)=b_2(E)$ for porous $E$ \cite[(3), \S\S2.5.3--2.5.5]{ABGHV}, and that for sets of small porosity \cite[(4) and \S3.4]{ABGHV}
+\begin{equation}\label{eq:ABGHVlower}
+b_0(E)\ \ge\ c_0\log\frac1{\por(E)}
+\end{equation}
+with an absolute constant $c_0>0$.
+
+\subsection{The conjecture}
+The inclusion of the porous sets in $(S_0)$ is deduced in \cite[\S1.5]{ABGHV} from a theorem of J.~Bruna on free interpolation for analytic functions (see the references in \cite{ABGHV}), and this argument gives no explicit dependence of $b_0(E)$ on $\por(E)$. In \cite[\S0.3.2]{ABGHV} the authors write:
+\begin{quote}
+``It is an interesting problem to get satisfactory upper and lower estimates of $b_k(E)$ in terms of geometric characteristics of $E$. To be more precise, it would be nice to find functions $\psi$ and $\Psi$ such that
+\[
+\psi(\por(E))\le c_k(E)\le\Psi(\por(E)),\qquad\psi(\delta)\asymp\Psi(\delta)\ \ (\delta\downarrow0)
+\]
+(we have a partial solution).''
+\end{quote}
+(Here $c_k$ stands for $b_k$.) After \eqref{eq:ABGHVlower} they add that ``the question of whether the opposite estimate is true remains open'', and in \S1.5.1 and \S3.4 they state the expected answer:
+\begin{quote}
+``We believe that $b_0(E)\asymp\log(1/\por(E))$ which is corroborated by the result of 3.4 (see below) and experiments with $\Ec_n=\{\exp(2\pi ik/n)\}_{k=0}^{n-1}$ in [Vy].''\\
+``The following estimate looks very plausible: $b(E)\asymp\log[1/\por(E)]$ $(E\in S_0)$ (see [Vy]).''
+\end{quote}
+Here $b(E)=b_k(E)$, $k=0,1,2$. The experiments refer to Vymenets' theorem $b_0(\Ec_n)\asymp\log n$ \cite[Theorem~2]{Vy}; note that $\por(\Ec_n)=1/n$. In the same paper Vymenets writes $\gamma_{\Hc_1}(E)$ for $b_0(E)$ (see Remark~\ref{rem:comparison}) and $\gamma_{A^1}(E)$ for the constant of free interpolation by the analytic class $A^1$ (\S\ref{subsec:defs}), observes that upper estimates matching the known lower ones are not available, and conjectures \cite[p.~131]{Vy} (in our translation from the Russian) that
+\begin{equation}\label{eq:Vyconj}
+\gamma_{\Hc_1}(E)\le C\log\frac1{\por E},\qquad\gamma_{A^1}(E)\le\frac{C}{\por E}
+\end{equation}
+with absolute constants $C$. He also proved $\gamma_{A^1}(E)\ge C_0/(\por E\,\log(1/\por E))$ for porous $E$ and $\gamma_{A^1}(\Ec_n)\asymp n$ \cite[Theorems~1 and~3]{Vy}. We are not aware of later work on these questions.
+
+\subsection{Results}
+Throughout, $\log$ is the natural logarithm and $b(E)$ denotes any one of the four constants $b_0(E),b_1(E),b_2(E),\gamma_{\Hc_1}(E)$; every lower bound for $b(E)$ below holds for each of them. All the sets below are closed and porous, hence in $(S_0)$ by \cite[Theorem~1]{ABGHV}. For $0<\delta<1$ we denote by $C_\delta\subset[1,2]$ the middle-$\delta$ Cantor set (\S\ref{subsec:cantor}).
+
+\begin{theorem}[geometric grids]\label{thm:grids}
+For an integer $N\ge1$ let $E^{(N)}:=\{1\}\cup\{e^{\pm i2^{-j}(1+k/N)}:\ j\ge1,\ 0\le k\le N\}$. Then $\por(E^{(N)})=\frac1{4N+2}$ and
+\[
+b(E^{(N)})\ \ge\ 4N\log2,\qquad b(E^{(N)})\ \ge\ \frac{8N\log2}{1+\frac3{2N}+\frac4{N^2}}.
+\]
+In particular $b_0(E^{(N)})\ge(\log2)\big(\por(E^{(N)})^{-1}-2\big)$, and
+\[
+\frac{b_0(E^{(N)})}{\log(1/\por E^{(N)})}\ \ge\ \frac{4N\log2}{\log(4N+2)}\ \to\ \infty .
+\]
+Hence the estimate $b_0(E)\lesssim\log(1/\por E)$, and the first conjecture in \eqref{eq:Vyconj}, are false.
+\end{theorem}
+
+\begin{theorem}[Cantor-filled blocks]\label{thm:cantor}
+For $0<\delta<1$ let $E_\delta:=\{1\}\cup\{e^{\pm i2^{-j}t}:\ j\ge1,\ t\in C_\delta\}$. Then $\por(E_\delta)=\delta/6$ and
+\[
+b(E_\delta)\ \ge\ \frac{(1+2\delta-\delta^2)\log2}{\delta^2}\ \ge\ \frac{\log2}{36}\,\por(E_\delta)^{-2}.
+\]
+Moreover $\gamma_{A^1}(E_\delta)\ge\frac{\log2}{\sqrt2\,\delta^2}$, so that $\gamma_{A^1}(E_\delta)\por(E_\delta)\ge\frac{\log2}{6\sqrt2\,\delta}\to\infty$ as $\delta\to0$, and the second conjecture in \eqref{eq:Vyconj} is false. Consequently
+\[
+M(\delta):=\sup\{b_0(E):\ E\subset\T\ \text{closed},\ \por(E)\ge\delta\}\ \ge\ \frac{\log2}{36}\,\delta^{-2}\qquad(0<\delta<1/6).
+\]
+\end{theorem}
+
+\begin{theorem}[equal porosity, different constants]\label{thm:equalpor}
+For every integer $n\ge8$ the closed set
+\[
+E^\sharp_n:=\Ec_n\cup\{e^{\pm i\pi2^{-j}t/n}:\ j\ge1,\ t\in C_{6/n}\}
+\]
+contains the $n$-th roots of unity $\Ec_n$ and satisfies
+\[
+\por(E^\sharp_n)=\por(\Ec_n)=\frac1n,\qquad b(E^\sharp_n)\ \ge\ \frac{\log2}{36}\,n^2,
+\]
+whereas $b_k(\Ec_n)\le\frac2\pi\log n+2.39$ for $k=0,1,2$ by Theorem~\ref{thm:roots}. Consequently, if $k\in\{0,1,2\}$, $\delta_0>0$ and $\psi,\Psi:(0,\delta_0)\to(0,\infty)$ are any functions with $\psi(\por E)\le b_k(E)\le\Psi(\por E)$ for all closed $E$ with $0<\por E<\delta_0$, then
+\[
+\frac{\Psi(1/n)}{\psi(1/n)}\ \ge\ \frac{\pi\log2}{72}\cdot\frac{n^2}{\log n+3.76}\qquad\text{for all integers }n>\max(8,1/\delta_0);
+\]
+in particular $\psi(\delta)\asymp\Psi(\delta)$ as $\delta\downarrow0$ is impossible.
+\end{theorem}
+
+Thus the answer to the question of \cite[\S0.3.2]{ABGHV} quoted above is negative: no two-sided estimate of $b_k(E)$ in terms of $\por(E)$ alone can be sharp up to bounded factors.
+
+\begin{theorem}[roots of unity]\label{thm:roots}
+Let $\Ec_n=\{e^{2\pi im/n}:0\le m<n\}$.
+\begin{enumerate}
+\item[(a)] For $n\ge4$, $b(\Ec_n)\ge\frac2\pi(\log n-\log\log n)-1.8$; for even $n\ge4$ the constant $1.8$ may be replaced by $1.55$.
+\item[(b)] For $n\ge8$, $b_2(\Ec_n)\le\frac2\pi\log n+2.39$, and hence, as $b_0=b_1=b_2$ \cite[(3)]{ABGHV}, also $b_0(\Ec_n),b_1(\Ec_n)\le\frac2\pi\log n+2.39$.
+\item[(c)] Consequently $b_k(\Ec_n)/\log n\to2/\pi$ as $n\to\infty$, i.e.\ $b_k(\Ec_n)\sim\frac2\pi\log\frac1{\por(\Ec_n)}$, for $k=0,1,2$.
+\end{enumerate}
+\end{theorem}
+
+The order of growth $\log n$ is Vymenets' theorem \cite[Theorem~2]{Vy}; the value $2/\pi$ of the constant appears to be new (we did not find it in the literature). For $k=2$, Theorem~\ref{thm:roots} does not use \cite[(3)]{ABGHV}.
+
+The lower bounds above come from a multi-scale mechanism, which the following general but less precise lower bound makes explicit. For a complementary arc $\ell$ of $E$ lying on one side of a centre $e^{i\varphi_0}$, write $\ell=\{e^{i(\varphi_0+t)}:a_\ell<t<b_\ell\}$ or $\ell=\{e^{i(\varphi_0-t)}:a_\ell<t<b_\ell\}$ with $0<a_\ell<b_\ell$.
+
+\begin{proposition}[multi-scale lower bound]\label{prop:multiscale}
+Let $E\subset\T$ be closed with $|E|=0$, let $\varphi_0\in\R$ and $0<\gamma<\beta\le1$ be such that $e^{i(\varphi_0\pm\gamma)},e^{i(\varphi_0\pm\beta)}\in E$, and put
+\[
+L:=\log\frac\beta\gamma,\qquad Q:=\sum_\ell\frac{(b_\ell-a_\ell)^2}{a_\ell b_\ell},
+\]
+the sum over the complementary arcs $\ell$ of $E$ as above with $\gamma\le a_\ell<b_\ell\le\beta$. Then
+\[
+b(E)\ \ge\ \frac{4L-0.17-1.088\,Q}{4\pi-2\beta+1.088\,Q},
+\]
+and the term $-1.088\,Q$ in the numerator may be omitted if $E$ is symmetric with respect to the diameter through $e^{i\varphi_0}$. In particular, $b(E)\ge0.2\min(L,L/Q)$ whenever $L\ge1$ and $Q\le L$.
+\end{proposition}
+
+The summand $(b_\ell-a_\ell)^2/(a_\ell b_\ell)$ is invariant under dilations centred at $e^{i\varphi_0}$, so $Q$ is a scale-invariant gap energy of $E$ between the scales $\gamma$ and $\beta$, while $L$ counts these scales. The proof of \eqref{eq:ABGHVlower} in \cite[\S\S3.1--3.5]{ABGHV} uses a single ``$\alpha$-arc'', which yields $L\asymp\log(1/\por E)$ scales of bounded total energy. Porosity, however, only forces a gap of relative size $\gtrsim\por(E)$ in every scale, i.e.\ energy $\gtrsim\por(E)^2$ per scale; Theorems~\ref{thm:grids} and~\ref{thm:cantor} realize energy $\asymp\por(E)$ and $\asymp\por(E)^2$ per scale over infinitely many scales, whereas for $\Ec_n$ the energy at scale $t$ is $\asymp1/(nt)$, which is summable over the $\asymp\log n$ available scales (Remark~\ref{rem:examples}). We conjecture that $M(\delta)\asymp\delta^{-2}$; see \S\ref{sec:open} for this and further questions.
+
+The lower bounds rest on an elementary duality inequality (Lemma~\ref{lem:main}) and on the explicit conjugate pair
+\[
+h_\alpha(t)=-\frac1\pi\cot\frac t2\log\Big|\frac{\sin\frac{t-\alpha}2}{\sin\frac{t+\alpha}2}\Big|,\qquad k_\alpha(t)=\cot\frac t2\,\mathbf 1_{\{\alpha<|t|\le\pi\}},
+\]
+for which we compute $\|h_\alpha\|_{L^1}=2(\pi-\alpha)$ exactly (Proposition~\ref{prop:pair}). Up to a factor, this is the function used in \cite[\S3.5]{ABGHV} (Remark~\ref{rem:sublemma}).
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} contains the definitions and the lower-bound lemma, Section~\ref{sec:pair} the conjugate pair. Section~\ref{sec:blocks} proves a lower bound for sets made of dyadic blocks (Theorem~\ref{thm:block}), computes porosities, and proves Theorems~\ref{thm:grids}, \ref{thm:cantor} and Proposition~\ref{prop:multiscale}. Theorems~\ref{thm:equalpor} and~\ref{thm:roots} are proved in Sections~\ref{sec:equalpor} and~\ref{sec:roots}, and Section~\ref{sec:open} contains remarks and open problems.
+
+\section{Definitions and the lower-bound lemma}\label{sec:prelim}
+
+\subsection{Notation and definitions}\label{subsec:defs}
+Points of $\T$ are written $e^{i\theta}$, $\theta\in(-\pi,\pi]$, and we often identify a point with its angle. An \emph{arc} is a closed connected subset of $\T$ with nonempty interior, other than $\T$; $|A|$ is the arc-length measure of $A\subset\T$ (so $|\T|=2\pi$), and $\|\cdot\|_1$ is the norm of $L^1(\T,d\theta)$. Since only ratios of lengths or of $L^1$-norms enter our statements, the normalization $m=|\cdot|/2\pi$ of \cite{ABGHV} is immaterial. For closed $E\subset\T$, $\Lc(E)$ is the family of \emph{complementary arcs} of $E$ (the components of $\T\setminus E$), and for an arc $I$, $G_E(I)$ is the supremum of the lengths of the open subarcs of $I$ disjoint from $E$. Then
+\begin{equation}\label{eq:por}
+\por(E)=\inf_I\frac{G_E(I)}{|I|},
+\end{equation}
+the infimum over all arcs $I$. This is the formula of \cite[p.~132]{Vy} and agrees with the definition quoted in \S1.1: when positive, the supremum defining $G_E(I)$ is attained (for each $\varepsilon>0$ only finitely many components of $\interior I\setminus E$ are longer than $\varepsilon$), so the maximal $c$ there is the infimum in \eqref{eq:por}. Whether arcs are open or closed is immaterial, and admitting $I=\T$ would not change the infimum, because $G_E(\T)/2\pi=\lim_{\varepsilon\to0}G_E(I_\varepsilon)/|I_\varepsilon|$ if $I_\varepsilon$ is $\T$ minus an open arc of length $\varepsilon$ centred at a point of $E$. Porous sets have measure zero, by the Lebesgue density theorem.
+
+\emph{Spaces and norms} \cite[\S\S0.3, 0.7, 1.3.1, 1.4]{ABGHV}. All function spaces are real unless stated otherwise. For $u\in C^1(\D\cup\T)$ and $\zeta=e^{i\theta_0}$ let $(D_\tau u)(\zeta)=\frac{d}{d\theta}u(e^{i\theta})|_{\theta=\theta_0}$ and $(D_nu)(\zeta)=\frac{d}{dr}u(r\zeta)|_{r=1}$, and let $\Hc^1=\{u\in C^1(\D\cup\T):\Delta u=0\text{ in }\D\}$. The norms are
+\begin{equation}\label{eq:norms}
+\|f\|_{C^1(\T)}=\max\big(|f(1)|,\|D_\tau f\|_{C(\T)}\big),\qquad\|u\|_{\Hc^1}=\max\big(|u(1)|,\|D_\tau u\|_{C(\T)},\|D_nu\|_{C(\T)}\big),
+\end{equation}
+where $\|\varphi\|_{C(\T)}=\max_\T|\varphi|$. The space $C^1(E):=C^1(\T)|E$ carries the quotient norm $\|\varphi\|_{C^1(E)}=\inf\{\|f\|_{C^1(\T)}:f|E=\varphi\}$, the space $\Jet(E):=\{(f|E,D_\tau f|E):f\in C^1(\T)\}$ the norm $\inf\|f\|_{C^1(\T)}$ over all representations, and products the max-norm. The trace operators are
+\[
+\tau_0u=(u|E,D_\tau u|E,D_nu|E)\ \ (u\in\Hc^1),\qquad\tau_1u=u|E\ \ (u\in\Hc^1_{0,n}),\qquad\tau_2u=u|E\ \ (u\in\Hc^1),
+\]
+with values in $\Jet(E)\times C(E)$, $C^1(E)$, $C^1(E)$ respectively, where $\Hc^1_{0,n}=\{u\in\Hc^1:D_nu|E=0\}$. One writes $E\in S_k$ if $\tau_k$ is onto, and then $b_k(E)=\|\dot\tau_k^{-1}\|$, where $\dot\tau_k$ is the isomorphism induced on the quotient by $\ker\tau_k$ \cite[\S0.3.2]{ABGHV}; thus
+\begin{equation}\label{eq:bk}
+b_k(E)=\sup\big\{\inf\{\|u\|:\tau_ku=y\}:\ \|y\|\le1\big\}.
+\end{equation}
+We put $b_k(E)=+\infty$ if $E\notin S_k$.
+
+\emph{Vymenets' constants} \cite[pp.~130--133, 146]{Vy}. $\gamma_{\Hc_1}(E)$ is the infimum of the $\gamma>0$ such that for all $f_1\in C^1(\T)$ and $f_2\in C(\T)$ there is $u\in\Hc^1$ with $u|E=f_1|E$, $D_\tau u|E=D_\tau f_1|E$, $D_nu|E=f_2|E$ and $\|u\|_{\Hc^1}\le\gamma\max(\|f_1\|_{C^1(\T)},\|f_2\|_{C(\T)})$. Let $A$ be the disc algebra and $A^1=\{G\in A:G'\in A\}$. Then $\gamma_{A^1}(E)$ is the infimum of the $\gamma>0$ such that for every complex-valued $f\in C^1(\T)$ there is $G\in A^1$ with $G|E=f|E$, $D_\tau G|E=D_\tau f|E$ and $\|G\|_{A^1}\le\gamma\|f\|_{C^1}$, where $\|G\|_{A^1}=\max(|G(1)|,\|D_\tau G\|_{C(\T)})$ and $\|f\|_{C^1}=\max(|f(1)|,\|D_\tau f\|_{C(\T)})$.
+
+\emph{The duality of \cite{ABGHV}.} The conjugate function is
+\[
+\tilde f(e^{i\theta})=\mathrm{p.v.}\,\frac1{2\pi}\int_{-\pi}^{\pi}f(e^{i\tau})\cot\frac{\theta-\tau}2\,d\tau
+\]
+\cite[\S0.4]{ABGHV}, and $\Step(E)$ is the set of real $s\in L^1(\T)$ that vanish on $E$ and are constant on each $\ell\in\Lc(E)$ \cite[2.3.1]{ABGHV}. Under the standing assumptions $|E|=0$, $1\in E$ of \cite[\S2]{ABGHV}, it is shown in \cite[\S2.5.2]{ABGHV} that $b_0(E)$ is the least constant $c$ such that for all $s\in\Step(E)$
+\begin{equation}\label{eq:duality}
+c\inf_{h\in H^1,\ c'\in\R}\Big(\int|h|+\int|s-\tilde h-c'|\Big)\ \ge\ \inf_{c'\in\R}\int|s-c'|,
+\end{equation}
+where $H^1=\{h\in L^1:\tilde h\in L^1\}$. We only need the easy half of \eqref{eq:duality}, which we prove directly from the definitions, for all four constants, in Lemma~\ref{lem:main}.
+
+\begin{remark}\label{rem:comparison}
+For every closed $E$, $b_2(E)\le b_1(E)\le b_0(E)=\gamma_{\Hc_1}(E)$. Indeed, $\Hc^1_{0,n}\subset\Hc^1$ gives $b_2\le b_1$. If $\|\varphi\|_{C^1(E)}<1$, choose $f$ with $f|E=\varphi$, $\|f\|_{C^1(\T)}<1$; the datum $y=(f|E,D_\tau f|E,0)$ has norm $<1$, and any $u$ with $\tau_0u=y$ lies in $\Hc^1_{0,n}$ and satisfies $u|E=\varphi$; hence $b_1\le b_0$. Finally, every $y\in\Jet(E)\times C(E)$ can be written as $(f_1|E,D_\tau f_1|E,f_2|E)$ with $\max(\|f_1\|_{C^1(\T)},\|f_2\|_{C(\T)})$ arbitrarily close to $\|y\|$ (take $f_1$ almost optimal and $f_2$ a norm-preserving Tietze extension), and every such representation has $\max(\|f_1\|,\|f_2\|)\ge\|y\|$; this gives $b_0=\gamma_{\Hc_1}$.
+\end{remark}
+
+\subsection{Three auxiliary facts}
+
+\begin{lemma}\label{lem:L1dist}
+For real $s\in L^1(\T)$,
+\[
+\sup\Big\{\int_\T sg\,d\theta:\ g\in C(\T)\text{ real},\ \int_\T g\,d\theta=0,\ \|g\|_\infty\le1\Big\}=\min_{c\in\R}\|s-c\|_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+For admissible $g$ and $c\in\R$, $\int sg=\int(s-c)g\le\|s-c\|_1$. Conversely, let $c=\inf\{c':|\{s>c'\}|\le\pi\}$. By monotone limits $|\{s>c\}|\le\pi$ and $|\{s<c\}|\le\pi$, so $\big||\{s>c\}|-|\{s<c\}|\big|\le|\{s=c\}|$ and there is $\kappa\in[-1,1]$ such that $g_0=\mathbf 1_{\{s>c\}}-\mathbf 1_{\{s<c\}}+\kappa\mathbf 1_{\{s=c\}}$ has mean zero; then $\int sg_0=\int(s-c)g_0=\|s-c\|_1$. The Fej\'er means $g_m$ of $g_0$ are continuous, have mean zero and $|g_m|\le1$, and $g_m\to g_0$ a.e.; by dominated convergence $\int sg_m\to\|s-c\|_1$. Hence the supremum is $\ge\|s-c\|_1\ge\inf_{c'}\|s-c'\|_1$, and the infimum is attained at $c$.
+\end{proof}
+
+We say that a function $F$ analytic in $\D$ satisfies \emph{condition (H)} if $F$ has radial limits $F^*(e^{it})$ for a.e.\ $t$ and $\int_\T|F(re^{it})-F^*(e^{it})|\,dt\to0$ as $r\uparrow1$. By dominated convergence, (H) holds if $F(re^{it})\to F^*(e^{it})$ a.e.\ and $\sup_{0\le r<1}|F(re^{it})|\le M(t)$ for some $M\in L^1(\T)$; this is how (H) will be verified.
+
+\begin{lemma}\label{lem:pairing}
+Let $F$ be analytic in $\D$ and satisfy (H), and let $\Phi\in A$ with $\Phi(0)=0$. Write $F^*=h+ik$ and $\Phi|_\T=\psi+i\chi$ with $h,k,\psi,\chi$ real. Then $\int_\T h\psi\,d\theta=\int_\T k\chi\,d\theta$.
+\end{lemma}
+
+\begin{proof}
+Let $F_r(e^{i\theta})=F(re^{i\theta})$ and $\Phi_r(e^{i\theta})=\Phi(re^{i\theta})$. By the mean value property $\int_\T F_r\Phi_r\,d\theta=2\pi F(0)\Phi(0)=0$, and
+\[
+\Big|\int_\T F^*\Phi-\int_\T F_r\Phi_r\Big|\le\|F^*\|_1\sup_\T|\Phi-\Phi_r|+\|\Phi\|_\infty\|F^*-F_r\|_1\to0
+\]
+by (H) and the uniform continuity of $\Phi$ on $\overline\D$. Hence $\int_\T F^*\Phi=0$; its real part is the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:zG}
+Let $u\in\Hc^1$. There is $\Phi\in A$ with $\Phi(0)=0$ and $\Phi|_\T=D_nu-iD_\tau u$.
+\end{lemma}
+
+\begin{proof}
+Let $G=u+iv$ with $v$ the harmonic conjugate of $u$. Then $G'=u_x-iu_y$ extends continuously to $\overline\D$, so $\Phi(z):=zG'(z)$ belongs to $A$ and $\Phi(0)=0$. Identify $\R^2$ with $\C$ and let $\cdot$ be the Euclidean inner product. Since $\nabla u\in C(\overline\D)$, letting $\rho\uparrow1$ in $u(\rho e^{i\theta_2})-u(\rho e^{i\theta_1})=\int_{\theta_1}^{\theta_2}\nabla u(\rho e^{i\theta})\cdot i\rho e^{i\theta}\,d\theta$ and in $u(\zeta)-u(\rho\zeta)=\int_\rho^1\nabla u(r\zeta)\cdot\zeta\,dr$ gives $D_\tau u(\zeta)=\nabla u(\zeta)\cdot i\zeta$ and $D_nu(\zeta)=\nabla u(\zeta)\cdot\zeta$. For $\zeta=\cos\theta+i\sin\theta$,
+\[
+\zeta(u_x-iu_y)=(u_x\cos\theta+u_y\sin\theta)+i(u_x\sin\theta-u_y\cos\theta)=D_nu(\zeta)-iD_\tau u(\zeta).\qedhere
+\]
+\end{proof}
+
+\subsection{The lower-bound lemma}
+
+\begin{lemma}\label{lem:main}
+Let $E\subsetneq\T$ be closed and nonempty, let $s\in\Step(E)$, and let $F$ be analytic in $\D$, satisfy (H), and have boundary values $F^*=h+ik$ with $h,k$ real. Then for $b\in\{b_0(E),b_1(E),b_2(E),\gamma_{\Hc_1}(E)\}$
+\begin{equation}\label{eq:main}
+\min_{c\in\R}\|s-c\|_1\ \le\ b\,\big(\|h\|_1+\|s-k\|_1\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Remark~\ref{rem:comparison} it suffices to take $b=b_2(E)$, and we may assume $b_2(E)<\infty$. Let $g\in C(\T)$ be real with $\int g=0$ and $\|g\|_\infty\le1$, put $f(e^{i\theta})=\int_0^\theta g(e^{i\tau})\,d\tau$, and let $\eta>0$. Then $f\in C^1(\T)$, $f(1)=0$ and $\|f\|_{C^1(\T)}\le1$, so there is $u\in\Hc^1$ with $u|E=f|E$ and $\|u\|_{\Hc^1}\le b+\eta$. Set $w=f-u$; then $w\in C^1(\T)$ and $w|E=0$.
+
+\emph{Step 1: $\int sD_\tau w=0$.} The set $\T\setminus E$ is a countable union of complementary arcs $\ell=(e^{ia},e^{ib})$ with $e^{ia},e^{ib}\in E$ (not necessarily distinct), and $s$ equals a constant $s_\ell$ on $\ell$. Since $w(e^{ia})=w(e^{ib})=0$, $\int_\ell D_\tau w=0$. As $s\in L^1$ and $D_\tau w$ is bounded, $\sum_\ell|s_\ell||\ell|<\infty$, so $\int_{\T\setminus E}sD_\tau w=\sum_\ell s_\ell\int_\ell D_\tau w=0$; and $s=0$ on $E$.
+
+\emph{Step 2.} Since $D_\tau f=g$, Step~1 gives $\int sg=\int sD_\tau u$. By Lemma~\ref{lem:zG} there is $\Phi\in A$, $\Phi(0)=0$, with $\Phi|_\T=\psi+i\chi$, $\psi=D_nu$, $\chi=-D_\tau u$; Lemma~\ref{lem:pairing} gives $\int k\,D_\tau u=-\int h\,D_nu$. Hence
+\[
+\int sg=\int(s-k)D_\tau u+\int kD_\tau u=\int(s-k)D_\tau u-\int hD_nu\le(b+\eta)\big(\|s-k\|_1+\|h\|_1\big).
+\]
+
+\emph{Step 3.} Let $\eta\to0$ and take the supremum over $g$; Lemma~\ref{lem:L1dist} gives \eqref{eq:main}.
+\end{proof}
+
+\begin{remark}\label{rem:main}
+The proof uses neither the term $|u(1)|$ in \eqref{eq:norms}, nor $1\in E$, nor $|E|=0$. If $\Imag F(0)=0$, then $k=\tilde h$ a.e., and \eqref{eq:main} for $b=b_0$ is the case $c=b_0(E)$, $c'=0$ of \eqref{eq:duality}.
+\end{remark}
+
+\section{An explicit conjugate pair}\label{sec:pair}
+
+\begin{proposition}\label{prop:pair}
+For $0<\alpha<\pi$ let
+\[
+\kappa_\alpha(z)=\frac{z-e^{i\alpha}}{1-e^{i\alpha}z},\qquad G_\alpha=\log\kappa_\alpha\ \text{ with }\ \Imag G_\alpha\in(-\pi,0)\text{ on }\D,\qquad F_\alpha(z)=\frac i\pi\cdot\frac{1+z}{1-z}\,G_\alpha(z).
+\]
+\begin{enumerate}
+\item[(i)] $F_\alpha$ is analytic in $\D$, extends continuously to $\overline\D\setminus\{e^{\pm i\alpha}\}$, and $F_\alpha(0)=(\pi-\alpha)/\pi$.
+\item[(ii)] There is $M_\alpha\in L^1(\T)$ with $|F_\alpha(re^{it})|\le M_\alpha(t)$ for $0\le r<1$; in particular $F_\alpha$ satisfies (H).
+\item[(iii)] For $t\in(-\pi,\pi]\setminus\{0,\pm\alpha\}$, $F_\alpha(e^{it})=h_\alpha(t)+ik_\alpha(t)$ with
+\[
+h_\alpha(t)=-\frac1\pi\cot\frac t2\,\log\Big|\frac{\sin\frac{t-\alpha}2}{\sin\frac{t+\alpha}2}\Big|,\qquad k_\alpha(t)=\cot\frac t2\,\mathbf 1_{\{\alpha<|t|\le\pi\}}.
+\]
+\item[(iv)] $h_\alpha$ is even and nonnegative, and $\|h_\alpha\|_1=\int_\T h_\alpha\,d\theta=2(\pi-\alpha)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $z=e^{it}$ we have $\frac{1+z}{1-z}=i\cot\frac t2$ and
+\begin{equation}\label{eq:kappabd}
+\kappa_\alpha(e^{it})=\frac{e^{it}-e^{i\alpha}}{1-e^{i(\alpha+t)}}=-\frac{\sin\frac{t-\alpha}2}{\sin\frac{t+\alpha}2}\qquad(t\ne-\alpha),
+\end{equation}
+which is real, positive for $|t|<\alpha$ and negative for $\alpha<|t|\le\pi$.
+
+(i) $\kappa_\alpha$ is a M\"obius transformation (its determinant is $1-e^{2i\alpha}\ne0$) with pole $e^{-i\alpha}\in\T$. By \eqref{eq:kappabd} it maps $\T$ onto $\R\cup\{\infty\}$, hence $\D$ onto a half-plane, which is the lower one because $\kappa_\alpha(0)=-e^{i\alpha}$. So $G_\alpha$ is well defined and analytic in $\D$ and extends continuously to $\overline\D\setminus\{e^{\pm i\alpha}\}$. Since $\kappa_\alpha$ is analytic near $1$ and $\kappa_\alpha(1)=1$, $G_\alpha$ extends analytically to a neighbourhood of $1$ with $G_\alpha(1)=0$, so the singularity of $F_\alpha$ at $1$ is removable. Finally $G_\alpha(0)=\log e^{i(\alpha-\pi)}=i(\alpha-\pi)$, so $F_\alpha(0)=\frac i\pi\cdot i(\alpha-\pi)=\frac{\pi-\alpha}\pi$.
+
+(iii) The boundary values of $G_\alpha$ are $\log|\kappa_\alpha|$ where $\kappa_\alpha>0$ and $\log|\kappa_\alpha|-i\pi$ where $\kappa_\alpha<0$. Hence, for $t\notin\{0,\pm\alpha\}$,
+\[
+F_\alpha(e^{it})=\frac i\pi\cdot i\cot\frac t2\cdot\Big(\log|\kappa_\alpha(e^{it})|-i\pi\mathbf 1_{\{\alpha<|t|\le\pi\}}\Big)=h_\alpha(t)+ik_\alpha(t).
+\]
+
+(ii) Fix $\varepsilon\in(0,\frac12\sin\alpha)$ and let $U_\pm=\{z\in\D:|z-e^{\pm i\alpha}|<\varepsilon\}$. By (i), $F_\alpha$ is bounded on $\D\setminus(U_+\cup U_-)$. On $U_+\cup U_-$ the factor $\frac{1+z}{1-z}$ is bounded, and $|G_\alpha(z)|\le\pi+|\log|z-e^{i\alpha}||+|\log|z-e^{-i\alpha}||$ because $|\kappa_\alpha(z)|=|z-e^{i\alpha}|/|z-e^{-i\alpha}|$. For $z=re^{it}$ we have $|\sin(t\mp\alpha)|\le|z-e^{\pm i\alpha}|\le2$ (the lower bound is the distance from $e^{\pm i\alpha}$ to the line $\R e^{it}$). Hence $|F_\alpha(re^{it})|\le M_\alpha(t):=C_\alpha\big(1+|\log|\sin(t-\alpha)||+|\log|\sin(t+\alpha)||\big)$ for a constant $C_\alpha$, and $M_\alpha\in L^1(\T)$. Radial limits exist for $t\ne\pm\alpha$ by (i), so (H) holds by dominated convergence.
+
+(iv) Replacing $t$ by $-t$ changes the signs of both $\cot\frac t2$ and the logarithm, so $h_\alpha$ is even. For $0<t<\pi$, $\cot\frac t2>0$ and $\sin^2\frac{t+\alpha}2-\sin^2\frac{t-\alpha}2=\sin t\,\sin\alpha>0$, so the logarithm is negative and $h_\alpha(t)>0$. By (H) and the mean value property, $\int_\T h_\alpha=\lim_{r\uparrow1}\int_\T\Real F_\alpha(re^{i\theta})\,d\theta=2\pi\Real F_\alpha(0)=2(\pi-\alpha)$.
+\end{proof}
+
+\begin{corollary}\label{cor:pair}
+For $0<\gamma<\beta<\pi$, the function $F_{\gamma,\beta}:=F_\gamma-F_\beta$ satisfies (H), and $F^*_{\gamma,\beta}=h_{\gamma,\beta}+ik_{\gamma,\beta}$ a.e., where $h_{\gamma,\beta}=h_\gamma-h_\beta$,
+\[
+k_{\gamma,\beta}(t)=\cot\frac t2\,\mathbf 1_{\{\gamma<|t|\le\beta\}},\qquad\|h_{\gamma,\beta}\|_1\le\|h_\gamma\|_1+\|h_\beta\|_1=2(2\pi-\beta-\gamma).
+\]
+\end{corollary}
+
+\begin{remark}\label{rem:sublemma}
+The function $F_\alpha$ is, up to the factor $\pi^2$, the function $H$ of \cite[\S3.5, Sublemma~1]{ABGHV}: there $H(z)=-2\pi i\big(\frac12-\frac1{1-z}\big)G(z)$ with $G=G_\alpha$, and $-2\pi i\big(\frac12-\frac1{1-z}\big)=\pi i\,\frac{1+z}{1-z}$, so $H=\pi^2F_\alpha$, $f_\alpha:=\Real H=\pi^2h_\alpha$ and $\tilde f_\alpha=\pi^2k_\alpha$. In \cite{ABGHV}, $\int|f_\alpha|\,dm$ is bounded by the absolute constant $2\int_0^\infty y^{-1}\log|\frac{y+1}{y-1}|\,dy=\pi^2$; Proposition~\ref{prop:pair}(iv) gives the exact value $\int|f_\alpha|\,dm=\pi(\pi-\alpha)$. Verifying (H) by domination avoids Hardy space theory; we never use the (true) identity $k_\alpha=\tilde h_\alpha$.
+\end{remark}
+
+\section{Block sets: lower bounds and porosity}\label{sec:blocks}
+
+\subsection{Elementary estimates}
+
+\begin{lemma}\label{lem:steperr}
+Let $\ell=(a,b)$ be an interval of length $\sigma$, $g$ a bounded measurable function on $\ell$, and $\bar g=\sigma^{-1}\int_\ell g$.
+\begin{enumerate}
+\item[(a)] $\int_\ell|g-\bar g|\le\frac\sigma2\osc_\ell g$, where $\osc_\ell g=\sup_\ell g-\inf_\ell g$.
+\item[(b)] If $g\in C^2[a,b]$, then $\int_\ell|g-\bar g|\le\frac\sigma4|g(b)-g(a)|+\frac{\sigma^3}4\max_{[a,b]}|g''|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\int_\ell(g-\bar g)=0$, $\int_\ell|g-\bar g|=2\int_\ell(g-\bar g)_+$. Let $|\{g>\bar g\}|=\vartheta\sigma$, $x=\sup g-\bar g$, $y=\bar g-\inf g$. Then $\int_\ell(g-\bar g)_+\le\vartheta\sigma x$ and $\int_\ell(g-\bar g)_+=\int_\ell(g-\bar g)_-\le(1-\vartheta)\sigma y$, and $\min(\vartheta x,(1-\vartheta)y)\le\frac{xy}{x+y}\le\frac{x+y}4$.
+(b) Let $\lambda$ be the linear interpolant of $g$ at $a$ and $b$, and $\phi=g-\lambda$. Then $|\phi|\le\frac12(t-a)(b-t)\max|g''|\le\frac{\sigma^2}8\max|g''|$, $\int_\ell|\lambda-\bar\lambda|=\frac\sigma4|g(b)-g(a)|$, and $\int_\ell|\phi-\bar\phi|\le2\sigma\|\phi\|_\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:elem}
+\begin{enumerate}
+\item[(a)] For $0<a<b<\pi$,
+\[
+\int_a^b\cot\frac t2\,dt=2\log\frac{\sin(b/2)}{\sin(a/2)},\qquad\cot\frac a2-\cot\frac b2=\frac{\sin((b-a)/2)}{\sin(a/2)\sin(b/2)}.
+\]
+\item[(b)] $\sin x\ge\frac{\sin X}X\,x$ for $0\le x\le X\le\pi$.
+\item[(c)] For $0<x\le1$: $(x/\sin x)^2\le1+\frac{x^2}2$ and $(x/\sin x)^3\le1+x^2$.
+\item[(d)] $\rho_*:=2\sin\frac12=0.9588\ldots$ satisfies $4\log\rho_*>-0.1681$ and $\rho_*^{-2}<1.0877$.
+\item[(e)] On $(0,\pi)$, $k(t)=\cot\frac t2$ is positive and decreasing, and $k''(t)=\frac12\cos\frac t2\,\sin^{-3}\frac t2$ is positive and decreasing.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) and (e) are direct computations, and (b) is the concavity of $\sin$ on $[0,\pi]$. For (c), $\sin x\ge x-x^3/6$ gives $x/\sin x\le(1-x^2/6)^{-1}\le1+x^2/5$, and $(1+x^2/5)^2\le1+x^2/2$, $(1+x^2/5)^3\le1+x^2$ for $x^2\le1$. (d) is a numerical evaluation: $\rho_*=0.958851\ldots$, $4\log\rho_*=-0.168077\ldots$, $\rho_*^{-2}=1.087672\ldots$.
+\end{proof}
+
+\subsection{Block sets and the block certificate}
+
+\begin{definition}\label{def:pattern}
+A \emph{pattern} is a closed set $P\subset[1,2]$ with $1,2\in P$ and $|P|=0$. Its \emph{gaps} are the components $(a,b)$ of $(1,2)\setminus P$, and
+\[
+\Theta(P):=\sum_{\rm gaps}\frac{(b-a)^2}{ab},\qquad\Theta_3(P):=\sum_{\rm gaps}\frac{(b-a)^3}{a^3}.
+\]
+For $0<r\le1$ let $\Eh_r(P):=\{0\}\cup\{\pm r2^{-j}t:\ j\ge1,\ t\in P\}\subset[-r,r]$ and $E_r(P):=\{e^{i\theta}:\theta\in\Eh_r(P)\}$; the intervals $r2^{-j}[1,2]$ are the \emph{blocks}.
+\end{definition}
+
+The set $E_r(P)$ is closed, of measure zero and invariant under complex conjugation, and $0<\Theta(P)\le\sum(b-a)^2\le1$. The sets of Theorems~\ref{thm:grids} and~\ref{thm:cantor} are $E^{(N)}=E_1(P_N)$ with $P_N=\{1+k/N:0\le k\le N\}$, and $E_\delta=E_1(C_\delta)$.
+
+\begin{theorem}[block certificate]\label{thm:block}
+Let $P$ be a pattern, $0<r\le1$ and $J\ge1$, and let $E\subset\T$ be closed, of measure zero, invariant under complex conjugation, and such that
+\begin{equation}\label{eq:blockhyp}
+E\cap\{e^{i\theta}:\ r2^{-J}\le|\theta|\le r\}=\{e^{\pm ir2^{-j}t}:\ 1\le j\le J,\ t\in P\}.
+\end{equation}
+Then
+\begin{align}
+b(E)&\ \ge\ \frac{4J\log2-0.17}{4\pi-2r+2\Theta(P)(J+\frac16)},\label{eq:block1}\\
+b(E)&\ \ge\ \frac{4J\log2-0.17}{4\pi-2r+\Theta(P)(J+\frac16)+2\Theta_3(P)(J+\frac13)}.\label{eq:block2}
+\end{align}
+If $E\cap\{e^{i\theta}:|\theta|\le r\}=E_r(P)$, then $b(E)\ge\max\big\{\frac{2\log2}{\Theta(P)},\,\frac{4\log2}{\Theta(P)+2\Theta_3(P)}\big\}$.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma=r2^{-J}$, $\beta=r$, and let $F=F_{\gamma,\beta}$, $h=h_{\gamma,\beta}$, $k=k_{\gamma,\beta}$ be as in Corollary~\ref{cor:pair}; thus $\|h\|_1\le4\pi-2r$. Let $s$ be the mean of $k$ on each $\ell\in\Lc(E)$, and $s=0$ on $E$; $s$ is bounded, so $s\in\Step(E)$. Since $e^{\pm i\gamma},e^{\pm i\beta}\in E$, every $\ell\in\Lc(E)$ lies either in $\{\gamma<|\theta|<\beta\}$ or in the set where $k=0$, and then $s=k=0$ on $\ell$. By \eqref{eq:blockhyp}, the complementary arcs in $\{\gamma<\theta<\beta\}$ are the arcs $\{r2^{-j}a<\theta<r2^{-j}b\}$ with $1\le j\le J$ and $(a,b)$ a gap of $P$; those in $\{-\beta<\theta<-\gamma\}$ are their mirror images.
+
+\emph{Numerator.} Since $E$ is invariant under conjugation and $k$ is odd, $s$ is odd, so $\|s-c\|_1=\frac12(\|s-c\|_1+\|s+c\|_1)\ge\|s\|_1$ for every $c$. On each complementary arc in $\{\gamma<|\theta|<\beta\}$ the function $k$ has constant sign, and $|E|=0$; by Lemma~\ref{lem:elem}(a),(b),(d), using $\sin(r/2)\ge\rho_*r/2$,
+\[
+\min_c\|s-c\|_1=\|s\|_1=\|k\|_1=4\log\frac{\sin(r/2)}{\sin(r2^{-J-1})}\ \ge\ 4\log\frac{\rho_*r/2}{r2^{-J-1}}\ \ge\ 4J\log2-0.17.
+\]
+
+\emph{Error.} Let $\rho_j=\sin(r2^{-j})/(r2^{-j})$. Consider $\ell=\{r2^{-j}a<\theta<r2^{-j}b\}$ as above, of length $\sigma_\ell=r2^{-j}(b-a)$. The half-angles $r2^{-j-1}a<r2^{-j-1}b$ do not exceed $r2^{-j}$, so $\sin(r2^{-j-1}x)\ge\rho_jr2^{-j-1}x$ for $x\in\{a,b\}$ by Lemma~\ref{lem:elem}(b). By Lemma~\ref{lem:steperr}(a) and Lemma~\ref{lem:elem}(a),(e),
+\[
+\int_\ell|k-s|\le\frac{\sigma_\ell}2\cdot\frac{\sin(\sigma_\ell/2)}{\sin(r2^{-j-1}a)\sin(r2^{-j-1}b)}\le\frac{\sigma_\ell}2\cdot\frac{\sigma_\ell/2}{\rho_j^2(r2^{-j-1})^2ab}=\frac{(b-a)^2}{\rho_j^2\,ab},
+\]
+and $\rho_j^{-2}\le1+\frac12(r2^{-j})^2\le1+\frac12 4^{-j}$ by Lemma~\ref{lem:elem}(c). Summing over the gaps of $P$, over $1\le j\le J$ and over both sides,
+\[
+\|s-k\|_1\le2\Theta(P)\sum_{j=1}^J\big(1+\tfrac12 4^{-j}\big)\le2\Theta(P)\big(J+\tfrac16\big),
+\]
+and Lemma~\ref{lem:main} gives \eqref{eq:block1}. For \eqref{eq:block2} we use Lemma~\ref{lem:steperr}(b) instead. Its first term is half of the bound just used. Since $k''$ is decreasing, $\max_{\bar\ell}k''\le\frac12\sin^{-3}(r2^{-j-1}a)\le4\rho_j^{-3}(r2^{-j}a)^{-3}$, hence by Lemma~\ref{lem:elem}(c)
+\[
+\frac{\sigma_\ell^3}4\max_{\bar\ell}k''\le\frac{(b-a)^3}{\rho_j^3a^3}\le\big(1+4^{-j}\big)\frac{(b-a)^3}{a^3}.
+\]
+Summing as before, $\|s-k\|_1\le\Theta(P)(J+\frac16)+2\Theta_3(P)(J+\frac13)$, and Lemma~\ref{lem:main} gives \eqref{eq:block2}. If $E\cap\{|\theta|\le r\}=E_r(P)$, then \eqref{eq:blockhyp} holds for every $J\ge1$, and the last claim follows by letting $J\to\infty$.
+\end{proof}
+
+\subsection{Porosity via chains}
+
+Let $E\subset\T$ be closed with empty interior, and let $G>0$. We call an arc or a single point $A$ \emph{$G$-admissible} if its endpoints belong to $E$ and every complementary arc of $E$ contained in $A$ has length $\le G$, and we let $S_E(G)$ be the supremum of $|A|$ over all $G$-admissible $A$.
+
+\begin{lemma}\label{lem:chain}
+Let $E\subset\T$ be closed with empty interior. If an arc $I$ meets $E$, then $|I|\le S_E(G_E(I))+2G_E(I)$. Consequently
+\[
+\por(E)\ \ge\ \inf_{G>0}\frac{G}{\min\{2\pi,\ S_E(G)+2G\}}.
+\]
+\end{lemma}
+
+\begin{proof}
+As $E$ has empty interior, $G:=G_E(I)>0$. Write $I=\{e^{it}:u\le t\le v\}$, and let $p\le q$ be the least and the largest $t\in[u,v]$ with $e^{it}\in E$. The arcs $\{e^{it}:u<t<p\}$ and $\{e^{it}:q<t<v\}$ are free subarcs of $I$, so $p-u\le G$ and $v-q\le G$. Every complementary arc of $E$ contained in $A=\{e^{it}:p\le t\le q\}$ is a free subarc of $I$; hence $A$ is $G$-admissible and $q-p\le S_E(G)$. Thus $|I|\le S_E(G)+2G$, and $G_E(I)/|I|\ge G/\min\{2\pi,S_E(G)+2G\}$. Arcs disjoint from $E$ have ratio $1$, while the infimum is at most $\frac12$ (take $G\le\pi$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:grids}}
+Write $\Eh=\Eh_1(P_N)$. The complementary arcs of $E^{(N)}$ are the \emph{block gaps} $\pm2^{-j}\big(1+\frac kN,1+\frac{k+1}N\big)$ of length $2^{-j}/N$ ($j\ge1$, $0\le k<N$) and $\Omega=\{1<|\theta|\le\pi\}$, of length $2\pi-2$.
+
+\emph{Upper bound for $\por$.} The arc $I=\{|\theta|\le\frac12+\frac1{4N}\}$ contains the blocks $j\ge2$, the point $\frac12$ and their mirror images, but not $\pm(\frac12+\frac1{2N})$. So the components of $\interior I\setminus E^{(N)}$ are block gaps of length $\le\frac1{4N}$ and two end pieces of length $\frac1{4N}$, and $G(I)/|I|=\frac1{4N}/(1+\frac1{2N})=\frac1{4N+2}$.
+
+\emph{Lower bound for $\por$.} Let $S=S_{E^{(N)}}$. If $G<2\pi-2$, a $G$-admissible arc cannot contain $\Omega$, so, its endpoints lying in $\{|\theta|\le1\}$, it is an interval $[p,q]\subset[-1,1]$ (in the angle coordinate) with $p,q\in\Eh$. If $\frac1{2N}\le G<2\pi-2$, then $S(G)\le2\le4NG$. If $2^{-j}/N\le G<2^{1-j}/N$ with $j\ge2$, then every point of $\Eh\cap(2^{1-j},1]$ is the right endpoint of a gap of some block $j'\le j-1$, of length $\ge2^{1-j}/N>G$, and symmetrically every point of $\Eh\cap[-1,-2^{1-j})$ is the left endpoint of such a gap. Hence an admissible $[p,q]$ with $p<q$ satisfies $-2^{1-j}\le p<q\le2^{1-j}$, and $S(G)\le2^{2-j}\le4NG$. In both cases $G/(S(G)+2G)\ge\frac1{4N+2}$, and $G/2\pi>\frac1{4N+2}$ if $G\ge2\pi-2$. Since every $G\in(0,\frac1{2N})$ lies in some $[2^{-j}/N,2^{1-j}/N)$ with $j\ge2$, Lemma~\ref{lem:chain} gives $\por(E^{(N)})\ge\frac1{4N+2}$.
+
+\emph{Lower bounds for $b$.} The gaps of $P_N$ are $\big(1+\frac kN,1+\frac{k+1}N\big)$, $0\le k<N$, so
+\[
+\Theta(P_N)=\sum_{k=0}^{N-1}\frac1N\Big(\frac1{1+\frac kN}-\frac1{1+\frac{k+1}N}\Big)=\frac1{2N},\qquad\Theta_3(P_N)=\sum_{k=0}^{N-1}\frac{N^{-3}}{(1+\frac kN)^3}\le\frac1{N^3}+\frac3{8N^2}.
+\]
+Theorem~\ref{thm:block} with $r=1$ gives $b\ge2\log2/\Theta(P_N)=4N\log2$ and $b\ge4\log2/(\Theta+2\Theta_3)\ge8N\log2/(1+\frac3{2N}+\frac4{N^2})$. The remaining assertions follow from $\por(E^{(N)})^{-1}=4N+2$.\qed
+
+\begin{remark}[finite sets]\label{rem:finite}
+For $J\ge1$ let $E^{(N)}_J=\{1\}\cup\{e^{\pm i2^{-j}(1+k/N)}:1\le j\le J,\ 0\le k\le N\}$, a set of $2J(N+1)+1$ points. Removing points cannot decrease the porosity, so $\por(E^{(N)}_J)\ge\frac1{4N+2}$, and if $2^{-J}\le\frac1{4N}$ the arc $I$ above shows $\por(E^{(N)}_J)=\frac1{4N+2}$. Theorem~\ref{thm:block} applies with this $J$ and gives $b(E^{(N)}_J)\ge(4J\log2-0.17)/(4\pi-2+(J+\frac16)/N)$; for $J=N^2$ and $N\ge10$ this is at least $2N\log2-1$. So the conjectured estimate fails also for finite sets.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:cantor}}\label{subsec:cantor}
+Let $0<\delta<1$ and $\ell_m=(\frac{1-\delta}2)^m$. Starting from $[1,2]$, remove from each of the $2^m$ intervals of generation $m$ (each of length $\ell_m$) the concentric open interval of length $\delta\ell_m$, a \emph{gap of generation $m$}; the remaining $2^{m+1}$ closed intervals form generation $m+1$. The middle-$\delta$ Cantor set $C_\delta$ is the intersection of the unions of the generations. It is a pattern ($|C_\delta|=\lim(1-\delta)^m=0$), its gaps are the $2^m$ gaps of generation $m$, $m\ge0$, of length $\delta\ell_m$, and
+\begin{equation}\label{eq:ThetaC}
+\Theta(C_\delta)\le\sum_{\rm gaps}(b-a)^2=\delta^2\sum_{m\ge0}2^m\ell_m^2=\frac{2\delta^2}{1+2\delta-\delta^2}.
+\end{equation}
+An interval of generation $m$ contains only gaps of generation $\ge m$, and two consecutive intervals of generation $m$ are separated by a gap of generation $<m$. Write $\Eh=\Eh_1(C_\delta)$; as in \S4.4, $\Omega=\{1<|\theta|\le\pi\}$ is the only complementary arc of $E_\delta$ outside $\{|\theta|\le1\}$.
+
+\emph{Upper bound for $\por$.} Let $I=\{|\theta|\le\frac34\}$. Since the generation-$0$ gap $(\frac{3-\delta}2,\frac{3+\delta}2)$ contains $\frac32$, $\Eh\cap[0,\frac34]$ consists of $0$, the blocks $j\ge2$ (the longest gap of which has length $\frac\delta4$) and $\frac12(C_\delta\cap[1,\frac{3-\delta}2])$ (the longest gap of which has length $\frac12\delta\ell_1<\frac\delta4$), and the end piece $(\frac{3-\delta}4,\frac34]$ has length $\frac\delta4$. With the mirror image, $G(I)=\frac\delta4$ and $G(I)/|I|=\frac\delta6$.
+
+\emph{Lower bound for $\por$.} Let $S=S_{E_\delta}$. As in \S4.4, for $G<2\pi-2$ the $G$-admissible arcs are intervals $[p,q]\subset[-1,1]$ with $p,q\in\Eh$, so $S(G)\le2$; if $G\ge\frac\delta2$ this gives $G/(S(G)+2G)\ge\frac{\delta/2}{2+\delta}\ge\frac\delta6$, and $G/2\pi>\frac\delta6$ if $G\ge2\pi-2$. Now let $0<G<\frac\delta2$ and write $G=\vartheta\delta2^{-j}$ with $j\ge2$ and $1\le\vartheta<2$. The complementary intervals of $\Eh$ in $(0,1)$ are the intervals $2^{-i}g$ with $i\ge1$ and $g$ a gap of $C_\delta$, and if $g$ has generation $m$, then $|2^{-i}g|>G$ if and only if $2^{j-i}\ell_m>\vartheta$. Consequently, with $B_i=2^{-i}[1,2]$:
+\begin{itemize}
+\item[(a)] in $B_{j-1}$ the image $M=((3-\delta)2^{-j},(3+\delta)2^{-j})$ of the generation-$0$ gap is longer than $G$ (as $2\ell_0=2>\vartheta$);
+\item[(b)] for $i\le j-1$ let $m_i=\min\{m:2^{j-i}\ell_m\le\vartheta\}\ge1$. The images $2^{-i}\Delta$ of the intervals $\Delta$ of generation $m_i$ have length $\le\vartheta2^{-j}$ and contain no complementary interval longer than $G$, while any two of them are separated by a complementary interval longer than $G$ (the image of a gap of generation $<m_i$).
+\end{itemize}
+Let $[p,q]$ be admissible with $p<q$, and put $x_j=(3-\delta)2^{-j}$. If $p\le0\le q$, then $[p,q]\subset[-x_j,x_j]$ by (a), since $[p,q]$ contains neither $M$ nor $-M$. Otherwise we may assume $0<p<q$ by symmetry. If $q\le x_j$, then $q-p<x_j$. The case $p<x_j<q$ is impossible, since then $q\ge(3+\delta)2^{-j}$ and $[p,q]\supset M$. If $p\ge(3+\delta)2^{-j}$, then $[p,q]$ meets only blocks $B_i$ with $i\le j-1$, and at most two of them, since it cannot contain a whole block (which contains the image of a generation-$0$ gap, longer than $G$ by (b)); by (b) its intersection with each of these blocks lies in a single image of an interval of generation $m_i$, so $q-p\le2\vartheta2^{-j}<4\cdot2^{-j}$. In all cases $q-p\le(6-2\delta)2^{-j}\le(6-2\delta)G/\delta$, so $G/(S(G)+2G)\ge\delta/6$. Lemma~\ref{lem:chain} gives $\por(E_\delta)\ge\delta/6$.
+
+\emph{Lower bound for $b$.} Theorem~\ref{thm:block} with $r=1$ and \eqref{eq:ThetaC} give $b(E_\delta)\ge2\log2/\Theta(C_\delta)\ge(1+2\delta-\delta^2)\log2/\delta^2\ge\log2/\delta^2=\frac{\log2}{36}\por(E_\delta)^{-2}$.
+
+\emph{The constant $\gamma_{A^1}$.} By Lemma~\ref{lem:VyA1} below, $\gamma_{A^1}(E_\delta)\ge\gamma_{\Hc_1}(E_\delta)/\sqrt2\ge\log2/(\sqrt2\,\delta^2)$; hence $\gamma_{A^1}(E_\delta)\por(E_\delta)\ge\log2/(6\sqrt2\,\delta)$.
+
+\emph{The function $M$.} For $0<\delta<\frac16$ the set $E_{6\delta}$ has porosity $\delta$ and $b_0(E_{6\delta})\ge\log2/(6\delta)^2$.\qed
+
+\begin{lemma}\label{lem:VyA1}
+If $E\subset\T$ is closed and $|E|=0$, then $\gamma_{\Hc_1}(E)\le\sqrt2\,\gamma_{A^1}(E)$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma>\gamma_{A^1}(E)$, and let $f_1\in C^1(\T)$, $f_2\in C(\T)$ with $\max(\|f_1\|_{C^1(\T)},\|f_2\|_{C(\T)})\le1$. Choose an open set $U\supset E$ with $|U|\le\pi$ and a continuous $\psi:\T\to[0,1]$ with $\psi=1$ on $E$ and $\psi=0$ off $U$, and put $g=\psi f_2+(1-\psi)c$, where the constant $c$ is chosen so that $\int_\T g=0$; then $|c|\le|U|/(2\pi-|U|)\le1$, so $\|g\|_\infty\le1$, and $g=f_2$ on $E$. Let $\varphi(e^{i\theta})=\int_0^\theta g$ and $f=f_1+i\varphi$, a complex function in $C^1(\T)$ with $|f(1)|=|f_1(1)|\le1$ and $|D_\tau f|^2=(D_\tau f_1)^2+g^2\le2$. Take $G\in A^1$ with $G|E=f|E$, $D_\tau G|E=D_\tau f|E$ and $\|G\|_{A^1}\le\sqrt2\gamma$, and let $u=\Real G\in\Hc^1$. By Lemma~\ref{lem:zG} and its proof, $D_\tau G(\zeta)=i\zeta G'(\zeta)=D_\tau u(\zeta)+iD_nu(\zeta)$ for $\zeta\in\T$. Hence $u|E=f_1|E$, $D_\tau u|E=D_\tau f_1|E$, $D_nu|E=g|E=f_2|E$, and $\|u\|_{\Hc^1}\le\|G\|_{A^1}\le\sqrt2\gamma$.
+\end{proof}
+
+\begin{remark}\label{rem:cantorconst}
+Since $\Theta_3(C_\delta)\le\delta^3\sum_m2^m\ell_m^3\le\frac43\delta^3$, the second bound of Theorem~\ref{thm:block} gives $b(E_\delta)\ge2\log2/(\delta^2(1+\frac43\delta))$, i.e.\ $b(E_\delta)\ge(\frac{\log2}{18}+o(1))\por(E_\delta)^{-2}$ as $\delta\to0$. We have not tried to optimize the constants.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{prop:multiscale}}
+Let $F(z)=F_{\gamma,\beta}(e^{-i\varphi_0}z)$. It satisfies (H), and $F^*(e^{it})=h(t)+ik(t)$ with $h(t)=h_{\gamma,\beta}(t-\varphi_0)$, $\|h\|_1\le4\pi-2\beta$, and $k(t)=\cot\frac{t-\varphi_0}2\mathbf 1_{\{\gamma<|t-\varphi_0|\le\beta\}}$. Let $s$ be the mean of $k$ on each complementary arc of $E$, and $0$ on $E$. As $e^{i(\varphi_0\pm\gamma)},e^{i(\varphi_0\pm\beta)}\in E$, each complementary arc lies either in $\{\gamma<|t-\varphi_0|<\beta\}$, and is then one of the arcs $\ell$ in the definition of $Q$, or in the set where $k=s=0$. For such an arc $\ell$, Lemma~\ref{lem:steperr}(a), Lemma~\ref{lem:elem}(a),(e), and $\sin(x/2)\ge\rho_*x/2$ for $0<x\le1$ (Lemma~\ref{lem:elem}(b)) give $\int_\ell|k-s|\le\frac{\sigma_\ell}2\cdot\frac{\sigma_\ell/2}{\rho_*^2(a_\ell/2)(b_\ell/2)}=\frac{\sigma_\ell^2}{\rho_*^2a_\ell b_\ell}$, where $\sigma_\ell=b_\ell-a_\ell$. As $|E|=0$, $\|s-k\|_1\le\rho_*^{-2}Q\le1.088\,Q$. The function $k$ is odd with respect to $\varphi_0$, so, exactly as in the proof of Theorem~\ref{thm:block}, $\min_c\|k-c\|_1=\|k\|_1=4\log\frac{\sin(\beta/2)}{\sin(\gamma/2)}\ge4L-0.17$, and therefore $\min_c\|s-c\|_1\ge4L-0.17-1.088\,Q$. If $E$ is symmetric with respect to the diameter through $e^{i\varphi_0}$, then $s$ is odd with respect to $\varphi_0$ and $\min_c\|s-c\|_1=\|s\|_1=\|k\|_1\ge4L-0.17$. Lemma~\ref{lem:main} gives both bounds. Finally, if $L\ge1$ and $Q\le L$, the numerator is at least $2.912L-0.17\ge2.742L$ and the denominator at most $(4\pi+1.088)\max(1,Q)\le13.66\max(1,Q)$, whence $b(E)\ge0.2\min(L,L/Q)$.\qed
+
+\begin{remark}\label{rem:examples}
+(a) For $E^{(N)}$, $\varphi_0=0$, $\gamma=2^{-J}$, $\beta=1$: $L=J\log2$, $Q=J/N$, and Proposition~\ref{prop:multiscale} gives $b\ge4N\log2/1.088-o(1)$ as $J\to\infty$.
+(b) For $\Ec_n$ ($n\ge13$), $\varphi_0=0$, $\gamma=2\pi/n$, $\beta=2\pi m/n$ with $m=\lfloor n/2\pi\rfloor\ge2$: $L=\log m$ and $Q=2\sum_{i=1}^{m-1}\frac1{i(i+1)}<2$, so $b(\Ec_n)\ge(4\log m-0.17)/(4\pi+2.18)$, which is of order $\log n$ with a non-sharp constant; Theorem~\ref{thm:roots}(a) uses a different kernel.
+\end{remark}
+
+\section{Equal porosity: proof of Theorem~\ref{thm:equalpor}}\label{sec:equalpor}
+
+\begin{theorem}\label{thm:sharp}
+Let $n\ge8$ and $r=\pi/n$, let $P$ be a pattern with $\por(E_1(P))\ge1/n$, and let $E^\sharp=\Ec_n\cup E_r(P)$. Then $\por(E^\sharp)=\por(\Ec_n)=1/n$, and
+\[
+b(E^\sharp)\ \ge\ \max\Big\{\frac{2\log2}{\Theta(P)},\ \frac{4\log2}{\Theta(P)+2\Theta_3(P)}\Big\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Call a complementary arc of $\Ec_n$ \emph{clean} if it is neither $\{0<\theta<2\pi/n\}$ nor $\{-2\pi/n<\theta<0\}$. Since $E_r(P)\subset\{|\theta|\le r\}$ and $r<2\pi/n$, the clean arcs are also complementary arcs of $E^\sharp$; they have length $2\pi/n$.
+
+\emph{Upper bounds.} Every free subarc of an arc $I$, with respect to $E^\sharp$ or to $\Ec_n$, lies in a complementary arc of $\Ec_n$ and so has length $\le2\pi/n$. Letting $|I|\to2\pi$ gives $\por(E^\sharp)\le1/n$ and $\por(\Ec_n)\le1/n$.
+
+\emph{Lower bound for $\Ec_n$.} An arc containing two points of $\Ec_n$ contains a complementary arc of $\Ec_n$, so its ratio is $\ge\frac{2\pi/n}{2\pi}$; an arc containing at most one point has ratio $\ge\frac12$. Hence $\por(\Ec_n)=1/n$.
+
+\emph{Lower bound for $E^\sharp$.} Let $I$ be an arc. (i) If $I$ contains a clean arc, then $G(I)/|I|\ge\frac{2\pi/n}{2\pi}=\frac1n$. (ii) If $I$ does not meet $\{|\theta|\le r\}$, then $I\cap E^\sharp=I\cap\Ec_n$; if $I$ contained two points of $\Ec_n$, it would contain the closure of a complementary arc of $\Ec_n$, which is clean because the closures of the two other ones contain $1$, and we are in case (i); otherwise $G(I)/|I|\ge\frac12$. (iii) Suppose $I$ meets $\{|\theta|\le r\}$ but contains no clean arc. Then $I\subset\{|\theta|<4\pi/n\}$: otherwise, going along $I$ from a point with $|\theta|\le r$ to a point with $|\theta|\ge4\pi/n$, one passes through all of $[2\pi/n,4\pi/n]$ or all of $[-4\pi/n,-2\pi/n]$, closures of clean arcs. So $I=\{u\le\theta\le v\}$ with $-4\pi/n<u<v<4\pi/n$ and $|I|<8\pi/n$. If $v\ge2\pi/n$, then $u\le r$, so $I$ contains the free arc $\{r<\theta<2\pi/n\}$ of length $\pi/n>|I|/8\ge|I|/n$; similarly if $u\le-2\pi/n$. Otherwise $I\subset\{|\theta|<2r\}$, where $E^\sharp$ coincides with $E_r(P)$; the dilation $\theta\mapsto\theta/r$ maps $I$ onto an arc $I'\subset\{|\theta|<2\}$ and $E^\sharp\cap I$ onto $E_1(P)\cap I'$ (because $E_1(P)\subset\{|\theta|\le1\}$), so $G_{E^\sharp}(I)/|I|=G_{E_1(P)}(I')/|I'|\ge\por(E_1(P))\ge\frac1n$. Hence $\por(E^\sharp)\ge1/n$.
+
+\emph{Lower bound for $b$.} $E^\sharp$ is closed, null and invariant under conjugation, and $E^\sharp\cap\{|\theta|\le r\}=E_r(P)$, because $1$ is the only point of $\Ec_n$ there. Apply Theorem~\ref{thm:block}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equalpor}]
+Let $\delta=6/n\in(0,1)$ and $P=C_\delta$. By Theorem~\ref{thm:cantor}, $\por(E_1(P))=\delta/6=1/n$, and $E^\sharp_n=\Ec_n\cup E_{\pi/n}(P)$. Theorem~\ref{thm:sharp} and \eqref{eq:ThetaC} give $\por(E^\sharp_n)=\por(\Ec_n)=1/n$ and $b(E^\sharp_n)\ge2\log2/\Theta(C_\delta)\ge\log2/\delta^2=\frac{\log2}{36}n^2$. If $\psi,\Psi$ are as in the statement and $n>\max(8,1/\delta_0)$, then
+\[
+\Psi(1/n)\ge b_k(E^\sharp_n)\ge\frac{\log2}{36}n^2,\qquad\psi(1/n)\le b_k(\Ec_n)\le\frac2\pi\log n+2.39=\frac2\pi\Big(\log n+\frac{2.39\pi}2\Big),
+\]
+by Theorem~\ref{thm:roots}(b), and $\frac{2.39\pi}2<3.76$.
+\end{proof}
+
+\begin{remark}\label{rem:equalpor}
+(a) For $k=2$ the last part of Theorem~\ref{thm:equalpor} uses only the results proved here. For $k=0,1$ it uses $b_0=b_1=b_2$ \cite[(3)]{ABGHV} through Theorem~\ref{thm:roots}(b); alternatively, $b_k(\Ec_n)\le b_0(\Ec_n)=\gamma_{\Hc_1}(\Ec_n)\le C_2\log(n+1)$ by Remark~\ref{rem:comparison} and \cite[Theorem~2]{Vy}, which yields $\Psi(1/n)/\psi(1/n)\ge c\,n^2/\log n$ with an absolute $c>0$.
+(b) With $P=P_N$, $N=\lfloor(n-2)/4\rfloor$, Theorem~\ref{thm:sharp} gives sets of porosity $1/n$ containing $\Ec_n$ with $b\ge(n-5)\log2$.
+\end{remark}
+
+\section{Roots of unity: proof of Theorem~\ref{thm:roots}}\label{sec:roots}
+
+\subsection{The lower bound}
+Let $n\ge4$, $K=\log n$, $\rho=1-K/n\in(0,1)$, and $F(z)=\frac1{2\pi}\frac{1+\rho z}{1-\rho z}$. Then $F$ is analytic on $\{|z|<1/\rho\}$, so (H) holds, and $F^*=h+ik$ with
+\[
+h(t)=\frac1{2\pi}\frac{1-\rho^2}{1-2\rho\cos t+\rho^2}>0,\qquad k(t)=\frac1{2\pi}Q_\rho(t),\quad Q_\rho(t)=\frac{2\rho\sin t}{1-2\rho\cos t+\rho^2},
+\]
+$\|h\|_1=1$. Let $s$ be the mean of $k$ on each complementary arc of $\Ec_n$. As $\Ec_n$ is invariant under conjugation and $k$ is odd, $\min_c\|s-c\|_1=\|s\|_1$. Since $Q_\rho>0$ on $(0,\pi)$ and $\int_0^\pi Q_\rho=2\log\frac{1+\rho}{1-\rho}$,
+\[
+\|k\|_1=\frac2\pi\log\frac{1+\rho}{1-\rho}=\frac2\pi\log\frac{2n-K}K\ \ge\ \frac2\pi(\log n-\log\log n).
+\]
+For even $n$ no complementary arc contains $0$ or $\pi$ in its interior, so $\|s\|_1=\|k\|_1$. For odd $n$ the arc $\ell^*=\{|\theta-\pi|<\pi/n\}$ has $s=0$ on it (as $k$ is odd about $\pi$), and $|Q_\rho|\le2\sin\frac\pi n$ on $\ell^*$, so $\|s\|_1\ge\|k\|_1-\int_{\ell^*}|k|\ge\|k\|_1-2\pi/n^2$. The function $Q_\rho$ increases and then decreases on $[0,\pi]$, with maximum $\frac{2\rho}{1-\rho^2}$; hence the total variation of $k$ on $\T$ is $\frac{4\rho}{\pi(1-\rho^2)}$, and Lemma~\ref{lem:steperr}(a), summed over the $n$ arcs of length $2\pi/n$, gives
+\[
+\|s-k\|_1\le\frac\pi n\cdot\frac{4\rho}{\pi(1-\rho^2)}\le\frac4{K(2-K/n)}\le\frac{2.42}K,
+\]
+since $K/n\le\frac{\log4}4$ for $n\ge4$. With $X=\log n$ and $Y=\log X\ge0$, Lemma~\ref{lem:main} yields
+\[
+b(\Ec_n)\ \ge\ \frac{\frac2\pi(X-Y)-\epsilon_n}{1+2.42/X}\ \ge\ \frac2\pi(X-Y)-\frac2\pi\cdot2.42-\epsilon_n,
+\]
+where $\epsilon_n=0$ for even and $\epsilon_n=2\pi/n^2\le0.252$ for odd $n$, using $\frac{(X-Y)X}{X+c}\ge X-Y-c$ for $Y\ge0$. As $\frac2\pi\cdot2.42<1.541$, this proves (a).
+
+\subsection{Two lemmas}
+Let $\HT$ denote the Hilbert transform on the line, $\HT f(x)=\frac1\pi\,\mathrm{p.v.}\int_\R\frac{f(y)}{x-y}\,dy$, and let $\Lambda(x)=(1-|x|)_+$.
+
+\begin{lemma}\label{lem:tent}
+$\pi\,\HT\Lambda(x)=(x+1)\log|x+1|-2x\log|x|+(x-1)\log|x-1|$ (with $0\log0=0$). The function $\HT\Lambda$ is odd, continuous, nonnegative on $[0,\infty)$, increasing on $[0,\frac1{\sqrt2}]$ and decreasing on $[\frac1{\sqrt2},\infty)$, and
+\[
+\HT\Lambda\big(\tfrac1{\sqrt2}\big)=\frac2\pi\log(1+\sqrt2),\qquad\HT\Lambda(1)=\frac{2\log2}\pi,\qquad\HT\Lambda(2)=\frac{3\log3-4\log2}\pi.
+\]
+\end{lemma}
+
+\begin{proof}
+$\pi\HT\Lambda(x)=\int_0^1(1-y)\big[\frac1{x-y}+\frac1{x+y}\big]dy$ (a principal value if $|x|<1$). Using $\frac{1-y}{x-y}=1+\frac{1-x}{x-y}$ and $\frac{1-y}{x+y}=-1+\frac{1+x}{x+y}$ and integrating gives the formula. Then $\pi(\HT\Lambda)'(x)=\log|1-x^{-2}|$, which is positive on $(0,\frac1{\sqrt2})$ and negative on $(\frac1{\sqrt2},1)\cup(1,\infty)$; moreover $\HT\Lambda(0)=0$ and $\HT\Lambda(x)\to0$ as $x\to\infty$ (the formula is a second difference of $x\log x$). The values at $1$ and $2$ are immediate. For $a=\frac1{\sqrt2}$ we have $(1+a)(1-a)=a^2$, so $\log(1-a)=2\log a-\log(1+a)$ and $\pi\HT\Lambda(a)=2\log(1+a)-2\log a=2\log(1+\sqrt2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:cot}
+For $0<|u|\le\pi$, $\big|\cot\frac u2-\frac2u\big|\le\frac2{\pi^2}|u|$.
+\end{lemma}
+
+\begin{proof}
+By the partial fraction expansion of the cotangent, $\frac2u-\cot\frac u2=\sum_{k\ge1}\frac{4u}{4\pi^2k^2-u^2}$. For $0<u\le\pi$ each term is positive, and $u^{-1}$ times it increases with $u$; at $u=\pi$ the sum is $\frac4{\pi}\sum_{k\ge1}\frac1{4k^2-1}=\frac2\pi=\frac2{\pi^2}\cdot\pi$. The function is odd.
+\end{proof}
+
+\subsection{The upper bound}
+Let $n\ge8$ and $\|f\|_{C^1(\Ec_n)}<1$; choose $F\in C^1(\T)$ with $F|\Ec_n=f$, $|F(1)|<1$ and $\|D_\tau F\|_\infty<1$. Let $\theta_m=2\pi m/n$, $f_m=f(e^{i\theta_m})$ (indices mod $n$) and $y_m=\frac n{2\pi}(f_{m+1}-f_m)$; then $|f_0|<1$, $|y_m|<1$ and $\sum_my_m=0$. Let $w=\pi/n$, $c_m=(2m+1)w$ (the midpoint of the arc $(\theta_m,\theta_{m+1})$), $\varphi_m(\theta)=2\Lambda((\theta-c_m)/w)$, and
+\[
+g=\sum_{m=0}^{n-1}y_m\varphi_m,\qquad U(\theta)=f_0+\int_0^\theta g,\qquad u=P[U],
+\]
+the Poisson integral of $U$. Here $g$ is continuous and piecewise linear, $|g|\le2$, $\int_{\theta_m}^{\theta_{m+1}}g=2wy_m=f_{m+1}-f_m$ and $\int_\T g=0$; hence $U$ is well defined on $\T$ and $U(\theta_m)=f_m$.
+
+\emph{Claim 1: $u\in\Hc^1$, $D_\tau u=g$ and $D_nu=\tilde g$, where $\tilde g(x)=\frac1{2\pi}\int_{-\pi}^{\pi}(g(x-t)-g(x))\cot\frac t2\,dt$} (an absolutely convergent integral, equal to the principal value in the definition of the conjugate function). Since $g'$ is a step function, two integrations by parts give $|\hat g(k)|\le C/k^2$, so $\sum|\hat g(k)|<\infty$. As $\hat U(k)=\hat g(k)/(ik)$ for $k\ne0$, the series $\partial_\theta u=\sum_{k\ne0}\hat g(k)r^{|k|}e^{ik\theta}$ and $r\partial_ru=\sum_{k\ne0}(-i\,\mathrm{sgn}\,k)\hat g(k)r^{|k|}e^{ik\theta}$ converge absolutely and uniformly on $\overline\D$. Hence $\nabla u\in C(\overline\D)$, $u\in\Hc^1$, $D_\tau u=g$, and $D_nu(e^{ix})=\lim_{r\uparrow1}\frac1{2\pi}\int g(x-t)Q_r(t)\,dt$ with $Q_r$ as in \S6.1. Since $Q_r$ is odd, $|Q_r(t)|\le|\cot\frac t2|$ (equivalent to $2r\le1+r^2$), and $|g(x-t)-g(x)||\cot\frac t2|\le2\|g'\|_\infty$ for $|t|\le\pi$, dominated convergence gives $D_nu=\tilde g$. Also $u(1)=U(0)=f_0$.
+
+\emph{Claim 2: $\|\tilde g\|_\infty\le\frac2\pi\log n+2.39$.} Since $|y_m|<1$, $|\tilde g(x)|\le\sum_m|\tilde\varphi_m(x)|$, where $\tilde\varphi_m(x)=\mathrm{p.v.}\frac1{2\pi}\int\varphi_m(\tau)\cot\frac{x-\tau}2\,d\tau$. Fix $x$, and $m_0$ with $x=c_{m_0}+\varsigma w$, $|\varsigma|\le1$; by symmetry we may assume $0\le\varsigma\le1$.
+
+\emph{Near terms, $m\in\{m_0-1,m_0,m_0+1\}$.} For $\tau\in\mathrm{supp}\,\varphi_m$ we have $|x-\tau|\le4w\le\pi/2$. Write $\cot\frac v2=\frac2v+R(v)$. The part $\frac2v$ contributes the line Hilbert transform $2\HT\Lambda((x-c_m)/w)$, and by Lemma~\ref{lem:cot} the part $R$ contributes at most $\frac1{2\pi}\cdot2w\cdot\frac2{\pi^2}\cdot4w=\frac8{\pi n^2}$. Since $(x-c_m)/w\in\{\varsigma,\varsigma\pm2\}$, Lemma~\ref{lem:tent} bounds the near terms by
+\[
+2\big[\HT\Lambda(\tfrac1{\sqrt2})+\HT\Lambda(1)+\HT\Lambda(2)\big]+\frac{24}{\pi n^2}=\frac2\pi\big[2\log(1+\sqrt2)+3\log3-2\log2\big]+\frac{24}{\pi n^2}<2.3379+\frac{24}{\pi n^2},
+\]
+using $|\HT\Lambda(\varsigma)|\le\HT\Lambda(\frac1{\sqrt2})$, $|\HT\Lambda(\varsigma-2)|=\HT\Lambda(2-\varsigma)\le\HT\Lambda(1)$ and $\HT\Lambda(\varsigma+2)\le\HT\Lambda(2)$.
+
+\emph{Far terms.} If $m\notin\{m_0-1,m_0,m_0+1\}$, then $x\notin\mathrm{supp}\,\varphi_m$ and $|\tilde\varphi_m(x)|\le\frac1{2\pi}\int\varphi_m\cdot\cot\frac{d_m}2=\frac1n\cot\frac{d_m}2$, where $d_m\in(0,\pi]$ is the distance from $x$ to the arc $(\theta_m,\theta_{m+1})$. Assign each far arc to the side (counterclockwise or clockwise from $x$) on which its midpoint lies within $\pi$ of $x$. On each side the $i$-th far arc ($i\ge1$) has $d_m\ge2iw$, so, $\cot$ being decreasing,
+\[
+\sum_{\rm side}\frac1n\cot\frac{d_m}2\le\frac w\pi\sum_{1\le i\le\pi/(2w)}\cot(iw)\le\frac1\pi\Big(w\cot w+\int_w^{\pi/2}\cot v\,dv\Big)\le\frac1\pi\Big(1+\log\frac1{\sin w}\Big).
+\]
+
+\emph{Total.} $\|\tilde g\|_\infty\le2.3379+\frac{24}{\pi n^2}+\frac2\pi\big(1+\log\frac1{\sin(\pi/n)}\big)$. For $n\ge8$ we have $\frac{24}{\pi n^2}<0.1194$ and $\log\frac1{\sin(\pi/n)}\le\log n-\log\pi+0.0259$ (the function $\log\frac{v}{\sin v}$ increases on $(0,\pi/8]$ and equals $0.02584\ldots$ at $v=\pi/8$), and $\frac2\pi(1-\log\pi+0.0259)<-0.0756$. Hence $\|\tilde g\|_\infty\le\frac2\pi\log n+2.3817$.
+
+By the two claims, $u|\Ec_n=f$ and $\|u\|_{\Hc^1}=\max(|f_0|,\|g\|_\infty,\|\tilde g\|_\infty)\le\max(1,2,\frac2\pi\log n+2.39)=\frac2\pi\log n+2.39$. Since $f$ was arbitrary with $\|f\|_{C^1(\Ec_n)}<1$, $b_2(\Ec_n)\le\frac2\pi\log n+2.39$, and (b) follows; (c) follows from (a) and (b).\qed
+
+\section{Remarks and open problems}\label{sec:open}
+
+\subsection{The order of \texorpdfstring{$M(\delta)$}{M(delta)}}
+By Theorem~\ref{thm:cantor} and Remark~\ref{rem:cantorconst}, $M(\delta)\ge(\frac{\log2}{18}+o(1))\delta^{-2}$. We do not know an explicit upper bound for $M(\delta)$: the proof of the inclusion of the porous sets in $(S_0)$ goes through Bruna's theorem, which, as noted in \cite[\S3.4]{ABGHV}, ``cannot yield the precise order of $b(E)$ in terms of $\por(E)$''.
+
+\begin{conjecture}\label{conj:Mdelta}
+$M(\delta)\asymp\delta^{-2}$ as $\delta\downarrow0$.
+\end{conjecture}
+
+Heuristically, in a set of porosity $\delta$ every dyadic scale around a centre contains a complementary arc of relative length $\gtrsim\delta$, on which $\cot\frac{t-\varphi_0}2$ has $L^1$ distance $\gtrsim\delta^2$ from the constants, while each scale contributes $O(1)$ to the left side of \eqref{eq:main}; so test pairs of the kind used here cannot give more than $O(\delta^{-2})$. This is not an upper bound for $b_0$.
+
+\subsection{A multi-scale characterization}
+Proposition~\ref{prop:multiscale} suggests that $b_0(E)$ is governed by the gap energy of $E$ over many scales rather than by its porosity.
+
+\begin{question}\label{q:multiscale}
+Is $b_0(E)$ comparable, with absolute constants, to $1+\sup\min(L,L/Q)$, where the supremum is taken over all centres $\varphi_0$ and scales $0<\gamma<\beta\le1$ and $L,Q$ are as in Proposition~\ref{prop:multiscale}, after relaxing the condition $e^{i(\varphi_0\pm\gamma)},e^{i(\varphi_0\pm\beta)}\in E$ to the requirement that the complementary arcs containing $e^{i(\varphi_0\pm\gamma)}$, respectively $e^{i(\varphi_0\pm\beta)}$, if any, have length at most $\gamma/2$, respectively $\beta/2$?
+\end{question}
+
+Some relaxation is needed: a generic perturbation of $\Ec_n$ contains no two pairs of points with a common midpoint, so Proposition~\ref{prop:multiscale} does not apply to it, while $b_0\gtrsim\log n$ by \eqref{eq:ABGHVlower}. One checks that the proof of Proposition~\ref{prop:multiscale} extends to relaxed configurations, each of the at most four exceptional complementary arcs adding at most $4$ to $\|s-k\|_1$; applied to the $\alpha$-arcs of \cite[\S3.2]{ABGHV}, this recovers \eqref{eq:ABGHVlower} with some absolute constant. For the configurations used above, $\min(L,L/Q)$ is $\asymp N$ for $E^{(N)}$, $\asymp\delta^{-2}$ for $E_\delta$ and $\asymp\log n$ for $\Ec_n$, matching the lower bounds of Theorems~\ref{thm:grids}, \ref{thm:cantor} and~\ref{thm:roots}.
+
+\subsection{Roots of unity}
+Theorem~\ref{thm:roots} gives $-\frac2\pi\log\log n-1.8\le b_k(\Ec_n)-\frac2\pi\log n\le2.39$. Is $b_k(\Ec_n)-\frac2\pi\log n$ bounded? In \cite[\S0.6]{ABGHV} it is announced that \cite{Vy} ``will contain \dots\ sharp estimates of constants $b_k(\Ec_n)$''; the estimates of \cite[Theorem~2]{Vy} are $C_1\log(n+1)\le\gamma_{\Hc_1}(\Ec_n)\le C_2\log(n+1)$ with absolute constants. We did not find the value $2/\pi$ of the constant in the literature. The analogous question for $\gamma_{A^1}(\Ec_n)\asymp n$ \cite[Theorem~3]{Vy} (does $\gamma_{A^1}(\Ec_n)/n$ converge, and to what?) is also open, as far as we know.
+
+\bigskip
+\noindent This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{ABGHV}
+
+\bibitem[ABGHV]{ABGHV}
+A.~Aleksandrov, J.~Bourgain, M.~Giesecke, V.~Havin and Yu.~Vymenets, \emph{Uniqueness and free interpolation for logarithmic potentials and the Cauchy problem for the Laplace equation in $\mathbb R^2$}, Geom. Funct. Anal. \textbf{5} (1995), no.~3, 529--571.
+
+\bibitem[Vy]{Vy}
+Yu.~Ya.~Vymenets, \emph{On the uniqueness and free interpolation of harmonic functions in the unit disk}, Algebra i Analiz \textbf{7} (1995), no.~4, 123--156 (Russian); English transl.\ in St. Petersburg Math. J. \textbf{7} (1996), no.~4, 595--618.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,99 @@
+composition identity |xy|^2=|x|^2|y|^2 for dims 2,4,8: [True, True, True]
+==============================================================================
+A: quaternions, W = Im H  n=3 k=4
+  basis independent (dim V0 = k): True
+  norm identity sum_s (eta^T M_s xi)^2 = |xi|^2|eta|^2 : True
+  V0 NOT spanned (sym-part certificate): True
+  Lemma 5 (rank raising): not needed (rank n-1 element found)
+  Lemma 6: case2 (Z replaced by Z - eps*E)
+  (N) certificate: sum_s ||D_s||_F^2 = 12557/761904000000 < 1 : True
+  final dim = k : True
+  (P1') data (M rank n-1, Y invertible, eta^T Y xi = 0) : True
+  (S) certificate: 4 independent singular elements found (need 4): True
+     X = [[0, 0, 0], [0, 0, -1], [0, 1, 0]]  kills xi = [1, 0, 0]
+     X = [[0, 0, 1], [0, 0, 0], [-1, 0, 0]]  kills xi = [0, 1, 0]
+     X = [[6927/84656000, -84661671/84656000, 0], [84650329/84656000, 883/12698400, 0], [243/3256000, 81/3256000, 0]]  kills xi = [0, 0, 1]
+     X = [[609/169312000, -84661671/84656000, -609/169312000], [84650329/84656000, -883/101587200, -84650329/84656000], [2649/33862400, 16930487/16931200, -2649/33862400]]  kills xi = [1, 0, 1]
+==============================================================================
+octonions, W = span(e1..e5) in Im O  n=5 k=8
+  basis independent (dim V0 = k): True
+  norm identity sum_s (eta^T M_s xi)^2 = |xi|^2|eta|^2 : True
+  V0 NOT spanned (sym-part certificate): True
+  Lemma 5 (rank raising): not needed (rank n-1 element found)
+  Lemma 6: case2 (Z replaced by Z - eps*E)
+  (N) certificate: sum_s ||D_s||_F^2 = 1/64000000 < 1 : True
+  final dim = k : True
+  (P1') data (M rank n-1, Y invertible, eta^T Y xi = 0) : True
+  (S) certificate: 8 independent singular elements found (need 8): True
+==============================================================================
+octonions, W = span(e1..e6) in Im O  n=6 k=8
+  basis independent (dim V0 = k): True
+  norm identity sum_s (eta^T M_s xi)^2 = |xi|^2|eta|^2 : True
+  V0 NOT spanned (sym-part certificate): True
+  Lemma 5 (rank raising): USED: singular M0 had rank 4 < n-1; replaced basis vector 1
+  Lemma 6: case1 (V1 already spanned)
+  (N) certificate: sum_s ||D_s||_F^2 = 1/1000000 < 1 : True
+  final dim = k : True
+  (P1') data (M rank n-1, Y invertible, eta^T Y xi = 0) : True
+  (S) certificate: 8 independent singular elements found (need 8): True
+==============================================================================
+octonions, W = span(e1..e7) in Im O  n=7 k=8
+  basis independent (dim V0 = k): True
+  norm identity sum_s (eta^T M_s xi)^2 = |xi|^2|eta|^2 : True
+  V0 NOT spanned (sym-part certificate): True
+  Lemma 5 (rank raising): not needed (rank n-1 element found)
+  Lemma 6: case2 (Z replaced by Z - eps*E)
+  (N) certificate: sum_s ||D_s||_F^2 = 1557/14600000000 < 1 : True
+  final dim = k : True
+  (P1') data (M rank n-1, Y invertible, eta^T Y xi = 0) : True
+  (S) certificate: 8 independent singular elements found (need 8): True
+==============================================================================
+E: {L_x : x in algebra of dim 2} + R E_11
+  {L_x} norm identity (gives (N)): True
+  (S) certificate: True
+  explicit singular basis {E11, I-E11, L_(1+e_i) - 2E11}: singular & spanning: True
+==============================================================================
+E: {L_x : x in algebra of dim 4} + R E_11
+  {L_x} norm identity (gives (N)): True
+  (S) certificate: True
+  explicit singular basis {E11, I-E11, L_(1+e_i) - 2E11}: singular & spanning: True
+==============================================================================
+E: {L_x : x in algebra of dim 8} + R E_11
+  {L_x} norm identity (gives (N)): True
+  (S) certificate: True
+  explicit singular basis {E11, I-E11, L_(1+e_i) - 2E11}: singular & spanning: True
+==============================================================================
+F: V(eps) = span(M_0, M_1, M_2 - eps E_11, M_3..), n=3, eps=1/2
+  norm identity for unperturbed basis: True ; sum ||D||^2 = 1/4 < 1 => (N)
+  (S) certificate: True (4 of 4)
+==============================================================================
+F: V(eps) = span(M_0, M_1, M_2 - eps E_11, M_3..), n=5, eps=1/2
+  norm identity for unperturbed basis: True ; sum ||D||^2 = 1/4 < 1 => (N)
+  (S) certificate: True (8 of 8)
+==============================================================================
+F: V(eps) = span(M_0, M_1, M_2 - eps E_11, M_3..), n=6, eps=1/2
+  norm identity for unperturbed basis: True ; sum ||D||^2 = 1/4 < 1 => (N)
+  (S) certificate: True (8 of 8)
+==============================================================================
+F: V(eps) = span(M_0, M_1, M_2 - eps E_11, M_3..), n=7, eps=1/2
+  norm identity for unperturbed basis: True ; sum ||D||^2 = 1/4 < 1 => (N)
+  (S) certificate: True (8 of 8)
+==============================================================================
+G: n=3 integer system L1..L4:
+    [[0, 0, 0], [0, 0, -1], [0, 1, 0]]  det = 0
+    [[0, -1, 0], [1, 0, 0], [0, 0, 0]]  det = 0
+    [[-1, 0, 1], [0, 0, 0], [-1, 0, 0]]  det = 0
+    [[-1, -1, 2], [1, 1, -2], [-2, 2, 1]]  det = 0
+  all singular: True ; span = V(1): True
+  |B(xi,eta)|^2 equals the SOS (xi.eta)^2+(xi x eta)_1^2+(xi x eta)_3^2+((xi x eta)_2 - xi_1 eta_1)^2: True
+  NUMERICAL: min over 2e5 random unit (xi,eta) of |B|^2 = 0.185958 (> 0 expected)
+  (S) via kernels as well: True
+==============================================================================
+H: Lemma 3b certificate for V_6(1/2):
+  M = [[1/2, 1, -1, 1, -1, 0], [-1, 0, 1, 1, 0, -1], [1, -1, 0, 0, -1, 1], [-1, -1, 0, 0, 1, 1], [1, 0, 1, -1, 0, -1], [0, 1, -1, -1, 1, 0]]
+  rank M = 5  ker M = [0, 1, 1, 0, 0, 1]  ker M^T = [0, 1, 1, 0, 0, 1]
+  Y = M - M_7 = [[1/2, 1, -1, 1, -1, -1], [-1, 0, 1, 1, 1, -1], [1, -1, 0, 1, -1, 1], [-1, -1, -1, 0, 1, 1], [1, -1, 1, -1, 0, -1], [1, 1, -1, -1, 1, 0]]
+  det Y = 49  eta^T Y xi = 0
+  (P1') data valid: True  (with (N) from the norm bound sum||D||^2 = 1/4)
+==============================================================================
+ALL CERTIFICATES VALID

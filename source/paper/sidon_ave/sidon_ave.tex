@@ -1,0 +1,577 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\RS}{\mathcal{RS}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\psin}[1]{\|#1\|_{\psi_2}}
+
+\begin{document}
+
+\title[Reversing the Bourgain--Lewko majorization]{Rademacher averages cannot be uniformly dominated by bounded subgaussian orthonormal averages}
+
+\author{Paata Ivanisvili}
+\address{Department of Mathematics, University of California, Irvine, CA 92697, USA}
+
+\subjclass[2020]{Primary 42C05, 43A46; Secondary 46B09, 60G42}
+\keywords{Orthonormal systems, $\psi_2$ condition, Sidon systems, Rademacher averages, domination of sequences, stopped random walks}
+
+\begin{abstract}
+Bourgain and Lewko proved that if $\phi_1,\dots,\phi_n$ are uniformly bounded by $M$ and satisfy the $\psi_2(C)$ condition, then $\int\|\sum_j\phi_jx_j\|\lesssim CM\,\E\|\sum_jr_jx_j\|$ for all vectors $x_j$ in any normed space, where $(r_j)$ are independent random signs, and they asked whether this inequality can be reversed for orthonormal systems (Problem~10.3 of their paper). It cannot. For every $n\ge2$ there are a real orthonormal system of $n$ functions bounded by $\sqrt2$ and satisfying the $\psi_2$ condition with constant $4/\sqrt3$, and vectors $x_j$ in the unit ball of $\ell_\infty^m$, $m\le n$, such that $\E\|\sum_jr_jx_j\|\ge0.1007\sqrt{\ln n}\int\|\sum_j\phi_jx_j\|$. The system consists of independent copies of a stopped random walk, and its optimal reverse constant is of order $\sqrt{\log n}$. The failure persists among Sidon systems, and a second, qualitative proof derives it from the non-Sidon systems of Bourgain and Lewko. On the positive side, the reverse inequality holds with constant $\sqrt2\,C^2$ for scalars, Hilbert spaces and $L^p$, $1\le p\le2$, and with constant $2C^2\sqrt{\ln 2m}$ in real $\ell_\infty^m$; the latter is sharp up to the constant factor. We also discuss weaker converses related to the question, raised in the same paper, whether Rademacher--Sidon systems have Sidon two- or three-fold tensors; that question remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Sidon systems and the \texorpdfstring{$\psi_2$}{psi2} condition}
+Let $(\Omega,\mu)$ be a probability space. A uniformly bounded orthonormal system (OS) $(\phi_j)$ in $L^2(\mu)$ is a \emph{Sidon system} if there is $\gamma>0$ such that $\|\sum_ja_j\phi_j\|_{L^\infty}\ge\gamma\sum_j|a_j|$ for all finitely supported complex coefficients. In Problem~130 of the Scottish Book \cite{Sc} (see \cite[Problem~1.1]{BL}), Kaczmarz asked whether a uniformly bounded orthogonal system which is lacunary, in the sense that $\|\sum_ja_j\phi_j\|_{L^p}\le M_p(\sum_j|a_j|^2)^{1/2}$ for every $p>2$, must be Sidon. As explained in \cite{BL}, Rudin's $\Lambda(p)$ sets \cite{Ru} answer this negatively. For characters of compact abelian groups the stronger condition $M_p\lesssim\sqrt p$, which is equivalent to the \emph{$\psi_2$ condition}
+\begin{equation}\label{eq:psi2}
+\Bigl\|\sum_ja_j\phi_j\Bigr\|_{\psi_2}\le C\Bigl(\sum_j|a_j|^2\Bigr)^{1/2},
+\end{equation}
+does characterize Sidon sets, by the theorems of Rider \cite{Ri} and Pisier \cite{Pi78}.
+
+Bourgain and Lewko \cite{BL} studied how much of this theory survives for general uniformly bounded orthonormal systems satisfying \eqref{eq:psi2}. Such a system need not be Sidon \cite[Theorem~1.2]{BL}. It is, however, \emph{Rademacher--Sidon}: $\int\|\sum_jr_j(\omega)a_j\phi_j\|_{L^\infty}d\omega\ge\tilde\gamma\sum_j|a_j|$ \cite[Theorem~1.5]{BL}. It also contains a Sidon subsystem of proportional size \cite[Theorem~1.7]{BL}, and its five-fold tensor $(\phi_j\otimes\cdots\otimes\phi_j)_j$ is Sidon \cite[Theorem~1.3]{BL}. Pisier then proved that the two-fold tensor is already Sidon \cite[Theorem~1.1]{P1}, and that a uniformly bounded OS is Rademacher--Sidon if and only if its four-fold tensor is Sidon \cite[Theorem~2.7]{P1}.
+
+\subsection{The majorization theorem and Problem 10.3}
+Throughout, $r_1,r_2,\dots$ are independent random signs, $\Prob(r_j=1)=\Prob(r_j=-1)=\frac12$, and $\E$ is the expectation with respect to them. A main tool of \cite{BL} is the following comparison theorem \cite[Theorem~1.9]{BL}:
+\begin{quote}
+``Let $\phi_1,\phi_2,\ldots,\phi_n$ be a $\psi_2(C)$ system, uniformly bounded by $M$ and let $x_1,x_2,\ldots,x_n$ be vectors in a normed space $X$. Then
+\begin{equation*}
+\int\Bigl\|\sum_{j=1}^n\phi_j(\omega)x_j\Bigr\|\,d\omega\lesssim CM\int\Bigl\|\sum_{j=1}^nr_j(\omega)x_j\Bigr\|\,d\omega.\text{''}\tag{$\ast$}
+\end{equation*}
+\end{quote}
+The display ($\ast$) is numbered (1.5) in \cite{BL}. Among the open problems listed in Section~10 of \cite{BL} is the following.
+\begin{quote}
+``Are all orthonormal $\psi_2(C)$ averages equivalent? In other words, if $\phi_1,\phi_2,\ldots,\phi_n$ are uniformly bounded, orthonormal and $\psi_2(C)$ can the inequality (1.5) be reversed?'' \hfill\cite[Problem~10.3]{BL}
+\end{quote}
+The paper ends with a Note added:
+\begin{quote}
+``G. Pisier has recently proven that the two-fold tensor of a $\psi_2(C)$ orthonormal system is Sidon providing an affirmative solution to Problem 10.2. See [11]. In addition, Pisier has shown that that weaker hypothesis of Rademacher--Sidonicity implies that the four-fold tensor is Sidon. This raises the problem of deciding if Rademacher--Sidonicity implies that the three or two-fold tensor is Sidon. This would follow from an affirmative answer to Problem 10.3.''
+\end{quote}
+Here [11] is \cite{P1}. Since ($\ast$) holds in every normed space, for all vectors, with a constant independent of $n$, we read Problem~10.3 as asking for a constant $K=K(C,M)$ such that
+\begin{equation}\label{eq:rev}
+\E\Bigl\|\sum_{j=1}^nr_jx_j\Bigr\|\le K\int_\Omega\Bigl\|\sum_{j=1}^n\phi_jx_j\Bigr\|\,d\mu
+\end{equation}
+for every $n$, every orthonormal $\phi_1,\dots,\phi_n$ bounded by $M$ and satisfying $\psi_2(C)$, every normed space $X$, and all $x_1,\dots,x_n\in X$. Uniformity in $n$ is the whole point: a fixed system satisfies \eqref{eq:rev} with $K=M\sqrt n$ (Lemma~\ref{lem:basic}). In the terminology of Pisier \cite[Definition~7 and (11)]{P2}, \eqref{eq:rev} says that the Rademacher sequence is $K$-dominated by $(\phi_j)$, while ($\ast$) says that $(\phi_j)$ is $O(CM)$-dominated by the Rademacher sequence. Problem~10.3 thus asks whether the two kinds of averages are uniformly equivalent.
+
+\subsection{Results}
+For a finite OS $\Phi$ let $K(\Phi)$ be the least constant in \eqref{eq:rev} over all normed spaces and vectors, and let $K_n(C,M)$ be the supremum of $K(\Phi)$ over orthonormal systems of $n$ functions bounded by $M$ and satisfying $\psi_2(C)$ (Definition~\ref{def:main}). We use the Luxemburg norm $\psin{f}=\inf\{t>0:\int e^{|f|^2/t^2}d\mu\le2\}$; Remark~\ref{rem:orlicz} compares it with the normalization of \cite{BL}. Our main result answers Problem~10.3 in the negative.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge2$ there is a real orthonormal system $\phi_1,\dots,\phi_n$ on $\{-1,1\}^n$ with the uniform probability $\mu$ such that
+\begin{enumerate}
+\item[(i)] $\|\phi_j\|_{L^\infty}\le\sqrt2$ for all $j$;
+\item[(ii)] $\psin{\sum_ja_j\phi_j}\le\frac{4}{\sqrt3}\bigl(\sum_j|a_j|^2\bigr)^{1/2}$ for all $a\in\C^n$, where $4/\sqrt3=2.3094\ldots$;
+\item[(iii)] for some $m\le n$ there are $x_1,\dots,x_n$ in the unit ball of the real space $\ell_\infty^m$ with
+\[
+\E\Bigl\|\sum_{j=1}^nr_jx_j\Bigr\|\ge\max\bigl\{1,\,0.08385\sqrt{\log_2n}\bigr\}\int\Bigl\|\sum_{j=1}^n\phi_jx_j\Bigr\|\,d\mu .
+\]
+\end{enumerate}
+In particular, $K_n(4/\sqrt3,\sqrt2)\ge0.1007\sqrt{\ln n}$.
+\end{theorem}
+
+For $n\ge16$ the system consists of about $\sqrt n$ independent blocks, each of which is a simple random walk of length about $\frac12\log_2n$ that is frozen when it leaves $[-\theta\sqrt L,\theta\sqrt L]$, $\theta=2\sqrt{\ln2}$ (Section~\ref{sec:block}).
+
+\begin{corollary}\label{cor:qual}
+\begin{enumerate}
+\item[(a)] $\sup_nK_n(C,M)=\infty$ whenever $C\ge4/\sqrt3$ and $M\ge\sqrt2$. Thus \eqref{eq:rev} admits no constant independent of $n$.
+\item[(b)] If $K_\infty:=\sup_nK_n(C,M)<\infty$ for some $C,M$, then every real OS bounded by $M$ whose real $\psi_2$ constant is at most $\sqrt{3/8}\,C$ is Sidon, with Sidon constant at most $2K_\infty$. Consequently the non-Sidon systems of \cite[Theorem~1.2]{BL} give, independently of Theorem~\ref{thm:main}, $\sup_nK_n(C,7)=\infty$ for some absolute constant $C$.
+\item[(c)] The failure persists among Sidon systems: for every $L\ge1$ there is a real OS $\Psi=(\Psi_1,\dots,\Psi_n)$, $n=L2^L$, satisfying (i) and (ii), such that $\|\sum_ja_j\Psi_j\|_{L^\infty}\ge\sum_j|a_j|$ for real $a$ and $\ge\frac2\pi\sum_j|a_j|$ for complex $a$, while $K(\Psi)\ge\max\{1,0.08385\sqrt L\}$.
+\item[(d)] There is a single infinite real OS satisfying (i), and (ii) for all finitely supported $a$, for which \eqref{eq:rev} fails for every $K$.
+\end{enumerate}
+\end{corollary}
+
+The obstruction is of $\ell_\infty$ type. No boundedness is needed for the positive results, and $C$ denotes the $\psi_2$ constant of $\Phi$; if $\Phi$ and $X$ are both real, the real $\psi_2$ constant suffices.
+
+\begin{theorem}\label{thm:upper}
+Let $\Phi=(\phi_1,\dots,\phi_n)$ be an OS satisfying $\psi_2(C)$.
+\begin{enumerate}
+\item[(a)] If $X$ is the scalar field, a Hilbert space, or $L^p(\nu)$ with $1\le p\le2$, then $K_X(\Phi)\le\sqrt2\,C^2$. For $2<q<\infty$, $K_{L^q(\nu)}(\Phi)\le\sqrt2\,C^2B_q$, where $B_q$ is the constant in Khintchine's inequality $(\E|\sum_jr_ja_j|^q)^{1/q}\le B_q|a|$.
+\item[(b)] If $X=\ell_\infty^m$ is real, then $K_X(\Phi)\le2C^2\sqrt{\ln2m}$. In the complex case, $K_X(\Phi)\le4C^2\sqrt{\ln2m}$. This is sharp up to the constant factor: for $m=2^L$ there is $\Phi$ satisfying (i) and (ii) of Theorem~\ref{thm:main} with $K_{\ell_\infty^m}(\Phi)\ge0.2014\sqrt{\ln m}$.
+\item[(c)] If $\Phi$ is bounded by $M$, then $K(\Phi)\le\sqrt n\,\min\{M,\sqrt2\,C^2\}$.
+\end{enumerate}
+\end{theorem}
+
+Hence a counterexample with large $K$ needs many dimensions: by (b), at least $\frac12\exp(K^2/(4C^4))$ coordinates in real $\ell_\infty^m$, and, by the dimension bound in Remark~\ref{rem:dim}, dimension at least $(K^2/(16C^4)-\ln2)/\ln5$ for a real space. The scope of (a) is discussed in Remark~\ref{rem:lattice}: the reverse inequality holds uniformly in Banach lattices of finite cotype, and fails in every space without finite cotype.
+
+\begin{theorem}\label{thm:order}
+The block systems $\Phi_{L,m}$ of Section~\ref{sec:block} satisfy $K(\Phi_{L,m})\le16\sqrt L$ for all $L,m\ge1$, and $K(\Phi_{L,m})\ge0.1677\sqrt L$ for $m\ge2^L$. The systems of Theorem~\ref{thm:main} satisfy $0.1007\sqrt{\ln n}\le K(\phi_1,\dots,\phi_n)\le14\sqrt{\ln n}$.
+\end{theorem}
+
+\subsection{Discussion}
+The mechanism behind Theorem~\ref{thm:main} is simple. Within a block, $\sum_kp_k\phi_{R,k}$ is the frozen walk itself, which is bounded by $\theta\sqrt L+1$ everywhere, whereas the Rademacher sum $\sum_kp_kr_{R,k}$ reaches about $L$ when all signs of the block are $+1$, an event of probability $2^{-L}$. With $2^L$ independent blocks some block shows this pattern with probability at least $1-e^{-1}$, and the norm of $\ell_\infty^m$, which takes the maximum over blocks, detects it. A single block, which (with an explicit threshold) is the stopped walk of Maurey described in \cite[Remark~2]{P2}, has reverse constant less than $2$ (Proposition~\ref{prop:stop}). So the independent copies are essential, and $K$ is not stable under independent sums. Corollary~\ref{cor:qual}(b) shows that the negative answer is in fact a short consequence of \cite[Theorem~1.2]{BL}. We are not aware of an earlier answer to Problem~10.3.
+
+Theorems~\ref{thm:upper}(b) and~\ref{thm:order} show that $\sqrt{\log n}$ is the right order for our family, and for every test vector configuration in $\ell_\infty^m$ with $m$ polynomial in $n$. Whether $K_n(C,M)=O(\sqrt{\log n})$ in general is open (Question~\ref{q:order}); the general upper bound is $O(\sqrt n)$.
+
+Since \eqref{eq:rev} fails, the implication stated in the Note added is vacuous, and the question whether Rademacher--Sidon systems have Sidon two- or three-fold tensors remains open; see \cite[Remark~2.8]{P1}, \cite{P2} and \cite[Remark~10.5]{P3}. In Section~\ref{sec:open} we formulate converses of ($\ast$) at the level of $\ell_1$ estimates, which are not affected by our examples and would imply the tensor statements.
+
+\subsection*{Organization}
+Section~\ref{sec:defs} collects definitions and tools. Section~\ref{sec:block} constructs the frozen-walk blocks and proves their membership in the class. Section~\ref{sec:proof1} proves Theorem~\ref{thm:main}. Section~\ref{sec:copies} treats independent copies and proves Corollary~\ref{cor:qual}. Section~\ref{sec:upper} proves Theorems~\ref{thm:upper} and~\ref{thm:order}. Section~\ref{sec:open} contains remarks and open problems.
+
+\section{Definitions and preliminaries}\label{sec:defs}
+
+Scalars are real or complex. For $a\in\C^n$, $|a|=(\sum_j|a_j|^2)^{1/2}$ and $|a|_1=\sum_j|a_j|$; $\ln$ is the natural and $\log_2$ the binary logarithm. Finite sets carry the uniform probability. $\ell_\infty^m$ is $\R^m$ or $\C^m$ with the maximum norm and unit vectors $e_1,\dots,e_m$. We write $\sgn t=1$ for $t\ge0$ and $\sgn t=-1$ for $t<0$.
+
+\begin{definition}\label{def:main}
+Let $(\Omega,\mu)$ be a probability space and $\Phi=(\phi_1,\dots,\phi_n)\subset L^\infty(\mu)$.
+\begin{enumerate}
+\item[(i)] $\psin f:=\inf\{t>0:\int\exp(|f|^2/t^2)\,d\mu\le2\}$. $\Phi$ \emph{satisfies $\psi_2(C)$} if $\psin{\sum_ja_j\phi_j}\le C|a|$ for all $a\in\C^n$. If $\Phi$ is real, its \emph{real $\psi_2$ constant} is the least $C$ for which this holds for all $a\in\R^n$.
+\item[(ii)] $\Phi$ is an OS if $\int\phi_i\bar\phi_j\,d\mu=\delta_{ij}$; it is \emph{bounded by $M$} if $\|\phi_j\|_{L^\infty}\le M$ for all $j$. $\cC(M,C)$ is the class of finite orthonormal systems bounded by $M$ and satisfying $\psi_2(C)$.
+\item[(iii)] The \emph{Sidon constant} $\kappa(\Phi)$ is the least $\kappa$ such that $|a|_1\le\kappa\|\sum_ja_j\phi_j\|_{L^\infty}$ for all $a\in\C^n$. For real $\Phi$, $\kappa_\R(\Phi)$ is defined in the same way with $a\in\R^n$, and splitting $a$ into real and imaginary parts gives $\kappa_\R(\Phi)\le\kappa(\Phi)\le2\kappa_\R(\Phi)$. Thus $\Phi$ is Sidon with constant $\gamma$ in the sense of \cite[(1.1)]{BL} iff $\kappa(\Phi)\le1/\gamma$. $\Phi$ is \emph{Rademacher--Sidon} with constant $\tilde\gamma$ if $\E\|\sum_jr_ja_j\phi_j\|_{L^\infty}\ge\tilde\gamma|a|_1$ for all $a$ \cite[(1.2)]{BL}. The $k$-fold tensor of $\Phi$ is $(\phi_j\otimes\cdots\otimes\phi_j)_j$ on $(\Omega^k,\mu^{\otimes k})$, and $\Phi$ is \emph{$\otimes^k$-Sidon} if this system is Sidon. For infinite systems these notions refer to finitely supported coefficients, with uniform constants.
+\item[(iv)] For a normed space $X$ (complex if $\Phi$ is complex), $K_X(\Phi)$ is the least $K$ such that \eqref{eq:rev} holds for all $x_1,\dots,x_n\in X$. We set $K(\Phi):=\sup_XK_X(\Phi)$ and $K_n(C,M):=\sup\{K(\Phi):\Phi\in\cC(M,C)\text{ has $n$ elements}\}$. For an infinite system, $K(\Phi)$ is the supremum over its finite subsystems.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Normalization]\label{rem:orlicz}
+In \cite{BL} the $\psi_2$ condition is stated with ``the Orlicz norm associated to the function $\psi_2(x):=e^{|x|^2}-1$''. Definition~\ref{def:main}(i) is the Luxemburg norm of this Orlicz function. The Orlicz (Amemiya) norm $\|f\|_O=\inf_{k>0}k^{-1}(1+\int\psi_2(k|f|)d\mu)$ satisfies $\psin f\le\|f\|_O\le2\psin f$. For the upper bound take $k=1/\psin f$. For the lower bound, if $s:=\psin f/\|f\|_O>1$, then convexity gives $\psi_2(u/s)\le\psi_2(u)/s$, so with $k$ almost optimal $\int\psi_2(k|f|/s)\le(k\|f\|_O-1)/s<1$, i.e.\ $\psin f<s/k\approx\psin f$, a contradiction. So the explicit $\psi_2$ constants below change by a factor of at most $2$ under the other normalization, and a system satisfying $\psi_2(C)$ in the sense of \cite{BL} satisfies $\psi_2(C)$ in our sense. If $\|f\|_2=1$, Jensen's inequality gives $\psin f\ge(\ln2)^{-1/2}$, so $\cC(M,C)\neq\emptyset$ forces $C\ge1.2011$ and $M\ge1$.
+\end{remark}
+
+\begin{lemma}\label{lem:basic}
+Let $\Phi=(\phi_1,\dots,\phi_n)$ be an OS bounded by $M$, let $X$ be a normed space and $x_1,\dots,x_n\in X$.
+\begin{enumerate}
+\item[(a)] If some $x_j\neq0$, then $\int\|\sum_j\phi_jx_j\|d\mu>0$. Moreover $K(\Phi)\ge1$.
+\item[(b)] Let $k:\{-1,1\}^n\times\Omega\to\C$ be bounded and measurable with $\int k(\eps,\omega)\phi_j(\omega)\,d\mu(\omega)=\eps_j$ for all $\eps$ and $j$. Then $K(\Phi)\le\sup_\omega\E_\eps|k(\eps,\omega)|$, where $\E_\eps$ is the uniform average over $\eps\in\{-1,1\}^n$. Orthonormality is not used here.
+\item[(c)] $K(\Phi)\le M\sqrt n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $x^*\in X^*$, $\int x^*(\sum_j\phi_jx_j)\bar\phi_k\,d\mu=x^*(x_k)$, so $\sum_j\phi_jx_j=0$ a.e.\ forces $x_k=0$ for all $k$. With $X$ the scalar field, $x_1=1$ and $x_j=0$ for $j\ge2$, the ratio in \eqref{eq:rev} is $1/\int|\phi_1|\ge1$.
+(b) For every $\eps$, $\sum_j\eps_jx_j=\int k(\eps,\omega)\sum_j\phi_j(\omega)x_j\,d\mu(\omega)$, an integral in the finite-dimensional space $\spn\{x_j\}$. Hence $\|\sum_j\eps_jx_j\|\le\int|k(\eps,\omega)|\,\|\sum_j\phi_j(\omega)x_j\|\,d\mu(\omega)$. Average over $\eps$ and use Fubini.
+(c) Take $k(\eps,\omega)=\sum_i\eps_i\bar\phi_i(\omega)$ in (b). Then $\E_\eps|k|\le(\E_\eps|k|^2)^{1/2}=(\sum_i|\phi_i(\omega)|^2)^{1/2}\le M\sqrt n$.
+\end{proof}
+
+\begin{remark}[L\'evy's criterion]\label{rem:levy}
+A kernel as in Lemma~\ref{lem:basic}(b) defines an operator $U:L^1(\mu)\to L^1(\{-1,1\}^n)$ with $U\phi_j=r_j$ and $\|U\|\le\sup_\omega\E_\eps|k|$. Conversely, by an extension criterion of M.~L\'evy (see \cite[Lemma~19.4.7]{Ta} and \cite[(10)--(11)]{P2}), $K(\Phi)$ is the least norm of an operator $U:L^1(\mu)\to L^1(\{-1,1\}^n)$ with $U\phi_j=r_j$ for all $j$, and it suffices to test \eqref{eq:rev} in $X=\ell_\infty^N$. We only use the elementary direction (b); a direct reduction to $\ell_\infty^N$ is given in Remark~\ref{rem:dim}.
+\end{remark}
+
+\begin{lemma}\label{lem:tools}
+\begin{enumerate}
+\item[(a)] \emph{(Maximal Azuma--Hoeffding inequality \cite{Az,Ho}.)} Let $(N_k)_{k\le N}$ be a real martingale with respect to $(\cH_k)$, with $N_0=0$, whose increments satisfy $A_k\le N_k-N_{k-1}\le A_k+\ell_k$ for $\cH_{k-1}$-measurable $A_k$ and constants $\ell_k$. Then $\Prob(\max_{k\le N}|N_k|\ge t)\le2\exp(-2t^2/\sum_k\ell_k^2)$ for $t>0$.
+\item[(b)] \emph{(Gaussian trick.)} Let $U,V$ be real random variables with $\E e^{\lambda U}\le e^{\lambda^2\sigma^2/2}$ and $\E e^{\lambda V}\le e^{\lambda^2\tau^2/2}$ for all $\lambda\in\R$. Then $\psin{U}\le\sqrt{8/3}\,\sigma$ and $\psin{U+iV}\le\sqrt{8/3}\,(\sigma^2+\tau^2)^{1/2}$.
+\item[(c)] If $Y$ is real and symmetric and $\psin Y\le s$, then $\E e^{\lambda Y}\le e^{\lambda^2s^2/2}$ for all $\lambda\in\R$.
+\item[(d)] \emph{(H\"older minoration.)} Let $\Phi$ be an OS satisfying $\psi_2(C)$ and $f=\sum_ja_j\phi_j$. Then $\int|f|^4\le2C^4|a|^4$ and $\int|f|\,d\mu\ge|a|/(\sqrt2C^2)$. (For real $\Phi$ and real $a$ the real $\psi_2$ constant may be used.)
+\item[(e)] \emph{(Contraction principle.)} For $z_1,\dots,z_n$ in a normed space and real $c_j$ with $|c_j|\le1$, $\E\|\sum_jc_jr_jz_j\|\le\E\|\sum_jr_jz_j\|$. In particular $\E\|\sum_{j\in A}r_jz_j\|\le\E\|\sum_jr_jz_j\|$ for $A\subset[n]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Hoeffding's lemma applied conditionally, $\E[e^{\lambda(N_k-N_{k-1})}\mid\cH_{k-1}]\le e^{\lambda^2\ell_k^2/8}$, so $\E e^{\lambda N_N}\le e^{\lambda^2\sum\ell_k^2/8}$. Since $e^{\lambda N_k}$ is a nonnegative submartingale, Doob's inequality gives $\Prob(\max_kN_k\ge t)\le e^{-\lambda t+\lambda^2\sum\ell_k^2/8}$; take $\lambda=4t/\sum\ell_k^2$ and apply the same bound to $-N$.
+(b) Let $g$ be a standard Gaussian variable independent of $U$. For $0<2s\sigma^2<1$, $\E e^{sU^2}=\E\E_ge^{\sqrt{2s}\,gU}\le\E_ge^{s\sigma^2g^2}=(1-2s\sigma^2)^{-1/2}$, which equals $2$ for $s=3/(8\sigma^2)$. For the second claim let $\rho^2=\sigma^2+\tau^2$, $t^2=8\rho^2/3$ and $\alpha=\sigma^2/\rho^2$; we may assume $0<\alpha<1$. By H\"older's inequality with exponents $1/\alpha$ and $1/(1-\alpha)$,
+\[
+\E e^{(U^2+V^2)/t^2}\le\bigl(\E e^{U^2/(\alpha t^2)}\bigr)^\alpha\bigl(\E e^{V^2/((1-\alpha)t^2)}\bigr)^{1-\alpha}\le(1-2\rho^2/t^2)^{-\alpha/2-(1-\alpha)/2}=2.
+\]
+(c) By monotone convergence $\E e^{Y^2/s^2}\le2$. Since $u^k/k!\le e^u-1$ for $u\ge0$, $\E Y^{2k}\le k!\,s^{2k}$. Odd moments vanish, and $(2k)!\ge2^k(k!)^2$, so $\E e^{\lambda Y}\le\sum_k\lambda^{2k}k!\,s^{2k}/(2k)!\le\sum_k(\lambda^2s^2/2)^k/k!$.
+(d) For $t>C|a|$, $\int|f|^4/(2t^4)\le\int(e^{|f|^2/t^2}-1)\le1$; let $t\downarrow C|a|$. By H\"older, $|a|^2=\int|f|^2\le(\int|f|)^{2/3}(\int|f|^4)^{1/3}$.
+(e) The left side is a convex function of each $c_j\in[-1,1]$, and at the extreme points $c_j=\pm1$ it equals the right side by symmetry of $r_j$. For $A\subset[n]$ take $c_j=\one_A(j)$.
+\end{proof}
+
+\section{The frozen-walk block system}\label{sec:block}
+
+Fix integers $L,m\ge1$ and put
+\[
+\theta:=2\sqrt{\ln2}=1.6651\ldots,\qquad T:=\theta\sqrt L,\qquad\text{so that }\theta^2/2=2\ln2 .
+\]
+Let $\Omega_{L,m}=\{-1,1\}^{[m]\times[L]}$ with the uniform probability $P$ and coordinates $\omega_{R,k}$; $R\in[m]$ indexes \emph{blocks} and $k\in[L]$ \emph{times}. For each block define $S^R_0:=0$ and, for $k=1,\dots,L$,
+\[
+v_{R,k}:=\one\bigl[|S^R_{k-1}|\le T\bigr],\qquad f_{R,k}:=\omega_{R,k}v_{R,k},\qquad S^R_k:=S^R_{k-1}+f_{R,k}.
+\]
+So $S^R$ is a simple random walk until it first leaves $[-T,T]$, and then it is frozen. The law of $(v_{R,k})_k$ does not depend on $R$. Put $p_k:=P(v_{R,k}=1)^{1/2}$ and
+\[
+\phi_{R,k}:=f_{R,k}/p_k,\qquad\Phi_{L,m}:=(\phi_{R,k})_{R\in[m],\,k\in[L]} .
+\]
+For $m=1$ this is, with an explicit threshold, the stopped random walk suggested by B.~Maurey and described in \cite[Remark~2]{P2}. It is a variant of the martingale with which Pisier \cite[Theorem~1]{P2} showed that a bounded subgaussian OS can have Sidon constant of order $\sqrt n$.
+
+\begin{lemma}\label{lem:walk}
+Fix a block and drop the index $R$. Let $W_j:=\omega_1+\dots+\omega_j$. For $1\le k\le L$:
+\begin{enumerate}
+\item[(a)] $v_k=1$ if and only if $|S_j|\le T$ for all $0\le j\le k-1$, and then $S_j=W_j$ for $j\le k$. Hence $v_k=\one[\max_{j\le k-1}|W_j|\le T]$ is a function of $\omega_1,\dots,\omega_{k-1}$.
+\item[(b)] $p_1=1$ and $p_k^2>1/2$.
+\item[(c)] $|S_k|\le\lfloor T\rfloor+1$ everywhere.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $|S_j|\le T$ for all $j\le k-1$, then $v_1=\dots=v_k=1$ and $S_j=W_j$ for $j\le k$. Otherwise let $j_0\le k-1$ be the first index with $|S_{j_0}|>T$. Then $v_{j_0+1}=0$ and $S_{j_0+1}=S_{j_0}$, and inductively $S_i=S_{j_0}$ and $v_{i+1}=0$ for all $i\ge j_0$; in particular $v_k=0$. Before the first exit $S$ and $W$ coincide.
+(b) $v_1=1$ since $S_0=0$. For $k\ge2$, by (a) and Lemma~\ref{lem:tools}(a) applied to $W$ (increments in $[-1,1]$, $\ell_j=2$),
+\[
+1-p_k^2=P\Bigl(\max_{j\le k-1}|W_j|>T\Bigr)\le2\exp\Bigl(-\frac{T^2}{2(k-1)}\Bigr)<2\exp(-\theta^2/2)=\frac12 ,
+\]
+because $k-1<L$.
+(c) $S$ is integer valued with steps in $\{-1,0,1\}$. If $S$ has not left $[-T,T]$ by time $k$, then $|S_k|\le\lfloor T\rfloor$. Otherwise, at the first exit time $j\le k$ we have $|S_{j-1}|\le\lfloor T\rfloor$, so $|S_k|=|S_j|\le\lfloor T\rfloor+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:os}
+$\Phi_{L,m}$ is a real OS of $n=mL$ functions with $\|\phi_{R,k}\|_{L^\infty}=1/p_k<\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+Within a block, $(f_k)$ is a martingale difference sequence for $\cF_k=\sigma(\omega_1,\dots,\omega_k)$, since $v_k$ is $\cF_{k-1}$-measurable and $\omega_k$ is a mean zero sign independent of $\cF_{k-1}$. Hence $\E f_kf_{k'}=0$ for $k\neq k'$, and $\E f_k^2=\E v_k=p_k^2$. Functions in different blocks are independent with mean zero. Finally $|\phi_{R,k}|=v_{R,k}/p_k$ and Lemma~\ref{lem:walk}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:mgf}
+For real coefficients $a=(a_{R,k})$ and $\lambda\in\R$,
+\[
+\E\exp\Bigl(\lambda\sum_{R,k}a_{R,k}\phi_{R,k}\Bigr)\le\exp(\lambda^2|a|^2).
+\]
+Consequently $\Phi_{L,m}$ satisfies $\psi_2(4/\sqrt3)$ (for complex coefficients).
+\end{lemma}
+
+\begin{proof}
+Order the index pairs lexicographically, $(R',k')<(R,k)$ iff $R'<R$, or $R'=R$ and $k'<k$, and let $\cH_{(R,k)-}$ be the $\sigma$-algebra generated by the $\omega_{R',k'}$ with $(R',k')<(R,k)$. Then $v_{R,k}$ is $\cH_{(R,k)-}$-measurable by Lemma~\ref{lem:walk}(a), and $\omega_{R,k}$ is independent of $\cH_{(R,k)-}$. Therefore
+\[
+\E\bigl[e^{\lambda a_{R,k}\phi_{R,k}}\bigm|\cH_{(R,k)-}\bigr]=\cosh\Bigl(\frac{\lambda a_{R,k}v_{R,k}}{p_k}\Bigr)\le\exp\Bigl(\frac{\lambda^2a_{R,k}^2}{2p_k^2}\Bigr)\le e^{\lambda^2a_{R,k}^2},
+\]
+using $\cosh x\le e^{x^2/2}$ and $p_k^2>1/2$. Conditioning successively along the order gives the bound. For $a=b+ic$ with $b,c$ real, Lemma~\ref{lem:tools}(b) applied to $U=\sum b\phi$ and $V=\sum c\phi$, with $\sigma^2=2|b|^2$ and $\tau^2=2|c|^2$, gives $\psin{\sum a\phi}\le\sqrt{8/3}\sqrt2\,|a|=\frac4{\sqrt3}|a|$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof1}
+
+\begin{lemma}\label{lem:twoav}
+In the real space $X=\ell_\infty^m$ let $x_{R,k}:=p_ke_R$, so $\|x_{R,k}\|\le1$. Then:
+\begin{enumerate}
+\item[(a)] $\sum_{R,k}\phi_{R,k}(\omega)x_{R,k}=(S^R_L(\omega))_{R=1}^m$, hence $\|\sum_{R,k}\phi_{R,k}(\omega)x_{R,k}\|\le\lfloor\theta\sqrt L\rfloor+1$ for every $\omega$;
+\item[(b)] $\E\|\sum_{R,k}r_{R,k}x_{R,k}\|=\E\max_R|\sum_kp_kr_{R,k}|\ge\bigl(1-(1-2^{-L})^m\bigr)\sum_kp_k\ge\bigl(1-(1-2^{-L})^m\bigr)L/\sqrt2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $p_k\phi_{R,k}=f_{R,k}$ and $\sum_kf_{R,k}=S^R_L$; use Lemma~\ref{lem:walk}(c). (b) On the event $E_R=\{r_{R,1}=\dots=r_{R,L}=1\}$ the $R$-th coordinate equals $\sum_kp_k$. The events $E_R$ are independent with probability $2^{-L}$, and $p_k\ge1/\sqrt2$.
+\end{proof}
+
+\begin{proposition}\label{prop:A}
+Let $L\ge1$ and $m\ge2^L$. Then
+\[
+K_{\ell_\infty^m}(\Phi_{L,m})\ge\frac{\E\|\sum r_{R,k}x_{R,k}\|}{\int\|\sum\phi_{R,k}x_{R,k}\|\,dP}\ge\frac{(1-e^{-1})L}{\sqrt2\,(\lfloor\theta\sqrt L\rfloor+1)}\ge c_A\sqrt L,\qquad c_A:=\frac{1-e^{-1}}{\sqrt2\,(1+\theta)}=0.16771\ldots
+\]
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:twoav}, $(1-2^{-L})^m\le\exp(-m2^{-L})\le e^{-1}$, and $\lfloor\theta\sqrt L\rfloor+1\le(\theta+1)\sqrt L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $2\le n\le15$, let $\phi_j$ be the coordinate functions on $\{-1,1\}^n$, $X=\ell_\infty^1$, $x_1=1$ and $x_j=0$ for $j\ge2$. The ratio is $1\ge0.08385\sqrt{\log_215}$; (i) is clear, and (ii) follows from $\E e^{\lambda\sum a_j\phi_j}\le e^{\lambda^2|a|^2/2}$ and Lemma~\ref{lem:tools}(b).
+
+Let $n\ge16$, $L:=\lfloor\frac12\log_2n\rfloor\ge2$ and $m:=\lfloor n/L\rfloor\le n$. With $y=\frac12\log_2n\ge2$ we have $2^y\ge2y$, hence $y(2^y+1)\le2^{y-1}(2^y+1)\le4^y$, which is $2n/\log_2n-1\ge\sqrt n$. Therefore
+\[
+m\ge\frac nL-1\ge\frac{2n}{\log_2n}-1\ge\sqrt n\ge2^L .
+\]
+Let the system consist of $\Phi_{L,m}$ together with $n-mL<L$ further coordinate functions $\rho_1,\rho_2,\dots$ on an independent factor $\{-1,1\}^{n-mL}$; thus it lives on $\{-1,1\}^n$. It is orthonormal and bounded by $\sqrt2$ (Lemma~\ref{lem:os}). By independence and Lemma~\ref{lem:mgf}, $\E e^{\lambda(\sum a\phi+\sum b\rho)}\le e^{\lambda^2|a|^2}e^{\lambda^2|b|^2/2}\le e^{\lambda^2(|a|^2+|b|^2)}$, so the end of the proof of Lemma~\ref{lem:mgf} gives (ii). Take the vectors of Lemma~\ref{lem:twoav} for the functions of $\Phi_{L,m}$ and $x=0$ for the $\rho_i$. Since $L\ge\frac12\log_2n-1\ge\frac14\log_2n$, Proposition~\ref{prop:A} gives the ratio
+\[
+\ge c_A\sqrt L\ge\frac{c_A}2\sqrt{\log_2n},\qquad\frac{c_A}2=0.083857\ldots\ge0.08385 .
+\]
+Together with Lemma~\ref{lem:basic}(a) this proves (iii). Finally $0.08385\sqrt{\log_2n}=(0.08385/\sqrt{\ln2})\sqrt{\ln n}$ and $0.08385/\sqrt{\ln2}=0.10071\ldots$.
+\end{proof}
+
+\begin{remark}[On the constants]\label{rem:numerics}
+The constants are far from optimal, and the bound $0.08385\sqrt{\log_2n}$ exceeds $1$ only for $\log_2n\ge143$. The middle term in Proposition~\ref{prop:A} is asymptotic to $0.2684\sqrt L$ and exceeds $1$ for $L\ge16$. Exact rational computation of the two averages in Lemma~\ref{lem:twoav} for $m=2^L$ shows that their ratio is at least $1.146$ for $L=6$ ($n=384$), $1.522$ for $L=8$ and $1.916$ for $L=12$. These values are not used in the proofs.
+\end{remark}
+
+\section{Independent copies and the qualitative argument}\label{sec:copies}
+
+\begin{proposition}\label{prop:copies}
+Let $\Phi=(\phi_1,\dots,\phi_L)$ be a real OS on $(\Omega_0,\mu_0)$, bounded by $M$, with real $\psi_2$ constant $C$. For $m\ge1$ let $\Omega^{(m)}=\Omega_0^m\times\{-1,1\}^m$ with the probability $\mu_0^{\otimes m}\otimes$uniform, and put $\phi_{R,k}(\omega,\rho):=\rho_R\phi_k(\omega_R)$ for $R\le m$, $k\le L$. Then:
+\begin{enumerate}
+\item[(a)] $\Phi^{(m)}=(\phi_{R,k})$ is a real OS of $mL$ functions bounded by $M$;
+\item[(b)] $\Phi^{(m)}$ satisfies $\psi_2(\sqrt{8/3}\,C)$ (for complex coefficients);
+\item[(c)] for every $a\in\R^L\setminus\{0\}$,
+\[
+K_{\ell_\infty^m}(\Phi^{(m)})\ge\bigl(1-(1-2^{-L})^m\bigr)\frac{|a|_1}{\|\sum_ka_k\phi_k\|_{L^\infty}};\quad\text{hence}\quad K(\Phi^{(m)})\ge\bigl(1-(1-2^{-L})^m\bigr)\kappa_\R(\Phi).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\int\phi_{R,k}\phi_{R',k'}=\E[\rho_R\rho_{R'}]\int\phi_k(\omega_R)\phi_{k'}(\omega_{R'})$, which is $0$ for $R\neq R'$ and $\delta_{kk'}$ for $R=R'$. The signs $\rho_R$ make different copies orthogonal even if $\int\phi_k\neq0$.
+(b) For real $a$, $\sum a_{R,k}\phi_{R,k}=\sum_R\rho_RY_R$ with $Y_R=\sum_ka_{R,k}\phi_k(\omega_R)$. The summands $\rho_RY_R$ are independent and symmetric with $\psin{\rho_RY_R}\le C|a_{R,\cdot}|$. By Lemma~\ref{lem:tools}(c) their product of moment generating functions is at most $e^{\lambda^2C^2|a|^2/2}$; now use Lemma~\ref{lem:tools}(b) for real and imaginary parts.
+(c) Let $x_{R,k}=a_ke_R\in\ell_\infty^m$ and $F=\sum_ka_k\phi_k$. Then $\sum\phi_{R,k}x_{R,k}=(\rho_RF(\omega_R))_R$ has norm at most $\|F\|_{L^\infty}$ almost surely. With $s_k=\sgn a_k$, on the event that $(r_{R,k})_k=s$ for some $R$, which has probability $1-(1-2^{-L})^m$, we have $\|\sum r_{R,k}x_{R,k}\|\ge|a|_1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:qual}(a), (b)]
+(a) follows from Theorem~\ref{thm:main}, since $K_n(C,M)$ increases with $C$ and $M$.
+(b) Let $\Phi$ be a real OS bounded by $M$ with real $\psi_2$ constant at most $\sqrt{3/8}\,C$; it suffices to treat finite $\Phi$, say with $L$ elements. By Proposition~\ref{prop:copies}, $\Phi^{(m)}\in\cC(M,C)$, so $(1-(1-2^{-L})^m)\kappa_\R(\Phi)\le K_\infty$ for all $m$. Letting $m\to\infty$ gives $\kappa_\R(\Phi)\le K_\infty$ and $\kappa(\Phi)\le2K_\infty$.
+
+Now \cite[Theorem~1.2]{BL} provides, for all large $n$, real orthonormal systems of $n+1$ functions bounded by $7$ that satisfy the $\psi_2$ condition with a universal constant $C_0$, and whose Sidon constants are $\gtrsim\sqrt{\log n}$. By Remark~\ref{rem:orlicz} they satisfy $\psi_2(C_0)$ in our normalization, hence their real $\psi_2$ constants are at most $C_0$. With $C=\sqrt{8/3}\,C_0$, the first part shows that $\sup_nK_n(C,7)=\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:sidon}
+Let $L\ge1$, let $\phi_1,\dots,\phi_n$, $n=L2^L$, enumerate $\Phi_{L,2^L}$ on $\Omega_{L,2^L}$, and put
+\[
+A_*:=\frac{(1-e^{-1})L}{\sqrt2},\qquad B:=\lfloor\theta\sqrt L\rfloor+1,\qquad\delta:=\min\{1,B/A_*\}.
+\]
+On $\Omega_{L,2^L}\times\{0,1\}\times\{-1,1\}^n$ with the probability $P\otimes\mathrm{Bernoulli}(\delta)\otimes$uniform and coordinates $(\omega,\xi,r')$, let $\Psi_j:=\xi r'_j+(1-\xi)\phi_j$. Then $\Psi$ satisfies the conclusions of Corollary~\ref{cor:qual}(c).
+\end{proposition}
+
+\begin{proof}
+Since $\xi(1-\xi)=0$, $\int\Psi_i\Psi_j=\delta\,\E r'_ir'_j+(1-\delta)\int\phi_i\phi_j=\delta_{ij}$, and $|\Psi_j|\le\sqrt2$. For $t>0$,
+\[
+\int e^{|\sum a\Psi|^2/t^2}=\delta\,\E e^{|\sum ar'|^2/t^2}+(1-\delta)\int e^{|\sum a\phi|^2/t^2},
+\]
+so $\psin{\sum a\Psi}\le\max\{\psin{\sum ar'},\psin{\sum a\phi}\}\le\frac4{\sqrt3}|a|$ by Lemmas~\ref{lem:tools}(b) and~\ref{lem:mgf}.
+
+\emph{Sidon property.} For real $a$, the event $\{\xi=1,\ r'=(\sgn a_j)_j\}$ has positive probability, and on it $\sum_ja_j\Psi_j=|a|_1$. For complex $a$, the average over $t\in[0,2\pi)$ of $\sum_j|\re(e^{it}a_j)|$ is $\frac2\pi|a|_1$. Choose $t$ with $\sum_j|\re(e^{it}a_j)|\ge\frac2\pi|a|_1$ and $s_j=\sgn\re(e^{it}a_j)$. On $\{\xi=1,\ r'=s\}$ we get $|\sum_ja_j\Psi_j|\ge\re(e^{it}\sum_ja_js_j)\ge\frac2\pi|a|_1$.
+
+\emph{Reverse constant.} $K(\Psi)\ge1$ by Lemma~\ref{lem:basic}(a), and $0.08385\sqrt L<1$ for $L\le142$, so we may assume $L\ge19$. The function $L\mapsto A_*-\theta\sqrt L-1$ is increasing for $L\ge4$ and positive at $L=19$ ($8.49>8.26$); hence $B\le\theta\sqrt L+1\le A_*$ and $\delta=B/A_*$. Let $x_j$ be the vectors of Lemma~\ref{lem:twoav} and $A:=\E\|\sum_jr_jx_j\|$, so that $A\ge A_*$. Since $\sum_jr'_jx_j$ has the law of $\sum_jr_jx_j$, Lemma~\ref{lem:twoav}(a) gives
+\[
+\int\Bigl\|\sum_j\Psi_jx_j\Bigr\|\le\delta A+(1-\delta)B\le\delta A+B .
+\]
+Therefore
+\[
+K(\Psi)\ge\frac{A}{\delta A+B}=\frac{A_*}{B}\cdot\frac{A}{A+A_*}\ge\frac{A_*}{2B}\ge\frac{c_A}{2}\sqrt L\ge0.08385\sqrt L.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:qual}(c), (d)]
+(c) is Proposition~\ref{prop:sidon}. For (d), let $\Phi^\infty$ be the union over $L\ge1$ of independent copies of $\Phi_{L,2^L}$, on the product of the spaces $\Omega_{L,2^L}$ (a countable product of finite probability spaces). It is a real OS bounded by $\sqrt2$, and by independence and Lemma~\ref{lem:mgf} every finitely supported real combination satisfies the moment generating function bound of Lemma~\ref{lem:mgf}, hence (ii). By Proposition~\ref{prop:A}, the finite subsystem $\Phi_{L,2^L}$ has reverse constant at least $c_A\sqrt L$, for every $L$.
+\end{proof}
+
+The next proposition shows that a single block, or a bounded number of blocks, does not suffice.
+
+\begin{proposition}\label{prop:stop}
+Let $\omega_1,\dots,\omega_L$ be independent random signs with natural filtration $(\cF_k)$, let $\tau$ be a stopping time with values in $\{0,1,\dots,L\}$ and $p_k^2:=\Prob(\tau\ge k)>0$, and put $\phi_k:=\omega_k\one[\tau\ge k]/p_k$. Then $(\phi_k)$ is a real OS bounded by $1/p_L$, and $K(\phi_1,\dots,\phi_L)\le p_L^{-2}$. If $\Phi$ consists of $m$ independent copies of $(\phi_k)$, then $K(\Phi)\le p_L^{-2m}$.
+\end{proposition}
+
+\begin{proof}
+Orthonormality is as in Lemma~\ref{lem:os}. Let $x_k\in X$, $z_k:=x_k/p_k$, $N_L:=\sum_k\omega_kz_k$ (which has the law of $\sum_kr_kz_k$) and $N_\tau:=\sum_{k\le\tau}\omega_kz_k=\sum_k\phi_kx_k$. Then $\E\|N_L\|\le\E\|N_\tau\|+\E\|\sum_{k>\tau}\omega_kz_k\|$. For $t<L$, $\{\tau=t\}\in\cF_t$ while $\sum_{k>t}\omega_kz_k$ depends only on $\omega_{t+1},\dots,\omega_L$. So by Lemma~\ref{lem:tools}(e) the last term equals
+\[
+\sum_{t<L}\Prob(\tau=t)\,\E\Bigl\|\sum_{k>t}r_kz_k\Bigr\|\le(1-p_L^2)\,\E\Bigl\|\sum_kr_kz_k\Bigr\| .
+\]
+Hence $p_L^2\,\E\|\sum_kr_kz_k\|\le\int\|\sum_k\phi_kx_k\|$. Finally $\E\|\sum_kr_kx_k\|=\E\|\sum_kp_kr_kz_k\|\le\E\|\sum_kr_kz_k\|$ by contraction. For $m$ copies, condition on the values $(t_R)$ of all the stopping times. The remainder is a Rademacher sum over the deterministic set $\{(R,k):k>t_R\}$, independent of the conditioning event, and it vanishes unless some $t_R<L$. So the factor $1-p_L^2$ becomes $1-p_L^{2m}$.
+\end{proof}
+
+By Lemma~\ref{lem:walk}(a), the block $\Phi_{L,1}$ has this form with $\tau=\min\{j:|W_j|>T\}\wedge L$, and $p_L^2>\frac12$. Hence
+\[
+K(\Phi_{L,1})<2\qquad\text{and}\qquad K(\Phi_{L,m})<2^m,\qquad\text{although}\qquad\kappa_\R(\Phi_{L,1})\ge\frac{\sum_kp_k}{\lfloor T\rfloor+1}\ge0.2653\sqrt L .
+\]
+The same applies to Maurey's example in \cite[Remark~2]{P2}, which has $\Prob(T_n\ge n)\ge(1+\eps)^{-2}$ and hence reverse constant at most $(1+\eps)^2$. So the reverse constant and the Sidon constant are unrelated in general. By Proposition~\ref{prop:copies}(c), however, $\liminf_{m\to\infty}K(\Phi^{(m)})\ge\kappa_\R(\Phi)$.
+
+\begin{remark}\label{rem:pisier}
+Proposition~\ref{prop:copies} applies to other bounded subgaussian systems with large Sidon constants. For instance, the martingale difference sequence of \cite[Theorem~1]{P2} is bounded by $1+\eps$, satisfies $\E e^{\sum x_n\phi_n}\le e^{(1+\eps)^2\sum x_n^2/2}$ for real $x$, and its first $L$ functions have Sidon constant $\ge\delta_\eps\sqrt L$. Its copies with block signs satisfy the same moment generating function bound. So $\sup_nK_n(\sqrt{8/3}\,(1+\eps),1+\eps)=\infty$ for every $\eps>0$, and the negative answer holds for every bound $M>1$, with $C=1.64\,M$.
+\end{remark}
+
+\section{Upper bounds}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Write $F(\omega)=\sum_j\phi_j(\omega)x_j$. For $x^*\in X^*$, Lemma~\ref{lem:tools}(d) gives
+\begin{equation}\label{eq:functional}
+\int|x^*(F)|\,d\mu\ge\frac{1}{\sqrt2\,C^2}\Bigl(\sum_j|x^*(x_j)|^2\Bigr)^{1/2}.
+\end{equation}
+
+(a) Let $X$ be a Hilbert space and $(e_i)_{i\le d}$ an orthonormal basis of $\spn\{x_j\}$. Then $\|F\|^2=\sum_i|F_i|^2$ with $F_i=\langle F,e_i\rangle=\sum_j\langle x_j,e_i\rangle\phi_j$. By Minkowski's inequality in $L^2(\mu)$ and Lemma~\ref{lem:tools}(d),
+\[
+\Bigl(\int\|F\|^4\Bigr)^{1/2}\le\sum_i\Bigl(\int|F_i|^4\Bigr)^{1/2}\le\sqrt2\,C^2\sum_{i,j}|\langle x_j,e_i\rangle|^2=\sqrt2\,C^2\sum_j\|x_j\|^2 .
+\]
+Since $\int\|F\|^2=\sum_j\|x_j\|^2$ by orthonormality, H\"older's inequality as in Lemma~\ref{lem:tools}(d) gives $\int\|F\|\ge(\sum_j\|x_j\|^2)^{1/2}/(\sqrt2C^2)$, while $\E\|\sum_jr_jx_j\|\le(\sum_j\|x_j\|^2)^{1/2}$. The scalar field is a special case. For $X=L^q(\nu)$, $1\le q<\infty$, apply Lemma~\ref{lem:tools}(d) for each fixed $s$ to the coefficients $(x_j(s))_j$, and then Minkowski's integral inequality:
+\[
+\int\|F\|_{L^q(\nu)}d\mu\ge\Bigl\|\int|F(\omega)(\cdot)|\,d\mu(\omega)\Bigr\|_{L^q(\nu)}\ge\frac{1}{\sqrt2\,C^2}\Bigl\|\Bigl(\sum_j|x_j|^2\Bigr)^{1/2}\Bigr\|_{L^q(\nu)}.
+\]
+On the other hand, by H\"older, Fubini and Khintchine, $\E\|\sum_jr_jx_j\|_{L^q}\le(\E\|\sum_jr_jx_j\|_{L^q}^q)^{1/q}\le B_q\|(\sum_j|x_j|^2)^{1/2}\|_{L^q(\nu)}$, and $B_q=1$ for $q\le2$.
+
+(b) Let $a_i=(x_j(i))_{j\le n}$ be the vector of $i$-th coordinates, so that $\|\sum_jr_jx_j\|=\max_{i\le m}|\sum_jr_ja_i(j)|$. In the real case the $2m$ variables $\pm\sum_jr_ja_i(j)$ have moment generating functions at most $e^{\lambda^2|a_i|^2/2}$. The elementary bound $\E\max_{l\le N}Y_l\le\lambda^{-1}\ln\sum_l\E e^{\lambda Y_l}$, optimized in $\lambda$, gives $\E\|\sum_jr_jx_j\|\le\sqrt{2\ln2m}\,\max_i|a_i|$. By \eqref{eq:functional} applied to the coordinate functionals, $\int\|F\|\ge\max_i|a_i|/(\sqrt2C^2)$. In the complex case use $|\sum_jr_ja_i(j)|\le|\sum_jr_j\re a_i(j)|+|\sum_jr_j\im a_i(j)|$. Sharpness follows from Proposition~\ref{prop:A} with $m=2^L$: $c_A\sqrt L=(c_A/\sqrt{\ln2})\sqrt{\ln m}$ and $c_A/\sqrt{\ln2}=0.20144\ldots$.
+
+(c) $K(\Phi)\le M\sqrt n$ is Lemma~\ref{lem:basic}(c). Moreover $\|\sum_jr_jx_j\|=\sup_{\|x^*\|\le1}|\sum_jr_jx^*(x_j)|\le\sqrt n\sup_{\|x^*\|\le1}(\sum_j|x^*(x_j)|^2)^{1/2}$, while $\int\|F\|\ge\sup_{\|x^*\|\le1}\int|x^*(F)|$. Now use \eqref{eq:functional}.
+\end{proof}
+
+\begin{remark}[Dimension]\label{rem:dim}
+(i) Given $x_1,\dots,x_n\in X$, choose for each $\eps\in\{-1,1\}^n$ with $\eps_1=1$ a norming functional $x^*_\eps$ of $\sum_j\eps_jx_j$, and let $Tx=(x^*_\eps(x))_\eps\in\ell_\infty^N$, $N=2^{n-1}$. Then $\|T\|\le1$ and $\|\sum_j\eps_jTx_j\|=\|\sum_j\eps_jx_j\|$ for all $\eps$. Hence $K_X(\Phi)\le K_{\ell_\infty^N}(\Phi)$, so $K(\Phi)=K_{\ell_\infty^{2^{n-1}}}(\Phi)$, and Theorem~\ref{thm:upper}(b) gives $K(\Phi)\le2C^2\sqrt{n\ln2}$ in the real case.
+(ii) If $X$ is a real space of dimension $d$, a $\frac12$-net $(x^*_l)_{l\le5^d}$ of the unit ball of $X^*$ satisfies $\frac12\|x\|\le\max_l|x^*_l(x)|\le\|x\|$. Then (b) gives $K_X(\Phi)\le4C^2\sqrt{d\ln5+\ln2}$.
+(iii) A test with $N\le n^A$ coordinates in $\ell_\infty^N$ yields ratios at most $2C^2\sqrt{(A+1)\ln n}$ in the real case, $n\ge2$.
+\end{remark}
+
+\begin{remark}[Lattices and cotype]\label{rem:lattice}
+The proof of (a) for $L^q$ uses two facts. The first is the lower bound $\int\|F\|\ge(\sqrt2C^2)^{-1}\|(\sum_j|x_j|^2)^{1/2}\|$, which comes from a pointwise estimate and Minkowski's inequality. The second is the upper square function estimate $\E\|\sum_jr_jx_j\|\le B_X\|(\sum_j|x_j|^2)^{1/2}\|$. The same argument applies in Banach function lattices in which both steps are available. The square function estimate holds in every Banach lattice of finite cotype \cite[Sections~1.d and~1.f]{LT}, so the reverse inequality holds uniformly over $\cC(M,C)$ in such lattices; we do not pursue the details. Conversely, if $X$ fails to have finite cotype, then $X$ contains $\ell_\infty^m$'s uniformly by the Maurey--Pisier theorem \cite{MP}, and Proposition~\ref{prop:A} gives $\sup_{\Phi}K_X(\Phi)=\infty$ over systems satisfying (i) and (ii) of Theorem~\ref{thm:main}. Whether the reverse inequality holds uniformly in spaces of finite cotype that are not lattices, for instance in the Schatten classes $S_q$, $1\le q<\infty$, is open.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+The lower bound is Proposition~\ref{prop:A}. For the upper bound let $K:=16\sqrt L$. By Lemma~\ref{lem:basic}(b) it suffices to construct $k\ge0$ on $\{-1,1\}^{[m]\times[L]}\times\Omega_{L,m}$ with $\E_\eps k(\eps,\omega)=K$ for all $\omega$, and $\int k(\eps,\cdot)\phi_{R,i}\,dP=\eps_{R,i}$ for all $\eps,R,i$.
+
+\emph{One block.} Consider a single block with coordinates $\omega_1,\dots,\omega_L$ and the notation of Section~\ref{sec:block}. Recursively in $i=1,\dots,L$ we define numbers $c_i(\eta)\in[0,\frac1{4\sqrt L}]$ for $\eta\in\{-1,1\}^{i-1}$. Suppose $c_j$ is defined for $j<i$. For $\eta\in\{-1,1\}^{i-1}$ let $Q_\eta$ be the probability measure with density
+\[
+G_\eta:=\prod_{j<i}\bigl(1+\eta_jc_j(\eta_{<j})\,\omega_jv_j\bigr),\qquad\eta_{<j}:=(\eta_1,\dots,\eta_{j-1}),
+\]
+with respect to $P$. Here $G_\eta\ge0$ since $c_j\le1$, and $\E G_\eta=1$: each factor has conditional expectation $1$ given $\cF_{j-1}$. Set
+\[
+q_i(\eta):=Q_\eta(v_i=1),\qquad c_i(\eta):=\frac{p_i}{K\,q_i(\eta)} .
+\]
+We claim $q_i(\eta)\ge\frac14$, so that $c_i(\eta)\le4/K=1/(4\sqrt L)$. This holds for $i=1$, since $q_1=1$. Let $i\ge2$, assume the claim for $j<i$, and fix $\eta$; write $Q=Q_\eta$ and $c_j=c_j(\eta_{<j})$. Under $Q$, $Q(\omega_j=\pm1\mid\cF_{j-1})=\frac12(1\pm\eta_jc_jv_j)$ for $j<i$. For $k\le i-1$ decompose $S_k=\sum_{j\le k}\omega_jv_j=D_k+N_k$ with
+\[
+D_k=\sum_{j\le k}\eta_jc_jv_j,\qquad N_k=\sum_{j\le k}(\omega_j-\eta_jc_j)v_j .
+\]
+Then $|D_k|\le(i-1)/(4\sqrt L)<\sqrt L/4$. Also $(N_k)$ is a $Q$-martingale whose increments lie in the intervals $[(-1-\eta_jc_j)v_j,(1-\eta_jc_j)v_j]$, of length at most $2$ with $\cF_{j-1}$-measurable endpoints. By Lemma~\ref{lem:walk}(a), $\{v_i=0\}=\{\max_{k\le i-1}|S_k|>T\}\subset\{\max_{k\le i-1}|N_k|>(\theta-\frac14)\sqrt L\}$. Lemma~\ref{lem:tools}(a) under $Q$ gives
+\[
+1-q_i(\eta)\le2\exp\Bigl(-\frac{(\theta-\frac14)^2L}{2(i-1)}\Bigr)\le2e^{-(\theta-1/4)^2/2}=0.7348\ldots<\frac34 .
+\]
+
+\emph{The kernel.} Put
+\[
+k(\eps,\omega):=K\prod_{R=1}^m\prod_{i=1}^L\bigl(1+\eps_{R,i}\,c_i(\eps_{R,<i})\,\omega_{R,i}v_{R,i}\bigr)\ge0 .
+\]
+For fixed $\omega$, $\eps_{R,i}$ enters factor $(R,i)$ linearly and the later factors of block $R$ only through $c_j(\eps_{R,<j})$, $j>i$. Averaging over $\eps_{R,L},\eps_{R,L-1},\dots,\eps_{R,1}$ in this order shows $\E_\eps k=K$. Now fix $\eps$, $R$ and $i$, and write $\eta=\eps_{R,<i}$. Blocks are independent under $P$, and the product over each block $R'\neq R$ has expectation $1$. In block $R$, factors with index $j>i$ have conditional expectation $1$ given $\cF_{j-1}$, while the remaining factors and $\phi_{R,i}$ are $\cF_{j-1}$-measurable. Using $\omega_i^2=1$, $v_i^2=v_i$ and $\E[G_\eta\omega_iv_i]=0$, we get
+\[
+\int k\,\phi_{R,i}\,dP=\frac K{p_i}\,\E\bigl[G_\eta(1+\eps_{R,i}c_i(\eta)\omega_iv_i)\,\omega_iv_i\bigr]=\frac{K}{p_i}\,\eps_{R,i}\,c_i(\eta)\,q_i(\eta)=\eps_{R,i}.
+\]
+So $K(\Phi_{L,m})\le16\sqrt L$.
+
+For the systems of Theorem~\ref{thm:main} with $n\ge16$, multiply $k$ by $\prod_l(1+\eps'_l\rho_l/K)$, where $\rho_l$ are the added coordinate functions and $\eps'_l$ the corresponding signs. This keeps $k\ge0$, $\E_{\eps,\eps'}k=K$ and the reproducing identities for $\phi_{R,i}$, and gives $\int k\rho_l=\eps'_l$. Hence $K\le16\sqrt L\le16\sqrt{\ln n/(2\ln2)}\le14\sqrt{\ln n}$. For $n\le15$ the system is the Rademacher system and $K=1$.
+\end{proof}
+
+The kernel $k/K$ is doubly stochastic ($\int k(\eps,\cdot)\,dP=K$ as well), so for real $a$ and $\eps=\sgn a$ we get $|a|_1=\int k(\eps,\cdot)\sum_ja_j\phi_j\le K\|\sum_ja_j\phi_j\|_\infty$. Kernels of this type therefore cannot give $K<\kappa_\R(\Phi_{L,m})$. For $m=1$, Proposition~\ref{prop:stop} shows that kernels of a different kind do better. The same construction gives a general criterion; compare \cite[Lemma~10]{P2}, where real martingale difference sequences bounded by $1$ are shown to be $1$-dominated by the Rademacher sequence.
+
+\begin{proposition}\label{prop:mds}
+Let $(d_j)_{j\le n}$ be a real martingale difference sequence for a filtration $(\cH_j)$ on $(\Omega,\mu)$ with $\cH_0$ trivial, such that $|d_j|\le M$ and $\E[d_j^2\mid\cH_{j-1}]\ge\sigma^2>0$. Then $\E\|\sum_jr_jx_j\|\le(M/\sigma^2)\int\|\sum_jd_jx_j\|\,d\mu$ for all vectors $x_j$ in any normed space.
+\end{proposition}
+
+\begin{proof}
+Let $K=M/\sigma^2$ and $k(\eps,\omega)=K\prod_j(1+\eps_jc_j(\eps_{<j})d_j(\omega))$. Here $c_j(\eps_{<j})=1/(K\,\E_{Q}[d_j^2])$, where $Q$ has density $\prod_{l<j}(1+\eps_lc_ld_l)$ with respect to $\mu$. Since $\E_Q[d_j^2]=\E_Q\E[d_j^2\mid\cH_{j-1}]\ge\sigma^2$, we have $c_jM\le1$, so $k\ge0$. As in the proof of Theorem~\ref{thm:order}, $\E_\eps k=K$ and $\int kd_j=K\eps_jc_j\E_Q[d_j^2]=\eps_j$. Apply Lemma~\ref{lem:basic}(b).
+\end{proof}
+
+A counterexample must therefore have degenerate conditional variances. This is the case for $\Phi_{L,m}$, where $\E[\phi_{R,k}^2\mid\cF_{k-1}]=v_{R,k}/p_k^2\in\{0,p_k^{-2}\}$.
+
+\section{Remarks and open problems}\label{sec:open}
+
+\subsection{The order of growth}
+For $C\ge4/\sqrt3$ and $M\ge\sqrt2$, Theorems~\ref{thm:main} and~\ref{thm:upper}(c) give $0.1007\sqrt{\ln n}\le K_n(C,M)\le M\sqrt n$.
+
+\begin{question}\label{q:order}
+Is $K_n(C,M)\le c(C,M)\sqrt{\log n}$?
+\end{question}
+
+By Remark~\ref{rem:dim}, it suffices to test $X=\ell_\infty^N$ with $N\le2^{n-1}$, and tests with polynomially many coordinates give $O(\sqrt{\log n})$. In terms of processes, \eqref{eq:rev} in $\ell_\infty^N$ compares $\E\sup_{t\in\mathcal T}|\sum_jt_jr_j|$ with $\int\sup_{t\in\mathcal T}|\sum_jt_j\phi_j|\,d\mu$ for sets $\mathcal T$ of $N$ vectors. In Theorem~\ref{thm:main}, $\mathcal T$ consists of $m$ disjointly supported vectors of length at least $\sqrt{L/2}$, and the supremum of the $\phi$-process is bounded by $\theta\sqrt L+1$ everywhere, whereas Sudakov-type minoration for the Rademacher process would require order $\sqrt{L\log m}$.
+
+\subsection{\texorpdfstring{$\ell_1$}{l1}-level converses and the Note added}
+\cite[Proposition~1.6]{BL} states that if $\Phi$ satisfies $\psi_2(C)$ and $\|\phi_j\|_2=1$, then $\int\|\sum_j|\lambda_j|\phi_jx_j\|\ge\beta\sum_j|\lambda_j|$ for vectors $\|x_j\|\le1$ implies $\E\|\sum_j\lambda_jr_jx_j\|\ge\gamma\sum_j|\lambda_j|$ with $\gamma=\gamma(\beta,C)$. Absorbing phases into the $x_j$, we formulate two converses for a class $\cK$ of finite uniformly bounded orthonormal systems.
+
+\begin{enumerate}
+\item[(V1$_\cK$)] For every $\gamma>0$ there is $\beta>0$ such that for all $\Phi\in\cK$, all normed $X$, all $x_j$ with $\|x_j\|\le1$ and all scalars $\lambda_j$: if $\E\|\sum_j\lambda_jr_jx_j\|\ge\gamma\sum_j|\lambda_j|$, then $\int\|\sum_j\lambda_j\phi_jx_j\|\ge\beta\sum_j|\lambda_j|$.
+\item[(V2$_\cK$)] The same, with the hypothesis and the conclusion required for all $\lambda\in\C^n$.
+\end{enumerate}
+
+A uniform reverse inequality \eqref{eq:rev} on $\cK$ implies V1$_\cK$ with $\beta=\gamma/K$, and V1$_\cK$ implies V2$_\cK$. Let $\RS(M,\gamma_0)$ be the class of finite orthonormal systems bounded by $M$ that are Rademacher--Sidon with constant $\gamma_0$, and $\RS^{\otimes2}(M,\gamma_0)=\{\psi\otimes\psi:\psi\in\RS(M,\gamma_0)\}$.
+
+\begin{proposition}\label{prop:V}
+Let $M\ge1$ and $C,\gamma_0>0$.
+\begin{enumerate}
+\item[(a)] If V2 holds for $\cC(M,C)$, then for $\Phi\in\cC(M,C)$ and $\psi\in\RS(M,\gamma_0)$ of the same length, $(\phi_j\otimes\psi_j)_j$ is Sidon with a constant depending only on $M,C,\gamma_0$. In particular every $\Phi\in\cC(M,C)$ is $\otimes^2$-Sidon.
+\item[(b)] If V2 holds for $\RS(M,\gamma_0)$, then every $\psi\in\RS(M,\gamma_0)$ is $\otimes^2$-Sidon. If V2 holds for $\RS^{\otimes2}(M,\gamma_0)$, then every $\psi\in\RS(M,\gamma_0)$ is $\otimes^3$-Sidon.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\Theta=(\theta_j)$ be a system in the class under consideration, on $(\Omega',\mu')$, and let $\psi\in\RS(M,\gamma_0)$ live on $(\Omega,\mu)$. Apply V2 with $X=L^\infty(\mu)$ and $x_j=\psi_j/M$. The hypothesis is the Rademacher--Sidon property of $\psi$ with $\gamma=\gamma_0/M$. The conclusion gives
+\[
+\Bigl\|\sum_j\lambda_j\theta_j\otimes\psi_j\Bigr\|_{L^\infty(\mu'\otimes\mu)}\ge\int\Bigl\|\sum_j\lambda_j\theta_j(\omega')\psi_j\Bigr\|_{L^\infty(\mu)}d\mu'(\omega')\ge M\beta\sum_j|\lambda_j| .
+\]
+For (a) take $\Theta=\Phi$; for the second statement of (a) take $\psi=\Phi$, which is Rademacher--Sidon with constant $\tilde\gamma(C)$ by \cite[Theorem~1.5]{BL}. For (b) take $\Theta=\psi$, respectively $\Theta=\psi\otimes\psi$, which is an OS bounded by $M^2$.
+\end{proof}
+
+\begin{remark}\label{rem:V}
+(1) Our examples do not test V1. In the test of Theorem~\ref{thm:main}, $\E\|\sum r_{R,k}x_{R,k}\|\le\sum_kp_k$ while $\sum_{R,k}\|x_{R,k}\|=m\sum_kp_k$, so the hypothesis of V1 holds only with $\gamma\le1/m\le2^{-L}$. By Theorem~\ref{thm:order}, the family $\Phi_{L,m}$ satisfies V1 with $\beta=\gamma/(16\sqrt L)$; whether $\beta$ can be taken independent of $L$ is open.
+(2) By results of Pisier, every system in $\cC(M,C)$ is biorthogonal to a system dominated by the Gaussian sequence \cite[Theorem~1.7]{P1}, and so is $\psi\otimes\psi$ for every $\psi\in\RS(M,\gamma_0)$ \cite[Proposition~2.3 and Remark~2.5]{P1}. Thus V2 for the class of uniformly bounded systems biorthogonal to Gaussian-dominated systems would contain both statements of Proposition~\ref{prop:V}(b), and in particular would give ``Rademacher--Sidon implies $\otimes^3$-Sidon''.
+(3) The Note added asserts that an affirmative answer to Problem~10.3 would imply that Rademacher--Sidon systems are $\otimes^2$- or $\otimes^3$-Sidon. Since the answer is negative, this implication is vacuous, and we have not been able to reconstruct the intended argument. The problem itself remains open. Pisier writes: ``We do not know whether, in the situation of Theorem 2.7, $\otimes^4$-Sidon already implies $\otimes^2$-Sidon'' \cite[Remark~2.8]{P1}. For unions of two mutually orthogonal Sidon systems, which are Rademacher--Sidon, he writes: ``While we cannot decide this for $k=2$ or $k=3$, the goal of the present note is to settle the question at least for $k=1$'' \cite{P2}. See also \cite[Remark~10.5]{P3}: ``Here, the cases $k=2$ and $k=3$ remain open.''
+\end{remark}
+
+\begin{question}\label{q:V}
+Does V1 or V2 hold for $\cC(M,C)$? For $\RS(M,\gamma_0)$? For $\RS^{\otimes2}(M,\gamma_0)$?
+\end{question}
+
+\subsection{Further remarks}
+
+\begin{remark}[A self-tensor instance]\label{rem:selftensor}
+The instance of \eqref{eq:rev} with $X=L^\infty(\mu)$ and $x_j=a_j\phi_j$ is not affected by independent copies, because both sides are additive over blocks. Given \cite[Theorem~1.5]{BL}, this instance holds uniformly over $\cC(M,C)$ if and only if every $\Phi\in\cC(M,C)$ satisfies
+\[
+\int\sup_{y}\Bigl|\sum_ja_j\phi_j(\omega)\phi_j(y)\Bigr|\,d\mu(\omega)\ge c(C,M)\sum_j|a_j| ,
+\]
+an averaged form of Pisier's $\otimes^2$-Sidon theorem. We do not know whether this holds.
+\end{remark}
+
+\begin{remark}[A Gaussian construction]\label{rem:gauss}
+Theorem~\ref{thm:main} can also be obtained, with different constants, from a continuous example. Let $m=2^p$, identify $[m]$ with $\mathbb F_2^p$, and let $\hat z(y)=m^{-1/2}\sum_x(-1)^{x\cdot y}z(x)$ be the Walsh--Hadamard transform. Let $\mu_m$ be the standard Gaussian measure on $\R^m$ conditioned on the symmetric polytope $\{z:|z(x)|\le3,\ |\hat z(y)|\le3\ \text{for all }x,y\}$. Take about $2^m/(2m)$ independent copies, and test in $\ell_\infty$ with one coordinate for each pair consisting of a block and a Walsh frequency. The normalized coordinates form a bounded OS, orthogonality following from the symmetries of the polytope. The Khatri--\v{S}id\'ak inequality \cite{Kh,Si} controls the one-dimensional marginals of the conditioned vector by those of the standard Gaussian, which yields the $\psi_2$ condition. The $\phi$-average is bounded pointwise. The Rademacher average is at least $(1-e^{-1})\sqrt m$, because with probability at least $1-e^{-1}$ some block of signs coincides with $\pm$ a row of the Hadamard matrix. This gives a bound about $13/4$, a $\psi_2$ constant about $9/4$ and a reverse constant of order $\sqrt{\ln n}$. We do not include the details.
+\end{remark}
+
+\begin{remark}[Related work]\label{rem:related}
+For orthonormal $\psi_2$ systems the scalar reverse inequality always holds (Theorem~\ref{thm:upper}(a)), so counterexamples are necessarily vector valued. Astashkin \cite[Proposition~1]{As} gave a sequence of the form $g_k=2g\,r_{2i-1}r_{2j}$, with $g$ an independent standard Gaussian, which majorizes the Rademacher sequence in distribution for scalar coefficients but not for $\ell_\infty$-valued coefficients. That sequence is neither bounded nor subgaussian.
+\end{remark}
+
+\medskip
+\noindent This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{BeLa}
+
+\bibitem[As]{As}
+S.~V. Astashkin, \emph{On comparing systems of random variables with the Rademacher sequence}, Izv. Math. \textbf{81} (2017), no.~6, 1063--1079.
+
+\bibitem[Az]{Az}
+K.~Azuma, \emph{Weighted sums of certain dependent random variables}, T\^ohoku Math. J. (2) \textbf{19} (1967), 357--367.
+
+\bibitem[BL]{BL}
+J.~Bourgain and M.~Lewko, \emph{Sidonicity and variants of Kaczmarz's problem}, Ann. Inst. Fourier (Grenoble) \textbf{67} (2017), no.~3, 1321--1352; arXiv:1504.05290.
+
+\bibitem[Ho]{Ho}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem[Kh]{Kh}
+C.~G. Khatri, \emph{On certain inequalities for normal distributions and their applications to simultaneous confidence bounds}, Ann. Math. Statist. \textbf{38} (1967), 1853--1867.
+
+\bibitem[LT]{LT}
+J.~Lindenstrauss and L.~Tzafriri, \emph{Classical Banach Spaces II. Function Spaces}, Ergebnisse der Mathematik und ihrer Grenzgebiete~\textbf{97}, Berlin, 1979.
+
+\bibitem[MP]{MP}
+B.~Maurey and G.~Pisier, \emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et propri\'et\'es g\'eom\'etriques des espaces de Banach}, Studia Math. \textbf{58} (1976), 45--90.
+
+\bibitem[Pi78]{Pi78}
+G.~Pisier, \emph{Ensembles de Sidon et processus gaussiens}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{286} (1978), A671--A674.
+
+\bibitem[P1]{P1}
+G.~Pisier, \emph{On uniformly bounded orthonormal Sidon systems}, Math. Res. Lett. \textbf{24} (2017), no.~3, 893--932; arXiv:1602.02430 (numbering as in v6).
+
+\bibitem[P2]{P2}
+G.~Pisier, \emph{A note on Sidon sets in bounded orthonormal systems}, J. Fourier Anal. Appl. \textbf{25} (2019), 995--1007; arXiv:1704.02969.
+
+\bibitem[P3]{P3}
+G.~Pisier, \emph{Subgaussian sequences in probability and Fourier analysis}, arXiv:1607.01053 (2016).
+
+\bibitem[Ri]{Ri}
+D.~Rider, \emph{Randomly continuous functions and Sidon sets}, Duke Math. J. \textbf{42} (1975), 759--764.
+
+\bibitem[Ru]{Ru}
+W.~Rudin, \emph{Trigonometric series with gaps}, J. Math. Mech. \textbf{9} (1960), 203--227.
+
+\bibitem[Sc]{Sc}
+R.~D. Mauldin (ed.), \emph{The Scottish Book. Mathematics from the Scottish Caf\'e}, Boston, 1981.
+
+\bibitem[Si]{Si}
+Z.~\v{S}id\'ak, \emph{Rectangular confidence regions for the means of multivariate normal distributions}, J. Amer. Statist. Assoc. \textbf{62} (1967), 626--633.
+
+\bibitem[Ta]{Ta}
+M.~Talagrand, \emph{Upper and Lower Bounds for Stochastic Processes. Decomposition Theorems}, 2nd ed., Ergebnisse der Mathematik und ihrer Grenzgebiete~(3)~\textbf{60}, Cham, 2021.
+
+\end{thebibliography}
+
+\end{document}

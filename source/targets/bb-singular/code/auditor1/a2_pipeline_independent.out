@@ -1,0 +1,110 @@
+==========================================================================================
+H-restriction (R I + Skew_3)   n=3 k=4 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 329/1687500 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+{L_x: x in H} + R R_i   n=4 k=5 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: USED (singular M0 of rank 2 -> rank 3)
+  Lemma 8: Case 1 (T_M meets GL_n) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 0.0 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+{L_x: x in H} + R R_i + R R_j   n=4 k=6 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: USED (singular M0 of rank 2 -> rank 3)
+  Lemma 8: Case 1 (T_M meets GL_n) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 0.0 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=5   n=5 k=8 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 2015289/46574000 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=5 + 1 random skew   n=5 k=9 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 2179087/1512375000 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=6   n=6 k=8 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: USED (singular M0 of rank 4 -> rank 5)
+  Lemma 8: Case 1 (T_M meets GL_n) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 1/250000 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=6 + 1 random skew   n=6 k=9 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: USED (singular M0 of rank 4 -> rank 5)
+  Lemma 8: Case 1 (T_M meets GL_n) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 0.0 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=7   n=7 k=8 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 229/101250 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=7 + 1 random skew   n=7 k=9 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 4101623340317/9646423048010000 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=5 + 2 random skew   n=5 k=10 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 0.0 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+{L_x: x in O} + R R_e1   n=8 k=9 tau=1/100 eps=1/100
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: USED (singular M0 of rank 6 -> rank 7)
+  Lemma 8: Case 1 (T_M meets GL_n) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 0.0 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+{L_x: x in H} + R R_i   n=4 k=5 tau=1/1000 eps=-1/1000
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: USED (singular M0 of rank 2 -> rank 3)
+  Lemma 8: Case 1 (T_M meets GL_n) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 0.0 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+O-restriction n=5   n=5 k=8 tau=1/1000 eps=-1/1000
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 1645413527/372758112000000 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+==========================================================================================
+[PROBE, large parameters] {L_x: x in H} + R R_i   n=4 k=5 tau=-1/10 eps=1/10
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: USED (singular M0 of rank 2 -> rank 3)
+  Lemma 8: Case 1 (T_M meets GL_n) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 0.0 (< 1: True);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+  NUMERICAL (N)-margins: m(V0) = 5.000e-01, m(V2) = 5.000e-01
+==========================================================================================
+[PROBE, large parameters] O-restriction n=5   n=5 k=8 tau=-1/10 eps=1/10
+  input: independent & normed identity: True; NOT spanned (aI + skew) certificate: True
+  Lemma 7: not needed (rank n-1 element present)
+  Lemma 8: Case 2 (T_M inside Sing; Z replaced by Z - eps E, E has random part) ; det(Z + e(A-E)) = c_Z e + O(e^2) exactly: True
+  (N): sum ||D_s||_F^2 = 579371/164025 (< 1: False);  dim V2 = k: True;  Lemma-5 data: True;  (S): True
+  NUMERICAL (N)-margins: m(V0) = 4.472e-01, m(V2) = 9.158e-02
+==========================================================================================
+SUMMARY (name, n, k, Lemma 7, Lemma 8 case, all certificates; probes: (N) NUMERICAL):
+   ('H-restriction (R I + Skew_3)', 3, 4, 'not', 'Case 2', True)
+   ('{L_x: x in H} + R R_i', 4, 5, 'USED', 'Case 1', True)
+   ('{L_x: x in H} + R R_i + R R_j', 4, 6, 'USED', 'Case 1', True)
+   ('O-restriction n=5', 5, 8, 'not', 'Case 2', True)
+   ('O-restriction n=5 + 1 random skew', 5, 9, 'not', 'Case 2', True)
+   ('O-restriction n=6', 6, 8, 'USED', 'Case 1', True)
+   ('O-restriction n=6 + 1 random skew', 6, 9, 'USED', 'Case 1', True)
+   ('O-restriction n=7', 7, 8, 'not', 'Case 2', True)
+   ('O-restriction n=7 + 1 random skew', 7, 9, 'not', 'Case 2', True)
+   ('O-restriction n=5 + 2 random skew', 5, 10, 'not', 'Case 2', True)
+   ('{L_x: x in O} + R R_e1', 8, 9, 'USED', 'Case 1', True)
+   ('{L_x: x in H} + R R_i', 4, 5, 'USED', 'Case 1', True)
+   ('O-restriction n=5', 5, 8, 'not', 'Case 2', True)
+   ('[probe] {L_x: x in H} + R R_i', 4, 5, 'USED', 'Case 1', True)
+   ('[probe] O-restriction n=5', 5, 8, 'not', 'Case 2', True)
+ALL AUDITOR1 PIPELINE CERTIFICATES VALID

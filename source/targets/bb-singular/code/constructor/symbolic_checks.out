@@ -1,0 +1,11 @@
+(1) n o n for n=1..33: [1, 2, 4, 4, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 64]
+    equals 2^ceil(log2 n): True ; 4 o 6 = 8 ; 3 o 4 = 4
+(2) n=2: det formula True; partials have only the trivial common zero: True
+(2) n=3: det formula True; partials have only the trivial common zero: True
+(2) n=4: det formula True; partials have only the trivial common zero: True
+(2) n=5: det formula True; partials have only the trivial common zero: True
+(2) n=6: det formula True; partials have only the trivial common zero: True
+(2) n=7: det formula True; partials have only the trivial common zero: True
+(3) Jacobi formula: True; adj(Y) = c v w^T with c = -3465 != 0: True
+(4) rank n-2 sandwich: deg <= n-2: True; t^(n-2) coefficient = detP detQ det(W^T A K): True
+ALL VALID

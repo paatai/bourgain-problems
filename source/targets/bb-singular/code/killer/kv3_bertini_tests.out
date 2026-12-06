@@ -1,0 +1,23 @@
+(1) random V:
+   n=2, d=3: 20/20 random V have det|_V irreducible and reduced over C (smooth section)
+   n=2, d=4: 3/3 random V have det|_V irreducible and reduced over C (smooth section)
+   n=3, d=3: 20/20 random V have det|_V irreducible and reduced over C (smooth section)
+   n=3, d=4: 20/20 random V have det|_V irreducible and reduced over C (smooth section)
+(2a) V = R I + Skew_3:
+    det = t*(a**2 + b**2 + c**2 + t**2) -> real linear factor t; (N) holds (V^perp = traceless symmetric)
+(2b) quaternion multiplication restricted to hyperplanes U = <1,i,j>, W = <i,j,k> (n = 3, d = 4):
+    det|_V = t3*(t0**2 + t1**2 + t2**2 + t3**2) -> real linear factor
+(2c) the certified n = 3 system of bb_certify_standalone.py:
+restriction of H perturbed, q^2=169>122: n=3: 4 rational singular matrices spanning a (5.29) space: True
+    smooth cubic surface (irreducible, reduced): True | factor over Q: irreducible
+(2d) generic V through a rank-1 matrix X (n = 3, d = 4):
+    trial 0: surface smooth: False (expected False: singular at X); irreducible via smooth plane section: True
+    trial 1: surface smooth: False (expected False: singular at X); irreducible via smooth plane section: True
+    trial 2: surface smooth: False (expected False: singular at X); irreducible via smooth plane section: True
+    trial 3: surface smooth: False (expected False: singular at X); irreducible via smooth plane section: True
+    trial 4: surface smooth: False (expected False: singular at X); irreducible via smooth plane section: True
+(2e) n = 2, d = 3, random V with (N) (V^perp spanned by an invertible matrix): det|_V nondegenerate?
+    175/175 nondegenerate
+(3) ranks of singular elements, n = 6 octonion restrictions (own Fano table):
+    non-generated U=W: ranks of singular elements found from 40 random kernels: [4]
+    generated: ranks of singular elements found from 40 random kernels: [4, 5]

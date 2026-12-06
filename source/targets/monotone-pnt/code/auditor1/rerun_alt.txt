@@ -1,0 +1,79 @@
+Part E: exact identity checks (n, trial, E1..E11); None = skipped (too slow)
+   (5, 0, True, True, True, True, True, True, True, True, True, True, True)
+   (5, 1, True, True, True, True, True, True, True, True, True, True, True)
+   (5, 2, True, True, True, True, True, True, True, True, True, True, True)
+   (5, 3, True, True, True, True, True, True, True, True, True, True, True)
+   (5, 4, True, True, True, True, True, True, True, True, True, True, True)
+   (5, 5, True, True, True, True, True, True, True, True, True, True, True)
+   (6, 0, True, True, True, True, True, True, True, True, True, True, True)
+   (6, 1, True, True, True, True, True, True, True, True, True, True, True)
+   (6, 2, True, True, True, True, True, True, True, True, True, True, True)
+   (6, 3, True, True, True, True, True, True, True, True, True, True, True)
+   (6, 4, True, True, True, True, True, True, True, True, True, True, True)
+   (6, 5, True, True, True, True, True, True, True, True, True, True, True)
+   (7, 0, True, True, True, True, True, True, True, True, True, True, True)
+   (7, 1, True, True, True, True, True, True, True, True, True, True, True)
+   (7, 2, True, True, True, True, True, True, True, True, True, True, True)
+   (7, 3, True, True, True, True, True, True, True, True, True, True, True)
+   (7, 4, True, True, True, True, True, True, True, True, True, True, True)
+   (7, 5, True, True, True, True, True, True, True, True, True, True, True)
+   (8, 0, True, True, True, True, True, True, True, True, True, True, True)
+   (8, 1, True, True, True, True, True, True, True, True, True, True, True)
+   (8, 2, True, True, True, True, True, True, True, True, True, True, True)
+   (8, 3, True, True, True, True, True, True, True, True, True, True, True)
+   (8, 4, True, True, True, True, True, True, True, True, True, True, True)
+   (8, 5, True, True, True, True, True, True, True, True, True, True, True)
+   (9, 0, True, True, True, True, None, None, True, True, True, True, True)
+   (9, 1, True, True, True, True, None, None, True, True, True, True, True)
+   (9, 2, True, True, True, True, None, None, True, True, True, True, True)
+   (9, 3, True, True, True, True, None, None, True, True, True, True, True)
+   (9, 4, True, True, True, True, None, None, True, True, True, True, True)
+   (9, 5, True, True, True, True, None, None, True, True, True, True, True)
+   (10, 0, True, True, True, True, None, None, True, True, True, True, True)
+   (10, 1, True, True, True, True, None, None, True, True, True, True, True)
+   (10, 2, True, True, True, True, None, None, True, True, True, True, True)
+   (10, 3, True, True, True, True, None, None, True, True, True, True, True)
+   (10, 4, True, True, True, True, None, None, True, True, True, True, True)
+   (10, 5, True, True, True, True, None, None, True, True, True, True, True)
+Part E ALL PASSED: True
+Part L (NUMERICAL): von Mangoldt quantities, g = Lambda * 1_odd on (0, 2^n)
+  n=12  a=1.00057  P/n^2=1.4233  P_D/n^2=0.4172  P_+/n^2=1.3967  Q/n^2=1.6669  diag/n^2=0.3356  W1'=1.440e-03  W2=2.871e-02  W3=1.534e-01  total L2=7.269
+  n=14  a=1.00090  P/n^2=1.5420  P_D/n^2=0.4483  P_+/n^2=1.4986  Q/n^2=1.7733  diag/n^2=0.3366  W1'=6.857e-04  W2=1.171e-02  W3=7.207e-02  total L2=8.679
+  n=16  a=0.99877  P/n^2=1.6392  P_D/n^2=0.4673  P_+/n^2=1.5728  Q/n^2=1.8327  diag/n^2=0.3370  W1'=2.730e-04  W2=5.247e-03  W3=3.506e-02  total L2=10.057
+  n=18  a=0.99954  P/n^2=1.7202  P_D/n^2=0.4814  P_+/n^2=1.6361  Q/n^2=1.8887  diag/n^2=0.3385  W1'=7.596e-05  W2=2.322e-03  W3=1.520e-02  total L2=11.459
+  n=20  a=0.99985  P/n^2=1.7890  P_D/n^2=0.4960  P_+/n^2=1.6881  Q/n^2=1.9354  diag/n^2=0.3396  W1'=6.163e-05  W2=7.683e-04  W3=6.754e-03  total L2=12.854
+  n=22  a=1.00003  P/n^2=1.8454  P_D/n^2=0.5069  P_+/n^2=1.7309  Q/n^2=1.9699  diag/n^2=0.3403  W1'=1.620e-05  W2=2.484e-04  W3=2.666e-03  total L2=14.246
+Part L2 (NUMERICAL): <Lambda,f> - 2mu for monotone f on odd integers, n = 22
+   digit-sum threshold |x'|>=7        mu=0.4804  <L,f>=0.9608  2a mu=0.9609  diff=-0.0001  ratio=0.9999  I'=0.388  mu*sqrt(log n/n)=0.1801
+   digit-sum threshold |x'|>=10       mu=0.3341  <L,f>=0.6729  2a mu=0.6682  diff=+0.0047  ratio=1.0070  I'=1.682  mu*sqrt(log n/n)=0.1252
+   digit-sum threshold |x'|>=13       mu=0.0958  <L,f>=0.1874  2a mu=0.1917  diff=-0.0042  ratio=0.9780  I'=1.261  mu*sqrt(log n/n)=0.0359
+   interval x >= 0.25*2^n             mu=0.3750  <L,f>=0.7501  2a mu=0.7500  diff=+0.0000  ratio=1.0001  I'=0.500  mu*sqrt(log n/n)=0.1406
+   interval x >= 0.5*2^n              mu=0.2500  <L,f>=0.5000  2a mu=0.5000  diff=+0.0000  ratio=1.0000  I'=0.500  mu*sqrt(log n/n)=0.0937
+   interval x >= 0.75*2^n             mu=0.1250  <L,f>=0.2501  2a mu=0.2500  diff=+0.0001  ratio=1.0004  I'=0.500  mu*sqrt(log n/n)=0.0469
+   tribes(b=4) on digits 1..n-1       mu=0.3190  <L,f>=0.6377  2a mu=0.6379  diff=-0.0002  ratio=0.9997  I'=0.845  mu*sqrt(log n/n)=0.1196
+   random positive weighted threshold mu=0.2500  <L,f>=0.4995  2a mu=0.5000  diff=-0.0005  ratio=0.9989  I'=1.587  mu*sqrt(log n/n)=0.0937
+   up-closure of 200 random odd |x|=7 mu=0.3002  <L,f>=0.6010  2a mu=0.6004  diff=+0.0006  ratio=1.0011  I'=1.544  mu*sqrt(log n/n)=0.1125
+   up-closure of 200 random odd |x|=9 mu=0.1247  <L,f>=0.2490  2a mu=0.2494  diff=-0.0003  ratio=0.9987  I'=1.281  mu*sqrt(log n/n)=0.0467
+   up-closure of 200 random odd |x|=11 mu=0.0396  <L,f>=0.0791  2a mu=0.0791  diff=+0.0000  ratio=1.0002  I'=0.601  mu*sqrt(log n/n)=0.0148
+   up-closure of primes with |p|<=4   mu=0.4999  <L,f>=0.9999  2a mu=0.9999  diff=+0.0001  ratio=1.0001  I'=0.003  mu*sqrt(log n/n)=0.1874
+   up-closure of primes with |p|<=5   mu=0.4999  <L,f>=1.0000  2a mu=0.9999  diff=+0.0002  ratio=1.0002  I'=0.002  mu*sqrt(log n/n)=0.1874
+   up-closure of primes with |p|<=6   mu=0.4999  <L,f>=1.0000  2a mu=0.9999  diff=+0.0002  ratio=1.0002  I'=0.002  mu*sqrt(log n/n)=0.1874
+   up-closure of odd composites |x|<=4 mu=0.5000  <L,f>=1.0000  2a mu=1.0000  diff=-0.0000  ratio=1.0000  I'=0.000  mu*sqrt(log n/n)=0.1874
+   up-closure of odd composites |x|<=5 mu=0.5000  <L,f>=1.0000  2a mu=1.0000  diff=-0.0000  ratio=1.0000  I'=0.000  mu*sqrt(log n/n)=0.1874
+   (t = sqrt((n-1) log n) = 8.06; a = 1.00003)
+Part L3 (NUMERICAL): term sizes in the proof, n = 20, m = 6
+   digit-sum |x'|>=(n-1)/2      mu=0.3381 I'=1.586 <Dg,f>=   5.7149 main=   5.6301 E_low=+4.80e-03 High=+0.0800 (CS bound 5.606) | sum g(|x|-1)f/2^n=   7.1658 ((n-1)/2+t)<g,f>=  11.4200 | sum g(n-|x|)f/2^n=   5.5645 vs (n-1)a mu=   6.4229
+   interval x>=2^n/3            mu=0.3333 I'=0.667 <Dg,f>=   5.9977 main=   5.9991 E_low=-1.19e-03 High=-0.0002 (CS bound 3.635) | sum g(|x|-1)f/2^n=   6.6639 ((n-1)/2+t)<g,f>=  11.3574 | sum g(n-|x|)f/2^n=   5.9965 vs (n-1)a mu=   6.3324
+   up-closure 300 random |x|=8  mu=0.2157 I'=1.548 <Dg,f>=   3.3220 main=   3.3243 E_low=-4.57e-03 High=+0.0023 (CS bound 5.539) | sum g(|x|-1)f/2^n=   4.8758 ((n-1)/2+t)<g,f>=   7.3607 | sum g(n-|x|)f/2^n=   3.3295 vs (n-1)a mu=   4.0981
+   (P_D/n^2 = 0.4960, a = 0.99985, t = 7.54)
+Part R (NUMERICAL): Romanoff averages, c = 3.0
+   D=  50  avg_lower=2.4704  avg_upper=2.4704  max_d<=D=7.534
+   D= 100  avg_lower=2.5619  avg_upper=2.5619  max_d<=D=9.121
+   D= 200  avg_lower=2.6185  avg_upper=2.6185  max_d<=D=12.478
+   D= 400  avg_lower=2.6495  avg_upper=2.6495  max_d<=D=14.967
+   D= 600  avg_lower=2.6647  avg_upper=2.6647  max_d<=D=14.967
+   (2^d+1 handled via 2^d+1 | 2^{2d}-1 in ALT.md)
+
+real	2m39.059s
+user	3m51.204s
+sys	0m8.628s

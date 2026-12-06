@@ -1,0 +1,60 @@
+====================================================================================================
+PART X (EXACT)
+  X1 Lemma 4.1 (hat Dg, hat Ug) by brute-force Walsh sums, n=5: OK
+  X1 Lemma 4.1 (hat Dg, hat Ug) by brute-force Walsh sums, n=6: OK
+  X1 Lemma 4.1 (hat Dg, hat Ug) by brute-force Walsh sums, n=7: OK
+  n = 6:
+    OK     X2 adjointness <Ug,h>=<g,Dh>, <Dg,h>=<g,Uh>
+    OK     X3 Lemma 4.1 via WHT (2*2^n hat Dg = ..., 2*2^n hat Ug = ...)
+    OK     X4 U L0=2x0(|x|-1), D L0=2(x0(n-|x|)+1-x0), level<=2 table, zero elsewhere
+    OK     X5 monotone
+    OK     X5 D2
+    OK     X5 D3
+    OK     X5 Inf0
+    OK     X5 main
+    OK     X5 tail
+    OK     X5 S1
+    OK     X5 S2
+    OK     X5 S1S2_nonmono_fails_sometimes
+    OK     X6 Lemma 6.1 low-part bound (U and D, all m)
+    OK     X6' border: bound FAILS if level m+1 replaced by m (so the extra level is needed)
+    OK     X7 Prop C: ||Ug||^2 = diag + offdiag, offdiag <= (2/N) sum T(j,k) (U and D)
+    OK     X8 ALT Lemmas 4.1-4.3 (reflection 2^n - y; signs; h monotone; <g',h> = a - <g,f>; P_D, Q, R_g)
+    OK     X9 ALT Thm 1 Steps 1-2 (table + main-term decomposition) and Lemma 2.5
+  n = 8:
+    OK     X2 adjointness <Ug,h>=<g,Dh>, <Dg,h>=<g,Uh>
+    OK     X3 Lemma 4.1 via WHT (2*2^n hat Dg = ..., 2*2^n hat Ug = ...)
+    OK     X4 U L0=2x0(|x|-1), D L0=2(x0(n-|x|)+1-x0), level<=2 table, zero elsewhere
+    OK     X5 monotone
+    OK     X5 D2
+    OK     X5 D3
+    OK     X5 Inf0
+    OK     X5 main
+    OK     X5 tail
+    OK     X5 S1
+    OK     X5 S2
+    OK     X5 S1S2_nonmono_fails_sometimes
+    OK     X6 Lemma 6.1 low-part bound (U and D, all m)
+    OK     X6' border: bound FAILS if level m+1 replaced by m (so the extra level is needed)
+    OK     X7 Prop C: ||Ug||^2 = diag + offdiag, offdiag <= (2/N) sum T(j,k) (U and D)
+    OK     X8 ALT Lemmas 4.1-4.3 (reflection 2^n - y; signs; h monotone; <g',h> = a - <g,f>; P_D, Q, R_g)
+    OK     X9 ALT Thm 1 Steps 1-2 (table + main-term decomposition) and Lemma 2.5
+  n = 10:
+    OK     X2 adjointness <Ug,h>=<g,Dh>, <Dg,h>=<g,Uh>
+    OK     X3 Lemma 4.1 via WHT (2*2^n hat Dg = ..., 2*2^n hat Ug = ...)
+    OK     X4 U L0=2x0(|x|-1), D L0=2(x0(n-|x|)+1-x0), level<=2 table, zero elsewhere
+    OK     X5 monotone
+    OK     X5 D2
+    OK     X5 D3
+    OK     X5 Inf0
+    OK     X5 main
+    OK     X5 tail
+    OK     X5 S1
+    OK     X5 S2
+    OK     X5 S1S2_nonmono_fails_sometimes
+    OK     X6 Lemma 6.1 low-part bound (U and D, all m)
+    OK     X6' border: bound FAILS if level m+1 replaced by m (so the extra level is needed)
+    OK     X7 Prop C: ||Ug||^2 = diag + offdiag, offdiag <= (2/N) sum T(j,k) (U and D)
+    OK     X8 ALT Lemmas 4.1-4.3 (reflection 2^n - y; signs; h monotone; <g',h> = a - <g,f>; P_D, Q, R_g)
+    OK     X9 ALT Thm 1 Steps 1-2 (table + main-term decomposition) and Lemma 2.5
+  (part X: 0.2s)

@@ -1,0 +1,18 @@
+m=5,n=4: 1137 matrices with A computed, 570 with A>0
+  max A/(g1 g3)          = 69120.0
+  max A/(g1 g3 d(det)^2) = 960.00
+  random: n= 198 max A/(g1 g3)= 57600.0  max g1*g3=      16  max A=69120
+  t=2   : n=  21 max A/(g1 g3)=  1080.0  max g1*g3=      64  max A=17280
+  t=3   : n=   9 max A/(g1 g3)=   205.4  max g1*g3=     324  max A=49920
+  t=5   : n=  11 max A/(g1 g3)=   110.6  max g1*g3=    2500  max A=69120
+  t=7   : n=  20 max A/(g1 g3)=    38.4  max g1*g3=    9604  max A=92160
+  Y*G   : n=   3 max A/(g1 g3)= 15360.0  max g1*g3=      16  max A=15360
+  M+k   : n= 254 max A/(g1 g3)= 69120.0  max g1*g3=     288  max A=230400
+  top 5 by A/(g1 g3): (tag, A, g1, g3, det, d(det))
+    ('M+k', 69120, 1, 1, 4256, 24)
+    ('M+k', 69120, 1, 1, 11844, 36)
+    ('random', 57600, 1, 1, 1400, 24)
+    ('random', 46080, 1, 1, 5852, 24)
+    ('random', 46080, 1, 1, 2820, 24)
+  M+k: max A/(flag bound g1(M) det M) = 2742.857; max A/(g1 g3) = 69120.0; median det M / g3 = 176.0
+m=4,n=3: 659 matrices; max A/g2 = 2304.0; max A/(g2 d(det)^2) = 96.00

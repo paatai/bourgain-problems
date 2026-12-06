@@ -1,0 +1,169 @@
+{
+ "n": 28,
+ "partial": "parsed from the run log; run stopped (shared-machine memory) after the first Lagrange variant",
+ "flip": {
+  "max": {
+   "rows": [
+    {
+     "start": "thr l=11",
+     "moves": 4329864,
+     "mu": 0.4291,
+     "R": 1.095,
+     "E": 0.081515,
+     "I": null
+    },
+    {
+     "start": "thr l=12",
+     "moves": 5674001,
+     "mu": 0.379,
+     "R": 1.1551,
+     "E": 0.117584,
+     "I": null
+    },
+    {
+     "start": "thr l=13",
+     "moves": 6327779,
+     "mu": 0.3157,
+     "R": 1.2348,
+     "E": 0.148247,
+     "I": null
+    },
+    {
+     "start": "thr l=14",
+     "moves": 6428837,
+     "mu": 0.242,
+     "R": 1.3379,
+     "E": 0.163549,
+     "I": null
+    },
+    {
+     "start": "thr l=15",
+     "moves": 5455676,
+     "mu": 0.1713,
+     "R": 1.4632,
+     "E": 0.158676,
+     "I": null
+    },
+    {
+     "start": "2layer l=12",
+     "moves": 1119,
+     "mu": 0.3157,
+     "R": 1.2348,
+     "E": 0.148247,
+     "I": null
+    },
+    {
+     "start": "2layer l=13",
+     "moves": 696,
+     "mu": 0.242,
+     "R": 1.3379,
+     "E": 0.163549,
+     "I": null
+    }
+   ],
+   "best": {
+    "start": "thr l=14",
+    "moves": 6428837,
+    "mu": 0.242,
+    "R": 1.3379,
+    "E": 0.163549,
+    "I": null
+   }
+  },
+  "min": {
+   "rows": [
+    {
+     "start": "thr l=11",
+     "moves": 8095580,
+     "mu": 0.4682,
+     "R": 0.935,
+     "E": -0.060861,
+     "I": null
+    },
+    {
+     "start": "thr l=12",
+     "moves": 12907361,
+     "mu": 0.4376,
+     "R": 0.8908,
+     "E": -0.095569,
+     "I": null
+    },
+    {
+     "start": "thr l=13",
+     "moves": 17584590,
+     "mu": 0.3902,
+     "R": 0.8297,
+     "E": -0.132911,
+     "I": null
+    },
+    {
+     "start": "thr l=14",
+     "moves": 21292724,
+     "mu": 0.3293,
+     "R": 0.761,
+     "E": -0.157398,
+     "I": null
+    },
+    {
+     "start": "thr l=15",
+     "moves": 21981603,
+     "mu": 0.2572,
+     "R": 0.6812,
+     "E": -0.163973,
+     "I": null
+    },
+    {
+     "start": "2layer l=13",
+     "moves": 159,
+     "mu": 0.3293,
+     "R": 0.761,
+     "E": -0.157398,
+     "I": null
+    },
+    {
+     "start": "2layer l=14",
+     "moves": 398,
+     "mu": 0.2572,
+     "R": 0.6812,
+     "E": -0.163973,
+     "I": null
+    }
+   ],
+   "best": {
+    "start": "thr l=15",
+    "moves": 21981603,
+    "mu": 0.2572,
+    "R": 0.6812,
+    "E": -0.163973,
+    "I": null
+   }
+  }
+ },
+ "greedy": {
+  "max": {
+   "generators": 1916993,
+   "mu": 0.1623,
+   "R": 1.2069,
+   "E": 0.067171,
+   "I": null
+  },
+  "min": {
+   "generators": 8013311,
+   "mu": 0.3026,
+   "R": 0.9242,
+   "E": -0.04585,
+   "I": null
+  }
+ },
+ "lagrange": [
+  {
+   "t": 2.5,
+   "sign": 1,
+   "start_l": null,
+   "mu": 0.1089,
+   "R": 1.6086,
+   "E": 0.13256,
+   "I": null
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+C1     OK    (F4) for random X; (F5) for rank n-1, n=2..7; adj = 0 for rank <= n-2
+C2     OK    (F6) matrix determinant lemma, symbolic n=2,3,4
+       Hopf-Stiefel n o n, n=2..20: {2: 2, 3: 4, 4: 4, 5: 8, 6: 8, 7: 8, 8: 8, 9: 16, 10: 16, 11: 16, 12: 16, 13: 16, 14: 16, 15: 16, 16: 16, 17: 32, 18: 32, 19: 32, 20: 32}
+C3     OK    Hopf-Stiefel values used in ALT Cor. 11 (3->4; 5,6,7->8; 9->16)
+C4     OK    CD labels e1e2=e3, e1e4=e5, e1e6=-e7, e2e1=-e3; |xy|=|x||y|; |x x y|^2; 3-form alternating
+       n=3: dim V_n(1/2) = 4, rank C_{e1} = 2
+       n=4: dim V_n(1/2) = 7, rank C_{e1} = 2
+       n=5: dim V_n(1/2) = 8, rank C_{e1} = 4
+       n=6: dim V_n(1/2) = 8, rank C_{e1} = 4
+       n=7: dim V_n(1/2) = 8, rank C_{e1} = 6
+C5a    OK    dim V_n(1/2) = 4,7,8,8,8 (n=3..7); rank C_{e1} = n-1 for n=3,5,7 and n-2 for n=4,6
+       n=3: det(C_{e2} + eps(I - E11)) = epsilon
+       n=5: det(C_{e2} + eps(I - E11)) = epsilon**3
+       n=7: det(C_{e2} + eps(I - E11)) = epsilon*(epsilon**2 + 1)**2
+C5b    OK    n=3,5,7: M = C_{e1} has ker = coker = R e1; Y in T_M, Y invertible for eps in {1/2,-3/2,19/10,1/1000}
+C5c    OK    (N) fails for V_n(+-2), n=3..7, at xi = e1 +- e3, eta = e1 -+ e3 (range |eps| < 2 is sharp)
+C6     OK    n=6 witness of ALT 6.6(d): M, Y as printed, rank M = 5, ker = coker = R(0,1,1,0,0,1), det Y = 49, eta^T Y xi = 0, M, Y in V_6(1/2)
+C7     OK    det(L_x + t E11) = |x|^n + t|x|^(n-2) Re x (symbolic n=2,4; exact random points n=8)
+       Lemma 3 on {L_x}, n=2: dim 2 -> 3, (S): True
+       Lemma 3 on {L_x}, n=4: dim 4 -> 5, (S): True
+       Lemma 3 on {L_x}, n=8: dim 8 -> 9, (S): True
+       Lemma 3 on V_W, n=3: dim 4 -> 5, (S): True
+       Lemma 3 on V_W, n=5: dim 8 -> 9, (S): True
+       Lemma 3 on V_W, n=6: dim 8 -> 9, (S): True
+       Lemma 3 on V_W, n=7: dim 8 -> 9, (S): True
+C8     OK    Lemma 3: V_0 + R uv^T has (S) (exact singular bases)
+       R I + Skew_3: N_s independent = False (expected False), left-kernel identity True, direct (S) cert False
+       V_3(1/2): N_s independent = True (expected True), left-kernel identity True, direct (S) cert True
+       {L_x}+R E11, n=2: N_s independent = True (expected True), left-kernel identity True, direct (S) cert True
+       {L_x}+R E11, n=4: N_s independent = True (expected True), left-kernel identity True, direct (S) cert True
+C9     OK    Sec. 6.4: independence of maximal minors <-> (S) on 4 examples
+C11    OK    span(E11,E22,E12) in M_2: (N) fails at (e1,e2), V IS spanned, yet the 3 maximal minors are dependent
+C10    OK    Gamma(r,u)^2 = (r^2+|u|^2) I_16 (normed [9,16,16]) and 9 o 9 = 16, so 9#9 = 16
+ALL AUDITOR1 LEMMA CHECKS PASSED

@@ -1,0 +1,26 @@
+[1] primitives vs sympy
+  ok    det / rank / positive-definiteness agree with sympy on 300 random cases (mismatches: 0)
+[2] composition identities by symbolic expansion (sympy)
+  ok    r_n02.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n03.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n04.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n05.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n06.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n07.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n08.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n09.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+  ok    r_n10.json: sum_s (eta^T N^s xi)^2 == |xi|^2 |eta|^2 symbolically
+[3] negative tests
+  ok    unmodified r_n10 certificate accepted
+  ok    r_n10 with one entry of M^4 changed by +1 rejected
+  ok    r_n10 with the reference family N altered (identity broken) rejected
+  ok    r_n10 with a repeated matrix (dependent family) rejected
+  ok    r_n10 with W scaled by 3 rejected (perturbation bound fails)
+  ok    float entry rejected (TypeError)
+  ok    family with a common kernel vector (violates (N)) never accepted (200 random W)
+  ok    span(Skew_3, diag(1,1,0)) (violates (N): e3 e3^T is orthogonal to it) never accepted
+[4] witness-free Gram-matrix check (sos_check.py) on families violating (N)
+  ok    r_n03 accepted by sos_check
+  ok    20 random common-kernel families (violating (N)) rejected with lsq and identity preconditioners
+  ok    span(Skew_3, diag(1,1,0)) rejected
+ALL TESTS PASSED

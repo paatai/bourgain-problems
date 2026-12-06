@@ -1,0 +1,570 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{hypP2}{Hypothesis (P2)}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Inf}{\mathrm{Inf}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\M}{\mathcal{M}}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\title[A prime number theorem for monotone Boolean functions]{An asymptotic prime number theorem for monotone Boolean functions, conditional on a Walsh estimate of Bourgain}
+\author{Paata Ivanisvili}
+\date{December 2026}
+\subjclass[2020]{Primary 11N05; Secondary 11A63, 06E30, 42C10}
+\keywords{Primes, binary digits, monotone Boolean functions, Fourier--Walsh analysis, von Mangoldt function}
+
+\begin{abstract}
+Identify the integers $0\le x<2^n$ with their binary digit vectors in $\{0,1\}^n$. Bourgain proved that every monotone Boolean function $f$ vanishing at even integers, with mean $\mu>c>0$ over $\{0,1\}^n$, satisfies $\sum_{x<2^n}\Lambda(x)f(x)>(1-o(1))\,2^{n+1}\mu$, and left open whether an asymptotic formula holds. His proof rests on an estimate, whose proof is only sketched in print, for the low-level Fourier--Walsh spectrum of the von Mangoldt function $\Lambda$. Assuming that estimate, we prove $\sum_{x<2^n}\Lambda(x)f(x)=2^{n+1}\mu+O(2^n n^{-1/14}(\log n)^3)$ uniformly over all such $f$, with no density assumption, and deduce statements for arbitrary monotone functions and for the number of primes they capture. The main tool is an unconditional inequality, proved with one-sided random restrictions, for the covariance of a nonnegative function and a monotone function on the discrete cube. A second proof, via an up-shadow dual to Bourgain's shadow, gives the error $O(2^n\sqrt{I(f)}\,n^{-2/7}\log n)$, where $I(f)$ is the total influence. An elementary construction shows that, unconditionally, the error cannot be $o(2^n/\sqrt n)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background}
+Throughout, an integer $0\le x<2^n$ is identified with its binary digit vector $(x_0,\dots,x_{n-1})\in\{0,1\}^n$, where $x=\sum_jx_j2^j$; thus $x$ is odd if and only if $x_0=1$. A function $f$ on $\{0,1\}^n$ is \emph{monotone} if $f(x)\le f(y)$ whenever $x_j\le y_j$ for all $j$. We write $\Lambda$ for the von Mangoldt function, with $\Lambda(0):=0$, and $\log$ for the natural logarithm.
+
+G.~Kalai asked whether monotone Boolean functions of the binary digits capture the expected number of primes; the question belongs to a collection of problems on circuit complexity, digital properties and the Fourier--Walsh spectrum of the M\"obius and von Mangoldt functions \cite{Ka11,Gr12,B14}. All primes but $2$ are odd, so one considers monotone $f\colon\{0,1\}^n\to\{0,1\}$ vanishing at even integers (a monotone function on the subcube $[x_0=1]$, extended by zero, is monotone on $\{0,1\}^n$), and writes
+\[
+\mu=\mu(f):=2^{-n}\,|f^{-1}(1)|
+\]
+for its mean over the whole cube. The mean of $\Lambda$ over the odd integers below $2^n$ is $2+o(1)$, so if $\Lambda$ and $f$ were decorrelated one would have $\sum_{0<x<2^n}\Lambda(x)f(x)\approx2^{n+1}\mu$.
+
+\begin{theoremB}[Bourgain {\cite[Theorem~1]{B14}}]
+Let $f$ be a monotone Boolean function on $\{0,1\}^n\cap[x_0=1]$ and assume $\E[f]>c>0$, where $c$ is some constant independent of $n$. Let $\Lambda$ denote the von Mangoldt function. Then
+\begin{equation}\label{eq:B}
+\sum_{0<x<2^n}\Lambda(x)f(x)>2\big(1-o(1)\big)2^n\E[f].
+\end{equation}
+\end{theoremB}
+
+Here $\E[f]$ is the average over $\{0,1\}^n$ of $f$ extended by zero, i.e.\ $\E[f]=\mu$. This is the journal statement; the arXiv version of \cite{B14} (arXiv:1211.6760v1, to which all equation numbers from \cite{B14} below refer) has the constant $1$ in place of $2$, in the form $2^{-n}\sum_x\Lambda(x)f(x)\ge\mu+O(n^{-1/28}\log n)$ \cite[(3.19)]{B14}. On p.~298 of the journal version Bourgain writes:
+\begin{quote}
+``As pointed out earlier, (1.1) is only a lower bound and does not provide an asymptotic formula. It is, in fact, not obvious that one should expect an asymptotic formula in this generality, and we leave this as an interesting open problem.''
+\end{quote}
+Asymptotic formulas are known for special monotone families: for intervals $[a,2^n)$ by the prime number theorem, for subcubes, i.e.\ primes with some binary digits prescribed to be $1$ \cite{B13a,B15}, and for thresholds of the binary digit sum near $n/2$, such as the majority function \cite{DMR09}.
+
+\subsection{Bourgain's Walsh estimate}
+For $S\subseteq[n]:=\{0,1,\dots,n-1\}$ let $w_S(x)=\prod_{j\in S}(1-2x_j)$, and for $g\colon\{0,1\}^n\to\mathbb R$ let $\hat g(S)=2^{-n}\sum_xg(x)w_S(x)$, so that $g=\sum_S\hat g(S)w_S$; this is the normalization of \cite[(2.2)--(2.3)]{B14}. The proof of Theorem~B rests on the following estimate, which we quote from the arXiv version \cite[\S2]{B14} (there $N=2^n$):
+\begin{quote}
+``Considering the restriction of the Von Mangoldt function $\Lambda$ to $\{1,\ldots,N-1\}$ as a function on the Boolean cube $\{0,1\}^n$, the following estimate holds on its Fourier-Walsh spectrum $\{\hat\Lambda(S)\}$.
+
+\noindent\textsc{Proposition 2.} \emph{Let $n_0<n^{4/7}(\log n)^{-2}$. Then for $n$ large enough}
+\[
+\sum_{|S|\le n_0,\,S\not=\phi,\{0\}}|\hat\Lambda(S)|^2<e^{-n^{3/7}}.\text{''}
+\]
+\end{quote}
+Here $\phi$ is the empty set. The point is that $n_0$ may exceed $\sqrt n$; Bourgain stresses that breaking this $n^{1/2}$-barrier is essential for his argument. In \cite{B14} the proof of Proposition~2 is sketched (``we only indicate the main points''), on the basis of the circle method analysis of \cite{B13a} (see also \cite{B13b}); we have not been able to consult pages 299--307 of the journal version. We therefore treat Proposition~2 as a hypothesis. For $k\ge0$ let
+\begin{equation}\label{eq:eta}
+\eta_n(k):=\sum_{1\le|S|\le k,\ S\ne\{0\}}\hat\Lambda(S)^2,
+\end{equation}
+with $\Lambda$ restricted to $\{1,\dots,2^n-1\}$, and let $n_0(n):=\lceil n^{4/7}(\log n)^{-2}\rceil-1$ be the largest integer below $n^{4/7}(\log n)^{-2}$. Since $\eta_n(k)$ is nondecreasing in $k$, Proposition~2, with $n_0$ any function of $n$ below $n^{4/7}(\log n)^{-2}$ and with or without uniformity in $n_0$, is equivalent to:
+\begin{hypP2}
+There is $n_A$ such that $\eta_n(n_0(n))<e^{-n^{3/7}}$ for all $n\ge n_A$.
+\end{hypP2}
+Bourgain deduces Theorem~B from (P2) in this normalization \cite[\S3]{B14}, up to the corrections in Section~\ref{sec:corrections}, and our conditional results use no unproved input other than (P2).
+
+\subsection{Results}
+The main tool is an elementary unconditional inequality on a cube $\{0,1\}^m$. There $\E$ is the uniform average, $w_T(y)=\prod_{j\in T}(1-2y_j)$ and $\hat G(T)=\E[Gw_T]$ for $T\subseteq\{1,\dots,m\}$.
+
+\begin{theorem}[decorrelation inequality]\label{thm:decor}
+Let $m\ge1$ and $\delta\in[0,1]$. Let $G\colon\{0,1\}^m\to[0,\infty)$, and let $F\colon\{0,1\}^m\to[0,1]$ be monotone. Then
+\begin{equation}\label{eq:decor}
+\big|\E[GF]-\E[G]\,\E[F]\big|\le\frac12\,\E[G]\big((1+\delta^2)^m-1\big)^{1/2}+\frac12\Big(\sum_{T\ne\emptyset}(1-\delta)^{|T|}\hat G(T)^2\Big)^{1/2}.
+\end{equation}
+\end{theorem}
+
+With $\rho=(1-\delta)^{1/2}$ and the noise operator $T_\rho G=\sum_T\rho^{|T|}\hat G(T)w_T$, the last term is $\frac12\|T_\rho G-\E G\|_2$. If $\delta^2m\le1$, the first term is at most $\E[G]\,\delta\sqrt{m/2}$. Thus a slight smoothing of $G$ suffices, and nothing is assumed about the Walsh spectrum of $F$; monotonicity of $F$ cannot be dropped (Remark~\ref{rem:sharp}).
+
+\begin{theorem}[asymptotic formula, conditional on (P2)]\label{thm:main}
+Assume (P2). There is $n_1$, depending only on $n_A$ and on the constants in the prime number theorem, such that for every $n\ge n_1$ and every monotone $f\colon\{0,1\}^n\to\{0,1\}$ with $f(x)=0$ for all even $x$,
+\begin{equation}\label{eq:main}
+\Big|\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu\Big|\le6\cdot2^n\,n^{-1/14}(\log n)^3,\qquad\mu=2^{-n}|f^{-1}(1)|.
+\end{equation}
+\end{theorem}
+
+The bound is two-sided, uniform in $f$, and requires no lower bound on $\mu$. For $\mu>c>0$ it gives $\sum\Lambda f=2^{n+1}\mu\,\big(1+O_c(n^{-1/14}(\log n)^3)\big)$. The lower half is Theorem~B with a power saving; the upper half answers the question quoted above, conditionally on (P2). The proof applies to monotone $f$ with values in $[0,1]$.
+
+\begin{corollary}[arbitrary monotone functions]\label{cor:general}
+Assume (P2) and let $n\ge n_1$. Every monotone $f\colon\{0,1\}^n\to\{0,1\}$ satisfies
+\[
+\Big|\sum_{0<x<2^n}\Lambda(x)f(x)-2\,\#\{x<2^n\ \text{odd}:f(x)=1\}\Big|\le7\cdot2^n\,n^{-1/14}(\log n)^3.
+\]
+If $f$ does not depend on $x_0$, then $2\,\#\{x<2^n\ \text{odd}:f(x)=1\}=|f^{-1}(1)|$.
+\end{corollary}
+
+\begin{corollary}[counting primes]\label{cor:primes}
+Assume (P2). There is $n_1'\ge n_1$ such that for $n\ge n_1'$ and every $f$ as in Theorem~\ref{thm:main}, the number $\pi_f(n)$ of primes $p<2^n$ with $f(p)=1$ satisfies
+\[
+\Big|\pi_f(n)-\frac{2^{n+1}\mu}{n\log2}\Big|\le9\cdot2^n\,n^{-15/14}(\log n)^3.
+\]
+In particular, if $\mu\ge n^{-1/14}(\log n)^4$, then $\sum_{0<x<2^n}\Lambda(x)f(x)=2^{n+1}\mu\,(1+O(1/\log n))$ and $\pi_f(n)=\frac{2^{n+1}\mu}{n\log2}(1+O(1/\log n))$, uniformly in $f$.
+\end{corollary}
+
+The second proof, close to Bourgain's, gives an error in terms of the total influence
+\[
+I(f):=\sum_{j=0}^{n-1}2^{-n}\,\#\{x:f(x)\ne f(x\oplus e_j)\},
+\]
+where $x\oplus e_j$ is $x$ with the digit $x_j$ flipped.
+
+\begin{theorem}[influence-dependent error, conditional on (P2)]\label{thm:shadow}
+Assume (P2). There are an absolute constant $C$ and a threshold $n_1''$ such that for $n\ge n_1''$ and every $f$ as in Theorem~\ref{thm:main},
+\begin{equation}\label{eq:shadow}
+\Big|\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu\Big|\le C\,2^n\sqrt{I(f)}\;n^{-2/7}\log n .
+\end{equation}
+Since $I(f)\le\min(\sqrt n,2\sqrt{n\mu})$, the right side is at most $C\,2^n\min(1,\sqrt2\,\mu^{1/4})\,n^{-1/28}\log n$.
+\end{theorem}
+
+Theorem~\ref{thm:shadow} is stronger than Theorem~\ref{thm:main} when $I(f)\le(6/C)^2n^{3/7}(\log n)^4$, for instance for juntas, subcubes and tribes. Its proof uses a prime-pair sieve only on average over the relevant shifts (cf.\ Section~\ref{sec:corrections}).
+
+Both theorems survive a substantial weakening of (P2): the bound $\eta_n(n_0(n))\le n^{-4/7}$ suffices with the same constants, and the range $n_0\le n^{4/7-\eps}$ suffices at the cost of a factor at most $n^{\eps}$ (Remark~\ref{rem:P2}). Conversely, the error in \eqref{eq:main} cannot be $o(2^n/\sqrt n)$: by Proposition~\ref{prop:floor}, whose proof uses only Chebyshev's upper bound for the number of primes, it is at least $(1+o(1))\,2^n/\sqrt{2\pi n}$ for some $f$. Hence, under (P2), the supremum $\theta^*$ of the $\theta$ for which the error is $O(2^nn^{-\theta})$ uniformly in $f$ satisfies $1/14\le\theta^*\le1/2$.
+
+\subsection{Idea of the proofs}
+On the odd half-cube $[x_0=1]\cong\{0,1\}^{n-1}$, $\Lambda$ and $f$ become functions $G$ and $F$ with $\sum\Lambda f=2^{n-1}\E[GF]$, and we must show $\E[GF]\approx\E[G]\E[F]$. Let $J$ be a random set of digits, each included independently with probability $\delta$. By monotonicity $F(y_{J^c},0_J)\le F(y)\le F(y_{J^c},1_J)$, and since $G\ge0$ and the outer functions do not depend on $y_J$, we may replace $G$ by its average over $y_J$ in these one-sided bounds. On average over $J$ this multiplies $\hat G(T)$ by $(1-\delta)^{|T|}$, which damps the high Walsh levels of $G$ without any information on the spectrum of $F$. The price, a bias of the one-sided restrictions of $F$, is about $\delta\sqrt n$. With $\delta=3\log n/n_0$, the levels above $n_0$ are negligible because $\E[G^2]=O(n)$, the levels below $n_0$ are controlled by (P2), and $\delta\sqrt n$ is small because $n_0\approx n^{4/7}(\log n)^{-2}$ exceeds $\sqrt n\log n$. No sieve and no Fourier tail bound for monotone functions is used.
+
+Bourgain's proof of Theorem~B uses instead the shadow $\tilde\Lambda(y)=\sum_{j:\,y_j=0}\Lambda(y+2^j)$, for which monotonicity gives $\langle\tilde\Lambda,f\rangle\le\langle\Lambda,|x|f\rangle$, together with a prime-pair sieve and the Bshouty--Tamon tail bound for monotone functions \cite{BT96}; it yields a lower bound only. Theorem~\ref{thm:shadow} completes it with the up-shadow $\sum_{j:\,y_j=1}\Lambda(y-2^j)$, which satisfies the reverse inequality. Sections~\ref{sec:decor}--\ref{sec:shadow} contain the proofs and Section~\ref{sec:remarks} the remarks.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Walsh analysis}
+For a finite set $A$ we give $\{0,1\}^A$ the uniform probability measure and write $\E$ for the average. The characters $w_T(y)=\prod_{j\in T}(1-2y_j)$, $T\subseteq A$, form an orthonormal basis of $L^2(\{0,1\}^A)$; with $\hat G(T)=\E[Gw_T]$ we have $G=\sum_T\hat G(T)w_T$ and $\E[GH]=\sum_T\hat G(T)\hat H(T)$. If $F$ takes values in $[0,1]$, then $F^2\le F$ and hence
+\begin{equation}\label{eq:var}
+\Var F\le\E F-(\E F)^2\le\tfrac14 .
+\end{equation}
+For $y\in\{0,1\}^A$ let $|y|=\sum_jy_j$. Hoeffding's inequality \cite[Theorem~2]{Hoe63} gives, for $k\ge1$ and $t>0$,
+\begin{equation}\label{eq:hoeffding}
+\#\{y\in\{0,1\}^k:|y|\ge k/2+t\}=\#\{y\in\{0,1\}^k:|y|\le k/2-t\}\le2^ke^{-2t^2/k}.
+\end{equation}
+
+\subsection{The odd half-cube}
+Fix $n\ge2$, let $m:=n-1$, and index the coordinates of $\{0,1\}^m$ by $\{1,\dots,n-1\}$. The map $\iota(y):=1+\sum_{j=1}^{n-1}y_j2^j$ is a bijection from $\{0,1\}^m$ onto the odd integers in $(0,2^n)$, and $y\le y'$ coordinatewise if and only if $\iota(y)\le\iota(y')$ digitwise. For a function $f$ on $\{0,1\}^n$ put
+\[
+G:=\Lambda\circ\iota\ge0,\qquad F:=f\circ\iota .
+\]
+If $f$ vanishes at even integers and $\mu=2^{-n}\sum_xf(x)$, then
+\begin{equation}\label{eq:halfcube}
+\sum_{0<x<2^n}\Lambda(x)f(x)=2^{n-1}\E[GF],\qquad\E[F]=2\mu,
+\end{equation}
+and $F$ is monotone whenever $f$ is. For $T\subseteq\{1,\dots,n-1\}$ we have $w_T(\iota(y))=w_T(y)$, where on the left $w_T$ is the character of $\{0,1\}^n$.
+
+\begin{lemma}\label{lem:transfer}
+For $T\subseteq\{1,\dots,n-1\}$ we have $\hat G(T)=\hat\Lambda(T)-\hat\Lambda(T\cup\{0\})$, where $\hat G$ is taken on $\{0,1\}^{n-1}$ and $\hat\Lambda$ on $\{0,1\}^n$ as in \eqref{eq:eta}. Consequently, for every $k\ge1$,
+\[
+\sum_{T\subseteq\{1,\dots,n-1\},\ 1\le|T|\le k-1}\hat G(T)^2\le2\,\eta_n(k).
+\]
+\end{lemma}
+
+\begin{proof}
+For $0\notin T$ we have $w_T-w_{T\cup\{0\}}=w_T\,(1-(1-2x_0))=2x_0w_T$, hence
+\[
+\hat\Lambda(T)-\hat\Lambda(T\cup\{0\})=2^{1-n}\sum_{x<2^n\ \text{odd}}\Lambda(x)w_T(x)=2^{1-n}\sum_{y\in\{0,1\}^m}G(y)w_T(y)=\hat G(T).
+\]
+By $(u-v)^2\le2u^2+2v^2$ the sum in question is at most $2\sum_T\big(\hat\Lambda(T)^2+\hat\Lambda(T\cup\{0\})^2\big)$. If $1\le|T|\le k-1$, then both $T$ and $T\cup\{0\}$ are sets $S$ with $1\le|S|\le k$ and $S\ne\{0\}$, and each such $S$ occurs at most once, since the sets $T$ avoid $0$ and the sets $T\cup\{0\}$ contain it. Hence the sum is at most $2\eta_n(k)$.
+\end{proof}
+
+\begin{lemma}\label{lem:moments}
+There are absolute constants $c,C_1>0$ with $|\E G-2|\le C_1e^{-c\sqrt n}$ for all $n\ge2$. Hence there is an absolute $n_2$ such that $\E G\le2.1$, $|\E G-2|\le1/n$ and $\E[G^2]\le2n$ for all $n\ge n_2$.
+\end{lemma}
+
+\begin{proof}
+The even $x<2^n$ with $\Lambda(x)\ne0$ are $2,4,\dots,2^{n-1}$, so $\E G=2^{1-n}\sum_{x<2^n\ \text{odd}}\Lambda(x)=2^{1-n}\big(\psi(2^n-1)-(n-1)\log2\big)$, where $\psi(X)=\sum_{x\le X}\Lambda(x)$. The prime number theorem with the classical error term, $\psi(X)=X+O(X\exp(-c'\sqrt{\log X}))$ \cite[Ch.~6]{MV07}, gives the first claim. Since $0\le\Lambda(x)\le\log x<n\log2$ for $0<x<2^n$, we get $\E[G^2]\le(n\log2)\,\E G\le2.1\,n\log2\le2n$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:decor}}\label{sec:decor}
+
+Fix $m$, $\delta$, $G$ and $F$ as in Theorem~\ref{thm:decor}, with coordinates indexed by $[m]=\{1,\dots,m\}$. Let $J\subseteq[m]$ be random, containing each $j$ independently with probability $\delta$, and let $\E_J$ denote expectation over $J$. For fixed $J$ write $y=(u,v)$ with $u=y_{[m]\setminus J}$ and $v=y_J$, let $\E_u$ be the uniform average over $u\in\{0,1\}^{[m]\setminus J}$ (a one-point space if $J=[m]$), and let $\mathbf 1_J,\mathbf 0_J\in\{0,1\}^J$ be the all-ones and all-zeros vectors. Define
+\[
+G_J(u):=2^{-|J|}\sum_{v\in\{0,1\}^J}G(u,v),\qquad F_J^+(u):=F(u,\mathbf 1_J),\qquad F_J^-(u):=F(u,\mathbf 0_J),
+\]
+and $V(\delta):=\sum_{T\ne\emptyset}(1-\delta)^{|T|}\hat G(T)^2$.
+
+\begin{lemma}\label{lem:var}
+$\E_J\E_u\big[(G_J(u)-\E G)^2\big]=V(\delta)$.
+\end{lemma}
+
+\begin{proof}
+For fixed $J$ and $T\subseteq[m]$, the average of $w_T(u,v)$ over $v$ is $w_T(u)$ if $T\cap J=\emptyset$ and $0$ otherwise. Hence $G_J=\sum_{T\subseteq[m]\setminus J}\hat G(T)w_T$, and $\hat G(\emptyset)=\E G$. By Parseval on $\{0,1\}^{[m]\setminus J}$, $\E_u(G_J-\E G)^2=\sum_{\emptyset\ne T\subseteq[m]\setminus J}\hat G(T)^2$. Finally, $\Pr(T\cap J=\emptyset)=(1-\delta)^{|T|}$.
+\end{proof}
+
+\begin{lemma}\label{lem:bias}
+For every $F\colon\{0,1\}^m\to[0,1]$, monotone or not,
+\[
+\big|\E_J\E_uF_J^{\pm}-\E F\big|\le\tfrac12\big((1+\delta^2)^m-1\big)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $y$ be uniform on $\{0,1\}^m$ and independent of $J$, and let $z_j=1$ for $j\in J$ and $z_j=y_j$ otherwise. Then $\E_J\E_uF_J^+=\E F(z)$, and the coordinates of $z$ are independent with $\Pr(z_j=1)=\frac{1+\delta}2$. The density of the law of $z$ with respect to the uniform measure is $D_+(y)=\prod_{j=1}^m\big(1-\delta(1-2y_j)\big)$, with $\E D_+=1$ and $\E D_+^2=\big(\tfrac12(1+\delta)^2+\tfrac12(1-\delta)^2\big)^m=(1+\delta^2)^m$. By Cauchy--Schwarz and \eqref{eq:var},
+\[
+\big|\E[D_+F]-\E F\big|=\big|\E[(D_+-1)(F-\E F)]\big|\le\|D_+-1\|_2\,\|F-\E F\|_2\le\tfrac12\big((1+\delta^2)^m-1\big)^{1/2}.
+\]
+For $F_J^-$ take $z_j=0$ for $j\in J$, with density $D_-(y)=\prod_j\big(1+\delta(1-2y_j)\big)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decor}]
+\emph{Upper bound.} For every $J$ and $y=(u,v)$ we have $(u,v)\le(u,\mathbf 1_J)$, so $F(y)\le F_J^+(u)$. Since $G\ge0$ and $F_J^+(u)$ does not depend on $v$,
+\[
+\E[GF]\le\E_J\E_y\big[G(y)\,F_J^+(y_{[m]\setminus J})\big]=\E_J\E_u\big[G_J(u)F_J^+(u)\big].
+\]
+Let $A_J^+:=\E_uF_J^+$. Since $\E_uG_J=\E G$, Cauchy--Schwarz and \eqref{eq:var} for $F_J^+$ give
+\[
+\E_u[G_JF_J^+]=\E[G]\,A_J^++\E_u\big[(G_J-\E G)(F_J^+-A_J^+)\big]\le\E[G]\,A_J^++\tfrac12\big(\E_u(G_J-\E G)^2\big)^{1/2}.
+\]
+Average over $J$, use $\E_JX^{1/2}\le(\E_JX)^{1/2}$ and Lemma~\ref{lem:var}, then Lemma~\ref{lem:bias} and $\E G\ge0$:
+\[
+\E[GF]\le\E[G]\,\E_JA_J^++\tfrac12V(\delta)^{1/2}\le\E[G]\,\E[F]+\tfrac12\E[G]\big((1+\delta^2)^m-1\big)^{1/2}+\tfrac12V(\delta)^{1/2}.
+\]
+\emph{Lower bound.} The same argument with $F(y)\ge F_J^-(u)$ and all inequalities reversed gives $\E[GF]\ge\E[G]\E[F]-\frac12\E[G]((1+\delta^2)^m-1)^{1/2}-\frac12V(\delta)^{1/2}$.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+Monotonicity cannot be dropped: for $G=1+w_{[m]}$ and $F=\frac12(1+w_{[m]})$ the left side of \eqref{eq:decor} equals $\frac12$, while for $\delta=m^{-2/3}$ the right side tends to $0$ as $m\to\infty$. The factor $\frac12$ in the last term of \eqref{eq:decor} is sharp, as $G=1+w_{\{1\}}$, $F(y)=y_1$ and $\delta\to0$ show.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main} and of the corollaries}\label{sec:main}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Let $f$ be monotone with values in $[0,1]$ and vanishing at even integers, and let $G$, $F$ be as in Section~\ref{sec:prelim}. By \eqref{eq:halfcube},
+\begin{equation}\label{eq:decomp}
+\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu=2^{n-1}\big(\E[GF]-\E[G]\,\E[F]\big)+2^n\mu\,(\E G-2).
+\end{equation}
+Let $n_0=n_0(n)$ and $\delta:=3\log n/n_0$. Choose $n_1\ge\max(n_A,n_2)$ such that for all $n\ge n_1$: $n^{4/7}(\log n)^{-2}\ge2$, so that $n_0\ge\frac12n^{4/7}(\log n)^{-2}$ and $\delta\le6\,n^{-4/7}(\log n)^3$; $36\,n^{-1/7}(\log n)^6\le1$, so that $\delta^2m\le\delta^2n\le1$; $2e^{-n^{3/7}}\le n^{-2}$; and $\frac12C_1e^{-c\sqrt n}\le n^{-1/14}(\log n)^3$.
+
+\emph{The spectral term.} We split $V(\delta)$ at level $n_0$. By Lemma~\ref{lem:transfer} and (P2), the levels $1\le|T|\le n_0-1$ contribute at most $2\eta_n(n_0)<2e^{-n^{3/7}}$. For $|T|\ge n_0$ we have $(1-\delta)^{|T|}\le e^{-\delta n_0}=n^{-3}$, while $\sum_T\hat G(T)^2=\E[G^2]\le2n$ by Lemma~\ref{lem:moments}. Hence $V(\delta)\le2e^{-n^{3/7}}+2n^{-2}\le3n^{-2}$.
+
+\emph{The smoothing term.} Since $\delta^2m\le1$ and $e^t-1\le2t$ for $0\le t\le1$,
+\[
+\big((1+\delta^2)^m-1\big)^{1/2}\le\big(e^{\delta^2m}-1\big)^{1/2}\le\delta\sqrt{2m}\le6\sqrt2\,n^{-1/14}(\log n)^3 .
+\]
+By Theorem~\ref{thm:decor} and $\E G\le2.1$,
+\[
+\big|\E[GF]-\E[G]\,\E[F]\big|\le\tfrac12\cdot2.1\cdot6\sqrt2\,n^{-1/14}(\log n)^3+\tfrac{\sqrt3}2\,n^{-1}\le10\,n^{-1/14}(\log n)^3 .
+\]
+Inserting this, $\mu\le\frac12$ and Lemma~\ref{lem:moments} into \eqref{eq:decomp}, we find that the absolute value of the left side of \eqref{eq:decomp} is at most
+\[
+5\cdot2^nn^{-1/14}(\log n)^3+2^n\cdot\tfrac12C_1e^{-c\sqrt n}\le6\cdot2^nn^{-1/14}(\log n)^3. \qquad\qed
+\]
+
+\subsection{Proof of Corollary~\ref{cor:general}}
+The function $f'(x):=x_0f(x)$ is monotone, as a product of nonnegative monotone functions; it vanishes at even integers, and $2^{n+1}\mu(f')=2\,\#\{x\ \text{odd}:f(x)=1\}$. The even integers contribute at most $\sum_{k=1}^{n-1}\Lambda(2^k)<n$ to $\sum\Lambda f$. Apply Theorem~\ref{thm:main} to $f'$. If $f$ does not depend on $x_0$, then $x\mapsto x\oplus e_0$ maps $\{x\ \text{even}:f(x)=1\}$ bijectively onto $\{x\ \text{odd}:f(x)=1\}$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:primes}}
+Let $N=2^n$ and $P:=\sum_{p<N}f(p)\log p$. By Chebyshev's bound, $0\le\sum_{0<x<N}\Lambda(x)f(x)-P\le\psi(N)-\sum_{p<N}\log p\ll\sqrt N$, so $|P-2N\mu|\le6Nn^{-1/14}(\log n)^3+O(\sqrt N)$ by Theorem~\ref{thm:main}. Since $\log p<n\log2$ for $p<N$, and $\log p>n\log2-2\log n$ for $p>N/n^2$, we have $P/(n\log2)\le\pi_f(n)\le\pi(N/n^2)+P/(n\log2-2\log n)$, and with $P\le2N$ this gives $|\pi_f(n)-P/(n\log2)|\ll N\log n/n^2$. Hence $|\pi_f(n)-2N\mu/(n\log2)|\le\frac6{\log2}Nn^{-15/14}(\log n)^3+O(N\log n/n^2)$, which is at most $9Nn^{-15/14}(\log n)^3$ for large $n$. If $\mu\ge n^{-1/14}(\log n)^4$, the relative errors are at most $3/\log n$ and $4.5\log2/\log n$. \qed
+
+\section{The shadow method: proof of Theorem~\ref{thm:shadow}}\label{sec:shadow}
+
+In this section $\E$ is the uniform average over $\{0,1\}^n$, $\langle g,h\rangle=\E[gh]$, $\|g\|_2=\langle g,g\rangle^{1/2}$ and $|x|=\sum_jx_j$; $\Lambda$ is restricted to $\{1,\dots,2^n-1\}$, so that $\sum_{0<x<2^n}\Lambda f=2^n\langle\Lambda,f\rangle$. Let $\M_n$ be the set of monotone $f\colon\{0,1\}^n\to\{0,1\}$ vanishing at even integers. For $f\in\M_n$ let $\mu=\E f\le\frac12$, $\Inf_j(f)=\Pr_x[f(x)\ne f(x\oplus e_j)]$ and $I=I(f)=\sum_j\Inf_j(f)$. Put $a:=\hat\Lambda(\emptyset)=2^{-n}\psi(2^n-1)$ and $\beta:=\hat\Lambda(\{0\})+a$. By the prime number theorem $|a-1|\le C_1e^{-c\sqrt n}$; enlarging $n_2$, we may assume $a\le2$ for $n\ge n_2$.
+
+\subsection{Monotone functions}
+
+\begin{lemma}\label{lem:monotone}
+Let $f\in\M_n$.
+\begin{enumerate}
+\item[(i)] $\hat f(\{j\})=-\frac12\Inf_j(f)$ for every $j$, and $\sum_{|S|>k}\hat f(S)^2\le I/(4(k+1))$ for every $k\ge0$.
+\item[(ii)] $\Inf_0(f)=2\mu$, $\E[|x|f]=\frac n2\mu+\frac I4$, and $2\mu\le I\le\min(\sqrt n,2\sqrt{n\mu})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $x$ with $x_j=0$ let $x'=x+2^j$. Then $\hat f(\{j\})=2^{-n}\sum_{x:\,x_j=0}(f(x)-f(x'))$; each summand lies in $\{0,-1\}$ by monotonicity, and exactly $2^{n-1}\Inf_j(f)$ of them are nonzero. Next, $f(x)-f(x\oplus e_j)=2\sum_{S\ni j}\hat f(S)w_S(x)$. Since $f$ is Boolean, squaring and averaging gives $\Inf_j(f)=4\sum_{S\ni j}\hat f(S)^2$. Hence $I=4\sum_S|S|\hat f(S)^2$, and $\sum_{|S|>k}\hat f(S)^2\le\frac1{k+1}\sum_S|S|\hat f(S)^2$.
+
+(ii) Since $f(x-1)=0$ for odd $x$, $f$ differs on the pair $\{x-1,x\}$ if and only if $f(x)=1$; hence $\Inf_0(f)=2\mu$. From $x_j=\frac12(1-w_{\{j\}})$ and (i), $\E[x_jf]=\frac12(\mu-\hat f(\{j\}))=\frac\mu2+\frac14\Inf_j(f)$; sum over $j$. Finally $I\ge\Inf_0(f)=2\mu$, and by (i) and Cauchy--Schwarz, $I=2\sum_j|\hat f(\{j\})|\le2\sqrt n\,\big(\sum_{S\ne\emptyset}\hat f(S)^2\big)^{1/2}=2\sqrt{n(\mu-\mu^2)}$.
+\end{proof}
+
+Combined with $I\le\sqrt n$, the tail bound in (i) is the Bshouty--Tamon inequality \cite{BT96} used in \cite{B14}.
+
+\subsection{Shadows}
+For $g\colon\{0,1\}^n\to\mathbb R$ let $Dg(y)=\sum_{j:\,y_j=0}g(y+2^j)$ and $Ug(y)=\sum_{j:\,y_j=1}g(y-2^j)$; thus $D\Lambda$ is Bourgain's shadow $\tilde\Lambda$ \cite[(1.4)]{B14}.
+
+\begin{lemma}\label{lem:shadow}
+\begin{enumerate}
+\item[(i)] $\langle Ug,h\rangle=\langle g,Dh\rangle$ for all $g,h$.
+\item[(ii)] If $f$ is monotone and $g\ge0$, then $\langle Dg,f\rangle\le\E[g\,|x|\,f]$ and $\langle Ug,f\rangle\ge\E[g\,(n-|x|)\,f]$.
+\item[(iii)] For all $g$ and $S\subseteq[n]$,
+\begin{align*}
+\widehat{Dg}(S)&=\big(\tfrac n2-|S|\big)\hat g(S)+\tfrac12\sum_{j\in S}\hat g(S\setminus\{j\})-\tfrac12\sum_{j\notin S}\hat g(S\cup\{j\}),\\
+\widehat{Ug}(S)&=\big(\tfrac n2-|S|\big)\hat g(S)-\tfrac12\sum_{j\in S}\hat g(S\setminus\{j\})+\tfrac12\sum_{j\notin S}\hat g(S\cup\{j\}).
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+The first inequality in (ii) is \cite[(1.5)]{B14}, and the first identity in (iii) is \cite[(3.8)]{B14} (up to a misprint there). The second inequality in (ii) is the source of the upper bound.
+
+\begin{proof}
+(i) The map $(y,j)\mapsto(y-2^j,j)$ is a bijection from $\{(y,j):y_j=1\}$ onto $\{(x,j):x_j=0\}$, since subtracting $2^j$ only clears the digit $j$. Hence $\sum_y\sum_{j:\,y_j=1}g(y-2^j)h(y)=\sum_x\sum_{j:\,x_j=0}g(x)h(x+2^j)$. Exchanging $g$ and $h$ also gives $\langle Dg,h\rangle=\langle g,Uh\rangle$.
+
+(ii) For monotone $f$, $Uf(x)=\sum_{j:\,x_j=1}f(x-2^j)\le|x|f(x)$ and $Df(x)=\sum_{j:\,x_j=0}f(x+2^j)\ge(n-|x|)f(x)$. Multiply by $g\ge0$, average, and use (i).
+
+(iii) By (i), $\widehat{Dg}(S)=\langle g,Uw_S\rangle$ and $\widehat{Ug}(S)=\langle g,Dw_S\rangle$. Flipping the digit $j$ changes the sign of $w_S$ if and only if $j\in S$, so
+\[
+Uw_S=w_S\Big(\sum_{j\notin S}x_j-\sum_{j\in S}x_j\Big),\qquad Dw_S=w_S\Big(\sum_{j\notin S}(1-x_j)-\sum_{j\in S}(1-x_j)\Big).
+\]
+Now write $x_j=\frac12(1-\eps_j)$ with $\eps_j=1-2x_j$, use $\eps_jw_S=w_{S\triangle\{j\}}$, and pair with $g$.
+\end{proof}
+
+\subsection{The parity model}
+Let $\Lambda_0:=2a\,x_0=a(1-w_{\{0\}})$ and $\Lambda_1:=\Lambda-\Lambda_0$.
+
+\begin{lemma}\label{lem:parity}
+\begin{enumerate}
+\item[(i)] $\beta=2^{1-n}(n-1)\log2$. Moreover $\hat\Lambda_1(\emptyset)=0$, $\hat\Lambda_1(\{0\})=\beta$, and $\hat\Lambda_1(S)=\hat\Lambda(S)$ for all other $S$; thus $\sum_{|S|\le k}\hat\Lambda_1(S)^2=\beta^2+\eta_n(k)$ for $k\ge1$.
+\item[(ii)] $U\Lambda_0(x)=2a\,x_0(|x|-1)$ and $D\Lambda_0(x)=2a\big(x_0(n-|x|)+1-x_0\big)$; both are polynomials of degree at most $2$ in the digits, hence have Walsh degree at most $2$.
+\item[(iii)] For $f\in\M_n$: $\langle U\Lambda_0,f\rangle=a\big((n-2)\mu+\frac I2\big)$ and $\langle D\Lambda_0,f\rangle=a\big(n\mu-\frac I2\big)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The even $x<2^n$ with $\Lambda(x)\ne0$ are $2^k$, $1\le k\le n-1$, so $\hat\Lambda(\{0\})=2^{-n}\big(2\sum_{x\ \text{even}}\Lambda(x)-\sum_x\Lambda(x)\big)=2^{1-n}(n-1)\log2-a$. The rest follows from $\hat\Lambda_0(\emptyset)=a$, $\hat\Lambda_0(\{0\})=-a$, and $\hat\Lambda_0(S)=0$ otherwise.
+
+(ii) Changing a digit $x_j$ with $j\ge1$ does not change $x_0$; the term $j=0$ of $U\Lambda_0(x)$ occurs only if $x_0=1$ and involves the even number $x-1$, and that of $D\Lambda_0(x)$ occurs only if $x_0=0$ and involves the odd number $x+1$. Hence $U\Lambda_0(x)=2a\,x_0\,\#\{j\ge1:x_j=1\}$ and $D\Lambda_0(x)=2a\big(x_0\,\#\{j\ge1:x_j=0\}+1-x_0\big)$.
+
+(iii) Since $f=x_0f$, (ii) gives $\langle U\Lambda_0,f\rangle=2a(\E[|x|f]-\mu)$ and $\langle D\Lambda_0,f\rangle=2a(n\mu-\E[|x|f])$. Apply Lemma~\ref{lem:monotone}(ii).
+\end{proof}
+
+\subsection{The \texorpdfstring{$L^2$}{L2} norm of the shadows}
+For an integer $h\ne0$ let $g(h):=\prod_{p\mid h,\ p>2}\frac{p-1}{p-2}$.
+
+\begin{lemma}[uniform prime-pair sieve]\label{lem:sieve}
+There is an absolute constant $C_0$ such that $\#\{p\le x:\ p+h\ \text{prime}\}\le C_0\,g(h)\,x/(\log x)^2$ for all $x\ge2$ and all even $h\ne0$.
+\end{lemma}
+
+This is a classical consequence of Selberg's sieve, due to Bombieri and Davenport \cite{BD66}: by \cite[Theorem~3.11]{HR74} the count is at most $8\prod_{p>2}(1-(p-1)^{-2})\,g(h)\,\frac x{(\log x)^2}\big(1+O(\frac{\log\log x}{\log x})\big)$, uniformly in even $h$; see \cite[Lemma~2.5]{RSS96} for this statement. Alternatively, the upper bound sieve \cite[Theorem~6.7]{IK04}, cited in \cite{B14} and restated in \cite[Lemma~2.2]{BS07}, gives the same bound with $16$ in place of $8$, uniformly for $0<|h|\le x$, which suffices below. For bounded $x$ the claim is trivial.
+
+\begin{lemma}[Romanoff-type average]\label{lem:romanoff}
+For odd squarefree $d$ let $\ell(d)$ be the multiplicative order of $2$ modulo $d$, and let $w(d)=\prod_{p\mid d}(p-2)^{-1}$. Then $\kappa:=\sum_{d\ \text{odd squarefree}}w(d)/\ell(d)<\infty$, and $\sum_{r=1}^Rg(2^r-1)\le\kappa R$ for every $R\ge1$.
+\end{lemma}
+
+\begin{proof}
+For odd $M$, $g(M)=\prod_{p\mid M}\big(1+\frac1{p-2}\big)=\sum_{d\mid M,\ d\ \text{squarefree}}w(d)$, and for odd $d$ we have $d\mid2^r-1$ if and only if $\ell(d)\mid r$. Hence
+\[
+\sum_{r\le R}g(2^r-1)=\sum_{d\ \text{odd squarefree}}w(d)\,\#\{r\le R:\ell(d)\mid r\}\le R\sum_d\frac{w(d)}{\ell(d)}.
+\]
+To see that $\kappa<\infty$, let $A(E):=\sum_{\ell(d)\le E}w(d)$. Each $d$ in this sum divides $Q_E:=\prod_{e\le E}(2^e-1)<2^{E^2}$, so $A(E)\le\prod_{p\mid Q_E}\frac{p-1}{p-2}$, and $Q_E$ has $s<E^2$ prime factors, all at least $3$. As $\frac{p-1}{p-2}$ decreases in $p$, the product is at most the product over the odd primes up to $p_{s+1}$, the $(s+1)$-st prime. By Mertens' theorem, $\prod_{3\le p\le y}\frac{p-1}{p-2}\ll\log y$ for $y\ge3$, and $p_{s+1}\ll(s+1)\log(s+2)$ by Chebyshev's estimate. Hence $A(E)\ll\log(E+1)$, and by partial summation
+\[
+\sum_{\ell(d)\le E}\frac{w(d)}{\ell(d)}=\frac{A(E)}E+\sum_{e<E}\frac{A(e)}{e(e+1)}\ll\frac{\log(E+1)}E+\sum_{e\ge1}\frac{\log(e+1)}{e(e+1)},
+\]
+which is bounded uniformly in $E$.
+\end{proof}
+
+Romanoff's lemma \cite{Rom34} is the analogous statement with the weight $1/d$.
+
+\begin{proposition}\label{prop:L2}
+There is an absolute constant $C_2$ such that $\|U\Lambda\|_2\le C_2\,n$ and $\|D\Lambda\|_2\le C_2\,n$ for all $n\ge2$.
+\end{proposition}
+
+\begin{proof}
+Let $N=2^n$. Expanding the square, $N\|U\Lambda\|_2^2=\sum_y\sum_{i,j:\,y_i=y_j=1}\Lambda(y-2^i)\Lambda(y-2^j)$. The diagonal terms $i=j$ contribute $\frac1N\sum_j\sum_{x:\,x_j=0}\Lambda(x)^2\le n\cdot(n\log2)\,a\le2n^2$ to $\|U\Lambda\|_2^2$ for $n\ge n_2$. For $i<j$ and $y_i=y_j=1$ put $u:=y-2^j$ and $h:=2^j-2^i$; then $u+h=y-2^i<N$, and $y\mapsto u$ is injective. Hence the off-diagonal terms contribute at most $\frac2N\sum_{0\le i<j\le n-1}T(i,j)$, where $T(i,j):=\sum_{u\ge0,\,u+h<N}\Lambda(u)\Lambda(u+h)$. If $i=0$, then $h$ is odd, so one of $u$, $u+h$ is even; if $\Lambda(u)\Lambda(u+h)\ne0$, the even one is a power $2^s$ with $1\le s\le n-1$, which determines $u$. So $T(0,j)\le2n(n\log2)^2\le2n^3$. If $i\ge1$, then $h=2^i(2^r-1)$ with $r=j-i\ge1$ is even and $g(h)=g(2^r-1)$. The terms in which $u$ or $u+h$ is a prime power $p^\nu$ with $\nu\ge2$ number at most $2\sum_{\nu=2}^n N^{1/\nu}\le2(N^{1/2}+nN^{1/3})$, each at most $(n\log2)^2$; the terms in which $u$ and $u+h$ are both prime number at most $C_0g(h)N/(\log N)^2$ by Lemma~\ref{lem:sieve}, each at most $(\log N)^2$. Thus
+\[
+T(i,j)\le C_0\,g(2^{j-i}-1)\,N+2n^2(N^{1/2}+nN^{1/3}).
+\]
+By Lemma~\ref{lem:romanoff}, $\sum_{1\le i<j\le n-1}g(2^{j-i}-1)=\sum_{r=1}^{n-2}(n-1-r)\,g(2^r-1)\le\kappa n^2$. Altogether
+\[
+\|U\Lambda\|_2^2\le2n^2+\frac2N\Big(2n^4+C_0\kappa n^2N+2n^4(N^{1/2}+nN^{1/3})\Big)\le(2C_0\kappa+3)\,n^2
+\]
+for $n$ larger than some absolute $n_3\ge n_2$, while $\|U\Lambda\|_2\le\max|U\Lambda|\le n^2\le n_3\,n$ for $n<n_3$. The proof for $D\Lambda$ is the same, with $u:=y+2^i$ and $u+h=y+2^j<N$ for $i<j$ and $y_i=y_j=0$.
+\end{proof}
+
+For $D\Lambda$ this is \cite[(3.5)]{B14}, which is deduced there from a bound for each pair $(i,j)$ separately; see Section~\ref{sec:corrections}.
+
+\subsection{Splitting, and an unconditional reduction}
+
+\begin{lemma}\label{lem:split}
+Let $\nu_n:=\max(\|U\Lambda\|_2,\|D\Lambda\|_2)$. For $n\ge2$, every integer $k\ge2$ and every $f\in\M_n$, both $|\langle U\Lambda_1,f\rangle|$ and $|\langle D\Lambda_1,f\rangle|$ are at most
+\[
+n\sqrt{(\beta^2+\eta_n(k+1))\,\mu}+\nu_n\sqrt{I/(4(k+1))}.
+\]
+\end{lemma}
+
+\begin{proof}
+We treat $U$; the case of $D$ is identical. By Cauchy--Schwarz, $|Ug(y)|^2\le n\sum_{j:\,y_j=1}g(y-2^j)^2$, and averaging over $y$ gives $\|Ug\|_2\le n\|g\|_2$. By Lemma~\ref{lem:shadow}(iii), $\widehat{Ug}(S)$ depends only on $\hat g$ at levels $|S|-1$, $|S|$, $|S|+1$. Hence, if $P$ denotes the projection onto Walsh levels at most $k+1$,
+\[
+\sum_{|S|\le k}\widehat{U\Lambda_1}(S)^2\le\|U(P\Lambda_1)\|_2^2\le n^2\|P\Lambda_1\|_2^2=n^2\big(\beta^2+\eta_n(k+1)\big)
+\]
+by Lemma~\ref{lem:parity}(i), while $\sum_{|S|\le k}\hat f(S)^2\le\E f^2=\mu$. For $|S|>k\ge2$, Lemma~\ref{lem:parity}(ii) gives $\widehat{U\Lambda_1}(S)=\widehat{U\Lambda}(S)$, and Lemma~\ref{lem:monotone}(i) gives $\sum_{|S|>k}\hat f(S)^2\le I/(4(k+1))$. Split $\langle U\Lambda_1,f\rangle=\sum_S\widehat{U\Lambda_1}(S)\hat f(S)$ at level $k$ and apply Cauchy--Schwarz to both parts.
+\end{proof}
+
+\begin{proposition}[unconditional reduction]\label{prop:reduction}
+For $n\ge170$, every integer $k\ge2$ and every $f\in\M_n$,
+\begin{multline*}
+\big|\langle\Lambda,f\rangle-2\mu\big|\le\frac{2\nu_n}n\sqrt{\frac I{k+1}}+4\sqrt{(\beta^2+\eta_n(k+1))\,\mu}+\frac{2aI}n\\
++8\sqrt{\frac{2\log n}n}\,\mu+4|a-1|\,\mu+2n\log2\,\min(\mu,n^{-4}).
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+Let $t=\sqrt{2n\log n}$; then $t\le n/4$ for $n\ge170$. By \eqref{eq:hoeffding} the set $B=\{x:|x|>n/2+t\}$ has measure at most $n^{-4}$, so $\E[\Lambda f\mathbf 1_B]\le n\log2\,\min(\mu,n^{-4})=:R/n$. Let $L=\langle\Lambda,f\rangle$, and let $E_U$, $E_D$ be the bounds of Lemma~\ref{lem:split} for $\langle U\Lambda_1,f\rangle$ and $\langle D\Lambda_1,f\rangle$.
+
+\emph{Lower bound.} By Lemma~\ref{lem:shadow}(ii) and Lemma~\ref{lem:parity}(iii),
+\[
+a\big(n\mu-\tfrac I2\big)-E_D\le\langle D\Lambda,f\rangle\le\E[\Lambda|x|f]\le\big(\tfrac n2+t\big)L+R .
+\]
+Hence $(\frac n2+t)(L-2\mu)\ge(a-1)n\mu-2t\mu-\frac{aI}2-E_D-R$. If the right side is negative, divide by $\frac n2+t\ge\frac n2$; in either case
+\[
+L-2\mu\ge-\Big(2|a-1|\mu+\frac{4t\mu}n+\frac{aI}n+\frac{2E_D}n+\frac{2R}n\Big).
+\]
+
+\emph{Upper bound.} Since $n-|x|\ge\frac n2-t\ge0$ off $B$, Lemma~\ref{lem:shadow}(ii) and Lemma~\ref{lem:parity}(iii) give
+\[
+\big(\tfrac n2-t\big)\big(L-R/n\big)\le\E[\Lambda(n-|x|)f]\le\langle U\Lambda,f\rangle\le a\big((n-2)\mu+\tfrac I2\big)+E_U .
+\]
+Hence $(\frac n2-t)(L-2\mu)\le(a-1)n\mu-2a\mu+2t\mu+\frac{aI}2+E_U+\frac R2$. Dropping $-2a\mu\le0$, and dividing by $\frac n2-t\ge\frac n4$ when the right side is positive,
+\[
+L-2\mu\le4|a-1|\mu+\frac{8t\mu}n+\frac{2aI}n+\frac{4E_U}n+\frac{2R}n .
+\]
+Finally, $\frac4n\max(E_U,E_D)\le4\sqrt{(\beta^2+\eta_n(k+1))\mu}+\frac{2\nu_n}n\sqrt{I/(k+1)}$, $\frac{8t}n=8\sqrt{2\log n/n}$ and $\frac{2R}n=2n\log2\,\min(\mu,n^{-4})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:shadow}}
+Let $n$ be large and $f\in\M_n$; we may assume $f\ne0$. Take $k+1=n_0(n)$, so that $k\ge2$ and $n_0\ge\frac12n^{4/7}(\log n)^{-2}$ for large $n$, and $\eta_n(k+1)<e^{-n^{3/7}}$ by (P2); also $\beta^2\le4n^24^{-n}$. Recall $2\mu\le I\le\sqrt n$, hence $\mu\le\min(\frac12,\frac I2)\le\frac12\sqrt I$ and $I\le n^{1/4}\sqrt I$. We bound the six terms of Proposition~\ref{prop:reduction}, using $\nu_n\le C_2n$ (Proposition~\ref{prop:L2}) and $a\le2$:
+\begin{align*}
+\frac{2\nu_n}n\sqrt{\frac I{k+1}}&\le2\sqrt2\,C_2\sqrt I\,n^{-2/7}\log n, & 4\sqrt{(\beta^2+\eta_n(k+1))\mu}&\le4\sqrt{2n^{-4/7}\cdot\tfrac I2}=4\sqrt I\,n^{-2/7},\\
+\frac{2aI}n&\le4\sqrt I\,n^{-3/4}, & 8\sqrt{\frac{2\log n}n}\,\mu&\le6\sqrt I\,\sqrt{\frac{\log n}n},\\
+4|a-1|\,\mu&\le2|a-1|\sqrt I, & 2n\log2\,\min(\mu,n^{-4})&\le\frac{2\log2\sqrt\mu}n\le\frac{\sqrt I}n.
+\end{align*}
+For $n\ge n_1''$ each of the last five bounds is at most $\sqrt I\,n^{-2/7}\log n$. Thus \eqref{eq:shadow} holds with $C=2\sqrt2\,C_2+5$. The final assertion follows from $\sqrt I\le\min(n^{1/4},\sqrt2\,n^{1/4}\mu^{1/4})$. For $2\le n<n_1''$, \eqref{eq:shadow} holds with a larger constant, as $|\E[\Lambda f]-2\mu|\le(n\log2+2)\mu\le n\sqrt I$. \qed
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection{Dependence on Proposition~2}
+
+\begin{remark}\label{rem:P2}
+(a) \emph{Status.} Proposition~2 is the only unproved input of Theorems~B, \ref{thm:main} and~\ref{thm:shadow}. In \cite[\S2]{B14} it is derived from a technical lemma summarizing the circle method analysis of \cite{B13a}, and its key estimate \cite[(2.28)]{B14} is justified as follows: ``Some adjustments of this rather tedious argument (noting also that $\E[f]=0$ here, by assumption) permit us to obtain an estimate of the form''. We have not seen the published proof (pages 299--307 of the journal version).
+
+(b) \emph{A weak polynomial form suffices.} Theorems~\ref{thm:main} and~\ref{thm:shadow} hold, with the same constants, if (P2) is replaced by
+\begin{equation}\label{eq:P2w}
+\eta_n(n_0(n))\le n^{-4/7}\qquad\text{for all }n\ge n_A .
+\end{equation}
+Indeed, in Section~\ref{sec:main} this gives $V(\delta)\le3n^{-4/7}$, and $\frac{\sqrt3}2n^{-2/7}\le0.87\,n^{-1/14}(\log n)^3$ replaces $\frac{\sqrt3}2n^{-1}$; in Section~\ref{sec:shadow} it gives $\beta^2+\eta_n(k+1)\le2n^{-4/7}$, which is what was used. Only one level, $n_0(n)$, is involved.
+
+(c) \emph{A free splitting level.} Run the proof of Theorem~\ref{thm:main} with $n_0$ replaced by an integer $k\ge3\sqrt n\log n$ and $\delta=3\log n/k$; then $\delta^2m<1$, $V(\delta)\le2\eta_n(k)+2n^{-2}$, and the smoothing term is at most $4.5\sqrt n\log n/k$. This gives, for $n\ge n_2$ and all monotone $f\colon\{0,1\}^n\to[0,1]$ vanishing at even integers,
+\begin{equation}\label{eq:robust}
+\Big|\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu\Big|\le2^n\Big(\frac{3\sqrt n\log n}k+\sqrt{\eta_n(k)}+\frac1n\Big).
+\end{equation}
+So if (P2) is known only for $n_0\le n^{4/7-\eps}$, the error is $O(2^nn^{-1/14+\eps}\log n)$; likewise, Proposition~\ref{prop:reduction} with $k+1=\lfloor n^{4/7-\eps}\rfloor$ gives Theorem~\ref{thm:shadow} with $n^{-2/7}\log n$ replaced by $n^{-2/7+\eps/2}$. A different base $b$ of the logarithm in Proposition~2 multiplies $n^{4/7}(\log n)^{-2}$, and hence $n_0(n)$ up to rounding, by $(\log b)^2$, and so changes only the constants.
+
+(d) \emph{Qualitative form.} By \eqref{eq:robust}, an error $o(2^n)$, uniformly in $f$, follows from $\eta_n(k(n))\to0$ for some $k(n)$ with $k(n)/(\sqrt n\log n)\to\infty$; by Propositions~\ref{prop:reduction} and~\ref{prop:L2} and $I\le\sqrt n$, even $k(n)/\sqrt n\to\infty$ suffices.
+\end{remark}
+
+\subsection{Effectivity}
+Apart from $n_A$, all constants and thresholds are effective; they come from the prime number theorem with classical error term and from Lemma~\ref{lem:sieve}. The threshold $n_1$ inherits $n_A$, for which \cite{B14} gives no value. The results are asymptotic in a strong sense: the condition $\delta^2(n-1)\le1$ of Section~\ref{sec:main} holds only for $\log n\gtrsim247$, and $6n^{-1/14}(\log n)^3<1$ only for $\log n\gtrsim258.5$. As $n\to\infty$ the constant $6$ in \eqref{eq:main} may be replaced by any constant larger than $3/\sqrt2$.
+
+\subsection{Two corrections to the arXiv version of \texorpdfstring{\cite{B14}}{[B14]}}\label{sec:corrections}
+(a) Formula (3.9) there reads $\E[\tilde\Lambda]=\frac n2-\frac12\sum_j\hat\Lambda(\{j\})=\frac{n-1}2+o(1)$. In fact $\E[\tilde\Lambda]=\E[\Lambda|x|]=\frac{n+1}2+o(1)$, since primes are odd: the term $j=0$ contributes $-\frac12\hat\Lambda(\{0\})\approx+\frac12$. (In both formulas the $o(1)$ uses $\sum_{j\ge1}\hat\Lambda(\{j\})=o(1)$, which follows from (P2) by Cauchy--Schwarz.) This only helps in \cite[(3.11)]{B14}.
+
+(b) The bound $\sum_{x<2N}\Lambda(x)\Lambda(x+2^k-2^j)\lesssim N$ for $j\ne k$ \cite[(3.4)]{B14}, attributed there to an upper bound sieve, follows from the sieve only with the extra factor $g(2^{|k-j|}-1)$. This factor is unbounded: for $r=\operatorname{lcm}(1,\dots,s)$ every odd prime $p\le s+1$ divides $2^r-1$, so $g(2^r-1)\gg\log s\gg\log\log r$, and the Hardy--Littlewood prime pair conjecture predicts that these sums are not uniformly $O(N)$. What holds, and what suffices, is the average over pairs (Lemma~\ref{lem:romanoff} and Proposition~\ref{prop:L2}).
+
+\subsection{A lower bound for the error}
+
+\begin{proposition}\label{prop:floor}
+Let $n\ge2$ and $k=\lceil n/2\rceil$, and let $\pi^*(X)$ be the number of prime powers $p^\nu<X$, $\nu\ge1$. Let $f_1$ be the indicator of the odd $x<2^n$ with more than $k$ binary digits $1$, and let $f_2$ be $f_1$ plus the indicator of the odd $x<2^n$ with exactly $k$ digits $1$ that are not prime powers. Then $f_1,f_2\in\M_n$, and $f=f_1$ or $f=f_2$ satisfies
+\begin{equation}\label{eq:floor}
+\Big|\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu\Big|\ge\binom{n-1}{k-1}-\pi^*(2^n)>\frac{2^n}{\sqrt{8n}}-\frac{4\cdot2^n}n-n\,2^{n/2}.
+\end{equation}
+The middle term is $(1+o(1))\,2^n/\sqrt{2\pi n}$, and the right side exceeds $2^n/(10\sqrt n)$ for $n\ge250$.
+\end{proposition}
+
+\begin{proof}
+Work on the half-cube $\{0,1\}^m$, $m=n-1$, with $G=\Lambda\circ\iota$ as in Section~\ref{sec:prelim}. An up-set $A\subseteq\{0,1\}^m$ gives $f_A:=\mathbf 1_A\circ\iota^{-1}\in\M_n$ (extended by zero), and by \eqref{eq:halfcube}
+\[
+e(A):=\sum_{0<x<2^n}\Lambda(x)f_A(x)-2^{n+1}\mu(f_A)=\sum_{y\in A}\big(G(y)-2\big).
+\]
+For $0\le l\le m$ let $T_l=\{y:|y|\ge l\}$, $S_l=\{y:|y|=l\}$ and $P_l=\{y\in S_l:G(y)>0\}$, the points that $\iota$ maps to prime powers. For every $Q\subseteq S_l$ the set $T_{l+1}\cup Q$ is an up-set, since every $y'\ne y$ above a point $y\in S_l$ lies in $T_{l+1}$. Since $\iota(y)$ has $|y|+1$ digits $1$, for $l=k-1$ we get $f_1=f_{T_{l+1}}$ and $f_2=f_{T_{l+1}\cup Q}$ with $Q=S_l\setminus P_l$. As $G=0$ on $Q$, $e(T_{l+1}\cup Q)-e(T_{l+1})=-2|Q|$, so $f_1$ or $f_2$ has error at least $|Q|=|S_l|-|P_l|\ge\binom ml-\pi^*(2^n)$ in absolute value.
+
+For the second inequality in \eqref{eq:floor}, note that $4^{-j}\binom{2j}j=\prod_{i=1}^j\frac{2i-1}{2i}\ge(4j)^{-1/2}$ for $j\ge1$, since the factor $i=1$ equals $\frac12$ and $(2i-1)^2\ge(2i-2)2i$ for $2\le i\le j$; with $\binom{2j+1}j=\frac12\binom{2j+2}{j+1}$ this gives $\binom ml=\binom m{\lfloor m/2\rfloor}\ge2^m/\sqrt{2(m+1)}=2^n/\sqrt{8n}$. Next, $\prod_{p\le N}p<4^N$ for every integer $N\ge1$, by induction on $N$: an even $N\ge4$ is not prime, and for $N=2j+1\ge3$ every prime in $(j+1,2j+1]$ divides $\binom{2j+1}j\le4^j$. Hence $\theta(x):=\sum_{p\le x}\log p<x\log4$, and $\pi(x)\le\sqrt x+\theta(x)/\log\sqrt x<2^{n/2}+4\cdot2^n/n$ for $x=2^n$. A prime power $p^\nu<2^n$ with $\nu\ge2$ has $2\le\nu\le n-1$ and $p<2^{n/2}$, so there are at most $(n-2)2^{n/2}$ of them. Thus $\pi^*(2^n)<4\cdot2^n/n+(n-1)2^{n/2}$, which proves \eqref{eq:floor}. The asymptotic statement follows from Stirling's formula, and the last one from $\frac1{\sqrt8}-\frac1{10}>\frac4{\sqrt{250}}+250^{3/2}2^{-125}$, since $4n^{-1/2}+n^{3/2}2^{-n/2}$ decreases for $n\ge5$.
+\end{proof}
+
+The proof uses about the primes only that they are sparse: $\Lambda$ vanishes on all but $O(2^n/n)$ of the $\asymp2^n/\sqrt n$ points of the middle layer, while the main term $2^{n+1}\mu$ gives each of them the weight $2$.
+
+\subsection{Numerical illustration}\label{sec:numerics}
+Let $E(f):=2^{-n}\sum\Lambda f-2\mu$. Maximizing $\sum_{y\in A}(G(y)-2)$ over up-sets $A$ of the odd half-cube is a maximum-weight closure problem, solved exactly by a minimum cut; this gives $\max_{f\in\M_n}E(f)$ and $\min_{f\in\M_n}E(f)$ for $n\le24$, to within $10^{-5}$. For $n=28$ the values are the best found by constructions and local search, hence bounds for the extremes.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$n$ & $12$ & $16$ & $20$ & $24$ & $28$\\
+\midrule
+$\max_fE(f)$ & $0.2088$ & $0.1805$ & $0.1794$ & $0.1704$ & $\ge0.1635$\\
+$\min_fE(f)$ & $-0.1656$ & $-0.1974$ & $-0.1783$ & $-0.1744$ & $\le-0.1640$\\
+$\sqrt n\,\max_f|E(f)|$ & $0.723$ & $0.790$ & $0.802$ & $0.854$ & $\ge0.868$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extremal functions are close to two-layer sets of the type used in the proof of Proposition~\ref{prop:floor}: $T_{l+1}\cup P_l$ with part of layer $l+1$ removed, and a mirror construction, $T_{l+1}\cup(S_l\setminus P_l)$ with part of layer $l-1$ added, with $l$ near $n/2$; these reach at least $97\%$ of the optimum for $12\le n\le26$. For the pair of Proposition~\ref{prop:floor}, $|E(f_1)|<0.01$ for $13\le n\le26$, so that $|E(f_2)|\approx2|S_l\setminus P_l|/2^n$, twice the quantity used in the proof; at $n=24$, $\sqrt n\,|E(f_2)|\approx0.68$. By Proposition~\ref{prop:floor}, $\sqrt n\max_f|E(f)|\ge(2\pi)^{-1/2}-o(1)\approx0.40$, and the data are consistent with $\max_f|E(f)|\asymp n^{-1/2}$. The data cannot test Theorem~\ref{thm:main}: here $6n^{-1/14}(\log n)^3>1$, and (P2) is void since $n_0(n)=0$ for $5\le n\le742$. Finite-size effects are large: at $n=22$, the indicator of the odd $x$ with more than ten digits $1$ among $x_1,\dots,x_{21}$, together with the odd prime powers with exactly ten, has $\mu\approx0.262$ and $\sum\Lambda f/(2^{n+1}\mu)\approx1.28$. Over $57$ natural monotone families (thresholds, intervals, tribes, juntas, random DNFs) the largest $|E(f)|$ at $n=24$ is $2.2\cdot10^{-3}$.
+
+\subsection{Open questions}
+\begin{enumerate}
+\item Prove Proposition~2, or \eqref{eq:P2w}, or merely $\eta_n(k(n))\to0$ for some $k(n)$ with $k(n)/\sqrt n\to\infty$. By Remark~\ref{rem:P2}(d), the last statement would already give $\sum\Lambda f=2^{n+1}\mu+o(2^n)$ unconditionally, uniformly over $f\in\M_n$, and would make Theorem~B unconditional.
+\item Determine $\theta^*$. Under (P2) we know $1/14\le\theta^*\le1/2$, the upper bound being unconditional, and the data above suggest $\theta^*=1/2$, i.e.\ that Proposition~\ref{prop:floor} is sharp up to a factor $n^{o(1)}$.
+\item Is there an unconditional formula $\sum\Lambda f=2^{n+1}\mu+o(2^n)$ for monotone $f$ of bounded total influence? By Propositions~\ref{prop:L2} and~\ref{prop:reduction} it would suffice that $\eta_n(k)\to0$ as $n\to\infty$ for each fixed $k$, a statement about primes with a bounded number of prescribed binary digits. This may already follow from the error terms in \cite{B15}; we have not checked the required uniformity.
+\end{enumerate}
+Theorems~\ref{thm:decor} and~\ref{thm:main} extend to unate functions, i.e.\ functions that become monotone after reversing some coordinates (for Theorem~\ref{thm:main}, some of the digits $x_1,\dots,x_{n-1}$): such a reversal, applied to both $G$ and $F$, changes $\hat G(T)$ only by signs and leaves $\E[G]$, $\E[F]$, $\E[GF]$ and $V(\delta)$ unchanged.
+
+\medskip
+\noindent This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{RSS96}
+
+\bibitem[BS07]{BS07}
+W.~D. Banks and I.~E. Shparlinski, \emph{On values taken by the largest prime factor of shifted primes}, J. Aust. Math. Soc. \textbf{82} (2007), 133--147.
+
+\bibitem[BD66]{BD66}
+E.~Bombieri and H.~Davenport, \emph{Small differences between prime numbers}, Proc. Roy. Soc. London Ser. A \textbf{293} (1966), 1--18.
+
+\bibitem[B13a]{B13a}
+J.~Bourgain, \emph{Prescribing the binary digits of primes}, Israel J. Math. \textbf{194} (2013), 935--955.
+
+\bibitem[B13b]{B13b}
+J.~Bourgain, \emph{On the Fourier--Walsh spectrum of the Moebius function}, Israel J. Math. \textbf{197} (2013), 215--235.
+
+\bibitem[B14]{B14}
+J.~Bourgain, \emph{Monotone Boolean functions capture their primes}, J. Anal. Math. \textbf{124} (2014), 297--307; arXiv:1211.6760v1 (2012).
+
+\bibitem[B15]{B15}
+J.~Bourgain, \emph{Prescribing the binary digits of primes, II}, Israel J. Math. \textbf{206} (2015), 165--182.
+
+\bibitem[BT96]{BT96}
+N.~H. Bshouty and C.~Tamon, \emph{On the Fourier spectrum of monotone functions}, J. ACM \textbf{43} (1996), 747--770.
+
+\bibitem[DMR09]{DMR09}
+M.~Drmota, C.~Mauduit and J.~Rivat, \emph{Primes with an average sum of digits}, Compos. Math. \textbf{145} (2009), 271--292.
+
+\bibitem[Gr12]{Gr12}
+B.~Green, \emph{On (not) computing the M\"obius function using bounded depth circuits}, Combin. Probab. Comput. \textbf{21} (2012), 942--951.
+
+\bibitem[HR74]{HR74}
+H.~Halberstam and H.-E. Richert, \emph{Sieve Methods}, London Math. Soc. Monographs~4, London--New York, 1974.
+
+\bibitem[Hoe63]{Hoe63}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem[IK04]{IK04}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ.~53, Providence, RI, 2004.
+
+\bibitem[Ka11]{Ka11}
+G.~Kalai, \emph{The AC0 prime number conjecture}, Combinatorics and more (blog), February 21, 2011.
+
+\bibitem[MV07]{MV07}
+H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Stud. Adv. Math.~97, Cambridge, 2007.
+
+\bibitem[RSS96]{RSS96}
+K.~Ramachandra, A.~Sankaranarayanan and K.~Srinivas, \emph{Problems and results on $\alpha p-\beta q$}, Acta Arith. \textbf{75} (1996), 119--131.
+
+\bibitem[Rom34]{Rom34}
+N.~P. Romanoff, \emph{\"Uber einige S\"atze der additiven Zahlentheorie}, Math. Ann. \textbf{109} (1934), 668--678.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,22 @@
+
+f_max: mu=0.24398 ratio=1.3677 excess=+0.17941
+  level k: P(f=1 | odd,|x|=k)   P(prime | f=1,|x|=k)   P(prime | odd,|x|=k)
+   10:   0.1409     0.9984     0.1430
+   11:   0.7911     0.2083     0.1648
+
+f_min: mu=0.25335 ratio=0.6482 excess=-0.17826
+  level k: P(f=1 | odd,|x|=k)   P(prime | f=1,|x|=k)   P(prime | odd,|x|=k)
+    9:   0.0021     0.0000     0.1657
+   10:   0.1945     0.0000     0.1430
+   11:   0.8418     0.0080     0.1648
+
+one-layer families:
+  L= 7: A_L mu=0.4475 ratio=1.0381 excess=+0.03407 Jaccard(A_L,f_max)=0.545 | B_L mu=0.4795 ratio=0.9545 excess=-0.04364 Jaccard(B_L,f_min)=0.528
+  L= 8: A_L mu=0.3972 ratio=1.0767 excess=+0.06095 Jaccard(A_L,f_max)=0.614 | B_L mu=0.4505 ratio=0.9106 excess=-0.08054 Jaccard(B_L,f_min)=0.562
+  L= 9: A_L mu=0.3289 ratio=1.1549 excess=+0.10192 Jaccard(A_L,f_max)=0.716 | B_L mu=0.3982 ratio=0.8415 excess=-0.12622 Jaccard(B_L,f_min)=0.636
+  L=10: A_L mu=0.2394 ratio=1.2454 excess=+0.11748 Jaccard(A_L,f_max)=0.970 | B_L mu=0.3255 ratio=0.7819 excess=-0.14201 Jaccard(B_L,f_min)=0.778
+  L=11: A_L mu=0.1635 ratio=1.4298 excess=+0.14052 Jaccard(A_L,f_max)=0.670 | B_L mu=0.2355 ratio=0.6810 excess=-0.15023 Jaccard(B_L,f_min)=0.929
+  L=12: A_L mu=0.0917 ratio=1.5876 excess=+0.10773 Jaccard(A_L,f_max)=0.376 | B_L mu=0.1513 ratio=0.6001 excess=-0.12102 Jaccard(B_L,f_min)=0.597
+  L=13: A_L mu=0.0458 ratio=1.8494 excess=+0.07781 Jaccard(A_L,f_max)=0.188 | B_L mu=0.0821 ratio=0.4795 excess=-0.08542 Jaccard(B_L,f_min)=0.324
+  L=14: A_L mu=0.0171 ratio=2.0995 excess=+0.03752 Jaccard(A_L,f_max)=0.070 | B_L mu=0.0384 ratio=0.4314 excess=-0.04362 Jaccard(B_L,f_min)=0.151
+  P(x odd, |x| = L) at the best L=11: 0.0881;  0.8/sqrt(n) = 0.1789

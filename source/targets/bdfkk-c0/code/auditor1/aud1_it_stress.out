@@ -1,0 +1,12 @@
+Part A: exhaustive over all point sets P in F_p^2 and all line families
+  p=2: sets=2^4, IT holds for all (P, L): True; max ratio I/RHS = 0.2555 at (m, n, I) = (3, 3, 6)
+  p=3: sets=2^9, IT holds for all (P, L): True; max ratio I/RHS = 0.2879 at (m, n, I) = (9, 12, 36)
+  p=5: sets=2^25, IT holds for all (P, L): True; max ratio I/RHS = 0.3314 at (m, n, I) = (1, 6, 6)
+Part B/C: structured + random sets, and hill climbing (ratio > 1 would violate IT)
+  p=7: IT ok=True; max ratio structured = 0.3613 at ('[7]x[7]', 49, 56); hill-climb max ratio = 0.3613 (m=49, n=56); Lemma 2 ok=True, max n_t t^3/m^2 = 4.059
+  p=11: IT ok=True; max ratio structured = 0.4025 at ('[11]x[11]', 121, 132); hill-climb max ratio = 0.4025 (m=121, n=132); Lemma 2 ok=True, max n_t t^3/m^2 = 6.036
+  p=13: IT ok=True; max ratio structured = 0.4179 at ('[13]x[13]', 169, 182); hill-climb max ratio = 0.4168 (m=167, n=182); Lemma 2 ok=True, max n_t t^3/m^2 = 7.030
+  p=17: IT ok=True; max ratio structured = 0.4427 at ('[17]x[17]', 289, 306); hill-climb max ratio = 0.4387 (m=276, n=305); Lemma 2 ok=True, max n_t t^3/m^2 = 9.023
+  p=23: IT ok=True; max ratio structured = 0.4705 at ('[23]x[23]', 529, 552); hill-climb max ratio = 0.4617 (m=476, n=545); Lemma 2 ok=True, max n_t t^3/m^2 = 12.017
+  p=31: IT ok=True; max ratio structured = 0.4979 at ('[31]x[31]', 961, 992); hill-climb max ratio = 0.4781 (m=757, n=944); Lemma 2 ok=True, max n_t t^3/m^2 = 16.012
+ALL CHECKS PASSED

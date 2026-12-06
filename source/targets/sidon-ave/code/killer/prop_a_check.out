@@ -1,0 +1,40 @@
+L=2: 4 functions on 8 points; LP Sidon constant 2.000000; exact kappa_a = 2 = 2.000000; flat-vector bound L/max|S'| = 2; sqrt(#functions) = 2.0000
+          m       LHS(m)       RHS(m)        ratio    PropA bound      check
+          1     0.750000     1.000000     0.750000       0.125000       True
+          2     1.093750     1.000000     1.093750       0.242188       True
+          4     1.394043     1.000000     1.394043       0.455048       True
+         16     1.881933     1.000000     1.881933       1.287852       True
+         16     1.881933     1.000000     1.881933       1.287852       True
+         64     1.999806     1.000000     1.999806       1.967849       True
+        256     2.000000     1.000000     2.000000       2.000000       True
+L=3: 6 functions on 16 points; LP Sidon constant 2.000000; exact kappa_a = 2 = 2.000000; flat-vector bound L/max|S'| = 3/2; sqrt(#functions) = 2.4495
+          m       LHS(m)       RHS(m)        ratio    PropA bound      check
+          1     0.750000     1.000000     0.750000       0.125000       True
+          2     1.093750     1.000000     1.093750       0.242188       True
+          4     1.394043     1.000000     1.394043       0.455048       True
+         16     1.881933     1.000000     1.881933       1.287852       True
+         16     1.881933     1.000000     1.881933       1.287852       True
+         64     1.999806     1.000000     1.999806       1.967849       True
+        256     2.000000     1.000000     2.000000       2.000000       True
+L=4: 8 functions on 32 points; LP Sidon constant 2.000000; exact kappa_a = 2 = 2.000000; flat-vector bound L/max|S'| = 2; sqrt(#functions) = 2.8284
+          m       LHS(m)       RHS(m)        ratio    PropA bound      check
+          1     0.593750     0.666667     0.890625       0.007812       True
+          2     0.840251     0.833333     1.008301       0.015594       True
+          4     1.078743     0.958333     1.125644       0.031067       True
+         16     1.482397     0.999990     1.482412       0.121404       True
+        256     1.955229     1.000000     1.955229       1.265680       True
+       1024     1.999892     1.000000     1.999892       1.963655       True
+       4096     2.000000     1.000000     2.000000       2.000000       True
+L=5: 10 functions on 64 points; LP Sidon constant 2.500000; exact kappa_a = 5/2 = 2.500000; flat-vector bound L/max|S'| = 5/2; sqrt(#functions) = 3.1623
+          m       LHS(m)       RHS(m)        ratio    PropA bound      check
+          1     0.615234     0.687500     0.894886       0.002441       True
+          2     0.880985     0.886719     0.993534       0.004880       True
+          4     1.136336     0.981064     1.158269       0.009751       True
+         16     1.583220     0.999999     1.583222       0.038778       True
+       1024     2.432465     1.000000     2.432465       1.580751       True
+       4096     2.499834     1.000000     2.499834       2.454300       True
+      16384     2.500000     1.000000     2.500000       2.500000       True
+
+real	0m2.753s
+user	0m1.843s
+sys	0m0.025s

@@ -1,0 +1,24 @@
+(a)+(b) all sign prefixes
+ L  floor(T)  K=16sqrtL: feasible  minQ(v=1)  max c*sqrtL |  K*(L)     K*/sqrtL  K*_const  worst prefix const?
+ 2    2          True        1.0000     0.0625     |  1.00000   0.7071   1.00000   True (step 1)
+ 4    3          True        1.0000     0.0625     |  1.00000   0.5000   1.00000   True (step 1)
+ 6    4          True        0.9371     0.0646     |  1.55167   0.6335   1.55167   True (step 6)
+ 8    4          True        0.8587     0.0675     |  1.94876   0.6890   1.94876   True (step 8)
+10    5          True        0.9214     0.0651     |  1.83659   0.5808   1.83659   True (step 9)
+12    5          True        0.8685     0.0671     |  2.16143   0.6240   2.16143   False (step 12)
+14    6          True        0.8846     0.0665     |  2.31373   0.6184   2.31373   True (step 14)
+16    6          True        0.8457     0.0680     |  2.58467   0.6462   2.58467   True (step 16)
+18    7          True        0.9014     0.0659     |  2.42785   0.5722   2.42785   True (step 17)
+20    7          True        0.8722     0.0669     |  2.66758   0.5965   2.66758   True (step 20)
+
+(c) constant sign vector only (NUMERICAL; equals K*(L) if the constant sign vector is worst)
+     L   floor(T)   K*_const(L)   K*_const/sqrtL   minQ at K=16sqrtL
+     16      6         2.5847        0.6462          0.8457
+     32      9         3.3544        0.5930          0.8578
+     64     13         4.6915        0.5864          0.8454
+    128     18         6.8230        0.6031          0.8138
+    256     26         9.4760        0.5923          0.8166
+    512     37        13.3117        0.5883          0.8139
+   1024     53        18.6521        0.5829          0.8166
+   2048     75        26.3980        0.5833          0.8132
+   4096    106        37.3989        0.5844          0.8101
