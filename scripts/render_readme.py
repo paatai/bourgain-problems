@@ -30,6 +30,32 @@ def plain_row(cells: list[str]) -> str:
     return "| " + " | ".join(esc(c) for c in cells) + " |"
 
 
+DISK_ALT = {"solved": "solved", "partial": "partial", "open": "open", "known": "known"}
+
+
+def load_project_status() -> dict[str, str]:
+    path = ROOT / "project_status.yaml"
+    if not path.is_file():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out: dict[str, str] = {}
+    for kind in ("solved", "partial"):
+        for pid in (data.get(kind) or {}):
+            out[str(pid)] = kind
+    return out
+
+
+def disk_kind(rec: dict, project: dict[str, str]) -> str:
+    if rec["id"] in project:
+        return project[rec["id"]]
+    return "known" if rec["status"] == "SOLVED" else "open"
+
+
+def disk(rec: dict, project: dict[str, str]) -> str:
+    kind = disk_kind(rec, project)
+    return f'<img src="assets/status/{kind}.svg" width="14" alt="{DISK_ALT[kind]}">'
+
+
 def anchor(area: str) -> str:
     slug = area.lower()
     for ch in " ,/":
@@ -46,6 +72,7 @@ def main() -> None:
     data = yaml.safe_load((ROOT / "problems.yaml").read_text(encoding="utf-8"))
     areas = data.get("areas") or []
     problems = data["problems"]
+    project = load_project_status()
 
     def have_pdf(rec: dict) -> bool:
         if not rec.get("pdf"):
@@ -92,6 +119,14 @@ def main() -> None:
         "A row in the tables below is one problem. Click any cell of an open, partially solved, or unclear problem to open its PDF."
     )
     lines.append("")
+    lines.append(
+        'Status disks at the end of each problem line: '
+        '<img src="assets/status/solved.svg" width="14" alt="solved"> solved by this project (passed hostile audit and blind reconstruction) · '
+        '<img src="assets/status/partial.svg" width="14" alt="partial"> partial progress by this project · '
+        '<img src="assets/status/open.svg" width="14" alt="open"> still open · '
+        '<img src="assets/status/known.svg" width="14" alt="known"> solved before, in the literature.'
+    )
+    lines.append("")
     lines.append("## Counts")
     lines.append("")
     lines.append("| Status | Problems | Sheet |")
@@ -116,10 +151,10 @@ def main() -> None:
     lines.append("")
     lines.append("Sheets where this collection has a recorded argument:")
     lines.append("")
-    lines.append("| ID | Our progress |")
-    lines.append("| --- | --- |")
+    lines.append("| ID | Our progress |  |")
+    lines.append("| --- | --- | :---: |")
     for p in sorted(attacked, key=lambda r: r["id"]):
-        lines.append(f"| [{p['id']}]({p['pdf']}) | {esc(p.get('our_progress') or '')} |")
+        lines.append(f"| [{p['id']}]({p['pdf']}) | {esc(p.get('our_progress') or '')} | {disk(p, project)} |")
     lines.append("")
     lines.append("## Areas")
     lines.append("")
@@ -135,8 +170,8 @@ def main() -> None:
     )
     lines.append("")
 
-    header = "| ID | Title | Source | Year | Status | Our progress |"
-    sep = "| --- | --- | --- | ---: | --- | --- |"
+    header = "| ID | Title | Source | Year | Status | Our progress |  |"
+    sep = "| --- | --- | --- | ---: | --- | --- | :---: |"
     for area in ordered:
         lines.append(f"## {area}")
         lines.append("")
@@ -155,7 +190,8 @@ def main() -> None:
                         p.get("our_progress") or "No progress yet.",
                     ],
                     p["pdf"],
-                )
+                )[:-1]
+                + f"| {disk(p, project)} |"
             )
         lines.append("")
 
@@ -166,8 +202,8 @@ def main() -> None:
         "The last column cites the solution recorded in the status table. No problem sheet is kept for them."
     )
     lines.append("")
-    sheader = "| ID | Title | Source | Year | Solution |"
-    ssep = "| --- | --- | --- | ---: | --- |"
+    sheader = "| ID | Title | Source | Year | Solution |  |"
+    ssep = "| --- | --- | --- | ---: | --- | :---: |"
     for area in solved_ordered:
         lines.append(f"### {area}")
         lines.append("")
@@ -178,7 +214,8 @@ def main() -> None:
             lines.append(
                 plain_row(
                     [p["id"], p["title"], p["paper"], year, p.get("solution") or ""]
-                )
+                )[:-1]
+                + f"| {disk(p, project)} |"
             )
         lines.append("")
 
