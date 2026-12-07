@@ -553,6 +553,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage{lmodern}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
 \setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
 \newtheorem{theorem}{Theorem}
@@ -700,7 +701,7 @@ def document(title: str, body: str) -> str:
         + "\\title{"
         + safe_title
         + "}\n"
-        + "\\author{Paata Ivanisvili\\\\ Department of Mathematics, University of California, Irvine}\n"
+        + "\\author{Curated by Paata Ivanisvili}\n"
         + "\\date{6 December 2026}\n"
         + "\\begin{document}\n\\maketitle\n"
         + body

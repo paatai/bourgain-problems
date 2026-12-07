@@ -646,7 +646,7 @@ The following problems are excluded by the owner and are not given sheets: P114 
 
 ## Adding a problem
 
-Copy `problems/template.tex` to `problems/<id>-<slug>/problem.tex`. Keep the author line as Paata Ivanisvili. Fill in the verbatim statement with its citation, a restatement that includes the definitions, the previous results with citations and exponents, and a progress section. If nothing has been proved, the progress section is the sentence ``No progress yet.'' Do not describe an argument as proved unless an audit record says so. The words to use for new work are: ``verified (passed hostile audit and blind reconstruction)'', ``claimed, audit pending'', ``conditional on X'', or ``gap found''.
+Copy `problems/template.tex` to `problems/<id>-<slug>/problem.tex`. Keep the author line exactly as ``Curated by Paata Ivanisvili'', with no affiliation, address or email. Fill in the verbatim statement with its citation, a restatement that includes the definitions, the previous results with citations and exponents, and a progress section. If nothing has been proved, the progress section is the sentence ``No progress yet.'' Do not describe an argument as proved unless an audit record says so. The words to use for new work are: ``verified (passed hostile audit and blind reconstruction)'', ``claimed, audit pending'', ``conditional on X'', or ``gap found''.
 
 Add one entry to `problems.yaml` with `id`, `title`, `area`, `year`, `paper`, `status` (`OPEN`, `PARTIALLY SOLVED`, or `UNCLEAR`), `status_label`, `our_progress`, `slug`, and `pdf` (the path `problems/<id>-<slug>/problem.pdf`). Use an area already listed in the `areas` sequence so the new sheet joins that section.
 
