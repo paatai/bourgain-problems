@@ -26,7 +26,7 @@ OUR = {
     "P275": "verified (passed hostile audit and blind reconstruction): O(log^2 p) queries suffice (the p^{o(1)} form); the O(log p) form is open",
     "P285": "verified (passed hostile audit and blind reconstruction): the authors' expected improvement carried out (nu^2-2nu-2-2/(nu-3)) and exceeded (nu^2-2nu-2-3/(nu-4))",
     "P294": "verified (passed hostile audit and blind reconstruction): the suggested check at q = 384 carried out (constant 72), and the optimal constant is 4 (computer-assisted)",
-    "P296": "verified (passed hostile audit and blind reconstruction): for quadratic sigma and nu = 3 the exponent is at most 5/3 (so 2 is never sharp), and at least 1 for nine explicit values of sigma; exact exponent open",
+    "P296": "verified (passed hostile audit and blind reconstruction): for every quadratic sigma and nu = 3 the exponent of h lies between 1 and 5/3 (so 2 is never sharp); exact exponent open",
     "P297": "verified (passed hostile audit and blind reconstruction): partial results for shifted cubics",
     "P299": "verified (passed hostile audit and blind reconstruction): unconditional, with the optimal exponent 1/2 (Bourgain's Proposition 2 is proved as well)",
     "P302": "verified (passed hostile audit and blind reconstruction): sharp constant and surfaces of revolution (the sphere case is Kerdelhue 2013); tori T^d, d >= 3, open",
