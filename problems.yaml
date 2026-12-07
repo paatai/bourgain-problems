@@ -3974,7 +3974,13 @@ problems:
   paper: Bourgain–Demeter, arXiv:1409.1634 (2014)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED (claimed)
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): on the 2-torus with phase
+    xi_1^2 - theta xi_2^2 and 2 <= p <= 4 the unit-time constant equals N^(o(1))
+    Lambda_theta(N)^(1/2-1/p), a Diophantine quantity; at p = 4 its exponent is (1/4)(1 - 2/mu(sqrt
+    theta)), so the rational-sharp bound improves by a power unless sqrt theta is a Liouville number
+    (N^(o(1)) for badly approximable, algebraic or almost every theta); a lossless o(N^(1/4)) for
+    every theta that is not a rational square; for every n >= 3 rational independence alone does not
+    suffice; 4 < p < 6 in part and n >= 4 open'
   slug: hyperbolic-strichartz-irrational-tori-constants
   pdf: problems/p355-hyperbolic-strichartz-irrational-tori-constants/problem.pdf
   solution: ''

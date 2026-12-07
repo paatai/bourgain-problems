@@ -72,7 +72,18 @@ Pointer in the status table: Basakoglu-Wang arXiv:2510.03211 (epsilon-removal); 
 beating the rational-sharp bound K$^{(2)}${}$_{n,p,\upsilon{}}$(N$^{-2}$) when $\upsilon{}$ has rationally independent entries, below the critical exponent.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+In the simplest case, the \(2\)-torus with phase \(\xi_1^2-\theta\xi_2^2\) (\(n=3\), \(\upsilon=(1,-\theta)\), \(\theta>0\)), the question is settled for \(2\le p\le4\). Let \(C_p(\theta,N)\) be the best constant in the Strichartz estimate on the time interval \([0,1]\) for data with frequencies in \([-N,N]^2\), and put
+\[
+\Lambda_\theta(N)=\max_{v\in\Z^2,\ 0<|v|_\infty\le N}\min\Big(|v_1^2-\theta v_2^2|^{-1/2},\ \frac{N}{|v|_\infty}\Big)\in[1,N].
+\]
+Then \(C_p(\theta,N)=N^{o(1)}\Lambda_\theta(N)^{1/2-1/p}\) for \(2\le p\le4\). The upper bound combines the decoupling of Guth, Maldague and Oh into flat parallelograms with a count of lattice points in flat convex sets; the lower bound comes from data on an arithmetic progression along a nearly null lattice vector. Consequently, when \(\sqrt\theta\) is irrational,
+\[
+\limsup_{N\to\infty}\frac{\log C_4(\theta,N)}{\log N}=\frac14\Big(1-\frac{2}{\mu(\sqrt\theta)}\Big),
+\]
+where \(\mu\) is the irrationality exponent. So the rational-sharp bound \(N^{1/2-1/p}\) improves by a power of \(N\) unless \(\sqrt\theta\) is a Liouville number, and \(C_p=N^{o(1)}\) for \(2\le p\le4\) when \(\sqrt\theta\) is badly approximable, when \(\theta\) is algebraic and for almost every \(\theta\); for Liouville \(\sqrt\theta\), a dense \(G_\delta\) set, no power improvement is possible. For \(4<p<6\) the gain is a power for typical \(\theta\), and for \(p\ge6\) no improvement is possible. An elementary argument gives \(C_4(\theta,N)=o(N^{1/4})\), with no \(\varepsilon\)-loss, for every \(\theta\) that is not the square of a rational, and \(C_4\ll N^{1/6}\) when \(\sqrt\theta\) is badly approximable. In every dimension \(n\ge3\) there are \(\upsilon\) with rationally independent entries for which the exponent cannot be improved, so an improvement needs a Diophantine condition, not only irrationality. The case of rational non-square \(\theta\) was settled earlier, with the sharper factor \((\log N)^{1/4}\), by Liang, Shen and Wang (2026), and lossless rational-sharp bounds on general tori are due to Liu and Zheng (2026). Open: \(4<p<6\) when \(\Lambda_\theta(N)\) is of intermediate size, and \(n\ge4\) under Diophantine conditions.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
