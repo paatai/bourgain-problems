@@ -10,11 +10,16 @@ Status disks at the end of each problem line: <img src="assets/status/solved.svg
 
 | Status | Problems | Sheet |
 | --- | ---: | --- |
-| OPEN | 185 | PDF |
-| PARTIALLY SOLVED | 81 | PDF |
+| OPEN | 165 | PDF |
+| PARTIALLY SOLVED IN THE LITERATURE | 73 | PDF |
 | UNCLEAR | 24 | PDF |
-| SOLVED | 137 | citation only |
+| PARTIALLY SOLVED IN THIS REPO | 15 | PDF |
+| SOLVED IN THIS REPO | 13 | PDF |
+| SOLVED IN THE LITERATURE | 137 | citation only |
 | EXCLUDED | 2 | not worked |
+| Total | 429 | |
+
+Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green disks (a full solution or disproof that passed a hostile audit and a blind reconstruction) and PARTIALLY SOLVED IN THIS REPO the half disks (audited partial progress). These problems are not counted again in OPEN, PARTIALLY SOLVED IN THE LITERATURE or UNCLEAR, which are the literature verdicts of the remaining problems with a sheet (red disks). SOLVED IN THE LITERATURE counts the yellow disks.
 
 Problem PDFs in this commit: **290**.
 

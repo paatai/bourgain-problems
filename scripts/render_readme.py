@@ -189,15 +189,41 @@ def main() -> None:
         '<img src="assets/status/known.svg" width="56" height="56" alt="known"> solved before, in the literature.'
     )
     lines.append("")
+    ours = {p["id"]: project[p["id"]] for p in problems if p["id"] in project}
+    stray = [p["id"] for p in problems if p["id"] in ours and p["status"] not in {"OPEN", "PARTIALLY SOLVED", "UNCLEAR"}]
+    if stray or len(ours) != len(project):
+        raise SystemExit(f"project_status.yaml lists problems that are not open sheets: {stray or sorted(set(project) - set(ours))}")
+
+    def count_lit_only(status: str) -> int:
+        return sum(1 for p in problems if p["status"] == status and p["id"] not in ours)
+
+    count_rows = [
+        ("OPEN", count_lit_only("OPEN"), "PDF"),
+        ("PARTIALLY SOLVED IN THE LITERATURE", count_lit_only("PARTIALLY SOLVED"), "PDF"),
+        ("UNCLEAR", count_lit_only("UNCLEAR"), "PDF"),
+        ("PARTIALLY SOLVED IN THIS REPO", sum(1 for k in ours.values() if k == "partial"), "PDF"),
+        ("SOLVED IN THIS REPO", sum(1 for k in ours.values() if k == "solved"), "PDF"),
+        ("SOLVED IN THE LITERATURE", count("SOLVED"), "citation only"),
+        ("EXCLUDED", count("EXCLUDED"), "not worked"),
+    ]
+    total = sum(n for _, n, _ in count_rows)
+    if total != len(problems):
+        raise SystemExit(f"count rows sum to {total}, not {len(problems)}")
     lines.append("## Counts")
     lines.append("")
     lines.append("| Status | Problems | Sheet |")
     lines.append("| --- | ---: | --- |")
-    lines.append(f"| OPEN | {count('OPEN')} | PDF |")
-    lines.append(f"| PARTIALLY SOLVED | {count('PARTIALLY SOLVED')} | PDF |")
-    lines.append(f"| UNCLEAR | {count('UNCLEAR')} | PDF |")
-    lines.append(f"| SOLVED | {count('SOLVED')} | citation only |")
-    lines.append(f"| EXCLUDED | {count('EXCLUDED')} | not worked |")
+    for label, n, sheet in count_rows:
+        lines.append(f"| {label} | {n} | {sheet} |")
+    lines.append(f"| Total | {total} | |")
+    lines.append("")
+    lines.append(
+        "Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green disks (a full solution or "
+        "disproof that passed a hostile audit and a blind reconstruction) and PARTIALLY SOLVED IN THIS REPO the half "
+        "disks (audited partial progress). These problems are not counted again in OPEN, PARTIALLY SOLVED IN THE "
+        "LITERATURE or UNCLEAR, which are the literature verdicts of the remaining problems with a sheet (red disks). "
+        "SOLVED IN THE LITERATURE counts the yellow disks."
+    )
     lines.append("")
     lines.append(f"Problem PDFs in this commit: **{len(sheets)}**.")
     if missing:
