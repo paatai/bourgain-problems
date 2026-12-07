@@ -3669,7 +3669,9 @@ problems:
   paper: Bourgain–Kontorovich, arXiv:1310.7190 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the conjecture is false;
+    for the alphabet {1, 9, ..., 129} (delta = 0.531 > 1/2) every t = 7 mod 8 is admissible, but p^2
+    - 2 is never a trace for primes p = 1 mod 4, a reciprocity obstruction for traces'
   slug: local-global-conjecture-traces
   pdf: problems/p327-local-global-conjecture-traces/problem.pdf
   solution: ''
