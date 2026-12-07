@@ -81,7 +81,14 @@ a characterization of the admissible $\alpha{}$, for example curves with flat po
 no source states a full characterization. The partial results above cover polynomial and "non-flat" classes only.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Write \(T_\alpha(f,g)(x)=\int f(x+\alpha(y))\,g(x+y)\,\tau(y)\,dy\), and consider both the literal compactness property (K), that \(T_\alpha\) maps \(L^2\hat\otimes L^2\) compactly into \(L^2[0,1]\), and its decay form (D): for every compact set \(Q\), \(\sup\{\|T_\alpha(f,g)\|_{L^1(Q)}:\|f\|_2,\|g\|_2\le1,\ \hat f=0\text{ on }(-N,N)\}\to0\) as \(N\to\infty\). Call \(\alpha\) exceptional on an interval if there \(\alpha\) is affine or \(e^{c\alpha}=Ae^{cy}+B\) for some \(c\ne0\); on such an interval (D) fails, by the resonance obstruction of Joly, M\'etivier and Rauch.
+
+There is a \(C^\infty\) map \(\alpha\) with \(\alpha'\ge2\), affine outside \([0,1]\) and exceptional on no interval meeting \((0,1)\), for which both (D) and (K) fail. So excluding exceptional intervals is necessary for (D) but not sufficient. One construction adds to \(3y\) very flat bumps placed in the gaps of a fat Cantor set \(E\); on \(E\) the phases of the test functions \(f=e^{iMx}A_0\) and \(g=e^{-3iMx}A_0\) cancel for every \(M\), so \(\|T_\alpha(f,g)\|_{L^1}\) stays bounded below while the spectrum of \(f\) moves to infinity.
+
+\textbf{Label: claimed, audit pending.} A sufficient condition for \(C^2\) maps (the function \(\alpha''/(\alpha'(\alpha'-1))\) has no level set of positive measure); and, for real-analytic \(\alpha\), the characterization that (D) holds exactly when \(\alpha\) is not exceptional, which the constructor derives from the work of Christ and Zhou (J. Funct. Anal. 287 (2024)). The characterization for smooth \(\alpha\) remains open.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
