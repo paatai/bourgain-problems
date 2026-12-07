@@ -9,7 +9,7 @@ from __future__ import annotations
 
 # short strings for the README column. They use the four allowed labels.
 OUR = {
-    "P063": "verified (passed hostile audit and blind reconstruction): a C^infinity alpha that is exceptional on no interval can still fail the compactness property; a sufficient condition for smooth alpha is claimed, audit pending; the characterization is open",
+    "P063": "verified (passed hostile audit and blind reconstruction): a sufficient condition for C^2 alpha, and a C^infinity alpha that is exceptional on no interval but fails the compactness property; the characterization for smooth alpha is open",
     "P024": "verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d); exact exponent open",
     "P057": "verified (passed hostile audit and blind reconstruction): three differences suffice for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3",
     "P083": "verified (passed hostile audit and blind reconstruction): the constant is of exact order log K",
