@@ -50,6 +50,7 @@ OUR = {
     "P419": "verified (passed hostile audit and blind reconstruction): (eq:49) fails for every q in [1, infinity) at the parity frequency (1/2, ..., 1/2), the third inequality for B^2 included; for q = 2 the failure is implicit in a 2026 remark of Hormozi-Niksinski-Wrobel; whether (eq:49) holds for q = 2 when N >= C d remains open",
     "P239": "verified (passed hostile audit and blind reconstruction): fully explicit, n_0(eps) = exp(exp(max(43, 4/eps))) works in Corollary 2 at the original exponent 463/252; equivalently l_p <= e^4 (log p)^(463/252) for log log p >= 40; also an explicit version with exponent 15/8 and smaller thresholds",
     "P360": "verified (passed hostile audit and blind reconstruction), a routine application of the small-set expansion theorem: for x uniform in X, Pr(T(x) in X) <= mu(X)^((n-k)/(n+k)) = mu(X) exp(2k ln(1/mu)/(n+k)) for all n, k and X, so the guess holds exactly when k ln(1/mu)/n -> 0 (sharp, by subcubes and Hamming balls); the worst-case version has threshold ln(1/mu) = Theta(n/k^2)",
+    "P359": "verified (passed hostile audit and blind reconstruction): Hamming balls are far from extremal; products of minority blocks and of random-lines blocks give omega(log n) <= log(1/t*) <= O(n (log log n)^2/(log n)^2) for the threshold t* of the question (the upper bound side from BKK Theorem 1.3); for fixed density below 1/2 the one-sided exponential form fails at exactly n/2; bounds for the first sub-question; exact values for n <= 8; the order of log(1/t*) remains open",
 }
 
 SLUGS = {
