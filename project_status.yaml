@@ -7,7 +7,7 @@
 # in the literature); OPEN, PARTIALLY SOLVED or UNCLEAR -> red (still open). Update this file when a result passes
 # (or fails) its audit, then run scripts/render_readme.py.
 solved:
-  P239: a fully explicit threshold for the Fermat-quotient squarefreeness test of Bourgain, Ford, Konyagin and Shparlinski: n_0(eps) = exp(exp(max(43, 4/eps))) at the original exponent 463/252, with every constant traced to explicit lemmas (explicit Stepanov bound, collision lemma with the Nicolas-Robin divisor bound, smooth numbers via Rosser-Schoenfeld)
+  P239: a fully explicit threshold for the Fermat-quotient squarefreeness test of Bourgain, Ford, Konyagin and Shparlinski, namely n_0(eps) = exp(exp(max(43, 4/eps))) at the original exponent 463/252, with every constant traced to explicit lemmas (explicit Stepanov bound, collision lemma with the Nicolas-Robin divisor bound, smooth numbers via Rosser-Schoenfeld)
   P220: the sign uncertainty constant of Bourgain, Clozel and Kahane is the same over Schwartz functions, over bandlimited functions and over L^1, in every dimension and for both signs (the conjecture of Goncalves, Oliveira e Silva and Ramos), by a duality certificate and the dilation argument of Cohn and Goncalves
   P419: (eq:49) fails for every q in [1, infinity) at the parity frequency (1/2, ..., 1/2), the third inequality for B^2 included; for q = 2 the failure is implicit in a 2026 remark of Hormozi-Niksinski-Wrobel; whether (eq:49) holds for q = 2 when N >= C d is open
   P057: three differences suffice in L^p for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3; for larger p, 4 suffice on [6, 48/5), 5 on [48/5, 15) and floor(p/3)+1 for every p >= 12
