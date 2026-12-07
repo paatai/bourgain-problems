@@ -76,7 +76,14 @@ the exponential base, between 1.1605 and $\sqrt{}$(3/2) $\approx{}$ 1.2247.
 arXiv:2607.22032 (2026). Its "Open problem 1" concerns the symmetric rate-distortion constant $\alpha{}${}$_{0}$.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Let \(g_n\) be the least number of balls of diameter \(1\) needed to cover every set of diameter \(1\) in \(\mathbb R^n\). Arman, Bondarenko, Prymak and Radchenko (2026) proved \(g_n\ge(1.160235457\ldots-o(1))^n\) rigorously and reported a numerical three-point construction with base greater than \(1.160497831\). We prove, with a computer-assisted certificate checked by three independent programs in exact and interval arithmetic,
+\[
+\liminf_{n\to\infty}g_n^{1/n}\ \ge\ 1.16049783135139871711\ldots,
+\]
+by a self-contained reduction (atoms \(x_i\), weights \(b_i>0\) and potentials \(\varphi_i\ge0\) with \(\varphi_i+\varphi_j\ge(x_i-x_j)^2\) and \(\sup_y\sum_ib_ie^{-(x_i-y)^2}\le1\) give \(g_n\ge(\sum_ib_ie^{-\varphi_i/2})^n/\binom{n+m-1}{m-1}\)), applied to their three-point data and to a four-atom configuration with a further, purely asymptotic gain of \(4.2\cdot10^{-21}\). We also show that every configuration with an extreme atom of mass at least \(1/2\) stays strictly below the four-atom value. The exponential base remains open between about \(1.1605\) and \(\sqrt{3/2}\).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
