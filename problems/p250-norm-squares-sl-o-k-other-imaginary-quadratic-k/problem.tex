@@ -71,7 +71,14 @@ for O$_{K}$ = Z[sqrt(-d)], writing the entries as P + sqrt(-d)M' etc. with P, M,
 Bourgain-Kontorovich (2010) itself; no later mention found.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Let \(S_K\) be the set of \(\|\gamma\|^2=|a|^2+|b|^2+|c|^2+|d|^2\) for \(\gamma\in SL(2,O_K)\). The answer to the question attributed to Friedlander: every odd \(n\ge3\) lies in \(S_K\) if and only if \(K=\Q(i)\) or \(K=\Q(\sqrt{-2})\). For every other imaginary quadratic field an explicit odd \(n\) fails; for instance \(n=5\) fails whenever \(D\notin\{1,2,3,7,11\}\), because \(\|\gamma\|^2-2\) is always a sum of two norms from \(O_K\) and \(3\) is not.
+
+For four fields \(S_K\) is described exactly, with no exceptions (\(n\ge2\)): \(n^2-4\ne4^a(8b+7)\) for \(\Q(i)\); \(n^2-4\ne2^{2c+5}(8b+7)\) for \(\Q(\sqrt{-2})\); \(n^2-4\ne9^a(9b+6)\) for \(\Q(\sqrt{-3})\); and \(n^2-4\) not of the form \(7^{2a+1}u\) with \(u\) a non-residue modulo \(7\) for \(\Q(\sqrt{-7})\) (the last two use computer-certified class-number-one computations). For \(\Q(\sqrt{-11})\) the local-global principle fails: \(n=4,156,244\) pass every local condition but are not in \(S_K\), because of a second Hermitian class in the genus of the identity. For every prime \(p\equiv3\pmod4\) with \(p\ge19\) and \(K=\Q(\sqrt{-p})\), the numbers \(3p^k\pm2\) are not in \(S_K\) by a descent at the ramified prime, although (for the sign not blocked at \(p\)) they pass every local condition.
+
+The method is classical: the reduction to Hermitian forms is in Elstrodt, Grunewald and Mennicke (Ast\'erisque 94, 1982), and with the three-square theorem it gives the case \(\Q(i)\) at once; the needed facts on binary Hermitian forms go back to Hayashida and Nishi and to Earnest and Khosravani. The results are short consequences of these tools.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
