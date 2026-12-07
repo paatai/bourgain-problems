@@ -3076,7 +3076,10 @@ problems:
   paper: Bourgain et al., SIAM J. Comput. 41 (2012)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): fully explicit versions of
+    Lemmas ProdSet lin 2 and birat 2, of (Nsmall e) and of Theorems Small_e_s and Medium_e_st; e.g.
+    c_0 <= 32/15 in (Nsmall e) for every delta < 1/2, and for nu = 2 N(e) <= 2.83 e^(1/2)(log e +
+    3.29) with no large threshold; the birational thresholds are explicit but doubly exponential'
   slug: explicit-constants-hsp-theorems
   pdf: problems/p274-explicit-constants-hsp-theorems/problem.pdf
   solution: ''
