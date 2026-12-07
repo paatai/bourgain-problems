@@ -11,10 +11,10 @@ Status disks at the end of each problem line: <img src="assets/status/solved.svg
 | Status | Problems | Sheet |
 | --- | ---: | --- |
 | OPEN | 163 | PDF |
-| PARTIALLY SOLVED IN THE LITERATURE | 72 | PDF |
+| PARTIALLY SOLVED IN THE LITERATURE | 71 | PDF |
 | UNCLEAR | 24 | PDF |
 | PARTIALLY SOLVED IN THIS REPO | 16 | PDF |
-| SOLVED IN THIS REPO | 15 | PDF |
+| SOLVED IN THIS REPO | 16 | PDF |
 | SOLVED IN THE LITERATURE | 137 | citation only |
 | EXCLUDED | 2 | not worked |
 | Total | 429 | |
@@ -23,12 +23,13 @@ Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green
 
 Problem PDFs in this commit: **290**.
 
-Sheets with no work in this collection: **259** (our progress: No progress yet.).
+Sheets with no work in this collection: **258** (our progress: No progress yet.).
 
 Sheets where this collection has a recorded argument, newest first (date: when the result shown was recorded in the project's audit records, Pacific time):
 
 | Date (PT) | ID | Title | Keywords | Our progress | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 | --- | --- | --- | --- | --- | :---: |
+| 2026-12-06 23:35 | [P419](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | Dimension-free difference estimates for discrete ball averages (Bourgain-Mirek-Stein-Wrobel (eq:49)) | discrete maximal functions, Hardy-Littlewood averages, lattice points in balls, Fourier multipliers, dimension-free estimates, high dimensions, Delannoy numbers | verified (passed hostile audit and blind reconstruction): (eq:49) fails for every q in (1, infinity) at the parity frequency (1/2, ..., 1/2), the third inequality for B^2 included; for q = 2 the failure is implicit in a 2026 remark of Hormozi-Niksinski-Wrobel; whether (eq:49) holds for q = 2 when N >= C d remains open | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
 | 2026-12-06 21:45 | [P250](problems/p250-norm-squares-sl-o-k-other-imaginary-quadratic-k/problem.pdf) | Norm-squares of SL_2 over imaginary quadratic rings (Friedlander question in Bourgain-Kontorovich) | SL_2 over imaginary quadratic fields, Bianchi groups, Hermitian forms, sums of three squares, ternary quadratic forms, local-global principle, class numbers | verified (passed hostile audit and blind reconstruction): every odd n >= 3 is a norm-square for K = Q(i) and Q(sqrt -2) only; exact descriptions for D = 1, 2, 3, 7; local-global failures for Q(sqrt -11) and infinite exceptional families for p >= 19 | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
 | 2026-12-06 21:29 | [P389](problems/p389-quantitative-oppenheim-one-parameter-diagonal/problem.pdf) | Quantitative Oppenheim for generic diagonal ternary forms: the unconditional exponent | Oppenheim conjecture, quadratic forms, Diophantine inequalities, Dirichlet polynomials, large values, van der Corput method, Epstein zeta function | verified (passed hostile audit and blind reconstruction): the exponent 2/5 improves to 4/9 for every fixed alpha_2 and almost every alpha_3; the optimal exponent 1 (known under Lindelof) remains open | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |
 | 2026-12-06 20:47 | [P228](problems/p228-bourgain-chang-prop-complex-small/problem.pdf) | Bourgain-Chang energy bounds and Theorem 11 for arbitrary complex sets with small product set | sum-product, multiplicative energy, additive energy, complex numbers, Freiman-Ruzsa theorem, unit equations, Lambda(p) constants | verified (passed hostile audit and blind reconstruction): Proposition 8 for every q and Theorem 11 for arbitrary D hold for every finite A in C, with no degree dependence; a routine consequence of the weak polynomial Freiman-Ruzsa theorem (the case q = 2 is due to Mudgal); first complete write-up | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
@@ -78,7 +79,7 @@ Sheets where this collection has a recorded argument, newest first (date: when t
 - [Real analysis](#real-analysis) (1)
 - [Other](#other) (2)
 
-Status in the tables is the literature verdict. Our progress is work recorded in this collection. A blank attack is the sentence ``No progress yet.'' The 31 problems with recorded work are P024, P057, P063, P083, P092, P127, P129, P179, P181, P212, P213, P228, P238, P250, P252, P262, P272, P275, P285, P294, P296, P297, P299, P302, P328, P369, P385, P389, P410, P416 and P417. Their progress lines use the audit files and do not go beyond them.
+Status in the tables is the literature verdict. Our progress is work recorded in this collection. A blank attack is the sentence ``No progress yet.'' The 32 problems with recorded work are P024, P057, P063, P083, P092, P127, P129, P179, P181, P212, P213, P228, P238, P250, P252, P262, P272, P275, P285, P294, P296, P297, P299, P302, P328, P369, P385, P389, P410, P416, P417 and P419. Their progress lines use the audit files and do not go beyond them.
 
 ## Harmonic analysis
 
@@ -300,7 +301,7 @@ Status in the tables is the literature verdict. Our progress is work recorded in
 | [P414](problems/p414-rudin-s-conjecture-k-th-power-analogue/problem.pdf) | [Rudin's conjecture and k-th power analogue](problems/p414-rudin-s-conjecture-k-th-power-analogue/problem.pdf) | [Bourgain–Demeter, arXiv:1811.11919 (2018)](problems/p414-rudin-s-conjecture-k-th-power-analogue/problem.pdf) | [2018](problems/p414-rudin-s-conjecture-k-th-power-analogue/problem.pdf) | [OPEN](problems/p414-rudin-s-conjecture-k-th-power-analogue/problem.pdf) | [No progress yet.](problems/p414-rudin-s-conjecture-k-th-power-analogue/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P415](problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf) | [Refined Rudin: 24n+1 maximizes squares](problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf) | [Bourgain–Demeter, arXiv:1811.11919 (2018)](problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf) | [2018](problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf) | [OPEN](problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf) | [No progress yet.](problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P417](problems/p417-siegel-caps/problem.pdf) | [Siegel-mass cap conjecture, n >= 5](problems/p417-siegel-caps/problem.pdf) | [Bourgain–Demeter, LNM 2256 (2020)](problems/p417-siegel-caps/problem.pdf) | [2018](problems/p417-siegel-caps/problem.pdf) | [OPEN (literature; n = 3 and n = 4 known)](problems/p417-siegel-caps/problem.pdf) | [verified (passed hostile audit and blind reconstruction): the conjecture holds for every n >= 3](problems/p417-siegel-caps/problem.pdf) | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
-| [P419](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [Multiplier estimates (eq:49) for q-balls](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [Bourgain et al., arXiv:1812.00153 (2018)](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [2018](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [PARTIALLY SOLVED (claimed)](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [No progress yet.](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
+| [P419](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [Multiplier estimates (eq:49) for q-balls](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [Bourgain et al., arXiv:1812.00153 (2018)](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [2018](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [PARTIALLY SOLVED (claimed)](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | [verified (passed hostile audit and blind reconstruction): (eq:49) fails for every q in (1, infinity) at the parity frequency (1/2, ..., 1/2), the third inequality for B^2 included; for q = 2 the failure is implicit in a 2026 remark of Hormozi-Niksinski-Wrobel; whether (eq:49) holds for q = 2 when N >= C d remains open](problems/p419-multiplier-estimates-eq-q-balls/problem.pdf) | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
 
 ## Ergodic theory
 

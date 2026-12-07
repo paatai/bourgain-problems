@@ -4670,7 +4670,10 @@ problems:
   paper: Bourgain et al., arXiv:1812.00153 (2018)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED (claimed)
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): (eq:49) fails for every q
+    in [1, infinity) at the parity frequency (1/2, ..., 1/2), the third inequality for B^2 included;
+    for q = 2 the failure is implicit in a 2026 remark of Hormozi-Niksinski-Wrobel; whether (eq:49)
+    holds for q = 2 when N >= C d remains open'
   slug: multiplier-estimates-eq-q-balls
   pdf: problems/p419-multiplier-estimates-eq-q-balls/problem.pdf
   solution: ''
