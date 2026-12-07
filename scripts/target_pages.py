@@ -10,7 +10,7 @@ from __future__ import annotations
 # short strings for the README column. They use the four allowed labels.
 OUR = {
     "P228": "verified (passed hostile audit and blind reconstruction): Proposition 8 for every q and Theorem 11 for arbitrary D hold for every finite A in C, with no degree dependence; a routine consequence of the weak polynomial Freiman-Ruzsa theorem (the case q = 2 is due to Mudgal); first complete write-up",
-    "P238": "verified (passed hostile audit and blind reconstruction): the case n = 2 (two forms, sides at most sqrt p, H_1 H_2 >= p^(1/2+eps)), new when the shorter side is at most p^(1/4+eps); the literal statement with sides up to p fails; general n open",
+    "P238": "verified (passed hostile audit and blind reconstruction): the case n = 2 (two forms, sides at most sqrt p, H_1 H_2 >= p^(1/2+eps)), new when the shorter side is at most p^(1/4); the literal statement with sides up to p fails; general n open",
     "P385": "verified (passed hostile audit and blind reconstruction): constants above 2 (2.0085 to 2.1023) for products whose coefficient mass is not concentrated at the two ends, and for n = 2, 3; for all n the claim is reduced to a combinatorial conjecture; Tang's 2 sqrt n remains the general record",
     "P063": "verified (passed hostile audit and blind reconstruction): a sufficient condition for C^2 alpha, and a C^infinity alpha that is exceptional on no interval but fails the compactness property; the characterization for smooth alpha is open",
     "P024": "verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d); exact exponent open",
