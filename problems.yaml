@@ -768,7 +768,9 @@ problems:
   paper: Bourgain–Lindenstrauss, LNM 1317 (1988)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the exponent can never exceed
+    1/(n-1), so 2/3 is impossible for n = 3 (a corollary of a 2026 example of Boroczky, Machado and Ramos);
+    1/(n-1) is attained for nested bodies; the right exponent remains open'
   slug: stability-exponent-projection-bodies-zonoids
   pdf: problems/p068-stability-exponent-projection-bodies-zonoids/problem.pdf
   solution: ''
