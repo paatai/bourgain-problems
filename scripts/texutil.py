@@ -694,6 +694,46 @@ def _shield_urls(s: str) -> tuple[str, list[str]]:
     return re.sub(r"https?://\S+", repl, s), urls
 
 
+_SOURCE_REF = re.compile(r"\\(eqref|ref|cite)\s*(?:\[([^\]]*)\])?\s*\{((?:[^{}]|\{[^{}]*\})*)\}")
+QUOTATION_SENTENCE = "The quotation is the statement as recorded."
+SOURCE_REF_NOTE = " Cross-references inside the quotation are printed as the labels used in the source file."
+
+
+def _label_tt(label: str) -> str:
+    label = re.sub(r"[${}]", "", label.strip()).replace("\\", "/")
+    for ch, rep in (("_", r"\_"), ("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("$", r"\$"), ("^", r"\^{}"), ("~", r"\~{}")):
+        label = label.replace(ch, rep)
+    return r"\texttt{" + label + "}"
+
+
+def source_refs_to_text(tex: str) -> str:
+    """Print \\ref, \\eqref and \\cite copied from a source file as that file's labels.
+
+    A sheet has no bibliography, and its labels come only from quoted source text and are never resolved (one
+    pdflatex pass), so these commands would print as ?? and [?].
+    """
+    has_bib = "\\bibitem" in tex
+    changed = False
+
+    def repl(m: re.Match) -> str:
+        nonlocal changed
+        kind, opt, key = m.group(1), m.group(2), m.group(3)
+        if kind == "cite" and has_bib:
+            return m.group(0)
+        changed = True
+        if kind == "eqref":
+            return "(" + _label_tt(key) + ")"
+        if kind == "ref":
+            return _label_tt(key)
+        keys = ", ".join(_label_tt(k) for k in key.split(","))
+        return "[" + keys + (", " + opt if opt else "") + "]"
+
+    out = _SOURCE_REF.sub(repl, tex)
+    if changed and QUOTATION_SENTENCE in out and SOURCE_REF_NOTE.strip() not in out:
+        out = out.replace(QUOTATION_SENTENCE, QUOTATION_SENTENCE + SOURCE_REF_NOTE, 1)
+    return out
+
+
 def document(title: str, body: str) -> str:
     safe_title = title.replace("\n", " ")
     return (
@@ -704,7 +744,7 @@ def document(title: str, body: str) -> str:
         + "\\author{Curated by Paata Ivanisvili}\n"
         + "\\date{6 December 2026}\n"
         + "\\begin{document}\n\\maketitle\n"
-        + body
+        + source_refs_to_text(body)
         + "\n\\bigskip\\noindent\\footnotesize Prepared with Grok Bot and Cursor agents.\n"
         + "\\end{document}\n"
     )
