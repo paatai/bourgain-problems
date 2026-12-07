@@ -69,7 +69,12 @@ Bourgain-Ford-Konyagin-Shparlinski, Michigan Math. J. 59 (2010) 313-328, Corolla
 none explicit; Shkredov 2012/2017 versions still state "sufficiently large n".
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+The requested formula is obtained at the original exponent. For \(\varepsilon>0\) put \(n_0(\varepsilon)=\exp(\exp(\max(43,4/\varepsilon)))\). If \(n\ge n_0(\varepsilon)\) and \(a^{n-1}\equiv1\pmod n\) for every positive integer \(a\le(\log n)^{463/252+\varepsilon}\), then \(n\) is squarefree; in fact the hypothesis \(a\le e^4(\log n)^{463/252}\) with \(\log\log n\ge43\) suffices. The statement uses \(\log n\), as in the journal version; with \(\log p\), as printed in the preprint, it would be false (\(n=4q\), \(p=2\)). The underlying explicit form of Theorem~1 is \(\ell_p\le e^4(\log p)^{463/252}=(\log p)^{463/252+4/\log\log p}\) whenever \(\log\log p\ge40\), where \(\ell_p\) is the least \(a\) with \(a^{p-1}\not\equiv1\pmod{p^2}\).
+
+Every step of the proof is made explicit: Stepanov's bound for the subgroup of residues with vanishing Fermat quotient (constant \(4\) for \(p\ge10^5\); the degree bound of Heath-Brown's auxiliary polynomials sharpened by one), the additive energy and exponential-sum bounds (\(E\le11p^{5/2}\), \(|S|\le1.82117\,p^{7/8}\)), the collision lemma (with the explicit divisor bound of Nicolas and Robin), a count of the subgroup in an interval, an explicit smooth-number estimate (from Rosser and Schoenfeld), and a Lenstra-type bound for small primes. All numerical constants are certified by interval arithmetic. A simpler chain without the collision lemma gives \(\ell_p\le e^2(\log p)^{15/8}\) for \(\log\log p\ge20\) and \(n_0(\varepsilon)=\exp(\exp(\max(26,2/\varepsilon)))\). The thresholds are astronomically large and were not optimized.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
