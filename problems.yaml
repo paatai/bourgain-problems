@@ -4311,10 +4311,11 @@ problems:
   paper: Chang–Bourgain, arXiv:1509.08411 (2015)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): constants above 2 (2.0085 to
-    2.1023) for products whose coefficient mass is not concentrated at the two ends, and for n = 2, 3;
-    for all n the claim is reduced to a combinatorial conjecture; Tang''s 2 sqrt n remains the general
-    record'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): constants above 2 for
+    products whose coefficient mass is not concentrated at the two ends; the combinatorial conjecture
+    reducing the general case is proved for n <= 6, giving f(n) > 2.01 sqrt n for 2 <= n <= 6 (with
+    known computations also n = 7, 9, 10, 11); for every n, Tang''s bound f(n) >= 2 sqrt n is strict
+    with an explicit but super-exponentially small margin; a uniform constant above 2 remains open'
   slug: erdos-szekeres-products-improve-lower-bound-f-n
   pdf: problems/p385-erdos-szekeres-products-improve-lower-bound-f-n/problem.pdf
   solution: ''
