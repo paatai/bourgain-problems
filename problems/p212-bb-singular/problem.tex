@@ -79,28 +79,11 @@ The values of \(n\# n\) are a classical problem. They are known for small \(n\) 
 
 \textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-\texttt{source/targets/bb-singular/AUDIT.md}, final status: T1, T2 and T3 proved; the value table is verified as a cited table, with the in-project values certified directly. Three independent proofs of T1 were checked (a smooth-point argument, a maximal-minors argument, and a Bertini argument). The hostile audits are valid with minor fixes. Both blind reconstructions are valid for T1, and the second is valid for the rectangular formula and for the partial answers to Open Problem~4 listed under P213.
+For every \(n\ge2\), \(r(n)=\max(n\# n,\,n+1)\), where \(n\# n\) is the smallest \(k\) for which there is a nonsingular bilinear map \(\R^n\times\R^n\to\R^k\). Hence \(r(n)=n+1\) for \(n\in\{2,4,8\}\) and \(r(n)=n\# n\) for every other \(n\ge2\), so Open Problem~3 is equivalent to the classical problem of computing \(n\# n\), which is open in general. Consequently \(r(2),\dots,r(10)=3,4,5,8,8,8,9,16,16\), and, by a construction of Lam that is cited and not re-proved, \(r(n)\le2n-2\) for every \(n\ge3\), with equality for \(n=2^k+1\). The same method gives \(\ell^*(n,m)=\max(n\# m,\,m+1)\) for Van Schaftingen's minimal number of components of an elliptic canceling first-order operator on \(\R^n\) acting on \(\R^m\)-valued maps; in particular \(\ell^*(4,6)=8\).
 
-\begin{theorem}
-For every \(n\ge 2\), \(r(n)=\max(n\# n,\, n+1)\). Thus \(r(n)=n+1\) for \(n\in\{2,4,8\}\), and \(r(n)=n\# n\) otherwise. Open Problem~3 is equivalent to computing \(n\# n\).
-\end{theorem}
+The proof rests on an identity for maximal minors which, for a generic \((n+1)\)-tuple of matrices, produces singular linear combinations spanning the same space. Values of \(n\# n\) for larger \(n\) are taken from the published tables and are cited, not re-proved.
 
-\begin{theorem}
-For first-order operators, \(\ell^*(n,m)=\max(n\# m,\, m+1)\) when \(n\ge 2\) and \(m\ge 1\). In particular \(\ell^*(4,6)=8\), and \(\ell^*(n,m)=n\# m\) whenever \(m<n\).
-\end{theorem}
-
-The certified values are \(r(2),\dots,r(10)=3,4,5,8,8,8,9,16,16\). Upper bounds in the tables for larger \(n\) that were not rebuilt from the original constructions are cited, not re-proved. The identity itself does not require those tables.
-
-\paragraph{Sketch of the minors proof.}
-The lower bound is elementary. Condition \((N)\) forces \(\dim V\ge n\# n\). A space of dimension \(n\) satisfying \((N)\) has no nonzero singular matrix, so condition \((S)\) forces \(\dim V\ge n+1\).
-
-For the upper bound, let \(M_1,\dots,M_{n+1}\in\R^{n\times n}\) and let \(G(\xi)\) be the \((n+1)\times n\) matrix with rows \((M_s\xi)^T\). The signed maximal minors \(\nu_s(\xi)\) satisfy
-\[
-\sum_{s=1}^{n+1}\nu_s(\xi)\,M_s\xi=0
-\]
-for every \(\xi\), by the Laplace expansion of a repeated column. Each matrix \(N(\xi)=\sum_s\nu_s(\xi)M_s\) is therefore singular. If the \(n+1\) homogeneous polynomials \(\nu_s\) are linearly independent, the matrices \(N(\xi)\) span \(\operatorname{span}\{M_s\}\). Independence is a nonempty Zariski-open condition: it holds for an explicit bidiagonal tuple, whose minors are monomials \(\xi_1^{s-1}\xi_2^{n+1-s}\). Thus a generic subspace of every dimension \(d\ge n+1\) is spanned by its singular elements. Starting from any nonsingular bilinear map into dimension \(\max(n\# n,n+1)\) and moving into that open set gives a space of that dimension satisfying both \((N)\) and \((S)\).
-
-The full write-up, including the rectangular theorem and the fixes required by the audits, is \texttt{source/paper/bb\_singular/bb\_singular.pdf}. The audit record marks that PDF as final.
+The proof is written up in the paper ``On the minimal number of singular matrices in an estimate of Bourgain and Brezis'' (14 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.

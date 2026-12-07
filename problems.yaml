@@ -635,7 +635,7 @@ problems:
   pdf: problems/p056-chowla-s-cosine-problem/problem.pdf
   solution: ''
 - id: P057
-  title: 'Translation-invariant forms: is J > q needed for q > 3?'
+  title: 'Translation-invariant forms: is J > q needed for q ≥ 3?'
   area: Harmonic analysis
   year: 1986
   paper: Bourgain, Ann. Inst. Fourier 36 (1986)
@@ -1433,7 +1433,7 @@ problems:
   pdf: problems/p128-structure-uniqueness-classes-u-s/problem.pdf
   solution: ''
 - id: P129
-  title: 'Gelfand: local quasi-invariance of the free Gaussian measure, focusing 1D NLS, p > 6'
+  title: 'Gelfand: local quasi-invariance of the free Gaussian measure, focusing 1D NLS, p ≥ 6'
   area: Partial differential equations and mathematical physics
   year: 1996
   paper: Bourgain, The Gelfand Mathematical Seminars, 1993-1995 (1996)
@@ -2015,9 +2015,10 @@ problems:
   paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): the modulus is bounded in H^1
-    up to the boundary for axially symmetric data, and the general case reduces to the potential term;
-    general data open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): OP 4 reduces to the potential
+    term, and the modulus is bounded in H^1 up to the boundary for two classes of data (axially symmetric
+    phase perturbations on solids of revolution; two singular points with bounded phase on uniformly convex
+    domains); general data open'
   slug: h-bound-abs-u-eps-up-boundary-ihes-op
   pdf: problems/p181-h-bound-abs-u-eps-up-boundary-ihes-op/problem.pdf
   solution: ''
@@ -3293,8 +3294,8 @@ problems:
   status: OPEN
   status_label: OPEN
   our_progress: 'verified (passed hostile audit and blind reconstruction): for quadratic sigma and nu
-    = 3 the exponent is at most 5/3 (so 2 is never sharp), and at least 1 for nine explicit fields; exact
-    exponent open'
+    = 3 the exponent is at most 5/3 (so 2 is never sharp), and at least 1 for nine explicit values of
+    sigma; exact exponent open'
   slug: best-exponent-h-shifted-algebraic-relations
   pdf: problems/p296-best-exponent-h-shifted-algebraic-relations/problem.pdf
   solution: ''

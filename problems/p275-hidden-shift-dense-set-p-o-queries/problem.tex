@@ -83,7 +83,13 @@ the question.
 BGKS (2012) itself. No later mention found. A web-search synthesis also reports it unanswered, which is not independent evidence.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+The \(p^{o(1)}\) form has a positive answer. For every fixed \(\delta\in(0,1/2)\), every prime \(p\) and every \(A\subseteq\F_p\) with \(\delta p\le\#A\le(1-\delta)p\), the hidden element \(s\) can be found deterministically with at most \(1+\Lambda(A)\ln p\) adaptive calls to the oracle, where the split ratio \(\Lambda(A)\) satisfies \(\Lambda(A)<\max\{(2/\delta)\ln p,\ e^2(2\ln p+1)\}\); so \(O(\delta^{-1}\log^2p)\) calls suffice.
+
+The strong form, \(O(\log p)\) calls, remains open. It cannot follow from a bound on \(\Lambda(A)\) alone, since \(\Lambda(A)\) can be as large as \((1/2-o(1))\log_2\ln p\). The strong form is proved for sets with small Fourier coefficients (for the quadratic residues \(4.1\ln p+7\) calls suffice), for unions of boundedly many cosets of a multiplicative subgroup, for random sets, for sets far from all of their translates, and for unions of boundedly many arithmetic progressions with a common difference. Adaptivity and the primality of \(p\) are needed.
+
+The proof is written up in the paper ``Finding the hidden shift of a dense set with polylogarithmically many queries'' (36 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

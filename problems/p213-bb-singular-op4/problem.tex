@@ -65,21 +65,13 @@ No paper was found that answers Open Problem~4 in full. Van Schaftingen, J.\ Eur
 
 \section{Our progress}
 
-\textbf{Label: verified (passed hostile audit and blind reconstruction), for partial answers only.}
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-\texttt{AUDIT.md} says that the following are proved: the criterion O1; the real case of the dimension threshold, including sharpness; the odd-dimensional statement for \(n\ge 3\); and the case \(n=2\). The blind reconstruction marked the extensions that only cite the general-field theorem, and the boundary classification, as unsure. Those cited pieces are not claimed here.
+Partial answers only. A subspace \(V\subseteq\R^{n\times n}\) fails to be spanned by its singular elements if and only if \(V=\R A_0\oplus H\) with \(A_0\) invertible and every matrix of \(A_0+H\) invertible, if and only if \(A_0^{-1}H\) has trivial spectrum. Over \(\R\), every subspace of dimension at least \(\binom{n}{2}+2\) is spanned by its singular elements, and this is sharp, since \(\R I\oplus\operatorname{Skew}_n\) is not. For odd \(n\ge3\), \(V\) is not spanned by its singular elements if and only if \(\Sigma_V\) is a linear hyperplane of \(V\). For \(n=2\), every subspace of dimension at least \(3\) is spanned by its singular elements, and a \(2\)-dimensional subspace is spanned if and only if \(\det|_V\) is identically zero or indefinite.
 
-A subspace fails to be spanned by its singular elements if and only if it is a direct sum \(\R A_0\oplus H\) with \(A_0\) invertible and \(A_0+H\) consisting of invertible matrices, if and only if \(A_0^{-1}H\) has trivial spectrum. The short proof is the one in the write-up: the singular elements then lie in \(H\), and conversely a real eigenvalue of an element of \(A_0^{-1}H\) produces a singular matrix on the affine hyperplane.
+Not claimed: the general-field form of the dimension bound and the classification of the subspaces of dimension \(\binom{n}{2}+1\), which are quoted from Quinlan and de Seguins Pazzis. Open Problem~4 remains open in general.
 
-Over \(\R\), every subspace of dimension at least \(\binom{n}{2}+2\) is spanned by its singular elements. Indeed, a trivial-spectrum complement of dimension \(\binom{n}{2}+1\) would meet the symmetric matrices nontrivially, and a nonzero real symmetric matrix has a nonzero real eigenvalue. The bound is sharp: \(\R I\oplus\operatorname{Skew}_n\) has dimension \(\binom{n}{2}+1\), and \(I+S\) is invertible for every real skew-symmetric \(S\).
-
-If \(n\ge 3\) is odd, then \(V\) fails to be spanned by its singular elements if and only if \(\Sigma_V\) is a linear hyperplane of \(V\). The determinant, restricted to \(V=\R A_0\oplus H\), is a polynomial of odd degree \(n\) on each line \(A_0+\R h\), so it has a real root, which the trivial-spectrum condition forces to be \(t=0\). Thus every matrix of \(H\) is singular.
-
-For \(n=2\): every subspace of dimension at least \(3\) is spanned by its singular elements, and a \(2\)-dimensional subspace is spanned by its singular elements if and only if \(\det|_V\) is identically zero or indefinite.
-
-The general-field form of the dimension bound, and the classification of the equality case \(\dim V=\binom{n}{2}+1\), are quotations from Quinlan and de Seguins Pazzis. The blind reconstruction did not clear them. A complete answer for \(n=3\), beyond the odd-dimensional statement above, is not claimed.
-
-The same PDF as for Open Problem~3 contains these arguments: \texttt{source/paper/bb\_singular/bb\_singular.pdf}.
+The proofs are written up in the paper on Open Problem~3, ``On the minimal number of singular matrices in an estimate of Bourgain and Brezis'' (14 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.

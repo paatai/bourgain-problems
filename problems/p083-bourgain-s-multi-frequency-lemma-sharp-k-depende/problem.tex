@@ -79,7 +79,17 @@ the exact power of log K in the L$^{2}$ multi-frequency maximal inequality.
 "Multi-Frequency Oscillation Estimates Arising in Pointwise Ergodic Theory", J. Fourier Anal. Appl. (2026), DOI 10.1007/s00041-026-10297-5. It restates the bound $C \log ^2 N$ and says "Theorem 1.1 is known to be essentially sharp [2]", with "essentially sharp" meaning up to the power of log.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+A dependence on \(K\) is needed, and its sharp order is \(\log K\). There are absolute constants \(0<c<C\) such that for every \(K\ge2\)
+\[
+c\log K\le B_{\mathrm{sep}}(K)\le B(K)\le C\log K,\qquad c\log K\le B_{\Z}(K)\le C\log K,
+\]
+where \(B(K)\), \(B_{\mathrm{sep}}(K)\) and \(B_{\Z}(K)\) are the best constants in the multi-frequency lemma on \(L^2(\R)\), in its separated form, and on \(\ell^2(\Z)\) (inequality (4.3)). For smooth cutoffs \(\varphi\) the constant is at least \(c\,|\widehat\varphi(0)|\log K\), and at most \(C_\varphi\log K\) when \(\varphi\) is a Schwartz function. Before, the constant was known to lie between \(c(\log K)^{1/4}\) (Bourgain, Kostyukovsky and Olevskii) and \(C(\log K)^2\) (Bourgain). This answers Bourgain's question in all four forms of the lemma.
+
+The upper bound is the new part; it rests on a pathwise jump inequality at the relative stopping times of Zorin-Kranich. The lower bound combines an \(L^2\) form of the embedding of Bourgain, Kostyukovsky and Olevskii with Karagulyan's theorem on rearranged trigonometric systems (Sb.\ Math.\ 211 (2020)); the audit rates it a remark-level consequence of these two works. The same method gives the order \(\log K\) for the \(r\)-variational forms, \(r>2\), with constant \(C(1+\log K+1/(r-2))\), and the bound \(O(\log K)\) for jump counts, which had been stated earlier with an incorrect proof.
+
+The proof is written up in the paper ``The sharp dependence on the number of frequencies in Bourgain's multi-frequency lemma'' (37 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

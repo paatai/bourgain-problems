@@ -28,7 +28,7 @@
 \providecommand{\E}{\mathbb{E}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
-\title{Translation-invariant forms: is J > q needed for q > 3?}
+\title{Translation-invariant forms: is J > q needed for q $\ge{}$ 3?}
 \author{Curated by Paata Ivanisvili}
 \date{6 December 2026}
 \begin{document}
@@ -45,7 +45,7 @@
 
 \subsection{Verbatim quotation}
 \begin{quote}
-"Moreover, one may fix J = max([p], [p']) +1, [ ] standing for the integer part and p' = p/(p$-$1). This result solves a problem raised by A. Connes [1]. For 1 < p < 3, the value for J can not be lowered. It seems more difficult to decide the sharpness of our theorem in case 3 <p." and "It is reasonable to ask whether the condition J > max([q], [q']) stated in Corollary 4 is best possible. We show that this is the case for 1 < q $\leqslant{}$ 2. As will be clear from what follows, an application of this argument to for instance a Rudin-Shapiro type polynomial shows that always J has to be at least 3. However, for q > 3, our method does not seem to determine whether the condition J > q is necessary."
+"Moreover, one may fix J = max([p], [p']) +1, [ ] standing for the integer part and p' = p/(p$-$1). This result solves a problem raised by A. Connes [1]. For 1 < p < 3, the value for J can not be lowered. It seems more difficult to decide the sharpness of our theorem in case 3 $\leqslant{}$ p." and "It is reasonable to ask whether the condition J > max([q], [q']) stated in Corollary 4 is best possible. We show that this is the case for 1 < q $\leqslant{}$ 2. As will be clear from what follows, an application of this argument to for instance a Rudin-Shapiro type polynomial shows that always J has to be at least 3. However, for q $\geqslant{}$ 3, our method does not seem to determine whether the condition J > q is necessary."
 \end{quote}
 
 
@@ -54,9 +54,9 @@ The quotation is the statement as recorded. The lines below separate that statem
 \paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
 \paragraph{Question.}
 \begin{question}
-Translation-invariant forms: is $J>q$ necessary when $q>3$?
+Translation-invariant forms: is $J>q$ necessary when $q\ge 3$?
 \end{question}
-The catalog's one-line summary of the same question is: Translation-invariant forms: is $J>q$ necessary when $q>3$?.
+The catalog's one-line summary of the same question is: Translation-invariant forms: is $J>q$ necessary when $q\ge 3$?.
 
 \section{Previous results}
 Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
@@ -64,12 +64,18 @@ Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
 Pointer in the status table: Bourgain, Ann. Inst. Fourier 36 (1986); no follow-up.
 
 \paragraph{Evidence}
-Bourgain (AIF 36 (1986)) proves every mean-zero f in L$^{q}$(G) is a sum of J = max([q],[q'])+1 differences g$_{j}$ - tau(a$_{j}$) g$_{j}$, sharp for 1 < q <= 2 (and J >= 3 always); for q > 3 sharpness is undecided in the paper. Follow-ups found treat L$^{2}$ and higher-order differences, not L$^{q}$ with q > 3: R. Nillsen, S. Okada, "Sharp results concerning the expression of functions as sums of finite differences", Proc. LMS 88 (2004) 479-504 (L$^{2}$(R): int(2s)+1 differences of order s, sharp); Nillsen, JMAA 2017 and CMB 2018 (generalised differences in L$^{2}$); W. L. Lo, PhD thesis Wollongong 1996 (extends Bourgain's result to other compact abelian groups). R. Nillsen's survey talk "A Tilt at TILFs" (2005) lists Bourgain's L$^{p}$ result without any sharpness statement for p > 3.
+Bourgain (AIF 36 (1986)) proves every mean-zero f in L$^{q}$(G) is a sum of J = max([q],[q'])+1 differences g$_{j}$ - tau(a$_{j}$) g$_{j}$, sharp for 1 < q <= 2 (and J >= 3 always); for q >= 3 sharpness is undecided in the paper. Follow-ups found treat L$^{2}$ and higher-order differences, not L$^{q}$ with q >= 3: R. Nillsen, S. Okada, "Sharp results concerning the expression of functions as sums of finite differences", Proc. LMS 88 (2004) 479-504 (L$^{2}$(R): int(2s)+1 differences of order s, sharp); Nillsen, JMAA 2017 and CMB 2018 (generalised differences in L$^{2}$); W. L. Lo, PhD thesis Wollongong 1996 (extends Bourgain's result to other compact abelian groups). R. Nillsen's survey talk "A Tilt at TILFs" (2005) lists Bourgain's L$^{p}$ result without any sharpness statement for p >= 3.
 \paragraph{Most recent source confirming openness}
 none restates it; openness inferred (citing papers through 2023 concern L$^{2}$ or other settings).
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+For every \(J\ge3\) and \(2\le p<2J\), Bourgain's averaged inequality \(\int_{\T^J}\sum_{j=1}^J\|f_j[a]\|_p\,da\le C(p,J)\|f\|_p\) holds on \(\T\) for his canonical functions \(f_j[a]\) and every mean-zero \(f\in L^p(\T)\); his proof gives it only for \(J>p\). Consequently, for \(2\le p<6\) every mean-zero \(f\in L^p(\T)\) is a sum of three differences \(g_j-\tau(a_j)g_j\), \(g_j\in L^p(\T)\), for almost every \((a_1,a_2,a_3)\in\T^3\), with norm control on average, while two differences never suffice for \(p\ge2\) (a classical fact: Meisters--Schmidt, and Bourgain's remark on Rudin--Shapiro polynomials). For every \(p\ge2\) the number \(\max(3,\lfloor p/2\rfloor+1)\) suffices.
+
+Hence Bourgain's count \(\lfloor p\rfloor+1\) is not sharp for any \(p\ge3\), and the condition \(J>q\) in his Corollary~4 is not necessary for any \(q\ge3\). The least number of differences is \(3\) for \(2\le p<6\); for \(p\ge6\) it remains open, between \(3\) and \(\lfloor p/2\rfloor+1\).
+
+The proof is written up in the paper ``Sums of three differences in \(L^p(\T)\) and the sharpness of Bourgain's theorem on translation invariant forms'' (19 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

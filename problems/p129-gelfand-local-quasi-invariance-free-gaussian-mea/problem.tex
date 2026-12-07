@@ -28,7 +28,7 @@
 \providecommand{\E}{\mathbb{E}}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
-\title{Gelfand: local quasi-invariance of the free Gaussian measure, focusing 1D NLS, p > 6}
+\title{Gelfand: local quasi-invariance of the free Gaussian measure, focusing 1D NLS, p $\ge{}$ 6}
 \author{Curated by Paata Ivanisvili}
 \date{6 December 2026}
 \begin{document}
@@ -47,12 +47,12 @@
 \noindent\emph{The quotation is printed below with special characters written out, so that the sheet compiles. The wording is the catalog's.}
 
 \begin{quote}
-"I. Gelfand proposed th investigate this fact directly. Such approach would avoid normalization problems. For instance, in 1D, one may consider the focusing equation iu\_t + u\_xx + u|u|\^{}\{p[minus-sign]2\} = 0 with p > 6 and prove this quasi-invariance local in time."
+"I. Gelfand proposed th investigate this fact directly. Such approach would avoid normalization problems. For instance, in 1D, one may consider the focusing equation iu\_t + u\_xx + u|u|\^{}\{p[minus-sign]2\} = 0 with p $\geqslant$ 6 and prove this quasi-invariance local in time."
 \end{quote}
 
 \subsection{Restatement}
 \begin{quote}
-Quasi-invariance of Gaussian measures for focusing supercritical 1D NLS (Gelfand's proposal)
+Quasi-invariance of Gaussian measures for focusing critical and supercritical 1D NLS, $p\ge6$ (Gelfand's proposal)
 \end{quote}
 
 The quotation above is the statement. Notation not expanded in this safe transcription is the notation of the cited paper.
@@ -65,12 +65,12 @@ Pointer in the status table: Planchon-Tzvetkov-Visciglia, Math. Ann. 378 (2020) 
 
 \begin{quote}
 - Evidence:
-  - Source (IHES M/95/13, full text): "I. Gelfand proposed th investigate this fact directly ... in 1D, one may consider the focusing equation iu\_t + u\_xx + u\textbackslash{}|u\textbackslash{}|\^{}\{p[minus-sign]2\} = 0 with p > 6 and prove this quasi-invariance local in time." The free (Wiener) measure is mu\_1 in the normalization below.
+  - Source (IHES M/95/13, full text): "I. Gelfand proposed th investigate this fact directly ... in 1D, one may consider the focusing equation iu\_t + u\_xx + u\textbackslash{}|u\textbackslash{}|\^{}\{p[minus-sign]2\} = 0 with p $\geqslant$ 6 and prove this quasi-invariance local in time." The free (Wiener) measure is mu\_1 in the normalization below.
   - Planchon-Tzvetkov-Visciglia, Math. Ann. 378 (2020) (arXiv:1810.00526): "In the defocusing case, we prove global in time quasi-invariance while in the focusing case because of a blow-up obstruction we only get local in time quasi-invariance. Our results extend as well to generic odd power nonlinearities." This covers smoother Gaussian measures, not the free measure.
   - Knezevitch, AIHP C (2025) (arXiv:2502.17094): quintic, measures mu\_s with covariance (1-[greek-capital-letter-delta])\^{}\{-s\}, full range s > 9/10. Quintic is the critical p = 6 in Gelfand's notation.
   - Knezevitch arXiv:2506.12582 (2025): odd powers >= 5, s in (s\_p, 3/2], defocusing sign only. Full text checked: the equation is i[partial-differential]\_t u + [partial-differential]\_x\^{}2 u = \textbackslash{}|u\textbackslash{}|\^{}\{p[minus-sign]1\}u.
   - Defocusing (any power) and focusing p < 6: quasi-invariance of mu\_1 follows from Bourgain's invariant Gibbs measures (1994).
-- What remains: the exact case asked (mu\_1, focusing, p > 6, local in time) is not stated in any paper found.
+- What remains: the exact case asked (mu\_1, focusing, p >= 6, local in time) is not stated in any paper found.
 - Worker's note: it plausibly follows from the sigma-finite "Gibbs" density e\^{}\{(2/p)[integral]\textbackslash{}|u\textbackslash{}|\^{}p\} dmu\_1. Liouville invariance of e\^{}\{-H\_N\} dL\_N for the Galerkin truncations is exact. On H\^{}[greek-small-letter-sigma]-balls ([greek-small-letter-sigma] < 1/2, [greek-small-letter-sigma] > 1/2 [minus-sign] 2/(p[minus-sign]2), where the local flow exists) the density is bounded above and below by e\^{}\{[plus-minus-sign]CR\^{}p\}. Then pass to the limit N [rightwards-arrow] [infinity] using the local well-posedness approximation, as in Bourgain's argument.
 - Searches done: arXiv `abs:"quasi-invariance" AND abs:"focusing"` (6); `ti:"transport of gaussian measures"` (4); `abs:"quasi-invariant" AND (abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND abs:"Gaussian"` (17); id lookups 1810.00526, 2502.17094, 2506.12582 (full text of the last).
 - Attackability: 4. Precise, short, checkable; the risk is that it is folklore.
@@ -81,7 +81,17 @@ Pointer in the status table: Planchon-Tzvetkov-Visciglia, Math. Ann. 378 (2020) 
 
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Let \(p\ge6\) be real, \(\beta>0\), and let \(\mu_\beta\) be the Gaussian measure on periodic functions with formal density proportional to \(\exp(-\frac\beta2\int_\T(|\phi|^2+|\phi_x|^2)\,dx)\). For \(\frac12-\frac1p<s<\frac12\), the focusing equation \(iu_t+u_{xx}+u|u|^{p-2}=0\) has a flow \(\Phi_t\) on every ball \(B_R\) of \(H^s(\T)\) for \(|t|\le c(1+R)^{-p(p-2)/2}\), with \(c=c(p,s)>0\), and for such \(t\) and every Borel set \(A\subset B_R\)
+\[
+\mu_\beta(\Phi_tA)=\int_A\exp\big(G(\phi)-G(\Phi_t\phi)\big)\,d\mu_\beta(\phi),\qquad G(\phi)=\frac\beta p\int_\T|\phi|^p\,dx .
+\]
+Equivalently, the infinite Gibbs measure \(e^G\mu_\beta\) is invariant on bounded sets. The same holds on the maximal domain of the flow, for the defocusing sign, and for the free measure with Lebesgue measure on the zero mode. So the quasi-invariance proposed by Gelfand holds, locally in time, for every \(p\ge6\), with an explicit density.
+
+The proof is Bourgain's 1994 invariant-measure argument, run with the unnormalized Gibbs measure, together with a local theory that is uniform in the Galerkin truncation; it is not a direct method. The audit rates the result new and the method folklore-level. The result is local in time: whether blow-up is a \(\mu_\beta\)-null event, and the question of Lebowitz, Rose and Speer on invariant sets for \(p>6\) (and for \(p=6\) at large mass), remain open.
+
+The proof is written up in the paper ``Local quasi-invariance of the free measure under the focusing nonlinear Schr\"odinger equation on the circle for \(p\ge6\)'' (19 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

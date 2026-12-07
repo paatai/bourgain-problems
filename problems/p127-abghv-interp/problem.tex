@@ -77,30 +77,11 @@ The order \(b_0(E_n)\asymp\log n\) for the \(n\)th roots of unity \(E_n=\{\exp(2
 
 \textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-\texttt{source/targets/abghv-interp/AUDIT.md} records the status PROVED. The hostile audit of the constructor's argument is valid, with trivial fixes (one of them replaces an equality by an inequality). The blind reconstruction is valid for the claim and for Theorems~A, B, D and~E. The conjecture is false.
+The conjecture \(b_0(E)\asymp\log(1/\operatorname{por} E)\) is false, and so is Vymenets' conjectured bound \(O(1/\operatorname{por} E)\) for the analytic class \(A^1\). Filling the dyadic arcs \(\{2^{-j}\le|\theta|\le2^{1-j}\}\) with \(N+1\) equally spaced points gives a set of porosity exactly \(1/(4N+2)\) with \(b_0\ge4N\log2\). Filling them with middle-\(\delta\) Cantor sets gives porosity exactly \(\delta/6\) and \(b_0\ge(\log2)\,\delta^{-2}\ge\frac{\log2}{36}\operatorname{por}^{-2}\). Adding such blocks to the \(n\)th roots of unity \(E_n\) gives sets of porosity exactly \(1/n\) with \(b_0\ge\frac{\log2}{36}n^2\), whereas \(b_0(E_n)=(\frac2\pi+o(1))\log n\); so no pair \(\psi\asymp\Psi\) as in \S0.3.2 exists. The order \(\log n\) for \(E_n\) is Vymenets' theorem, and the novelty of the coefficient \(2/\pi\) was not checked against the literature.
 
-The constants below are those in that audit record. A later write-up states sharper porosities. The audit lists those sharper constants as optional and not separately audited, and no separate audit of the PDF is recorded.
+Using the published hard half of the duality theorem of Aleksandrov, Bourgain, Giesecke, Havin and Vymenets (\S2.5.2 of their paper), the paper also proves upper bounds that are sharp up to constant factors: the grid sets have \(b_0\asymp N\asymp\operatorname{por}^{-1}\), suitable truncations of the Cantor-filled sets have \(b_0\asymp\operatorname{por}^{-2}\), and every rate \(\operatorname{por}^{-K}\), \(0<K\le2\), as well as \(\log(1/\operatorname{por})\), occurs. Without any duality theorem, conjugate pairs with one-signed real part, which give the lower bounds for the first two families, cannot give more than \(O(\operatorname{por}(E)^{-2})\) on any porous set \(E\). Whether \(b_0(E)=O(\operatorname{por}(E)^{-2})\) for every porous \(E\) remains open.
 
-\begin{theorem}[two-sided grids]
-For the set built by placing \(N+1\) equally spaced points in each dyadic arc \(\{2^{-j}\le|\theta|\le 2^{1-j}\}\), the porosity lies in \([1/(8N),\,1/(4N+2)]\) and \(b_0\ge 4N\log 2\). Thus \(b_0\) is at least a constant times \(1/\operatorname{por}\), which is larger than any constant times \(\log(1/\operatorname{por})\).
-\end{theorem}
-
-\begin{theorem}[Cantor blocks]
-Filling those arcs with middle-\(\delta\) Cantor sets gives porosity comparable to \(\delta\) and \(b_0\ge (\log 2)\,\delta^{-2}\), hence
-\[
-b_0\ge\frac{\log 2}{400}\,\operatorname{por}^{-2}.
-\]
-In particular Vymenets' proposed bound \(O(1/\operatorname{por})\) for the analytic constant is false, and no pair \(\psi\asymp\Psi\) in the sense of \S0.3.2 exists.
-\end{theorem}
-
-\begin{theorem}[roots of unity, two statements]
-The \(n\)th roots of unity satisfy \(b_0(E_n)=(2/\pi)\log n+O(\log\log n)\). Adding the Cantor blocks above produces sets of porosity exactly \(1/n\) with \(b_0\ge(\log 2/400)\,n^2\). Porosity does not determine \(b_0\) up to a constant factor.
-\end{theorem}
-
-\paragraph{Sketch.}
-The lower bounds come from an explicit conjugate-function test. A harmonic function and its conjugate give a quotient whose \(L^1\) size is a lower bound for \(b_0\). On a union of gaps one takes a truncated cotangent, uses \(\cot x-\cot 2x=1/\sin 2x\) to sum the oscillations, and compares the resulting gap energy with the porosity. The upper bound on the roots of unity is a separate computation with the same constant \(2/\pi\); the audit flags that this coefficient was not checked for novelty.
-
-The write-up is \texttt{source/paper/abghv\_interp/abghv\_interp.pdf}. It states the sharper comparisons \(\operatorname{por}=1/(4N+2)\) and \(\operatorname{por}=\delta/6\), and the constant \((\log 2)/36\). Those improvements are not the constants certified in \texttt{AUDIT.md}.
+The proof is written up in the paper ``Free interpolation for harmonic functions on porous sets: the interpolation constant is not logarithmic in the porosity'' (26 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.

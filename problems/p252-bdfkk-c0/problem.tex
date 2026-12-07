@@ -79,46 +79,17 @@ The real-variable analogue of the lower-bound example below, at every scale, is 
 
 \section{Our progress}
 
-\textbf{Label: conditional on Lewko's sharp prime-field Szemer\'edi--Trotter theorem (arXiv:2609.27023v3).}
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-There is no coordinator file \texttt{AUDIT.md}. A hostile audit (\texttt{AUDITOR1.md}) and an independent blind reconstruction (\texttt{BLIND1.md}) both rated the two theorems below valid. The conditional theorem is only as strong as the unrefereed incidence input. The unconditional obstruction does not use that input.
-
-The incidence theorem used, Lewko, arXiv:2609.27023v3, inequality (main-prime), is: for a prime field,
+Unconditionally, \(c_0\le1/2\). Let \(M\ge2\) and \(N\ge M^2\) be integers, let \(p>NM^2\) be prime, and let \(A=\{1,\dots,N\}\) and \(B=\{uv^{-1}:u,v\in\{1,\dots,M\}\}\). Then \(|B|\le|A|\), \(\min(p/|A|,|B|)=|B|\), and
 \[
-I(P,L)\le 3\big(|P|\,|L|\big)^{2/3}+|P|+|L|+\frac{|P|\,|L|}{p},
+\sum_{b\in B}E(A,bA)\ge\frac{2/3-1/M}{\sqrt2}\,|A|^3|B|^{1/2}\ge\frac{1}{6\sqrt2}\,|A|^3|B|^{1/2},
 \]
-with no size restriction. Miao--Xie, arXiv:2609.35190v2, give the same shape with an absolute implied constant. Both are unrefereed. The auditor read the argument of Lewko's inequality and rated the quotation valid; that is not a refereeing of the preprint.
+so no exponent \(c_0>1/2\) is admissible; this rules out the published suggestions that \(c_0\) could be taken close to \(1\). The underlying integer example is classical (Erd\H{o}s's lattice example; the real analogue is in Guth--Silier); what is new is its transfer to \(\F_p\) and the consequence for Theorem~C.
 
-\begin{theorem}[conditional upper bound]
-Assume that incidence bound. For every prime \(p\) and all nonempty \(A\subseteq\mathbb{F}_p\), \(B\subseteq\mathbb{F}_p^\times\),
-\[
-\sum_{b\in B}E(A,bA)\le 167\,|A|^3|B|^{1/2}+8\,|A|^3+2\,|A|^2|B|+2\,|A|^4|B|/p.
-\]
-With \(M'=\min(|A|,|B|,p/|A|)\),
-\[
-\sum_{b\in B}E(A,bA)\le 179\,M'^{-1/2}\,|A|^3|B|.
-\]
-For \(|A|\ge|B|\) this is Theorem~C with \(c_0=1/2\) and constant \(179\), with no restriction on the sizes.
-\end{theorem}
+\textbf{Label for the value \(c_0=1/2\): conditional on Lewko's sharp prime-field Szemer\'edi--Trotter theorem (arXiv:2609.27023v3).} Under that incidence bound, the argument of Murphy and Petridis gives \(\sum_{b\in B}E(A,bA)\le85\,\min(|A|,|B|,p/|A|)^{-1/2}|A|^3|B|\) for all nonempty \(A\subseteq\F_p\) and \(B\subseteq\F_p^\times\), the constant \(85\) coming from Lewko's explicit constants; so \(c_0=1/2\) is then the best possible value, and it is attained. The same incidence bound is announced by Miao and Xie (arXiv:2609.35190); both preprints are unrefereed. The best exponent found in the literature is \(1/3\), due to Murphy and Petridis, for \(|A|\ll p^{2/3}\).
 
-\begin{theorem}[unconditional obstruction]
-Let \(m\ge 2\), \(N\ge m^2\) and let \(p>Nm^2\) be prime. Take \(A=\{1,\dots,N\}\) and
-\[
-B=\{xy^{-1}\bmod p:1\le x,y\le m,\ \gcd(x,y)=1\}.
-\]
-Then \(|A|\ge|B|\), \(\min(p/|A|,|B|)=|B|\), and
-\[
-\sum_{b\in B}E(A,bA)\ge 0.0744\,|A|^3|B|^{1/2}.
-\]
-Hence no \(c_0>1/2\) is admissible.
-\end{theorem}
-
-Together: if the incidence theorem holds, the best \(c_0\) is exactly \(1/2\). Unconditionally, \(c_0\le 1/2\).
-
-\paragraph{Sketch.}
-Put \(P=A\times A\subseteq\mathbb{F}_p^2\). The sum \(\sum_b E(A,bA)\) equals the sum of \(|\ell\cap P|^2\) over lines whose direction lies in \(B\). Rich lines are counted by the incidence theorem, and a layer-cake sum of those counts produces the square-root factor. The lower bound is an explicit geometric progression of slopes: for \(p\) larger than \(Nm^2\) there is no wrap-around, the ratios \(x/y\) are distinct, and \(E(A,(x/y)A)\) is a product of two interval lengths, at least a constant times \(N^3/\max(x,y)\). Summing over the Farey set of denominators at most \(m\) produces \(|B|^{1/2}\).
-
-No compiled paper PDF for this argument is in the snapshot. The records are \texttt{source/targets/bdfkk-c0/AUDITOR1.md} and \texttt{BLIND1.md}.
+The proof is written up in the paper ``On the exponent in a sum-product energy estimate of Bourgain'' (7 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.

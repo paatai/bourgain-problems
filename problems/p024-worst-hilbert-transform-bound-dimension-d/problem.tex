@@ -81,7 +81,17 @@ J. Bourgain, "Some remarks on Banach spaces in which martingale difference seque
 no paper determining the order of S(d), or of the worst d-dimensional Hilbert-transform constant, was found. The latest related work (Lorist--van Neerven 2026) treats only the $\beta{}$ versus $\hbar{}$ comparison.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Let \(S(d)=\sup_{\dim X=d}\sup_{\delta>0}\delta\log N_\delta(X)\), the supremum being over real normed spaces of dimension \(d\). Then
+\[
+\tfrac{1}{10}\,d^{1/3}\le S(d)\le\pi\sqrt{d}+5\qquad\text{for every }d\ge1 .
+\]
+The lower bound comes from subspaces of \(\ell_\infty^n\) built from low-rank approximations of the triangular sign pattern. The upper bound is an explicit form of the order \(\sqrt d\), which is implicit in Bourgain's paper via John's theorem.
+
+The exact exponent remains open; it lies between \(1/3\) and \(1/2\), and it is tied to the approximate rank of the triangular \(0/1\) matrix \(\Delta_n\): \(T(d-1)\le S(d)\le4\,T(d+1)\) for \(d\ge2\), where \(T(d)\) is the supremum of \((1-2\varepsilon)\log n\) over \(n\ge2\) and \(0<\varepsilon<\tfrac12\) with \(\operatorname{rank}_\varepsilon(\Delta_n)\le d\). As consequences, the worst Hilbert-transform constant and the worst UMD constant of \(d\)-dimensional spaces grow at least like a constant times \(d^{1/3}\), improving the exponents (about \(0.146\) and \(0.29\)) that follow from Qiu's lattices, and the one-sided constants of Garling are not polylogarithmic in \(d\), already for Paley--Walsh martingales.
+
+The proof is written up in the paper ``The worst Hilbert transform in dimension \(d\) and the approximate rank of the triangular matrix'' (15 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

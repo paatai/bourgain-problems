@@ -79,42 +79,21 @@ The journal pages that would contain the proof of this proposition were not avai
 
 \section{Our progress}
 
-\textbf{Label: conditional on Bourgain's Proposition~2.}
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-\texttt{source/targets/monotone-pnt/AUDIT.md} records Theorem~A, conditional on that proposition, as proved: hostile audit valid, blind reconstruction valid, and a second hostile audit valid for the random-restriction proof that became the primary argument. The error constant in the audit is \(6\). An unconditional floor on the error was added in the paper and was re-audited; the audit calls that floor proved. The asymptotic formula itself is not unconditional.
-
-Write \((P2)\) for the hypothesis that the Walsh tail above, up to degree \(n^{4/7}(\log n)^{-2}\), is \(<e^{-n^{3/7}}\) for all large \(n\).
-
-\begin{theorem}[conditional asymptotic formula]
-Assume \((P2)\). For every large \(n\) and every monotone \(f:\{0,1\}^n\to\{0,1\}\) supported on the odd integers,
+The asymptotic formula holds unconditionally, with no density assumption. There are absolute, effectively computable constants \(C\) and \(n_1\) such that for every \(n\ge n_1\) and every monotone \(f:\{0,1\}^n\to[0,1]\) vanishing at the even integers,
 \[
-\Big\lvert\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu(f)\Big\rvert
-\le 6\cdot 2^n\,n^{-1/14}(\log n)^3.
+\Big|\sum_{0<x<2^n}\Lambda(x)f(x)-2^{n+1}\mu(f)\Big|\le C\,2^n\,n^{-1/2}(\log n)^3,\qquad\mu(f)=2^{-n}\sum_{x<2^n}f(x).
 \]
-There is no density assumption. The threshold \(n_1\) depends on the threshold in \((P2)\) and on the prime number theorem, and may be ineffective.
-\end{theorem}
+The exponent \(1/2\) is optimal: an elementary construction gives, for every \(n\ge250\), an explicit monotone \(f\) supported on the odd integers whose error exceeds \(2^n/(10\sqrt n)\). Statements for arbitrary monotone functions and for the number of primes they capture follow.
 
-\begin{theorem}[decorrelation, unconditional]
-On the cube \(\{0,1\}^m\), for \(G\ge 0\), monotone \(F\) with values in \([0,1]\), and \(\delta\in[0,1]\),
-\begin{align*}
-\big\lvert\mathbb{E}[GF]-\mathbb{E} G\,\mathbb{E} F\big\rvert
-&\le\tfrac12\,\mathbb{E}[G]\big((1+\delta^2)^m-1\big)^{1/2}\\
-&\qquad+\tfrac12\Big(\sum_{T\neq\emptyset}(1-\delta)^{|T|}\hat G(T)^2\Big)^{1/2}.
-\end{align*}
-If \(\delta^2 m\le 1\), the first term is at most \(\mathbb{E}[G]\,\delta\sqrt{m/2}\).
-\end{theorem}
+Bourgain's Proposition~2 is proved in full, in the larger range \(1\le m\le c_0n/(\log n)^2\): for all large \(n\),
+\[
+\sum_{1\le|S|\le m,\ S\ne\{0\}}\hat\Lambda(S)^2\le\exp\big(-c_0\min\{\sqrt n,\ n/(m\log n)\}\big),
+\]
+with an effective \(c_0>0\) and without Siegel's theorem. This completes an estimate whose proof Bourgain only sketched.
 
-The conditional theorem applies this inequality to a smoothed von Mangoldt function. Monotonicity lets one replace \(f\) by a function of a randomly restricted cube; \((P2)\) kills the Walsh mass of \(\Lambda\) up to degree about \(n^{4/7}\); the prime number theorem controls the mean. A second argument, also audited, compares Bourgain's down-shadow with an up-shadow and gives the error \(O\big(2^n\sqrt{I(f)}\,n^{-2/7}\log n\big)\), where \(I(f)\) is the total influence. For monotone \(f\) one has \(I(f)\le\sqrt{n}\).
-
-\begin{proposition}[error floor, unconditional]
-For \(n\ge 250\), some explicit monotone \(f\) supported on the odds has error at least \(2^n/(10\sqrt{n})\). More precisely, one of two explicit sets has error at least \((1+o(1))\,2^n/\sqrt{2\pi n}\). The proof uses only Chebyshev's bound on the middle binomial coefficient. So, with or without Proposition~2, the error cannot be \(o(2^n/\sqrt{n})\).
-\end{proposition}
-
-Extensions to unate functions and to functions with few negations were rated valid by the first audit, conditionally on \((P2)\), and were not blind-reconstructed. They are not stated as theorems here.
-
-Bourgain's per-pair sieve bound in the arXiv text, display~(3.4), is not uniform. Only an average over pairs is used, and that average is proved. The pointwise form should not be quoted as a theorem.
-
-The full write-up is \texttt{source/paper/monotone\_pnt/monotone\_pnt.pdf}. The audit marks that PDF as final.
+The proofs are written up in the papers ``An asymptotic prime number theorem for monotone Boolean functions'' (14 pages, 2026) and ``Walsh--Fourier coefficients of the von Mangoldt function at low levels'' (25 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.

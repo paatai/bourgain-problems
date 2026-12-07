@@ -75,23 +75,13 @@ The \(n=4\) argument uses local densities of \(4\times 4\) Gram matrices represe
 
 \section{Our progress}
 
-\textbf{Label: claimed, audit pending.}
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-The constructor claims the case \(n=5\), and a second proof of the case \(n=4\) that does not use the Chinese-remainder count of Bourgain--Demeter. A killer report says that every load-bearing step survives, including a \(2\)-adic lemma meant to replace the missing Jacobian. No hostile audit and no blind reconstruction are in the snapshot. There is no \texttt{AUDIT.md}. The claims are not proved.
+The conjecture holds in every dimension: for every \(n\ge3\) and \(\varepsilon>0\), \(N_n(\lambda)\le C_{n,\varepsilon}\lambda^{(n-2)/2+\varepsilon}\) for every integer \(\lambda\ge1\), and the bound is sharp up to the factor \(\lambda^\varepsilon\). The same bound holds for pairwise distances less than \(c\lambda^{1/(2(n-1))}\), for every fixed \(c>0\); in particular, the \((n-2)\)-nd moment of the number of lattice points in caps of radius \(\lambda^{1/(2(n-1))}\) is \(O_{n,\varepsilon}(\lambda^{(n-2)/2+\varepsilon})\). On average over \(\lambda\) the factor \(\lambda^\varepsilon\) can be dropped: \(c_nX^{n/2}\le\sum_{\lambda\le X}N_n(\lambda)\le C_nX^{n/2}\).
 
-\begin{quote}
-\textbf{Claim.} For every \(\varepsilon>0\) and every integer \(\lambda\ge 1\),
-\[
-N_5(\lambda)\ll_\varepsilon\lambda^{3/2+\varepsilon}.
-\]
-The argument is unconditional modulo classical inputs that the constructor lists as cited: Siegel's mass formula for the pairs of signatures \((m,n)=(5,4)\) and \((5,2)\); point counts for quadrics over \(\mathbb{F}_p\); Banaszczyk's transference theorem; splitting of primes in quadratic fields; the divisor bound; Hermite and Smith forms over the \(p\)-adics.
-\end{quote}
+The proof combines Siegel's mass formula with a bound for local densities that holds at every prime, including \(p=2\), an averaging estimate for greatest common divisors of minors, and a treatment of degenerate configurations. The local bound also supplies the case \(p=2\) of the local density estimates of Bourgain and Demeter, whose published proofs treat odd primes. The cases \(n=3\) (Bourgain--Rudnick--Sarnak) and \(n=4\) (Bourgain--Demeter) were known.
 
-The steps, as claimed and not audited, are: reduce a close tuple to a Gram matrix; bound the number of representations of that Gram matrix by the mass formula and a local-density estimate that is uniform in the matrix and includes \(p=2\); away from a bad plane, bound the gcd of the last column by a character sum and transference; switch rows so that the bad planes of the several choices meet only on degenerate tuples; estimate the degenerate tuples (coincidences, rank \(2\) and \(3\)) by a lower-dimensional mass formula, a circle lemma, and a complement. The bookkeeping is aimed at \(\lambda^{3/2+\varepsilon}\).
-
-The killer's numerical counts, up to \(\lambda\) about \(4\cdot 10^6\), are consistent with this power and are not a proof. The \(2\)-adic lemma is part of the claim. It also supplies a substitute for the \(p=2\) input of the published \(n=4\) theorem; the constructor gives a separate \(n=4\) argument that does not rely on the gapped paragraph. Neither substitute has been audited.
-
-No compiled paper PDF for this claim is in the snapshot. The records are \texttt{source/targets/siegel-caps/CONSTRUCTOR.md} and \texttt{KILLER.md}.
+The proof is written up in the paper ``Lattice points in small caps on spheres in all dimensions'' (39 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.

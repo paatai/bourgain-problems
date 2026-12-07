@@ -72,7 +72,17 @@ Bourgain, J. Anal. Math. 119 (2013), arXiv:1109.2784: max$_{A}$ |sum$_{n<2^lambd
 no restatement found after Bourgain arXiv:1112.1423 (2011); the absence of any improvement among 50 citing works is the evidence.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+There are absolute, effective constants \(c>0\) and \(\lambda_0\) such that for \(\lambda\ge\lambda_0\)
+\[
+\max_{A\subseteq\{0,\dots,\lambda-1\}}\Big|\sum_{n<2^\lambda}\mu(n)w_A(n)\Big|\le2^\lambda\exp\big(-c\sqrt\lambda/(\log\lambda)^2\big).
+\]
+So the saving \(2^{-\lambda^{1/10}}\) in (0.3) can be replaced by \(2^{-\lambda^\theta}\) for every \(\theta<1/2\). Combined with a bound of Banks and Shparlinski, the saving improves to \(\exp(-c\sqrt\lambda/(\log\lambda)^{3/2})\), with constants not claimed to be effective.
+
+The low-weight range is a small upgrade of Green's argument; the new part is the treatment of the high-weight Walsh functions. Exponents \(\theta\ge1/2\) remain open; a uniform saving with \(\theta>3/5\) would improve the Vinogradov--Korobov bound for the Mertens function.
+
+The proof is written up in the paper ``M\"obius--Walsh correlation bounds with every exponent below one half'' (20 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

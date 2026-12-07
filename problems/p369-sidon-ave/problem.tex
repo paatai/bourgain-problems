@@ -79,28 +79,15 @@ Problem~10.3 is stated in Bourgain--Lewko, Ann.\ Inst.\ Fourier 67 (2017), arXiv
 
 \textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-\texttt{source/targets/sidon-ave/AUDIT.md} records the status PROVED. The hostile audit is valid, with eleven minor fixes, and the blind reconstruction is valid. The literal Problem~10.3 has a negative answer.
-
-\begin{theorem}
-For every \(n\ge 2\) there is a real orthonormal system of \(n\) functions, bounded by \(\sqrt{2}\), satisfying the \(\psi_2\) condition with constant \(4/\sqrt{3}\), and vectors in a unit ball of \(\ell_\infty^m\) with \(m\le n\), such that the best reverse constant is at least
+Problem~10.3 as stated has a negative answer. For every \(n\ge2\) there are a real orthonormal system \(\phi_1,\dots,\phi_n\) with \(\|\phi_j\|_\infty\le\sqrt2\) that satisfies the \(\psi_2\) condition with constant \(4/\sqrt3\), for real and for complex coefficients, and vectors \(x_1,\dots,x_n\) in the unit ball of real \(\ell_\infty^m\), \(m\le n\), such that
 \[
-0.08385\sqrt{\log_2 n}\ge 0.1007\sqrt{\ln n}.
+\mathbb{E}\Big\|\sum_jr_jx_j\Big\|\ge\max\big\{1,\ 0.08385\sqrt{\log_2n}\big\}\int\Big\|\sum_j\phi_jx_j\Big\|\,d\mu ;
 \]
-The complex form of the same system has \(\psi_2\) constant \(\sqrt{128/15}\). No finite \(K(C,M)\) works for all \(n\) and all normed spaces.
-\end{theorem}
+so the best reverse constant is at least \(0.1007\sqrt{\ln n}\), and no constant independent of \(n\) exists. The system consists of independent copies of a stopped random walk, and the failure persists among Sidon systems.
 
-The matching upper bound of order \(\sqrt{\log n}\) is known for this family, and in general one has the following audited bounds. In a Hilbert space, in \(L^p\) for \(1\le p\le 2\), and for scalars, the reverse constant is at most \(\sqrt{2}\,C^2\). On real \(\ell_\infty^m\) it is at most \(2C^2\sqrt{\ln(2m)}\), which is sharp in \(m\) up to the constant because of the theorem above. For a general normed space,
-\[
-K_n(C,M)\le\min\Big(M\sqrt{n},\ 2C^2\sqrt{(n+1)\ln 2}\Big)
-\]
-in the real case, and with \(4C^2\) in place of \(2C^2\) in the complex case. The conjecture that the true order is \(\sqrt{\log n}\) for every system is stated in the write-up and is not proved.
+Conversely, the reverse inequality holds with constant \(\sqrt2\,C^2\) for scalars, Hilbert spaces and \(L^p\), \(p\le2\), and with constant \(2C^2\sqrt{\ln2m}\) in real \(\ell_\infty^m\), which is sharp up to a constant factor. Open: whether Rademacher--Sidon systems have Sidon two- or three-fold tensors, and the weaker converses of the inequality related to that question; also whether the reverse constant is \(O(\sqrt{\log n})\) for every system.
 
-\paragraph{Sketch.}
-The system is a sequence of independent copies of a stopped random walk, tested against a Walsh--Hadamard matrix of signs, with the vectors equal to the coordinate basis of \(\ell_\infty^m\). The \(\psi_2\) bound and orthonormality are computed directly. The Rademacher side sees the \(\ell_\infty\) norm of a random sign vector, of size about \(\sqrt{\log m}\), while the orthonormal side stays bounded. A second proof, also audited, derives a qualitative negative answer from the non-Sidon \(\psi_2\) systems already constructed by Bourgain and Lewko: a uniform reverse inequality would force every bounded \(\psi_2\) orthonormal system to be Sidon.
-
-The failure persists inside systems that are Sidon for real coefficients, with Sidon constant \(1\). The weaker converses that would bear on the two-fold and three-fold tensor question are formulated in the notes and left open. The deduction ``a negative answer to Problem~10.3 kills the tensor question'' is false, because that deduction used the literal inequality in the wrong direction.
-
-The TeX of a write-up is \texttt{source/paper/sidon\_ave/sidon\_ave.tex}. No compiled PDF of that write-up is in the snapshot. The constants above are those certified in \texttt{AUDIT.md}, after the minor fixes (in particular the constant \(0.08385\), not a larger provisional value).
+The proof is written up in the paper ``Rademacher averages cannot be uniformly dominated by bounded subgaussian orthonormal averages'' (12 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.

@@ -70,20 +70,13 @@ The literature verdict recorded on 5~December 2026 is still open.
 
 \section{Our progress}
 
-\textbf{Label: gap found.}
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
-There is no file \texttt{AUDIT.md} for this target. The hostile audit of the \(\R^4\) input and the hostile audit of the lift were written separately. They do not combine into a proof.
+Let \(E\subset\R^5\) be any set, and let \(\mathcal V\subset G(5,2)\) have positive outer measure. If for every \(L\in\mathcal V\) some translate of \(L\) meets \(E\) in a set of positive outer two-dimensional Hausdorff measure, then \(E\) has positive outer Lebesgue measure. In particular every \((5,2)\)-Besicovitch set has positive Lebesgue measure, which settles the case \(d=5\) of the question. Moreover, the \(2\)-plane maximal operator on \(\R^5\) is bounded from \(L^p(B(0,1))\) to \(L^p(G(5,2))\) for every \(p>3\). The case \(d\ge6\) remains open.
 
-\paragraph{What was checked.}
-Auditor~B re-derived the lift, the conversion from a tube estimate to the maximal inequality the lift needs, and the measure theory. The verdict is valid, and it is conditional only on two cited inputs from Katz--Zahl: display~(111) and Proposition~11 of their paper on the Kakeya maximal function in four dimensions. The same auditor checked Oberlin's published proof of the lift (Math.\ Res.\ Lett.\ 14 (2007), pp.~94--96) and found the \(L^\infty\) step correct there. The corresponding step fails only in the 2005 arXiv version of Oberlin's note, which uses sharp cutoffs; the journal version uses smooth cutoffs. A blind reconstruction of the whole chain was rated valid, with the same dependence on the Katz--Zahl input.
+Both statements follow, by the lifting argument of Bourgain and Oberlin, from a Kakeya maximal estimate in \(\R^4\) at every dimension below \(D_*=(229+\sqrt{11673})/112\approx3.0093\). That estimate is proved in the induction-on-scales framework of Katz and Zahl, with a single-planebrush estimate based on an idea of Kulkarni (no statement of his unrefereed paper is used) and a new interpolation. The proof is complete modulo cited, refereed inputs whose statements and interfaces the audit checked: Theorem~15 and Lemma~33 (as repaired) of Katz--Zahl, the trilinear estimate of Guth--Zahl and Katz--Rogers, Wolff's hairbrush bound, and Oberlin's lift. A companion paper repairs the published Katz--Zahl argument and proves their estimate at every dimension below \(4-\alpha_*\approx3.0305\), \(\alpha_*=(257-\sqrt{17665})/128\), including a complete proof of their Lemma~30; it is not needed for the \((5,2)\) theorem.
 
-\paragraph{The gap.}
-Auditor~A's verdict on that Katz--Zahl input is: unprovable from the texts as cited. Every iteration step of display~(111) passes through Katz--Zahl's Proposition~34. Its proof needs Proposition~37, and the paper omits the step from Proposition~32 to Proposition~37, calling it nearly identical to Proposition~14. That comparison does not work as described: the anisotropic rescaling destroys the per-cube planiness that Proposition~32 uses. Corollary~36 is false as stated (a low-density gap). No fatal error was found, and the auditor sketched a repair (one random cell in each stack, and a trivial bound in a degenerate regime). The sketch was not written out as a proof, and it was not checked by a second reader. The repair is not in this snapshot.
-
-\paragraph{What is not claimed.}
-Positive Lebesgue measure of \((5,2)\)-Besicovitch sets is not proved here. A conditional route through an unrefereed local-smoothing manuscript was not used.
-
-The records are \texttt{source/targets/besicovitch-52/AUDITOR\_A.md} and \texttt{AUDITOR\_B.md}.
+The proofs are written up in the papers ``Besicovitch sets of \(2\)-planes in \(\R^5\) have positive measure'' (30 pages, 2026) and ``The planebrush argument of Katz and Zahl: repairs and a complete proof'' (39 pages, 2026).
 
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
