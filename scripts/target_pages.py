@@ -9,6 +9,7 @@ from __future__ import annotations
 
 # short strings for the README column. They use the four allowed labels.
 OUR = {
+    "P389": "verified (passed hostile audit and blind reconstruction): the exponent 2/5 improves to 4/9 for every fixed alpha_2 and almost every alpha_3; the optimal exponent 1 (known under Lindelof) remains open",
     "P228": "verified (passed hostile audit and blind reconstruction): Proposition 8 for every q and Theorem 11 for arbitrary D hold for every finite A in C, with no degree dependence; a routine consequence of the weak polynomial Freiman-Ruzsa theorem (the case q = 2 is due to Mudgal); first complete write-up",
     "P238": "verified (passed hostile audit and blind reconstruction): the case n = 2 (two forms, sides at most sqrt p, H_1 H_2 >= p^(1/2+eps)), new when the shorter side is at most p^(1/4); the literal statement with sides up to p fails; general n open",
     "P385": "verified (passed hostile audit and blind reconstruction): constants above 2 (2.0085 to 2.1023) for products whose coefficient mass is not concentrated at the two ends, and for n = 2, 3; for all n the claim is reduced to a combinatorial conjecture; Tang's 2 sqrt n remains the general record",
