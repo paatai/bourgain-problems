@@ -12,18 +12,18 @@ Status disks at the end of each problem line: <img src="assets/status/solved.svg
 | --- | ---: | --- |
 | OPEN | 156 | PDF |
 | PARTIALLY SOLVED IN THE LITERATURE | 69 | PDF |
-| UNCLEAR | 22 | PDF |
+| UNCLEAR | 20 | PDF |
 | PARTIALLY SOLVED IN THIS REPO | 23 | PDF |
 | SOLVED IN THIS REPO | 19 | PDF |
-| SOLVED IN THE LITERATURE | 138 | citation only |
+| SOLVED IN THE LITERATURE | 140 | citation only |
 | EXCLUDED | 2 | not worked |
 | Total | 429 | |
 
 Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green disks (a full solution or disproof that passed a hostile audit and a blind reconstruction) and PARTIALLY SOLVED IN THIS REPO the half disks (audited partial progress). These problems are not counted again in OPEN, PARTIALLY SOLVED IN THE LITERATURE or UNCLEAR, which are the literature verdicts of the remaining problems with a sheet (red disks). SOLVED IN THE LITERATURE counts the yellow disks.
 
-Problem PDFs in this commit: **289**.
+Problem PDFs in this commit: **287**.
 
-Sheets with no work in this collection: **247** (our progress: No progress yet.).
+Sheets with no work in this collection: **245** (our progress: No progress yet.).
 
 Sheets where this collection has a recorded argument, newest first (date: when the result shown was recorded in the project's audit records, Pacific time):
 
@@ -83,9 +83,9 @@ Sheets where this collection has a recorded argument, newest first (date: when t
 - [Banach spaces and functional analysis](#banach-spaces-and-functional-analysis) (12)
 - [Convex and metric geometry](#convex-and-metric-geometry) (11)
 - [Complex analysis](#complex-analysis) (8)
-- [Operator theory](#operator-theory) (3)
+- [Operator theory](#operator-theory) (2)
 - [Probability](#probability) (2)
-- [Combinatorics, Boolean analysis, and theoretical computer science](#combinatorics-boolean-analysis-and-theoretical-computer-science) (15)
+- [Combinatorics, Boolean analysis, and theoretical computer science](#combinatorics-boolean-analysis-and-theoretical-computer-science) (14)
 - [Real analysis](#real-analysis) (1)
 - [Other](#other) (2)
 
@@ -408,7 +408,6 @@ Status in the tables is the literature verdict. Our progress is work recorded in
 | --- | --- | --- | ---: | --- | --- | :---: |
 | [P027](problems/p027-operators-b-l2-extend-c-t/problem.pdf) | [operators A → B(ℓ²) extend to C(𝕋)?](problems/p027-operators-b-l2-extend-c-t/problem.pdf) | [Bourgain, Acta Math. 152 (1984)](problems/p027-operators-b-l2-extend-c-t/problem.pdf) | [1984](problems/p027-operators-b-l2-extend-c-t/problem.pdf) | [UNCLEAR](problems/p027-operators-b-l2-extend-c-t/problem.pdf) | [No progress yet.](problems/p027-operators-b-l2-extend-c-t/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P060](problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf) | [infinite-dimensional restricted invertibility](problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf) | [Bourgain–Tzafriri, Israel J. Math. 57 (1987)](problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf) | [1987](problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf) | [UNCLEAR (formulation-dependent)](problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf) | [No progress yet.](problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
-| [P079](problems/p079-pietsch-s-entropy-duality-conjecture/problem.pdf) | [Pietsch's entropy-duality conjecture](problems/p079-pietsch-s-entropy-duality-conjecture/problem.pdf) | [Bourgain et al., LNM 1376 (1989)](problems/p079-pietsch-s-entropy-duality-conjecture/problem.pdf) | [1989](problems/p079-pietsch-s-entropy-duality-conjecture/problem.pdf) | [UNCLEAR (claimed NO, unrefereed Sep 2026) (claimed answer)](problems/p079-pietsch-s-entropy-duality-conjecture/problem.pdf) | [No progress yet.](problems/p079-pietsch-s-entropy-duality-conjecture/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 
 ## Probability
 
@@ -421,7 +420,6 @@ Status in the tables is the literature verdict. Our progress is work recorded in
 
 | ID | Title | Source | Year | Status | Our progress | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 | --- | --- | --- | ---: | --- | --- | :---: |
-| [P081](problems/p081-combinatorial-dual-separation-l-n-l1-n/problem.pdf) | [combinatorial dual separation in ℓ∞^n / ℓ1^n](problems/p081-combinatorial-dual-separation-l-n-l1-n/problem.pdf) | [Bourgain et al., LNM 1376 (1989)](problems/p081-combinatorial-dual-separation-l-n-l1-n/problem.pdf) | [1989](problems/p081-combinatorial-dual-separation-l-n-l1-n/problem.pdf) | [UNCLEAR (claimed NO, same preprint) (claimed answer)](problems/p081-combinatorial-dual-separation-l-n-l1-n/problem.pdf) | [No progress yet.](problems/p081-combinatorial-dual-separation-l-n-l1-n/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P098](problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf) | [covering diameter-1 sets by diameter-1 balls: exponential base](problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf) | [Bourgain–Lindenstrauss, LNM 1469 (1991)](problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf) | [1991](problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf) | [OPEN](problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf) | [No progress yet.](problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P248](problems/p248-uniform-expansion-sl-n-z-qz-arbitrary-generators/problem.pdf) | [uniform expansion of SL_n(Z/qZ), arbitrary generators](problems/p248-uniform-expansion-sl-n-z-qz-arbitrary-generators/problem.pdf) | [Bourgain–Varjú, Invent. Math. 188 (2012)](problems/p248-uniform-expansion-sl-n-z-qz-arbitrary-generators/problem.pdf) | [2010](problems/p248-uniform-expansion-sl-n-z-qz-arbitrary-generators/problem.pdf) | [OPEN](problems/p248-uniform-expansion-sl-n-z-qz-arbitrary-generators/problem.pdf) | [No progress yet.](problems/p248-uniform-expansion-sl-n-z-qz-arbitrary-generators/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P251](problems/p251-explicit-rip-matrices-beyond-square-root-barrier/problem.pdf) | [Explicit RIP matrices beyond the square-root barrier](problems/p251-explicit-rip-matrices-beyond-square-root-barrier/problem.pdf) | [Bourgain et al., Duke Math. J. 159 (2011)](problems/p251-explicit-rip-matrices-beyond-square-root-barrier/problem.pdf) | [2010](problems/p251-explicit-rip-matrices-beyond-square-root-barrier/problem.pdf) | [PARTIALLY SOLVED (claimed)](problems/p251-explicit-rip-matrices-beyond-square-root-barrier/problem.pdf) | [No progress yet.](problems/p251-explicit-rip-matrices-beyond-square-root-barrier/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
@@ -622,6 +620,7 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 | ID | Title | Source | Year | Solution | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 | --- | --- | --- | ---: | --- | :---: |
 | P055 | Halmos similarity problem | Bourgain, Israel J. Math. 54 (1986) | 1986 | [Pisier, J. Amer. Math. Soc. 10 (1997)](https://doi.org/10.1090/s0894-0347-97-00227-0) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
+| P079 | Pietsch's entropy-duality conjecture | Bourgain et al., LNM 1376 (1989) | 1989 | [Counterexamples to the duality conjecture for metric entropy (preprint, 24 Sep 2026)](https://doi.org/10.83295/kwfb-vmtv), Thm 1.1 (audited by this project; Lean proof replayed) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P096 | Bourgain–Tzafriri conjecture (⇔ Kadison–Singer) | Bourgain–Tzafriri, J. Reine Angew. Math. 420 (1991) | 1991 | [Marcus–Spielman–Srivastava, Ann. of Math. 182 (2015)](https://doi.org/10.4007/annals.2015.182.1.8) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P097 | paving for Hankel/Laurent operators | Bourgain–Tzafriri, J. Reine Angew. Math. 420 (1991) | 1991 | [Marcus–Spielman–Srivastava 2015](https://doi.org/10.4007/annals.2015.182.1.8) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 
@@ -638,6 +637,7 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 | ID | Title | Source | Year | Solution | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 | --- | --- | --- | ---: | --- | :---: |
 | P016 | complete-graph L^1 cutoff for repeated averages | none (process attributed to Bourgain in arXiv:2205.04535) | 1982 | [Chatterjee-Diaconis-Sly-Zhang, Ann. Probab. 50 (2022)](https://doi.org/10.1214/21-aop1526), [arXiv:1911.02756](https://arxiv.org/abs/1911.02756) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
+| P081 | combinatorial dual separation in ℓ∞^n / ℓ1^n | Bourgain et al., LNM 1376 (1989) | 1989 | [Counterexamples to the duality conjecture for metric entropy (preprint, 24 Sep 2026)](https://doi.org/10.83295/kwfb-vmtv), Cor. 3.3 and Sec. 5 (consequence audited by this project) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P172 | Erdős distinct distances | Bourgain–Katz–Tao, GAFA 14 (2004) | 2003 | [Guth–Katz, Ann. of Math. 181 (2015)](https://doi.org/10.4007/annals.2015.181.1.2) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P201 | uniform expansion of SL_2(Z/qZ), composite q | Bourgain–Gamburd, C. R. Math. Acad. Sci. Paris 342 (2006) | 2006 | [Bourgain-Varju, Invent. Math. 188 (2012)](https://doi.org/10.1007/s00222-011-0345-4) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P229 | Bernoulli singularity probability (1/2+o(1))^n | Bourgain–Vu–Wood, J. Funct. Anal. 258 (2010) | 2009 | [Tikhomirov, Ann. Math. 191 (2020)](https://doi.org/10.4007/annals.2020.191.2.6) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
