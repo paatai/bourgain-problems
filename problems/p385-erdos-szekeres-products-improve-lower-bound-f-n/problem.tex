@@ -77,7 +77,12 @@ whether f(n)/$\sqrt{}$n $\to{}$ $\infty{}$, and the true growth rate. Upper boun
 Tang (2026), quoted above. A constant-factor improvement leaves the growth question open.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Write \(P(z)=\prod_{i=1}^n(1-z^{a_i})=\sum_{k=0}^Nc_kz^k\), \(M=\max_{|z|=1}|P(z)|\), and let \(\sigma^2=\sum_k|c_k|^2(1-2k/N)^2\big/\sum_k|c_k|^2\in[0,1]\) be the weighted share of the coefficient mass near the two ends. A stability form of the inequality \(\|p\|_2^2\le\frac12\|p\|_\infty^2\) of O'Hara and Rodriguez holds for every polynomial \(p\) with all zeros on the unit circle: \(\|p\|_2^2/\|p\|_\infty^2\le F(\sigma^2)\), where \(F(s)=\beta/(\pi(1+s))\) and \(\sin\beta=\frac{1-s}{1+s}\beta\); \(F(s)<1/2\) for \(s<1\). (The unweighted share \(2|c_0|^2/\|p\|_2^2\) does not work.) Combined with Tang's lower bound for \(\|P\|_2\), this gives \(M\ge c\sqrt n\) with interval-certified constants \(c=2.1023\) when \(\sigma^2\le1/3\), \(2.0336\) when \(\sigma^2\le1/2\) and \(2.0085\) when \(\sigma^2\le2/3\). Every minimizer found numerically for \(n\le7\) has \(\sigma^2\le5/9\) (numerical evidence).
+
+Consequently \(f(n)\ge2.0085\sqrt n\) for \(n=2\) and \(n=3\), and for every \(n\) under a combinatorial conjecture: for \(n\ge3\), every product with \(\|P\|_2^2\le\frac52n\) has \(\sigma^2\le2/3\) (it holds at \(n=3\), in exhaustive searches for \(n\le10\), and in larger adversarial searches). The general record \(f(n)\ge2\sqrt n\) of Tang is not improved unconditionally.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

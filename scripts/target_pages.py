@@ -9,6 +9,7 @@ from __future__ import annotations
 
 # short strings for the README column. They use the four allowed labels.
 OUR = {
+    "P385": "verified (passed hostile audit and blind reconstruction): constants above 2 (2.0085 to 2.1023) for products whose coefficient mass is not concentrated at the two ends, and for n = 2, 3; for all n the claim is reduced to a combinatorial conjecture; Tang's 2 sqrt n remains the general record",
     "P063": "verified (passed hostile audit and blind reconstruction): a sufficient condition for C^2 alpha, and a C^infinity alpha that is exceptional on no interval but fails the compactness property; the characterization for smooth alpha is open",
     "P024": "verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d); exact exponent open",
     "P057": "verified (passed hostile audit and blind reconstruction): three differences suffice for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3; 4 suffice on [6, 48/5), 5 on [48/5, 15), floor(p/3)+1 for every p >= 12",
