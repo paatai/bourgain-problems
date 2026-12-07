@@ -11,7 +11,7 @@ from __future__ import annotations
 OUR = {
     "P063": "verified (passed hostile audit and blind reconstruction): a sufficient condition for C^2 alpha, and a C^infinity alpha that is exceptional on no interval but fails the compactness property; the characterization for smooth alpha is open",
     "P024": "verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d); exact exponent open",
-    "P057": "verified (passed hostile audit and blind reconstruction): three differences suffice for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3",
+    "P057": "verified (passed hostile audit and blind reconstruction): three differences suffice for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3; 4 suffice on [6, 48/5), 5 on [48/5, 15), floor(p/3)+1 for every p >= 12",
     "P083": "verified (passed hostile audit and blind reconstruction): the constant is of exact order log K",
     "P092": "verified (passed hostile audit and blind reconstruction): (5,2)-Besicovitch sets have positive measure; d >= 6 open",
     "P127": "verified (passed hostile audit and blind reconstruction): the conjecture is false",

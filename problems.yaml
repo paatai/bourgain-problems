@@ -642,7 +642,8 @@ problems:
   status: OPEN
   status_label: OPEN
   our_progress: 'verified (passed hostile audit and blind reconstruction): three differences suffice for
-    2 <= p < 6, so Bourgain''s count is not sharp for any p >= 3'
+    2 <= p < 6, so Bourgain''s count is not sharp for any p >= 3; 4 suffice on [6, 48/5), 5 on [48/5,
+    15), floor(p/3)+1 for every p >= 12'
   slug: translation-invariant-forms-j-q-needed-q
   pdf: problems/p057-translation-invariant-forms-j-q-needed-q/problem.pdf
   solution: ''

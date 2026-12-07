@@ -7,7 +7,7 @@
 # in the literature); OPEN, PARTIALLY SOLVED or UNCLEAR -> red (still open). Update this file when a result passes
 # (or fails) its audit, then run scripts/render_readme.py.
 solved:
-  P057: three differences suffice in L^p for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3
+  P057: three differences suffice in L^p for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3; for larger p, 4 suffice on [6, 48/5), 5 on [48/5, 15) and floor(p/3)+1 for every p >= 12
   P083: the constant in Bourgain's multi-frequency lemma is of exact order log K
   P129: the free Gaussian measure is quasi-invariant, locally in time, under focusing 1D NLS for every p >= 6, with an explicit density
   P127: the ABGHV conjecture b_0(E) ~ log(1/por E) is false
