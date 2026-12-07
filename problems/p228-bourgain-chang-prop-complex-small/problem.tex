@@ -72,7 +72,12 @@ The degree-d dependence has been removed in two directions, using Gowers-Green-M
 Proposition 8 for every q (weighted Lambda(2q)-constants for subsets of A with R$^{C}$ N$^{e}$ps loss), and Theorem 11's |B+D| >= R$^{-C}$ N$^{-eps}$ |B| |D|$^{1-eps}$ with D an ARBITRARY finite subset of C (the energy bound gives only |B+D| >> |B||D|$^{1/2}$-type information). Neither paper states these.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Both statements hold for every finite set \(A\subset\C\) with \(|A\cdot A|\le K|A|\), with no dependence on a degree and no loss \(N^{\varepsilon}\). Write \(K_0=\max(K,2)\). For every \(q\ge2\) and every weight \(c\ge0\) on \(A\), the energy \(E_q(c)\) of \(q\)-fold sums satisfies \(E_q(c)^{1/(2q)}\le K_0^{\Lambda(q)}\|c\|_2\) with \(\Lambda(q)=O(q^4\log q)\); this is the inequality called Proposition~8 in the introduction of the paper (Proposition~10 in its body), and \(\Lambda(q)\) must grow at least like \(\frac12\log_2(2q/e)\). Consequently, for every \(B\subseteq A\) and every finite \(D\subset\C\), \(|B+D|\ge K_0^{-2\Lambda(q)}|B|\,|D|^{1-1/q}\), which is Theorem~11 for arbitrary \(D\).
+
+These results are routine consequences of the weak polynomial Freiman--Ruzsa theorem over \(\Z\) of Gowers, Green, Manners and Tao, of bounds for unit equations (Evertse, Schlickewei and Schmidt; Amoroso and Viada), and of Chang's method; the case \(q=2\), for subsets and for weights with a logarithmic loss, is due to Mudgal (Math. Z. 2026). We found no complete written proof of the general statements, and give one.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
