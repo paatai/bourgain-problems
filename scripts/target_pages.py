@@ -17,7 +17,7 @@ OUR = {
     "P127": "verified (passed hostile audit and blind reconstruction): the conjecture is false",
     "P129": "verified (passed hostile audit and blind reconstruction): quasi-invariant, locally in time, for every p >= 6, with an explicit density",
     "P179": "verified (passed hostile audit and blind reconstruction): the minimizers are relatively compact in W^{1,3/2} as eps -> 0, up to the boundary",
-    "P181": "verified (passed hostile audit and blind reconstruction): OP 4 reduces to the potential term, and the modulus is bounded in H^1 up to the boundary for two classes of data (axially symmetric phase perturbations on solids of revolution; two singular points with bounded phase on uniformly convex domains); general data open",
+    "P181": "verified (passed hostile audit and blind reconstruction): OP 4 reduces to the potential term, and the modulus is bounded in H^1 up to the boundary for two classes of data (axially symmetric phase perturbations on solids of revolution; every datum with two singular points in the class R_0 on strictly convex smooth domains); general data open",
     "P212": "verified (passed hostile audit and blind reconstruction): r(n) = max(n#n, n+1), reducing the problem to the classical invariant n#n",
     "P213": "verified (passed hostile audit and blind reconstruction), partial answers only",
     "P252": "verified (passed hostile audit and blind reconstruction): c_0 <= 1/2; c_0 = 1/2 is conditional on Lewko's sharp prime-field Szemeredi--Trotter theorem (arXiv:2609.27023v3)",
