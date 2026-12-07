@@ -10,20 +10,20 @@ Status disks at the end of each problem line: <img src="assets/status/solved.svg
 
 | Status | Problems | Sheet |
 | --- | ---: | --- |
-| OPEN | 156 | PDF |
+| OPEN | 155 | PDF |
 | PARTIALLY SOLVED IN THE LITERATURE | 69 | PDF |
 | UNCLEAR | 20 | PDF |
 | PARTIALLY SOLVED IN THIS REPO | 23 | PDF |
 | SOLVED IN THIS REPO | 19 | PDF |
-| SOLVED IN THE LITERATURE | 140 | citation only |
+| SOLVED IN THE LITERATURE | 141 | citation only |
 | EXCLUDED | 2 | not worked |
 | Total | 429 | |
 
 Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green disks (a full solution or disproof that passed a hostile audit and a blind reconstruction) and PARTIALLY SOLVED IN THIS REPO the half disks (audited partial progress). These problems are not counted again in OPEN, PARTIALLY SOLVED IN THE LITERATURE or UNCLEAR, which are the literature verdicts of the remaining problems with a sheet (red disks). SOLVED IN THE LITERATURE counts the yellow disks.
 
-Problem PDFs in this commit: **287**.
+Problem PDFs in this commit: **286**.
 
-Sheets with no work in this collection: **245** (our progress: No progress yet.).
+Sheets with no work in this collection: **244** (our progress: No progress yet.).
 
 Sheets where this collection has a recorded argument, newest first (date: when the result shown was recorded in the project's audit records, Pacific time):
 
@@ -80,7 +80,7 @@ Sheets where this collection has a recorded argument, newest first (date: when t
 - [Number theory](#number-theory) (72)
 - [Ergodic theory](#ergodic-theory) (15)
 - [Additive combinatorics](#additive-combinatorics) (18)
-- [Banach spaces and functional analysis](#banach-spaces-and-functional-analysis) (12)
+- [Banach spaces and functional analysis](#banach-spaces-and-functional-analysis) (11)
 - [Convex and metric geometry](#convex-and-metric-geometry) (11)
 - [Complex analysis](#complex-analysis) (8)
 - [Operator theory](#operator-theory) (2)
@@ -370,7 +370,6 @@ Status in the tables is the literature verdict. Our progress is work recorded in
 | [P040](problems/p040-bclt-memoir-open-problems/problem.pdf) | [BCLT Memoir §11 open problems](problems/p040-bclt-memoir-open-problems/problem.pdf) | [Bourgain et al., Mem. Am. Math. Soc. 322 (1985)](problems/p040-bclt-memoir-open-problems/problem.pdf) | [1985](problems/p040-bclt-memoir-open-problems/problem.pdf) | [PARTIALLY SOLVED (part claimed)](problems/p040-bclt-memoir-open-problems/problem.pdf) | [No progress yet.](problems/p040-bclt-memoir-open-problems/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P047](problems/p047-cotype-finite-cotype-d2/problem.pdf) | [cotype / finite cotype of A(D²)*](problems/p047-cotype-finite-cotype-d2/problem.pdf) | [Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)](problems/p047-cotype-finite-cotype-d2/problem.pdf) | [1985](problems/p047-cotype-finite-cotype-d2/problem.pdf) | [OPEN](problems/p047-cotype-finite-cotype-d2/problem.pdf) | [No progress yet.](problems/p047-cotype-finite-cotype-d2/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P076](problems/p076-finite-dimensional-p-problem/problem.pdf) | [finite-dimensional P_λ problem](problems/p076-finite-dimensional-p-problem/problem.pdf) | [Bourgain, Israel J. Math. 68 (1989)](problems/p076-finite-dimensional-p-problem/problem.pdf) | [1989](problems/p076-finite-dimensional-p-problem/problem.pdf) | [OPEN (famous; = P018)](problems/p076-finite-dimensional-p-problem/problem.pdf) | [No progress yet.](problems/p076-finite-dimensional-p-problem/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
-| [P080](problems/p080-similar-asymptotics-e-k-u-e-k-u-symmetric-norms/problem.pdf) | [similar asymptotics of e_k(u), e_k(u*) in symmetric norms](problems/p080-similar-asymptotics-e-k-u-e-k-u-symmetric-norms/problem.pdf) | [Bourgain et al., LNM 1376 (1989)](problems/p080-similar-asymptotics-e-k-u-e-k-u-symmetric-norms/problem.pdf) | [1989](problems/p080-similar-asymptotics-e-k-u-e-k-u-symmetric-norms/problem.pdf) | [OPEN](problems/p080-similar-asymptotics-e-k-u-e-k-u-symmetric-norms/problem.pdf) | [No progress yet.](problems/p080-similar-asymptotics-e-k-u-e-k-u-symmetric-norms/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P217](problems/p217-long-lubotzky-reid-conjecture/problem.pdf) | [Long–Lubotzky–Reid conjecture](problems/p217-long-lubotzky-reid-conjecture/problem.pdf) | [Bourgain–Gamburd, C. R. Math. Acad. Sci. Paris 346 (2008)](problems/p217-long-lubotzky-reid-conjecture/problem.pdf) | [2008](problems/p217-long-lubotzky-reid-conjecture/problem.pdf) | [PARTIALLY SOLVED](problems/p217-long-lubotzky-reid-conjecture/problem.pdf) | [No progress yet.](problems/p217-long-lubotzky-reid-conjecture/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 
 ## Convex and metric geometry
@@ -588,6 +587,7 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 | P033 | three-space problem for L¹ | Bourgain, Proc. Int. Congr. Math., Warszawa (1984) | 1984 | [Talagrand, J. Amer. Math. Soc. 3 (1990)](https://doi.org/10.1090/S0894-0347-1990-1013926-7) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P038 | BCLT: unique unconditional basis passes from X to c0(X) | Bourgain et al., Mem. Am. Math. Soc. 322 (1985) | 1985 | [Casazza–Kalton](https://arxiv.org/abs/math/9811145), [arXiv:math/9811145](https://arxiv.org/abs/math/9811145) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P039 | BCLT spreading-model problem (Memoir Problem 11.6) | Bourgain et al., Mem. Am. Math. Soc. 322 (1985) | 1985 | [Albiac–Ansorena](https://arxiv.org/abs/2603.07324), [arXiv:2603.07324](https://arxiv.org/abs/2603.07324) (2026) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
+| P080 | similar asymptotics of e_k(u), e_k(u*) in symmetric norms | Bourgain et al., LNM 1376 (1989) | 1989 | [Counterexamples to the duality conjecture for metric entropy (preprint, 24 Sep 2026)](https://doi.org/10.83295/kwfb-vmtv), Cor. 3.3 and (5.4)-(5.7) (consequence audited by this project) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P177 | Bourgain's point–line conjecture in ℝ³ | none (question recorded in Croot–Lev, AIM problem list 2004) | 2004 | [Guth–Katz](https://doi.org/10.1016/j.aim.2010.05.015), [arXiv:0812.1043](https://arxiv.org/abs/0812.1043); [Elekes–Kaplan–Sharir](https://doi.org/10.1016/j.jcta.2010.11.008), [arXiv:0905.1583](https://arxiv.org/abs/0905.1583) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 
 ### Convex and metric geometry
