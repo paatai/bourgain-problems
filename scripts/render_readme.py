@@ -232,11 +232,12 @@ def main() -> None:
     for area in ordered:
         lines.append(f"- [{area}](#{anchor(area)}) ({len(by_area[area])})")
     lines.append("")
+    worked = sorted(p["id"] for p in attacked)
     lines.append(
         "Status in the tables is the literature verdict. "
         "Our progress is work recorded in this collection. "
         "A blank attack is the sentence ``No progress yet.'' "
-        "The eight problems that were attacked are P092, P127, P212, P213, P252, P299, P328, P369 and P417. "
+        f"The {len(worked)} problems with recorded work are {', '.join(worked[:-1])} and {worked[-1]}. "
         "Their progress lines use the audit files and do not go beyond them."
     )
     lines.append("")

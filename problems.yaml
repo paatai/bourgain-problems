@@ -277,7 +277,8 @@ problems:
   paper: Bourgain, Ark. Mat. 21 (1983)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d);
+    exact exponent open'
   slug: worst-hilbert-transform-bound-dimension-d
   pdf: problems/p024-worst-hilbert-transform-bound-dimension-d/problem.pdf
   solution: ''
@@ -640,7 +641,8 @@ problems:
   paper: Bourgain, Ann. Inst. Fourier 36 (1986)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): three differences suffice for
+    2 <= p < 6, so Bourgain''s count is not sharp for any p >= 3'
   slug: translation-invariant-forms-j-q-needed-q
   pdf: problems/p057-translation-invariant-forms-j-q-needed-q/problem.pdf
   solution: ''
@@ -926,7 +928,8 @@ problems:
   paper: Bourgain, Publ. Math. IHES 69 (1989)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the constant is of exact order
+    log K'
   slug: bourgain-s-multi-frequency-lemma-sharp-k-depende
   pdf: problems/p083-bourgain-s-multi-frequency-lemma-sharp-k-depende/problem.pdf
   solution: ''
@@ -1025,7 +1028,8 @@ problems:
   paper: Bourgain, GAFA 1 (1991)
   status: OPEN
   status_label: OPEN
-  our_progress: gap found
+  our_progress: 'verified (passed hostile audit and blind reconstruction): (5,2)-Besicovitch sets have
+    positive measure; d >= 6 open'
   slug: besicovitch-52
   pdf: problems/p092-besicovitch-52/problem.pdf
   solution: ''
@@ -1413,7 +1417,7 @@ problems:
   paper: Aleksandrov et al., GAFA 5 (1995)
   status: OPEN
   status_label: OPEN (literature); the roots-of-unity case E_n was settled by Vymenets (1995)
-  our_progress: verified (passed hostile audit and blind reconstruction)
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the conjecture is false'
   slug: abghv-interp
   pdf: problems/p127-abghv-interp/problem.pdf
   solution: ''
@@ -1435,7 +1439,8 @@ problems:
   paper: Bourgain, The Gelfand Mathematical Seminars, 1993-1995 (1996)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): quasi-invariant, locally in
+    time, for every p >= 6, with an explicit density'
   slug: gelfand-local-quasi-invariance-free-gaussian-mea
   pdf: problems/p129-gelfand-local-quasi-invariance-free-gaussian-mea/problem.pdf
   solution: ''
@@ -1987,7 +1992,8 @@ problems:
   paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the minimizers are relatively
+    compact in W^{1,3/2} as eps -> 0, up to the boundary'
   slug: bbm-ihes-open-problem-w-bound-compactness
   pdf: problems/p179-bbm-ihes-open-problem-w-bound-compactness/problem.pdf
   solution: ''
@@ -2009,7 +2015,9 @@ problems:
   paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the modulus is bounded in H^1
+    up to the boundary for axially symmetric data, and the general case reduces to the potential term;
+    general data open'
   slug: h-bound-abs-u-eps-up-boundary-ihes-op
   pdf: problems/p181-h-bound-abs-u-eps-up-boundary-ihes-op/problem.pdf
   solution: ''
@@ -2352,7 +2360,8 @@ problems:
   paper: Bourgain–Brezis, JEMS 9 (2007)
   status: OPEN
   status_label: OPEN
-  our_progress: verified (passed hostile audit and blind reconstruction)
+  our_progress: 'verified (passed hostile audit and blind reconstruction): r(n) = max(n#n, n+1), reducing
+    the problem to the classical invariant n#n'
   slug: bb-singular
   pdf: problems/p212-bb-singular/problem.pdf
   solution: ''
@@ -2792,7 +2801,8 @@ problems:
   paper: Bourgain et al., Duke Math. J. 159 (2011)
   status: OPEN
   status_label: OPEN
-  our_progress: conditional on Lewko's sharp prime-field Szemeredi--Trotter theorem (arXiv:2609.27023v3)
+  our_progress: 'verified (passed hostile audit and blind reconstruction): c_0 <= 1/2; c_0 = 1/2 is conditional
+    on Lewko''s sharp prime-field Szemeredi--Trotter theorem (arXiv:2609.27023v3)'
   slug: bdfkk-c0
   pdf: problems/p252-bdfkk-c0/problem.pdf
   solution: ''
@@ -2903,7 +2913,8 @@ problems:
   paper: Bourgain, J. Anal. Math. 117 (2012)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), via Kittle''s criterion: absolutely
+    continuous for coupling 1/m at every rational energy, m large; general small coupling open'
   slug: c-furstenberg-measure-anderson-bernoulli-small-l
   pdf: problems/p262-c-furstenberg-measure-anderson-bernoulli-small-l/problem.pdf
   solution: ''
@@ -3013,7 +3024,8 @@ problems:
   paper: Bourgain, J. Anal. Math. 119 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): saving exp(-c sqrt(lambda)/(log
+    lambda)^2)'
   slug: moebius-walsh-saving-beyond-lambda
   pdf: problems/p272-moebius-walsh-saving-beyond-lambda/problem.pdf
   solution: ''
@@ -3046,7 +3058,8 @@ problems:
   paper: Bourgain et al., SIAM J. Comput. 41 (2012)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): O(log^2 p) queries suffice
+    (the p^{o(1)} form); the O(log p) form is open'
   slug: hidden-shift-dense-set-p-o-queries
   pdf: problems/p275-hidden-shift-dense-set-p-o-queries/problem.pdf
   solution: ''
@@ -3156,7 +3169,8 @@ problems:
   paper: Bourgain et al., Proc. Steklov Inst. Math. 280 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the authors'' expected improvement
+    carried out (nu^2-2nu-2-2/(nu-3)) and exceeded (nu^2-2nu-2-3/(nu-4))'
   slug: h-range-quadratic-congruence-lemma-nu
   pdf: problems/p285-h-range-quadratic-congruence-lemma-nu/problem.pdf
   solution: ''
@@ -3255,7 +3269,8 @@ problems:
   paper: Bourgain–Kontorovich, Invent. Math. 196 (2014)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the suggested check at q =
+    384 carried out (constant 72), and the optimal constant is 4 (computer-assisted)'
   slug: varju-s-bounded-generation-constant-after-check
   pdf: problems/p294-varju-s-bounded-generation-constant-after-check/problem.pdf
   solution: ''
@@ -3277,7 +3292,9 @@ problems:
   paper: Bourgain et al., J. Anal. Math. 124 (2014)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): for quadratic sigma and nu
+    = 3 the exponent is at most 5/3 (so 2 is never sharp), and at least 1 for nine explicit fields; exact
+    exponent open'
   slug: best-exponent-h-shifted-algebraic-relations
   pdf: problems/p296-best-exponent-h-shifted-algebraic-relations/problem.pdf
   solution: ''
@@ -3288,7 +3305,8 @@ problems:
   paper: Bourgain et al., J. Anal. Math. 124 (2014)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): partial results for shifted
+    cubics'
   slug: which-d-nu-admit-relations-every-sigma
   pdf: problems/p297-which-d-nu-admit-relations-every-sigma/problem.pdf
   solution: ''
@@ -3310,7 +3328,8 @@ problems:
   paper: Bourgain, J. Anal. Math. 124 (2014)
   status: OPEN
   status_label: OPEN (literature); the sharp lower bound is already in the journal version (2014)
-  our_progress: conditional on Bourgain's Proposition 2
+  our_progress: 'verified (passed hostile audit and blind reconstruction): unconditional, with the optimal
+    exponent 1/2 (Bourgain''s Proposition 2 is proved as well)'
   slug: monotone-pnt
   pdf: problems/p299-monotone-pnt/problem.pdf
   solution: ''
@@ -3343,7 +3362,8 @@ problems:
   paper: Bourgain–Burq–Zworski, JEMS 15 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): sharp constant and surfaces
+    of revolution (the sphere case is Kerdelhue 2013); tori T^d, d >= 3, open'
   slug: lipschitz-dependence-propagator-rough-potentials
   pdf: problems/p302-lipschitz-dependence-propagator-rough-potentials/problem.pdf
   solution: ''
@@ -3629,8 +3649,8 @@ problems:
   paper: Bourgain–Kontorovich, arXiv:1310.7190 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: verified (passed hostile audit and blind reconstruction) for the exponent 13/3; the endpoint
-    4+eps is claimed, audit pending
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the full conjecture E(S_N)
+    << N^{4+eps}'
   slug: sl2-energy
   pdf: problems/p328-sl2-energy/problem.pdf
   solution: ''
@@ -4081,7 +4101,8 @@ problems:
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
   status: OPEN
   status_label: OPEN
-  our_progress: verified (passed hostile audit and blind reconstruction)
+  our_progress: 'verified (passed hostile audit and blind reconstruction): negative answer to Problem
+    10.3 as stated; the intended weaker forms are open'
   slug: sidon-ave
   pdf: problems/p369-sidon-ave/problem.pdf
   solution: ''
@@ -4532,7 +4553,9 @@ problems:
   paper: Bourgain et al., Amer. J. Math. 141 (2019)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): r-variational and jump bounds
+    for every p in (1, infinity), using the unrefereed 2026 bound of Mirek, Szarek and Wrobel, whose proof
+    our audit checked'
   slug: discrete-cubes-r-variational-bounds-p-p
   pdf: problems/p410-discrete-cubes-r-variational-bounds-p-p/problem.pdf
   solution: ''
@@ -4598,7 +4621,8 @@ problems:
   paper: Bourgain–Demeter, arXiv:1811.11919 (2018)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): count <= C_k(N^{1/k} + omega(q));
+    the conjecture Q_k(N) <~ N^{1/k} is open'
   slug: lower-exponent-d-q-bourgain-demeter
   pdf: problems/p416-lower-exponent-d-q-bourgain-demeter/problem.pdf
   solution: ''
@@ -4609,7 +4633,8 @@ problems:
   paper: Bourgain–Demeter, LNM 2256 (2020)
   status: OPEN
   status_label: OPEN (literature; n = 3 and n = 4 known)
-  our_progress: claimed, audit pending
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the conjecture holds for every
+    n >= 3'
   slug: siegel-caps
   pdf: problems/p417-siegel-caps/problem.pdf
   solution: ''
