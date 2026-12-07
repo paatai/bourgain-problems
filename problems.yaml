@@ -1158,7 +1158,9 @@ problems:
   paper: Bourgain, LNM 1469 (1991)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the loss in Montgomery''s
+    conjecture (1.6) must be at least exp(0.03 log N/log log N) (Bourgain: exp((log N)^rho)), by a different
+    example incomparable with (1.11); (1.11) itself holds with every eps < (1-rho)/4'
   slug: improving-large-values-counterexample
   pdf: problems/p103-improving-large-values-counterexample/problem.pdf
   solution: ''

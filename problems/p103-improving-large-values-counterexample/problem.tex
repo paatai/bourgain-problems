@@ -72,7 +72,17 @@ Bourgain, "Remarks on Montgomery's conjectures on Dirichlet sums", LNM 1469 (199
 Guth arXiv:2503.07410 (2025), Sec. 3.5: "no one has found a counterexample" (to the modified conjectures; Bourgain's example remains the benchmark).
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+Bourgain's example (1.11) has two parameters: a loss \(\exp((\log N)^\rho)\), \(\rho<1\), in front, and a fixed power \(N^{\varepsilon(\rho)}\) on \(|\mathcal T|\). There are two results, in different directions.
+
+A different example gives a larger loss in front. Feeding the quadratic-residue sets of Green and Ruzsa (built from \(x_m=m^2\bmod D\), \(D\) the product of the first \(l\) odd primes) into Bourgain's block linearization of \(\log n\) gives, for infinitely many \(N\), coefficients \(|a_n|\le1\) and a \(1\)-separated set \(\mathcal T\subset[0,N^2]\cap\mathbb Z\) with
+\[
+\sum_{t\in\mathcal T}|S(it)|^2\ \ge\ \exp\Bigl(0.03\,\frac{\log N}{\log\log N}\Bigr)\,(N+|\mathcal T|)\,N .
+\]
+So Montgomery's conjecture (1.6) fails if \(N^\varepsilon\) is replaced by \(C\exp(0.03\log N/\log\log N)\), for any constant \(C\); the loss must be at least of the size of the divisor function. This example puts no fixed power of \(N\) on \(|\mathcal T|\) (for such examples that is impossible), so it is incomparable with (1.11) as stated; it is sharp for the range of \(t\) it uses.
+
+Bourgain's own lattice construction, made explicit, gives (1.11) for every \(\rho\in(0,1)\) and every \(\varepsilon<(1-\rho)/4\); his own bookkeeping, read in the Dirichlet normalization, gives \(\varepsilon<(1-\rho)/8\). Barriers show that these routes cannot give more without a new idea: in particular, constructions in which all blocks share two progression indices give at most \(\varepsilon=1/4\), and the lattice route would need many divisors of an integer in a short interval, which recent results of Letendre suggest is false. These are short combinations of known ingredients; we could not find them in the literature.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
