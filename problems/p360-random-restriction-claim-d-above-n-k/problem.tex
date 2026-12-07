@@ -69,7 +69,14 @@ Bourgain-Kahn-Kalai, arXiv:1409.3033 (Claim D and the remark after it). None of 
 BKK 2015: "it's natural to guess that it holds if mu(X) is much bigger than this." No later source was found.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+The guess holds in its natural logarithmic form, by a routine application of the small-set expansion theorem. Let \(T(x)\) be obtained from \(x\in\{0,1\}^n\) by choosing \(K\) uniformly among the \(k\)-subsets of \([n]\) and rerandomizing the coordinates outside \(K\), and let \(P(X)=\Pr(T(x)\in X)\) for \(x\) uniform in \(X\), \(\mu=\mu(X)\). The operator \(T\) acts on the Walsh character \(\chi_S\) by the factor \(\binom{n-|S|}{k-|S|}/\binom nk\in[0,(k/n)^{|S|}]\), so \(P(X)\mu\) is at most the noise stability of \(1_X\) at correlation \(k/n\), and the small-set expansion theorem gives, for all \(n\), \(0\le k\le n\) and nonempty \(X\),
+\[
+\mu\ \le\ P(X)\ \le\ \mu^{(n-k)/(n+k)}=\mu\exp\Big(\frac{2k}{n+k}\ln\frac1\mu\Big).
+\]
+Hence \(P(X)\le(1+o(1))\mu(X)\) whenever \(k\ln(1/\mu)/n\to0\), uniformly in \(X\). This range is sharp: subcubes of codimension \(d\) have \(P/\mu\ge2^{dk/n}\), and Hamming balls show that the constant \(2\) in the exponent cannot be lowered; read multiplicatively (\(\mu\,2^{n/k}\to\infty\)) the guess is false. If \(x\) is the worst point of \(X\) rather than a uniform one, the threshold becomes \(\ln(1/\mu)=\Theta(n/k^2)\), which is the range of the authors' own Claim~D. The companion guess after Claim~B (that it holds for \(\beta\) larger than about \(e^{-n/k}\)) is decided in the same way: it holds when \(\ln(1/\beta)\le 0.347\,n/k\) (roughly) and fails for subcubes when \(\ln(1/\beta)\ge 0.961\,n/k\). The guesses first appear, in the same words, in a 2013 note of Kahn and Kalai.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

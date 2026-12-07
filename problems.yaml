@@ -4038,7 +4038,11 @@ problems:
   paper: Bourgain–Kahn–Kalai, arXiv:1409.3033 (2014)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), a routine application of
+    the small-set expansion theorem: for x uniform in X, Pr(T(x) in X) <= mu(X)^((n-k)/(n+k)) = mu(X)
+    exp(2k ln(1/mu)/(n+k)) for all n, k and X, so the guess holds exactly when k ln(1/mu)/n -> 0
+    (sharp, by subcubes and Hamming balls); the worst-case version has threshold ln(1/mu) =
+    Theta(n/k^2)'
   slug: random-restriction-claim-d-above-n-k
   pdf: problems/p360-random-restriction-claim-d-above-n-k/problem.pdf
   solution: ''
