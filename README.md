@@ -12,18 +12,18 @@ Status disks at the end of each problem line: <img src="assets/status/solved.svg
 | --- | ---: | --- |
 | OPEN | 156 | PDF |
 | PARTIALLY SOLVED IN THE LITERATURE | 69 | PDF |
-| UNCLEAR | 23 | PDF |
+| UNCLEAR | 22 | PDF |
 | PARTIALLY SOLVED IN THIS REPO | 23 | PDF |
 | SOLVED IN THIS REPO | 19 | PDF |
-| SOLVED IN THE LITERATURE | 137 | citation only |
+| SOLVED IN THE LITERATURE | 138 | citation only |
 | EXCLUDED | 2 | not worked |
 | Total | 429 | |
 
 Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green disks (a full solution or disproof that passed a hostile audit and a blind reconstruction) and PARTIALLY SOLVED IN THIS REPO the half disks (audited partial progress). These problems are not counted again in OPEN, PARTIALLY SOLVED IN THE LITERATURE or UNCLEAR, which are the literature verdicts of the remaining problems with a sheet (red disks). SOLVED IN THE LITERATURE counts the yellow disks.
 
-Problem PDFs in this commit: **290**.
+Problem PDFs in this commit: **289**.
 
-Sheets with no work in this collection: **248** (our progress: No progress yet.).
+Sheets with no work in this collection: **247** (our progress: No progress yet.).
 
 Sheets where this collection has a recorded argument, newest first (date: when the result shown was recorded in the project's audit records, Pacific time):
 
@@ -81,7 +81,7 @@ Sheets where this collection has a recorded argument, newest first (date: when t
 - [Ergodic theory](#ergodic-theory) (15)
 - [Additive combinatorics](#additive-combinatorics) (18)
 - [Banach spaces and functional analysis](#banach-spaces-and-functional-analysis) (12)
-- [Convex and metric geometry](#convex-and-metric-geometry) (12)
+- [Convex and metric geometry](#convex-and-metric-geometry) (11)
 - [Complex analysis](#complex-analysis) (8)
 - [Operator theory](#operator-theory) (3)
 - [Probability](#probability) (2)
@@ -387,7 +387,6 @@ Status in the tables is the literature verdict. Our progress is work recorded in
 | [P069](problems/p069-isometric-fixed-points-projection-body-map/problem.pdf) | [isometric fixed points of the projection-body map](problems/p069-isometric-fixed-points-projection-body-map/problem.pdf) | [Bourgain–Lindenstrauss, LNM 1317 (1988)](problems/p069-isometric-fixed-points-projection-body-map/problem.pdf) | [1988](problems/p069-isometric-fixed-points-projection-body-map/problem.pdf) | [OPEN](problems/p069-isometric-fixed-points-projection-body-map/problem.pdf) | [No progress yet.](problems/p069-isometric-fixed-points-projection-body-map/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P070](problems/p070-max-banach-mazur-distance-cube/problem.pdf) | [max Banach–Mazur distance to the cube](problems/p070-max-banach-mazur-distance-cube/problem.pdf) | [Bourgain–Szarek, Israel J. Math. 62 (1988)](problems/p070-max-banach-mazur-distance-cube/problem.pdf) | [1988](problems/p070-max-banach-mazur-distance-cube/problem.pdf) | [OPEN (n^{5/8} vs n^{2/3})](problems/p070-max-banach-mazur-distance-cube/problem.pdf) | [No progress yet.](problems/p070-max-banach-mazur-distance-cube/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P110](problems/p110-equal-length-segments-log-factor/problem.pdf) | [equal-length segments: the log factor](problems/p110-equal-length-segments-log-factor/problem.pdf) | [Bourgain–Lindenstrauss, Discrete Comput. Geom. 9 (1993)](problems/p110-equal-length-segments-log-factor/problem.pdf) | [1993](problems/p110-equal-length-segments-log-factor/problem.pdf) | [PARTIALLY SOLVED (dims 3, 4 open)](problems/p110-equal-length-segments-log-factor/problem.pdf) | [No progress yet.](problems/p110-equal-length-segments-log-factor/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
-| [P144](problems/p144-bourgain-zhang-dim-section-inequality/problem.pdf) | [Bourgain–Zhang 2-dim section inequality (1.2)](problems/p144-bourgain-zhang-dim-section-inequality/problem.pdf) | [Bourgain–Zhang, MSRI Publ. 34 (1999)](problems/p144-bourgain-zhang-dim-section-inequality/problem.pdf) | [1999](problems/p144-bourgain-zhang-dim-section-inequality/problem.pdf) | [UNCLEAR (claimed YES, unrefereed Aug 2026) (claimed answer)](problems/p144-bourgain-zhang-dim-section-inequality/problem.pdf) | [No progress yet.](problems/p144-bourgain-zhang-dim-section-inequality/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 | [P404](problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf) | [Dimension-free r-variational bounds for general convex bodies outside 3/2 < p < 4](problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf) | [Bourgain et al., GAFA 28 (2018)](problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf) | [2017](problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf) | [OPEN](problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf) | [No progress yet.](problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf) | <img src="assets/status/open.svg" width="56" height="56" alt="open"> |
 
 ## Complex analysis
@@ -606,6 +605,7 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 | P071 | nonsymmetric cube-distance problem | Bourgain–Szarek, Israel J. Math. 62 (1988) | 1988 | [Lassak, Bull. Polish Acad. Sci. Math. 39 (1991)](https://zbmath.org/?q=an:0756.52007), [Zbl 0756.52007](https://zbmath.org/?q=an:0756.52007) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P074 | exact order of N(B³, ε) | Bourgain–Lindenstrauss–Milman, Acta Math. 162 (1989) | 1989 | [Siegel](https://doi.org/10.1007/s00365-025-09712-9), [arXiv:2307.15285](https://arxiv.org/abs/2307.15285) ([Constr. Approx. 62 (2025)](https://doi.org/10.1007/s00365-025-09712-9)) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P099 | Busemann–Petty (local) problem in dims 4, 5, 6 | Bourgain, GAFA 1 (1991) | 1991 | [Zhang, Ann. of Math. 149 (1999)](https://doi.org/10.2307/120974); [Gardner–Koldobsky–Schlumprecht 1999](https://doi.org/10.2307/120978); [Papadimitrakis 1992](https://doi.org/10.1112/S0025579300014996) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
+| P144 | Bourgain–Zhang 2-dim section inequality (1.2) | Bourgain–Zhang, MSRI Publ. 34 (1999) | 1999 | [Lin-Liu-Xiong, arXiv:2608.05621 (2026)](https://arxiv.org/abs/2608.05621), Thm 1.1 (audited by this project, hostile audit and blind reconstruction) | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 | P384 | Bourgain-Demeter isotropic-subspace conjecture | Bourgain–Demeter, J. Lond. Math. Soc. 94 (2016) | 2015 | [Guo-Zhang, Invent. Math. 218 (2019)](https://doi.org/10.1007/s00222-019-00881-6), Thm 2.1 | <img src="assets/status/known.svg" width="56" height="56" alt="known"> |
 
 ### Complex analysis
