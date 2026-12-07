@@ -75,10 +75,12 @@ A qualified yes. Write \(X=\|\Phi x\|^2-\|x\|^2\) and \(L=sn/m\) for the row deg
 \begin{itemize}
 \item For every fixed \((s,L)\)-biregular graph with random signs and the flat unit vector, \(\mathbb P(|X|\ge u)\le2e^{-mu^2/8}\) for \(0<u\le1\); more generally \(\mathbb P(|X|\ge u\|x\|^2)\le2\exp(-cu^2m\|x\|_2^2/(n\|x\|_\infty^2))\). The reason is that every row load of a biregular matrix is at most \(L\), whereas in every SJLT of the paper's class the row degrees are exactly binomial, \(\mathrm{Bin}(n,s/m)\).
 \item Consequently, at failure probability \(2e^{-m/8}\) and constant distortion for the flat vector, a biregular matrix with \(s=1\) works, while every SJLT of the class needs \(s\ge\min\{m/8,\ c\,m^2/(n\log^2(2n))\}\) (for \(n\ge m\)); similar separations hold for vectors flat on many coordinates and for \(d\)-dimensional subspaces with equal leverage scores that contain the constant vector (for example spans of Walsh characters), for which biregular graphs need no condition on \(s\).
-\item The gain is confined to very small failure probabilities: in the paper's expectation criterion the proved gain is the constant factor \(1-1/L\) in the number of rows, and for worst-case sets there is no gain, since the known lower bounds of Nelson and Nguyen apply to every matrix or distribution.
+\item The gain is confined to very small failure probabilities: in the paper's expectation criterion the proved gain is the constant factor \(1-1/L\) in the number of rows, and for worst-case sets there is no gain beyond the gaps between known upper and lower bounds, since the known lower bounds of Nelson and Nguyen apply to every matrix or distribution.
 \item The paper's subspace theorem (Theorem~3.1) holds verbatim for uniformly random biregular graphs and for a biregular CountSketch; the main theorem for these models is reduced to a stated domination lemma.
 \end{itemize}
 The \(s=1\) biregular model itself appeared earlier, in work of Chen, Zhou and Ma (2020). Whether biregularity beats the paper's bounds by more than a constant factor in the expectation criterion for some natural \(T\) remains open.
+
+The proofs are written up in the note ``Biregular random signings as sparse Johnson--Lindenstrauss maps: a partial answer to a question of Sodin'' (16 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
