@@ -3695,9 +3695,11 @@ problems:
   status: OPEN
   status_label: OPEN
   our_progress: 'verified (passed hostile audit and blind reconstruction): a qualified yes; for flat
-    vectors and equal-leverage subspaces containing the constant vector, biregular signings reach failure
-    probabilities no SJLT of the class reaches at the same sparsity; only a constant factor in the expectation
-    criterion and no gain for worst-case T'
+    vectors and equal-leverage subspaces containing the constant vector, biregular signings reach
+    failure probabilities no SJLT of the class reaches at the same sparsity; only a constant factor in
+    the expectation criterion and, for worst-case T, no gain beyond the gaps between known upper and
+    lower bounds; the paper''s main theorem and its subspace theorem hold for uniformly random
+    biregular graphs and for a biregular CountSketch (no loss in the paper''s sufficient conditions)'
   slug: sodin-s-question-biregular-random-signing-sparse
   pdf: problems/p330-sodin-s-question-biregular-random-signing-sparse/problem.pdf
   solution: ''
