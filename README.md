@@ -672,6 +672,10 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 
 The following problems are excluded by the owner and are not given sheets: P114 (L¹ norms of L²-normalized exponential sums (Israel J. Math. 84, 1993)), P115 (Rank-one transformations with a.c. spectrum (Banach's problem)). They are Bourgain's 1993 $L^1$ question and its parent rank-one question.
 
+## How to contribute
+
+Solved one of these problems, or know that it is already solved in the literature? You are welcome to fork this repository and open a pull request (or an issue) with a complete proof or a precise citation. A problem's disk turns green only after a hostile audit and an independent blind reconstruction; a solution found in the literature gets a yellow disk. Pull requests are reviewed before merging.
+
 ## Adding a problem
 
 Copy `problems/template.tex` to `problems/<id>-<slug>/problem.tex`. Keep the author line exactly as ``Curated by Paata Ivanisvili'', with no affiliation, address or email. Fill in the verbatim statement with its citation, a restatement that includes the definitions, the previous results with citations and exponents, and a progress section. If nothing has been proved, the progress section is the sentence ``No progress yet.'' Do not describe an argument as proved unless an audit record says so. The words to use for new work are: ``verified (passed hostile audit and blind reconstruction)'', ``claimed, audit pending'', ``conditional on X'', or ``gap found''.

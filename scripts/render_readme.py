@@ -337,6 +337,12 @@ def main() -> None:
             + ". They are Bourgain's 1993 $L^1$ question and its parent rank-one question."
         )
     lines.append("")
+    lines.append("## How to contribute")
+    lines.append("")
+    lines.append(
+        "Solved one of these problems, or know that it is already solved in the literature? You are welcome to fork this repository and open a pull request (or an issue) with a complete proof or a precise citation. A problem's disk turns green only after a hostile audit and an independent blind reconstruction; a solution found in the literature gets a yellow disk. Pull requests are reviewed before merging."
+    )
+    lines.append("")
     lines.append("## Adding a problem")
     lines.append("")
     lines.append(
