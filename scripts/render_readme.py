@@ -105,6 +105,16 @@ def recorded_entry(pid: str, recorded: dict[str, dict]) -> dict:
     return {"date": date, "title": title, "keywords": keywords}
 
 
+def paper_path(rec: dict) -> str | None:
+    rel = f"papers/{rec['id'].lower()}-{rec['slug']}.pdf"
+    return rel if (ROOT / rel).is_file() else None
+
+
+def paper_link(rec: dict) -> str:
+    rel = paper_path(rec)
+    return f"[paper (PDF)]({link_url(rel)})" if rel else ""
+
+
 def disk_kind(rec: dict, project: dict[str, str]) -> str:
     if rec["id"] in project:
         return project[rec["id"]]
@@ -248,9 +258,12 @@ def main() -> None:
     entries.sort(key=lambda e: e[0]["id"])
     entries.sort(key=lambda e: e[1]["date"], reverse=True)
     for p, r in entries:
+        progress = esc(p.get("our_progress") or "")
+        if paper_path(p):
+            progress += f" {paper_link(p)}"
         lines.append(
             f"| {esc(r['date'])} | [{p['id']}]({p['pdf']}) | {esc(r['title'])} | {esc(', '.join(r['keywords']))} | "
-            f"{esc(p.get('our_progress') or '')} | {disk(p, project)} |"
+            f"{progress} | {disk(p, project)} |"
         )
     lines.append("")
     lines.append("## Areas")
@@ -277,20 +290,20 @@ def main() -> None:
         lines.append(sep)
         for p in sorted(by_area[area], key=sort_key):
             year = str(p["year"]) if p.get("year") else ""
-            lines.append(
-                link_row(
-                    [
-                        p["id"],
-                        p["title"],
-                        p["paper"],
-                        year,
-                        p["status_label"],
-                        p.get("our_progress") or "No progress yet.",
-                    ],
-                    p["pdf"],
-                )[:-1]
-                + f"| {disk(p, project)} |"
-            )
+            row = link_row(
+                [
+                    p["id"],
+                    p["title"],
+                    p["paper"],
+                    year,
+                    p["status_label"],
+                    p.get("our_progress") or "No progress yet.",
+                ],
+                p["pdf"],
+            )[:-1]
+            if paper_path(p):
+                row += f"{paper_link(p)} "
+            lines.append(row + f"| {disk(p, project)} |")
         lines.append("")
 
     lines.append("## Solved problems")
@@ -336,6 +349,11 @@ def main() -> None:
     lines.append(
         "Add one entry to `problems.yaml` with `id`, `title`, `area`, `year`, `paper`, `status` (`OPEN`, `PARTIALLY SOLVED`, or `UNCLEAR`), `status_label`, `our_progress`, `slug`, and `pdf` (the path `problems/<id>-<slug>/problem.pdf`). "
         "Use an area already listed in the `areas` sequence so the new sheet joins that section."
+    )
+    lines.append("")
+    lines.append(
+        "A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, the same slug as the sheet); "
+        "the problem's rows then link it as ``paper (PDF)''."
     )
     lines.append("")
     lines.append("Then run:")
