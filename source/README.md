@@ -1,7 +1,7 @@
 # BOURGAIN72
 
 A 72-hour hunt (Sat Dec 5 2026, 10:35 PT to Tue Dec 8 2026, 10:35 PT) for still-open problems stated in Jean
-Bourgain's papers, followed by attacks on the most promising ones. Owner: Paata Ivanisvili.
+Bourgain's papers, followed by attacks on the most promising ones.
 
 ## Layout
 - `PROTOCOL.md`: rules and formats shared by every worker (read first).

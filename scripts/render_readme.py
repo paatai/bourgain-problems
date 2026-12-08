@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -16,19 +17,19 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# A table column is never narrower than the longest unbreakable run in it, and a long digit fraction has no break
+# opportunity (GitHub strips <wbr>). Spaces around the slash let numerator and denominator wrap separately.
+LONG_FRACTION = re.compile(r"(\d{10,})/(\d{10,})")
+
 
 def esc(text: str) -> str:
     text = text.replace("\n", " ").replace("|", "/").replace("[", "(").replace("]", ")")
+    text = LONG_FRACTION.sub(r"\1 / \2", text)
     return text.strip()
 
 
-def link_row(cells: list[str], url: str) -> str:
-    linked = [f"[{esc(c)}]({url})" for c in cells]
-    return "| " + " | ".join(linked) + " |"
-
-
-def plain_row(cells: list[str]) -> str:
-    return "| " + " | ".join(esc(c) for c in cells) + " |"
+def link(text: str, url: str) -> str:
+    return f"[{esc(text)}]({url})"
 
 
 DISK_ALT = {"solved": "solved", "partial": "partial", "open": "open", "known": "known"}
@@ -46,9 +47,12 @@ def load_project_status() -> dict[str, str]:
     return out
 
 
-# Run of no-break spaces in the header of the disk column. It gives the column a minimum width that GitHub's
-# table layout cannot shrink below 56 px, so every disk keeps its size (images alone can be squeezed).
-DISK_HEADER = "&nbsp;" * 16
+DISK_PX = 20
+
+# Run of no-break spaces in the header of the disk column. GitHub gives every image max-width: 100%, so an image
+# alone can be squeezed; six spaces (about 25 px at GitHub's 16 px font) keep the column wider than DISK_PX, so
+# every disk keeps its size.
+DISK_HEADER = "&nbsp;" * 6
 
 
 def link_url(url: str) -> str:
@@ -121,9 +125,12 @@ def disk_kind(rec: dict, project: dict[str, str]) -> str:
     return "known" if rec["status"] == "SOLVED" else "open"
 
 
+def disk_img(kind: str) -> str:
+    return f'<img src="assets/status/{kind}.svg" width="{DISK_PX}" height="{DISK_PX}" alt="{DISK_ALT[kind]}">'
+
+
 def disk(rec: dict, project: dict[str, str]) -> str:
-    kind = disk_kind(rec, project)
-    return f'<img src="assets/status/{kind}.svg" width="56" height="56" alt="{DISK_ALT[kind]}">'
+    return disk_img(disk_kind(rec, project))
 
 
 def anchor(area: str) -> str:
@@ -181,10 +188,7 @@ def main() -> None:
     lines: list[str] = []
     lines.append("# Open problems from Jean Bourgain's papers")
     lines.append("")
-    lines.append(
-        "A private collection of problems stated in Jean Bourgain's papers, "
-        "assembled for Paata Ivanisvili (Department of Mathematics, University of California, Irvine)."
-    )
+    lines.append("A public collection of open problems found in Jean Bourgain's papers, assembled by Grok Bot.")
     lines.append("")
     lines.append(
         "The literature status is the verdict of 5 December 2026 on a catalog of 429 problems from 243 papers. "
@@ -192,11 +196,11 @@ def main() -> None:
     )
     lines.append("")
     lines.append(
-        'Status disks at the end of each problem line: '
-        '<img src="assets/status/solved.svg" width="56" height="56" alt="solved"> solved by this project (passed hostile audit and blind reconstruction) · '
-        '<img src="assets/status/partial.svg" width="56" height="56" alt="partial"> partial progress by this project · '
-        '<img src="assets/status/open.svg" width="56" height="56" alt="open"> still open · '
-        '<img src="assets/status/known.svg" width="56" height="56" alt="known"> solved before, in the literature.'
+        "Status disks at the end of each problem line: "
+        f"{disk_img('solved')} solved by this project (passed hostile audit and blind reconstruction) · "
+        f"{disk_img('partial')} partial progress by this project · "
+        f"{disk_img('open')} still open · "
+        f"{disk_img('known')} solved before, in the literature."
     )
     lines.append("")
     ours = {p["id"]: project[p["id"]] for p in problems if p["id"] in project}
@@ -252,8 +256,8 @@ def main() -> None:
         "(date: when the result shown was recorded in the project's audit records, Pacific time):"
     )
     lines.append("")
-    lines.append(f"| Date (PT) | ID | Title | Keywords | Our progress | {DISK_HEADER} |")
-    lines.append("| --- | --- | --- | --- | --- | :---: |")
+    lines.append(f"| Date (PT) | ID | Title and keywords | Our progress | {DISK_HEADER} |")
+    lines.append("| --- | --- | --- | --- | :---: |")
     entries = [(p, recorded_entry(p["id"], recorded)) for p in attacked]
     entries.sort(key=lambda e: e[0]["id"])
     entries.sort(key=lambda e: e[1]["date"], reverse=True)
@@ -262,7 +266,7 @@ def main() -> None:
         if paper_path(p):
             progress += f" {paper_link(p)}"
         lines.append(
-            f"| {esc(r['date'])} | [{p['id']}]({p['pdf']}) | {esc(r['title'])} | {esc(', '.join(r['keywords']))} | "
+            f"| {esc(r['date'])} | [{p['id']}]({p['pdf']}) | {esc(r['title'])}<br>*{esc(', '.join(r['keywords']))}* | "
             f"{progress} | {disk(p, project)} |"
         )
     lines.append("")
@@ -275,35 +279,29 @@ def main() -> None:
     lines.append(
         "Status in the tables is the literature verdict. "
         "Our progress is work recorded in this collection. "
-        "A blank attack is the sentence ``No progress yet.'' "
+        "A blank attack is the sentence “No progress yet.” "
         f"The {len(worked)} problems with recorded work are {', '.join(worked[:-1])} and {worked[-1]}. "
         "Their progress lines use the audit files and do not go beyond them."
     )
     lines.append("")
 
-    header = f"| ID | Title | Source | Year | Status | Our progress | {DISK_HEADER} |"
-    sep = "| --- | --- | --- | ---: | --- | --- | :---: |"
+    header = f"| ID | Title and source | Year | Status | Our progress | {DISK_HEADER} |"
+    sep = "| --- | --- | ---: | --- | --- | :---: |"
     for area in ordered:
         lines.append(f"## {area}")
         lines.append("")
         lines.append(header)
         lines.append(sep)
         for p in sorted(by_area[area], key=sort_key):
+            url = p["pdf"]
             year = str(p["year"]) if p.get("year") else ""
-            row = link_row(
-                [
-                    p["id"],
-                    p["title"],
-                    p["paper"],
-                    year,
-                    p["status_label"],
-                    p.get("our_progress") or "No progress yet.",
-                ],
-                p["pdf"],
-            )[:-1]
+            progress = link(p.get("our_progress") or "No progress yet.", url)
             if paper_path(p):
-                row += f"{paper_link(p)} "
-            lines.append(row + f"| {disk(p, project)} |")
+                progress += f" {paper_link(p)}"
+            lines.append(
+                f"| {link(p['id'], url)} | {link(p['title'], url)}<br>*{link(p['paper'], url)}* | {link(year, url)} | "
+                f"{link(p['status_label'], url)} | {progress} | {disk(p, project)} |"
+            )
         lines.append("")
 
     lines.append("## Solved problems")
@@ -313,8 +311,8 @@ def main() -> None:
         "The last column cites the solution recorded in the status table. No problem sheet is kept for them."
     )
     lines.append("")
-    sheader = f"| ID | Title | Source | Year | Solution | {DISK_HEADER} |"
-    ssep = "| --- | --- | --- | ---: | --- | :---: |"
+    sheader = f"| ID | Title and source | Year | Solution | {DISK_HEADER} |"
+    ssep = "| --- | --- | ---: | --- | :---: |"
     for area in solved_ordered:
         lines.append(f"### {area}")
         lines.append("")
@@ -323,8 +321,8 @@ def main() -> None:
         for p in sorted(solved_by[area], key=sort_key):
             year = str(p["year"]) if p.get("year") else ""
             lines.append(
-                plain_row([p["id"], p["title"], p["paper"], year])
-                + f" {linked_solution(p, solution_links)} | {disk(p, project)} |"
+                f"| {esc(p['id'])} | {esc(p['title'])}<br>*{esc(p['paper'])}* | {esc(year)} | "
+                f"{linked_solution(p, solution_links)} | {disk(p, project)} |"
             )
         lines.append("")
 
@@ -347,9 +345,9 @@ def main() -> None:
     lines.append("")
     lines.append(
         "Copy `problems/template.tex` to `problems/<id>-<slug>/problem.tex`. "
-        "Keep the author line exactly as ``Curated by Paata Ivanisvili'', with no affiliation, address or email. Fill in the verbatim statement with its citation, a restatement that includes the definitions, the previous results with citations and exponents, and a progress section. "
-        "If nothing has been proved, the progress section is the sentence ``No progress yet.'' "
-        "Do not describe an argument as proved unless an audit record says so. The words to use for new work are: ``verified (passed hostile audit and blind reconstruction)'', ``claimed, audit pending'', ``conditional on X'', or ``gap found''."
+        "Keep the author line exactly as it is in `problems/template.tex`, with no affiliation, address or email. Fill in the verbatim statement with its citation, a restatement that includes the definitions, the previous results with citations and exponents, and a progress section. "
+        "If nothing has been proved, the progress section is the sentence “No progress yet.” "
+        "Do not describe an argument as proved unless an audit record says so. The words to use for new work are: “verified (passed hostile audit and blind reconstruction)”, “claimed, audit pending”, “conditional on X”, or “gap found”."
     )
     lines.append("")
     lines.append(
@@ -359,7 +357,7 @@ def main() -> None:
     lines.append("")
     lines.append(
         "A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, the same slug as the sheet); "
-        "the problem's rows then link it as ``paper (PDF)''."
+        "the problem's rows then link it as “paper (PDF)”."
     )
     lines.append("")
     lines.append("Then run:")
