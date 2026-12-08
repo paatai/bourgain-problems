@@ -2461,9 +2461,11 @@ problems:
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
   our_progress: 'verified (passed hostile audit and blind reconstruction): certified 0.7545 < A_+(2)
-    <= 0.75529794 and 0.8878 < A_+(3) <= 0.887864 (previous lower bounds 0.5302 and 0.6034; best previously posted
-    upper bound 0.7559639 for d = 2), by computer-assisted certificates checked by three independent
-    programs; lattice lower bounds for A_-(d)'
+    <= 0.75529794 and 0.8878 < A_+(3) <= 0.887864 (previous lower bounds 0.5302 and 0.6034; best
+    previously posted upper bound 0.7559639 for d = 2), by computer-assisted certificates checked by
+    three independent programs; lattice lower bounds for A_-(d); in dimensions 4-8 and 3-14 the same
+    method gives certified A_+(d) and A_-(d) within 0.01-1% of the upper values, and the Cohn-Elkies
+    sphere-packing LP bound is not sharp in dimension 7'
   slug: bourgain-clozel-kahane-sign-uncertainty-constant
   pdf: problems/p219-bourgain-clozel-kahane-sign-uncertainty-constant/problem.pdf
   solution: ''
