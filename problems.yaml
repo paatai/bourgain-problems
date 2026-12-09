@@ -2908,7 +2908,7 @@ problems:
   paper: Bourgain–Rudnick, Ann. Henri Poincare 12 (2011)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature K_phi <= exp(C_M E log(E+2)), with C_M depending on the surface only through the Donnelly-Fefferman constants (effective, not computed), which answers the weaker question of Bourgain and Rudnick (any explicit bound); also K_phi <= 2 pi l(l-1) on the round sphere, explicit bounds on flat tori of any lattice and flat Klein bottles, and bounds of order sqrt(E) for separable eigenfunctions; the bound K_phi << E remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature K_phi <= exp(C_M sqrt(E)), with C_M depending on the surface only through the Donnelly-Fefferman constants (effective, not computed), which answers the weaker question of Bourgain and Rudnick (any explicit bound); also K_phi <= 2 pi l(l-1) on the round sphere, explicit bounds on flat tori of any lattice and flat Klein bottles, and bounds of order sqrt(E) for separable eigenfunctions; the bound K_phi << E and any polynomial bound remain open'
   slug: total-curvature-nodal-sets-real-analytic-surface
   pdf: problems/p257-total-curvature-nodal-sets-real-analytic-surface/problem.pdf
   solution: ''
