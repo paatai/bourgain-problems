@@ -111,7 +111,11 @@ def recorded_entry(pid: str, recorded: dict[str, dict]) -> dict:
 
 def paper_path(rec: dict) -> str | None:
     rel = f"papers/{rec['id'].lower()}-{rec['slug']}.pdf"
-    return rel if (ROOT / rel).is_file() else None
+    if (ROOT / rel).is_file():
+        return rel
+    # otherwise accept a single papers/<id>-<other-slug>.pdf (a paper may carry its own title slug)
+    hits = sorted((ROOT / "papers").glob(f"{rec['id'].lower()}-*.pdf"))
+    return f"papers/{hits[0].name}" if len(hits) == 1 else None
 
 
 def paper_link(rec: dict) -> str:
@@ -356,7 +360,7 @@ def main() -> None:
     )
     lines.append("")
     lines.append(
-        "A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, the same slug as the sheet); "
+        "A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, normally the same slug as the sheet; a single file `papers/<id>-*.pdf` is also accepted); "
         "the problem's rows then link it as “paper (PDF)”."
     )
     lines.append("")
