@@ -840,7 +840,7 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
   - Exponent 0 times log d(q) is already in the literature, which Bourgain-Demeter and later papers missed:
     - Konyagin-Steger, Math. Notes 55 (1994) 596-600, Theorem 1: count <= C_k N^{1/k} + 2k^{omega(q)+1};
     - Letendre, arXiv:1810.11436, Corollary 2.8: count <= C_k N^{1/k} log(2 d(q)).
-  - The deep-status worker adds an unaudited additive form, C_k(N^{1/k} + omega(q)).
+  - A status check added an additive form, C_k(N^{1/k} + omega(q)), unaudited at the time. Update (Dec 5 2026, this project; passed hostile audit and blind reconstruction): the additive form is proved with explicit C_k (paper kth_powers, Theorem A; at most 4 sqrt N + 8 omega(q) squares when q >= 2, Theorem B).
   - Novakovic, arXiv:2607.15895, is a 2026 variant note.
 - What remains: removing omega(q) entirely (BD conjecture (1); for k = 2 this is Rudin's conjecture).
 - Searches done: see the deep-status file (arXiv, S2 and OpenAlex citation scans, 12 web searches).
