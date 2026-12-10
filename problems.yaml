@@ -2698,7 +2698,10 @@ problems:
   paper: Bourgain et al., Mich. Math. J. 59 (2010)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified in part: the explicit version with exponent 15/8, l_p <= e^2 (log p)^(15/8) for log log p >= 20 with its squarefreeness test, passed hostile audit and blind reconstruction (it answers the question for eps above about 0.038); at the original exponent 463/252, n_0(eps) = exp(exp(max(43, 4/eps))) in Corollary 2, equivalently l_p <= e^4 (log p)^(463/252) for log log p >= 40, passed hostile audits but is claimed, not independently reconstructed'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): fully explicit, n_0(eps)
+    = exp(exp(max(43, 4/eps))) works in Corollary 2 at the original exponent 463/252; equivalently l_p
+    <= e^4 (log p)^(463/252) for log log p >= 40; also an explicit version with exponent 15/8 and
+    smaller thresholds'
   slug: explicit-n-eps-fermat-quotient-squarefree-test
   pdf: problems/p239-explicit-n-eps-fermat-quotient-squarefree-test/problem.pdf
   solution: ''
