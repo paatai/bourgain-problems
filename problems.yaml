@@ -321,9 +321,11 @@ problems:
   paper: Bourgain, J. Lond. Math. Soc., II. Ser. 29 (1984)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): the converse is equivalent to
-    a finite statement about sign-shattered sets and holds up to a factor log|A|; it holds for sets of
-    bounded height and for sets with no all-odd relation of even length; the converse itself remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the converse is equivalent to a finite
+    statement about sign-shattered sets and holds up to a factor log abs(A); it holds for sets of
+    bounded height and for sets with no all-odd relation of even length; the converse itself remains
+    open; the bounded-height statement outside Z^(infinity) is claimed, not independently
+    reconstructed'
   slug: converse-bourgain-s-sign-sequence-theorem-sidon
   pdf: problems/p028-converse-bourgain-s-sign-sequence-theorem-sidon/problem.pdf
   solution: ''
@@ -1110,10 +1112,10 @@ problems:
   paper: Bourgain–Lindenstrauss, LNM 1469 (1991)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): rigorous lower bound liminf
-    g_n^(1/n) >= 1.1604978313513987 (certified three-point construction of Arman-Bondarenko-Prymak-
-    Radchenko, whose rigorous bound was 1.160235457), with a further certified asymptotic gain of
-    4.2e-21 by a four-atom construction; the exponential base remains open below sqrt(3/2)'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): rigorous lower bound liminf g_n^(1/n)
+    >= 1.1604978313513987 (certified three-point construction of Arman-Bondarenko-Prymak-Radchenko,
+    whose rigorous bound was 1.160235457), with a further certified asymptotic gain of 4.2e-21 by a
+    four-atom construction; the exponential base remains open below sqrt(3/2)'
   slug: covering-diameter-sets-diameter-balls-exponentia
   pdf: problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf
   solution: ''
@@ -1168,9 +1170,11 @@ problems:
   paper: Bourgain, LNM 1469 (1991)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): the loss in Montgomery''s
-    conjecture (1.6) must be at least exp(0.03 log N/log log N) (Bourgain: exp((log N)^rho)), by a different
-    example incomparable with (1.11); (1.11) itself holds with every eps < (1-rho)/4'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the loss in Montgomery''s conjecture
+    (1.6) must be at least exp(0.03 log N/log log N) (Bourgain: exp((log N)^rho)), by a different
+    example incomparable with (1.11); (1.11) itself holds with every eps < (1-rho)/4; the
+    incomparability (the example puts no fixed power of N on abs(T), and none is possible for such
+    examples) is claimed, not independently reconstructed'
   slug: improving-large-values-counterexample
   pdf: problems/p103-improving-large-values-counterexample/problem.pdf
   solution: ''
@@ -1425,10 +1429,12 @@ problems:
   paper: Bourgain, Oper. Theory, Adv. Appl. 77 (1995)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction), elementary partial results:
-    explicit Bose-Chowla B_h sets satisfy (1.11) for eps > alpha/4, beyond the moment method when h >=
-    3, and no Halasz-Montgomery-type argument goes below alpha/4; squares fail for eps < 1/8, and floor(n^c)
-    (c > 2) and sets with long progressions fail; an explicit set for every eps remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction), elementary partial results: explicit
+    Bose-Chowla B_h sets satisfy (1.11) for eps > alpha/4, beyond the moment method when h >= 3, and
+    no Halasz-Montgomery-type argument goes below alpha/4; squares fail for eps < 1/8, and
+    floor(n^c) (c > 2) and sets with long progressions fail; an explicit set for every eps remains
+    open; the range beyond the moment method for h >= 3 and the failure for sets with long
+    progressions are claimed, not independently reconstructed'
   slug: deterministic-set-halasz-montgomery-property
   pdf: problems/p126-deterministic-set-halasz-montgomery-property/problem.pdf
   solution: ''
@@ -2461,12 +2467,14 @@ problems:
   paper: Bourgain–Clozel–Kahane, Ann. Inst. Fourier 60 (2010)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): certified 0.7545 < A_+(2)
-    <= 0.75529794 and 0.8878 < A_+(3) <= 0.887864 (previous lower bounds 0.5302 and 0.6034; best
+  our_progress: 'verified (passed hostile audit and blind reconstruction): certified 0.7545 < A_+(2) <=
+    0.75529794 and 0.8878 < A_+(3) <= 0.887864 (previous lower bounds 0.5302 and 0.6034; best
     previously posted upper bound 0.7559639 for d = 2), by computer-assisted certificates checked by
     three independent programs; lattice lower bounds for A_-(d); in dimensions 4-8 and 3-14 the same
     method gives certified A_+(d) and A_-(d) within 0.01-1% of the upper values, and the Cohn-Elkies
-    sphere-packing LP bound is not sharp in dimension 7'
+    sphere-packing LP bound is not sharp in dimension 7; the lattice lower bounds for A_-(d) and the
+    certified bounds in dimensions 4-8 and 3-14 other than A_-(7) >= 1.3625 are claimed, not
+    independently reconstructed'
   slug: bourgain-clozel-kahane-sign-uncertainty-constant
   pdf: problems/p219-bourgain-clozel-kahane-sign-uncertainty-constant/problem.pdf
   solution: ''
@@ -2678,12 +2686,12 @@ problems:
   paper: Bourgain–Chang, C. R. Math. Acad. Sci. Paris 348 (2010)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): the case n = 2 (two
-    forms, sides at most sqrt p, H_1 H_2 >= p^(1/2+eps)), new when the shorter side is at most
-    p^(1/4); for n = 3, every A and every box with H_(2) H_(3) >= p^(3/4+eps) (no condition on the
-    shortest side), and the full statement when some form depends on one variable or some variable
-    occurs in one form only; the literal statement with sides up to p fails; n = 3 in general and n >=
-    4 open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the case n = 2 (two forms, sides at
+    most sqrt p, H_1 H_2 >= p^(1/2+eps)), new when the shorter side is at most p^(1/4); for n = 3,
+    every A and every box with H_(2) H_(3) >= p^(3/4+eps) (no condition on the shortest side), and
+    the full statement when some form depends on one variable or some variable occurs in one form
+    only; the literal statement with sides up to p fails (claimed, not independently reconstructed);
+    n = 3 in general and n >= 4 open'
   slug: burgess-bound-multilinear-sums-unequal-boxes
   pdf: problems/p238-burgess-bound-multilinear-sums-unequal-boxes/problem.pdf
   solution: ''
@@ -2820,9 +2828,12 @@ problems:
   paper: Bourgain–Kontorovich, arXiv:1008.0825 (2010)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): every odd n >= 3 is a norm-square
-    for K = Q(i) and Q(sqrt -2) only; exact descriptions for D = 1, 2, 3, 7; local-global failures for
-    Q(sqrt -11) and infinite exceptional families for p >= 19'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): every odd n >= 3 is a norm-square for
+    K = Q(i) and Q(sqrt -2) only; exact descriptions for D = 1, 2, 3, 7; local-global failures for
+    Q(sqrt -11) and infinite exceptional families for p >= 19; the exact descriptions for D = 3, 7
+    and the full local admissibility of 4, 156, 244 for Q(sqrt -11) are claimed, not independently
+    reconstructed (that these three satisfy the local ternary condition and are not norm-squares was
+    independently confirmed)'
   slug: norm-squares-sl-o-k-other-imaginary-quadratic-k
   pdf: problems/p250-norm-squares-sl-o-k-other-imaginary-quadratic-k/problem.pdf
   solution: ''
@@ -3334,8 +3345,10 @@ problems:
   paper: Bourgain et al., J. Anal. Math. 124 (2014)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): for every quadratic sigma and
-    nu = 3 the exponent of h lies between 1 and 5/3 (so 2 is never sharp); exact exponent open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): for every quadratic sigma and nu = 3
+    the exponent of h lies between 1 and 5/3 (so 2 is never sharp); exact exponent open; the lower
+    bound M_3 >> h for quadratic sigma other than i, sqrt 2 and their translates is claimed, not
+    independently reconstructed'
   slug: best-exponent-h-shifted-algebraic-relations
   pdf: problems/p296-best-exponent-h-shifted-algebraic-relations/problem.pdf
   solution: ''
@@ -3715,12 +3728,14 @@ problems:
   paper: Bourgain–Dirksen–Nelson, arXiv:1311.2542 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): a qualified yes; for flat
-    vectors and equal-leverage subspaces containing the constant vector, biregular signings reach
-    failure probabilities no SJLT of the class reaches at the same sparsity; only a constant factor in
-    the expectation criterion and, for worst-case T, no gain beyond the gaps between known upper and
+  our_progress: 'verified (passed hostile audit and blind reconstruction): a qualified yes; for flat vectors and
+    equal-leverage subspaces containing the constant vector, biregular signings reach failure
+    probabilities no SJLT of the class reaches at the same sparsity; only a constant factor in the
+    expectation criterion and, for worst-case T, no gain beyond the gaps between known upper and
     lower bounds; the paper''s main theorem and its subspace theorem hold for uniformly random
-    biregular graphs and for a biregular CountSketch (no loss in the paper''s sufficient conditions)'
+    biregular graphs and for a biregular CountSketch (no loss in the paper''s sufficient
+    conditions); the worst-case statement and the transfer of the subspace theorem are claimed, not
+    independently reconstructed'
   slug: sodin-s-question-biregular-random-signing-sparse
   pdf: problems/p330-sodin-s-question-biregular-random-signing-sparse/problem.pdf
   solution: ''
@@ -4045,12 +4060,14 @@ problems:
   paper: Bourgain–Kahn–Kalai, arXiv:1409.3033 (2014)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): Hamming balls are far
-    from extremal; products of minority blocks and of random-lines blocks give omega(log n) <=
-    log(1/t*) <= O(n (log log n)^2/(log n)^2) for the threshold t* of the question (the upper bound
-    side from BKK Theorem 1.3); for fixed density below 1/2 the one-sided exponential form fails at
-    exactly n/2; bounds for the first sub-question; exact values for n <= 8; the order of log(1/t*)
-    remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): Hamming balls are far from extremal;
+    products of minority blocks and of random-lines blocks give omega(log n) <= log(1/t*) <= O(n
+    (log log n)^2/(log n)^2) for the threshold t* of the question (the upper bound side from BKK
+    Theorem 1.3); for fixed density below 1/2 the one-sided exponential form fails at exactly n/2;
+    bounds for the first sub-question; exact values for n <= 8; the order of log(1/t*) remains open;
+    the random-lines upper bound, the statements for coalitions larger than n/2, the bounds for the
+    first sub-question and the exact values for n <= 8 are claimed, not independently reconstructed
+    (the best independently reconstructed bound is log2(1/t*) <= (1+o(1)) n/(2 log2 n))'
   slug: half-size-coalitions-sparse-boolean-functions
   pdf: problems/p359-half-size-coalitions-sparse-boolean-functions/problem.pdf
   solution: ''
