@@ -2463,14 +2463,7 @@ problems:
   paper: Bourgain–Clozel–Kahane, Ann. Inst. Fourier 60 (2010)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): certified 0.7545 < A_+(2) <=
-    0.75529794 and 0.8878 < A_+(3) <= 0.887864 (previous lower bounds 0.5302 and 0.6034; best
-    previously posted upper bound 0.7559639 for d = 2), by computer-assisted certificates checked by
-    three independent programs; lattice lower bounds for A_-(d); in dimensions 4-8 and 3-14 the same
-    method gives certified A_+(d) and A_-(d) within 0.01-1% of the upper values, and the Cohn-Elkies
-    sphere-packing LP bound is not sharp in dimension 7; the lattice lower bounds for A_-(d) and the
-    certified bounds in dimensions 4-8 and 3-14 other than A_-(7) >= 1.3625 are claimed, not
-    independently reconstructed'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): certified 0.7545 < A_+(2) <= 0.75529794 and 0.8878 < A_+(3) <= 0.887864 (previous lower bounds 0.5302 and 0.6034; best previously posted upper bound 0.7559639 for d = 2), by computer-assisted certificates checked by three independent programs; lattice lower bounds for A_-(d); in dimensions 4-8 and 3-14 the same method gives certified A_+(d) and A_-(d) within 0.01-1% of the upper values, and the Cohn-Elkies sphere-packing LP bound is not sharp in dimension 7; the lattice lower bounds for A_-(d) are claimed, not independently reconstructed'
   slug: bourgain-clozel-kahane-sign-uncertainty-constant
   pdf: problems/p219-bourgain-clozel-kahane-sign-uncertainty-constant/problem.pdf
   solution: ''
@@ -3089,7 +3082,7 @@ problems:
   paper: Bourgain et al., SIAM J. Comput. 41 (2012)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified in part: the statements for nu = 2, N(e) <= (e(4 log e + 9))^(1/2) for e below about p^(2/3)/((4/3) log p + 9) with no large threshold, and the first explicit Cilleruelo-Garaev bound passed hostile audit and blind reconstruction; the other fully explicit versions of Lemmas ProdSet lin 2 and birat 2, of (Nsmall e) (e.g. c_0 <= 32/15 for every delta > 0) and of Theorems Small_e_s and Medium_e_st, including the doubly exponential birational thresholds, passed hostile audits but are claimed, not independently reconstructed'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): fully explicit versions of Lemmas ProdSet lin 2 and birat 2, of (Nsmall e) and of Theorems Small_e_s and Medium_e_st; e.g. c_0 <= 32/15 in (Nsmall e) for every delta > 0, and for nu = 2 N(e) <= (e(4 log e + 9))^(1/2) (for e below about p^(2/3)/((4/3) log p + 9)) with no large threshold; the birational thresholds are explicit but doubly exponential'
   slug: explicit-constants-hsp-theorems
   pdf: problems/p274-explicit-constants-hsp-theorems/problem.pdf
   solution: ''
@@ -3334,10 +3327,7 @@ problems:
   paper: Bourgain et al., J. Anal. Math. 124 (2014)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): for every quadratic sigma and nu = 3
-    the exponent of h lies between 1 and 5/3 (so 2 is never sharp); exact exponent open; the lower
-    bound M_3 >> h for quadratic sigma other than i, sqrt 2 and their translates is claimed, not
-    independently reconstructed'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): for every quadratic sigma and nu = 3 the exponent of h lies between 1 and 5/3 (so 2 is never sharp); exact exponent open'
   slug: best-exponent-h-shifted-algebraic-relations
   pdf: problems/p296-best-exponent-h-shifted-algebraic-relations/problem.pdf
   solution: ''
