@@ -1,5 +1,4 @@
-description: Index of problems stated in Jean Bourgain's papers. Status is the literature verdict of 5
-  December 2026. Sheets exist for every problem that is not solved and not excluded.
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit) and P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -2905,7 +2904,7 @@ problems:
   paper: Bourgain–Rudnick, Ann. Henri Poincare 12 (2011)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature K_phi <= exp(C_M sqrt(E)), with C_M depending on the surface only through the Donnelly-Fefferman constants (effective, not computed), which answers the weaker question of Bourgain and Rudnick (any explicit bound); also K_phi <= 2 pi l(l-1) on the round sphere, explicit bounds on flat tori of any lattice and flat Klein bottles, and bounds of order sqrt(E) for separable eigenfunctions; the bound K_phi << E and any polynomial bound remain open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature K_phi <= exp(C_M sqrt(E)), with C_M depending on the surface only through the Donnelly-Fefferman constants (effective, not computed), which answers the weaker question of Bourgain and Rudnick (any explicit bound); also K_phi <= 2 pi l(l-1) on the round sphere, explicit bounds on flat tori of any lattice and flat Klein bottles, and bounds of order sqrt(E) for separable eigenfunctions; the side results on flat tori, flat Klein bottles, separable eigenfunctions and tori of revolution passed a hostile audit but were not reconstructed blind; the bound K_phi << E and any polynomial bound remain open'
   slug: total-curvature-nodal-sets-real-analytic-surface
   pdf: problems/p257-total-curvature-nodal-sets-real-analytic-surface/problem.pdf
   solution: ''
@@ -3070,7 +3069,7 @@ problems:
   year: 2011
   paper: Bourgain, J. Anal. Math. 119 (2013)
   status: SOLVED
-  status_label: SOLVED
+  status_label: SOLVED (claimed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -3093,10 +3092,7 @@ problems:
   paper: Bourgain et al., SIAM J. Comput. 41 (2012)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): fully explicit versions of
-    Lemmas ProdSet lin 2 and birat 2, of (Nsmall e) and of Theorems Small_e_s and Medium_e_st; e.g.
-    c_0 <= 32/15 in (Nsmall e) for every delta < 1/2, and for nu = 2 N(e) <= 2.83 e^(1/2)(log e +
-    3.29) with no large threshold; the birational thresholds are explicit but doubly exponential'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): fully explicit versions of Lemmas ProdSet lin 2 and birat 2, of (Nsmall e) and of Theorems Small_e_s and Medium_e_st; e.g. c_0 <= 32/15 in (Nsmall e) for every delta > 0, and for nu = 2 N(e) <= (e(4 log e + 9))^(1/2) (for e below about p^(2/3)/((4/3) log p + 9)) with no large threshold; the birational thresholds are explicit but doubly exponential'
   slug: explicit-constants-hsp-theorems
   pdf: problems/p274-explicit-constants-hsp-theorems/problem.pdf
   solution: ''
@@ -3408,8 +3404,8 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2013
   paper: Bourgain–Burq–Zworski, JEMS 15 (2013)
-  status: OPEN
-  status_label: OPEN
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
   our_progress: 'verified (passed hostile audit and blind reconstruction): sharp constant and surfaces
     of revolution (the sphere case is Kerdelhue 2013); tori T^d, d >= 3, open'
   slug: lipschitz-dependence-propagator-rough-potentials
@@ -4348,11 +4344,7 @@ problems:
   paper: Chang–Bourgain, arXiv:1509.08411 (2015)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): constants above 2 for
-    products whose coefficient mass is not concentrated at the two ends; the combinatorial conjecture
-    reducing the general case is proved for n <= 6, giving f(n) > 2.01 sqrt n for 2 <= n <= 6 (with
-    known computations also n = 7, 9, 10, 11); for every n, Tang''s bound f(n) >= 2 sqrt n is strict
-    with an explicit but super-exponentially small margin; a uniform constant above 2 remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): constants above 2 for products whose coefficient mass is not concentrated at the two ends; the combinatorial conjecture reducing the general case is proved for n <= 6, giving f(n) > 2.0085 sqrt n for 2 <= n <= 6 (f(4) > 2.01256 sqrt 4, f(5) > 2.0244 sqrt 5, f(6) > 2.0215 sqrt 6) (with known computations also n = 7, 9, 10, 11); for every n, Tang''s bound f(n) >= 2 sqrt n is strict with an explicit but super-exponentially small margin; a uniform constant above 2 remains open'
   slug: erdos-szekeres-products-improve-lower-bound-f-n
   pdf: problems/p385-erdos-szekeres-products-improve-lower-bound-f-n/problem.pdf
   solution: ''
