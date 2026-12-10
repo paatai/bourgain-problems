@@ -115,6 +115,9 @@ Let \(E\subset\R^5\) be any set, and let \(\mathcal V\subset G(5,2)\) have posit
 Both statements follow, by the lifting argument of Bourgain and Oberlin, from a Kakeya maximal estimate in \(\R^4\) at every dimension below \(D_*=(229+\sqrt{11673})/112\approx3.0093\). That estimate is proved in the induction-on-scales framework of Katz and Zahl, with a single-planebrush estimate based on an idea of Kulkarni (no statement of his unrefereed paper is used) and a new interpolation. The proof is complete modulo cited, refereed inputs whose statements and interfaces the audit checked: Theorem~15 and Lemma~33 (as repaired) of Katz--Zahl, the trilinear estimate of Guth--Zahl and Katz--Rogers, Wolff's hairbrush bound, and Oberlin's lift. A companion paper repairs the published Katz--Zahl argument and proves their estimate at every dimension below \(4-\alpha_*\approx3.0305\), \(\alpha_*=(257-\sqrt{17665})/128\), including a complete proof of their Lemma~30; it is not needed for the \((5,2)\) theorem.
 
 The proofs are written up in the papers ``Besicovitch sets of \(2\)-planes in \(\R^5\) have positive measure'' (30 pages, 2026) and ``The planebrush argument of Katz and Zahl: repairs and a complete proof'' (39 pages, 2026).
+
+
+Claimed, not independently reconstructed: two of the repairs of the Katz--Zahl argument, the robust transversality of the pieces in their Proposition~32 and the repaired proof of their Lemma~33, which the blind reconstruction accepted only after comparison with the repair.
 """,
     }
 
@@ -287,6 +290,9 @@ Bourgain's Proposition~2 is proved in full, in the larger range \(1\le m\le c_0n
 with an effective \(c_0>0\) and without Siegel's theorem. This completes an estimate whose proof Bourgain only sketched.
 
 The proofs are written up in the papers ``An asymptotic prime number theorem for monotone Boolean functions'' (14 pages, 2026) and ``Walsh--Fourier coefficients of the von Mangoldt function at low levels'' (25 pages, 2026).
+
+
+Claimed, not independently reconstructed: the statement for the number of primes that monotone functions capture, which follows by partial summation.
 """,
     }
 
@@ -317,6 +323,9 @@ For any norm, \(N^4\ll E(S_N)\ll_\varepsilon N^{4+\varepsilon}\): the conjecture
 The proof attaches to each matrix a canonical line through it, sorts \(S_N\) into layers, and decouples each layer at two scales. Its deep input is the cone decoupling theorem of Guo and Oh cited above, whose hypotheses the audit verified for the determinant cone with explicit constants. No new application is claimed; in particular, the level-of-distribution application of Bourgain and Kontorovich is not new.
 
 The proof is written up in the paper ``The additive energy of \(\mathrm{SL}_2(\Z)\): a proof of a conjecture of Bourgain and Kontorovich'' (20 pages, 2026).
+
+
+Claimed, not independently reconstructed: the bound \(E(X)\ll N^{2+\varepsilon}|X|\) for the groups that come from quaternion algebras over totally real fields other than \(\mathbb Q\) (over \(\mathbb Q\), and for the groups commensurable with a conjugate of such a unit group, it passed the full gate).
 """,
     }
 
@@ -354,7 +363,7 @@ so the best reverse constant is at least \(0.1007\sqrt{\ln n}\), and no constant
 
 Conversely, the reverse inequality holds with constant \(\sqrt2\,C^2\) for scalars, Hilbert spaces and \(L^p\), \(p\le2\), and with constant \(2C^2\sqrt{\ln2m}\) in real \(\ell_\infty^m\), which is sharp up to a constant factor. Open: whether Rademacher--Sidon systems have Sidon two- or three-fold tensors, and the weaker converses of the inequality related to that question; also whether the reverse constant is \(O(\sqrt{\log n})\) for every system.
 
-The proof is written up in the paper ``Rademacher averages cannot be uniformly dominated by bounded subgaussian orthonormal averages'' (12 pages, 2026).
+The proof is written up in the paper ``Rademacher averages cannot be uniformly dominated by bounded subgaussian orthonormal averages'' (13 pages, 2026).
 """,
     }
 
