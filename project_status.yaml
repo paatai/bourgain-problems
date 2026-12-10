@@ -17,7 +17,6 @@ solved:
   P083: the constant in Bourgain's multi-frequency lemma is of exact order log K
   P129: the free Gaussian measure is quasi-invariant, locally in time, under focusing 1D NLS for every p >= 6, with an explicit density
   P127: the ABGHV conjecture b_0(E) ~ log(1/por E) is false
-  P272: Moebius-Walsh saving exp(-c sqrt(lambda)/(log lambda)^2), beyond 2^{-lambda^{1/10}}
   P285: the authors' expected h-range improvement for nu >= 7, carried out (nu^2-2nu-2-2/(nu-3)) and exceeded (nu^2-2nu-2-3/(nu-4))
   P275: hidden shift of a dense set with O(log^2 p) queries (the p^{o(1)} form; the O(log p) form is open)
   P294: Varju's suggested check at q = 384 carried out (constant 72), and the optimal constant determined, namely 4 (computer-assisted)
@@ -45,7 +44,6 @@ partial:
   P068: the Hoelder exponent can never exceed 1/(n-1), so the value 2/3 asked about for n = 3 is impossible (a short corollary of a 2026 truncated-cube example of Boroczky, Machado and Ramos); for nested bodies 1/(n-1) is attained, and 2/n when the outer body contains a rolling ball; the right exponent remains open between 2/(n(n+1)) and 1/(n-1)
   P028: the converse is reduced to a finite statement (every sign-shattered finite set has a proportional quasi-independent subset) and proved up to a factor log|A|; it holds for sets of bounded height in Z^(infinity) and for sets with no all-odd relation of even length; a counterexample, if any, can be taken in Z with constant 1; the converse remains open
   P126: elementary partial results; explicit Bose-Chowla B_h sets satisfy (1.11) for eps > alpha/4 (beyond moments when h >= 3), and no Halasz-Montgomery-type argument goes below alpha/4; squares, floor(n^c) with c > 2 and sets with long progressions fail; for subgroups and discrete logarithms (1.11) is tied to open large-values problems; an explicit set for every eps remains open
-  P389: for every fixed alpha_2 > 0 and almost every alpha_3, min |Q(x)| << N^(-58/129+eps) (58/129 = 0.4496), improving Bourgain's unconditional 2/5 and the earlier 4/9 and 48/107; the exponent 1 (known under Lindelof) remains open
   P238: the case n = 2 is proved (sides at most sqrt p, product at least p^(1/2+eps); new where the shorter side is at most p^(1/4)), with the energy bound E*(B) << |B|^2 (log p)^2 for every pair of forms; for n = 3 the bound holds for every A when the two longer sides have product at least p^(3/4+eps) (no condition on the shortest side; new below p^(1/4)) and in full for degenerate A; the statement with sides up to p is false for every n >= 2; n = 3 in general and n >= 4 open
   P385: a stability form of the O'Hara-Rodriguez inequality gives M >= c sqrt n with c > 2 for products with small weighted end share; the reducing conjecture is proved for n <= 6 (f(n) > 2.01 sqrt n for 2 <= n <= 6); Tang's bound is strict for every n (non-uniform margin); a uniform constant above 2 remains open
   P063: a sufficient condition for C^2 alpha (no level set of positive measure of alpha''/(alpha'(alpha'-1))) gives the compactness property, and a C^infinity alpha that is exceptional on no interval can still fail it; the characterization for smooth alpha is open

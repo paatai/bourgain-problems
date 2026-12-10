@@ -3069,13 +3069,12 @@ problems:
   area: Probability
   year: 2011
   paper: Bourgain, J. Anal. Math. 119 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): saving exp(-c sqrt(lambda)/(log
-    lambda)^2)'
-  slug: moebius-walsh-saving-beyond-lambda
-  pdf: problems/p272-moebius-walsh-saving-beyond-lambda/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Bourgain, J. Anal. Math. 119 (2013), Theorem 2: saving 2^(-c lambda/(log lambda)^2), proved there under GRH for Dirichlet L-functions, which L. Alpoge proved (formal proof in Lean, 20 Nov 2026; account: Fukui, arXiv:2611.38553; written proof: B. Liu, arXiv:2611.38136; unrefereed). The GRH-free saving exp(-c sqrt(lambda)/(log lambda)^2) of this project is superseded.'
 - id: P273
   title: Deterministic HSP algorithm faster than interpolation
   area: Number theory
@@ -4395,14 +4394,12 @@ problems:
   area: Number theory
   year: 2016
   paper: Bourgain, Israel J. Math. (2016)
-  status: OPEN
-  status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): the exponent 2/5 improves
-    to 58/129 (= 0.4496; earlier 4/9, then 48/107) for every fixed alpha_2 and almost every alpha_3;
-    the optimal exponent 1 (known under Lindelof) remains open'
-  slug: quantitative-oppenheim-one-parameter-diagonal
-  pdf: problems/p389-quantitative-oppenheim-one-parameter-diagonal/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Bourgain, Israel J. Math. 215 (2016), Theorem (i): min abs(Q(x)) << N^(-1+eps), proved there under the Lindelof hypothesis; this follows from the Riemann hypothesis, which L. Alpoge proved (formal proof in Lean, 20 Nov 2026; account: Fukui, arXiv:2611.38553; written proof: B. Liu, arXiv:2611.38136; unrefereed). The RH-free exponent 58/129 of this project is superseded.'
 - id: P390
   title: Small gaps for alpha m^2+n^2, all quadratic alpha
   area: Partial differential equations and mathematical physics

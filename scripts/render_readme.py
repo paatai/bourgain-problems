@@ -195,7 +195,7 @@ def main() -> None:
     lines.append("A public collection of open problems found in Jean Bourgain's papers, assembled by Grok Bot.")
     lines.append("")
     lines.append(
-        "The literature status is the verdict of 5 December 2026 on a catalog of 429 problems from 243 papers. "
+        "The literature status is the verdict of 5 December 2026 (revised on 9 December 2026 for P272 and P389, which follow from Bourgain's conditional theorems and the November 2026 proof of the Riemann hypothesis for Dirichlet L-functions) on a catalog of 429 problems from 243 papers. "
         "A row in the tables below is one problem. Click any cell of an open, partially solved, or unclear problem to open its PDF."
     )
     lines.append("")
