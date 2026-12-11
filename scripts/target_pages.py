@@ -17,7 +17,7 @@ OUR = {
     "P024": "verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d); exact exponent open",
     "P057": "verified (passed hostile audit and blind reconstruction): three differences suffice for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3; 4 suffice on [6, 48/5), 5 on [48/5, 15), floor(p/3)+1 for every p >= 12",
     "P083": "verified (passed hostile audit and blind reconstruction): the constant is of exact order log K",
-    "P092": "verified (passed hostile audit and blind reconstruction): (5,2)-Besicovitch sets have positive measure; d >= 6 open",
+    "P092": "verified in part (passed hostile audit and blind reconstruction, except one step claimed): (5,2)-Besicovitch sets have positive measure; d >= 6 open",
     "P127": "verified (passed hostile audit and blind reconstruction): the conjecture is false",
     "P129": "verified (passed hostile audit and blind reconstruction): quasi-invariant, locally in time, for every p >= 6, with an explicit density",
     "P179": "verified (passed hostile audit and blind reconstruction): the minimizers are relatively compact in W^{1,3/2} as eps -> 0, up to the boundary",
@@ -108,7 +108,7 @@ The literature verdict recorded on 5~December 2026 is still open.
 \end{itemize}
 """,
         "progress": r"""
-\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+\textbf{Label: verified in part (passed hostile audit and blind reconstruction, except the steps listed at the end as claimed).}
 
 Let \(E\subset\R^5\) be any set, and let \(\mathcal V\subset G(5,2)\) have positive outer measure. If for every \(L\in\mathcal V\) some translate of \(L\) meets \(E\) in a set of positive outer two-dimensional Hausdorff measure, then \(E\) has positive outer Lebesgue measure. In particular every \((5,2)\)-Besicovitch set has positive Lebesgue measure, which settles the case \(d=5\) of the question. Moreover, the \(2\)-plane maximal operator on \(\R^5\) is bounded from \(L^p(B(0,1))\) to \(L^p(G(5,2))\) for every \(p>3\). The case \(d\ge6\) remains open.
 
@@ -116,7 +116,7 @@ Both statements follow, by the lifting argument of Bourgain and Oberlin, from a 
 
 The proofs are written up in the papers ``Besicovitch sets of \(2\)-planes in \(\R^5\) have positive measure'' (30 pages, 2026) and ``The planebrush argument of Katz and Zahl: repairs and a complete proof'' (39 pages, 2026).
 
-Claimed, not independently reconstructed: part of one of the repairs of the Katz--Zahl argument, the decomposition into flat pieces and the assembly in their Proposition~32 (used for the planebrush estimate, not for the \((5,2)\) theorem), which were written after the blind reconstruction and passed hostile audits only.
+Claimed, not independently reconstructed: the first statement above for sets that meet a translate of \(L\) only in a set of positive outer measure, rather than in a disc of radius \(1/2\) (checked by hostile audits only); and part of one of the repairs of the Katz--Zahl argument, the decomposition into flat pieces and the assembly in their Proposition~32 (used for the planebrush estimate, not for the \((5,2)\) theorem), which were written after the blind reconstruction and passed hostile audits only.
 
 """,
     }
