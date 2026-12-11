@@ -17,7 +17,7 @@ OUR = {
     "P024": "verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d); exact exponent open",
     "P057": "verified (passed hostile audit and blind reconstruction): three differences suffice for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3; 4 suffice on [6, 48/5), 5 on [48/5, 15), floor(p/3)+1 for every p >= 12",
     "P083": "verified (passed hostile audit and blind reconstruction): the constant is of exact order log K",
-    "P092": "verified (passed hostile audit and blind reconstruction): (5,2)-Besicovitch sets have positive measure; d >= 6 open",
+    "P092": "verified in part (passed hostile audit and blind reconstruction, except one step claimed): (5,2)-Besicovitch sets have positive measure; d >= 6 open",
     "P127": "verified (passed hostile audit and blind reconstruction): the conjecture is false",
     "P129": "verified (passed hostile audit and blind reconstruction): quasi-invariant, locally in time, for every p >= 6, with an explicit density",
     "P179": "verified (passed hostile audit and blind reconstruction): the minimizers are relatively compact in W^{1,3/2} as eps -> 0, up to the boundary",
@@ -108,13 +108,15 @@ The literature verdict recorded on 5~December 2026 is still open.
 \end{itemize}
 """,
         "progress": r"""
-\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+\textbf{Label: verified in part (passed hostile audit and blind reconstruction, except the step listed at the end as claimed).}
 
 Let \(E\subset\R^5\) be any set, and let \(\mathcal V\subset G(5,2)\) have positive outer measure. If for every \(L\in\mathcal V\) some translate of \(L\) meets \(E\) in a set of positive outer two-dimensional Hausdorff measure, then \(E\) has positive outer Lebesgue measure. In particular every \((5,2)\)-Besicovitch set has positive Lebesgue measure, which settles the case \(d=5\) of the question. Moreover, the \(2\)-plane maximal operator on \(\R^5\) is bounded from \(L^p(B(0,1))\) to \(L^p(G(5,2))\) for every \(p>3\). The case \(d\ge6\) remains open.
 
 Both statements follow, by the lifting argument of Bourgain and Oberlin, from a Kakeya maximal estimate in \(\R^4\) at every dimension below \(D_*=(229+\sqrt{11673})/112\approx3.0093\). That estimate is proved in the induction-on-scales framework of Katz and Zahl, with a single-planebrush estimate based on an idea of Kulkarni (no statement of his unrefereed paper is used) and a new interpolation. The proof is complete modulo cited, refereed inputs whose statements and interfaces the audit checked: Theorem~15 of Katz--Zahl (their Lemma~33 is replaced by a repaired version proved in the paper), the trilinear estimate of Guth--Zahl and Katz--Rogers, Wolff's hairbrush bound, and Oberlin's lift. A companion paper repairs the published Katz--Zahl argument and proves their estimate at every dimension below \(4-\alpha_*\approx3.0305\), \(\alpha_*=(257-\sqrt{17665})/128\), including a complete proof of their Lemma~30; it is not needed for the \((5,2)\) theorem.
 
 The proofs are written up in the papers ``Besicovitch sets of \(2\)-planes in \(\R^5\) have positive measure'' (30 pages, 2026) and ``The planebrush argument of Katz and Zahl: repairs and a complete proof'' (39 pages, 2026).
+
+Claimed, not independently reconstructed: the complete proof of the two-ends reduction (Proposition~11 of Katz--Zahl, whose published proof needs all radii down to \(\delta\)), given in the paper's Appendix~A, which passed hostile audits only; and, for the planebrush estimate only (not for the \((5,2)\) theorem), part of the repair of their Proposition~32 (the decomposition into flat pieces and the assembly), written after the blind reconstruction and checked by hostile audits only.
 
 """,
     }
