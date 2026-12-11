@@ -2832,8 +2832,7 @@ problems:
   paper: Bourgain et al., Duke Math. J. 159 (2011)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): c_0 <= 1/2; c_0 = 1/2 is conditional
-    on Lewko''s sharp prime-field Szemeredi--Trotter theorem (arXiv:2609.27023v3)'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): c_0 = 1/2 is the best exponent and it is attained; c_0 <= 1/2 by a lattice example in F_p, and c_0 = 1/2 holds by Lewko''s sharp prime-field Szemeredi--Trotter theorem (arXiv:2609.27023v3; unrefereed; its proof checked by our audit, its Lean formalization rebuilt)'
   slug: bdfkk-c0
   pdf: problems/p252-bdfkk-c0/problem.pdf
   solution: ''
