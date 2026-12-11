@@ -385,7 +385,7 @@ The exponent \((n-2)/2\) is the size of the full sphere: the representation numb
         "previous": r"""
 Proved before this project: \(n=3\) (Bourgain--Rudnick--Sarnak, 2017) and \(n=4\) (Bourgain--Demeter, 2020, the paper cited above). The search through 5~December 2026 found no proof, claim, or restatement of the case \(n\ge 5\).
 
-The \(n=4\) argument uses local densities of \(4\times 4\) Gram matrices represented by the identity form. Those densities are quoted from Bourgain--Demeter, Int.\ Math.\ Res.\ Not.\ (2015), Propositions~4.2 and~4.6. The constructor records a gap at the prime \(2\): the Hensel step in that paper needs a Jacobian that vanishes identically at \(p=2\). The gap is in an input to the published \(n=4\) proof. It is not hidden below.
+The \(n=4\) argument uses local densities of \(4\times 4\) Gram matrices represented by the identity form. Those densities are quoted from Bourgain--Demeter, Int.\ Math.\ Res.\ Not.\ (2015), Propositions~4.2 and~4.6. There is a gap at the prime \(2\): the Hensel step in that paper needs a Jacobian that vanishes identically at \(p=2\). The gap is in an input to the published \(n=4\) proof. It is not hidden below.
 """,
         "progress": r"""
 \textbf{Label: verified (passed hostile audit and blind reconstruction).}

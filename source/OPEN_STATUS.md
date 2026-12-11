@@ -3719,8 +3719,8 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 
 ### P252 Optimal exponent c_0 in Bourgain's Theorem C (sum over b in B of E(A, bA) in F_p) (AX1-033) -- STATUS: STILL OPEN
 - Evidence: no paper determines c_0; BDFKK (Duke 159 (2011), arXiv:1008.4535) only note c_0 < 1 from
-  A = B = {1, ..., [sqrt(p)]}. Worker's deduction (needs audit), which settles the question if the Sep 2026 sharp
-  prime-field Szemeredi-Trotter theorem is correct (Miao-Xie arXiv:2609.35190: I(P,L) << |P||L|/p + (|P||L|)^{2/3} +
+  A = B = {1, ..., [sqrt(p)]}. This project's deduction (hostile audit and blind reconstruction, Dec 5), which
+  settles the question given the Sep 2026 sharp prime-field Szemeredi-Trotter theorem (Miao-Xie arXiv:2609.35190: I(P,L) << |P||L|/p + (|P||L|)^{2/3} +
   |P| + |L|; Lewko arXiv:2609.27023 v3, Oct 2026: "at most 3(mn)^{2/3}+m+n+2mn/p incidences", coefficient 1 on mn/p
   over F_p, and "The incidence inequalities with exact constants have been formalized in Lean"; both unrefereed).
   Theorem C as quoted in BDFKK (arXiv version, Proposition 3) assumes |A| >= |B| and reads
@@ -3733,7 +3733,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
   - Lower bound c_0 <= 1/2. Take A = {1, ..., N}, B = {x/y mod p : 1 <= x, y <= sqrt(M), gcd(x,y) = 1},
     M <= N, prime p > max(4N sqrt(M), NM). Then E(A, (x/y)A) >~ N^3/max(x,y), so sum_b E(A, bA) >~ N^3 sqrt(M)
     ~ |A|^3 |B|^{1/2}, while min(p/|A|, |B|) = |B|.
-- What remains: an audit of the two-paragraph argument and a check of the cited incidence theorem. The only explicit
+- Update (Dec 10 2026): this project's literature audit found Lewko's inequality (4) correct (every step checked) and rebuilt his
+  Lean formalization (commit 844228b; kernel-checked, only the standard axioms; the formal statement is exactly the bound used).
+  With it, c_0 = 1/2 is the best possible value and is attained; the literature status stays STILL OPEN (unrefereed source).
+- What remains (literature): a refereed source; the audit of the argument and the check of the incidence theorem are done
+  (above). The only explicit
   value quoted by BDFKK is c_0 = 1/10430 (from their reference [BGlib]); the same argument run with the older
   prime-field incidence bounds (Stevens-de Zeeuw 2017) would give a smaller exponent, and only in a restricted range.
 - Searches done: TeX of arXiv:1008.4535 (statement of Theorem C and the remark on c_0); Semantic Scholar citations of
@@ -6294,7 +6298,7 @@ None of the sources in (a)–(c) had a refereed version as far as the status che
 | Note "Triangles in sets of positive upper density in the plane" (attributed to P. Durcik, dated 10 Nov 2026; not on arXiv; declares machine generation; has a machine-checked formal proof) | Nov 2026 | every planar set of positive upper density contains all large dilates of any triangle | P050 | PARTIALLY SOLVED rests on it |
 | X. Hu, arXiv:2612.02554 | Dec 2026 | sine-sum lower bound N^{4/7-o(1)} | P020 | PARTIALLY SOLVED rests on it |
 | T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov, arXiv:2605.28781 | May 2026 | the sum-product conjecture is false over R; the conjectured F_p form is false | P169, P175 | P169 PARTIALLY SOLVED rests on it; P175 stays STILL OPEN (over Z) |
-| C. Miao, R. Xie, arXiv:2609.35190; M. Lewko, arXiv:2609.27023 | Sep 2026 | sharp Szemerédi-Trotter theorems over prime fields | P169, P197, P252 | P169 bounds; P197 in part; P252 only through a worker's deduction (literature STILL OPEN) |
+| C. Miao, R. Xie, arXiv:2609.35190; M. Lewko, arXiv:2609.27023 | Sep 2026 | sharp Szemerédi-Trotter theorems over prime fields | P169, P197, P252 | P169 bounds; P197 in part; P252 through this project's deduction (literature STILL OPEN) |
 | C. Kümmerle, D. G. Mixon, arXiv:2611.14475 | Nov 2026 | explicit RIP matrices with k = m^{2/3-o(1)} | P251 | PARTIALLY SOLVED rests on it |
 | Y. Jing, S. Wu, arXiv:2608.14467 | Aug 2026 | additive energy of points on algebraic surfaces; answers Bourgain-Demeter's S^2 question | P324, P345 | PARTIALLY SOLVED rests on it (both) |
 | B. Bedert, arXiv:2509.05260; Z. Jin, A. Milojević, I. Tomon, S. Zhang, arXiv:2509.03490 | Sep 2025 | polynomial lower bounds for Chowla's cosine problem (two independent proofs) | P056 | PARTIALLY SOLVED rests on them |

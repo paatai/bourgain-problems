@@ -24,6 +24,15 @@ SOURCE = ROOT / "source"
 CATALOG = SOURCE / "CATALOG.md"
 STATUS = SOURCE / "OPEN_STATUS.md"
 
+# Catalog text names the roles of the original hunt; public pages use neutral words.
+ROLE_FIXES = [("Where the catalog records a worker's English translation, it is included after the quotation.", 'Where the catalog records an English translation (ours), it is included after the quotation.'), ("Translation (worker's)", 'Translation (ours)'), ('WORKER REMARK (unaudited)', 'Remark (ours, unaudited)'), ('WORKER REMARK', 'Remark (ours, unaudited)'), ('[WORKER-CLAIM, elementary]', '[Remark (ours, unaudited), elementary]'), ("Worker's note", 'Note (ours, unaudited)'), ("(upper bound, worker's combination)", '(upper bound, our combination)'), ("Worker's deduction (not stated in any paper found)", 'Our deduction (not stated in any paper found)'), ('Worker notes there bound', 'Notes there bound'), ("The deep-status worker's unaudited Theorem A gives", 'An unaudited argument of ours (Theorem A of the status notes) gives'), ('The constructor records a gap at the prime \\(2\\)', 'There is a gap at the prime \\(2\\)'), ("worker's embedding", 'our embedding'), ("worker's note", 'our note'), ("by worker's check", 'by our check'), ('(worker)', '(our check)')]
+
+
+def neutral_roles(text: str) -> str:
+    for old, new in ROLE_FIXES:
+        text = text.replace(old, new)
+    return text
+
 AREA_ORDER = [
     "Harmonic analysis",
     "Geometric measure theory",
@@ -92,7 +101,7 @@ def status_label(verdict: str) -> str:
         rest = v[len("EXCLUDED-OWNER") :]
     rest = rest.strip()
     rest = rest.replace("[claimed]", "(claimed)").replace("[part claimed]", "(part claimed)")
-    rest = rest.replace("[claimed answer]", "(claimed answer)").replace("[worker]", "(worker)")
+    rest = rest.replace("[claimed answer]", "(claimed answer)").replace("[worker]", "(our check)")
     rest = re.sub(r"\s+", " ", rest).strip(" -")
     if rest.startswith("(") and rest.endswith(")"):
         inner = rest[1:-1]
@@ -414,7 +423,7 @@ def latex_quote_block(q: dict) -> str:
     note = ""
     if "Translation (worker" in raw:
         note = (
-            "\\noindent\\emph{Where the catalog records a worker's English translation, it is included after the quotation. "
+            "\\noindent\\emph{Where the catalog records an English translation (ours), it is included after the quotation. "
             "That translation is not Bourgain's text.}\n\n"
         )
     kind = ""
@@ -773,7 +782,7 @@ def main() -> None:
                 # A full run must not overwrite a sheet already rewritten in safe mode.
                 if safe_ids or not (dest / "problem.tex").exists() or pid not in safe_ids:
                     if not safe_ids or pid in safe_ids:
-                        (dest / "problem.tex").write_text(tex, encoding="utf-8")
+                        (dest / "problem.tex").write_text(neutral_roles(tex), encoding="utf-8")
         elif bucket == "SOLVED":
             solution = meta_row["key_citation"]
         records.append(
@@ -802,7 +811,7 @@ def main() -> None:
         "problems": records,
     }
     (ROOT / "problems.yaml").write_text(
-        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=100),
+        neutral_roles(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=100)),
         encoding="utf-8",
     )
     from collections import Counter
