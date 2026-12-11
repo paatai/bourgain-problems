@@ -117,7 +117,7 @@ Both statements follow, by the lifting argument of Bourgain and Oberlin, from a 
 The proofs are written up in the papers ``Besicovitch sets of \(2\)-planes in \(\R^5\) have positive measure'' (30 pages, 2026) and ``The planebrush argument of Katz and Zahl: repairs and a complete proof'' (39 pages, 2026).
 
 
-Claimed, not independently reconstructed: two of the repairs of the Katz--Zahl argument, the robust transversality of the pieces in their Proposition~32 and the repaired proof of their Lemma~33, which the blind reconstruction accepted only after comparison with the repair.
+Claimed, not independently reconstructed: one of the repairs of the Katz--Zahl argument, the robust transversality of the pieces in their Proposition~32 (used for the planebrush estimate, not for the \((5,2)\) theorem), which the blind reconstruction accepted only after comparison with the repair.
 """,
     }
 
