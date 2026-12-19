@@ -688,6 +688,10 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 
 The following problems are excluded by the owner and are not given sheets: P114 (L¹ norms of L²-normalized exponential sums (Israel J. Math. 84, 1993)), P115 (Rank-one transformations with a.c. spectrum (Banach's problem)). They are Bourgain's 1993 $L^1$ question and its parent rank-one question.
 
+## Lean formalization
+
+See [Left to Solve](LEFT_TO_SOLVE.md) for proposed problems and links to existing Lean statements.
+
 ## How to contribute
 
 Solved one of these problems, or know that it is already solved in the literature? You are welcome to fork this repository and open a pull request (or an issue) with a complete proof or a precise citation. A problem's disk turns green only after a hostile audit and an independent blind reconstruction, or, for a credited author's proof, after a check against the sheet finds no fatal gap; a solution found in the literature gets a yellow disk. Pull requests are reviewed before merging.
