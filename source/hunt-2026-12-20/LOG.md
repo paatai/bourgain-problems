@@ -431,3 +431,21 @@
   stands as the reliable independent PARTIAL-CLAIM. Not launching a dedicated Xie reader (paper-mill prior + limited
   window + even a positive read of Prop 5.4 would not clear the bar without a full project audit). Awaiting the
   worker's final report.
+- 2026-12-20 21:33 PT: P231 BLIND RECONSTRUCTION (bc-1b8d4f4b, fresh VM from main, could not see
+  CONSTRUCTOR.md/AUDIT.md): VERDICT RECONSTRUCTED. The blind prover independently proved the reduction form
+  UNCONDITIONALLY with C_0=91 (constructor had 138), via a DIFFERENT and cleaner route -- no stationary phase and no
+  curvature lower bound, so flat pieces, inflection points and C^{1,1} curves are all covered; Theorem A then follows
+  from Radomskii Cor 1.2 (eps=1/4), the only use of the black box. Route: Schur's test per piece; a single
+  integration-by-parts lemma needing only |f'|>=m and f' Lipschitz (no monotonicity); a strip-meets-circle count where
+  M_n enters; dyadic sum; piece length ell ~ (max(1,K) lambda)^{-1/2}; the stationary arcs have length ~
+  max(1,K)^{1/4} lambda^{3/4}, and lambda^{3/4} is exactly the threshold scale producing the K^{1/4} factor. Numerical
+  checks for n in {5525,32045,71825,1185665} with K up to 400 and C^{1,1} curvature jumps: worst value/bound ratios
+  0.45, 0.59, 0.042, 0.011. File at /home/ubuntu/work/P231_BLIND.md and the worker's store /cursor/stores/self/P231/.
+  BOTH GREEN GATES NOW PASSED (hostile audit bc-552f1a0d VALID + independent blind reconstruction RECONSTRUCTED).
+  Remaining decision is the DISK, which is consequential and a judgment call: (a) the clean Theorem A is CONDITIONAL
+  on Radomskii's unrefereed Dec-2026 preprint (whose arithmetic core is the AI-generated Lean jointRadicalBound,
+  kernel-checked, statement-match human-checked only); (b) the novelty is MODEST -- Bourgain-Rudnick GAFA 2012 sec 11
+  already proved uniform L^2 restriction for almost all eigenvalues, and the hunt extends it to every eigenvalue via
+  Radomskii (the unconditional part the hunt proved is the REDUCTION: restriction <= C M_n ..., both gates). Asking
+  the user whether this merits the hunt's first full GREEN disk, a half red/half green (partial progress), or a yellow
+  (conditional resolution, consistent with P315/P316/P232 which also rest on Radomskii).

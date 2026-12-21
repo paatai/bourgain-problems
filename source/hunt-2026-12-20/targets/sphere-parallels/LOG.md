@@ -84,3 +84,60 @@ working notes; their order is exact, their times approximate.
 - Time left (~15 h) → attempting the effective version for y0 = 1/3 after all: explicit θ bounds
   (Dusart, arXiv:1002.0442, fetched to refs/) for the tail + an exact modular census (C) for
   ℓ below the threshold.
+
+## 21:00–21:15 PT — effective version for y0 = 1/3 (Theorem E, Corollary F)
+- Fetched Dusart arXiv:1002.0442 (TeX) and Broadbent–Kadiri–Lumley–Ng–Wilk arXiv:2002.11068 (TeX)
+  into refs/. Read Dusart's Theorem `th:eta_k` (k = 2: |θ(x) − x| < 0.2x/ln²x for x ≥ 3 594 641)
+  and the BKLNW table "Case k = 2", which lists the same bound and attributes it to Dusart (1999).
+- `scripts/theta_table.py` → `out/theta_table.txt`: certified θ(x) < x and x − θ(x) ≤ 2.052819√x
+  on [2, 3 594 641], using interval logarithms and exact integer sums; ε = 0.2/ln²X < 0.000878.
+  (First version crashed on mpf.__floor__; fixed by reading the raw interval endpoints.)
+- Specialised (9.1) to y0 = 1/3 (CONSTRUCTOR §15.2); the M-terms cancel exactly.
+- `scripts/effective_tail_1_3.py` → `out/effective_tail_1_3.txt`: certified margin ≥ 0.0407 for
+  every ℓ ≥ 10⁵ (I = 10, 19 cells × 400 sub-cells, interval arithmetic). The margin is still
+  positive at 3·10⁴ but negative at 2·10⁴; the worst point is always m ≈ 1/3.
+- `scripts/census_modp.c`: the three-term recurrence (n+1)Q_{ℓ+1,r} = 2(2ℓ+1)y^{[n odd]}Q_{ℓ,r}
+  − 4(ℓ+r)Q_{ℓ−1,r}, run modulo the prime 2⁶¹ − 1. The run `out/census_1_3_L200000.txt` took
+  2 min 17 s on 2 threads and found residue 0 only at (2,0) and (5,2).
+  Validation:
+  - `scripts/census_check.py` → `out/census_check_1_3.txt`: exact agreement for ℓ ≤ 40, and 49
+    random pairs up to 2·10⁵ checked against the closed formula mod p.
+  - For 1/5 and 3/7, up to ℓ = 400, it agrees with the factorisation census
+    (`out/census_1_5_and_3_7_L400.txt`).
+- Result: Theorem E, Z(1/3) = {(2,0), (5,2)}, and Corollary F (degrees 2 and 5 only) were
+  written into CONSTRUCTOR §1.2 and §15.
+- Protocol slips: a floating-point exploration script (/tmp/explore_tail.py, exploratory, not
+  used in any proof) and a stdout copy (/tmp/fp250.stdout, deleted) were written outside the
+  folder. Nothing outside the folder was edited.
+
+## 21:15–21:35 PT — literature find: the question is claimed on Zenodo (Xie)
+- While re-checking whether Corollary F was new (web search for Agranovsky's cone question), I
+  found W. Xie's Zenodo preprint on the cone x² + y² = 2z² (record 24830322, 4 Dec 2026).
+  Its Theorem 1 is our Corollary F, proved differently: Proposition 3 gives m < 600 from
+  Rosser–Schoenfeld θ bounds, then dyadic and ternary congruences handle the rest.
+- Its reference [6] is W. Xie, *Eventual irreducibility and Galois groups of Gegenbauer
+  polynomials*, Zenodo, v1 doi:10.5281/zenodo.24433335 (22 Nov 2026), v2 record 25076675
+  (11 Dec 2026). Its Corollary 5.5 claims that every parallel with 0 < |t| < 1 lies in nodal
+  sets for only finitely many degrees, and Remark 5.6 says this answers Bourgain–Rudnick. So
+  the remaining part of P246 is claimed in the literature.
+- The author has 57 Zenodo preprints, Sept–Dec 2026, on diverse topics with hierarchical
+  numbering. There is no AI disclosure, no formal proof, and no refereeing.
+  (`refs/xie_zenodo_author_preprints.jsonl`.)
+- Read the proof of Proposition 5.4 (v2, lines 889–998 of the text extract). For a factor of
+  bounded degree j the cost is C_j ≤ C_1 = 2 − 2 log 2. For b = 2 and j = 1 the linear factors
+  left over are 3T − 1, 5T − 1 and 7T − 3. These are exactly our exceptional heights 1/3, 1/5
+  and 3/7, with the same constant as our λ, so the two independent derivations agree.
+- Render, Ramanujan J. 31 (2013) (refereed; only the abstract was accessible): if t0² = b/c
+  with b ∉ {1, 3}, then no P_ℓ^{(r)} vanishes at t0.
+- Sent the coordinator an INTERIM message: the verdict moves to LITERATURE (claimed,
+  unverified), and our results become independent proofs of special cases.
+- `scripts/factor_patterns.py` → `out/factor_patterns_L250.txt` (26 s): complete factorisation
+  of all Q̃_{ℓ,r} with M ≥ 2 and ℓ ≤ 250. Only 4 are reducible, each with a linear factor, and
+  no irreducible factor of degree ≥ 2 is shared by two pairs. This is consistent with Xie's
+  Proposition 5.4 and (5.5). The first version missed shared factors when Q̃ itself was
+  irreducible; this was fixed and the run redone. A run with L = 500 was started.
+- CONSTRUCTOR.md: new header paragraph, remarks in §1.2, a new row in §12, §13 rewritten with
+  the literature comparison and what a second reader should check, and new sources in §14.
+  NOTE.md: literature update at the top.
+- Lesson for openness checks: search Zenodo too. The 20 Dec check covered only arXiv and the
+  web, and the L03 literature batch also missed these preprints.

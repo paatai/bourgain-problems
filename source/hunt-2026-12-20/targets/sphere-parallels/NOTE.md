@@ -2,6 +2,21 @@
 
 Constructor worker, hunt of 20-21 December 2026. Folder: `targets/sphere-parallels/`.
 
+**Update, 21 Dec 2026, 05:20 UTC: the full question is claimed in the literature.** W. Xie,
+*Eventual irreducibility and Galois groups of Gegenbauer polynomials*, Zenodo preprint
+(v1 doi:10.5281/zenodo.24433335, 22 Nov 2026; v2 record 25076675, 11 Dec 2026). Corollary 5.5
+claims that every parallel 0 < |t| < 1 lies in nodal sets of only finitely many degrees, and
+Remark 5.6 says it answers Bourgain–Rudnick. The same author's cone preprint (record 24830322,
+4 Dec 2026, Theorem 1) claims the degrees for x² + y² = 2z² are exactly 2 and 5. Both are
+unrefereed, have no formal proof and no AI disclosure, and come from an author with 57 Zenodo
+preprints on diverse topics in Sept–Dec 2026. My openness check on 20 Dec searched arXiv and
+the web but not Zenodo, which is why it missed them. The results in `CONSTRUCTOR.md` (Theorem A
+for rational t0², Theorem E for t0² = 1/3) are now independent proofs of special cases of these
+claims. Details and the comparison of proofs are in `CONSTRUCTOR.md` §13. Render (Ramanujan J.
+2013, refereed; abstract only) shows that rational t0² = b/c can occur only if b ∈ {1, 3}.
+
+The rest of this note is the plan as written on 20 Dec, before the literature find.
+
 ## The question (Bourgain–Rudnick, arXiv:1003.1743, §1.4)
 
 On the round sphere S², which parallels (circles of constant height t0 = cos θ0, other than the

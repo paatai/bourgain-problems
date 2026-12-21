@@ -4,6 +4,19 @@ Constructor worker, hunt 2026-12-20, target P246 (remaining part): Bourgain–Ru
 arXiv:1003.1743, §1.4: *whether the other parallels (besides the equator) lie on nodal sets of
 infinitely many eigenfunctions* of the round sphere S².
 
+**Literature status (found 21 Dec 2026, 05:20 UTC, after the results below were proved; see
+§13–§14).** The full question is claimed in an unrefereed Zenodo preprint: W. Xie, *Eventual
+irreducibility and Galois groups of Gegenbauer polynomials* (v1 22 Nov 2026,
+doi:10.5281/zenodo.24433335; v2 11 Dec 2026, record 25076675). Its Corollary 5.5 claims that
+every non-equatorial parallel lies in nodal sets for only finitely many degrees, and its
+Remark 5.6 says this answers Bourgain–Rudnick. The same author's Zenodo preprint on the cone
+x² + y² = 2z² (record 24830322, 4 Dec 2026) claims Corollary F below. Neither claim is
+refereed or formally verified, the preprints carry no AI disclosure, and the author posted 57
+Zenodo preprints on diverse topics between September and December 2026. Theorems A and E below
+are therefore **independent proofs of special cases of these claims**, not new answers. For
+rational t0², Render (Ramanujan J. 2013, refereed; abstract read) had already shown that the
+numerator of t0² must be 1 or 3.
+
 Everything below is proved in this file, from standard facts listed in §1.4. The proof of
 Theorem A uses one finite computation (§11). That computation uses exact rationals and
 interval-arithmetic logarithms; the script is `scripts/exceptional.py` and its output is
@@ -43,7 +56,8 @@ eigenspaces. The same holds for every circle on S² whose plane has distance |t0
 centre. The equator t0 = 0 lies in the nodal set of an eigenfunction for every ℓ ≥ 1, and a
 parallel with transcendental t0 lies in no nodal set at all. Hence, among all parallels whose
 height is transcendental or has rational square, the equator is the only one in the nodal sets
-of eigenfunctions with infinitely many eigenvalues.
+of eigenfunctions with infinitely many eigenvalues. (Xie's unrefereed Corollary 5.5 claims the
+same for every t0 ≠ 0; this file gives an independent proof of the case t0² ∈ Q; see §13.)
 
 **Corollary C (cones).** Let ξ > 0 be rational. Only finitely many degrees ℓ admit a nonzero
 homogeneous harmonic polynomial h ∈ R[x,y,z] of degree ℓ divisible by x² + y² − ξz². For
@@ -69,7 +83,9 @@ by x² + y² − 2z² has degree 2 or 5. Both degrees occur: x² + y² − 2z² 
 to Agranovsky's question "can a homogeneous harmonic polynomial of degree greater than five be
 divisible by x²+y²−2z²?" (as quoted by Nguyen-Dang, §14) is **no**. Equivalently, the
 parallels z = ±1/√3 of S² lie in the nodal set of a nonzero eigenfunction for exactly two
-eigenvalues, 6 and 30.
+eigenvalues, 6 and 30. Xie's unrefereed cone preprint (Theorem 1, 4 Dec 2026) states the same
+classification with a different proof, so Theorem E and Corollary F are an independent proof
+of a claimed result, not a new answer (§13).
 
 ### 1.3 Structure of the proof of Theorem A
 
@@ -553,6 +569,7 @@ At m = 1/3, f(1/3) = 1/9: only j = 3 contributes, giving (1/3, 4/9]. The same sc
 | `scripts/check_identity.py` | `out/check_identity.txt` | root identity as a congruence mod H, 2 ≤ ℓ ≤ 25 |
 | `scripts/lemmas_exact.py` | `out/lemmas_exact.txt` | [L1] parity ℓ ≤ 150; [L2] ODE ℓ ≤ 80; [L3] K-formula ℓ ≤ 60; [L4a] Lemma 7.1 from exact data ℓ ≤ 70; [L4b] piece bounds; [L5] Lemma 8.1 ℓ ≤ 200; [L6] 2-adic data ℓ ≤ 120 |
 | `scripts/rational_roots.py` | `out/rational_roots_L60.txt`, `out/rational_roots_L250.txt`, `out/rational_roots_L251-400.txt` (+ `.log`) | **all** rational roots of all Q̃_{ℓ,r}, ℓ ≤ 400, via exact factorisation over Z (FLINT) |
+| `scripts/factor_patterns.py` | `out/factor_patterns_L250.txt` | complete factorisation over Z of every Q̃_{ℓ,r} with M ≥ 2, ℓ ≤ 250: reducible only at (14,5), (14,10), (123,119), (124,119), each with a linear factor; no irreducible factor of degree ≥ 2 shared by two pairs (consistency check against Xie's Proposition 5.4; §13) |
 | `scripts/chain_at_roots.py` | `out/chain_at_roots_L250.txt` | every inequality of §§3–9 at every rational root with M ≥ 2 (there are none with 250 < ℓ ≤ 400) |
 | `scripts/exceptional.py` | `out/exceptional.txt` | §11 (used in the proof) |
 | `scripts/sanity_at_roots.py` (uses `scripts/bounds.py`) | `out/sanity_at_roots.txt` | earlier version of the chain check at the roots 1/c, c < 400, ℓ < 140: 5 roots, 0 violations |
@@ -582,39 +599,98 @@ same inequality is made rigorous and explicit.
 
 ## 13. What this does and does not settle
 
-**Settled (proved).**
+**Proved in this file.**
 - For every parallel at height t0 with t0² ∈ Q∖{0}, in particular every rational height
-  t0 ≠ 0: only finitely many eigenvalues have eigenfunctions vanishing on it. For these
+  t0 ≠ 0: only finitely many eigenvalues have eigenfunctions vanishing on it. So for these
   parallels, and for transcendental heights, the answer to the Bourgain–Rudnick question is
-  negative: no parallel other than the equator lies on nodal sets of eigenfunctions with
-  infinitely many eigenvalues.
+  negative.
 - The same finiteness holds for nodal cones x² + y² = ξz² with ξ ∈ Q_{>0} (Corollary C).
 - Theorem E / Corollary F (computer-assisted, using the explicit θ bound of §15.1):
   Z(1/3) = {(2,0), (5,2)}. So a harmonic polynomial divisible by x² + y² − 2z² has degree 2
-  or 5. This answers Agranovsky's question, as quoted by Nguyen-Dang, in the negative. The
-  parallels z = ±1/√3 are nodal only for the eigenvalues 6 and 30.
+  or 5, and the parallels z = ±1/√3 are nodal only for the eigenvalues 6 and 30.
 - Theorem D: elementary constraints valid for every ℓ.
 
-**Not settled.**
-- Algebraic heights with t0² irrational, e.g. t0⁴ = 1/2. Nguyen-Dang (Corollary "angular",
-  unrefereed) shows for algebraic t0 of degree ≤ D that zeros with large ℓ satisfy
-  17r > ℓ − 1; finiteness is open there. Our method uses y0 ∈ Q at three places: the integer
-  N, the 2-adic structure, and the cancellation of log ã_M. Extending it would need norms
-  from a number field and a 2-adic analysis in extensions; not attempted.
-- As written, Theorem A is ineffective for general y0: §10 uses the prime number theorem with
-  o(·) errors. §15 shows how to make it explicit for one y0 (1/3). The same procedure applies
-  to any given rational y0: explicit θ bounds for the tail, then a modular census. It was run
-  only for 1/3. For y0 with small m_min·λ the threshold may be large.
-- No claim about the exact sets Z(y0) for y0 ≠ 1/3 beyond the census of §12.
+**Relation to the literature** (updated 21 Dec 2026 from 05:15 UTC; sources in §14).
 
-**Novelty status.** The strongest prior result I found for rational t0 is the window
-5r > ℓ − 1 for large ℓ (Nguyen-Dang v2, 10 Dec 2026, Corollary "angular"). For t0 = 1/√3
-that paper gives 23r > 4(ℓ − 1) beyond an effective threshold, and its circular-cone section
-says Agranovsky's question "remains open for the circular cone". I found no finiteness result
-for any single y0 ≠ 0 with Z(y0) ≠ ∅. A web search and an arXiv API search on 21 Dec 2026
-found nothing newer. Kadets–Mangoubi (arXiv:2611.09312) and Deng (arXiv:2609.22330,
-2609.22336) treat r = 0 only. All four sources are unrefereed preprints; Nguyen-Dang discloses
-AI assistance.
+1. *Xie, Gegenbauer preprint (Zenodo, unrefereed).* Corollary 5.5 claims the full statement
+   for every height 0 < |t| < 1. In v1 (22 Nov 2026) it reads: "Fix t with 0 < |t| < 1. There
+   are only finitely many degrees ℓ for which a nonzero spherical harmonic of degree ℓ vanishes
+   identically on the latitude circle z = t of S². In particular, the real harmonic functions
+   in the unit ball of R³ that vanish on x² + y² = 2z² form a finite-dimensional space." v2
+   (11 Dec 2026) adds that the heights shared by two pairs (ℓ, r) accumulate only at 0. Its
+   Corollary 7.13 claims that for algebraic t the zero set is finite and effectively
+   computable. Remark 5.6 (v2): "The first assertion answers the question of Bourgain and
+   Rudnick [11, p. 204] about non-equatorial latitude circles." If correct, this answers the remaining part
+   of P246 in the negative for every parallel. It is a Zenodo preprint with no formal proof and
+   no AI disclosure. Its author posted 57 Zenodo preprints on diverse topics between September
+   and December 2026. I checked only the part of the proof described in item 2.
+
+2. *How Xie's proof compares with ours.* Corollary 5.5 rests on the root bound (5.1),
+   t ≤ 12/D with D = 2 + (2r+1)/m, and on Proposition 5.4: H_{m, r+1/2, δ} is irreducible
+   when D is bounded and m is large.
+   - The proof of Proposition 5.4 starts with a Newton polygon step at a prime
+     a + b(m + δ + d*) (Proposition 3.6). This gives an irreducible factor of degree at least
+     m − d*, so any other factor f has degree j ≤ d* ≤ εm.
+   - A first resultant comparison (Lemmas 4.3, 4.4 and (5.2)) shows that j is bounded.
+   - For bounded j it shows h_f ≤ C_j + o(1), with C_1 = 2 − 2 log 2 (its (5.4)). Here h_f is
+     a 2-adically corrected logarithmic height of f, so only finitely many f remain.
+   - For b = 2 and j = 1 it is left with exactly the linear factors 3T − 1, 5T − 1 and 7T − 3.
+     It excludes them by a finer prime count (lines 930–998 of
+     `refs/xie_zenodo_25076675_gegenbauer_v75.txt`).
+
+   Our Theorem A is the case j = 1 (rational roots). We found it independently, and it reaches
+   the same cost 2(1 − log 2) for odd primes (λ, §10) and the same three exceptional heights
+   1/3, 1/5 and 3/7 (§11). This agreement supports the j = 1 part of Xie's argument. It says
+   nothing about the Newton polygon step or the factors of degree j ≥ 2, which are what the
+   case t0² ∉ Q needs.
+
+3. *Xie, cone preprint (Zenodo, unrefereed; record 24830322, v2, 4 Dec 2026).* Theorem 1:
+   "The only degrees of nonzero homogeneous harmonic polynomials vanishing on Z are 2 and 5."
+   Remark 4: "for 0 ≤ r ≤ ℓ the polynomial 3t² − 1 divides P_ℓ^{(r)}(t) precisely for
+   (ℓ, r) = (2, 0), (5, 2)." This is exactly Theorem E and Corollary F.
+   - Xie's proof: a resultant bound with the explicit θ bounds of Rosser–Schoenfeld for
+     m ≥ 600 (Proposition 3), then 2-adic and 3-adic congruences for m < 600 (ℓ < 6537), with
+     four pairs treated by hand.
+   - Ours is independent: the explicit tail for ℓ ≥ 10⁵ (§15.3) and an exact census for
+     ℓ ≤ 2·10⁵ (§15.4). The census contains Xie's whole finite range. So Theorem E is an
+     independent check of Xie's Theorem 1, and Agranovsky's question was already answered
+     there.
+
+4. *Render, Ramanujan J. 31 (2013), refereed; only the abstract was accessible.* "If b ≠ 1, 3
+   and c are non-zero relatively prime natural numbers then
+   P_n^{(k+(d−3)/2, k+(d−3)/2)}(√(b/c)) ≠ 0 for all natural numbers d, n and k ∈ N0." For
+   d = 3, P_ℓ^{(r)} is a constant multiple of the Jacobi polynomial P_{ℓ−r}^{(r,r)}. Hence
+   Z(b/c) = ∅ unless b ∈ {1, 3}. This contains the case "b even" of Theorem D(1) (not the
+   case "c even"). It agrees with the census, where every rational root has numerator 1 or 3.
+
+5. *Nguyen-Dang v2 (arXiv, 10 Dec 2026, unrefereed, AI-assisted).* It proves the windows
+   5r > ℓ − 1 (rational t0) and 23r > 4(ℓ − 1) (t0 = 1/√3). It says Agranovsky's question
+   "remains open for the circular cone" and does not cite Xie's preprints. Kadets–Mangoubi
+   (arXiv:2611.09312) and Deng (arXiv:2609.22330, 2609.22336) treat r = 0 only.
+
+My openness check on 20 Dec searched arXiv and the web but not Zenodo, and so missed items 1
+and 3.
+
+**Not settled by this file.**
+- Algebraic heights with t0² irrational, e.g. t0⁴ = 1/2. Xie (item 1) claims them; this file
+  proves nothing about them. Our method uses y0 ∈ Q at three places: the integer N, the
+  2-adic structure, and the cancellation of log ã_M. Xie's route instead uses irreducibility
+  (Proposition 5.4).
+- As written, Theorem A is ineffective for general y0: §10 uses the prime number theorem with
+  o(·) errors. §15 makes it explicit for one y0 (1/3). The same procedure applies to any given
+  rational y0: explicit θ bounds for the tail, then a modular census. It was run only for 1/3.
+- No claim about the exact sets Z(y0) for y0 ≠ 1/3 beyond the census of §12.
+- Consistency check only, not a proof: exact factorisation of every Q̃_{ℓ,r} with M ≥ 2
+  (`out/factor_patterns_L250.txt`) finds Q̃_{ℓ,r} irreducible for all ℓ ≤ 250 except
+  (14,5), (14,10), (123,119) and (124,119). Each of these four has a linear factor. No
+  irreducible factor of degree ≥ 2 occurs for two different pairs. So for every algebraic y0
+  of degree ≥ 2, Z(y0) contains at most one pair with ℓ ≤ 250. This is what Xie's
+  Proposition 5.4 and (5.5) predict.
+
+**What a second reader should check.** If Xie's Corollary 5.5 holds, P246's sphere question is
+answered. The step not covered by this file is Xie's Proposition 5.4 for factors of degree
+j ≥ 2, together with Proposition 3.6 and Lemmas 4.3–4.4 that it uses. The case j = 1 is
+independently confirmed by Theorem A.
 
 ---------------------------------------------------------------------------------------------
 
@@ -638,6 +714,26 @@ AI assistance.
   `refs/src_2002.11068/`). Read: Table "Case k = 2" (source lines 520–550), which lists
   m₂ = M₂ = 0.2 for X₀ = X₁ = 3 594 641 and attributes it to Dusart (1999). Used in §15.1
   only as a second source for the same bound.
+- W. Xie, *Eventual irreducibility and Galois groups of Gegenbauer polynomials*, Zenodo
+  preprint, unrefereed, no AI disclosure, no formal proof. v1: doi:10.5281/zenodo.24433335,
+  22 Nov 2026 (`refs/xie_zenodo_24433335_gegenbauer_v63.pdf`, text extract `.txt`). v2:
+  record 25076675, 11 Dec 2026 (`refs/xie_zenodo_25076675_gegenbauer_v75.pdf`, `.txt`), with
+  Zenodo metadata in `refs/xie_zenodo_*_record.json`. Read in v2: the abstract, the
+  introduction (lines 80–100 of the extract), (5.1) and Lemma 5.1, Proposition 5.4 with its
+  proof (lines 889–998), (5.5), Corollary 5.5 with its proof, Remark 5.6 (lines 1000–1050),
+  and the statement of Corollary 7.13. Read in v1: Corollary 5.5 and Remark 5.6. I did not
+  check Proposition 3.6, §4 or the rest of the paper. The author's list of 57 Zenodo preprints
+  is in `refs/xie_zenodo_author_preprints.jsonl`.
+- W. Xie, *Harmonic functions vanishing on the cone x²+y²=2z²*, Zenodo preprint, unrefereed,
+  record 24830322 (v2, 4 Dec 2026; concept DOI 10.5281/zenodo.24812769), in
+  `refs/xie_zenodo_24830322_cone_v011.pdf` and `.txt`. Read: the introduction, Theorem 1, the
+  statement of Proposition 3, the start of §5 and the proof of Theorem 1 with Remark 4. A later
+  record, 25077014 (11 Dec 2026), was not fetched.
+- H. Render, *Harmonic divisors and rationality of zeros of Jacobi polynomials*, Ramanujan J.
+  31 (2013), 257–270, doi:10.1007/s11139-013-9475-1, refereed. Only the abstract on the
+  publisher's page was accessible (`refs/render_2013_springer.html`). The full-text request
+  returned an HTML page (`refs/render_2013_pdf_request_returned_html.html`). Quoted in §13
+  from the abstract only.
 
 ---------------------------------------------------------------------------------------------
 
