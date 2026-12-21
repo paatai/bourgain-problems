@@ -1,0 +1,17 @@
+X = 3594641; primes <= X: 256357; first prime > X: 3594649
+(T1) theta(x) < x for all 1 <= x <= X: True
+x_min      C(x_min) certified   (max of (x - theta(x))/sqrt(x) over x_min <= x <= X)
+      2    2.052819   True
+    100    2.052819   True
+    500    2.052819   True
+   1000    2.052819   True
+   2000    1.937222   True
+   5000    1.937222   True
+  10000    1.937222   True
+  20000    1.832641   True
+  50000    1.832641   True
+ 100000    1.832641   True
+x_min=2: max attained as x -> 1423- (value 2.052818)
+x_min=1000: max attained as x -> 1423- (value 2.052818)
+Dusart (arXiv:1002.0442v1, Thm 'th:eta_k', k=2): |theta(x)-x| < 0.2 x/ln^2 x for x >= 3594641;
+  so for x >= X: |theta(x) - x| < eps*x with eps = 0.2/ln^2(X) = 0.00087774

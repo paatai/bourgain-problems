@@ -1,0 +1,72 @@
+check_k2_counterexample.py -- illustration of Theorem 5 (NOT part of the proof)
+
+FWHT agrees with the direct Walsh sums for L = 3, 4, 5.
+
+Part A (exact integer arithmetic)
+  [proof threshold t_N] L=3 N=7 t=6.9657: |U|=112, p=|U|/2^N=0.8750 (>= 1/2: True)
+    U invariant under x->-x and x->x*w(z) for all z: True
+    u: sum_U x_n x_k = |U| delta_nk and sum_U x_n = 0 (exact): True
+    psi=(f,g): sum_T psi_i psi_j = |T| delta_ij (exact, |T|=896): True; max|psi| = 2/sqrt2
+    max over U x Y of |S_x(y)| = 5  (<= t: True)
+    => ||sum a f(x)f + b g(x)g||_inf = 2*5/(2N) = 5/7 = 0.7143 with |a|_1+|b|_1 = 1, so the tensor-2 Sidon constant is >= 1.4000
+  [smallest odd t with p >= 1/2] L=3 N=7 t=5.0000: |U|=112, p=|U|/2^N=0.8750 (>= 1/2: True)
+    U invariant under x->-x and x->x*w(z) for all z: True
+    u: sum_U x_n x_k = |U| delta_nk and sum_U x_n = 0 (exact): True
+    psi=(f,g): sum_T psi_i psi_j = |T| delta_ij (exact, |T|=896): True; max|psi| = 2/sqrt2
+    max over U x Y of |S_x(y)| = 5  (<= t: True)
+    => ||sum a f(x)f + b g(x)g||_inf = 2*5/(2N) = 5/7 = 0.7143 with |a|_1+|b|_1 = 1, so the tensor-2 Sidon constant is >= 1.4000
+  [proof threshold t_N] L=4 N=15 t=11.1699: |U|=32256, p=|U|/2^N=0.9844 (>= 1/2: True)
+    U invariant under x->-x and x->x*w(z) for all z: True
+    u: sum_U x_n x_k = |U| delta_nk and sum_U x_n = 0 (exact): True
+    psi=(f,g): sum_T psi_i psi_j = |T| delta_ij (exact, |T|=516096): True; max|psi| = 2/sqrt2
+    max over U x Y of |S_x(y)| = 11  (<= t: True)
+    => ||sum a f(x)f + b g(x)g||_inf = 2*11/(2N) = 11/15 = 0.7333 with |a|_1+|b|_1 = 1, so the tensor-2 Sidon constant is >= 1.3636
+  [smallest odd t with p >= 1/2] L=4 N=15 t=9.0000: |U|=28896, p=|U|/2^N=0.8818 (>= 1/2: True)
+    U invariant under x->-x and x->x*w(z) for all z: True
+    u: sum_U x_n x_k = |U| delta_nk and sum_U x_n = 0 (exact): True
+    psi=(f,g): sum_T psi_i psi_j = |T| delta_ij (exact, |T|=462336): True; max|psi| = 2/sqrt2
+    max over U x Y of |S_x(y)| = 9  (<= t: True)
+    => ||sum a f(x)f + b g(x)g||_inf = 2*9/(2N) = 9/15 = 0.6000 with |a|_1+|b|_1 = 1, so the tensor-2 Sidon constant is >= 1.6667
+  L=3 (proof threshold):
+    brute force over all 896^2 pairs: per-n identity holds exactly: True; max|Phi| = 5/7 = 0.7143
+  L=3 (small threshold):
+    brute force over all 896^2 pairs: per-n identity holds exactly: True; max|Phi| = 5/7 = 0.7143
+
+Part B (Rademacher averages; Q = sqrt2 * E||sum eps a f + eps' b g||_inf)
+  proved: Q >= p * sum_n max(|a_n|,|b_n|) >= (p/2)(|a|_1+|b|_1)
+  L=3, proof threshold (|U|=112, p=0.8750), exact over all 2^14 sign pairs:
+    a=1,b=-1 (the flat tensor-2 vector): Q=13.3672, bound p*sum max=6.1250, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.6751 (proved >= p/(2 sqrt2) = 0.3094)
+    a=1,b=0: Q=12.0000, bound p*sum max=6.1250, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 1.2122 (proved >= p/(2 sqrt2) = 0.3094)
+    a=b=1: Q=13.3672, bound p*sum max=6.1250, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.6751 (proved >= p/(2 sqrt2) = 0.3094)
+    random integer vector #1: Q=46.2188, bound p*sum max=22.7500, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.9904 (proved >= p/(2 sqrt2) = 0.3094)
+    random integer vector #2: Q=47.7500, bound p*sum max=22.7500, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.8658 (proved >= p/(2 sqrt2) = 0.3094)
+    random integer vector #3: Q=53.1875, bound p*sum max=26.2500, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.8955 (proved >= p/(2 sqrt2) = 0.3094)
+  L=3, small threshold (|U|=112, p=0.8750), exact over all 2^14 sign pairs:
+    a=1,b=-1 (the flat tensor-2 vector): Q=13.3672, bound p*sum max=6.1250, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.6751 (proved >= p/(2 sqrt2) = 0.3094)
+    a=1,b=0: Q=12.0000, bound p*sum max=6.1250, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 1.2122 (proved >= p/(2 sqrt2) = 0.3094)
+    a=b=1: Q=13.3672, bound p*sum max=6.1250, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.6751 (proved >= p/(2 sqrt2) = 0.3094)
+    random integer vector #1: Q=46.2188, bound p*sum max=22.7500, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.9904 (proved >= p/(2 sqrt2) = 0.3094)
+    random integer vector #2: Q=47.7500, bound p*sum max=22.7500, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.8658 (proved >= p/(2 sqrt2) = 0.3094)
+    random integer vector #3: Q=53.1875, bound p*sum max=26.2500, Q>=bound: True; RS ratio E||.||/(|a|_1+|b|_1) = 0.8955 (proved >= p/(2 sqrt2) = 0.3094)
+  L=4, proof threshold (|U|=32256, p=0.9844), Monte Carlo 4000 sign pairs:
+    a=1,b=-1: Q ~ 26.279 +- 0.046, bound 14.766
+    random: Q ~ 82.604 +- 0.091, bound 48.234
+  L=4, small threshold (|U|=28896, p=0.8818), Monte Carlo 4000 sign pairs:
+    a=1,b=-1: Q ~ 26.356 +- 0.046, bound 13.228
+    random: Q ~ 97.778 +- 0.105, bound 52.910
+
+Part C (Monte Carlo over x; FWHT): proof threshold t_N = sqrt(2N log(4N+4))
+  columns: L, N, t_N, estimated p(t_N) (proved >= 1/2), proved lower bound N/t_N for the
+  tensor-2 Sidon constant (proved RS constant <= 4 sqrt2 = 5.657 for real coefficients),
+  empirical median m of max_y|S_x(y)| and N/m (what the threshold m would give, p ~ 1/2)
+  L= 6 N=    63 t_N=    26.43 p~0.9430 N/t_N=  2.383  median=    21.0 N/median=  3.000
+  L= 8 N=   255 t_N=    59.46 p~0.9497 N/t_N=  4.289  median=    49.0 N/median=  5.204
+  L=10 N=  1023 t_N=   130.45 p~0.9615 N/t_N=  7.842  median=   109.0 N/median=  9.385
+  L=12 N=  4095 t_N=   281.92 p~0.9613 N/t_N= 14.526  median=   241.0 N/median= 16.992
+  L=14 N= 16383 t_N=   602.82 p~0.9533 N/t_N= 27.177  median=   525.0 N/median= 31.206
+  L=16 N= 65535 t_N=  1278.79 p~0.9600 N/t_N= 51.247  median=  1129.0 N/median= 58.047
+
+Part D (exact, L=3): tensor-3 sum with the same coefficients at the diagonal point
+  (1/(2N)) sum_n (F_n^3 - G_n^3) at (s,s,s), s=(x,0): 4 ; times 2^(-3/2) gives 1.414214 (claimed sqrt2 = 1.414214)
+
+ALL EXACT CHECKS PASSED: True

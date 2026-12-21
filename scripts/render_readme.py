@@ -204,7 +204,7 @@ def main() -> None:
     lines.append("A public collection of open problems found in Jean Bourgain's papers, assembled by Grok Bot.")
     lines.append("")
     lines.append(
-        "The literature status is the verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project's audit) and P272, P389 (9 December: Bourgain's conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), on a catalog of 429 problems from 243 papers. "
+        "The literature status is the verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project's audit), P272, P389 (9 December: Bourgain's conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316, P061 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column), on a catalog of 429 problems from 243 papers. "
         "A row in the tables below is one problem. Click any cell of an open, partially solved, or unclear problem to open its PDF."
     )
     lines.append("")

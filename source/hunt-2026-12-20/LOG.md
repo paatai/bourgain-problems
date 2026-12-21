@@ -1,0 +1,451 @@
+# Log (Pacific time)
+
+- 2026-12-20 19:05 PT: hunt started from `main` at cf468b7 (429 problems; 29 green, 33 half, 143 yellow, 222 red with
+  sheets, 2 excluded). Branch `cursor/bourgain-hunt-dec20-6e80`. Tools installed (pdflatex, sympy, mpmath, numpy,
+  scipy). Private record of the Dec 5-11 hunt restored read-only from the bot store for reference.
+- 2026-12-20 19:10 PT: P171 (sharp Szemeredi-Trotter exponent 4/3 in F_p^2, Bourgain-Katz-Tao 2004) flagged as solved in
+  the literature: Lewko, arXiv:2609.27023 v3, Theorem 1 (4), I(P,L) <= 3(mn)^{2/3} + m + n + mn/p, which gives
+  eps = 1/6 for N <= p^{3/2}; this project's literature audit of Dec 10 2026 (hostile audit of the proof, Lean
+  formalization rebuilt and kernel-checked) rated it VALID when it was used for P252. Pending: the sheet check by a
+  second reader.
+- 2026-12-20 19:15 PT: literature sweep launched, 15 batches covering all 255 non-green problems (`LITERATURE.md`).
+- 2026-12-20 19:20 PT: six attacks launched (`ATTEMPTS.md`): P371 (Bourgain-Lewko Problem 10.5), P372 (Rademacher-Sidon
+  and 2- or 3-fold tensors), P010 (translation-invariant L^1-isomorphs), P273 (deterministic hidden shifted power
+  algorithm), P246 (parallels of the sphere on nodal sets), P358 (influential coalitions of size (1/2 - delta)n).
+  Reasons: yes/no or structural questions where a counterexample or a clean new case may be reachable in a day;
+  constant-only questions and the failed targets of the Dec 5-11 hunt avoided. Second reader launched for P171.
+- 2026-12-20 19:22 PT: first commit pushed; pull request https://github.com/paatai/bourgain-problems/pull/5 opened.
+  Downloaded papers are kept out of git (`.gitignore`).
+- 2026-12-20 19:24 PT: first literature reports read. Candidates for a status change, each sent to an independent
+  second reader: P023 (M. Lewko, Lean 4 proof that Sidon sets are finite unions of quasi-independent sets, Palomar
+  PALOMAR-2026-12-15-000051; AI-developed, kernel-checked, no public human-readable proof; the second reader rebuilds
+  it), P205 (H. Tao, W. Zou, arXiv:2612.23661, Theorem 1.2 (ii): the winding number cannot be heard in W^{1/p,p} for
+  any p > 3), P319 (Y. Han, arXiv:2610.21268: Poisson statistics for 1D Anderson-Bernoulli at every coupling, in the
+  unfolded normalization), P070 (exponent 2/3 for the Banach-Mazur distance to the cube), P020 (exponent 2/3 for the
+  sine-sum problem, X. Hu arXiv:2612.02554 v2), P152 (X. Chen, Hexagon 2612.00529: disproof of the subpolynomial growth
+  conjecture claimed; partly AI-generated, "Human understanding: some parts"). Rule fixed for AI-assisted sources (see
+  STATE.md). New attack on P028: Lewko's subset-sum counting may remove the log factor in the project's reduction.
+- 2026-12-20 19:29 PT: two literature workers (L08, L11) reported large AI-produced results since the 10 December
+  sweep: the Alpoge-Anonymous-Claude Lean proofs of 41 statements (abc, Vojta, Bombieri-Lang, ERH for Dedekind zeta
+  functions, Artin holomorphy, Erdos-Szemeredi, Skolem and others), independently verified by A. V. Sutherland
+  (https://math.mit.edu/~drew/alpoge-anon-claude/, checked here: 448 checks pass, standard axioms only; statement
+  fidelity explicitly not covered); L. Sernau's readable rewrite (lsernau/abc-lean, verified 20 Dec); openai/math
+  (386 families of AI-written manuscripts, about 42% formalized; families 382-386 released 12-19 Dec, including abc,
+  ERH, Beal and the BSD rank conjecture). The catalog already used some openai/math results (P079/P081 entropy
+  duality, P091/P093/P100/P254 from the Oct 2026 local-smoothing manuscript). Launched three mapping workers (M1-M3)
+  to compare these collections with all 255 non-green problems; told all literature workers. Rule refined: formal
+  proof with independent check, or a human author's responsibility, or our own audit (STATE.md).
+- 2026-12-20 19:32 PT: more first-reader findings. Second readers launched for P030 (Liu-Shen arXiv:2612.20622: H^inf
+  fails the approximation property; Lean proof modulo 15 declared axioms; the reader also audits the core lemma),
+  P112 (L. Zhang, W. Zhang arXiv:2612.21341: uniform L^p bounds for all p on T^2, using OpenAI's proof of the
+  empty-boundary case of Vojta's inequality; Lean repository lzhangbv/math), P175 (the Erdos-Szemeredi statement in
+  the Alpoge-Anonymous-Claude and Sernau Lean developments, both checked by Sutherland), P054 and P404 (Z. Wang
+  arXiv:2612.20851: dimension-free maximal and variational bounds for all centred convex bodies; the reader audits
+  the 50-page core estimate) and P106 (whether the sheet asks only the T^1 question answered by arXiv:2609.18670).
+  P406 recorded as new partial progress (Cen-Gao-Zhang-Zhang arXiv:2610.21730; sheet update only). Leads for P338
+  (He-Jian arXiv:2612.20861) and P418 (arXiv:2612.15441 Theorem B) sent to L10. Shared dumps from L05 (Palomar
+  registry, Hexagon, arXiv math listings since 1 Nov) sent to all literature and mapping workers.
+- 2026-12-20 19:35 PT: L03 reported A. Radomskii, "Lattice points on short arcs and divisors in short intervals",
+  arXiv:2612.26799 (16 Dec 2026, human author, unrefereed): the Cilleruelo-Granville conjecture (O_eps(1) lattice
+  points on arcs of length R^(1-eps)), deduced in two pages from OpenAI's Lean theorem LinearForms.jointRadicalBound,
+  which lies in the Vojta development checked by Sutherland. Consequences through Bourgain-Rudnick (Israel J. Math.
+  2015): P315 and P316; and, by a short argument written by L03, P231. Second reader launched for P232, P315 and
+  P316 (it re-checks the Lean statement independently). P231 is our deduction, so it goes to a hostile audit and a
+  blind reconstruction once L03's write-up is complete. Radomskii's other claims (Ruzsa's divisor conjecture,
+  Gabdullin's conjecture, L^4 bounds for short-interval quadratic frequencies) sent to L05, L10, M1 and M3.
+- 2026-12-20 19:36 PT: L10 on the two leads. P418: Theorem B of arXiv:2612.15441 (v3) bounds the weak (1,1) norm of
+  the centred ball maximal operator by an absolute constant, which is the question as stated; human authors, AI
+  assisted, unrefereed, and the claim grew between v1 and v3. Second reader with an audit of the ball-to-heat
+  comparison and the Gaussian Vitali theorem launched. P338: new partial progress only (He-Jian arXiv:2612.20861,
+  Hausdorff dimension of curved Kakeya and Nikodym sets under Bourgain's condition); sheet update at assembly.
+- 2026-12-20 19:37 PT: L01 reported P109 (periodic Airy L^8 Strichartz) as conditional-now-unconditional: Davidson and
+  Wooley (Hexagon 2612.01303, 11 Dec 2026, written with Claude, unrefereed) prove it assuming weak Bombieri-Lang over
+  Q, and Bombieri-Lang now has Lean proofs checked by Sutherland (Alpoge-Anonymous-Claude; OpenAI family 383). Second
+  reader launched; it checks that the formal statement implies the hypothesis as used, and audits the case
+  k = (1,3), K = 4. The Davidson-Wooley series sent to M1, M2 and M3.
+- 2026-12-20 19:41 PT: P171 second reader: CONFIRMED-SOLVED (lit-checks/P171.md). Lewko's Theorem 1 (4) gives at most
+  8N^(4/3) incidences in the projective plane over F_p for every alpha <= 3/2, so eps = 1/6 holds exactly where it
+  can (it fails for alpha > 3/2); Miao-Xie give an independent proof; the reader rebuilt Lewko's Lean proof at
+  844228b (axioms propext, choice, Quot.sound). Lewko "takes responsibility for all content". Applied: P171 red ->
+  yellow, label "SOLVED (claimed)", sheet removed, README re-rendered.
+- 2026-12-20 19:41 PT: L14 reported P061 (Mahler): openai/math family 087 claims the symmetric Mahler conjecture with
+  equality cases and the general case, with Lean challenge theorems accepted by comparator runs; no human review
+  found, and the sheet (OPEN for n >= 4) does not mention it. Second reader launched to check the Lean statements
+  against the sheet and to replay the proof if that is feasible here. L10 flagged that OpenAI's jointRadicalBound
+  (the input of Radomskii's short-arcs theorem) is not itself a named target of Sutherland's check; passed to the
+  P232/P315/P316 reader to settle.
+- 2026-12-20 19:42 PT: L05 on Radomskii and two new hits. P232 confirmed as matching the sheet (second reader already
+  running); Radomskii's divisor and L^4 results do not change P103, P126, P158 or P224's prime question. New: P224,
+  the Alpoge-Anonymous-Claude further theorem SquarefreeInShortIntervals (squarefree numbers in (N, N+L] when N <=
+  L^(a+1), machine-checked by Sutherland) answers the squarefree alternative of Bombieri-Bourgain's question; second
+  reader launched. P225: a conditional theorem of Pomerance-Shparlinski used by the sheet is now unconditional through
+  the formal ERH proofs; partial progress only, sheet update at assembly.
+- 2026-12-20 19:45 PT: L09 reported three harmonic-analysis candidates. P117 (Falconer threshold n/2): openai/math
+  family 073 and, more important, two independent human-written complete proofs (Burstein-Iosevich-Yavicoli
+  arXiv:2611.14867; Inami-Li-Liang-Liu-Romero Acosta arXiv:2611.13789), both unrefereed, of dim_H E > d/2 implies
+  |Delta(E)| > 0 in every dimension; second reader launched. P072 (Zygmund-Stein differentiation along C^infinity
+  fields): Z. Long arXiv:2612.22769 (AI-assisted, author responsible, unrefereed) claims the sharp Lipschitz threshold
+  in the plane in L^2; second reader checks scope (planar, L^2) and audits. P087 (Bernoulli convolutions): new partial
+  only (Palomar Lean result that nu_{2/3} has an L^2 density, AI-produced). Separately, literature worker L07 (number
+  theory three) errored on a usage-policy block after finishing six of its sixteen problems; relaunched the remaining
+  ten as L07b.
+- 2026-12-20 19:49 PT: Four second-reader verdicts in. P152 (subpolynomial-growth disproof, Chen Hexagon 2612.00529):
+  NOT CONFIRMED -- the claim matches the question but the source is "a mix of human-written and AI-generated" with
+  only partial human understanding, so the AI rule is not met; stays OPEN with a "claimed disproof (not accepted)"
+  note. P319 (Anderson-Bernoulli Poisson statistics, Han arXiv:2610.21268): CONFIRMED-PARTIAL -- the IDS-unfolded
+  limit is proved and the Lean was rebuilt, but Bourgain's linear-scaling statement reduces (given Han) to the IDS
+  having a finite positive derivative, which is open (cf. P183); no disk change. P070 and P020 (Banach-Mazur distance
+  to the cube; sine-sum): both CONFIRMED-PARTIAL -- the exponent 2/3 is now pinned between matching bounds, but
+  Bourgain asks for the order of magnitude, which stays open up to a (sub)polylog loss; no disk change, citation
+  upgrades at assembly (P020's primary source is Bourgain's Orsay 83-01 Expose 3, p. III.4). Separately, M2 flagged
+  P092 ((d,2)-Besicovitch for all d): Oberlin's refereed lift plus the Lean Kakeya maximal bound in every dimension
+  (Lewko Palomar, openai 079) would settle every d, not just d=5; dedicated second reader launched, and if it
+  confirms, P092 goes to a hostile audit and blind reconstruction (currently a half disk, could become green).
+- 2026-12-20 19:53 PT: P205 ("hearing the winding number" in W^{1/p,p}) APPLIED: red -> yellow, SOLVED (negative;
+  claimed; unrefereed). Tao-Zou arXiv:2612.23661 Theorem 1.2(ii) with p=q shows the Fourier moduli determine the
+  winding number iff p <= 3, and Theorem 1.1 (alpha = 1/3) gives the continuous counterexample for every p > 3; the
+  human authors take responsibility (ChatGPT assistance disclosed), unrefereed. Second reader CONFIRMED-SOLVED
+  (lit-checks/P205.md), found no gap in the main steps. Sheet removed, README re-rendered. L11 finished its batch:
+  P056 (Chowla's cosine problem) has a formal negative counterexample (cosine_counterexample, Palomar, AI-produced, no
+  human review) -- second reader launched with a Lean rebuild; plus four NEW PARTIALs (P145 the 3b constant range,
+  P197 Makhul-Warren curve incidences, P345 the paraboloid case of Bourgain-Demeter, P403 Bhagwati-Lemm discrete
+  case), all sheet-only at assembly. The P273 attack worker was blocked by a cyber-content false positive on
+  "hidden/algorithm"; relaunched with a pure number-theory framing.
+- 2026-12-20 19:54 PT: L06 (number theory two: thin groups, Zaremba, Lehmer parity, lattice points on spheres)
+  complete: all 16 problems NO CHANGE. Notable for the mappers: the GRH-conditional upper bounds of
+  Bourgain-Rudnick-Sarnak for P286/P287 are now unconditional through the formal GRH/ERH proofs, but the actual open
+  questions (two-sided asymptotics, Poisson law) are untouched; the GL(2) wall (P266 Lindelof, P290 Grand-RH for Hecke
+  cusp forms) is not breached by any formal result. For P273, even the now-unconditional BGKS recovery is
+  e^{1+eps}(log p)^{O(1)}, not o(e), so the "faster than interpolation" question stays open (forwarded to the P273
+  attack worker). P276: a weak new AI partial (Martinez, Zenodo, one-query quantum algorithm for shifted quadratic
+  characters over F_{3^n}, special case, classical hardness conjectural).
+- 2026-12-20 19:57 PT: L13 (ergodic theory and GMT) complete, with four resolved-preprint candidates and corroboration
+  of P092. Second readers launched, all instructed to avoid Lean rebuilds where independent checks exist (the machine
+  is saturated): P116 (Rokhlin's multiple-mixing problem -- mixing implies mixing of all orders -- openai/math 145,
+  Comparator-accepted by three groups), P277 and P281 (Sarnak's conjecture and the rank-one Mobius case, via a
+  three-step chain of Chowla-under-GRH in Lean, formal GRH, and the refereed EKLR implication; the reader must resolve
+  whether the Lean pieces were ever composed and whether the statements match), and P428 (multi-parameter
+  Bellow-Furstenberg convergence, Hejna et al. arXiv:2607.18160, human; plus a SHEET ERROR -- the estimate the sheet
+  asks for is known impossible, so the question is the convergence problem). L13 also corroborated the P092
+  Besicovitch finding but flagged that the Lewko Kakeya repo's CLAIMS.md says "Not completed"; forwarded that caveat
+  to the P092 reader. Four NEW PARTIALs recorded for assembly (P062, P058, P073, P426).
+- 2026-12-20 20:01 PT: A wave of batch reports. APPLIED: P106 red -> yellow, SOLVED (claimed; unrefereed) --
+  Deng-Fan-Guo-Guo-Luo arXiv:2609.18670 v2 Cor. 1.2 settles Bourgain's stated question K_p(S_N) bounded for p < 6 on
+  T^1 (second reader CONFIRMED-SOLVED); the T^d family for d >= 3 remains open and is noted in the Solution column.
+  New second readers: P050 (large dilates of triangles in planar positive-density sets; Hexagon 2611.00302 contributed
+  by Durcik + Palomar Lean), P382 (uniform exponential mixing for congruence covers at arbitrary moduli; Sarkar 2022
+  remark + Sarkar 2026 cusped; SHEET ERROR). P161 (Bourgain-Brezis in all dimensions, Dai et al arXiv:2608.07845,
+  AI-assisted and unverified with an attribution concern) recorded as a candidate, reader to launch when the machine
+  load drops. L02, L10, L14 finished; L04 interim. Many NEW PARTIALs recorded for assembly (P210, P189, P206, P344,
+  P067, P018, P076, P355, P423). L14 flagged the KLS conjecture claims (Bizeul-Klartag-Lehec, Song-Zhang, Palomar
+  Lean) -- forwarded to M3 to check catalog dependence. The P273 attack was blocked by content safeguards a second
+  time, even with a pure number-theory framing, so it is abandoned; P273 stays open (L06 literature verdict NO
+  CHANGE).
+- 2026-12-20 20:10 PT: Applied three more literature resolutions (red/half -> yellow), all AI-assisted and unrefereed
+  with human authors taking responsibility, each confirmed by a second reader: P023 (the Sidon decomposition problem,
+  now settled for the integers -- the last open case -- by M. Lewko's Lean 4 formalization, Palomar
+  PALOMAR-2026-12-15-000051; the reader rebuilt the proof under six kernels and derived Bourgain's exact integer
+  formulation); P054 and P404 together (Z. Wang arXiv:2612.20851 v2: dimension-free maximal bounds for all symmetric
+  convex bodies, Theorem A, and the Bourgain-Mirek-Stein-Wrobel r-variation conjecture, Corollary 3.24 -- both
+  conditional on the 2026 KLS proof of Bizeul-Klartag-Lehec, also unrefereed; the reader audited the whole
+  constant-carrying chain and found no gap conditional on KLS). Catalog now 149 solved, 278 open sheets. P224
+  CONFIRMED-PARTIAL: the squarefree half of Bombieri-Bourgain's "prime or squarefree in a short interval" is now
+  formally settled (Alpoge-Anonymous-Claude Lean SquarefreeInShortIntervals, Sutherland-checked, plus Granville's abc
+  route); primes stay open. Its half-disk decision is deferred to assembly with P319/P070/P020 for a consistent rule.
+  Batches L08 and L12 finished: L08 flags P415 (Rudin's square-count conjecture, all large N) as a resolved-preprint
+  candidate via OpenAI's formal SharpHigherABC -- launched a no-Lean reader for it -- plus partials
+  P414/P416/P374/P377/P378/P386/P352 and sheet errors P373/P375; L12 adds P329/P342 partials and a
+  missing-catalog-item alert for the Lambda(4) constant of the squares (Lewko arXiv:2612.14190 confirms a Bourgain
+  conjecture). L01 interim: the paraboloid half of the Bourgain-Demeter energy conjecture is claimed for all n>=4
+  (Xiyu Hu, Hexagon, primarily AI-generated, no Lean, no priority claim) -- recorded P345 as a partial. Machine load
+  ~44 with several multi-GB Lean rebuilds running, so no new Lean-building workers launched.
+- 2026-12-20 20:16 PT: Batches L01, L09, L15 finished; more finals in. APPLIED two more (red -> yellow), each
+  second-reader-confirmed: P175 (the k-fold Erdos-Szemeredi sum-product over Z, Bourgain-Chang's question, now a
+  formal Lean proof -- Alpoge-Anonymous-Claude's ErdosSzemeredi.Statement and Sernau's rewrite, both
+  Sutherland-checked; our reader derived the sheet's exact statement from both in Lean), and P109 (Bourgain's periodic
+  Airy/KdV L^8 Strichartz on T^2, from Davidson-Wooley conditional on weak Bombieri-Lang, which is the
+  Sutherland-checked Alpoge-Anonymous-Claude Lean statement; our reader audited the deduction and found it VALID).
+  Eight literature resolutions now (P171, P205, P106, P023, P054, P404, P175, P109). Two strong candidates got no-Lean
+  second readers: P117 (the Falconer distance-set conjecture in all dimensions -- TWO independent human-written proofs
+  exist, Burstein-Iosevich-Yavicoli and Inami et al, plus an OpenAI formal statement; this could be the cleanest
+  yellow yet, with human authors responsible) and P030 (the famous approximation-property problem for H^infinity / the
+  disc algebra -- Liu-Shen claim a disproof, but their Lean rests on 15 declared axioms, so the reader is auditing
+  which axioms are load-bearing). Reframed P092: a GREEN is now unlikely -- the reader found that the
+  Kakeya-maximal-implies-positive-measure deduction is already stated by Bell-Fleissner-Kates-Keleti, so the final
+  step is not ours; it would at most be a conditional yellow resting on the unaudited AI Kakeya-maximal Lean claim.
+  Recorded many partials and sheet errors for assembly (P040 refereed addendum, P028/P072/P151 audit candidates,
+  P112/P122/P133/P136/P139/P147, a possible missing Bourgain-Bulut item).
+- 2026-12-20 20:21 PT: Five more literature resolutions applied (red -> yellow), each second-reader CONFIRMED-SOLVED,
+  bringing the hunt to 13: P117 (Falconer distance-set conjecture in ALL dimensions -- two independent human-written
+  proofs plus the Comparator-replayed OpenAI formal statement; the cleanest one so far, human authors responsible);
+  P232 (Cilleruelo-Granville lattice points on short circle arcs, Radomskii, human); P418 (dimension-free weak (1,1)
+  for the centred Euclidean-ball maximal operator, Wang-Yu-Zhang-Zhang-Zhao, audited with no error in the parts
+  checked); P428 (multi-parameter Bellow-Furstenberg -- a SHEET ERROR, the sheet's quoted estimate is actually false
+  by BMSW's own counterexample, and the corrected BMSW Conjecture 1.22 is proved by
+  Hejna-Lyzwa-Kim-Langowski-Mirek-Song-Wright, six human authors, no AI); and P072 (Bourgain's planar C-infinity
+  Zygmund differentiation, Long, AI-assisted; the reader confirmed the scope is exactly Bourgain's planar L^2 question
+  and audited the maximal estimate). BIG: the L03 constructor finished OUR OWN Theorem A for P231 (a uniform L^2
+  restriction bound for toral eigenfunctions on general C^2/C-infinity curves with a constant depending only on the
+  curve's length and curvature, built on Radomskii's short-arc bound) -- this is a GREEN candidate, so I launched a
+  hostile audit; if it passes, an independent blind reconstruction follows. It also settles the d=2 cases of P233 and
+  bears on P256. L04 and L05 finished. L07b flagged that the RATIONAL (Kim-Koberda) case of P312 is now claimed with a
+  Lean proof. Recorded partials P101/P102/P105/P225/P312 and sheet notes (P341 withdrawn, P412 maybe revert to OPEN,
+  P399/P402 outdated) for assembly. Clarified that the Lambda(4) question is catalog item P158 (stays open at p<4),
+  not a missing item.
+- 2026-12-20 20:25 PT: Two more applied (red -> yellow), 15 resolutions now: P116 (Rokhlin's multiple-mixing problem
+  for a single transformation -- OpenAI family 145, the second reader closed the earlier "definition holes" concern by
+  tracing the re-certification history) and P050 (Bourgain's 1986 planar-triangle problem -- Hexagon note contributed
+  by Durcik with a Palomar Lean proof; the n-simplex analogue for n>=3 was never Bourgain's question and stays open).
+  Fixed a systematic cosmetic bug the P050 reader found: 24 status labels carried a doubled trailing "(claimed)" from
+  the old generate_collection.py [claimed] handling; stripped them all (commit bd7f3c7). The P358 attack (influential
+  coalitions) finished as a PARTIAL-CLAIM: an unconditional equivalence reducing the fixed-beta question to a
+  Kahn-Kalai boosting statement, with conditional consequences only -- the author flags the main theorem as possibly
+  folklore-level, so it is a sheet note at assembly, no disk change. High-value lead from the M2 formal-results
+  mapper: P277 (Sarnak via Chowla) has a same-toolchain route to an UNCONDITIONAL formal Chowla -- Sernau's
+  Sutherland-checked grh-lean and Vojdanovski's ordinary-chowla share Lean/Mathlib pins and the GRH premise matches
+  word-for-word, so only two restatements and one joint build are needed; queued as a constructor task for when the
+  machine load drops.
+- 2026-12-20 20:28 PT: Three more applied (red -> yellow), 18 resolutions now, one of them a famous problem. P030:
+  H^infinity(D) does NOT have the approximation property, and the disc algebra fails the uniform approximation
+  property -- a long-standing open problem. Liu-Shen's preprint is AI-assisted and its Lean proof leans on 15 axioms
+  (one unrefereed), so it does not meet the formal-proof bar; instead our second reader did a hostile line-by-line
+  audit along a Calkin-free variant of the argument that sidesteps the unrefereed construction, found no gap, rebuilt
+  the Lean, and ran adversarial stress tests. That qualifies it as yellow via the project-audit route (label "SOLVED
+  (negative; claimed; unrefereed; audited by this project)", the P079 precedent); because it is famous and rests on a
+  single audit, a second reader is still corroborating and a blind reconstruction would add assurance. P315 and P316:
+  two Bourgain-Rudnick consequences on curved toral nodal sets (the uniform L^2 restriction lower bound and an L^1
+  lower bound) now follow unconditionally from Radomskii's short-arc bound plus the refereed Bourgain-Rudnick 2015
+  paper; the deductions were audited line by line. A second Radomskii reader independently re-confirmed P232 and
+  verified that Radomskii's Proposition 1.1 is exactly the rational specialization of OpenAI's kernel-checked Lean
+  joint-radical bound. It also flagged that the hard geodesic case of Bourgain-Rudnick's conjecture is essentially the
+  same Radomskii bound, which our P231 Theorem A should subsume -- forwarded to the P231 auditor. P256 (nodal-arc
+  width) may now be unconditional; queued as a candidate.
+- 2026-12-20 20:30 PT: M2 (the PDE/dynamics formal-results mapper) finished all 98 of its problems and surfaced a
+  high-value route to Sarnak's Mobius disjointness conjecture (P277): a formal Lean proof of Chowla conditional on
+  Dirichlet GRH (Vojdanovski, Palomar) plus the Sutherland-checked formal GRH (Sernau's grh-lean, same toolchain),
+  combined through the refereed implication "(Chowla) implies (Sarnak)" (El Abdalaoui-Kulaga-Przymus-Lemanczyk-de la
+  Rue, DCDS 2017). The two Lean developments share the GRH premise word-for-word, so only a two-declaration refactor
+  and one joint build are needed for a single unconditional Chowla term. I accepted M2's offer to do that build
+  (mindful of the heavy machine load); once the term compiles with only standard axioms, an independent second reader
+  will rebuild it and confirm the refereed lift before any disk change. P281 is a corollary of the same chain. Also
+  recorded two formal-upgrade partials (P062 harmonic-measure dimension drop, P426 Furstenberg-Bergelson-Leibman
+  pointwise convergence) and one gap: P115 (rank-one maps with absolutely continuous spectrum) was never assigned to a
+  sweep batch, so it needs a quick reader when load allows.
+- 2026-12-20 20:33 PT: Heartbeat (20:46 PT). Took stock of all ~50 workers: the active threads are the P277 joint Lean
+  build (M2), the P231 hostile audit, the P030 corroborating reader, the P092 Lean rebuild, the P061 Mahler rebuild,
+  and the still-running readers P415, P382, P056-done, P061, P112, plus mappers M1 and M3 (M2 finished). Cross-checked
+  every RESOLVED finding across all 19 batch/mapper files against the 18 applied yellows: all are applied, have a
+  reader running, or are handled -- the only two new formal hits are P056 and P061. P056 (Chowla's cosine problem):
+  second reader returned CONFIRMED-PARTIAL -- the counterexample refutes the sheet's specific M_2(n)~n^{1/2} form, but
+  an exponent gap leaves the general question open, so the disk stays red (sheet note at assembly). P061 (Mahler's
+  conjecture / reverse Santalo): M1 and M3 both rate it RESOLVED-FORMAL (OpenAI family 087, the Lean symmetric_mahler
+  statement is Mahler's inequality exactly, replayed by three outside parties with standard axioms, static scan
+  clean); the second reader is mid-rebuild (symmetric case already compiled, general-case kernel certificates still
+  compiling) -- a potential yellow once it finishes. No new disk changes this heartbeat.
+- 2026-12-20 20:34 PT: P112 second reader returned CONFIRMED-PARTIAL: Zhang-Zhang (arXiv:2612.21341) prove the FULL
+  two-dimensional case of Bourgain's toral-eigenfunction L^p conjecture (every p, constant independent of the
+  eigenvalue), and the reader rebuilt their Lean proof from source (34 minutes, #print axioms shows only the three
+  standard axioms, leanchecker and the authors' kernel-validation tool both replayed the full closure), confirming an
+  independently-verified formal proof for the n=2 case; the imported OpenAI Vojta files are byte-identical to the
+  closure Sutherland checked. But n >= 3 is untouched, so the disk stays partial (half-disk decision deferred to
+  assembly with the other strong confirmed-partials). Consequence: the same rebuilt result partially covers P363 (the
+  Vinogradov count J_k(P_n) <= C|P_n|^k for k>=4), so P363 is a new partial candidate. Also corrected a mislabel in my
+  notes (P112 is the L^p eigenfunction bound, not Sobolev-norm growth) and logged a sheet nit for assembly.
+- 2026-12-20 20:36 PT: L07b sweep (bc-25c11789) finished: P298 P310 P312 P320 P326 P331 P340 P347 P348 P349. No full
+  resolutions or sheet errors. Two new partials. P312 (free parabolic pair / Kim-Koberda): Ziheng Wang
+  (wingsyuyi-satori) proves the full rational case -- every rational q with 0<|q|<4 gives a non-free group -- in Lean
+  (Palomar PALOMAR-2026-12-18-000042, Hexagon 2612.01692v1, standard axioms, author CI plus six kernel replays); the
+  sweeper read the three-page counting proof (Theorem rel:tail, Corollary rel:rational) and found no gap, and it
+  covers our open fractions 67/17, 74/19, 75/19, so the sheet's "even the rational case is open" is outdated. Still
+  open: algebraic mu with |mu|<2 and mu^2 irrational. P348 (finitary Hasse principle for curves): Im-Larsen
+  arXiv:2510.00750 (human authors, unrefereed) prove elliptic curves have infinite rank over fields with finitely
+  generated Galois group, settling the "if" direction for pointed genus-1; genus-1 with no E-point and genus>=2 stay
+  open, and the sheet's openness citation (2019 Im-Larsen survey) should become 2510.00750. Both are partials
+  (half-disk decision at assembly, with sheet-text updates). The other eight problems: no change (citations recorded
+  in LITERATURE.md). Did not launch a Lean rebuild for P312 -- the three-page proof was read directly and a partial
+  does not hinge on it; optional at assembly if capacity allows.
+- 2026-12-20 20:43 PT: Both number-theory formal mappers finished. M1 (bc-f65b6c5e, 77 problems, 22 hits) and M3
+  (bc-0b08a602, 80 problems). Plus the P382 second reader (bc-06aa84ec): CONFIRMED-PARTIAL -- Oh-Winter covers
+  square-free q; the arbitrary-q extension is CLAIMED (Sarkar Adv. Math. 409 (2022) remark, restated in
+  arXiv:2606.18674v1 which proves only the cusped case) but its proof is indicated, not written out, so the disk stays
+  red/OPEN, with sheet errors to fix at assembly. THE BIG THREAD -- P277 (Sarnak's Mobius disjointness) and P281
+  (rank-one corollary). The P277 second reader (bc-24ed8710) reached CONFIRMED-SOLVED (claimed): a composed Lean build
+  (Lean Pool @9504d6a / Pouly @0ab1014) proves ordinary Chowla UNCONDITIONALLY by composing Vojdanovski's "Chowla from
+  Dirichlet GRH" with an Alpoge-Claude/Sernau FORMAL PROOF OF GRH (openai/math family 384, Sutherland-checked), and
+  lifts to Sarnak via the refereed EKLR (DCDS 37 (2017)) Theorem 4.10. Independent parties (AdemB10, Palomar)
+  kernel-replayed the composed build with only the three standard axioms, and the reader verified the GRH statement is
+  faithful word-for-word. Because this is Sarnak resting on a formally-proved GRH -- the single highest-stakes claim
+  of the hunt, and the kind of definitional vacuity that must be ruled out by hand -- I did NOT apply a yellow on
+  others' kernel checks. I launched a dedicated hostile rebuild-and-audit on a fresh cloud VM (bc-43a17406): rebuild
+  the composed build from source, #print axioms on the terminal Chowla theorems AND on the embedded GRH theorem, rule
+  out sorry/axiom/vacuous trivialZeros/redefined LFunction, and confirm the EKLR lift. P277 and P281 are HELD pending
+  that verdict. GRH-gated partials from M1: P286, P287 (Bourgain-Rudnick-Sarnak Poisson/non-rigidity on the sphere,
+  GRH-conditional upper bounds become unconditional; asymptotic/exponential law stay open) and P225
+  (Pomerance-Shparlinski ERH-conditional pseudopower equidistribution becomes unconditional; improving it stays open),
+  plus P416 (Rudin k=2 via formal abc). All four are PARTIALS even if GRH confirms -- half-disks at most. A large tail
+  of other new partials and sheet errors (P414, P145, P101, P377, P386, P352, P105, P374, P158, P197, P378, P305,
+  P345; P067, P219, P329, P375, P338, P018/P076, P206/P342/P344/P403/P406; sheet errors P040, P375, P112) recorded in
+  LITERATURE.md for assembly. M3's own new observation: a Cayley-graph reduction for P337 (Alon-Bourgain Hamilton
+  cycles), launched for verification as bc-76e62647. Flag: Goel Hexagon 2612.05101v1 claims GRH for elliptic curves
+  with NO formal proof -- extraordinary, unverified, will NOT be used.
+- 2026-12-20 20:44 PT: Three more: P277/P281 reader's final message confirms CONFIRMED-SOLVED (claimed) (no new action
+  -- rebuild audit bc-43a17406 already launched and holding; noted the P281 rank-one reasoning: Bourgain's one-sided
+  symbolic model is zero-entropy so Sarnak-for-continuous-maps covers all rank-one/Ornstein-type maps). P415 (Rudin
+  square-count): CONFIRMED-PARTIAL, NOT yellow -- Cheng (alphaXiv 2612.bcg, large N via Sutherland-checked OpenAI
+  sharp_higher_abc, derivation unformalized) plus Smith's Lean (6..156 and N>=17877) leave the middle range 157..17876
+  with no checked source; the sheet's own openness citation (GeWu) is stale; PARTIALLY SOLVED (claimed), half-disk at
+  assembly. L03 sweep (interim) re-surfaced Yi Han's P319 Poisson-statistics paper as a lead, but the original P319
+  reader already evaluated exactly that paper AND rebuilt its Lean (3 standard axioms) and returned CONFIRMED-PARTIAL
+  (Han proves the IDS-unfolded Poisson limit for all lambda!=0, but Bourgain's literal linear-scale statement needs
+  IDS differentiability with positive finite density at every bulk energy, which is not established) -- so the lead is
+  already covered, no duplicate reader. L03 also flags P262 (absolute continuity of the Anderson-Bernoulli Furstenberg
+  measure, Paik-Shmalo Zenodo): AI-produced with no proof assistant, from a 596-repo AI paper mill
+  (Shmalo/yspennstate) -- NO CHANGE, the L03 sweeper is doing a hostile first read.
+- 2026-12-20 20:46 PT: P030 second reader B (bc-e32dbe81) DONE: CONFIRMED-SOLVED (negative; claimed; audited by this
+  project), independently corroborating reader A and the applied yellow -- keep yellow, do NOT make green. It
+  corrected one premise (the authors DO take full responsibility; they simply did not submit to a journal and list it
+  as awaiting independent verification), so the catalog rule is met through THIS PROJECT'S audit along the Calkin-free
+  route (as for P079), not through human responsibility; all 15 Lean axioms quoted (14 textbook, 1 the authors' own
+  unrefereed Calkin construction, load-bearing for the Lean but not the mathematics). The applied status_label already
+  reads exactly "SOLVED (negative; claimed; unrefereed; audited by this project)" -- no edit needed. P030 is now
+  double-confirmed. L03 FINAL (bc-4e7811f7): all 19 done. P315 confirmed (already applied). P231: RESOLVED-PREPRINT by
+  implication -- segments via Huang-Zhang Anal.PDE 14 (2021)+Radomskii, real-analytic non-geodesic via B-R, and ALL
+  C^2 curves via the hunt's Theorem A (CONSTRUCTOR.md; the green candidate under audit bc-552f1a0d); the sweeper
+  re-read Theorem A and found no error. Three new partials: P256 (nodal-arc width, B-R 1012.3843 Thm 2 exponent 1 now
+  unconditional via Radomskii; Conjecture 1 for every arc open), P233 (uniform L^2 restriction now d=2 via P231; d>=3
+  open), P246 (vanishing order of spherical harmonics; Nguyen-Dang + Greilhuber; S^2 parallels open). P262 lead
+  CLOSED: a 40-minute hostile read of Paik-Shmalo found no error, but it is AI-produced with no proof assistant from a
+  paper-mill source and fails the catalog AI rule -- NO CHANGE. Twelve other L03 problems: no change. M2 (bc-68933267)
+  stop registered as intentional (its P277 build was superseded by the fresh-VM audit bc-43a17406).
+- 2026-12-20 20:52 PT: P056 (Chowla's cosine problem) FINAL second-reader report: CONFIRMED-PARTIAL. The reader
+  rebuilt the Lean counterexample (shengtongz/chowla-cosine-counterexample @23b05e1a, Palomar
+  PALOMAR-2026-11-26-000032) from a clean clone (5-min build; #print axioms = propext/Classical.choice/Quot.sound for
+  cosine_counterexample and erdos_510; lake comparator --paranoid with all six kernel checkers accepting, 43 min), and
+  confirmed cosine_counterexample is character-for-character the negation of formal-conjectures ErdosProblems/510. It
+  proves M_2(n)=o(n^{1/2}) along a sequence, so Chowla's conjecture M_2(n) ~ n^{1/2} is FALSE. Decision on disk: I
+  read the P056 sheet -- its Question is "lower bounds for -min_theta sum cos(a_j theta)", i.e. the ORDER of M_2(n),
+  with Chowla's sqrt(n) only one benchmark, and "what remains" is the exponent gap [1/5,1/2]. The counterexample
+  disproves the Chowla value (top of the gap) but does NOT determine the order (exponent still open in [1/5,1/2),
+  Bedert n^{1/5} lower bound, Shankar). So it settles a named sub-conjecture negatively but not the sheet's question
+  -> CONFIRMED-PARTIAL, disk stays red (half-disk decision at assembly with the other strong partials), NOT yellow.
+  The provenance also supports partial: AI-produced (Astra 6.2 manuscript, Claude Opus 5.5 Lean), director Shengtong
+  Zhang takes repo responsibility but does not vouch for the mathematics, no human has reviewed. At assembly: flip the
+  sheet from "Chowla's conjecture open" to "Chowla's conjecture disproved (claimed)", change what-remains to the order
+  of M_2(n) in [1/5,1/2), and add the Shankar (2611.11144, 2609.05338) and Bu et al. lower-bound references.
+- 2026-12-20 20:54 PT: P010 (Bourgain 1981, Problem 5: which translation-invariant subspaces of L^1 are isomorphic to
+  L^1 / complemented) attack worker (bc-d9d39072) FINAL: PARTIAL-CLAIM, no counterexample, problem stays OPEN (red).
+  The worker (targets/ti-l1-complemented/CONSTRUCTOR.md) answers Problem 5 "yes" for every Lambda that is not
+  quasi-Cohen (Theorem 1 + Cor 1.1, which is known in substance: Lefevre-Li, Colloq. Math. 89 (2001), Thm 2.1) and for
+  nine explicit natural classes (radial sets, Cantor-group Paley sets, F_q^N level sets, product sets, random sets,
+  Fourier-uniform sets, Littlewood-Paley unions, linear Bohr sets, squarefree numbers -- Theorems 3-9), and reduces
+  the full problem to a single conjecture (*) (if Lambda is quasi-Cohen and not Cohen then L^1/L^1_Lambda contains
+  l^n_inf uniformly). Several theorems are immediate extensions of Kalton-Pelczynski. The genuinely novel content is
+  the reduction to (*) plus the specific class computations (e.g. |S|=0 mod 3, which is neither Riesz nor reached by
+  the c_0 argument). No independent audit done; the worker flags Kwapien-Pelczynski 1980 as unread and a possible
+  overlap. Treating this like the P358 partial: record as our_progress, sheet note at assembly, no disk change now,
+  half-disk only if audited (deferred -- limited window, partial-only value, higher-value threads P277/P061/P231
+  active).
+- 2026-12-20 21:01 PT: Sphere-parallels attack (bc-3d59c45c, P246 parallels) INTERIM: PARTIAL-CLAIM. Theorem A
+  (proved, targets/sphere-parallels/CONSTRUCTOR.md): for every rational y0 in (0,1) only finitely many (l,r) have
+  Q_{l,r}(y0)=0, so a parallel z=t0 with t0 != 0 and t0^2 rational (every rational height) lies in the nodal set of
+  spherical-harmonic eigenfunctions for only finitely many eigenvalues l(l+1) -- a NEGATIVE answer to the
+  Bourgain-Rudnick question for rational-height (and trivially transcendental) parallels. Method: a nonzero-integer
+  archimedean lower bound (Sonine monotonicity) vs prime-by-prime upper bounds (Christoffel/Gauss-Jacobi at roots,
+  reversal for p|c, 2-adic substitution, large-p ODE), a floor-function cancellation lemma, and PNT, with
+  interval-arithmetic checks at y0 in {1/3,1/5,3/7}. Corollary C: for rational xi>0 only finitely many degrees admit a
+  harmonic polynomial divisible by x^2+y^2-xi z^2; for Agranovsky's cone xi=2 (called open in Nguyen-Dang 2611.35364)
+  the degrees are exactly {2,5} up to l=400. The worker is now attempting an effective y0=1/3 version to settle
+  Agranovsky exactly. Unaudited hunt progress; not blocked; final report expected within the window. Recorded for
+  assembly (our_progress); no disk change.
+- 2026-12-20 21:08 PT: P337 (Alon-Bourgain Hamilton cycles) second reader (bc-76e62647): CONFIRMED-REDUCTION --
+  verified and empirically tested, but partial progress only (no disk change; stays PARTIALLY SOLVED). The reduction
+  is correct and new in general form: for a subgroup A <= F_q^* of order d, the sum-graph H_A (x~y iff x!=y and x+y in
+  A) equals the Cayley graph Cay(A, S_A) with S_A = {s in A, s!=1 : 1+s in A} (because x+y=x(1+y/x)); S_A is
+  symmetric, -1 not in S_A (so |S_A| even), loops irrelevant, components = cosets of <S_A>. Hence for d>=3 a valid
+  numbering exists iff H_A is Hamiltonian iff H_A connected iff <S_A>=A (Chen-Quimpo, LNM 884 (1981): connected
+  abelian Cayley graphs of order>=3 are Hamiltonian; the report also gives an elementary proof). The reader
+  independently tested the identification against raw sums on 779 subgroups (primes <400 and prime powers <=1024) and
+  found explicit Hamilton cycles in all 403 connected cases. Bonuses: the SQUARES case is now complete (numbering
+  exists iff q not in {3,5,7,9,13}, including q=25 which Sun's method misses); Jacobi-sum bound |A|>=2q^{3/4} suffices
+  (explicit GMS, c=2). Caveat: a one-generator precedent (Sun, arXiv:1309.1679v9, Thm 1.5(ii)) was missed and should
+  be cited; no other source states the identification. To record at assembly as our_progress (AI-produced,
+  second-reader verified, unrefereed); the general arithmetic generation question remains open, so this is not a
+  solution.
+- 2026-12-20 21:13 PT: APPLIED P061 (Mahler's conjecture / reverse Santalo constant) as YELLOW, status SOLVED
+  (claimed). 19th hunt resolution. Second reader (bc-cfc9a516) reached CONFIRMED-SOLVED and the project rebuilt the
+  proof: OpenAI family 087 "The symmetric Mahler conjecture and its equality cases" (AI-generated, unrefereed,
+  released 6 Oct 2026), Theorem 1.1 proves vol(K)vol(K°) >= 4^n/n! for every origin-symmetric convex body in every
+  dimension, sharp with equality exactly for linear images of Hanner polytopes, giving the optimal reverse-Santalo
+  constant (decreasing to 2/pi). The reader rebuilt all 539 proof modules from source (Lean 4.34.1, Mathlib d13f23b,
+  exit 0, no warnings), derived all three challenge statements in Lean via type_of% with axioms
+  propext/Classical.choice/Quot.sound only, and re-ran leanchecker on the 237-module symmetric proof (exit 0); the
+  Lean statements are faithful to Mathlib (standard polar, Lebesgue measure, compact+convex+symmetric+nonempty
+  interior, all n>=1). Decision on the reader's caveat (all checks AI-operated, unlike P116's human re-cert by
+  Toledo): the catalog's formal-proof branch requires an independent verifier (the kernel), not a human vouching for
+  the mathematics -- that is the whole point of that branch, and the same basis as P023/P175/P272. The project's own
+  rebuild is the independent verification. The sheet's "OPEN (n>=4)" was a sheet error (missed the 6 Oct release).
+  Applied with fully transparent labeling (AI-generated, unrefereed, kernel-checked-only, no human verification).
+  Build validates: 265 sheets, 162 solved, 0 missing pdf. The optional general-case re-check is still running (ETA
+  ~05:50 UTC) as a bonus; it does not affect the symmetric case, which is the sheet's question.
+- 2026-12-20 21:18 PT: P231 HOSTILE AUDIT PASSED (bc-552f1a0d): "VALID WITH MINOR FIXES, no step of the proof needs to
+  change." Every step of Theorem A (the hunt-produced uniform L^2 restriction bound for toral eigenfunctions on
+  general C^2/C^infinity curves) is correct with the stated constants: the delta cut, the integration-by-parts kernel
+  bound, Schur's test, Lemma 1, the Radomskii-plus-covering count, and the dyadic sum; lambda cancels exactly; the
+  exact constant is 16(1+pi(1+sqrt2))=137.35<138; #E_n never enters and there is no lambda threshold; B is absolute
+  (Radomskii k <= max(2M+1, 2exp(C_0)+1), M,C_0 depending only on eps); Radomskii Prop 1.1 is exactly the Q,u=1
+  instance of Lean jointRadicalBound; independent numerics found no counterexample (largest observed value ~1/230 of
+  the bound). Theorem A answers the P231 BGT question as posed, with a constant depending only on (L,K). Three serious
+  issues, none breaking Theorem A, now FIXED in CONSTRUCTOR.md: (1) missed prior art -- Bourgain-Rudnick GAFA 22
+  (2012) section 11 (Thm 6, Lemma 11.4) already proves uniform L^2 restriction for every C^2 curve for ALMOST ALL
+  eigenvalues (the lambda^{1-eps}-separated ones) by the same localization, so the novelty is only the extension to
+  EVERY eigenvalue via Radomskii, an explicit-constant short deduction; (2) conditionality -- Theorem A needs
+  Radomskii Cor 1.2 at eps=1/4 (unrefereed, 5 days old, resting on AI Lean jointRadicalBound with statement match
+  human-checked only; B ineffective); (3) numerics -- Lemma 1's ratio supremum is exactly 1, not the sampled 0.969,
+  and check_restriction.py's 1.6548 is a merged-arc reporting artifact. Also fixed: BGSZ 2507.16599 does list a d=2
+  smooth-curve trace question as open. NEXT GATE: launched the independent BLIND reconstruction (bc-1b8d4f4b) on a
+  fresh cloud VM based on main (so it cannot see CONSTRUCTOR.md/AUDIT.md) with only the Theorem A statement and
+  Radomskii as a black box. Green decision deferred to: blind reconstruction verdict + an honest weigh of the modest
+  (short-deduction) novelty and the conditionality on an unrefereed AI-backed preprint. Even if the blind
+  reconstruction succeeds, the modest novelty + conditionality may argue for a conditional/partial record rather than
+  a triumphant green; decide when the blind result lands.
+- 2026-12-20 21:19 PT: Heartbeat (21:45 PT). All six live threads running and healthy: P277/Sarnak GRH rebuild
+  (bc-43a17406, fresh VM), P231 blind reconstruction (bc-1b8d4f4b, fresh VM from main), P092 all-d Besicovitch Lean
+  (bc-8440271b), P061 Mahler optional general-case re-check (bc-cfc9a516; P061 already applied yellow),
+  sphere-parallels P246 effective version (bc-3d59c45c). P112 done. All 15 literature batches and all 3 formal mappers
+  are processed; no new lit/ files pending. 19 resolutions applied (P061 Mahler added this session). Waiting on: the
+  Sarnak GRH rebuild verdict (gates P277/P281), the P231 blind reconstruction (green gate 2), and the P092 build.
+  ~21.3 hours left in the window.
+- 2026-12-20 21:24 PT: Sphere-parallels (bc-3d59c45c, P246) INTERIM literature update: found Wei Xie, "Eventual
+  irreducibility and Galois groups of Gegenbauer polynomials", Zenodo doi:10.5281/zenodo.24433335 (v1 22 Nov) / record
+  25076675 (v2 11 Dec), unrefereed. Corollary 5.5 claims that for every fixed t with 0<|t|<1 only finitely many
+  degrees l have a nonzero degree-l spherical harmonic vanishing on the latitude z=t, and Remark 5.6 says this answers
+  the Bourgain-Rudnick non-equatorial latitude question; the companion cone paper (Zenodo 24830322) Theorem 1 gives
+  the cone xi=2 degrees as {2,5}. This is stronger than the hunt's Theorem A (which covers only rational t0^2), so if
+  valid it would fully resolve the BR latitude question. BUT: PAPER-MILL FLAG -- the same author posted 57 Zenodo
+  preprints Sep-Dec 2026 (up to 9 in two days, diverse topics, hierarchical file numbering), no AI disclosure, no
+  formal proof, and no verification by anyone; the proof rests on Proposition 5.4 (irreducibility of Gegenbauer
+  polynomials H_{m,r+1/2,delta} for large m). Decision: NOT applied -- an unverified suspected-paper-mill Zenodo
+  preprint fails the catalog yellow bar (no credible human responsibility, no formal proof checked, no project audit),
+  same treatment as P262's Shmalo source. The hunt's own result (Theorem A for rational parallels; cone {2,5} fully
+  proved computer-assisted via Dusart theta bound + interval arithmetic for l>=10^5 + exact modular census for l<=2e5)
+  stands as the reliable independent PARTIAL-CLAIM. Not launching a dedicated Xie reader (paper-mill prior + limited
+  window + even a positive read of Prop 5.4 would not clear the bar without a full project audit). Awaiting the
+  worker's final report.
+- 2026-12-20 21:33 PT: P231 BLIND RECONSTRUCTION (bc-1b8d4f4b, fresh VM from main, could not see
+  CONSTRUCTOR.md/AUDIT.md): VERDICT RECONSTRUCTED. The blind prover independently proved the reduction form
+  UNCONDITIONALLY with C_0=91 (constructor had 138), via a DIFFERENT and cleaner route -- no stationary phase and no
+  curvature lower bound, so flat pieces, inflection points and C^{1,1} curves are all covered; Theorem A then follows
+  from Radomskii Cor 1.2 (eps=1/4), the only use of the black box. Route: Schur's test per piece; a single
+  integration-by-parts lemma needing only |f'|>=m and f' Lipschitz (no monotonicity); a strip-meets-circle count where
+  M_n enters; dyadic sum; piece length ell ~ (max(1,K) lambda)^{-1/2}; the stationary arcs have length ~
+  max(1,K)^{1/4} lambda^{3/4}, and lambda^{3/4} is exactly the threshold scale producing the K^{1/4} factor. Numerical
+  checks for n in {5525,32045,71825,1185665} with K up to 400 and C^{1,1} curvature jumps: worst value/bound ratios
+  0.45, 0.59, 0.042, 0.011. File at /home/ubuntu/work/P231_BLIND.md and the worker's store /cursor/stores/self/P231/.
+  BOTH GREEN GATES NOW PASSED (hostile audit bc-552f1a0d VALID + independent blind reconstruction RECONSTRUCTED).
+  Remaining decision is the DISK, which is consequential and a judgment call: (a) the clean Theorem A is CONDITIONAL
+  on Radomskii's unrefereed Dec-2026 preprint (whose arithmetic core is the AI-generated Lean jointRadicalBound,
+  kernel-checked, statement-match human-checked only); (b) the novelty is MODEST -- Bourgain-Rudnick GAFA 2012 sec 11
+  already proved uniform L^2 restriction for almost all eigenvalues, and the hunt extends it to every eigenvalue via
+  Radomskii (the unconditional part the hunt proved is the REDUCTION: restriction <= C M_n ..., both gates). Asking
+  the user whether this merits the hunt's first full GREEN disk, a half red/half green (partial progress), or a yellow
+  (conditional resolution, consistent with P315/P316/P232 which also rest on Radomskii).

@@ -1,0 +1,215 @@
+# STATE (resume file; keep current)
+
+Last updated: 2026-12-20 21:52 PT (P231 both gates passed).
+
+Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
+Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
+Log helper: `/home/ubuntu/work/logentry.sh <<'TXT' ... TXT` (stamps the real Pacific time). Commit helper: `/home/ubuntu/work/commit.sh "subject" ["body"]` (author and committer Paata Ivanishvili
+<ivanishvili.paata@gmail.com>, no trailers, secret scan kept). Reference copy of the Dec 5-11 private record:
+`/home/ubuntu/work/bourgain72` (restored from `/cursor/stores/bot/bourgain72`, read-only).
+Heartbeat: timer subscription every 45 minutes (sub_299200da-80cf-44ee-9720-7e8d4b7cd797); unsubscribe after the deadline.
+
+## Plan and schedule (PT)
+- 19:05-24:00 literature sweep of all 255 problems that are not green (15 batches, protocol `LIT_PROTOCOL.md`).
+- 19:20 onward: attacks on six selected problems (`ATTEMPTS.md`, protocol `ATTACK_PROTOCOL.md`); each claimed
+  solution goes to a hostile audit (`AUDIT_PROTOCOL.md`) and a blind reconstruction (`BLIND_PROTOCOL.md`).
+- Literature resolutions: a second reader (`LIT_CHECK_PROTOCOL.md`) checks each RESOLVED finding against the sheet
+  before the status changes; output `lit-checks/<id>.md`.
+- Constructors stop by 12:00 PT Mon. No new attacks after about 13:00 PT Mon; audits, blind reconstructions and the
+  write-up only.
+- 17:30 PT Mon: final assembly (sheets, README via scripts/render_readme.py, PDFs), pull request updated.
+
+## Running workers
+Literature sweep (same VM, output `lit/<batch>.md`; batches listed in `LITERATURE.md`):
+- L01 bc-9c0b74fd-b50b-59ce-9629-b7e2e3405023
+- L02 bc-25f59b29-5f1c-50f5-9883-b9638a88b97d
+- L03 bc-4e7811f7-4152-5453-9c4b-482668d2d82c
+- L04 bc-65d7a879-7fc5-5122-b1a6-e70df1a0c30d
+- L05 bc-63eb9e54-77d0-57b1-bb33-e093c4e0afb5
+- L06 bc-c927d576-fbd8-5d23-914e-6762925d399c
+- L07 bc-e4652b66-dd5f-58e9-ba6a-e3aeb8ba1e4e (ERRORED at 19:42 PT, usage-policy block after 6 problems; covered
+  P297 P305 P321 P332 P333 P351). Relaunched remainder (P298 P310 P312 P320 P326 P331 P340 P347 P348 P349) as L07b
+  bc-25c11789-f9cf-5851-85b3-a99b0c7a9053, output lit/L07b.md.
+- L08 bc-097c283e-b7ae-598f-b6d3-3f735c3bb3b6
+- L09 bc-5b611bf8-7059-5d6c-a484-88e72af6ebb0
+- L10 bc-ee91480c-7f64-5fdb-91b7-ee99a411cf62
+- L11 bc-6c92b324-de3d-5cd8-80c2-d921beff3e8d
+- L12 bc-b1dfe507-5144-54df-b32a-1441a5844dbf
+- L13 bc-063f2c78-6c0f-5844-aa9d-ab70b790278f
+- L14 bc-3ee021c8-c0d3-5083-8922-752cd0080fcd
+- L15 bc-222705d5-8f77-5d30-a1ba-19da736d8e60
+
+Attacks (same VM, output `targets/<slug>/`):
+- P371 strong-elton: bc-0484b80f-e22c-53af-a9f0-b3b46166f8ef
+- P372 rs-tensor: bc-69071bb6-db3c-5041-ab00-81d5407abd74
+- P010 ti-l1-complemented: bc-d9d39072-9668-5d43-94e2-9352a32ea03e
+- P273 hsp-deterministic: bc-04a34bce-cd1e-5849-8331-86e3fa69e919
+- P246 sphere-parallels: bc-3d59c45c-17b8-50db-8367-1624803c2c6d
+- P358 coalitions-delta: bc-48ede5d7-5ba0-51b2-b9e9-22c40709af8e
+
+- P273 hsp-deterministic: original attack bc-04a34bce ERRORED 19:50 PT (cyber-content false positive on
+  "hidden/algorithm"); the pure-number-theory relaunch (bc-507e4baa) was ALSO blocked. P273 attack abandoned
+  (content safeguards); literature side (L06) has it as still open. Record in the final report as not attempted.
+- P028 sign-converse (launched 19:23 PT, uses Lewko's Dec 2026 Sidon-decomposition counting): bc-950b55cd-08bb-5877-99a9-08dd59b8ac45
+
+Second readers (output `lit-checks/<id>.md`):
+- P171: done (CONFIRMED-SOLVED)
+- P023 (with Lean rebuild): bc-aca87a92-83c2-5cbc-9c60-1539c506a5b4
+- P205: done (CONFIRMED-SOLVED; APPLIED 19:52 PT -> yellow)
+- P319: done (CONFIRMED-PARTIAL; no disk change, sheet+label at assembly)
+- P070 and P020: done (CONFIRMED-PARTIAL; no disk change, citations at assembly)
+- P152: done (NOT CONFIRMED; stays OPEN, "claimed disproof (not accepted)" note at assembly)
+- P030 (with audit of the core lemma; P031 consequences): bc-55c20e34-e949-5eb5-be58-a8b7b98784f9
+- P112 (Zhang-Zhang, Lean check): bc-5d600531-b572-5d95-ab32-df533d5165cb
+- P175 (Alpoge-Anonymous-Claude and Sernau Lean statements): bc-09fa505d-cd22-5f19-bf5b-d053896d4627
+- P054 and P404 (Wang arXiv:2612.20851, with audit of the core estimate): bc-b008efd6-796c-5340-867f-05b90c33503e
+- P106: done (CONFIRMED-SOLVED; APPLIED 19:58 PT -> yellow)
+- P232, P315, P316 (Radomskii arXiv:2612.26799 + Bourgain-Rudnick 2015; re-checks the Lean input): bc-b606b841-9481-5d0a-97a4-c5da6fb711d3
+- P418 (Wang-Yu-Zhang-Zhang-Zhao arXiv:2612.15441 Thm B, with audit): bc-002687e6-3411-533a-8dea-01b887d1a49b
+- P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
+- P061 (openai/math 087 Mahler, Lean statement fidelity and replay): bc-cfc9a516-ca34-58a0-aa7e-953288d46844
+- P092 (all-d (d,2)-Besicovitch; Oberlin lift + Lean Kakeya maximal; mapping+Lean, then audit+blind for green): bc-8440271b-7f6f-5cd9-941c-bda513ba7641
+- P056 (Chowla cosine; formal counterexample cosine_counterexample, Palomar; Lean rebuild): bc-60e70810-06f2-5be2-be37-8058eb5f3e02
+- P116 (Rokhlin multiple mixing; openai/math 145 Lean; static read): bc-3b0a2096-cb0f-53b1-b101-950643048497
+- P277 and P281 (Sarnak; Chowla-GRH + formal GRH + EKLR chain; fidelity + composition gap): bc-24ed8710-6ad4-55d9-80b6-d6fff4f3a9fc
+- P428 (Bellow-Furstenberg convergence; Hejna et al arXiv:2607.18160; SHEET ERROR): bc-db6a63d6-2220-5067-9dd3-c555fdae0e08
+- P050 (triangles in planar positive-density sets; Hexagon 2611.00302 + Palomar Lean; static read): bc-956d8af7-3765-5701-be24-1c36597509e7
+- P382 (uniform exponential mixing, arbitrary moduli; Sarkar 2022/2026; SHEET ERROR): bc-06aa84ec-b9cf-5a66-8ddb-539f23e209ef
+- P161 (Bourgain-Brezis in all dimensions; Dai et al arXiv:2608.07845; audit needed): reader pending (launch when load drops)
+- P231 GREEN CANDIDATE: our Theorem A (uniform L^2 restriction, general C^2 curves on T^2, (L,K)-only constant);
+  hostile audit bc-552f1a0d-8f1a-50e5-b96e-9a0c95fc7036 running; if it PASSES, launch a blind reconstruction.
+  Affects P233 (d=2) and P256 too. CROSS-CHECK (from the P232/P315/P316 reader): the geodesic-segment case of
+  Bourgain-Rudnick's conjecture is, per Sarnak, essentially the Radomskii eps=1/2 bound; our Theorem A (K=0 segment)
+  should subsume it -- forwarded to the P231 auditor. P256 (nodal-arc width, BR AHP Thm 2) may now be unconditional: candidate reader.
+- P415 (Rudin square-count; OpenAI SharpHigherABC; no rebuild): bc-0f2be288-7ba9-5a46-872d-43851c38de3b
+- P117 (Falconer d/2; two human proofs; no rebuild): bc-c1d0f113-59eb-51f6-8d90-e64a230159b1
+- P030 (approximation property H^inf / disc algebra; axiom audit; no rebuild): bc-e32dbe81-34ca-5fe6-862b-da6166afee28
+- P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
+- P117 (Falconer n/2; two human proofs + openai/math 073): bc-f8235d30-e0aa-5b98-9b8d-8d2704705c7a
+- P072 (Zygmund-Stein C^infinity fields; Long arXiv:2612.22769, scope + audit): bc-a1356ba7-9b70-512e-82dd-733e04369ea2
+
+Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
+
+## Catalog rule for AI-assisted sources (decided 19:24 PT, refined 19:29 PT)
+A literature claim changes a disk to yellow only if the second reader confirms that the theorem answers the sheet's
+question as stated AND one of: a human author takes responsibility for a complete written proof; or the exact
+statement has a formal proof checked by an independent verifier (label "SOLVED (claimed)", as for P272); or this
+project audits the proof (as for P079, "audited by this project"). AI-generated text without human verification,
+formal proof or our audit is recorded on the sheet as a claim and the disk stays as it is.
+
+## Mapping of AI-produced results (launched 19:28 PT; protocol `MAPPING_PROTOCOL.md`, output `lit/M1-M3.md`)
+Alerts from L08 and L11: the Alpoge-Anonymous-Claude Lean proofs (41 statements, verified by Sutherland 12-16 Dec:
+abc, Vojta, Bombieri-Lang, ERH for Dedekind zeta, Artin holomorphy, Erdos-Szemeredi, Skolem, ...), Sernau's
+abc-lean (verified 20 Dec), openai/math (386 families; 382-386 released 12-19 Dec). Checked the Sutherland page
+myself (all 448 checks pass; "Whether those statements say what is intended is a separate question").
+- M1 number theory + additive combinatorics: bc-f65b6c5e-efe4-545a-b586-f9503585fa57
+- M2 PDE, math physics, ergodic theory, GMT, complex/real analysis, probability: bc-68933267-57ff-5d27-b69e-7c3d8d8d70a8
+- M3 harmonic analysis, Banach spaces, convex geometry, combinatorics/TCS, operator theory: bc-0b08a602-ab2f-5456-855d-4a70b01cddb3
+
+## Batches complete
+Literature done: L06 (all 16 NO CHANGE), L11 (P171, P175, P056; 4 partials), L13 (P116, P277, P281, P428 resolved-
+preprint; P092 corroborated; P062/P058/P073/P426 partial). L07 errored after 6 (P297 P305 P321 P332 P333 P351);
+remainder running as L07b. L02 (P152 not accepted, P161 claimed; P210/P189 partial), L10 (P418/P316 with readers; P206/P344/P338/P406
+partial), L14 (P061/P054/P404/P050 resolved-preprint; P070 partial; P067/P018/P076 partial). L04 interim
+(P382 sheet error, P355/P423 partial). L08 (P415 resolved-preprint; P414/P416/P374/P377/P378/P386/P352 partial; P373/P375 sheet errors), L12
+(P375 sheet error; P329/P342 partial; cross-batch P023/P414/P415/Lambda(4) alerts). L01 interim (P345 paraboloid
+energy conjecture AI-generated; quasi-periodic leads). L01 (P106/P109/P151 resolved-preprint; P112/P122/P133/P136/P139/P147 partial), L09 (P117/P072 resolved-preprint
+candidates; P020/P087 partial; P028 AUDIT FLAG), L15 (P030 resolved-preprint candidate; P040 sheet error; P031/P035
+partial). L04 done (P382 sheet error = reader running; P341 withdrawn; P412 maybe revert to OPEN), L05 done (P232 applied;
+P101/P102/P105/P225 partial). L03 interim (P231 CONSTRUCTOR done -> audit). L07b interim (P312 rational/Kim-Koberda
+claimed with Lean). L03, L07b, M1 and M3 still running; M2 DONE (all 98 mapped) and now running the P277 joint build.
+
+## Status changes so far
+- P030 (FAMOUS): APPLIED 20:38 PT, red -> yellow, SOLVED (negative; claimed; unrefereed; audited by this project):
+  Liu-Shen arXiv:2612.20622 v1 -- H^inf(D) fails the AP, A(D) fails the UAP. Project audit via a Calkin-free route,
+  no gap; Lean rebuilds modulo 15 axioms (1 unrefereed). Precedent P079. Second reader bc-e32dbe81 still corroborating;
+  a blind reconstruction would add assurance (reader's own recommendation) -- consider if time allows.
+- P315, P316: APPLIED 20:38 PT, red -> yellow, SOLVED (claimed): Radomskii Cor 1.2 (eps=1/2) + Bourgain-Rudnick 2015.
+- P116: APPLIED 20:32 PT, red -> yellow, SOLVED (claimed): Rokhlin multiple mixing, OpenAI family 145 Thm 1.1.
+- P050: APPLIED 20:32 PT, PARTIALLY SOLVED -> yellow, SOLVED (claimed): Hexagon 2611.00302 (Durcik) + Palomar Lean
+  for Bourgain's planar triangle question (n-simplices n>=3 not Bourgain's question, open).
+- P117: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed): Falconer distance conjecture d/2 all dims, two human
+  proofs (arXiv:2611.14867, arXiv:2611.13789) + OpenAI family 073, Comparator-replayed.
+- P232: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed): Radomskii arXiv:2612.26799 Cor 1.2.
+- P418: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed; unrefereed): Wang et al arXiv:2612.15441 v3 Thm B.
+- P428: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed; unrefereed) for the CORRECTED question (sheet's quoted
+  estimate is false): HKLMSW arXiv:2607.18160 v2 = BMSW Conj 1.22; six human authors, no AI.
+- P072: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed; unrefereed, AI-assisted): Long arXiv:2612.22769 v2.
+- P175: APPLIED 20:20 PT, red -> yellow, SOLVED (claimed): Alpoge-Anonymous-Claude Lean ErdosSzemeredi.Statement
+  (ManyTerms, F=Q) + Sernau erdos_szemeredi_iterated; reader derived the sheet's (ii) from both Lean statements.
+- P109: APPLIED 20:20 PT, red -> yellow, SOLVED (claimed; unrefereed): Davidson-Wooley hexagon:2612.01303 Thm 1.5
+  (k=(1,3), K=4) conditional on weak Bombieri-Lang = AAC Lean BombieriLang; reader audited the deduction VALID.
+- P023: APPLIED 20:12 PT, PARTIALLY SOLVED -> yellow, SOLVED (claimed): Lewko Lean formalization (Palomar
+  PALOMAR-2026-12-15-000051); reader rebuilt under six kernels and derived the integer case.
+- P054, P404: APPLIED 20:12 PT, red -> yellow, SOLVED (claimed; unrefereed): Z. Wang arXiv:2612.20851 v2
+  (Thm A; Cor 3.24 = Bourgain-Mirek-Stein-Wrobel), conditional on the 2026 KLS proof (Bizeul-Klartag-Lehec);
+  reader audited the full constant-carrying chain, no gap found conditional on KLS.
+- P224: CONFIRMED-PARTIAL (squarefree half formally solved, Alpoge-Anon-Claude + Granville abc; primes open).
+  Half-disk-vs-red decision deferred to assembly, together with P319/P070/P020.
+- P106: APPLIED 19:58 PT, red -> yellow, SOLVED (claimed; unrefereed): Deng-Fan-Guo-Guo-Luo arXiv:2609.18670 v2
+  Cor. 1.2 for the stated K_p(S_N) question (T^1); the T^d family d>=3 stays open, noted in the Solution column.
+  Literature sentence now ends "and P171, P205, P106 (21 December: ...)".
+- P205: APPLIED 19:52 PT, red -> yellow, SOLVED (negative; claimed; unrefereed): Tao-Zou arXiv:2612.23661 Thm 1.2(ii)
+  + Thm 1.1, negative for every p > 3; human authors responsible, ChatGPT-assisted, unrefereed. Sheet removed;
+  literature sentence now ends "and P171, P205 (21 December: ...)".
+- P171: APPLIED 19:41 PT, red -> yellow, SOLVED (claimed): Lewko arXiv:2609.27023 v3 Thm 1 (4), independently
+  Miao-Xie arXiv:2609.35190 v2 Thm 1.1; second reader CONFIRMED-SOLVED (lit-checks/P171.md, Lean rebuilt at 844228b).
+  Sheet removed; literature sentence in render_readme.py and problems.yaml now ends "and P171 (21 December: ...)";
+  extend that clause for later changes. Helper: /home/ubuntu/work/apply_lit.py ID LABEL SOLUTION LINKS_JSON.
+- Candidates from the first literature reports (second readers running): P023 (Lewko, Lean proof of the Sidon
+  decomposition), P205 (Tao-Zou arXiv:2612.23661, negative for p > 3), P319 (Han arXiv:2610.21268), P070 (exponent
+  2/3: Friedland arXiv:2610.36917 + Friedland-Naor-Youssef arXiv:2608.21112), P020 (exponent 2/3: Hu arXiv:2612.02554
+  v2), P152 (Chen, Hexagon 2612.00529, AI-generated in part: disproof claimed).
+  Second-reader verdicts in: P319 CONFIRMED-PARTIAL (reduces to IDS regularity, cf. P183), P070 CONFIRMED-PARTIAL
+  (exponent 2/3, order open up to (log)^{5/6}), P020 CONFIRMED-PARTIAL (exponent 2/3, subpolynomial loss open), all
+  with no disk change (sheet/label updates at assembly); P152 NOT CONFIRMED (AI rule not met; stays OPEN with a
+  "claimed disproof (not accepted)" note). P092 (all-d Besicovitch) is a potential GREEN: second reader then audit+blind.
+- Candidates added 19:32 PT (second readers running): P030 (Liu-Shen arXiv:2612.20622, H^inf fails the AP; Lean
+  modulo 15 axioms), P112 (Zhang-Zhang arXiv:2612.21341, all p on T^2 via OpenAI's Vojta; Lean), P175
+  (Alpoge-Anonymous-Claude `ErdosSzemeredi`, Sernau `erdos_szemeredi_iterated`; both checked by Sutherland),
+  P054 and P404 (Wang arXiv:2612.20851, dimension-free maximal and variational bounds for all centred convex
+  bodies), P106 (arXiv:2609.18670 Cor. 1.2 and Du arXiv:2612.14426; scope of the question).
+- 19:35 PT: L03 found A. Radomskii arXiv:2612.26799 (Cilleruelo-Granville Conjecture 14, from OpenAI's
+  Lean-verified LinearForms.jointRadicalBound): candidates P232, P315, P316 (second reader running) and P231 (our
+  own TT* deduction: L03 writes targets/uniform-l2-restriction-curves/CONSTRUCTOR.md; then hostile audit and blind
+  reconstruction).
+- Leads passed to batch workers: P338 (He-Jian arXiv:2612.20861) and P418 (Wang-Yu-Zhang-Zhang-Zhao
+  arXiv:2612.15441 Thm B) to L10.
+- Sheet updates to make at assembly (no disk change): P246 (Deng arXiv:2609.22330, Kadets-Mangoubi, Nguyen-Dang,
+  Greilhuber IMRN 2025), P206 (Tao-Zou partial), P220 (Xu arXiv:2612.29909 reproves our result), P406 (NEW
+  PARTIAL: Cen-Gao-Zhang-Zhang arXiv:2610.21730 Thm 6.1 settles part of the range; sheet's "even the unperturbed
+  Proposition 3 is unproved" is out of date), P049 (balls: Stein-Stromberg remark out of date if 2612.15441
+  holds), P054 (MNSW arXiv:2612.25621 for unconditional bodies, if Wang is not confirmed), P338 (NEW PARTIAL:
+  He-Jian arXiv:2612.20861 Thm 1.1-1.2, Hausdorff dimension n for curved Kakeya and Nikodym sets under (H) and
+  (B); relies on the Kakeya maximal estimate of openai/math family 079 / Lewko's Palomar entry; the L^p conjecture
+  of Guo-Wang-Zhang untouched), P225 (NEW PARTIAL: Pomerance-Shparlinski Thm 3, conditional on ERH for Dedekind
+  zeta functions, is now unconditional through the formal ERH proofs; fixed g only), P103 (Radomskii Thm 1.3
+  strengthens one barrier in Our progress; no change of the question).
+- Shared dumps (from L05): Palomar registry /home/ubuntu/work/lit/L05/palomar_all.jsonl (3,612 Lean-verified
+  entries), Hexagon /home/ubuntu/work/lit/L05/hexagon/all.jsonl, arXiv math 1 Nov - 21 Dec /home/ubuntu/work/lit/L05/oai/.
+
+## Next
+- At each heartbeat: read new `lit/*.md` findings, launch a second reader for every RESOLVED or
+  RESOLVED-PREPRINT item, launch audits and blind reconstructions for every CONSTRUCTOR.md claim,
+  apply confirmed changes to the catalog, commit and push.
+
+## Assembly notes (cross-batch, apply at ~17:30 PT Mon)
+- Lambda(4)/K_4 of the squares: the catalog item is P158, which stays OPEN (all 2026 results -- Lewko arXiv:2612.14190,
+  Demeter arXiv:2612.12411, Wang-Xiong arXiv:2612.14403 -- are at p=4, K_4 ~ (log N)^{1/4}; P158 asks p<4, untouched). NO item to add.
+- UNSWEPT PROBLEM: P115 (rank-one maps with a.c. spectrum) is in no batch list; openai/math 144 bears on its motivation
+  only. Give it a quick reader when load drops.
+- POSSIBLE MISSING ITEM: Chang's energy question for squares (Cilleruelo-Granville Conj 4), answered by Zheng Hexagon 2612.02350. M2 to check.
+- No catalog item: Lewko hexagon:2612.04943 (O(s log N) random DFT rows give RIP). M2 to check.
+- P380 (already SOLVED claimed): Lewko PALOMAR-2026-10-09-000004 adds an explicit construction with a Lean proof -> enrich solution text.
+- P251 sheet: add Ford-Kutzarova-Shakan arXiv:2108.01794 (Acta Math. Hungar. 2022) reference.
+- DONE 20:33 PT: stripped the doubled trailing "(claimed)" from 24 status_labels (commit bd7f3c7). ROOT CAUSE for assembly:
+  OPEN_STATUS.md (5 Dec master table) has rows like "... (claimed) [claimed]" and scripts/generate_collection.py status_label()
+  turns "[claimed]" into a second "(claimed)". We do NOT run generate_collection.py, so fix the source rows if it is ever rerun.
+- P028 (from P023 reader): converse reduces to "every sign-shattered finite set is a union of <=K quasi-independent sets"; still open. P370 "what remains" text outdated (psi_2 = Sidon for characters).
+- P373/P375 sheet "what remains" text is stale -> update per lit/L08.md, lit/L12.md.
+- P040 sheet (from L15): add Albiac-Ansorena Addendum (Positivity 26 (2022) No. 78, refereed), drop Problem 11.1 from "what remains".
+- MISSING CATALOG ITEM candidate: Bourgain-Bulut (2014) optimal mass threshold, 2D radial disc (Oh-Sosoe-Tolomeo, Invent. Math. 2022). M1 to check.
+- P363: partially covered by the same rebuilt Zhang-Zhang Lean (J_k(P_n) <= C|P_n|^k for k>=4); the "almost all solutions trivial" part is untouched. Candidate reader.
+- SHEET NIT: P112 sheet's "(equivalently J_k...)" is not an equivalence (counting is the equal-coefficient case); fix at assembly.
+- AUDIT CANDIDATES (unverified AI full-resolution claims, launch audits only if time/load allow): P028 (Eriksson sign-converse, audit Lemma 3.1), P072 (Long Zygmund, audit; also check p-range), P151 (Chen T^2 growth, same paper as not-accepted P152).
+- Candidates still needing a second reader (launch when load drops): P415 (Rudin, via OpenAI SharpHigherABC, no rebuild needed), P374 (RH remark decision).

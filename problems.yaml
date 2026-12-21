@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit) and P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -278,12 +278,12 @@ problems:
   area: Harmonic analysis
   year: 1983
   paper: Bourgain, Bull. Soc. Math. Fr. 111 (1983)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (claimed)
-  our_progress: No progress yet.
-  slug: sidon-sets-finite-unions-quasi-independent-sets
-  pdf: problems/p023-sidon-sets-finite-unions-quasi-independent-sets/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): the Sidon decomposition problem has a positive answer for every compact abelian group, the integers (Gamma = Z) included. M. Lewko, "The Sidon decomposition problem" (unpublished manuscript), Lean 4 formalization at github.com/mrklwk/sidon-decomposition commit da9acc7 (Palomar PALOMAR-2026-12-15-000051, 15 December 2026), theorem Sidon.sidon_iff: for every compact Hausdorff abelian group a set of nontrivial characters is Sidon if and only if it is a finite union of quasi-independent sets. The second reader rebuilt the proof (Lean 4.35.0-rc2, Mathlib 065356127b), confirmed the kernel check under six independent kernels with only the axioms propext, Classical.choice and Quot.sound, and derived Bourgain''s exact formulation for the integers as a corollary. The Lean code and the analytic proofs were developed with OpenAI Codex; no independent human verification is claimed.'
 - id: P024
   title: Worst Hilbert-transform bound in dimension d
   area: Harmonic analysis
@@ -361,12 +361,12 @@ problems:
   area: Banach spaces and functional analysis
   year: 1984
   paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
-  status: OPEN
-  status_label: OPEN (famous)
-  our_progress: No progress yet.
-  slug: approximation-property-h
-  pdf: problems/p030-approximation-property-h/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (negative; claimed; unrefereed; audited by this project)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved in the negative (claimed): R. Liu and J. Shen, arXiv:2612.20622 v1 (13 December 2026; unrefereed, AI-assisted, not intended for journal submission), prove that H^infinity(D) does not have the approximation property, hence not the bounded approximation property, and deduce in the Corollary that the disc algebra A(D) does not have the uniform approximation property. The H^infinity statement was audited by this project along a variant of the argument that avoids the authors'' unrefereed Calkin construction (arXiv:2609.32330), with no gap found; their Lean 4 proof of not-AP(H^infinity) rebuilds but rests on 15 declared axioms, one of which (encoding that Calkin construction) is new and unrefereed. A single audit on a famous problem; a blind reconstruction would add assurance.'
 - id: P031
   title: local structure of several-variable analytic algebras
   area: Complex analysis
@@ -428,7 +428,7 @@ problems:
   year: 1985
   paper: Bourgain, LNM 1153 (1985)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed) (claimed)
+  status_label: SOLVED (claimed; unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -586,12 +586,12 @@ problems:
   area: Convex and metric geometry
   year: 1986
   paper: Bourgain, Israel J. Math. 54 (1986)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (claimed) (claimed)
-  our_progress: No progress yet.
-  slug: large-dilates-triangles-simplices-positive-densi
-  pdf: problems/p050-large-dilates-triangles-simplices-positive-densi/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) for Bourgain''s planar question: ''Triangles in sets of positive upper density in the plane'', hexagon:2611.00302 v1 (contributed by P. Durcik, 11 November 2026), Theorem 1.1, proves that every measurable E in R^2 of positive upper Banach density (implied by positive upper density) contains a translate of a rotation of lambda*Delta for every set Delta of three noncollinear points and every lambda >= lambda0. The formal proof is Palomar PALOMAR-2026-11-10-000004, theorem Auto.triangles_in_the_plane, kernel-checked on 9 November 2026 with Lean''s kernel, nanoda and con-ron. The note is primarily AI-generated and the Lean proof was generated by Claude Opus 5.5; unrefereed, with no independent human review of the proof or of the formal statement on record. The analogue for n-simplices in R^n, n >= 3, which Bourgain did not ask, remains open. The second reader confirmed the match.'
 - id: P051
   title: '"Random" subspaces versus "random" quotients'
   area: Probability
@@ -630,12 +630,12 @@ problems:
   area: Convex and metric geometry
   year: 1986
   paper: Bourgain, Israel J. Math. 54 (1986)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: dimension-free-maximal-bounds-all-symmetric-conv
-  pdf: problems/p054-dimension-free-maximal-bounds-all-symmetric-conv/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): Z. Wang, arXiv:2612.20851 v2 (17 December 2026; v1 13 December; unrefereed, AI-assisted), Theorem A, proves that for every convex body K in R^n with barycenter at the origin, in particular every symmetric one, every dimension n and every 1 < p < infinity, the maximal function over the dilates of K is bounded on L^p with a constant depending only on p (of the form exp(C/(p-1)) for p <= 2), answering the question with no extra hypotheses. The dimension-free constant rests on the 2026 proof of the KLS conjecture (Bizeul-Klartag-Lehec, arXiv:2610.05474, also unrefereed and AI-assisted). The second reader audited the full constant-carrying chain and found no gap conditional on KLS; Wang takes responsibility for the arguments.'
 - id: P055
   title: Halmos similarity problem
   area: Operator theory
@@ -709,12 +709,12 @@ problems:
   area: Convex and metric geometry
   year: 1987
   paper: Bourgain–Milman, Invent. Math. 88 (1987)
-  status: OPEN
-  status_label: OPEN (n ≥ 4)
-  our_progress: No progress yet.
-  slug: mahler-conjecture-reverse-santalo-constant
-  pdf: problems/p061-mahler-conjecture-reverse-santalo-constant/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): OpenAI, "The symmetric Mahler conjecture and its equality cases" (openai/math family 087, dated 22 September 2026, released 6 October 2026, AI-generated and unrefereed), Theorem 1.1, proves vol(K)·vol(K°) >= 4^n/n! for every origin-symmetric convex body K in R^n and every n >= 1, with equality exactly for linear images of Hanner polytopes, so the optimal constant in the reverse Santaló inequality vol(K)·vol(K°) >= c^n·vol(B_2^n)^2 is ((4^n/n!)/vol(B_2^n)^2)^{1/n} in dimension n (attained by the cube), decreasing to 2/pi. The Lean 4 proof was rebuilt from source and kernel-checked by this project (all 539 modules exit 0; axioms propext, Classical.choice, Quot.sound only; statements verified faithful to Mathlib), though it is AI-generated, unrefereed, and no human mathematician has verified it.'
 - id: P062
   title: Dimension drop of harmonic measure in R^d, d >= 3
   area: Geometric measure theory
@@ -745,7 +745,7 @@ problems:
   year: 1988
   paper: Bourgain, LNM 1317 (1988)
   status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (claimed for primes; squares open) (claimed)
+  status_label: PARTIALLY SOLVED (claimed for primes; squares open)
   our_progress: No progress yet.
   slug: wiener-wintner-theorem-arithmetic-sets-squares
   pdf: problems/p064-wiener-wintner-theorem-arithmetic-sets-squares/problem.pdf
@@ -834,12 +834,12 @@ problems:
   area: Harmonic analysis
   year: 1989
   paper: Bourgain, LMS Lect. Note Ser. 137 (1989)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: differentiation-along-c-vector-fields-zygmund-st
-  pdf: problems/p072-differentiation-along-c-vector-fields-zygmund-st/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed, AI-assisted)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) in the affirmative: Z. Long, arXiv:2612.22769 v2 (17 December 2026), Corollary 1.2 with Theorem 1.1, proves that for every Lipschitz v: R^2 -> S^1 the maximal average over the segments x + t v(x), |t| <= h <= 1/Lip(v), is bounded on L^2(R^2) (indeed on L^p for 2 <= p <= infinity), so every f in L^2_loc is differentiated almost everywhere along v; since C^infinity fields are locally Lipschitz this answers Bourgain''s planar C^infinity differentiation problem. The second reader confirmed that Bourgain''s question is exactly the planar L^2 statement and audited the maximal estimate (no Kakeya or conjectural input), finding no gap. Unrefereed; the author states that ChatGPT assisted in developing and checking the arguments and takes full responsibility; an elementary short proof of a long-standing conjecture, so an expert check is still advisable.'
 - id: P073
   title: Open-problem list in "Almost sure convergence in ergodic theory"
   area: Ergodic theory
@@ -906,7 +906,7 @@ problems:
   year: 1989
   paper: Bourgain, LNM 1376 (1989)
   status: SOLVED
-  status_label: SOLVED (negative; claimed, unrefereed) (claimed)
+  status_label: SOLVED (negative; claimed, unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -917,7 +917,7 @@ problems:
   year: 1989
   paper: Bourgain et al., LNM 1376 (1989)
   status: SOLVED
-  status_label: SOLVED (negative; claimed; unrefereed; audited by this project) (claimed)
+  status_label: SOLVED (negative; claimed; unrefereed; audited by this project)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -929,7 +929,7 @@ problems:
   year: 1989
   paper: Bourgain et al., LNM 1376 (1989)
   status: SOLVED
-  status_label: SOLVED (negative; claimed; unrefereed; audited by this project) (claimed)
+  status_label: SOLVED (negative; claimed; unrefereed; audited by this project)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -941,7 +941,7 @@ problems:
   year: 1989
   paper: Bourgain et al., LNM 1376 (1989)
   status: SOLVED
-  status_label: SOLVED (negative; claimed; unrefereed; audited by this project) (claimed)
+  status_label: SOLVED (negative; claimed; unrefereed; audited by this project)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -976,7 +976,7 @@ problems:
   year: 1990
   paper: Bourgain–Wolff, Colloq. Math. 60/61 (1990)
   status: SOLVED
-  status_label: SOLVED (negative; claimed, unrefereed) (claimed)
+  status_label: SOLVED (negative; claimed, unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -987,7 +987,7 @@ problems:
   year: 1990
   paper: Bourgain, J. Reine Angew. Math. 404 (1990)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed) (claimed)
+  status_label: SOLVED (claimed; unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -1058,7 +1058,7 @@ problems:
   year: 1991
   paper: Bourgain, GAFA 1 (1991)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed in general; R³ set case by Wang–Zahl 2025) (claimed)
+  status_label: SOLVED (claimed; unrefereed in general; R³ set case by Wang–Zahl 2025)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -1093,7 +1093,7 @@ problems:
   year: 1991
   paper: Bourgain, GAFA 1 (1991)
   status: SOLVED
-  status_label: SOLVED (claimed; conditional on unrefereed manuscripts; logarithmic loss) (claimed)
+  status_label: SOLVED (claimed; conditional on unrefereed manuscripts; logarithmic loss)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -1162,7 +1162,7 @@ problems:
   year: 1991
   paper: Bourgain, LNM 1469 (1991)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed) (claimed)
+  status_label: SOLVED (claimed; unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -1230,12 +1230,12 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 1993
   paper: Bourgain, GAFA 3 (1993)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
-  slug: periodic-strichartz-lattice-paraboloid-restricti
-  pdf: problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Deng, Fan, Guo, Guo and Luo, arXiv:2609.18670 v2 (2026), Corollary 1.2, estimate (1.3): the sum over a finite S in Z of a_n e(nx + n^2 t) has L^p(T^2) norm <= c_p ||a||_(l^2) for every 2 < p < 6, so K_p(S_N) is bounded in N for every p < 6, and K_6(S_N) is of order (log N)^(1/6), so the range is sharp; the authors state that an LLM found the first proof and that the current version is their own verified work (unrefereed). The paraboloid family (3.2) on T^d for d >= 3 (first open case T^2, 2 < p < 4) remains open.'
 - id: P107
   title: L^2 LWP of quadratic NLS (|u|^2) on T^2
   area: Partial differential equations and mathematical physics
@@ -1264,12 +1264,12 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 1993
   paper: Bourgain, GAFA 3 (1993)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: periodic-airy-kdv-strichartz-estimate-l
-  pdf: problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) in the affirmative: M. Davidson and T. D. Wooley, ''Bombieri-Lang and the main conjecture for systems of diagonal equations'', hexagon:2612.01303 v1 (11 December 2026), Theorem 1.5 with k = (1,3) and K = 4 prove the periodic Airy Strichartz bound int over T^2 of |sum_{|n|<=N} a_n e(nx + n^3 t)|^8 <<_d N^{2/d} ||a||_2^8 for every integer d >= 3, hence Bourgain''s L^8(T^2) estimate with loss N^eps for arbitrary complex coefficients, assuming weak Bombieri-Lang over Q. That hypothesis is the case F = Q of the Lean theorem BombieriLang of Alpoge-Anonymous-Claude (statement 6, all eight independent checks passed; A. V. Sutherland, 16 December 2026). The second reader confirmed the match and audited the deduction for k = (1,3) (VALID). Unrefereed and AI-assisted; the deduction rests on a formal, kernel-checked hypothesis and on this project''s audit.'
 - id: P110
   title: 'equal-length segments: the log factor'
   area: Convex and metric geometry
@@ -1341,23 +1341,23 @@ problems:
   area: Ergodic theory
   year: 1993
   paper: Bourgain, Israel J. Math. 84 (1993)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: rokhlin-s-multiple-mixing-problem
-  pdf: problems/p116-rokhlin-s-multiple-mixing-problem/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): OpenAI, Rokhlin''s multiple-mixing problem for a single transformation (openai/math family 145, released 6 October 2026), Theorem 1.1, proves that every invertible mixing probability-measure-preserving transformation is mixing of all orders. The Lean theorem OAI.Rokhlin.mixing_all_finite_orders was accepted by Comparator with the standard axioms only, and re-certified by C. Toledo with the Lean and nanoda kernels and definition bodies compared (10 and 27 October 2026) and by MathVet (1 November 2026). AI-generated and unrefereed, with no expert review on record; consistent with Ledrappier''s Z^2 counterexample, this being a Z-only statement. The second reader confirmed that the Lean statement is exactly Rokhlin''s problem.'
 - id: P117
   title: Falconer distance set conjecture (n/2 threshold)
   area: Harmonic analysis
   year: 1994
   paper: Bourgain, Israel J. Math. 87 (1994)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: falconer-distance-set-conjecture-n-threshold
-  pdf: problems/p117-falconer-distance-set-conjecture-n-threshold/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): for every compact E in R^d, d >= 2, with dim_H E > d/2 the distance set Delta(E) has positive Lebesgue measure, the threshold d/2 of Bourgain''s footnote. OpenAI, ''The Falconer distance conjecture in all dimensions'' (openai/math result 073, released 6 October 2026), Theorem 1.1, with independent human-written proofs by W. Burstein, A. Iosevich and A. Yavicoli, arXiv:2611.14867, and by K. Inami, J. Li, Y. Liang, B. Liu and F. Romero Acosta, arXiv:2611.13789, and an OpenAI Lean proof replayed independently with Comparator. The second reader confirmed the match and the two independent human proofs. Unrefereed; the original argument is AI-produced; the planar endpoint dim E = 1 exactly remains open.'
 - id: P118
   title: Negative Sobolev indices for 2D invariant measures
   area: Partial differential equations and mathematical physics
@@ -1655,7 +1655,7 @@ problems:
   year: 1999
   paper: Bourgain–Zhang, MSRI Publ. 34 (1999)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed; audited by this project) (claimed)
+  status_label: SOLVED (claimed; unrefereed; audited by this project)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -1767,7 +1767,7 @@ problems:
   year: 2000
   paper: Bourgain, GAFA 2000 Visions in Math., Part I (2000)
   status: SOLVED
-  status_label: SOLVED (claimed) (claimed)
+  status_label: SOLVED (claimed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -1920,7 +1920,7 @@ problems:
   year: 2003
   paper: Bourgain–Brezis, J. Am. Math. Soc. 16 (2003)
   status: SOLVED
-  status_label: SOLVED (negative; claimed; unrefereed) (claimed)
+  status_label: SOLVED (negative; claimed; unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -1963,12 +1963,12 @@ problems:
   area: Additive combinatorics
   year: 2003
   paper: Bourgain–Katz–Tao, GAFA 14 (2004)
-  status: OPEN
-  status_label: OPEN (famous)
-  our_progress: No progress yet.
-  slug: szemeredi-trotter-f-p2
-  pdf: problems/p171-szemeredi-trotter-f-p2/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Lewko, arXiv:2609.27023 v3 (2026), Thm 1 (4) (claimed): I(P,L) <= 3(mn)^(2/3) + m + n + mn/p in F_p^2, so eps = 1/6 for every alpha <= 3/2, the exact range where it can hold; independently Miao–Xie, arXiv:2609.35190 v2, Thm 1.1 (both unrefereed; Lewko''s inequality is formalized in Lean)'
 - id: P172
   title: Erdős distinct distances
   area: Combinatorics, Boolean analysis, and theoretical computer science
@@ -2007,12 +2007,12 @@ problems:
   area: Additive combinatorics
   year: 2003
   paper: Bourgain–Chang, J. Amer. Math. Soc. 17 (2004)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: erdos-szemeredi-z-k-fold-version
-  pdf: problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): L. Alpoge, an anonymous collaborator and Claude proved in Lean the statement ErdosSzemeredi.Statement (statement released 7 December 2026, proofs 12 December 2026), whose part ManyTerms with F = Q gives max(|kA|, |A^(k)|) >= c(k, eps) |A|^(k - eps) for every k >= 2, every eps > 0 and every nonempty finite A in Z, hence the k-fold Erdos-Szemeredi sum-product statement of Bourgain and Chang. A. V. Sutherland kernel-checked the proof against the published statement (math.mit.edu/~drew/alpoge-anon-claude/, 16 December 2026), and again as erdos_szemeredi_iterated in L. Sernau''s rewrite github.com/lsernau/abc-lean commit 6b1a33c (20 December 2026). The second reader derived the sheet''s statement from both Lean statements in Lean. The proof is AI-produced, unrefereed and not read in full by any person.'
 - id: P176
   title: Bourgain-Chang k-fold theorem for real sets
   area: Additive combinatorics
@@ -2111,7 +2111,7 @@ problems:
   year: 2004
   paper: Bourgain, LNM 1850 (2004)
   status: SOLVED
-  status_label: SOLVED (d >= 4 claimed) (claimed)
+  status_label: SOLVED (d >= 4 claimed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -2342,12 +2342,12 @@ problems:
   area: Harmonic analysis
   year: 2006
   paper: Bourgain–Kozma, JEMS 9 (2007)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: hearing-winding-number-w-p-p-all-p
-  pdf: problems/p205-hearing-winding-number-w-p-p-all-p/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (negative; claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'H. Tao and W. Zou, arXiv:2612.23661 v1 (15 Dec 2026, unrefereed; ChatGPT-assisted, authors responsible), Theorem 1.2 (ii) with p = q: the Fourier moduli determine the winding number in W^(1/p,p)(T, S^1) if and only if p <= 3; their Theorem 1.1 (alpha = 1/3) gives continuous f, g in C^(0,1/3) included in every W^(1/p,p), p > 3, with |hat f(n)| = |hat g(n)| for all n, deg f = 1 and deg g = 0, so the answer is negative for every p > 3 (claimed)'
 - id: P206
   title: Pauli partners with hat f = +- hat g and different winding numbers
   area: Harmonic analysis
@@ -2654,12 +2654,12 @@ problems:
   area: Number theory
   year: 2009
   paper: Bourgain–Rudnick, C. R. Math. Acad. Sci. Paris 347 (2009)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: cilleruelo-granville-lattice-points-short-arcs
-  pdf: problems/p232-cilleruelo-granville-lattice-points-short-arcs/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): A. Radomskii, arXiv:2612.26799 (16 December 2026), Corollary 1.2, proves that for every eps in (0,1) an arc of length at most R^(1-eps) of the circle u^2 + v^2 = R^2 carries O_eps(1) lattice points, uniformly in R and in the arc, answering the Cilleruelo-Granville short-arc question. Human author, unrefereed; the corollary''s only deep input (Proposition 1.1) is a special case of OpenAI''s kernel-checked Lean bound LinearForms.jointRadicalBound. The second reader confirmed the match.'
 - id: P233
   title: Bourgain-Rudnick uniform L^2 restriction in every dimension
   area: Partial differential equations and mathematical physics
@@ -2900,7 +2900,7 @@ problems:
   year: 2010
   paper: Bourgain–Guth, GAFA 21 (2011)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed) (claimed)
+  status_label: SOLVED (claimed; unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -3517,7 +3517,7 @@ problems:
   year: 2013
   paper: Bourgain, arXiv:1305.0176 (2013)
   status: SOLVED
-  status_label: SOLVED (claimed) (claimed)
+  status_label: SOLVED (claimed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -3561,7 +3561,7 @@ problems:
   year: 2013
   paper: Bourgain–Li, arXiv:1307.7090 (2013)
   status: SOLVED
-  status_label: SOLVED (claimed, negative) (claimed)
+  status_label: SOLVED (claimed, negative)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -3582,23 +3582,23 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2013
   paper: Bourgain–Rudnick, arXiv:1308.4247 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: nodal-intersections-curved-curves-lambda
-  pdf: problems/p315-nodal-intersections-curved-curves-lambda/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): for every smooth curve C in T^2 with nowhere-zero curvature and every real eigenfunction with eigenvalue lambda large, the uniform L^2 restriction lower bound N_{F,C} >> lambda holds. A. Radomskii, arXiv:2612.26799 v1 (16 December 2026), Corollary 1.2 (used with eps = 1/2) gives B_lambda = O(1), so Bourgain-Rudnick, Israel J. Math. 207 (2015), Theorem 1.1, yields the bound, as Bourgain and Rudnick note right after their theorem. Radomskii is a human, unrefereed preprint; the second reader audited the deduction line by line.'
 - id: P316
   title: Uniform lower bound for the restriction L¹ norm of toral eigenfunctions on curved curves
   area: Harmonic analysis
   year: 2013
   paper: Bourgain–Rudnick, arXiv:1308.4247 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: uniform-lower-bound-restriction-l1-norm-toral-ei
-  pdf: problems/p316-uniform-lower-bound-restriction-l1-norm-toral-ei/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): for every smooth curve C in T^2 with nowhere-zero curvature and every eigenfunction F with eigenvalue lambda large, the integral of |F| over C is >> ||F||_2. A. Radomskii, arXiv:2612.26799 v1 (16 December 2026), Corollary 1.2 (used with eps = 1/2) gives B_lambda = O(1), and then Bourgain-Rudnick, Israel J. Math. 207 (2015), inequality (1.11), from their Theorem 1.3 and the uniform L^2 restriction lower bound, gives the result. Radomskii is a human, unrefereed preprint; the second reader audited the deduction.'
 - id: P317
   title: Optimal Pleijel constant 2/pi (Polterovich)
   area: Partial differential equations and mathematical physics
@@ -3894,7 +3894,7 @@ problems:
   year: 2014
   paper: Bourgain–Demeter, arXiv:1403.5335 (2014)
   status: SOLVED
-  status_label: SOLVED (claimed; conditional on unrefereed manuscripts; logarithmic loss) (claimed)
+  status_label: SOLVED (claimed; conditional on unrefereed manuscripts; logarithmic loss)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -3916,7 +3916,7 @@ problems:
   year: 2014
   paper: Bourgain–Demeter, arXiv:1403.5335 (2014)
   status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (S² case claimed) (claimed)
+  status_label: PARTIALLY SOLVED (S² case claimed)
   our_progress: No progress yet.
   slug: additive-energy-finite-subsets-s2-p-n-s-n
   pdf: problems/p345-additive-energy-finite-subsets-s2-p-n-s-n/problem.pdf
@@ -4317,7 +4317,7 @@ problems:
   year: 2015
   paper: Bourgain, arXiv:1506.05694 (2015)
   status: SOLVED
-  status_label: SOLVED (claimed; two independent unrefereed preprints) (claimed)
+  status_label: SOLVED (claimed; two independent unrefereed preprints)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -4580,12 +4580,12 @@ problems:
   area: Convex and metric geometry
   year: 2017
   paper: Bourgain et al., GAFA 28 (2018)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: dimension-free-r-variational-bounds-general-conv
-  pdf: problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): the Bourgain-Mirek-Stein-Wrobel variation conjecture. Z. Wang, arXiv:2612.20851 v2 (17 December 2026; unrefereed, AI-assisted), Corollary 3.24 applied to the uniform measure on a convex body (Remark 3.25), proves the r-variation bound for the dilated averages over every symmetric convex body G in R^d, every dimension d, every 1 < p < infinity and every 2 < r < infinity, with a constant depending only on p and r, together with the 2-jump inequality for all p. As for Theorem A the dimension-free constant uses the 2026 proof of the KLS conjecture (Bizeul-Klartag-Lehec, arXiv:2610.05474, also unrefereed). The second reader audited the chain and found no gap conditional on KLS.'
 - id: P405
   title: Dimension-free bounds in the discrete setting (G_t ∩ Z^d)
   area: Harmonic analysis
@@ -4636,7 +4636,7 @@ problems:
   year: 2018
   paper: Bourgain et al., Amer. J. Math. 141 (2019)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed) (claimed)
+  status_label: SOLVED (claimed; unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -4738,12 +4738,12 @@ problems:
   area: Harmonic analysis
   year: 2018
   paper: Bourgain et al., arXiv:1812.00153 (2018)
-  status: OPEN
-  status_label: OPEN (partial progress claimed)
-  our_progress: No progress yet.
-  slug: dimension-free-weak-type-euclidean-ball-maximal
-  pdf: problems/p418-dimension-free-weak-type-euclidean-ball-maximal/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) in the affirmative: Z. Wang, J. Yu, F. Zhang, X. Zhang and S. Zhao, ''The Lebesgue differentiation theorem in infinite dimensions'', arXiv:2612.15441 v3 (16 December 2026), Theorem B, give absolute constants with K_n <= H_n <= C_n <= C_0 K_n <= C_1 for every n, so the centred Hardy-Littlewood maximal operator over Euclidean balls is of weak type (1,1) with a dimension-free constant. Unrefereed AI-assisted preprint whose human authors take responsibility; the second reader audited the reductions and the ball-versus-heat transport argument and found no error, leaving the single-scale heat bound and two angular lemmas not fully verified.'
 - id: P419
   title: Multiplier estimates (eq:49) for q-balls
   area: Number theory
@@ -4775,7 +4775,7 @@ problems:
   year: 2018
   paper: Bourgain et al., LNM 2256 (2020)
   status: SOLVED
-  status_label: SOLVED (superseded; claimed in three independent unrefereed 2026 preprints) (claimed)
+  status_label: SOLVED (superseded; claimed in three independent unrefereed 2026 preprints)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -4842,7 +4842,7 @@ problems:
   year: 2022
   paper: Bourgain et al., Forum Math. Pi 11 (2023)
   status: SOLVED
-  status_label: SOLVED (claimed; unrefereed) (claimed)
+  status_label: SOLVED (claimed; unrefereed)
   our_progress: ''
   slug: ''
   pdf: ''
@@ -4852,12 +4852,12 @@ problems:
   area: Ergodic theory
   year: 2022
   paper: Bourgain et al., Forum Math. Pi 11 (2023)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: partially-complete-exponential-sums-p-m-m
-  pdf: problems/p428-partially-complete-exponential-sums-p-m-m/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) for the corrected question: the sheet''s literal estimate (BMSW (1.23) for P = m1^2 m2) is false, as BMSW note (it is their own counterexample); the intended problem is BMSW Theorem 1.16 for P = m1^2 m2, the case P = (m1, m2, m1^2 m2) of the multi-parameter Bellow-Furstenberg problem (BMSW Conjecture 1.22). A. Hejna-Lyzwa, J. Kim, B. Langowski, M. Mirek, H. Song and J. Wright, ''Discrete analogues in harmonic analysis: Multi-parameter Radon averages'', arXiv:2607.18160 v2 (22 July 2026), Theorems 1.7 and 1.8, prove the mean, pointwise, maximal and oscillation ergodic theorems for every integer polynomial mapping and all commuting invertible measure-preserving transformations, so Conjecture 1.22 holds and the proof avoids the false estimate. Six human authors, no AI, unrefereed; the second reader confirmed the corrected match and audited the relevant parts.'
 - id: P429
   title: Sharp multi-parameter Vinogradov via decoupling
   area: Harmonic analysis

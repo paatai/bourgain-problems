@@ -1,0 +1,10 @@
+Rigorous lower bound for min_{m in [m_lo,1/2]} Psi_{b/c}(m)  (interval arithmetic)
+y0=1/3  use_f=False:  lam in [-0.208241,-0.208241]  log(c/(c-b))=0.405465  m_lo=0.091752  #pts=19  min Psi >= -0.104120 at m=1/2 (= 0.5000), f(m)=0
+y0=1/3  use_f=True:  lam in [-0.208241,-0.208241]  log(c/(c-b))=0.405465  m_lo=0.091752  #pts=19  min Psi >= 0.109275 at m=1/3 (= 0.3333), f(m)=1/9
+y0=1/5  use_f=False:  lam in [-0.390562,-0.390562]  log(c/(c-b))=0.223144  m_lo=0.052786  #pts=35  min Psi >= -0.195281 at m=1/2 (= 0.5000), f(m)=0
+y0=1/5  use_f=True:  lam in [-0.390562,-0.390562]  log(c/(c-b))=0.223144  m_lo=0.052786  #pts=35  min Psi >= 0.018114 at m=1/3 (= 0.3333), f(m)=1/9
+y0=3/7  use_f=False:  lam in [-0.054090,-0.054090]  log(c/(c-b))=0.559616  m_lo=0.122036  #pts=14  min Psi >= -0.027045 at m=1/2 (= 0.5000), f(m)=0
+y0=3/7  use_f=True:  lam in [-0.054090,-0.054090]  log(c/(c-b))=0.559616  m_lo=0.122036  #pts=14  min Psi >= 0.186350 at m=1/3 (= 0.3333), f(m)=1/9
+
+Non-exceptional sanity: min over a few b/c of lam (crude theorem needs lam > 0):
+pairs (b,c), c < 400 odd, b odd coprime, with lam not certified > 0: [(1, 3, -0.208240530771945), (1, 5, -0.3905620875658996), (3, 7, -0.05408985094468669)]

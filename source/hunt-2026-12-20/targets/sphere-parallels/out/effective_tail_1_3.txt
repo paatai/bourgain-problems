@@ -1,0 +1,18 @@
+I=10, L0=100000: 19 linearity cells x 400 sub-cells = 7600 sub-cells
+  certified: min over m in [9/100,1/2] of Psi_I(m) - err(m,L0) >= 0.040707  (worst sub-cell [0.333333, 0.333500])
+  POSITIVE: True
+I=10, L0=50000: 19 linearity cells x 400 sub-cells = 7600 sub-cells
+  certified: min over m in [9/100,1/2] of Psi_I(m) - err(m,L0) >= 0.021523  (worst sub-cell [0.333333, 0.333500])
+  POSITIVE: True
+I=10, L0=30000: 19 linearity cells x 400 sub-cells = 7600 sub-cells
+  certified: min over m in [9/100,1/2] of Psi_I(m) - err(m,L0) >= 0.002704  (worst sub-cell [0.333333, 0.333500])
+  POSITIVE: True
+I=10, L0=20000: 19 linearity cells x 400 sub-cells = 7600 sub-cells
+  certified: min over m in [9/100,1/2] of Psi_I(m) - err(m,L0) >= -0.015897  (worst sub-cell [0.333333, 0.333500])
+  POSITIVE: False
+I=5, L0=20000: 19 linearity cells x 400 sub-cells = 7600 sub-cells
+  certified: min over m in [9/100,1/2] of Psi_I(m) - err(m,L0) >= -0.012839  (worst sub-cell [0.333333, 0.333500])
+  POSITIVE: False
+I=20, L0=100000: 19 linearity cells x 400 sub-cells = 7600 sub-cells
+  certified: min over m in [9/100,1/2] of Psi_I(m) - err(m,L0) >= 0.037810  (worst sub-cell [0.333333, 0.333500])
+  POSITIVE: True
