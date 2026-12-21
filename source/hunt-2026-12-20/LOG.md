@@ -35,3 +35,13 @@
   duality, P091/P093/P100/P254 from the Oct 2026 local-smoothing manuscript). Launched three mapping workers (M1-M3)
   to compare these collections with all 255 non-green problems; told all literature workers. Rule refined: formal
   proof with independent check, or a human author's responsibility, or our own audit (STATE.md).
+- 2026-12-20 19:32 PT: more first-reader findings. Second readers launched for P030 (Liu-Shen arXiv:2612.20622: H^inf
+  fails the approximation property; Lean proof modulo 15 declared axioms; the reader also audits the core lemma),
+  P112 (L. Zhang, W. Zhang arXiv:2612.21341: uniform L^p bounds for all p on T^2, using OpenAI's proof of the
+  empty-boundary case of Vojta's inequality; Lean repository lzhangbv/math), P175 (the Erdos-Szemeredi statement in
+  the Alpoge-Anonymous-Claude and Sernau Lean developments, both checked by Sutherland), P054 and P404 (Z. Wang
+  arXiv:2612.20851: dimension-free maximal and variational bounds for all centred convex bodies; the reader audits
+  the 50-page core estimate) and P106 (whether the sheet asks only the T^1 question answered by arXiv:2609.18670).
+  P406 recorded as new partial progress (Cen-Gao-Zhang-Zhang arXiv:2610.21730; sheet update only). Leads for P338
+  (He-Jian arXiv:2612.20861) and P418 (arXiv:2612.15441 Theorem B) sent to L10. Shared dumps from L05 (Palomar
+  registry, Hexagon, arXiv math listings since 1 Nov) sent to all literature and mapping workers.

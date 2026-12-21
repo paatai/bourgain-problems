@@ -29,3 +29,18 @@ A literature resolution is applied to the catalog only after a second reader con
 | Problem | Finding | Source | Second reader | Applied |
 |---|---|---|---|---|
 | P171 | eps = 1/6 holds for N <= p^(3/2): I(P,L) <= 3(mn)^(2/3) + m + n + mn/p | Lewko, arXiv:2609.27023 v3, Thm 1 (4); Miao-Xie, arXiv:2609.35190 (both unrefereed); the project's audit of Lewko's proof (10 Dec 2026, for P252) was VALID | running | no |
+| P023 | Sidon sets are finite unions of quasi-independent sets (claimed, formal) | Lewko, Lean repository mrklwk/sidon-decomposition (commit da9acc7e8752), Palomar PALOMAR-2026-12-15-000051, theorem `Sidon.sidon_iff`; AI-developed, no human-written proof | running (Lean rebuild) | no |
+| P205 | negative for every p > 3 | Tao-Zou, arXiv:2612.23661, Thm 1.2 (ii) | running | no |
+| P319 | Poisson statistics for A-B at small coupling (normalization to check) | Han, arXiv:2610.21268 | running | no |
+| P070 | exponent 2/3 for the maximal distance to the cube (question may ask for the exact order) | Friedland, arXiv:2610.36917; Friedland-Naor-Youssef, arXiv:2608.21112 | running | no |
+| P020 | exponent 2/3 in the sine-sum problem (same reading question) | Hu, arXiv:2612.02554 v2 | running (with P070) | no |
+| P152 | conjecture claimed false | Chen, Hexagon 2612.00529 v2 (partly AI-generated) | running | no |
+| P030 | negative: H^inf(D) fails the AP (and the disc algebra fails the UAP) | Liu-Shen, arXiv:2612.20622 v1 (human authors, heavy AI assistance, no journal submission planned); Lean proof modulo 15 declared axioms | running (with audit) | no |
+| P112 | all p < infinity on T^2 | Zhang-Zhang, arXiv:2612.21341 v1, using OpenAI's proof of the empty-boundary case of Vojta's inequality; Lean github.com/lzhangbv/math | running | no |
+| P175 | (i) and (ii) for every k, formal | Alpoge-Anonymous-Claude `ErdosSzemeredi.Statement` and Sernau `erdos_szemeredi_iterated` (lsernau/abc-lean 6b1a33c); both checked by Sutherland (14-16 Dec, 20 Dec 2026) | running | no |
+| P054 | all 1 < p < infinity, all centred convex bodies | Z. Wang, arXiv:2612.20851 v2, Thm A (single human author, AI-assisted, unrefereed; core estimate about 50 pages); MNSW arXiv:2612.25621 (unconditional bodies only) | running (with audit) | no |
+| P404 | BMSW variational conjecture, all p and r > 2 | Z. Wang, arXiv:2612.20851, Cor. `cor:jump-variation` (same core estimate as P054) | running (with P054) | no |
+| P106 | K_p(S_N) bounded for 2 < p < 6 on T^1 (scope question: T^1 only, or the family on T^d) | arXiv:2609.18670 Cor. 1.2 (human authors who checked an LLM proof); Du, arXiv:2612.14426 (AI-generated) | running | no |
+| P406 | NEW PARTIAL: part of the range | Cen-Gao-Zhang-Zhang, arXiv:2610.21730, Thm 6.1 (human, unrefereed); the rest only in an unverified AI note | not needed (no disk change) | sheet at assembly |
+| P418 | dimension-free weak (1,1) for Euclidean balls (lead from L14) | Wang-Yu-Zhang-Zhang-Zhao, arXiv:2612.15441 v3, Thm B | L10 checking | no |
+| P338 | curved Kakeya/Nikodym sets of full dimension under Bourgain's condition (lead from L11) | He-Jian, arXiv:2612.20861 | L10 checking | no |

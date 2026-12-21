@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:29 PT.
+Last updated: 2026-12-20 19:32 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -54,6 +54,11 @@ Second readers (output `lit-checks/<id>.md`):
 - P319: bc-768c16c0-e709-5c83-aeb8-a94e876d8804
 - P070 and P020: bc-327295d9-d6da-5160-a7a5-e7f63f7b35e7
 - P152: bc-e43533ad-06bd-5699-a8aa-5110065b3552
+- P030 (with audit of the core lemma; P031 consequences): bc-55c20e34-e949-5eb5-be58-a8b7b98784f9
+- P112 (Zhang-Zhang, Lean check): bc-5d600531-b572-5d95-ab32-df533d5165cb
+- P175 (Alpoge-Anonymous-Claude and Sernau Lean statements): bc-09fa505d-cd22-5f19-bf5b-d053896d4627
+- P054 and P404 (Wang arXiv:2612.20851, with audit of the core estimate): bc-b008efd6-796c-5340-867f-05b90c33503e
+- P106 (scope question, arXiv:2609.18670): bc-993e7b9b-13a9-5866-bbd9-05410e6b00ce
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
@@ -79,8 +84,20 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
   decomposition), P205 (Tao-Zou arXiv:2612.23661, negative for p > 3), P319 (Han arXiv:2610.21268), P070 (exponent
   2/3: Friedland arXiv:2610.36917 + Friedland-Naor-Youssef arXiv:2608.21112), P020 (exponent 2/3: Hu arXiv:2612.02554
   v2), P152 (Chen, Hexagon 2612.00529, AI-generated in part: disproof claimed).
+- Candidates added 19:32 PT (second readers running): P030 (Liu-Shen arXiv:2612.20622, H^inf fails the AP; Lean
+  modulo 15 axioms), P112 (Zhang-Zhang arXiv:2612.21341, all p on T^2 via OpenAI's Vojta; Lean), P175
+  (Alpoge-Anonymous-Claude `ErdosSzemeredi`, Sernau `erdos_szemeredi_iterated`; both checked by Sutherland),
+  P054 and P404 (Wang arXiv:2612.20851, dimension-free maximal and variational bounds for all centred convex
+  bodies), P106 (arXiv:2609.18670 Cor. 1.2 and Du arXiv:2612.14426; scope of the question).
+- Leads passed to batch workers: P338 (He-Jian arXiv:2612.20861) and P418 (Wang-Yu-Zhang-Zhang-Zhao
+  arXiv:2612.15441 Thm B) to L10.
 - Sheet updates to make at assembly (no disk change): P246 (Deng arXiv:2609.22330, Kadets-Mangoubi, Nguyen-Dang,
-  Greilhuber IMRN 2025), P206 (Tao-Zou partial), P220 (Xu arXiv:2612.29909 reproves our result).
+  Greilhuber IMRN 2025), P206 (Tao-Zou partial), P220 (Xu arXiv:2612.29909 reproves our result), P406 (NEW
+  PARTIAL: Cen-Gao-Zhang-Zhang arXiv:2610.21730 Thm 6.1 settles part of the range; sheet's "even the unperturbed
+  Proposition 3 is unproved" is out of date), P049 (balls: Stein-Stromberg remark out of date if 2612.15441
+  holds), P054 (MNSW arXiv:2612.25621 for unconditional bodies, if Wang is not confirmed).
+- Shared dumps (from L05): Palomar registry /home/ubuntu/work/lit/L05/palomar_all.jsonl (3,612 Lean-verified
+  entries), Hexagon /home/ubuntu/work/lit/L05/hexagon/all.jsonl, arXiv math 1 Nov - 21 Dec /home/ubuntu/work/lit/L05/oai/.
 
 ## Next
 - At each heartbeat: read new `lit/*.md` findings, launch a second reader for every RESOLVED or
