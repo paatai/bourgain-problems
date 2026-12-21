@@ -45,7 +45,7 @@ Attacks (same VM, output `targets/<slug>/`):
 - P246 sphere-parallels: bc-3d59c45c-17b8-50db-8367-1624803c2c6d
 - P358 coalitions-delta: bc-48ede5d7-5ba0-51b2-b9e9-22c40709af8e
 
-- P028 sign-converse (launched 19:35 PT, uses Lewko's Dec 2026 Sidon-decomposition counting): bc-950b55cd-08bb-5877-99a9-08dd59b8ac45
+- P028 sign-converse (launched 19:23 PT, uses Lewko's Dec 2026 Sidon-decomposition counting): bc-950b55cd-08bb-5877-99a9-08dd59b8ac45
 
 Second readers (output `lit-checks/<id>.md`):
 - P171: bc-104510c7-5949-5e75-be34-b43112c5d30a
@@ -55,9 +55,9 @@ Second readers (output `lit-checks/<id>.md`):
 - P070 and P020: bc-327295d9-d6da-5160-a7a5-e7f63f7b35e7
 - P152: bc-e43533ad-06bd-5699-a8aa-5110065b3552
 
-Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:30 PT, ready for review, not to be merged by us).
+Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
-## Catalog rule for AI-assisted sources (decided 19:35 PT)
+## Catalog rule for AI-assisted sources (decided 19:24 PT)
 A literature claim changes a disk to yellow only if the second reader confirms that the theorem answers the sheet's
 question as stated AND either a human author takes responsibility for a complete written proof, or the proof is
 formally verified (then label "SOLVED (claimed)", as for P272). AI-generated text without human verification is

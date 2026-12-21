@@ -14,9 +14,9 @@
   algorithm), P246 (parallels of the sphere on nodal sets), P358 (influential coalitions of size (1/2 - delta)n).
   Reasons: yes/no or structural questions where a counterexample or a clean new case may be reachable in a day;
   constant-only questions and the failed targets of the Dec 5-11 hunt avoided. Second reader launched for P171.
-- 2026-12-20 19:30 PT: first commit pushed; pull request https://github.com/paatai/bourgain-problems/pull/5 opened.
+- 2026-12-20 19:22 PT: first commit pushed; pull request https://github.com/paatai/bourgain-problems/pull/5 opened.
   Downloaded papers are kept out of git (`.gitignore`).
-- 2026-12-20 19:35 PT: first literature reports read. Candidates for a status change, each sent to an independent
+- 2026-12-20 19:24 PT: first literature reports read. Candidates for a status change, each sent to an independent
   second reader: P023 (M. Lewko, Lean 4 proof that Sidon sets are finite unions of quasi-independent sets, Palomar
   PALOMAR-2026-12-15-000051; AI-developed, kernel-checked, no public human-readable proof; the second reader rebuilds
   it), P205 (H. Tao, W. Zou, arXiv:2612.23661, Theorem 1.2 (ii): the winding number cannot be heard in W^{1/p,p} for
