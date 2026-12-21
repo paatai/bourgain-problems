@@ -4,7 +4,7 @@ Last updated: 2026-12-20 19:41 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
-Commit helper: `/home/ubuntu/work/commit.sh "subject" ["body"]` (author and committer Paata Ivanishvili
+Log helper: `/home/ubuntu/work/logentry.sh <<'TXT' ... TXT` (stamps the real Pacific time). Commit helper: `/home/ubuntu/work/commit.sh "subject" ["body"]` (author and committer Paata Ivanishvili
 <ivanishvili.paata@gmail.com>, no trailers, secret scan kept). Reference copy of the Dec 5-11 private record:
 `/home/ubuntu/work/bourgain72` (restored from `/cursor/stores/bot/bourgain72`, read-only).
 Heartbeat: timer subscription every 45 minutes (sub_299200da-80cf-44ee-9720-7e8d4b7cd797); unsubscribe after the deadline.
@@ -63,6 +63,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P418 (Wang-Yu-Zhang-Zhang-Zhao arXiv:2612.15441 Thm B, with audit): bc-002687e6-3411-533a-8dea-01b887d1a49b
 - P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
 - P061 (openai/math 087 Mahler, Lean statement fidelity and replay): bc-cfc9a516-ca34-58a0-aa7e-953288d46844
+- P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
@@ -109,7 +110,9 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
   holds), P054 (MNSW arXiv:2612.25621 for unconditional bodies, if Wang is not confirmed), P338 (NEW PARTIAL:
   He-Jian arXiv:2612.20861 Thm 1.1-1.2, Hausdorff dimension n for curved Kakeya and Nikodym sets under (H) and
   (B); relies on the Kakeya maximal estimate of openai/math family 079 / Lewko's Palomar entry; the L^p conjecture
-  of Guo-Wang-Zhang untouched).
+  of Guo-Wang-Zhang untouched), P225 (NEW PARTIAL: Pomerance-Shparlinski Thm 3, conditional on ERH for Dedekind
+  zeta functions, is now unconditional through the formal ERH proofs; fixed g only), P103 (Radomskii Thm 1.3
+  strengthens one barrier in Our progress; no change of the question).
 - Shared dumps (from L05): Palomar registry /home/ubuntu/work/lit/L05/palomar_all.jsonl (3,612 Lean-verified
   entries), Hexagon /home/ubuntu/work/lit/L05/hexagon/all.jsonl, arXiv math 1 Nov - 21 Dec /home/ubuntu/work/lit/L05/oai/.
 

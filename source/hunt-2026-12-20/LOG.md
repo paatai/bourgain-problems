@@ -68,9 +68,15 @@
   can (it fails for alpha > 3/2); Miao-Xie give an independent proof; the reader rebuilt Lewko's Lean proof at
   844228b (axioms propext, choice, Quot.sound). Lewko "takes responsibility for all content". Applied: P171 red ->
   yellow, label "SOLVED (claimed)", sheet removed, README re-rendered.
-- 2026-12-20 19:42 PT: L14 reported P061 (Mahler): openai/math family 087 claims the symmetric Mahler conjecture with
+- 2026-12-20 19:41 PT: L14 reported P061 (Mahler): openai/math family 087 claims the symmetric Mahler conjecture with
   equality cases and the general case, with Lean challenge theorems accepted by comparator runs; no human review
   found, and the sheet (OPEN for n >= 4) does not mention it. Second reader launched to check the Lean statements
   against the sheet and to replay the proof if that is feasible here. L10 flagged that OpenAI's jointRadicalBound
   (the input of Radomskii's short-arcs theorem) is not itself a named target of Sutherland's check; passed to the
   P232/P315/P316 reader to settle.
+- 2026-12-20 19:42 PT: L05 on Radomskii and two new hits. P232 confirmed as matching the sheet (second reader already
+  running); Radomskii's divisor and L^4 results do not change P103, P126, P158 or P224's prime question. New: P224,
+  the Alpoge-Anonymous-Claude further theorem SquarefreeInShortIntervals (squarefree numbers in (N, N+L] when N <=
+  L^(a+1), machine-checked by Sutherland) answers the squarefree alternative of Bombieri-Bourgain's question; second
+  reader launched. P225: a conditional theorem of Pomerance-Shparlinski used by the sheet is now unconditional through
+  the formal ERH proofs; partial progress only, sheet update at assembly.
