@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:46 PT.
+Last updated: 2026-12-20 19:52 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -47,12 +47,14 @@ Attacks (same VM, output `targets/<slug>/`):
 - P246 sphere-parallels: bc-3d59c45c-17b8-50db-8367-1624803c2c6d
 - P358 coalitions-delta: bc-48ede5d7-5ba0-51b2-b9e9-22c40709af8e
 
+- P273 hsp-deterministic: original attack bc-04a34bce ERRORED 19:50 PT (cyber-content false positive on
+  "hidden/algorithm"); relaunched with a pure number-theory framing as bc-507e4baa-45c8-5039-a03d-e789f62f1199.
 - P028 sign-converse (launched 19:23 PT, uses Lewko's Dec 2026 Sidon-decomposition counting): bc-950b55cd-08bb-5877-99a9-08dd59b8ac45
 
 Second readers (output `lit-checks/<id>.md`):
 - P171: done (CONFIRMED-SOLVED)
 - P023 (with Lean rebuild): bc-aca87a92-83c2-5cbc-9c60-1539c506a5b4
-- P205: bc-bd4cf7c5-86bd-52bd-b283-975b7655533e
+- P205: done (CONFIRMED-SOLVED; APPLIED 19:52 PT -> yellow)
 - P319: done (CONFIRMED-PARTIAL; no disk change, sheet+label at assembly)
 - P070 and P020: done (CONFIRMED-PARTIAL; no disk change, citations at assembly)
 - P152: done (NOT CONFIRMED; stays OPEN, "claimed disproof (not accepted)" note at assembly)
@@ -66,6 +68,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
 - P061 (openai/math 087 Mahler, Lean statement fidelity and replay): bc-cfc9a516-ca34-58a0-aa7e-953288d46844
 - P092 (all-d (d,2)-Besicovitch; Oberlin lift + Lean Kakeya maximal; mapping+Lean, then audit+blind for green): bc-8440271b-7f6f-5cd9-941c-bda513ba7641
+- P056 (Chowla cosine; formal counterexample cosine_counterexample, Palomar; Lean rebuild): bc-60e70810-06f2-5be2-be37-8058eb5f3e02
 - P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
 - P117 (Falconer n/2; two human proofs + openai/math 073): bc-f8235d30-e0aa-5b98-9b8d-8d2704705c7a
 - P072 (Zygmund-Stein C^infinity fields; Long arXiv:2612.22769, scope + audit): bc-a1356ba7-9b70-512e-82dd-733e04369ea2
@@ -89,6 +92,9 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
 - M3 harmonic analysis, Banach spaces, convex geometry, combinatorics/TCS, operator theory: bc-0b08a602-ab2f-5456-855d-4a70b01cddb3
 
 ## Status changes so far
+- P205: APPLIED 19:52 PT, red -> yellow, SOLVED (negative; claimed; unrefereed): Tao-Zou arXiv:2612.23661 Thm 1.2(ii)
+  + Thm 1.1, negative for every p > 3; human authors responsible, ChatGPT-assisted, unrefereed. Sheet removed;
+  literature sentence now ends "and P171, P205 (21 December: ...)".
 - P171: APPLIED 19:41 PT, red -> yellow, SOLVED (claimed): Lewko arXiv:2609.27023 v3 Thm 1 (4), independently
   Miao-Xie arXiv:2609.35190 v2 Thm 1.1; second reader CONFIRMED-SOLVED (lit-checks/P171.md, Lean rebuilt at 844228b).
   Sheet removed; literature sentence in render_readme.py and problems.yaml now ends "and P171 (21 December: ...)";

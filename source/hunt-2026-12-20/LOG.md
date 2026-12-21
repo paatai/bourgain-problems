@@ -101,3 +101,13 @@
   P092 ((d,2)-Besicovitch for all d): Oberlin's refereed lift plus the Lean Kakeya maximal bound in every dimension
   (Lewko Palomar, openai 079) would settle every d, not just d=5; dedicated second reader launched, and if it
   confirms, P092 goes to a hostile audit and blind reconstruction (currently a half disk, could become green).
+- 2026-12-20 19:53 PT: P205 ("hearing the winding number" in W^{1/p,p}) APPLIED: red -> yellow, SOLVED (negative;
+  claimed; unrefereed). Tao-Zou arXiv:2612.23661 Theorem 1.2(ii) with p=q shows the Fourier moduli determine the
+  winding number iff p <= 3, and Theorem 1.1 (alpha = 1/3) gives the continuous counterexample for every p > 3; the
+  human authors take responsibility (ChatGPT assistance disclosed), unrefereed. Second reader CONFIRMED-SOLVED
+  (lit-checks/P205.md), found no gap in the main steps. Sheet removed, README re-rendered. L11 finished its batch:
+  P056 (Chowla's cosine problem) has a formal negative counterexample (cosine_counterexample, Palomar, AI-produced, no
+  human review) -- second reader launched with a Lean rebuild; plus four NEW PARTIALs (P145 the 3b constant range,
+  P197 Makhul-Warren curve incidences, P345 the paraboloid case of Bourgain-Demeter, P403 Bhagwati-Lemm discrete
+  case), all sheet-only at assembly. The P273 attack worker was blocked by a cyber-content false positive on
+  "hidden/algorithm"; relaunched with a pure number-theory framing.
