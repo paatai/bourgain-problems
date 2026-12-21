@@ -80,3 +80,12 @@
   L^(a+1), machine-checked by Sutherland) answers the squarefree alternative of Bombieri-Bourgain's question; second
   reader launched. P225: a conditional theorem of Pomerance-Shparlinski used by the sheet is now unconditional through
   the formal ERH proofs; partial progress only, sheet update at assembly.
+- 2026-12-20 19:45 PT: L09 reported three harmonic-analysis candidates. P117 (Falconer threshold n/2): openai/math
+  family 073 and, more important, two independent human-written complete proofs (Burstein-Iosevich-Yavicoli
+  arXiv:2611.14867; Inami-Li-Liang-Liu-Romero Acosta arXiv:2611.13789), both unrefereed, of dim_H E > d/2 implies
+  |Delta(E)| > 0 in every dimension; second reader launched. P072 (Zygmund-Stein differentiation along C^infinity
+  fields): Z. Long arXiv:2612.22769 (AI-assisted, author responsible, unrefereed) claims the sharp Lipschitz threshold
+  in the plane in L^2; second reader checks scope (planar, L^2) and audits. P087 (Bernoulli convolutions): new partial
+  only (Palomar Lean result that nu_{2/3} has an L^2 density, AI-produced). Separately, literature worker L07 (number
+  theory three) errored on a usage-policy block after finishing six of its sixteen problems; relaunched the remaining
+  ten as L07b.

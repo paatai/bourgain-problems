@@ -27,7 +27,9 @@ Literature sweep (same VM, output `lit/<batch>.md`; batches listed in `LITERATUR
 - L04 bc-65d7a879-7fc5-5122-b1a6-e70df1a0c30d
 - L05 bc-63eb9e54-77d0-57b1-bb33-e093c4e0afb5
 - L06 bc-c927d576-fbd8-5d23-914e-6762925d399c
-- L07 bc-e4652b66-dd5f-58e9-ba6a-e3aeb8ba1e4e
+- L07 bc-e4652b66-dd5f-58e9-ba6a-e3aeb8ba1e4e (ERRORED at 19:42 PT, usage-policy block after 6 problems; covered
+  P297 P305 P321 P332 P333 P351). Relaunched remainder (P298 P310 P312 P320 P326 P331 P340 P347 P348 P349) as L07b
+  bc-25c11789-f9cf-5851-85b3-a99b0c7a9053, output lit/L07b.md.
 - L08 bc-097c283e-b7ae-598f-b6d3-3f735c3bb3b6
 - L09 bc-5b611bf8-7059-5d6c-a484-88e72af6ebb0
 - L10 bc-ee91480c-7f64-5fdb-91b7-ee99a411cf62
@@ -64,6 +66,8 @@ Second readers (output `lit-checks/<id>.md`):
 - P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
 - P061 (openai/math 087 Mahler, Lean statement fidelity and replay): bc-cfc9a516-ca34-58a0-aa7e-953288d46844
 - P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
+- P117 (Falconer n/2; two human proofs + openai/math 073): bc-f8235d30-e0aa-5b98-9b8d-8d2704705c7a
+- P072 (Zygmund-Stein C^infinity fields; Long arXiv:2612.22769, scope + audit): bc-a1356ba7-9b70-512e-82dd-733e04369ea2
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
