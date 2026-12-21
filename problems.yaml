@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -1264,12 +1264,12 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 1993
   paper: Bourgain, GAFA 3 (1993)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: periodic-airy-kdv-strichartz-estimate-l
-  pdf: problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) in the affirmative: M. Davidson and T. D. Wooley, ''Bombieri-Lang and the main conjecture for systems of diagonal equations'', hexagon:2612.01303 v1 (11 December 2026), Theorem 1.5 with k = (1,3) and K = 4 prove the periodic Airy Strichartz bound int over T^2 of |sum_{|n|<=N} a_n e(nx + n^3 t)|^8 <<_d N^{2/d} ||a||_2^8 for every integer d >= 3, hence Bourgain''s L^8(T^2) estimate with loss N^eps for arbitrary complex coefficients, assuming weak Bombieri-Lang over Q. That hypothesis is the case F = Q of the Lean theorem BombieriLang of Alpoge-Anonymous-Claude (statement 6, all eight independent checks passed; A. V. Sutherland, 16 December 2026). The second reader confirmed the match and audited the deduction for k = (1,3) (VALID). Unrefereed and AI-assisted; the deduction rests on a formal, kernel-checked hypothesis and on this project''s audit.'
 - id: P110
   title: 'equal-length segments: the log factor'
   area: Convex and metric geometry
@@ -2007,12 +2007,12 @@ problems:
   area: Additive combinatorics
   year: 2003
   paper: Bourgain–Chang, J. Amer. Math. Soc. 17 (2004)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: erdos-szemeredi-z-k-fold-version
-  pdf: problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): L. Alpoge, an anonymous collaborator and Claude proved in Lean the statement ErdosSzemeredi.Statement (statement released 7 December 2026, proofs 12 December 2026), whose part ManyTerms with F = Q gives max(|kA|, |A^(k)|) >= c(k, eps) |A|^(k - eps) for every k >= 2, every eps > 0 and every nonempty finite A in Z, hence the k-fold Erdos-Szemeredi sum-product statement of Bourgain and Chang. A. V. Sutherland kernel-checked the proof against the published statement (math.mit.edu/~drew/alpoge-anon-claude/, 16 December 2026), and again as erdos_szemeredi_iterated in L. Sernau''s rewrite github.com/lsernau/abc-lean commit 6b1a33c (20 December 2026). The second reader derived the sheet''s statement from both Lean statements in Lean. The proof is AI-produced, unrefereed and not read in full by any person.'
 - id: P176
   title: Bourgain-Chang k-fold theorem for real sets
   area: Additive combinatorics
