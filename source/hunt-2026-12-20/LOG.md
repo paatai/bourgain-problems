@@ -1,0 +1,16 @@
+# Log (Pacific time)
+
+- 2026-12-20 19:05 PT: hunt started from `main` at cf468b7 (429 problems; 29 green, 33 half, 143 yellow, 222 red with
+  sheets, 2 excluded). Branch `cursor/bourgain-hunt-dec20-6e80`. Tools installed (pdflatex, sympy, mpmath, numpy,
+  scipy). Private record of the Dec 5-11 hunt restored read-only from the bot store for reference.
+- 2026-12-20 19:10 PT: P171 (sharp Szemeredi-Trotter exponent 4/3 in F_p^2, Bourgain-Katz-Tao 2004) flagged as solved in
+  the literature: Lewko, arXiv:2609.27023 v3, Theorem 1 (4), I(P,L) <= 3(mn)^{2/3} + m + n + mn/p, which gives
+  eps = 1/6 for N <= p^{3/2}; this project's literature audit of Dec 10 2026 (hostile audit of the proof, Lean
+  formalization rebuilt and kernel-checked) rated it VALID when it was used for P252. Pending: the sheet check by a
+  second reader.
+- 2026-12-20 19:15 PT: literature sweep launched, 15 batches covering all 255 non-green problems (`LITERATURE.md`).
+- 2026-12-20 19:20 PT: six attacks launched (`ATTEMPTS.md`): P371 (Bourgain-Lewko Problem 10.5), P372 (Rademacher-Sidon
+  and 2- or 3-fold tensors), P010 (translation-invariant L^1-isomorphs), P273 (deterministic hidden shifted power
+  algorithm), P246 (parallels of the sphere on nodal sets), P358 (influential coalitions of size (1/2 - delta)n).
+  Reasons: yes/no or structural questions where a counterexample or a clean new case may be reachable in a day;
+  constant-only questions and the failed targets of the Dec 5-11 hunt avoided. Second reader launched for P171.
