@@ -415,3 +415,19 @@
   are processed; no new lit/ files pending. 19 resolutions applied (P061 Mahler added this session). Waiting on: the
   Sarnak GRH rebuild verdict (gates P277/P281), the P231 blind reconstruction (green gate 2), and the P092 build.
   ~21.3 hours left in the window.
+- 2026-12-20 21:24 PT: Sphere-parallels (bc-3d59c45c, P246) INTERIM literature update: found Wei Xie, "Eventual
+  irreducibility and Galois groups of Gegenbauer polynomials", Zenodo doi:10.5281/zenodo.24433335 (v1 22 Nov) / record
+  25076675 (v2 11 Dec), unrefereed. Corollary 5.5 claims that for every fixed t with 0<|t|<1 only finitely many
+  degrees l have a nonzero degree-l spherical harmonic vanishing on the latitude z=t, and Remark 5.6 says this answers
+  the Bourgain-Rudnick non-equatorial latitude question; the companion cone paper (Zenodo 24830322) Theorem 1 gives
+  the cone xi=2 degrees as {2,5}. This is stronger than the hunt's Theorem A (which covers only rational t0^2), so if
+  valid it would fully resolve the BR latitude question. BUT: PAPER-MILL FLAG -- the same author posted 57 Zenodo
+  preprints Sep-Dec 2026 (up to 9 in two days, diverse topics, hierarchical file numbering), no AI disclosure, no
+  formal proof, and no verification by anyone; the proof rests on Proposition 5.4 (irreducibility of Gegenbauer
+  polynomials H_{m,r+1/2,delta} for large m). Decision: NOT applied -- an unverified suspected-paper-mill Zenodo
+  preprint fails the catalog yellow bar (no credible human responsibility, no formal proof checked, no project audit),
+  same treatment as P262's Shmalo source. The hunt's own result (Theorem A for rational parallels; cone {2,5} fully
+  proved computer-assisted via Dusart theta bound + interval arithmetic for l>=10^5 + exact modular census for l<=2e5)
+  stands as the reliable independent PARTIAL-CLAIM. Not launching a dedicated Xie reader (paper-mill prior + limited
+  window + even a positive read of Prop 5.4 would not clear the bar without a full project audit). Awaiting the
+  worker's final report.
