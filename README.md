@@ -2,7 +2,7 @@
 
 A public collection of open problems found in Jean Bourgain's papers, assembled by Grok Bot.
 
-The literature status is the verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project's audit), P272, P389 (9 December: Bourgain's conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205 (21 December: unrefereed 2026 preprints, see the Solution column), on a catalog of 429 problems from 243 papers. A row in the tables below is one problem. Click any cell of an open, partially solved, or unclear problem to open its PDF.
+The literature status is the verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project's audit), P272, P389 (9 December: Bourgain's conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106 (21 December: unrefereed 2026 preprints, see the Solution column), on a catalog of 429 problems from 243 papers. A row in the tables below is one problem. Click any cell of an open, partially solved, or unclear problem to open its PDF.
 
 Status disks at the end of each problem line: <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> solved by this project (passed hostile audit and blind reconstruction), or by a credited author whose proof was checked against the sheet with no fatal gap found · <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> partial progress by this project or by a credited author · <img src="assets/status/open.svg" width="20" height="20" alt="open"> still open · <img src="assets/status/known.svg" width="20" height="20" alt="known"> solved before, in the literature.
 
@@ -11,19 +11,19 @@ Status disks at the end of each problem line: <img src="assets/status/solved.svg
 | Status | Problems | Sheet |
 | --- | ---: | --- |
 | OPEN | 132 | PDF |
-| PARTIALLY SOLVED IN THE LITERATURE | 68 | PDF |
+| PARTIALLY SOLVED IN THE LITERATURE | 67 | PDF |
 | UNCLEAR | 20 | PDF |
 | PARTIALLY SOLVED IN THIS REPO | 33 | PDF |
 | SOLVED IN THIS REPO | 29 | PDF |
-| SOLVED IN THE LITERATURE | 145 | citation only |
+| SOLVED IN THE LITERATURE | 146 | citation only |
 | EXCLUDED | 2 | not worked |
 | Total | 429 | |
 
 Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green disks (a full solution or disproof that passed a hostile audit and a blind reconstruction, or a credited author's full solution checked against the sheet with no fatal gap found) and PARTIALLY SOLVED IN THIS REPO the half disks (audited partial progress, or a credited author's partial result checked against the sheet). These problems are not counted again in OPEN, PARTIALLY SOLVED IN THE LITERATURE or UNCLEAR, which are the literature verdicts of the remaining problems with a sheet (red disks). SOLVED IN THE LITERATURE counts the yellow disks.
 
-Problem PDFs in this commit: **282**.
+Problem PDFs in this commit: **281**.
 
-Sheets with no work in this collection: **218** (our progress: No progress yet.).
+Sheets with no work in this collection: **217** (our progress: No progress yet.).
 
 Sheets where this collection has a recorded argument, newest first (date: when the result shown was recorded in the project's audit records, Pacific time):
 
@@ -98,7 +98,7 @@ Sheets where this collection has a recorded argument, newest first (date: when t
 
 - [Harmonic analysis](#harmonic-analysis) (49)
 - [Geometric measure theory](#geometric-measure-theory) (3)
-- [Partial differential equations and mathematical physics](#partial-differential-equations-and-mathematical-physics) (77)
+- [Partial differential equations and mathematical physics](#partial-differential-equations-and-mathematical-physics) (76)
 - [Number theory](#number-theory) (71)
 - [Ergodic theory](#ergodic-theory) (15)
 - [Additive combinatorics](#additive-combinatorics) (17)
@@ -179,7 +179,6 @@ Status in the tables is the literature verdict. Our progress is work recorded in
 
 | ID | Title and source | Year | Status | Our progress | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 | --- | --- | ---: | --- | --- | :---: |
-| [P106](problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf) | [Periodic Strichartz / lattice-paraboloid restriction](problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf)<br>*[Bourgain, GAFA 3 (1993)](problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf)* | [1993](problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf) | [PARTIALLY SOLVED (part claimed)](problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf) | [No progress yet.](problems/p106-periodic-strichartz-lattice-paraboloid-restricti/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | [P109](problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf) | [Periodic Airy (KdV) Strichartz estimate in L^8](problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf)<br>*[Bourgain, GAFA 3 (1993)](problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf)* | [1993](problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf) | [OPEN](problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf) | [No progress yet.](problems/p109-periodic-airy-kdv-strichartz-estimate-l/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | [P112](problems/p112-uniform-l-p-bounds-toral-eigenfunctions/problem.pdf) | [uniform L^p bounds for toral eigenfunctions](problems/p112-uniform-l-p-bounds-toral-eigenfunctions/problem.pdf)<br>*[Bourgain, IMRN (1993)](problems/p112-uniform-l-p-bounds-toral-eigenfunctions/problem.pdf)* | [1993](problems/p112-uniform-l-p-bounds-toral-eigenfunctions/problem.pdf) | [PARTIALLY SOLVED (part claimed)](problems/p112-uniform-l-p-bounds-toral-eigenfunctions/problem.pdf) | [No progress yet.](problems/p112-uniform-l-p-bounds-toral-eigenfunctions/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | [P113](problems/p113-bourgain-s-discrete-restriction-conjecture-t-n-n/problem.pdf) | [Bourgain's discrete restriction conjecture on T^n, n >= 3](problems/p113-bourgain-s-discrete-restriction-conjecture-t-n-n/problem.pdf)<br>*[Bourgain, IMRN (1993)](problems/p113-bourgain-s-discrete-restriction-conjecture-t-n-n/problem.pdf)* | [1993](problems/p113-bourgain-s-discrete-restriction-conjecture-t-n-n/problem.pdf) | [PARTIALLY SOLVED (part claimed)](problems/p113-bourgain-s-discrete-restriction-conjecture-t-n-n/problem.pdf) | [No progress yet.](problems/p113-bourgain-s-discrete-restriction-conjecture-t-n-n/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -515,6 +514,7 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 | ID | Title and source | Year | Solution | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 | --- | --- | ---: | --- | :---: |
 | P104 | Carleson's pointwise convergence problem, n >= 2<br>*Bourgain, Israel J. Math. 77 (1992)* | 1992 | [Du-Zhang, Ann. of Math. 189 (2019)](https://doi.org/10.4007/annals.2019.189.3.4) ([arXiv:1805.02775](https://arxiv.org/abs/1805.02775)); [Bourgain, J. Anal. Math. 130 (2016)](https://doi.org/10.1007/s11854-016-0042-8) ([arXiv:1609.05744](https://arxiv.org/abs/1609.05744)) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| P106 | Periodic Strichartz / lattice-paraboloid restriction<br>*Bourgain, GAFA 3 (1993)* | 1993 | [Deng, Fan, Guo, Guo and Luo, arXiv:2609.18670](https://arxiv.org/abs/2609.18670) v2 (2026), Corollary 1.2, estimate (1.3): the sum over a finite S in Z of a_n e(nx + n^2 t) has L^p(T^2) norm <= c_p //a//_(l^2) for every 2 < p < 6, so K_p(S_N) is bounded in N for every p < 6, and K_6(S_N) is of order (log N)^(1/6), so the range is sharp; the authors state that an LLM found the first proof and that the current version is their own verified work (unrefereed). The paraboloid family (3.2) on T^d for d >= 3 (first open case T^2, 2 < p < 4) remains open. | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P107 | L^2 LWP of quadratic NLS (/u/^2) on T^2<br>*Bourgain, GAFA 3 (1993)* | 1993 | [Liu-Oh](https://arxiv.org/abs/2203.15389) [arXiv:2203.15389](https://arxiv.org/abs/2203.15389) (2022) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P108 | Global well-posedness for fractional-s data, periodic NLS<br>*Bourgain, GAFA 3 (1993)* | 1993 | [I-method (CKSTT)](https://doi.org/10.4310/MRL.2002.v9.n5.a9); [De Silva-Pavlovic-Staffilani-Tzirakis, DCDS 19 (2007)](https://doi.org/10.3934/dcds.2007.19.37); [Herr-Kwak, Forum Math. Pi 12 (2024)](https://doi.org/10.1017/fmp.2024.11) e14 | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P111 | Large eigenfunctions generic under integrable perturbations of flat T^2<br>*Bourgain, IHES preprint IHES/M/93/49 (1993)* | 1993 | [Toth-Zelditch, Duke Math. J. 111 (2002)](https://doi.org/10.1215/s0012-7094-02-11113-2) ([math-ph/0002038](https://arxiv.org/abs/math-ph/0002038)); [Ann. Henri Poincare 4 (2003)](https://doi.org/10.1007/s00023-003-0132-x) ([math/0208045](https://arxiv.org/abs/math/0208045)) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
