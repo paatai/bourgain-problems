@@ -62,6 +62,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P232, P315, P316 (Radomskii arXiv:2612.26799 + Bourgain-Rudnick 2015; re-checks the Lean input): bc-b606b841-9481-5d0a-97a4-c5da6fb711d3
 - P418 (Wang-Yu-Zhang-Zhang-Zhao arXiv:2612.15441 Thm B, with audit): bc-002687e6-3411-533a-8dea-01b887d1a49b
 - P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
+- P061 (openai/math 087 Mahler, Lean statement fidelity and replay): bc-cfc9a516-ca34-58a0-aa7e-953288d46844
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
