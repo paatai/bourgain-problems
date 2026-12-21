@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:54 PT.
+Last updated: 2026-12-20 19:56 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -69,6 +69,9 @@ Second readers (output `lit-checks/<id>.md`):
 - P061 (openai/math 087 Mahler, Lean statement fidelity and replay): bc-cfc9a516-ca34-58a0-aa7e-953288d46844
 - P092 (all-d (d,2)-Besicovitch; Oberlin lift + Lean Kakeya maximal; mapping+Lean, then audit+blind for green): bc-8440271b-7f6f-5cd9-941c-bda513ba7641
 - P056 (Chowla cosine; formal counterexample cosine_counterexample, Palomar; Lean rebuild): bc-60e70810-06f2-5be2-be37-8058eb5f3e02
+- P116 (Rokhlin multiple mixing; openai/math 145 Lean; static read): bc-3b0a2096-cb0f-53b1-b101-950643048497
+- P277 and P281 (Sarnak; Chowla-GRH + formal GRH + EKLR chain; fidelity + composition gap): bc-24ed8710-6ad4-55d9-80b6-d6fff4f3a9fc
+- P428 (Bellow-Furstenberg convergence; Hejna et al arXiv:2607.18160; SHEET ERROR): bc-db6a63d6-2220-5067-9dd3-c555fdae0e08
 - P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
 - P117 (Falconer n/2; two human proofs + openai/math 073): bc-f8235d30-e0aa-5b98-9b8d-8d2704705c7a
 - P072 (Zygmund-Stein C^infinity fields; Long arXiv:2612.22769, scope + audit): bc-a1356ba7-9b70-512e-82dd-733e04369ea2
@@ -92,8 +95,9 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
 - M3 harmonic analysis, Banach spaces, convex geometry, combinatorics/TCS, operator theory: bc-0b08a602-ab2f-5456-855d-4a70b01cddb3
 
 ## Batches complete
-Literature: L06 (all 16 NO CHANGE), L11 (done: P171, P175, P056 resolved-preprint; P145/P197/P345/P403
-partial). L07 errored after 6 problems; remainder running as L07b. Mappers and the other batches still running.
+Literature done: L06 (all 16 NO CHANGE), L11 (P171, P175, P056; 4 partials), L13 (P116, P277, P281, P428 resolved-
+preprint; P092 corroborated; P062/P058/P073/P426 partial). L07 errored after 6 (P297 P305 P321 P332 P333 P351);
+remainder running as L07b. L01, L02, L03, L04, L05, L08, L09, L10, L12, L14, L15 and mappers M1-M3 still running.
 
 ## Status changes so far
 - P205: APPLIED 19:52 PT, red -> yellow, SOLVED (negative; claimed; unrefereed): Tao-Zou arXiv:2612.23661 Thm 1.2(ii)

@@ -119,3 +119,13 @@
   e^{1+eps}(log p)^{O(1)}, not o(e), so the "faster than interpolation" question stays open (forwarded to the P273
   attack worker). P276: a weak new AI partial (Martinez, Zenodo, one-query quantum algorithm for shifted quadratic
   characters over F_{3^n}, special case, classical hardness conjectural).
+- 2026-12-20 19:57 PT: L13 (ergodic theory and GMT) complete, with four resolved-preprint candidates and corroboration
+  of P092. Second readers launched, all instructed to avoid Lean rebuilds where independent checks exist (the machine
+  is saturated): P116 (Rokhlin's multiple-mixing problem -- mixing implies mixing of all orders -- openai/math 145,
+  Comparator-accepted by three groups), P277 and P281 (Sarnak's conjecture and the rank-one Mobius case, via a
+  three-step chain of Chowla-under-GRH in Lean, formal GRH, and the refereed EKLR implication; the reader must resolve
+  whether the Lean pieces were ever composed and whether the statements match), and P428 (multi-parameter
+  Bellow-Furstenberg convergence, Hejna et al. arXiv:2607.18160, human; plus a SHEET ERROR -- the estimate the sheet
+  asks for is known impossible, so the question is the convergence problem). L13 also corroborated the P092
+  Besicovitch finding but flagged that the Lewko Kakeya repo's CLAIMS.md says "Not completed"; forwarded that caveat
+  to the P092 reader. Four NEW PARTIALs recorded for assembly (P062, P058, P073, P426).
