@@ -55,3 +55,15 @@
   non-principal near-returns within 2^{-n(1-o(1))} of 0. Tried to bootstrap (near-return theta as approximate period
   of the pattern map => all patterns in an interval of length theta => larger |a| => repeat): FAILS, each shift
   changes ~ sqrt(sigma) n signs and ~1/|theta| shifts are needed.
+- 04:41-04:48 Entropy criterion. First version: restrict to the robust set Rob_c = {y : sum |sin phi_f(y)| >= cn}
+  (measure >= (2/pi - c)/(1 - c)), chain rule for entropy, then Theorem 2 with E = patterns seen on Rob_c; it works
+  only for entropy deficit delta < 0.0217 n (c = 0.47). Replaced by a cleaner and stronger argument: in Lewko's
+  product bound keep the robustness X*(eps) of the best witness of each pattern and sum over patterns; the Gibbs
+  variational principle (Jensen) then gives Theorem 2': log|Sigma| >= H(nu) - n log 2 + 2t E_nu X* - 3t^2 n - log(n+1)
+  for every law nu on V(A). With nu = Haar pattern law and E X* >= 2n/pi, t = 2/(3 pi): Proposition E,
+  log|Sigma(A)| >= H(mu_A) - (log 2 - 4/(3 pi^2)) n - log(n+1). Deficit allowed: 0.135 n (19.5% of n log 2).
+  Exact entropies (code/entropy1d.py, output saved): {2^j}: 1.000 n log 2; {1,1000,1001}: uniform patterns;
+  B: 0.947; the two shattered 7-sets: 0.949, 0.956 (times n log 2). Evidence only. Written into CONSTRUCTOR
+  (sec. 3 Theorem 2', Proposition E, remarks; sec. 0 and sec. 10 updated).
+  Failed/abandoned: "pattern entropy >= (log 2 - o(1)) n for shattered sets" is false (B has 0.947), so only a
+  proportional deficit can be hoped for.

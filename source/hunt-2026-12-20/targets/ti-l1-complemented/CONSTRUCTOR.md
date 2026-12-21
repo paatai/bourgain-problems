@@ -22,6 +22,7 @@ $L^1_\Lambda$ is complemented iff $1_\Lambda$ is a Fourier-Stieltjes transform (
 |----|-----------|-----|
 | T1 | If $L^1_\Lambda(G)$ is a GT space (e.g. isomorphic to $L^1(G)$), then $\Lambda$ is quasi-Cohen: some $\mu\in M_\Lambda(G)$ has $\widehat\mu\ge1$ on $\Lambda$. Any compact abelian $G$. | KNOWN IN SUBSTANCE (Lefevre-Li 2001, Thm 2.1, (iii)$\Rightarrow$(i), for metrizable $G$); proof given, no metrizability needed |
 | C1.1 | Problem 5 has a positive answer for every $\Lambda$ that is not quasi-Cohen. Every counterexample is quasi-Cohen and not Cohen. Infinite Riesz sets are not quasi-Cohen. | PROVED (from T1) |
+| P1.2 | **Relatively co-Sidon sets**: if $1_R$ is a Fourier-Stieltjes transform and $B\subset R$ is an infinite Sidon set, then $L^1/L^1_{R\setminus B}$ contains $c_0$, so $L^1_{R\setminus B}$ is not GT. These sets are quasi-Cohen and not Cohen. | PROVED (immediate from Kalton-Pelczynski) |
 | P2.1, P2.5 | Finite-subgroup test: quasi-Cohen with constant $C$ implies $\lvert\Lambda\cap F\rvert\le C\,\theta(\Lambda\cap F)$ for every finite subgroup $F\subset\Gamma$ ($\theta$ = Nikolskii constant); circle version with de la Vallee Poussin kernels. | PROVED (elementary) |
 | T3 | **Radial sets in the Cantor group.** For $\Lambda_D=\{w_S:\lvert S\rvert\in D\}$: $L^1_{\Lambda_D}$ is GT iff it is complemented iff $\Lambda_D$ is in the coset ring iff $D\cap2\mathbb N_0\in\{\emptyset,\{0\},2\mathbb N_0\setminus\{0\},2\mathbb N_0\}$ and $D\cap(2\mathbb N_0+1)\in\{\emptyset,2\mathbb N_0+1\}$. So Problem 5 has a positive answer for all radial $\Lambda$. The same holds in $\{-1,1\}^I$ for any infinite $I$ (Remark 3.6). | PROVED (uses T1 and Kalton-Pelczynski Thm 3.1 + Cor 4.4) |
 | T4 | **Product sets** $A^{(\mathbb N)}\subset\bigoplus\widehat H$ with $0\in A$, $A$ not a subgroup (more generally $\prod A_n$ with $\sum\log(\lvert A_n\rvert/\theta(A_n))=\infty$) are not quasi-Cohen, so their $L^1$ spaces are not GT. | PROVED |
@@ -29,10 +30,12 @@ $L^1_\Lambda$ is complemented iff $1_\Lambda$ is a Fourier-Stieltjes transform (
 | T6 | **Fourier-uniform sets in $\mathbb Z$**: if $\sup_t\lvert\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e^{int}\rvert=o(L)$ for some $\delta\in(0,1)$, then $\Lambda$ is not quasi-Cohen. Example: $\{n:\{n^2\alpha\}<\beta\}$, $\alpha$ irrational. | PROVED |
 | T7 | **Edge criterion** (any $G$): if for every $n$ some progression $\gamma_0-j\gamma_1$ ($1\le j\le n$) lies in $\Lambda$ while $\gamma_0+j\gamma_1$ ($1\le j\le n$) lies outside, then $\Lambda$ is not quasi-Cohen. In $\mathbb Z$: unions of Littlewood-Paley blocks $\bigcup_{k\in E}\{2^k\le\lvert m\rvert<2^{k+1}\}$ give GT iff $E$ is finite or cofinite (iff complemented). Linear Bohr sets $\{m:\{m\alpha\}\in[a,b)\}$ and the squarefree numbers are not quasi-Cohen. | PROVED |
 | T8 | **Paley level sets** in the Cantor group, $\{w_S:\max S\in E\}$ (spans of the Haar generations in $E$; these are exactly the sets invariant under unitriangular automorphisms): GT iff quasi-Cohen iff $E$ finite or cofinite iff complemented. The same holds in $(\mathbb Z/p)^{\mathbb N}$, $p$ prime (Remark 8.1). | PROVED |
-| N | Exact checks: Muntz distance formula; Nikolskii constants in Examples 2.3; mod-3 kernel (Example 2.4); finite de Finetti bound (Lemma 3.2); norm formula in the proof of Theorem 8. | NUMERICAL (exact arithmetic) |
+| T9 | **Hamming-radial sets over $\mathbb F_q$, $q\ge3$**: for $\Lambda_D=\{\chi\in\bigoplus_{\mathbb N}\widehat{\mathbb F_q}:\lvert\operatorname{supp}\chi\rvert\in D\}$, $L^1_{\Lambda_D}$ is GT iff it is complemented iff $D\in\{\emptyset,\{0\},\mathbb N,\mathbb N_0\}$. Same for any infinite index set (Remark 9.1). | PROVED (same tools as T3) |
+| N | Exact checks: Muntz distance formula; Nikolskii constants in Examples 2.3; mod-3 kernel (Example 2.4); finite de Finetti bound (Lemma 3.2, and its $\mathbb F_q$ version in Theorem 9); norm formula in the proof of Theorem 8. | NUMERICAL (exact arithmetic) |
 
 No counterexample was found. What remains open of Problem 5 is exactly the class of quasi-Cohen sets that are not
-Cohen sets (Section 7). The co-Sidon sets of Kalton-Pelczynski are of this kind; T1 says nothing about them.
+Cohen sets (Section 7). The co-Sidon sets of Kalton-Pelczynski, and the sets of P1.2, are of this kind. T1 says
+nothing about them; they are handled by the $c_0$-in-the-quotient argument instead.
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -154,6 +157,20 @@ in $\Gamma$ (Riemann-Lebesgue), which is incompatible with $\widehat\mu\ge1$ on 
 
 *Remark.* (c) strengthens Lust-Piquard's obstruction (refs/lustpiquard1978.txt, Thm 1.1: $L^1_\Lambda$ has the RNP iff
 $\Lambda$ is Riesz, so $L^1_\Lambda\not\cong L^1$ for infinite Riesz $\Lambda$) to "$L^1_\Lambda$ is not GT".
+
+**Proposition 1.2 (relatively co-Sidon sets)** [PROVED; an immediate extension of Kalton-Pelczynski Cor. 5.1]. Let
+$R\subset\Gamma$ be a Cohen set, $1_R=\widehat{\mu_R}$, and $B\subset R$ an infinite Sidon set. Then $L^1(G)/L^1_{R\setminus B}$ contains a
+subspace isomorphic to $c_0$. Hence $L^1_{R\setminus B}$ is not GT (KP-A), not isomorphic to $L^1(G)$, and uncomplemented in
+its bidual (KP-B). If $\Gamma\setminus B$ is quasi-Cohen (by Kalton-Pelczynski (5.1) this holds for every Sidon set $B$), so is
+$R\setminus B$. So these are quasi-Cohen, non-Cohen sets for which statement (*) of Section 7 holds.
+
+*Proof.* By the classical characterization quoted by Kalton-Pelczynski (Section 5, statement (*)), $T:L^1\to c_0(B)$,
+$Tf=(\widehat f(\gamma))_{\gamma\in B}$, is onto. Let $P f=\mu_R*f$, a bounded projection of $L^1$ onto $L^1_R$. Since $\widehat{\mu_R}=1$ on $B$,
+$TP=T$, so $T|_{L^1_R}$ is onto, with kernel $L^1_{R\setminus B}$. Hence $L^1_R/L^1_{R\setminus B}\cong c_0(B)$. The map
+$f+L^1_{R\setminus B}\mapsto f+L^1_{R\setminus B}$ from $L^1_R/L^1_{R\setminus B}$ to $L^1/L^1_{R\setminus B}$ is an isomorphic embedding: $P$
+maps $L^1_{R\setminus B}$ into itself, so for $f\in L^1_R$ and $g\in L^1_{R\setminus B}$, $\lVert f-g\rVert_1\ge\lVert f-Pg\rVert_1/\lVert\mu_R\rVert$. For
+the quasi-Cohen statement, if $\mu\in M_{\Gamma\setminus B}$ has $\widehat\mu\ge1$ on $\Gamma\setminus B$, then $\mu_R*\mu\in M_{R\setminus B}$ has transform
+$\ge1$ on $R\setminus B$. Finally, $R\setminus B$ is not Cohen because $L^1_{R\setminus B}$ is not GT. $\square$
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -465,7 +482,7 @@ Theorem 4 shows that none of these is a counterexample.
 
 ---------------------------------------------------------------------------------------------------------------
 
-## 6. Theorems 5-8: random sets, Fourier-uniform sets, edges, Paley level sets
+## 6. Theorems 5-9: random sets, Fourier-uniform sets, edges, Paley level sets, Hamming-radial sets
 
 **Theorem 5** [PROVED]. Fix $p\in(0,1)$.
 (a) Let $\Gamma$ be a countable abelian group that is the union of finite subgroups $F_1\subsetneq F_2\subsetneq\cdots$ (for
@@ -671,6 +688,79 @@ $(p-1)p^{-j}$, and on that event the density is $s_j-c(j)p^{j-1}$ with $s_j=c_0+
 gets $t_{j+1}=(t_j+(p-1)c(j))/p$ and again $\lVert\pi_N\mu\rVert=\sum_{j\le N}\lvert t_j-t_{j+1}\rvert+\lvert t_{N+1}\rvert$. A step $j\in E$, $j+1\notin E$
 gives $t_{j+1}\ge(p-1)/p\ge\frac12$ and $\lvert t_{j+1}-t_{j+2}\rvert=t_{j+1}(p-1)/p\ge\frac14$.
 
+### 6.4 Theorem 9: Hamming-radial sets over a finite field with $q\ge3$ elements
+
+Let $A$ be the additive group of the field $\mathbb F_q$, $q\ge3$ a prime power, $G=A^{\mathbb N}$, $\Gamma=\bigoplus_{\mathbb N}\widehat A$. For
+$\chi=(\chi_i)_i\in\Gamma$ let $\operatorname{supp}\chi=\{i:\chi_i\ne1\}$, and for $D\subset\mathbb N_0$ let
+$\Lambda_D=\{\chi:\lvert\operatorname{supp}\chi\rvert\in D\}$, $D'=\mathbb N_0\setminus D$. These are the subsets of $\Gamma$ invariant under finitary
+coordinate permutations and coordinatewise multiplications $x\mapsto(c_ix_i)_i$, $c_i\in\mathbb F_q^*$ (by (ii) below). Put
+$a=1/(q-1)\in(0,\tfrac12]$.
+
+**Theorem 9** [PROVED]. The following are equivalent: (1) $L^1_{\Lambda_D}(G)$ is GT; (2) $\Lambda_D$ is quasi-Cohen and
+$L^1/L^1_{\Lambda_D}$ contains no subspace isomorphic to $c_0$; (3) $D\in\{\emptyset,\{0\},\mathbb N,\mathbb N_0\}$, i.e.
+$\Lambda_D\in\{\emptyset,\{1\},\Gamma\setminus\{1\},\Gamma\}$; (4) $\Lambda_D\in\mathcal R(\Gamma)$; (5) $L^1_{\Lambda_D}$ is complemented in $L^1(G)$.
+Moreover $L^1_{\Lambda_D}\cong L^1(G)$ iff $D\in\{\mathbb N,\mathbb N_0\}$. So Problem 5 has a positive answer for these sets. Unlike the
+case $q=2$ (Theorem 3), where the index-2 subgroup $\Gamma_e$ gives further sets in the coset ring, for $q\ge3$ only the
+trivial sets remain. When (3) fails, $\Lambda_D$ is not quasi-Cohen or the quotient contains $c_0$. Examples: $D=2\mathbb N_0+1$
+and $D=3\mathbb N_0$ give non-quasi-Cohen sets (for them (4.2) holds outright for $d'=2$, so Step B below needs only the
+quasi-Cohen measure), and $D=\mathbb N_0\setminus\{1\}$ gives $c_0$ in the quotient ((4.2) fails for $d'=1$).
+
+*Proof.* (3)$\Rightarrow$(4) is clear, and (4)$\Rightarrow$(5)$\Rightarrow$(1)$\Rightarrow$(2) are as in Theorem 3. For the isomorphism
+statement: $L^1_{\Gamma\setminus\{1\}}$ is a hyperplane of $L^1$, hence $\cong L^1$ (end of Section 4.2), and for $D\subset\{0\}$ the space has
+dimension $\le1$. It remains to prove (2)$\Rightarrow$(3). Section 4 carries over with three changes.
+
+(i) *Product measures.* For $\epsilon\in[-a,1]$, $\rho_\epsilon=\epsilon\delta_0+(1-\epsilon)m_A$ ($m_A$ the uniform probability on $A$) is a
+probability measure on $A$ with $\widehat{\rho_\epsilon}(\xi)=\epsilon$ for $\xi\ne1$. With $R_\epsilon=\rho_\epsilon^{\otimes\mathbb N}$, Lemma 3.1 holds for
+measures $\nu$ on $[-a,1]$, with the same proof: $\widehat{\mu_\nu}(\chi)=\int\epsilon^{\lvert\operatorname{supp}\chi\rvert}d\nu(\epsilon)$ and $\lVert\mu_\nu\rVert\le\lVert\nu\rVert$.
+
+(ii) *Averaging and de Finetti.* Identify $\widehat A$ with $\mathbb F_q$ via $\xi_b(x)=e^{2\pi i\operatorname{Tr}(bx)/p}$ ($p$ the characteristic).
+Then $\xi_b(cx)=\xi_{bc}(x)$, so $\mathbb F_q^*$ acts transitively on $A\setminus\{0\}$ and on $\widehat A\setminus\{1\}$. Let $\mathcal H_N$ be
+the finite group of maps $x\mapsto(c_ix_{\pi(i)})_i$ with $\pi\in S_N$ (fixing $i>N$), $c_i\in\mathbb F_q^*$ and $c_i=1$ for $i>N$. Its
+orbits on the characters supported in $[N]$ are the sets $\{\lvert\operatorname{supp}\chi\rvert=k\}$; its orbits on $A^N$ are the sets
+$\{x:j(x)=j\}$, $j(x)=\#\{i\le N:x_i\ne0\}$. Lemma 3.3 holds with the same proof, averaging over $\mathcal H_N$ instead of
+$S_N$. For the reality of the measure, take the real part at the end instead of the start: $c_i=-1$ gives
+$\widehat{\mu_\infty}(\bar\chi)=\widehat{\mu_\infty}(\chi)$, so $(\mu_\infty+\overline{\mu_\infty})/2$ is real with transform $\operatorname{Re}\widehat{\mu_\infty}$. Lemma 3.2
+holds with $\nu$ on $[-a,1]$. In its proof take $\operatorname{supp}\chi=[k]$ and
+$h_{N,j}(k)=\mathbb E\prod_{l\le k}\overline{\chi_l(X_l)}$, with $X$ uniform on $\{j(x)=j\}$. In the coupling replace $z_{I_l}$ by $c_lz_{I_l}$, with
+$c_l$ i.i.d. uniform in $\mathbb F_q^*$ and independent of the $I_l$. These variables are i.i.d. with law $\rho_{\epsilon_j}$, where
+$\epsilon_j=1-\frac q{q-1}\frac jN\in[-a,1]$: the value $0$ has probability $1-j/N$, and otherwise the value is uniform on
+$A\setminus\{0\}$. Hence $\mathbb E\prod_l\overline{\chi_l(c_lz_{I_l})}=\epsilon_j^k$. Conditionally on distinct $I_l$ they have the law of
+$(X_1,\dots,X_k)$, and the integrand has modulus $\le1$. So $\lvert h_{N,j}(k)-\epsilon_j^k\rvert\le k^2/N$, and
+$\nu_N=\sum_jm_{N,j}\delta_{\epsilon_j}$ works as before. (Exact check for $q\in\{3,4,5,7,9\}$, $N\le14$: `scripts/sanity_checks.out`, part 6.)
+
+(iii) *$c_0$ in the quotient.* Lemma 3.4 holds for $\nu$ on $[-a,1]$. Fix $\xi\in\widehat A\setminus\{1\}$, let $\xi_{(j)}\in\Gamma$ be $\xi$ in
+coordinate $j$, and $\chi_B=\prod_{i\in B}\xi_{(i)}$. Replace $w_{S_j}$ by $u_j=\chi_B\operatorname{Re}\xi_{(j)}=\tfrac12\chi_B(\xi_{(j)}+\overline{\xi_{(j)}})$
+and $h$ by $\chi_B\prod_{j\in J}(1+a_j\operatorname{Re}\xi_{(j)})$, $a_j\in[-1,1]$. The product is $\ge0$ with integral $1$, so
+$\lVert h\rVert_1=1$, and every character in the expansion of $\chi_B\prod_{j\in T}\operatorname{Re}\xi_{(j)}$ has support $B\cup T$. As before
+$g-\sum_ja_ju_j\in L^1_{\Lambda_D}$, so $y_j=Q(u_j)$ satisfies $\lVert\sum a_jy_j\rVert\le2\lVert\nu\rVert\max_j\lvert a_j\rvert$ for complex $a_j$. The
+functional $f\mapsto\widehat f(\chi_B\xi_{(j)})$ vanishes on $L^1_{\Lambda_D}$ and takes the value $a_j/2$ (or $a_j$ if $\xi$ is real) on
+$\sum_ia_iu_i$, so $\lvert a_j\rvert\le2\lVert\sum_ia_iy_i\rVert$.
+
+*(2)$\Rightarrow$(3).* By (ii) there is a real measure $\nu_0$ on $[-a,1]$ with $m_k:=\int\epsilon^kd\nu_0=0$ for $k\in D'$ and
+$m_k\ge1$ for $k\in D$. By (iii), Step A of Section 4.2 goes through. Use Hahn-Banach in $C_{\mathbb R}[-a,1]$, restrict to
+$[-a,a]$, apply the parity projection there, restrict to $[0,a]$ and substitute $\epsilon=at$. This gives (4.2) for every
+$d'\in D'$ with $d'\ge1$. Write $\nu_+=\nu_0|_{(0,1]}$, $\nu_-=\nu_0|_{[-a,0)}$, $\check\nu_-$ for the reflection of $\nu_-$ (a measure on
+$(0,a]$), and $\rho_\pm=\nu_+\pm\check\nu_-$ (measures on $(0,1]$ without mass at $0$). For $k\ge1$, $m_k=\int t^kd\rho_+$ if $k$ is
+even and $m_k=\int t^kd\rho_-$ if $k$ is odd.
+
+*Step B.* Suppose $D'$ contains an even $d'\ge2$. By (4.2), $\sum_{k\in D'\cap\mathbb E,\,k\ge2}1/k=\infty$, and $\int t^kd\rho_+=0$
+for these $k$. Lemma 3.5(a) gives $\rho_+=0$, i.e. $\nu_+=-\check\nu_-$, which lives on $(0,a]$. Hence $m_k=0$ for all even
+$k\ge2$. For odd $k$, $m_k=2\int_{(0,a]}t^kd\nu_+$, so $\lvert m_k\rvert\le2a^k\lVert\nu_0\rVert\to0$. So $D\cap\mathbb E\subset\{0\}$ and $D\cap\mathbb O$
+is finite. If $D\cap\mathbb O\neq\emptyset$, then $D'\cap\mathbb O$ is cofinite in $\mathbb O$, Lemma 3.5(a) gives $\rho_-=0$, and all odd $m_k$
+vanish, a contradiction. So $D\subset\{0\}$.
+
+*Step C.* Suppose $D'$ contains no even $d'\ge2$ but contains an odd $d'$. By (4.2), $\sum_{k\in D'\cap\mathbb O}1/k=\infty$, and
+Lemma 3.5(a) gives $\rho_-=0$. So $\nu_+=\check\nu_-$ lives on $(0,a]$, and $m_k=2\int_{(0,a]}t^kd\nu_+\to0$ along even $k$. This
+contradicts $m_k\ge1$ for every even $k\ge2$ (all of them lie in $D$). So this case does not occur.
+
+Otherwise $D'\subset\{0\}$, i.e. $D\in\{\mathbb N,\mathbb N_0\}$. $\square$
+
+The only place where $q\ge3$ enters is $a<1$, in the bounds $\lvert m_k\rvert\le2a^k\lVert\nu_0\rVert$. For $q=2$ ($a=1$) these steps
+fail, and Theorem 3 shows that the classification is then larger.
+
+**Remark 9.1** [PROVED]. Theorem 9 holds for $A^I$, $I$ any infinite set, by the reduction in the proof of Remark 3.6
+(the implications (3)$\Rightarrow$(4)$\Rightarrow$(5)$\Rightarrow$(1)$\Rightarrow$(2) and the isomorphism statement do not depend on $I$).
+
 ---------------------------------------------------------------------------------------------------------------
 
 ## 7. What this does and does not settle
@@ -678,6 +768,8 @@ gives $t_{j+1}\ge(p-1)/p\ge\frac12$ and $\lvert t_{j+1}-t_{j+2}\rvert=t_{j+1}(p-
 **Settled (positive answer to Problem 5):**
 - every $\Lambda$ that is not quasi-Cohen, for every compact abelian $G$ (Corollary 1.1). This rests on Theorem 1,
   which is known in substance (Lefevre-Li 2001). What is new here is reading it as a reduction of Problem 5;
+- the quasi-Cohen sets $R\setminus B$, with $1_R$ a Fourier-Stieltjes transform and $B\subset R$ an infinite Sidon set (Proposition 1.2, an
+  immediate extension of Kalton-Pelczynski's co-Sidon case $R=\Gamma$);
 - all radial $\Lambda$ in the Cantor group, and in $\{-1,1\}^I$ for any infinite $I$ (Theorem 3, Remark 3.6), including sets such as $\lvert S\rvert\equiv0\bmod3$ (Example 2.4), to
   which the $c_0$ argument of Lemma 3.4 does not apply and where the obstruction used is "not quasi-Cohen". In this
   class, GT, complementation and membership in the coset ring coincide. I did not find Theorem 3 in the literature I
@@ -690,23 +782,28 @@ gives $t_{j+1}\ge(p-1)/p\ge\frac12$ and $\lvert t_{j+1}-t_{j+2}\rvert=t_{j+1}(p-
   the squarefree numbers (Example 7.2);
 - all Paley level sets $\{w_S:\max S\in E\}$ in the Cantor group, i.e. all sets invariant under the unitriangular group
   (Theorem 8), and the analogous sets in $(\mathbb Z/p)^{\mathbb N}$ (Remark 8.1). In particular the span in $L^1[0,1]$ of the Haar
-  functions of an infinite, co-infinite set of generations is not isomorphic to $L^1$.
+  functions of an infinite, co-infinite set of generations is not isomorphic to $L^1$;
+- all sets in $\bigoplus_{\mathbb N}\widehat{\mathbb F_q}$, $q\ge3$, invariant under coordinate permutations and coordinatewise
+  multiplication by $\mathbb F_q^*$, i.e. $\{\chi:\lvert\operatorname{supp}\chi\rvert\in D\}$ (Theorem 9, Remark 9.1). Only the four trivial sets are
+  complemented.
 
 **Not settled:**
 - Problem 5 itself. By Corollary 1.1, the open part is exactly: *if $\Lambda$ is quasi-Cohen but not Cohen, can
   $L^1_\Lambda$ be isomorphic to $L^1$?* Theorem 1 gives nothing there. The only general tool I know for such sets is
   Kalton-Pelczynski's: $\ell^n_\infty$ uniformly in $L^1/L^1_\Lambda$ implies $L^1_\Lambda$ is not GT. A positive answer to
   Problem 5 would follow from: (*) *if $\Lambda$ is quasi-Cohen and not Cohen, then $L^1/L^1_\Lambda$ contains $\ell^n_\infty$
-  uniformly.* (*) holds for co-Sidon sets (Kalton-Pelczynski) and, by Theorem 3, for radial sets. I do not know whether
+  uniformly.* (*) holds for co-Sidon sets (Kalton-Pelczynski), for the sets $R\setminus B$ of Proposition 1.2, and, by
+  Theorems 3 and 9, for radial and Hamming-radial sets (there a quasi-Cohen non-Cohen set has $c_0$ in the quotient). I do not know whether
   it holds in general. It is a CONJECTURE, not a claim.
-- Quasi-Cohen non-Cohen sets that are neither co-Sidon nor radial, e.g. $\Gamma\setminus B$ with $B$ an infinite non-Sidon subset
+- Quasi-Cohen non-Cohen sets that are neither (relatively) co-Sidon nor (Hamming-)radial, e.g. $\Gamma\setminus B$ with $B$ an infinite non-Sidon subset
   of a $\Lambda(2)$ set such that $\Gamma\setminus B$ is quasi-Cohen. Lefevre-Li (Remark 3.5), quoting Kwapien-Pelczynski,
   Thm 3.2, say that for non-Sidon $\Lambda(1)$ sets $A$ some subset $B$ has non-quasi-Cohen complement; for the other
   subsets nothing is decided here.
-- Symmetric (permutation-invariant) sets in $\bigoplus\mathbb Z/q$, $q\ge3$, other than products. I have not determined whether
-  these are quasi-Cohen. (The edge criterion needs elements of order $>2n$ for every $n$, which $\bigoplus\mathbb Z/q$ lacks. I did
-  not work out the finite-subgroup test for them; the averaging argument of Lemma 3.3 leads to a moment problem in
-  several variables.)
+- Permutation-invariant sets in $\bigoplus\mathbb Z/q$, $q\ge3$, other than products and other than the sets of Theorem 9.
+  Examples are sets not invariant under multiplication by units, and the sets $\{\lvert\operatorname{supp}\chi\rvert\in D\}$ when $q$ is not prime.
+  (Theorem 9 needs a group of automorphisms acting transitively on $\widehat A\setminus\{1\}$. Without it, the averaging gives a
+  moment problem in several variables. The edge criterion needs elements of order $>2n$ for every $n$, which
+  $\bigoplus\mathbb Z/q$ lacks.)
 - No counterexample. Known constraints on a counterexample $\Lambda$: quasi-Cohen and not Cohen (Theorem 1);
   $L^1/L^1_\Lambda$ without uniform $\ell^n_\infty$ (KP-A); $L^1/L^1_\Lambda$ not an $\mathcal L_1$-space (Lindenstrauss lifting,
   Kalton-Pelczynski Prop. 2.1, as noted in their paper); $\Lambda$ not Riesz. By Lefevre-Li Cor. 4.3, if $L^1/L^1_\Lambda$ embeds
@@ -719,8 +816,9 @@ gives $t_{j+1}\ge(p-1)/p\ge\frac12$ and $\lvert t_{j+1}-t_{j+2}\rvert=t_{j+1}(p-
 characterized them by absolutely summing operators on $C_\Lambda$, $L^1_\Lambda$, $L^2_\Lambda$ (Lefevre-Li, Introduction). I could
 not access that paper (paywall). The auditor should check whether Theorem 1, Proposition 2.1, the edge criterion
 (Theorem 7) or any of the examples appear there. Theorems 7 and 8 use only classical tools (conjugate Dirichlet kernel,
-averaging over a group of automorphisms), so they may be folklore. Lefevre-Li give as examples of non-quasi-Cohen sets
-only $\mathbb N$ (a Riesz set) and complements of subsets of non-Sidon $\Lambda(1)$ sets (their Remark 3.5).
+averaging over a group of automorphisms), so they may be folklore. Theorem 9 follows the proof of Theorem 3. Lefevre-Li
+give as examples of non-quasi-Cohen sets only $\mathbb N$ (a Riesz set) and complements of subsets of non-Sidon
+$\Lambda(1)$ sets (their Remark 3.5).
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -728,7 +826,7 @@ only $\mathbb N$ (a Riesz set) and complements of subsets of non-Sidon $\Lambda(
 
 - J. Bourgain, Compositio Math. 43 (1981) 133-144 (`bourgain1981.*`): Problem 5 (p. 142) and Problem 6.
 - N.J. Kalton, A. Pelczynski, Math. Ann. 309 (1997), arXiv:math/9610211 (`kp1996.*`): Prop. 2.1, 2.2; statement (G),
-  Thm 3.1 (Section 3); Cor. 4.4, 4.5 (Section 4); Cor. 5.1, Cor. 5.2, Thm 5.1 (Section 5).
+  Thm 3.1 (Section 3); Cor. 4.4, 4.5 (Section 4); Cor. 5.1, Cor. 5.2, Thm 5.1, statements (*) and (5.1) (Section 5).
 - P. Lefevre, D. Li, Colloq. Math. 89 (2001) 169-178 (`lefevre-li-2001.pdf`, `.txt`; web copy `lefevre-li-2001-webtext.txt`):
   Def. 1.2, Thm 2.1 and its proof, Remark 3.5, Thm 4.1, Cor. 4.3, Introduction (p. 170).
 - F. Lust-Piquard, Sem. Maurey-Schwartz 1977-78, exp. 26 (`lustpiquard1978.*`): Thm 1.1.

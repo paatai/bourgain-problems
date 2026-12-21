@@ -43,9 +43,9 @@ parallel with transcendental t0 lies in no nodal set at all. Hence, among all pa
 height is transcendental or has rational square, the equator is the only one in the nodal sets
 of eigenfunctions with infinitely many eigenvalues.
 
-**Corollary C (cones).** Let κ > 0 be rational. Only finitely many degrees ℓ admit a nonzero
-homogeneous harmonic polynomial h ∈ R[x,y,z] of degree ℓ divisible by x² + y² − κz². For
-κ = 2, degrees 2 and 5 occur. The computation of §12 finds no other degree ℓ ≤ 400
+**Corollary C (cones).** Let ξ > 0 be rational. Only finitely many degrees ℓ admit a nonzero
+homogeneous harmonic polynomial h ∈ R[x,y,z] of degree ℓ divisible by x² + y² − ξz². For
+ξ = 2, degrees 2 and 5 occur. The computation of §12 finds no other degree ℓ ≤ 400
 (computation, not proof).
 
 **Theorem D (elementary facts, all ℓ).** Let y0 = b/c ∈ (0,1) with gcd(b, c) = 1.
@@ -107,12 +107,13 @@ So Corollary B follows from Theorem A: finitely many pairs (ℓ, r) give finitel
 each eigenspace is finite-dimensional. Transcendental t0 are never roots, since P_ℓ^{(r)} has
 rational coefficients. For t0 = 0 take r = ℓ − 1.
 
-*Proof of Corollary C from Theorem A.* F = x² + y² − κz² is irreducible and indefinite, so a
-polynomial vanishing on its real zero set (the cone) is divisible by F. For homogeneous h,
-vanishing on the cone means vanishing on S² ∩ cone, i.e. on the two parallels
-z = ±(1+κ)^{−1/2}. By Lemma 2.2 applied mode by mode, using
-P_ℓ^{(r)}(−t) = ±P_ℓ^{(r)}(t), this happens iff some (ℓ, r) ∈ Z(1/(1+κ)), and
-1/(1+κ) ∈ Q ∩ (0,1). For κ = 2 we get y0 = 1/3. The pairs (2,0) and (5,2) lie in Z(1/3),
+*Proof of Corollary C from Theorem A.* The quadratic form q_ξ = x² + y² − ξz² is irreducible
+and indefinite, with nonsingular real points. So its real zero set (the cone) is Zariski dense
+in its complex zero set, and a polynomial vanishing on the cone is divisible by q_ξ. For
+homogeneous h, vanishing on the cone means vanishing on S² ∩ cone, i.e. on the two parallels
+z = ±(1+ξ)^{−1/2}. By Lemma 2.2 applied mode by mode, using
+P_ℓ^{(r)}(−t) = ±P_ℓ^{(r)}(t), this happens iff some (ℓ, r) ∈ Z(1/(1+ξ)), and
+1/(1+ξ) ∈ Q ∩ (0,1). For ξ = 2 we get y0 = 1/3. The pairs (2,0) and (5,2) lie in Z(1/3),
 since P_2 = (3x²−1)/2 and P_5'' = (105/2)x(3x²−1). ∎
 
 **Lemma 2.3 (parity).** v_2(a_k) = r + δ + s(k) + s(M−k). Hence κ_2 := v_2(κ) = r + δ + s(M),
@@ -158,23 +159,25 @@ Q̃'(y0) = cT(y0), so N = c^{M−1}T(b/c) ∈ Z. N ≠ 0 because roots are simpl
 ## 3. Archimedean lower bound
 
 Put u(x) = (1−x²)^{r/2} f(x) with f = P_ℓ^{(r)}. Then u satisfies
-((1−x²)u')' + (ℓ(ℓ+1) − r²/(1−x²))u = 0. Write P(x) = 1−x² and
-q(x) = ℓ(ℓ+1) − r²/(1−x²); then Pq = ℓ(ℓ+1)(1−x²) − r², which is decreasing on [0,1).
+((1−x²)u')' + (ℓ(ℓ+1) − r²/(1−x²))u = 0. Write A(x) = 1−x² and
+B(x) = ℓ(ℓ+1) − r²/(1−x²); then AB = ℓ(ℓ+1)(1−x²) − r², which is strictly decreasing on
+[0,1) when ℓ ≥ 1.
 
 **Lemma 3.1 (forbidden region = Theorem D(2)).** If f(x0) = 0 with x0 ∈ (0,1), then
-Pq(x0) > 0, i.e. r² < (1−x0²)ℓ(ℓ+1).
+AB(x0) > 0, i.e. r² < (1−x0²)ℓ(ℓ+1).
 
-*Proof.* For r = 0 this is clear. Let r ≥ 1 and suppose Pq(x0) ≤ 0, so q < 0 on (x0, 1).
+*Proof.* For r = 0 this is clear. Let r ≥ 1 and suppose AB(x0) ≤ 0, so B < 0 on (x0, 1).
 Multiply the equation by u and integrate over [x0, 1). The boundary terms vanish:
-u(x0) = 0, and (1−x²)uu' = O((1−x)^r) as x → 1. This gives
-−∫(1−x²)u'² + ∫ q u² = 0. Both terms are ≤ 0, so u ≡ 0 on (x0,1), which is impossible. ∎
+u(x0) = 0, and (1−x²)uu' = O((1−x)^r) as x → 1. Also Bu² = O((1−x)^{r−1}) is integrable.
+This gives −∫(1−x²)u'² + ∫ B u² = 0. Both terms are ≤ 0, so u ≡ 0 on (x0,1), which is
+impossible. ∎
 
 **Lemma 3.2 (Sonine).** Let x0 = √y0 ∈ (0,1) be a zero of f. Then
 
-  f'(x0)² ≥ T1 · 2^{−2ℓ} a_M² / ( (1−x0²)^{r+2} (ℓ(ℓ+1) − r²)^δ ),   T1 = Pq(x0) > 0.
+  f'(x0)² ≥ T1 · 2^{−2ℓ} a_M² / ( (1−x0²)^{r+2} (ℓ(ℓ+1) − r²)^δ ),   T1 = AB(x0) > 0.
 
-*Proof.* Let Φ = u² + (Pu')²/(Pq) on [0, x0]; Pq > 0 there by Lemma 3.1 and monotonicity.
-Using (Pu')' = −qu we get Φ' = −(Pu')² (Pq)'/(Pq)² ≥ 0, because (Pq)' = −2ℓ(ℓ+1)x ≤ 0. So
+*Proof.* Let Φ = u² + (Au')²/(AB) on [0, x0]; AB > 0 there by Lemma 3.1 and monotonicity.
+Using (Au')' = −Bu we get Φ' = −(Au')² (AB)'/(AB)² ≥ 0, because (AB)' = −2ℓ(ℓ+1)x ≤ 0. So
 Φ(x0) ≥ Φ(0). At x0, Φ = (1−x0²)^{r+2} f'(x0)²/T1. At 0, f(0) = 2^{−ℓ}(−1)^M a_M if δ = 0;
 if δ = 1, f'(0) = 2^{−ℓ}(−1)^M a_M and u(0) = 0. Hence Φ(0) ≥ 2^{−2ℓ} a_M² when δ = 0, and
 Φ(0) = 2^{−2ℓ} a_M²/(ℓ(ℓ+1) − r²) when δ = 1. ∎
@@ -205,28 +208,29 @@ Put Q_H(t) = I_s[(H(t) − H(s))/(t − s)].
 
   σ(y_i) H'(y_i) Q_H(y_i) = (2M + α + β + 1) I[H²].
 
-*Proof.* Let p_k = κ_k y^k + … (κ_k > 0) be the orthonormal polynomials, with recurrence
-y p_k = a_{k+1}p_{k+1} + b_k p_k + a_k p_{k−1}, where a_k = κ_{k−1}/κ_k. Because I[H²] scales
-with lc(H)², it suffices to treat H = p_M, i.e. I[H²] = 1. Let y_i be a zero, ℓ_i(s) =
-p_M(s)/((s−y_i)p_M'(y_i)), and λ_i = I[ℓ_i] the Gauss weights.
+*Proof.* Let p_k = γ_k y^k + … (γ_k > 0) be the orthonormal polynomials, with recurrence
+y p_k = ρ_{k+1}p_{k+1} + β_k' p_k + ρ_k p_{k−1}, where ρ_k = γ_{k−1}/γ_k. Because I[H²] scales
+with lc(H)², it suffices to treat H = p_M, i.e. I[H²] = 1. Let y_i be a zero,
+L_i(s) = p_M(s)/((s−y_i)p_M'(y_i)), and λ_i = I[L_i] the Gauss weights.
 
 (a) Q_H(y_i) = I_s[p_M(s)/(s − y_i)] = p_M'(y_i) λ_i.
 
-(b) g(s) = p_M(s)/(s − y_i) has degree M−1 and leading coefficient κ_M, so
-I[g p_{M−1}] = κ_M/κ_{M−1} = 1/a_M. By Gauss quadrature (degree 2M−2 ≤ 2M−1),
+(b) g(s) = p_M(s)/(s − y_i) has degree M−1 and leading coefficient γ_M, so
+I[g p_{M−1}] = γ_M/γ_{M−1} = 1/ρ_M. By Gauss quadrature (degree 2M−2 ≤ 2M−1),
 I[g p_{M−1}] = Σ_j λ_j g(y_j)p_{M−1}(y_j) = λ_i p_M'(y_i) p_{M−1}(y_i). Hence
-λ_i p_M'(y_i) p_{M−1}(y_i) = 1/a_M.
+λ_i p_M'(y_i) p_{M−1}(y_i) = 1/ρ_M.
 
 (c) Structure relation. Since (σw)' = τw with τ = (α+1) − (α+β+2)y, and σw vanishes at 0
 and 1, integration by parts gives I[σ p_M' g] = −I[p_M(σg' + τg)] for every polynomial g.
-For deg g ≤ M−2 this vanishes, so σ p_M' = A p_{M+1} + B p_M + C p_{M−1} with:
-A = lc(σ p_M')/κ_{M+1} = −M a_{M+1}, and
-C = I[σ p_M' p_{M−1}] = −I[p_M(σ p_{M−1}' + τ p_{M−1})] = (M+α+β+1) a_M.
-At y_i the recurrence gives a_{M+1}p_{M+1}(y_i) = −a_M p_{M−1}(y_i). Therefore
-σ(y_i) p_M'(y_i) = (A(−a_M/a_{M+1}) + C) p_{M−1}(y_i) = (2M+α+β+1) a_M p_{M−1}(y_i).
+For deg g ≤ M−2 this vanishes, so σ p_M' = A' p_{M+1} + B' p_M + C' p_{M−1} with:
+A' = lc(σ p_M')/γ_{M+1} = −M ρ_{M+1}, and
+C' = I[σ p_M' p_{M−1}] = −I[p_M(σ p_{M−1}' + τ p_{M−1})] = (M+α+β+1) ρ_M. (The polynomial
+σp_{M−1}' + τp_{M−1} has degree M and leading coefficient −(M+α+β+1)γ_{M−1}, and
+I[p_M y^M] = 1/γ_M.) At y_i the recurrence gives ρ_{M+1}p_{M+1}(y_i) = −ρ_M p_{M−1}(y_i).
+Therefore σ(y_i) p_M'(y_i) = (A'(−ρ_M/ρ_{M+1}) + C') p_{M−1}(y_i) = (2M+α+β+1) ρ_M p_{M−1}(y_i).
 
 Combining (a), (c) and (b):
-σ(y_i)p_M'(y_i)Q_H(y_i) = σ(y_i) p_M'(y_i)² λ_i = (2M+α+β+1) a_M p_{M−1}(y_i) p_M'(y_i) λ_i
+σ(y_i)p_M'(y_i)Q_H(y_i) = σ(y_i) p_M'(y_i)² λ_i = (2M+α+β+1) ρ_M p_{M−1}(y_i) p_M'(y_i) λ_i
 = 2M+α+β+1. ∎
 
 **Lemma 4.3 (the constant).** I[H²] = lc(H)² h_M with
@@ -311,10 +315,11 @@ mod p, contradicting primitivity. ∎
 
 *Proof.* Let W(w) = Q̃(1−w) ∈ Z[w], which is primitive. W is the degree-M orthogonal
 polynomial for (1−w)^α w^β. Lemma 2.4(i) with y = 1 − w becomes Gauss's equation with
-parameters (−M, M+r+δ+½; r+1). Its polynomial solution is unique up to a scalar, so
-W_k = C·c_k with c_k = (−M)_k(M+r+δ+½)_k/((r+1)_k k!). Here
-v_2(c_k) = s(k)+s(M−k)−s(M) − 2k + s(r+k) − s(r), and v_2(C) = −min_k v_2(c_k) ≥ −v_2(c_M)
-= 2M − s(r+M) + s(r). Put
+parameters (−M, M+r+δ+½; r+1). Its polynomial solution is unique up to a scalar (the
+coefficient recursion (k+1)(k+r+1)χ_{k+1} = (k−M)(k+M+r+δ+½)χ_k starts from χ_0), so
+W_k = C_W·χ_k with χ_k = (−M)_k(M+r+δ+½)_k/((r+1)_k k!). Here
+v_2(χ_k) = s(k)+s(M−k)−s(M) − 2k + s(r+k) − s(r), and, W being primitive,
+v_2(C_W) = −min_k v_2(χ_k) ≥ −v_2(χ_M) = 2M − s(r+M) + s(r). Put
 
   g = min_k (v_2(W_k) + 2k),   S(s) = W(4s)/2^g ∈ Z_(2)[s].
 
@@ -363,7 +368,8 @@ G(m) = F(2m) − F(m) = #{odd multiples of q in [1, 2m−1]}.
 In particular J_p ≤ ⌊log(2ℓ)/log p⌋. If p² > 2ℓ, then J_p ≤ 1 when {M/p} < 1/2 and J_p ≤ 0
 when {M/p} ≥ 1/2.
 
-*Proof.* Every valuation involved is a sum over levels q = p^i of floor expressions:
+*Proof.* Every valuation involved is a sum over levels q = p^i of floor expressions; write
+v_q(X) for the level-q summand, so that v_p(X) = Σ_q v_q(X):
 - v_p(m!) = Σ_q F(m);
 - the odd product (2A+1)(2A+3)⋯(2B−1) has p-adic valuation Σ_q (G(B) − G(A)), since an odd
   number x has v_p(x) = #{i : p^i | x}.
@@ -548,7 +554,7 @@ particular Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}, and no harmonic polynomial
   parallels, and for transcendental heights, the answer to the Bourgain–Rudnick question is
   negative: no parallel other than the equator lies on nodal sets of eigenfunctions with
   infinitely many eigenvalues.
-- The same finiteness holds for nodal cones x² + y² = κz² with κ ∈ Q_{>0} (Corollary C),
+- The same finiteness holds for nodal cones x² + y² = ξz² with ξ ∈ Q_{>0} (Corollary C),
   including the cone x² + y² = 2z² of Agranovsky's question as quoted by Nguyen-Dang.
 - Theorem D: elementary constraints valid for every ℓ.
 
@@ -565,10 +571,10 @@ particular Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}, and no harmonic polynomial
   with a finite search would settle it; not done.
 - No claim about the exact sets Z(y0) beyond the census of §12.
 
-**Novelty status.** As of the Nguyen-Dang preprint (v2, 10 Dec 2026), the best known result for
-rational t0 was the window 5r > ℓ − 1 for large ℓ (their Corollary "angular"), and the cone
-question was described there as open. I found no finiteness result for any single y0 ≠ 0
-with Z(y0) ≠ ∅. Kadets–Mangoubi (arXiv:2611.09312) and Deng (arXiv:2609.22330, 2609.22336)
+**Novelty status.** The strongest prior result I found for rational t0 is the window
+5r > ℓ − 1 for large ℓ (Nguyen-Dang v2, 10 Dec 2026, Corollary "angular"). The cone question
+is described there as open. I found no finiteness result for any single y0 ≠ 0 with
+Z(y0) ≠ ∅. A web search and an arXiv API search on 21 Dec 2026 found nothing newer. Kadets–Mangoubi (arXiv:2611.09312) and Deng (arXiv:2609.22330, 2609.22336)
 treat r = 0 only. All four sources are unrefereed preprints; Nguyen-Dang discloses AI
 assistance.
 

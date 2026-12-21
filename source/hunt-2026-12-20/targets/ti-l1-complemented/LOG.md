@@ -127,3 +127,20 @@ All times UTC, Monday 21 December 2026.
 - 04:42 NOTE.md: softened "none of the known arguments reach" to a checked statement. Added to Theorem 3's examples:
   D = 3N_0 and D = union of [4^m, 2*4^m] are not Riesz sets. Disjoint blocks of size 3, resp. 4^k, generate a
   subgroup inside Lambda_D union {w_empty}, and the Haar measure of its annihilator H is singular.
+- 04:44 Re-reading Remark 3.6, I found that its proof covered (1)=>(3) but not (2)=>(3) for uncountable I. Added the
+  reduction: mu*m for quasi-Cohen, plus an isometric embedding of the I_0-quotient into the I-quotient, which carries
+  c_0 up.
+- 04:47 Theorem 9 (new section 6.4): Hamming-radial sets {chi : |supp chi| in D} in the dual of F_q^N, q >= 3. Average
+  over permutations and coordinatewise multiplication by F_q^*; F_q^* is transitive on nonzero characters via the
+  trace pairing. The de Finetti coupling then gives product measures rho_eps = eps*delta_0 + (1-eps)*uniform with
+  eps in [-1/(q-1), 1]. Lemma 3.4 carries over with u_j = chi_B Re xi_(j). In the moment analysis the part of nu on
+  (0, 1/(q-1)] gives moments O((q-1)^{-k}), which kills the two parity classes that survive for q = 2. Result:
+  GT <=> QC & no c_0 <=> D in {empty, {0}, N, N_0} <=> coset ring <=> complemented. Updated the summary table, the
+  section 6 title, section 7 and the novelty caveat.
+- 04:49 Script part 6: the F_q de Finetti bound |E(-1/(q-1))^M - eps_j^k| <= k^2/N holds for q in {3,4,5,7,9} and
+  N <= 14 (max ratio 0.28). For q = 3 and N <= 7, the orbit character sums equal the hypergeometric formula. Parts 1-5
+  are unchanged; "ALL OK".
+- 04:51 Proposition 1.2 (relatively co-Sidon sets). Let R be a Cohen set and B a subset of R that is an infinite
+  Sidon set. Then L^1_R/L^1_{R\B} is isomorphic to c_0(B), by KP Section 5 (*): f -> f^|_B maps L^1 onto c_0(B). It
+  embeds in L^1/L^1_{R\B} via P = mu_R *, so R\B is not GT. It is quasi-Cohen via mu_R * (KP (5.1) measure). Read
+  KP (*) and (5.1) at lines 1091-1135 of refs/kp1996.txt. This extends the class where (*) of section 7 holds.

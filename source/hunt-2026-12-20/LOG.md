@@ -317,3 +317,18 @@
   CLOSED: a 40-minute hostile read of Paik-Shmalo found no error, but it is AI-produced with no proof assistant from a
   paper-mill source and fails the catalog AI rule -- NO CHANGE. Twelve other L03 problems: no change. M2 (bc-68933267)
   stop registered as intentional (its P277 build was superseded by the fresh-VM audit bc-43a17406).
+- 2026-12-20 20:52 PT: P056 (Chowla's cosine problem) FINAL second-reader report: CONFIRMED-PARTIAL. The reader
+  rebuilt the Lean counterexample (shengtongz/chowla-cosine-counterexample @23b05e1a, Palomar
+  PALOMAR-2026-11-26-000032) from a clean clone (5-min build; #print axioms = propext/Classical.choice/Quot.sound for
+  cosine_counterexample and erdos_510; lake comparator --paranoid with all six kernel checkers accepting, 43 min), and
+  confirmed cosine_counterexample is character-for-character the negation of formal-conjectures ErdosProblems/510. It
+  proves M_2(n)=o(n^{1/2}) along a sequence, so Chowla's conjecture M_2(n) ~ n^{1/2} is FALSE. Decision on disk: I
+  read the P056 sheet -- its Question is "lower bounds for -min_theta sum cos(a_j theta)", i.e. the ORDER of M_2(n),
+  with Chowla's sqrt(n) only one benchmark, and "what remains" is the exponent gap [1/5,1/2]. The counterexample
+  disproves the Chowla value (top of the gap) but does NOT determine the order (exponent still open in [1/5,1/2),
+  Bedert n^{1/5} lower bound, Shankar). So it settles a named sub-conjecture negatively but not the sheet's question
+  -> CONFIRMED-PARTIAL, disk stays red (half-disk decision at assembly with the other strong partials), NOT yellow.
+  The provenance also supports partial: AI-produced (Astra 6.2 manuscript, Claude Opus 5.5 Lean), director Shengtong
+  Zhang takes repo responsibility but does not vouch for the mathematics, no human has reviewed. At assembly: flip the
+  sheet from "Chowla's conjecture open" to "Chowla's conjecture disproved (claimed)", change what-remains to the order
+  of M_2(n) in [1/5,1/2), and add the Shankar (2611.11144, 2609.05338) and Bu et al. lower-bound references.

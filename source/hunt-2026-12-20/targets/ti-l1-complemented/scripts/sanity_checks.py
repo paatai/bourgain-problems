@@ -7,6 +7,8 @@
    checked against the closed form; the resulting lower bound for the quasi-Cohen constant.
 4. Finite de Finetti estimate (Lemma 3.2): |E_hypergeom[prod x_i] - (1-2j/N)^k| <= k^2/N.
 5. Norm formula in the proof of Theorem 8 (Paley level sets), computed directly from the Walsh expansion.
+6. Finite de Finetti estimate over F_q (Theorem 9 (ii)): |E[(-1/(q-1))^M] - eps_j^k| <= k^2/N, M hypergeometric,
+   eps_j = 1 - q j/((q-1) N); for q = 3 and N <= 7 the expectation is also computed as a character sum over the orbit.
 All arithmetic is in integers / rationals (fractions.Fraction); for Z/3, elements of Q(omega) are pairs (a,b) = a+b*omega.
 """
 from fractions import Fraction as Fr
@@ -176,6 +178,44 @@ def check_paley(Nmax=8):
     return ok
 
 
+def h_fq(q, N, j, k):
+    # E prod_{l<=k} conj(chi_l(X_l)), X uniform on {x in F_q^N : #nonzero = j}, chi_l nontrivial:
+    # each nonzero coordinate among the first k contributes -1/(q-1), M = #nonzero among them is hypergeometric.
+    return sum(Fr(comb(j, m) * comb(N - j, k - m), comb(N, k)) * Fr(-1, q - 1) ** m for m in range(k + 1))
+
+
+def check_definetti_fq(Nmax=14, qs=(3, 4, 5, 7, 9)):
+    ok = True
+    worst = Fr(0)
+    for q in qs:
+        for N in range(2, Nmax + 1):
+            for j in range(N + 1):
+                eps = 1 - Fr(q * j, (q - 1) * N)
+                assert Fr(-1, q - 1) <= eps <= 1
+                for k in range(N + 1):
+                    err = abs(h_fq(q, N, j, k) - eps ** k)
+                    if err > Fr(k * k, N):
+                        ok = False
+                    worst = max(worst, err / max(Fr(k * k, N), Fr(1, 10 ** 9)))
+    print(f"  q in {list(qs)}, N<={Nmax}: max |h - eps_j^k| / (k^2/N) = {float(worst):.4f} (must be <= 1)")
+    # q = 3: chi_l(y) = w^y with w = exp(2 pi i/3); sum over the orbit of w^{-(x_1+...+x_k)} = n0 + n1 w^2 + n2 w,
+    # which equals n0 - n1 when n1 = n2 (since 1 + w + w^2 = 0).
+    brute_ok = True
+    for N in range(1, 8):
+        for j in range(N + 1):
+            for k in range(N + 1):
+                n = [0, 0, 0]
+                size = 0
+                for x in product(range(3), repeat=N):
+                    if sum(1 for v in x if v) != j:
+                        continue
+                    size += 1
+                    n[sum(x[:k]) % 3] += 1
+                brute_ok &= (n[1] == n[2]) and Fr(n[0] - n[1], size) == h_fq(3, N, j, k)
+    print(f"  q=3, N<=7: character sum over the orbit == hypergeometric formula: {brute_ok}")
+    return ok and brute_ok
+
+
 if __name__ == "__main__":
     results = {}
     print("1. Muntz / Cauchy determinant distance formula")
@@ -188,4 +228,6 @@ if __name__ == "__main__":
     results['definetti'] = check_definetti()
     print("5. Paley level sets: norm formula of Theorem 8")
     results['paley'] = check_paley()
+    print("6. Finite de Finetti estimate over F_q (Theorem 9)")
+    results['definetti_fq'] = check_definetti_fq()
     print("ALL OK" if all(results.values()) else f"FAILURES: {results}")
