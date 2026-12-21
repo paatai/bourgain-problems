@@ -61,6 +61,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P106 (scope question, arXiv:2609.18670): bc-993e7b9b-13a9-5866-bbd9-05410e6b00ce
 - P232, P315, P316 (Radomskii arXiv:2612.26799 + Bourgain-Rudnick 2015; re-checks the Lean input): bc-b606b841-9481-5d0a-97a4-c5da6fb711d3
 - P418 (Wang-Yu-Zhang-Zhang-Zhao arXiv:2612.15441 Thm B, with audit): bc-002687e6-3411-533a-8dea-01b887d1a49b
+- P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
