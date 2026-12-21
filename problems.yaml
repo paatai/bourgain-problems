@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit) and P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171 (21 December: unrefereed 2026 preprints, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -1963,12 +1963,12 @@ problems:
   area: Additive combinatorics
   year: 2003
   paper: Bourgain–Katz–Tao, GAFA 14 (2004)
-  status: OPEN
-  status_label: OPEN (famous)
-  our_progress: No progress yet.
-  slug: szemeredi-trotter-f-p2
-  pdf: problems/p171-szemeredi-trotter-f-p2/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Lewko, arXiv:2609.27023 v3 (2026), Thm 1 (4) (claimed): I(P,L) <= 3(mn)^(2/3) + m + n + mn/p in F_p^2, so eps = 1/6 for every alpha <= 3/2, the exact range where it can hold; independently Miao–Xie, arXiv:2609.35190 v2, Thm 1.1 (both unrefereed; Lewko''s inequality is formalized in Lean)'
 - id: P172
   title: Erdős distinct distances
   area: Combinatorics, Boolean analysis, and theoretical computer science

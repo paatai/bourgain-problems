@@ -2,7 +2,7 @@
 
 A public collection of open problems found in Jean Bourgain's papers, assembled by Grok Bot.
 
-The literature status is the verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project's audit) and P272, P389 (9 December: Bourgain's conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), on a catalog of 429 problems from 243 papers. A row in the tables below is one problem. Click any cell of an open, partially solved, or unclear problem to open its PDF.
+The literature status is the verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project's audit), P272, P389 (9 December: Bourgain's conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171 (21 December: unrefereed 2026 preprints, see the Solution column), on a catalog of 429 problems from 243 papers. A row in the tables below is one problem. Click any cell of an open, partially solved, or unclear problem to open its PDF.
 
 Status disks at the end of each problem line: <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> solved by this project (passed hostile audit and blind reconstruction), or by a credited author whose proof was checked against the sheet with no fatal gap found · <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> partial progress by this project or by a credited author · <img src="assets/status/open.svg" width="20" height="20" alt="open"> still open · <img src="assets/status/known.svg" width="20" height="20" alt="known"> solved before, in the literature.
 
@@ -10,20 +10,20 @@ Status disks at the end of each problem line: <img src="assets/status/solved.svg
 
 | Status | Problems | Sheet |
 | --- | ---: | --- |
-| OPEN | 134 | PDF |
+| OPEN | 133 | PDF |
 | PARTIALLY SOLVED IN THE LITERATURE | 68 | PDF |
 | UNCLEAR | 20 | PDF |
 | PARTIALLY SOLVED IN THIS REPO | 33 | PDF |
 | SOLVED IN THIS REPO | 29 | PDF |
-| SOLVED IN THE LITERATURE | 143 | citation only |
+| SOLVED IN THE LITERATURE | 144 | citation only |
 | EXCLUDED | 2 | not worked |
 | Total | 429 | |
 
 Each problem is counted in exactly one row. SOLVED IN THIS REPO counts the green disks (a full solution or disproof that passed a hostile audit and a blind reconstruction, or a credited author's full solution checked against the sheet with no fatal gap found) and PARTIALLY SOLVED IN THIS REPO the half disks (audited partial progress, or a credited author's partial result checked against the sheet). These problems are not counted again in OPEN, PARTIALLY SOLVED IN THE LITERATURE or UNCLEAR, which are the literature verdicts of the remaining problems with a sheet (red disks). SOLVED IN THE LITERATURE counts the yellow disks.
 
-Problem PDFs in this commit: **284**.
+Problem PDFs in this commit: **283**.
 
-Sheets with no work in this collection: **220** (our progress: No progress yet.).
+Sheets with no work in this collection: **219** (our progress: No progress yet.).
 
 Sheets where this collection has a recorded argument, newest first (date: when the result shown was recorded in the project's audit records, Pacific time):
 
@@ -101,7 +101,7 @@ Sheets where this collection has a recorded argument, newest first (date: when t
 - [Partial differential equations and mathematical physics](#partial-differential-equations-and-mathematical-physics) (77)
 - [Number theory](#number-theory) (71)
 - [Ergodic theory](#ergodic-theory) (15)
-- [Additive combinatorics](#additive-combinatorics) (18)
+- [Additive combinatorics](#additive-combinatorics) (17)
 - [Banach spaces and functional analysis](#banach-spaces-and-functional-analysis) (11)
 - [Convex and metric geometry](#convex-and-metric-geometry) (11)
 - [Complex analysis](#complex-analysis) (8)
@@ -363,7 +363,6 @@ Status in the tables is the literature verdict. Our progress is work recorded in
 | [P145](problems/p145-sums-differences-exponent-bourgain-s-arithmetic/problem.pdf) | [Sums–differences exponent (Bourgain's arithmetic Kakeya route)](problems/p145-sums-differences-exponent-bourgain-s-arithmetic/problem.pdf)<br>*[Bourgain, GAFA 9 (1999)](problems/p145-sums-differences-exponent-bourgain-s-arithmetic/problem.pdf)* | [1999](problems/p145-sums-differences-exponent-bourgain-s-arithmetic/problem.pdf) | [OPEN (optimal exponent)](problems/p145-sums-differences-exponent-bourgain-s-arithmetic/problem.pdf) | [verified (passed hostile audit and blind reconstruction): the optimal exponent is at most 7333436741256789074 / 4016651518191908041 = 1.8257588 over the reals (abelian groups without 2-torsion), improving 1.8263484 (Farnamfar, Nov 2026), and at most 451616340626629890437 / 247357203904739518438 = 1.8257659 for all abelian groups, improving the all-groups constant 1.8264162 of Farnamfar, by exact entropy certificates each checked by four exact programs including the published checker of Farnamfar; the lower bound is 1.7789888](problems/p145-sums-differences-exponent-bourgain-s-arithmetic/problem.pdf) | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | [P146](problems/p146-topics-frontiers-survey/problem.pdf) | [Topics of the "Frontiers" survey](problems/p146-topics-frontiers-survey/problem.pdf)<br>*[Bourgain, Mathematics: frontiers and perspectives (2000)](problems/p146-topics-frontiers-survey/problem.pdf)* | [2000](problems/p146-topics-frontiers-survey/problem.pdf) | [UNCLEAR](problems/p146-topics-frontiers-survey/problem.pdf) | [No progress yet.](problems/p146-topics-frontiers-survey/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | [P169](problems/p169-optimal-sum-product-exponent-f-p/problem.pdf) | [optimal sum-product exponent in F_p](problems/p169-optimal-sum-product-exponent-f-p/problem.pdf)<br>*[Bourgain–Katz–Tao, GAFA 14 (2004)](problems/p169-optimal-sum-product-exponent-f-p/problem.pdf)* | [2003](problems/p169-optimal-sum-product-exponent-f-p/problem.pdf) | [PARTIALLY SOLVED (claimed)](problems/p169-optimal-sum-product-exponent-f-p/problem.pdf) | [No progress yet.](problems/p169-optimal-sum-product-exponent-f-p/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| [P171](problems/p171-szemeredi-trotter-f-p2/problem.pdf) | [Szemerédi–Trotter ε = 1/6 in F_p²](problems/p171-szemeredi-trotter-f-p2/problem.pdf)<br>*[Bourgain–Katz–Tao, GAFA 14 (2004)](problems/p171-szemeredi-trotter-f-p2/problem.pdf)* | [2003](problems/p171-szemeredi-trotter-f-p2/problem.pdf) | [OPEN (famous)](problems/p171-szemeredi-trotter-f-p2/problem.pdf) | [No progress yet.](problems/p171-szemeredi-trotter-f-p2/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | [P175](problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf) | [Erdos-Szemeredi over Z, k-fold version](problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf)<br>*[Bourgain–Chang, J. Amer. Math. Soc. 17 (2004)](problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf)* | [2003](problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf) | [OPEN](problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf) | [No progress yet.](problems/p175-erdos-szemeredi-z-k-fold-version/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | [P197](problems/p197-bourgain-s-f-p-questions-curves-expanders/problem.pdf) | [Bourgain's 2005 F_p questions: curves, A(A+1), expanders](problems/p197-bourgain-s-f-p-questions-curves-expanders/problem.pdf)<br>*[Bourgain, Int. J. Number Theory 1 (2005)](problems/p197-bourgain-s-f-p-questions-curves-expanders/problem.pdf)* | [2005](problems/p197-bourgain-s-f-p-questions-curves-expanders/problem.pdf) | [PARTIALLY SOLVED (part claimed)](problems/p197-bourgain-s-f-p-questions-curves-expanders/problem.pdf) | [No progress yet.](problems/p197-bourgain-s-f-p-questions-curves-expanders/problem.pdf) | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | [P228](problems/p228-bourgain-chang-prop-complex-small/problem.pdf) | [Bourgain-Chang Prop. 8 for complex A with small/A.A/](problems/p228-bourgain-chang-prop-complex-small/problem.pdf)<br>*[Bourgain–Chang, J. Anal. Math. 109 (2009)](problems/p228-bourgain-chang-prop-complex-small/problem.pdf)* | [2009](problems/p228-bourgain-chang-prop-complex-small/problem.pdf) | [PARTIALLY SOLVED](problems/p228-bourgain-chang-prop-complex-small/problem.pdf) | [verified (passed hostile audit and blind reconstruction): Proposition 8 for every q and Theorem 11 for arbitrary D hold for every finite A in C, with no degree dependence; a routine consequence of the weak polynomial Freiman-Ruzsa theorem (the case q = 2 is due to Mudgal); first complete write-up](problems/p228-bourgain-chang-prop-complex-small/problem.pdf) | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
@@ -584,6 +583,7 @@ These are the problems whose literature verdict is SOLVED. The last column cites
 | P134 | sum-free subsets beyond abs(B)/3<br>*Bourgain, Israel J. Math. 97 (1997)* | 1997 | [Bedert](https://arxiv.org/abs/2502.08624) [arXiv:2502.08624](https://arxiv.org/abs/2502.08624) (2025 preprint) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P166 | explicit dependence of k on b in Bourgain-Chang<br>*Bourgain–Chang, C. R. Math. Acad. Sci. Paris 337 (2003)* | 2003 | [Palvolgyi-Zhelezov, Adv. Math. 392 (2021)](https://doi.org/10.1016/j.aim.2021.108043) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P170 | sum-product structure in arbitrary finite fields, delta-free constants<br>*Bourgain–Katz–Tao, GAFA 14 (2004)* | 2003 | [Tao, Contrib. Discrete Math. 4 (2009)](https://doi.org/10.55016/ojs/cdm.v4i2.61994); [Tao-Vu, Thm 2.55](https://doi.org/10.1017/CBO9780511755149) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| P171 | Szemerédi–Trotter ε = 1/6 in F_p²<br>*Bourgain–Katz–Tao, GAFA 14 (2004)* | 2003 | [Lewko, arXiv:2609.27023](https://arxiv.org/abs/2609.27023) v3 (2026), Thm 1 (4) (claimed): I(P,L) <= 3(mn)^(2/3) + m + n + mn/p in F_p^2, so eps = 1/6 for every alpha <= 3/2, the exact range where it can hold; independently [Miao–Xie, arXiv:2609.35190](https://arxiv.org/abs/2609.35190) v2, Thm 1.1 (both unrefereed; Lewko's inequality is formalized in Lean) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P174 | Kakeya in R^3 via the discretized sum-product theorem<br>*Bourgain–Katz–Tao, GAFA 14 (2004)* | 2003 | [Katz-Zahl, JAMS 32 (2019)](https://doi.org/10.1090/jams/907); [Wang-Zahl](https://arxiv.org/abs/2502.17655) [arXiv:2502.17655](https://arxiv.org/abs/2502.17655) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P176 | Bourgain-Chang k-fold theorem for real sets<br>*Bourgain–Chang, J. Amer. Math. Soc. 17 (2004)* | 2003 | [Mudgal](https://doi.org/10.1093/imrn/rnae087) [arXiv:2308.04191](https://arxiv.org/abs/2308.04191) with [Gowers-Green-Manners-Tao, Ann. Math. 201 (2025)](https://doi.org/10.4007/annals.2025.201.2.5) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | P227 | few products, many sums over R and C: (0.4')<br>*Bourgain–Chang, J. Anal. Math. 109 (2009)* | 2009 | [Mudgal](https://doi.org/10.1093/imrn/rnae087) [arXiv:2308.04191](https://arxiv.org/abs/2308.04191) and [arXiv:2411.10404](https://arxiv.org/abs/2411.10404) with GGMT | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
