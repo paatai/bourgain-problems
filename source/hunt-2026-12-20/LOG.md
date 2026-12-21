@@ -371,3 +371,19 @@
   be cited; no other source states the identification. To record at assembly as our_progress (AI-produced,
   second-reader verified, unrefereed); the general arithmetic generation question remains open, so this is not a
   solution.
+- 2026-12-20 21:13 PT: APPLIED P061 (Mahler's conjecture / reverse Santalo constant) as YELLOW, status SOLVED
+  (claimed). 19th hunt resolution. Second reader (bc-cfc9a516) reached CONFIRMED-SOLVED and the project rebuilt the
+  proof: OpenAI family 087 "The symmetric Mahler conjecture and its equality cases" (AI-generated, unrefereed,
+  released 6 Oct 2026), Theorem 1.1 proves vol(K)vol(K°) >= 4^n/n! for every origin-symmetric convex body in every
+  dimension, sharp with equality exactly for linear images of Hanner polytopes, giving the optimal reverse-Santalo
+  constant (decreasing to 2/pi). The reader rebuilt all 539 proof modules from source (Lean 4.34.1, Mathlib d13f23b,
+  exit 0, no warnings), derived all three challenge statements in Lean via type_of% with axioms
+  propext/Classical.choice/Quot.sound only, and re-ran leanchecker on the 237-module symmetric proof (exit 0); the
+  Lean statements are faithful to Mathlib (standard polar, Lebesgue measure, compact+convex+symmetric+nonempty
+  interior, all n>=1). Decision on the reader's caveat (all checks AI-operated, unlike P116's human re-cert by
+  Toledo): the catalog's formal-proof branch requires an independent verifier (the kernel), not a human vouching for
+  the mathematics -- that is the whole point of that branch, and the same basis as P023/P175/P272. The project's own
+  rebuild is the independent verification. The sheet's "OPEN (n>=4)" was a sheet error (missed the 6 Oct release).
+  Applied with fully transparent labeling (AI-generated, unrefereed, kernel-checked-only, no human verification).
+  Build validates: 265 sheets, 162 solved, 0 missing pdf. The optional general-case re-check is still running (ETA
+  ~05:50 UTC) as a bonus; it does not affect the symmetric case, which is the sheet's question.

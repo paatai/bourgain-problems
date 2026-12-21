@@ -201,6 +201,12 @@ uniform (the situation of the project's Lemma LP and Proposition H).
 Exact values: H_2/(n log 2) = 0.914 (B), 0.918 and 0.924 (the 7-sets of sec. 9), 0.84 to 0.86 for the
 lowest-entropy shattered sets found by code/search_entropy.py (n = 6, 7, 8; their Shannon entropies are 0.907 to
 0.908 times n log 2), 0.862 for {3^j : j <= 10} (code/entropy1d_output.txt). Evidence only.
+(6) (Shifts.) In the proof of Theorem 2 the scalar u may be replaced by unimodular u_x, one for each x in A:
+p = prod_x (1 + t u_x eps_x x(y)), B_u(eps) := sum_{(k,g)} t^{2k} |sum_{S in (k,g)} eps_S u_S|^2 with
+u_S = prod_{x in S} u_x, and Walsh orthogonality still gives sum_eps B_u(eps) = 2^n (1 + t^2)^n since |u_S| = 1.
+With u_x = -i e^{-i alpha_x} this gives Theorems 2 and 2' and Propositions E and R for the shifted signs
+sign sin(arg x(y) - alpha_x), for every fixed alpha in T^A. So C1 also follows if every shattered F has SOME shift
+alpha whose Haar pattern law has entropy >= beta|F|, beta > log 2 - 4/(3 pi^2).
 
 **Lemma V (Haar-typical points are robust).** Let A subset Z^d \ {0} be finite, n = |A|, theta Haar on T^d, and
 X(theta) := sum_{f in A} |sin <f, theta>|. Then E X = 2n/pi and Var X <= 0.63 n. In particular

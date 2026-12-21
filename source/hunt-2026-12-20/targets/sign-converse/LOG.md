@@ -91,3 +91,11 @@
   Error caught: I first claimed that unbounded |E_D|/D would force entropy ratio < 1/2 + o(1) via the cell bound;
   recomputed, the cell bound gives a ratio bound >= 1 in the whole admissible range (n <= (1/2 + o(1)) D log_2 D),
   so the claim was removed.
+- 05:10-05:25 Shifts: Lewko's Riesz product allows per-coordinate unimodular u_x (Walsh orthogonality only uses
+  |u_S| = 1), so every result of sec. 3 holds for shifted signs sign sin(arg x - alpha_x); recorded as Remark (6).
+  Averaging over alpha: E_alpha sum_e mu^alpha(e)^2 = T(F) := int prod (1 - ||arg gamma||/pi) (exact; return
+  probability of the walk with P(Z=0) = 1/2, P(Z=m) = 2/(pi^2 m^2), m odd). Not written up: the resulting criterion
+  T(F) <= e^{-(log 2 - 0.135) n} is much stronger than (R7), which needs only Q(F) <= e^{-kappa n} for some kappa > 0.
+  Also considered and dropped: cell-based conditional-entropy lower bounds (order elements by size; each new element
+  cuts only a fraction of the previous cells), too weak for sets of comparable elements; "Lemma F robustness" version
+  of Proposition R (witnesses with <= n/16 arguments delta-close to {0, pi}); same spirit, not added.

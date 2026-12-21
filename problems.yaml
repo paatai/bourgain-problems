@@ -709,12 +709,12 @@ problems:
   area: Convex and metric geometry
   year: 1987
   paper: Bourgain–Milman, Invent. Math. 88 (1987)
-  status: OPEN
-  status_label: OPEN (n ≥ 4)
-  our_progress: No progress yet.
-  slug: mahler-conjecture-reverse-santalo-constant
-  pdf: problems/p061-mahler-conjecture-reverse-santalo-constant/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): OpenAI, "The symmetric Mahler conjecture and its equality cases" (openai/math family 087, dated 22 September 2026, released 6 October 2026, AI-generated and unrefereed), Theorem 1.1, proves vol(K)·vol(K°) >= 4^n/n! for every origin-symmetric convex body K in R^n and every n >= 1, with equality exactly for linear images of Hanner polytopes, so the optimal constant in the reverse Santaló inequality vol(K)·vol(K°) >= c^n·vol(B_2^n)^2 is ((4^n/n!)/vol(B_2^n)^2)^{1/n} in dimension n (attained by the cube), decreasing to 2/pi. The Lean 4 proof was rebuilt from source and kernel-checked by this project (all 539 modules exit 0; axioms propext, Classical.choice, Quot.sound only; statements verified faithful to Mathlib), though it is AI-generated, unrefereed, and no human mathematician has verified it.'
 - id: P062
   title: Dimension drop of harmonic measure in R^d, d >= 3
   area: Geometric measure theory

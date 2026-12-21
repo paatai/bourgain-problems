@@ -52,8 +52,8 @@ check is reported. No step of the proof has to change.
 The three most serious issues (none breaks Theorem A):
 1. **Missed prior art and overstated novelty.**
    - Bourgain-Rudnick, GAFA 22 (2012), section 11 (Theorem 6 and Lemma 11.4) already proves the bound
-     ||phi_lambda||_{L^2(Sigma)} <= C_Sigma ||phi_lambda||_2 for every C^2 curve in T^2, for all E = lambda^2
-     outside a density-zero set. The set is those E whose lattice points are lambda^{1-eps}-separated.
+     ||phi_lambda||_{L^2(Sigma)} <= C_Sigma ||phi_lambda||_2 for every C^2 curve in T^2. It does so for every
+     E = lambda^2 whose lattice points are lambda^{1-eps}-separated, which is all E outside a density-zero set.
    - Its proof is the same localization idea: pieces of length lambda^{-rho} with rho in (1/2,1), followed by
      pairwise lattice geometry.
    - CONSTRUCTOR section 5 item 3 says of that paper "No conditional theorem for general curves". That is false.
@@ -65,9 +65,9 @@ The three most serious issues (none breaks Theorem A):
    - Theorem A needs Radomskii's Corollary 1.2 at eps = 1/4, i.e. arcs of length lambda^{3/4}. The geodesic case
      needs only lambda^{1/2} (eps = 1/2, Sarnak's reduction and Huang-Zhang).
    - So for curved pieces, Theorem A's proof stands or falls with the eps = 1/4 case.
-   - Corollary 1.2 rests on OpenAI's AI-produced Lean proof of `jointRadicalBound`. That proof is kernel-checked on
-     standard axioms, but the match between the Lean statement and Radomskii's Proposition 1.1 is checked by human
-     reading only (mine, section 5.2, and the second reader's), not by machine.
+   - Corollary 1.2 rests on OpenAI's Lean formalization of `jointRadicalBound` (openai/math). That proof is
+     kernel-checked on standard axioms, but the match between the Lean statement and Radomskii's Proposition 1.1 is
+     checked by human reading only (mine, section 5.2, and the second reader's), not by machine.
    - B is ineffective.
    - None of this is an error, but a GREEN disk would be conditional on that preprint.
 3. **The numerics reported for Lemma 1 are inconsistent.**
@@ -114,7 +114,8 @@ arc of length at most lambda^{3/4}.
 
 ## 2. Does it answer the sheet's question?
 
-The sheet (problem.tex, "Verbatim quotation", from Bourgain-Rudnick, C. R. Math. 347 (2009), arXiv:0907.4824):
+The sheet (problem.tex, "Verbatim quotation", from Bourgain-Rudnick, C. R. Math. 347 (2009), arXiv:0907.4824; TeX
+markup simplified):
 
 > "In [BGT] it is observed that for the flat torus M = T^2, (BGT all) can be improved to
 > ||phi_lambda||_{L^2(Sigma)} << lambda^eps ||phi_lambda||_{L^2(M)}, for all eps > 0 [(torus epsilon)] due to the
@@ -325,7 +326,7 @@ K = lambda and K = 4 lambda (`a3_*.out`).
     width 2^k/L) needs only lambda^{1/2}, i.e. eps = 1/2, the scale in Sarnak's reduction.
   - So at K = 0 Theorem A is a weaker deduction (more arithmetic input) with the same conclusion. That is
     consistent, not contradictory. Section 3.8(c) and item 7 of section 6 say so correctly.
-  - The converse does not hold. This proof cannot derive Theorem A for curved pieces from the eps = 1/2 statement:
+  - Conversely, this proof does not derive Theorem A for curved pieces from the eps = 1/2 statement alone:
     with pieces of length delta ~ (lambda K)^{-1/2}, the arcs are about lambda^{3/4} long at the first dyadic scale.
     See issue 2.
 - B-R 2009 Theorem 1 (nonvanishing curvature, d = 2). Theorem A's upper bound for such curves, with a constant
@@ -510,8 +511,9 @@ should be corrected.
 ## 6. Verdict
 
 **VALID WITH MINOR FIXES. AUDIT PASSED:** there is no gap, and the constant genuinely depends only on (L, K). The
-proof of Theorem A (S1-S16) is complete and correct, conditional only on Radomskii's Corollary 1.2 at eps = 1/4,
-which the user instructed me to treat as a solid input and which I checked at the statement level (S13, 5.1, 5.2).
+proof of Theorem A (S1-S16) is complete and correct, conditional only on Radomskii's Corollary 1.2 at eps = 1/4.
+Following the second reader's report relayed to this audit, that corollary is treated as a solid input. I checked it
+at the statement level and checked its constant bookkeeping (S13, 5.1, 5.2).
 
 Fixes required before the result is recorded (none touches the proof):
 - **F1 (literature, sections 0 and 5).**

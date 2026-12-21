@@ -13,9 +13,10 @@
    proves Q_{l,r}(b/c) != 0.  Every pair (l,r) with residue 0 is printed; such pairs must then be
    examined exactly (they include the true zeros).
 
-   Usage: census_modp b c L [dump]
-     prints "ZERO l r n" for every 0 <= r <= l <= L with residue 0 (n = l - r >= 1),
-     and with dump > 0 prints "VAL l r residue" for all l <= dump (used for cross-checking).
+   Usage: census_modp b c L [dump [r]]
+     prints "ZERO l r n" for every 0 <= r <= l <= L with residue 0 (n = l - r >= 1);
+     with dump > 0 prints "VAL l r residue" for all l <= dump (used for cross-checking);
+     with dump = -1 and a fifth argument r prints "VAL l r residue" for r <= l <= L (spot checks).
    Compile: gcc -O2 -fopenmp -o census_modp census_modp.c
 */
 #include <stdio.h>
@@ -53,6 +54,20 @@ int main(int argc, char **argv) {
         if (mulm(inv[i], (u64)i) != 1) { fprintf(stderr, "inverse table error at %ld\n", i); return 2; }
     u64 y = mulm((u64)b % P, powm((u64)c % P, P - 2));
     long nzero = 0;
+    if (dump == -1 && argc > 5) {
+        long r = atol(argv[5]);
+        u64 q0 = 0, q1 = 1;
+        printf("VAL %ld %ld %llu\n", r, r, q1);
+        for (long l = r; l < L; l++) {
+            long n = l - r;
+            u64 A = mulm((u64)(2 * (2 * l + 1)) % P, (n & 1) ? y : 1);
+            u64 B = (u64)(4 * (l + r)) % P;
+            u64 q2 = mulm(subm(mulm(A, q1), mulm(B, q0)), inv[n + 1]);
+            printf("VAL %ld %ld %llu\n", l + 1, r, q2);
+            q0 = q1; q1 = q2;
+        }
+        return 0;
+    }
     if (dump > 0) {
         for (long r = 0; r <= dump; r++) {
             u64 q0 = 0, q1 = 1;
