@@ -192,3 +192,16 @@
   Lean proof. Recorded partials P101/P102/P105/P225/P312 and sheet notes (P341 withdrawn, P412 maybe revert to OPEN,
   P399/P402 outdated) for assembly. Clarified that the Lambda(4) question is catalog item P158 (stays open at p<4),
   not a missing item.
+- 2026-12-20 20:25 PT: Two more applied (red -> yellow), 15 resolutions now: P116 (Rokhlin's multiple-mixing problem
+  for a single transformation -- OpenAI family 145, the second reader closed the earlier "definition holes" concern by
+  tracing the re-certification history) and P050 (Bourgain's 1986 planar-triangle problem -- Hexagon note contributed
+  by Durcik with a Palomar Lean proof; the n-simplex analogue for n>=3 was never Bourgain's question and stays open).
+  Fixed a systematic cosmetic bug the P050 reader found: 24 status labels carried a doubled trailing "(claimed)" from
+  the old generate_collection.py [claimed] handling; stripped them all (commit bd7f3c7). The P358 attack (influential
+  coalitions) finished as a PARTIAL-CLAIM: an unconditional equivalence reducing the fixed-beta question to a
+  Kahn-Kalai boosting statement, with conditional consequences only -- the author flags the main theorem as possibly
+  folklore-level, so it is a sheet note at assembly, no disk change. High-value lead from the M2 formal-results
+  mapper: P277 (Sarnak via Chowla) has a same-toolchain route to an UNCONDITIONAL formal Chowla -- Sernau's
+  Sutherland-checked grh-lean and Vojdanovski's ordinary-chowla share Lean/Mathlib pins and the GRH premise matches
+  word-for-word, so only two restatements and one joint build are needed; queued as a constructor task for when the
+  machine load drops.

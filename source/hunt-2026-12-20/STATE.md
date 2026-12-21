@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 20:27 PT.
+Last updated: 2026-12-20 20:33 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -118,6 +118,9 @@ P101/P102/P105/P225 partial). L03 interim (P231 CONSTRUCTOR done -> audit). L07b
 claimed with Lean). L03, L07b and mappers M1-M3 still running.
 
 ## Status changes so far
+- P116: APPLIED 20:32 PT, red -> yellow, SOLVED (claimed): Rokhlin multiple mixing, OpenAI family 145 Thm 1.1.
+- P050: APPLIED 20:32 PT, PARTIALLY SOLVED -> yellow, SOLVED (claimed): Hexagon 2611.00302 (Durcik) + Palomar Lean
+  for Bourgain's planar triangle question (n-simplices n>=3 not Bourgain's question, open).
 - P117: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed): Falconer distance conjecture d/2 all dims, two human
   proofs (arXiv:2611.14867, arXiv:2611.13789) + OpenAI family 073, Comparator-replayed.
 - P232: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed): Radomskii arXiv:2612.26799 Cor 1.2.
@@ -190,7 +193,9 @@ claimed with Lean). L03, L07b and mappers M1-M3 still running.
 - No catalog item: Lewko hexagon:2612.04943 (O(s log N) random DFT rows give RIP). M2 to check.
 - P380 (already SOLVED claimed): Lewko PALOMAR-2026-10-09-000004 adds an explicit construction with a Lean proof -> enrich solution text.
 - P251 sheet: add Ford-Kutzarova-Shakan arXiv:2108.01794 (Acta Math. Hungar. 2022) reference.
-- SHEET ERRORS (doubled "(claimed)"): P036 status_label and problems.yaml line ~4778 "...preprints) (claimed)"; P050 "(claimed) (claimed)". Strip the duplicate.
+- DONE 20:33 PT: stripped the doubled trailing "(claimed)" from 24 status_labels (commit bd7f3c7). ROOT CAUSE for assembly:
+  OPEN_STATUS.md (5 Dec master table) has rows like "... (claimed) [claimed]" and scripts/generate_collection.py status_label()
+  turns "[claimed]" into a second "(claimed)". We do NOT run generate_collection.py, so fix the source rows if it is ever rerun.
 - P028 (from P023 reader): converse reduces to "every sign-shattered finite set is a union of <=K quasi-independent sets"; still open. P370 "what remains" text outdated (psi_2 = Sidon for characters).
 - P373/P375 sheet "what remains" text is stale -> update per lit/L08.md, lit/L12.md.
 - P040 sheet (from L15): add Albiac-Ansorena Addendum (Positivity 26 (2022) No. 78, refereed), drop Problem 11.1 from "what remains".

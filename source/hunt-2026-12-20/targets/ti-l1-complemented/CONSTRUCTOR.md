@@ -23,9 +23,10 @@ $L^1_\Lambda$ is complemented iff $1_\Lambda$ is a Fourier-Stieltjes transform (
 | T1 | If $L^1_\Lambda(G)$ is a GT space (e.g. isomorphic to $L^1(G)$), then $\Lambda$ is quasi-Cohen: some $\mu\in M_\Lambda(G)$ has $\widehat\mu\ge1$ on $\Lambda$. Any compact abelian $G$. | KNOWN IN SUBSTANCE (Lefevre-Li 2001, Thm 2.1, (iii)$\Rightarrow$(i), for metrizable $G$); proof given, no metrizability needed |
 | C1.1 | Problem 5 has a positive answer for every $\Lambda$ that is not quasi-Cohen. Every counterexample is quasi-Cohen and not Cohen. Infinite Riesz sets are not quasi-Cohen. | PROVED (from T1) |
 | P2.1, P2.5 | Finite-subgroup test: quasi-Cohen with constant $C$ implies $\lvert\Lambda\cap F\rvert\le C\,\theta(\Lambda\cap F)$ for every finite subgroup $F\subset\Gamma$ ($\theta$ = Nikolskii constant); circle version with de la Vallee Poussin kernels. | PROVED (elementary) |
-| T3 | **Radial sets in the Cantor group.** For $\Lambda_D=\{w_S:\lvert S\rvert\in D\}$: $L^1_{\Lambda_D}$ is GT iff it is complemented iff $\Lambda_D$ is in the coset ring iff $D\cap2\mathbb N_0\in\{\emptyset,\{0\},2\mathbb N_0\setminus\{0\},2\mathbb N_0\}$ and $D\cap(2\mathbb N_0+1)\in\{\emptyset,2\mathbb N_0+1\}$. So Problem 5 has a positive answer for all radial $\Lambda$. | PROVED (uses T1 and Kalton-Pelczynski Thm 3.1 + Cor 4.4) |
+| T3 | **Radial sets in the Cantor group.** For $\Lambda_D=\{w_S:\lvert S\rvert\in D\}$: $L^1_{\Lambda_D}$ is GT iff it is complemented iff $\Lambda_D$ is in the coset ring iff $D\cap2\mathbb N_0\in\{\emptyset,\{0\},2\mathbb N_0\setminus\{0\},2\mathbb N_0\}$ and $D\cap(2\mathbb N_0+1)\in\{\emptyset,2\mathbb N_0+1\}$. So Problem 5 has a positive answer for all radial $\Lambda$. The same holds in $\{-1,1\}^I$ for any infinite $I$ (Remark 3.6). | PROVED (uses T1 and Kalton-Pelczynski Thm 3.1 + Cor 4.4) |
 | T4 | **Product sets** $A^{(\mathbb N)}\subset\bigoplus\widehat H$ with $0\in A$, $A$ not a subgroup (more generally $\prod A_n$ with $\sum\log(\lvert A_n\rvert/\theta(A_n))=\infty$) are not quasi-Cohen, so their $L^1$ spaces are not GT. | PROVED |
 | T5 | **Random sets** (independent inclusion with probability $p\in(0,1)$) in a countable locally finite $\Gamma$, or in $\mathbb Z$, are almost surely not quasi-Cohen, so $L^1_\Lambda$ is a.s. not GT. | PROVED |
+| T6 | **Fourier-uniform sets in $\mathbb Z$**: if $\sup_t\lvert\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e^{int}\rvert=o(L)$ for some $\delta\in(0,1)$, then $\Lambda$ is not quasi-Cohen. Example: $\{n:\{n^2\alpha\}<\beta\}$, $\alpha$ irrational. | PROVED |
 | N | Exact checks: Muntz distance formula; Nikolskii constants in Examples 2.4; mod-3 kernel (Example 2.5); finite de Finetti bound (Lemma 3.2). | NUMERICAL (exact arithmetic) |
 
 No counterexample was found. What remains open of Problem 5 is exactly the class of quasi-Cohen sets that are not
@@ -453,7 +454,7 @@ Theorem 4 shows that none of these is a counterexample.
 
 ---------------------------------------------------------------------------------------------------------------
 
-## 6. Theorem 5: random sets
+## 6. Theorems 5 and 6: random and Fourier-uniform sets
 
 **Theorem 5** [PROVED]. Fix $p\in(0,1)$.
 (a) Let $\Gamma$ be a countable abelian group that is the union of finite subgroups $F_1\subsetneq F_2\subsetneq\cdots$ (for
@@ -483,6 +484,54 @@ $\lvert\Lambda\cap F_N\rvert\ge c\lvert F_N\rvert$ and $\inf\{\lVert\Phi\rVert_\
 quasi-Cohen. By the last part of Proposition 2.1, the second condition holds if
 $\lvert\Lambda\cap F_N\rvert\le(1-c)\lvert F_N\rvert$ and $\max_{x\notin F_N^\perp}\lvert D_{\Lambda\cap F_N}(x)\rvert=o(\lvert F_N\rvert)$ (Fourier uniformity).
 
+### 6.1 Fourier-uniform sets in $\mathbb Z$
+
+**Theorem 6** [PROVED]. Let $\Lambda\subset\mathbb Z$ and $\delta\in(0,1)$, and suppose
+$$\varepsilon(L):=\frac1L\sup_{t\in\mathbb R}\Bigl\lvert\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e^{int}\Bigr\rvert\longrightarrow0\qquad(L\to\infty).$$
+Then $\Lambda$ is not quasi-Cohen (for $G=\mathbb T$). Hence $L^1_\Lambda(\mathbb T)$ is not GT, not isomorphic to $L^1$, and Problem 5
+has a positive answer for $\Lambda$. The hypothesis holds for $\Lambda=\{n\in\mathbb Z:\{n^2\alpha\}<\beta\}$ whenever $\alpha$ is irrational and
+$\beta\in(0,1)$, with $\delta=\beta$ (Example 6.1).
+
+*Proof.* Taking $t=0$: $\lvert\Lambda\cap[-M,M]\rvert\ge\delta(2M+1)-M\varepsilon(M)$. Let $L=2M$ and
+$\Phi=(1-\delta)^{-1}\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e_n$. Then $\widehat\Phi(n)=1$ for $n\in\Lambda\cap[-L,L]$ and
+$\lVert\Phi\rVert_\infty\le(1-\delta)^{-1}L\varepsilon(L)$, so $\theta(\Lambda\cap[-2M,2M])\le(1-\delta)^{-1}2M\varepsilon(2M)$ by Proposition 2.1.
+If $\Lambda$ were quasi-Cohen with constant $C$, Proposition 2.5 would give
+$\delta(2M+1)-M\varepsilon(M)\le3C(1-\delta)^{-1}2M\varepsilon(2M)$ for all $M$. Dividing by $M$ and letting $M\to\infty$ gives
+$2\delta\le0$, a contradiction. The rest follows from Corollary 1.1. $\square$
+
+**Lemma 6.2 (van der Corput)** [PROVED; classical]. Let $a\in\mathbb R$ with $2a\notin\mathbb Q$. Then
+$\sup_{\tau\in\mathbb R}\lvert\sum_{\lvert n\rvert\le L}e(an^2+n\tau)\rvert=o(L)$, where $e(x)=e^{2\pi ix}$.
+
+*Proof.* Let $S$ be the sum. Writing $n=m+h$,
+$$\lvert S\rvert^2=\sum_{\lvert h\rvert\le2L}e(ah^2+h\tau)\sum_{m\in I_h}e(2ahm),$$
+where $I_h=\{m:\lvert m\rvert\le L,\ \lvert m+h\rvert\le L\}$ is a set of at most $2L+1$ consecutive integers. A geometric sum over
+consecutive integers satisfies $\lvert\sum_me(\vartheta m)\rvert\le\min(\#,1/\lvert\sin\pi\vartheta\rvert)\le\min(\#,1/(2\lVert\vartheta\rVert))$, with
+$\lVert\cdot\rVert$ the distance to $\mathbb Z$. So
+$$\lvert S\rvert^2\le W(L):=\sum_{\lvert h\rvert\le2L}\min\bigl(2L+1,\ 1/(2\lVert2ah\rVert)\bigr),$$
+which does not depend on $\tau$. Fix $\eta\in(0,1/2)$. Since $2a$ is irrational, $(2ah)_h$ is equidistributed mod 1 (Weyl), so the
+number of $h\in[-2L,2L]$ with $\lVert2ah\rVert<\eta$ is $(4L+1)(2\eta+o(1))$. These $h$ contribute at most
+$(4L+1)(2\eta+o(1))(2L+1)$ to $W(L)$, and the other $h$ at most $(4L+1)/(2\eta)$. Hence
+$\limsup_LW(L)/L^2\le16\eta$ for every $\eta$, so $W(L)=o(L^2)$. $\square$
+
+**Example 6.1** [PROVED]. Let $\alpha\notin\mathbb Q$, $\beta\in(0,1)$, $x_n=\{n^2\alpha\}$, $I=[0,\beta)\subset\mathbb R/\mathbb Z$ and
+$\Lambda=\{n:x_n\in I\}$. Then $\varepsilon(L)\to0$ with $\delta=\beta$.
+
+*Proof.* Fix $\eta\in(0,\min(\beta,1-\beta)/2)$. Let $\varphi$ be the continuous 1-periodic function equal to $1$ on
+$[\eta,\beta-\eta]$ and to $0$ on $[\beta+\eta,1-\eta]$, and linear on $[-\eta,\eta]$ (from $0$ to $1$) and on $[\beta-\eta,\beta+\eta]$
+(from $1$ to $0$). Then $\int_0^1\varphi=\beta$. Let $\psi$ be the sum of the two 1-periodic tents of height $1$ and half-width
+$\eta$ centred at $0$ and at $\beta$; then $\int_0^1\psi=2\eta$ and $\lvert1_I-\varphi\rvert\le\psi$ pointwise. (For $x\in(-\eta,0)$:
+$\lvert1_I-\varphi\rvert=(x+\eta)/(2\eta)\le(x+\eta)/\eta=\psi(x)$; for $x\in[0,\eta)$: $\lvert1_I-\varphi\rvert=(\eta-x)/(2\eta)\le\psi(x)$; the same at
+$\beta$; elsewhere $1_I=\varphi$.) By Fejer's theorem choose trigonometric polynomials $P,R$ with $\lVert\varphi-P\rVert_\infty\le\eta$ and
+$\lVert\psi-R\rVert_\infty\le\eta$; then $\lvert\widehat P(0)-\beta\rvert\le\eta$ and $\widehat R(0)\le3\eta$. For $\lvert c_n\rvert\le1$,
+$$\Bigl\lvert\sum_{\lvert n\rvert\le L}(1_I(x_n)-\beta)c_n\Bigr\rvert\le\Bigl\lvert\sum_n(P(x_n)-\widehat P(0))c_n\Bigr\rvert+2\eta(2L+1)+\sum_n\bigl(R(x_n)+\eta\bigr).$$
+Since $e(jx_n)=e(jn^2\alpha)$,
+$\sum_n(P(x_n)-\widehat P(0))c_n=\sum_{j\ne0}\widehat P(j)\sum_ne(jn^2\alpha)c_n$ and
+$\sum_nR(x_n)=(2L+1)\widehat R(0)+\sum_{j\ne0}\widehat R(j)\sum_ne(jn^2\alpha)$. Both $j$-sums are finite. Take $c_n=e^{int}$. By Lemma 6.2
+with $a=j\alpha$, each inner sum is $o(L)$ uniformly in $t$. Hence $\limsup_L\varepsilon(L)\le(2+3+1)\cdot2\eta=12\eta$ for every $\eta$. $\square$
+
+*Remark.* Linear Bohr sets $\{n:\{n\alpha\}<\beta\}$ do not satisfy the hypothesis of Theorem 6: the sum has peaks of size
+$\asymp L$ at $t\in2\pi\alpha\mathbb Z$. I do not know whether they are quasi-Cohen.
+
 ---------------------------------------------------------------------------------------------------------------
 
 ## 7. What this does and does not settle
@@ -490,12 +539,13 @@ $\lvert\Lambda\cap F_N\rvert\le(1-c)\lvert F_N\rvert$ and $\max_{x\notin F_N^\pe
 **Settled (positive answer to Problem 5):**
 - every $\Lambda$ that is not quasi-Cohen, for every compact abelian $G$ (Corollary 1.1). This rests on Theorem 1,
   which is known in substance (Lefevre-Li 2001). What is new here is reading it as a reduction of Problem 5;
-- all radial $\Lambda$ in the Cantor group (Theorem 3), including sets such as $\lvert S\rvert\equiv0\bmod3$ (Example 2.5), to
+- all radial $\Lambda$ in the Cantor group, and in $\{-1,1\}^I$ for any infinite $I$ (Theorem 3, Remark 3.6), including sets such as $\lvert S\rvert\equiv0\bmod3$ (Example 2.5), to
   which the $c_0$ argument of Lemma 3.4 does not apply and where the obstruction used is "not quasi-Cohen". In this
   class, GT, complementation and membership in the coset ring coincide. I did not find Theorem 3 in the literature I
   could access;
 - all product sets $A^{(\mathbb N)}$ with $0\in A$ not a subgroup, and more general products (Theorem 4);
-- almost every random set, in the Cantor group and in $\mathbb Z$ (Theorem 5).
+- almost every random set, in the Cantor group and in $\mathbb Z$ (Theorem 5);
+- Fourier-uniform sets of density in $(0,1)$ in $\mathbb Z$, for example $\{n:\{n^2\alpha\}<\beta\}$ with $\alpha$ irrational (Theorem 6).
 
 **Not settled:**
 - Problem 5 itself. By Corollary 1.1, the open part is exactly: *if $\Lambda$ is quasi-Cohen but not Cohen, can
@@ -539,4 +589,5 @@ appear there.
   the reformulation in `NOTE.md`, never in a proof); Drury 1970; Pisier's CBMS book.
 - Standard tools used without a specific reference: Hahn-Banach, Riesz representation, Pietsch domination theorem,
   Stone-Weierstrass, Cauchy's determinant, Hoeffding's inequality, Borel-Cantelli, the isomorphism of $L^1$ of a
-  separable non-atomic probability space with $L^1[0,1]$.
+  separable non-atomic probability space with $L^1[0,1]$, Fejer's theorem (uniform convergence of Fejer means of
+  continuous functions), Weyl's equidistribution theorem for $(h\vartheta)_h$, $\vartheta$ irrational.
