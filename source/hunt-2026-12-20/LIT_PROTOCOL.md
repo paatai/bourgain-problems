@@ -77,7 +77,7 @@ RESOLVED-PREPRINT and SHEET ERROR item first, with the exact theorem and the lin
 Keep downloaded papers, arXiv sources and text extracts only in a `refs/` subfolder of your own folder
 (for literature workers: `lit/refs/`). They are not committed (see `.gitignore`).
 
-## Update 21 December 2026, 03:40 UTC: AI-produced results with Lean proofs
+## Update 21 December 2026, 03:28 UTC: AI-produced results with Lean proofs
 The earlier line saying that RH for other L-functions is not covered is out of date. See the source list in
 `MAPPING_PROTOCOL.md`: the Alpoge-Anonymous-Claude statements (verified by Sutherland; they include abc, Vojta,
 Bombieri-Lang, ERH for Dedekind zeta functions, Artin holomorphy, Erdos-Szemeredi and Skolem), Sernau's abc-lean, and
