@@ -288,3 +288,16 @@
   LITERATURE.md for assembly. M3's own new observation: a Cayley-graph reduction for P337 (Alon-Bourgain Hamilton
   cycles), launched for verification as bc-76e62647. Flag: Goel Hexagon 2612.05101v1 claims GRH for elliptic curves
   with NO formal proof -- extraordinary, unverified, will NOT be used.
+- 2026-12-20 20:44 PT: Three more: P277/P281 reader's final message confirms CONFIRMED-SOLVED (claimed) (no new action
+  -- rebuild audit bc-43a17406 already launched and holding; noted the P281 rank-one reasoning: Bourgain's one-sided
+  symbolic model is zero-entropy so Sarnak-for-continuous-maps covers all rank-one/Ornstein-type maps). P415 (Rudin
+  square-count): CONFIRMED-PARTIAL, NOT yellow -- Cheng (alphaXiv 2612.bcg, large N via Sutherland-checked OpenAI
+  sharp_higher_abc, derivation unformalized) plus Smith's Lean (6..156 and N>=17877) leave the middle range 157..17876
+  with no checked source; the sheet's own openness citation (GeWu) is stale; PARTIALLY SOLVED (claimed), half-disk at
+  assembly. L03 sweep (interim) re-surfaced Yi Han's P319 Poisson-statistics paper as a lead, but the original P319
+  reader already evaluated exactly that paper AND rebuilt its Lean (3 standard axioms) and returned CONFIRMED-PARTIAL
+  (Han proves the IDS-unfolded Poisson limit for all lambda!=0, but Bourgain's literal linear-scale statement needs
+  IDS differentiability with positive finite density at every bulk energy, which is not established) -- so the lead is
+  already covered, no duplicate reader. L03 also flags P262 (absolute continuity of the Anderson-Bernoulli Furstenberg
+  measure, Paik-Shmalo Zenodo): AI-produced with no proof assistant, from a 596-repo AI paper mill
+  (Shmalo/yspennstate) -- NO CHANGE, the L03 sweeper is doing a hostile first read.
