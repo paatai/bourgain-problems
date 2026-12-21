@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171 (21 December: unrefereed 2026 preprints, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205 (21 December: unrefereed 2026 preprints, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -2342,12 +2342,12 @@ problems:
   area: Harmonic analysis
   year: 2006
   paper: Bourgain–Kozma, JEMS 9 (2007)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: hearing-winding-number-w-p-p-all-p
-  pdf: problems/p205-hearing-winding-number-w-p-p-all-p/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (negative; claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'H. Tao and W. Zou, arXiv:2612.23661 v1 (15 Dec 2026, unrefereed; ChatGPT-assisted, authors responsible), Theorem 1.2 (ii) with p = q: the Fourier moduli determine the winding number in W^(1/p,p)(T, S^1) if and only if p <= 3; their Theorem 1.1 (alpha = 1/3) gives continuous f, g in C^(0,1/3) included in every W^(1/p,p), p > 3, with |hat f(n)| = |hat g(n)| for all n, deg f = 1 and deg g = 0, so the answer is negative for every p > 3 (claimed)'
 - id: P206
   title: Pauli partners with hat f = +- hat g and different winding numbers
   area: Harmonic analysis
