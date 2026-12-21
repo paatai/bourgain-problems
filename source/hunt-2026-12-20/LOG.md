@@ -220,3 +220,14 @@
   joint-radical bound. It also flagged that the hard geodesic case of Bourgain-Rudnick's conjecture is essentially the
   same Radomskii bound, which our P231 Theorem A should subsume -- forwarded to the P231 auditor. P256 (nodal-arc
   width) may now be unconditional; queued as a candidate.
+- 2026-12-20 20:30 PT: M2 (the PDE/dynamics formal-results mapper) finished all 98 of its problems and surfaced a
+  high-value route to Sarnak's Mobius disjointness conjecture (P277): a formal Lean proof of Chowla conditional on
+  Dirichlet GRH (Vojdanovski, Palomar) plus the Sutherland-checked formal GRH (Sernau's grh-lean, same toolchain),
+  combined through the refereed implication "(Chowla) implies (Sarnak)" (El Abdalaoui-Kulaga-Przymus-Lemanczyk-de la
+  Rue, DCDS 2017). The two Lean developments share the GRH premise word-for-word, so only a two-declaration refactor
+  and one joint build are needed for a single unconditional Chowla term. I accepted M2's offer to do that build
+  (mindful of the heavy machine load); once the term compiles with only standard axioms, an independent second reader
+  will rebuild it and confirm the refereed lift before any disk change. P281 is a corollary of the same chain. Also
+  recorded two formal-upgrade partials (P062 harmonic-measure dimension drop, P426 Furstenberg-Bergelson-Leibman
+  pointwise convergence) and one gap: P115 (rank-one maps with absolutely continuous spectrum) was never assigned to a
+  sweep batch, so it needs a quick reader when load allows.

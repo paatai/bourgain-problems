@@ -48,19 +48,23 @@ def rational_roots(l, r):
 
 if __name__ == '__main__':
     L = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+    L0 = int(sys.argv[2]) if len(sys.argv) > 2 else 1
     t0 = time.time()
     rows = []
-    for l in range(1, L + 1):
-        for r in range(0, l + 1):
-            if (l - r) // 2 < 1:
-                continue
-            for (b, c, e) in rational_roots(l, r):
-                rows.append((l, r, b, c, e))
-    with open(f'../out/rational_roots_L{L}.txt', 'w') as fo:
-        fo.write(f"# all rational roots y0=b/c of Q~_(l,r), 0<=r<=l<={L}, M=floor((l-r)/2)>=1; columns: l r M b c multiplicity\n")
-        for (l, r, b, c, e) in rows:
-            fo.write(f"{l} {r} {(l-r)//2} {b} {c} {e}\n")
-    print(f"L={L}: {len(rows)} rational roots found in {time.time()-t0:.1f}s")
+    with open(f'../out/rational_roots_L{L0}-{L}.txt' if L0 > 1 else f'../out/rational_roots_L{L}.txt', 'w') as fo:
+        fo.write(f"# all rational roots y0=b/c of Q~_(l,r), 0<=r<=l, {L0}<=l<={L}, M=floor((l-r)/2)>=1; columns: l r M b c multiplicity\n")
+        for l in range(L0, L + 1):
+            for r in range(0, l + 1):
+                if (l - r) // 2 < 1:
+                    continue
+                for (b, c, e) in rational_roots(l, r):
+                    rows.append((l, r, b, c, e))
+                    fo.write(f"{l} {r} {(l-r)//2} {b} {c} {e}\n")
+            fo.flush()
+            if l % 50 == 0:
+                print(f"  done l={l}, {time.time()-t0:.0f}s", flush=True)
+        fo.write(f"# completed: l from {L0} to {L}\n")
+    print(f"L={L0}..{L}: {len(rows)} rational roots found in {time.time()-t0:.1f}s")
     big = [(l, r, b, c) for (l, r, b, c, e) in rows if (l - r)//2 >= 2]
     print(f"with M>=2: {len(big)}")
     for row in big[:60]:

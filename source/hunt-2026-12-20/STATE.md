@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 20:38 PT.
+Last updated: 2026-12-20 20:42 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -117,7 +117,7 @@ energy conjecture AI-generated; quasi-periodic leads). L01 (P106/P109/P151 resol
 candidates; P020/P087 partial; P028 AUDIT FLAG), L15 (P030 resolved-preprint candidate; P040 sheet error; P031/P035
 partial). L04 done (P382 sheet error = reader running; P341 withdrawn; P412 maybe revert to OPEN), L05 done (P232 applied;
 P101/P102/P105/P225 partial). L03 interim (P231 CONSTRUCTOR done -> audit). L07b interim (P312 rational/Kim-Koberda
-claimed with Lean). L03, L07b and mappers M1-M3 still running.
+claimed with Lean). L03, L07b, M1 and M3 still running; M2 DONE (all 98 mapped) and now running the P277 joint build.
 
 ## Status changes so far
 - P030 (FAMOUS): APPLIED 20:38 PT, red -> yellow, SOLVED (negative; claimed; unrefereed; audited by this project):
@@ -196,6 +196,8 @@ claimed with Lean). L03, L07b and mappers M1-M3 still running.
 ## Assembly notes (cross-batch, apply at ~17:30 PT Mon)
 - Lambda(4)/K_4 of the squares: the catalog item is P158, which stays OPEN (all 2026 results -- Lewko arXiv:2612.14190,
   Demeter arXiv:2612.12411, Wang-Xiong arXiv:2612.14403 -- are at p=4, K_4 ~ (log N)^{1/4}; P158 asks p<4, untouched). NO item to add.
+- UNSWEPT PROBLEM: P115 (rank-one maps with a.c. spectrum) is in no batch list; openai/math 144 bears on its motivation
+  only. Give it a quick reader when load drops.
 - POSSIBLE MISSING ITEM: Chang's energy question for squares (Cilleruelo-Granville Conj 4), answered by Zheng Hexagon 2612.02350. M2 to check.
 - No catalog item: Lewko hexagon:2612.04943 (O(s log N) random DFT rows give RIP). M2 to check.
 - P380 (already SOLVED claimed): Lewko PALOMAR-2026-10-09-000004 adds an explicit construction with a Lean proof -> enrich solution text.
