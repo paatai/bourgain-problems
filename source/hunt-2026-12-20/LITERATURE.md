@@ -44,3 +44,7 @@ A literature resolution is applied to the catalog only after a second reader con
 | P406 | NEW PARTIAL: part of the range | Cen-Gao-Zhang-Zhang, arXiv:2610.21730, Thm 6.1 (human, unrefereed); the rest only in an unverified AI note | not needed (no disk change) | sheet at assembly |
 | P418 | dimension-free weak (1,1) for Euclidean balls (lead from L14) | Wang-Yu-Zhang-Zhang-Zhao, arXiv:2612.15441 v3, Thm B | L10 checking | no |
 | P338 | curved Kakeya/Nikodym sets of full dimension under Bourgain's condition (lead from L11) | He-Jian, arXiv:2612.20861 | L10 checking | no |
+| P232 | Cilleruelo-Granville Conjecture 14: O_eps(1) lattice points on arcs of length R^(1-eps) | Radomskii, arXiv:2612.26799 v1, Cor. 1.2 (human author, unrefereed); only deep input OpenAI's Lean theorem LinearForms.jointRadicalBound (Vojta development, checked by Sutherland 15 Dec 2026) | running | no |
+| P315 | N_{F,C} >> lambda, via B_lambda = O(1) and Bourgain-Rudnick Thm 1.1 | Radomskii as for P232; Bourgain-Rudnick, Israel J. Math. 207 (2015) | running (with P232) | no |
+| P316 | int_C |F| >> ||F||_2, via B_lambda = O(1), Bourgain-Rudnick Thm 1.3 and the L^2 lower bound | as for P315 | running (with P232) | no |
+| P231 | uniform L^2 restriction for all smooth curves on T^2 (our own TT* deduction from Radomskii's Cor. 1.2) | L03; write-up in targets/uniform-l2-restriction-curves/ | hostile audit and blind reconstruction (not a literature resolution) | no |

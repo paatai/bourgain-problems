@@ -45,3 +45,11 @@
   P406 recorded as new partial progress (Cen-Gao-Zhang-Zhang arXiv:2610.21730; sheet update only). Leads for P338
   (He-Jian arXiv:2612.20861) and P418 (arXiv:2612.15441 Theorem B) sent to L10. Shared dumps from L05 (Palomar
   registry, Hexagon, arXiv math listings since 1 Nov) sent to all literature and mapping workers.
+- 2026-12-20 19:35 PT: L03 reported A. Radomskii, "Lattice points on short arcs and divisors in short intervals",
+  arXiv:2612.26799 (16 Dec 2026, human author, unrefereed): the Cilleruelo-Granville conjecture (O_eps(1) lattice
+  points on arcs of length R^(1-eps)), deduced in two pages from OpenAI's Lean theorem LinearForms.jointRadicalBound,
+  which lies in the Vojta development checked by Sutherland. Consequences through Bourgain-Rudnick (Israel J. Math.
+  2015): P315 and P316; and, by a short argument written by L03, P231. Second reader launched for P232, P315 and
+  P316 (it re-checks the Lean statement independently). P231 is our deduction, so it goes to a hostile audit and a
+  blind reconstruction once L03's write-up is complete. Radomskii's other claims (Ruzsa's divisor conjecture,
+  Gabdullin's conjecture, L^4 bounds for short-interval quadratic frequencies) sent to L05, L10, M1 and M3.

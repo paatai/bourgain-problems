@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:32 PT.
+Last updated: 2026-12-20 19:35 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -59,6 +59,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P175 (Alpoge-Anonymous-Claude and Sernau Lean statements): bc-09fa505d-cd22-5f19-bf5b-d053896d4627
 - P054 and P404 (Wang arXiv:2612.20851, with audit of the core estimate): bc-b008efd6-796c-5340-867f-05b90c33503e
 - P106 (scope question, arXiv:2609.18670): bc-993e7b9b-13a9-5866-bbd9-05410e6b00ce
+- P232, P315, P316 (Radomskii arXiv:2612.26799 + Bourgain-Rudnick 2015; re-checks the Lean input): bc-b606b841-9481-5d0a-97a4-c5da6fb711d3
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
@@ -89,6 +90,10 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
   (Alpoge-Anonymous-Claude `ErdosSzemeredi`, Sernau `erdos_szemeredi_iterated`; both checked by Sutherland),
   P054 and P404 (Wang arXiv:2612.20851, dimension-free maximal and variational bounds for all centred convex
   bodies), P106 (arXiv:2609.18670 Cor. 1.2 and Du arXiv:2612.14426; scope of the question).
+- 19:35 PT: L03 found A. Radomskii arXiv:2612.26799 (Cilleruelo-Granville Conjecture 14, from OpenAI's
+  Lean-verified LinearForms.jointRadicalBound): candidates P232, P315, P316 (second reader running) and P231 (our
+  own TT* deduction: L03 writes targets/uniform-l2-restriction-curves/CONSTRUCTOR.md; then hostile audit and blind
+  reconstruction).
 - Leads passed to batch workers: P338 (He-Jian arXiv:2612.20861) and P418 (Wang-Yu-Zhang-Zhang-Zhao
   arXiv:2612.15441 Thm B) to L10.
 - Sheet updates to make at assembly (no disk change): P246 (Deng arXiv:2609.22330, Kadets-Mangoubi, Nguyen-Dang,
