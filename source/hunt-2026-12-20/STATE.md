@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:56 PT.
+Last updated: 2026-12-20 19:59 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -48,7 +48,8 @@ Attacks (same VM, output `targets/<slug>/`):
 - P358 coalitions-delta: bc-48ede5d7-5ba0-51b2-b9e9-22c40709af8e
 
 - P273 hsp-deterministic: original attack bc-04a34bce ERRORED 19:50 PT (cyber-content false positive on
-  "hidden/algorithm"); relaunched with a pure number-theory framing as bc-507e4baa-45c8-5039-a03d-e789f62f1199.
+  "hidden/algorithm"); the pure-number-theory relaunch (bc-507e4baa) was ALSO blocked. P273 attack abandoned
+  (content safeguards); literature side (L06) has it as still open. Record in the final report as not attempted.
 - P028 sign-converse (launched 19:23 PT, uses Lewko's Dec 2026 Sidon-decomposition counting): bc-950b55cd-08bb-5877-99a9-08dd59b8ac45
 
 Second readers (output `lit-checks/<id>.md`):
@@ -62,7 +63,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P112 (Zhang-Zhang, Lean check): bc-5d600531-b572-5d95-ab32-df533d5165cb
 - P175 (Alpoge-Anonymous-Claude and Sernau Lean statements): bc-09fa505d-cd22-5f19-bf5b-d053896d4627
 - P054 and P404 (Wang arXiv:2612.20851, with audit of the core estimate): bc-b008efd6-796c-5340-867f-05b90c33503e
-- P106 (scope question, arXiv:2609.18670): bc-993e7b9b-13a9-5866-bbd9-05410e6b00ce
+- P106: done (CONFIRMED-SOLVED; APPLIED 19:58 PT -> yellow)
 - P232, P315, P316 (Radomskii arXiv:2612.26799 + Bourgain-Rudnick 2015; re-checks the Lean input): bc-b606b841-9481-5d0a-97a4-c5da6fb711d3
 - P418 (Wang-Yu-Zhang-Zhang-Zhao arXiv:2612.15441 Thm B, with audit): bc-002687e6-3411-533a-8dea-01b887d1a49b
 - P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
@@ -72,6 +73,9 @@ Second readers (output `lit-checks/<id>.md`):
 - P116 (Rokhlin multiple mixing; openai/math 145 Lean; static read): bc-3b0a2096-cb0f-53b1-b101-950643048497
 - P277 and P281 (Sarnak; Chowla-GRH + formal GRH + EKLR chain; fidelity + composition gap): bc-24ed8710-6ad4-55d9-80b6-d6fff4f3a9fc
 - P428 (Bellow-Furstenberg convergence; Hejna et al arXiv:2607.18160; SHEET ERROR): bc-db6a63d6-2220-5067-9dd3-c555fdae0e08
+- P050 (triangles in planar positive-density sets; Hexagon 2611.00302 + Palomar Lean; static read): bc-956d8af7-3765-5701-be24-1c36597509e7
+- P382 (uniform exponential mixing, arbitrary moduli; Sarkar 2022/2026; SHEET ERROR): bc-06aa84ec-b9cf-5a66-8ddb-539f23e209ef
+- P161 (Bourgain-Brezis in all dimensions; Dai et al arXiv:2608.07845; audit needed): reader pending (launch when load drops)
 - P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
 - P117 (Falconer n/2; two human proofs + openai/math 073): bc-f8235d30-e0aa-5b98-9b8d-8d2704705c7a
 - P072 (Zygmund-Stein C^infinity fields; Long arXiv:2612.22769, scope + audit): bc-a1356ba7-9b70-512e-82dd-733e04369ea2
@@ -97,9 +101,14 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
 ## Batches complete
 Literature done: L06 (all 16 NO CHANGE), L11 (P171, P175, P056; 4 partials), L13 (P116, P277, P281, P428 resolved-
 preprint; P092 corroborated; P062/P058/P073/P426 partial). L07 errored after 6 (P297 P305 P321 P332 P333 P351);
-remainder running as L07b. L01, L02, L03, L04, L05, L08, L09, L10, L12, L14, L15 and mappers M1-M3 still running.
+remainder running as L07b. L02 (P152 not accepted, P161 claimed; P210/P189 partial), L10 (P418/P316 with readers; P206/P344/P338/P406
+partial), L14 (P061/P054/P404/P050 resolved-preprint; P070 partial; P067/P018/P076 partial). L04 interim
+(P382 sheet error, P355/P423 partial). L01, L03, L05, L08, L09, L12, L15, L07b and mappers M1-M3 still running.
 
 ## Status changes so far
+- P106: APPLIED 19:58 PT, red -> yellow, SOLVED (claimed; unrefereed): Deng-Fan-Guo-Guo-Luo arXiv:2609.18670 v2
+  Cor. 1.2 for the stated K_p(S_N) question (T^1); the T^d family d>=3 stays open, noted in the Solution column.
+  Literature sentence now ends "and P171, P205, P106 (21 December: ...)".
 - P205: APPLIED 19:52 PT, red -> yellow, SOLVED (negative; claimed; unrefereed): Tao-Zou arXiv:2612.23661 Thm 1.2(ii)
   + Thm 1.1, negative for every p > 3; human authors responsible, ChatGPT-assisted, unrefereed. Sheet removed;
   literature sentence now ends "and P171, P205 (21 December: ...)".

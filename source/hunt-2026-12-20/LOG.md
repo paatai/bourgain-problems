@@ -129,3 +129,15 @@
   asks for is known impossible, so the question is the convergence problem). L13 also corroborated the P092
   Besicovitch finding but flagged that the Lewko Kakeya repo's CLAIMS.md says "Not completed"; forwarded that caveat
   to the P092 reader. Four NEW PARTIALs recorded for assembly (P062, P058, P073, P426).
+- 2026-12-20 20:01 PT: A wave of batch reports. APPLIED: P106 red -> yellow, SOLVED (claimed; unrefereed) --
+  Deng-Fan-Guo-Guo-Luo arXiv:2609.18670 v2 Cor. 1.2 settles Bourgain's stated question K_p(S_N) bounded for p < 6 on
+  T^1 (second reader CONFIRMED-SOLVED); the T^d family for d >= 3 remains open and is noted in the Solution column.
+  New second readers: P050 (large dilates of triangles in planar positive-density sets; Hexagon 2611.00302 contributed
+  by Durcik + Palomar Lean), P382 (uniform exponential mixing for congruence covers at arbitrary moduli; Sarkar 2022
+  remark + Sarkar 2026 cusped; SHEET ERROR). P161 (Bourgain-Brezis in all dimensions, Dai et al arXiv:2608.07845,
+  AI-assisted and unverified with an attribution concern) recorded as a candidate, reader to launch when the machine
+  load drops. L02, L10, L14 finished; L04 interim. Many NEW PARTIALs recorded for assembly (P210, P189, P206, P344,
+  P067, P018, P076, P355, P423). L14 flagged the KLS conjecture claims (Bizeul-Klartag-Lehec, Song-Zhang, Palomar
+  Lean) -- forwarded to M3 to check catalog dependence. The P273 attack was blocked by content safeguards a second
+  time, even with a pure number-theory framing, so it is abandoned; P273 stays open (L06 literature verdict NO
+  CHANGE).
