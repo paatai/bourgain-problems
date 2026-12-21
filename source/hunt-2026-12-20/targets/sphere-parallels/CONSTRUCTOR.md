@@ -7,8 +7,10 @@ infinitely many eigenfunctions* of the round sphere S².
 Everything below is proved in this file, from standard facts listed in §1.4. The proof of
 Theorem A uses one finite computation (§11). That computation uses exact rationals and
 interval-arithmetic logarithms; the script is `scripts/exceptional.py` and its output is
-`out/exceptional.txt`. All other computations (§12) are consistency checks and are not used
-in any proof.
+`out/exceptional.txt`. Theorem E (§15) also uses an explicit prime number theorem bound
+quoted from the literature, and three exact computations: `scripts/theta_table.py`,
+`scripts/effective_tail_1_3.py` and `scripts/census_modp.c`. All other computations (§12) are
+consistency checks and are not used in any proof.
 
 ---------------------------------------------------------------------------------------------
 
@@ -45,9 +47,7 @@ of eigenfunctions with infinitely many eigenvalues.
 
 **Corollary C (cones).** Let ξ > 0 be rational. Only finitely many degrees ℓ admit a nonzero
 homogeneous harmonic polynomial h ∈ R[x,y,z] of degree ℓ divisible by x² + y² − ξz². For
-ξ = 2, degrees 2 and 5 occur, and no other degree ℓ ≤ 400 does. The last claim is an exact,
-computer-assisted check (§12: exact factorisation over Z) and is not part of the proof of
-Theorem A.
+ξ = 2 the degrees are exactly 2 and 5 (Corollary F).
 
 **Theorem D (elementary facts, all ℓ).** Let y0 = b/c ∈ (0,1) with gcd(b, c) = 1.
 1. If b or c is even, then Z(y0) = ∅.
@@ -55,6 +55,21 @@ Theorem A.
 3. Z(y0) has no element with n ≤ 1. It has at most one element with n = 2, namely
    ℓ = (1/y0 + 1)/2 if that is an integer, and at most one with n = 3, namely
    ℓ = (3/y0 + 1)/2 if that is an integer.
+
+**Theorem E (effective case y0 = 1/3; computer-assisted).** Z(1/3) = {(2,0), (5,2)}.
+
+The proof (§15) makes §10 explicit for y0 = 1/3, which excludes ℓ ≥ 10⁵. It then uses an
+exact census modulo the prime 2⁶¹ − 1 for ℓ ≤ 2·10⁵. The explicit part uses the bound
+|θ(x) − x| < 0.2x/ln²x for x ≥ 3 594 641, quoted from Dusart (§15.1).
+
+**Corollary F (Agranovsky's cone).** A nonzero homogeneous harmonic polynomial on R³ divisible
+by x² + y² − 2z² has degree 2 or 5. Both degrees occur: x² + y² − 2z² itself, and
+(x² − y²)·z·(x² + y² − 2z²), which is harmonic (it is the real part of the m = 2 solution
+(x+iy)² z (x²+y²−2z²) of Lemma 2.2 for (ℓ, r) = (5, 2); harmonicity checked symbolically). So the answer
+to Agranovsky's question "can a homogeneous harmonic polynomial of degree greater than five be
+divisible by x²+y²−2z²?" (as quoted by Nguyen-Dang, §14) is **no**. Equivalently, the
+parallels z = ±1/√3 of S² lie in the nodal set of a nonzero eigenfunction for exactly two
+eigenvalues, 6 and 30.
 
 ### 1.3 Structure of the proof of Theorem A
 
@@ -81,8 +96,10 @@ and for these three by the finite check of §11.
   quadrature with weights λ_i = I[ℓ_i] is exact in degree ≤ 2M−1 (proof: divide by the
   orthogonal polynomial). See DLMF §3.5(v), eqs. 3.5.18 and 3.5.20_1, read in `refs/dlmf_3.5.html`.
 - The Legendre equation (1−x²)P'' − 2xP' + ℓ(ℓ+1)P = 0, and the orthogonality of
-  associated Legendre functions of fixed order (Sturm–Liouville).
+  associated Legendre functions of fixed order (Sturm–Liouville). For §15 only: Bonnet's
+  recurrence (ℓ+1)P_{ℓ+1} = (2ℓ+1)xP_ℓ − ℓP_{ℓ−1} and P'_{ℓ+1} − P'_{ℓ−1} = (2ℓ+1)P_ℓ.
 - Prime number theorem θ(x) = Σ_{p≤x} log p = x + o(x), and Chebyshev's bound θ(x) ≤ x log 4.
+  For §15 only: the explicit bound (Θ) quoted in §15.1.
 
 ---------------------------------------------------------------------------------------------
 
@@ -523,10 +540,15 @@ At m = 1/3, f(1/3) = 1/9: only j = 3 contributes, giving (1/3, 4/9]. The same sc
 
 ---------------------------------------------------------------------------------------------
 
-## 12. Computations (only §11 is used in the proof; the rest are consistency checks, exact unless marked)
+## 12. Computations (§11 and §15 use the rows marked "proof"; the rest are consistency checks, exact unless marked)
 
 | script | output | content |
 |---|---|---|
+| `scripts/theta_table.py` | `out/theta_table.txt` | **proof (§15)**: θ(x) < x and x − θ(x) ≤ 2.052819·√x for 2 ≤ x ≤ 3 594 641 (interval logs, integer sums) |
+| `scripts/effective_tail_1_3.py` | `out/effective_tail_1_3.txt` | **proof (§15)**: Ψ_I(m) − err(m, L0) > 0 on [9/100, 1/2], certified by interval arithmetic, for (I, L0) = (10, 10⁵) and other choices |
+| `scripts/census_modp.c` | `out/census_1_3_L200000.txt` | **proof (§15)**: Q_{ℓ,r}(1/3) mod 2⁶¹−1 for all 0 ≤ r ≤ ℓ ≤ 2·10⁵; residue 0 only at (2,0), (5,2) |
+| `scripts/census_check.py` | `out/census_check_1_3.txt` | primality of 2⁶¹−1; the C recurrence against the closed formula: all ℓ ≤ 40 exactly, 49 random pairs up to ℓ = 2·10⁵ mod p |
+| `scripts/census_modp.c` | `out/census_1_5_and_3_7_L400.txt` | same census for 1/5 and 3/7, ℓ ≤ 400: agrees with the factorisation census |
 | `scripts/check_reduction.py` | `out/check_reduction.txt` | Lemma 2.1 / reduction, ℓ ≤ 15 |
 | `scripts/check_identity.py` | `out/check_identity.txt` | root identity as a congruence mod H, 2 ≤ ℓ ≤ 25 |
 | `scripts/lemmas_exact.py` | `out/lemmas_exact.txt` | [L1] parity ℓ ≤ 150; [L2] ODE ℓ ≤ 80; [L3] K-formula ℓ ≤ 60; [L4a] Lemma 7.1 from exact data ℓ ≤ 70; [L4b] piece bounds; [L5] Lemma 8.1 ℓ ≤ 200; [L6] 2-adic data ℓ ≤ 120 |
@@ -547,15 +569,14 @@ every Q̃_{ℓ,r}):
 There are none with 250 < ℓ ≤ 400 (`out/rational_roots_L251-400.txt`, 300 rational roots, all
 with M = 1). Every other rational root for ℓ ≤ 400 has M = 1, i.e. n ∈ {2,3} and
 y0 = 1/(2ℓ−1) or 3/(2ℓ−1), as in Theorem D(3). In particular
-Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}, and no harmonic polynomial of degree 6 ≤ ℓ ≤ 400 is
-divisible by x² + y² − 2z².
+Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}; Theorem E extends this to all ℓ.
 
 **Finite-ℓ margins (exploratory, not a proof).** `scripts/finite_margin.py` evaluates both
 sides of (9.1) in floating point at fixed ℓ for every admissible r. It uses the level bounds
 of Lemma 7.1 for the primes p ≤ M and the formula of Lemma 8.1 for the primes in (M, n]. For
-y0 = 1/3 and 200 ≤ ℓ ≤ 1500, see `out/finite_margin_1_3.txt` for the values of ℓ where some r
-is not excluded. This suggests, but does not prove, that an explicit version of §10 with a
-finite search would settle Agranovsky's question; see §13.
+y0 = 1/3 and 200 ≤ ℓ ≤ 1500, (9.1) excludes every admissible r except at 16 values of ℓ, the
+largest being ℓ = 220 (`out/finite_margin_1_3.txt`). This is what suggested §15, where the
+same inequality is made rigorous and explicit.
 
 ---------------------------------------------------------------------------------------------
 
@@ -567,8 +588,11 @@ finite search would settle Agranovsky's question; see §13.
   parallels, and for transcendental heights, the answer to the Bourgain–Rudnick question is
   negative: no parallel other than the equator lies on nodal sets of eigenfunctions with
   infinitely many eigenvalues.
-- The same finiteness holds for nodal cones x² + y² = ξz² with ξ ∈ Q_{>0} (Corollary C),
-  including the cone x² + y² = 2z² of Agranovsky's question as quoted by Nguyen-Dang.
+- The same finiteness holds for nodal cones x² + y² = ξz² with ξ ∈ Q_{>0} (Corollary C).
+- Theorem E / Corollary F (computer-assisted, using the explicit θ bound of §15.1):
+  Z(1/3) = {(2,0), (5,2)}. So a harmonic polynomial divisible by x² + y² − 2z² has degree 2
+  or 5. This answers Agranovsky's question, as quoted by Nguyen-Dang, in the negative. The
+  parallels z = ±1/√3 are nodal only for the eigenvalues 6 and 30.
 - Theorem D: elementary constraints valid for every ℓ.
 
 **Not settled.**
@@ -577,19 +601,20 @@ finite search would settle Agranovsky's question; see §13.
   17r > ℓ − 1; finiteness is open there. Our method uses y0 ∈ Q at three places: the integer
   N, the 2-adic structure, and the cancellation of log ã_M. Extending it would need norms
   from a number field and a 2-adic analysis in extensions; not attempted.
-- The result is ineffective: it uses the prime number theorem with o(·) errors, so it gives
-  no explicit bound for max{ℓ : (ℓ,r) ∈ Z(y0)}. In particular Agranovsky's question, whether
-  degree > 5 is possible for x² + y² − 2z², is answered only up to finitely many degrees. An
-  explicit version of §10 (explicit Chebyshev-type bounds for θ in short intervals) combined
-  with a finite search would settle it; not done.
-- No claim about the exact sets Z(y0) beyond the census of §12.
+- As written, Theorem A is ineffective for general y0: §10 uses the prime number theorem with
+  o(·) errors. §15 shows how to make it explicit for one y0 (1/3). The same procedure applies
+  to any given rational y0: explicit θ bounds for the tail, then a modular census. It was run
+  only for 1/3. For y0 with small m_min·λ the threshold may be large.
+- No claim about the exact sets Z(y0) for y0 ≠ 1/3 beyond the census of §12.
 
 **Novelty status.** The strongest prior result I found for rational t0 is the window
-5r > ℓ − 1 for large ℓ (Nguyen-Dang v2, 10 Dec 2026, Corollary "angular"). The cone question
-is described there as open. I found no finiteness result for any single y0 ≠ 0 with
-Z(y0) ≠ ∅. A web search and an arXiv API search on 21 Dec 2026 found nothing newer.
-Kadets–Mangoubi (arXiv:2611.09312) and Deng (arXiv:2609.22330, 2609.22336) treat r = 0 only. All four sources are unrefereed preprints; Nguyen-Dang discloses AI
-assistance.
+5r > ℓ − 1 for large ℓ (Nguyen-Dang v2, 10 Dec 2026, Corollary "angular"). For t0 = 1/√3
+that paper gives 23r > 4(ℓ − 1) beyond an effective threshold, and its circular-cone section
+says Agranovsky's question "remains open for the circular cone". I found no finiteness result
+for any single y0 ≠ 0 with Z(y0) ≠ ∅. A web search and an arXiv API search on 21 Dec 2026
+found nothing newer. Kadets–Mangoubi (arXiv:2611.09312) and Deng (arXiv:2609.22330,
+2609.22336) treat r = 0 only. All four sources are unrefereed preprints; Nguyen-Dang discloses
+AI assistance.
 
 ---------------------------------------------------------------------------------------------
 
@@ -604,3 +629,171 @@ assistance.
 - B. Kadets, D. Mangoubi, arXiv:2611.09312 (unrefereed): r = 0 only.
 - Z. Deng, arXiv:2609.22330 and arXiv:2609.22336 (unrefereed): r = 0 only.
 - DLMF §3.5(v) (Gauss quadrature, eqs. 3.5.18, 3.5.20_1): definitions only (`refs/dlmf_3.5.html`).
+- P. Dusart, *Estimates of some functions over primes without R.H.*, arXiv:1002.0442v1 (2010),
+  TeX source in `refs/src_1002.0442/main`. This is the arXiv preprint; I did not fetch any
+  journal version. Read: the Theorem labelled `th:eta_k` (source lines 304–327), whose table
+  gives |θ(x) − x| < 0.2x/ln²x for x ≥ 3 594 641 (k = 2). Used in §15.1.
+- S. Broadbent, H. Kadiri, A. Lumley, N. Ng, K. Wilk, *Sharper bounds for the Chebyshev
+  function θ(x)*, arXiv:2002.11068 (source file marked "resubmitted Math. Comp.", in
+  `refs/src_2002.11068/`). Read: Table "Case k = 2" (source lines 520–550), which lists
+  m₂ = M₂ = 0.2 for X₀ = X₁ = 3 594 641 and attributes it to Dusart (1999). Used in §15.1
+  only as a second source for the same bound.
+
+---------------------------------------------------------------------------------------------
+
+## 15. The case y0 = 1/3 made explicit: proof of Theorem E and Corollary F
+
+Throughout, y0 = 1/3, so b = 1, c = 3, c − b = 2, e2 = 1, bc(c−b) = 6, and
+S = {odd p ≤ M} ∪ {3}. Put X = 3 594 641.
+
+### 15.1 Explicit input on primes
+
+(Θ) For x ≥ X: |θ(x) − x| < 0.2x/ln²x. This is in Dusart, arXiv:1002.0442v1, Theorem
+`th:eta_k` (k = 2, η₂ = 0.2, x₂ = 3 594 641). The same bound is listed in Broadbent–Kadiri–
+Lumley–Ng–Wilk, arXiv:2002.11068, Table "Case k = 2", attributed to Dusart (1999); see §14.
+
+(T1), (T2) — exact computation, `scripts/theta_table.py` → `out/theta_table.txt`. Each log p is
+enclosed in [lo_p, hi_p]·2^{−40}, where lo_p and hi_p are integers obtained from mpmath interval
+logarithms at 100 bits, with one extra unit of slack. θ is then enclosed by exact integer
+partial sums. Certified:
+- (T1) θ(x) < x for 1 ≤ x ≤ X;
+- (T2) x − θ(x) ≤ C√x for 2 ≤ x ≤ X, with C = 2.052819. The maximum, about 2.05282, is
+  approached as x → 1423⁻. θ is constant on [p_k, p_{k+1}) and (x − a)/√x increases in x for
+  a ≥ 0, so it suffices to check the right ends p_{k+1}; this is done by an exact integer
+  comparison of squares.
+
+Put ε = 0.2/ln²X < 0.000878. Since 0.2/ln²x ≤ ε for x ≥ X, (Θ), (T1) and (T2) give
+
+  θ(x) ≤ (1+ε)x  (x ≥ 1),        θ(x) ≥ x − C√x − εx  (x ≥ 2).                       (15.1)
+
+### 15.2 Specialising the master inequality
+
+**Lemma 15.1.** Let (ℓ, r) ∈ Z(1/3) with ℓ ≥ 10⁵, and m = M/ℓ. Then 9/100 ≤ m ≤ 1/2 (so
+M ≥ 9000), and
+
+  (ℓ/2) log(3/2) + I1 − R − E0(ℓ) ≤ 0,                                                  (15.2)
+
+where, with lo_j = (2ℓ−2M)/(j+1), hi_j = (2ℓ−2M)/j, A_j = max(lo_j, M), B_j = min(hi_j, 2M),
+
+  I1 = Σ_{j odd} Σ_{p prime, A_j < p ≤ B_j} log p,     R = Σ_{p prime, √(2ℓ) < p ≤ M, {M/p} < 1/2} log p,
+  E0(ℓ) = 2 log 3 + log 2 − ½ log(3/2) + ½ log(ℓ(ℓ+1)) + (√(2ℓ)/3 + 3) log(2ℓ).
+
+*Proof.* By Lemma 3.1, r² < (2/3)ℓ(ℓ+1) < (2/3)(ℓ+½)². So
+M ≥ (ℓ−r−1)/2 > 0.09175ℓ − 0.705 ≥ 0.09ℓ for ℓ ≥ 403. Also M ≤ ℓ/2. In particular M ≥ 2,
+so Proposition 9.1 applies. Bound its two sides as follows.
+
+Left side of (9.1), from below:
+- (M−2+δ/2) log 3 ≥ (M−2) log 3, and ½ log T ≥ 0 (T ≥ 1). The term with log b vanishes
+  (b = 1), and −log 2 is kept;
+- r + 2 = ℓ − 2M − δ + 2 ≥ ℓ − 2M + 1, so ((r+2)/2) log(3/2) ≥ ((ℓ−2M+1)/2) log(3/2);
+- (δ/2) log(ℓ(ℓ+1) − r²) ≤ ½ log(ℓ(ℓ+1));
+- in Σ_{p∈P_>} v_p(ã_M) log p, keep only the primes counted in I1. Each such p lies in
+  (M, 2M] ⊆ (M, n], satisfies p > M ≥ 0.09ℓ > √(2ℓ) and p ∤ 6, and has
+  ⌊(2ℓ−2M)/p⌋ = j odd. So v_p(ã_M) = 1 by Lemma 8.1. The intervals for different j are
+  disjoint, and the other terms are ≥ 0.
+
+Right side of (9.1), from above:
+- B_2 = (M−1) + 1 + max_{j<2M} s(r+j), and r + j ≤ ℓ − 1, so
+  B_2 log 2 ≤ M log 2 + log(2ℓ);
+- odd p ≤ √(2ℓ) (this includes p = 3): J_p log p ≤ ⌊log(2ℓ)/log p⌋ log p ≤ log(2ℓ) by
+  Lemma 7.1. There are π(√(2ℓ)) − 1 such primes, and π(y) ≤ y/3 + 3, since every prime ≥ 5
+  is ≡ ±1 (mod 6);
+- odd p with √(2ℓ) < p ≤ M: J_p ≤ 1 if {M/p} < 1/2 and J_p ≤ 0 otherwise (Lemma 7.1). This
+  gives at most R;
+- there are no p ∈ S with p > M, because 3 ≤ M.
+
+Subtract. The M-terms cancel exactly, since M log 3 − M log(3/2) − M log 2 = 0. Then (9.1)
+becomes (15.2). ∎
+
+### 15.3 The tail
+
+**Lemma 15.2.** Z(1/3) has no element with ℓ ≥ 10⁵.
+
+*Proof.* Let (ℓ, r) ∈ Z(1/3) with ℓ ≥ 10⁵, and keep the notation of Lemma 15.1. Fix I = 10.
+
+*R from above.* If {M/p} < 1/2 and p ≤ M, then i = ⌊M/p⌋ satisfies p ∈ (2M/(2i+1), M/i].
+For i > I we have p ≤ M/(I+1). Hence
+R ≤ Σ_{i≤I} [θ(M/i) − θ(2M/(2i+1))] + θ(M/(I+1)). Apply (15.1); all arguments are
+≥ 2M/21 > 2. This gives
+
+  R ≤ M(S_I + 1/(I+1)) + εM·W_I + C√M·V_I,
+
+with S_I = Σ_{i≤I}(1/i − 2/(2i+1)), W_I = Σ_{i≤I}(1/i + 2/(2i+1)) + 1/(I+1) and
+V_I = Σ_{i≤I} √(2/(2i+1)).
+
+*I1 from below.* Call j *active* if A_j < B_j. Then lo_j < 2M and hi_j > M, i.e.
+1/m − 2 < j < 2/m − 2. This is an open interval of length 1/m, so there are at most
+1/(2m) + 1 active odd j. For active j, (15.1) gives
+θ(B_j) − θ(A_j) ≥ (B_j − A_j) − C√B_j − ε(A_j + B_j), where A_j, B_j ≤ 2M and B_j > M > 2.
+Moreover Σ_j (B_j − A_j)_+ = ℓ·f(m) exactly, with f as in §10, because
+B_j − A_j = ℓ·[min((2−2m)/j, 2m) − max((2−2m)/(j+1), m)]. Hence
+
+  I1 ≥ ℓ f(m) − (1/(2m) + 1)(C√(2M) + 4εM).
+
+*Combination.* Insert both bounds into (15.2) and divide by ℓ:
+
+  Ψ_I(m) − err(m, ℓ) ≤ 0,                                                               (15.3)
+
+  Ψ_I(m) = ½ log(3/2) + f(m) − m(S_I + 1/(I+1)),
+  err(m, ℓ) = (1/(2m) + 1)(C√(2m)/√ℓ + 4εm) + εm·W_I + C√m·V_I/√ℓ + E0(ℓ)/ℓ.
+
+Each term of err(m, ℓ) is nonincreasing in ℓ for ℓ ≥ 10, for fixed m. This holds because
+log(2ℓ)/√ℓ, log(ℓ(ℓ+1))/ℓ and log(2ℓ)/ℓ decrease there. So err(m, ℓ) ≤ err(m, 10⁵).
+
+*Certified computation* (`scripts/effective_tail_1_3.py`, output `out/effective_tail_1_3.txt`).
+Cut [9/100, 1/2] at every breakpoint of f (the points 2/(k+2) and 1/(k+1) in that range), so
+that Ψ_I is linear on each of the 19 cells. Cut each cell into 400 sub-cells. On a sub-cell
+[a, b]:
+- Ψ_I ≥ min(Ψ_I(a), Ψ_I(b)), with f(a), f(b) exact rationals and log(3/2) an interval;
+- err(·, 10⁵) is bounded above by its interval-arithmetic enclosure over [a, b].
+Result: Ψ_I(m) − err(m, 10⁵) ≥ 0.0407 for all m ∈ [9/100, 1/2]. The minimum is at
+m ≈ 1/3, where f(1/3) = 1/9 carries the margin.
+
+This contradicts (15.3). ∎
+
+(With the same I = 10 the certified minimum is still positive for L0 = 3·10⁴, at 0.0027, but
+not for L0 = 2·10⁴. Only L0 = 10⁵ is used.)
+
+### 15.4 The finite range
+
+**Lemma 15.3 (census).** For 0 ≤ r ≤ ℓ ≤ 2·10⁵, Q_{ℓ,r}(1/3) = 0 iff (ℓ, r) ∈ {(2,0), (5,2)}.
+
+*Proof.* Differentiate Bonnet's recurrence (ℓ+1)P_{ℓ+1} = (2ℓ+1)xP_ℓ − ℓP_{ℓ−1} r times, and
+P'_{ℓ+1} − P'_{ℓ−1} = (2ℓ+1)P_ℓ (r−1) times. Eliminating P_ℓ^{(r−1)} gives
+
+  (ℓ−r+1) P_{ℓ+1}^{(r)} = (2ℓ+1) x P_ℓ^{(r)} − (ℓ+r) P_{ℓ−1}^{(r)}    (ℓ ≥ r, P_{r−1}^{(r)} = 0).
+
+Both Legendre identities are standard; they follow from the generating function
+(1 − 2xt + t²)^{−1/2}. Substitute P_ℓ^{(r)} = 2^{−ℓ}x^δ Q_{ℓ,r}(x²) and separate the parity
+cases n even and n odd. With n = ℓ − r this gives
+
+  (n+1) Q_{ℓ+1,r} = 2(2ℓ+1) y^{[n odd]} Q_{ℓ,r} − 4(ℓ+r) Q_{ℓ−1,r},   Q_{r−1,r} = 0,  Q_{r,r} = (2r)!/r!.
+
+So for fixed r, the numbers Q_{ℓ,r}(1/3)/Q_{r,r} are produced from 0 and 1 by this recursion.
+It uses only the operations +, −, ×, multiplication by 1/3 and division by n+1 ≤ 2·10⁵+1.
+Let p = 2⁶¹ − 1, which is prime (deterministic Miller–Rabin in `scripts/census_check.py`).
+Reduction mod p is a ring homomorphism Z_(p) → F_p, all these quantities lie in Z_(p), and
+Q_{r,r} = 2^r(2r−1)!! is a p-unit. Hence a nonzero residue proves Q_{ℓ,r}(1/3) ≠ 0.
+`scripts/census_modp.c` runs the recursion in F_p for every 0 ≤ r ≤ ℓ ≤ 2·10⁵
+(`out/census_1_3_L200000.txt`). The residue is 0 only at (2,0) and (5,2), and these two
+pairs are genuine zeros (proof of Corollary C).
+
+Independent checks (`out/census_check_1_3.txt`): the C recursion agrees with the closed formula
+of Lemma 2.1 for all ℓ ≤ 40 (exact rationals, 861 pairs) and at 49 random pairs with ℓ up to
+2·10⁵ (closed formula mod p). For y0 = 1/5 and 3/7, run to ℓ = 400, the program finds exactly
+the zeros given by the exact factorisation of §12 (`out/census_1_5_and_3_7_L400.txt`):
+(3,1), (8,5), (14,5), (14,10) for 1/5 and (4,1) for 3/7. ∎
+
+### 15.5 Proof of Theorem E and Corollary F
+
+Elements with ℓ ≥ 10⁵ are excluded by Lemma 15.2, and those with ℓ ≤ 2·10⁵ are listed by
+Lemma 15.3. Hence Z(1/3) = {(2,0), (5,2)}. Corollary F follows by the reduction in the proof
+of Corollary C: a degree-ℓ harmonic polynomial divisible by x² + y² − 2z² exists iff some
+(ℓ, r) ∈ Z(1/3). For the sphere: z = 1/√3 is nodal for ℓ(ℓ+1) iff P_ℓ^{(r)}(1/√3) = 0 for some
+r (Lemma 2.2), i.e. iff ℓ ∈ {2, 5}. ∎
+
+**What Theorem E rests on.** Besides the proofs in this file, it uses three exact computations
+(`theta_table.py`, `effective_tail_1_3.py` with interval arithmetic, `census_modp.c` with its
+cross-check), and one quoted analytic number theory bound, (Θ). (Θ) is stated in Dusart's
+arXiv preprint and listed in BKLNW's table as due to Dusart (1999). I did not fetch Dusart
+(1999) or the journal versions.

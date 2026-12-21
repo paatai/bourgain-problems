@@ -300,8 +300,11 @@ J delta <= (L/delta + 1) delta = L + delta <= L + 1/2:
 Scripts: `lit/refs/L03/check_restriction.py` and `lit/refs/L03/check_lemma1b.py`.
 
 - Lemma 1, 20,000 random (lambda, T, s) with lambda in [1, 10^4] and T in [10^{-3}, 10^{4.5}]: Theta_+ is always an
-  interval, and max of lambda |Theta_+| / (pi sqrt(lambda T)) = 0.969. The worst case is T ~ lambda, s ~ 0, where half
-  the circle is cut out.
+  interval, and the sampled max of lambda |Theta_+| / (pi sqrt(lambda T)) was 0.969. CORRECTION (audit): the analytic
+  supremum of this ratio is exactly 1, attained in the limit T -> lambda, s -> 0 (where half the circle is cut out);
+  the random search did not reach the boundary case. The bound (ratio <= 1) holds, so Lemma 1 is unaffected. Separately,
+  scripts/check_restriction.py prints 1.6548 for "Lemma 1" because it measures the merged arc rather than the per-arc
+  quantity Lemma 1 bounds; that is a script-reporting artifact, not a counterexample.
 - Lemma 3: max of |M_j| / (2 delta / (1 + delta |h'(t_j)|)) is between 0.55 and 0.64. Tested with n = 4225, 160225 and
   359125, 400 random pairs each, on three unit-speed curves of length 2 built from their curvature:
   - kappa = 3 sin(7t), with inflection points;
@@ -355,7 +358,14 @@ All sources below were fetched and read; the files are in `lit/refs/L03/`.
    - Lines 448-452: "As said earlier, even for d=2 and Sigma a straight line segment in T^2, (eq23) remains open and
      is roughly equivalent with the arithmetic statement that the number of lattice points on an arc of size
      sqrt(lambda) on the circle |x|=lambda is bounded by an absolute constant."
-   - No conditional theorem for general curves.
+   - PRIOR ART (corrected after audit): section 11 (Theorem 6 and Lemma 11.4) already proves uniform L^2 restriction
+     for every C^2 curve on T^2 for the eigenvalues whose lattice points E_n are lambda^{1-eps}-separated, i.e. for
+     almost all eigenvalues, by the same localization idea used here. What is genuinely new in Theorem A is only the
+     extension to EVERY eigenvalue, replacing the separation hypothesis by bounded multiplicity at scale lambda^{3/4}
+     (Radomskii Cor 1.2 at eps=1/4), with an explicit constant depending only on (L, K). This is short-deduction-level
+     novelty, and it is conditional: Radomskii's preprint is unrefereed (Dec 2026) and its arithmetic input is the
+     AI-generated Lean `jointRadicalBound` (kernel-checked, but the statement's meaning checked only by human readers);
+     the constant B is ineffective.
 4. X. Huang, C. Zhang, "Restriction of toral eigenfunctions to totally geodesic submanifolds", Anal. PDE 14 (2021)
    861-880, arXiv:1902.09019 (`src_1902.09019/paper.tex`). Refereed.
    - Theorem 1 (label prop1): "Let gamma in T^2 be a geodesic segment. Then ||e_lambda||_{L^2(gamma)} <~
@@ -417,9 +427,11 @@ Conclusion of the literature check:
 - Real-analytic curves, i.e. the d = 2 upper bound (eq23) of Bourgain-Rudnick's Conjecture: segments as above, and
   non-geodesic curves by B-R's proof (Zhang-Zhu's remark, re-checked). So that conjecture in d = 2 now follows from
   posted results, with the lower bound for nonvanishing curvature already due to B-R.
-- All compact C^2 curves, with constants depending only on (L, K): Theorem A. Not found in the literature; this is our
-  deduction. It localizes Huang-Zhang's proof at scale (lambda K)^{-1/2} and needs the arc bound at scale
-  lambda^{3/4}, beyond the lambda^{1/2} of the segment case. Cilleruelo-Cordoba is not enough; Radomskii is.
+- All compact C^2 curves, with constants depending only on (L, K): Theorem A. It localizes Huang-Zhang's proof at
+  scale (lambda K)^{-1/2} and needs the arc bound at scale lambda^{3/4}, beyond the lambda^{1/2} of the segment case.
+  Cilleruelo-Cordoba is not enough; Radomskii is. NOTE (audit): Bourgain-Rudnick section 11 already proves this for
+  almost all eigenvalues (the lambda^{1-eps}-separated ones) by the same localization; the novelty here is the
+  extension to every eigenvalue, conditional on Radomskii. Modest, short-deduction-level novelty.
 
 ## 6. What a hostile auditor should attack
 1. Input (R):

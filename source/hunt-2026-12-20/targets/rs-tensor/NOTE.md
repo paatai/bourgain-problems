@@ -68,7 +68,8 @@ already gives RS ⟹ ⊗⁴; the issue is whether 4 can be lowered to 3 or 2 at 
   Attack both directions: (i) look for a dominated family with small column
   leakage; (ii) look for a counterexample, which must be non-subgaussian
   (subgaussian ⟹ ⊗² by Pisier), cannot be a set of characters (Rider), and
-  cannot admit a dominated biorthogonal system (Pisier's Thm 1.16).
+  cannot admit a dominated biorthogonal system (Pisier MRL Remark 2.4 with
+  Prop 2.3).
 
 ## 4. Obstacles foreseen
 

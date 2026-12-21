@@ -387,3 +387,24 @@
   Applied with fully transparent labeling (AI-generated, unrefereed, kernel-checked-only, no human verification).
   Build validates: 265 sheets, 162 solved, 0 missing pdf. The optional general-case re-check is still running (ETA
   ~05:50 UTC) as a bonus; it does not affect the symmetric case, which is the sheet's question.
+- 2026-12-20 21:18 PT: P231 HOSTILE AUDIT PASSED (bc-552f1a0d): "VALID WITH MINOR FIXES, no step of the proof needs to
+  change." Every step of Theorem A (the hunt-produced uniform L^2 restriction bound for toral eigenfunctions on
+  general C^2/C^infinity curves) is correct with the stated constants: the delta cut, the integration-by-parts kernel
+  bound, Schur's test, Lemma 1, the Radomskii-plus-covering count, and the dyadic sum; lambda cancels exactly; the
+  exact constant is 16(1+pi(1+sqrt2))=137.35<138; #E_n never enters and there is no lambda threshold; B is absolute
+  (Radomskii k <= max(2M+1, 2exp(C_0)+1), M,C_0 depending only on eps); Radomskii Prop 1.1 is exactly the Q,u=1
+  instance of Lean jointRadicalBound; independent numerics found no counterexample (largest observed value ~1/230 of
+  the bound). Theorem A answers the P231 BGT question as posed, with a constant depending only on (L,K). Three serious
+  issues, none breaking Theorem A, now FIXED in CONSTRUCTOR.md: (1) missed prior art -- Bourgain-Rudnick GAFA 22
+  (2012) section 11 (Thm 6, Lemma 11.4) already proves uniform L^2 restriction for every C^2 curve for ALMOST ALL
+  eigenvalues (the lambda^{1-eps}-separated ones) by the same localization, so the novelty is only the extension to
+  EVERY eigenvalue via Radomskii, an explicit-constant short deduction; (2) conditionality -- Theorem A needs
+  Radomskii Cor 1.2 at eps=1/4 (unrefereed, 5 days old, resting on AI Lean jointRadicalBound with statement match
+  human-checked only; B ineffective); (3) numerics -- Lemma 1's ratio supremum is exactly 1, not the sampled 0.969,
+  and check_restriction.py's 1.6548 is a merged-arc reporting artifact. Also fixed: BGSZ 2507.16599 does list a d=2
+  smooth-curve trace question as open. NEXT GATE: launched the independent BLIND reconstruction (bc-1b8d4f4b) on a
+  fresh cloud VM based on main (so it cannot see CONSTRUCTOR.md/AUDIT.md) with only the Theorem A statement and
+  Radomskii as a black box. Green decision deferred to: blind reconstruction verdict + an honest weigh of the modest
+  (short-deduction) novelty and the conditionality on an unrefereed AI-backed preprint. Even if the blind
+  reconstruction succeeds, the modest novelty + conditionality may argue for a conditional/partial record rather than
+  a triumphant green; decide when the blind result lands.

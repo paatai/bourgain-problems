@@ -125,3 +125,28 @@ source that Pisier's g_n are complex Gaussians (arXiv v6 (1.4)), and adjusted
 the constant in (d) by √2. Checked the remark that blocks on independent
 coordinates lose at most a factor 2: for real mean-zero F_i,
 ‖ΣF_i‖_∞ = max(Σ sup F_i, −Σ inf F_i) ≥ ½Σ‖F_i‖_∞.
+
+**04:40–05:00** More k = 2 work on paper, none of it conclusive:
+
+* Rademacher block plus a ⊗²-Sidon block. A Riesz-product ("noise")
+  coupling Π(1 + ρθ_n r_n(s) r_n(t)) in the Rademacher variables sees the
+  Rademacher block linearly (ρθ_n) and an orthogonal block only at order ρ².
+  This suggests a union r ∪ g with g ⊥ r is ⊗²-Sidon as soon as g is (see
+  05:20).
+* Full-cube rigidity. If the rows of the system are a graph x ↦ (x, π(x))
+  over the whole cube, flatness of Σ a_n ψ_n⊗ψ_n forces π to be close to a
+  signed permutation, which contradicts orthogonality. So a two-block
+  counterexample cannot live over the full cube.
+* Transfer to G × G in both tensor factors (JFAA Thm 15 style). It loses
+  too much: some bounded extensions T̃_1 identify the two blocks, and then the
+  transferred tensor vanishes identically. This is why Pisier transfers only
+  one factor.
+
+**05:00–05:10** Hostile re-read of CONSTRUCTOR.md §3.3 (from (L1)) to §7.
+Re-derived (L1)–(L3), the choice ε = (κ²C′³)⁻¹ ≤ 1, the bound |e_k| ≤ ½, the
+normalisation in Corollary 2, and every step of Proposition 4. Re-checked the
+citations against the sources: BL Theorem 4 is Problem 1, Theorem 2, 3, 4 on
+one counter, so the number is right; Pisier MRL Remark 2.6 (Chevet) and the
+§2 sentence on Gaussian versus sign RS are as cited. No mathematical errors
+found. NOTE.md cited "Pisier's Thm 1.16" for dominated biorthogonal systems;
+that remark is about w₀(δ). Corrected it to Remark 2.4 with Prop 2.3.
