@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -361,12 +361,12 @@ problems:
   area: Banach spaces and functional analysis
   year: 1984
   paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
-  status: OPEN
-  status_label: OPEN (famous)
-  our_progress: No progress yet.
-  slug: approximation-property-h
-  pdf: problems/p030-approximation-property-h/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (negative; claimed; unrefereed; audited by this project)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved in the negative (claimed): R. Liu and J. Shen, arXiv:2612.20622 v1 (13 December 2026; unrefereed, AI-assisted, not intended for journal submission), prove that H^infinity(D) does not have the approximation property, hence not the bounded approximation property, and deduce in the Corollary that the disc algebra A(D) does not have the uniform approximation property. The H^infinity statement was audited by this project along a variant of the argument that avoids the authors'' unrefereed Calkin construction (arXiv:2609.32330), with no gap found; their Lean 4 proof of not-AP(H^infinity) rebuilds but rests on 15 declared axioms, one of which (encoding that Calkin construction) is new and unrefereed. A single audit on a famous problem; a blind reconstruction would add assurance.'
 - id: P031
   title: local structure of several-variable analytic algebras
   area: Complex analysis
@@ -3582,23 +3582,23 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2013
   paper: Bourgain–Rudnick, arXiv:1308.4247 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: nodal-intersections-curved-curves-lambda
-  pdf: problems/p315-nodal-intersections-curved-curves-lambda/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): for every smooth curve C in T^2 with nowhere-zero curvature and every real eigenfunction with eigenvalue lambda large, the uniform L^2 restriction lower bound N_{F,C} >> lambda holds. A. Radomskii, arXiv:2612.26799 v1 (16 December 2026), Corollary 1.2 (used with eps = 1/2) gives B_lambda = O(1), so Bourgain-Rudnick, Israel J. Math. 207 (2015), Theorem 1.1, yields the bound, as Bourgain and Rudnick note right after their theorem. Radomskii is a human, unrefereed preprint; the second reader audited the deduction line by line.'
 - id: P316
   title: Uniform lower bound for the restriction L¹ norm of toral eigenfunctions on curved curves
   area: Harmonic analysis
   year: 2013
   paper: Bourgain–Rudnick, arXiv:1308.4247 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: uniform-lower-bound-restriction-l1-norm-toral-ei
-  pdf: problems/p316-uniform-lower-bound-restriction-l1-norm-toral-ei/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): for every smooth curve C in T^2 with nowhere-zero curvature and every eigenfunction F with eigenvalue lambda large, the integral of |F| over C is >> ||F||_2. A. Radomskii, arXiv:2612.26799 v1 (16 December 2026), Corollary 1.2 (used with eps = 1/2) gives B_lambda = O(1), and then Bourgain-Rudnick, Israel J. Math. 207 (2015), inequality (1.11), from their Theorem 1.3 and the uniform L^2 restriction lower bound, gives the result. Radomskii is a human, unrefereed preprint; the second reader audited the deduction.'
 - id: P317
   title: Optimal Pleijel constant 2/pi (Polterovich)
   area: Partial differential equations and mathematical physics
