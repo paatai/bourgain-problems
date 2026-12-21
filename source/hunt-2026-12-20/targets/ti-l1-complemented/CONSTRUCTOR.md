@@ -27,6 +27,8 @@ $L^1_\Lambda$ is complemented iff $1_\Lambda$ is a Fourier-Stieltjes transform (
 | T4 | **Product sets** $A^{(\mathbb N)}\subset\bigoplus\widehat H$ with $0\in A$, $A$ not a subgroup (more generally $\prod A_n$ with $\sum\log(\lvert A_n\rvert/\theta(A_n))=\infty$) are not quasi-Cohen, so their $L^1$ spaces are not GT. | PROVED |
 | T5 | **Random sets** (independent inclusion with probability $p\in(0,1)$) in a countable locally finite $\Gamma$, or in $\mathbb Z$, are almost surely not quasi-Cohen, so $L^1_\Lambda$ is a.s. not GT. | PROVED |
 | T6 | **Fourier-uniform sets in $\mathbb Z$**: if $\sup_t\lvert\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e^{int}\rvert=o(L)$ for some $\delta\in(0,1)$, then $\Lambda$ is not quasi-Cohen. Example: $\{n:\{n^2\alpha\}<\beta\}$, $\alpha$ irrational. | PROVED |
+| T7 | **Edge criterion** (any $G$): if for every $n$ some progression $\gamma_0-j\gamma_1$ ($1\le j\le n$) lies in $\Lambda$ while $\gamma_0+j\gamma_1$ ($1\le j\le n$) lies outside, then $\Lambda$ is not quasi-Cohen. In $\mathbb Z$: unions of Littlewood-Paley blocks $\bigcup_{k\in E}\{2^k\le\lvert m\rvert<2^{k+1}\}$ give GT iff $E$ is finite or cofinite (iff complemented). Linear Bohr sets $\{m:\{m\alpha\}\in[a,b)\}$ are not quasi-Cohen. | PROVED |
+| T8 | **Paley level sets** in the Cantor group, $\{w_S:\max S\in E\}$ (spans of the Haar generations in $E$; these are exactly the sets invariant under unitriangular automorphisms): GT iff quasi-Cohen iff $E$ finite or cofinite iff complemented. | PROVED |
 | N | Exact checks: Muntz distance formula; Nikolskii constants in Examples 2.3; mod-3 kernel (Example 2.4); finite de Finetti bound (Lemma 3.2). | NUMERICAL (exact arithmetic) |
 
 No counterexample was found. What remains open of Problem 5 is exactly the class of quasi-Cohen sets that are not
@@ -454,7 +456,7 @@ Theorem 4 shows that none of these is a counterexample.
 
 ---------------------------------------------------------------------------------------------------------------
 
-## 6. Theorems 5 and 6: random and Fourier-uniform sets
+## 6. Theorems 5-8: random sets, Fourier-uniform sets, edges, Paley level sets
 
 **Theorem 5** [PROVED]. Fix $p\in(0,1)$.
 (a) Let $\Gamma$ be a countable abelian group that is the union of finite subgroups $F_1\subsetneq F_2\subsetneq\cdots$ (for
@@ -529,8 +531,105 @@ $\sum_n(P(x_n)-\widehat P(0))c_n=\sum_{j\ne0}\widehat P(j)\sum_ne(jn^2\alpha)c_n
 $\sum_nR(x_n)=(2L+1)\widehat R(0)+\sum_{j\ne0}\widehat R(j)\sum_ne(jn^2\alpha)$. Both $j$-sums are finite. Take $c_n=e^{int}$. By Lemma 6.1
 with $a=j\alpha$, each inner sum is $o(L)$ uniformly in $t$. Hence $\limsup_L\varepsilon(L)\le(2+3+1)\cdot2\eta=12\eta$ for every $\eta$. $\square$
 
-*Remark.* Linear Bohr sets $\{n:\{n\alpha\}<\beta\}$ do not satisfy the hypothesis of Theorem 6: the sum has peaks of size
-$\asymp L$ at $t\in2\pi\alpha\mathbb Z$. I do not know whether they are quasi-Cohen.
+*Remark.* Linear Bohr sets $\{n:\{n\alpha\}<\beta\}$ do not satisfy the hypothesis of Theorem 6 (the sum has peaks of size
+$\asymp L$ at some $t\in2\pi\alpha\mathbb Z$), but they are covered by Theorem 7.
+
+### 6.2 Theorem 7: an edge criterion
+
+**Theorem 7** [PROVED]. Let $G$ be a compact abelian group and $\Lambda\subset\Gamma$ (written additively). Let $n\ge1$ and
+$\gamma_0,\gamma_1\in\Gamma$ with
+$$\gamma_0-j\gamma_1\in\Lambda\quad\text{and}\quad\gamma_0+j\gamma_1\notin\Lambda\qquad(j=1,\dots,n).$$
+(This forces $\gamma_1$ to have order $>2n$: if $k\gamma_1=0$ with $1\le k\le2n$, then $j=\lceil k/2\rceil$ and $j'=k-j$ satisfy
+$\gamma_0-j\gamma_1=\gamma_0+j'\gamma_1$; if $j'\ge1$ this point would be both in and out of $\Lambda$, and if $j'=0$, i.e. $k=1$, then
+$\gamma_1=0$ and $\gamma_0-\gamma_1=\gamma_0+\gamma_1$.) Then every $\mu\in M_\Lambda$ with $\widehat\mu\ge1$ on $\Lambda$ has
+$\lVert\mu\rVert\ge H_n/(2(1+\pi))$, where $H_n=\sum_{j\le n}1/j$. Hence, if such $\gamma_0,\gamma_1$ exist for every $n$, then $\Lambda$ is not
+quasi-Cohen, $L^1_\Lambda(G)$ is not GT, and Problem 5 has a positive answer for $\Lambda$.
+
+*Proof.* Let $\psi(t)=\sum_{j=1}^n\frac{e^{-ijt}-e^{ijt}}{2j}=-i\sum_{j=1}^n\frac{\sin jt}{j}$ and $\kappa=\sup_t\lvert\psi(t)\rvert$.
+Claim: $\kappa\le1+\pi$. By oddness and periodicity take $t\in(0,\pi)$, and let $m=\lfloor1/t\rfloor$. Then
+$\lvert\sum_{j\le\min(m,n)}\sin(jt)/j\rvert\le mt\le1$. For $j>m$ use Abel summation with $B_k=\sum_{j=m+1}^k\sin jt$, which
+satisfies $\lvert B_k\rvert\le1/\sin(t/2)\le\pi/t$:
+$\lvert\sum_{j=m+1}^n\sin(jt)/j\rvert\le(\pi/t)\bigl(\tfrac1n+\sum_{j=m+1}^{n-1}(\tfrac1j-\tfrac1{j+1})\bigr)=\frac{\pi}{t(m+1)}<\pi$.
+Now put $\Phi=\sum_{j=1}^n\frac1{2j}\bigl[(\gamma_0-j\gamma_1)-(\gamma_0+j\gamma_1)\bigr]$, a trigonometric polynomial on $G$ (each
+bracket is a difference of two characters). Writing $\gamma_1(x)=e^{it}$ gives $(\gamma_0\mp j\gamma_1)(x)=\gamma_0(x)e^{\mp ijt}$, so
+$\Phi(x)=\gamma_0(x)\psi(t)$ and $\lVert\Phi\rVert_\infty\le\kappa$. Since $\int\bar\chi\,d\mu=\widehat\mu(\chi)$ for every character $\chi$ and the
+coefficients $1/(2j)$ are real,
+$$\int\overline\Phi\,d\mu=\sum_{j=1}^n\frac{\widehat\mu(\gamma_0-j\gamma_1)-\widehat\mu(\gamma_0+j\gamma_1)}{2j}=\sum_{j=1}^n\frac{\widehat\mu(\gamma_0-j\gamma_1)}{2j}\ge\frac{H_n}2 .$$
+Hence $H_n/2\le\kappa\lVert\mu\rVert$. Since $H_n\to\infty$, no single $\mu$ works for all $n$. The rest is Corollary 1.1. $\square$
+
+**Corollary 7.1** [PROVED]. Let $G=\mathbb T$, $\Gamma=\mathbb Z$.
+(a) If for every $n$ there are $B,d\in\mathbb Z$, $d\ne0$, with $B-jd\in\Lambda$ and $B+jd\notin\Lambda$ for $1\le j\le n$, then $\Lambda$ is not
+quasi-Cohen. In particular this holds if for every $n$ there is $B$ with $[B-n,B-1]\subset\Lambda$ and $[B+1,B+n]\cap\Lambda=\emptyset$
+($d=1$), or with $[B+1,B+n]\subset\Lambda$ and $[B-n,B-1]\cap\Lambda=\emptyset$ ($d=-1$); the point $B$ itself is unrestricted.
+(b) *Littlewood-Paley unions.* For $E\subset\mathbb N_0$ let $\Lambda_E=\{m\in\mathbb Z:2^k\le\lvert m\rvert<2^{k+1}\text{ for some }k\in E\}$. Then
+$L^1_{\Lambda_E}(\mathbb T)$ is GT iff $\Lambda_E$ is quasi-Cohen iff $E$ is finite or cofinite iff $\Lambda_E\in\mathcal R(\mathbb Z)$ iff $L^1_{\Lambda_E}$ is
+complemented. It is isomorphic to $L^1$ iff $E$ is cofinite.
+(c) *Linear Bohr sets.* If $\alpha\notin\mathbb Q$ and $0\le a<b\le1$ with $b-a<1$, then $\Lambda=\{m\in\mathbb Z:\{m\alpha\}\in[a,b)\}$ is not
+quasi-Cohen. So $L^1_\Lambda(\mathbb T)$ is not GT.
+
+*Proof.* (a) Theorem 7 with $\gamma_0=B$, $\gamma_1=d$.
+(b) If $E$ is finite, $\Lambda_E$ is finite; if $E$ is cofinite, $\mathbb Z\setminus\Lambda_E$ is finite. In both cases $\Lambda_E\in\mathcal R(\mathbb Z)$, and
+$L^1_{\Lambda_E}$ is complemented, hence GT by (G1), (G3). It is finite-dimensional in the first case. In the second it has
+finite codimension in $L^1$, hence is isomorphic to $L^1$ (closed hyperplanes of $L^1\cong L^1\oplus\mathbb C$ are isomorphic to
+$L^1$, see the proof of Theorem 3). If $E$ is infinite and co-infinite, there are infinitely many $k\in E$ with $k+1\notin E$.
+For such $k$ and $n<2^k$, $B=2^{k+1}$ and $d=1$ satisfy (a): $[B-n,B-1]\subset[2^k,2^{k+1})\subset\Lambda_E$ and
+$[B+1,B+n]\subset[2^{k+1},2^{k+2})$, which is disjoint from $\Lambda_E$. So $\Lambda_E$ is not quasi-Cohen, and $L^1_{\Lambda_E}$ is not GT
+(Theorem 1), hence not complemented and not isomorphic to $L^1$.
+(c) Fix $n$. Choose $\eta>0$ with $(n+1)\eta<\min(b-a,\,1-(b-a))$. Since $\{d\alpha\}_{d\ge1}$ is dense in $[0,1)$, there is
+$d\ge1$ with $\eta':=\{d\alpha\}\in(0,\eta)$. Then there is $B$ with $B\alpha\equiv b+\vartheta\pmod1$ for some $\vartheta\in[0,\eta'/2)$. Modulo 1,
+$(B-jd)\alpha\equiv b+\vartheta-j\eta'$, which lies in $[b-n\eta',b)\subset[a,b)$ for $1\le j\le n$. Also $(B+jd)\alpha\equiv b+\vartheta+j\eta'$,
+which lies in $[b,b+(n+1)\eta')$. Modulo 1 this interval is disjoint from $[a,b)$ because $(n+1)\eta'<1-(b-a)$. So
+$B-jd\in\Lambda$ and $B+jd\notin\Lambda$ for $1\le j\le n$; apply (a). $\square$
+
+The edge criterion is empty in groups of exponent 2 (every $\gamma_1$ has order $\le2$), which is why the Cantor group
+needs the arguments of Theorems 3 and 8.
+
+### 6.3 Theorem 8: Paley level sets in the Cantor group
+
+$G=\{-1,1\}^{\mathbb N}$ as in Section 4. For $E\subset\mathbb N$ and $\varepsilon\in\{0,1\}$ let
+$$\Lambda_{E,\varepsilon}=\{w_S:S\ne\emptyset,\ \max S\in E\}\cup\{w_\emptyset:\varepsilon=1\}.$$
+For $n\ge1$, $\operatorname{span}\{w_S:\max S=n\}=\{r_n\varphi:\varphi\text{ a function of }x_1,\dots,x_{n-1}\}$ is the space of $n$-th martingale
+differences for the coordinate filtration. Under the binary-digit identification of $G$ with $[0,1]$ it is the span of the
+Haar functions $h_I$ with $\lvert I\rvert=2^{1-n}$. View $\Gamma$ as the $\mathbb F_2$-vector space with basis $e_j=w_{\{j\}}$, and let
+$U_N$ be the finite group of automorphisms $T$ of $\Gamma$ with $Te_j=e_j$ for $j>N$ and $Te_j\in e_j+\operatorname{span}\{e_i:i<j\}$ for $j\le N$.
+Put $U=\bigcup_NU_N$.
+
+**Theorem 8** [PROVED]. The $U$-invariant subsets of $\Gamma$ are exactly the sets $\Lambda_{E,\varepsilon}$. For $\Lambda=\Lambda_{E,\varepsilon}$ the following
+are equivalent: (1) $L^1_\Lambda(G)$ is GT; (2) $\Lambda$ is quasi-Cohen; (3) $E$ is finite or cofinite; (4) $\Lambda\in\mathcal R(\Gamma)$; (5) $L^1_\Lambda$
+is complemented. Moreover $L^1_\Lambda\cong L^1(G)$ iff $E$ is cofinite. Equivalently: for $E\subset\mathbb N$ infinite and co-infinite,
+the closed span in $L^1[0,1]$ of the Haar functions of the generations $\lvert I\rvert=2^{1-n}$, $n\in E$ (with or without the
+constants), is not a GT space. Hence it is neither isomorphic to $L^1$ nor complemented.
+
+*Proof.* *Orbits.* Each $T\in U$ preserves $\max S$. The top index $n=\max S$ of $S=\sum_{i\in S}e_i$ occurs only in
+$Te_n\in e_n+\operatorname{span}\{e_i:i<n\}$ (or $Te_n=e_n$), and every other $Te_i$, $i\in S$, involves only indices $\le i<n$. Conversely,
+if $\max S=n\le N$, the $T\in U_N$ whose $n$-th column is $S$ and whose other columns are those of the identity maps $e_n$
+to $S$. So the $U$-orbits are $\{\emptyset\}$ and the level sets $\{\max S=n\}$.
+
+(1)$\Rightarrow$(2) is Theorem 1. (3)$\Rightarrow$(4): $\Lambda$ or $\Gamma\setminus\Lambda$ is finite. (4)$\Rightarrow$(5)$\Rightarrow$(1): as in Theorem 3. The
+isomorphism statement follows as in Corollary 7.1(b).
+
+(2)$\Rightarrow$(3). Let $\mu_0\in M_\Lambda$ with $\widehat\mu_0\ge1$ on $\Lambda$, $\lVert\mu_0\rVert\le C$. Each $T\in\mathrm{Aut}(\Gamma)$ is dual to a continuous
+automorphism $\alpha_T$ of $G$ with $((\alpha_T)_*\mu)^\wedge(\gamma)=\widehat\mu(T\gamma)$. Let $\mu^{(N)}=\lvert U_N\rvert^{-1}\sum_{T\in U_N}(\alpha_T)_*\mu_0$. Since $T$
+preserves $\Lambda$, $\widehat{\mu^{(N)}}$ is $\ge1$ on $\Lambda$ and $0$ off $\Lambda$, and $\lVert\mu^{(N)}\rVert\le C$. Let $\mu$ be a weak* limit point. Then
+$\widehat\mu\ge1$ on $\Lambda$, $\widehat\mu=0$ off $\Lambda$, and $\widehat\mu(T\gamma)=\widehat\mu(\gamma)$ for $T\in U$, because $U_M\subset U_N$ for $M\le N$ and
+averaging over the group $U_N$ is $U_M$-invariant. By the orbit description, $\widehat\mu(w_S)=c(\max S)$ for $S\ne\emptyset$ and
+$\widehat\mu(w_\emptyset)=c_0$, with real $c(p)\ge1$ for $p\in E$, $c(p)=0$ for $p\notin E$, and $c_0\ge1$ if $\varepsilon=1$, $c_0=0$ if $\varepsilon=0$.
+
+Let $\pi_N\mu$ be the image of $\mu$ on $\{-1,1\}^N$, so $\lVert\pi_N\mu\rVert\le C$. Its density with respect to the uniform probability is
+$$g_N(x)=c_0+\sum_{n=1}^Nc(n)\sum_{\max S=n}w_S(x)=c_0+\sum_{n=1}^Nc(n)\,x_n\prod_{j<n}(1+x_j).$$
+Let $p(x)=\min\{j\le N:x_j=-1\}$ ($p=N+1$ if there is none); $P(p=j)=2^{-j}$ for $j\le N$. Since $\prod_{j<n}(1+x_j)=2^{n-1}$ if $n\le p$
+and $0$ otherwise, $g_N=s_j-c(j)2^{j-1}$ on $\{p=j\}$ ($j\le N$) and $g_N=s_{N+1}$ on $\{p=N+1\}$, where
+$s_j=c_0+\sum_{n<j}c(n)2^{n-1}$. Put $t_j=2^{1-j}s_j$. Then $t_1=c_0$, $t_{j+1}=(t_j+c(j))/2$, and $s_j-c(j)2^{j-1}=2^j(t_j-t_{j+1})$. So
+$$\lVert\pi_N\mu\rVert=\sum_{j=1}^N\lvert t_j-t_{j+1}\rvert+\lvert t_{N+1}\rvert\le C\qquad\text{for all }N.$$
+All $t_j\ge0$, since $t_1\ge0$ and $c\ge0$. If $E$ were infinite and co-infinite, there would be infinitely many $j\in E$ with
+$j+1\notin E$. For each of them $t_{j+1}=(t_j+c(j))/2\ge\frac12$ and $t_{j+2}=t_{j+1}/2$, so $\lvert t_{j+1}-t_{j+2}\rvert\ge\frac14$, contradicting
+$\sum_j\lvert t_j-t_{j+1}\rvert\le C$. $\square$
+
+*Remarks.* (i) The finite-subgroup test (Proposition 2.1) cannot detect this: $\Lambda_{E,\varepsilon}\cap F_N\supset\{S:\max S=N\}$ for $N\in E$, a
+coset of the index-2 subgroup $F_{N-1}$. So $\theta(\Lambda\cap F_N)\ge\lvert F_N\rvert/2$. (ii) The same norm formula with $c=1_E$ shows
+directly that $1_\Lambda$ is a Fourier-Stieltjes transform only if $E$ is finite or cofinite. (iii) Corollary 7.1(b) and Theorem 8
+are the trigonometric and the dyadic forms of the same statement about Littlewood-Paley pieces. I have not searched the
+literature on Haar subspaces of $L^1$ for Theorem 8.
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -545,7 +644,12 @@ $\asymp L$ at $t\in2\pi\alpha\mathbb Z$. I do not know whether they are quasi-Co
   could access;
 - all product sets $A^{(\mathbb N)}$ with $0\in A$ not a subgroup, and more general products (Theorem 4);
 - almost every random set, in the Cantor group and in $\mathbb Z$ (Theorem 5);
-- Fourier-uniform sets of density in $(0,1)$ in $\mathbb Z$, for example $\{n:\{n^2\alpha\}<\beta\}$ with $\alpha$ irrational (Theorem 6).
+- Fourier-uniform sets of density in $(0,1)$ in $\mathbb Z$, for example $\{n:\{n^2\alpha\}<\beta\}$ with $\alpha$ irrational (Theorem 6);
+- every $\Lambda$ with arbitrarily long "edges" along progressions (Theorem 7). In $\mathbb Z$ this includes unions of
+  Littlewood-Paley blocks (GT iff complemented iff $E$ finite or cofinite) and linear Bohr sets $\{m:\{m\alpha\}\in[a,b)\}$;
+- all Paley level sets $\{w_S:\max S\in E\}$ in the Cantor group, i.e. all sets invariant under the unitriangular group
+  (Theorem 8). In particular the span in $L^1[0,1]$ of the Haar functions of an infinite, co-infinite set of generations is
+  not isomorphic to $L^1$.
 
 **Not settled:**
 - Problem 5 itself. By Corollary 1.1, the open part is exactly: *if $\Lambda$ is quasi-Cohen but not Cohen, can
@@ -559,8 +663,7 @@ $\asymp L$ at $t\in2\pi\alpha\mathbb Z$. I do not know whether they are quasi-Co
   Thm 3.2, say that for non-Sidon $\Lambda(1)$ sets $A$ some subset $B$ has non-quasi-Cohen complement; for the other
   subsets nothing is decided here.
 - Symmetric (permutation-invariant) sets in $\bigoplus\mathbb Z/q$, $q\ge3$, other than products; and structured subsets of $\mathbb Z$
-  such as Bohr sets $\{n:\{n\alpha\}<1/2\}$ or the squarefree numbers. I have not determined whether these are
-  quasi-Cohen.
+  such as the squarefree numbers. I have not determined whether these are quasi-Cohen.
 - No counterexample. Known constraints on a counterexample $\Lambda$: quasi-Cohen and not Cohen (Theorem 1);
   $L^1/L^1_\Lambda$ without uniform $\ell^n_\infty$ (KP-A); $L^1/L^1_\Lambda$ not an $\mathcal L_1$-space (Lindenstrauss lifting,
   Kalton-Pelczynski Prop. 2.1, as noted in their paper); $\Lambda$ not Riesz. By Lefevre-Li Cor. 4.3, if $L^1/L^1_\Lambda$ embeds

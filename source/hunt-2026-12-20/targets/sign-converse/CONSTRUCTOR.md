@@ -1,7 +1,7 @@
 # sign-converse (P028): CONSTRUCTOR
 
-Curated by Paata Ivanisvili. Constructor worker, hunt of 20-21 December 2026 (started 03:24 UTC, 21 Dec).
-Proofs below were generated using Grok Bot using Grok Build (AI-generated; not yet audited).
+Curated by Paata Ivanisvili. Worker: constructor (AI), hunt of 20-21 December 2026 (started 03:24 UTC, 21 Dec).
+All claims are provisional until audited. Nothing here has been checked by a human referee.
 
 ## 0. Verdict and summary
 
@@ -73,7 +73,7 @@ sum X_x x = 0 iff all X_x = 0. QED
 
 **Theorem 1.** Let A be a finite subset of an abelian group, n = |A|, r = qi(A). Then
 (a) 2^r <= |Sigma(A)| <= sum_{s=0}^{r} C(n,s)^2, and sum_{s=0}^r C(n,s)^2 <= (en/r)^{2r} if r >= 1;
-(b) (Lewko's bound) |Sigma(A)| <= exp(2an + r/a^2) for every a > 0;
+(b) (Lewko's bound) |Sigma(A)| <= exp(2an + rb) for all a, b > 0 with e^{-b} <= a^2 (e.g. b = 1/a^2);
 (c) if 0 < kappa <= 2 and |Sigma(A)| >= e^{kappa n}, then r >= kappa n / (4 log(4e/kappa)).
 
 Proof. (a) Lower bound: a q.i. subset X has 2^{|X|} distinct subset sums. Upper bound (compression). Every
@@ -85,19 +85,21 @@ c' = c - mu 1_P + mu 1_N. Then c' >= 0, sum c'_x x = g, ||c'||_1 = ||c||_1 - mu(
 supp c' subset supp c minus the points of P where c_x = mu, contradicting minimality. So g = sum_{x in T} c_x x with
 T q.i. (|T| = s <= r), c_x >= 1, sum c_x <= n. The number of pairs (T, c) is sum_{s<=r} C(n,s) C(n,s) (the number
 of c in Z_{>=1}^s with sum <= n is C(n,s)). Finally sum_{s<=r} C(n,s)^2 <= (sum_{s<=r} C(n,s))^2 <= (en/r)^{2r}.
-(b) If r = 0 then A subset {0} and |Sigma| = 1. Else with x = r/n in (0,1]:
-2x log(e/x) <= 3x^{1/3} (put u = x^{2/3}: the claim is u(2 + 3 log(1/u)) <= 3, and the left side is maximal at
-u = e^{-1/3} with value 3e^{-1/3} < 3), and 3x^{1/3} = min_{a>0}(2a + x/a^2). So by (a)
-log|Sigma(A)| <= 2r log(en/r) = n 2x log(e/x) <= n(2a + x/a^2) = 2an + r/a^2.
+(b) If r = 0 then A subset {0} and |Sigma| = 1. Else by (a) log|Sigma(A)| <= 2r log(en/r) = n h(x), where
+x = r/n in (0,1] and h(x) = 2x log(e/x); we show h(x) <= 2a + xb. If a >= 1: x log(e/x) <= 1 on (0,1], so
+h(x) <= 2 <= 2a. If a < 1: e^{-b} <= a^2 means b >= 2 log(1/a), and h(x) <= 2a + 2x log(1/a) is equivalent (divide
+by 2a, put u = x/a) to u(1 - log u) <= 1, true for all u > 0 (maximum 1 at u = 1).
 (c) If r = 0 then |Sigma| = 1 < e^{kappa n}. Else by (a), kappa <= h(x) := 2x log(e/x), x = r/n, and h is
 increasing on (0,1]. Let L = log(4e/kappa) >= log(2e) and x_0 = kappa/(4L). Then
 h(x_0) = (kappa/(2L))(L + log L) <= (kappa/2)(1 + 1/e) < kappa, so x > x_0. QED
 
 Remarks. (1) Lewko's formal statement is `sums_bound` in Sidon/Sumset.lean of github.com/mrklwk/sidon-decomposition
-(commit da9acc7; AI-developed, Lean-checked, read at the relevant place); his proof uses the same compression step
-(`compress` in Compression.lean) followed by a weighted count. The sharper count (a) is ours; it is elementary and
-its novelty has not been checked. (2) Combined with (c), "qi(A) >= delta n" and "|Sigma(A)| >= e^{kappa n}" are
-equivalent up to the change of constants kappa = delta log 2, delta = kappa / (4 log(4e/kappa)).
+(commit da9acc7; AI-developed, Lean-checked, not refereed; read at the relevant place): for a, b > 0 with
+exp(-b) <= a^2 and every dissociated Q subset A of size <= r, |sums A| <= exp(2a|A| + rb). His proof uses the same
+compression step (`represent`, `compress` in Compression.lean) followed by a weighted count. So his bound is
+correct; (b) re-derives exactly his statement. The count (a) is ours; it is elementary and its novelty was not
+checked. (2) Combined with (c), "qi(A) >= delta n" and "|Sigma(A)| >= e^{kappa n}" are equivalent up to the change
+of constants kappa = delta log 2, delta = kappa / (4 log(4e/kappa)).
 
 ## 3. Theorem 2 (Lewko's lower bound, density form)
 
@@ -117,10 +119,15 @@ log(1 + w) >= w - w^2 on [-1/2, inf) (the difference has derivative w(1 + 2w)/(1
 log|1 + tz| >= t Re z - t^2. For eps in E with its (y, u): log|p_{eps,u}(y)| >= t Re(u sum eps_x x(y)) - n t^2
 >= 3 t^2 n. Therefore |E| e^{6t^2 n} <= sum_{eps in E} (n+1)|Sigma(A)| B(eps) <= (n+1)|Sigma(A)| 2^n e^{t^2 n}. QED
 
-Remarks. (1) E = {-1,1}^A is Lewko's `from_signs`/`keys_lower` (Sidon/Signs.lean; he gets e^{3t^2 n}); the
-hypothesis 0 not in A used there is not needed. Only +-1 coefficients enter: the hypothesis is a Rademacher-type
-Sidon condition. (2) The density form is what makes Theorem 3 (R8) and Corollary F possible: margins are needed
-only for a proportion e^{-2t^2 n} of sign vectors.
+Remarks. (1) E = {-1,1}^A is Lewko's `keys_lower` (Sidon/Growth.lean: exp(3t^2 n) <= (n+1)|Sigma(A)|), used in
+`from_signs` (Sidon/Density.lean), whose conclusion is a dissociated subset of size
+>= proportion(t^2/2) n, proportion(a) = a/(a^{-2} + a^{-1}). The hypothesis 0 not in A of `from_signs` is used
+only there to produce a dissociated singleton; Theorem 2 does not need it. Only +-1 coefficients enter: the
+hypothesis is a Rademacher-type Sidon condition. (2) The density form is what makes Theorem 3 (R8) and
+Corollary F possible: margins are needed only for a proportion e^{-2t^2 n} of sign vectors. (3) For a set with
+Sidon constant S, Theorems 2 (t = 1/(4S)) and 1(c) give qi(A) >= c n/(S^2 log(2S)) for n >= n_0(S), whereas the
+formal `from_signs` gives a proportion of order S^{-6}. This is bookkeeping only; we did not compare it with the
+classical quantitative forms of Pisier's theorem and claim nothing new here.
 
 ## 4. Theorem 3 (equivalent forms of P028)
 
@@ -157,8 +164,8 @@ K_M(u) = (1/M)(sin(Mu/2)/sin(u/2))^2 >= 0, (1/2pi) int K_M = 1.
 
 **Lemma F.** Let gamma_1..gamma_n in Gamma, eps in {-1,1}^n, c > 0, C >= 1, and suppose
 sup_{y in G} sum_j eps_j Im gamma_j(y) < cn. Let t in G satisfy sum_j eps_j psi(phi_j(t)) >= n/C, where
-phi_j(t) = arg gamma_j(t), and let s_j := dist(phi_j(t), {0, pi}) (in R/2piZ). Then for every integer M >= 1 and
-delta in (0, pi]:  #{j : s_j < delta} > (n/2) [ 1/C - (4c/pi)(1 + (log M)/2) - 2pi/(M delta) ].
+phi_j(t) = arg gamma_j(t), and let s_j := dist(phi_j(t), {0, pi}) (in R/2piZ; s_j <= pi/2). Then for every
+integer M >= 1 and delta > 0:  #{j : s_j < delta} > (n/2) [ 1/C - (4c/pi)(1 + (log M)/2) - 2pi/(M delta) ].
 In particular, if c <= pi/(8C) then #{j : s_j < delta(c,C)} > n/(8C) with delta(c,C) := 16 pi C e^{2 - pi/(4cC)}.
 
 Proof. (i) If s_j >= delta, psi is constant on (phi_j - delta, phi_j + delta), so
@@ -257,8 +264,9 @@ theta -> (<f_j, theta>)_{j in J}, T^d -> T^J, is a surjective homomorphism with 
 (4) Cauchy-Binet: sum_J det(F_J)^2 = det(F F^T) = det M; Cauchy-Schwarz over the C(n,d) sets J.
 (5) |V(F)| <= #cells. Shattered: 2^n <= 2^d C(n,d)^{1/2} det(M)^{1/2}. K(F) <= C: L2. QED
 
-Sanity checks: d = 1 gives |V(A)| <= 2 sum|a| <= 2 sqrt(n sum a^2); for A = {1..n} this is 1.155 n^2 versus the
-true |V| ~ 1.2 n^2 / ... (44 <= 74 for n = 8). The cell bound was checked exactly in rank 2 (code/check2d*.py).
+Sanity checks: d = 1 gives |V(A)| <= #cells <= 2 sum|a| <= 2 sqrt(n sum a^2); for A = {1,...,8}:
+|V| = 44 <= 72 <= 80.8 (code/check_remark_b_output.txt). The cell bound was checked exactly in rank 2
+(code/check2d*.py: cells <= 4 Vol(F) in all 30 cases).
 
 **Localization.** Let F generate Z^d, theta in T^d, and for a lift x of theta let r_j(x) in [-pi, pi] be
 <f_j, x> reduced mod 2pi, g(theta) := sum_j r_j^2 (independent of the lift). Call theta PRINCIPAL if it has a lift x
@@ -282,16 +290,23 @@ by e^{-n/(2C^2)} (Theorem D with L2). QED
 
 **Corollary D''.** C1 holds iff there are sigma, kappa > 0 with Q_np(F, sigma n) <= e^{-kappa n} for every finite
 shattered F (in Z^d, generating).
-Proof. If: take sigma with sqrt(2 sigma/pi) < (log 2)/2; then Q(F) <= 3 e^{-min(kappa, sigma/pi^2, (log 2)/2) n}
-and (R7) holds (small n as in Theorem 3). Only if: Q_np <= Q and (R7). QED
+Proof. If: Q_np(F, s) is non-decreasing in s, so we may decrease sigma to sigma <= pi (log 2)^2 / 8, i.e.
+sqrt(2 sigma/pi) <= (log 2)/2. Then Theorem D' gives Q(F) <= 3 e^{-min(kappa, sigma/pi^2, (log 2)/2) n}, hence
+Q(F) <= e^{-kappa' n} for n >= n_0 and some kappa' > 0; for n < n_0 use Q(F) <= 2^{-qi(F)} <= 1/2 (a nonempty
+shattered set has qi >= 1). This is (R7). Only if: Q_np <= Q and (R7). QED
 
 Meaning. Shattering forces the covariance of the walk sum X_f f to be huge (det M >= 4^{n-d}/C(n,d)), so the local
 (Gaussian) part of the return probability is automatically < 2^{-(1-o(1))n} on the region
 {sum_f ||<f,theta>||^2 <= sigma n}. A counterexample to P028 must therefore have non-principal near-returns: points
 theta where most phases <f, theta> are close to 0 mod 2pi only "after wrapping", carrying mass e^{-o(n)}. This is an
 arithmetic (Bohr-set / near-period) structure, the analogue of small least common denominators in
-Littlewood-Offord theory. Example where near-returns are harmless: in rank-r generalized arithmetic progressions the
-non-principal returns are governed by the same rank and scales, and one gets log|V| <= 2 log(1/Q) + O(r) heuristically.
+Littlewood-Offord theory. (Heuristic, not proved: in unions of rank-r generalized arithmetic progressions the
+non-principal returns are governed by the same rank and scales as the patterns, which suggests
+log|V| <= (2 + o(1)) log(1/Q) there.)
+Remark (sublattices). If F cap L has size (1 - beta)n for a sublattice L of index q, the near-returns coming from L
+(the q points of the annihilator of L in T^d) become principal after rewriting F cap L in a basis of L, and
+Theorem D' applies to the shattered set F cap L with n replaced by (1 - beta)n (Q(F) <= Q(F cap L)). So the
+dangerous near-returns are those not explained by sublattices containing most of F.
 
 ## 8. The coordinator's remarks
 
@@ -299,18 +314,22 @@ non-principal returns are governed by the same rank and scales, and one gets log
 CONFIRMED. Shattering gives a point with the prescribed signs, with no lower bound on |Im gamma(t)|. Lemma F is the
 exact substitute: if there is no margin c n for eps, every witness of eps is fragile (more than n/8 arguments within
 16 pi e^{2 - pi/(4c)} of the real axis). Witness-based margins are genuinely unavailable even for Sidon sets: for
-{2^j : j < n} (dissociated) the all-plus pattern is realized exactly on t in (0, pi/2^{n-1}), where all but O(1) of
-the arguments 2^j t are within O(2^{j-n}) of 0, so sum_j sin(2^j t) <= 2pi there; its margin (about 0.44 n, at
-y = 2pi/7 where the binary expansion is 001001...) is attained away from every witness. So only averaged or
-density statements (Theorem 2, Corollary F) can work.
+{2^j : 0 <= j < n} (dissociated) the all-plus pattern is realized exactly on t in (0, pi/2^{n-1}) (inductively,
+sin(2^j t) > 0 for j <= k forces t in (0, pi/2^k)), where 0 < 2^j t < pi 2^{j-n+1}, so
+sum_j sin(2^j t) < sum_j pi 2^{j-n+1} < 2pi there; yet the pattern has margin at least 0.44 n - 2 at y = 2pi/7
+(2^j mod 7 cycles through 1, 2, 4, sin(2pi/7) + sin(4pi/7) + sin(8pi/7) = 1.3229 > 3 (0.44), and an incomplete
+final cycle contributes sin(2pi/7) >= 0 or sin(2pi/7) + sin(4pi/7) >= 0), away from every witness. So only averaged or density statements (Theorem 2, Corollary F) can work.
 
 (b) "#patterns <= poly(n) |Sigma(A)|^C may be provable." Status:
-- Upper bounds by the same GAP geometry hold (A inside a rank-d progression of sides L: |Sigma| <= (n+1)(nL)^d,
-  |V| <= (C n L)^{d+1} by the cell count), but an inequality needs a LOWER bound for |Sigma|.
-- With C = 1 the inequality is FALSE: B = {1, 11, 12, 13, 85, 98, 99, 197} has |V(B)| = 256, |Sigma(B)| = 108 (exact,
-  code/ratio1d.py run 2); m copies of B placed in independent coordinates of Z^m (or transferred to Z by LT(b))
-  have |V| = 256^m and |Sigma| = 108^m (patterns and subset sums multiply over independent blocks), so
-  |V|/|Sigma| = 2.37^m = e^{0.108 n} is not polynomial; the exponent C must be at least log 256/log 108 = 1.184.
+- Upper bounds by the same GAP geometry hold (A inside {a_0 + sum_{i<=d} l_i b_i : 0 <= l_i < L}:
+  |Sigma| <= (n+1)(nL)^d; and lifting A to F = {(1, l)} subset Z^{d+1}, the project's L4 and L3 give
+  |V(A)| <= |P(F)| <= (2e n L)^{d+1}), but an inequality needs a LOWER bound for |Sigma|.
+- With C = 1 the inequality is FALSE: B = {1, 11, 12, 13, 85, 98, 99, 197} is shattered, |V(B)| = 256,
+  |Sigma(B)| = 108, qi(B) = 5, Q(B) = 27/2048 (exact, code/check_remark_b_output.txt). The union of m copies of B
+  placed in independent coordinates of Z^m has |V| = 256^m (patterns of independent blocks multiply) and
+  |Sigma| = 108^m; by LT(b), choosing the N_j also so large that pi is injective on the subset sums, the same holds
+  for a subset of Z (for m = 2, |Sigma(B u 10^4 B)| = 108^2 checked). So |V|/|Sigma| = (256/108)^{n/8} = e^{0.108 n}
+  is not polynomial in n, and the exponent C must be at least log 256/log 108 = 1.184.
 - For any fixed C, "|V(A)| <= e^{o(n)} |Sigma(A)|^C for all finite A" implies C1 (shattered gives
   |Sigma| >= 2^{n/C - o(n)}, then Theorem 1(c) and Theorem 3). We could not prove it. Theorem D is the proven
   replacement: |V| <= 2^d C(n,d)^{1/2} det(M)^{1/2}, and det(M)^{1/2} is the Gaussian prediction for 1/Q up to C^d;
@@ -321,9 +340,10 @@ density statements (Theorem 2, Corollary F) can work.
 again only signs. Lemma F with C = C' shows the alternative is fragility at scale 16 pi C' e^{2 - pi/(4cC')}.
 By Theorem 3, "(2) gives Rademacher-Sidon margins for a subexponential proportion of eps" is equivalent to C1.
 
-(d) Lewko's combinatorial upper bound: CORRECT (Theorem 1 gives an independent proof and a sharper count).
-His final parameter choice (r >= a n/(a^{-2} + a^{-1}) in `large_subset`) is weaker than what the bound gives but
-correct.
+(d) Lewko's combinatorial upper bound: CORRECT (Theorem 1(b) re-derives exactly the statement of `sums_bound`
+from the independent, sharper count 1(a)). His conclusion in `large_subset` (a dissociated subset of size
+>= n a/(a^{-2} + a^{-1}) when exp(6an) <= (n+1)|Sigma(A)|, 0 not in A) follows from it; it is weaker than what
+1(a) gives (Theorem 1(c)) but correct.
 
 ## 9. Numerical evidence (not used in proofs)
 - code/signs1d.py: exact |V(A)|, |Sigma(A)|, Q(A), qi(A) for sets of integers (breakpoints as reduced fractions).

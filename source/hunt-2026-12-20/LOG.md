@@ -231,3 +231,14 @@
   recorded two formal-upgrade partials (P062 harmonic-measure dimension drop, P426 Furstenberg-Bergelson-Leibman
   pointwise convergence) and one gap: P115 (rank-one maps with absolutely continuous spectrum) was never assigned to a
   sweep batch, so it needs a quick reader when load allows.
+- 2026-12-20 20:33 PT: Heartbeat (20:46 PT). Took stock of all ~50 workers: the active threads are the P277 joint Lean
+  build (M2), the P231 hostile audit, the P030 corroborating reader, the P092 Lean rebuild, the P061 Mahler rebuild,
+  and the still-running readers P415, P382, P056-done, P061, P112, plus mappers M1 and M3 (M2 finished). Cross-checked
+  every RESOLVED finding across all 19 batch/mapper files against the 18 applied yellows: all are applied, have a
+  reader running, or are handled -- the only two new formal hits are P056 and P061. P056 (Chowla's cosine problem):
+  second reader returned CONFIRMED-PARTIAL -- the counterexample refutes the sheet's specific M_2(n)~n^{1/2} form, but
+  an exponent gap leaves the general question open, so the disk stays red (sheet note at assembly). P061 (Mahler's
+  conjecture / reverse Santalo): M1 and M3 both rate it RESOLVED-FORMAL (OpenAI family 087, the Lean symmetric_mahler
+  statement is Mahler's inequality exactly, replayed by three outside parties with standard axioms, static scan
+  clean); the second reader is mid-rebuild (symmetric case already compiled, general-case kernel certificates still
+  compiling) -- a potential yellow once it finishes. No new disk changes this heartbeat.

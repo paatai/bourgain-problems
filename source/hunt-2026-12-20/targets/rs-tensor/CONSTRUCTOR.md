@@ -398,6 +398,87 @@ Theorem 2.7 goes down from $k\ge4$ to $k\ge3$, and $\otimes^4\Rightarrow\otimes^
    commutative.
 4. No claim is made about optimal constants.
 
+### 6.1 A limit of Pisier's route for k = 2 (side result)
+
+Pisier's sufficient condition for $\otimes^2$ (MRL Remark 2.4) is (2.2): for
+all matrices $[a_{nk}]$,
+$|\sum_na_{nn}|\le c\,\mathbb E\|\sum_ng_n(\sum_ka_{nk}\psi_k)\|_\infty$ ($g_n$
+i.i.d. Gaussian). By his Prop 2.3, (2.2) is equivalent to the existence of a
+Gaussian-dominated system biorthogonal to $(\psi_n)$. The next proposition
+shows that RS does not imply (2.2), even for unions of two Sidon systems that
+are themselves $\otimes^2$-Sidon. So the k = 2 case cannot be proved by
+showing that RS implies (2.2). A proof of RS ⟹ $\otimes^2$, if one exists,
+must use some other mechanism.
+
+**Proposition 4.** For $N\ge1$ let $T=\{-1,1\}^N\times[0,2\pi)$ with the
+product of the uniform probability and normalised Lebesgue measure. Write
+$s=(s_1,s_2)$, $r_j(s)=$ the $j$-th coordinate of $s_1$, and
+$c_j(s)=\sqrt2\cos(js_2)$. Put
+$$f_j=\tfrac1{\sqrt2}(r_j+c_j),\qquad g_j=\tfrac1{\sqrt2}(r_j-c_j)\qquad(1\le j\le N),$$
+and let $\psi$ be the system $(f_1,\dots,f_N,g_1,\dots,g_N)$. Then, with
+constants independent of $N$ and real coefficients:
+
+* (a) $\psi$ is a real orthonormal system with $\|\psi_n\|_\infty\le(1+\sqrt2)/\sqrt2<2$;
+* (b) $(f_j)$ and $(g_j)$ are Sidon with constant $\sqrt2$, and $\psi$ is RS
+  with constant $2\sqrt2$;
+* (c) $\psi$ is $\otimes^2$-Sidon with constant $6$;
+* (d) (2.2) holds for $\psi$ only with $c\ge N/\big(2\sqrt{2N\log(2N^3)}+4\pi/N\big)$,
+  which tends to $\infty$.
+
+*Proof.* (a) $r_j$ and $c_j$ are real, $\int r_jr_k=\int c_jc_k=\delta_{jk}$ and
+$\int r_jc_k=0$, so $\int f_jf_k=\int g_jg_k=\delta_{jk}$ and
+$\int f_jg_k=\frac12(\delta_{jk}-\delta_{jk})=0$.
+
+*Symmetrisation.* If $\Phi(s)=\sum_jr_j(s)\gamma_j+\delta$, where $\gamma_j$
+and $\delta$ do not depend on $s_1$, then the bijection $s_1\mapsto-s_1$ of
+the cube and $\max(|x+\delta|,|-x+\delta|)\ge|x|$ give
+$\max_{s_1}|\Phi|\ge\max_{s_1}|\sum_jr_j\gamma_j|=\sum_j|\gamma_j|$ for real
+$\gamma$. All functions below are continuous in $s_2$ (and $t_2$), and every
+point of the cube has positive mass, so essential suprema are suprema.
+
+(b) $\sum_ja_jf_j=\frac1{\sqrt2}(\sum a_jr_j+\sum a_jc_j)$. By symmetrisation
+its norm is $\ge\frac1{\sqrt2}\sum|a_j|$. The same holds for $(g_j)$. For RS,
+Jensen's inequality in the signs attached to the $g_j$ (whose average
+vanishes) gives
+$\mathbb E\|\sum\varepsilon_ja_jf_j+\sum\varepsilon'_jb_jg_j\|\ge\mathbb E\|\sum\varepsilon_ja_jf_j\|\ge\frac1{\sqrt2}|a|_1$,
+and similarly $\ge\frac1{\sqrt2}|b|_1$.
+
+(c) Let $F(s,t)=\sum_ja_jf_j(s)f_j(t)+b_jg_j(s)g_j(t)$, $p=a+b$, $q=a-b$.
+Expanding,
+$$F(s,t)=\tfrac12\sum_j\big[p_j\big(r_j(s)r_j(t)+c_j(s)c_j(t)\big)+q_j\big(r_j(s)c_j(t)+c_j(s)r_j(t)\big)\big].$$
+For fixed $t$ and $s_2$ this has the form $\sum_jr_j(s)\gamma_j(t)+\delta$ with
+$\gamma_j(t)=\frac12(p_jr_j(t)+q_jc_j(t))$. By symmetrisation,
+$\|F\|_\infty\ge\sum_j|\gamma_j(t)|$ for every $t$, hence
+$\|F\|_\infty\ge\sum_j\mathbb E_t|\gamma_j(t)|$. Since $r_j(t)$ is a uniform
+sign independent of $t_2$ and $\frac12(|p+x|+|p-x|)=\max(|p|,|x|)$, we get
+$\mathbb E_t|\gamma_j|=\frac12\mathbb E_{t_2}\max(|p_j|,|q_j||c_j(t_2)|)\ge\frac12\max(|p_j|,|q_j|\,\mathbb E|c_j|)$.
+Here $\mathbb E|c_j|=2\sqrt2/\pi>\frac12$, and
+$\max(x,y/2)\ge\frac13(x+y)$ for $x,y\ge0$. Hence
+$\mathbb E_t|\gamma_j|\ge\frac16(|p_j|+|q_j|)\ge\frac16(|a_j|+|b_j|)$.
+
+(d) Take the matrix with rows indexed by $\psi$: row $f_j$ has $+1$ in column
+$f_j$ and $-1$ in column $g_j$; rows $g_j$ vanish. Then $\sum a_{nn}=N$ and
+$\sum_n\gamma_n\sum_ka_{nk}\psi_k=\sum_j\gamma_{f_j}(f_j-g_j)=2\sum_j\gamma_{f_j}\cos(js_2)$.
+For $P(x)=\sum_{j\le N}\gamma_j\cos(jx)$ with i.i.d. standard Gaussians
+$\gamma_j$, let $\Gamma$ be the grid of $M=N^3$ equally spaced points. Then
+$\|P\|_\infty\le\max_\Gamma|P|+\frac{2\pi}M\sum_jj|\gamma_j|$. Each $P(y)$ is a
+centred Gaussian of variance $\le N$, so
+$\mathbb E\max_\Gamma|P|\le\sqrt{2N\log(2M)}$, and
+$\mathbb E\sum_jj|\gamma_j|\le N^2$. Hence
+$\mathbb E\|2P\|_\infty\le2\sqrt{2N\log(2N^3)}+4\pi/N$, and (2.2) forces
+$N\le c\,(2\sqrt{2N\log(2N^3)}+4\pi/N)$. ∎
+
+Remarks. (i) $\psi$ is not subgaussian, because
+$\sum_j(f_j-g_j)=2\sum_j\cos(js_2)$. So it is not covered by Pisier's Thm 1.1,
+and its $\otimes^2$-Sidonicity comes from the common Rademacher factor, not
+from domination. (ii) A single infinite system with the same properties is
+obtained by placing the blocks for $N=1,2,4,\dots$ on independent coordinates
+of a product space. Real mean-zero functions of independent coordinates
+satisfy $\|\sum_iF_i\|_\infty\ge\frac12\sum_i\|F_i\|_\infty$, so the RS and
+$\otimes^2$ constants change by at most a factor 2. (iii)
+`check_prop4.py` (output `check_prop4_output.txt`) illustrates (c) and (d)
+numerically for small $N$. It is not part of the proof.
+
 ## 7. Sanity checks (not part of the proof)
 
 `sanity_check.py` (output in `sanity_check_output.txt`):
