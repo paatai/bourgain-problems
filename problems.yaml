@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106 (21 December: unrefereed 2026 preprints, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -278,12 +278,12 @@ problems:
   area: Harmonic analysis
   year: 1983
   paper: Bourgain, Bull. Soc. Math. Fr. 111 (1983)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (claimed)
-  our_progress: No progress yet.
-  slug: sidon-sets-finite-unions-quasi-independent-sets
-  pdf: problems/p023-sidon-sets-finite-unions-quasi-independent-sets/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): the Sidon decomposition problem has a positive answer for every compact abelian group, the integers (Gamma = Z) included. M. Lewko, "The Sidon decomposition problem" (unpublished manuscript), Lean 4 formalization at github.com/mrklwk/sidon-decomposition commit da9acc7 (Palomar PALOMAR-2026-12-15-000051, 15 December 2026), theorem Sidon.sidon_iff: for every compact Hausdorff abelian group a set of nontrivial characters is Sidon if and only if it is a finite union of quasi-independent sets. The second reader rebuilt the proof (Lean 4.35.0-rc2, Mathlib 065356127b), confirmed the kernel check under six independent kernels with only the axioms propext, Classical.choice and Quot.sound, and derived Bourgain''s exact formulation for the integers as a corollary. The Lean code and the analytic proofs were developed with OpenAI Codex; no independent human verification is claimed.'
 - id: P024
   title: Worst Hilbert-transform bound in dimension d
   area: Harmonic analysis
@@ -630,12 +630,12 @@ problems:
   area: Convex and metric geometry
   year: 1986
   paper: Bourgain, Israel J. Math. 54 (1986)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: dimension-free-maximal-bounds-all-symmetric-conv
-  pdf: problems/p054-dimension-free-maximal-bounds-all-symmetric-conv/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): Z. Wang, arXiv:2612.20851 v2 (17 December 2026; v1 13 December; unrefereed, AI-assisted), Theorem A, proves that for every convex body K in R^n with barycenter at the origin, in particular every symmetric one, every dimension n and every 1 < p < infinity, the maximal function over the dilates of K is bounded on L^p with a constant depending only on p (of the form exp(C/(p-1)) for p <= 2), answering the question with no extra hypotheses. The dimension-free constant rests on the 2026 proof of the KLS conjecture (Bizeul-Klartag-Lehec, arXiv:2610.05474, also unrefereed and AI-assisted). The second reader audited the full constant-carrying chain and found no gap conditional on KLS; Wang takes responsibility for the arguments.'
 - id: P055
   title: Halmos similarity problem
   area: Operator theory
@@ -4580,12 +4580,12 @@ problems:
   area: Convex and metric geometry
   year: 2017
   paper: Bourgain et al., GAFA 28 (2018)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: dimension-free-r-variational-bounds-general-conv
-  pdf: problems/p404-dimension-free-r-variational-bounds-general-conv/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): the Bourgain-Mirek-Stein-Wrobel variation conjecture. Z. Wang, arXiv:2612.20851 v2 (17 December 2026; unrefereed, AI-assisted), Corollary 3.24 applied to the uniform measure on a convex body (Remark 3.25), proves the r-variation bound for the dilated averages over every symmetric convex body G in R^d, every dimension d, every 1 < p < infinity and every 2 < r < infinity, with a constant depending only on p and r, together with the 2-jump inequality for all p. As for Theorem A the dimension-free constant uses the 2026 proof of the KLS conjecture (Bizeul-Klartag-Lehec, arXiv:2610.05474, also unrefereed). The second reader audited the chain and found no gap conditional on KLS.'
 - id: P405
   title: Dimension-free bounds in the discrete setting (G_t ∩ Z^d)
   area: Harmonic analysis
