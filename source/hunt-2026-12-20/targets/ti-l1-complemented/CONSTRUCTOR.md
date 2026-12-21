@@ -572,8 +572,8 @@ quasi-Cohen. So $L^1_\Lambda(\mathbb T)$ is not GT.
 $L^1_{\Lambda_E}$ is complemented, hence GT by (G1), (G3). It is finite-dimensional in the first case. In the second it has
 finite codimension in $L^1$, hence is isomorphic to $L^1$ (closed hyperplanes of $L^1\cong L^1\oplus\mathbb C$ are isomorphic to
 $L^1$, see the proof of Theorem 3). If $E$ is infinite and co-infinite, there are infinitely many $k\in E$ with $k+1\notin E$.
-For such $k$ and $n<2^k$, $B=2^{k+1}$ and $d=1$ satisfy (a): $[B-n,B-1]\subset[2^k,2^{k+1})\subset\Lambda_E$ and
-$[B+1,B+n]\subset[2^{k+1},2^{k+2})$, which is disjoint from $\Lambda_E$. So $\Lambda_E$ is not quasi-Cohen, and $L^1_{\Lambda_E}$ is not GT
+Given $n$, pick such a $k$ with $2^k>n$. Then $B=2^{k+1}$ and $d=1$ satisfy (a): $[B-n,B-1]\subset[2^k,2^{k+1})\subset\Lambda_E$ and
+$[B+1,B+n]\subset[2^{k+1},2^{k+2})$, which is disjoint from $\Lambda_E$ because $k+1\notin E$. So $\Lambda_E$ is not quasi-Cohen, and $L^1_{\Lambda_E}$ is not GT
 (Theorem 1), hence not complemented and not isomorphic to $L^1$.
 (c) Fix $n$. Choose $\eta>0$ with $(n+1)\eta<\min(b-a,\,1-(b-a))$. Since $\{d\alpha\}_{d\ge1}$ is dense in $[0,1)$, there is
 $d\ge1$ with $\eta':=\{d\alpha\}\in(0,\eta)$. Then there is $B$ with $B\alpha\equiv b+\vartheta\pmod1$ for some $\vartheta\in[0,\eta'/2)$. Modulo 1,
@@ -683,8 +683,9 @@ literature on Haar subspaces of $L^1$ for Theorem 8.
   Thm 3.2, say that for non-Sidon $\Lambda(1)$ sets $A$ some subset $B$ has non-quasi-Cohen complement; for the other
   subsets nothing is decided here.
 - Symmetric (permutation-invariant) sets in $\bigoplus\mathbb Z/q$, $q\ge3$, other than products. I have not determined whether
-  these are quasi-Cohen. (The edge criterion needs elements of order $>2n$, and the finite-subgroup test is not
-  available in a usable form; the averaging argument leads to a moment problem in several variables.)
+  these are quasi-Cohen. (The edge criterion needs elements of order $>2n$ for every $n$, which $\bigoplus\mathbb Z/q$ lacks. I did
+  not work out the finite-subgroup test for them; the averaging argument of Lemma 3.3 leads to a moment problem in
+  several variables.)
 - No counterexample. Known constraints on a counterexample $\Lambda$: quasi-Cohen and not Cohen (Theorem 1);
   $L^1/L^1_\Lambda$ without uniform $\ell^n_\infty$ (KP-A); $L^1/L^1_\Lambda$ not an $\mathcal L_1$-space (Lindenstrauss lifting,
   Kalton-Pelczynski Prop. 2.1, as noted in their paper); $\Lambda$ not Riesz. By Lefevre-Li Cor. 4.3, if $L^1/L^1_\Lambda$ embeds
@@ -695,8 +696,10 @@ literature on Haar subspaces of $L^1$ for Theorem 8.
 
 **Novelty caveat.** Kwapien-Pelczynski, Math. Nachr. 94 (1980) 303-340, introduced quasi-Cohen sets and
 characterized them by absolutely summing operators on $C_\Lambda$, $L^1_\Lambda$, $L^2_\Lambda$ (Lefevre-Li, Introduction). I could
-not access that paper (paywall). The auditor should check whether Theorem 1, Proposition 2.1 or any of the examples
-appear there.
+not access that paper (paywall). The auditor should check whether Theorem 1, Proposition 2.1, the edge criterion
+(Theorem 7) or any of the examples appear there. Theorems 7 and 8 use only classical tools (conjugate Dirichlet kernel,
+averaging over a group of automorphisms), so they may be folklore. Lefevre-Li give as examples of non-quasi-Cohen sets
+only $\mathbb N$ (a Riesz set) and complements of subsets of non-Sidon $\Lambda(1)$ sets (their Remark 3.5).
 
 ---------------------------------------------------------------------------------------------------------------
 

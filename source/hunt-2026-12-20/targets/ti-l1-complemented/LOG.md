@@ -86,3 +86,36 @@ All times UTC, Monday 21 December 2026.
   (Thm 3.1 + Cor 4.4) give "not GT". The two cases cover everything except 8 sets D, which are exactly the radial
   sets in the coset ring. Result: for radial Lambda, L^1_Lambda is GT iff complemented iff Lambda in R(Gamma).
   This closes the gap noted at ~03:40 (D = 3N_0 and the "long run" sets D = union [4^m, 2*4^m] are now covered).
+- 04:06-04:16 Wrote NOTE.md, scripts/sanity_checks.py (exact arithmetic: Muntz/Cauchy distance formula, Nikolskii
+  certificates for the two product examples, mod-3 Dirichlet kernel for N <= 24, finite de Finetti bound for N <= 14;
+  output scripts/sanity_checks.out, "ALL OK"), and CONSTRUCTOR.md (Theorems 1, 3, 4, 5 with proofs).
+- 04:17 Self-review of CONSTRUCTOR.md. Corollary 1.1(c) had a muddled argument for Sidon sets (not used anywhere):
+  removed, (c) now states only the Riesz-set case. Removed an unsupported guess that Proposition 2.5 applies to Bohr
+  sets and softened a novelty phrase about |S| = 0 mod 3. Checked the quote of Kalton-Pelczynski (G) against
+  refs/kp1996.txt (lines 778-789): correct.
+- 04:20 Checked the Dec 5-11 reference copy (/home/ubuntu/work/bourgain72): no target folder for P010; its catalog
+  (catalog/status_HA.md) lists P010 as STILL OPEN, attackability 2, "no partial results exist to build on" (that hunt
+  did not find Lefevre-Li). No earlier attempt to compare with.
+- 04:22 Added Remark 3.6: Theorem 3 holds in {-1,1}^I for every infinite I (reduce to a countable I_0 by the
+  translation invariant conditional expectation; L^1_{Gamma_e} = L^1 via x -> (x_{i0} x_i)).
+- 04:25 Theorem 6 (Z): Fourier-uniform sets of density delta in (0,1) are not quasi-Cohen (Proposition 2.5 with
+  Phi = (1-delta)^{-1} sum (1_Lambda - delta) e_n). Example {n : {n^2 alpha} < beta}: van der Corput differencing
+  (bound independent of the linear phase) plus a trapezoid/tent approximation of the indicator and Fejer.
+- 04:28 Tried martingale level sets Lambda_E = {w_S : max S in E} (spans of Haar generations). Proposition 2.1 is
+  useless here: Lambda cap F_N contains a coset of index 2 (the top level), so theta >= |F_N|/2. Worked instead with the
+  unitriangular automorphism group U (orbits = level sets of max S): averaging a quasi-Cohen measure over U gives
+  mu^(w_S) = c(max S); on {-1,1}^N the norm is exactly sum |t_j - t_{j+1}| + |t_{N+1}| with t_{j+1} = (t_j + c(j))/2.
+  Each "E then not E" step costs >= 1/4, so E infinite co-infinite gives infinite norm: not quasi-Cohen. Theorem 8
+  (GT iff quasi-Cohen iff E finite or cofinite iff complemented).
+- 04:31 Same idea on the circle led to an edge criterion (Theorem 7, any G): if gamma_0 - j gamma_1 in Lambda and
+  gamma_0 + j gamma_1 not in Lambda (j <= n), pairing mu with gamma_0 * (conjugate Dirichlet kernel of gamma_1),
+  sup norm <= 1 + pi, gives ||mu|| >= H_n/(2(1+pi)). Consequences in Z: unions of Littlewood-Paley blocks (GT iff
+  E finite or cofinite), linear Bohr sets {m : {m alpha} in [a,b)} (progressions with tiny {d alpha}), squarefree
+  numbers (CRT for p_j^2 | B + jd, d = prod_{q <= n} q^2, plus a sieve for B - jd squarefree). Useless in exponent-2
+  groups, which is why Theorems 3 and 8 need other arguments.
+- 04:33 Renumbered examples in Section 3 (2.3, 2.4) and Lemma 6.1/Example 6.2; reran scripts/sanity_checks.py after
+  the docstring edit: output identical. Checked refs/lefevre-li-2001.txt for examples of non-quasi-Cohen sets: only N
+  and complements of subsets of non-Sidon Lambda(1) sets; no edge criterion there. Novelty caveat extended.
+- 04:35 Still open: quasi-Cohen non-Cohen Lambda in general (conjecture (*) in CONSTRUCTOR.md Section 7), symmetric sets
+  in (+) Z/q for q >= 3. The Host-Parreau / Dechamps-Gondim constraint remains second-hand (H-P, Ann. Inst. Fourier 28
+  (1978), not read; the deduction is in [K-P] p. 317 or Host-Meela-Parreau, Asterisque 135-136, not read).

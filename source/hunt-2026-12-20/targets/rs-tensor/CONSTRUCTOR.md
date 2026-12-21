@@ -389,8 +389,10 @@ Theorem 2.7 goes down from $k\ge4$ to $k\ge3$, and $\otimes^4\Rightarrow\otimes^
    allows small leakage is the k = 2 question in another form. Known
    constraints on a k = 2 counterexample: it must be non-subgaussian (Pisier,
    Thm 1.1), it cannot have a Gaussian-dominated biorthogonal system (Pisier,
-   Remark 2.4), and it cannot be a set of characters (Rider). LOG.md records
-   what was tried during the hunt.
+   Remark 2.4), and it cannot be a set of characters (Rider). The converse of
+   the second constraint fails (§6.1): a $\otimes^2$-Sidon RS system can lack
+   a Gaussian-dominated biorthogonal system. LOG.md records what was tried
+   during the hunt.
 2. Pisier's Remark 2.8 question ($\otimes^4\Rightarrow\otimes^2$?) is
    equivalent to the k = 2 question by Corollary 2, and stays open.
 3. Matricial systems (Pisier §3, §5: $\dot\otimes^4$ for randomly Sidon
@@ -497,6 +499,17 @@ numerically for small $N$. It is not part of the proof.
   $|\beta_{nk}|$ of order 1. It checks
   $\langle\mu,\psi_k^{\otimes3}\rangle=\theta_k-e_k$ to machine precision, the
   bounds on $|e_k|$ and $\|\mu\|_1$, and the final inequality.
+
+`check_prop4.py` (output in `check_prop4_output.txt`), floating point, for
+Proposition 4:
+
+* (c): for $N=2,\dots,6$ and 200 random real coefficient vectors,
+  the smallest ratio $\|F\|_\infty/(|a|_1+|b|_1)$ found is about 1.37 (the
+  proof gives $\ge1/6$). The sup is over the whole cube times a grid in
+  $s_2,t_2$, so it underestimates $\|F\|_\infty$ slightly.
+* (d): Monte Carlo estimates of $N/\mathbb E\|2\sum_jg_j\cos(j\cdot)\|_\infty$
+  (real Gaussians) for $N=8,32,128,512,2048$ give 0.96, 1.53, 2.51, 4.48, 8.14,
+  growing like $\sqrt{N/\log N}$.
 
 ## References (each read at the place cited)
 

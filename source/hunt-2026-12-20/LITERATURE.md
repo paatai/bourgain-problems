@@ -100,7 +100,7 @@ A literature resolution is applied to the catalog only after a second reader con
 | P133 | L^2 mass decomposition (atoms >= ||Q||^2), not quantization | Lei Zhang arXiv:2612.14629 Thm 1.1 (Codex); Kwak-Kwon arXiv:2602.21968 | NEW PARTIAL | sheet at assembly |
 | P139 | focusing critical Gibbs mass threshold (2022 result sheet missed) | Oh-Sosoe-Tolomeo, Invent. Math. 2022, arXiv:1709.02045 | NEW PARTIAL (add to sheet) | sheet at assembly |
 | P147 | quasi-periodic 1/(2k) IDS exponent sharp (general-potential reading false) | Ye-You arXiv:2611.15014 Thm 1.1 | NEW PARTIAL | sheet at assembly |
-| P312 | two-parabolic non-free: RATIONAL case (Kim-Koberda) now claimed with Lean | wingsyuyi-satori/lyndon-ullman, Palomar PALOMAR-2026-12-18-000042, Audit.kimKoberda (Codex, std axioms); Hexagon 2612.01692 | NEW PARTIAL (rational done; irrational algebraic open) -- already half-disk; Lean-rebuild reader when load drops | sheet at assembly |
+| P312 | Free parabolic pair / Kim-Koberda | rational case: ALL rational q, 0<|q|<4 give non-free group (covers open 67/17,74/19,75/19); Lean PALOMAR-2026-12-18-000042 / Hexagon 2612.01692v1, std axioms, author CI+6 kernels; L07b read 3-pg proof, NO GAP | NEW PARTIAL (rational case claimed; irrational mu^2 open) | half-disk + sheet 'rational open' outdated, at assembly |
 | P101 | large-values improvement in a T-range | Lewko PALOMAR-2026-10-11-000010 (Lean, AI-assisted) improves Guth-Maynard V^-4 term for N^{6/5}<=T<=N^{5/3} | NEW PARTIAL | sheet at assembly |
 | P102 | F_K(D) lower bound | Zamir Hexagon 2612.03054 (AI-generated, not formalized) | NEW PARTIAL | sheet at assembly |
 | P105 | monomial-curve Vinogradov at p=2K from weak Bombieri-Lang | Davidson-Wooley hexagon:2612.01303 Thm 1.5 (spheres/general open) | NEW PARTIAL | sheet at assembly |
@@ -110,3 +110,7 @@ A literature resolution is applied to the catalog only after a second reader con
 | P399 | (L04) sheet outdated | Z. Tao arXiv:2403.19550 v2; Cohen-Dyatlov arXiv:2609.30261 v2; Khalil JAMS 2026 | NO CHANGE (sheet note) | sheet at assembly |
 | P402 | (L04) sheet outdated | same as P399 | NO CHANGE (sheet note) | sheet at assembly |
 | P363 | Vinogradov-type J_k(P_n) for lattice points on circles | Zhang-Zhang arXiv:2612.21341 Thm A (a_x=1) gives J_k <= C|P_n|^k for k>=4 (rebuilt Lean); "almost all trivial" part not addressed | NEW PARTIAL candidate (needs its own reader) | sheet at assembly |
+| P348 | Finitary Hasse principle for curves | Im-Larsen arXiv:2510.00750 (human, unrefereed): elliptic curves infinite rank over fields w/ f.g. Galois group; settles 'if' for pointed genus-1 | NEW PARTIAL (genus-1 no E-point, genus>=2 open) | half-disk + cite 2510.00750 (2019 survey outdated), at assembly |
+
+### L07b no-change (swept, citations for reference)
+P298 (Korolev-Rezvyakova 2021; no (log N)^{1-eps}); P310 (Calderon-Magee JEMS; nothing beyond 7/24 or Ehrman 5/16); P320 (Illarionov-Oganisyan 2612.16339 progressions only); P326 (Kadyrov et al 2610.16530, Guan-Wu-Wu 2611.15685: no uniform A/exp growth); P331 (no extension past Bourgain alpha<1/200); P340 (AI note 2611.00715 disputes independence step; not revised); P347 (Davidson-Wooley 2612.01303 only X^{3+eps}, trivial); P349 (BGS JAMS 2025; nothing on squarefree 9m^2-4).

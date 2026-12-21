@@ -251,3 +251,16 @@
   assembly with the other strong confirmed-partials). Consequence: the same rebuilt result partially covers P363 (the
   Vinogradov count J_k(P_n) <= C|P_n|^k for k>=4), so P363 is a new partial candidate. Also corrected a mislabel in my
   notes (P112 is the L^p eigenfunction bound, not Sobolev-norm growth) and logged a sheet nit for assembly.
+- 2026-12-20 20:36 PT: L07b sweep (bc-25c11789) finished: P298 P310 P312 P320 P326 P331 P340 P347 P348 P349. No full
+  resolutions or sheet errors. Two new partials. P312 (free parabolic pair / Kim-Koberda): Ziheng Wang
+  (wingsyuyi-satori) proves the full rational case -- every rational q with 0<|q|<4 gives a non-free group -- in Lean
+  (Palomar PALOMAR-2026-12-18-000042, Hexagon 2612.01692v1, standard axioms, author CI plus six kernel replays); the
+  sweeper read the three-page counting proof (Theorem rel:tail, Corollary rel:rational) and found no gap, and it
+  covers our open fractions 67/17, 74/19, 75/19, so the sheet's "even the rational case is open" is outdated. Still
+  open: algebraic mu with |mu|<2 and mu^2 irrational. P348 (finitary Hasse principle for curves): Im-Larsen
+  arXiv:2510.00750 (human authors, unrefereed) prove elliptic curves have infinite rank over fields with finitely
+  generated Galois group, settling the "if" direction for pointed genus-1; genus-1 with no E-point and genus>=2 stay
+  open, and the sheet's openness citation (2019 Im-Larsen survey) should become 2510.00750. Both are partials
+  (half-disk decision at assembly, with sheet-text updates). The other eight problems: no change (citations recorded
+  in LITERATURE.md). Did not launch a Lean rebuild for P312 -- the three-page proof was read directly and a partial
+  does not hinge on it; optional at assembly if capacity allows.
