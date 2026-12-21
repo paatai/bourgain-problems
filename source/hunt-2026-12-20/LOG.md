@@ -159,3 +159,19 @@
   conjecture). L01 interim: the paraboloid half of the Bourgain-Demeter energy conjecture is claimed for all n>=4
   (Xiyu Hu, Hexagon, primarily AI-generated, no Lean, no priority claim) -- recorded P345 as a partial. Machine load
   ~44 with several multi-GB Lean rebuilds running, so no new Lean-building workers launched.
+- 2026-12-20 20:16 PT: Batches L01, L09, L15 finished; more finals in. APPLIED two more (red -> yellow), each
+  second-reader-confirmed: P175 (the k-fold Erdos-Szemeredi sum-product over Z, Bourgain-Chang's question, now a
+  formal Lean proof -- Alpoge-Anonymous-Claude's ErdosSzemeredi.Statement and Sernau's rewrite, both
+  Sutherland-checked; our reader derived the sheet's exact statement from both in Lean), and P109 (Bourgain's periodic
+  Airy/KdV L^8 Strichartz on T^2, from Davidson-Wooley conditional on weak Bombieri-Lang, which is the
+  Sutherland-checked Alpoge-Anonymous-Claude Lean statement; our reader audited the deduction and found it VALID).
+  Eight literature resolutions now (P171, P205, P106, P023, P054, P404, P175, P109). Two strong candidates got no-Lean
+  second readers: P117 (the Falconer distance-set conjecture in all dimensions -- TWO independent human-written proofs
+  exist, Burstein-Iosevich-Yavicoli and Inami et al, plus an OpenAI formal statement; this could be the cleanest
+  yellow yet, with human authors responsible) and P030 (the famous approximation-property problem for H^infinity / the
+  disc algebra -- Liu-Shen claim a disproof, but their Lean rests on 15 declared axioms, so the reader is auditing
+  which axioms are load-bearing). Reframed P092: a GREEN is now unlikely -- the reader found that the
+  Kakeya-maximal-implies-positive-measure deduction is already stated by Bell-Fleissner-Kates-Keleti, so the final
+  step is not ours; it would at most be a conditional yellow resting on the unaudited AI Kakeya-maximal Lean claim.
+  Recorded many partials and sheet errors for assembly (P040 refereed addendum, P028/P072/P151 audit candidates,
+  P112/P122/P133/P136/P139/P147, a possible missing Bourgain-Bulut item).

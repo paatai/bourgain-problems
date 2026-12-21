@@ -54,13 +54,21 @@ substantially weaker"; those two papers only treat additive excess I <= 2 mu (L 
 
 ## 1. Results
 
-**Theorem 1 (unconditional).** For every C > 0: NEG_C <=> EFF_C. Moreover EFF_C is equivalent to its version without
-the hypothesis I(g) <= 2A mu L (that hypothesis is free: high-influence functions have an efficient single coordinate).
+**Theorem 1 (unconditional).** For every C > 0 the following are equivalent:
+(a) NEG_C;
+(b) EFF_C;
+(b') EFF_C without the hypothesis I(g) <= 2A mu L (that hypothesis is free: high-influence functions have an
+     efficient single coordinate);
+(c) FB_C (negative answer to the fixed-beta question at beta = C, for every coalition fraction): for every
+     a in (0,1) there is c_a > 0 such that for n large every f with n^{-C} <= E f <= 1/2 has S with |S| <= a n and
+     I^+_S(f) >= c_a.
 
-In words: the fixed-beta question of BKK has a negative answer at exponent C if and only if every sparse
-(polynomial-density) monotone function that is within a constant factor of edge-isoperimetric has boosting sets
-whose efficiency beats the trivial value 1 by an arbitrary constant factor. Counterexamples to NEG (= positive answers
-to the fixed-beta question, in the normalisation n^{-beta} <= E f <= 1/2) can only come from such functions.
+In words: the fixed-beta question of BKK (with 0.1 replaced by an arbitrary fraction a) has a negative answer at
+exponent C if and only if every sparse (polynomial-density) monotone function that is within a constant factor of
+edge-isoperimetric has boosting sets whose efficiency beats the trivial value 1 by an arbitrary constant factor.
+Positive answers to the fixed-beta question (in the normalisation n^{-beta} <= E f <= 1/2) can only come from such
+functions. (BKK's literal question fixes the fraction 0.1; (c) for every a is formally stronger than a negative answer
+at a = 0.1 alone.)
 
 **Corollary 2 (conditional).** KK_{1/2} implies NEG_C for every C. Consequently, under KK_{1/2}:
 (i) the fixed-beta question has a negative answer: for every beta > 0, for n large every f with
@@ -75,6 +83,20 @@ theta := a / (4 + 32 c0), for n >= n_0(a, eps, c0) every f with E f >= 2^{-n^the
 J^+_S(f) >= 1 - eps. Hence t*(alpha, delta; n) <= 2^{-n^{theta}} with theta = (1/2 - delta)/(4 + 32 c0). Together with
 BKK's exp(-n^{1-c_delta}) <= t*: under QKK_{1/2}, log log(1/t*) = Theta_delta(log n), i.e. BKK's random-CNF
 construction is qualitatively optimal.
+
+**Theorem 3' (general dependence).** Assume KK_{1/2} with delta_1(K) <= 1 (no loss) and K_1(K)/delta_1(K) <= Phi(K)
+for a nondecreasing Phi >= 1. Fix a in (0,1], eps in (0,1/2], let eta = eta(a/2) (Lemma C), L_* = eta log2 n. If
+L_0 = L_0(n) >= L_* satisfies
+
+  K Phi(K) L_0^2 <= 2n,   where K := (8/a)(ln(L_0/L_*) + 1),
+
+then for n >= n_0(a, eps, Phi) every f with E f >= 2^{-L_0} has S with |S| <= a n and J^+_S(f) >= 1 - eps.
+Examples (with a = 1/2 - delta, eps = 1/2 - alpha for Question 2.1):
+- Phi(K) finite for each K (plain KK_{1/2}): L_0 = C log2 n for every fixed C, i.e. Corollary 2.
+- Phi(K) = e^{2 c0 K} (QKK): L_0 = n^{a/(2a + 16 c0) - o(1)}; this is Theorem 3 with a slightly better exponent.
+- Phi(K) = exp(e^{cK}) (doubly exponential): L_0 = Theta((log n)^{1 + a/(8c)}), so t* <= exp(-Omega((log n)^{1 + a/(8c)})):
+  still n^{-omega(1)}, but only quasi-polynomial.
+So every quantitative form of KK_{1/2} gives t* = n^{-omega(1)}, and the quality of the bound is governed by Phi alone.
 
 **Remark 4 (the exponential dependence in QKK is forced).** For the dual tribes function (2^w disjoint OR-clauses of
 width w, n = w 2^w) one has mu in [1/4, 1/e], I <= 3 w mu L, and any R with mu(g_{R->1}) >= (1+d) mu has
@@ -117,7 +139,8 @@ mu(g_{j->1}) - mu(g_{j->0}) = Pr[g(x) != g(x + e_j)] = I_j(g). QED
 
 **Lemma C (KKL finishing; = BKK Theorem 2.4, `refs/bkk_arxiv_v1.tex` l. 521-530, proof included).** Let c > 0 be
 the KKL constant: every f on {0,1}^n with E f = t has some l with I_l(f) >= c t(1-t) log2(n)/n (Kahn-Kalai-Linial
-1988, as stated in BKK Theorem 2.2, l. 484-495; the normalisation of I_l only changes c). For a in (0,1],
+1988, as stated in BKK Theorem 2.2, l. 484-495; BKK's I_l = I_{{l}} = I^+_l + I^-_l is Pr[f(x) != f(x + e_l)], as
+here, and the base of their "log n" only changes c). For a in (0,1],
 eps in (0,1/2] put eta(a) := c a / (16 ln 2). There is n_1(a, eps) such that for n >= n_1 every monotone g on
 {0,1}^n with mu(g) >= n^{-eta(a)} has R, |R| <= a n, with mu(g_{R->1}) >= 1 - eps.
 
@@ -167,8 +190,15 @@ Lemma D with L_0 = C log2 n, L_* = eta log2 n and the Claim gives R* with
 |R'| <= a n/2 and mu(g'_{R'->1}) >= 1 - eps. With S = R* cup R', Lemma B gives
 J^+_S(g) = mu(g_{S->1}) = mu(g'_{R'->1}) >= 1 - eps, and |S| <= a n. Finally J^+_S(f) >= J^+_S(g). QED
 
-(The "moreover" part: the first half proved the version without the influence hypothesis, which trivially implies
-EFF_C.)
+This proves (a) => (b') => (b) => (a) ((b') => (b) is trivial).
+
+((a) => (c).) NEG_C with eps = 1/4 gives J^+_S(f) >= 3/4, so I^+_S(f) >= 3/4 - E f >= 1/4 =: c_a.
+
+((c) => (a).) Fix a, eps in (0,1), eps <= 1/2, and f with E f >= n^{-C}; let g be as in Lemma A. If
+mu(g) > 1/2 (>= n^{-eta(a)}), Lemma C finishes. Otherwise apply (c) with a/2 to g: some S_1 with |S_1| <= a n/2 has
+mu(g_{S_1->1}) = J^+_{S_1}(g) >= c_{a/2} >= n^{-eta(a/2)} for n large. Lemma C (with a/2) applied to
+g' = g_{S_1->1} gives S_2 with |S_2| <= a n/2 and mu(g'_{S_2->1}) >= 1 - eps. For S = S_1 cup S_2,
+J^+_S(f) >= J^+_S(g) = mu(g_{S->1}) >= 1 - eps and |S| <= a n. QED
 
 **Proof of Corollary 2.** Fix C and A >= 1 and apply KK_{1/2} with K = 2A: a monotone g with n^{-C} <= mu <= 1/4 and
 I(g) <= 2A mu L has R with |R| <= K_1 L and mu(g_{R->1}) >= (1 + delta_1) mu; R is nonempty, and
@@ -191,11 +221,23 @@ mu(g_{R*->1}) >= n^{-eta}; here we used ln(L_0/L_*) <= theta ln n (as L_* >= 1).
 (3) Lemma C (a/2) finishes with a further a n/2 coordinates; Lemma A transfers to arbitrary f, exactly as in the
 proof of Theorem 1. For Question 2.1 take a = 1/2 - delta, eps = 1/2 - alpha as in Corollary 2(ii). QED
 
+**Proof of Theorem 3'.** As for Theorem 3 with A := K/2. (1) For monotone g with L_* < L(g) <= L_0 (so
+mu(g) < n^{-eta} <= 1/2): if I(g) > K mu L, a single coordinate has eff >= K/2, using K L_0 <= 2n (implied by the
+hypothesis since Phi >= 1 and L_0 >= 1). Otherwise KK_{1/2} gives R with |R| <= K_1 L and G >= log2(1 + delta_1) >=
+delta_1, so eff_g(R) >= delta_1 n/(K_1 L^2) >= n/(Phi(K) L_0^2) >= K/2. (2) Lemma D:
+|R*| < (n/A)(ln(L_0/L_*) + 1) = (2n/K)(ln(L_0/L_*) + 1) = a n/4. (3) Lemma C (a/2) and Lemma A as before.
+Examples: for Phi(K) = e^{2 c0 K}, Phi(K) = (e L_0/L_*)^{16 c0/a} and K = O(log n), so the hypothesis holds for
+L_0 = n^{a/(2a+16c0)} (log n)^{-2}, say, and n large. For Phi(K) = exp(e^{cK}), e^{cK} = (e L_0/L_*)^{8c/a}, and the
+hypothesis holds for L_0 = L_* (ln n)^{a/(8c)}/(2e) and n large, because then e^{cK} <= 2^{-8c/a} ln n and
+K L_0^2 = n^{o(1)}. QED
+
 **Proof of Remark 4.** Dual tribes: g = AND of s = 2^w disjoint ORs of w variables. mu = (1 - 2^{-w})^{2^w} in
 [1/4, 1/e], so L in [log2 e, 2]. I_i = 2^{-(w-1)} (1 - 2^{-w})^{2^w - 1}, so I = 2 w mu/(1 - 2^{-w}) <= 4 w mu
 <= 3 w mu L (as L >= 1.44). If R meets h <= |R| clauses, mu(g_{R->1})/mu = (1 - 2^{-w})^{-h} <= e^{2^{1-w} h}, so a
-boost 1 + d (d <= 1) needs |R| >= 2^{w-1} ln(1+d) >= 2^{w-2} d. With K = 3w: K_1(K) * 2 >= K_1 L >= |R| >=
-2^{w-2} delta_1, so K_1/delta_1 >= 2^{w-3} = 2^{K/3 - 3}. QED
+boost 1 + d (d <= 1) needs |R| >= 2^{w-1} ln(1+d) >= 2^{w-2} d. With K = 3w and (without loss of generality, since
+a boost 1 + delta_1 contains a boost 1 + min(delta_1, 1)) delta_1 <= 1: K_1(K) * 2 >= K_1 L >= |R| >= 2^{w-2} delta_1,
+so K_1/delta_1 >= 2^{w-3} = 2^{K/3 - 3}. For QKK_{1/2}(c0) this reads e^{6 c0 w} >= 2^{w-3} for all w, forcing
+c0 >= (ln 2)/6. QED
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -203,13 +245,13 @@ boost 1 + d (d <= 1) needs |R| >= 2^{w-1} ln(1+d) >= 2^{w-2} d. With K = 3w: K_1
 
 Does:
 - Reduces BKK's fixed-beta question (negative direction) and the statement t*(alpha, delta) = n^{-omega(1)} for fixed
-  delta to a boosting statement about nearly isoperimetric sparse monotone functions (Theorem 1), and shows the two are
-  equivalent for the fixed-beta question.
+  delta to a boosting statement about nearly isoperimetric sparse monotone functions (Theorem 1). For the fixed-beta
+  question with an arbitrary coalition fraction a in place of 0.1 the reduction is an equivalence (Theorem 1 (c)).
 - Shows that the Kahn-Kalai stability conjecture at p = 1/2 (a well-known open conjecture from 2006, in a much weaker
   form: boosting sets of size o(n/log n) instead of O(log(1/mu))) answers the fixed-beta question negatively and gives
   t* = n^{-omega(1)} (Corollary 2). Contrapositive: a positive answer to the fixed-beta question would produce, for some
   A, infinitely many monotone g with n^{-C} <= mu <= 1/4, I(g) <= 2A mu log2(1/mu), and no nonempty R of efficiency
-  >= A; in particular no set of size <= c n/log n boosts mu by a factor 1 + d (c = log2(1+d)/(A C)). These would be
+  >= A; in particular no set of size <= c n/log2 n boosts mu by a factor 1 + d (c = log2(1+d)/(A C)). These would be
   counterexamples to the Kahn-Kalai conjecture of a very strong ("spread at scale n/log n") kind.
 - Shows that the exponential-dependence form of the same conjecture would make BKK's random-CNF lower bound
   qualitatively sharp: log log(1/t*) = Theta_delta(log n) (Theorem 3).
@@ -223,9 +265,15 @@ Does not:
 
 Novelty check: BKK (arXiv v1 and ToC 2024) never mention the stability conjecture (grep for "optimal", "stability",
 "isoperimetric" hits only their use of the edge-isoperimetric inequality). Kahn-Kalai, Falik-Samorodnitsky,
-Keller-Lifshitz, Keevash-Long and KLLM do not mention coalitions. The ingredients (shifting, greedy KKL iteration) are
-standard; the content is the observation that the greedy argument fails exactly on nearly isoperimetric functions and
-that efficiency, not boost size, is the right parameter.
+Keller-Lifshitz, Keevash-Long and KLLM do not mention coalitions. Kalai's 2014 AMS-IMU talk (slides
+`refs/kalai_2014_slides_amsimu21.txt` l. 90-127; blog post `refs/kalai_blog_2014_influence_threshold_noise.html`)
+lists "Problem 1: inverse theorem for edge expansion: understand f with I(f) <= K E(f) log(1/E(f))" next to
+"Problem 3" (the projection form of Question 2.1), but states no implication between them; the blog connects Problem 1
+only to the expectation-threshold conjecture. The same slides (l. 200-205) describe BKK's positive proof as switching
+between a large-total-influence phase and a KKL/Sauer-Shelah phase; the present reduction is in that spirit. The
+ingredients (shifting, greedy KKL iteration) are standard; the content is the observation that the greedy argument
+fails exactly on nearly isoperimetric functions and that efficiency, not boost size, is the right parameter. A referee
+may well regard Theorem 1 as folklore-level; the claim is its precise form and Corollary 2 / Theorem 3.
 
 ---------------------------------------------------------------------------------------------------------------------
 

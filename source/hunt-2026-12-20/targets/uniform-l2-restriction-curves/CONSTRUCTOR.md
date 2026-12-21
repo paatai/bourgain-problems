@@ -296,6 +296,25 @@ J delta <= (L/delta + 1) delta = L + delta <= L + 1/2:
   integral binary form Q, the same proof works with Radomskii's Corollary 1.1 / Theorem 1.1 in place of
   Corollary 1.2, with B depending on the torus.
 
+### 3.10 Numerical sanity checks (not part of the proof)
+Scripts: `lit/refs/L03/check_restriction.py` and `lit/refs/L03/check_lemma1b.py`.
+
+- Lemma 1, 20,000 random (lambda, T, s) with lambda in [1, 10^4] and T in [10^{-3}, 10^{4.5}]: Theta_+ is always an
+  interval, and max of lambda |Theta_+| / (pi sqrt(lambda T)) = 0.969. The worst case is T ~ lambda, s ~ 0, where half
+  the circle is cut out.
+- Lemma 3: max of |M_j| / (2 delta / (1 + delta |h'(t_j)|)) is between 0.55 and 0.64. Tested with n = 4225, 160225 and
+  359125, 400 random pairs each, on three unit-speed curves of length 2 built from their curvature:
+  - kappa = 3 sin(7t), with inflection points;
+  - a curve whose curvature vanishes to infinite order at t = 1;
+  - a segment.
+- Top eigenvalue of the restriction Gram matrix (xi, eta) -> int_0^2 e((xi - eta) . gamma(t)) dt, i.e. the sup of
+  int |phi o gamma|^2 / ||phi||_2^2, for the same three curves:
+  - n = 65 (#E = 16): 4.02 / 3.78 / 4.00;
+  - n = 4225 (#E = 36): 3.55 / 3.63 / 4.00;
+  - n = 71825 (#E = 72): 3.12 / 3.99 / 4.00;
+  - n = 160225 (#E = 96): 3.73 / 3.63 / 4.00.
+  There is no growth in n. The horizontal segment of length 2 gives exactly 4 = 2 x 2, as in 3.8(a).
+
 ## 4. Uniformity over all eigenvalues: checklist
 1. delta depends on lambda, but lambda enters the final bound only through delta^{-1/2} lambda^{-1/4} = sqrt(2) Kt^{1/4}
    (section 3.6) and J delta <= L + delta (section 3.7). Both are free of lambda.

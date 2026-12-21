@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 20:13 PT.
+Last updated: 2026-12-20 20:21 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -76,6 +76,9 @@ Second readers (output `lit-checks/<id>.md`):
 - P050 (triangles in planar positive-density sets; Hexagon 2611.00302 + Palomar Lean; static read): bc-956d8af7-3765-5701-be24-1c36597509e7
 - P382 (uniform exponential mixing, arbitrary moduli; Sarkar 2022/2026; SHEET ERROR): bc-06aa84ec-b9cf-5a66-8ddb-539f23e209ef
 - P161 (Bourgain-Brezis in all dimensions; Dai et al arXiv:2608.07845; audit needed): reader pending (launch when load drops)
+- P415 (Rudin square-count; OpenAI SharpHigherABC; no rebuild): bc-0f2be288-7ba9-5a46-872d-43851c38de3b
+- P117 (Falconer d/2; two human proofs; no rebuild): bc-c1d0f113-59eb-51f6-8d90-e64a230159b1
+- P030 (approximation property H^inf / disc algebra; axiom audit; no rebuild): bc-e32dbe81-34ca-5fe6-862b-da6166afee28
 - P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
 - P117 (Falconer n/2; two human proofs + openai/math 073): bc-f8235d30-e0aa-5b98-9b8d-8d2704705c7a
 - P072 (Zygmund-Stein C^infinity fields; Long arXiv:2612.22769, scope + audit): bc-a1356ba7-9b70-512e-82dd-733e04369ea2
@@ -105,9 +108,15 @@ remainder running as L07b. L02 (P152 not accepted, P161 claimed; P210/P189 parti
 partial), L14 (P061/P054/P404/P050 resolved-preprint; P070 partial; P067/P018/P076 partial). L04 interim
 (P382 sheet error, P355/P423 partial). L08 (P415 resolved-preprint; P414/P416/P374/P377/P378/P386/P352 partial; P373/P375 sheet errors), L12
 (P375 sheet error; P329/P342 partial; cross-batch P023/P414/P415/Lambda(4) alerts). L01 interim (P345 paraboloid
-energy conjecture AI-generated; quasi-periodic leads). L01, L03, L05, L09, L15, L07b and mappers M1-M3 still running.
+energy conjecture AI-generated; quasi-periodic leads). L01 (P106/P109/P151 resolved-preprint; P112/P122/P133/P136/P139/P147 partial), L09 (P117/P072 resolved-preprint
+candidates; P020/P087 partial; P028 AUDIT FLAG), L15 (P030 resolved-preprint candidate; P040 sheet error; P031/P035
+partial). L03, L05, L07b and mappers M1-M3 still running.
 
 ## Status changes so far
+- P175: APPLIED 20:20 PT, red -> yellow, SOLVED (claimed): Alpoge-Anonymous-Claude Lean ErdosSzemeredi.Statement
+  (ManyTerms, F=Q) + Sernau erdos_szemeredi_iterated; reader derived the sheet's (ii) from both Lean statements.
+- P109: APPLIED 20:20 PT, red -> yellow, SOLVED (claimed; unrefereed): Davidson-Wooley hexagon:2612.01303 Thm 1.5
+  (k=(1,3), K=4) conditional on weak Bombieri-Lang = AAC Lean BombieriLang; reader audited the deduction VALID.
 - P023: APPLIED 20:12 PT, PARTIALLY SOLVED -> yellow, SOLVED (claimed): Lewko Lean formalization (Palomar
   PALOMAR-2026-12-15-000051); reader rebuilt under six kernels and derived the integer case.
 - P054, P404: APPLIED 20:12 PT, red -> yellow, SOLVED (claimed; unrefereed): Z. Wang arXiv:2612.20851 v2
@@ -172,4 +181,7 @@ energy conjecture AI-generated; quasi-periodic leads). L01, L03, L05, L09, L15, 
 - SHEET ERRORS (doubled "(claimed)"): P036 status_label and problems.yaml line ~4778 "...preprints) (claimed)"; P050 "(claimed) (claimed)". Strip the duplicate.
 - P028 (from P023 reader): converse reduces to "every sign-shattered finite set is a union of <=K quasi-independent sets"; still open. P370 "what remains" text outdated (psi_2 = Sidon for characters).
 - P373/P375 sheet "what remains" text is stale -> update per lit/L08.md, lit/L12.md.
+- P040 sheet (from L15): add Albiac-Ansorena Addendum (Positivity 26 (2022) No. 78, refereed), drop Problem 11.1 from "what remains".
+- MISSING CATALOG ITEM candidate: Bourgain-Bulut (2014) optimal mass threshold, 2D radial disc (Oh-Sosoe-Tolomeo, Invent. Math. 2022). M1 to check.
+- AUDIT CANDIDATES (unverified AI full-resolution claims, launch audits only if time/load allow): P028 (Eriksson sign-converse, audit Lemma 3.1), P072 (Long Zygmund, audit; also check p-range), P151 (Chen T^2 growth, same paper as not-accepted P152).
 - Candidates still needing a second reader (launch when load drops): P415 (Rudin, via OpenAI SharpHigherABC, no rebuild needed), P374 (RH remark decision).
