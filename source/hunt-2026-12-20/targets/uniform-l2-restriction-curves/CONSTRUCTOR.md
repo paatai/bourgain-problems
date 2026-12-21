@@ -15,8 +15,8 @@ reconstruction. Downloads cited below are in `source/hunt-2026-12-20/lit/refs/L0
   every eigenvalue (Theorem A).
 - Geodesic segments: this case of the deduction is already in print. Huang-Zhang (Anal. PDE 14 (2021), Theorem 1)
   prove ||e_lambda||_{L^2(gamma)} <~ sqrt(N_{1,lambda}) ||e_lambda||_2 with a constant independent of gamma and
-  lambda, and Radomskii gives N_{1,lambda} = O(1). Nobody has written the combination yet; Radomskii's preprint is
-  5 days old.
+  lambda, and Radomskii gives N_{1,lambda} = O(1). I found no written version of this combination; Radomskii's
+  preprint is 5 days old.
 - Real-analytic curves that are not geodesics were already unconditional. Bourgain-Rudnick's proof covers them, as
   Zhang-Zhu (arXiv:2606.08650, section 6) state explicitly; I re-checked the argument (section 5, item 5).
 - New here: arbitrary smooth curves (points of infinite-order contact with the tangent, accumulating inflection
@@ -127,7 +127,8 @@ Formal status of Proposition 1.1:
 - Sutherland's page (math.mit.edu/~drew/vojta/, updated 2026-12-15 15:13 UTC; openai/math commit d8a83e95f278,
   Lean v4.34.1) reports that this theorem "depends on axioms: [propext, Classical.choice, Quot.sound]". It also
   reports that all 1789 modules pass leanchecker and lean4lean replay, and the source scan finds 0 `axiom` and
-  0 `sorry`. The 19 matches for `admit` are in comments.
+  0 `sorry`. The scan also counts 19 matches for the word `admit`. The ones I inspected, in the Vojta tree, are in
+  comments; in any case the axiom print above rules out `sorryAx` in the dependency cone.
 - The `lean/OAI/NumberTheory/Vojta` tree is identical (git tree 026b3822...) at the commit Radomskii cites
   (0a7d702, 12 Dec) and at the commit Sutherland checked (d8a83e9, 15 Dec).
 - So the Lean theorem Radomskii uses has a kernel-checked proof on standard axioms.
@@ -348,7 +349,8 @@ All sources below were fetched and read; the files are in `lit/refs/L03/`.
      N_{1,lambda} <~ 1, which is a currently open problem. Of course, this result is already known to experts (see
      e.g. [BR2011, page 1]), but we also give a short proof here for the sake of completeness."
    - Their proof of (T2), in their section 2, is the dyadic strip count of our section 3.6 with delta = 1.
-   - Theorem 2 treats rational slopes unconditionally; their proof's constant is about q.
+   - Theorem 2 treats rational slopes unconditionally; for slope p/q their proof gives int_gamma |e_lambda|^2 <~ |q|,
+     an upper bound from the method, not a sharpness claim.
    - Consequence: the geodesic-segment case of our deduction is written, in a refereed paper. Only Radomskii needs to
      be plugged in. A cap of radius c lambda^{1/2} is an arc of length at most pi c lambda^{1/2}, which is covered by
      at most 1 + pi c arcs of length lambda^{3/4} once lambda >= 1; so N_{1,lambda} <= B (1 + pi c).

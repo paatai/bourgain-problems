@@ -111,3 +111,11 @@
   P197 Makhul-Warren curve incidences, P345 the paraboloid case of Bourgain-Demeter, P403 Bhagwati-Lemm discrete
   case), all sheet-only at assembly. The P273 attack worker was blocked by a cyber-content false positive on
   "hidden/algorithm"; relaunched with a pure number-theory framing.
+- 2026-12-20 19:54 PT: L06 (number theory two: thin groups, Zaremba, Lehmer parity, lattice points on spheres)
+  complete: all 16 problems NO CHANGE. Notable for the mappers: the GRH-conditional upper bounds of
+  Bourgain-Rudnick-Sarnak for P286/P287 are now unconditional through the formal GRH/ERH proofs, but the actual open
+  questions (two-sided asymptotics, Poisson law) are untouched; the GL(2) wall (P266 Lindelof, P290 Grand-RH for Hecke
+  cusp forms) is not breached by any formal result. For P273, even the now-unconditional BGKS recovery is
+  e^{1+eps}(log p)^{O(1)}, not o(e), so the "faster than interpolation" question stays open (forwarded to the P273
+  attack worker). P276: a weak new AI partial (Martinez, Zenodo, one-query quantum algorithm for shifted quadratic
+  characters over F_{3^n}, special case, classical hardness conjectural).

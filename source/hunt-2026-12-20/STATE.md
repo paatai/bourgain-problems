@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:52 PT.
+Last updated: 2026-12-20 19:54 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -90,6 +90,10 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
 - M1 number theory + additive combinatorics: bc-f65b6c5e-efe4-545a-b586-f9503585fa57
 - M2 PDE, math physics, ergodic theory, GMT, complex/real analysis, probability: bc-68933267-57ff-5d27-b69e-7c3d8d8d70a8
 - M3 harmonic analysis, Banach spaces, convex geometry, combinatorics/TCS, operator theory: bc-0b08a602-ab2f-5456-855d-4a70b01cddb3
+
+## Batches complete
+Literature: L06 (all 16 NO CHANGE), L11 (done: P171, P175, P056 resolved-preprint; P145/P197/P345/P403
+partial). L07 errored after 6 problems; remainder running as L07b. Mappers and the other batches still running.
 
 ## Status changes so far
 - P205: APPLIED 19:52 PT, red -> yellow, SOLVED (negative; claimed; unrefereed): Tao-Zou arXiv:2612.23661 Thm 1.2(ii)
