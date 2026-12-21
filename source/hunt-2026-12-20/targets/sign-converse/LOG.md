@@ -67,3 +67,27 @@
   (sec. 3 Theorem 2', Proposition E, remarks; sec. 0 and sec. 10 updated).
   Failed/abandoned: "pattern entropy >= (log 2 - o(1)) n for shattered sets" is false (B has 0.947), so only a
   proportional deficit can be hoped for.
+- 04:49-04:55 code/search_entropy.py (random local search for shattered integer sets with LOW pattern entropy,
+  n = 6, 7, 8, five runs, outputs se_*.txt; float search, best sets recomputed exactly): minimum found 0.907 n log 2
+  (e.g. {126,252,630,756,1640,1766}, {169,507,736,1979,2127,2208,2465,2546}); sets with factor-3 relations are the
+  lowest. code/entropy_geom.py: {3^j : j < n} shattered for n <= 11, ratio decreasing slowly, 0.926 at n = 11;
+  {5^j} 0.975, {7^j} 0.987. Renyi-2 entropies added to entropy1d.py: 0.84-0.92. All above the 0.805 threshold of
+  Proposition E. Evidence only.
+- 04:55-05:04 Robust shattering. Margin transfer (a pattern within Hamming distance r of a pattern with a witness y
+  where sum |sin| >= beta n has margin >= beta n - 2r) + martingale concentration for the Hamming distance to
+  P_beta => Proposition R: |P_beta| >= 2^n e^{-an}, a < beta^2/2, gives |Sigma| >= e^{kappa n}. Lemma V (Fourier
+  series of |sin|, covariances vanish for non-parallel pairs and are <= 0.0975 (a'b')^{-2} for parallel pairs):
+  Var(sum |sin|) <= 0.63 n, numerically checked (code/lemmaV_check.py: the covariance series matches quadrature,
+  Var/n <= 0.134 in examples). Corollary R (anatomy of a counterexample). Checked the limits of the expansion
+  method (Hamming balls of radius < (1 - beta)n/2 give nothing) and that random flips + Mrs. Gerber-type bounds do
+  worse than concentration (not written up; Mrs. Gerber's lemma not fetched, not used).
+  Rejected: remark that "h >= absolute constant is needed" for all beta: false at beta = 1 (a ball of any radius
+  rho > 0 suffices there); the written remark is restricted to rho < (1 - beta)/2.
+- 05:04-05:10 Renyi form linked to the project's (M)/(W): Col(A) = sum_S W(S)^2 <= 1 + Omega(A)^2, so
+  Omega(A) <= e^{delta n/2}, delta < 4/(3 pi^2), gives exponentially many subset sums (companion of the project's
+  "Omega < 1 => shattered"). Monte Carlo entropies of the project's certified blocks E2, E3, E4
+  (code/entropy_blocks_mc.py, numerical only): 1, 0.946, 0.925. Side remark: Theorem D + Hadamard/Cauchy-Binet give
+  V(D) <= (1/2 + o(1)) D log_2 D (project: 1 + o(1)); constant factor only.
+  Error caught: I first claimed that unbounded |E_D|/D would force entropy ratio < 1/2 + o(1) via the cell bound;
+  recomputed, the cell bound gives a ratio bound >= 1 in the whole admissible range (n <= (1/2 + o(1)) D log_2 D),
+  so the claim was removed.

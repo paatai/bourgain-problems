@@ -357,3 +357,17 @@
   the degrees are exactly {2,5} up to l=400. The worker is now attempting an effective y0=1/3 version to settle
   Agranovsky exactly. Unaudited hunt progress; not blocked; final report expected within the window. Recorded for
   assembly (our_progress); no disk change.
+- 2026-12-20 21:08 PT: P337 (Alon-Bourgain Hamilton cycles) second reader (bc-76e62647): CONFIRMED-REDUCTION --
+  verified and empirically tested, but partial progress only (no disk change; stays PARTIALLY SOLVED). The reduction
+  is correct and new in general form: for a subgroup A <= F_q^* of order d, the sum-graph H_A (x~y iff x!=y and x+y in
+  A) equals the Cayley graph Cay(A, S_A) with S_A = {s in A, s!=1 : 1+s in A} (because x+y=x(1+y/x)); S_A is
+  symmetric, -1 not in S_A (so |S_A| even), loops irrelevant, components = cosets of <S_A>. Hence for d>=3 a valid
+  numbering exists iff H_A is Hamiltonian iff H_A connected iff <S_A>=A (Chen-Quimpo, LNM 884 (1981): connected
+  abelian Cayley graphs of order>=3 are Hamiltonian; the report also gives an elementary proof). The reader
+  independently tested the identification against raw sums on 779 subgroups (primes <400 and prime powers <=1024) and
+  found explicit Hamilton cycles in all 403 connected cases. Bonuses: the SQUARES case is now complete (numbering
+  exists iff q not in {3,5,7,9,13}, including q=25 which Sun's method misses); Jacobi-sum bound |A|>=2q^{3/4} suffices
+  (explicit GMS, c=2). Caveat: a one-generator precedent (Sun, arXiv:1309.1679v9, Thm 1.5(ii)) was missed and should
+  be cited; no other source states the identification. To record at assembly as our_progress (AI-produced,
+  second-reader verified, unrefereed); the general arithmetic generation question remains open, so this is not a
+  solution.
