@@ -18,3 +18,6 @@ day, avoiding constant-only questions and the targets that failed in the Dec 5-1
 | P273 | hsp-deterministic | Deterministic hidden shifted power algorithm faster than interpolation | bc-04a34bce | running |
 | P246 | sphere-parallels | Do parallels of S^2 (other than the equator) lie on nodal sets of infinitely many eigenfunctions? | bc-3d59c45c | running |
 | P358 | coalitions-delta | Largest density with no influential (1/2 - delta)n coalition | bc-48ede5d7 | running |
+
+## P010 (Bourgain 1981, Problem 5) -- transl-invariant L^1 isomorphs [bc-d9d39072]
+Verdict PARTIAL-CLAIM (no counterexample). Output: targets/ti-l1-complemented/CONSTRUCTOR.md (Thms 1-9). Problem 5 answered YES for every non-quasi-Cohen Lambda (Thm1+Cor1.1, known in substance = Lefevre-Li Colloq.Math.89(2001) Thm2.1) and 9 explicit classes (radial/Cantor/F_q/product/random/Fourier-uniform/Paley/edge-criterion). Open part: quasi-Cohen but not Cohen sets outside these classes; a full positive answer follows from CONJECTURE (*) (L^1/L^1_Lambda contains l^n_inf uniformly). Stays OPEN. Auditor TODO: check Kwapien-Pelczynski 1980 overlap with Thm1/Prop2.1/Thms7-8.

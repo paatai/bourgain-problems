@@ -45,8 +45,9 @@ of eigenfunctions with infinitely many eigenvalues.
 
 **Corollary C (cones).** Let ξ > 0 be rational. Only finitely many degrees ℓ admit a nonzero
 homogeneous harmonic polynomial h ∈ R[x,y,z] of degree ℓ divisible by x² + y² − ξz². For
-ξ = 2, degrees 2 and 5 occur. The computation of §12 finds no other degree ℓ ≤ 400
-(computation, not proof).
+ξ = 2, degrees 2 and 5 occur, and no other degree ℓ ≤ 400 does. The last claim is an exact,
+computer-assisted check (§12: exact factorisation over Z) and is not part of the proof of
+Theorem A.
 
 **Theorem D (elementary facts, all ℓ).** Let y0 = b/c ∈ (0,1) with gcd(b, c) = 1.
 1. If b or c is even, then Z(y0) = ∅.
@@ -444,7 +445,8 @@ log ã_M = Σ_{p∈S} v_p(ã_M) log p + Σ_{p∈P_>} v_p(ã_M) log p (v_2(ã_M) 
 The terms Σ_{p∈S} v_p(ã_M) log p cancel. ∎
 
 Check: `scripts/chain_at_roots.py` verifies (3.1), every local bound, the vanishing at P_>,
-and (9.1) at every rational root with M ≥ 2 and ℓ ≤ 400 (`out/chain_at_roots_*.txt`).
+and (9.1) at every rational root with M ≥ 2 and ℓ ≤ 400. All seven such roots have ℓ ≤ 250
+(`out/chain_at_roots_L250.txt`).
 
 ---------------------------------------------------------------------------------------------
 
@@ -521,28 +523,39 @@ At m = 1/3, f(1/3) = 1/9: only j = 3 contributes, giving (1/3, 4/9]. The same sc
 
 ---------------------------------------------------------------------------------------------
 
-## 12. Computations (exact; consistency checks, not used in proofs except §11)
+## 12. Computations (only §11 is used in the proof; the rest are consistency checks, exact unless marked)
 
 | script | output | content |
 |---|---|---|
 | `scripts/check_reduction.py` | `out/check_reduction.txt` | Lemma 2.1 / reduction, ℓ ≤ 15 |
 | `scripts/check_identity.py` | `out/check_identity.txt` | root identity as a congruence mod H, 2 ≤ ℓ ≤ 25 |
 | `scripts/lemmas_exact.py` | `out/lemmas_exact.txt` | [L1] parity ℓ ≤ 150; [L2] ODE ℓ ≤ 80; [L3] K-formula ℓ ≤ 60; [L4a] Lemma 7.1 from exact data ℓ ≤ 70; [L4b] piece bounds; [L5] Lemma 8.1 ℓ ≤ 200; [L6] 2-adic data ℓ ≤ 120 |
-| `scripts/rational_roots.py` | `out/rational_roots_L250.txt`, `out/rational_roots_L251-400.txt` | **all** rational roots of all Q̃_{ℓ,r}, ℓ ≤ 400, via exact factorisation over Z (FLINT) |
-| `scripts/chain_at_roots.py` | `out/chain_at_roots_*.txt` | every inequality of §§3–9 at every rational root with M ≥ 2 |
+| `scripts/rational_roots.py` | `out/rational_roots_L60.txt`, `out/rational_roots_L250.txt`, `out/rational_roots_L251-400.txt` (+ `.log`) | **all** rational roots of all Q̃_{ℓ,r}, ℓ ≤ 400, via exact factorisation over Z (FLINT) |
+| `scripts/chain_at_roots.py` | `out/chain_at_roots_L250.txt` | every inequality of §§3–9 at every rational root with M ≥ 2 (there are none with 250 < ℓ ≤ 400) |
 | `scripts/exceptional.py` | `out/exceptional.txt` | §11 (used in the proof) |
-| `scripts/check_Jp.py`, `scripts/bounds.py`, `scripts/sanity_at_roots.py` | `out/` | earlier exploratory checks |
+| `scripts/sanity_at_roots.py` (uses `scripts/bounds.py`) | `out/sanity_at_roots.txt` | earlier version of the chain check at the roots 1/c, c < 400, ℓ < 140: 5 roots, 0 violations |
+| `scripts/finite_margin.py` | `out/finite_margin_1_3.txt` | **exploratory, floating point**: (9.1) at finite ℓ for y0 = 1/3, 200 ≤ ℓ ≤ 1500 (see below) |
+| `scripts/check_Jp.py`, `scripts/bounds.py` | — | earlier exploratory checks |
 | `scripts/asymptotic.py`, `scan_phi.py`, `parts_phi.py`, `near1.py`, `feasibility*.py` | — | heuristic exploration (floating point; not evidence for anything proved) |
 
-**Census of rational roots with M ≥ 2** (complete for ℓ ≤ 400; ℓ ≤ 250 in
-`out/rational_roots_L250.txt`):
+**Census of rational roots with M ≥ 2** (complete for ℓ ≤ 400, by exact factorisation of
+every Q̃_{ℓ,r}):
 
   (ℓ, r; y0) = (14,5; 1/5), (14,10; 1/5), (14,10; 1/45), (123,119; 1/45), (123,119; 1/441),
-  (124,119; 3/91), (124,119; 1/133) [+ ℓ ∈ (250,400]: see §12 addendum].
+  (124,119; 3/91), (124,119; 1/133).
 
-All other rational roots for ℓ ≤ 400 have M = 1 (n ∈ {2,3}: y0 = 1/(2ℓ−1) or 3/(2ℓ−1)). In
-particular Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}, and no harmonic polynomial of degree
-6 ≤ ℓ ≤ 400 is divisible by x² + y² − 2z².
+There are none with 250 < ℓ ≤ 400 (`out/rational_roots_L251-400.txt`, 300 rational roots, all
+with M = 1). Every other rational root for ℓ ≤ 400 has M = 1, i.e. n ∈ {2,3} and
+y0 = 1/(2ℓ−1) or 3/(2ℓ−1), as in Theorem D(3). In particular
+Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}, and no harmonic polynomial of degree 6 ≤ ℓ ≤ 400 is
+divisible by x² + y² − 2z².
+
+**Finite-ℓ margins (exploratory, not a proof).** `scripts/finite_margin.py` evaluates both
+sides of (9.1) in floating point at fixed ℓ for every admissible r. It uses the level bounds
+of Lemma 7.1 for the primes p ≤ M and the formula of Lemma 8.1 for the primes in (M, n]. For
+y0 = 1/3 and 200 ≤ ℓ ≤ 1500, see `out/finite_margin_1_3.txt` for the values of ℓ where some r
+is not excluded. This suggests, but does not prove, that an explicit version of §10 with a
+finite search would settle Agranovsky's question; see §13.
 
 ---------------------------------------------------------------------------------------------
 
@@ -574,8 +587,8 @@ particular Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}, and no harmonic polynomial
 **Novelty status.** The strongest prior result I found for rational t0 is the window
 5r > ℓ − 1 for large ℓ (Nguyen-Dang v2, 10 Dec 2026, Corollary "angular"). The cone question
 is described there as open. I found no finiteness result for any single y0 ≠ 0 with
-Z(y0) ≠ ∅. A web search and an arXiv API search on 21 Dec 2026 found nothing newer. Kadets–Mangoubi (arXiv:2611.09312) and Deng (arXiv:2609.22330, 2609.22336)
-treat r = 0 only. All four sources are unrefereed preprints; Nguyen-Dang discloses AI
+Z(y0) ≠ ∅. A web search and an arXiv API search on 21 Dec 2026 found nothing newer.
+Kadets–Mangoubi (arXiv:2611.09312) and Deng (arXiv:2609.22330, 2609.22336) treat r = 0 only. All four sources are unrefereed preprints; Nguyen-Dang discloses AI
 assistance.
 
 ---------------------------------------------------------------------------------------------

@@ -166,3 +166,4 @@ All four: partials, NOT full yellows even if GRH confirms.
 
 ### L03 no-change (swept)
 P304 P306 P257 P317 P258 P263 P311 P308 P291 P301 P302 P303 P244 -- no applicable new source (each sheet's own verified bound stands). P315 already SOLVED (claimed) applied.
+| P010 | Bourgain 1981 Problem 5: transl-invariant L^1 isomorphs | HUNT attack (targets/ti-l1-complemented): answered YES for every non-quasi-Cohen Lambda + 9 explicit classes (Thms 1-9); reduced to conjecture (*). NO counterexample. Thm1 known-in-substance (Lefevre-Li 2001), several are extensions of Kalton-Pelczynski | PARTIAL-CLAIM (problem stays OPEN/red); unaudited | our_progress sheet note at assembly; half-disk only if audited |

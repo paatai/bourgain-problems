@@ -332,3 +332,16 @@
   Zhang takes repo responsibility but does not vouch for the mathematics, no human has reviewed. At assembly: flip the
   sheet from "Chowla's conjecture open" to "Chowla's conjecture disproved (claimed)", change what-remains to the order
   of M_2(n) in [1/5,1/2), and add the Shankar (2611.11144, 2609.05338) and Bu et al. lower-bound references.
+- 2026-12-20 20:54 PT: P010 (Bourgain 1981, Problem 5: which translation-invariant subspaces of L^1 are isomorphic to
+  L^1 / complemented) attack worker (bc-d9d39072) FINAL: PARTIAL-CLAIM, no counterexample, problem stays OPEN (red).
+  The worker (targets/ti-l1-complemented/CONSTRUCTOR.md) answers Problem 5 "yes" for every Lambda that is not
+  quasi-Cohen (Theorem 1 + Cor 1.1, which is known in substance: Lefevre-Li, Colloq. Math. 89 (2001), Thm 2.1) and for
+  nine explicit natural classes (radial sets, Cantor-group Paley sets, F_q^N level sets, product sets, random sets,
+  Fourier-uniform sets, Littlewood-Paley unions, linear Bohr sets, squarefree numbers -- Theorems 3-9), and reduces
+  the full problem to a single conjecture (*) (if Lambda is quasi-Cohen and not Cohen then L^1/L^1_Lambda contains
+  l^n_inf uniformly). Several theorems are immediate extensions of Kalton-Pelczynski. The genuinely novel content is
+  the reduction to (*) plus the specific class computations (e.g. |S|=0 mod 3, which is neither Riesz nor reached by
+  the c_0 argument). No independent audit done; the worker flags Kwapien-Pelczynski 1980 as unread and a possible
+  overlap. Treating this like the P358 partial: record as our_progress, sheet note at assembly, no disk change now,
+  half-disk only if audited (deferred -- limited window, partial-only value, higher-value threads P277/P061/P231
+  active).
