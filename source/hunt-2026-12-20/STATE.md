@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 20:21 PT.
+Last updated: 2026-12-20 20:27 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -76,6 +76,9 @@ Second readers (output `lit-checks/<id>.md`):
 - P050 (triangles in planar positive-density sets; Hexagon 2611.00302 + Palomar Lean; static read): bc-956d8af7-3765-5701-be24-1c36597509e7
 - P382 (uniform exponential mixing, arbitrary moduli; Sarkar 2022/2026; SHEET ERROR): bc-06aa84ec-b9cf-5a66-8ddb-539f23e209ef
 - P161 (Bourgain-Brezis in all dimensions; Dai et al arXiv:2608.07845; audit needed): reader pending (launch when load drops)
+- P231 GREEN CANDIDATE: our Theorem A (uniform L^2 restriction, general C^2 curves on T^2, (L,K)-only constant);
+  hostile audit bc-552f1a0d-8f1a-50e5-b96e-9a0c95fc7036 running; if it PASSES, launch a blind reconstruction.
+  Affects P233 (d=2) and P256 too.
 - P415 (Rudin square-count; OpenAI SharpHigherABC; no rebuild): bc-0f2be288-7ba9-5a46-872d-43851c38de3b
 - P117 (Falconer d/2; two human proofs; no rebuild): bc-c1d0f113-59eb-51f6-8d90-e64a230159b1
 - P030 (approximation property H^inf / disc algebra; axiom audit; no rebuild): bc-e32dbe81-34ca-5fe6-862b-da6166afee28
@@ -110,9 +113,18 @@ partial), L14 (P061/P054/P404/P050 resolved-preprint; P070 partial; P067/P018/P0
 (P375 sheet error; P329/P342 partial; cross-batch P023/P414/P415/Lambda(4) alerts). L01 interim (P345 paraboloid
 energy conjecture AI-generated; quasi-periodic leads). L01 (P106/P109/P151 resolved-preprint; P112/P122/P133/P136/P139/P147 partial), L09 (P117/P072 resolved-preprint
 candidates; P020/P087 partial; P028 AUDIT FLAG), L15 (P030 resolved-preprint candidate; P040 sheet error; P031/P035
-partial). L03, L05, L07b and mappers M1-M3 still running.
+partial). L04 done (P382 sheet error = reader running; P341 withdrawn; P412 maybe revert to OPEN), L05 done (P232 applied;
+P101/P102/P105/P225 partial). L03 interim (P231 CONSTRUCTOR done -> audit). L07b interim (P312 rational/Kim-Koberda
+claimed with Lean). L03, L07b and mappers M1-M3 still running.
 
 ## Status changes so far
+- P117: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed): Falconer distance conjecture d/2 all dims, two human
+  proofs (arXiv:2611.14867, arXiv:2611.13789) + OpenAI family 073, Comparator-replayed.
+- P232: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed): Radomskii arXiv:2612.26799 Cor 1.2.
+- P418: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed; unrefereed): Wang et al arXiv:2612.15441 v3 Thm B.
+- P428: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed; unrefereed) for the CORRECTED question (sheet's quoted
+  estimate is false): HKLMSW arXiv:2607.18160 v2 = BMSW Conj 1.22; six human authors, no AI.
+- P072: APPLIED 20:26 PT, red -> yellow, SOLVED (claimed; unrefereed, AI-assisted): Long arXiv:2612.22769 v2.
 - P175: APPLIED 20:20 PT, red -> yellow, SOLVED (claimed): Alpoge-Anonymous-Claude Lean ErdosSzemeredi.Statement
   (ManyTerms, F=Q) + Sernau erdos_szemeredi_iterated; reader derived the sheet's (ii) from both Lean statements.
 - P109: APPLIED 20:20 PT, red -> yellow, SOLVED (claimed; unrefereed): Davidson-Wooley hexagon:2612.01303 Thm 1.5
@@ -172,9 +184,9 @@ partial). L03, L05, L07b and mappers M1-M3 still running.
   apply confirmed changes to the catalog, commit and push.
 
 ## Assembly notes (cross-batch, apply at ~17:30 PT Mon)
-- MISSING CATALOG ITEM candidate: Lambda(4) constant of the squares. Lewko arXiv:2612.14190 proves K_4(N) <~ (log N)^{1/2}
-  ("confirms a conjecture of Bourgain"); Demeter arXiv:2612.12411 and Wang-Xiong arXiv:2612.14403 claim sharp (log N)^{1/4}.
-  Nearest existing item P158 (not settled by these). M2 to check whether to add an item.
+- Lambda(4)/K_4 of the squares: the catalog item is P158, which stays OPEN (all 2026 results -- Lewko arXiv:2612.14190,
+  Demeter arXiv:2612.12411, Wang-Xiong arXiv:2612.14403 -- are at p=4, K_4 ~ (log N)^{1/4}; P158 asks p<4, untouched). NO item to add.
+- POSSIBLE MISSING ITEM: Chang's energy question for squares (Cilleruelo-Granville Conj 4), answered by Zheng Hexagon 2612.02350. M2 to check.
 - No catalog item: Lewko hexagon:2612.04943 (O(s log N) random DFT rows give RIP). M2 to check.
 - P380 (already SOLVED claimed): Lewko PALOMAR-2026-10-09-000004 adds an explicit construction with a Lean proof -> enrich solution text.
 - P251 sheet: add Ford-Kutzarova-Shakan arXiv:2108.01794 (Acta Math. Hungar. 2022) reference.

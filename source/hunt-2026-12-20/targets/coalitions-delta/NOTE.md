@@ -1,6 +1,8 @@
 # NOTE: P358, influential coalitions of size (1/2 - delta)n (BKK, ToC 20 (2024), Question 2.1)
 
-Worker: constructor, hunt 2026-12-20. Folder: `targets/coalitions-delta/`. Written 2026-12-21 ~04:20 UTC.
+Worker: constructor, hunt 2026-12-20. Folder: `targets/coalitions-delta/`. Written 2026-12-21 at 04:03 UTC (file
+time). Corrected at 04:17 UTC: this time stamp (it said ~04:20), the c_delta remark in Section 2 and the source for
+the junta bound in Section 7 (see LOG.md).
 
 ## 1. Notation (as in BKK, arXiv:1409.3033v1, eq. (I+), read in `refs/bkk_arxiv_v1.tex` lines 286-335)
 
@@ -17,9 +19,9 @@ For f: {0,1}^n -> {0,1}, mu(f) = E f. For S in [n], T = [n] \ S:
 
 **Question 2.1 (BKK, ToC 2024; arXiv v1 Question prop4).** For fixed alpha, delta > 0, what is the largest
 t* = t*(alpha, delta; n) in (0, 1/2) such that some f with E f = t has I^+_S(f) < alpha for every S of size
-(1/2 - delta)n? Known: exp(-n^{1-c_delta}) <= t* (BKK Theorem 1.2 + the remark after it, random k-CNFs; c_delta =
-log2(1+2 delta) in the version computed earlier) and t* <= n^{-beta(alpha, delta)} (BKK Theorem 1.3 for small delta,
-KKL/BKK Theorem 2.4 for large delta).
+(1/2 - delta)n? Known: exp(-n^{1-c_delta}) <= t* for some c_delta > 0 (BKK, arXiv v1 abstract item (3), random
+k-CNFs; by the heuristic count in LOG.md, random CNFs cannot give c_delta above about log2(1 + 2 delta)) and
+t* <= n^{-beta(alpha, delta)} (BKK Theorem 1.3 for small delta, KKL/BKK Theorem 2.4 for large delta).
 
 **Fixed-beta question (BKK, end of Section 1).** Is there a fixed beta > 0 and functions f with E f > n^{-beta} such that
 no S of size 0.1 n has influence Omega(1)? As literally stated, f = 1 (E f = 1) is a trivial yes (all influences of a
@@ -78,7 +80,8 @@ E f >= exp(-n^eps) for every eps, quasi-polynomial or polynomial density. No con
   "was open even for C-optimal functions" and that the known uniform-measure results [Keller-Lifshitz 1703.10116,
   Keevash-Long 1703.10122] "are substantially weaker"; those handle only additive excess I <= 2mu(log2(1/mu) + M),
   M = O(1). Keller-Lifshitz show the DNF-width form (their Conjecture 1.4) is false; the boosting form is not refuted.
-- Friedgut's sparse junta theorem gives juntas of size (1/mu)^{O(K/eps)}: useless for polynomially small mu.
+- Friedgut's junta theorem in the sparse form (Keller-Lifshitz Theorem 1.5, `refs/keller_lifshitz_1703.10116.txt`
+  l. 134-141) gives eps mu-approximating juntas of size (1/mu)^{O(K/eps)}: useless for polynomially small mu.
 - Fourier/noise-stability arguments (Jensen on the spectral level) only give boosting sets of size ~ n/2; this is the
   source of BKK's delta ~ 1/C.
 - Random CNFs (BKK) cannot be pushed below n^{1-log2(1+2delta)-o(1)} clauses-density exponent; product and gadget

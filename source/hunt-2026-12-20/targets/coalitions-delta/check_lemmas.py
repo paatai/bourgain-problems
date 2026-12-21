@@ -58,6 +58,8 @@ def influence_count(F, n, j):
 
 
 def check_lemma_A(n, trials, rng):
+    total_steps = 0
+    strict = 0
     for _ in range(trials):
         dens = rng.choice([0.1, 0.3, 0.5, 0.7])
         F = {x for x in range(1 << n) if rng.random() < dens}
@@ -72,12 +74,14 @@ def check_lemma_A(n, trials, rng):
                     assert len(G) == size
                     JG = J_plus_counts(G, n)
                     assert all(JG[S] <= J[S] for S in J), "shift increased some J^+_S"
+                    strict += sum(1 for S in J if JG[S] < J[S])
                     F, J, changed = G, JG, True
                     steps += 1
             if not changed:
                 break
         assert is_upset(F, n), "fixed point of all shifts is not an up-set"
-    return True
+        total_steps += steps
+    return total_steps, strict
 
 
 def random_upset(n, rng):
@@ -145,11 +149,14 @@ def check_remark4(rng):
 def main():
     rng = random.Random(20261221)
     for n in (3, 4, 5):
-        check_lemma_A(n, 300 if n < 5 else 100, rng)
-        print(f"Lemma A: n={n}: all shift steps checked, no J^+_S increased; fixed points are up-sets")
+        trials = 300 if n < 5 else 100
+        steps, strict = check_lemma_A(n, trials, rng)
+        print(f"Lemma A: n={n}: {trials} random families, {steps} nontrivial shift steps, each checked on all "
+              f"{1 << n} sets S; no J^+_S increased ({strict} strict decreases); all fixed points are up-sets")
     for n in (3, 4, 5, 6):
-        check_lemma_B(n, 200 if n < 6 else 50, rng)
-        print(f"Lemma B(a),(c): n={n}: checked on random up-sets (exact)")
+        trials = 200 if n < 6 else 50
+        check_lemma_B(n, trials, rng)
+        print(f"Lemma B(a),(c): n={n}: {trials} random up-sets, all {1 << n} sets S and all {n} coordinates (exact)")
     for (w, n, mu, I) in check_remark4(rng):
         print(f"Remark 4: w={w}, n={n}: mu={mu} (~{float(mu):.4f}), I={I} = 2 w mu/(1-2^-w) (exact)")
 

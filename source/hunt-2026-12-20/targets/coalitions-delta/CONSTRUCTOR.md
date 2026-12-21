@@ -1,10 +1,11 @@
 # CONSTRUCTOR report: P358 (BKK Question 2.1 and the fixed-beta question)
 
-Verdict: **PARTIAL-CLAIM**. An unconditional equivalence (Theorem 1) and two conditional consequences (Corollary 2,
-Theorem 3). No unconditional improvement of either bound in Question 2.1 is claimed.
+Verdict: **PARTIAL-CLAIM**. An unconditional equivalence (Theorem 1) and conditional consequences (Corollary 2,
+Theorems 3 and 3'). No unconditional improvement of either bound in Question 2.1 is claimed.
 
-Written 2026-12-21 (UTC). All references below were fetched into `refs/` and read at the cited place. Nothing here
-is refereed; this is an AI-generated note.
+Written 2026-12-21, 04:04-04:07 UTC; self-audited and extended 04:07-04:25 UTC (see LOG.md). All references below were
+fetched into `refs/` and read at the cited place. Nothing here is refereed; this is an AI-generated note. The
+brute-force script `check_lemmas.py` (output `check_lemmas_output.txt`) is a sanity check only; no proof uses it.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -99,11 +100,11 @@ Examples (with a = 1/2 - delta, eps = 1/2 - alpha for Question 2.1):
 So every quantitative form of KK_{1/2} gives t* = n^{-omega(1)}, and the quality of the bound is governed by Phi alone.
 
 **Remark 4 (the exponential dependence in QKK is forced).** For the dual tribes function (2^w disjoint OR-clauses of
-width w, n = w 2^w) one has mu in [1/4, 1/e], I <= 3 w mu L, and any R with mu(g_{R->1}) >= (1+d) mu has
-|R| >= 2^{w-2} d. So in any valid KK_{1/2}, K_1(K)/delta_1(K) >= 2^{K/3 - 3}: polynomial dependence is impossible,
-and QKK is the natural quantitative form (it is also the form of the dense-regime theorems of Bourgain and KLLM,
-Theorem 1.4 of KLLM: |J| = O(K), boost e^{-O(K)}). The same example shows QKK_{1/2}(c0) can only hold if
-c0 >= (ln 2)/6.
+width w, n = w 2^w) one has mu in [1/4, 1/e], I <= 3 w mu L, and for 0 < d <= 1 any R with
+mu(g_{R->1}) >= (1+d) mu has |R| >= 2^{w-2} d. So in any valid KK_{1/2}, K_1(K)/delta_1(K) >= 2^{K/3 - 3}: polynomial
+dependence is impossible, and QKK is the natural quantitative form (it is also the form of KLLM's dense-regime
+Theorem 1.4, `refs/kllm_1906.05568.txt` l. 186-197: |J| = O(K), additive boost e^{-O(K)}, improving Bourgain's
+e^{-O(K^2)}). The same example shows QKK_{1/2}(c0) can only hold if c0 >= (ln 2)/6.
 
 **Remark 5 (P359 transfer; not an improvement).** J^+_S is monotone in S, so every example for half-size coalitions
 is an example for (1/2 - delta)n. The P359 minority products (b blocks of size 2r+1; max_{|S|=n/2} J^+_S =
@@ -261,7 +262,8 @@ Does not:
   exp(-n^{1-c_delta}) <= t* <= n^{-beta(alpha,delta)}.
 - Answer the fixed-beta question unconditionally.
 - Improve constructions: the P359 constructions transfer but are worse than BKK's for fixed delta (Remark 5).
-- The hypotheses KK_{1/2} / QKK_{1/2} are open; I made no progress on them (failed attempts in LOG.md, 04:20-04:40).
+- The hypotheses KK_{1/2} / QKK_{1/2} are open; I made no progress on them (failed attempts in LOG.md, entry
+  "Attempts at an unconditional weak stability statement").
 
 Novelty check: BKK (arXiv v1 and ToC 2024) never mention the stability conjecture (grep for "optimal", "stability",
 "isoperimetric" hits only their use of the edge-isoperimetric inequality). Kahn-Kalai, Falik-Samorodnitsky,

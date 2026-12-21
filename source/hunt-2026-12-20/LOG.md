@@ -175,3 +175,20 @@
   step is not ours; it would at most be a conditional yellow resting on the unaudited AI Kakeya-maximal Lean claim.
   Recorded many partials and sheet errors for assembly (P040 refereed addendum, P028/P072/P151 audit candidates,
   P112/P122/P133/P136/P139/P147, a possible missing Bourgain-Bulut item).
+- 2026-12-20 20:21 PT: Five more literature resolutions applied (red -> yellow), each second-reader CONFIRMED-SOLVED,
+  bringing the hunt to 13: P117 (Falconer distance-set conjecture in ALL dimensions -- two independent human-written
+  proofs plus the Comparator-replayed OpenAI formal statement; the cleanest one so far, human authors responsible);
+  P232 (Cilleruelo-Granville lattice points on short circle arcs, Radomskii, human); P418 (dimension-free weak (1,1)
+  for the centred Euclidean-ball maximal operator, Wang-Yu-Zhang-Zhang-Zhao, audited with no error in the parts
+  checked); P428 (multi-parameter Bellow-Furstenberg -- a SHEET ERROR, the sheet's quoted estimate is actually false
+  by BMSW's own counterexample, and the corrected BMSW Conjecture 1.22 is proved by
+  Hejna-Lyzwa-Kim-Langowski-Mirek-Song-Wright, six human authors, no AI); and P072 (Bourgain's planar C-infinity
+  Zygmund differentiation, Long, AI-assisted; the reader confirmed the scope is exactly Bourgain's planar L^2 question
+  and audited the maximal estimate). BIG: the L03 constructor finished OUR OWN Theorem A for P231 (a uniform L^2
+  restriction bound for toral eigenfunctions on general C^2/C-infinity curves with a constant depending only on the
+  curve's length and curvature, built on Radomskii's short-arc bound) -- this is a GREEN candidate, so I launched a
+  hostile audit; if it passes, an independent blind reconstruction follows. It also settles the d=2 cases of P233 and
+  bears on P256. L04 and L05 finished. L07b flagged that the RATIONAL (Kim-Koberda) case of P312 is now claimed with a
+  Lean proof. Recorded partials P101/P102/P105/P225/P312 and sheet notes (P341 withdrawn, P412 maybe revert to OPEN,
+  P399/P402 outdated) for assembly. Clarified that the Lambda(4) question is catalog item P158 (stays open at p<4),
+  not a missing item.

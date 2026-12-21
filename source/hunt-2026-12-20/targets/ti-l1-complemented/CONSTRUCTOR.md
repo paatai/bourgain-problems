@@ -21,7 +21,7 @@ $L^1_\Lambda$ is complemented iff $1_\Lambda$ is a Fourier-Stieltjes transform (
 | id | statement | tag |
 |----|-----------|-----|
 | T1 | If $L^1_\Lambda(G)$ is a GT space (e.g. isomorphic to $L^1(G)$), then $\Lambda$ is quasi-Cohen: some $\mu\in M_\Lambda(G)$ has $\widehat\mu\ge1$ on $\Lambda$. Any compact abelian $G$. | KNOWN IN SUBSTANCE (Lefevre-Li 2001, Thm 2.1, (iii)$\Rightarrow$(i), for metrizable $G$); proof given, no metrizability needed |
-| C1.1 | Problem 5 has a positive answer for every $\Lambda$ that is not quasi-Cohen. Every counterexample is quasi-Cohen and not Cohen. Infinite Riesz sets and infinite Sidon sets are not quasi-Cohen. | PROVED (from T1) |
+| C1.1 | Problem 5 has a positive answer for every $\Lambda$ that is not quasi-Cohen. Every counterexample is quasi-Cohen and not Cohen. Infinite Riesz sets are not quasi-Cohen. | PROVED (from T1) |
 | P2.1, P2.5 | Finite-subgroup test: quasi-Cohen with constant $C$ implies $\lvert\Lambda\cap F\rvert\le C\,\theta(\Lambda\cap F)$ for every finite subgroup $F\subset\Gamma$ ($\theta$ = Nikolskii constant); circle version with de la Vallee Poussin kernels. | PROVED (elementary) |
 | T3 | **Radial sets in the Cantor group.** For $\Lambda_D=\{w_S:\lvert S\rvert\in D\}$: $L^1_{\Lambda_D}$ is GT iff it is complemented iff $\Lambda_D$ is in the coset ring iff $D\cap2\mathbb N_0\in\{\emptyset,\{0\},2\mathbb N_0\setminus\{0\},2\mathbb N_0\}$ and $D\cap(2\mathbb N_0+1)\in\{\emptyset,2\mathbb N_0+1\}$. So Problem 5 has a positive answer for all radial $\Lambda$. | PROVED (uses T1 and Kalton-Pelczynski Thm 3.1 + Cor 4.4) |
 | T4 | **Product sets** $A^{(\mathbb N)}\subset\bigoplus\widehat H$ with $0\in A$, $A$ not a subgroup (more generally $\prod A_n$ with $\sum\log(\lvert A_n\rvert/\theta(A_n))=\infty$) are not quasi-Cohen, so their $L^1$ spaces are not GT. | PROVED |
@@ -143,23 +143,14 @@ from (G1)-(G2). $\square$
 **Corollary 1.1** [PROVED]. (a) If $\Lambda$ is not quasi-Cohen, then $L^1_\Lambda(G)$ is not GT. In particular it is
 not isomorphic to $L^1(G)$, to any $L^1(\nu)$, or to any complemented subspace of a GT space. So for such
 $\Lambda$ the hypothesis of Problem 5 never holds, and Problem 5 has a positive answer. (b) A counterexample to
-Problem 5 must be $L^1_\Lambda$ with $\Lambda$ quasi-Cohen and not Cohen. (c) Infinite Riesz sets ($M_\Lambda=L^1_\Lambda$) and
-infinite Sidon sets are not quasi-Cohen.
+Problem 5 must be $L^1_\Lambda$ with $\Lambda$ quasi-Cohen and not Cohen. (c) An infinite Riesz set ($M_\Lambda=L^1_\Lambda$) is not
+quasi-Cohen.
 
 *Proof.* (a), (b): Theorem 1 with (G1)-(G3). (c): if $\mu\in M_\Lambda=L^1_\Lambda$ then $\widehat\mu(\gamma)\to0$ as $\gamma\to\infty$
-in $\Gamma$ (Riemann-Lebesgue), which is incompatible with $\widehat\mu\ge1$ on an infinite $\Lambda$. A Sidon set $S$ is a Riesz
-set: for $\mu\in M_S$ and a finite $S'\subset S$, $\sum_{\gamma\in S'}\lvert\widehat\mu(\gamma)\rvert^2=\langle\mu,g\rangle$ with
-$g=\sum_{\gamma\in S'}\widehat\mu(\gamma)\gamma$ (up to conjugations), and $\lVert g\rVert_\infty\le\lVert\widehat g\rVert_1\le\lvert S'\rvert^{1/2}(\sum\lvert\widehat\mu\rvert^2)^{1/2}$
-is too weak; instead use the Sidon property directly: the functional $\widehat g\mapsto\int g\,d\mu$ on
-$C_{\overline{S}}$-polynomials shows $\sum_{\gamma\in S'}\lvert\widehat\mu(\gamma)\rvert\le\kappa\lVert\mu\rVert$ for every finite $S'$
-(choose $g=\sum_{\gamma\in S'}\epsilon_\gamma\bar\gamma$ type test functions with $\lVert g\rVert_\infty\le\kappa$, which exist by the
-Sidon interpolation property), so $\widehat\mu\in\ell^1(S)$, again incompatible with $\widehat\mu\ge1$ on an infinite $S$. $\square$
+in $\Gamma$ (Riemann-Lebesgue), which is incompatible with $\widehat\mu\ge1$ on an infinite $\Lambda$. $\square$
 
-*Remark.* (c) for Riesz sets strengthens Lust-Piquard's obstruction (refs/lustpiquard1978.txt, Thm 1.1: $L^1_\Lambda$
-has the RNP iff $\Lambda$ is Riesz, so $L^1_\Lambda\not\cong L^1$) to "$L^1_\Lambda$ is not GT". The Sidon part of (c) is only
-included to locate the examples; it is not used later. (The interpolation property used there, that every bounded
-function on a Sidon set $S$ is the restriction of a Fourier-Stieltjes transform, is the standard definition-level
-property of Sidon sets; dualizing, $\sum_{\gamma\in S}\lvert\widehat\mu(\gamma)\rvert\le\kappa\lVert\mu\rVert$ for $\mu\in M_S$.)
+*Remark.* (c) strengthens Lust-Piquard's obstruction (refs/lustpiquard1978.txt, Thm 1.1: $L^1_\Lambda$ has the RNP iff
+$\Lambda$ is Riesz, so $L^1_\Lambda\not\cong L^1$ for infinite Riesz $\Lambda$) to "$L^1_\Lambda$ is not GT".
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -425,6 +416,18 @@ $D'$ is Muntz-dense in a parity class in which $D$ has a level $\ge2$ (even) or 
 obstruction "$c_0$ in the quotient" (Kalton-Pelczynski) when some level $d'\ge1$ of $D'$ is Muntz-isolated in its
 parity class. Theorem 3 says that these two cases cover every radial set outside the coset ring.
 
+**Remark 3.6 (any infinite index set)** [PROVED]. Theorem 3, with the same list (1)-(5), the same condition (3) and the
+same isomorphism statement, holds for $G_I=\{-1,1\}^I$ with $I$ any infinite set; there $\Gamma_I=\{w_S:S\subset I\text{ finite}\}$
+and $\Lambda_D=\{w_S:\lvert S\rvert\in D\}$. *Proof.* The proofs of (3)$\Rightarrow$(4)$\Rightarrow$(5)$\Rightarrow$(1) and of the isomorphism
+statement use nothing about $I$ beyond infiniteness ($G_I/\{\pm e\}$ need not be metrizable, but $L^1_{\Gamma_e}\cong L^1(G_I)$
+still holds: $f\mapsto f\circ\tau$, with $\tau(x)=(x_{i_0}x_i)_{i\ne i_0}$ for a fixed $i_0\in I$, is an isometry of $L^1(G_{I\setminus\{i_0\}})$
+onto the even functions $L^1_{\Gamma_e}(G_I)$, because $\tau$ pushes Haar measure to Haar measure and $f\circ\tau$ is even;
+and $G_{I\setminus\{i_0\}}\cong G_I$). For (1)$\Rightarrow$(3), fix a countably infinite $I_0\subset I$ and let $m$ be the Haar
+probability of the subgroup $\{x:x_i=1\ (i\in I_0)\}$, so $\widehat m=1_{\Gamma_{I_0}}$. Then $f\mapsto f*m$ is a norm-one projection of
+$L^1_{\Lambda_D}(G_I)$ onto $L^1_{\Lambda_D\cap\Gamma_{I_0}}(G_I)$, and the latter is isometric to $L^1_{\Lambda_D^{(I_0)}}(G_{I_0})$ (functions of
+the $I_0$-coordinates), where $\Lambda_D^{(I_0)}$ is the radial set of the same $D$ in $G_{I_0}\cong\{-1,1\}^{\mathbb N}$. By (G3) and (G2) it
+is GT, and Theorem 3 for $\{-1,1\}^{\mathbb N}$ gives (3). $\square$
+
 ---------------------------------------------------------------------------------------------------------------
 
 ## 5. Theorem 4: product sets
@@ -477,7 +480,8 @@ $pM\le3C(1-p)^{-1}(2\sqrt{(2L+1)\log L}+1)$ for all large $M$, which is false. $
 
 The proof of (a) shows more generally: if along finite subgroups $F_N$ with $\lvert F_N\rvert\to\infty$ one has
 $\lvert\Lambda\cap F_N\rvert\ge c\lvert F_N\rvert$ and $\inf\{\lVert\Phi\rVert_\infty:\widehat\Phi=1\text{ on }\Lambda\cap F_N\}=o(\lvert F_N\rvert)$, then $\Lambda$ is not
-quasi-Cohen. Fourier-uniform sets of positive density are an example.
+quasi-Cohen. By the last part of Proposition 2.1, the second condition holds if
+$\lvert\Lambda\cap F_N\rvert\le(1-c)\lvert F_N\rvert$ and $\max_{x\notin F_N^\perp}\lvert D_{\Lambda\cap F_N}(x)\rvert=o(\lvert F_N\rvert)$ (Fourier uniformity).
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -486,9 +490,10 @@ quasi-Cohen. Fourier-uniform sets of positive density are an example.
 **Settled (positive answer to Problem 5):**
 - every $\Lambda$ that is not quasi-Cohen, for every compact abelian $G$ (Corollary 1.1). This rests on Theorem 1,
   which is known in substance (Lefevre-Li 2001). What is new here is reading it as a reduction of Problem 5;
-- all radial $\Lambda$ in the Cantor group (Theorem 3), including sets such as $\lvert S\rvert\equiv0\bmod3$ that no
-  previously known argument reached. In this class, GT, complementation and membership in the coset ring coincide.
-  I did not find Theorem 3 in the literature I could access;
+- all radial $\Lambda$ in the Cantor group (Theorem 3), including sets such as $\lvert S\rvert\equiv0\bmod3$ (Example 2.5), to
+  which the $c_0$ argument of Lemma 3.4 does not apply and where the obstruction used is "not quasi-Cohen". In this
+  class, GT, complementation and membership in the coset ring coincide. I did not find Theorem 3 in the literature I
+  could access;
 - all product sets $A^{(\mathbb N)}$ with $0\in A$ not a subgroup, and more general products (Theorem 4);
 - almost every random set, in the Cantor group and in $\mathbb Z$ (Theorem 5).
 
@@ -504,8 +509,8 @@ quasi-Cohen. Fourier-uniform sets of positive density are an example.
   Thm 3.2, say that for non-Sidon $\Lambda(1)$ sets $A$ some subset $B$ has non-quasi-Cohen complement; for the other
   subsets nothing is decided here.
 - Symmetric (permutation-invariant) sets in $\bigoplus\mathbb Z/q$, $q\ge3$, other than products; and structured subsets of $\mathbb Z$
-  (Bohr sets $\{n:\{n\alpha\}<1/2\}$, squarefree numbers). For these, Theorem 1 combined with Proposition 2.5 should
-  apply, but I have not proved it.
+  such as Bohr sets $\{n:\{n\alpha\}<1/2\}$ or the squarefree numbers. I have not determined whether these are
+  quasi-Cohen.
 - No counterexample. Known constraints on a counterexample $\Lambda$: quasi-Cohen and not Cohen (Theorem 1);
   $L^1/L^1_\Lambda$ without uniform $\ell^n_\infty$ (KP-A); $L^1/L^1_\Lambda$ not an $\mathcal L_1$-space (Lindenstrauss lifting,
   Kalton-Pelczynski Prop. 2.1, as noted in their paper); $\Lambda$ not Riesz. By Lefevre-Li Cor. 4.3, if $L^1/L^1_\Lambda$ embeds
