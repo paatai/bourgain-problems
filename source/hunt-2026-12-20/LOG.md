@@ -25,3 +25,13 @@
   sine-sum problem, X. Hu arXiv:2612.02554 v2), P152 (X. Chen, Hexagon 2612.00529: disproof of the subpolynomial growth
   conjecture claimed; partly AI-generated, "Human understanding: some parts"). Rule fixed for AI-assisted sources (see
   STATE.md). New attack on P028: Lewko's subset-sum counting may remove the log factor in the project's reduction.
+- 2026-12-20 19:45 PT: two literature workers (L08, L11) reported large AI-produced results since the 10 December
+  sweep: the Alpoge-Anonymous-Claude Lean proofs of 41 statements (abc, Vojta, Bombieri-Lang, ERH for Dedekind zeta
+  functions, Artin holomorphy, Erdos-Szemeredi, Skolem and others), independently verified by A. V. Sutherland
+  (https://math.mit.edu/~drew/alpoge-anon-claude/, checked here: 448 checks pass, standard axioms only; statement
+  fidelity explicitly not covered); L. Sernau's readable rewrite (lsernau/abc-lean, verified 20 Dec); openai/math
+  (386 families of AI-written manuscripts, about 42% formalized; families 382-386 released 12-19 Dec, including abc,
+  ERH, Beal and the BSD rank conjecture). The catalog already used some openai/math results (P079/P081 entropy
+  duality, P091/P093/P100/P254 from the Oct 2026 local-smoothing manuscript). Launched three mapping workers (M1-M3)
+  to compare these collections with all 255 non-green problems; told all literature workers. Rule refined: formal
+  proof with independent check, or a human author's responsibility, or our own audit (STATE.md).

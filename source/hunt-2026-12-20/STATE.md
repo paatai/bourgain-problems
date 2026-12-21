@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:20 PT.
+Last updated: 2026-12-20 19:45 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -57,11 +57,21 @@ Second readers (output `lit-checks/<id>.md`):
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
-## Catalog rule for AI-assisted sources (decided 19:24 PT)
+## Catalog rule for AI-assisted sources (decided 19:24 PT, refined 19:45 PT)
 A literature claim changes a disk to yellow only if the second reader confirms that the theorem answers the sheet's
-question as stated AND either a human author takes responsibility for a complete written proof, or the proof is
-formally verified (then label "SOLVED (claimed)", as for P272). AI-generated text without human verification is
-recorded on the sheet as a claim and the disk stays as it is.
+question as stated AND one of: a human author takes responsibility for a complete written proof; or the exact
+statement has a formal proof checked by an independent verifier (label "SOLVED (claimed)", as for P272); or this
+project audits the proof (as for P079, "audited by this project"). AI-generated text without human verification,
+formal proof or our audit is recorded on the sheet as a claim and the disk stays as it is.
+
+## Mapping of AI-produced results (launched 19:45 PT; protocol `MAPPING_PROTOCOL.md`, output `lit/M1-M3.md`)
+Alerts from L08 and L11: the Alpoge-Anonymous-Claude Lean proofs (41 statements, verified by Sutherland 12-16 Dec:
+abc, Vojta, Bombieri-Lang, ERH for Dedekind zeta, Artin holomorphy, Erdos-Szemeredi, Skolem, ...), Sernau's
+abc-lean (verified 20 Dec), openai/math (386 families; 382-386 released 12-19 Dec). Checked the Sutherland page
+myself (all 448 checks pass; "Whether those statements say what is intended is a separate question").
+- M1 number theory + additive combinatorics: bc-f65b6c5e-efe4-545a-b586-f9503585fa57
+- M2 PDE, math physics, ergodic theory, GMT, complex/real analysis, probability: bc-68933267-57ff-5d27-b69e-7c3d8d8d70a8
+- M3 harmonic analysis, Banach spaces, convex geometry, combinatorics/TCS, operator theory: bc-0b08a602-ab2f-5456-855d-4a70b01cddb3
 
 ## Status changes so far
 - P171: literature resolution found (Lewko, arXiv:2609.27023 v3, Theorem 1 (4)); second reader running.
