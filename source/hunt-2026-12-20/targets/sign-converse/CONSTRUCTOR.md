@@ -9,8 +9,8 @@ PARTIAL-CLAIM. P028 (the converse of Bourgain's sign theorem) is NOT decided. Pr
 
 - **Theorem 1** (own proof of the combinatorial bound in Lewko's note, sharpened): for every finite A in every
   abelian group, 2^r <= |Sigma(A)| <= sum_{s<=r} C(n,s)^2 <= (en/r)^{2r}, r = qi(A). Lewko's
-  |Sigma(A)| <= exp(2an + r/a^2) (all a > 0) follows. Consequently |Sigma(A)| >= e^{kappa n} implies
-  qi(A) >= kappa n / (4 log(4e/kappa)).
+  |Sigma(A)| <= exp(2an + rb) (all a, b > 0 with e^{-b} <= a^2) follows, so his bound is correct. Consequently
+  |Sigma(A)| >= e^{kappa n} implies qi(A) >= kappa n / (4 log(4e/kappa)).
 - **Theorem 2** (own proof of Lewko's lower bound, density form): if a set E of sign vectors eps satisfies
   sup_y |sum eps_x x(y)| >= 4tn, then |Sigma(A)| >= (|E|/2^n) e^{5t^2 n}/(n+1).
 - **Theorem 3** (three new equivalent forms of P028): the converse holds iff sign-shattered sets have
@@ -51,10 +51,12 @@ G = T^d = R^d / 2 pi Z^d, A = F = (f_1, ..., f_n), gamma_j(theta) = e^{i<f_j, th
 R := {k in Z^n : sum k_j f_j = 0} (relation lattice). In a group, "q.i." = "dissociated" = "all subset sums
 distinct": sigma(S) = sigma(S') with S != S' iff sum_{S\S'} x - sum_{S'\S} x = 0 is a nontrivial {-1,0,1}-relation.
 
-Project results used (from /home/ubuntu/work/bourgain72/targets/sidon-signs/CONSTRUCTOR.md, audited gate passed):
+Project results used (from /home/ubuntu/work/bourgain72/targets/sidon-signs/CONSTRUCTOR.md; audit gate passed
+6-7 Dec 2026 per AUDIT.md, with Theorem R and LT(b) rated "valid with fixes"; the fixes (Phi nondecreasing in
+R5 => R1, a choice of v^(k) in LT(b)) do not affect the directions used here):
 - **Theorem R** (C1 <=> (R4) <=> (R5)): C1 (the converse, all G) holds iff (R4) there is delta > 0 with
   qi(F) >= delta|F| for every finite shattered F in every torsion-free group, iff (R5) there is Phi with
-  S(A) <= Phi(K(A)) for all finite A.
+  S(A) <= Phi(K(A)) for all finite A. (Shattered F have K(F) = 1, project Lemma L1.)
 - **L2**: |V(A)| >= exp(|A| / (2K(A)^2)). **L6**: K(A) <= C gives a shattered subset of size >= c(C)|A|.
 - **LT(b)**: a finite shattered F in Z^D can be transferred into Z preserving shattering, qi and {-1,0,1}-relations.
 
@@ -281,7 +283,8 @@ If only K(F) <= C is assumed, the first term becomes e^{-n/(2C^2)} e^{sqrt(2 sig
 Proof. cos^2(r/2) <= e^{-r^2/pi^2} for |r| <= pi (sin(r/2) >= r/pi on [0, pi]), so the integrand P satisfies
 P(theta) <= e^{-g(theta)/pi^2}; the set {g > sigma n} contributes <= e^{-sigma n/pi^2}. A principal theta with
 g(theta) <= s has a lift x with x^T M x = sum <f_j,x>^2 = g(theta) <= s, so the principal part of {g <= s} has
-measure <= vol(E_s)/(2pi)^d, E_s = {x : x^T M x <= s}, vol(E_s) = s^{d/2} vol(B_2^d) det(M)^{-1/2}. With
+measure <= vol(E_s)/(2pi)^d, E_s = {x : x^T M x <= s}, vol(E_s) = s^{d/2} vol(B_2^d) det(M)^{-1/2}, and P <= 1
+there; the non-principal part of {g <= s} contributes Q_np(F, s) by definition. With
 vol(B_2^d) <= (2 pi e/d)^{d/2}, C(n,d) <= (en/d)^d and Theorem D:
 vol(E_s)/(2pi)^d <= 2^{d-n} (en/d)^{d/2} (se/(2 pi d))^{d/2} = 2^{-n} [2 e^2 sigma n^2 / (pi d^2)]^{d/2}
 (s = sigma n). The function delta -> (delta/2) log(2 e^2 sigma/(pi delta^2)) has maximum sqrt(2 sigma/pi) (at
@@ -318,7 +321,8 @@ exact substitute: if there is no margin c n for eps, every witness of eps is fra
 sin(2^j t) > 0 for j <= k forces t in (0, pi/2^k)), where 0 < 2^j t < pi 2^{j-n+1}, so
 sum_j sin(2^j t) < sum_j pi 2^{j-n+1} < 2pi there; yet the pattern has margin at least 0.44 n - 2 at y = 2pi/7
 (2^j mod 7 cycles through 1, 2, 4, sin(2pi/7) + sin(4pi/7) + sin(8pi/7) = 1.3229 > 3 (0.44), and an incomplete
-final cycle contributes sin(2pi/7) >= 0 or sin(2pi/7) + sin(4pi/7) >= 0), away from every witness. So only averaged or density statements (Theorem 2, Corollary F) can work.
+final cycle contributes sin(2pi/7) >= 0 or sin(2pi/7) + sin(4pi/7) >= 0), away from every witness. So only
+averaged or density statements (Theorem 2, Corollary F) can work.
 
 (b) "#patterns <= poly(n) |Sigma(A)|^C may be provable." Status:
 - Upper bounds by the same GAP geometry hold (A inside {a_0 + sum_{i<=d} l_i b_i : 0 <= l_i < L}:
@@ -333,7 +337,8 @@ final cycle contributes sin(2pi/7) >= 0 or sin(2pi/7) + sin(4pi/7) >= 0), away f
 - For any fixed C, "|V(A)| <= e^{o(n)} |Sigma(A)|^C for all finite A" implies C1 (shattered gives
   |Sigma| >= 2^{n/C - o(n)}, then Theorem 1(c) and Theorem 3). We could not prove it. Theorem D is the proven
   replacement: |V| <= 2^d C(n,d)^{1/2} det(M)^{1/2}, and det(M)^{1/2} is the Gaussian prediction for 1/Q up to C^d;
-  the gap between det(M)^{-1/2} and Q is exactly the non-principal near-return mass of Theorem D'.
+  by Theorem D', whatever Q has in excess of the principal (Gaussian-scale) part comes, up to e^{-sigma n/pi^2},
+  from the non-principal near-return mass Q_np.
 - Numerically (exact values, random local search, n <= 10): max log|V|/log|Sigma| found is 1.19.
 
 (c) "Does (2) with constant C' give the margin?" Not directly: (2) gives a point t with sum eps psi(t) >= n/C',
@@ -347,10 +352,13 @@ from the independent, sharper count 1(a)). His conclusion in `large_subset` (a d
 
 ## 9. Numerical evidence (not used in proofs)
 - code/signs1d.py: exact |V(A)|, |Sigma(A)|, Q(A), qi(A) for sets of integers (breakpoints as reduced fractions).
-- code/search1d.py: shattered 7-sets of integers with qi = 4, e.g. {294, 299, 593, 892, 1191, 1203, 1502}
-  (|Sigma| = 65) and {179, 247, 426, 673, 920, 1593, 2445} (|Sigma| = 58, qi = 5). Small-n data cannot show
-  asymptotics; they only show that proportions qi/n around 4/7 occur.
-- code/ratio1d.py: largest log|V|/log|Sigma| found 1.184 (n = 8) and 1.188 (n = 10).
+- code/search1d.py (random local search): shattered 7-sets of integers with small subset-sum counts, e.g.
+  {294, 299, 593, 892, 1191, 1203, 1502} (|Sigma| = 65, qi = 4, Q = 171/8192) and
+  {179, 247, 426, 673, 920, 1593, 2445} (|Sigma| = 58, qi = 5, Q = 43/2048). Small-n data cannot show
+  asymptotics; they only show that proportions qi/n = 4/7 occur.
+- code/ratio1d.py: largest log|V|/log|Sigma| found 1.184 (n = 8, the shattered set B of sec. 8(b)) and 1.188
+  (n = 10, {1, 9, 10, 11, 222, 230, 231, 236, 237, 239}, |V| = 736 (not shattered), |Sigma| = 259).
+- All values above recomputed exactly by code/numerics_check.py (output code/numerics_check_output.txt).
 
 ## 10. What this does and does not settle
 

@@ -27,7 +27,7 @@ $L^1_\Lambda$ is complemented iff $1_\Lambda$ is a Fourier-Stieltjes transform (
 | T4 | **Product sets** $A^{(\mathbb N)}\subset\bigoplus\widehat H$ with $0\in A$, $A$ not a subgroup (more generally $\prod A_n$ with $\sum\log(\lvert A_n\rvert/\theta(A_n))=\infty$) are not quasi-Cohen, so their $L^1$ spaces are not GT. | PROVED |
 | T5 | **Random sets** (independent inclusion with probability $p\in(0,1)$) in a countable locally finite $\Gamma$, or in $\mathbb Z$, are almost surely not quasi-Cohen, so $L^1_\Lambda$ is a.s. not GT. | PROVED |
 | T6 | **Fourier-uniform sets in $\mathbb Z$**: if $\sup_t\lvert\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e^{int}\rvert=o(L)$ for some $\delta\in(0,1)$, then $\Lambda$ is not quasi-Cohen. Example: $\{n:\{n^2\alpha\}<\beta\}$, $\alpha$ irrational. | PROVED |
-| T7 | **Edge criterion** (any $G$): if for every $n$ some progression $\gamma_0-j\gamma_1$ ($1\le j\le n$) lies in $\Lambda$ while $\gamma_0+j\gamma_1$ ($1\le j\le n$) lies outside, then $\Lambda$ is not quasi-Cohen. In $\mathbb Z$: unions of Littlewood-Paley blocks $\bigcup_{k\in E}\{2^k\le\lvert m\rvert<2^{k+1}\}$ give GT iff $E$ is finite or cofinite (iff complemented). Linear Bohr sets $\{m:\{m\alpha\}\in[a,b)\}$ are not quasi-Cohen. | PROVED |
+| T7 | **Edge criterion** (any $G$): if for every $n$ some progression $\gamma_0-j\gamma_1$ ($1\le j\le n$) lies in $\Lambda$ while $\gamma_0+j\gamma_1$ ($1\le j\le n$) lies outside, then $\Lambda$ is not quasi-Cohen. In $\mathbb Z$: unions of Littlewood-Paley blocks $\bigcup_{k\in E}\{2^k\le\lvert m\rvert<2^{k+1}\}$ give GT iff $E$ is finite or cofinite (iff complemented). Linear Bohr sets $\{m:\{m\alpha\}\in[a,b)\}$ and the squarefree numbers are not quasi-Cohen. | PROVED |
 | T8 | **Paley level sets** in the Cantor group, $\{w_S:\max S\in E\}$ (spans of the Haar generations in $E$; these are exactly the sets invariant under unitriangular automorphisms): GT iff quasi-Cohen iff $E$ finite or cofinite iff complemented. | PROVED |
 | N | Exact checks: Muntz distance formula; Nikolskii constants in Examples 2.3; mod-3 kernel (Example 2.4); finite de Finetti bound (Lemma 3.2). | NUMERICAL (exact arithmetic) |
 
@@ -581,6 +581,25 @@ $(B-jd)\alpha\equiv b+\vartheta-j\eta'$, which lies in $[b-n\eta',b)\subset[a,b)
 which lies in $[b,b+(n+1)\eta')$. Modulo 1 this interval is disjoint from $[a,b)$ because $(n+1)\eta'<1-(b-a)$. So
 $B-jd\in\Lambda$ and $B+jd\notin\Lambda$ for $1\le j\le n$; apply (a). $\square$
 
+**Example 7.2 (squarefree numbers)** [PROVED]. Let $\mathcal Q=\{m\in\mathbb Z:\lvert m\rvert\text{ squarefree}\}$ ($0\notin\mathcal Q$). Then $\mathcal Q$
+satisfies Corollary 7.1(a), so $\mathcal Q$ is not quasi-Cohen and $L^1_{\mathcal Q}(\mathbb T)$ is not GT.
+
+*Proof.* Fix $n\ge1$. Let $d=\prod_{q\le n}q^2$ (over primes $q$; $d=1$ if $n=1$), choose distinct primes $p_1,\dots,p_n>2n$, put
+$P=\prod_jp_j^2$, and by the Chinese remainder theorem choose $B_0$ with $B_0\equiv-jd\pmod{p_j^2}$ for $j=1,\dots,n$. For every
+$B\equiv B_0\pmod P$, $p_j^2\mid B+jd$, so $B+jd\notin\mathcal Q$. It remains to find $B\equiv B_0\pmod P$ with $B>nd$ and $B-jd$
+squarefree for $j=1,\dots,n$. For $B\equiv B_0\pmod P$ and a prime $q$:
+- if $q\le n$, then $q^2\mid d$, so $q^2\mid B-jd$ iff $q^2\mid B$: one residue class mod $q^2$ is excluded;
+- if $q=p_i$, then $B-jd\equiv-(i+j)d\pmod{p_i^2}$ with $0<i+j\le2n<p_i$ and $p_i\nmid d$, so $p_i\nmid B-jd$: nothing is excluded;
+- otherwise ($q>n$, $q\notin\{p_i\}$), $q^2\mid B-jd$ for some $j$ iff $B$ lies in one of at most $n$ classes mod $q^2$, and $n<q^2$.
+
+Let $c=\prod_{q\le n}(1-q^{-2})\prod_{q>n}(1-nq^{-2})>0$ (convergent product of positive factors) and fix $z>n$ with
+$n\sum_{q>z}q^{-2}<c/2$. Let $M=P\prod_{q\le z,\,q\notin\{p_i\}}q^2$. By the Chinese remainder theorem, the residues mod $M$
+that are $\equiv B_0\pmod P$ and avoid the excluded classes for all primes $q\le z$, $q\notin\{p_i\}$, number at least
+$(M/P)\,c$. Hence, for $X\to\infty$, at least $(X/P)c-M$ integers $B\in(nd,nd+X]$ satisfy these conditions. Among them,
+those with $q^2\mid B-jd$ for some $j\le n$ and some prime $q>z$ (necessarily $q^2\le B\le nd+X$) number at most
+$\sum_{z<q\le\sqrt{nd+X}}n\bigl(X/(Pq^2)+1\bigr)\le(X/P)\,c/2+n\sqrt{nd+X}$. For large $X$ this leaves some $B$, and for it every
+$B-jd$ ($1\le j\le n$) is a positive squarefree integer. $\square$
+
 The edge criterion is empty in groups of exponent 2 (every $\gamma_1$ has order $\le2$), which is why the Cantor group
 needs the arguments of Theorems 3 and 8.
 
@@ -646,7 +665,8 @@ literature on Haar subspaces of $L^1$ for Theorem 8.
 - almost every random set, in the Cantor group and in $\mathbb Z$ (Theorem 5);
 - Fourier-uniform sets of density in $(0,1)$ in $\mathbb Z$, for example $\{n:\{n^2\alpha\}<\beta\}$ with $\alpha$ irrational (Theorem 6);
 - every $\Lambda$ with arbitrarily long "edges" along progressions (Theorem 7). In $\mathbb Z$ this includes unions of
-  Littlewood-Paley blocks (GT iff complemented iff $E$ finite or cofinite) and linear Bohr sets $\{m:\{m\alpha\}\in[a,b)\}$;
+  Littlewood-Paley blocks (GT iff complemented iff $E$ finite or cofinite), linear Bohr sets $\{m:\{m\alpha\}\in[a,b)\}$ and
+  the squarefree numbers (Example 7.2);
 - all Paley level sets $\{w_S:\max S\in E\}$ in the Cantor group, i.e. all sets invariant under the unitriangular group
   (Theorem 8). In particular the span in $L^1[0,1]$ of the Haar functions of an infinite, co-infinite set of generations is
   not isomorphic to $L^1$.
@@ -662,8 +682,9 @@ literature on Haar subspaces of $L^1$ for Theorem 8.
   of a $\Lambda(2)$ set such that $\Gamma\setminus B$ is quasi-Cohen. Lefevre-Li (Remark 3.5), quoting Kwapien-Pelczynski,
   Thm 3.2, say that for non-Sidon $\Lambda(1)$ sets $A$ some subset $B$ has non-quasi-Cohen complement; for the other
   subsets nothing is decided here.
-- Symmetric (permutation-invariant) sets in $\bigoplus\mathbb Z/q$, $q\ge3$, other than products; and structured subsets of $\mathbb Z$
-  such as the squarefree numbers. I have not determined whether these are quasi-Cohen.
+- Symmetric (permutation-invariant) sets in $\bigoplus\mathbb Z/q$, $q\ge3$, other than products. I have not determined whether
+  these are quasi-Cohen. (The edge criterion needs elements of order $>2n$, and the finite-subgroup test is not
+  available in a usable form; the averaging argument leads to a moment problem in several variables.)
 - No counterexample. Known constraints on a counterexample $\Lambda$: quasi-Cohen and not Cohen (Theorem 1);
   $L^1/L^1_\Lambda$ without uniform $\ell^n_\infty$ (KP-A); $L^1/L^1_\Lambda$ not an $\mathcal L_1$-space (Lindenstrauss lifting,
   Kalton-Pelczynski Prop. 2.1, as noted in their paper); $\Lambda$ not Riesz. By Lefevre-Li Cor. 4.3, if $L^1/L^1_\Lambda$ embeds

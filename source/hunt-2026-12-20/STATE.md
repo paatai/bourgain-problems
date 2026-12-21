@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 20:46 PT (heartbeat).
+Last updated: 2026-12-20 20:48 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -209,5 +209,7 @@ claimed with Lean). L03, L07b, M1 and M3 still running; M2 DONE (all 98 mapped) 
 - P373/P375 sheet "what remains" text is stale -> update per lit/L08.md, lit/L12.md.
 - P040 sheet (from L15): add Albiac-Ansorena Addendum (Positivity 26 (2022) No. 78, refereed), drop Problem 11.1 from "what remains".
 - MISSING CATALOG ITEM candidate: Bourgain-Bulut (2014) optimal mass threshold, 2D radial disc (Oh-Sosoe-Tolomeo, Invent. Math. 2022). M1 to check.
+- P363: partially covered by the same rebuilt Zhang-Zhang Lean (J_k(P_n) <= C|P_n|^k for k>=4); the "almost all solutions trivial" part is untouched. Candidate reader.
+- SHEET NIT: P112 sheet's "(equivalently J_k...)" is not an equivalence (counting is the equal-coefficient case); fix at assembly.
 - AUDIT CANDIDATES (unverified AI full-resolution claims, launch audits only if time/load allow): P028 (Eriksson sign-converse, audit Lemma 3.1), P072 (Long Zygmund, audit; also check p-range), P151 (Chen T^2 growth, same paper as not-accepted P152).
 - Candidates still needing a second reader (launch when load drops): P415 (Rudin, via OpenAI SharpHigherABC, no rebuild needed), P374 (RH remark decision).

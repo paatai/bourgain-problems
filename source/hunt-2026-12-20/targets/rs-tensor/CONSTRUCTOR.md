@@ -401,9 +401,9 @@ Theorem 2.7 goes down from $k\ge4$ to $k\ge3$, and $\otimes^4\Rightarrow\otimes^
 ### 6.1 A limit of Pisier's route for k = 2 (side result)
 
 Pisier's sufficient condition for $\otimes^2$ (MRL Remark 2.4) is (2.2): for
-all matrices $[a_{nk}]$,
+all complex $N\times N$ matrices $[a_{nk}]$,
 $|\sum_na_{nn}|\le c\,\mathbb E\|\sum_ng_n(\sum_ka_{nk}\psi_k)\|_\infty$ ($g_n$
-i.i.d. Gaussian). By his Prop 2.3, (2.2) is equivalent to the existence of a
+i.i.d. complex standard Gaussians). By his Prop 2.3, (2.2) is equivalent to the existence of a
 Gaussian-dominated system biorthogonal to $(\psi_n)$. The next proposition
 shows that RS does not imply (2.2), even for unions of two Sidon systems that
 are themselves $\otimes^2$-Sidon. So the k = 2 case cannot be proved by
@@ -422,8 +422,10 @@ constants independent of $N$ and real coefficients:
 * (b) $(f_j)$ and $(g_j)$ are Sidon with constant $\sqrt2$, and $\psi$ is RS
   with constant $2\sqrt2$;
 * (c) $\psi$ is $\otimes^2$-Sidon with constant $6$;
-* (d) (2.2) holds for $\psi$ only with $c\ge N/\big(2\sqrt{2N\log(2N^3)}+4\pi/N\big)$,
-  which tends to $\infty$.
+* (d) (2.2) holds for $\psi$ only with
+  $c\ge N/\big(\sqrt2\,(2\sqrt{2N\log(2N^3)}+4\pi/N)\big)$, which tends to
+  $\infty$. Pisier's $g_n$ are complex standard Gaussians. With real ones the
+  factor $\sqrt2$ can be dropped.
 
 *Proof.* (a) $r_j$ and $c_j$ are real, $\int r_jr_k=\int c_jc_k=\delta_{jk}$ and
 $\int r_jc_k=0$, so $\int f_jf_k=\int g_jg_k=\delta_{jk}$ and
@@ -465,8 +467,9 @@ $\|P\|_\infty\le\max_\Gamma|P|+\frac{2\pi}M\sum_jj|\gamma_j|$. Each $P(y)$ is a
 centred Gaussian of variance $\le N$, so
 $\mathbb E\max_\Gamma|P|\le\sqrt{2N\log(2M)}$, and
 $\mathbb E\sum_jj|\gamma_j|\le N^2$. Hence
-$\mathbb E\|2P\|_\infty\le2\sqrt{2N\log(2N^3)}+4\pi/N$, and (2.2) forces
-$N\le c\,(2\sqrt{2N\log(2N^3)}+4\pi/N)$. ∎
+$\mathbb E\|2P\|_\infty\le2\sqrt{2N\log(2N^3)}+4\pi/N$ for real Gaussians.
+For complex Gaussians, Pisier's (1.4) adds a factor $\sqrt2$. So (2.2) forces
+$N\le c\sqrt2\,(2\sqrt{2N\log(2N^3)}+4\pi/N)$. ∎
 
 Remarks. (i) $\psi$ is not subgaussian, because
 $\sum_j(f_j-g_j)=2\sum_j\cos(js_2)$. So it is not covered by Pisier's Thm 1.1,

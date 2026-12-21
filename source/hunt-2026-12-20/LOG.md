@@ -242,3 +242,12 @@
   statement is Mahler's inequality exactly, replayed by three outside parties with standard axioms, static scan
   clean); the second reader is mid-rebuild (symmetric case already compiled, general-case kernel certificates still
   compiling) -- a potential yellow once it finishes. No new disk changes this heartbeat.
+- 2026-12-20 20:34 PT: P112 second reader returned CONFIRMED-PARTIAL: Zhang-Zhang (arXiv:2612.21341) prove the FULL
+  two-dimensional case of Bourgain's toral-eigenfunction L^p conjecture (every p, constant independent of the
+  eigenvalue), and the reader rebuilt their Lean proof from source (34 minutes, #print axioms shows only the three
+  standard axioms, leanchecker and the authors' kernel-validation tool both replayed the full closure), confirming an
+  independently-verified formal proof for the n=2 case; the imported OpenAI Vojta files are byte-identical to the
+  closure Sutherland checked. But n >= 3 is untouched, so the disk stays partial (half-disk decision deferred to
+  assembly with the other strong confirmed-partials). Consequence: the same rebuilt result partially covers P363 (the
+  Vinogradov count J_k(P_n) <= C|P_n|^k for k>=4), so P363 is a new partial candidate. Also corrected a mislabel in my
+  notes (P112 is the L^p eigenfunction bound, not Sobolev-norm growth) and logged a sheet nit for assembly.
