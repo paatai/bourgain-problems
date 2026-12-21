@@ -25,7 +25,7 @@
   sine-sum problem, X. Hu arXiv:2612.02554 v2), P152 (X. Chen, Hexagon 2612.00529: disproof of the subpolynomial growth
   conjecture claimed; partly AI-generated, "Human understanding: some parts"). Rule fixed for AI-assisted sources (see
   STATE.md). New attack on P028: Lewko's subset-sum counting may remove the log factor in the project's reduction.
-- 2026-12-20 19:45 PT: two literature workers (L08, L11) reported large AI-produced results since the 10 December
+- 2026-12-20 19:29 PT: two literature workers (L08, L11) reported large AI-produced results since the 10 December
   sweep: the Alpoge-Anonymous-Claude Lean proofs of 41 statements (abc, Vojta, Bombieri-Lang, ERH for Dedekind zeta
   functions, Artin holomorphy, Erdos-Szemeredi, Skolem and others), independently verified by A. V. Sutherland
   (https://math.mit.edu/~drew/alpoge-anon-claude/, checked here: 448 checks pass, standard axioms only; statement

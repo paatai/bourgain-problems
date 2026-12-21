@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:45 PT.
+Last updated: 2026-12-20 19:29 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -57,14 +57,14 @@ Second readers (output `lit-checks/<id>.md`):
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
-## Catalog rule for AI-assisted sources (decided 19:24 PT, refined 19:45 PT)
+## Catalog rule for AI-assisted sources (decided 19:24 PT, refined 19:29 PT)
 A literature claim changes a disk to yellow only if the second reader confirms that the theorem answers the sheet's
 question as stated AND one of: a human author takes responsibility for a complete written proof; or the exact
 statement has a formal proof checked by an independent verifier (label "SOLVED (claimed)", as for P272); or this
 project audits the proof (as for P079, "audited by this project"). AI-generated text without human verification,
 formal proof or our audit is recorded on the sheet as a claim and the disk stays as it is.
 
-## Mapping of AI-produced results (launched 19:45 PT; protocol `MAPPING_PROTOCOL.md`, output `lit/M1-M3.md`)
+## Mapping of AI-produced results (launched 19:28 PT; protocol `MAPPING_PROTOCOL.md`, output `lit/M1-M3.md`)
 Alerts from L08 and L11: the Alpoge-Anonymous-Claude Lean proofs (41 statements, verified by Sutherland 12-16 Dec:
 abc, Vojta, Bombieri-Lang, ERH for Dedekind zeta, Artin holomorphy, Erdos-Szemeredi, Skolem, ...), Sernau's
 abc-lean (verified 20 Dec), openai/math (386 families; 382-386 released 12-19 Dec). Checked the Sutherland page
