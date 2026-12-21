@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:35 PT.
+Last updated: 2026-12-20 19:41 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -48,7 +48,7 @@ Attacks (same VM, output `targets/<slug>/`):
 - P028 sign-converse (launched 19:23 PT, uses Lewko's Dec 2026 Sidon-decomposition counting): bc-950b55cd-08bb-5877-99a9-08dd59b8ac45
 
 Second readers (output `lit-checks/<id>.md`):
-- P171: bc-104510c7-5949-5e75-be34-b43112c5d30a
+- P171: done (CONFIRMED-SOLVED)
 - P023 (with Lean rebuild): bc-aca87a92-83c2-5cbc-9c60-1539c506a5b4
 - P205: bc-bd4cf7c5-86bd-52bd-b283-975b7655533e
 - P319: bc-768c16c0-e709-5c83-aeb8-a94e876d8804
@@ -82,7 +82,10 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
 - M3 harmonic analysis, Banach spaces, convex geometry, combinatorics/TCS, operator theory: bc-0b08a602-ab2f-5456-855d-4a70b01cddb3
 
 ## Status changes so far
-- P171: literature resolution found (Lewko, arXiv:2609.27023 v3, Theorem 1 (4)); second reader running.
+- P171: APPLIED 19:41 PT, red -> yellow, SOLVED (claimed): Lewko arXiv:2609.27023 v3 Thm 1 (4), independently
+  Miao-Xie arXiv:2609.35190 v2 Thm 1.1; second reader CONFIRMED-SOLVED (lit-checks/P171.md, Lean rebuilt at 844228b).
+  Sheet removed; literature sentence in render_readme.py and problems.yaml now ends "and P171 (21 December: ...)";
+  extend that clause for later changes. Helper: /home/ubuntu/work/apply_lit.py ID LABEL SOLUTION LINKS_JSON.
 - Candidates from the first literature reports (second readers running): P023 (Lewko, Lean proof of the Sidon
   decomposition), P205 (Tao-Zou arXiv:2612.23661, negative for p > 3), P319 (Han arXiv:2610.21268), P070 (exponent
   2/3: Friedland arXiv:2610.36917 + Friedland-Naor-Youssef arXiv:2608.21112), P020 (exponent 2/3: Hu arXiv:2612.02554

@@ -58,8 +58,13 @@
   assisted, unrefereed, and the claim grew between v1 and v3. Second reader with an audit of the ball-to-heat
   comparison and the Gaussian Vitali theorem launched. P338: new partial progress only (He-Jian arXiv:2612.20861,
   Hausdorff dimension of curved Kakeya and Nikodym sets under Bourgain's condition); sheet update at assembly.
-- 2026-12-20 19:38 PT: L01 reported P109 (periodic Airy L^8 Strichartz) as conditional-now-unconditional: Davidson and
+- 2026-12-20 19:37 PT: L01 reported P109 (periodic Airy L^8 Strichartz) as conditional-now-unconditional: Davidson and
   Wooley (Hexagon 2612.01303, 11 Dec 2026, written with Claude, unrefereed) prove it assuming weak Bombieri-Lang over
   Q, and Bombieri-Lang now has Lean proofs checked by Sutherland (Alpoge-Anonymous-Claude; OpenAI family 383). Second
   reader launched; it checks that the formal statement implies the hypothesis as used, and audits the case
   k = (1,3), K = 4. The Davidson-Wooley series sent to M1, M2 and M3.
+- 2026-12-20 19:41 PT: P171 second reader: CONFIRMED-SOLVED (lit-checks/P171.md). Lewko's Theorem 1 (4) gives at most
+  8N^(4/3) incidences in the projective plane over F_p for every alpha <= 3/2, so eps = 1/6 holds exactly where it
+  can (it fails for alpha > 3/2); Miao-Xie give an independent proof; the reader rebuilt Lewko's Lean proof at
+  844228b (axioms propext, choice, Quot.sound). Lewko "takes responsibility for all content". Applied: P171 red ->
+  yellow, label "SOLVED (claimed)", sheet removed, README re-rendered.

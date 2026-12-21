@@ -28,7 +28,7 @@ A literature resolution is applied to the catalog only after a second reader con
 
 | Problem | Finding | Source | Second reader | Applied |
 |---|---|---|---|---|
-| P171 | eps = 1/6 holds for N <= p^(3/2): I(P,L) <= 3(mn)^(2/3) + m + n + mn/p | Lewko, arXiv:2609.27023 v3, Thm 1 (4); Miao-Xie, arXiv:2609.35190 (both unrefereed); the project's audit of Lewko's proof (10 Dec 2026, for P252) was VALID | running | no |
+| P171 | eps = 1/6 holds for N <= p^(3/2): I(P,L) <= 3(mn)^(2/3) + m + n + mn/p | Lewko, arXiv:2609.27023 v3, Thm 1 (4); Miao-Xie, arXiv:2609.35190 (both unrefereed); the project's audit of Lewko's proof (10 Dec 2026, for P252) was VALID | CONFIRMED-SOLVED (lit-checks/P171.md; Lean rebuilt) | yes, 19:41 PT: yellow, SOLVED (claimed) |
 | P023 | Sidon sets are finite unions of quasi-independent sets (claimed, formal) | Lewko, Lean repository mrklwk/sidon-decomposition (commit da9acc7e8752), Palomar PALOMAR-2026-12-15-000051, theorem `Sidon.sidon_iff`; AI-developed, no human-written proof | running (Lean rebuild) | no |
 | P205 | negative for every p > 3 | Tao-Zou, arXiv:2612.23661, Thm 1.2 (ii) | running | no |
 | P319 | Poisson statistics for A-B at small coupling (normalization to check) | Han, arXiv:2610.21268 | running | no |
