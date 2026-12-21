@@ -53,3 +53,8 @@
   P316 (it re-checks the Lean statement independently). P231 is our deduction, so it goes to a hostile audit and a
   blind reconstruction once L03's write-up is complete. Radomskii's other claims (Ruzsa's divisor conjecture,
   Gabdullin's conjecture, L^4 bounds for short-interval quadratic frequencies) sent to L05, L10, M1 and M3.
+- 2026-12-20 19:36 PT: L10 on the two leads. P418: Theorem B of arXiv:2612.15441 (v3) bounds the weak (1,1) norm of
+  the centred ball maximal operator by an absolute constant, which is the question as stated; human authors, AI
+  assisted, unrefereed, and the claim grew between v1 and v3. Second reader with an audit of the ball-to-heat
+  comparison and the Gaussian Vitali theorem launched. P338: new partial progress only (He-Jian arXiv:2612.20861,
+  Hausdorff dimension of curved Kakeya and Nikodym sets under Bourgain's condition); sheet update at assembly.

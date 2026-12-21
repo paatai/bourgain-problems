@@ -60,6 +60,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P054 and P404 (Wang arXiv:2612.20851, with audit of the core estimate): bc-b008efd6-796c-5340-867f-05b90c33503e
 - P106 (scope question, arXiv:2609.18670): bc-993e7b9b-13a9-5866-bbd9-05410e6b00ce
 - P232, P315, P316 (Radomskii arXiv:2612.26799 + Bourgain-Rudnick 2015; re-checks the Lean input): bc-b606b841-9481-5d0a-97a4-c5da6fb711d3
+- P418 (Wang-Yu-Zhang-Zhang-Zhao arXiv:2612.15441 Thm B, with audit): bc-002687e6-3411-533a-8dea-01b887d1a49b
 
 Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:21 PT, ready for review, not to be merged by us).
 
@@ -100,7 +101,10 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
   Greilhuber IMRN 2025), P206 (Tao-Zou partial), P220 (Xu arXiv:2612.29909 reproves our result), P406 (NEW
   PARTIAL: Cen-Gao-Zhang-Zhang arXiv:2610.21730 Thm 6.1 settles part of the range; sheet's "even the unperturbed
   Proposition 3 is unproved" is out of date), P049 (balls: Stein-Stromberg remark out of date if 2612.15441
-  holds), P054 (MNSW arXiv:2612.25621 for unconditional bodies, if Wang is not confirmed).
+  holds), P054 (MNSW arXiv:2612.25621 for unconditional bodies, if Wang is not confirmed), P338 (NEW PARTIAL:
+  He-Jian arXiv:2612.20861 Thm 1.1-1.2, Hausdorff dimension n for curved Kakeya and Nikodym sets under (H) and
+  (B); relies on the Kakeya maximal estimate of openai/math family 079 / Lewko's Palomar entry; the L^p conjecture
+  of Guo-Wang-Zhang untouched).
 - Shared dumps (from L05): Palomar registry /home/ubuntu/work/lit/L05/palomar_all.jsonl (3,612 Lean-verified
   entries), Hexagon /home/ubuntu/work/lit/L05/hexagon/all.jsonl, arXiv math 1 Nov - 21 Dec /home/ubuntu/work/lit/L05/oai/.
 
