@@ -36,3 +36,22 @@
   Gaussian (non-wrapping) part of Q is <= 2^{-n} e^{sqrt(2 sigma/pi) n}-type small; counterexamples must get their
   return probability from arithmetic near-returns.  Exact rank-2 check code/check2d.py, check2d_more.py
   (cells by Euler characteristic; 30 sets incl. non-shattered): ALL OK.
+- 04:20-04:40 CONSTRUCTOR.md written (Theorems 1, 2, 3, Lemma F, Prop. G, Theorems D, D', Cor. D'', sec. 8-10).
+  Corrections made while writing (recorded here; the file has the corrected versions):
+  * Lemma F constant: the special case needs M >= e^{pi/(4cC) - 2}/2 (floor), giving radius
+    16 pi C e^{2 - pi/(4cC)}, not 8 pi C e^{...} as in the 04:10 entry.
+  * Theorem D: the 04:15 sketch used matroid facts (Crapo beta <= #bases) that we did not want to cite; replaced by
+    a self-contained proof (generic perturbation of the two hyperplane values of each family; #cells can only grow;
+    a simple arrangement has #cells = #vertices via l-minimal vertices; #vertices = 2^d sum_J |det F_J|).
+  * Lewko's `sums_bound` is stated for all a, b > 0 with exp(-b) <= a^2 (not only b = 1/a^2); Theorem 1(b) now
+    re-derives this general form from 1(a).
+  * The n = 10 example of ratio1d.py is not shattered (|V| = 736); said so in sec. 9.
+  * Checked audit status of the project results used: gate passed 6-7 Dec (AUDIT.md), Theorem R and LT(b)
+    "valid with fixes"; fixes irrelevant to the directions used.
+  Exact checks added: code/check_remark_b.py (set B = {1,11,12,13,85,98,99,197}: shattered, |Sigma| = 108, qi = 5,
+  Q = 27/2048; |Sigma(B u 10^4 B)| = 108^2), code/numerics_check.py (all examples quoted in sec. 9).
+- 04:40 Proposition S (cluster/packing argument for near-returns): if U - U avoids the non-principal
+  4 sigma n-near-returns then Q <= 2^{-n} e^{sqrt(8 sigma/pi) n}/m(U) + e^{-sigma n/pi^2}; in Z a counterexample needs
+  non-principal near-returns within 2^{-n(1-o(1))} of 0. Tried to bootstrap (near-return theta as approximate period
+  of the pattern map => all patterns in an interval of length theta => larger |a| => repeat): FAILS, each shift
+  changes ~ sqrt(sigma) n signs and ~1/|theta| shifts are needed.

@@ -70,7 +70,7 @@ A literature resolution is applied to the catalog only after a second reader con
 | P225 | NEW PARTIAL: Pomerance-Shparlinski Thm 3 (conditional on ERH for Dedekind zeta) now unconditional, fixed g | formal ERH: Alpoge-Anonymous-Claude ExtendedRiemannHypothesis; openai/math 384 (math.mit.edu/~drew/erh) | not needed (no disk change) | sheet at assembly |
 | P231 | uniform L^2 restriction for eigenfunctions on general C^2/C^inf curves on T^2, constant (L,K)-only | OUR Theorem A (CONSTRUCTOR.md) from Radomskii arXiv:2612.26799 Cor 1.2 | GREEN CANDIDATE: hostile audit launched bc-552f1a0d; blind to follow | pending audit+blind |
 | P050 | large dilates of triangles in planar positive-density sets (Bourgain ICM 1986) | Hexagon 2611.00302 v1 (Durcik) + Palomar Lean Auto.triangles_in_the_plane (3 kernels) | CONFIRMED-SOLVED for the stated planar question (lit-checks/P050.md) | yes, 20:32 PT: yellow, SOLVED (claimed) |
-| P382 | uniform exponential mixing for congruence covers, arbitrary moduli (SHEET ERROR) | convex cocompact: Sarkar Adv. Math. 409 (2022) remark + He-de Saxce Duke 2022; cusped: Sarkar arXiv:2606.18674 | running | no |
+| P382 | BKM uniform mixing (Oh-Winter all q coprime to q_0) | arbitrary-q extension CLAIMED (Sarkar Adv.Math.409(2022) remark after Thm1.3 via He-de Saxce; restated arXiv:2606.18674v1 proves only cusped case) but proof NOT WRITTEN OUT | CONFIRMED-PARTIAL, stays OPEN (red); SHEET ERROR; lit-checks/P382.md | sheet fix at assembly |
 | P161 | Bourgain-Brezis bounded-primitive estimate in every dimension (claimed; unverified) | Dai-Deng-Shi-Wu-Yang arXiv:2608.07845 Thm 1.1 (AI-assisted "TARS"; Lemma 4.5 unchecked; Arsenio attribution concern) | reader pending (load) | no |
 | P210 | NEW PARTIAL: all integer s and the full Bessel scale; fractional s, p>2, l<d-kappa open | Dai-Deng-Shi-Wu-Yang arXiv:2608.07845 Thm 1.1 | not needed | sheet at assembly |
 | P189 | NEW PARTIAL (minor): 1D cubic random DNLS second moment bounded to a long time | Mi-Sun-Wang-Zhao arXiv:2612.26818 (human; ChatGPT only for editing) | not needed | sheet at assembly |
@@ -114,3 +114,49 @@ A literature resolution is applied to the catalog only after a second reader con
 
 ### L07b no-change (swept, citations for reference)
 P298 (Korolev-Rezvyakova 2021; no (log N)^{1-eps}); P310 (Calderon-Magee JEMS; nothing beyond 7/24 or Ehrman 5/16); P320 (Illarionov-Oganisyan 2612.16339 progressions only); P326 (Kadyrov et al 2610.16530, Guan-Wu-Wu 2611.15685: no uniform A/exp growth); P331 (no extension past Bourgain alpha<1/200); P340 (AI note 2611.00715 disputes independence step; not revised); P347 (Davidson-Wooley 2612.01303 only X^{3+eps}, trivial); P349 (BGS JAMS 2025; nothing on squarefree 9m^2-4).
+
+
+### M1/M3 formal-map findings (21 Dec) -- GRH-gated and new partials
+
+GATED ON the P277 GRH rebuild audit (bc-43a17406). If the AI formal GRH proof (openai/math 384 / Sernau / Alpoge-Claude) is confirmed axiom-free and faithful:
+- P286 (BRS Ripley/Poisson on sphere): GRH-conditional upper bound K_r << N^2 r^2 (BRS arXiv:1204.0134, 1606.05880, Thm poisson) becomes unconditional. PARTIAL -- the asymptotic/lower bounds stay open. Half-disk at assembly at most.
+- P287 (BRS nearest-neighbour exponential): GRH-conditional non-rigidity (nu <= c_4 dx, BRS Cor) becomes unconditional. PARTIAL -- the exponential law itself open.
+- P225 (pseudopowers equidistribution): ERH-conditional Pomerance-Shparlinski arXiv:0712.1081 Thm equipower becomes unconditional (ERH for Dedekind zeta = openai 384 extended_riemann_hypothesis). PARTIAL -- improving [7] open.
+- P416 (Rudin squares, k=2): conditional-now-unconditional via formal abc (abc-implies-Rudin composition not yet compiled). PARTIAL.
+All four: partials, NOT full yellows even if GRH confirms.
+
+### M1 new partials (formal/credited, half-disk-or-sheet at assembly)
+- P414 Rudin k=2 FULL Lean proof (Kravatskiy arXiv:2611.37753 + OpenAI ClassicalABC, formalConjectures_rudin, author CI only); k>=4 Croot-Mao-Yip arXiv:2603.14654.
+- P145 C_3b in [1.79248, 414/227=1.82379], both directions formal (Palomar 000009, 000272).
+- P101 Lewko new large-values bound, N(sigma,T) << T^{(39/17)(1-sigma)+eps} (Palomar PALOMAR-2026-10-11-000010).
+- P377 one sub-family formal (Palomar 000001 Mizuno); Kingsbury-Neuschotz 2603.04096, Jiang 2611.24452.
+- P386 G~(k)<=2k+1 from weak Bombieri-Lang checked (Davidson-Wooley Hexagon 2612.01182v2; Lean build pending).
+- P363 J_k<<|P_n|^k all k from Zhang-Zhang 2612.21341 Thm A (author Lean, unchecked) [also via P112 rebuild].
+- P352 I_10 << N^{5+eps} from DW 2612.01303v1 (dilated question open).
+- P105 p=2K for monomial curves (DW 2612.01303v1 Thm weights).
+- P374 I(t,t^theta) << (log t)^{1+o(1)} every theta from Ivic HRJ 32(2009) Thm1 + checked RH (sharp O(log t) only a remark; agrees L08).
+- P158 K_p(N) <~ (log N)^{1/2-1/p} for 2<p<4 (Demeter 2612.12411, Lewko 2612.14190, Wang-Xiong 2612.14403); Rudin O(1) open.
+- P197 Makhul-Warren arXiv:2612.28842.
+- P378 Doan Hexagon 2612.00839v5 (claimed, tower threshold).
+- P305 Goel Hexagon 2612.01634v1 (claimed exp(eps r)).
+- P345 X. Hu Hexagon 2612.03070v3 (claimed paraboloid, AI unchecked).
+
+### M3 new partials
+- P337 Alon-Bourgain Cayley-graph reduction (HUNT-PRODUCED; reader bc-76e62647).
+- P067 log n bound (Eldan-Lehec LNM 2116 Thm1 + Bizeul M-bound; our deduction, L14 agrees).
+- P219 formal (Palomar PALOMAR-2026-12-19-000297).
+- P329 formal (SparseStackV3Submission.sparseStack_main).
+- P375 NEW PARTIAL + SHEET ERROR (remaining: primes between 10^6 and 10^180).
+- P338 He-Jian arXiv:2612.20861.
+- P018/P076 near lambda=1 only.
+- P206, P342, P344, P403, P406 (per L10-L12).
+
+### Sheet errors to fix at assembly (M1/M3)
+- P040 (Albiac-Ansorena, Positivity 26(2022) No.78); P375 (primes 10^6..10^180); P382 (Sec.7 of lit-checks/P382.md); P112 ("equivalently J_k" not an equivalence).
+
+### Flags (watch / not applied)
+- P264 "part claimed": Hexagon 2612.00715v1 (unchecked) argues a gap in Shkredov 2603.14116v2 Prop.35 (also Zhang 2605.02518 Sec.4); not revised. Bears on P264 status.
+- Goel Hexagon 2612.05101v1 (21 Dec, NO formal proof) claims GRH for elliptic curves / all Sym^m / unitary Hecke twists over imag. quadratic -- extraordinary, unverified, DO NOT use.
+- Zheng Hexagon 2612.02350v1 (unchecked, via AAC uniform BL) claims additive energy O(N^{2+eps}) for N squares (Chang's question; P158 context).
+- P415: M1 downgrades to RESOLVED-UNFORMALIZED "record only, not a candidate" (rests on unformalized OpenAI 385); reader bc-0f2be288 authoritative.
+

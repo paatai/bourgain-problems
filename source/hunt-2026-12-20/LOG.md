@@ -264,3 +264,27 @@
   (half-disk decision at assembly, with sheet-text updates). The other eight problems: no change (citations recorded
   in LITERATURE.md). Did not launch a Lean rebuild for P312 -- the three-page proof was read directly and a partial
   does not hinge on it; optional at assembly if capacity allows.
+- 2026-12-20 20:43 PT: Both number-theory formal mappers finished. M1 (bc-f65b6c5e, 77 problems, 22 hits) and M3
+  (bc-0b08a602, 80 problems). Plus the P382 second reader (bc-06aa84ec): CONFIRMED-PARTIAL -- Oh-Winter covers
+  square-free q; the arbitrary-q extension is CLAIMED (Sarkar Adv. Math. 409 (2022) remark, restated in
+  arXiv:2606.18674v1 which proves only the cusped case) but its proof is indicated, not written out, so the disk stays
+  red/OPEN, with sheet errors to fix at assembly. THE BIG THREAD -- P277 (Sarnak's Mobius disjointness) and P281
+  (rank-one corollary). The P277 second reader (bc-24ed8710) reached CONFIRMED-SOLVED (claimed): a composed Lean build
+  (Lean Pool @9504d6a / Pouly @0ab1014) proves ordinary Chowla UNCONDITIONALLY by composing Vojdanovski's "Chowla from
+  Dirichlet GRH" with an Alpoge-Claude/Sernau FORMAL PROOF OF GRH (openai/math family 384, Sutherland-checked), and
+  lifts to Sarnak via the refereed EKLR (DCDS 37 (2017)) Theorem 4.10. Independent parties (AdemB10, Palomar)
+  kernel-replayed the composed build with only the three standard axioms, and the reader verified the GRH statement is
+  faithful word-for-word. Because this is Sarnak resting on a formally-proved GRH -- the single highest-stakes claim
+  of the hunt, and the kind of definitional vacuity that must be ruled out by hand -- I did NOT apply a yellow on
+  others' kernel checks. I launched a dedicated hostile rebuild-and-audit on a fresh cloud VM (bc-43a17406): rebuild
+  the composed build from source, #print axioms on the terminal Chowla theorems AND on the embedded GRH theorem, rule
+  out sorry/axiom/vacuous trivialZeros/redefined LFunction, and confirm the EKLR lift. P277 and P281 are HELD pending
+  that verdict. GRH-gated partials from M1: P286, P287 (Bourgain-Rudnick-Sarnak Poisson/non-rigidity on the sphere,
+  GRH-conditional upper bounds become unconditional; asymptotic/exponential law stay open) and P225
+  (Pomerance-Shparlinski ERH-conditional pseudopower equidistribution becomes unconditional; improving it stays open),
+  plus P416 (Rudin k=2 via formal abc). All four are PARTIALS even if GRH confirms -- half-disks at most. A large tail
+  of other new partials and sheet errors (P414, P145, P101, P377, P386, P352, P105, P374, P158, P197, P378, P305,
+  P345; P067, P219, P329, P375, P338, P018/P076, P206/P342/P344/P403/P406; sheet errors P040, P375, P112) recorded in
+  LITERATURE.md for assembly. M3's own new observation: a Cayley-graph reduction for P337 (Alon-Bourgain Hamilton
+  cycles), launched for verification as bc-76e62647. Flag: Goel Hexagon 2612.05101v1 claims GRH for elliptic curves
+  with NO formal proof -- extraordinary, unverified, will NOT be used.

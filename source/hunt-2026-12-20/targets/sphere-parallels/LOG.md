@@ -48,3 +48,27 @@ working notes; their order is exact, their times approximate.
 - For 1/3, 1/5, 3/7: extra positive term from primes p ∈ (M, n]: v_p(ã_M) = 1 iff no odd multiple
   of p in [2ℓ−2M+1, 2ℓ−2⌊(n−p)/2⌋−1]; asymptotic density f(m) = Σ_{j odd} |((2−2m)/(j+1),(2−2m)/j] ∩ (m,2m]|.
   Hand computation suggests this closes all three cases (c = 5 tightest, margin ≈ 0.02 ℓ). To verify.
+
+## 20:20 PT — write-up and verification
+- NOTE.md written (statement attacked, plan, obstacles).
+- `scripts/exceptional.py` (exact breakpoints + mpmath interval logs): rigorous lower bounds
+  min Ψ = 0.10927 (1/3), 0.01811 (1/5), 0.18635 (3/7), all at m = 1/3; without the f-term all three
+  are negative, so the extra primes are essential. λ certified > 0 for all other odd coprime b < c < 400.
+- Fetched DLMF §3.5 (refs/dlmf_3.5.html): it gives Gauss weights only as integrals (3.5.18), not the
+  closed Gauss–Jacobi weight formula. Decision: prove the root identity self-contained (orthonormal
+  recurrence + Gauss quadrature + structure relation via integration by parts; Rodrigues for the norm).
+- Installed python-flint; `scripts/rational_roots.py`: exact factorisation of every Q̃_{ℓ,r} over Z.
+  ℓ ≤ 250: only 7 rational roots with M ≥ 2 (all M = 2 except (14,5)).
+- `scripts/chain_at_roots.py`: at all 7 roots every inequality of the proof holds; root identity exact;
+  Sonine bound tight to within 0.01–0.13 in log; several local bounds attained with equality.
+- `scripts/lemmas_exact.py`: L1–L6 all pass (parity, ODE, K-formula, J_p lemma from exact data with
+  equality in half the cases, the piece bounds over 3.9M level cases, Lemma 8.1 over 145k cases, 2-adic data).
+- Re-read Nguyen-Dang (refs) for prior results: Corollary "angular" gives only 5r > ℓ−1 for rational t0;
+  their §6.3 says Agranovsky's question (harmonic polynomial of degree > 5 divisible by x²+y²−2z²)
+  "remains open for the circular cone". Our Theorem A with y0 = 1/3 gives finiteness of such degrees.
+- Openness re-check (web search + arXiv API, partially rate-limited): nothing newer than
+  Nguyen-Dang v2 (10 Dec 2026) on this question.
+- CONSTRUCTOR.md written (theorem, full proofs, what is/isn't settled).
+- Considered an effective version (would answer Agranovsky's question exactly): needs explicit
+  θ-bounds valid from ~10³ (e.g. Büthe-type) and a direct search up to the effective threshold;
+  not attempted within the time box — recorded as a follow-up.

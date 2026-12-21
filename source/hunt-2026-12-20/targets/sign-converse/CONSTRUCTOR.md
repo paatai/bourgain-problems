@@ -28,7 +28,10 @@ PARTIAL-CLAIM. P028 (the converse of Bourgain's sign theorem) is NOT decided. Pr
   <= 2^d C(n,d)^{1/2} det(M)^{1/2}, M = sum_f f f^T. **Theorem D'**: for sign-shattered F the "principal" (Gaussian,
   non-wrapping) part of Q(F) is <= 2^{-n} e^{sqrt(2 sigma/pi) n} on the region {sum_f ||<f,theta>||^2 <= sigma n};
   hence the converse is equivalent to exponential smallness of the NON-PRINCIPAL near-return mass Q_np(F, sigma n)
-  (Corollary D''). Counterexamples must draw their return probability from arithmetic near-returns.
+  (Corollary D''). Counterexamples must draw their return probability from arithmetic near-returns, and
+  (**Proposition S**) these must be dense: if some U with m(U) >= 2^{-n} e^{(sqrt(8 sigma/pi) + kappa) n} has U - U
+  free of non-principal near-returns, then Q(F) <= e^{-kappa n} + e^{-sigma n/pi^2}. For F subset Z this means a
+  counterexample needs non-principal near-returns at distance <= 2^{-n(1 - o(1))} from 0 (an LCD-type structure).
 - Answers to the coordinator's remarks (sec. 8): (a) confirmed; (b) the form #patterns <= poly(n)|Sigma|^C is FALSE
   for C = 1 (explicit example, exponent at least 1.184 needed) and open for larger C; Theorem D is the correct
   replacement of "same lattice geometry"; (c) (2) gives signs, not magnitudes; Lemma F quantifies the loss.
@@ -298,6 +301,32 @@ sqrt(2 sigma/pi) <= (log 2)/2. Then Theorem D' gives Q(F) <= 3 e^{-min(kappa, si
 Q(F) <= e^{-kappa' n} for n >= n_0 and some kappa' > 0; for n < n_0 use Q(F) <= 2^{-qi(F)} <= 1/2 (a nonempty
 shattered set has qi >= 1). This is (R7). Only if: Q_np <= Q and (R7). QED
 
+**Proposition S (only dense non-principal near-returns matter).** Let F generate Z^d, |F| = n, F shattered,
+sigma > 0, NP_s := {theta in T^d : theta not principal, g(theta) <= s}, and let U subset T^d be measurable with
+(U - U) cap NP_{4 sigma n} = empty. Then Q(F) <= 2^{-n} e^{sqrt(8 sigma/pi) n} / m(U) + e^{-sigma n/pi^2}.
+In particular, for F subset Z (d = 1): if no non-principal theta with g(theta) <= 4 sigma n has |theta| < D, then
+Q(F) <= 2^{-n} e^{sqrt(8 sigma/pi) n} 2pi / D + e^{-sigma n/pi^2}.
+
+Proof. B := {g <= sigma n}. For theta, theta' in B, g(theta - theta') <= 4 sigma n (theta -> g(theta)^{1/2} is the
+l^2 norm of the vector of circle distances ||<f, theta>||, which is subadditive). Choose greedily theta_1 in B and
+theta_k in B minus (C_1 u ... u C_{k-1}), where C_k := {theta in B : theta - theta_k is principal}. A principal point
+with g <= 4 sigma n has a lift in E_{4 sigma n}, so m(C_k) <= vol(E_{4 sigma n})/(2pi)^d
+<= 2^{-n} e^{sqrt(8 sigma/pi) n} (proof of Theorem D' with 4 sigma). For j < k, theta_k - theta_j lies in
+NP_{4 sigma n} (NP is symmetric since theta -> -theta preserves principality), hence not in U - U, so the translates
+theta_k + U are pairwise disjoint and there are at most 1/m(U) of them. B is covered by the C_k, and
+Q <= m(B) + e^{-sigma n/pi^2}. For d = 1 take U an arc of length D (m(U) = D/(2pi)). QED
+
+Consequence (necessary condition, rank 1). Since a counterexample may be taken in Z (Theorem 3), if C1 fails then for
+all sigma, kappa > 0 there are shattered F subset Z of unbounded size having a non-principal point theta with
+sum_{a in F} ||a theta||^2 <= 4 sigma |F| and |theta| <= 2pi 2^{-|F|} e^{(sqrt(8 sigma/pi) + kappa)|F|}. At such a
+point a theta = 2pi m_a + r_a with r_a in (-pi, pi], sum r_a^2 <= 4 sigma |F|, m in Z^F \ {0} (m != 0 because
+theta is not principal), and |m| <= |theta| |a|/(2pi) + |F|^{1/2}/2, where |a| = (sum a^2)^{1/2}. So the vector
+(a)_{a in F} is, up to relative l^2 error (sigma |F|)^{1/2}/(pi |m|), a real multiple of the integer vector m, which is
+shorter by the factor about |theta|/(2pi) <= 2^{-|F|} e^{(sqrt(8 sigma/pi) + kappa)|F|} (an "LCD"-type structure in the
+sense of Littlewood-Offord theory). We could not rule this out.
+(An attempted bootstrap, shifting patterns by theta, fails: each shift changes about (2/pi) sum_a |r_a| ~ sqrt(sigma) n
+signs, and about 1/|theta| shifts are needed.)
+
 Meaning. Shattering forces the covariance of the walk sum X_f f to be huge (det M >= 4^{n-d}/C(n,d)), so the local
 (Gaussian) part of the return probability is automatically < 2^{-(1-o(1))n} on the region
 {sum_f ||<f,theta>||^2 <= sigma n}. A counterexample to P028 must therefore have non-principal near-returns: points
@@ -366,9 +395,11 @@ Settles: (i) Lewko's combinatorial bound is correct (own proof, sharper); (ii) t
 (R6) exponential growth of subset sums, (R7) exponentially small lazy-walk return probability, (R8) Rademacher-Sidon
 margins for a subexponential proportion of sign vectors, all for sign-shattered sets (integers suffice);
 (iii) the local/Gaussian part of the return probability is exponentially small for every sign-shattered set
-(Theorem D'), so the converse is equivalent to controlling non-principal near-returns (Corollary D'');
-(iv) any counterexample is fragile in the strong sense of Corollary F for every c > 0; (v) an exact Gale-dual
-description of sign patterns (Proposition G), computer-checked.
+(Theorem D'), so the converse is equivalent to controlling non-principal near-returns (Corollary D''), and only
+near-returns that meet every difference set of measure >= 2^{-n(1 - o(1))} can matter (Proposition S; in Z:
+near-returns within 2^{-n(1 - o(1))} of 0); (iv) any counterexample is fragile in the strong sense of Corollary F
+for every c > 0; (v) an exact Gale-dual description of sign patterns (Proposition G), computer-checked;
+(vi) the coordinator's remark (b) in the form #patterns <= poly(n) |Sigma| is false (exponent >= 1.184 needed).
 
 Does NOT settle: the converse itself (neither proof nor counterexample); whether |V(A)| <= e^{o(n)} |Sigma(A)|^C for
 some C; whether non-principal near-returns can carry mass e^{-o(n)} for shattered sets; the logarithmic loss in the

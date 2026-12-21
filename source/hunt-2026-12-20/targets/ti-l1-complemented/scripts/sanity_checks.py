@@ -6,6 +6,7 @@
 3. The mod-3 radial example (Example 2.4): Dirichlet kernel of {|S| = 0 mod 3} on {-1,1}^N via Krawtchouk sums,
    checked against the closed form; the resulting lower bound for the quasi-Cohen constant.
 4. Finite de Finetti estimate (Lemma 3.2): |E_hypergeom[prod x_i] - (1-2j/N)^k| <= k^2/N.
+5. Norm formula in the proof of Theorem 8 (Paley level sets), computed directly from the Walsh expansion.
 All arithmetic is in integers / rationals (fractions.Fraction); for Z/3, elements of Q(omega) are pairs (a,b) = a+b*omega.
 """
 from fractions import Fraction as Fr
@@ -138,6 +139,43 @@ def check_definetti(Nmax=14):
     return ok
 
 
+def check_paley(Nmax=8):
+    # Theorem 8: if mu^(w_S) = c(max S) (S nonempty), mu^(w_empty) = c0, then on {-1,1}^N
+    # E|g_N| = sum_{j<=N} |t_j - t_{j+1}| + |t_{N+1}|, t_1 = c0, t_{j+1} = (t_j + c(j))/2.
+    # g_N is computed directly from the Walsh expansion (no use of the product identity).
+    ok = True
+    tests = 0
+    for N in range(1, Nmax + 1):
+        subsets = [S for k in range(N + 1) for S in combinations(range(1, N + 1), k)]
+        seqs = [
+            [Fr((7 * n * n + 3 * n + 1) % 11 - 5, n % 4 + 1) for n in range(N + 1)],
+            [Fr(1 if n % 2 == 0 else 0) for n in range(N + 1)],
+            [Fr(0)] + [Fr(1 if n % 2 == 0 else 0) for n in range(1, N + 1)],
+            [Fr((-1) ** n * (n + 2), 3) for n in range(N + 1)],
+        ]
+        for seq in seqs:
+            c0, c = seq[0], seq
+            total = Fr(0)
+            for x in product((1, -1), repeat=N):
+                g = Fr(0)
+                for S in subsets:
+                    coef = c0 if not S else c[max(S)]
+                    w = 1
+                    for i in S:
+                        w *= x[i - 1]
+                    g += coef * w
+                total += abs(g)
+            direct = total / 2 ** N
+            t = [None, c0]
+            for j in range(1, N + 1):
+                t.append((t[j] + c[j]) / 2)
+            formula = sum(abs(t[j] - t[j + 1]) for j in range(1, N + 1)) + abs(t[N + 1])
+            ok &= (direct == formula)
+            tests += 1
+    print(f"  {tests} cases (N <= {Nmax}, four coefficient sequences each): direct L^1 norm == formula: {ok}")
+    return ok
+
+
 if __name__ == "__main__":
     results = {}
     print("1. Muntz / Cauchy determinant distance formula")
@@ -148,4 +186,6 @@ if __name__ == "__main__":
     results['mod3'] = check_mod3()
     print("4. Finite de Finetti estimate")
     results['definetti'] = check_definetti()
+    print("5. Paley level sets: norm formula of Theorem 8")
+    results['paley'] = check_paley()
     print("ALL OK" if all(results.values()) else f"FAILURES: {results}")

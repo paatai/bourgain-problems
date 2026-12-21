@@ -118,4 +118,12 @@ All times UTC, Monday 21 December 2026.
   and complements of subsets of non-Sidon Lambda(1) sets; no edge criterion there. Novelty caveat extended.
 - 04:35 Still open: quasi-Cohen non-Cohen Lambda in general (conjecture (*) in CONSTRUCTOR.md Section 7), symmetric sets
   in (+) Z/q for q >= 3. The Host-Parreau / Dechamps-Gondim constraint remains second-hand (H-P, Ann. Inst. Fourier 28
-  (1978), not read; the deduction is in [K-P] p. 317 or Host-Meela-Parreau, Asterisque 135-136, not read).
+  (1978), not read; the deduction is in [K-P] p. 317 or Host-Mela-Parreau, Asterisque 135-136, not read).
+- 04:37 Added part 5 to scripts/sanity_checks.py: the norm identity in the proof of Theorem 8, computed directly from
+  the Walsh expansion on {-1,1}^N (N <= 8, four coefficient sequences each, 32 cases): all equal. Output regenerated;
+  parts 1-4 unchanged; "ALL OK".
+- 04:38 Remark 8.1: Theorem 8 carries over to (Z/p)^N, p prime (lower-triangular group; recursion
+  t_{j+1} = (t_j + (p-1) c(j))/p, same variation argument). Final consistency pass over CONSTRUCTOR.md.
+- 04:42 NOTE.md: softened "none of the known arguments reach" to a checked statement. Added to Theorem 3's examples:
+  D = 3N_0 and D = union of [4^m, 2*4^m] are not Riesz sets. Disjoint blocks of size 3, resp. 4^k, generate a
+  subgroup inside Lambda_D union {w_empty}, and the Haar measure of its annihilator H is singular.
