@@ -141,3 +141,21 @@
   Lean) -- forwarded to M3 to check catalog dependence. The P273 attack was blocked by content safeguards a second
   time, even with a pure number-theory framing, so it is abandoned; P273 stays open (L06 literature verdict NO
   CHANGE).
+- 2026-12-20 20:10 PT: Applied three more literature resolutions (red/half -> yellow), all AI-assisted and unrefereed
+  with human authors taking responsibility, each confirmed by a second reader: P023 (the Sidon decomposition problem,
+  now settled for the integers -- the last open case -- by M. Lewko's Lean 4 formalization, Palomar
+  PALOMAR-2026-12-15-000051; the reader rebuilt the proof under six kernels and derived Bourgain's exact integer
+  formulation); P054 and P404 together (Z. Wang arXiv:2612.20851 v2: dimension-free maximal bounds for all symmetric
+  convex bodies, Theorem A, and the Bourgain-Mirek-Stein-Wrobel r-variation conjecture, Corollary 3.24 -- both
+  conditional on the 2026 KLS proof of Bizeul-Klartag-Lehec, also unrefereed; the reader audited the whole
+  constant-carrying chain and found no gap conditional on KLS). Catalog now 149 solved, 278 open sheets. P224
+  CONFIRMED-PARTIAL: the squarefree half of Bombieri-Bourgain's "prime or squarefree in a short interval" is now
+  formally settled (Alpoge-Anonymous-Claude Lean SquarefreeInShortIntervals, Sutherland-checked, plus Granville's abc
+  route); primes stay open. Its half-disk decision is deferred to assembly with P319/P070/P020 for a consistent rule.
+  Batches L08 and L12 finished: L08 flags P415 (Rudin's square-count conjecture, all large N) as a resolved-preprint
+  candidate via OpenAI's formal SharpHigherABC -- launched a no-Lean reader for it -- plus partials
+  P414/P416/P374/P377/P378/P386/P352 and sheet errors P373/P375; L12 adds P329/P342 partials and a
+  missing-catalog-item alert for the Lambda(4) constant of the squares (Lewko arXiv:2612.14190 confirms a Bourgain
+  conjecture). L01 interim: the paraboloid half of the Bourgain-Demeter energy conjecture is claimed for all n>=4
+  (Xiyu Hu, Hexagon, primarily AI-generated, no Lean, no priority claim) -- recorded P345 as a partial. Machine load
+  ~44 with several multi-GB Lean rebuilds running, so no new Lean-building workers launched.

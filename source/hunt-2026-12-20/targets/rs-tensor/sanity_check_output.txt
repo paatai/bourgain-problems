@@ -1,0 +1,47 @@
+Part A (exact arithmetic, Lemma 3)
+  N=2 c=[(3/5+4/5i), (-1/2+1/3i)] eps=1: all exact identities hold: True; max |lam|^2 = 13/576 <= (eps/4)^2 = 1/16
+  N=2 c=[(1+0i), (0+1i)] eps=1/2: all exact identities hold: True; max |lam|^2 = 1/64 <= (eps/4)^2 = 1/64
+  N=3 c=[(3/5+-4/5i), (1/2+0i), (0+-2/3i)] eps=1: all exact identities hold: True; max |lam|^2 = 1/36 <= (eps/4)^2 = 1/16
+Part B (floating point, full construction), seed=1, N=3, |T|=7, eps_override=None
+  kappa=5.9032 C'=2.3259 eps=2.281e-03; max_s E|tau| = 1.261 <= 4/eps = 1753.989
+  ||mu||_1 = 0.8250 <= 4 kappa^2/eps = 61122.4761
+  off-diagonal leakage max|beta_nk| (n != k) = 1.033
+  k=0: <mu,psi_k^3> = -0.731592-0.681742j; theta_k - e_k = -0.731592-0.681742j; |e_k| = 6.91e-07 <= 4.24e-02
+  k=1: <mu,psi_k^3> = 0.294466-0.955663j; theta_k - e_k = 0.294466-0.955663j; |e_k| = 1.13e-06 <= 4.21e-02
+  k=2: <mu,psi_k^3> = -0.561226+0.827663j; theta_k - e_k = -0.561226+0.827663j; |e_k| = 2.08e-07 <= 1.32e-02
+  sum|a_k| = 4.4135 <= 8 kappa^4 C'^3 ||Psi||_inf = 3976372.9031: True
+Part B (floating point, full construction), seed=2, N=3, |T|=7, eps_override=None
+  kappa=6.9804 C'=1.9531 eps=2.755e-03; max_s E|tau| = 1.364 <= 4/eps = 1452.055
+  ||mu||_1 = 0.8047 <= 4 kappa^2/eps = 70753.6770
+  off-diagonal leakage max|beta_nk| (n != k) = 0.916
+  k=0: <mu,psi_k^3> = -0.998881-0.047283j; theta_k - e_k = -0.998881-0.047283j; |e_k| = 1.44e-06 <= 4.03e-02
+  k=1: <mu,psi_k^3> = 0.913916+0.405898j; theta_k - e_k = 0.913916+0.405898j; |e_k| = 4.18e-06 <= 6.28e-02
+  k=2: <mu,psi_k^3> = 0.998399+0.056566j; theta_k - e_k = 0.998399+0.056566j; |e_k| = 3.33e-07 <= 2.03e-02
+  sum|a_k| = 3.5719 <= 8 kappa^4 C'^3 ||Psi||_inf = 3382410.8128: True
+Part B (floating point, full construction), seed=3, N=3, |T|=7, eps_override=None
+  kappa=7.9164 C'=2.0577 eps=1.832e-03; max_s E|tau| = 1.334 <= 4/eps = 2183.961
+  ||mu||_1 = 1.6168 <= 4 kappa^2/eps = 136868.6834
+  off-diagonal leakage max|beta_nk| (n != k) = 1.091
+  k=0: <mu,psi_k^3> = -0.868282+0.496070j; theta_k - e_k = -0.868282+0.496070j; |e_k| = 2.72e-06 <= 6.88e-02
+  k=1: <mu,psi_k^3> = 0.768286+0.640107j; theta_k - e_k = 0.768286+0.640107j; |e_k| = 2.27e-07 <= 1.39e-02
+  k=2: <mu,psi_k^3> = 0.799664+0.600448j; theta_k - e_k = 0.799664+0.600448j; |e_k| = 3.36e-07 <= 1.85e-02
+  sum|a_k| = 5.4878 <= 8 kappa^4 C'^3 ||Psi||_inf = 10680972.6786: True
+Part B (floating point, full construction), seed=4, N=3, |T|=7, eps_override=1.0
+  kappa=6.8813 C'=3.2146 eps=1.000e+00; max_s E|tau| = 1.294 <= 4/eps = 4.000
+  ||mu||_1 = 1.0608 <= 4 kappa^2/eps = 189.4095
+  off-diagonal leakage max|beta_nk| (n != k) = 1.106
+  k=0: <mu,psi_k^3> = -1.363933+1.369286j; theta_k - e_k = -1.363933+1.369286j; |e_k| = 1.48e+00 <= 1.15e+02
+  k=1: <mu,psi_k^3> = -0.445927-0.899598j; theta_k - e_k = -0.445927-0.899598j; |e_k| = 4.54e-02 <= 8.84e+00
+  k=2: <mu,psi_k^3> = 0.331557+0.992132j; theta_k - e_k = 0.331557+0.992132j; |e_k| = 8.70e-01 <= 2.31e+01
+Part B (floating point, full construction), seed=5, N=3, |T|=7, eps_override=1.0
+  kappa=6.4975 C'=1.9748 eps=1.000e+00; max_s E|tau| = 1.266 <= 4/eps = 4.000
+  ||mu||_1 = 1.4712 <= 4 kappa^2/eps = 168.8694
+  off-diagonal leakage max|beta_nk| (n != k) = 1.000
+  k=0: <mu,psi_k^3> = 0.069073-1.027962j; theta_k - e_k = 0.069073-1.027962j; |e_k| = 5.63e-02 <= 5.85e+00
+  k=1: <mu,psi_k^3> = 0.702193-0.699289j; theta_k - e_k = 0.702193-0.699289j; |e_k| = 2.68e-01 <= 8.35e+00
+  k=2: <mu,psi_k^3> = -0.137815+0.885597j; theta_k - e_k = -0.137815+0.885597j; |e_k| = 1.45e-01 <= 1.44e+01
+ALL CHECKS PASSED: True
+
+real	0m26.252s
+user	0m10.376s
+sys	0m0.034s

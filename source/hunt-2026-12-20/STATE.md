@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:59 PT.
+Last updated: 2026-12-20 20:13 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -103,9 +103,18 @@ Literature done: L06 (all 16 NO CHANGE), L11 (P171, P175, P056; 4 partials), L13
 preprint; P092 corroborated; P062/P058/P073/P426 partial). L07 errored after 6 (P297 P305 P321 P332 P333 P351);
 remainder running as L07b. L02 (P152 not accepted, P161 claimed; P210/P189 partial), L10 (P418/P316 with readers; P206/P344/P338/P406
 partial), L14 (P061/P054/P404/P050 resolved-preprint; P070 partial; P067/P018/P076 partial). L04 interim
-(P382 sheet error, P355/P423 partial). L01, L03, L05, L08, L09, L12, L15, L07b and mappers M1-M3 still running.
+(P382 sheet error, P355/P423 partial). L08 (P415 resolved-preprint; P414/P416/P374/P377/P378/P386/P352 partial; P373/P375 sheet errors), L12
+(P375 sheet error; P329/P342 partial; cross-batch P023/P414/P415/Lambda(4) alerts). L01 interim (P345 paraboloid
+energy conjecture AI-generated; quasi-periodic leads). L01, L03, L05, L09, L15, L07b and mappers M1-M3 still running.
 
 ## Status changes so far
+- P023: APPLIED 20:12 PT, PARTIALLY SOLVED -> yellow, SOLVED (claimed): Lewko Lean formalization (Palomar
+  PALOMAR-2026-12-15-000051); reader rebuilt under six kernels and derived the integer case.
+- P054, P404: APPLIED 20:12 PT, red -> yellow, SOLVED (claimed; unrefereed): Z. Wang arXiv:2612.20851 v2
+  (Thm A; Cor 3.24 = Bourgain-Mirek-Stein-Wrobel), conditional on the 2026 KLS proof (Bizeul-Klartag-Lehec);
+  reader audited the full constant-carrying chain, no gap found conditional on KLS.
+- P224: CONFIRMED-PARTIAL (squarefree half formally solved, Alpoge-Anon-Claude + Granville abc; primes open).
+  Half-disk-vs-red decision deferred to assembly, together with P319/P070/P020.
 - P106: APPLIED 19:58 PT, red -> yellow, SOLVED (claimed; unrefereed): Deng-Fan-Guo-Guo-Luo arXiv:2609.18670 v2
   Cor. 1.2 for the stated K_p(S_N) question (T^1); the T^d family d>=3 stays open, noted in the Solution column.
   Literature sentence now ends "and P171, P205, P106 (21 December: ...)".
@@ -152,3 +161,15 @@ partial), L14 (P061/P054/P404/P050 resolved-preprint; P070 partial; P067/P018/P0
 - At each heartbeat: read new `lit/*.md` findings, launch a second reader for every RESOLVED or
   RESOLVED-PREPRINT item, launch audits and blind reconstructions for every CONSTRUCTOR.md claim,
   apply confirmed changes to the catalog, commit and push.
+
+## Assembly notes (cross-batch, apply at ~17:30 PT Mon)
+- MISSING CATALOG ITEM candidate: Lambda(4) constant of the squares. Lewko arXiv:2612.14190 proves K_4(N) <~ (log N)^{1/2}
+  ("confirms a conjecture of Bourgain"); Demeter arXiv:2612.12411 and Wang-Xiong arXiv:2612.14403 claim sharp (log N)^{1/4}.
+  Nearest existing item P158 (not settled by these). M2 to check whether to add an item.
+- No catalog item: Lewko hexagon:2612.04943 (O(s log N) random DFT rows give RIP). M2 to check.
+- P380 (already SOLVED claimed): Lewko PALOMAR-2026-10-09-000004 adds an explicit construction with a Lean proof -> enrich solution text.
+- P251 sheet: add Ford-Kutzarova-Shakan arXiv:2108.01794 (Acta Math. Hungar. 2022) reference.
+- SHEET ERRORS (doubled "(claimed)"): P036 status_label and problems.yaml line ~4778 "...preprints) (claimed)"; P050 "(claimed) (claimed)". Strip the duplicate.
+- P028 (from P023 reader): converse reduces to "every sign-shattered finite set is a union of <=K quasi-independent sets"; still open. P370 "what remains" text outdated (psi_2 = Sidon for characters).
+- P373/P375 sheet "what remains" text is stale -> update per lit/L08.md, lit/L12.md.
+- Candidates still needing a second reader (launch when load drops): P415 (Rudin, via OpenAI SharpHigherABC, no rebuild needed), P374 (RH remark decision).

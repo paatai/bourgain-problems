@@ -91,23 +91,21 @@ def lemma3_exact(N, c, eps):
 
     ok = True
     # nu >= 0 and real, E nu = 1
+    nuv = {(g, gp): nu(g, gp) for g in G for gp in G}
     tot = Q(0)
-    for g in G:
-        for gp in G:
-            v = nu(g, gp)
-            ok &= (v.im == 0 and v.re >= 0)
-            tot = tot + v
+    for v in nuv.values():
+        ok &= (v.im == 0 and v.re >= 0)
+        tot = tot + v
     ok &= (tot == Q(size))
     # tau', rho', tau, rho
     taup = {}
     rhop = {}
     for g in G:
         for gp in G:
-            t = (nu(g, gp) - Q(1)) * Q(1 / Fr(eps))
+            t = (nuv[(g, gp)] - Q(1)) * Q(1 / Fr(eps))
             taup[(g, gp)] = t
             rhop[(g, gp)] = lin(g, gp) - t
     half = Q(Fr(1, 2))
-    maxdev = 0
     for g in G:
         for gp in G:
             tau = Q(0)
@@ -135,13 +133,20 @@ def lemma3_exact(N, c, eps):
     E = list(itertools.product(range(4), repeat=N))
     bound2 = (Fr(eps) / 4) ** 2
     worst = Fr(0)
+    chibar = {(e, g): chi(e, g).conj() for e in E for g in G}
+    # separable transform: S[e, g'] = sum_g rho'(g, g') conj chi_e(g)
+    S = {}
+    for e in E:
+        for gp in G:
+            acc = Q(0)
+            for g in G:
+                acc = acc + rhop[(g, gp)] * chibar[(e, g)]
+            S[(e, gp)] = acc
     for e in E:
         for f in E:
             s = Q(0)
-            for g in G:
-                ce = chi(e, g).conj()
-                for gp in G:
-                    s = s + rhop[(g, gp)] * ce * chi(f, gp).conj()
+            for gp in G:
+                s = s + S[(e, gp)] * chibar[(f, gp)]
             lam = s * Q(Fr(1, size))
             if e != f:
                 ok &= (lam == Q(0))
@@ -176,9 +181,10 @@ def part_a(out):
 # ---------------------------------------------------------------- Part B ---
 
 
-def part_b(out, seed=1, N=3, M=7):
+def part_b(out, seed=1, N=3, M=7, eps_override=None):
     rng = np.random.default_rng(seed)
-    out.append(f"Part B (floating point, full construction), seed={seed}, N={N}, |T|={M}")
+    out.append(f"Part B (floating point, full construction), seed={seed}, N={N}, |T|={M},"
+               f" eps_override={eps_override}")
     # T = {0..M-1} with uniform measure; integrals are means.
     Psi = rng.choice([-1.0, 1.0], size=(M, N)) + 0.3j * rng.standard_normal((M, N))
     # biorthogonal Phi: mean_s Phi[s,n] Psi[s,k] = delta_{nk}
@@ -197,19 +203,24 @@ def part_b(out, seed=1, N=3, M=7):
     g = rng.standard_normal((N, M)) + 1j * rng.standard_normal((N, M))
     for n in range(N):  # make <g_n, psi_n> = 0
         g[n] -= (np.mean(g[n] * Psi[:, n]) / np.mean(Phi[:, n] * Psi[:, n])) * Phi[:, n]
-    extra = rng.standard_normal(M) + 1j * rng.standard_normal(M)
+    extra = rng.standard_normal((3, M)) + 1j * rng.standard_normal((3, M))
     H = np.zeros((nG, M), dtype=complex)    # H[z, t] = h_z(t)
     for iz in range(nG):
         z = Z[iz]
         H[iz] = sum(np.conj(z[n]) * (Phi[:, n] + 0.7 * g[n]) for n in range(N))
-        H[iz] += (z[0] * z[1]) * extra       # degree-2 term, no effect on diagonal
+        # higher-degree terms: no effect on the diagonal beta_nn, but the
+        # degree-3 ones feed the remainder rho (degree-2 ones are removed by
+        # the rotation average)
+        H[iz] += (z[0] * z[1]) * extra[0]
+        H[iz] += 3 * (np.conj(z[0] * z[1]) * z[2]) * extra[1]
+        H[iz] += 3 * (z[0] * z[1] * z[2]) * extra[2]
     Hk = H @ Psi / M                         # Hk[z, k] = <h_z, psi_k>
     beta = (Z.T @ Hk) / nG                   # beta[n, k] = E_z z_n <h_z, psi_k>
     assert np.allclose(np.diag(beta), 1.0)
     kappa = (np.abs(H).mean(axis=1)).max()   # max_z ||h_z||_1
     a = rng.standard_normal(N) + 1j * rng.standard_normal(N)
     theta = np.conj(a) / np.abs(a)           # theta_n a_n = |a_n|
-    eps = min(1.0, 1.0 / (kappa ** 2 * Cp ** 3))
+    eps = min(1.0, 1.0 / (kappa ** 2 * Cp ** 3)) if eps_override is None else eps_override
     rotidx = [np.array([np.where((G == (G[i] + k) % 4).all(axis=1))[0][0]
                         for i in range(nG)]) for k in range(4)]
     mu4 = np.array([1, 1j, -1, -1j])
@@ -253,6 +264,8 @@ def part_b(out, seed=1, N=3, M=7):
         out.append(f"  k={k}: <mu,psi_k^3> = {lhs:.6f}; theta_k - e_k = {rhs:.6f}; |e_k| = {abs(e[k]):.2e} <= {bnd:.2e}")
         ok &= bool(np.isclose(lhs, rhs, atol=1e-10) and abs(e[k]) <= bnd + 1e-12)
     ok &= bool(np.abs(mu).mean() <= 4 * kappa ** 2 / eps + 1e-9)
+    if eps_override is not None:
+        return ok
     # final inequality check: sum|a| <= 8 kappa^4 C'^3 ||Psi_a||_inf
     Psia = np.einsum("k,sk,tk,uk->stu", a, Psi, Psi, Psi)
     lhs = np.abs(a).sum()
@@ -264,6 +277,7 @@ def part_b(out, seed=1, N=3, M=7):
 if __name__ == "__main__":
     out = []
     okA = part_a(out)
-    okB = all(part_b(out, seed=s) for s in (1, 2, 3))
+    okB = all([part_b(out, seed=s) for s in (1, 2, 3)]
+              + [part_b(out, seed=s, eps_override=1.0) for s in (4, 5)])
     out.append(f"ALL CHECKS PASSED: {okA and okB}")
     print("\n".join(out))
