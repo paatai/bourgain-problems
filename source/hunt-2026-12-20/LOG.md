@@ -89,3 +89,15 @@
   only (Palomar Lean result that nu_{2/3} has an L^2 density, AI-produced). Separately, literature worker L07 (number
   theory three) errored on a usage-policy block after finishing six of its sixteen problems; relaunched the remaining
   ten as L07b.
+- 2026-12-20 19:49 PT: Four second-reader verdicts in. P152 (subpolynomial-growth disproof, Chen Hexagon 2612.00529):
+  NOT CONFIRMED -- the claim matches the question but the source is "a mix of human-written and AI-generated" with
+  only partial human understanding, so the AI rule is not met; stays OPEN with a "claimed disproof (not accepted)"
+  note. P319 (Anderson-Bernoulli Poisson statistics, Han arXiv:2610.21268): CONFIRMED-PARTIAL -- the IDS-unfolded
+  limit is proved and the Lean was rebuilt, but Bourgain's linear-scaling statement reduces (given Han) to the IDS
+  having a finite positive derivative, which is open (cf. P183); no disk change. P070 and P020 (Banach-Mazur distance
+  to the cube; sine-sum): both CONFIRMED-PARTIAL -- the exponent 2/3 is now pinned between matching bounds, but
+  Bourgain asks for the order of magnitude, which stays open up to a (sub)polylog loss; no disk change, citation
+  upgrades at assembly (P020's primary source is Bourgain's Orsay 83-01 Expose 3, p. III.4). Separately, M2 flagged
+  P092 ((d,2)-Besicovitch for all d): Oberlin's refereed lift plus the Lean Kakeya maximal bound in every dimension
+  (Lewko Palomar, openai 079) would settle every d, not just d=5; dedicated second reader launched, and if it
+  confirms, P092 goes to a hostile audit and blind reconstruction (currently a half disk, could become green).

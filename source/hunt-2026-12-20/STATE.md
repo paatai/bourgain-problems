@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 19:41 PT.
+Last updated: 2026-12-20 19:46 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -53,9 +53,9 @@ Second readers (output `lit-checks/<id>.md`):
 - P171: done (CONFIRMED-SOLVED)
 - P023 (with Lean rebuild): bc-aca87a92-83c2-5cbc-9c60-1539c506a5b4
 - P205: bc-bd4cf7c5-86bd-52bd-b283-975b7655533e
-- P319: bc-768c16c0-e709-5c83-aeb8-a94e876d8804
-- P070 and P020: bc-327295d9-d6da-5160-a7a5-e7f63f7b35e7
-- P152: bc-e43533ad-06bd-5699-a8aa-5110065b3552
+- P319: done (CONFIRMED-PARTIAL; no disk change, sheet+label at assembly)
+- P070 and P020: done (CONFIRMED-PARTIAL; no disk change, citations at assembly)
+- P152: done (NOT CONFIRMED; stays OPEN, "claimed disproof (not accepted)" note at assembly)
 - P030 (with audit of the core lemma; P031 consequences): bc-55c20e34-e949-5eb5-be58-a8b7b98784f9
 - P112 (Zhang-Zhang, Lean check): bc-5d600531-b572-5d95-ab32-df533d5165cb
 - P175 (Alpoge-Anonymous-Claude and Sernau Lean statements): bc-09fa505d-cd22-5f19-bf5b-d053896d4627
@@ -65,6 +65,7 @@ Second readers (output `lit-checks/<id>.md`):
 - P418 (Wang-Yu-Zhang-Zhang-Zhao arXiv:2612.15441 Thm B, with audit): bc-002687e6-3411-533a-8dea-01b887d1a49b
 - P109 (Davidson-Wooley Hexagon 2612.01303 Thm 1.5 + formal Bombieri-Lang; audit of the case needed): bc-1349a95b-74ac-5bb6-a2b1-61a4ec3ca76c
 - P061 (openai/math 087 Mahler, Lean statement fidelity and replay): bc-cfc9a516-ca34-58a0-aa7e-953288d46844
+- P092 (all-d (d,2)-Besicovitch; Oberlin lift + Lean Kakeya maximal; mapping+Lean, then audit+blind for green): bc-8440271b-7f6f-5cd9-941c-bda513ba7641
 - P224 (Alpoge-Anonymous-Claude SquarefreeInShortIntervals): bc-6fd66915-d788-5fea-8486-0d41ec7898e1
 - P117 (Falconer n/2; two human proofs + openai/math 073): bc-f8235d30-e0aa-5b98-9b8d-8d2704705c7a
 - P072 (Zygmund-Stein C^infinity fields; Long arXiv:2612.22769, scope + audit): bc-a1356ba7-9b70-512e-82dd-733e04369ea2
@@ -96,6 +97,10 @@ myself (all 448 checks pass; "Whether those statements say what is intended is a
   decomposition), P205 (Tao-Zou arXiv:2612.23661, negative for p > 3), P319 (Han arXiv:2610.21268), P070 (exponent
   2/3: Friedland arXiv:2610.36917 + Friedland-Naor-Youssef arXiv:2608.21112), P020 (exponent 2/3: Hu arXiv:2612.02554
   v2), P152 (Chen, Hexagon 2612.00529, AI-generated in part: disproof claimed).
+  Second-reader verdicts in: P319 CONFIRMED-PARTIAL (reduces to IDS regularity, cf. P183), P070 CONFIRMED-PARTIAL
+  (exponent 2/3, order open up to (log)^{5/6}), P020 CONFIRMED-PARTIAL (exponent 2/3, subpolynomial loss open), all
+  with no disk change (sheet/label updates at assembly); P152 NOT CONFIRMED (AI rule not met; stays OPEN with a
+  "claimed disproof (not accepted)" note). P092 (all-d Besicovitch) is a potential GREEN: second reader then audit+blind.
 - Candidates added 19:32 PT (second readers running): P030 (Liu-Shen arXiv:2612.20622, H^inf fails the AP; Lean
   modulo 15 axioms), P112 (Zhang-Zhang arXiv:2612.21341, all p on T^2 via OpenAI's Vojta; Lean), P175
   (Alpoge-Anonymous-Claude `ErdosSzemeredi`, Sernau `erdos_szemeredi_iterated`; both checked by Sutherland),
