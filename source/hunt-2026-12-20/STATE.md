@@ -45,11 +45,32 @@ Attacks (same VM, output `targets/<slug>/`):
 - P246 sphere-parallels: bc-3d59c45c-17b8-50db-8367-1624803c2c6d
 - P358 coalitions-delta: bc-48ede5d7-5ba0-51b2-b9e9-22c40709af8e
 
+- P028 sign-converse (launched 19:35 PT, uses Lewko's Dec 2026 Sidon-decomposition counting): bc-950b55cd-08bb-5877-99a9-08dd59b8ac45
+
 Second readers (output `lit-checks/<id>.md`):
 - P171: bc-104510c7-5949-5e75-be34-b43112c5d30a
+- P023 (with Lean rebuild): bc-aca87a92-83c2-5cbc-9c60-1539c506a5b4
+- P205: bc-bd4cf7c5-86bd-52bd-b283-975b7655533e
+- P319: bc-768c16c0-e709-5c83-aeb8-a94e876d8804
+- P070 and P020: bc-327295d9-d6da-5160-a7a5-e7f63f7b35e7
+- P152: bc-e43533ad-06bd-5699-a8aa-5110065b3552
+
+Pull request: https://github.com/paatai/bourgain-problems/pull/5 (opened 19:30 PT, ready for review, not to be merged by us).
+
+## Catalog rule for AI-assisted sources (decided 19:35 PT)
+A literature claim changes a disk to yellow only if the second reader confirms that the theorem answers the sheet's
+question as stated AND either a human author takes responsibility for a complete written proof, or the proof is
+formally verified (then label "SOLVED (claimed)", as for P272). AI-generated text without human verification is
+recorded on the sheet as a claim and the disk stays as it is.
 
 ## Status changes so far
 - P171: literature resolution found (Lewko, arXiv:2609.27023 v3, Theorem 1 (4)); second reader running.
+- Candidates from the first literature reports (second readers running): P023 (Lewko, Lean proof of the Sidon
+  decomposition), P205 (Tao-Zou arXiv:2612.23661, negative for p > 3), P319 (Han arXiv:2610.21268), P070 (exponent
+  2/3: Friedland arXiv:2610.36917 + Friedland-Naor-Youssef arXiv:2608.21112), P020 (exponent 2/3: Hu arXiv:2612.02554
+  v2), P152 (Chen, Hexagon 2612.00529, AI-generated in part: disproof claimed).
+- Sheet updates to make at assembly (no disk change): P246 (Deng arXiv:2609.22330, Kadets-Mangoubi, Nguyen-Dang,
+  Greilhuber IMRN 2025), P206 (Tao-Zou partial), P220 (Xu arXiv:2612.29909 reproves our result).
 
 ## Next
 - At each heartbeat: read new `lit/*.md` findings, launch a second reader for every RESOLVED or

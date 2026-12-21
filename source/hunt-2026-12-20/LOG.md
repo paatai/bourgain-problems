@@ -14,3 +14,14 @@
   algorithm), P246 (parallels of the sphere on nodal sets), P358 (influential coalitions of size (1/2 - delta)n).
   Reasons: yes/no or structural questions where a counterexample or a clean new case may be reachable in a day;
   constant-only questions and the failed targets of the Dec 5-11 hunt avoided. Second reader launched for P171.
+- 2026-12-20 19:30 PT: first commit pushed; pull request https://github.com/paatai/bourgain-problems/pull/5 opened.
+  Downloaded papers are kept out of git (`.gitignore`).
+- 2026-12-20 19:35 PT: first literature reports read. Candidates for a status change, each sent to an independent
+  second reader: P023 (M. Lewko, Lean 4 proof that Sidon sets are finite unions of quasi-independent sets, Palomar
+  PALOMAR-2026-12-15-000051; AI-developed, kernel-checked, no public human-readable proof; the second reader rebuilds
+  it), P205 (H. Tao, W. Zou, arXiv:2612.23661, Theorem 1.2 (ii): the winding number cannot be heard in W^{1/p,p} for
+  any p > 3), P319 (Y. Han, arXiv:2610.21268: Poisson statistics for 1D Anderson-Bernoulli at every coupling, in the
+  unfolded normalization), P070 (exponent 2/3 for the Banach-Mazur distance to the cube), P020 (exponent 2/3 for the
+  sine-sum problem, X. Hu arXiv:2612.02554 v2), P152 (X. Chen, Hexagon 2612.00529: disproof of the subpolynomial growth
+  conjecture claimed; partly AI-generated, "Human understanding: some parts"). Rule fixed for AI-assisted sources (see
+  STATE.md). New attack on P028: Lewko's subset-sum counting may remove the log factor in the project's reduction.
