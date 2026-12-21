@@ -434,7 +434,11 @@ and $G_{I\setminus\{i_0\}}\cong G_I$). For (1)$\Rightarrow$(3), fix a countably 
 probability of the subgroup $\{x:x_i=1\ (i\in I_0)\}$, so $\widehat m=1_{\Gamma_{I_0}}$. Then $f\mapsto f*m$ is a norm-one projection of
 $L^1_{\Lambda_D}(G_I)$ onto $L^1_{\Lambda_D\cap\Gamma_{I_0}}(G_I)$, and the latter is isometric to $L^1_{\Lambda_D^{(I_0)}}(G_{I_0})$ (functions of
 the $I_0$-coordinates), where $\Lambda_D^{(I_0)}$ is the radial set of the same $D$ in $G_{I_0}\cong\{-1,1\}^{\mathbb N}$. By (G3) and (G2) it
-is GT, and Theorem 3 for $\{-1,1\}^{\mathbb N}$ gives (3). $\square$
+is GT, and Theorem 3 for $\{-1,1\}^{\mathbb N}$ gives (3). For (2)$\Rightarrow$(3) reduce in the same way. If $\mu\in M_{\Lambda_D}$ has
+$\widehat\mu\ge1$ on $\Lambda_D$, then $\mu*m$ does the same for $\Lambda_D\cap\Gamma_{I_0}$. Moreover $f\mapsto f+L^1_{\Lambda_D}$ maps
+$L^1(G_I)*m$ into $L^1(G_I)/L^1_{\Lambda_D}$ with kernel $L^1_{\Lambda_D}*m$, and it induces an isometric embedding of the quotient
+$L^1(G_I)*m\,/\,L^1_{\Lambda_D}*m$, which is isometric to $L^1(G_{I_0})/L^1_{\Lambda_D^{(I_0)}}$. (For $f=f*m$ and $g\in L^1_{\Lambda_D}$,
+$\lVert f-g\rVert_1\ge\lVert f-g*m\rVert_1$.) So (2) for $I$ gives (2) for $I_0$. $\square$
 
 ---------------------------------------------------------------------------------------------------------------
 

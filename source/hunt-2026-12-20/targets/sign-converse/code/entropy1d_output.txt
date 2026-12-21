@@ -1,0 +1,5 @@
+[1, 2, 4, 8, 16, 32, 64, 128] n = 8 #patterns = 256 H/(n ln 2) = 1.0000 max cell-pattern measure * 2^n = 1.000 log(1/Q)/(n ln 2) = 1.0000
+[1, 1000, 1001] n = 3 #patterns = 8 H/(n ln 2) = 1.0000 max cell-pattern measure * 2^n = 1.001 log(1/Q)/(n ln 2) = 0.8927
+[1, 11, 12, 13, 85, 98, 99, 197] n = 8 #patterns = 256 H/(n ln 2) = 0.9473 max cell-pattern measure * 2^n = 3.595 log(1/Q)/(n ln 2) = 0.7806
+[179, 247, 426, 673, 920, 1593, 2445] n = 7 #patterns = 128 H/(n ln 2) = 0.9494 max cell-pattern measure * 2^n = 2.591 log(1/Q)/(n ln 2) = 0.7962
+[294, 299, 593, 892, 1191, 1203, 1502] n = 7 #patterns = 128 H/(n ln 2) = 0.9559 max cell-pattern measure * 2^n = 2.371 log(1/Q)/(n ln 2) = 0.7974

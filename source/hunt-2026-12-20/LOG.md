@@ -301,3 +301,19 @@
   already covered, no duplicate reader. L03 also flags P262 (absolute continuity of the Anderson-Bernoulli Furstenberg
   measure, Paik-Shmalo Zenodo): AI-produced with no proof assistant, from a 596-repo AI paper mill
   (Shmalo/yspennstate) -- NO CHANGE, the L03 sweeper is doing a hostile first read.
+- 2026-12-20 20:46 PT: P030 second reader B (bc-e32dbe81) DONE: CONFIRMED-SOLVED (negative; claimed; audited by this
+  project), independently corroborating reader A and the applied yellow -- keep yellow, do NOT make green. It
+  corrected one premise (the authors DO take full responsibility; they simply did not submit to a journal and list it
+  as awaiting independent verification), so the catalog rule is met through THIS PROJECT'S audit along the Calkin-free
+  route (as for P079), not through human responsibility; all 15 Lean axioms quoted (14 textbook, 1 the authors' own
+  unrefereed Calkin construction, load-bearing for the Lean but not the mathematics). The applied status_label already
+  reads exactly "SOLVED (negative; claimed; unrefereed; audited by this project)" -- no edit needed. P030 is now
+  double-confirmed. L03 FINAL (bc-4e7811f7): all 19 done. P315 confirmed (already applied). P231: RESOLVED-PREPRINT by
+  implication -- segments via Huang-Zhang Anal.PDE 14 (2021)+Radomskii, real-analytic non-geodesic via B-R, and ALL
+  C^2 curves via the hunt's Theorem A (CONSTRUCTOR.md; the green candidate under audit bc-552f1a0d); the sweeper
+  re-read Theorem A and found no error. Three new partials: P256 (nodal-arc width, B-R 1012.3843 Thm 2 exponent 1 now
+  unconditional via Radomskii; Conjecture 1 for every arc open), P233 (uniform L^2 restriction now d=2 via P231; d>=3
+  open), P246 (vanishing order of spherical harmonics; Nguyen-Dang + Greilhuber; S^2 parallels open). P262 lead
+  CLOSED: a 40-minute hostile read of Paik-Shmalo found no error, but it is AI-produced with no proof assistant from a
+  paper-mill source and fails the catalog AI rule -- NO CHANGE. Twelve other L03 problems: no change. M2 (bc-68933267)
+  stop registered as intentional (its P277 build was superseded by the fresh-VM audit bc-43a17406).
