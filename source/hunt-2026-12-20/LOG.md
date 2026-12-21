@@ -345,3 +345,15 @@
   overlap. Treating this like the P358 partial: record as our_progress, sheet note at assembly, no disk change now,
   half-disk only if audited (deferred -- limited window, partial-only value, higher-value threads P277/P061/P231
   active).
+- 2026-12-20 21:01 PT: Sphere-parallels attack (bc-3d59c45c, P246 parallels) INTERIM: PARTIAL-CLAIM. Theorem A
+  (proved, targets/sphere-parallels/CONSTRUCTOR.md): for every rational y0 in (0,1) only finitely many (l,r) have
+  Q_{l,r}(y0)=0, so a parallel z=t0 with t0 != 0 and t0^2 rational (every rational height) lies in the nodal set of
+  spherical-harmonic eigenfunctions for only finitely many eigenvalues l(l+1) -- a NEGATIVE answer to the
+  Bourgain-Rudnick question for rational-height (and trivially transcendental) parallels. Method: a nonzero-integer
+  archimedean lower bound (Sonine monotonicity) vs prime-by-prime upper bounds (Christoffel/Gauss-Jacobi at roots,
+  reversal for p|c, 2-adic substitution, large-p ODE), a floor-function cancellation lemma, and PNT, with
+  interval-arithmetic checks at y0 in {1/3,1/5,3/7}. Corollary C: for rational xi>0 only finitely many degrees admit a
+  harmonic polynomial divisible by x^2+y^2-xi z^2; for Agranovsky's cone xi=2 (called open in Nguyen-Dang 2611.35364)
+  the degrees are exactly {2,5} up to l=400. The worker is now attempting an effective y0=1/3 version to settle
+  Agranovsky exactly. Unaudited hunt progress; not blocked; final report expected within the window. Recorded for
+  assembly (our_progress); no disk change.

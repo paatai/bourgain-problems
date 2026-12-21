@@ -72,3 +72,15 @@ working notes; their order is exact, their times approximate.
 - Considered an effective version (would answer Agranovsky's question exactly): needs explicit
   θ-bounds valid from ~10³ (e.g. Büthe-type) and a direct search up to the effective threshold;
   not attempted within the time box — recorded as a follow-up.
+
+## 21:00 PT — census to ℓ = 400, finite margins, CONSTRUCTOR polish
+- `rational_roots.py 400 251` finished: 300 rational roots for 251 ≤ ℓ ≤ 400, all with M = 1
+  (y0 = 1/(2ℓ−1) or 3/(2ℓ−1), reduced). So the 7 roots with M ≥ 2 listed above are all for ℓ ≤ 400.
+- `sanity_at_roots.py` (old bounds module): 5 roots 1/c, 0 violations.
+- `finite_margin.py 1 3 200 1500` (floating point, exploratory): (9.1) fails to exclude some r
+  for only 16 values of ℓ in [200,1500], the largest being ℓ = 220; margin grows like ≈ 0.07ℓ.
+- CONSTRUCTOR.md: §12 census completed, table extended, κ→ξ in §13, novelty wording, Corollary C
+  wording (exact computer-assisted statement for ℓ ≤ 400).
+- Time left (~15 h) → attempting the effective version for y0 = 1/3 after all: explicit θ bounds
+  (Dusart, arXiv:1002.0442, fetched to refs/) for the tail + an exact modular census (C) for
+  ℓ below the threshold.

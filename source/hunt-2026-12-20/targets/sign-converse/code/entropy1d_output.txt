@@ -1,5 +1,9 @@
-[1, 2, 4, 8, 16, 32, 64, 128] n = 8 #patterns = 256 H/(n ln 2) = 1.0000 max cell-pattern measure * 2^n = 1.000 log(1/Q)/(n ln 2) = 1.0000
-[1, 1000, 1001] n = 3 #patterns = 8 H/(n ln 2) = 1.0000 max cell-pattern measure * 2^n = 1.001 log(1/Q)/(n ln 2) = 0.8927
-[1, 11, 12, 13, 85, 98, 99, 197] n = 8 #patterns = 256 H/(n ln 2) = 0.9473 max cell-pattern measure * 2^n = 3.595 log(1/Q)/(n ln 2) = 0.7806
-[179, 247, 426, 673, 920, 1593, 2445] n = 7 #patterns = 128 H/(n ln 2) = 0.9494 max cell-pattern measure * 2^n = 2.591 log(1/Q)/(n ln 2) = 0.7962
-[294, 299, 593, 892, 1191, 1203, 1502] n = 7 #patterns = 128 H/(n ln 2) = 0.9559 max cell-pattern measure * 2^n = 2.371 log(1/Q)/(n ln 2) = 0.7974
+[1, 2, 4, 8, 16, 32, 64, 128] n = 8 #patterns = 256 H/(n ln 2) = 1.0000 H2/(n ln 2) = 1.0000 max pattern measure * 2^n = 1.000 log(1/Q)/(n ln 2) = 1.0000
+[1, 1000, 1001] n = 3 #patterns = 8 H/(n ln 2) = 1.0000 H2/(n ln 2) = 1.0000 max pattern measure * 2^n = 1.001 log(1/Q)/(n ln 2) = 0.8927
+[1, 11, 12, 13, 85, 98, 99, 197] n = 8 #patterns = 256 H/(n ln 2) = 0.9473 H2/(n ln 2) = 0.9138 max pattern measure * 2^n = 3.595 log(1/Q)/(n ln 2) = 0.7806
+[179, 247, 426, 673, 920, 1593, 2445] n = 7 #patterns = 128 H/(n ln 2) = 0.9494 H2/(n ln 2) = 0.9184 max pattern measure * 2^n = 2.591 log(1/Q)/(n ln 2) = 0.7962
+[294, 299, 593, 892, 1191, 1203, 1502] n = 7 #patterns = 128 H/(n ln 2) = 0.9559 H2/(n ln 2) = 0.9240 max pattern measure * 2^n = 2.371 log(1/Q)/(n ln 2) = 0.7974
+[126, 252, 630, 756, 1640, 1766] n = 6 #patterns = 64 H/(n ln 2) = 0.9070 H2/(n ln 2) = 0.8407 max pattern measure * 2^n = 3.325 log(1/Q)/(n ln 2) = 0.8410
+[18, 162, 342, 486, 780, 810, 1104] n = 7 #patterns = 128 H/(n ln 2) = 0.9084 H2/(n ln 2) = 0.8424 max pattern measure * 2^n = 4.726 log(1/Q)/(n ln 2) = 0.8922
+[169, 507, 736, 1979, 2127, 2208, 2465, 2546] n = 8 #patterns = 256 H/(n ln 2) = 0.9066 H2/(n ln 2) = 0.8573 max pattern measure * 2^n = 4.655 log(1/Q)/(n ln 2) = 0.8991
+[1, 3, 9, 27, 81, 243, 729, 2187, 6561, 19683, 59049] n = 11 #patterns = 2048 H/(n ln 2) = 0.9257 H2/(n ln 2) = 0.8618 max pattern measure * 2^n = 17.758 log(1/Q)/(n ln 2) = 1.0000
