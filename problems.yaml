@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -834,12 +834,12 @@ problems:
   area: Harmonic analysis
   year: 1989
   paper: Bourgain, LMS Lect. Note Ser. 137 (1989)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: differentiation-along-c-vector-fields-zygmund-st
-  pdf: problems/p072-differentiation-along-c-vector-fields-zygmund-st/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed, AI-assisted)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) in the affirmative: Z. Long, arXiv:2612.22769 v2 (17 December 2026), Corollary 1.2 with Theorem 1.1, proves that for every Lipschitz v: R^2 -> S^1 the maximal average over the segments x + t v(x), |t| <= h <= 1/Lip(v), is bounded on L^2(R^2) (indeed on L^p for 2 <= p <= infinity), so every f in L^2_loc is differentiated almost everywhere along v; since C^infinity fields are locally Lipschitz this answers Bourgain''s planar C^infinity differentiation problem. The second reader confirmed that Bourgain''s question is exactly the planar L^2 statement and audited the maximal estimate (no Kakeya or conjectural input), finding no gap. Unrefereed; the author states that ChatGPT assisted in developing and checking the arguments and takes full responsibility; an elementary short proof of a long-standing conjecture, so an expert check is still advisable.'
 - id: P073
   title: Open-problem list in "Almost sure convergence in ergodic theory"
   area: Ergodic theory
@@ -1352,12 +1352,12 @@ problems:
   area: Harmonic analysis
   year: 1994
   paper: Bourgain, Israel J. Math. 87 (1994)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: falconer-distance-set-conjecture-n-threshold
-  pdf: problems/p117-falconer-distance-set-conjecture-n-threshold/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): for every compact E in R^d, d >= 2, with dim_H E > d/2 the distance set Delta(E) has positive Lebesgue measure, the threshold d/2 of Bourgain''s footnote. OpenAI, ''The Falconer distance conjecture in all dimensions'' (openai/math result 073, released 6 October 2026), Theorem 1.1, with independent human-written proofs by W. Burstein, A. Iosevich and A. Yavicoli, arXiv:2611.14867, and by K. Inami, J. Li, Y. Liang, B. Liu and F. Romero Acosta, arXiv:2611.13789, and an OpenAI Lean proof replayed independently with Comparator. The second reader confirmed the match and the two independent human proofs. Unrefereed; the original argument is AI-produced; the planar endpoint dim E = 1 exactly remains open.'
 - id: P118
   title: Negative Sobolev indices for 2D invariant measures
   area: Partial differential equations and mathematical physics
@@ -2654,12 +2654,12 @@ problems:
   area: Number theory
   year: 2009
   paper: Bourgain–Rudnick, C. R. Math. Acad. Sci. Paris 347 (2009)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: cilleruelo-granville-lattice-points-short-arcs
-  pdf: problems/p232-cilleruelo-granville-lattice-points-short-arcs/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): A. Radomskii, arXiv:2612.26799 (16 December 2026), Corollary 1.2, proves that for every eps in (0,1) an arc of length at most R^(1-eps) of the circle u^2 + v^2 = R^2 carries O_eps(1) lattice points, uniformly in R and in the arc, answering the Cilleruelo-Granville short-arc question. Human author, unrefereed; the corollary''s only deep input (Proposition 1.1) is a special case of OpenAI''s kernel-checked Lean bound LinearForms.jointRadicalBound. The second reader confirmed the match.'
 - id: P233
   title: Bourgain-Rudnick uniform L^2 restriction in every dimension
   area: Partial differential equations and mathematical physics
@@ -4738,12 +4738,12 @@ problems:
   area: Harmonic analysis
   year: 2018
   paper: Bourgain et al., arXiv:1812.00153 (2018)
-  status: OPEN
-  status_label: OPEN (partial progress claimed)
-  our_progress: No progress yet.
-  slug: dimension-free-weak-type-euclidean-ball-maximal
-  pdf: problems/p418-dimension-free-weak-type-euclidean-ball-maximal/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) in the affirmative: Z. Wang, J. Yu, F. Zhang, X. Zhang and S. Zhao, ''The Lebesgue differentiation theorem in infinite dimensions'', arXiv:2612.15441 v3 (16 December 2026), Theorem B, give absolute constants with K_n <= H_n <= C_n <= C_0 K_n <= C_1 for every n, so the centred Hardy-Littlewood maximal operator over Euclidean balls is of weak type (1,1) with a dimension-free constant. Unrefereed AI-assisted preprint whose human authors take responsibility; the second reader audited the reductions and the ball-versus-heat transport argument and found no error, leaving the single-scale heat bound and two angular lemmas not fully verified.'
 - id: P419
   title: Multiplier estimates (eq:49) for q-balls
   area: Number theory
@@ -4852,12 +4852,12 @@ problems:
   area: Ergodic theory
   year: 2022
   paper: Bourgain et al., Forum Math. Pi 11 (2023)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: partially-complete-exponential-sums-p-m-m
-  pdf: problems/p428-partially-complete-exponential-sums-p-m-m/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; unrefereed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed) for the corrected question: the sheet''s literal estimate (BMSW (1.23) for P = m1^2 m2) is false, as BMSW note (it is their own counterexample); the intended problem is BMSW Theorem 1.16 for P = m1^2 m2, the case P = (m1, m2, m1^2 m2) of the multi-parameter Bellow-Furstenberg problem (BMSW Conjecture 1.22). A. Hejna-Lyzwa, J. Kim, B. Langowski, M. Mirek, H. Song and J. Wright, ''Discrete analogues in harmonic analysis: Multi-parameter Radon averages'', arXiv:2607.18160 v2 (22 July 2026), Theorems 1.7 and 1.8, prove the mean, pointwise, maximal and oscillation ergodic theorems for every integer polynomial mapping and all commuting invertible measure-preserving transformations, so Conjecture 1.22 holds and the proof avoids the false estimate. Six human authors, no AI, unrefereed; the second reader confirmed the corrected match and audited the relevant parts.'
 - id: P429
   title: Sharp multi-parameter Vinogradov via decoupling
   area: Harmonic analysis
