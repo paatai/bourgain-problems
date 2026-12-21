@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 20:33 PT.
+Last updated: 2026-12-20 20:38 PT.
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -78,7 +78,9 @@ Second readers (output `lit-checks/<id>.md`):
 - P161 (Bourgain-Brezis in all dimensions; Dai et al arXiv:2608.07845; audit needed): reader pending (launch when load drops)
 - P231 GREEN CANDIDATE: our Theorem A (uniform L^2 restriction, general C^2 curves on T^2, (L,K)-only constant);
   hostile audit bc-552f1a0d-8f1a-50e5-b96e-9a0c95fc7036 running; if it PASSES, launch a blind reconstruction.
-  Affects P233 (d=2) and P256 too.
+  Affects P233 (d=2) and P256 too. CROSS-CHECK (from the P232/P315/P316 reader): the geodesic-segment case of
+  Bourgain-Rudnick's conjecture is, per Sarnak, essentially the Radomskii eps=1/2 bound; our Theorem A (K=0 segment)
+  should subsume it -- forwarded to the P231 auditor. P256 (nodal-arc width, BR AHP Thm 2) may now be unconditional: candidate reader.
 - P415 (Rudin square-count; OpenAI SharpHigherABC; no rebuild): bc-0f2be288-7ba9-5a46-872d-43851c38de3b
 - P117 (Falconer d/2; two human proofs; no rebuild): bc-c1d0f113-59eb-51f6-8d90-e64a230159b1
 - P030 (approximation property H^inf / disc algebra; axiom audit; no rebuild): bc-e32dbe81-34ca-5fe6-862b-da6166afee28
@@ -118,6 +120,11 @@ P101/P102/P105/P225 partial). L03 interim (P231 CONSTRUCTOR done -> audit). L07b
 claimed with Lean). L03, L07b and mappers M1-M3 still running.
 
 ## Status changes so far
+- P030 (FAMOUS): APPLIED 20:38 PT, red -> yellow, SOLVED (negative; claimed; unrefereed; audited by this project):
+  Liu-Shen arXiv:2612.20622 v1 -- H^inf(D) fails the AP, A(D) fails the UAP. Project audit via a Calkin-free route,
+  no gap; Lean rebuilds modulo 15 axioms (1 unrefereed). Precedent P079. Second reader bc-e32dbe81 still corroborating;
+  a blind reconstruction would add assurance (reader's own recommendation) -- consider if time allows.
+- P315, P316: APPLIED 20:38 PT, red -> yellow, SOLVED (claimed): Radomskii Cor 1.2 (eps=1/2) + Bourgain-Rudnick 2015.
 - P116: APPLIED 20:32 PT, red -> yellow, SOLVED (claimed): Rokhlin multiple mixing, OpenAI family 145 Thm 1.1.
 - P050: APPLIED 20:32 PT, PARTIALLY SOLVED -> yellow, SOLVED (claimed): Hexagon 2611.00302 (Durcik) + Palomar Lean
   for Bourgain's planar triangle question (n-simplices n>=3 not Bourgain's question, open).

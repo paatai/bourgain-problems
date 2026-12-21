@@ -205,3 +205,18 @@
   Sutherland-checked grh-lean and Vojdanovski's ordinary-chowla share Lean/Mathlib pins and the GRH premise matches
   word-for-word, so only two restatements and one joint build are needed; queued as a constructor task for when the
   machine load drops.
+- 2026-12-20 20:28 PT: Three more applied (red -> yellow), 18 resolutions now, one of them a famous problem. P030:
+  H^infinity(D) does NOT have the approximation property, and the disc algebra fails the uniform approximation
+  property -- a long-standing open problem. Liu-Shen's preprint is AI-assisted and its Lean proof leans on 15 axioms
+  (one unrefereed), so it does not meet the formal-proof bar; instead our second reader did a hostile line-by-line
+  audit along a Calkin-free variant of the argument that sidesteps the unrefereed construction, found no gap, rebuilt
+  the Lean, and ran adversarial stress tests. That qualifies it as yellow via the project-audit route (label "SOLVED
+  (negative; claimed; unrefereed; audited by this project)", the P079 precedent); because it is famous and rests on a
+  single audit, a second reader is still corroborating and a blind reconstruction would add assurance. P315 and P316:
+  two Bourgain-Rudnick consequences on curved toral nodal sets (the uniform L^2 restriction lower bound and an L^1
+  lower bound) now follow unconditionally from Radomskii's short-arc bound plus the refereed Bourgain-Rudnick 2015
+  paper; the deductions were audited line by line. A second Radomskii reader independently re-confirmed P232 and
+  verified that Radomskii's Proposition 1.1 is exactly the rational specialization of OpenAI's kernel-checked Lean
+  joint-radical bound. It also flagged that the hard geodesic case of Bourgain-Rudnick's conjecture is essentially the
+  same Radomskii bound, which our P231 Theorem A should subsume -- forwarded to the P231 auditor. P256 (nodal-arc
+  width) may now be unconditional; queued as a candidate.

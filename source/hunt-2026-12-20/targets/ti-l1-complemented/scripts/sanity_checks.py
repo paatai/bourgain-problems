@@ -2,8 +2,8 @@
 
 1. Muntz distance formula (Lemma 3.5): for rational exponents, the squared L^2[0,1] distance from t^a to
    span{t^b_i} computed from Gram determinants equals (2a+1)^{-1} prod (a-b_i)^2/(a+b_i+1)^2.
-2. Nikolskii constants of the two product examples (Examples 2.4): primal function and dual kernel certificates.
-3. The mod-3 radial example (Example 2.5): Dirichlet kernel of {|S| = 0 mod 3} on {-1,1}^N via Krawtchouk sums,
+2. Nikolskii constants of the two product examples (Examples 2.3): primal function and dual kernel certificates.
+3. The mod-3 radial example (Example 2.4): Dirichlet kernel of {|S| = 0 mod 3} on {-1,1}^N via Krawtchouk sums,
    checked against the closed form; the resulting lower bound for the quasi-Cohen constant.
 4. Finite de Finetti estimate (Lemma 3.2): |E_hypergeom[prod x_i] - (1-2j/N)^k| <= k^2/N.
 All arithmetic is in integers / rationals (fractions.Fraction); for Z/3, elements of Q(omega) are pairs (a,b) = a+b*omega.

@@ -27,7 +27,7 @@ $L^1_\Lambda$ is complemented iff $1_\Lambda$ is a Fourier-Stieltjes transform (
 | T4 | **Product sets** $A^{(\mathbb N)}\subset\bigoplus\widehat H$ with $0\in A$, $A$ not a subgroup (more generally $\prod A_n$ with $\sum\log(\lvert A_n\rvert/\theta(A_n))=\infty$) are not quasi-Cohen, so their $L^1$ spaces are not GT. | PROVED |
 | T5 | **Random sets** (independent inclusion with probability $p\in(0,1)$) in a countable locally finite $\Gamma$, or in $\mathbb Z$, are almost surely not quasi-Cohen, so $L^1_\Lambda$ is a.s. not GT. | PROVED |
 | T6 | **Fourier-uniform sets in $\mathbb Z$**: if $\sup_t\lvert\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e^{int}\rvert=o(L)$ for some $\delta\in(0,1)$, then $\Lambda$ is not quasi-Cohen. Example: $\{n:\{n^2\alpha\}<\beta\}$, $\alpha$ irrational. | PROVED |
-| N | Exact checks: Muntz distance formula; Nikolskii constants in Examples 2.4; mod-3 kernel (Example 2.5); finite de Finetti bound (Lemma 3.2). | NUMERICAL (exact arithmetic) |
+| N | Exact checks: Muntz distance formula; Nikolskii constants in Examples 2.3; mod-3 kernel (Example 2.4); finite de Finetti bound (Lemma 3.2). | NUMERICAL (exact arithmetic) |
 
 No counterexample was found. What remains open of Problem 5 is exactly the class of quasi-Cohen sets that are not
 Cohen sets (Section 7). The co-Sidon sets of Kalton-Pelczynski are of this kind; T1 says nothing about them.
@@ -209,14 +209,14 @@ $\gamma_0\in A$ with $\widehat f(\gamma_0)\ne0$. Then $\gamma_0+B\subset\{\wideh
 (c) If $\Phi_i$ attains (a) for $A_i$, then $\Phi(x_1,\dots,x_N)=\prod_i\Phi_i(x_i)$ has $\widehat\Phi=\prod_i\widehat\Phi_i=1$ on
 $\prod_iA_i$ and $\lVert\Phi\rVert_\infty=\prod_i\theta(A_i)$; apply (a). $\square$
 
-**Examples 2.4** [PROVED; exact check in `scripts/sanity_checks.out`, part 2].
+**Examples 2.3** [PROVED; exact check in `scripts/sanity_checks.out`, part 2].
 (i) $H=(\mathbb Z/2)^2$, $\widehat H=\{00,10,01,11\}$, $A=\{00,10,01\}$: $\theta(A)=2<3=\lvert A\rvert$. The function $f=1+\tfrac12r_1+\tfrac12r_2$
 has values $2,1,1,0$, so the ratio is $2/1=2$. The kernel $\Phi=1+r_1+r_2-r_1r_2$ has $\widehat\Phi=1$ on $A$ and values
 $2,2,2,-2$.
 (ii) $H=\mathbb Z/3$ (points $z\in\{1,\omega,\omega^2\}$), $A=\{0,1\}$: $\theta(A)=3/2<2$. The function $f=(1+z)/2$ has
 $\lvert f\rvert=1,\tfrac12,\tfrac12$, and $\Phi=1+z-\tfrac12z^2$ has $\lvert\Phi\rvert\equiv\tfrac32$.
 
-**Example 2.5 (the set $\lvert S\rvert\equiv0\bmod3$)** [PROVED]. Cantor group $G=\{-1,1\}^{\mathbb N}$, Walsh functions $w_S$,
+**Example 2.4 (the set $\lvert S\rvert\equiv0\bmod3$)** [PROVED]. Cantor group $G=\{-1,1\}^{\mathbb N}$, Walsh functions $w_S$,
 $\Lambda^{(3)}=\{w_S:\lvert S\rvert\equiv0\bmod3\}$, $F_N=\{w_S:S\subset[N]\}$. With $\omega=e^{2\pi i/3}$ and
 $\sum_{S\subset[N]}z^{\lvert S\rvert}w_S(x)=\prod_{j\le N}(1+zx_j)$,
 $$D_N(x):=\sum_{S\subset[N],\,3\mid\lvert S\rvert}w_S(x)=\tfrac13\textstyle\sum_{l=0}^2\prod_{j\le N}(1+\omega^lx_j).$$
@@ -260,7 +260,7 @@ L^1(G)$, then (1) holds, hence (5).
 Moreover, when (3) fails, at least one of the following holds: $\Lambda_D$ is not quasi-Cohen, or
 $L^1/L^1_{\Lambda_D}$ contains $c_0$. In the second case $L^1_{\Lambda_D}$ is also uncomplemented in its bidual (KP-B).
 
-Examples. $D=3\mathbb N_0$ (Example 2.5) and $D=\bigcup_m[4^m,2\cdot4^m]$ fail (3) and are not quasi-Cohen. $D=\{k\ge2\}$ (the
+Examples. $D=3\mathbb N_0$ (Example 2.4) and $D=\bigcup_m[4^m,2\cdot4^m]$ fail (3) and are not quasi-Cohen. $D=\{k\ge2\}$ (the
 set of Bourgain's Problem 6) and $D=\mathbb N_0\setminus\{1\}$ (Pisier's set) fail (3) through $c_0$; these two are the cases
 covered by Kalton-Pelczynski's Cor. 5.1. $D=\mathbb N_0\setminus\{2\}$, $D=\mathbb N_0\setminus\{2^m:m\ge1\}$ fail (3) through $c_0$.
 
@@ -444,7 +444,7 @@ $\Lambda\cap F_N=A_1\times\dots\times A_N$. If $\Lambda$ were quasi-Cohen with c
 give $\prod_{n\le N}\lvert A_n\rvert\le C\prod_{n\le N}\theta(A_n)$ for all $N$, contradicting the divergence. If $A_n=A$, Lemma
 2.2(b) gives $\theta(A)<\lvert A\rvert$, because a coset containing $0$ is a subgroup. $\square$
 
-Examples (Examples 2.4). (i) $H=(\mathbb Z/2)^2$: $G=H^{\mathbb N}$ is the Cantor group with coordinates paired, and
+Examples (Examples 2.3). (i) $H=(\mathbb Z/2)^2$: $G=H^{\mathbb N}$ is the Cantor group with coordinates paired, and
 $\Lambda=\{w_S:\lvert S\cap\{2i-1,2i\}\rvert\le1\ \forall i\}$ is not quasi-Cohen ($\lvert A\rvert/\theta(A)=3/2$). (ii) $G=(\mathbb Z/3)^{\mathbb N}$,
 $\Lambda=\{\gamma\in\bigoplus\mathbb Z/3:\gamma_n\in\{0,1\}\}$ ($\lvert A\rvert/\theta(A)=4/3$).
 
@@ -490,7 +490,7 @@ $\lvert\Lambda\cap F_N\rvert\le(1-c)\lvert F_N\rvert$ and $\max_{x\notin F_N^\pe
 $$\varepsilon(L):=\frac1L\sup_{t\in\mathbb R}\Bigl\lvert\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e^{int}\Bigr\rvert\longrightarrow0\qquad(L\to\infty).$$
 Then $\Lambda$ is not quasi-Cohen (for $G=\mathbb T$). Hence $L^1_\Lambda(\mathbb T)$ is not GT, not isomorphic to $L^1$, and Problem 5
 has a positive answer for $\Lambda$. The hypothesis holds for $\Lambda=\{n\in\mathbb Z:\{n^2\alpha\}<\beta\}$ whenever $\alpha$ is irrational and
-$\beta\in(0,1)$, with $\delta=\beta$ (Example 6.1).
+$\beta\in(0,1)$, with $\delta=\beta$ (Example 6.2).
 
 *Proof.* Taking $t=0$: $\lvert\Lambda\cap[-M,M]\rvert\ge\delta(2M+1)-M\varepsilon(M)$. Let $L=2M$ and
 $\Phi=(1-\delta)^{-1}\sum_{\lvert n\rvert\le L}(1_\Lambda(n)-\delta)e_n$. Then $\widehat\Phi(n)=1$ for $n\in\Lambda\cap[-L,L]$ and
@@ -499,7 +499,7 @@ If $\Lambda$ were quasi-Cohen with constant $C$, Proposition 2.5 would give
 $\delta(2M+1)-M\varepsilon(M)\le3C(1-\delta)^{-1}2M\varepsilon(2M)$ for all $M$. Dividing by $M$ and letting $M\to\infty$ gives
 $2\delta\le0$, a contradiction. The rest follows from Corollary 1.1. $\square$
 
-**Lemma 6.2 (van der Corput)** [PROVED; classical]. Let $a\in\mathbb R$ with $2a\notin\mathbb Q$. Then
+**Lemma 6.1 (van der Corput)** [PROVED; classical]. Let $a\in\mathbb R$ with $2a\notin\mathbb Q$. Then
 $\sup_{\tau\in\mathbb R}\lvert\sum_{\lvert n\rvert\le L}e(an^2+n\tau)\rvert=o(L)$, where $e(x)=e^{2\pi ix}$.
 
 *Proof.* Let $S$ be the sum. Writing $n=m+h$,
@@ -513,7 +513,7 @@ number of $h\in[-2L,2L]$ with $\lVert2ah\rVert<\eta$ is $(4L+1)(2\eta+o(1))$. Th
 $(4L+1)(2\eta+o(1))(2L+1)$ to $W(L)$, and the other $h$ at most $(4L+1)/(2\eta)$. Hence
 $\limsup_LW(L)/L^2\le16\eta$ for every $\eta$, so $W(L)=o(L^2)$. $\square$
 
-**Example 6.1** [PROVED]. Let $\alpha\notin\mathbb Q$, $\beta\in(0,1)$, $x_n=\{n^2\alpha\}$, $I=[0,\beta)\subset\mathbb R/\mathbb Z$ and
+**Example 6.2** [PROVED]. Let $\alpha\notin\mathbb Q$, $\beta\in(0,1)$, $x_n=\{n^2\alpha\}$, $I=[0,\beta)\subset\mathbb R/\mathbb Z$ and
 $\Lambda=\{n:x_n\in I\}$. Then $\varepsilon(L)\to0$ with $\delta=\beta$.
 
 *Proof.* Fix $\eta\in(0,\min(\beta,1-\beta)/2)$. Let $\varphi$ be the continuous 1-periodic function equal to $1$ on
@@ -526,7 +526,7 @@ $\lVert\psi-R\rVert_\infty\le\eta$; then $\lvert\widehat P(0)-\beta\rvert\le\eta
 $$\Bigl\lvert\sum_{\lvert n\rvert\le L}(1_I(x_n)-\beta)c_n\Bigr\rvert\le\Bigl\lvert\sum_n(P(x_n)-\widehat P(0))c_n\Bigr\rvert+2\eta(2L+1)+\sum_n\bigl(R(x_n)+\eta\bigr).$$
 Since $e(jx_n)=e(jn^2\alpha)$,
 $\sum_n(P(x_n)-\widehat P(0))c_n=\sum_{j\ne0}\widehat P(j)\sum_ne(jn^2\alpha)c_n$ and
-$\sum_nR(x_n)=(2L+1)\widehat R(0)+\sum_{j\ne0}\widehat R(j)\sum_ne(jn^2\alpha)$. Both $j$-sums are finite. Take $c_n=e^{int}$. By Lemma 6.2
+$\sum_nR(x_n)=(2L+1)\widehat R(0)+\sum_{j\ne0}\widehat R(j)\sum_ne(jn^2\alpha)$. Both $j$-sums are finite. Take $c_n=e^{int}$. By Lemma 6.1
 with $a=j\alpha$, each inner sum is $o(L)$ uniformly in $t$. Hence $\limsup_L\varepsilon(L)\le(2+3+1)\cdot2\eta=12\eta$ for every $\eta$. $\square$
 
 *Remark.* Linear Bohr sets $\{n:\{n\alpha\}<\beta\}$ do not satisfy the hypothesis of Theorem 6: the sum has peaks of size
@@ -539,7 +539,7 @@ $\asymp L$ at $t\in2\pi\alpha\mathbb Z$. I do not know whether they are quasi-Co
 **Settled (positive answer to Problem 5):**
 - every $\Lambda$ that is not quasi-Cohen, for every compact abelian $G$ (Corollary 1.1). This rests on Theorem 1,
   which is known in substance (Lefevre-Li 2001). What is new here is reading it as a reduction of Problem 5;
-- all radial $\Lambda$ in the Cantor group, and in $\{-1,1\}^I$ for any infinite $I$ (Theorem 3, Remark 3.6), including sets such as $\lvert S\rvert\equiv0\bmod3$ (Example 2.5), to
+- all radial $\Lambda$ in the Cantor group, and in $\{-1,1\}^I$ for any infinite $I$ (Theorem 3, Remark 3.6), including sets such as $\lvert S\rvert\equiv0\bmod3$ (Example 2.4), to
   which the $c_0$ argument of Lemma 3.4 does not apply and where the obstruction used is "not quasi-Cohen". In this
   class, GT, complementation and membership in the coset ring coincide. I did not find Theorem 3 in the literature I
   could access;
