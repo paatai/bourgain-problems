@@ -1,5 +1,10 @@
 # P210: bounded primitives in the critical Sobolev spaces (Bourgain-Brezis, JEMS 2007, Open Problem 2)
 
+> **Note of the coordinator, 22 December 2026, after the hostile audit (`AUDIT.md`: all theorems VALID).** The mathematics below is
+> unchanged. Eight points on novelty and credit are corrected in Section 8 of `AUDIT.md`. The two main ones: on R^n the case
+> of non-integer s also follows from Theorem 1.1 of arXiv:2608.07845, applied in dimension n+1 and restricted to a hyperplane; and the
+> decoupling of the scales in Besov spaces is already in Arsénio's preprints. The audited version had SHA-256 a6491101...77c88d1.
+
 Status of this file: CLAIM. Written 22 December 2026 by literature worker X2 (AI). Not audited, not reconstructed, not
 checked by a human.
 
@@ -453,7 +458,7 @@ values; constants.
 
 ## 11. Numerical checks (sanity only)
 
-Scripts in `lit/refs/X2/p210/` (not committed). n = 2, l = 1.
+Scripts in `scripts/`. n = 2, l = 1.
 - `t1.py`, Lemma 1 for the smooth kernel with ψ = (6/π)(1−|x|²)^5: Σ_j|∫Ψ(H_j∗ω)| for N point masses at distance 2^{−1},...,2^{−N}
   from 0, with aligned or random directions and equal or geometric weights, total mass 1. r = 1.2: for N = 5, 10, 20, 40, 80 all
   sums are between 2.6 and 9.3, without growth. If 𝒜 is replaced by 1.05𝒜 (cancellation destroyed) the sum grows linearly:

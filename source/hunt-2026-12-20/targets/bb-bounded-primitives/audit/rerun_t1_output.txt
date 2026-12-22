@@ -1,0 +1,30 @@
+r 1.2 c_A 0.76308 lower bound (l/n)^r 0.43528
+  N 5 equal [np.float64(6.937), np.float64(3.35), np.float64(9.219), np.float64(8.361)] geometric [np.float64(6.441), np.float64(3.508), np.float64(9.235), np.float64(8.359)] | control A*1.05: 8.994
+  N 10 equal [np.float64(5.984), np.float64(8.364), np.float64(8.037), np.float64(3.121)] geometric [np.float64(7.01), np.float64(8.715), np.float64(8.942), np.float64(2.681)] | control A*1.05: 10.12
+  N 20 equal [np.float64(5.211), np.float64(4.794), np.float64(7.148), np.float64(3.149)] geometric [np.float64(6.296), np.float64(5.692), np.float64(9.058), np.float64(3.904)] | control A*1.05: 14.032
+  N 40 equal [np.float64(6.115), np.float64(4.62), np.float64(6.489), np.float64(6.064)] geometric [np.float64(6.384), np.float64(4.39), np.float64(8.802), np.float64(4.2)] | control A*1.05: 23.836
+  N 80 equal [np.float64(6.312), np.float64(4.658), np.float64(6.198), np.float64(4.625)] geometric [np.float64(6.388), np.float64(5.409), np.float64(8.789), np.float64(5.684)] | control A*1.05: 45.077
+r 1.5 c_A 0.66807 lower bound (l/n)^r 0.35355
+  N 5 equal [np.float64(11.987), np.float64(5.778), np.float64(18.311), np.float64(12.758)] geometric [np.float64(11.333), np.float64(5.924), np.float64(18.758), np.float64(13.082)] | control A*1.05: 14.11
+  N 10 equal [np.float64(11.216), np.float64(13.745), np.float64(15.472), np.float64(3.972)] geometric [np.float64(12.507), np.float64(13.975), np.float64(17.397), np.float64(2.848)] | control A*1.05: 15.981
+  N 20 equal [np.float64(10.304), np.float64(4.943), np.float64(13.268), np.float64(3.365)] geometric [np.float64(11.92), np.float64(6.439), np.float64(16.908), np.float64(4.832)] | control A*1.05: 23.728
+  N 40 equal [np.float64(11.226), np.float64(6.292), np.float64(11.768), np.float64(6.571)] geometric [np.float64(11.92), np.float64(5.761), np.float64(16.437), np.float64(4.614)] | control A*1.05: 40.339
+  N 80 equal [np.float64(11.231), np.float64(4.807), np.float64(11.399), np.float64(5.372)] geometric [np.float64(11.922), np.float64(7.57), np.float64(16.397), np.float64(8.912)] | control A*1.05: 75.85
+r 2.0 c_A 0.5 lower bound (l/n)^r 0.25
+  N 5 equal [np.float64(30.19), np.float64(15.492), np.float64(58.619), np.float64(24.095)] geometric [np.float64(29.62), np.float64(15.804), np.float64(61.66), np.float64(25.82)] | control A*1.05: 32.745
+  N 10 equal [np.float64(32.107), np.float64(31.174), np.float64(47.279), np.float64(6.728)] geometric [np.float64(33.23), np.float64(30.027), np.float64(54.237), np.float64(4.569)] | control A*1.05: 40.48
+  N 20 equal [np.float64(31.717), np.float64(4.729), np.float64(39.708), np.float64(4.663)] geometric [np.float64(34.081), np.float64(7.439), np.float64(50.927), np.float64(7.538)] | control A*1.05: 66.337
+  N 40 equal [np.float64(33.813), np.float64(10.503), np.float64(34.925), np.float64(7.466)] geometric [np.float64(34.486), np.float64(9.394), np.float64(49.408), np.float64(5.585)] | control A*1.05: 111.464
+  N 80 equal [np.float64(33.399), np.float64(5.421), np.float64(33.75), np.float64(7.218)] geometric [np.float64(34.539), np.float64(13.666), np.float64(49.231), np.float64(18.899)] | control A*1.05: 203.425
+r 3.0 c_A 0.23677 lower bound (l/n)^r 0.125
+  N 5 equal [np.float64(252.272), np.float64(117.296), np.float64(667.928), np.float64(82.66)] geometric [np.float64(256.143), np.float64(122.288), np.float64(706.681), np.float64(92.864)] | control A*1.05: 258.885
+  N 10 equal [np.float64(296.674), np.float64(176.723), np.float64(537.33), np.float64(31.53)] geometric [np.float64(283.338), np.float64(143.149), np.float64(622.041), np.float64(28.429)] | control A*1.05: 345.666
+  N 20 equal [np.float64(329.651), np.float64(4.902), np.float64(445.514), np.float64(11.087)] geometric [np.float64(311.883), np.float64(9.503), np.float64(574.348), np.float64(20.099)] | control A*1.05: 610.74
+  N 40 equal [np.float64(359.592), np.float64(31.321), np.float64(389.154), np.float64(10.641)] geometric [np.float64(322.636), np.float64(27.904), np.float64(556.87), np.float64(13.83)] | control A*1.05: 1027.248
+  N 80 equal [np.float64(367.82), np.float64(7.998), np.float64(369.194), np.float64(14.118)] geometric [np.float64(324.004), np.float64(42.452), np.float64(554.707), np.float64(78.971)] | control A*1.05: 1791.703
+r 6.0 c_A 0.02138 lower bound (l/n)^r 0.01562
+  N 5 equal [np.float64(513507.402), np.float64(20290.516), np.float64(1815436.11), np.float64(6100.001)] geometric [np.float64(506926.544), np.float64(21042.451), np.float64(1839271.786), np.float64(7504.16)] | control A*1.05: 421666.602
+  N 10 equal [np.float64(629956.088), np.float64(62353.276), np.float64(1746357.806), np.float64(2661.044)] geometric [np.float64(579090.381), np.float64(27407.473), np.float64(1870600.254), np.float64(5259.968)] | control A*1.05: 575474.499
+  N 20 equal [np.float64(782599.696), np.float64(14.818), np.float64(1494417.119), np.float64(93.585)] geometric [np.float64(657058.105), np.float64(37.476), np.float64(1821339.417), np.float64(320.251)] | control A*1.05: 879808.76
+  N 40 equal [np.float64(871134.095), np.float64(1453.76), np.float64(1234325.654), np.float64(65.889)] geometric [np.float64(689982.391), np.float64(1679.725), np.float64(1790875.264), np.float64(1160.213)] | control A*1.05: 1574451.03
+  N 80 equal [np.float64(935130.935), np.float64(50.784), np.float64(1065075.528), np.float64(192.495)] geometric [np.float64(694221.485), np.float64(1005.602), np.float64(1786613.011), np.float64(5205.824)] | control A*1.05: 2750451.9
