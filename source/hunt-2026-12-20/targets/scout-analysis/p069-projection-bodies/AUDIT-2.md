@@ -7,6 +7,8 @@ Audited file: `CONSTRUCTOR-2-revolution.md` (365 lines, md5 `d799c8aa4f697f2be5a
 `check_revolution.py` and `check_revolution.out`. The first part, `CONSTRUCTOR.md`, was not audited. Equation numbers and step
 numbers are those of the claim. Line numbers refer to the audited file. My scripts and their outputs are in `audit-2/`.
 
+Section 9 (added at 14:20 UTC) is the audit of the finished paper `papers/p069-iterated-projection-bodies.tex`. Sections 0–8 are about the earlier text.
+
 ## 0. Result
 
 **Theorems 1, 2 and 3: each VALID WITH MINOR FIXES.** I found no mathematical error. I checked the whole proof by hand, line by
@@ -372,3 +374,235 @@ centrally symmetric planar bodies and Euclidean balls.
 - The sentence in lines 6–7 that Theorem 3 contains Theorem 1 of the first part; `CONSTRUCTOR.md` was outside my task. N108 also contains
   the product formula and the first-order instability of the cylinder, so it probably matters for the credit in the first part too.
 - Numerics for bodies cover only n = 3 and n = 4 (the author's script also n = 5). For n ≥ 6 the check is by hand.
+
+## 9. Final paper
+
+Added on 22 December 2026, 14:20 UTC. AI-generated report by the same AI referee. The paper is AI-generated too.
+
+Audited: `papers/p069-iterated-projection-bodies.tex` (699 lines, md5 `abf1987898ccfe8444eec260a1a291b9`), the PDF (16 pages, md5
+`547945fb1d5dee4737fa6a605a7257a5`), both of 13:39 UTC, and `SHEET-PAPER.md` (md5 `eed48796f173b2f0fb72e51d095d0f49`). Theorem, lemma and
+equation numbers in this section are those of the PDF, line numbers those of the tex file. For this section I also read `BLIND.md`,
+`BLIND-2-revolution.md`, `AUDIT.md` and the statements in `CONSTRUCTOR.md`.
+
+### 9.0 Verdict
+
+**VALID WITH MINOR FIXES. I found no mathematical error.** I read every proof twice, line by line, and recomputed every formula by hand. The new
+proof that no orbit converges to the cylinder (Proposition 14 with Lemma 15) is correct for every n ≥ 3. Theorem 1 follows from Theorem 3. All fixes
+concern the text: six are needed (P1–P6), six are optional (O1–O6). The problem stays OPEN; the paper is partial progress.
+
+The three most serious points, none of them in a proof:
+
+1. *Provenance is not exact about the new proof (P3).* It says that only for n ≥ 4 inequality and proof are new. For n = 3 the *inequality* is that
+   of `BLIND.md`, but the *proof* printed in the paper is new for n = 3 too. `BLIND.md` proves it with the nearest-point map of a disc and an
+   integral over the circle, not with Lemma 15.
+2. *The novelty sentence is too wide for n = 3 (P1).* Theorem F of N108 has special cases of the strictly convex case. The paper says so one
+   paragraph earlier, but not in the sentence "New here".
+3. *"No mathematical error was found" (P5) is not exact for the first part.* `AUDIT.md`, items 27 and 29, found a false remark (n = 1) and a wrong
+   fourth decimal. Both were outside the proofs.
+
+### 9.1 Step-by-step check
+
+1. **Section 1, n = 2.** OK. For K = −K ⊂ R², ΠK is K turned by π/2 and doubled.
+2. **(1.2) and the equivalence for polytopes.** OK. First arrow: Lemma 5 with i = 1. Second arrow: Π^{2k}(λB_X) = λ^{(n−1)^{2k}}·const·B_X. The third
+   property (Π(B_X) is a linear image of B_X) follows from (W2) by (7.1) and n = 2.
+3. **Lemma 4.** OK, all determinant factors recomputed. (b) also gives continuity for bodies that do not contain 0, because Π is translation invariant.
+4. **Lemma 5.** OK, for every n ≥ 2 and every i ≥ 1. The constant c = |ΠK|/|K| and v = 0 are justified.
+5. **Reduction to profiles (Section 3.1).** OK. The ellipsoids in 𝒮 are exactly the bodies Δ_{s,t}B, the cylinders in 𝒮 exactly the bodies Δ_{s,t}C. For m = 2 the group SO(2) has no
+   invariant quadratic form on R² other than multiples of |y|², so the statement on ellipsoids holds for n = 3 too. The profile is continuous at the end point a.
+6. **(3.1), (3.2), Lemma 6.** OK. For m = 2 the density of U is unbounded, but integrable; (3.1) holds.
+7. **Lemma 7.** OK. (a) is duality for the concave function R_K on the open interval |t| < κ_m; the minimum is attained. (c) needs |F| = 0, and says so.
+   (d) H'(0±) = ±|F|.
+8. **Lemma 8.** OK. (a) needs m ≥ 2 (great subspheres have σ-measure 0). (b) The face with the normal (0,1) has the radius γ|F|(γw_K)^{m−1}.
+9. **Proposition 9.** OK. "No flat top" is used twice: p_K > 0 almost everywhere in Step 1, and differentiability of H in Lemma 7(c). Fubini, all constants,
+   Hölder and its equality case are right. Remark 11 (32 < 32π/3) is right.
+10. **Corollary 10.** OK. There is no circle: Proposition 9 is used first with K = B, then with M = B, then with K = B again.
+11. **Proposition 12.** OK. It is the second proof from Section 3, item 14 of this report, with every step written out. m ≥ 2 is used for the point (y,0), y ⊥ e.
+12. **Theorem 2(a), (c).** OK, including the last sentence of (a) (translations). The fixed bodies of revolution are exactly ellipsoids and cylinders; this is
+    the uniqueness on which the limit argument rests.
+13. **Lemma 13.** OK. The integrand in (5.1) is 1-homogeneous in ν, so (2.1) applies and gives q(Δ_{s,t}K) = q(K). q vanishes exactly on the cylinders. The bound q ≤ 1 can be replaced by q ≤ δ < 1 (O1).
+14. **Lemma 15.** OK, see 9.2.
+15. **Proposition 14.** OK, see 9.2.
+16. **Theorem 2(b).** OK. K^s ∈ 𝒮 by uniqueness in Minkowski's theorem. K^s is not a cylinder: S_K ≤ 2S_{K^s}, the part of S_K on {ν_n = 0} is rotation
+    invariant, hence even, and the two poles have equal mass. All limit points of the normalized orbit satisfy P(Φ(K_*)) = P(K_*), so they are B or C; P(B) ≠ P(C)
+    leaves one of them; q(K_j) → 0 contradicts ψ(x) > x near 0.
+17. **Topology of the convergence.** OK. K_j → B in the Hausdorff metric gives (1−ε)B ⊂ K_j ⊂ (1+ε)B, and K_j is a linear image of Π^jK. d(Π^kK, B) is defined for
+    k ≥ 1, because Π^kK is origin-symmetric, also when K is not. The theorem does not say that Π^kK itself converges after scaling; without linear maps this would be false
+    in general (Π²Δ_{s,t}B is a multiple of Δ_{s,t}B).
+18. **Lemma 16, Theorem 3.** OK. Ω is an intersection of a decreasing sequence of compact connected sets, hence connected; Φ(Ω) = Ω uses injectivity. Both limits,
+    their direction, uniqueness and existence are right.
+19. **Theorem 1 from Theorem 3.** OK. If Π^i(B_X) were a linear image of B_X, then P(B_{X_i}) = P(B_X), but P is strictly decreasing along the orbit. Different values
+    of P give non-isometric spaces, and all values of an interval occur; so there are uncountably many. This holds for every n ≥ 3 and needs no product construction.
+20. **Section 7.** OK. (7.1) also holds for n_1 = 1 or n_2 = 1 with ΠL = [−1,1] and P(L) = 2. The last statement of Proposition 18 is right: a linear image of a body
+    of revolution other than a cylinder would have an orbit that tends to ℓ_2^n, but W_i → ℓ_2^{n_1} ⊕_∞ Y.
+21. **(4.5).** OK: for n = 3 it gives 3π²/4 = 7.402… and 8.
+22. **PDF.** 16 pages, no undefined reference, no visible layout error.
+
+### 9.2 The new proof for all n ≥ 3
+
+*By hand.* I recomputed each step.
+
+- (5.6): every index lies in m−1 pairs, and (1−x²)(1−y²) = (1−xy)² − (x−y)².
+- (5.7): the right side is affine in x_m, the left side is convex in x_m (a product of nonnegative nonincreasing affine functions), so x_m ∈ {0,1} suffices. x_m = 0 is
+  the case m−1; for x_m = 1 the right side is ∏_{j<m}(1−x_j), and the left side is this number times a number ≤ 1.
+- Step 2 of Lemma 15: G'(T) = E_m(u/T) is right, H(u) = G(u) = 0.
+- μ is a probability measure, and the mass b/w at 0 is counted correctly in (5.8) and (5.12). p < ∞ almost everywhere on (0,1).
+- (5.9) is the right derivative; (5.10) follows, because r ↦ sr + f_L(r) has its maximum only at ρ_L(s).
+- α_L ≤ 2mκ_m²a^{m−1} uses only r^{m−1} ≤ a^{m−1}. τ = mκ_mδ/a = δ/(wEU), and mδ² = EU turns 1/(τsp) into u/s.
+- Step 4: the m-th power is the integral over the product measure; Lemma 15 is applied for fixed (u_1,…,u_m).
+
+Nothing depends on n beyond m ≥ 2. mδ = (mEU)^{1/2} > 1 for every m ≥ 2; for large n it grows like (2n/π)^{1/4}.
+
+*Limit cases of the profile.* b = 0 (then μ has no mass at 0), p unbounded at r = 1, a flat top (p = 0 on (0,r_0)), and p/w > mδ on a set of positive measure (then u < 1) are all
+covered by the proof.
+
+*The inequality is sharp for every n.* If p is constant and p ≤ mδw_K ("a flat cone on a cylinder"), then q(ΠK) = ψ(q(K)) exactly. Proof: μ has the masses b/w = 1−q(K) at 0
+and q(K) at u = mδw/p ≥ 1. So ρ_L(s) = γb for s < 1/p, p_L = 0 on (0,γb) and p_L > 1/p ≥ τ on (γb,a), and Step 3 gives q(L) = δ(1−(γb/a)^m) with γb/a = b/w. So
+the factor mδ for small q cannot be improved in this inequality.
+
+### 9.3 Computations (own code, one core)
+
+`audit-2/a8_repelling.py` (output `.txt`) computes ΠK from the definition, by tangent lines whose support numbers come from the exact law of ⟨ω,e⟩, and q from (5.1). It uses none of
+(5.8)–(5.12). `audit-2/a9_key_inequality.py` (output `.txt`) tests Section 4.
+
+| test | dimensions | result |
+|---|---|---|
+| Lemma 15 and (5.6), random and extreme vectors u | m = 2, 3, 4, 5, 6, 8, 11, 16, 25, 50, 100, 300, 1000; up to 1200 vectors each | right side / left side ≥ 1 in every case; equality for m = 2, u_1 = u_2 (difference −1.3e−15, rounding) |
+| Proposition 14, random profiles including double cones, flat tops, thin rims, very flat and very steep parts | n = 3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 100, 300, 1000; 1500 bodies (n = 3) to 120 bodies (n = 1000) | smallest q(ΠK)/ψ(q(K)) = 1.0000000; largest q = δ |
+| Proposition 14 by direct geometry (`revbody.py`, 32000 normals) | n = 3, 4 | smallest ratio 0.999995 and 0.999997 (discretization, at the equality cases) |
+| the family with equality | n = 3, 4, 5, 10, 30, 100, 1000 | ratio − 1 at most 1.1e−11 for p/w ≤ mδ, larger than 0 beyond (n = 3: 0.029 at 1.05mδ, 0.20 at 1.5mδ) |
+| orbits that start near the cylinder, q_0 ≈ 1e−4 | n = 3, 4, 5, 6, 10, 20, 50 | q grows in each step by at least the factor mδ, up to grid error, as long as it is small, and tends to q(ball) |
+| Lemma 7(a) against boundary points of ΠM | n = 3, 4, 6, 10, 20, 50 | relative difference at most 8.2e−5 |
+| (4.1) with K = B, 250 random M | n = 3, 4, 5, 8, 13, 20, 30, 50, 100 | smallest left side / right side 1.0000002; for M = polygon approximation of B it is 1 + 1e−6 or less |
+| (4.1) with K = C, M = double cone | n = 3, 4, 6, 10 | 0.95493 = 3/π, 0.88889, 0.82286, 0.77355: (4.1) fails, as Remark 11 says |
+| Lemma 8(b) and (4.6), random K with a flat top | n = 3, 4, 6, 10 | face radius / half-height agrees with γr_0^m/a; a > γr_0^{m−1}f(0) in every case |
+
+Values: mδ = 1.128 (n = 3), 1.225 (4), 1.303 (5), 1.569 (10), 2.821 (100), 5.022 (1000).
+
+### 9.4 Quotations and credits
+
+- **Bourgain–Lindenstrauss.** The quotation agrees with the text layer of the preprint; the k-fold display is not readable there, and I compared it with the problem sheet. (W1)–(W3), (1.9), Theorem 1
+  and Minkowski's theorem are at the cited places. The preprint calls (i)–(v) "examples", not remarks (O4).
+- **Weil.** The paper says that it knows his work only through others. This is honest. The question from the AIM list is quoted correctly.
+- **Schneider.** Quoted through Saroglou–Zvavitch, §1, where inequality and equality case are stated. OK.
+- **Saroglou–Zvavitch.** Theorem 1.1 and the sentence "It seems more plausible, however, …" are quoted correctly.
+- **Ivaki.** His theorem is about a C²(S^{n−1})-neighbourhood of the ball. "Near the ball" should say in which sense (P6).
+- **Saroglou 2015, Theorem A; Milman–Shabelman–Yehudayoff, §9.2.** OK.
+- **Mielke-Sulz, Dorrek.** The credit for Petty's inequality is right; the proof of Mielke-Sulz does end with Hölder's inequality. Dorrek's page announces the result.
+- **N108.** Theorems A, C, F, Proposition D, §§1.3, 3.2, 6.9 are summarized correctly.
+- **Bibliography.** Volume, year and pages of BL88, MSY25, OS21, Or23, Sa15 and the DOI of BO24 agree with Crossref; Iv18, SZ17, Sc87, We71 agree with the bibliography of Mielke-Sulz. The DOI of CFLXX26 in the paper (…435) is the one in Gardner's update, version 3.0; the link in Section 5.2 of this report has …434.
+- **"As far as we know".** After my search of this morning (Section 5) and two more web searches at 14:15 UTC I know of no earlier source for Theorem 1, Theorem 3, Theorem 2(b), or Theorem 2(a) for n ≥ 4.
+
+### 9.5 Provenance
+
+- "Each part passed two checks": right (`AUDIT.md`, `AUDIT-2.md` Sections 0–8, `BLIND.md`, `BLIND-2-revolution.md`).
+- The statements of the two blind reconstructions are described correctly. Theorem 2(c), the last sentence of Theorem 2(a), and uniqueness and monotonicity in Theorem 3 were not part of them.
+- The differences from the audited texts are described correctly, with the exception in 9.0, point 1.
+- This section is the first check of Proposition 14 for n ≥ 4, of the printed proof for n = 3, and of Lemma 15.
+
+### 9.6 Fixes with exact wording
+
+**P1. Section 1.3, line 133.** Old:
+
+```latex
+and Theorem~\ref{thm:rev}(a) for all $n\ge4$ and, for $n=3$, in the strictly convex case.
+```
+
+New:
+
+```latex
+and Theorem~\ref{thm:rev}(a) for all $n\ge4$ and, for $n=3$, in the strictly convex case, apart from the special cases in \cite[Theorem~F]{N108}.
+```
+
+**P2. Provenance, line 653.** The first part had a two-sided orbit of spaces, not uncountably many spaces. Old:
+
+```latex
+The first part contained Theorem~\ref{thm:main}, with another proof, and the results of Section~\ref{sec:general};
+```
+
+New:
+
+```latex
+The first part contained a version of Theorem~\ref{thm:main} (described below), with another proof, and the results of Section~\ref{sec:general};
+```
+
+**P3. Provenance, line 659.** Old:
+
+```latex
+For $n=3$ the inequality of Proposition~\ref{prop:repel} is the explicit inequality of the blind reconstruction of the first part. For $n\ge4$ the inequality and its proof, with Lemma~\ref{lem:elementary}, were found while this paper was written, and they were not part of the checks described above. Propositions~\ref{prop:min} and~\ref{prop:repel} and Lemma~\ref{lem:elementary} were also tested numerically in low dimensions; the proofs do not depend on this.
+```
+
+New:
+
+```latex
+For $n=3$ the inequality of Proposition~\ref{prop:repel} is the explicit inequality of the blind reconstruction of the first part, which proves it in another way. The inequality for $n\ge4$ and, for all $n\ge3$, the proof given here, with Lemma~\ref{lem:elementary}, were found while this paper was written, and they were not part of the checks described above. After that the AI agent that had audited the second part checked a first version of the complete paper, including this proof. It found no mathematical error, and the corrections of the text that it asked for are included. Propositions~\ref{prop:min} and~\ref{prop:repel} and Lemma~\ref{lem:elementary} were also tested numerically, the last two in several dimensions up to $1000$; the proofs do not depend on this.
+```
+
+**P4. `SHEET-PAPER.md`.** Two changes. (a) Old:
+
+```latex
+for \(n\ge4\) it was found while the paper was written, and it has not yet been checked by another agent.
+```
+
+New:
+
+```latex
+for \(n\ge4\) it was found while the paper was written. The AI agent that had audited the second part then checked the complete paper, including this proof, and found no mathematical error.
+```
+
+(b) Theorem 2(c) and some additions to Theorems 2(a) and 3 were not in the statements of the blind reconstructions. Old: `Theorems 1 to 3 passed hostile audits and blind reconstructions by other AI agents.`
+New: `The main statements of Theorems 1 to 3 passed hostile audits and blind reconstructions by other AI agents.`
+
+**P5. Provenance, line 655.** Old:
+
+```latex
+No mathematical error was found, and the result was in both cases ``valid with minor fixes''. The fixes concern the wording, the scope and the credits, and they are included here.
+```
+
+New:
+
+```latex
+No error was found in the proofs, and the result was in both cases ``valid with minor fixes''. The fixes concern the wording, the scope, the credits, one false remark on the case $n=1$ and one numerical value. They are included here, or the passage is omitted.
+```
+
+**P6. Section 1.3, line 125.** Old:
+
+```latex
+Near the ball only ellipsoids occur (Saroglou and Zvavitch \cite{SZ17}, Ivaki \cite{Iv18}).
+```
+
+New:
+
+```latex
+Near the ball only ellipsoids occur, where ``near'' means that a linear image of $K$ has a surface area measure with a density close to $1$ (Saroglou and Zvavitch \cite[Theorem~1.1]{SZ17}) or a support function close to $1$ in $C^2(S^{n-1})$ (Ivaki \cite{Iv18}).
+```
+
+Optional:
+
+**O1. Lemma 13, line 443 and line 450.** Old: `$0\le q\le1$, and` New: `$0\le q\le\delta<1$, and`. In the proof, old:
+`Clearly $0\le q(K)\le\int|\nu'|/\alpha_K\,dS_K=1$.` New: `Clearly $0\le q(K)\le\int\delta|\nu_n|/\beta_K\,dS_K=\delta$, and $\delta<1$ because $\delta^2=\EE U/m$.`
+
+**O2. After the proof of Proposition 14, line 544.** New remark (it shifts the numbers of all later statements by one):
+
+```latex
+\begin{remark}
+Proposition~\ref{prop:repel} is sharp for every $n\ge3$. Let the slope of $K\in\cS_1$ be a constant $p>0$ with $p\le m\delta w_K$. Then $\mu$ has the mass $1-q(K)=b/w_K$ at $0$ and the mass $q(K)$ at a point $u\ge1$. So $\rho_L(s)=\gamma b$ for $s<1/p$, the slope of $L=\Pi K$ is $0$ on $(0,\gamma b)$ and larger than $1/p\ge\tau$ on $(\gamma b,a)$, and we get $q(\Pi K)=\delta\bigl(1-(\gamma b/a)^m\bigr)=\psi(q(K))$.
+\end{remark}
+```
+
+**O3. Step 2 of the proof of Proposition 14, line 512.** Old: `So $h_L$ is differentiable at $(s\theta,1)$.` New:
+`Since $h_L(\eta,1)$ depends only on $|\eta|$ and $h_L$ is $1$-homogeneous, $h_L$ is differentiable at $(s\theta,1)$.`
+
+**O4. Section 1.1, line 66.** Old: `(we quote the preprint IHES/M/88/04, \S1, Remark~(v))` New: `(we quote the preprint IHES/M/88/4, \S1, example~(v))`. The title page has
+"IHES/M/88/4", and the preprint itself says "example (iv) above". The same number is in the bibliography, line 665.
+
+**O5. After Corollary 10, line 393.** Old: `Part (a) is Petty's inequality for origin-symmetric bodies of revolution, which is due to Mielke-Sulz \cite{MS26} and Dorrek \cite{Do26}.` New:
+`Part (a) is Petty's inequality for origin-symmetric bodies of revolution. It holds for every body of revolution $K$, because $P(K)\ge P(\Pi K)\ge P(B)$ by Lemma~\ref{lem:schneider}. The inequality is due to Mielke-Sulz \cite{MS26} and Dorrek \cite{Do26}.`
+
+**O6. Section 1.4, line 142.** The use of P along the orbits is known. Old: `Since $P$ decreases along the orbit $\Pi^kK$, all limit points of the normalized orbit are solutions, that is, the ball or the cylinder.` New:
+`Since $P$ decreases along the orbit $\Pi^kK$, all limit points of the normalized orbit are solutions (this use of $P$ is known, see \cite{SZ17} and \cite[\S6.9]{N108}), that is, the ball or the cylinder.`
+
+### 9.7 What was not checked
+
+- Weil 1971, Schneider 1977/1987 and Schneider's book were not opened. The paper uses from them only what it cites through BL88 and SZ17, and proves Schneider's inequality itself.
+- Standard facts were taken as known: Aleksandrov's uniqueness theorem, Minkowski's existence theorem and inequality, Blaschke's selection theorem, weak continuity of S_K.
+- I checked the version of 13:39 UTC only. Later changes, including the wording above in its final place, are not checked.
