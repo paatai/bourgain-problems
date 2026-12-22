@@ -9,7 +9,7 @@ AI-generated audit, unrefereed, 22 December 2026.
   `328102ed9daf73ca8a10c7298c9a60a0cd59e4e4c06800f934b6f9df334deeb5`, 13:20 UTC); see Section 12. Copies are in `audit/`. Section 10 compares the versions.
 - **Audited file 2, the paper:** `papers/p168-bounded-riesz-decompositions.tex` (913 lines, SHA-256
   `37168841f4aa14d62ed64995d535a3be9e979bb17968e13cf83add762c2c7a3e`, 14:04 UTC); see Section 13. Copy: `audit/p168_paper_v1.tex`.
-  The **final version** (915 lines, SHA-256 `76733c347af25a70a1e0bdf8c0591f4dda0039401b1e591fe5f0e53a2883433a`, 15:14 UTC) is this file plus R1-R7;
+  The **final version** (915 lines, SHA-256 `68d51944f47f81855715ffd47419246b58b5ad4494f9a52f68651bac25dae8d9`, 15:57 UTC) is this file plus R1-R8;
   see Section 15. Copy: `audit/p168_paper_final.tex`.
 - **Section 14** says which statements passed both gates and which only this audit.
 - **Question:** `problems/p168-which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x/problem.tex`.
@@ -46,7 +46,7 @@ Q_α and for the main estimate of Theorem F I have separate arguments (Section 4
 | CONSTRUCTOR.md as a whole, versions 3 to 4b | **VALID WITH MINOR FIXES** | The 14 fixes (Section 7) concern novelty, credit and wording. No proof changes |
 | CONSTRUCTOR.md, **version 5** | **VALID** | All 14 fixes are entered (Section 12). No fix is open |
 | The paper of 14:04 UTC (Section 13) | **VALID WITH MINOR FIXES** | All proofs are VALID. The 7 changes R1-R7 concern credit and wording |
-| **The paper, final version** of 15:14 UTC (Section 15) | **VALID** | R1-R7 are entered, nothing else changed. One small change is recommended (R8, two sentences on an open case) |
+| **The paper, final version** of 15:57 UTC (Section 15) | **VALID** | R1-R8 are entered, nothing else changed. No change is open |
 
 **The three most serious issues** (in versions 3 to 4b; all three are corrected in version 5)
 
@@ -900,6 +900,10 @@ Spector-Stockdale-Stolyarov, Lemma 1.14; Zhang, Theorem 1.1 and Section 2; Arsé
 So the accepted public sentence (Section 9) contains two parts that passed only the audit: everything on F^s_{p,q} (with F^1_{1,q}), and that B^{1/p}_{p,1} has no strong property for p > d. "AI-generated and AI-audited" in that sentence is right for all parts. "Blind reconstruction" may be said only for the first table.
 
 ## 15. Final comparison (22 December 2026, 15:20-15:40 UTC)
+
+**Update, 16:05 UTC: S5, R8 entered. Everything agrees, and no change is open. The final paper is VALID and certified in this version.** The text below the next two lines is from 15:40 UTC.
+Paper: .tex `68d51944...` is byte for byte `audit/p168_paper_v1.tex` plus R1-R8 (copy: `audit/p168_paper_final.tex`); .pdf `5b0e0350...` is built from it, 22 pages, no warning.
+Sheet: `problem.tex` `65b90ac6...`, `problem.pdf` `77392fef...` (built from it, 5 pages) and `SHEET-TEXT.md` `d9fb322f...`: the only change since 15:40 UTC is S5. `NOTE.md` `fe1b841d...`: only the exception in l. 15 is new.
 
 **The final paper is VALID and certified.** One small change is recommended (R8), in two sentences on an open case.
 **The sheet is right after the changes S1-S4.** They were entered at 15:36 UTC, while I was finishing this section. One small change is still open (S5, the same point as R8). No theorem, no label and no public sentence changes.

@@ -834,3 +834,16 @@
   hostile auditor (bc-00b863c3) and two blind workers (bc-ec1c17d9 with a hint, bc-3565b5c6 without) started at 16:20
   UTC; a short note is being written. The second audits of P010, P141 and of Theorem 2 of P003 have first verdicts
   VALID; for the last one there is also a derivation in Lean 4 from Rosenthal's theorem.
+- 2026-12-22 08:24 PT: P218: two more blind reconstructions are complete and saved word for word. `BLIND6.md` (agent
+  with the statement of Theorem A and one line of hint): (a)-(d) RECONSTRUCTED for all p, with the frequencies as
+  parameters and the potentials at the excited sites as counterterms, one contraction per stage; so Theorem A now has
+  two reconstructions, one without and one with the hint, and two audits. `BLIND7-B.md` (agent with the statement of
+  Theorem D only, no hint): (i)-(v) RECONSTRUCTED, (i) with the exponent 1/2 instead of 1/8; the version with 1/2 has
+  not been audited. Both texts were read by the coordinator; no error was noticed.
+- 2026-12-22 08:24 PT: P003: the blind reconstruction of Theorem 2 without a hint is complete (`basis-rnp/BLIND-B.md`,
+  basis constant 1202, by a tree of averages and l^1-leaves that are chosen last; Bourgain's theorem on
+  finite-dimensional decompositions is not used). It was read completely by the coordinator; no error was found.
+  Theorem 2 now has two reconstructions, one with a hint of one line (`BLIND-B2.md`) and one without.
+- 2026-12-22 08:24 PT: P185: the blind reconstruction of the statement on the Lyapunov exponent of the skew-shift near
+  the edges of the spectrum was stopped by the platform under its usage policy. It is not repeated and not handed on.
+  The result can be recorded as "audit only" at best.
