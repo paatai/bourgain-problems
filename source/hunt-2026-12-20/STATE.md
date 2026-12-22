@@ -67,6 +67,10 @@ RUNNING
 ### Queue
 - P372 GREEN at assembly (both gates passed): paper PDF with F1-F4 applied, project_status `solved`, recorded_results,
   our_progress; credit Eriksson's earlier independent claim if X5 confirms it; then P368 (note part) and P369 texts.
+- P372 PRIORITY: Eriksson, AIRR ARR-2026-7PS6KN0T34826TC6 v1 (15 Dec 2026) proves both statements with better constants,
+  six days before ours. Read at the source by the coordinator and by X5 (no gap). Paper writer told to present ours as a
+  second, independent proof. Disk: YELLOW (literature solution, credit Eriksson; independent proof by this project
+  audited and blind-reconstructed). X5's P372 comparison goes to lit/X5.md.
 - P370, P371: blinds running; audits: P370 (Eriksson's paper) running; P371 CONSTRUCTOR2.md needs a hostile audit when
   its worker reports (Theorem 1 mainly; credit Eriksson).
 - P210: when X2's claim file is ready: hostile audit (same VM) + blind reconstruction (cloud VM).

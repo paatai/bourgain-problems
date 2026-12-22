@@ -519,3 +519,13 @@
   PLATFORM (usage policy), not continued by order of Paata Ivanisvili: X1 (new sources since 19 December, partial), X3
   (forward citations, number theory and combinatorics), P246 audit, P286+P287 second reader, P363 second reader (P256
   finished before the stop), discrete scout.
+- 2026-12-21 22:08 PT: ### 21 December 2026, 22:25 PT (22 December 06:25 UTC): P372 was answered by Eriksson on 15
+  December - X5 (interim): L. Eriksson, "Three Is the Sharp Tensor Threshold for Rademacher-Sidon Systems
+  (Bourgain-Lewko Note p. 1349)", AIRR ARR-2026-7PS6KN0T34826TC6, v1, 15 December 2026 (not peer reviewed), proves
+  both cases of P372: RS implies that the k-fold tensor is Sidon for every k >= 3, and a system with values in {-1, 1}
+  that is RS and whose tensor square is not Sidon. The constants are better than ours. X5 checked every step; I read
+  the theorem and the proof at the source. - Our proof (21 December, audited, two blind reconstructions) was found
+  without knowledge of it. Priority is his. P372 is therefore a literature solution (yellow), with our proof recorded
+  as a second, independent one. - AUDIT.md section 5 of `targets/rs-tensor` carries a note that its literature
+  statement is out of date. - Blind reconstructions started for P370 and P371 (cloud VMs). The second P246 audit was
+  stopped by me and stays stopped.

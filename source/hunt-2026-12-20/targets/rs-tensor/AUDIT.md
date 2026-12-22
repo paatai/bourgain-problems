@@ -234,6 +234,14 @@ not to the audit.
 
 ## 5. Literature check (22 December 2026)
 
+> **Coordinator's note, 22 December 2026, 06:20 UTC. This section is out of date on the main point.** L. Eriksson,
+> "Three Is the Sharp Tensor Threshold for Rademacher-Sidon Systems (Bourgain-Lewko Note p. 1349)", AIRR working paper
+> ARR-2026-7PS6KN0T34826TC6, v1, deposited 15 December 2026, 16:11:59 UTC (not peer reviewed),
+> https://airr.science/papers/ARR-2026-7PS6KN0T34826TC6/, proves both cases: S_k(a) >= gamma^3 A/(8 M^k) for every
+> k >= 3, and one system with values in {-1, 1}, gamma = 7/64, whose tensor square is not Sidon (blocks of 2n functions
+> with (2n)^{-1/2} <= inf S_2/A <= 72 n^{-1/2}). I read the theorem and the proof at the source; reader X5 re-derived
+> every step (lit/X5.md). Priority is Eriksson's. The hunt's proof of 21 December was found without knowledge of it.
+
 **No published or posted answer to either case found.**
 
 Statements that the question is open, read at the source:
