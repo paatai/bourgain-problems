@@ -1,0 +1,12 @@
+digits 60  trials per kind 150
+AD matrix against circle averages of the definition: max relative deviation 8.5e-25
+generic                                  min mu 317.776     min|z|*lam_min 233.1       min L_sqrtA ratio 0.079494   max L_sqrtE ratio 21.788     min E/m 0.60221
+near cone                                min mu 50433.9     min|z|*lam_min 0.01763     min L_sqrtA ratio 12.597     max L_sqrtE ratio 24.0       min E/m 0.97848
+near cone, equal angles                  min mu 6500.43     min|z|*lam_min 0.05982     min L_sqrtA ratio 1.6296     max L_sqrtE ratio 24.0       min E/m 0.66993
+near coordinate planes                   min mu 304.267     min|z|*lam_min 58.4        min L_sqrtA ratio 0.076114   max L_sqrtE ratio 19.722     min E/m 0.60013
+one bad small coordinate                 min mu 357.551     min|z|*lam_min 0.2193      min L_sqrtA ratio 0.089434   max L_sqrtE ratio 23.998     min E/m 0.62765
+A close to m/4                           min mu 2364.0      min|z|*lam_min 325.1       min L_sqrtA ratio 0.59233    max L_sqrtE ratio 20.104     min E/m 0.6
+negative cone                            min mu 302.859     min|z|*lam_min 751.2       min L_sqrtA ratio 0.075761   max L_sqrtE ratio 1.5617     min E/m 9.7248
+mixed: part on the cone, part negative   min mu 302.859     min|z|*lam_min 0.2788      min L_sqrtA ratio 0.075761   max L_sqrtE ratio 20.809     min E/m 0.97916
+imaginary axis                           min mu 376.215     min|z|*lam_min 236.3       min L_sqrtA ratio 0.094103   max L_sqrtE ratio 18.875     min E/m 0.70074
+ALL: min mu = 302.859 (claimed >= 9.8479), min |z| lam_min = 0.0176332, ratio1 >= 0.0757614 (claim 0.06186), ratio2 <= 24.0 (claim 237.59), E/m >= 0.6 (claim 1/2)

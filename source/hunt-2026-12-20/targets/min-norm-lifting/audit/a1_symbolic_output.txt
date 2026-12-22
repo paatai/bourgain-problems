@@ -1,0 +1,14 @@
+A1  d phi/d zeta  - claimed                    : 0
+A2  |d phi|^2 - (r^2/4)(1-c)(5-3c)             : 0
+A3  d dbar phi - (4-3c)/4                      : 0
+A4  (1-c)(5-3c)/(4-3c) - (1-c)(2 - 3(1-c)/(4-3c)) : 0
+A5  2(1-c)-(3/7)(1-c)^2 - (1-c)(5-3c)/(4-3c) =  -9*(c - 1)**2*(c + 1)/(7*(3*c - 4))   (>= 0 on [-1,1])
+A6  cos(2th) - (1 - 4(1-c)) =  2*(c - 1)**2   (= 2(1-c)^2 >= 0)
+A7  m/2 - 4A + 8A^2/m - (8/m)(A-m/4)^2         : 0
+B   N = 1: 40 exact rational points, failures: 0
+B   N = 2: 40 exact rational points, failures: 0
+B   N = 3: 25 exact rational points, failures: 0
+C1  (4000 sqrt(3)/28)^2 = 3000000/49 = 61224.4898  >  (168 sqrt 2)^2 = 56448 : True
+C2  3/28 * 3^(-1/2) = sqrt(3)/28 : True
+C3  336/(2 (1/2)^(1/2)) = 168 sqrt 2 : True
+C4  smallest C0 for which the printed chain of estimates closes: 168 sqrt2 * 28/sqrt3 = 3840.80
