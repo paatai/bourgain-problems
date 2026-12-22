@@ -1,4 +1,4 @@
-# AUDIT-SPARSE: hostile audit of the two blind proofs that the paper may print (P128, class U, sparse sequences)
+# AUDIT-SPARSE: hostile audit of two blind proofs (Parts I, II) and of the printed Section 14 (Part III) (P128, class U, sparse sequences)
 
 Auditor: AI agent bc-d8bf68b0 (not the author of any of these proofs). 22 December 2026, begun 19:43 UTC (machine clock). No human has checked the proofs or this report. My verdicts on our own first proofs of Theorems F, G, H (`AUDIT-F.md`, `AUDIT-GH.md`) were final before I opened any blind file.
 
@@ -6,6 +6,7 @@ Auditor: AI agent bc-d8bf68b0 (not the author of any of these proofs). 22 Decemb
 - `BLIND-GH-2-frozen.md`, sha256 `65ebee09d629d5c5412d0eb6cd3ac43f8fa1d916e89da55ebe6f5bc59771b563` (audited: Sections 3–7, remark 10(c); read: the rest);
 - `BLIND-GH-1-frozen.md`, sha256 `b5b98bbd4a47882e6de3cfa47677fe5adc516655e7a9c719617d3faf973d59c0` (comparison only);
 - `BLIND-F-1-frozen.md`, sha256 `4c0adb1b5880da0875e9fa54ad99988881469550b7789a9350ff588b722d7f3f` (Part II).
+- `SECTION14-frozen.tex`, sha256 `ef7205b347cdd868e22793710674eb9e530e9ab01ff295afb34a935613faa51f` (Part III; the text of the paper that was sent for the audit).
 
 The space J_E and the class U in these files are the ones of the paper: J_E in Section 2, and Lemma `lem:reform`(b), "E ∈ U iff Φ ↦ Re Φ|\_E is injective on J_E".
 
@@ -211,3 +212,150 @@ New: "Let L_0 and the sequence (e_m) be given. "For all E with sufficiently sepa
 - `s3_f1.py`, part (1), is a first version of this test. It is weaker: the old gap is symmetric there, and |Φ_0| ≤ 2ρ on F_{3δ} is violated.
 - `s3_f1.py`, part (3): solutions of (R) with start 60 at i = 10, up to i = 3·10⁵. For e_i = 0.9/i and 1/i they level off (2.4·10³ and 2.7·10⁴ at i = 3·10⁵, growing by less than 10 % after i = 10⁵); for 1.3/i, 1/i+2/(i log i), i^{−1/2} and for a sequence with ΣR_i = ∞, sup i·e_i = ∞ (tiny steps counted) they are still growing at i = 3·10⁵ like a power of i or faster.
 - `s4_reduction.py`: the construction in the proof of Lemma R for seven sequences, with and without errors δ_i: no violation.
+
+# Part III. The printed Section 14, "Symmetric Cantor sets with sparse large steps"
+
+Begun 20:33 UTC (machine clock), after the coordinator's message of 20:32 UTC. I did not read Section 12 of `AUDIT.md` and exchanged nothing with the other auditor. Parts I and II are unchanged.
+
+## III.1 Object and verdict
+
+**Object.** `/home/ubuntu/work/p128-paper/v8-s3/read-S-1/p128-null-sets-uniqueness-harmonic-functions.tex`, sha256 `ef7205b347cdd868e22793710674eb9e530e9ab01ff295afb34a935613faa51f`, 2160 lines; PDF sha256 `b01dfb73479da0c8c029b7d3cbe81b059ffd579a13ba1222c5f53c5d655fb886`, 54 pages. My copy: `audit-GH/SECTION14-frozen.tex` (same hash). Section 14 is lines 1827–2102, pages 44–51. According to `diff-from-installed.txt` (sha256 `ff7726454753efd270c449d2094c6a4e00e5d6e191812744aaf10a063a9dd36e`) the only other changes against the installed version are in lines 55, 173, 196, 198, 216, 219, 224, 237–238, 2117, 2121–2123 and 2138–2146.
+
+**VALID.** I derived every step of Section 14 again and found no error and no gap. The five places that are not in the audited files are valid (III.2). In the switched passages I found no error (III.5). **The only text that must change is the gate in l. 2122.** III.6 has two recommended and four optional changes of wording; no proof depends on them.
+
+*Scope, as the text says it.* The theorem is about symmetric Cantor sets with sparse large steps. Part (a) has an explicit condition, part (b) has none. The case ε_j = 1/(j+1) stays open. This is a partial result, not a characterization of U.
+
+## III.2 The five places that only the writer had checked
+
+**1. l. 2074–2085, "Numbers": VALID.** f is convex and f(0) = 0, so f(x) ≤ x·tanh x and T_i−T_{i−1} ≤ u_iT_i with 0 < u_i < ½. T_i ≤ T_0·Π(1−u_m)^{−1}, so T_i → ∞ gives Σu_i = ∞, and μ_i → ∞. The identity μ_i−μ_{i−1} = ½u_iμ_i is exact. So t_i−t_{i−1} = f(δ_iT_i)+½δ_iμ_i·f′(δ_iT_i), and by strict convexity and μ_i > 0 this is < f(δ_iM_i). By continuity there is δ_i′ < δ_i with ρ_{i−1} < ρ_iQ_i. And ρ_i·cosh M_i ≤ e^{M_i−t_i} = e^{−μ_i/2}. The construction uses exactly this: ρ_{i−1}/Q_i+ν_i ≤ ρ_i; 2ρ_{i−1}cosh(M_i)/Q_i+ν_i ≤ 2e^{−μ_i/2}+ν_i ≤ λ_i → 0; all these numbers depend only on (δ_m). The argument works for *every* unbounded solution. It replaces condition (S) and my Lemma R (II.5) completely.
+
+**2. l. 1991–1995, end of the proof of (a): VALID.** Y_i ≤ (A+1)/R_i because log(1+√2) < 1 ≤ 1/R_i. Each of the three terms of γ_i is at most a constant C(A) times one of the two terms in the display, because q_i ≤ τ_i^{1/8} and R_{i+1} ≤ R_i. So Σγ_i < ∞ by the hypothesis with A+1. Then t_i−t_{i−1} = Y_i−Y_{i−1}−γ_i ≤ f(δ_iY_i) ≤ f(δ_it_i), because t_i ≥ Y_i > 0. The solution with T_{i_0} = t_{i_0} can be continued backwards to i = 0, because f(δ_ix) < δ_ix ≤ x/2. Comparison: x ↦ x−f(δ_ix) is increasing, so t_i ≤ T_i. Used are only δ_i ≤ ½, R_i → 0 and the condition on τ_i; neither sup iδ_i < ∞ nor ΣR_i = ∞.
+
+**3. Proposition 61, l. 1876–1891: VALID.** (a) f(x) ≥ x−log 2, so R_iT_i ≥ T−log 2·ΣR_m; this gives even T_i ≥ const/R_i. (b) The two cases are exhaustive. First case: T_i ≤ 2T_{i−1} ≤ 2ai, x_i ≤ 2aC_0, f(x_i) ≤ aC_0x_i ≤ aC_0²T_i/i ≤ T_i/(8i) because aC_0² ≤ 1/8; 1/(1−s) ≤ 1+2s for s ≤ ½; (1+1/(4i))(i−1) ≤ i; T_i = O(i^{1/4}); the sum of f(x_i) = O(i^{−3/2}) is finite. Second case: x−f(x) ≥ c·min(x,1) by concavity; the multiplication by R_{i−1} telescopes; min(x_i,1) ≥ min(a,1/C_0)·iδ_i; the double sum is right because R_i → 0.
+
+**4. Step 5 of the one-step lemma, l. 2063–2067: VALID.** On the new gaps |σ_ℓ| ≤ Ch², and ψ_ℓ ≤ 1/(δ′h′), |ψ_ℓ′| ≤ C/h′², h′ ≥ h/2. The supports are disjoint, so ‖b_1‖ ≤ Ch and ‖b_1′‖ ≤ C with C independent of n. (14.11) with s = h gives ‖b̃\_1‖ ≤ Ch(1+log(π/h)) → 0. (14.11) itself is right: by (2.3) the part with |θ−x| < s is at most (2/π)s‖w′‖ and the other part at most (2/π)‖w‖log(π/s). For the old gaps |H[b_2]| ≤ v·max|σ_ℓ| ≤ ν/4+o(1). F⁺(0) = 0 and all gap integrals are exactly 0 because Σσ_ℓ = 0. So Claim 3 of BLIND-F-1 is not needed.
+
+**5. l. 2095, l. 1918, l. 1920: VALID.**
+- *l. 2095 (fixed rule).* By induction Φ_{i−1} is a function of L_0, (δ_m), j_1,…,j_{i−1}, ε_1,…,ε_{j_{i−1}}. The threshold for n in the lemma is a function of these data, the threshold for the ε_j a function of these data and of n. There is no circle, and the list of data is the one in Theorem 60(b).
+- *l. 1918 (Remark 64(ii)).* δ_2 = ½ is allowed. The product over the steps 2^m ≤ i is 6/((M+2)(M+3)) with M = ⌊log₂i⌋, so R_i ≥ c(log(i+1))^{−2}, R_i → 0 and ΣR_i = ∞. With S_m the solution for 2/(m+3): T_{2^m}−f(δT_{2^m}) = T_{2^m−1} ≥ T_{2^{m−1}} ≥ S_{m−1} = S_m−f(δS_m), so T_{2^m} ≥ S_m.
+- *l. 1920 (Remark 64(iii)).* Στ_i < ∞ gives P_{j_i} ≥ cR_i, so j_i ≤ A/R_i if kP_k is bounded, and τ_i^{1/8}e^{j_i} → 0. But τ_i^{1/8}e^{j_i} ≥ 2^{(1−j_i)/8}e^{j_i} → ∞. In (b) the lower bounds for j_i may be enlarged; with j_i ≥ 2^i and ε_j = O(1/j) one gets Σδ_i < ∞, against R_i → 0.
+
+## III.3 The other steps of Section 14
+
+| No. | Lines | Step | Result |
+|---|---|---|---|
+| 1 | 1831–1845 | Notation, recursion (14.3) | OK. The derivative of x−f(δx) is ≥ ½, so the solution exists, is unique and increasing |
+| 2 | 1847–1853 | Theorem 60, compared with the audited statements | OK. (a) is Theorem A of BLIND-GH-2 with "all solutions are bounded" instead of (A1) and ΣR_i = ∞. (b) is Theorem 2(a) of BLIND-F-1 with "there is an unbounded solution" instead of (S). The order of the parameters is right: j_i before the ε_j with j_{i−1} < j < j_i; the bounds depend on L_0 and on the whole sequence (my fix II.6, item 1) |
+| 3 | 1855–1858 | (14.4) and the sentence with "if and only if" | OK. Both parts of τ_i are ≤ ½exp(−8i/R_i). For given L_0 and (δ_i) exactly one of (a), (b) applies |
+| 4 | 1861 | Meaning of the recursion | OK as a heuristic; "up to small errors" is said |
+| 5 | 1873 | Consequence and example | OK. i^βR_i has a positive limit, also for β > 1 |
+| 6 | 1893–1905 | Corollary 62 | OK. The product telescopes; k_i−k_{i−1} ≥ i² and k_{i−1} ≥ i² for large i in both cases; Σ(3·2^{−i²})^{1/8}e^{A(i_1+i)} < ∞. Finitely many steps change only finitely many τ_i |
+| 7 | 1907–1913 | Corollary 63 | OK. ½(i+2)²R_{i−1} = 3(i+2)/(i+1) > 3; P_k ≥ ½R_{i−1} because Σ over the small steps is ≤ ½ |
+| 8 | 1916, 1922 | Remark 64(i), (iv) | OK. sup_{l≥j}ε_l ≥ δ_i for j_{i−1} < j ≤ j_i, and (i+2)²δ_i² → 4. My correction F3 of `AUDIT-F.md` is made: nothing is claimed about Theorem 7(a), which has a majorant hypothesis |
+| 9 | 1927–1933 | Green function, (14.5)–(14.7) | OK. \|ζ\|² = sinh²u+cos²v; arcsinh(1/m) ≤ log((1+√2)/m) needs m ≤ 1; \|ζ\| ≤ 1 gives sinh u ≤ \|sin v\| |
+| 10 | 1935–1944 | Lemma 65 | OK. r < 1, so g(F/m) is continuous up to the circle \|z\| = r; B is only a Borel set |
+| 11 | 1948–1958 | Set-up, (14.8), (14.9) | OK. (1+r)/(4r) ≤ ¾ for r ≥ ½. (14.8) holds also if j_i−j_{i−1} = 1 (then τ_i = 1) |
+| 12 | 1960–1973 | m_i, Y_i, facts (1)–(3) | OK. (2): \|Ê_i\| = (1−2q_{i+1})L_0P_{j_i} exactly. (3): πq+(2/π)q² ≤ 3.31q for q ≤ ¼ |
+| 13 | 1975–1989 | (14.10) | OK. ½h_{i−1} ≤ h′ ≤ h_{i−1}; b ≤ 1; ω ≤ δ_i+2q_{i+1}+πq_i+(6/π)q_i², and π+0.48 < 4. The constant 4 is smaller than in BLIND-GH-2 and right |
+| 14 | 2001–2005 | (14.11), the sets 𝓕_j | OK |
+| 15 | 2007–2015 | Lemma 66, statement | OK. First n, then ε_{j+1},…,ε_{j+n}. In this construction the order is needed (II.8, run B) |
+| 16 | 2017–2021 | Fixed objects, (14.12) | OK. ψ_ℓ and v are chosen before d; "longer than 8d" makes the arcs I\* disjoint |
+| 17 | 2023–2036 | Step 1, (14.13)–(14.15) | OK. χ_0 = p on X_d, so also at the end arcs of I; for \|θ−c_k\| ≤ d the point θ is in I\*∩X_d. In (14.14) \|x−θ\| ≥ d/4 on the support of (1−α_k)u, and C does not depend on k |
+| 18 | 2038–2046 | Step 2, (14.16), (14.17) | OK. χ and χ_0 are 0 near the end points of the arcs of generation j. For the passage from c_k to c_J one needs that χ̃\_0 is uniformly continuous for fixed n; this is true, the text does not say it (III.6, O3) |
+| 19 | 2048–2055 | Step 3, (14.18), (14.19) | OK. G is real on the small gaps, too. δh′/2 ≤ d/4 because δ ≤ ½ |
+| 20 | 2057–2061 | Step 4 | OK. Im(FG) = 0 on E_{j+n+1} and on the small gaps, so Σσ_ℓ is the whole integral. The part of ℓ in X_{3d} has length 6d |
+| 21 | 2069 | Conclusion, (i)–(iii) | OK |
+| 22 | 2087–2093 | Construction, (14.21) | OK. Φ_0 = ciH[b] is real on E_0, Φ_0(0) = 0, the integral over T∖E_0 is 0. ν_i > 0 by (14.20) |
+| 23 | 2097–2101 | Limit | OK. First and last step in which the first alternative fails; nothing is claimed about the steps between them. Σν_i ≤ ½\|Φ_0(z_0)\|, so Φ ≠ 0. \|E\| = 0 because R_i → 0 |
+
+All my fixes from I.6 and II.6 that concern the printed parts are in the text (letters τ_i, δ_i, p_r/(2π); explicit formula in (14.4); definition of "far enough apart"; no claim of optimality; the case 1/(j+1) stays open).
+
+I looked at the pages 44–51 of the PDF: numbers of formulas and theorems are right, there is no unresolved reference and no formula that runs into the margin.
+
+## III.4 What is no longer used from the audited files
+
+From BLIND-GH-2: (A1) and Lemma 3 inside the proof of the theorem (Lemma 3 is now Proposition 61(b), without errors). From BLIND-F-1: condition (S), Section 4.1 (the sequences s_i, λ_i for ΣR_i < ∞), Claim 3 and Theorem 2(b) with (7.1)–(7.7). From II.5: Lemma R. Nothing in the printed proofs refers to these parts.
+
+## III.5 Switched passages and references
+
+- *l. 55, 173, 198, 216, 219, 224, 237:* right. They say no more than Theorem 60, Proposition 61 and the two corollaries. "As far as we know … new" (l. 216) is a statement about the literature that I did not test.
+- *l. 196:* right. For ½ ≤ β < 1 the quantity in Theorem 7(b) is comparable to i^{½−β}, so its upper limit is finite, and there is no majorant for Theorem 7(a). β < 1 is needed there because the example has ε_2 = β.
+- *l. 2117:* right. The only change is "were found after the other results on U and S_3 above" instead of "were found last".
+- *l. 2121:* what it says about the four blind agents agrees with the heads of the four files: BLIND-GH-2 and BLIND-F-2 one sentence of hint, BLIND-GH-1 only the remark on Jensen's inequality and harmonic measure, BLIND-F-1 no hint. The case i³ is in BLIND-GH-2, remark 10(c). The condition "with two auxiliary sequences" is (S) in BLIND-F-1. What it says about the seventh agent is right (`AUDIT-F.md`, `AUDIT-GH.md`, Parts I and II). I cannot confirm the sentences about the fourth and the fifth agent; I know them only from the coordinator. One thing is missing: what the hint contained (III.6, R2).
+- *[DS38]:* right. Theorem 2 there: if f is entire, |f(z)| = O(e^{λ|z|}), f real and |f| ≤ 1 on the real axis, then |f(x+iy)| ≤ cosh λy. I read this in a text version that a search service returned; AMS and Project Euclid refused the download of the PDF. R. P. Boas (Math. Scand. 4 (1956), 29–32) quotes the same inequality from this paper.
+- *[He44], [Os86]:* right as "related extremal problems". [He44] (text version, introduction and parts of Sections 2 and 7): the largest value of |f| on a circle for |f| ≤ M in a larger disc and |f| ≤ m in a smaller one; the extremal functions are rational and real on the real axis (Theorems 2.2 and 7.1). [Os86] (text version, first page): sup |f(z_0)| for |f| ≤ 1 in the disc and |f| ≤ δ on a segment; it says that Heins posed this problem and that finite Blaschke products are extremal. Neither paper is used in a proof.
+- *Data of the three references:* confirmed by Crossref; both page ranges of [Os86] (566–575 and 551–559) by Math-Net.Ru (sm1951).
+
+## III.6 Changes, exact text
+
+**Must change.** l. 2122. OLD:
+
+```
+\gate{Open: the fifth and the seventh agent compare Section~\ref{sec:sparse} in its present wording with the proofs that they have checked.}
+```
+
+NEW, for my half (the other half is for the fifth agent):
+
+```
+The seventh agent read Section~\ref{sec:sparse} in its present wording (all statements, proofs and remarks) and the passages on it in the abstract and in the introduction line by line, compared them with the two proofs that it had checked, also checked the arguments that are not contained in these proofs, and found no error.
+```
+
+This sentence is valid for the sha256 above and for the same text with changes from this list. If other lines of Section 14 or of these passages are changed, it is valid only after I have seen these lines.
+
+**Recommended.**
+
+R1. l. 1999. The overview says less than is true about χ (away from E_{j_{i−1}} it is δ′, not a sum of bumps; only for this reason the factor is close to 1 there), and "small" is not right in every step: if δ_iT_i is small, the factor on E_{j_i} can be close to 1. OLD:
+
+```
+Here $\chi$ is a sum of bumps, one in each gap of generation $j_i$, and $\delta'$ is a little smaller than $\delta_i$. This factor is close to $1$ away from $E_{j_{i-1}}$. On $E_{j_{i-1}}$ it is real and small outside the gaps of generation $j_i$, also in the gaps of the small steps.
+```
+
+NEW:
+
+```
+Here $\delta'$ is a little smaller than $\delta_i$. On $E_{j_{i-1}}$ the function $\chi$ is a sum of bumps, one in each gap of generation $j_i$, and away from $E_{j_{i-1}}$ it is equal to $\delta'$. So this factor is close to $1$ away from $E_{j_{i-1}}$. On $E_{j_{i-1}}$, outside the gaps of generation $j_i$, it is real and at most $1/\cosh(\delta'M)$ in absolute value, also in the gaps of the small steps.
+```
+
+R2. l. 2121. The text says that the proof of Theorem 60(a) comes from an agent that had seen the hint. The reader should know that this hint contained the main ideas (l. 2119 says so for the other hint). OLD:
+
+```
+In each pair one agent also saw one sentence of hint; of the other two, one saw only the remark that Jensen's inequality and harmonic measure alone do not seem to be enough.
+```
+
+NEW:
+
+```
+In each pair one agent also saw one sentence of hint. For $E\in U$ this hint named the main ideas of the first agent's proof: the comparison of the maxima $m_{i-1}$ and $m_i$, the gain because $\Phi$ is almost real above the arcs, and the recursion for $\log(1/m_i)$. Of the other two agents, one saw only the remark that Jensen's inequality and harmonic measure alone do not seem to be enough.
+```
+
+**Optional.**
+
+O1. l. 1839. That the τ_i are small is not the condition in Theorem 60(b). OLD: `are small. We show that in this case only the sequence $(\delta_i)$ decides whether $E\in U$.` NEW: `are small. We show that only the sequence $(\delta_i)$ decides whether $E\in U$ if the large steps are far enough apart and the numbers $\eps_j$ in the small steps are small enough.`
+
+O2. l. 1918, at the end, add: `Here $\sum_i\delta_i^2<\infty$, so this example is not covered by Theorem~\ref{thm:cantor}(a).`
+
+O3. l. 2042. OLD: `So we may assume that $h'\ge h/2$, and` NEW: `For fixed $n$ the function $\tilde\chi_0$ is uniformly continuous. So we may assume that $h'\ge h/2$, and`
+
+O4. l. 1946. OLD: `\cite{DS38}` NEW: `\cite[Theorem~2]{DS38}` (see III.5 for the source that I have seen).
+
+*Test.* I compiled a copy of the file with all changes of this list in a temporary folder: 54 pages, no error, no undefined reference, no overfull box.
+
+## III.7 What I have read and what I have not
+
+- *Read line by line:* Section 14 (l. 1827–2102) with all statements, proofs and remarks; the abstract, l. 55; l. 173, 196, 198, 216, 219, 224, 237; l. 2117, 2121, 2122; the three new references. *Read for definitions and quoted statements:* Theorem 4, Theorem 7, Corollary 8, (2.1), (2.3), Lemma 9, the notation of Section 8.1, Section 8.3, Example 23 and Remark 58.
+- *Not read in this round:* the proofs in the other sections. Theorem 4(a), Lemma 9 and Section 8.3 are quoted facts here.
+- *Independence.* I am not the author of any printed proof of Section 14. But the idea to replace (S) by the recursion, and the statement of Theorem 60(a) for every sequence δ_i ≤ ½, are also in my own Part II (II.5). l. 2121 says this for the recursion.
+- Everything here is AI-generated work, checked by AI agents. No human has checked Section 14 or this report.
+
+## III.8 Correction to Part I
+
+I.5, last paragraph, says "So two agents found the same mechanism independently". This is too strong. BLIND-GH-2 had the mechanism (Φ is almost real, so there is a gain) from its hint. Right is: BLIND-GH-1 found the mechanism without our proof and without this hint; BLIND-GH-2 found the proof with the Green function and the explicit condition. The verdicts do not depend on this.
+
+## III.9 Numerical tests (not part of the verdict)
+
+`audit-GH/num/p1_section14.py` (output `p1_section14.out.txt`; 27 seconds, one core, 60 digits for the recursions; two runs gave the same output).
+- Place 1: six sequences (min(½,1.5/i), 2/(i+3), ½i^{−1/2}, random numbers ≤ ½, min(½,1/i), constant ½), 40 to 300 steps: μ_i−μ_{i−1} = ½u_iμ_i, T_i(1−u_i) ≤ T_{i−1}, t_i−t_{i−1} < f(δ_iM_i) and ρ_icosh M_i ≤ e^{−μ_i/2} hold in all steps. The third inequality can be very close to an equality (difference of order e^{−2δ_iT_i}), so it has to be computed without cancellation.
+- Place 2: the same sequences with random errors γ_i of size up to 1/i²: t_i−t_{i−1} ≤ f(δ_it_i) and t_i ≤ T_i in all steps.
+- Place 3(a): R_iT_i ≥ T−log 2·ΣR_m for 2/(i+3), T = 4, 399 steps; R_i = 6/((i+2)(i+3)).
+- (14.11): 200 random trigonometric polynomials of degree at most 399, 400 values of s for each: the largest value of the left side divided by the right side is 0.40 (the proof gives ≤ 2/π = 0.64).
+- One step of the construction (F⁺ with the same correction terms) was tested in `s5_f1_unsym.py`, see II.8.

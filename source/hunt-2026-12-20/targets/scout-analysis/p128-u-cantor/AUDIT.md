@@ -758,7 +758,7 @@ In the proof of Theorem 2(a) one then takes i_0 = 1, Λ_i = 2t_i = s_i − λ_i 
 
 ## 12. Sentences on the open part, if the section "Sparse sequences" is printed
 
-**Draft of 20:15 UTC. The final version follows when the printed section is there.** The draft is for the paper version `68c9d0e1de22…` (19:23 UTC) and for `sheet-U.tex` `b3bf8835f41f…` (19:44 UTC). "Theorem S" stands for the new theorem(s) on sparse sequences.
+**Final version (20:55 UTC): the result is in 12.4.** I wrote 12.1–12.3 at 20:15 UTC, before the section was printed, for the paper version `68c9d0e1de22…` (19:23 UTC) and for `sheet-U.tex` `b3bf8835f41f…` (19:44 UTC). They are unchanged. "Theorem S" stands for the new theorem(s) on sparse sequences; these are now Theorem 60 and Corollaries 62 and 63 in Section 14.
 
 ### 12.1 What stays true
 
@@ -799,6 +799,24 @@ New: `and for a symmetric Cantor set of length zero with \(\sum_j\varepsilon_j^2
 * That for sparse sequences ΣR_i = ∞ is equivalent to E ∈ U. This needs sup i·e_i < ∞ (see 10.4), and for E ∉ U it needs "sufficiently separated".
 * That in Theorem 7(a) the condition on limsup cannot be replaced by ΣP_k = ∞. The new sets outside U do not show this, because they have no majorant (a_j) with Σa_j² < ∞. (This is fix F3 in `AUDIT-F.md`.) For Theorem 4(b) and Theorem 7(b) the sentence is right.
 
+### 12.4 Final state, for the printed Section 14
+
+Paper `ef7205b347cd…`, sheet `sheet-US.tex` `3bf5de6e8e05…` (20:32 UTC).
+
+| Point | What is printed now | Result |
+|---|---|---|
+| 12.1, items 1–3 | "We do not decide the case β = 1" (abstract, l. 195); the sentence on ε_j = O(1/j) (l. 195, 223); "together they are not sufficient" (l. 219) | still true. Item 2 is now Remark 64(iii), with a proof |
+| 12.2(a), list of the open cases | the old item is kept (l. 223), with a new sentence after it (l. 224): "Section 14 answers the question for many sets with sparse large steps, but it gives nothing new if ε_j = O(1/j), see Remark 64(iii)." Before the list (l. 219): "This is so for symmetric Cantor sets, too, see Corollary 63." | **right.** The list begins with "we cannot decide in general", so the old item is not wrong. My new text is not needed |
+| 12.2(b), irregular example | l. 196: for ½ ≤ β < 1 | right |
+| 12.2(c), (d) | l. 173 "The next theorem"; l. 216 "The same is true for the results of Section 14." | done |
+| 12.2(e), sheet, "What remains" | my text, word for word | **right.** A shorter form that names item (7) is S2 in 13.6 |
+| 12.2(f), this report, 6.4 | note of 20:15 UTC | done |
+| 12.3, what must not be written | none of these sentences is in the paper or on the sheet | right |
+
+**Answer to the question which sentence on the open part is right.** In the paper: the third item of the list in Section 1 together with the sentence after it (l. 223–224). On the sheet: the sentence of version 3, "a symmetric Cantor set of length zero with Σε_j² < ∞ and ΣP_k = ∞ that is not decided by (5), by (6) or by Theorem 7 and the section on sparse sequences of the paper named there, for example ε_j = 1/(j+1). (These two conditions alone do not imply E ∈ U.)" The sentence on the sheet that is installed now ("to which none of the sufficient conditions in (5), in (6) and in Theorem 7 … applies") must be replaced at the moment at which (7) is added: some of these sets are decided by (7), in both directions.
+
+One sentence about open cases in the printed Section 14 is false: Remark 64(iv), see 13.3.
+
 # Fifth part (22 December 2026, 20:30 UTC and later): Section 14 of the paper, "Symmetric Cantor sets with sparse large steps"
 
 ## 13. The printed Section 14
@@ -823,9 +841,209 @@ Tests: `audit/s14_check.py`, `s14_check.txt`. All checks passed. (The first run 
 
 ### 13.3 One false sentence: Remark 64(iv), l. 1922
 
-"If β > 1, we do not know whether the sets in Corollary 62 are in U." This is false for k_i = i³ and β > 3. Then P_k is comparable to i^{−β} for i³ ≤ k < (i+1)³, so ΣP_k is comparable to Σi^{2−β} < ∞. So E is a Beurling–Carleson set and E ∉ U by Carleson's theorem.
+"If β > 1, we do not know whether the sets in Corollary 62 are in U." This is false for k_i = i³ and β > 3. Then P_k is comparable to i^{−β} for i³ ≤ k < (i+1)³, so ΣP_k is comparable to Σi^{2−β} < ∞. So E is a Beurling–Carleson set and E ∉ U by Carleson's theorem. For k_i = 2^i the sum ΣP_k is infinite for every β, and for k_i = i³ it is infinite exactly for β ≤ 3; there the sentence is right. The final new text is E1 in 13.6. (The new text in my message of 20:38 UTC was right, too, but "k_i = 2^i or 1 < β ≤ 3" was not precise.)
 
-Old: `(iv) If $\beta>1$, we do not know whether the sets in Corollary~\ref{cor:sparseU} are in $U$, because the bounds in Theorem~\ref{thm:sparse}(b) are not explicit.`
+### 13.4 Section 14 line by line
 
-New: `(iv) Now let $\beta>1$ in Corollary~\ref{cor:sparseU}. If $k_i=i^3$ and $\beta>3$, then $\sum_kP_k<\infty$, and $E\notin U$ by Carleson's theorem. In the other cases, $k_i=2^i$ or $1<\beta\le3$, we have $\sum_kP_k=\infty$, and we do not know whether $E\in U$, because the bounds in Theorem~\ref{thm:sparse}(b) are not explicit.`
+Read twice: once from the LaTeX source, once from the pages 44–51 of the PDF. "Correct" means that I derived the statement myself.
 
+| Place | Result |
+|---|---|
+| Set-up, l. 1831–1845 | correct. x − f(δx) has the derivative 1 − δ·tanh(δx) > ½; the solution exists, is unique and increases |
+| Theorem 60, l. 1847–1853 | (a) and (b) say what is proved. R_i → 0 gives \|E\| = 0. The meaning of "far enough apart" in (b) is defined, with L_0 and the whole sequence (δ_m) (my fix F2) |
+| (14.4), l. 1855–1859 | correct. τ_i ≤ ½e^{−8i/R_i} + ½e^{−8i/R_i}. The "if and only if" follows from (a) with (14.4) and from (b) |
+| Meaning of the recursion, l. 1861 | correct as a heuristic text |
+| Proposition 61, l. 1865–1892 | valid, see 13.2. The two cases in (b) are complementary |
+| Example δ_i = min(½, β/i), l. 1873 | correct; wording E2 |
+| Corollary 62, l. 1893–1905 | valid. (i_1 − 1)/(i_1 + i − 1) ≥ 1/(i_1 + i) needs i_1 ≥ 2. k_i − k_{i−1} ≥ i² and k_{i−1} ≥ i² hold for i ≥ 7 in both cases |
+| Corollary 63, l. 1907–1913 | valid. R_i = 6/((i+2)(i+3)); ½(i+2)²R_{i−1} = 3(i+2)/(i+1) ≥ 3; Σε_j ≤ ½ over the small steps gives P_k ≥ ½R_{i−1} |
+| Remark 64(i)–(iii) | correct. (i) says rightly that Theorem 7(a) is not concerned |
+| Remark 64(iv) | **false for k_i = i³, β > 3**, see 13.3 |
+| (14.5)–(14.7), l. 1928–1935 | correct. The new short proof of (14.7), u² ≤ sinh²u ≤ sinh u·\|sin v\| = \|Im ζ\|, is right |
+| Lemma 65, l. 1937–1945 | valid. g ∘ (F/m) is subharmonic, and the bound on the boundary is a bounded Borel function |
+| (14.8), (14.9), l. 1950–1960 | correct. With h = 1 − r and r ≥ ½: p_r ≤ 2/h, and 4r·sin²(s/2) ≥ 2s²/π² |
+| (1), (2), (3), l. 1967–1974 | correct. (2): Jensen for Ψ, and r^{−k} ≤ 2^k. (3): π + (2/π)/4 = 3.31 ≤ 4. In (3) \|E\| = 0 and ∫_ℓ Im Φ = 0 are used |
+| (14.10) and the estimate of ω, l. 1976–1989 | correct. ½h_{i−1} ≤ h' ≤ h_{i−1}; the three sets cover T ∖ Ê_i; b ≤ ½ + ½; π + (6/π)/4 = 3.62 < 4 |
+| End of the proof of (a), l. 1991–1995 | valid, see 13.2 |
+| (14.11), l. 2001–2004 | correct, even with the factor 2/π |
+| Lemma 66, l. 2007–2070 | **valid.** Fixed objects: finitely many old gaps, so v and d exist. Step 1: (14.15) is an integration by parts with a primitive of size ≤ h; the symmetry about c_k needs that the pattern goes on into the old gaps (X_d), and it does. Step 2: the bumps lie in the new gaps; the limit is taken for fixed n. Step 3: Im cosh(x + iy) = sinh x·sin y. Step 4: Σσ_ℓ = 0, because Im(FG) = 0 on the small gaps and on E_{j+n+1}. Step 5: see 13.2. The order of the choices (d, then n, then the ε_j) is right |
+| "Numbers", l. 2074–2085 | valid, see 13.2 |
+| Construction and limit, l. 2087–2102 | valid. ν_i > 0 by (14.20); Σν_i ≤ ½\|Φ_0(z_0)\|; λ_i → 0. The case distinction with the first and the last bad step is right. Uniform convergence on T gives it on the closed disc |
+
+*Compared with the two proofs in the blind files.* Nothing is lost by the shorter form. (A1) and ΣR_i = ∞ are not used in part (a). Condition (S), the function arccosh and Lemma R are not needed.
+
+### 13.5 The switched passages, the references, the tests
+
+*The list of the changes is complete.* I made the comparison with the installed version (`papers/…tex`, sha256 `2c5d4f5c024f…`) myself; it is equal to `diff-from-installed.txt`. No theorem number before Section 14 changes. There are no undefined references and no missing or unused entries in the list of references.
+
+| Place | Result |
+|---|---|
+| l. 55 (abstract) | right. "Sufficiently far apart" and "sufficiently small" are said |
+| l. 173 | right ("next" for "last", my 12.2(c)) |
+| l. 196 | right. For ½ ≤ β < 1 neither part of Theorem 7 applies, and Corollary 62 does. β = 1 is left out rightly, because ε_2 = β < 1 |
+| l. 198 | right. It says that the bounds for E ∉ U are not explicit, and that ε_j = 1/(j+1) is not concerned |
+| l. 216, 219, 224 | right, see 12 |
+| l. 237 | right as an idea of the proof. m_{i−1} ≤ m_i^{1−δ_i} is what harmonic measure gives |
+| l. 2117, 2121 | right, as far as I can see it (one addition in 13.8). I checked: what the four agents had seen (from the headers of the four blind files), which proofs are used, that the fifth and the seventh agent audited both files, and that I found the form with the recursion on my own (11.6). I cannot check who found what in the work of the first agent |
+| l. 36, 2122 | the open gate must be removed (E5) |
+
+*References.* The data of [DS38], [He44] and [Os86] agree with Crossref, and [Os86] also with mathnet.ru. (I did not check the volume, number and pages of the Russian original of [Os86].) The sentence "The same gain occurs in a theorem of Duffin and Schaeffer" is right: Theorem 2 of [DS38] says \|f(x+iy)\| ≤ cosh(λy) for entire functions of exponential type λ that are real on the real axis and bounded by 1 there. I read a part of the scanned text, and Boas (Math. Scand. 4 (1956), 29–32) quotes the theorem in this form. [He44] is about analytic functions in a disc that are bounded by M and, in a smaller disc, by m; its extremal functions are finite Blaschke products up to a factor. [Os86] is about the same problem with a segment in place of the smaller disc. "Related extremal problems" is right. (ams.org refused my requests; I read these texts through a search service.)
+
+*Tests* (they support the reading; they are not a part of it):
+* `audit/s14_check.py`, `s14_check.txt`: the numbers u_i, μ_i, M_i, ρ_i for 120 sequences of six types; (14.11); the correction b_1 with the worst signs; Remark 64(ii); Corollary 62; ΣP_k for k_i = i³; constants. All passed.
+* `audit/s14_step.py`, `s14_step.txt`: the printed Lemma 66 from beginning to end by FFT (2^{22} points; j = 1; F not symmetric; M = 4 and 9; d = 0.02 and 0.005; n = 6,…,9), with the printed correction. max\|F⁺\| − ρ/Q, the change far from E_j and the change at z_0 tend to 0; \|σ_ℓ\|/h² ≤ 0.06 on the new gaps; ‖b̃_1‖/(h(1 + log(π/h))) ≤ 0.054; the quotient in (14.17) is ≤ 0.24 with \|χ̃\| up to 1.09; Im F⁺ = 0 on E_{j+n+1} and on the small gaps. The bound in (ii) near E_j holds.
+* Both scripts had a mistake in the test in the first run; the text was not concerned. In the second script the quotient in (14.17) grew with n, because the centres were rounded and because my small ε_j were 10^{−3}·2^{−n}. With ε_j ≤ 10^{−3}h² it does not grow. So the words "depending on n" in Lemma 66 are really used.
+
+### 13.6 Exact texts
+
+All texts are also in `audit/s14_fixes.py`. The script checks that every old text occurs exactly once. I applied it to copies in my own folder: the paper compiles to 54 pages and the sheet to 5 pages, without warnings and without overfull boxes.
+
+**Must be changed in the paper**
+
+**E1.** Remark 64(iv), l. 1922.
+
+Old:
+
+```latex
+(iv) If $\beta>1$, we do not know whether the sets in Corollary~\ref{cor:sparseU} are in $U$, because the bounds in Theorem~\ref{thm:sparse}(b) are not explicit.
+```
+
+New:
+
+```latex
+(iv) Now let $\beta>1$ in Corollary~\ref{cor:sparseU}. If $k_i=i^3$ and $\beta>3$, then $P_k$ is comparable to $i^{-\beta}$ for $i^3\le k<(i+1)^3$, so $\sum_kP_k<\infty$, and $E\notin U$ by Carleson's theorem. If $k_i=2^i$, or if $k_i=i^3$ and $1<\beta\le3$, then $\sum_kP_k=\infty$, and we do not know whether $E\in U$, because the bounds in Theorem~\ref{thm:sparse}(b) are not explicit.
+```
+
+**E5.** Remove the macro (l. 36) and replace the open gate (l. 2122) by the sentence for the provenance.
+
+Old (l. 36, the whole line): `\newcommand{\gate}[1]{\textbf{[\,#1\,]}}`. New: nothing.
+
+Old:
+
+```latex
+\gate{Open: the fifth and the seventh agent compare Section~\ref{sec:sparse} in its present wording with the proofs that they have checked.}
+```
+
+New:
+
+```latex
+The fifth agent then read Section~\ref{sec:sparse} and the new passages on it in the abstract and in the introduction line by line; it found no error in the proofs, including the arguments that are not in the two proofs it had checked before, and one wrong sentence, in Remark~\ref{rem:sparse}(iv), which is corrected here.
+```
+
+The sentence is true for the version `ef7205b3` with the changes E1–E4. If the seventh agent comes to the same result, write "The fifth and the seventh agent then read … it had checked → they had checked".
+
+**Should be changed (wording)**
+
+**E2.** l. 1873. Without the change the sentence seems to contradict (iv): it holds only for steps that are far enough apart.
+
+Old:
+
+```latex
+So $E\in U$ if $\beta\le1$, and $E\notin U$ if $\beta>1$.
+```
+
+New:
+
+```latex
+So for such sets we have $E\in U$ if $\beta\le1$, and $E\notin U$ if $\beta>1$.
+```
+
+**E3.** l. 1999. χ is equal to δ', not to 0, away from E_{j_{i−1}}; this is why the factor is close to 1 there. And the factor is not always small: if δ_iT_i is small, it is close to 1.
+
+Old:
+
+```latex
+Here $\chi$ is a sum of bumps, one in each gap of generation $j_i$, and $\delta'$ is a little smaller than $\delta_i$. This factor is close to $1$ away from $E_{j_{i-1}}$. On $E_{j_{i-1}}$ it is real and small outside the gaps of generation $j_i$, also in the gaps of the small steps.
+```
+
+New:
+
+```latex
+Here $\delta'$ is a little smaller than $\delta_i$. On $E_{j_{i-1}}$ the function $\chi$ is a sum of bumps, one in each gap of generation $j_i$, and away from $E_{j_{i-1}}$ it is equal to $\delta'$. So the factor is close to $1$ away from $E_{j_{i-1}}$. On $E_{j_{i-1}}$ outside the gaps of generation $j_i$, and so also in the gaps of the small steps, it is real and at most $1/\cosh(\delta'M)$ in absolute value.
+```
+
+**Optional**
+
+**E4.** l. 2095. The rule must also fix the solution (T_i).
+
+Old:
+
+```latex
+We make all choices in this construction and in the proof of the lemma by a fixed rule.
+```
+
+New:
+
+```latex
+We make all choices in this construction and in the proof of the lemma by a fixed rule. (For example, $T$ is the smallest positive integer for which the solution of \eqref{eq:Srec} is unbounded; there is one, because the solutions increase with $T$.)
+```
+
+**Sheet, version of 20:32 UTC** (`sheet-US.tex`, `3bf5de6e8e05…`; the same text is in `SHEET-TEXT-3.md`, Part 2)
+
+Item (7), the idea of the proof, the credit, the two yaml texts and "What remains" are right. I compared each clause with Section 14.
+
+**S1.** Must be changed: last clause of "State of the checks".
+
+Old:
+
+```latex
+the section of the paper, where the proofs are shorter, has not been compared with them yet.
+```
+
+New:
+
+```latex
+one of these two agents then read the section of the paper, where the proofs are shorter and in part different, line by line, and found no error in the proofs.
+```
+
+If both agents have read the section: `both agents then read the section of the paper, where the proofs are shorter and in part different, line by line, and found no error in the proofs.`
+
+**S2.** Optional: "What remains". Item (7) is now on the sheet, so it can be named.
+
+Old:
+
+```latex
+that is not decided by (5), by (6) or by Theorem~7 and the section on sparse sequences of the paper named there, for example
+```
+
+New:
+
+```latex
+that is not decided by (5), (6) or (7), or by Theorem~7 or Section~14 of the paper named there, for example
+```
+
+### 13.7 Verdict on Section 14
+
+**VALID. No error and no gap in the proofs** of Theorem 60, Proposition 61, Corollaries 62 and 63, Lemmas 65 and 66, and Remark 64(i)–(iii). One sentence, Remark 64(iv), is false in a part of its range and must be changed (E1). With E1 and E5 the section can be installed from my side.
+
+What I have read: all of Section 14 (l. 1827–2102), twice, and all other changed lines of the paper. What I have not done: I did not read the other sections of the paper again for this part, except the statements that Section 14 quotes (Lemma 9, (2.1), (2.3), Sections 8.1 and 8.3, Theorems 4 and 7, Corollary 8, Example 23, Remark `rem:Ucarl`). When I wrote 13.1–13.7, I had not seen the report of the seventh agent on the printed section (see 13.8).
+
+### 13.8 Comparison with the report of the seventh agent, and the final text
+
+*Order.* My verdict and all texts in 13.6 were in this file at 20:49 UTC (sha256 `18938d227473…`), and Section 12 was final at 20:52 UTC (`4d4e4e0dc009…`). Only then did I read Part III of `AUDIT-SPARSE.md`. (At 20:51 UTC a search for another word showed me five lines of it by accident. They changed nothing.) So the two readings are independent.
+
+*Result.* Both reports say: valid, no error in the proofs. They agree on all five places of 13.2 and on every step.
+
+*One difference.* The other report marks Remark 64(iv) as "OK" and says that only the gate must be changed. This is an oversight. For ε_{i³} = β/i we have about 3i² numbers P_k of size i^{−β}, so ΣP_k < ∞ for β > 3, and then E ∉ U by Carleson's theorem. So E1 is necessary.
+
+*The changes that only the seventh agent asked for.* I checked them; all are right, and I agree with them:
+* R1 is my E3 in other words.
+* R2 (l. 2121): the paper must say that the hint contained the main ideas. This is a good point, and I had missed it. The hint in the header of `BLIND-GH-2.md` names the comparison of m_{i−1} and m_i, "Φ is almost REAL", the gain, and the recursion. The hint for E ∉ U is not printed in `BLIND-F-2.md`, but its author says in Section 8 what was used from it: Φ_i real and very small on the arcs, and factors close to the extremal function of the two-constants theorem.
+* O1 (l. 1839), O2 (l. 1918: Σδ_i² = Σ4/(m+3)² + Σ16^{−i} < ∞ is right), O3 (l. 2042), O4 (Theorem 2 of [DS38] is the right number).
+* The page numbers of the Russian original of [Os86], which I did not check, were confirmed there by Math-Net.Ru.
+
+*The final text of the writer.* `v8-s3/final-S/…tex`, sha256 `1d15494872c869bdea71410dcb51c2a75be7232ae9d2ab45fe330b92f0ca4e9f` (20:53 UTC). I compared it with the version that I had read, `ef7205b3…`. It differs in 13 lines: 36, 198, 1839, 1851, 1873, 1918, 1922, 1946, 1999, 2042, 2095, 2121, 2122 (old numbers). These are E1–E5, R1, R2, O1–O4, the word "positive" in Theorem 60(b), and in l. 198 "the theorem gives explicit conditions …, for E ∉ U it does not" for "there are … there are not". I read each of these lines. **All are right, and nothing of 13.6 is missing.** My own run gives 54 pages without warnings and the same text as the PDF of the writer.
+
+The sentence for the provenance (l. 2121 in the new file) is now:
+
+```latex
+The fifth and the seventh agent then read Section~\ref{sec:sparse} and the passages on it in the abstract and in the introduction line by line, independently of each other. They also checked the arguments that are not in the two proofs that they had checked before, and they found no error in the proofs. The fifth agent found one wrong sentence, in Remark~\ref{rem:sparse}(iv). It is corrected here, and the changes of the wording that the two agents asked for are made.
+```
+
+This is true for my part.
+
+*The final sheet.* `sheet3/sheet-US.tex`, sha256 `f9f44f1928a4937536ddd04f79be13451d3f86b2d15841bb65f75995df357c36`, and `SHEET-TEXT-3.md`, `5ccb75f8c0bc…` (20:53 UTC). S1 and S2 are made. The hint is described ("which names the main ideas"). I read all differences from the version of 20:32 UTC. They are right.
+
+**Final verdict: Section 14 in the version `1d15494872c8…` is valid. From my side the paper and the sheet can be installed as they are.** This is the opinion of an AI agent; no human has checked it.
+
+`audit/s14_merged.py` is my own merged list of the changes of both auditors. It is only a record: the writer's final text is the one to use.

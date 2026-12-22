@@ -51,6 +51,7 @@
 \begin{abstract}
 Let $\Har$ be the space of real functions that are harmonic in the unit disc and $C^1$ up to the unit circle $\T$. A closed set $E\subset\T$ is in the class $U$ if every $u\in\Har$ with $u=D_nu=0$ on $E$ vanishes, and in the class $S_3$ if $u\mapsto D_nu|_E$ maps $\{u\in\Har:u|_E=0\}$ onto $C(E)$. Aleksandrov, Bourgain, Giesecke, Havin and Vymenets introduced these classes and wrote in 1995 that their structure ``remains rather unclear''. We characterize $S_3$ by a metric condition. The question to describe $U$ stays open; for $U$ we prove partial results on closed sets of length zero. For $x\in E$ let $f_x(\theta)=\dist(\theta,E)\sin^{-2}((x-\theta)/2)$. (1)~$E\in S_3$ if and only if $E$ has length zero and the numbers $\|f_x-f_y\|_{L^1(\T)}\in[0,\infty]$, $x\ne y$, are bounded below by a positive constant. The necessity of this condition is a special case of a known criterion. Equivalently, $E$ has length zero, and of any two points of $E$ at least one sees a fixed amount of gaps of $E$ within a distance comparable to the distance between the two points. So $S_3$ is invariant under bi-Lipschitz homeomorphisms of $\T$. (2)~Let $E$ have length zero, and let $E_*$ be the set of all $x\in E$ with $f_x\in L^1(\T)$. If $E_*$ is finite, then $E\in S_3$, and hence $E\notin U$. If $E_*$ is uncountable, then $E\notin S_3$. (3)~Let the second derived set $E''$ be finite and consist of one-sided limit points. Then a Blaschke condition on $E_*$ implies $E\notin U$, and if $E''$ is a single point, geometric convergence of $E_*$ to this point implies $E\in S_3$. Both conditions are best possible for the family of all sets with given limit points, but they do not decide each single set. (4)~$E$ has only finitely many two-sided limit points if and only if every image of $E$ under a homeomorphism of $\T$ is in $S_3$, and if and only if no such image is in $U$. (5)~Let $E$ be a symmetric Cantor set of length zero whose $j$-th step removes the middle part of relative length $\eps_j$. Then $E\in S_3$ if and only if $\sum_j\eps_j^2=\infty$.
 If $\eps_j=\beta/(j+1)$ for all large $j$, we prove that $E\in U$ if $\beta<1$. If $\beta>1$, then $E\notin U$ by a theorem of Carleson. We do not decide the case $\beta=1$.
+If the steps with large $\eps_j\le\frac12$ are sufficiently far apart and all other $\eps_j$ are sufficiently small, then a simple recursion decides whether $E\in U$. There are such sets with $\sum_j\eps_j^2<\infty$ that are neither in $U$ nor Beurling--Carleson sets.
 We also correct a proposition and two examples in the literature. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
 \end{abstract}
 
@@ -168,7 +169,7 @@ N_E(x,A|x-y|)+N_E(y,A|x-y|)\ge c\qquad\text{for all }x,y\in E\text{ with }x\ne y
 
 So a null set is in $S_3$ if and only if of any two of its points at least one sees a fixed amount of gaps within a distance comparable to the distance between the two points. In (a) one may replace $N_E(x,R)$ by the sum of $\min(1,|\ell|/\dist(x,\ell))^2$ over all gaps $\ell$ of $E$ with $\dist(x,\ell)<R$, see Remark~\ref{rem:gaps}. By Theorem~\ref{thm:top}, part (b) is not true for all homeomorphisms $\varphi$. We do not know whether $U$ is invariant under bi-Lipschitz homeomorphisms.
 
-The last theorem is about symmetric Cantor sets in $U$.
+The next theorem is about symmetric Cantor sets in $U$.
 
 \begin{theorem}\label{thm:cantorU}
 Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}, and let $\sum_j\eps_j^2<\infty$.
@@ -191,6 +192,9 @@ Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}.
 \end{proof}
 
 So let $\eps_j=\beta/(j+1)$ for all large $j$ (the finitely many other $\eps_j\in(0,1)$ are arbitrary). If $\beta<1$, then $E\in U$. If $\beta>1$, then $E\notin U$ by the theorem of Carleson. We do not decide the case $\beta=1$. More generally, if $\eps_j=O(1/j)$, then Corollary~\ref{cor:threshold}(a) and Carleson's theorem leave open exactly one case: \emph{the sequence $kP_k$ is bounded, but $\sum_kP_k=\infty$.} An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$. Theorem~\ref{thm:cantorU} gives nothing in this case, for any choice of $(a_j)$, see Remark~\ref{rem:Ucarl}. Part (b) of the theorem contains Theorem~\ref{thm:cantor}(b), because $\bar\eps_k\le\eta_k^{1/2}$. There are also irregular sequences to which part (b) applies, but neither Theorem~\ref{thm:cantor}(b) nor part (a). For example, let $0<\beta<\frac12$, $\eps_j=\beta/i$ for $j=2^i$, $i\ge1$, and $\eps_j=2^{-j}$ for all other $j$. For $2^i\le k<2^{i+1}$ the numbers $P_k$, $\eta_k$ and $\bar\eps_k$ are comparable to $i^{-\beta}$, $1/i$ and $1/i$. So $P_k(\eta_k+\bar\eps_k)^{-1/2}\ge ci^{1/2-\beta}$, and $E\in U$ by (b). But $P_k\log(1/\eta_k)\to0$. If $(a_j)$ is non-increasing and $\eps_j\le a_j$ for all large $j$, then $a_j\ge\beta/i$ for $2^{i-1}<j\le2^i$ and all large $i$, so $\sum_ja_j^2=\infty$.
+If $\frac12\le\beta<1$ in this example, then Theorem~\ref{thm:cantorU} does not apply, but $E\in U$ by Corollary~\ref{cor:sparseU}.
+
+Section~\ref{sec:sparse} is about sets of this kind: $\eps_j$ is very small except in a sparse sequence of steps $j_1<j_2<\cdots$. Let $\delta_i=\eps_{j_i}\le\frac12$ and $R_i=\prod_{m\le i}(1-\delta_m)\to0$. If these steps are far enough apart and all other $\eps_j$ are small enough, then \emph{$E\in U$ if and only if for every $T>0$ the solution of the recursion $T_0=T$, $T_i=T_{i-1}+\log\cosh(\delta_iT_i)$ is bounded}. The precise statement is Theorem~\ref{thm:sparse}. For $E\in U$ the theorem gives explicit conditions on the distances and on the small $\eps_j$, for $E\notin U$ it does not. If $\sum_iR_i<\infty$, then there are unbounded solutions. If $\sup_ii\delta_i<\infty$ and $\sum_iR_i=\infty$, then all solutions are bounded (Proposition~\ref{prop:rec}). For example, let $\delta_i=\beta/i$ for all large $i$. Then for such sets $E\in U$ if $\beta\le1$, and $E\notin U$ if $\beta>1$. In particular, there are symmetric Cantor sets of length zero with $\sum_j\eps_j^2<\infty$ and $\sum_kP_k=\infty$ that are not in $U$ (Corollary~\ref{cor:sparse}). These results say nothing about the case $\eps_j=1/(j+1)$.
 
 \subsection{What was known}\label{ss:known}
 
@@ -208,13 +212,15 @@ In dimension $n\ge3$ the situation is different: by a theorem of Bourgain and Wo
 
 As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor}, the sufficiency of the condition in Theorem~\ref{thm:necessary}(a), Theorem~\ref{thm:necessary}(b),
 Corollary~\ref{cor:geom} and Theorem~\ref{thm:cantorU} are new.
+The same is true for the results of Section~\ref{sec:sparse}.
 (We have not seen the thesis \cite{Vy94} of Vymenets, which is on the same subject.) The necessity of the condition in Theorem~\ref{thm:necessary}(a) is the case of two point masses of the known criterion for $S_3$ in terms of measures \cite[4.5 and 4.5.2]{ABGHV95}, \cite[Lemma~17]{Vy95a}; only its explicit form is new. The sufficiency says that in this criterion it is enough to consider two point masses, see Remark~\ref{rem:pairs}. The idea to compare two points of $E$ is taken from the proof of \cite[Lemma~18]{Vy95a}; there the two points are very close to each other, and the small gaps contribute uniformly little to both. Theorem~\ref{thm:necessary}(b), and the implication from $\sum_j\eps_j^2<\infty$ to $E\notin S_3$ in Theorem~\ref{thm:cantor}(a), can also be deduced from this lemma. See Remark~\ref{rem:L18} and Section~\ref{ss:cantornotS}. The scheme that leads from information on annihilating measures to $E\in S_3$ is that of \cite[4.5--4.7]{ABGHV95}, and the scheme of the construction in Theorem~\ref{thm:onesided}(c) is Bourgain's \cite[Section~5]{ABGHV95}. The completeness statement in Lemma~\ref{lem:akh} is an $L^1$ version of a theorem of Akhieser. Two consequences concern earlier work. First, the converse of the theorem of Vymenets quoted above is false: Example~\ref{ex:lac} is a countable closed set in $S_3$ with infinitely many points of porosity zero. (He writes: ``We do not know whether the converse is true'' \cite[p.~115; our translation]{Vy95a}.) Second, by Theorem~\ref{thm:onesided}(b) a proposition and two examples in \cite{Vy95a} are not correct as printed; Section~\ref{sec:corr} explains this and says what remains true. Bourgain's theorem is not affected.
 
-For $U$ the question stays open: \emph{no characterization of $U$ is known.} A null set in $U$ is not in $S_3$, and it is not a Beurling--Carleson set. These are two explicit metric conditions (for $S_3$ by Theorem~\ref{thm:necessary}(a)), but together they are not sufficient for $E\in U$, see Example~\ref{ex:neither}. In particular we cannot decide in general whether $E\in U$ for
+For $U$ the question stays open: \emph{no characterization of $U$ is known.} A null set in $U$ is not in $S_3$, and it is not a Beurling--Carleson set. These are two explicit metric conditions (for $S_3$ by Theorem~\ref{thm:necessary}(a)), but together they are not sufficient for $E\in U$, see Example~\ref{ex:neither}. This is so for symmetric Cantor sets, too, see Corollary~\ref{cor:sparse}. In particular we cannot decide in general whether $E\in U$ for
 \begin{itemize}
 \item a given one-sided set as in Theorem~\ref{thm:onesided} for which the condition in (a) is not satisfied (the sizes of the gaps matter);
 \item sets for which $E''$ is infinite or contains bilateral limit points;
 \item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$ and $\sum_kP_k=\infty$ that satisfy neither condition of Theorem~\ref{thm:cantorU} (they are not in $S_3$ by Theorem~\ref{thm:cantor}(a)). If $\eps_j=O(1/j)$, these are exactly the sets for which $kP_k$ is bounded and $\sum_kP_k=\infty$, for example $\eps_j=1/(j+1)$.
+Section~\ref{sec:sparse} answers the question for many sets with sparse large steps, but it gives nothing new if $\eps_j=O(1/j)$, see Remark~\ref{rem:sparse}(iii).
 \end{itemize}
 For $S_3$ the proof of Theorem~\ref{thm:necessary}(a) gives no explicit bound for the norms of the interpolating functions, see Remark~\ref{rem:pairs}.
 
@@ -226,6 +232,8 @@ The number $M_E(x)$ measures how strongly $\Imm\Phi$ controls $\Ree\Phi(x)$: for
 
 If $E$ lies on one side of its only second order limit point $a$, then functions that are analytic in the complement of a small arc on the other side of $a$ and real on the rest of $\T$ have $\Imm\Phi=0$ in a neighbourhood of $E\setminus\{a\}$. Blaschke products of this kind lead to parts (a) and (b) of Theorem~\ref{thm:onesided}. For the sets in $U$ (Theorem~\ref{thm:onesided}(c) and Theorem~\ref{thm:cantor}(b)) we use the opposite effect: if the gaps near $b\in E$ are very small, then the integral over a neighbourhood of $b$ contributes almost nothing to $\Ree\Phi(b)$, and $\Ree\Phi(b)=0$ becomes a condition on $\Imm\Phi$ away from $b$. For Theorem~\ref{thm:onesided}(c) these conditions are combined by a completeness theorem for the functions $\cot((b_k-\theta)/2)$. For the Cantor sets they show that the part of $\Phi$ that comes from the gaps of the first $k$ steps is very small on most of the set that remains after $k$ steps, and then Jensen's inequality gives $\Phi=0$.
 For Theorem~\ref{thm:cantorU} we use this estimate a second time: the field of a small gap is a contour integral of the part of $\Phi$ that comes from the gaps of the same and of earlier steps, over a circle on which this part is already known to be small. So the fields of the small gaps are much smaller than their size alone would give, and this improves the estimate on the remaining set. It closes with an exponentially small bound.
+
+For Theorem~\ref{thm:sparse} let $\Phi\in\J_E$, $|\Phi|\le1$ and $\Phi=0$ on $E$, and let $m_i$ be the maximum of $|\Phi|$ slightly above the arcs of generation $j_i$. Harmonic measure gives only $m_{i-1}\le m_i^{1-\delta_i}$, up to small errors, and this is not enough. But the integrals of $\Imm\Phi$ over all gaps are $0$, so $\Phi$ is almost real slightly above these arcs. With the Green function of the complement of a segment we get the better estimate $m_{i-1}\le m_i\cosh(\delta_i\log(1/m_i))$, again up to small errors, and this leads to the recursion. For the converse we construct $\Phi$ step by step with factors that almost attain this bound.
 
 For Theorem~\ref{thm:necessary} we compare two points $x,y\in E_*$: for $\Phi\in\J_E$ we have $|\Ree\Phi(x)-\Ree\Phi(y)|\le D_E(x,y)\sup|\Imm\Phi|/4\pi$. If $r$ is onto, then for all $x\ne y$ the left side is $2$ for some $\Phi\in\J_E$ with $|\Phi|\le C$, where $C$ does not depend on $x$ and $y$. So the integrands of $M_E(x)$, $x\in E_*$, are uniformly separated in $L^1(\T)$, and since this space is separable, there are only countably many of them.
 
@@ -1815,6 +1823,282 @@ this takes the place of Lemma~\ref{lem:balanced}. For (3) one then proceeds as i
 
 The theorem of Bourgain \cite[Theorem~3]{ABGHV95} is not affected: in its proof points are added on both sides of each limit point. We have read the Russian original of \cite{Vy95a}; we have not seen the English translation.
 
+\section{Symmetric Cantor sets with sparse large steps}\label{sec:sparse}
+
+\subsection{Results}\label{ss:sparse}
+
+This section is about symmetric Cantor sets for which $\eps_j$ is very small except in a sparse sequence of steps. Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}. We use the notation of Section~\ref{ss:cantora}; the proofs do not depend on Section~\ref{sec:cantorU}. Let $0=j_0<j_1<j_2<\cdots$ be integers such that
+\begin{equation}\label{eq:Sdel}
+\delta_i:=\eps_{j_i}\le\tfrac12\quad(i\ge1)\qquad\text{and}\qquad R_i:=\prod_{m\le i}(1-\delta_m)\to0\quad(i\to\infty),
+\end{equation}
+and let $R_0=1$. We call $j_1,j_2,\dots$ the \emph{large steps} and all other steps the \emph{small steps}. If the large steps are far apart and the numbers $\eps_j$ in the small steps are small, then the numbers
+\begin{equation}\label{eq:Stau}
+\tau_i=2^{1-(j_i-j_{i-1})}+\sum_{j_{i-1}<j<j_i}\eps_j\qquad(i\ge1)
+\end{equation}
+are small. We show that only the sequence $(\delta_i)$ decides whether $E\in U$ if the large steps are far enough apart and the numbers $\eps_j$ in the small steps are small enough.
+
+Let $f(x)=\log\cosh x$ for $x\ge0$. This function is strictly convex, $f(0)=0$ and $0\le f'=\tanh<1$. So for $0<\delta\le\frac12$ the function $x\mapsto x-f(\delta x)$ increases strictly from $0$ to $\infty$ on $[0,\infty)$, and for each $T>0$ there is exactly one sequence $(T_i)_{i\ge0}$ of positive numbers with
+\begin{equation}\label{eq:Srec}
+T_0=T,\qquad T_i=T_{i-1}+\log\cosh(\delta_iT_i)\quad(i\ge1).
+\end{equation}
+We call it the solution of \eqref{eq:Srec} with initial value $T$. It is increasing. So it is bounded, or $T_i\to\infty$.
+
+\begin{theorem}\label{thm:sparse}
+Let $E$ be a symmetric Cantor set with \eqref{eq:Sdel}.
+\begin{enumerate}
+\item[(a)] Suppose that $\sum_i\tau_i^{1/8}\exp(A/R_i)<\infty$ for every $A>0$. If all solutions of \eqref{eq:Srec} are bounded, then $E\in U$.
+\item[(b)] Suppose that \eqref{eq:Srec} has an unbounded solution. Then $E\notin U$ if the large steps are far enough apart and the numbers $\eps_j$ in the small steps are small enough, in the following sense: for each $i\ge1$ the integer $j_i$ is larger than a number that depends on $L_0$, the whole sequence $(\delta_m)$, $j_1,\dots,j_{i-1}$ and $\eps_1,\dots,\eps_{j_{i-1}}$, and the numbers $\eps_j$ with $j_{i-1}<j<j_i$ are smaller than a positive number that depends on these data and on $j_i$.
+\end{enumerate}
+\end{theorem}
+
+The condition in (a) is explicit. For example, it is satisfied if for all $i\ge1$
+\begin{equation}\label{eq:Sexp}
+j_i-j_{i-1}\ge2+\frac{8i}{R_i\log2}\qquad\text{and}\qquad\eps_j\le\tfrac12\,2^{j-j_i}\exp(-8i/R_i)\quad\text{for }j_{i-1}<j<j_i .
+\end{equation}
+Indeed, then $\tau_i\le\exp(-8i/R_i)$, so $\tau_i^{1/8}\exp(A/R_i)\le\exp(-(i-A)/R_i)\le e^{A-i}$ for $i\ge A$. The bounds in (b) are not explicit. Now let $L_0$ and $(\delta_i)$ be given. By the theorem, if the large steps are far enough apart and the numbers $\eps_j$ in the small steps are small enough, then \emph{$E\in U$ if and only if all solutions of \eqref{eq:Srec} are bounded}.
+
+The recursion has the following meaning. Let $\Phi\in\J_E$, $\Phi\ne0$, $|\Phi|\le1$ and $\Phi=0$ on $E$, and let $m_i$ be the maximum of $|\Phi|$ slightly above the arcs of generation $j_i$. Harmonic measure gives $\log(1/m_i)\le\log(1/m_{i-1})+\delta_i\log(1/m_i)$ up to small errors. This is no contradiction, because the recursion $T_i=T_{i-1}+\delta_iT_i$ has the unbounded solutions $T_i=T/R_i$. But the integrals of $\Imm\Phi$ over all gaps are $0$, so $\Phi$ is almost real slightly above these arcs. Therefore we can replace the last term $x=\delta_i\log(1/m_i)$ by the smaller number $\log\cosh x$.
+
+The next proposition decides the most important cases.
+
+\begin{proposition}\label{prop:rec}
+Let $\delta_i\in(0,\frac12]$ and $R_i=\prod_{m\le i}(1-\delta_m)\to0$.
+\begin{enumerate}
+\item[(a)] If $\sum_iR_i<\infty$, then the solution of \eqref{eq:Srec} is unbounded for all large $T$.
+\item[(b)] If $\sup_ii\delta_i<\infty$ and $\sum_iR_i=\infty$, then all solutions of \eqref{eq:Srec} are bounded.
+\end{enumerate}
+\end{proposition}
+
+So let $\sup_ii\delta_i<\infty$. If the large steps are far enough apart and the numbers $\eps_j$ in the small steps are small enough, then $E\in U$ if and only if $\sum_iR_i=\infty$. For example, let $\delta_i=\min(\frac12,\beta/i)$ with $\beta>0$. Then $i^\beta R_i$ has a positive limit. So for such sets we have $E\in U$ if $\beta\le1$, and $E\notin U$ if $\beta>1$.
+
+\begin{proof}
+(a) As $\cosh x\ge\frac12e^x$, we have $(1-\delta_i)T_i\ge T_{i-1}-\log2$. We multiply by $R_{i-1}$ and get $R_iT_i\ge R_{i-1}T_{i-1}-R_{i-1}\log2$. Hence $R_iT_i\ge T-\log2\sum_{m\ge0}R_m$. If $T$ is so large that the right side is positive, then $T_i\to\infty$.
+
+(b) Let $i\delta_i\le C_0$ for all $i$, let $(T_i)$ be a solution, $x_i=\delta_iT_i$ and $a=1/(8(1+C_0)^2)$.
+
+\emph{First case: $T_k\le ak$ for some $k\ge1$.} We show by induction that $T_i\le ai$ and $T_i\le(1+\frac1{4i})T_{i-1}$ for all $i>k$. Let $T_{i-1}\le a(i-1)$. As $f(x)\le x$ and $\delta_i\le\frac12$, we have $T_i\le2T_{i-1}\le2ai$ and $x_i\le2aC_0$. As $f(x)\le\frac12x^2$, we get $f(x_i)\le aC_0x_i\le aC_0^2T_i/i\le T_i/(8i)$. So $(1-\frac1{8i})T_i\le T_{i-1}$. Hence $T_i\le(1+\frac1{4i})T_{i-1}\le(1+\frac1{4i})a(i-1)\le ai$. It follows that $T_i\le Ci^{1/4}$ with some $C$, so $f(x_i)\le\frac12x_i^2\le\frac12C_0^2C^2i^{-3/2}$. The sum of these numbers is finite, so $(T_i)$ is bounded.
+
+\emph{Second case: $T_i>ai$ for all $i\ge1$.} The function $x-f(x)$ is increasing and concave on $[0,\infty)$, and it is $0$ at $0$. So $x-f(x)\ge c\min(x,1)$ with $c=1-f(1)>0$, and \eqref{eq:Srec} gives $(1-\delta_i)T_i+c\min(x_i,1)\le T_{i-1}$. We multiply by $R_{i-1}$ and get
+\[
+R_iT_i+c\,R_{i-1}\min(x_i,1)\le R_{i-1}T_{i-1}.
+\]
+So $\sum_iR_{i-1}\min(x_i,1)\le T/c$. We have $x_i\ge a\,i\delta_i$ and $i\delta_i\le C_0$, hence $\min(x_i,1)\ge\min(a,1/C_0)\,i\delta_i$, and $\sum_iiR_{i-1}\delta_i<\infty$. But $R_{i-1}\delta_i=R_{i-1}-R_i$ and $R_i\to0$, so
+\[
+\sum_{i\ge1}i(R_{i-1}-R_i)=\sum_{k\ge1}\sum_{i\ge k}(R_{i-1}-R_i)=\sum_{k\ge1}R_{k-1}=\infty .
+\]
+This is a contradiction, so the second case does not occur.
+\end{proof}
+
+\begin{corollary}\label{cor:sparseU}
+Let $0<\beta\le1$, and let $k_i=2^i$ for all $i$, or $k_i=i^3$ for all $i$. If $\eps_{k_i}=\beta/i$ for all large $i$, and $\eps_j=2^{-j}$ for all other large $j$, then $E\in U$. \textup{(}The finitely many other $\eps_j\in(0,1)$ are arbitrary.\textup{)}
+\end{corollary}
+
+\begin{proof}
+We count the steps $k_i$ with $i\ge i_1$ as large steps, where $i_1\ge2$ is large. So $j_i=k_{i_1+i-1}$ and $\delta_i=\beta/(i_1+i-1)$ for $i\ge1$. Then $\delta_i\le\frac12$, $i\delta_i\le1$, $R_i\to0$ and
+\[
+R_i\ge\prod_{m=i_1}^{i_1+i-1}\Big(1-\frac1m\Big)=\frac{i_1-1}{i_1+i-1}\ge\frac1{i_1+i},
+\]
+so $\sum_iR_i=\infty$. By Proposition~\ref{prop:rec}(b) all solutions of \eqref{eq:Srec} are bounded. In both cases $k_i-k_{i-1}\ge i^2$ and $k_{i-1}\ge i^2$ for all large $i$. So $\tau_i\le2^{1-i^2}+2^{-i^2}$ for all large $i$. As $1/R_i\le i_1+i$, the condition in Theorem~\ref{thm:sparse}(a) is satisfied.
+\end{proof}
+
+For $k_i=2^i$ and $\beta<\frac12$ this is the example after Corollary~\ref{cor:threshold}.
+
+\begin{corollary}\label{cor:sparse}
+There is a symmetric Cantor set $E$ of length zero with $\sum_j\eps_j^2<\infty$ and $\sum_kP_k=\infty$ that is not in $U$. So $E\notin U\cup S_3$, and $E$ is not a Beurling--Carleson set.
+\end{corollary}
+
+\begin{proof}
+Let $\delta_i=2/(i+3)$. Then $R_i=6/((i+2)(i+3))$, so $\sum_iR_i<\infty$. By Proposition~\ref{prop:rec}(a) and Theorem~\ref{thm:sparse}(b) we can choose the $j_i$ and the $\eps_j$ in the small steps such that $E\notin U$, $j_i-j_{i-1}\ge(i+2)^2$ for all $i\ge1$, and the sum of the $\eps_j$ over all small steps is at most $\frac12$. Then $\sum_j\eps_j^2\le\sum_i\delta_i^2+\frac12<\infty$. For $j_{i-1}\le k<j_i$ we have $P_k\ge\frac12R_{i-1}$, so the sum of these $P_k$ is at least $\frac12(i+2)^2R_{i-1}\ge3$. Hence $\sum_kP_k=\infty$. By Section~\ref{ss:BC} $E$ is not a Beurling--Carleson set, and $E\notin S_3$ by Theorem~\ref{thm:cantor}(a).
+\end{proof}
+
+\begin{remark}\label{rem:sparse}
+(i) So the theorem of Carleson and the class $S_3$ do not account for all symmetric Cantor sets of length zero outside $U$. A countable set with this property is in the second half of Example~\ref{ex:neither}. Corollary~\ref{cor:sparse} also shows that the condition on the upper limit in Theorem~\ref{thm:cantorU}(b) (and in Theorem~\ref{thm:cantor}(b)) cannot be replaced by $\sum_kP_k=\infty$. For Theorem~\ref{thm:cantorU}(a) we do not know this: the sets in the proof of Corollary~\ref{cor:sparse} have no majorant $(a_j)$ as in this theorem, since $\sum_j(\sup_{l\ge j}\eps_l)^2\ge\sum_i(j_i-j_{i-1})\delta_i^2=\infty$.
+
+(ii) The condition $\sup_ii\delta_i<\infty$ in Proposition~\ref{prop:rec}(b) cannot be omitted. For example, let $\delta_i=2/(m+3)$ for $i=2^m$, $m\ge1$, and $\delta_i=4^{-i}$ for all other $i$. Then $R_i\ge c(\log(i+1))^{-2}$ with some $c>0$, so $\sum_iR_i=\infty$. But the other steps only increase $T_i$, so by induction the number $T_{2^m}$ is at least the $m$-th term of the solution for the sequence $2/(i+3)$ with the same initial value. By Proposition~\ref{prop:rec}(a) this solution is unbounded for large $T$. Here $\sum_i\delta_i^2<\infty$, so this example is not covered by Theorem~\ref{thm:cantor}(a).
+
+(iii) If $\eps_j=O(1/j)$, we get nothing new, and in particular \emph{the case $\eps_j=1/(j+1)$ stays open.} If $kP_k$ is unbounded, then $E\in U$ by Corollary~\ref{cor:threshold}(a). If $kP_k$ is bounded, then no choice of the $j_i$ satisfies the condition in Theorem~\ref{thm:sparse}(a). Indeed, this condition implies $\sum_i\tau_i<\infty$, hence $R_i\le CP_{j_i}\le A/j_i$ with some $C$ and $A$. So $\tau_i^{1/8}e^{j_i}\le\tau_i^{1/8}\exp(A/R_i)\to0$. This contradicts $\tau_i\ge2^{1-j_i}$. In Theorem~\ref{thm:sparse}(b) the large steps are very far apart. We may require that $j_i\ge2^i$, and then $\eps_j=O(1/j)$ implies $\sum_i\delta_i<\infty$, which contradicts \eqref{eq:Sdel}.
+
+(iv) Now let $\beta>1$ in Corollary~\ref{cor:sparseU}. If $k_i=i^3$ and $\beta>3$, then $P_k$ is comparable to $i^{-\beta}$ for $i^3\le k<(i+1)^3$, so $\sum_kP_k<\infty$, and $E\notin U$ by Carleson's theorem. If $k_i=2^i$, or if $k_i=i^3$ and $1<\beta\le3$, then $\sum_kP_k=\infty$, and we do not know whether $E\in U$, because the bounds in Theorem~\ref{thm:sparse}(b) are not explicit.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:sparse}(a)}\label{ss:sparseU}
+
+\emph{A Green function.} Each $\zeta\in\C$ can be written as $\zeta=\cosh(u+iv)$ with $u\ge0$ and $v\in\R$, and $u$ is uniquely determined by $\zeta$. Let $g(\zeta)=u$. This is the Green function of $\C\setminus[-1,1]$ with pole at $\infty$, extended by $0$ to $[-1,1]$. It is continuous and nonnegative in $\C$, harmonic outside $[-1,1]$, and $0$ on $[-1,1]$. So it is subharmonic in $\C$. We have $\zeta=\cosh u\cos v+i\sinh u\sin v$ and $|\zeta|^2=\sinh^2u+\cos^2v$. Hence
+\begin{align}
+&|\zeta|\le\cosh g(\zeta);\label{eq:Sg1}\\
+&\text{if }|\zeta|\le1/m\text{ with }0<m\le1,\text{ then }g(\zeta)\le\log((1+\sqrt2)/m);\label{eq:Sg2}\\
+&\text{if }|\zeta|\le1,\text{ then }g(\zeta)\le|\Imm\zeta|^{1/2}.\label{eq:Sg3}
+\end{align}
+For \eqref{eq:Sg2} note that $\sinh u\le|\zeta|\le1/m$. In \eqref{eq:Sg3} we have $\sinh u\le|\sin v|$, so $u^2\le\sinh^2u\le\sinh u\,|\sin v|=|\Imm\zeta|$.
+
+\begin{lemma}\label{lem:cell}
+Let $F$ be analytic in $\D$, $|F|\le1$, $0<r<1$, $0<m\le1$ and $\eta\ge0$. Let $B\subset\T$ be a Borel set such that $|F(re^{i\theta})|\le m$ and $|\Imm F(re^{i\theta})|\le\eta m$ for all $\theta\in\T\setminus B$. Let $\omega(z)$ be the harmonic measure of $\{re^{i\theta}:\theta\in B\}$ in the disc $\{|z|<r\}$ at the point $z$. Then
+\[
+|F(z)|\le m\cosh\big(\eta^{1/2}+\omega(z)\log((1+\sqrt2)/m)\big)\qquad(|z|<r).
+\]
+\end{lemma}
+
+\begin{proof}
+The function $g(F/m)$ is continuous for $|z|\le r$ and subharmonic for $|z|<r$. At the points $re^{i\theta}$ it is at most $\eta^{1/2}$ if $\theta\notin B$, by \eqref{eq:Sg3}, and at most $\log((1+\sqrt2)/m)$ if $\theta\in B$, by \eqref{eq:Sg2}. So $g(F(z)/m)\le\eta^{1/2}+\omega(z)\log((1+\sqrt2)/m)$, and the claim follows from \eqref{eq:Sg1}.
+\end{proof}
+
+This is a two-constants theorem for functions that are almost real on a part of the circle. For such functions $\exp$ is replaced by $\cosh$. The same gain occurs in a theorem of Duffin and Schaeffer \cite[Theorem~2]{DS38} on entire functions of exponential type that are real and bounded on the real axis. For related extremal problems see \cite{He44} and \cite{Os86}.
+
+\emph{Set-up.} Suppose that $\sum_i\tau_i^{1/8}\exp(A/R_i)<\infty$ for every $A>0$, and that $E\notin U$. We have to find an unbounded solution of \eqref{eq:Srec}. By Lemma~\ref{lem:reform} there is a function $\Phi=\Phi_u\in\J_E$, $\Phi\ne0$, with $u=0$ and $\Ree\Phi=0$ on $E$. We may assume that $|\Phi|\le1$. All points of $E$ are limit points of $E$, so also $\Imm\Phi=-D_\tau u=0$ on $E$. Hence $\Phi=0$ on $E$.
+
+Let $I$ be an arc of generation $j_{i-1}$. It contains $2^{j_i-j_{i-1}-1}$ arcs of generation $j_i-1$. So
+\begin{equation}\label{eq:Slen}
+L_{j_i-1}\le\tau_iL_{j_{i-1}},\qquad\sum_{j_{i-1}<j<j_i}\ \sum_{\ell\subset I\text{ of generation }j}|\ell|\le\tau_iL_{j_{i-1}},
+\end{equation}
+where $\ell$ denotes gaps. Every gap of $E$ in $I$ has length at most $\tau_iL_{j_{i-1}}$, because the gaps of generation $j\ge j_i$ in $I$ lie in arcs of generation $j_i-1$. For $\frac12\le r<1$, $h=1-r$ and $0<D\le\pi$ we have
+\begin{equation}\label{eq:SP}
+\frac{p_r}{2\pi}\le\frac1{\pi h},\qquad\operatorname{Var}_\T\frac{p_r}{2\pi}\le\frac2{\pi h},\qquad\frac1{2\pi}\int_{D\le|s|\le\pi}p_r(s)\,ds\le\frac{\pi h}D .
+\end{equation}
+Here $\operatorname{Var}_\T$ is the total variation on $\T$. The last inequality is true because $p_r(s)=(1-r^2)/((1-r)^2+4r\sin^2(s/2))\le\pi^2h/s^2$ for $0<|s|\le\pi$ by \eqref{eq:elem}.
+
+Let $q_i=\tau_i^{1/4}$ and $h_i=q_{i+1}^2L_{j_i}$. Let $\hat E_i$ be the set of all points of $E_{j_i}$ whose distance from the end points of their arc of generation $j_i$ is at least $q_{i+1}L_{j_i}$, and let
+\[
+m_i=\max_{t\in\hat E_i}|\Phi((1-h_i)e^{it})|,\qquad Y_i=\log\frac{1+\sqrt2}{m_i}.
+\]
+As $q_i\to0$, there is $i_0\ge1$ such that $q_i\le\frac14$ for $i\ge i_0$. From now on let $i\ge i_0$. Then $h_i\le L_0/16<\frac12$. We have $0<m_i\le1$, because $\hat E_i$ contains arcs, and $\Phi$ has only finitely many zeros on the circle $|z|=1-h_i$. We need three facts.
+\begin{enumerate}
+\item[(1)] $Y_i\to\infty$. Indeed, $\Phi$ is uniformly continuous and $0$ on $E$, and for $t\in\hat E_i$ the distance of $(1-h_i)e^{it}$ from $E$ is at most $h_i+L_{j_i}\to0$.
+\item[(2)] There is a number $A\ge1$ with $\log(1/m_i)\le A/R_i$ for all $i\ge i_0$. To see this, let $\Phi=z^k\Psi$ with $\Psi(0)\ne0$. As $\log|\Phi|\le0$, Jensen's inequality for $\Psi$ on the circle $|z|=1-h_i$ gives
+\[
+\log|\Psi(0)|\le k\log2-\frac{|\hat E_i|}{2\pi}\log\frac1{m_i}.
+\]
+Here $|\hat E_i|=(1-2q_{i+1})L_0P_{j_i}\ge cR_i$ with some $c>0$ that does not depend on $i$, because the sum of the $\eps_j$ over all small steps is at most $\sum_i\tau_i<\infty$.
+\item[(3)] $|\Imm\Phi((1-h_i)e^{it})|\le4q_{i+1}$ for $t\in\hat E_i$. To see this, let $r=1-h_i$, and let $I$ be the arc of generation $j_i$ that contains $t$. As $|E|=0$, the number $\Imm\Phi(re^{it})$ is the sum of the integrals of $\frac1{2\pi}p_r(t-\cdot)\Imm\Phi$ over all gaps of $E$. The gaps outside $I$ contribute at most $\pi h_i/(q_{i+1}L_{j_i})=\pi q_{i+1}$ by \eqref{eq:SP}. For a gap $\ell\subset I$ we have $\int_\ell\Imm\Phi\,d\theta=0$. So its contribution is at most $|\ell|\le\tau_{i+1}L_{j_i}$ times the oscillation of $\frac1{2\pi}p_r(t-\cdot)$ on $\ell$. By \eqref{eq:SP} all these gaps together contribute at most $\tau_{i+1}L_{j_i}\cdot2/(\pi h_i)=\frac2\pi q_{i+1}^2$. As $q_{i+1}\le\frac14$, the sum of the two bounds is at most $4q_{i+1}$.
+\end{enumerate}
+
+\emph{From $m_i$ to $m_{i-1}$.} We show that for $i>i_0$
+\begin{equation}\label{eq:SY}
+Y_i\le Y_{i-1}+f(\delta_iY_i)+\gamma_i,\qquad\gamma_i=2(q_{i+1}/m_i)^{1/2}+(2q_{i+1}+4q_i)Y_i .
+\end{equation}
+Let $t\in\hat E_{i-1}$, $z=(1-h_{i-1})e^{it}$, and let $I$ be the arc of generation $j_{i-1}$ that contains $t$. By (3) we can apply Lemma~\ref{lem:cell} to $F=\Phi$ with $r=1-h_i$, $m=m_i$, $\eta=4q_{i+1}/m_i$ and $B=\T\setminus\hat E_i$. By \eqref{eq:Slen}
+\[
+h_i\le\tfrac1{16}L_{j_i}\le\tfrac1{32}L_{j_i-1}\le\tfrac1{32}\tau_iL_{j_{i-1}}=\tfrac1{32}q_i^2h_{i-1}\le\tfrac12h_{i-1}.
+\]
+So $\omega(z)$ is the integral of $p:=\frac1{2\pi}p_{1-h'}(t-\cdot)$ over $B$, where $1-h'=(1-h_{i-1})/(1-h_i)$ and $\frac12h_{i-1}\le h'\le h_{i-1}$. We estimate this integral by \eqref{eq:SP} and \eqref{eq:Slen}. The set $B$ is contained in the union of the following sets.
+\begin{itemize}
+\item The set $\T\setminus I$. It contributes at most $\pi h'/(q_iL_{j_{i-1}})\le\pi q_i$.
+\item The gaps in $I$ of the generations $j$ with $j_{i-1}<j<j_i$. Together they contribute at most $\tau_iL_{j_{i-1}}/(\pi h')$, and this is at most $\frac2\pi q_i^2$.
+\item The sets $J\setminus\hat E_i$, where $J\subset I$ runs through the arcs of generation $j_i-1$. The two arcs of generation $j_i$ in $J$ have the total length $(1-\delta_i)|J|$. So $|J\setminus\hat E_i|=(1-(1-2q_{i+1})(1-\delta_i))|J|\le b|J|$ with $b=\delta_i+2q_{i+1}\le1$, and the integral of $p$ over $J\setminus\hat E_i$ is at most $b\int_Jp\,d\theta+b|J|\operatorname{osc}_Jp$. The sum over all $J$ is at most $b+2L_{j_i-1}/(\pi h')\le b+\frac4\pi q_i^2$.
+\end{itemize}
+As $q_i\le\frac14$ and $\pi+\frac6\pi\cdot\frac14<4$, we get $\omega(z)\le\delta_i+2q_{i+1}+4q_i$, and Lemma~\ref{lem:cell} gives $|\Phi(z)|\le m_i\cosh(\delta_iY_i+\gamma_i)$. This holds for all $t\in\hat E_{i-1}$. So $m_{i-1}\le m_i\cosh(\delta_iY_i+\gamma_i)$, and \eqref{eq:SY} follows, because $f'\le1$.
+
+\emph{End of the proof.} By (2) we have $1/m_i\le\exp(A/R_i)$ and $Y_i\le(A+1)/R_i\le(A+1)\exp(1/R_i)$. As $\tau_i\le1$, $q_i\le\tau_i^{1/8}$ and $R_{i+1}\le R_i$, there is a constant $C$ that depends only on $A$ with
+\[
+\gamma_i\le C\Big(\tau_i^{1/8}\exp\frac{A+1}{R_i}+\tau_{i+1}^{1/8}\exp\frac{A+1}{R_{i+1}}\Big).
+\]
+So $\sum_i\gamma_i<\infty$. Let $t_i=Y_i+\sum_{m>i}\gamma_m$ for $i\ge i_0$. By \eqref{eq:SY} $t_i-t_{i-1}\le f(\delta_iY_i)\le f(\delta_it_i)$ for $i>i_0$. Let $(T_i)$ be the solution of \eqref{eq:Srec} with $T_{i_0}=t_{i_0}$; its first terms are given by $T_{i-1}=T_i-f(\delta_iT_i)>0$ for $i=i_0,i_0-1,\dots,1$. For $i>i_0$ we have $t_i-f(\delta_it_i)\le t_{i-1}$ and $T_i-f(\delta_iT_i)=T_{i-1}$. So $t_i\le T_i$ by induction, because $x-f(\delta_ix)$ is an increasing function of $x$. As $t_i\ge Y_i\to\infty$, the solution $(T_i)$ is unbounded. This proves Theorem~\ref{thm:sparse}(a). \qed
+
+\subsection{One step of the construction}\label{ss:step}
+
+For part (b) we construct a function $\Phi\in\J_E$ with $\Phi=0$ on $E$ as the limit of functions $\Phi_i$ that are real and very small on $E_{j_i}$. To get $\Phi_i$ we multiply $\Phi_{i-1}$ by a function $\cosh(MH[\chi])/\cosh(\delta'M)$ and add a small correction. Here $\delta'$ is a little smaller than $\delta_i$. On $E_{j_{i-1}}$ the function $\chi$ is a sum of bumps, one in each gap of generation $j_i$, and away from $E_{j_{i-1}}$ it is equal to $\delta'$. So the factor is close to $1$ away from $E_{j_{i-1}}$. On $E_{j_{i-1}}$, outside the gaps of generation $j_i$, it is real and at most $1/\cosh(\delta'M)$ in absolute value, also in the gaps of the small steps.
+
+Let $\A_\infty$ be the algebra of all functions in $\A$ whose boundary values are in $C^\infty(\T)$. If $w\in C^\infty(\T)$ is real, then $H[w]\in\A_\infty$, $H[w]=w+i\tilde w$ on $\T$, and $H[w](0)=\frac1{2\pi}\int_\T w\,d\theta$. Let $\|w\|=\max_\T|w|$. We split the integral in \eqref{eq:conj} into the parts with $|\theta-x|<s$ and with $|\theta-x|\ge s$. As $|\kappa_x(\theta)|\le2/|x-\theta|$, and the integral of the odd function $\kappa_x$ over the second part is $0$, we get
+\begin{equation}\label{eq:Sconj}
+\|\tilde w\|\le s\|w'\|+\|w\|\log(\pi/s)\qquad(0<s\le\pi).
+\end{equation}
+For $j\ge0$ let $\mathcal F_j$ be the set of all $F\in\A_\infty$ such that $F(0)=0$, $\Imm F=0$ on $E_j$, and $\int_\ell\Imm F\,d\theta=0$ for every gap $\ell$ of generation at most $j$. Here $\T\setminus E_0$ is the gap of generation $0$.
+
+\begin{lemma}\label{lem:step}
+Let $j\ge0$, and let $L_0,\eps_1,\dots,\eps_j$ and a function $F\in\mathcal F_j$ be given, with $|F|\le\rho$ on $E_j$ for some $\rho>0$. Let $0<\delta'<\delta\le\frac12$, $M>0$, $Q=\cosh(\delta'M)$, $\nu>0$ and $z_0\in\D$. For all sufficiently large $n$, for all sufficiently small $\eps_{j+1},\dots,\eps_{j+n}$ \textup{(}depending on $n$\textup{)} and for $\eps_{j+n+1}=\delta$ there is a function $F^+\in\mathcal F_{j+n+1}$ with the following properties.
+\begin{enumerate}
+\item[(i)] $|F^+|\le\rho/Q+\nu$ on $E_{j+n+1}$.
+\item[(ii)] At each point of $\T$ we have $|F^+-F|\le\nu$, or $|F|\le2\rho$ and $|F^+|\le2\rho\cosh(M)/Q+\nu$.
+\item[(iii)] $|F^+(z_0)-F(z_0)|\le\nu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Fixed objects.} We call the gaps of generation at most $j$ the \emph{old gaps}. For each old gap $\ell$ fix a real function $\psi_\ell\in C^\infty(\T)$ with compact support in $\ell$ and $\int_\ell\psi_\ell\,d\theta=1$. Let $v$ be the maximum on $\D\cup\T$ of the sum of $|H[\psi_\ell]|$ over all old gaps $\ell$. For $t>0$ let $X_t=\{x\in\T:\dist(x,E_j)\le t\}$. Choose $d>0$ so small that every old gap is longer than $8d$, that $|F|\le2\rho$ on $X_{3d}$, and that
+\begin{equation}\label{eq:Sd}
+12\,d\,\rho\,(1+\cosh(M)/Q)\,v\le\nu/4 .
+\end{equation}
+Fix a function $\alpha\in C^\infty(\T)$ with $0\le\alpha\le1$, $\alpha=1$ on $X_d$ and $\alpha=0$ outside $X_{2d}$, and an even function $\varphi\in C^\infty(\R)$ with $0\le\varphi\le1$, compact support in $(-\delta/2,\delta/2)$ and $\int_\R\varphi=\delta'$. In this proof $C$ denotes constants that may depend on all these objects and on the data of the lemma, but not on $n$ and $\eps_{j+1},\dots,\eps_{j+n}$. We write $o(1)$ for quantities that are as small as we like if $n$ is large enough and then $\eps_{j+1},\dots,\eps_{j+n}$ are small enough, depending on $n$.
+
+\emph{Step 1: a periodic pattern.} Let $h=2^{-n}L_j$, where $n$ is so large that $h\le d$. Let $I=[a,a+L_j]$ be an arc of generation $j$, $c_k=a+(k-\frac12)h$ for $k\in\Z$, and $I^*=[a-2d,a+L_j+2d]$. On $I^*$ let $p(x)=\sum_{k\in\Z}\varphi((x-c_k)/h)$. These summands have disjoint supports. So $0\le p\le1$, the function $p$ has the period $h$ and the mean value $\delta'$, it is even with respect to each $c_k$, and it is $0$ near the points $a+kh$, $k\in\Z$. We do this for each arc $I$ of generation $j$. The arcs $I^*$ are disjoint, and their union is $X_{2d}$. Let
+\[
+\chi_0=\delta'+\alpha\cdot(p-\delta')\ \text{ on }X_{2d},\qquad\chi_0=\delta'\ \text{ on }\T\setminus X_{2d}.
+\]
+Then $\chi_0\in C^\infty(\T)$ and $0\le\chi_0\le1$. We claim that
+\begin{align}
+&|\tilde\chi_0|\le Ch\ \text{ on }\T\setminus X_{3d},\qquad|H[\chi_0](z_0)-\delta'|\le Ch,\label{eq:Sfar}\\
+&|\tilde\chi_0(c_k+t)+\tilde\chi_0(c_k-t)|\le Ch\quad\text{for }1\le k\le2^n\text{ and }|t|\le d/4,\label{eq:Ssym}
+\end{align}
+where in \eqref{eq:Ssym} the points $c_k$ of all arcs $I$ are allowed. Let $u=\chi_0-\delta'$, so $\tilde u=\tilde\chi_0$ and $H[u]=H[\chi_0]-\delta'$. The primitive of $p-\delta'$ that is $0$ at $a$ has the period $h$, and it is at most $h$ in absolute value. So an integration by parts gives
+\begin{equation}\label{eq:Sint}
+\Big|\int_{I^*}(p-\delta')\,\xi\,d\theta\Big|\le h\int_{I^*}|\xi'|\,d\theta
+\end{equation}
+for every $\xi\in C^1(I^*)$ that is $0$ at the end points of $I^*$. If $x\notin X_{3d}$, then $u(x)=0$ and $2\pi\tilde u(x)=\int_\T u\kappa_x\,d\theta$. We apply \eqref{eq:Sint} with $\xi=\alpha\kappa_x$ to each $I^*$ and get the first part of \eqref{eq:Sfar}, because $|x-\theta|\ge d$ for $\theta\in I^*$. The second part follows in the same way with $\xi(\theta)=\alpha(\theta)(e^{i\theta}+z_0)/(e^{i\theta}-z_0)$. For \eqref{eq:Ssym} let $\alpha_k\in C^\infty(\T)$ be even with respect to $c_k$, $\alpha_k=1$ for $|\theta-c_k|\le d/2$ and $\alpha_k=0$ for $|\theta-c_k|\ge d$; for all $k$ and $I$ we take translates of the same function. If $|\theta-c_k|\le d$, then $\theta\in I^*\cap X_d$ and $u(\theta)=p(\theta)-\delta'$. So $\alpha_ku$ is even with respect to $c_k$. By \eqref{eq:conj} its conjugate function is odd with respect to $c_k$, and it contributes nothing to the sum in \eqref{eq:Ssym}. The function $(1-\alpha_k)u$ is $0$ for $|\theta-c_k|\le d/2$. So at a point $x=c_k\pm t$ with $|t|\le d/4$ its conjugate function is equal to $\frac1{2\pi}\int_\T(1-\alpha_k)u\kappa_x\,d\theta$, and by \eqref{eq:Sint} with $\xi=(1-\alpha_k)\alpha\kappa_x$ this is at most $Ch$ in absolute value.
+
+\emph{Step 2: the pattern of $E$.} Let $J$ run through the arcs of generation $j+n$. Let $h'\le h$ be their length and $c_J$ the centre of $J$. The gap of generation $j+n+1$ in $J$ is $\ell_J=\{\theta:|\theta-c_J|<\delta h'/2\}$. We call these gaps the \emph{new gaps} and the gaps of the generations $j+1,\dots,j+n$ the \emph{small gaps}. Let
+\[
+\chi=\sum_J\varphi((\theta-c_J)/h')\ \text{ on }E_j,\qquad\chi=\chi_0\ \text{ on }\T\setminus E_j .
+\]
+Near the end points of the arcs of generation $j$ both $\chi_0$ and the sum are $0$. So $\chi\in C^\infty(\T)$. We have $0\le\chi\le1$, and $\chi=0$ on $E_j$ outside the new gaps. If $n$ is fixed and $\eps_{j+1},\dots,\eps_{j+n}\to0$, then $h'\to h$, the centres of the arcs $J\subset I$ converge to the points $c_1,\dots,c_{2^n}$ of $I$, and $\chi\to\chi_0$ in $C^1(\T)$. By \eqref{eq:Sconj} with $s=\pi$ and the maximum principle $H[\chi]\to H[\chi_0]$ uniformly on $\D\cup\T$. For fixed $n$ the function $\tilde\chi_0$ is uniformly continuous. So we may assume that $h'\ge h/2$, and \eqref{eq:Sfar} and \eqref{eq:Ssym} give
+\begin{align}
+&H[\chi]-\delta'=o(1)\quad\text{uniformly on }\T\setminus X_{3d}\text{ and at }z_0,\label{eq:Sfar2}\\
+&|\tilde\chi(c_J+t)+\tilde\chi(c_J-t)|\le Ch\quad\text{for all }J\text{ and }|t|\le d/4.\label{eq:Ssym2}
+\end{align}
+
+\emph{Step 3: the factor.} Let $G=\cosh(M\,H[\chi])/Q\in\A_\infty$. For real $x$ and $y$ we have $|\cosh(x+iy)|\le\cosh x$ and $\Imm\cosh(x+iy)=\sinh x\sin y$. So on $\T$
+\begin{equation}\label{eq:SG}
+|G|\le\cosh(M)/Q,\qquad\Imm G=\sinh(M\chi)\sin(M\tilde\chi)/Q .
+\end{equation}
+On $E_j$ outside the new gaps we have $\chi=0$. So there $G=\cos(M\tilde\chi)/Q$ is real, and $|G|\le1/Q$. By \eqref{eq:Sfar2} $G-1=o(1)$ uniformly on $\T\setminus X_{3d}$ and at $z_0$. On a new gap $\chi$ is even with respect to the centre. As $|\sin x+\sin y|\le|x+y|$ and $\delta h'/2\le h/4\le d/4$, we get from \eqref{eq:Ssym2}
+\begin{equation}\label{eq:Snew}
+\Big|\int_{\ell_J}\!\Imm G\,d\theta\Big|\le\frac1Q\int_0^{\delta h'/2}\!\sinh(M\chi(c_J+t))\,\big|\sin(M\tilde\chi(c_J+t))+\sin(M\tilde\chi(c_J-t))\big|\,dt\le Ch^2 .
+\end{equation}
+
+\emph{Step 4: the integrals over the gaps.} The function $FG\in\A_\infty$ is $0$ at the point $0$. It is real on $E_j$ outside the new gaps, that is, on $E_{j+n+1}$ and on the small gaps. For each old or new gap $\ell$ let $\sigma_\ell=\int_\ell\Imm(FG)\,d\theta$. Then
+\[
+\sum_\ell\sigma_\ell=\int_\T\Imm(FG)\,d\theta=2\pi\Imm(FG)(0)=0 .
+\]
+On a new gap $\ell_J$ the function $F$ is real, and $|F-F(c_J)|\le Ch$. So $|\sigma_{\ell_J}|\le Ch^2$ by \eqref{eq:SG} and \eqref{eq:Snew}. If $\ell$ is an old gap, then $\int_\ell\Imm F\,d\theta=0$, so $\sigma_\ell=\int_\ell\Imm(F(G-1))\,d\theta$. The integrand is $o(1)$ on $\ell\setminus X_{3d}$. On $\ell\cap X_{3d}$, which has the length $6d$, it is at most $2\rho(1+\cosh(M)/Q)$ in absolute value. So $v|\sigma_\ell|\le\nu/4+o(1)$ by \eqref{eq:Sd}.
+
+\emph{Step 5: correction.} For a new gap $\ell=\ell_J$ let $\psi_\ell(\theta)=\varphi((\theta-c_J)/h')/(\delta'h')$. This function has compact support in $\ell$ and integral $1$. Let $b_1$ be the sum of $\sigma_\ell\psi_\ell$ over all new gaps, $b_2$ the same sum over all old gaps, and
+\[
+F^+=FG-iH[b_1+b_2].
+\]
+As $\int_\T(b_1+b_2)\,d\theta=\sum_\ell\sigma_\ell=0$, we have $F^+(0)=0$. On $\T$ we have $\Imm F^+=\Imm(FG)-b_1-b_2$. This function is $0$ on $E_{j+n+1}$ and on the small gaps, and its integral over an old or new gap $\ell$ is $\sigma_\ell-\sigma_\ell=0$. So $F^+\in\mathcal F_{j+n+1}$. The summands of $b_1$ have disjoint supports, so $\|b_1\|\le Ch$ and $\|b_1'\|\le C$. By \eqref{eq:Sconj} with $s=h$ we get $\|\tilde b_1\|\le Ch(1+\log(\pi/h))=o(1)$. Moreover $|H[b_2]|\le v\max|\sigma_\ell|\le\nu/4+o(1)$, where the maximum is over the old gaps. So we may assume that $|F^+-FG|\le\nu/2$ on $\D\cup\T$.
+
+\emph{Conclusion.} On $E_{j+n+1}$ we have $|FG|\le\rho/Q$, and this gives (i). On $\T\setminus X_{3d}$ and at $z_0$ we have $FG-F=o(1)$. On $X_{3d}$ we have $|F|\le2\rho$ and $|FG|\le2\rho\cosh(M)/Q$. This gives (ii) and (iii).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sparse}(b)}\label{ss:sparseN}
+
+\emph{Numbers.} Let $(T_i)$ be an unbounded solution of \eqref{eq:Srec}, and let $u_i=\delta_i\tanh(\delta_iT_i)\in(0,\frac12)$. As $f$ is convex and $f(0)=0$, we have $f(x)\le xf'(x)=x\tanh x$. So $T_i-T_{i-1}\le u_iT_i$, that is, $T_i\le T_{i-1}/(1-u_i)$. As $T_i\to\infty$, it follows that $\sum_iu_i=\infty$. Hence $\mu_i:=\prod_{m\le i}(1-\frac12u_m)^{-1}\to\infty$. For $i\ge0$ let
+\[
+t_i=T_i+\mu_i,\qquad M_i=T_i+\tfrac12\mu_i,\qquad\rho_i=e^{-t_i}.
+\]
+We have $\mu_i-\mu_{i-1}=\frac12u_i\mu_i$. So by the strict convexity of $f$
+\[
+t_i-t_{i-1}=f(\delta_iT_i)+\tfrac12\delta_i\mu_i\,f'(\delta_iT_i)<f(\delta_iM_i)\qquad(i\ge1),
+\]
+that is, $\rho_{i-1}<\rho_i\cosh(\delta_iM_i)$. Hence we can choose $\delta_i'\in(0,\delta_i)$ such that
+\begin{equation}\label{eq:Srho}
+\rho_{i-1}<\rho_iQ_i\quad\text{with }Q_i=\cosh(\delta_i'M_i).\qquad\text{Moreover}\quad\rho_i\cosh M_i\le e^{M_i-t_i}=e^{-\mu_i/2}.
+\end{equation}
+
+\emph{Construction.} After a rotation $E_0$ is a fixed arc of length $L_0$. Let $b\in C^\infty(\T)$, $b\ne0$, be a real function with compact support in $\T\setminus E_0$ and $\int_\T b\,d\theta=0$. Let $\Phi_0=ciH[b]$, where $c>0$ is so small that $|\Phi_0|\le\rho_0$ on $E_0$. Then $\Phi_0\in\mathcal F_0$ and $\Phi_0\ne0$. Fix $z_0\in\D$ with $\Phi_0(z_0)\ne0$. Let $i\ge1$, and suppose that $j_{i-1}$, $\eps_1,\dots,\eps_{j_{i-1}}$ and $\Phi_{i-1}\in\mathcal F_{j_{i-1}}$ with $|\Phi_{i-1}|\le\rho_{i-1}$ on $E_{j_{i-1}}$ are given. We apply Lemma~\ref{lem:step} to $F=\Phi_{i-1}$ with $j=j_{i-1}$, $\rho=\rho_{i-1}$, $\delta=\delta_i$, $\delta'=\delta_i'$, $M=M_i$ and
+\[
+\nu=\nu_i:=\min\big\{\rho_i-\rho_{i-1}/Q_i,\ 2^{-i-1}|\Phi_0(z_0)|\big\}>0 .
+\]
+If $j_i=j_{i-1}+n+1$ is large enough and the $\eps_j$ with $j_{i-1}<j<j_i$ are small enough, we get a function $\Phi_i=F^+\in\mathcal F_{j_i}$ with $|\Phi_i|\le\rho_i$ on $E_{j_i}$ and $|\Phi_i(z_0)-\Phi_{i-1}(z_0)|\le\nu_i$. Let $\lambda_i=2\rho_{i-1}+2e^{-\mu_i/2}+\nu_i$. By (ii) in the lemma and \eqref{eq:Srho} we have at each point of $\T$
+\begin{equation}\label{eq:Salt}
+|\Phi_i-\Phi_{i-1}|\le\nu_i,\qquad\text{or}\qquad|\Phi_{i-1}|\le\lambda_i\ \text{ and }\ |\Phi_i|\le\lambda_i .
+\end{equation}
+We make all choices in this construction and in the proof of the lemma by a fixed rule. (For example, $T$ is the smallest positive integer for which the solution of \eqref{eq:Srec} is unbounded; there is one, because the solutions increase with $T$.) Then $(T_i)$, $(M_i)$, $(\rho_i)$ and $(\delta_i')$ depend only on $(\delta_m)$, and $\Phi_{i-1}$ is determined by $L_0$, $(\delta_m)$, $j_1,\dots,j_{i-1}$ and $\eps_1,\dots,\eps_{j_{i-1}}$. So the bounds for $j_i$ and for the $\eps_j$ with $j_{i-1}<j<j_i$ depend only on the data that are named in the theorem.
+
+\emph{Limit.} Let $m<k$ and $x\in\T$. If the first alternative in \eqref{eq:Salt} holds at $x$ in all steps $i$ with $m<i\le k$, then $|\Phi_k(x)-\Phi_m(x)|\le\sum_{i>m}\nu_i$. Otherwise let $i'$ be the first and $i''$ the last of these steps in which it fails. Then $|\Phi_m(x)|\le\lambda_{i'}+\sum_{i>m}\nu_i$ and $|\Phi_k(x)|\le\lambda_{i''}+\sum_{i>m}\nu_i$. So in both cases
+\[
+|\Phi_k(x)-\Phi_m(x)|\le2\sup_{i>m}\lambda_i+2\sum_{i>m}\nu_i,
+\]
+and the right side tends to $0$ as $m\to\infty$. Hence $\Phi_i$ converges uniformly on $\D\cup\T$ to a function $\Phi\in\A$ with $\Phi(0)=0$. We have $\Phi\ne0$, because $|\Phi(z_0)-\Phi_0(z_0)|\le\sum_i\nu_i\le\frac12|\Phi_0(z_0)|$. On $E$ we have $|\Phi|\le\lim_i\rho_i=0$. If $\ell$ is a gap of $E$, then $\int_\ell\Imm\Phi_i\,d\theta=0$ for all large $i$, so $\int_\ell\Imm\Phi\,d\theta=0$. Hence $\Phi\in\J_E$ and $\Ree\Phi=0$ on $E$, and $E\notin U$ by Lemma~\ref{lem:reform}(b). \qed
+
 \section*{Provenance}
 
 The results of this paper were found by an AI system (Grok Bot using Grok Build). Several AI agents worked on it.
@@ -1829,9 +2113,12 @@ The results of this paper were found by an AI system (Grok Bot using Grok Build)
 Theorem~\ref{thm:necessary}(a) was not reconstructed by another agent from its statement.
 The second agent also read Sections~\ref{sec:suff} and~\ref{sec:geom}, the new parts of Section~\ref{sec:necessary}, the second half of Example~\ref{ex:neither} and the new passages on $S_3$ in the abstract and in the introduction in their present wording, line by line, and found no error.
 
-\emph{Symmetric Cantor sets in $U$.} Theorem~\ref{thm:cantorU}, Corollary~\ref{cor:threshold} and their proofs were found last. They are also due to the first agent. A fifth agent, which had no part in finding them, checked the proofs line by line and found no gap and no error. It read an earlier text, which the first agent then rewrote as Section~\ref{sec:cantorU}. The changes that the fifth agent asked for concern the presentation, and they are made here: the numbering of the arcs in Section~\ref{ss:convU} goes around the whole circle, and the order in which the constants are chosen is stated in Section~\ref{ss:Uorder}. The example of an irregular sequence after Corollary~\ref{cor:threshold} is due to the fifth agent. The second half of Remark~\ref{rem:Ucarl} (for bounded $kP_k$) was not in that text. The fourth agent checked Section~\ref{sec:cantorU} in its present form line by line and found no error. The fifth agent then compared Section~\ref{sec:cantorU} in its present wording, with Remark~\ref{rem:Ucarl}, line by line with the text that it had checked, and found no error.
+\emph{Symmetric Cantor sets in $U$.} Theorem~\ref{thm:cantorU}, Corollary~\ref{cor:threshold} and their proofs were found after the other results on $U$ and $S_3$ above. They are also due to the first agent. A fifth agent, which had no part in finding them, checked the proofs line by line and found no gap and no error. It read an earlier text, which the first agent then rewrote as Section~\ref{sec:cantorU}. The changes that the fifth agent asked for concern the presentation, and they are made here: the numbering of the arcs in Section~\ref{ss:convU} goes around the whole circle, and the order in which the constants are chosen is stated in Section~\ref{ss:Uorder}. The example of an irregular sequence after Corollary~\ref{cor:threshold} is due to the fifth agent. The second half of Remark~\ref{rem:Ucarl} (for bounded $kP_k$) was not in that text. The fourth agent checked Section~\ref{sec:cantorU} in its present form line by line and found no error. The fifth agent then compared Section~\ref{sec:cantorU} in its present wording, with Remark~\ref{rem:Ucarl}, line by line with the text that it had checked, and found no error.
 
 A sixth agent reconstructed Theorem~\ref{thm:cantorU}(a), with the case $\eps_j=\beta/(j+1)$, $0<\beta<1$. It saw only the statement, three facts that it was allowed to use (Lemma~\ref{lem:balanced}, Theorem~\ref{thm:cantor}(b) with a sketch of its proof, and Carleson's theorem) and one sentence of hint. The hint names the main ideas: the contour integral, a bootstrap argument with weights $e^{-M_j}$, $M_j=c/h_j$, and small gaps that are treated together with a much larger gap close to them. From this it wrote a complete proof, which the fourth and the fifth agent read line by line without finding an error. The proof differs from ours in its details: it does not cut off the generations at a number~$N$, and near small gaps it uses, instead of Lemma~\ref{lem:Upoints}, a Cantor subset of $E$ of positive capacity that stays away from all small gaps. Theorem~\ref{thm:cantorU}(b) was not reconstructed.
+
+\emph{Sparse large steps.} The results of Section~\ref{sec:sparse} were found last. The first agent found and proved that for sparse large steps with $\delta_i=O(1/i)$ we have $E\in U$ if and only if $\sum_iR_i=\infty$, and it found Corollary~\ref{cor:sparse} and Corollary~\ref{cor:sparseU} for $k_i=2^i$. A seventh agent checked these proofs line by line and found no error. They are not printed here. Four other agents, which saw only the statements and some facts that they were allowed to use, proved the statements again, two of them the results on $E\in U$ and two the results on $E\notin U$. In each pair one agent also saw one sentence of hint. It named the main ideas of the first agent's proof: for $E\in U$ the comparison of the maxima $m_{i-1}$ and $m_i$, the gain because $\Phi$ is almost real above the arcs, and the recursion for $\log(1/m_i)$; for $E\notin U$ the construction with factors that are real and small on the arcs and imitate the extremal function of the two-constants theorem. Of the other two agents, one saw only the remark that Jensen's inequality and harmonic measure alone do not seem to be enough. The proofs in Section~\ref{sec:sparse} are based on the work of two of these agents. The proofs of Theorem~\ref{thm:sparse}(a) and Proposition~\ref{prop:rec}(b), with the Green function and with the explicit condition, and the case $k_i=i^3$ of Corollary~\ref{cor:sparseU} come from an agent that had seen the sentence of hint. The proof of Theorem~\ref{thm:sparse}(b) comes from an agent that had seen no hint. This agent also found a condition on the sequence $(\delta_i)$, with two auxiliary sequences, that decides whether $E\in U$ if the large steps are sparse enough. The fifth and the seventh agent read these two proofs line by line and found no gap and no error. That the condition can be replaced by the recursion~\eqref{eq:Srec} was found independently by the fifth, the seventh and the fourth agent. The fourth agent adapted the two proofs to the recursion, shortened them and wrote Section~\ref{sec:sparse}.
+The fifth and the seventh agent then read Section~\ref{sec:sparse} and the passages on it in the abstract and in the introduction line by line, independently of each other. They also checked the arguments that are not in the two proofs that they had checked before, and they found no error in the proofs. The fifth agent found one wrong sentence, in Remark~\ref{rem:sparse}(iv). It is corrected here, and the changes of the wording that the two agents asked for are made.
 
 The paper is unrefereed, and no human has checked it.
 
@@ -1847,9 +2134,15 @@ The paper is unrefereed, and no human has checked it.
 
 \bibitem[Ca52]{Ca52} L.~Carleson, \emph{Sets of uniqueness for functions regular in the unit circle}, Acta Math. \textbf{87} (1952), 325--345. \href{https://doi.org/10.1007/BF02392289}{doi:10.1007/BF02392289}.
 
+\bibitem[DS38]{DS38} R.~Duffin, A.~C.~Schaeffer, \emph{Some properties of functions of exponential type}, Bull. Amer. Math. Soc. \textbf{44} (1938), no.~4, 236--240. \href{https://doi.org/10.1090/S0002-9904-1938-06725-0}{doi:10.1090/S0002-9904-1938-06725-0}.
+
 \bibitem[Er04]{Er04} T.~Erd\'elyi, \emph{The uniform closure of non-dense rational spaces on the unit interval}, J. Approx. Theory \textbf{131} (2004), no.~2, 149--156. \href{https://doi.org/10.1016/j.jat.2004.06.012}{doi:10.1016/j.jat.2004.06.012}.
 
+\bibitem[He44]{He44} M.~H.~Heins, \emph{On a problem of Walsh concerning the Hadamard three circles theorem}, Trans. Amer. Math. Soc. \textbf{55} (1944), 349--372. \href{https://doi.org/10.1090/S0002-9947-1944-0010190-0}{doi:10.1090/S0002-9947-1944-0010190-0}.
+
 \bibitem[Mo26]{Mo26} R.~Motta, \emph{Uniqueness and non-uniqueness pairs for the fractional Laplacian}, arXiv:2604.12997v2, 11 July 2026.
+
+\bibitem[Os86]{Os86} K.~Yu.~Osipenko, \emph{Heins' problem and optimal extrapolation of analytic functions prescribed with an error}, Mat. Sb. (N.S.) \textbf{126(168)} (1985), no.~4, 566--575 (in Russian); English translation: Math. USSR-Sb. \textbf{54} (1986), no.~2, 551--559. \href{https://doi.org/10.1070/SM1986v054n02ABEH002984}{doi:10.1070/SM1986v054n02ABEH002984}.
 
 \bibitem[Ru91]{Ru91} W.~Rudin, \emph{Functional analysis}, 2nd ed., McGraw-Hill, New York, 1991.
 

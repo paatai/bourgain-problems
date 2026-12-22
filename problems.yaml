@@ -1555,17 +1555,19 @@ problems:
   our_progress: 'the class S_3 is characterized, the class U is open (AI-generated, passed hostile
     audit; the result for Cantor sets with eps_j = b/(j+1), b < 1, was reconstructed by an AI agent
     that saw only the statement, three earlier facts and one sentence of hint that names the main
-    ideas; the characterization was audited, but not independently reconstructed; not checked by a
-    human). Let E be a closed set on the circle and, for x in E, let f_x(t) = dist(t,E) /
-    sin^2((x-t)/2). (1) E is in S_3 if and only if it has length zero and the integrals of abs(f_x -
-    f_y) over the circle, x and y different points of E, are bounded below by a positive constant
-    (they may be infinite). Equivalently, E has length zero and of any two points of E at least one
-    sees a fixed amount of gaps of E within a distance comparable to the distance between the two
-    points. So S_3 is invariant under bi-Lipschitz homeomorphisms. The necessity in (1) is a special
-    case of a known criterion. (2) Let E have length zero. If f_x is integrable for only finitely many
-    x in E, then E is in S_3, hence not in U; if it is integrable for uncountably many x, then E is
-    not in S_3. (3) Let the second derived set of E be one point a that E approaches from one side
-    only, and let b_1, b_2, ... be the points x of E with integrable f_x. If the sum of
+    ideas; the result for Cantor sets with sparse large ratios was proved again, in its main case, by
+    four AI agents, two for each direction, that saw only the statements and some earlier facts and in
+    part a hint that names the main ideas; the characterization was audited, but not independently
+    reconstructed; not checked by a human). Let E be a closed set on the circle and, for x in E, let
+    f_x(t) = dist(t,E) / sin^2((x-t)/2). (1) E is in S_3 if and only if it has length zero and the
+    integrals of abs(f_x - f_y) over the circle, x and y different points of E, are bounded below by a
+    positive constant (they may be infinite). Equivalently, E has length zero and of any two points of
+    E at least one sees a fixed amount of gaps of E within a distance comparable to the distance
+    between the two points. So S_3 is invariant under bi-Lipschitz homeomorphisms. The necessity in
+    (1) is a special case of a known criterion. (2) Let E have length zero. If f_x is integrable for
+    only finitely many x in E, then E is in S_3, hence not in U; if it is integrable for uncountably
+    many x, then E is not in S_3. (3) Let the second derived set of E be one point a that E approaches
+    from one side only, and let b_1, b_2, ... be the points x of E with integrable f_x. If the sum of
     dist(b_k,a)^(1/2) converges, then E is not in U; if b_k tends to a geometrically, then E is in
     S_3. Both conditions are best possible for the family of all sets with given limit points, but
     they do not decide each individual set. (4) E has only finitely many two-sided limit points if and
@@ -1573,10 +1575,12 @@ problems:
     image is in U. (5) A symmetric Cantor set of length zero with ratios eps_j is in S_3 if and only
     if the sum of eps_j^2 is infinite. There are conditions for such a set to be in U. If eps_j =
     b/(j+1) for all large j, then it is in U for b < 1; for b > 1 it is not in U by a theorem of
-    Carleson; the case b = 1 is not decided. No characterization of U is known; the gap that is named
-    in the quotation concerns U and stays open. Also a correction to a proposition and two examples in
-    a paper of Vymenets (1995); the existence theorems of that paper and the theorem of Bourgain
-    remain true'
+    Carleson; the case b = 1 is not decided. If the ratios are very small except for d_1, d_2, ... (at
+    most 1/2) in a sparse enough sequence of steps, then a recursion decides whether the set is in U;
+    for d_i = O(1/i) it is in U if and only if the sum over i of (1 - d_1)(1 - d_2)...(1 - d_i) is
+    infinite. No characterization of U is known; the gap that is named in the quotation concerns U and
+    stays open. Also a correction to a proposition and two examples in a paper of Vymenets (1995); the
+    existence theorems of that paper and the theorem of Bourgain remain true'
   slug: structure-uniqueness-classes-u-s
   pdf: problems/p128-structure-uniqueness-classes-u-s/problem.pdf
   solution: ''

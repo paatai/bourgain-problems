@@ -1174,3 +1174,8 @@
   (`P218/AUDIT-PAPER-FULL-TORI-3.md`, Section 6); it will be mentioned in a remark only. The second auditor of the
   theorem on full-dimensional tori had also read the complete proof of the eigenvalue bound twice
   (`P218/AUDIT5E-KAM.md`), so this bound now has two audits and two further complete readings, but no reconstruction.
+- 2026-12-22 13:06 PT: P128 (half disk): the final paper (54 pages) with Section 14 "Symmetric Cantor sets with sparse
+  large steps" is in `papers/`, and the sheet has item (7). Both auditors read the printed section independently of
+  each other: valid (`p128-u-cantor/AUDIT.md`, Section 13; `p128-u-cantor/AUDIT-SPARSE.md`, Part III). One wrong
+  sentence in a remark (the case of steps i^3 and beta > 3) was found and corrected. The case eps_j = 1/(j+1) stays
+  open.
