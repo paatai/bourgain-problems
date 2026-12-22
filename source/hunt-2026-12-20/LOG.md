@@ -821,3 +821,8 @@
   for every hopping (audited, both steps reconstructed by a blind worker; the first step rests on the eigenvalue
   bound, which was audited twice but not reconstructed). The amplitude paper has 31 pages now; its referee
   (bc-8d2d86cb) reads the printed version until 20:15.
+- 2026-12-22 08:06 PT: P218, dimension one: the second blind worker (bc-3c9fa28d, no hint) has also reconstructed both
+  statements (tori over dominant modes, Theorem F; existence of dominant modes for every hopping, Corollary G);
+  complete text in P218/BLIND8-B.md, read by the coordinator, no gap. So these two steps have one hostile audit and
+  two independent reconstructions. The blind for the exponent of the skew-shift near the edges (P185, bc-6e5518ed)
+  ended with an error at 15:57 UTC; reason not known yet, nobody continues it for the moment.
