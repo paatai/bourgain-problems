@@ -62,15 +62,39 @@ FIKS conjecture: interaction-induced delocalization in the almost Mathieu two-pa
 The catalog's one-line summary of the same question is: FIKS conjecture: interaction-induced delocalization in the almost Mathieu two-particle model.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence updated on 22~December 2026.
 
 Pointer in the status table: source paper + BJK companion (as reported there).
 
 \paragraph{Evidence}
 the source reports a companion work (BJK, then in preparation) giving absolutely continuous spectrum in a separated band for strong Hubbard interaction. The companion was not found on arXiv; if it never appeared, this partial confirmation is only announced. General regimes remain conjectural (numerics only).
 
+Added on 22~December 2026: the companion work was announced in AMS abstract 1137-47-103 (January 2018, ``Preliminary report'') and is listed as a preprint in preparation in S.~Jitomirskaya's CV; no public version was found. The numerical work of K.~Frahm and D.~Shepelyansky, Eur. Phys. J. B 88 (2015), arXiv:1509.02788, is about two particles in the same potential, that is \(\theta_1=\theta_2\).
+
 \section{Our progress}
-No progress yet.
+\textbf{Label: partial progress, verified (passed hostile audit and blind reconstruction).}
+
+For two particles in \emph{opposite} potentials the interaction creates delocalization in the dynamical sense. Two particles in the same potential are not covered.
+
+\emph{Setting.} As in the paper, let
+\[H(\theta_1,\theta_2)=\Delta+\lambda\big(v(n_1\omega+\theta_1)+v(n_2\omega+\theta_2)\big)+U(n_1,n_2)\qquad\text{on }\ell^2(\Z^2).\] Let \(v(\theta)=\cos2\pi\theta\), \(U=u\,\mathbf 1_{n_1=n_2}\) and \(\theta_2=\theta_1+1/2\). Since \(v(\theta+1/2)=-v(\theta)\), the two particles then see opposite potentials.
+
+\emph{Theorem.}
+\begin{itemize}
+\item[(a)] (Known.) Let \(\lambda>2\) and let \(\omega\) be Diophantine. Without interaction, \(u=0\), for almost every \(\theta_1\) all moments of every wave packet that starts at a single site stay bounded in time (F.~Germinet, S.~Jitomirskaya, Rev. Math. Phys. 13 (2001) 755--765; S.~Jitomirskaya, H.~Kr\"uger, Comm. Math. Phys. 322 (2013) 877--882).
+\item[(b)] There is a countable set \(E_*\), which depends on \(\lambda\) and \(\omega\), with the following property. For every \(u\notin E_*\), hence for arbitrarily small \(u\), for almost every \(\theta_1\) and for every \(k\), all moments of order \(p>1\) of the wave packet that starts at \(n_1=n_2=k\) are unbounded in time. This remains true after restriction to an arbitrarily small window of energies around \(E=u\).
+\item[(c)] If \(|u|>4+2|\lambda|\), the statement holds for all real \(\theta_1\), \(\omega\) and \(\lambda\), and for large \(T\) the average over \(0\le t\le T\) of the \(p\)-th moment about the starting point is at least \(c_pT^{(p-1)/2}\).
+\end{itemize}
+
+\emph{Idea of the proof.} For opposite potentials the sum \(\sum_n(-1)^n\psi(n,n)\) only gains the factor \(e^{-iut}\) in time. An orthogonality argument shows that \(u\) is an eigenvalue of \(H\) for at most countably many \(u\). If it is not, the time averages of \(e^{iut}\psi_t\) tend to zero at every site by the mean ergodic theorem, while the sum stays equal to \(\pm1\). So on average the sum has to be carried by sites that are further and further away.
+
+\emph{Credit and what was known.} The conservation law is the two-particle form of the \(\eta\)-pairing of C.~N.~Yang. It is known in physics, also for opposite potentials: X.~Yu, D.~Luo, B.~K.~Clark, Phys. Rev. B 98 (2018) 115106, who also expect delocalized pairs. We found no earlier proof of delocalization for two quasi-periodic particles with a real interaction. For strong interaction and suitable phases absolutely continuous spectrum was announced by Bourgain, Jitomirskaya and Kachkovskiy (AMS abstract 1137-47-103, 2018, ``Preliminary report''); we found no public version.
+
+\emph{What the theorem does not say.} It is a statement on the growth of moments. The proof gives neither continuous spectrum nor the escape of a positive part of the wave packet. The cause is the sign symmetry between the two potentials, not quasi-periodicity: the same argument works for two particles in opposite random potentials.
+
+\emph{What stays open.} Two particles in the same potential (\(\theta_1=\theta_2\)), the case studied numerically by Frahm and Shepelyansky, and almost every other pair of phases.
+
+No paper was written; the proofs are recorded in the project's files.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

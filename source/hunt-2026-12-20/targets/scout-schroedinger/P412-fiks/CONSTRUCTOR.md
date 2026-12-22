@@ -1,6 +1,8 @@
 # P412 / P413 / P411: a contact interaction destroys dynamical localization on the lines theta_2 = theta_1 + 1/2 + j omega
 
-Author: scout-schroedinger (Cursor agent). 22 December 2026. Status: complete proof, not yet audited.
+Author: scout-schroedinger (Cursor agent). 22 December 2026. Status (added 22 December, 09:20 UTC): hostile audit VALID WITH MINOR
+FIXES (AUDIT.md), blind reconstruction RECONSTRUCTED (BLIND-dynamics.md). The corrections required by the audit are listed at the end
+of this file and take precedence over the text.
 A second file (`CONSTRUCTOR-2-ac.md`, if present) contains the companion result on absolutely continuous spectrum.
 
 ## 1. The questions
@@ -266,3 +268,35 @@ right side is infinite by (3). QED
 3. arXiv:1803.02838 (Yu-Luo-Clark), Sections I and II. Refereed (PRB).
 4. K. Frahm, D. Shepelyansky, *Freed by interaction kinetic states in the Harper model*, EPJB 88 (2015), arXiv:1509.02788: abstract, introduction, equations (1)-(5). Refereed; numerical.
 5. AMS abstract 1137-47-103 (January 2018), Bourgain-Jitomirskaya-Kachkovskiy, "Preliminary report". Not refereed.
+
+## Corrections after the audit (22 December 2026)
+
+These points come from Section 6 of AUDIT.md. No proof changes. Here v = 2 cos 2 pi theta; in Bourgain-Kachkovskiy v = cos 2 pi theta, so
+their coupling is twice the lambda of this file.
+
+1. Meaning for P413. Theorem 2.3 of Bourgain-Kachkovskiy is about Anderson localization (pure point spectrum with exponentially decaying
+   eigenfunctions) and contains no dynamical statement. The result says only this: a version of that theorem for dynamical localization, if
+   there is one, has to exclude the energies near U_j. About Theorem 2.3 itself nothing follows. Anderson localization in the spectral sense
+   near these energies is not excluded: the conservation law is compatible with a complete set of finitely supported eigenfunctions (AUDIT.md, S11).
+2. Lines. For the contact interaction u delta_{n_1 n_2} only the line j = 0, theta_2 = theta_1 + 1/2, is proved. For j != 0 one has f(j) = 0,
+   and it is not shown that 0 is not exceptional. For general f the condition is that f(j) avoids the countable set E(V,W).
+3. Quantifiers. In Corollary 3 (b) omega is fixed and the statement holds for a.e. theta_1; this fits the remark on line segments in
+   Bourgain-Kachkovskiy (arXiv source, l. 1258-1260). For the comparison with Theorem 2.3, where the phases are fixed and a small set of omega
+   is removed, the following variant is needed. *For every theta_1 there is a countable set of u outside of which the conclusion of (b) holds
+   for a.e. omega.* The proof is the same, with d omega in place of d theta_1 (omega -> H_u is strongly continuous); checked by the auditor.
+4. Corollary 4 and "uniform in the phases": for U = 0 and lambda > 1 bounds uniform in the phase fail already, because h_theta has purely
+   singular continuous spectrum for a dense G_delta of theta (Jitomirskaya-Simon, CMP 165 (1994) 201-205). New is only the limit
+   theta_2 -> theta_1 + 1/2 at a fixed typical theta_1, near E = u.
+5. "Arbitrarily small u" always means: for all u outside a countable set. For |u| <= ||G|| no single admissible pair (u, theta_1) is exhibited.
+6. Small u inside the non-interacting spectrum: |sigma(h)| = 4 |1 - |lambda|| (Jitomirskaya-Krasovsky, Math. Res. Lett. 9 (2002),
+   arXiv:math/0107061, Theorem 2), so sigma(h) - sigma(h) contains a neighbourhood of 0. For lambda > 3 it contains all |u| < 4 lambda - 12.
+7. In Corollary 3 (c) the condition is |u| > 4 + 4 |lambda|, and the bounds of Theorem 2 are for g = 1.
+8. (2) and Theorem 2 are statements on the l^1 mass of the diagonal, not on probability. They do not say that a positive part of the wave packet
+   leaves every ball, they do not give continuous spectrum, and for p = 2 the bound T^{1/2} is not diffusion.
+9. Theorem 1 holds for every bounded V, so also for two particles in opposite random potentials. The cause is the sign symmetry between the two
+   potentials, not quasi-periodicity. The known random decoupling theorem (Aizenman-Warzel, CMP 290 (2009)) is about particles in the same
+   potential, and that case is not touched.
+10. Credits to add: Germinet-Jitomirskaya, Rev. Math. Phys. 13 (2001) 755-765, for Corollary 3 (a); Froehlich-Schenker, J. Math. Phys. 57 (2016)
+   023305 (dephasing: formally u imaginary); Damanik-Tcheremchantsev, CMP 236 (2003) 513-534, Corollary 1.1 (one energy forces growth of moments); Yu-Luo-Clark
+   already say in words that opposite potentials lead to delocalized pairs. The phases in Remark 2.4 (5) of Bourgain-Kachkovskiy are a misprint:
+   for v(theta+1/2) = -v(theta) one needs theta_2 = theta_1 + 1/2.

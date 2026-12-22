@@ -6061,6 +6061,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p411"></a>
 
 ### P411 Quasiperiodic analogue of the multi-particle "decoupling" localization result (AX3-056) -- STATUS: STILL OPEN
+- Update of 22 December 2026: a negative partial result of this project for special phases of measure zero (hostile
+  audit and blind reconstruction): with v = cos and theta_2 = theta_1 + 1/2 arbitrarily small contact interactions
+  destroy dynamical localization. The question stays open for almost every pair of phases, for equal phases and for
+  localization in the spectral sense. The label stays OPEN.
 - Evidence:
   - Source (Bourgain-Kachkovskiy, two interacting quasiperiodic particles): "a similar question in the quasiperiodic case remains largely open".
   - No later paper proves localization for small interaction U throughout the single-particle localization regime for analytic quasiperiodic potentials.
@@ -6073,6 +6077,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p412"></a>
 
 ### P412 FIKS conjecture: interaction-induced delocalization in the almost Mathieu two-particle model (AX3-057) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial result of this project (hostile audit and blind reconstruction): for two
+  particles in opposite potentials, theta_2 = theta_1 + 1/2, a contact interaction u destroys dynamical localization
+  for every u outside a countable set (moments of order p > 1 are unbounded in time), for lambda > 2, Diophantine
+  omega and almost every theta_1. Two particles in the same potential, the case of the numerical work, stay open. The
+  label stays PARTIALLY SOLVED. The companion paper of Bourgain, Jitomirskaya and Kachkovskiy is only announced (AMS
+  abstract 1137-47-103, 2018); no public version was found.
 - Evidence: the source reports a companion work (BJK, then in preparation) giving absolutely continuous spectrum in a separated band for strong Hubbard interaction. The companion was not found on arXiv; if it never appeared, this partial confirmation is only announced. General regimes remain conjectural (numerics only).
 - Searches done: P411 queries.
 - Attackability: 1.
@@ -6082,6 +6092,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p413"></a>
 
 ### P413 Localization vs delocalization at excluded energies inside the non-interacting spectrum (AX3-058) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial result of this project (hostile audit and blind reconstruction): for theta_2 =
+  theta_1 + 1/2 and v(theta + 1/2) = -v(theta), dynamical localization fails near the excluded energy f(0) for all
+  f(0) outside a countable set, also inside the non-interacting spectrum. The type of the spectrum there and almost
+  every pair of phases stay open. The label stays OPEN.
 - Evidence: source: "In the case where excluded energies belong to the non-interacting spectrum, the question of localization/delocalization remains largely open." Nothing later was found.
 - Searches done: P411 queries.
 - Most recent source confirming openness: the source.

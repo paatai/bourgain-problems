@@ -72,7 +72,22 @@ source: "In the case where excluded energies belong to the non-interacting spect
 the source.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: partial progress, verified (passed hostile audit and blind reconstruction).}
+
+This is a partial result, for dynamical localization and for special phases only.
+
+\emph{Setting.} As in the paper, let
+\[H(\theta_1,\theta_2)=\Delta+\lambda\big(v(n_1\omega+\theta_1)+v(n_2\omega+\theta_2)\big)+U(n_1,n_2)\qquad\text{on }\ell^2(\Z^2).\] Let \(v\) be continuous and 1-periodic with \(v(\theta+1/2)=-v(\theta)\), for example \(v=\cos2\pi\theta\). Let \(U(n_1,n_2)=f(n_1-n_2)\) with \(f\) bounded, and let \(\theta_2=\theta_1+1/2\).
+
+\emph{Theorem.} If \(f(0)\) lies outside a countable set that depends on \(\theta_1,\omega,\lambda\) and on the values \(f(n)\), \(n\ne0\), then dynamical localization fails in every energy window around the excluded energy \(E=f(0)\): for every \(k\) the moments of order \(p>1\) of the wave packet that starts at \(n_1=n_2=k\), restricted to the window, are unbounded in time. For \(v=\cos2\pi\theta\), irrational \(\omega\), \(\lambda>6\) and \(|f(0)|<2\lambda-12\) this energy lies inside the non-interacting spectrum.
+
+So a version of Theorem 2.3 of Bourgain and Kachkovskiy for \emph{dynamical} localization that covers every pair of phases has to exclude the energies near \(f(0)\), with at most countably many exceptional values \(f(0)\). Theorem 2.3 itself is about Anderson localization in the spectral sense (pure point spectrum with exponentially decaying eigenfunctions), and nothing follows about it.
+
+\emph{Credit.} The proof uses the conservation law for \(\sum_n(-1)^n\psi(n,n)\), which is known in physics (\(\eta\)-pairing). See the sheet of problem P412 for the idea of the proof and the sources. That energies \(|f(0)|<2\lambda-12\) are in the non-interacting spectrum follows from the measure of the spectrum of the almost Mathieu operator (S.~Jitomirskaya, I.~Krasovsky, Math. Res. Lett. 9 (2002) 413--421).
+
+\emph{What stays open.} The type of the spectrum at the excluded energies inside the non-interacting spectrum, for every pair of phases; everything for almost every pair of phases; and potentials that only have the symmetry \(v(\theta_s+\theta)=-v(\theta_s-\theta)\).
+
+No paper was written; the proofs are recorded in the project's files.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
