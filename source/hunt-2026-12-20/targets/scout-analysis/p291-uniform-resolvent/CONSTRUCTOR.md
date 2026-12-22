@@ -340,7 +340,7 @@ critical exponents (it shows that the critical periodic Strichartz estimates fai
 Computation. Not used in the proof. Sanity checks: check_sums.py (formulas for N_s and S_s(l) by brute force), local_factor.py (values
 of Lambda(M)), check_limit.py (the limit in Lemma 3 for n = 3, 4 on a grid); outputs in the .out files.
 
-## Corrections after the audit (22 December 2026, 10:55 UTC)
+## Corrections after the audit (22 December 2026, 10:39 UTC)
 
 Source: `AUDIT.md`, Section 6 (VALID WITH MINOR FIXES, text only). Theorems 1 and 2, R1 and their proofs are unchanged. There will be no blind reconstruction for P291.
 

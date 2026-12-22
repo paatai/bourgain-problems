@@ -73,7 +73,7 @@ Theorem G2 of the later note `constructor_G.md` (commit 0de484ee). I have not ch
 
 | N108 | Here |
 |---|---|
-| Proposition (all dimensions): ΠK = TK with T linear implies Π²K = cK with c = |ΠK|/|K| | Theorem 1, (b) ⇒ (a), for i = 1 |
+| Proposition (all dimensions): ΠK = TK with T linear implies Π²K = cK with c = vol(ΠK)/vol(K) | Theorem 1, (b) ⇒ (a), for i = 1 |
 | Theorem C (R³): a body of revolution with Π²K = cK is strictly convex or a cylinder (up to diag(α,α,β)) | Proposition 5 for n = 3; so Proposition 5 is new only for n ≥ 4 |
 | Theorem F (R³): a zonoid of revolution with ΠZ = TZ and absolutely continuous generating measure is an ellipsoid if the density (in the variable v_3², after normalization) is a polynomial, or has a monotone running mean, or if the body is close to the ball (L^p bound, p > 2) | special cases of Corollary 4(i) |
 | Lemma S, *open there* (R³): a strictly convex zonoid of revolution with ΠZ = diag(a,a,b)Z is an ellipsoid; the same question for Π²Z = cZ | follows from Corollary 4(i) (all n ≥ 3, for Π²Z = cZ, no assumption on the density) |

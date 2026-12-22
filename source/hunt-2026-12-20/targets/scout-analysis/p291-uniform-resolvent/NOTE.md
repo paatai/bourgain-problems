@@ -31,3 +31,12 @@ qualitative: the norms are unbounded.
   of r_3 and r_4. For even n >= 6 BSSY's counting criterion holds, so the obstruction here is a different one.
 
 Result: CONSTRUCTOR.md. Sanity scripts (not part of the proof): check_sums.py, local_factor.py and their .out files.
+
+## Added 22 December 2026, 10:41 UTC (after `AUDIT.md`)
+
+* The write-up was audited: VALID WITH MINOR FIXES (text only). All fixes are in `CONSTRUCTOR.md`, marked [C1]-[C6].
+* There will be no blind reconstruction for P291.
+* What I had missed: Bourgain, arXiv:1107.1129, asserts the statement on eigenfunctions in passing (after (3.10)), without a proof at the
+  endpoint; Burq-Germain-Sorella-Zhu, arXiv:2507.16599, contain the cases n = 3, 4 up to one line in dual form; the failure on a dense
+  G_delta set of flat tori follows from Theorem 2 by Baire's theorem.
+* "Irrational (generic) tori: the method does not apply" above means almost every torus.
