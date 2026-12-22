@@ -1,0 +1,18 @@
+== rho=1e-3, eta=1e-6, eps=1e-6
+  max coefficient of chi_D: D=3: 1.8e-06, D=4: 7.8e-06, D=5: 3.7e-06, D=6: 8.3e+00
+  (b) new variables in degree <= 5: 0.0e+00
+  (b) non-averaged active terms, |l|<=1: 0.0e+00
+  (e) degree 6 with new variables: deviation: 0.0e+00
+  (e) max |C - lam(p+1-p d)T|: 4.5e-06
+== rho=1e-3, eta=1e-9, eps=1e-9
+  max coefficient of chi_D: D=3: 1.8e-09, D=4: 7.8e-09, D=5: 3.7e-09, D=6: 8.3e+00
+  (b) new variables in degree <= 5: 0.0e+00
+  (b) non-averaged active terms, |l|<=1: 1.2e-15
+  (e) degree 6 with new variables: deviation: 0.0e+00
+  (e) max |C - lam(p+1-p d)T|: 4.5e-09
+== control: a non-averaged degree-4 part of size rho (forbidden by (c1))
+  max coefficient of chi_D: D=3: 1.8e-09, D=4: 1.1e-03, D=5: 3.7e-09, D=6: 8.3e+00
+  (b) new variables in degree <= 5: 0.0e+00
+  (b) non-averaged active terms, |l|<=1: 1.8e-15
+  (e) degree 6 with new variables: deviation: 0.0e+00
+  (e) max |C - lam(p+1-p d)T|: 2.5e-06

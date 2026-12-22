@@ -1,0 +1,28 @@
+== 1. the function f
+beta=  0.2500  (f-1)/(4b)=0.407  |f'|/12=0.311 (any chi: 1.000)  (f^2-1)/(12b)=0.327  min zeta/b on t<=1-b: 1.750
+beta=  0.2000  (f-1)/(4b)=0.374  |f'|/12=0.282 (any chi: 0.787)  (f^2-1)/(12b)=0.286  min zeta/b on t<=1-b: 1.800
+beta=  0.1000  (f-1)/(4b)=0.322  |f'|/12=0.237 (any chi: 0.547)  (f^2-1)/(12b)=0.228  min zeta/b on t<=1-b: 1.900
+beta=  0.0300  (f-1)/(4b)=0.293  |f'|/12=0.214 (any chi: 0.449)  (f^2-1)/(12b)=0.199  min zeta/b on t<=1-b: 1.970
+beta=  0.0100  (f-1)/(4b)=0.286  |f'|/12=0.208 (any chi: 0.427)  (f^2-1)/(12b)=0.192  min zeta/b on t<=1-b: 1.990
+beta=  0.0010  (f-1)/(4b)=0.283  |f'|/12=0.205 (any chi: 0.418)  (f^2-1)/(12b)=0.189  min zeta/b on t<=1-b: 1.999
+beta=  0.0001  (f-1)/(4b)=0.283  |f'|/12=0.205 (any chi: 0.417)  (f^2-1)/(12b)=0.188  min zeta/b on t<=1-b: 2.000
+== 2. Poincare's formula, exact, N = 3
+trial 0 a - grad phi - b = 0: [True, True, True]   curl a = 0: False
+trial 1 a - grad phi - b = 0: [True, True, True]   curl a = 0: False
+trial 2 a - grad phi - b = 0: [True, True, True]   curl a = 0: False
+== 3. the substitution z = y+t(x-y), Monte Carlo
+N=3: left 1.46531 +- 0.00045   right 1.47263 +- 0.01164
+N=4: left 1.29269 +- 0.00035   right 1.27192 +- 0.01408
+== 4. powers of P
+beta^2 = P**(1/3)/16 ; beta^-4 P = 256*P**(1/3) ; P/beta'^2 = P**(1/3)
+== 5. exponents of i
+delta^2 i^2 = delta1**2*i ; delta^(2-N) i^2 / (d1^(2-N) i^(1+N/2)) = 1
+P >= c (i / i^(1+N/2))^3 = i^ -3*N/2
+(7.1): V-sum exponent of i: 3*N/2 + 2*alpha + 2  of 2^i: -2*alpha
+(7.2): exponent of i: 3*N/2 + p  of 2^i: 2 - p
+(7.3): exponent of i: 3*N/2 + 4  of 2^i: -2
+ALL ASSERTIONS PASSED
+
+real	0m26.644s
+user	0m6.849s
+sys	0m6.049s

@@ -1,0 +1,68 @@
+paper paper_e64c/p185-lyapunov-exponent-skew-shift-bulk.tex e64cec7e24744b0e 722 non-empty lines
+older paper_35a9/p185-lyapunov-exponent-skew-shift-bulk.tex 35a9d917746b3572 719
+  -- change 1
+     old: {}   ->   new: {\usepackage{placeins}}
+  -- change 2
+     old: {$|E|<2$,}   ->   new: {$0<|E|<2$,}
+     old: {}   ->   new: {For a dense $G_\delta$ set of frequencies $\alpha$, which has measure $0$ in our construction, this applies to arbitrarily small couplings.}
+     old: {nothing}   ->   new: {no lower bound for $L$ at single energies in $(-2,2)$}
+     old: {at single energies in $(-2,2)$}   ->   new: {}
+     old: {nothing for}   ->   new: {no lower bound at}
+  -- change 3
+     old: {This}   ->   new: {For $E\ne0$ this}
+     old: {}   ->   new: {At $E=0$ the leading term of the random model is about $0.914\,L_*$, by the formulas in \cite[Sections~2 and~8]{SSB}.}
+     old: {}   ->   new: {and $E\ne0$}
+  -- change 4
+     old: {Part}   ->   new: {The set $\cG$ that we construct has Lebesgue measure $0$, see the end of Section~\ref{sec:cor}. So}
+     old: {says nothing about the measure of $\cG$. We do}   ->   new: {is a statement on special frequencies,}
+     old: {claim it for}   ->   new: {on typical ones. For}
+     old: {$\alpha$, because}   ->   new: {$\alpha$ one would need Theorem~\ref{thm:main} with a lower bound for}
+     old: {depends on $q$}   ->   new: {}
+     old: {a way that}   ->   new: {terms of $q$, which}
+     old: {control.}   ->   new: {have in this paper.}
+  -- change 5
+     old: {only}   ->   new: {no lower bound for $L$ at single energies. We have}
+     old: {means.}   ->   new: {means, an upper bound at every energy, and bounds for the density of states at small scales (Corollary~\ref{cor:dos}).}
+  -- change 6
+     old: {It says}   ->   new: {Parts (1) and (3) say}
+     old: {}   ->   new: {single}
+     old: {}   ->   new: {every}
+     old: {its}   ->   new: {the}
+     old: {}   ->   new: {of this operator}
+     old: {the}   ->   new: {its}
+     old: {}   ->   new: {and almost every $x$}
+     old: {}   ->   new: {the}
+     old: {tiny:}   ->   new: {not computed, and that (1) and (3) are statements on extremely small couplings:}
+  -- change 7
+     old: {}   ->   new: {with $0<|E|<2$}
+     old: {}   ->   new: {also}
+     old: {all energies,}   ->   new: {$E=0$, with a different constant, and $E=\pm2$,}
+     old: {the introduction}   ->   new: {Sections~1 and~2}
+  -- change 8
+     old: {We}   ->   new: {In the cases (i) to (iii) we have no lower bound for $L$ at single energies, and we}
+     old: {the following points.}   ->   new: {(iv).}
+     old: {Single energies}   ->   new: {Energies}
+  -- change 9
+     old: {Hence}   ->   new: {We use \eqref{eq:next}, where $\delta'$ is a small multiple of $s^{-1/2}$. So for fixed $\frac pq$ and $\kappa$ there are arbitrarily large $A$ and, for each of them, arbitrarily small $\eps$ with $\bigl|\frac{L(E)}{L_*(E)}-1\bigr|\ge cs^{-5/2}$. In this sense}
+  -- change 10
+     old: {}   ->   new: {The set $\cG$ has measure $0$. Indeed, $\mathcal O_n$ has period $1$, and the second condition on $\lambda_n(q)$ gives $q\,\eps_n(q)\le C'n^{-6}q^{-4}$ with an absolute constant $C'$. So for large $n$ the measure of $\mathcal O_n\cap[0,1]$ is at most $2\sum_q(q+1)\,\eps_n(q)$, and this tends to $0$ for $n\to\infty$.}
+  -- change 11
+     old: {}   ->   new: {By \eqref{eq:D} the number $\alpha$ is irrational. So the skew-shift is minimal, the spectrum of $H$ does not depend on $(x,y)$, and it is the support of $N_\lambda$. A gap is a component of its complement in $\R$.}
+  -- change 12
+     old: {}   ->   new: {interval $[E-at,E+at]$ with $|E|\le2-\frac\delta2$ is contained in a gap. A}
+     old: {contains}   ->   new: {of length more than $4at$ that meets $[-2+\delta,2-\delta]$ would contain}
+     old: {interval.}   ->   new: {interval, because $at\le\frac\delta2$ for small $\lambda$. So the gaps that meet $[-2+\delta,2-\delta]$ have length at most $4at=4ak_0\lambda^2\Lambda^4$.}
+     old: {$I$.}   ->   new: {$I$ by Theorem~\ref{thm:mean}(3), and each of them has length at most $C\lambda^2\Lambda^4$.}
+  -- change 13
+     old: {}   ->   new: {\FloatBarrier}
+  -- change 14
+     old: {Remark~\ref{rem:soft} and}   ->   new: {Remark~\ref{rem:soft},}
+     old: {}   ->   new: {and the idea of its proof}
+     old: {agent;}   ->   new: {agent. It also checked}
+     old: {}   ->   new: {printed}
+     old: {Corollary~\ref{cor:dos}}   ->   new: {Corollary~\ref{cor:dos}. The proofs of Corollaries~\ref{cor:main} and~\ref{cor:dos} were checked by another AI agent in a further hostile audit, which found them valid. This other agent also found that the set $\cG$ of Corollary~\ref{cor:main}}
+     old: {not been checked separately.}   ->   new: {measure $0$.}
+  -- change 15
+     old: {}   ->   new: {Sections~1 and~2 and}
+     old: {introduction}   ->   new: {part of Section~8 on $E=0$}
+  15 changed places

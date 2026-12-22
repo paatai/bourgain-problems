@@ -1,0 +1,7 @@
+eigenvalues [-0.869, -0.467, -0.201, 0.245, 0.583, 0.966]
+p=1: max error / rho^p  rho=1e-2: 3.8e-02 (without the term -p delta: 1.31);  rho=1e-3: 4.0e-03 (without the term -p delta: 1.29);  rho=1e-4: 4.1e-04 (without the term -p delta: 1.29)
+p=2: max error / rho^p  rho=1e-2: 2.9e-02 (without the term -p delta: 2.59);  rho=1e-3: 2.9e-03 (without the term -p delta: 2.57);  rho=1e-4: 2.9e-04 (without the term -p delta: 2.56)
+p=3: max error / rho^p  rho=1e-2: 3.9e-02 (without the term -p delta: 3.87);  rho=1e-3: 3.9e-03 (without the term -p delta: 3.83);  rho=1e-4: 3.9e-04 (without the term -p delta: 3.83)
+dimer, p=1: Delta^p(omega_1-omega_2)/(-p lam rho^p 2^-p) for rho=1e-3, 1e-4, 1e-5: 1.00391, 1.00039, 1.00004
+dimer, p=2: Delta^p(omega_1-omega_2)/(-p lam rho^p 2^-p) for rho=1e-3, 1e-4, 1e-5: 0.99835, 0.99983, 0.99998
+dimer, p=3: Delta^p(omega_1-omega_2)/(-p lam rho^p 2^-p) for rho=1e-3, 1e-4, 1e-5: 0.99795, 0.99980, 0.99998

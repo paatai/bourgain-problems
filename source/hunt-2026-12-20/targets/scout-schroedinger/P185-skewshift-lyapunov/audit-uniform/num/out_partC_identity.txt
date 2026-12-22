@@ -1,0 +1,8 @@
+(C.6): 60 random cases, q <= 55, largest |left - right| / (q |gamma|) = 1.13e-58
+Lemma C.5: max of |paired + i d_m sigma_3| / (delta^2 (eta + 1/r + 1/(eta r^2))) over 100 random blocks, r(m) >= 4; every pair of indices summed from the definition
+     0/1      1/eta = 100: 0.000   1/eta = 10000: 0.000   1/eta = 1000000: 0.000   [0 s]
+     5/8      1/eta = 100: 0.128   1/eta = 10000: 0.094   1/eta = 1000000: 0.040   [0 s]
+    89/144    1/eta = 100: 0.098   1/eta = 10000: 0.112   1/eta = 1000000: 0.080   [0 s]
+   987/1597   1/eta = 100: 0.053   1/eta = 10000: 0.118   1/eta = 1000000: 0.115   [0 s]
+    83/1337   1/eta = 100: 0.065   1/eta = 10000: 0.100   1/eta = 1000000: 0.118   [0 s]
+     1/1597   1/eta = 100: 0.028   1/eta = 10000: 0.011   1/eta = 1000000: 0.029   [1 s]

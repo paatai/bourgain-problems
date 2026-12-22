@@ -77,3 +77,20 @@ The existence of the limit of int V is not proved.
 - Reconstructed by an agent that saw only the statement: the interior estimates for all N >= 2 (BLIND-N.md; one sentence of hint); Theorem 3.5 and Proposition 3.6 for all N >= 2 (BLIND-B2.md; no hint); Theorem 2 for N = 3 with three quantities in (b), and with L_G(g) and simply connected dG in (c), (d) (BLIND-LIM.md; no hint).
 - Not reconstructed, audit only: Theorem 2 (b) with the fourth quantity, and (c), (d) in the form of v2 for N other than 3 or general G; Proposition 8.4; (9.1). Lemma 8.3 and Lemma 6.4 come from BLIND-LIM.md itself, so BLIND-LIM.md is their source and not an independent check of them.
 - The three agents had already reconstructed Theorems B, C and D for N = 3.
+
+## E15 (20:27). N = 2: the potential energy converges (Section 9.4 of v3)
+
+If N = 2 and g is in H^(1/2)(dG;S^1), then int_G V_eps(u_eps) -> Lambda(g)/2 = pi abs(D)/2 as eps -> 0. This was found by both auditors of paper 2 (B-W1, C-W3), independently of each other.
+Proof. By [MRV21, Theorem 7.3 (vi)] e_eps(g)-Lambda(g)log(1/eps) has a limit along a subsequence of every sequence, and the limit W_min does not depend on the sequence. So e_(lambda eps)(g)-e_eps(g) -> Lambda(g)log(1/lambda) for every lambda > 0. Since u_eps is a competitor for the parameter lambda eps, e_(lambda eps)(g)-e_eps(g) <= (lambda^(-2)-1)v(eps), v(eps) = int V_eps(u_eps). For lambda < 1 this bounds liminf v from below, for lambda > 1 it bounds limsup v from above, by the same number Lambda(g)log(1/lambda)/(lambda^(-2)-1), which tends to Lambda(g)/2 as lambda -> 1. QED
+Known before for smooth g and star-shaped G: Lefter-Radulescu, Ann. IHP Anal. Non Lineaire 13 (1996) 171-184, Theorem 2: V_(eps_n)(u_(eps_n)) -> (pi/2) sum delta_(a_j) weakly* as measures on the closed domain (they generalize a result of Bethuel-Brezis-Helein to energies with a weight). So this is not to be called new.
+The last sentence of E13 ("The existence of the limit of int V is not proved") now holds only for N >= 3. For every N: int V converges if and only if e_(lambda eps)(g)-e_eps(g) -> Lambda(g)log(1/lambda) for all lambda > 0.
+
+## E16 (20:27). Two sentences of v2 that were false as printed (corrected in v3)
+
+- Section 9.5: the inequalities (8.3) do not hold for all solutions with abs(u) <= 1; one needs abs(u) = 1 on dG. Counterexample of auditor C: tanh(x_1/(sqrt 2 eps)) in a ball in which it is larger than 0.6. The paper uses (8.3) only for u_eps, with abs(u_eps) = 1 on dG, so no proof is affected.
+- End of Section 1.2 and Section 9.3: "Lambda(g) cannot be replaced by a multiple of L_G(g)" is false for the shell 1 < abs(x) < 2. Now: "in general".
+
+## E17 (20:27). Credits that were missing in v2
+
+- Pigati-Stern, Ars Inveniendi Analytica (2023), Paper 3, Theorem 1.1, (1.4): for solutions with energy O(log(1/eps)) on compact sets, N >= 3, the limit of V_eps(u_eps)dx along a subsequence is at most C(K) times the concentrated part of the limit of the energy measures. This is Theorem 2 (a) for the potential in the interior, with a constant that may depend on the sequence (auditor C, W9). New in Theorem 2 (a) remain, as far as we know: the constant that does not depend on g, the estimate up to the boundary, the Jacobian, the weights with alpha < 1 and the powers p < 4.
+- Stern, J. Differential Geom. 118 (2021), (A.14), (A.15): closed manifolds (auditor B, W8).

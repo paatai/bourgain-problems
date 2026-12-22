@@ -3,14 +3,14 @@ For large eps the minimizer has a vortex ring, for small eps it has none. Theore
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla, time
 import f_rings3d_core as core
 T0 = time.time()
-for H in (1.0, 1.5, 2.0, 3.0):
-    C = core.Cyl(1/200, H); phi = lambda z: 2*np.pi*z/H; b = C.bdry(phi)
+for H, M, el in ((1.0, 200, (0.2, 0.1, 0.05, 0.025)), (1.0, 360, (0.0125,)), (1.5, 200, (0.2, 0.1, 0.05, 0.025)), (2.0, 200, (0.2, 0.1, 0.05, 0.025)), (3.0, 200, (0.2, 0.1, 0.05, 0.025))):
+    C = core.Cyl(1/M, H); phi = lambda z: 2*np.pi*z/H; b = C.bdry(phi)
     lu0 = sla.splu(C.A); w0 = lu0.solve(b.real)+1j*lu0.solve(b.imag)
     Zg = np.tile(C.z, C.M); lift = np.exp(1j*phi(Zg)); prev = None; first = True
-    for eps in (0.2, 0.1, 0.05, 0.025):
+    for eps in el:
         if time.time()-T0 > 1000: print('time'); break
         C.set(eps)
-        if first: q0 = C.quant(w0, phi); n2 = 2*(q0['E']-q0['V']); first = False; print(f"H={H}: |g|^2={n2:.2f}, energy of exp(2 pi i z/H) = {2*np.pi**3/H:.2f}")
+        if first: q0 = C.quant(w0, phi); n2 = 2*(q0['E']-q0['V']); first = False; print(f"H={H}, grid step 1/{M}: |g|^2={n2:.2f}, energy of exp(2 pi i z/H) = {2*np.pi**3/H:.2f}")
         st = [('lift', lift), ('harmonic', None), ('previous', prev)]; res = []
         a = 0.1*np.exp(0.7j); zt = w0-a; st[1] = ('harmonic', np.minimum(1, np.abs(zt)/0.3)*zt/np.abs(zt))
         for nm, u0 in st:

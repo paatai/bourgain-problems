@@ -241,6 +241,11 @@ Half disk: audited partial progress, the question stays open. Status line: "one 
   In general, for ε_j = O(1/j) the open case is exactly: kP_k is bounded and ΣP_k = ∞. (Then thm:cantor(b) and Theorem D do not apply either: P_n ≥ e^{−2}P_k for k < n ≤ k + 1/η_k, so P_k ≤ Cη_k.)
 * *Irregular sequences.* Let ε_{2^i} = β/i and ε_j = 2^{−j} for all other j. Then ΣP_k = ∞ for every β, and E ∈ U is proved for β < ½ (Theorem D). For β ≥ ½ it is open. Here the gap is large: P_k is only a power of 1/log k.
 
+**Note of 22 December 2026, 20:15 UTC.** The table and the last point describe the state before Theorems F, G, H (see Sections 10–12). Now:
+* For the irregular sequence in the last point E ∈ U is proved for ½ ≤ β ≤ 1, too (Theorem H, with i ≥ 2). For β > 1 this explicit set is still not decided.
+* In the table "none of them applies: open" is no longer right for sparse sequences. If the large steps are sufficiently separated, then criterion (S) decides, and some sets with Σε_j² < ∞ and ΣP_k = ∞ are **not** in U (Theorem F).
+* The regular sequences are not concerned: 0 ≤ γ ≤ 1 stays open.
+
 ---
 
 # Second part (22 December 2026, 18:43 UTC and later): the LaTeX version of the paper
@@ -463,3 +468,333 @@ While I wrote Section 8, the writer of the paper carried out the corrections. I 
 State of the checks for the class U: Theorem 7(a) has one hostile audit and a second proof (by an agent with a hint), which was audited, too. Theorem 7(b) has one hostile audit only. No human has checked these proofs.
 
 I have not read `THEOREM-F.md` and `THEOREM-G.md` in this folder. If one of them goes into the paper, the example of the irregular sequence after Corollary 8, the table in 6.4 and "What remains" must be compared with it.
+
+---
+
+# Fourth part (22 December 2026, 19:45 UTC and later): sparse sequences, Theorems F, G, H (second hostile reading)
+
+I am the second reader, independent of the first one (bc-d8bf68b0). Before my own verdict (Sections 10 and 11) was written and sent, I did not open `AUDIT-F.md`, `AUDIT-GH.md`, `SUMMARY-FGH.md`, `audit-F/` and `audit-GH/`.
+
+Notation. The large steps have the numbers j_1 < j_2 < … and the relative lengths e_i = ε_{j_i} ≤ ½. R_i = Π_{m≤i}(1 − e_m) → 0, τ_i = Σ_{m>i} e_m², f(x) = log cosh x. The other steps are called small steps.
+
+## 10. `BLIND-GH-2.md`, Sections 3–7: Theorem A, Theorems G and H
+
+### 10.1 File, and what its author had seen
+
+`BLIND-GH-2.md`, 157 lines, sha256 `65ebee09d629d5c5412d0eb6cd3ac43f8fa1d916e89da55ebe6f5bc59771b563`; frozen copy in `audit/frozen-sparse/`.
+
+Its author (another AI agent) had the statements of G and H, three facts and one sentence of hint. The hint names the numbers m_i, the comparison of m_{i−1} with m_i in one cell, the gain because Φ is almost real, and the recursion together with Jensen's inequality. So for G and H this is a reconstruction **with a hint**. Theorem A (explicit condition (A3)), the Green function of ℂ∖[−1,1] and the exact factor cosh are the author's own additions. They are not in the hint.
+Theorems 1 and 2 of the file are the statements in `THEOREM-G.md` and `THEOREM-H.md`.
+
+### 10.2 Verdict
+
+**Complete and correct.** Theorem A is proved. Theorem G, Theorem H and the example ε_{i³} = β/i follow from it. I read Sections 3–7 twice, line by line. I found no gap and no error.
+
+### 10.3 The steps
+
+| Step | Result |
+|---|---|
+| Theorem G from Theorem A | correct. s_i ≤ 2ν_i = exp(−8i/R_i), so the terms in (A3) are ≤ e^{−(i−A)} for i ≥ A. n_i and ν_i depend only on (e_m) |
+| Example e_i = min(½, β/i) | correct. R_i ≥ 1/(2i), also for β = 1 |
+| Theorem H from Theorem A | correct. j_i = 2^{i+1}, e_i = β/(i+1); the steps 1, 2, 3 are small steps; s_i < 3·2^{−2^i} for i ≥ 2, and 1/R_i ≤ i + 1 |
+| Example ε_{i³} = β/i, i ≥ 2 | correct. 1/R_i ≤ Ci and (j_i − j_{i−1})/i → ∞, so (A3) holds |
+| (4.1) Φ = 0 on E | correct. It uses \|E\| = 0 and that E is perfect |
+| (4.2) Poisson kernel | correct for ½ ≤ r < 1 |
+| (4.3) (g1), (g2), (g3) | correct. (g3): S² + (1 − a² − b²)S = b², so S ≤ \|b\| |
+| Lemma 1 | correct. g(F/m) is subharmonic, also at the points of the slit; then (g1) |
+| (5.1), (5.2) | correct |
+| (5.3) Jensen | correct. The product over the small steps is positive, because Σs_i < ∞ |
+| (5.4) Φ is almost real | correct. The constant is π + (2/π)/4 = 3.30 ≤ 4 |
+| Proposition 2, estimate of ω | correct. h_{i−1}/2 ≤ h' ≤ h_{i−1}; the parts are πq_i, (2/π)σ_i/q_i² and e_i + 2q_{i+1} + (4/π)2^{1−n}/q_i²; together ≤ e_i + 2q_{i+1} + 3.46q_i, the text allows 5q_i |
+| (6.1) and Σδ_i < ∞ | correct. 0 ≤ f' ≤ 1; the sum is finite by (A3) with A + 1 in place of A |
+| Lemma 3, Case A | correct. Y_i ≤ 2(Y_{i−1} + δ_i) ≤ 2ai, then f(e_iY_i) ≤ Y_i/(8i), then Y_i = O(i^{1/4}), then Σf(e_iY_i) < ∞ |
+| Lemma 3, Case B | correct. c = 1 − log cosh 1 = 0.566; Σi(R_{i−1} − R_i) = ΣR_{k−1} = ∞ |
+| End of the proof | correct. Y_i is bounded by Lemma 3 and unbounded by (5.2) |
+
+### 10.4 Places at which such a proof could fail
+
+1. *The integral condition.* ∫_ℓ Im Φ = 0 is used only in (5.4), for all gaps inside one arc of K_i, of all later steps. The sum over these infinitely many gaps costs nothing, because the total variation of the Poisson kernel is finite. This is the point that a proof by size alone would miss.
+2. *Absolute and relative errors.* The error 4q_{i+1} in (5.4) is absolute, but it must be small compared with m_i. This is right, because m_i ≥ exp(−A/R_i) by Jensen, and (A3) holds for every A. The number A depends on Φ; the numbers j_i and ε_j do not.
+3. *Points near the end points of the gaps.* There only |Φ| ≤ 1 is used. Their share 2q_{i+1} is multiplied by Y_i ≤ (A+1)/R_i, and this is summable.
+4. *Y_i on both sides of (6.1).* The two cases of Lemma 3 treat this correctly, and they are complementary.
+5. *Where the hypotheses are used.* (A1) in both cases of Lemma 3; ΣR_i = ∞ only in Case B.
+
+**(A1) cannot be dropped.** Let e_i = ½ for i = 2^m and e_i = 4^{−i} for the other i. Then R_i ≥ c/i, so ΣR_i = ∞. But Σe_i² = ∞, so E ∈ S_3 and E ∉ U by Theorem 4(a). The same happens with Σe_i² < ∞: let e_i = 2/(m+3) for i = 2^m and tiny for the other i. Then R_i ≥ c/log²i and ΣR_i = ∞, but (S) of Section 11 holds, and E ∉ U if the steps are sufficiently separated.
+So in the sparse case the sum ΣR_i decides only under (A1). The remark 10(d) of the file is correct, too.
+
+### 10.5 Small points for the printed text (no errors)
+
+1. (A3) implies s_i → 0 and j_i − j_{i−1} → ∞. Finitely many differences j_i − j_{i−1} = 1 are allowed.
+2. (5.3) and (5.4) are for i ≥ i_0, Proposition 2 is for i > i_0.
+3. s_i, h_i, ρ, A, K_i and the labels (A1)–(A3) have other meanings in `BLIND-F-1.md`, and h_k, η_k have other meanings in Theorem 7. If both proofs are in one section, one set of letters must be changed.
+
+## 11. `BLIND-F-1.md`, Sections 3, 4, 5, 7: the one-step lemma, Theorem F, criterion (S)
+
+### 11.1 File, and what its author had seen
+
+`BLIND-F-1.md`, 365 lines, sha256 `4c0adb1b5880da0875e9fa54ad99988881469550b7789a9350ff588b722d7f3f`; frozen copy in `audit/frozen-sparse/`.
+
+Its author (another AI agent) had only the statement of Theorem F with its corollary, and Carleson's theorem as a fact. There was no hint. So for Theorem F this is a blind reconstruction. Theorem 2 with the criterion (S) is the author's own addition. The sentence "sup i·e_i < ∞ and ΣR_i = ∞ imply that (S) fails" was added later, by the coordinator or the writer.
+
+### 11.2 Verdict
+
+**Complete and correct:** Lemma 1 with the Addendum, Theorem F, the corollary, Theorem 2(a), (b), (c), and the later addition. I read these sections twice, line by line. I found no gap and no error.
+
+### 11.3 The steps
+
+| Step | Result |
+|---|---|
+| (2.1)–(2.5) | correct |
+| Lemma 1, Step 0 | correct. ρ > 0 is used for (b) |
+| Claim 1 | correct. f_1 is even about c on the whole circle, because c ∈ I_r and the δ-neighbourhood of c is in F_δ, where the pattern is not cut off. The rest has no singularity, so (2.4) gives O(h) |
+| Claim 2 | correct. χ vanishes on both sides near the end points of the arcs of F, so χ is smooth |
+| (3.4), (3.5) | correct. Q is real wherever χ = 0 |
+| (3.6)–(3.8), order of the choices | correct: δ, then n, then the small ε_j. C_1, C_2, v do not depend on n |
+| (3.9), (3.10) | correct. The sum is 3ν/16 < ν/4 |
+| (3.11) | correct. \|β_ℓ\| ≤ C_2h\|ℓ\|; the evenness of χ and (3.8) are used |
+| Claim 3, (3.12), (3.13) | correct. The factor log(MN) is beaten by h = ℓ2^{−n} |
+| Φ⁺ is adapted; (3.1)–(3.3) | correct. Small gaps: Im Ψ = 0 there exactly, for all sizes of the small steps |
+| Addendum | correct. All conditions on n hold for all large n |
+| 4.1 | correct. R_i ≤ R'_i ≤ eR_i; R'_is_i ≥ a; Λ_i > 0. ΣR_i < ∞ is used in (4.2) and for \|E\| = 0 only |
+| 4.2–4.4 | correct. Uniform convergence by 2ρ_{i−1} + 4(i+1)^{−2} + ρ_i; Φ(z_0) ≠ 0 |
+| Section 5 | correct. R_i = 6/((i+2)(i+3)), ΣR_i = 2, ΣP_k = ∞, Σε_j² < ∞ |
+| Theorem 2(a) | correct. The case Λ_i = 0 is treated. Uniform convergence: first and last step at which the first alternative of (3.2) fails |
+| Theorem 2(b), (g1)–(g3), (7.1)–(7.6) | correct. y_i is chosen after step j_i and before n_{i+1}. s_0 < ∞ depends on Φ, but the rules do not |
+| (7.7) | correct. 1.3/4 ≤ ⅓ and ⅓ + ¼ ≤ 1; λ_i = −log(3M') − 2^{−i} → ∞ because M_i → 0 |
+| Theorem 2(c) | correct |
+| Addition: sup i·e_i < ∞ and ΣR_i = ∞ ⇒ (S) fails | correct. For large i we have s_i > 0 and λ_i ≥ 0. So (S) gives cosh(e_is_i) ≥ exp(s_i − s_{i−1}), that is, s_i ≤ s_{i−1} + f(e_is_i). By Lemma 3 of `BLIND-GH-2.md` with δ_i = 0 the numbers s_i are bounded. This contradicts s_i → ∞ |
+
+The addition contains the second statement of Theorem 2(c) (e_i = c/(i+1), c ≤ 1). So the second half of the proof of (c) can be left out in the paper.
+Result: **if sup i·e_i < ∞, then (S) holds if and only if ΣR_i < ∞.**
+
+### 11.4 Special question: is there a contradiction with Theorem 7, Corollary 8, Theorem 4 or Carleson's theorem?
+
+**No.** Here is a proof for all sequences, not only for examples.
+
+*Step 1. (S) implies R_i ≤ Cτ_i for all large i.* If τ_i = ∞, this is trivial. Let Σe_m² < ∞. For large i we have s_i > 0, λ_i ≥ 0 and s_i ≤ s_{i−1} + f(e_is_i), as above. Since f(x) ≤ x, (1 − e_i)s_i ≤ s_{i−1}. So R_is_i does not increase, s_i ≤ C_1/R_i, and s_i ≤ 2s_{i−1}. Fix a large i, and let n > i be the first number with s_n > 2s_i. Then s_m ≤ 4s_i for i < m ≤ n. Since f(x) ≤ x²/2, we get 2s_i < s_n ≤ s_i + 8s_i²τ_i. So τ_i > 1/(8s_i) ≥ R_i/(8C_1).
+
+*Step 2. Each condition for E ∈ U in the paper implies limsup R_i/τ_i = ∞.* Let j_i ≤ k < j_{i+1}. Then P_k ≤ R_i and η_k ≥ τ_i. Let i be so large that τ_i ≤ 1. Then
+* Theorem 4(b): P_k log(1/η_k) ≤ R_i/τ_i;
+* Theorem 7(a): h_k ≥ Σ_{j>k}a_j² ≥ η_k, so P_k/h_k ≤ R_i/τ_i. Corollary 8(a) and the first half of 8(b) are special cases;
+* Theorem 7(b): P_k(η_k + ε̄_k)^{−1/2} ≤ R_iτ_i^{−1/2} ≤ R_i/τ_i.
+
+By Step 1 (S) fails in all these cases. So Theorem 2(a) never says E ∉ U for a set that is in U by the paper. (This holds for all small steps, separated or not.)
+
+*Step 3. Each condition for E ∉ U in the paper implies (S), if the sum of the small ε_j is finite.* (For "sufficiently separated steps" it is finite by (7.3).)
+* Theorem 4(a): Σε_j² = ∞ means Σe_i² = ∞. Put s_{i_0} = 1, s_i = s_{i−1} + f(e_is_{i−1}/2), λ_i = s_i/2. Then arccosh(exp(s_i − s_{i−1})) = e_is_{i−1}/2 ≤ e_i(s_i − λ_i). And s_i → ∞, because each step adds at least f(e_i/2) ≥ ce_i². So (S) holds.
+* Carleson: ΣP_k < ∞ gives ΣP_{j_i} < ∞, and P_{j_i} ≥ cR_i. So ΣR_i < ∞, and (S) holds by Theorem 2(c). The second half of Corollary 8(b) is a case of this.
+
+So Theorem 2(b) never says E ∈ U for a set that is not in U by the paper.
+
+*Step 4. Theorem A.* (A1) and ΣR_i = ∞ imply that (S) fails (the addition), so Theorem A does not contradict Theorem F and Theorem 2(a). By Step 3 (Σs_i < ∞ by (A3)) it does not contradict Theorem 4(a) and Carleson's theorem.
+
+Test with examples (steps sufficiently separated):
+
+| e_i for large i | Paper | Sparse theorems |
+|---|---|---|
+| β/i, 0 < β < ½ | U, by 7(b) | U (A, 2(b)) |
+| β/i, ½ ≤ β ≤ 1 | no answer | U (A, 2(b)) |
+| β/i, β > 1 | no answer, i^{−β}·i^{1/2} → 0 | not U (F, 2(a)) |
+| 1/i + γ/(i log i), γ real | no answer | U for γ ≤ 1, not U for γ > 1 |
+| 1/(i log i) | U, by 7(b) | U |
+| i^{−α}, ½ < α < 1 | no answer | not U, ΣR_i < ∞ |
+| i^{−1/2} or constant | not U, S_3 by 4(a) | not U, (S) holds |
+
+There is no inner contradiction either: if one calls some more tiny steps "large", then (S) does not change. (Put s_m = s_{m−1} at the new places. In the other direction the new terms f(e_ms_m) have a finite sum if the new steps are small enough, for example e_m ≤ 2^{−m}R_m, and the rules may demand this; then λ_i → ∞ absorbs the sum.) The sum ΣR_i does change; see 10.4.
+
+### 11.5 Small points for the printed text (no errors)
+
+1. "Sufficiently separated": the rules may also depend on L_0 and on the sequence (e_m). In (a) the function Φ_{i−1} must be determined by the data; say that all auxiliary choices in Lemma 1 are made by a fixed rule.
+2. In (S) the numbers s_i are needed for i ≥ i_0 − 1.
+3. Before (2.2): 0 ≤ cot(s/2), not 0 < cot(s/2), because s = π is allowed.
+4. Proof of (c): "x_i ≤ 4v_i² ≤ v_i/4" needs v_i ≤ 1/16. This is true for large i. (This part can be left out, see 11.3.)
+5. **No explicit set outside U.** Theorem F and Theorem 2 do not say how large the distances must be. So for β > 1 the explicit set of Theorem H (ε_{2^i} = β/i, ε_j = 2^{−j} otherwise) is **not decided** by these texts. The paper must not say that it is outside U.
+
+### 11.6 Optional: a simpler form of (S)
+
+This is my own remark. (Note, 20:25 UTC: the first reader found the same independently, in a stronger form; see Lemma R in 11.9. Use that form.) The following are equivalent to (S), for e_i ∈ (0,½] and R_i → 0:
+
+* (S') There are numbers s_i → ∞ with s_i ≤ s_{i−1} + log cosh(e_is_i) for all large i.
+* (S'') For some i_0 and some start value s_{i_0} > 0 the sequence with s_i = s_{i−1} + log cosh(e_is_i), i > i_0, is unbounded.
+
+Proof. (S) ⇒ (S') is in 11.3. (S') ⇒ (S): if Σe_i² = ∞, use Step 3 above. If Σe_i² < ∞, then e_i → 0. Put x_i = e_is_i and d(x) = 2x − arccosh(cosh²x). Then d(x) ≥ c·min(x,1) with some c > 0, because cosh²x < cosh 2x for x > 0, d(x)/x → 2 − √2 for x → 0 and d(x) → log 2 for x → ∞. The numbers 2s_i and λ_i = d(x_i)/e_i satisfy (S): exp(2(s_i − s_{i−1})^+) ≤ cosh²x_i, so the left side of (S) is ≤ 2x_i − d(x_i) = e_i(2s_i − λ_i); and λ_i ≥ c·min(s_i, 1/e_i) → ∞. (S'') ⇒ (S') is clear. (S') ⇒ (S''): x − f(e_ix) increases, so the solution of the recursion with the same start value is ≥ s_i. ∎
+
+With (S') the link between the two files is short: (S') is the recursion of Lemma 3 with δ_i = 0.
+
+### 11.7 Computations for Sections 10 and 11
+
+They support the reading; they are not a part of it.
+
+* `audit/gh2_check.py`, `gh2_check.txt`: constants; (g1)–(g3) on 10⁶ points; Lemma 1 of Section 10 on 3000 random functions, largest quotient |F|/bound = 0.86; ω and (5.4) in complete cells, largest quotients 0.55 and 0.11. No violation.
+* `audit/f1_check.py`, `f1_check.txt`: constants; elementary inequalities; 40 irregular sequences (four types, up to i = 2^{900}): the recursion (S'') is unbounded exactly if ΣR_i < ∞, and then R_i/τ_i is bounded, as in Step 1.
+* `audit/f1_onestep.py`, `f1_onestep.txt`: own test of Lemma 1 of Section 11 by FFT (2^{22} points; two pairs (e, Λ), δ from 0.01 to 0.08, Φ not symmetric). |β_ℓ|/(h|ℓ|) stays at 0.034 (e = 0.5, Λ = 4) and 0.083 (e = 0.2, Λ = 9) for N = 2^5,…,2^9. If the pattern is not continued into the old gaps, this quotient grows like N, from 0.14 to 2.8 and from 0.33 to 6.7. So the continuation is really needed, and the test sees the difficulty. max|Φ⁺| on F⁺ tends to ρ/A (0.01773 against 0.01767); Φ⁺(0) = 0; the changes far from F and at z_0 tend to 0 like 1/N.
+  (Two earlier runs had a mistake in my test function, which was not adapted to F. It is corrected; the text was not concerned.)
+* Checked by hand only: everything else, in particular Theorem 2(b).
+
+### 11.8 Comparison with the first reader
+
+I opened `AUDIT-F.md`, `AUDIT-GH.md` and `SUMMARY-FGH.md` at 20:10 UTC, after my verdict was written and sent.
+
+* **The first reader (bc-d8bf68b0) checked other proofs:** the author's proofs in `THEOREM-F.md`, `THEOREM-G.md` and `THEOREM-H.md`. That reader had not seen the blind reconstructions. So the two reports together cover two different proofs of each of the statements F, G and H. (Correction, 20:25 UTC: the same reader has also audited the two blind files, in `AUDIT-SPARSE.md`; I had not known this file. So the proofs that will be printed, Theorem A, Lemma 1 with the Addendum, Theorem 2, have **two independent hostile audits**, with the same result. See 11.9.)
+* The verdicts agree: F, G and H are valid. There is no contradiction with Theorem 4, Theorem 7 or Carleson's theorem (`AUDIT-F.md`, Section 4, item 1, has the estimate R_i ≤ Cτ_i for ΣR_i < ∞; Step 1 above has it for every sequence with (S)).
+* Both of us found that sup i·e_i < ∞ cannot be dropped, and that the explicit set with β > 1 is not decided.
+* `AUDIT-GH.md`, Section 5, item 2 proves by Abel summation that under sup i·e_i < ∞ the sum ΣR_i does not depend on which tiny steps are called large. I checked this argument; it is correct, and it agrees with the remark at the end of 11.4.
+* `SUMMARY-FGH.md`, Section 4, has explicit thresholds for G as a claim without a written proof. **`BLIND-GH-2.md` proves them:** ν_i = ½exp(−8i/R_i), and n_i ≥ 2 the smallest integer with 2^{1−n_i} ≤ ν_i.
+* A point that I had not listed: `BLIND-F-1.md` uses the letter e for the relative length of the gap and for Euler's number, for example in (2.5) and in Lemma 1. In the paper one of them must be changed (for example exp(·) for the exponential function).
+
+### 11.9 `AUDIT-SPARSE.md`, II.5 (Lemma R, Consequence 2) and II.7 (shorter version)
+
+Asked by the coordinator at 20:18 UTC. File: `AUDIT-SPARSE.md` of the first reader (bc-d8bf68b0), 213 lines, sha256 `fca7a9e79598dab751ea308aa4eebeebcbc9820f8bc046e9c6a172469c7e179b`; frozen copy `audit/frozen-sparse/AUDIT-SPARSE-frozen-2013.md`. I opened it after my verdicts in 10 and 11.
+
+| No. | Text | Verdict |
+|---|---|---|
+| 1 | Lemma R | **VALID** |
+| 2 | Consequence 2 | **VALID** |
+| 3 | "Shorter version" in II.7, with the last remark | **VALID WITH FIXES.** The mathematics is exactly what is proved. The fixes are for the wording (below) |
+
+**1. Lemma R, line by line.**
+
+| Step | Result |
+|---|---|
+| x ↦ x − f(e_ix) is an increasing bijection of [0,∞) | correct. The derivative is 1 − e_i·tanh(e_ix) ≥ ½. So s_i exists, is unique, and s_i ≥ s_{i−1}. A solution is bounded or tends to ∞ |
+| (i) ⇒ (ii) | correct. For large i: λ_i ≥ 0, s_i > 0, s_i ≥ λ_i. Then (S) gives s_i ≤ s_{i−1} + f(e_is_i), and the comparison is an induction |
+| (ii) ⇒ (iii) | correct, δ_i = 0 |
+| (iii) ⇒ (i), s_i − s_{i−1} ≤ 2f(x_i) + t_i | correct. s_i − s_{i−1} = 2(Y_i − Y_{i−1} − δ_i) + t_i |
+| e_i(s_i − λ_i) = 2x_i − 2e_iΔ_i | correct. It is ≥ 0, so the positive part in (S) makes no trouble |
+| 2f(x_i) + t_i ≤ f(2x_i − 2e_iΔ_i) | correct. f(2x) − 2f(x) = log(1 + tanh²x); the loss is ≤ 2e_iΔ_i·min(1, 2x_i). Case x_i ≥ 1: 0.45 − ¼ ≥ 1/5, here e_i ≤ ½ is used. Case x_i ≤ 1: 0.45x_i² − x_i²/5 ≥ x_i²/5, here Y_i ≥ 5 and Δ_i ≤ ¼ are used |
+| λ_i → ∞, s_i → ∞ | correct. If Σmin(x_i²,1) < ∞, then Σf(x_i) < ∞ and Y_i is bounded |
+
+R_i → 0 is not used. I also checked the inequality in the sixth line with interval arithmetic, and the whole construction for 300 random sequences with errors δ_i (`audit/lemmaR_check.py`, `lemmaR_check.txt`; all checks passed).
+
+*Comparison with 11.6.* (S'') is (ii), and (S') is (iii) with δ_i = 0. Lemma R is stronger, because (iii) allows errors with a finite sum. Exactly this is needed for Consequence 2. The proof in II.5 also has no case distinction Σe_i² = ∞ or < ∞. So print Lemma R, not 11.6.
+
+**2. Consequence 2: where the hypotheses are used in `BLIND-GH-2.md`.**
+
+| Place | Hypotheses that are used |
+|---|---|
+| (4.1) Φ = 0 on E | R_i → 0, only for \|E\| = 0 |
+| (4.2), (4.3), Lemma 1 | none |
+| (5.1), (5.2) | none. (5.2) needs l'_i → 0, which is always true, and the continuity of Φ |
+| q_i ≤ ¼ for i ≥ i_0, h_i < ½, m_i > 0 | (A3) and Φ ≠ 0 |
+| (5.3) Jensen | (A3), only for Σs_i < ∞ (the product over the small steps is positive) |
+| (5.4) Φ is almost real | R_i → 0, only for \|E\| = 0 |
+| Proposition 2, estimate of ω | e_i ≤ ½ and q_{i+1} ≤ ¼, only for b ≤ 1 |
+| Σδ_i < ∞ | (5.3), (A3) with A + 1 in place of A, R_{i+1} ≤ R_i ≤ 1 |
+| Lemma 3 | (A1), R_i → 0, ΣR_i = ∞ |
+
+So the answer to the question is:
+* **(A1) is not used in Sections 4–6.**
+* **ΣR_i = ∞ is not used in Sections 4–6.**
+* R_i → 0, the first half of (A2), is used there, but only for |E| = 0.
+
+Now let (A3) hold, R_i → 0 and E ∉ U. Then there is Φ ≠ 0 as in Section 4. (6.1) holds for all i > i_0, Σδ_i < ∞, and Y_i → ∞ by (5.2). This is (iii). By Lemma R the recursion has an unbounded solution. So Consequence 2 is proved.
+
+*The explicit thresholds.* If j_i − j_{i−1} ≥ 2 + 8i/(R_i log 2) and ε_j ≤ ½·2^{j−j_i}·exp(−8i/R_i) for j_{i−1} < j < j_i, then s_i ≤ exp(−8i/R_i), and the terms in (A3) are ≤ exp(−(i−A)/R_i) ≤ exp(−(i−A)) for i ≥ A. This uses only R_i ≤ 1. So these thresholds are right for every sequence e_i ∈ (0,½].
+
+*Theorem 2(b) is contained in this.* If (S) fails, all solutions are bounded by Lemma R, and E ∈ U under (A3). The thresholds are rules of the form "sufficiently separated" (N_i from n_i, and ε'_i = ν_i·2^{−(j_i−j_{i−1})}). So (7.1)–(7.7) and the proof of 2(b) need not be printed.
+
+**3. The shorter version.** All three parts are proved.
+* (1) is Consequence 2.
+* (2) is Lemma R, (ii) ⇒ (i), and Theorem 2(a).
+* (3), first half: Theorem 2(c) and Lemma R. There is a direct proof in two lines: f(x) ≥ x − log 2 gives (1 − a_i)s_i ≥ s_{i−1} − log 2, so R_is_i ≥ s_0 − log 2·Σ_{m≥0}R_m. With s_0 = 1 + log 2·Σ_{m≥0}R_m we get s_i ≥ 1/R_i → ∞.
+* (3), converse: let a solution be unbounded. Since f(x) ≤ x, R_is_i does not increase, so R_i → 0. If ΣR_i = ∞, Lemma 3 with δ_i = 0 gives a contradiction.
+* Start at i = 0: correct. s_i − f(a_is_i) ≥ (1 − a_i)s_i > 0, so a solution can be continued backwards.
+* Last remark (R_i → 0 is not needed): correct. If R_i does not tend to 0, all solutions are bounded, because R_is_i ≤ s_0. Then (2) says nothing, and (3) is true. (A3) gives |E| > 0, and E ∈ U by Lemma `lem:positive`. This case is **not** covered by Sections 4–6, and J_E is defined in the paper only for null sets. So this lemma must be quoted, if the case is included.
+
+Fixes:
+* **F1.** "(A3)" contains the number s_i = 2^{1−(j_i−j_{i−1})} + Σε_j. In the theorem s_i is the solution of the recursion. One letter must be changed, and (A3) must be written out.
+* **F2.** "Sufficiently separated" must be defined as in II.6, item 1: the rules may depend on L_0 and on the whole sequence (a_m).
+* **F3.** In the paper a symmetric Cantor set "as in Theorem 4" has P_k → 0. By (A3) the product over the small steps is positive, so then R_i → 0 is automatic in (1). In (2) it follows from the unbounded solution. So the hypothesis R_i → 0 can be left out without any remark on |E| > 0.
+* **F4.** The letters a_j are the majorant in Theorem 7(a). The writer's draft has δ_i for the large steps; this is good.
+
+Exact text with these fixes (letters of the writer's draft; t_i is the solution, σ_i the separation number):
+
+```latex
+\begin{theorem}\label{thm:sparse}
+Let $\delta_1,\delta_2,\dots\in(0,\frac12]$ and $R_i=\prod_{m\le i}(1-\delta_m)$. Consider the recursion
+\begin{equation}\label{eq:rec}
+t_i-\log\cosh(\delta_it_i)=t_{i-1}\quad(i\ge1),\qquad t_0>0.
+\end{equation}
+\begin{enumerate}
+\item[(a)] Suppose that all solutions of \eqref{eq:rec} are bounded. Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor} for which there are integers $0=j_0<j_1<j_2<\cdots$ with $\eps_{j_i}=\delta_i$ $(i\ge1)$ and
+\[
+\sum_i\sigma_i^{1/8}\exp(A/R_i)<\infty\ \text{ for every }A>0,\qquad\text{where }\ \sigma_i=2^{1-(j_i-j_{i-1})}+\sum_{j_{i-1}<j<j_i}\eps_j .
+\]
+Then $E\in U$.
+\item[(b)] Suppose that \eqref{eq:rec} has an unbounded solution. Then $E\notin U$ for all symmetric Cantor sets $E$ with sufficiently separated steps $\delta_i$.
+\item[(c)] If $\sum_iR_i<\infty$, then \eqref{eq:rec} has an unbounded solution. If $\sup_ii\delta_i<\infty$ and $\sum_iR_i=\infty$, then all solutions of \eqref{eq:rec} are bounded.
+\end{enumerate}
+\end{theorem}
+The words in (b) mean: for given $L_0$ and $(\delta_m)$ there are rules that determine integers $N_i$ from $j_1,\dots,j_{i-1}$ and $\eps_1,\dots,\eps_{j_{i-1}}$, and numbers $\eps_i'>0$ from these data and $j_i$, such that $E\notin U$ if $\eps_{j_i}=\delta_i$, $j_i-j_{i-1}\ge N_i$ and $\eps_j\le\eps_i'$ for $j_{i-1}<j<j_i$ $(i\ge1,\ j_0=0)$. The condition in (a) is explicit; it holds if $j_i-j_{i-1}\ge2+8i/(R_i\log2)$ and $\eps_j\le\frac12\,2^{j-j_i}\exp(-8i/R_i)$ for $j_{i-1}<j<j_i$.
+```
+
+By (a) and (b): for sufficiently separated steps, E ∈ U if and only if all solutions of the recursion are bounded. Theorem A of `BLIND-GH-2.md` is (a) with (c). Theorem F is (b) with (c). So 4.1 and 4.3 of `BLIND-F-1.md` need not be printed either; only 4.2 (start) and 4.4 (limit) are used in the proof of (b).
+
+**4. Optional: a shorter proof of what is needed from Lemma R.** This is my own. **Somebody else must check it** before it is printed; it has about ten lines. The theorem above does not need (i) ⇒ (ii). It needs only (iii) ⇒ (ii) for part (a) and (ii) ⇒ (i) for part (b). Both are shorter than (iii) ⇒ (i), and they have no numerical constants. In (b) of the lemma the inequality in (S) is even an equality.
+
+```latex
+\begin{lemma}\label{lem:rec}
+Let $\delta_i\in(0,\frac12]$ and $f(x)=\log\cosh x$.
+\begin{enumerate}
+\item[(a)] Let $Y_i\ge0$, $\omega_i\ge0$, $Y_i\to\infty$, $\sum_i\omega_i<\infty$ and $Y_i\le Y_{i-1}+f(\delta_iY_i)+\omega_i$ for all large $i$. Then \eqref{eq:rec} has an unbounded solution.
+\item[(b)] Let $(t_i)$ be an unbounded solution of \eqref{eq:rec}, $\lambda_i=\sum_{k\le i}\log(1+\tanh^2(\delta_kt_k))$ and $s_i=2t_i+\lambda_i$. Then $\cosh(2\delta_it_i)=\exp(s_i-s_{i-1})$ for $i\ge1$, and $\lambda_i\to\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The function $x-f(\delta_ix)$ is increasing on $[0,\infty)$, and it is at least $(1-\delta_i)x$.
+
+(a) Let $T_i=Y_i+\sum_{k>i}\omega_k$. For large $i$ we have $T_i-T_{i-1}=Y_i-Y_{i-1}-\omega_i\le f(\delta_iY_i)\le f(\delta_iT_i)$. Choose $i_0$ such that this holds for $i>i_0$ and $T_{i_0}>0$. Let $t_{i_0}=T_{i_0}$ and define $t_i$ for $i>i_0$ and for $0\le i<i_0$ by \eqref{eq:rec}; all $t_i$ are positive. By induction $T_i-f(\delta_iT_i)\le T_{i-1}\le t_{i-1}=t_i-f(\delta_it_i)$, so $T_i\le t_i$ for $i\ge i_0$. Hence $t_i\to\infty$.
+
+(b) Since $\cosh2x=\cosh^2x\,(1+\tanh^2x)$, we have $f(2\delta_it_i)=2f(\delta_it_i)+\log(1+\tanh^2(\delta_it_i))=2(t_i-t_{i-1})+\lambda_i-\lambda_{i-1}=s_i-s_{i-1}$. Suppose that $(\lambda_i)$ is bounded. Then $\sum_i\tanh^2(\delta_it_i)<\infty$, so $\delta_it_i\to0$ and $\sum_i(\delta_it_i)^2<\infty$. As $f(x)\le x^2/2$, the sum of the differences $t_i-t_{i-1}=f(\delta_it_i)$ is finite, and $(t_i)$ is bounded, a contradiction.
+\end{proof}
+```
+
+In the proof of Theorem 2(a) one then takes i_0 = 1, Λ_i = 2t_i = s_i − λ_i > 0 and ρ_i = exp(−s_i + Σ_{k≤i}2^{−k}). The line "By (S) Λ_i ≥ 0 and cosh(e_iΛ_i) ≥ exp(s_i − s_{i−1})" becomes an equality, the case Λ_i = 0 does not occur, and the rest stays word for word. Condition (S) and the function arccosh then do not appear in the paper at all. (Tests (5) and (6) in `lemmaR_check.py`: no violation.)
+
+**5. The other parts of `AUDIT-SPARSE.md`, compared with 10 and 11.**
+* Same verdicts: both blind files are complete and correct; the addition is right; (A1) cannot be omitted; the explicit set with β > 1 is not decided. The first reader's "minor fix" for "sufficiently separated" is my item 1 in 11.5.
+* The formula n_i = 2 + ⌈8i/(R_i log 2)⌉ is right. The "Text that may be printed" in I.6 with its corollary is right (I checked j_i = 2^{i+1} and j_i = (i+1)³ again). The exact form of Remark 10(b) in I.6, item 4, is right. The proof that (A3) fails for ε_j = 1/(j+1) for every choice of (j_i) is right.
+* One sentence in II.7 says too much: "Sequences that are not sparse, in particular ε_j = 1/(j+1), stay open." Theorem 7, Corollary 8 and Carleson's theorem decide many sequences that are not sparse. New: "Sequences that are not sparse are not covered by this; for ε_j = 1/(j+1) the question stays open."
+
+## 12. Sentences on the open part, if the section "Sparse sequences" is printed
+
+**Draft of 20:15 UTC. The final version follows when the printed section is there.** The draft is for the paper version `68c9d0e1de22…` (19:23 UTC) and for `sheet-U.tex` `b3bf8835f41f…` (19:44 UTC). "Theorem S" stands for the new theorem(s) on sparse sequences.
+
+### 12.1 What stays true
+
+1. "We do not decide the case β = 1" (abstract and after Corollary 8). This is about ε_j = β/(j+1) for **all** large j. The sparse theorems do not concern it.
+2. "If ε_j = O(1/j), these are exactly the sets for which kP_k is bounded and ΣP_k = ∞" (Section 1, list of open cases; the same in the paragraph after Corollary 8). This stays true, because (A3) never holds for such a set; so neither Theorem A nor part (a) of the theorem in 11.9 applies to it. Proof: let kP_k ≤ C. By (A3) Σs_i < ∞, so P_{j_i} ≥ cR_i, and R_i ≤ C'/j_i. By (A3) with A = C' the numbers s_i^{1/8}exp(j_i) tend to 0. But s_i ≥ 2^{1−(j_i−j_{i−1})} ≥ 2^{−j_i}, so s_i^{1/8}exp(j_i) ≥ exp(0.9j_i). This is a contradiction. Theorem F and Theorem 2 do not concern such a set either: "sufficiently separated" may contain the demand j_i ≥ 2^i, and then e_i = O(1/j_i) would give Σe_i < ∞, but R_i → 0.
+3. "A null set in U is not in S_3, and it is not a Beurling–Carleson set; together these conditions are not sufficient." True. Theorem F gives new examples, now among the symmetric Cantor sets.
+
+### 12.2 What must be changed
+
+**(a) Paper, Section 1, list of the open cases, third item.**
+
+Old: `\item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$ and $\sum_kP_k=\infty$ that satisfy neither condition of Theorem~\ref{thm:cantorU} (they are not in $S_3$ by Theorem~\ref{thm:cantor}(a)). If $\eps_j=O(1/j)$, these are exactly the sets for which $kP_k$ is bounded and $\sum_kP_k=\infty$, for example $\eps_j=1/(j+1)$.`
+
+This becomes wrong: Theorem F decides some of these sets (E ∉ U).
+
+New: `\item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$ and $\sum_kP_k=\infty$ that are decided neither by Theorem~\ref{thm:cantorU} nor by Theorem~S (they are not in $S_3$ by Theorem~\ref{thm:cantor}(a)). By Theorem~S these two conditions alone do not imply $E\in U$. If $\eps_j=O(1/j)$, the undecided sets are exactly those for which $kP_k$ is bounded and $\sum_kP_k=\infty$, for example $\eps_j=1/(j+1)$.`
+
+**(b) Paper, paragraph after Corollary 8, irregular example.** It is right for 0 < β < ½, but it is no longer the whole truth. Add at the end, after `so $\sum_ja_j^2=\infty$.`:
+
+`If $\frac12\le\beta\le1$ (and $i\ge2$ instead of $i\ge1$), then Theorem~\ref{thm:cantorU} does not apply, but $E\in U$ by Theorem~S.`
+
+**(c) Paper, before Theorem 7.** Old: `The last theorem is about symmetric Cantor sets in $U$.` "Last" is wrong if another theorem follows.
+
+**(d) Paper, Section 1, "As far as we know, … are new".** Theorem S must be added to the list.
+
+**(e) Sheet, "What remains".**
+
+Old: `and for a symmetric Cantor set of length zero with \(\sum_j\varepsilon_j^2<\infty\) and \(\sum_kP_k=\infty\) to which none of the sufficient conditions in (5), in (6) and in Theorem~7 of the paper named there applies, for example \(\varepsilon_j=1/(j+1)\).`
+
+New: `and for a symmetric Cantor set of length zero with \(\sum_j\varepsilon_j^2<\infty\) and \(\sum_kP_k=\infty\) that is not decided by (5), by (6) or by Theorem~7 and the section on sparse sequences of the paper named there, for example \(\varepsilon_j=1/(j+1)\). (These two conditions alone do not imply \(E\in U\).)`
+
+**(f) This report, 6.4.** The last line on irregular sequences ("For β ≥ ½ it is open") and the last row of the table are out of date. See the note there.
+
+### 12.3 What must not be written
+
+* That the explicit set ε_{2^i} = β/i, ε_j = 2^{−j} otherwise, is outside U for β > 1. This is not proved. (It is proved for the same e_i and steps that are sufficiently separated.)
+* That the thresholds are explicit in both directions. They are explicit only for E ∈ U (condition (A3), 11.9), not for E ∉ U.
+* That for sparse sequences ΣR_i = ∞ is equivalent to E ∈ U. This needs sup i·e_i < ∞ (see 10.4), and for E ∉ U it needs "sufficiently separated".
+* That in Theorem 7(a) the condition on limsup cannot be replaced by ΣP_k = ∞. The new sets outside U do not show this, because they have no majorant (a_j) with Σa_j² < ∞. (This is fix F3 in `AUDIT-F.md`.) For Theorem 4(b) and Theorem 7(b) the sentence is right.

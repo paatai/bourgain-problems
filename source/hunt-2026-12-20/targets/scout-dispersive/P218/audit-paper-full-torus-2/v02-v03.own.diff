@@ -1,0 +1,323 @@
+11c11
+< \newif\ifI \Ifalse
+---
+> \newif\ifI \Itrue
+108c108
+< \ifH This holds for every $\eps\ne0$ if $d=1$, and for small $|\eps|$ if $d\ge2$. In general it \else This holds for small $|\eps|$. In general it \fi is sufficient that the eigenfunctions of $H$ in finite cubes and rings are exponentially localized in the mean. The solutions are extremely small, and they are localized in space, uniformly in time; for a given $\alpha\in(0,1)$ the logarithm of the action of a mode at the distance $|x|$ from the origin is of the order of $-|x|^\alpha$. In 2006 Bourgain asked for almost-periodic solutions of such equations ``on a full set of frequencies''. \ifH For the first of his two models, the cubic equation in dimension one, they exist by our theorem for every $\eps\ne0$ and almost every~$V$. \else For the first of his two models, the cubic equation in dimension one, they exist by our theorem for small $|\eps|$ and almost every~$V$. \fi We do not treat his second model, which has general interactions of finite range. Nothing is said about typical initial values. The proof is a KAM iteration in growing rings. For every small divisor the necessary twist comes either from one value of $V$ or from one amplitude. Before the modes of a new ring are opened, a Birkhoff normal form of a fixed order is constructed around the torus of the stage before. The proof uses one theorem of a companion paper, a lower bound for integer combinations of a bounded number of eigenvalues of $H$ in finite sets. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+---
+> \ifH This holds for every $\eps\ne0$ if $d=1$, and for small $|\eps|$ if $d\ge2$. In general it \else This holds for small $|\eps|$. In general it \fi is sufficient that the eigenfunctions of $H$ in finite cubes and rings are exponentially localized in the mean. The solutions are extremely small, and they are localized in space, uniformly in time; for a given $\alpha\in(0,1)$ the logarithm of the action of a mode at a large distance $|x|$ from the origin is of the order of $-|x|^\alpha$.\ifI{} Slower and faster decay is possible, too: up to constants in the exponents from $\exp(-(\log|x|)^\kappa)$ with $\kappa>2$ to $\exp(-c|x|)$ with a small $c>0$.\fi{} In 2006 Bourgain asked for almost-periodic solutions of such equations ``on a full set of frequencies''. \ifH For the first of his two models, the cubic equation in dimension one, they exist by our theorem for every $\eps\ne0$ and almost every~$V$. \else For the first of his two models, the cubic equation in dimension one, they exist by our theorem for small $|\eps|$ and almost every~$V$. \fi We do not treat his second model, which has general interactions of finite range. Nothing is said about typical initial values. The proof is a KAM iteration in growing rings. For every small divisor the necessary twist comes either from one value of $V$ or from one amplitude. Before the modes of a new ring are opened, a Birkhoff normal form of a fixed order is constructed around the torus of the stage before. The proof depends on a Diophantine estimate for the eigenvalues of finite volume operators that is proved in a companion paper, which is unrefereed, too. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+150c150
+< \item[(a)] $d\ge1$ and $0<|\eps|\le\eps_0:=e^{-10}(2d(1+4D_0))^{-2}$;
+---
+> \item[(a)] $d\ge1$ and $0<32\,d^2D_0|\eps|<1$;
+157c157
+< Such bounds are well known: see Aizenman and Molchanov \cite{AM93} for~(a)\ifH{} and, for identically distributed $V_x$, Kunz and Souillard, Minami and others for~(b) (Section~\ref{subsec:dimoneref})\fi. We include proofs, in Section~\ref{subsec:loc} \ifH and Appendix~\ref{sec:dimone}, \fi because we need the bounds uniformly for finite sets and for $V_x$ that are not identically distributed. For $d\ge2$ and larger $|\eps|$ the property (Loc) is not known; it concerns all eigenfunctions, also those in the middle of the spectrum. For $d=2$ one expects that it is true for every $\eps\ne0$, and for $d\ge3$ and large $|\eps|$ that it is false.
+---
+> Such bounds are well known: see Aizenman and Molchanov \cite{AM93} for~(a)\ifH{} and, for identically distributed $V_x$, Kunz and Souillard, Minami and others for~(b) (Section~\ref{subsec:dimoneref})\fi. We include proofs, in Section~\ref{subsec:loc} \ifH and Appendix~\ref{sec:dimone}, \fi because we need the bounds uniformly for finite sets and for $V_x$ that are not identically distributed. If $V_x$ is uniformly distributed on $[-1,1]$, then the condition in~(a) is $|\eps|<1/(16d^2)$; it is not optimal. For $d\ge2$ and larger $|\eps|$ the property (Loc) is not known; it concerns all eigenfunctions, also those in the middle of the spectrum. For $d=2$ one expects that it is true for every $\eps\ne0$, and for $d\ge3$ and large $|\eps|$ that it is false.
+184c184
+< \item[(g)] There is a set $S'\subset S$, which does not depend on $\tau$, such that for all $n\in S'$, all $t\in\R$ and each of these solutions
+---
+> \item[(g)] There is a set $S^\flat\subset S$, which does not depend on $\tau$, such that for all $n\in S^\flat$, all $t\in\R$ and each of these solutions
+186c186
+< \bigl|\ang{\vphi_n,u(t)}-\rho_n^{1/2}e^{-i(\theta_n+\omega_nt)}\bigr|\le\tfrac1{100}\,\rho_n^{1/2},\qquad\text{and so}\quad\tfrac{99}{100}\,\rho_n^{1/2}\le|\ang{\vphi_n,u(t)}|\le\tfrac{101}{100}\,\rho_n^{1/2} .
+---
+> \bigl|\ang{\vphi_n,u(t)}-\rho_n^{1/2}e^{-i(\theta_n+\omega_nt)}\bigr|\le\rho_n,\qquad\text{and so}\quad\tfrac{99}{100}\,\rho_n^{1/2}\le|\ang{\vphi_n,u(t)}|\le\tfrac{101}{100}\,\rho_n^{1/2} .
+188c188
+< With $S_m=S^{(1)}\cup\dots\cup S^{(m)}$ we have $|S_m\setminus S'|\le CR_m^{-(1-\alpha)/2}|S_m|$ for all $m\ge1$. The set $S'$ contains every $n\in S$ for which $|\vphi_n|$ has a maximum point $x$ with $R_{m-1}+3\ell_m\le|x|_\infty\le R_m-3\ell_m$ for some $m\ge2$, or with $|x|_\infty\le R_1-3\ell_1$.
+---
+> With $S_m=S^{(1)}\cup\dots\cup S^{(m)}$ we have $|S_m\setminus S^\flat|\le CR_m^{-(1-\alpha)/2}|S_m|$ for all $m\ge1$. The set $S^\flat$ contains every $n\in S$ for which $|\vphi_n|$ has a maximum point $x$ with $R_{m-1}+3\ell_m\le|x|_\infty\le R_m-3\ell_m$ for some $m\ge2$, or with $|x|_\infty\le R_1-3\ell_1$.
+196c196
+< Let $d=1$, let $V$ be as in \eqref{eq:V}, and let $\eps\ne0$ and $\lambda\ne0$ be arbitrary. For almost every $V$ the equation \eqref{eq:nls} has almost-periodic solutions on a full set of frequencies, with the properties \textup{(a)--(g)} and with arbitrarily small norm. In dimensions $d\ge2$ this is true for $0<|\eps|\le\eps_0$ and $\lambda\ne0$.
+---
+> Let $d=1$, let $V$ be as in \eqref{eq:V}, and let $\eps\ne0$ and $\lambda\ne0$ be arbitrary. For almost every $V$ the equation \eqref{eq:nls} has almost-periodic solutions on a full set of frequencies, with the properties \textup{(a)--(g)} and with arbitrarily small norm. In dimensions $d\ge2$ this is true if $0<32\,d^2D_0|\eps|<1$ and $\lambda\ne0$.
+199c199
+< This is a positive answer to the last part of Bourgain's problem for his equation (1.1).
+---
+> For random potentials as in \eqref{eq:V} this is a positive answer to the last part of Bourgain's problem for his equation (1.1). (The survey says only that $V$ is ``a random potential''.)
+201c201
+< By Proposition~\ref{prop:loc} the theorem can be applied for $0<|\eps|\le\eps_0$. In this case it is a positive answer to the last part of Bourgain's problem for his equation (1.1).
+---
+> By Proposition~\ref{prop:loc} the theorem can be applied if $0<32\,d^2D_0|\eps|<1$. In this case, and for random potentials as in \eqref{eq:V}, it is a positive answer to the last part of Bourgain's problem for his equation (1.1).
+205c205
+< (1) \emph{Small actions.} All actions $\rho_n$ are smaller than $2\exp(-L^\alpha)$, where $L$ depends on $V$ and is extremely large. If $n\in S'$ and $x$ is a maximum point of $|\vphi_n|$ as in (g), then $\exp(-A^\alpha|x|_\infty^\alpha)\le\rho_n\le2\exp(-|x|_\infty^\alpha)$ for $m\ge2$. The exponent $\alpha$ can be chosen arbitrarily in $(0,1)$, but the constant $A$ is large: our proof needs $A^\alpha\ge10^7$. The numbers have no physical meaning. For $\alpha=\frac12$, for example, the proof needs $A\ge10^{14}$ and a first cube of a side of more than $10^{42}$, and then $|u_x(t)|$ is smaller than $10^{-10^{20}}$ for all $x$ and~$t$.\ifH{} The number $\eps_0$ is also tiny: for $V_x$ uniformly distributed on $[-1,1]$ and $d=2$ it is about $3\cdot10^{-7}$. For $d=1$ no such condition is needed; but the rate $\mu_*$ in (Loc) that our proof gives is tiny, too, about $10^{-7}$ for this law and $\eps=1$, and then the solutions are even smaller.\else{} The number $\eps_0$ is also tiny: for $V_x$ uniformly distributed on $[-1,1]$ and $d=1$ it is about $1.3\cdot10^{-6}$.\fi
+---
+> (1) \emph{Small actions.} All actions $\rho_n$ are smaller than $2\exp(-L^\alpha)$, where $L$ depends on $V$ and is extremely large. If $n\in S^\flat$ and $x$ is a maximum point of $|\vphi_n|$ as in (g), then $\exp(-A^\alpha|x|_\infty^\alpha)\le\rho_n\le2\exp(-|x|_\infty^\alpha)$ for $m\ge2$. The exponent $\alpha$ can be chosen arbitrarily in $(0,1)$\ifI{} (for other rates see Theorem~\ref{thm:I})\fi, but the constant $A$ is large: our proof needs $A^\alpha\ge10^7$. The numbers have no physical meaning. For $\alpha=\frac12$, for example, the proof needs $A\ge10^{14}$ and a first cube of a side of more than $10^{42}$, and then $|u_x(t)|$ is smaller than $10^{-10^{20}}$ for all $x$ and~$t$. If the rate $\mu_*$ in (Loc) is small, then the solutions are even smaller. This is the case if $32\,d^2D_0|\eps|$ is close to~$1$\ifH, and also in dimension one: for $V_x$ uniformly distributed on $[-1,1]$ and $\eps=1$ our proof gives a rate of only about $10^{-7}$\fi.
+209c209
+< (3) \emph{Modes near the boundaries of the rings.} Statement (f) is an estimate in the norm of $\ell^2(\Z^d)$. It contains information only on the modes with the largest actions, those of the first cube. The statements on single modes are (d), for all $n\in S$, and (g), for $n\in S'$. The set $S'$ has density one by the second statement in (g). For $n\in S'$ the mode $\vphi_n$ is present with nearly constant modulus at all times. The remaining modes are concentrated near the surfaces $|x|_\infty=R_m$, $m\ge1$. For them we claim only~(d). The reason is this. These modes are coupled by the hopping to modes that are opened in the stage before, with much larger actions. This forces an oscillation of $\ang{\vphi_n,u(t)}$ with the old frequencies, which can be much larger than $\rho_n^{1/2}$. It does not contain the frequency $\omega_n$, and so it does not change the coefficient $c_n$; see \eqref{eq:forced}. But we cannot say that $|\ang{\vphi_n,u(t)}|$ is bounded from below for all $t$.
+---
+> (3) \emph{Modes near the boundaries of the rings.} Statement (f) is an estimate in the norm of $\ell^2(\Z^d)$. It contains information only on the modes with the largest actions, those of the first cube. The statements on single modes are (d), for all $n\in S$, and (g), for $n\in S^\flat$. The set $S^\flat$ has density one by the second statement in (g). For $n\in S^\flat$ the mode $\vphi_n$ is present with nearly constant modulus at all times; the relative error in (g) is only $\rho_n^{1/2}$. The remaining modes are concentrated near the surfaces $|x|_\infty=R_m$, $m\ge1$. For them we claim only~(d). The reason is this. These modes are coupled by the hopping to modes that are opened in the stage before, with much larger actions. This forces an oscillation of $\ang{\vphi_n,u(t)}$ with the old frequencies, which can be much larger than $\rho_n^{1/2}$. It does not contain the frequency $\omega_n$, and so it does not change the coefficient $c_n$; see \eqref{eq:forced}. But we cannot say that $|\ang{\vphi_n,u(t)}|$ is bounded from below for all $t$.
+215c215
+< (6) \emph{One quoted theorem.} The proof is complete except for one estimate, \eqref{eq:P5} below, which is proved in the companion paper \cite{CP1}. It holds for every $\eps\ne0$.
+---
+> (6) \emph{One quoted theorem.} The proof is complete except for one estimate, \eqref{eq:P5} below, which is proved in the companion paper \cite{CP1}. It holds for every $\eps\ne0$. The paper \cite{CP1} is unrefereed, too. The proof of this estimate was audited twice by AI agents, but in contrast to the other parts of the proof it was not found again by an independent agent. So all theorems of this paper depend on a theorem that has passed only one of the two kinds of checks that are described in the section ``Provenance'' at the end.
+229c229
+< \noindent For $f(t)=\lambda t^p$ this is the equation of Bourgain and Wang \cite[(1.1)]{BW08}, with the nonlinear term $\lambda|u|^{2p}u$; the remarks on almost-periodic solutions that we quoted in Section~\ref{subsec:question} concern this equation. If $f(0)\ne0$, then the theorem can be applied to $f-f(0)$ and the potential $V+f(0)$: the bound $D_0$, the eigenfunctions of $H$ and (Loc) do not change, $V_*$ is replaced by $V_*+|f(0)|$, and $\eps_0$ in Proposition~\ref{prop:loc} depends only on $d$ and $D_0$. So all functions $f$ are covered that are real analytic near $0$ and not constant. The solutions are so small that $f$ is needed only near $0$. How large $L$ has to be, and which set of potentials of measure zero is excluded, depends now also on $f$. The proof of Theorem~\ref{thm:F} is given in Sections~\ref{sec:linear}--\ref{sec:eigen}, that of Theorem~\ref{thm:G} in Section~\ref{sec:powers}.
+---
+> \noindent For $f(t)=\lambda t^p$ this is the equation of Bourgain and Wang \cite[(1.1)]{BW08}, with the nonlinear term $\lambda|u|^{2p}u$; the remarks on almost-periodic solutions that we quoted in Section~\ref{subsec:question} concern this equation. If $f(0)\ne0$, then the theorem can be applied to $f-f(0)$ and the potential $V+f(0)$: the bound $D_0$, the eigenfunctions of $H$ and (Loc) do not change, and $V_*$ is replaced by $V_*+|f(0)|$. So all functions $f$ are covered that are real analytic near $0$ and not constant. The solutions are so small that $f$ is needed only near $0$. How large $L$ has to be, and which set of potentials of measure zero is excluded, depends now also on $f$. The proof of Theorem~\ref{thm:F} is given in Sections~\ref{sec:linear}--\ref{sec:eigen}, that of Theorem~\ref{thm:G} in Section~\ref{sec:powers}.
+232c232,243
+< \input{f1I}
+---
+> The actions in Theorems~\ref{thm:F} and~\ref{thm:G} decay like $\exp(-|x|^\alpha)$. The next theorem shows that they can also decay much more slowly, or exponentially.
+> 
+> \begin{mainthm}\label{thm:I}
+> Let $V$ and $\eps$ be as in Theorem~\ref{thm:F}; so \textup{(Loc)} is assumed. Let $f$ be as in Theorem~\ref{thm:G}, and let $\kappa>2$. For almost every $V$ the equation \eqref{eq:nlsf} has invariant tori $U(\T^S)$ with the properties \textup{(a)--(g)} of Theorem~\ref{thm:F}, but with other numbers $R_m$, $\ell_m$ and $\rho_n$ and with the bounds of Proposition~\ref{prop:rates}, that have in addition the property \textup{(i)}, and it has also tori of this kind with the property \textup{(ii)} in the place of~\textup{(i)}. Here $x_n$ denotes a maximum point of $|\vphi_n|$.
+> \begin{itemize}
+> \item[(i)] $\rho_n\ge\exp\bigl(-(\log|x_n|_\infty)^\kappa\bigr)$ for all but finitely many $n\in S$.
+> \item[(ii)] $|U(\theta)_x|\le e^{-c|x|_\infty}$ for all $x\in\Z^d$ and $\theta\in\T^S$, and $e^{-c'|x_n|_\infty}\le\rho_n\le e^{-c|x_n|_\infty}$ for all but finitely many $n\in S$, with numbers $0<c<c'$ that depend only on $d$, $p$ and $\nu$.
+> \end{itemize}
+> In both cases $\sup_\theta\norm{U(\theta)}$ can be made arbitrarily small.
+> \end{mainthm}
+> 
+> \noindent In case (i) all eigenfunctions of $H$ are excited with actions that decay more slowly than every stretched exponential; the functions $U(\theta)$ decay still faster than every power of $1/|x|$. In case (ii) the solutions are exponentially localized in space, uniformly in time. The rate $c$ is extremely small; our proof gives a number below $10^{-19}$. Numbers $\kappa\le2$ in (i) and actions that decay like a power of $1/|x_n|$ are not reached by our proof; see Section~\ref{subsec:limits}. Theorem~\ref{thm:I} is proved in Section~\ref{sec:rates}.
+237c248
+< \emph{Tori of full dimension without hopping.} If the linear part is diagonal and its frequencies are parameters, then tori of full dimension are known, also with actions that decay more slowly than in Theorem~\ref{thm:F}. For $\eps=0$ and a small anharmonic coupling of finite range Fr\"ohlich, Spencer and Wayne \cite{FSW86} constructed such tori, see \cite[Theorem~1.1]{Bo06} for $d=1$ and \cite[(1.5)]{Yu12}. P\"oschel \cite[Section~3]{Po90} weakened their condition on the decay of the actions, up to $\exp(-(\log|j|)^{1+\delta})$, $\delta>0$, see \cite[p.~184, problem~(a)]{Bo06}. Both papers admit general interactions of finite or short range and not only local terms; in this respect they are more general than the present paper. In \cite{Po90} the coupling of neighbours must be $O(|I|^a)$ with some $a>1$, where $I$ stands for the actions; a hopping term corresponds to the excluded case $a=1$. For the nonlinear Schr\"odinger equation on the circle with a random Fourier multiplier tori of full dimension were obtained by Bourgain \cite{Bo05}, by Cong, Liu, Shi and Yuan \cite{CLSY18}, by Biasco, Massetti and Procesi \cite{BMP21} and, with actions like $\exp(-(\log|n|)^\sigma)$, $\sigma>2$, by Cong \cite{Co24}. Conditions on small divisors with products over all modes, as in \eqref{eq:varpi}, were introduced by Bourgain in \cite{Bo05}; see \cite[(1.8)]{CLSY18}. Bernier and Procesi \cite{BP26} treat equations on the circle without external parameters. In the related work of Bernier, Gr\'ebert and Robert \cite{BGR25} one mode is opened after the other, a Birkhoff normal form is made before each opening and a KAM theorem is applied after it, as here; the opened modes form a sparse set.
+---
+> \emph{Tori of full dimension without hopping.} If the linear part is diagonal and its frequencies are parameters, then tori of full dimension are known, also with actions that decay more slowly than in Theorem~\ref{thm:F}. For $\eps=0$ and a small anharmonic coupling of finite range Fr\"ohlich, Spencer and Wayne \cite{FSW86} constructed such tori, see \cite[Theorem~1.1]{Bo06} for $d=1$ and \cite[(1.5)]{Yu12}. P\"oschel \cite[Section~3]{Po90} weakened their condition on the decay of the actions, up to $\exp(-(\log|j|)^{1+\delta})$, $\delta>0$, see \cite[p.~184, problem~(a)]{Bo06}. Both papers admit general interactions of finite or short range and not only local terms; in this respect they are more general than the present paper. In \cite{Po90} the coupling of neighbours must be $O(|I|^a)$ with some $a>1$, where $I$ stands for the actions; a hopping term corresponds to the excluded case $a=1$. For the nonlinear Schr\"odinger equation on the circle with a random Fourier multiplier tori of full dimension were obtained by Bourgain \cite{Bo05}, by Cong, Liu, Shi and Yuan \cite{CLSY18}, by Biasco, Massetti and Procesi \cite{BMP21} and, with actions like $\exp(-(\log|n|)^\sigma)$, $\sigma>2$, by Cong \cite{Co24}\ifI; Theorem~\ref{thm:I}(i) gives a law of this kind for \eqref{eq:nls}\fi. For actions that decay like a power of $1/|n|$ see Tong and Li \cite{TL26}: for the quintic equation on the circle such tori persist for almost every multiplier, but not for every one; an earlier result of these authors on lattices of weakly coupled oscillators is described there. Conditions on small divisors with products over all modes, as in \eqref{eq:varpi}, were introduced by Bourgain in \cite{Bo05}; see \cite[(1.8)]{CLSY18}. Bottini and Corsi \cite{BoC26} prove a KAM theorem with a quantitative twist condition for perturbations of integrable systems on $\Z$ in action-angle variables; there, too, every degree of freedom moves, and no linear operator is given in advance. Bernier and Procesi \cite{BP26} treat equations on the circle without external parameters. In the related work of Bernier, Gr\'ebert and Robert \cite{BGR25} one mode is opened after the other, a Birkhoff normal form is made before each opening and a KAM theorem is applied after it, as here; the opened modes form a sparse set.
+249c260
+< \emph{What we have read.} Several sources were read only in part: of \cite{BGR25}, \cite{BMP21}, \cite{BW08}, \cite{CLSY18}, \cite{Co24} and \cite{JKA10} the introductions, of \cite{Au22} Section~3.1, of \cite{Bo06} the pages on this problem, of \cite{Bo96} the summary and parts of Section~6, of \cite{LW24} the introduction and Section~7, of \cite{Po90} Sections~1 to~3, and of \cite{Yu12} Section~1. Of \cite{BP26}, \cite{CDZZ26}, \cite{CLZZ26}, \cite{FSW86}, \cite{GSW26} and \cite{Wa90} we read the abstracts and the first two pages. The papers \cite{AM93}, \cite{Bo05}\ifG, \cite{GSW23} and \cite{Py69} \else{} and \cite{GSW23} \fi are known to us only from their abstracts or from other papers.\ifG{} Of \cite{XYQ97} and \cite{Ro03} we used only the lemmas that are quoted.\fi
+---
+> \emph{What we have read.} Several sources were read only in part: of \cite{BGR25}, \cite{BMP21}, \cite{BoC26}, \cite{BW08}, \cite{CLSY18}, \cite{Co24}, \cite{JKA10} and \cite{TL26} the introductions, of \cite{Au22} Section~3.1, of \cite{Bo06} the pages on this problem, of \cite{Bo96} the summary and parts of Section~6, of \cite{LW24} the introduction and Section~7, of \cite{Po90} Sections~1 to~3, and of \cite{Yu12} Section~1. Of \cite{BP26}, \cite{CDZZ26}, \cite{CLZZ26}, \cite{FSW86}, \cite{GSW26} and \cite{Wa90} we read the abstracts and the first two pages. The papers \cite{AM93}, \cite{Bo05}\ifG, \cite{GSW23} and \cite{Py69} \else{} and \cite{GSW23} \fi are known to us only from their abstracts or from other papers.\ifG{} Of \cite{XYQ97} and \cite{Ro03} we used only the lemmas that are quoted.\fi
+297c308
+< (Loc) and \eqref{eq:P5} below contain everything that has to be known about the operator $H$. The size of $\eps\ne0$ is important only for (Loc). In this section we prove Proposition~\ref{prop:loc}(a); in this case $\nu=1$. Let $I=[-V_*-2d|\eps|,V_*+2d|\eps|]$. All eigenvalues of the operators $H_\La$ are in $I$.
+---
+> (Loc) and \eqref{eq:P5} below contain everything that has to be known about the operator $H$. The size of $\eps$ is important only for (Loc). In the rest of the proof $\eps\ne0$ is a fixed number, on which only the constants depend. In this section we prove Proposition~\ref{prop:loc}(a). Let $I=[-V_*-2d|\eps|,V_*+2d|\eps|]$. All eigenvalues of the operators $H_\La$ are in $I$.
+326c337
+< We show that (Loc) holds with $\mu_*=5$ and $C_{\mathrm{loc}}=1+D_0(2V_*+2)$. The first part of the proof is the fractional moment bound of Aizenman and Molchanov \cite{AM93} for strong disorder. Let $D_1=1+4D_0$ and $\mathsf q=2dD_1|\eps|^{1/2}$. Since $|\eps|\le\eps_0=e^{-10}(2dD_1)^{-2}$, we have $\mathsf q\le e^{-5}$ and $2d|\eps|\le1$. Let $\La\subset\Z^d$ be finite, $E\in\R$ and $x,y\in\La$. We claim that almost surely $H_\La-E$ is invertible and that its inverse $G_\La=(H_\La-E)^{-1}$ satisfies
+---
+> Let $D_1=(8D_0)^{1/2}$ and $\mathsf q=2dD_1|\eps|^{1/2}$. The condition $32\,d^2D_0|\eps|<1$ says that $\mathsf q<1$. We show that (Loc) holds with $\mu_*=\log(1/\mathsf q)$ and $C_{\mathrm{loc}}=D_0(2V_*+4d|\eps|)$, for all finite sets in the place of cubes and rings. This number is at least $1$, because a density that is bounded by $D_0$ and vanishes outside $[-V_*,V_*]$ has an integral of at most $2V_*D_0$. The first part of the proof is the fractional moment bound of Aizenman and Molchanov \cite{AM93} for strong disorder. Let $\La\subset\Z^d$ be finite, $E\in\R$ and $x,y\in\La$. We claim that almost surely $H_\La-E$ is invertible and that its inverse $G_\La=(H_\La-E)^{-1}$ satisfies
+332c343
+< \E|V_x-v|^{-1/2}\le1+D_0\int_{-1}^1|t|^{-1/2}\,dt=D_1.
+---
+> \E|V_x-v|^{-1/2}\le D_0\int_{|t|\le1/(2D_0)}|t|^{-1/2}\,dt=(8D_0)^{1/2}=D_1 .
+333a345
+> Indeed, $|t|^{-1/2}$ is a decreasing function of $|t|$. So among all probability densities that are bounded by $D_0$ the one that is equal to $D_0$ for $|t|\le1/(2D_0)$ gives the largest integral.
+343c355
+< By induction on $|\La|$ the right side is at most $D_1|\eps|^{1/2}\cdot2dD_1\mathsf q^{|x-y|-1}=D_1\mathsf q^{|x-y|}$. This proves \eqref{eq:fm}.
+---
+> By induction on $|\La|$, and since $\mathsf q<1$ and $|x'-y|\ge|x-y|-1$, the right side is at most $D_1|\eps|^{1/2}\cdot2dD_1\mathsf q^{|x-y|-1}=D_1\mathsf q^{|x-y|}$. This proves \eqref{eq:fm}.
+349c361
+< \eqref{eq:Loc} with $\mu_*=5$ follows from the Cauchy--Schwarz inequality, applied to the sum over $n$ and to $\E$. For $x=y$ the sum in \eqref{eq:Loc} is equal to $1$.
+---
+> \eqref{eq:Loc} follows for $x\ne y$ from the Cauchy--Schwarz inequality, applied to the sum over $n$ and to $\E$; note that $D_0|I|=C_{\mathrm{loc}}$. For $x=y$ the sum in \eqref{eq:Loc} is equal to $1\le C_{\mathrm{loc}}$.
+364c376
+< \noindent(In \cite{CP1} the exponent $\frac15$ can be any number below $\frac14$, and $2M+6$ can be any number above $2M+5$. No smallness of $\eps\neq0$ is needed. The laws of the $V_x$ may depend on $x$, and $\La$ need not be connected.) For $j\le2$ such bounds are known; they follow from the estimates of Wegner and Minami. We need \eqref{eq:P5} for a fixed large $M$, and only the fact that the right side is a power of $|\La|$ times a power of $\eta$ matters. All cubes of a side of at least $\ell_*$ are $\ell_*$-regular. So are the rings $\{x:R'<|x|_\infty\le R\}$ with $R-R'\ge\ell_*$: if $|x|_\infty=|x_i|$, then one can choose the $i$-th side of the cube in $\{t\in\Z:R'<|t|\le R\}$ and the other sides in $\{t\in\Z:|t|\le R\}$.
+---
+> \noindent(In \cite{CP1} the exponent $\frac15$ can be any number below $\frac14$, $2M+6$ can be any number above $2M+5$, and a constant $c_0\in\R$ can be added to the linear combinations. No smallness of $\eps\neq0$ is needed. The laws of the $V_x$ may depend on $x$, and $\La$ need not be connected.) For $j\le2$ such bounds are known; they follow from the estimates of Wegner and Minami. We need \eqref{eq:P5} for a fixed large $M$, and only the fact that the right side is a power of $|\La|$ times a positive power of $\eta$ matters. So the weaker estimate \cite[Theorem~4(iii)]{CP1} would be sufficient, too. All cubes of a side of at least $\ell_*$ are $\ell_*$-regular. So are the rings $\{x:R'<|x|_\infty\le R\}$ with $R-R'\ge\ell_*$: if $|x|_\infty=|x_i|$, then one can choose the $i$-th side of the cube in $\{t\in\Z:R'<|t|\le R\}$ and the other sides in $\{t\in\Z:|t|\le R\}$.
+606,610c618
+< If $w=w_0^t$ with a fixed weight $w_0$, then each norm in \eqref{eq:tn}, with its factor, is a sum of functions $ae^{a't}$ with $a\ge0$ and $a'\in\R$. So it is a convex function of $t$, and
+< \begin{equation}\label{eq:convex}
+< \tn P_{s,r,w_0^t}\le\max\bigl(\tn P_{s,r,1},\tn P_{s,r,w_0^{t_0}}\bigr)\qquad(0\le t\le t_0).
+< \end{equation}
+< Finally, if $c$ is the coefficient of a non-constant monomial of degree $D\ge2$ that does not depend on $\theta$, then by \eqref{eq:tn}
+---
+> If $c$ is the coefficient of a non-constant monomial of degree $D\ge2$ that does not depend on $\theta$, then by \eqref{eq:tn}
+729c737
+< |k\cdot\omega+\varsigma_1\Om_a+\varsigma_2\Om_{a'}|&\ge\hat e^{1/100}\varpi_k^{-1}&&\text{for all }k\in\Z^{S'}\setminus\{0\},\ \varsigma_1,\varsigma_2\in\{-1,0,1\},\ a,a'\in\cX,\\
+---
+> |k\cdot\omega+\bj\cdot\Om|&\ge\hat e^{1/100}\varpi_k^{-1}&&\text{for all }k\in\Z^{S'}\setminus\{0\}\text{ and }\bj\in\Z^\cX\text{ with }|\bj|\le2,\\
+1268c1276
+< where $g_n$ depends only on the angles $\theta_l$ with $q(l)<q(n)$, and $g_n=0$ if $n$ is not a shell mode.
+---
+> where $g_n$ depends only on the angles $\theta_l$ with $q(l)<q(n)$. If $n$ is not a shell mode, then $g_n=0$ and $|h_n|\le\frac12\vr_{q(n)}^{1/2}$.
+1290c1298
+< |u_x^\pm|\le A_{m+1}\quad(x\in B_{m+1}),\qquad\text{where}\quad A_q=R_q^C\vr_q^{1/2} .
+---
+> |u_x^\pm|\le \mathsf u_{m+1}\quad(x\in B_{m+1}),\qquad\text{where}\quad \mathsf u_q=R_q^C\vr_q^{1/2} .
+1294c1302
+< |(\Psi_m)_x^\pm|\le A_q\quad\text{on }\cD_m(\tfrac34,\tfrac12\vr_m)\qquad(x\in B_q,\ 1\le q\le m) .
+---
+> |(\Psi_m)_x^\pm|\le \mathsf u_q\quad\text{on }\cD_m(\tfrac34,\tfrac12\vr_m)\qquad(x\in B_q,\ 1\le q\le m) .
+1300c1308
+< |U_{m+1}(\theta)_x-U_m(\theta)_x|\le2A_q\,\vr_{m+1}^{0.4}\quad(x\in B_q,\ q\le m),\qquad|U_{m+1}(\theta)_x|\le A_{m+1}\quad(x\in B_{m+1}).
+---
+> |U_{m+1}(\theta)_x-U_m(\theta)_x|\le2\mathsf u_q\,\vr_{m+1}^{0.4}\quad(x\in B_q,\ q\le m),\qquad|U_{m+1}(\theta)_x|\le \mathsf u_{m+1}\quad(x\in B_{m+1}).
+1302c1310
+< Since $\sum_q|B_q|A_q^2<\infty$, the maps $U_m$ converge in $\ell^2(\Z^d)$, uniformly in $\theta\in\T^S$, to a continuous map $U$ with $|U(\theta)_x|\le2A_q$ for $x\in B_q$. This proves (d).
+---
+> Since $\sum_q|B_q|\mathsf u_q^2<\infty$, the maps $U_m$ converge in $\ell^2(\Z^d)$, uniformly in $\theta\in\T^S$, to a continuous map $U$ with $|U(\theta)_x|\le2\mathsf u_q$ for $x\in B_q$. This proves (d).
+1318c1326
+< Let $r=\vr_{m+1}^{2000}$. By $(E_m)$(a) and \eqref{eq:tn} the field of $P^{\le2}$ at this point has the components $|\dot\theta_l|\le r$, $|\dot y_l|\le r^3$ and $|\dot z_a|\le r^2$. So the line through this point in the direction of this vector stays in $\cD_m(\frac34,\frac12\vr_m)$ for all complex times of modulus at most $1/(4r)$. By \eqref{eq:Psibound} and Cauchy's estimate its image under the derivative of $\Psi_m$ has components of at most $4A_q\,r$ for $x\in B_q$, $q\le m$. The field of $P^{\bdy}$ at this point has only components in the directions of $u_{x'}$, $x'\in B_{m+1}$, which $\Psi_m$ does not change, and by $(E_m)$(b) they are at most $e^{-\nu\ell_m/2}$. Finally, by Cauchy's estimate $\norm{\partial_{\theta_l}U_m(\theta)}\le C$, and we may replace $\omega_l^{(m)}$ by $\omega_l$ with an error of at most $C|S_m|\vr_{m+1}^{0.9}$. Therefore
+---
+> Let $r=\vr_{m+1}^{2000}$. By $(E_m)$(a) and \eqref{eq:tn} the field of $P^{\le2}$ at this point has the components $|\dot\theta_l|\le r$, $|\dot y_l|\le r^3$ and $|\dot z_a|\le r^2$. So the line through this point in the direction of this vector stays in $\cD_m(\frac34,\frac12\vr_m)$ for all complex times of modulus at most $1/(4r)$. By \eqref{eq:Psibound} and Cauchy's estimate its image under the derivative of $\Psi_m$ has components of at most $4\mathsf u_q\,r$ for $x\in B_q$, $q\le m$. The field of $P^{\bdy}$ at this point has only components in the directions of $u_{x'}$, $x'\in B_{m+1}$, which $\Psi_m$ does not change, and by $(E_m)$(b) they are at most $e^{-\nu\ell_m/2}$. Finally, by Cauchy's estimate $\norm{\partial_{\theta_l}U_m(\theta)}\le C$, and we may replace $\omega_l^{(m)}$ by $\omega_l$ with an error of at most $C|S_m|\vr_{m+1}^{0.9}$. Therefore
+1335c1343
+< q_{n'}'=\rho_{n'}^{1/2}\bigl(e^{-i\theta_{n'}}+O(\vr_q^{1/2})\bigr)\quad(n'\in S^{(q)}),\qquad|q_a'|\le\vr_q\quad(a\in\cO_q) .
+---
+> q_{n'}'=\rho_{n'}^{1/2}\,e^{-i\theta_{n'}}+O\bigl(\vr_{q-1}^{120}\,\vr_q\bigr)\quad(n'\in S^{(q)}),\qquad|q_a'|\le\vr_q\quad(a\in\cO_q) .
+1338c1346
+< \emph{Modes that are not shell modes.} Let $n\in\cN_q$. On $B_q$ we have $u=\sum_{n'\in\cW_q}q_{n'}'\psi_{n'}^b$. For $n'\in\cN_q\setminus\cI_q$ the function $\psi_{n'}^b=\psi_{n'}$ is orthogonal to $\psi_n$, if $n'\ne n$. For $n'\in\cY_q^*$ the function $\psi_{n'}^b$ is on $B_q$ a combination of the $\psi_a$, $a\in\cI_q$, and so it is orthogonal to $\psi_n$, too. So $\ang{\psi_n,U_q(\theta)}=q_n'$, and \eqref{eq:forced} holds with $g_n=0$, because $\vr_q^{0.4}\le\vr_0^{100}$.
+---
+> \emph{Modes that are not shell modes.} Let $n\in\cN_q$. On $B_q$ we have $u=\sum_{n'\in\cW_q}q_{n'}'\psi_{n'}^b$. For $n'\in\cN_q\setminus\cI_q$ the function $\psi_{n'}^b=\psi_{n'}$ is orthogonal to $\psi_n$, if $n'\ne n$. For $n'\in\cY_q^*$ the function $\psi_{n'}^b$ is on $B_q$ a combination of the $\psi_a$, $a\in\cI_q$, and so it is orthogonal to $\psi_n$, too. So $\ang{\psi_n,U_q(\theta)}=q_n'$, and by \eqref{eq:toUq} and \eqref{eq:qprime} $\ang{\psi_n,U(\theta)}$ differs from $\rho_n^{1/2}e^{-i\theta_n}$ at most by $\frac12\vr_q\le\frac12\vr_q^{1/2}\rho_n^{1/2}$. This is \eqref{eq:forced} with $g_n=0$ and $|h_n|\le\frac12\vr_q^{1/2}\le\vr_0^{100}$.
+1433c1441
+< |\ang{\vphi_n,U(\theta)}-\ang{\psi_n,U(\theta)}|\le e^{-\nu\ell_{m-1}}\le\tfrac1{200}\rho_n^{1/2} .
+---
+> |\ang{\vphi_n,U(\theta)}-\ang{\psi_n,U(\theta)}|\le e^{-\nu\ell_{m-1}}\le\tfrac12\vr_m\le\tfrac1{200}\rho_n^{1/2} .
+1445c1453
+< (g) Let $S'$ be the set of all $n\in S$ that are not shell modes. For $n\in S'$ we have $g_n=0$ in \eqref{eq:forced}, and the first estimate follows from \eqref{eq:forced} and \eqref{eq:replace} for $\theta+t\omega$ in the place of $\theta$.
+---
+> (g) Let $S^\flat$ be the set of all $n\in S$ that are not shell modes. For $n\in S^\flat\cap S^{(m)}$ we have $g_n=0$ and $\rho_n^{1/2}|h_n|\le\frac12\vr_m^{1/2}\rho_n^{1/2}\le\frac12\rho_n$ in \eqref{eq:forced}, since $\vr_m\le\rho_n$. With \eqref{eq:replace}, for $\theta+t\omega$ in the place of $\theta$, we get the first estimate. The second one follows, because $\rho_n^{1/2}\le\frac1{100}$.
+1453c1461
+< If \eqref{eq:nearshell} is not true and $x\in\hB_q$, then $|x-x_a|\ge\ell_{q-1}$ for all those $a\in\cY_q$ for which $x$ and $x_a$ are in the same ring, and so $|\psi_n(x)|\le R_q^Ce^{-4\nu\ell_{q-1}}$ by \eqref{eq:psiloc}. If $x\notin\hB_q$, then $\psi_n(x)=0$. In both cases $|\vphi_n(x)|\le2e^{-\nu\ell_{q-1}}$. But $\max|\vphi_n|\ge\max|\psi_n|-e^{-\nu\ell_{q-1}}\ge|\hB_q|^{-1/2}-e^{-\nu\ell_{q-1}}$ is larger. This proves \eqref{eq:nearshell}. Now let $x$ be as in the last statement of (g), for some $m\ge1$. If $m\le q-1$, then $|x|_\infty\le R_m-3\ell_m\le R_{q-1}-3\ell_{q-1}$. If $m\ge q$, then $|x|_\infty\ge R_{m-1}+3\ell_m\ge R_{q-1}+3\ell_q$. Both contradict \eqref{eq:nearshell}. So $n\in S'$. This completes the proof of Theorem~\ref{thm:F}. \qed
+---
+> If \eqref{eq:nearshell} is not true and $x\in\hB_q$, then $|x-x_a|\ge\ell_{q-1}$ for all those $a\in\cY_q$ for which $x$ and $x_a$ are in the same ring, and so $|\psi_n(x)|\le R_q^Ce^{-4\nu\ell_{q-1}}$ by \eqref{eq:psiloc}. If $x\notin\hB_q$, then $\psi_n(x)=0$. In both cases $|\vphi_n(x)|\le2e^{-\nu\ell_{q-1}}$. But $\max|\vphi_n|\ge\max|\psi_n|-e^{-\nu\ell_{q-1}}\ge|\hB_q|^{-1/2}-e^{-\nu\ell_{q-1}}$ is larger. This proves \eqref{eq:nearshell}. Now let $x$ be as in the last statement of (g), for some $m\ge1$. If $m\le q-1$, then $|x|_\infty\le R_m-3\ell_m\le R_{q-1}-3\ell_{q-1}$. If $m\ge q$, then $|x|_\infty\ge R_{m-1}+3\ell_m\ge R_{q-1}+3\ell_q$. Both contradict \eqref{eq:nearshell}. So $n\in S^\flat$. This completes the proof of Theorem~\ref{thm:F}. \qed
+1921a1930,2050
+> \ifI
+> \section{Other rates of decay}\label{sec:rates}
+> 
+> In this section we prove Theorem~\ref{thm:I}. In the proofs of Theorems~\ref{thm:F} and~\ref{thm:G} the special form of the numbers $R_m$, $\ell_m$ and $\vr_m$ was used only in a few inequalities. We collect these inequalities in the conditions (S1)--(S5), check that they are sufficient, and satisfy them with other scales.
+> 
+> \subsection{Conditions on the scales}\label{subsec:condS}
+> Let $p$ and $f$ be as in Theorem~\ref{thm:G}. Let $\beta_1,\beta_2,\beta_3$ and $J$ be the numbers of Section~\ref{subsec:constp}, also for $p=1$, and let
+> \[
+> A_0=10^4p\,(2J\beta_2+2);\qquad\text{so}\quad A_0\ge10^6\beta_3 .
+> \]
+> In the place of \eqref{eq:scales} we now consider integers $R_m$ and positive numbers $\ell_m$ and $\Theta_m$, $m\ge0$, which depend on $L=R_0\in\{1,2,4,\dots\}$, and we put
+> \begin{equation}\label{eq:Theta}
+> \vr_m=e^{-\Theta_m},\qquad\str_m=\tfrac1{10}\Theta_m .
+> \end{equation}
+> Let $a\ge2$, $A_1\ge A_0$ and $b_1,b_2,\dots>0$ be numbers that do not depend on $L$. Let $N=\min\{n\in\N:(6/5)^n\ge10A_1\}$ and $N_*=N+2J+1$, and in the place of \eqref{eq:strips} let
+> \begin{equation}\label{eq:stripsI}
+> s_n^{(q)}=\str_q,\qquad\sigma_n^{(m)}=b_{m-q+1}\,\str_q,\qquad s_n^{(m+1)}=s_n^{(m)}-2N_*\sigma_n^{(m)}\qquad(n\in S^{(q)},\ m\ge q).
+> \end{equation}
+> All other objects are defined as in Section~\ref{sec:powers}; the constants $\kappa_i$ and $L_0$ may depend now also on $a$, $A_1$ and $(b_j)$. We assume that for $L\ge L_0$ and all $m\ge0$ the following is true.
+> \begin{itemize}
+> \item[(S1)] $100R_m\le R_{m+1}\le R_m^a$, $\ 2\ell_m\le\ell_{m+1}\ $ and $\ \ell_m\le c_dR_m$. Here $c_d\in(0,\frac1{20}]$ is a small number that depends only on $d$.
+> \item[(S2)] $A_0\Theta_m\le\Theta_{m+1}\le A_1\Theta_m$.
+> \item[(S3)] For every constant $C$ we have $C\log R_{m+2}\le\Theta_m$, if $L_0$ is large enough.
+> \item[(S4)] $\Theta_{m+2}\le\nu\,\ell_m$.
+> \item[(S5)] $\sum_{j\ge1}b_j\le\frac1{4N_*}$, and $\sigma_n^{(m)}\ge\sigma_m$ for all $n\in S_m$ with the numbers $\sigma_m$ of \eqref{eq:sigm}. For every constant $C$ and all $m\ge1$ we have, if $L_0$ is large enough,
+> \[
+> \cL_m:=\sup_{k\in\Z^{S_m}}(1+|k|)^p\,\varpi_k^{p(p+1)}\,e^{-\bsig^{(m)}\cdot|k|}\le e^{\Theta_m/C} .
+> \]
+> \end{itemize}
+> The scales of Section~\ref{sec:powers} have these properties with $\Theta_m=R_m^\alpha$, $a=2$, $A_1=A^\alpha$ and $b_j=1/(8N_*j^2)$; there (S5) is contained in Lemma~\ref{lem:prod}.
+> 
+> \begin{proposition}\label{prop:rates}
+> Suppose that \textup{(Loc)} and \textup{(S1)--(S5)} are true. Then for almost every $V$ and all sufficiently large $L\in\{1,2,4,\dots\}$ all statements of Theorem~\textup{\ref{thm:F}} hold for the equation \eqref{eq:nlsf}, with the present numbers $R_m$ and $\ell_m$, with
+> \[
+> \rho_n=\tau_n\,e^{-\Theta_m}\qquad(n\in S^{(m)},\ m\ge1),
+> \]
+> and with the following bounds: in \textup{(b)} $|\omega_n-\mu_n|\le e^{-\Theta_{m-1}/2}$ for $n\in S^{(m)}$; in \textup{(e)} $|U(\theta)_x|\le e^{-\Theta_m/3}$ for $x\in B_m$, $m\ge1$; in \textup{(f)} the factor $e^{-\Theta_0}$ in the place of $\exp(-L^\alpha)$; in \textup{(g)} $|S_m\setminus S^\flat|\le C_d\,(\ell_m/R_m)\,|S_m|$ with a number $C_d$ that depends only on~$d$.
+> \end{proposition}
+> 
+> \begin{proof}
+> We go through Sections~\ref{sec:linear}--\ref{sec:powers} and consider all places where relations between the scales are used.
+> 
+> \emph{Good potentials and products.} By (S1) $R_m\ge100^mL$. So the sums $\sum_mR_m^{-1}$ in \eqref{eq:Pgood} and $\sum_nR_{q(n)}^{-d-1}$ in \eqref{eq:varpi} are at most $C/L$ as before, and $\sigma_m^{-1}\le R_m^C$. The constants in (Loc) and in \eqref{eq:P5} are the same for all cubes and rings. So it does not matter how large the ratio $R_{m+1}/R_m$ is.
+> 
+> \emph{Cells.} In \eqref{eq:Kvar} the modes $n$ with $\psi_n(x)\ne0$ satisfy $q(n)\ge q-1$, and $R_{q-1}\ge R_q^{1/a}$ by (S1). We choose $\kappa_2$ so large that the exponent $-(p+4)d-10$ in Section~\ref{subsec:constp} can be replaced by $-a\bigl((p+4)d+10\bigr)$. Then $K_x$ varies on a cell again at most by $k_*R_q^{-(p+2)d-1}$.
+> 
+> \emph{Distances.} By (S1) $R_m-\ell_m\ge0.95R_m$ and $R_{m-1}+2\ell_m\le0.11R_m$. So $|x_n|_\infty\ge0.95R_m$ for $n\in\cO_m$ and $|x_n|_\infty\le0.11R_m$ for $n\in\cI_m$, and $\cO_m\cap\cI_m=\emptyset$. Therefore all distances that were estimated from below by $\frac12R_m$ (in Lemmas~\ref{lem:modes}(c), (d), \ref{lem:modesp}(c) and~\ref{lem:openp}(b) and in Steps~1 and~2 of the proof of Proposition~\ref{prop:eigen}) are still at least $\frac12R_m\ge10\ell_m$. It is possible that $\ell_m>R_{m-1}$; this does no harm.
+> 
+> \emph{Powers of the radii.} (S3) gives the first estimate in \eqref{eq:negl}, also with any other fixed negative exponent of $\vr_m$ in the place of $-1/1000$.
+> 
+> \emph{Strips.} By (S5) we have $s_n^{(m)}\ge\str_q-2N_*\str_q\sum_jb_j\ge\frac12\str_q\ge4$ for $n\in S^{(q)}$. The second condition in (S5) is the relation in \eqref{eq:sigm}. The third one replaces Lemma~\ref{lem:prod}, which was used only for \eqref{eq:chiboundp} and for the condition \eqref{eq:small} in the KAM steps.
+> 
+> \emph{Consecutive stages.} The first inequality in (S2) says $\vr_{m+1}\le\vr_m^{A_0}$. This is everything that was used about the size of $A$: for $r_{\fin}\ge\vr_{m+1}^{1/(10^4p)}$ in Proposition~\ref{prop:nfp}, for $\vr_{q''}^{0.9}\le\vr_q^{p+1}\vr_{q''}^{1/2}$ with $q''>q$ in Proposition~\ref{prop:twistp}, and for the convergence and the rational independence in Section~\ref{sec:limit}. The second inequality in (S2) is needed only for \eqref{eq:kamscalesp}:
+> \[
+> \hat e_N\le(2\vr_{m+1}^{\beta_3})^{(6/5)^N}\le\vr_{m+1}^{9\beta_3A_1}\le\vr_{m+2}^{9\beta_3} .
+> \]
+> 
+> \emph{Boundary terms.} The second estimate in \eqref{eq:negl} is not available for every exponent $C$; in case (ii) below it is false for large $C$, also if $L$ is large. In its place we have by (S4), (S2) and (S1)
+> \begin{equation}\label{eq:bdyI}
+> \nu\ell_m\ge\Theta_{m+2}\ge A_0\Theta_{m+1}\ge10^6\beta_3\,\Theta_{m+1},\qquad\nu\ell_{m+1}\ge2\nu\ell_m .
+> \end{equation}
+> This is sufficient, because everywhere in the proof the powers of $\vr_m^{-1}$ and $\vr_{m+1}^{-1}$ that are compared with $e^{-\nu\ell_m}$ and $e^{-\nu\ell_{m+1}}$, or with small fixed powers of these numbers, are explicit; factors $R_{m+2}^C$ are absorbed with (S3). The largest numbers occur at two places. For the contribution of $P^{\bdy}$ to \eqref{eq:sizesp} we need $\frac12\nu\ell_m\ge4\beta_3\Theta_{m+1}$. For the class (C) in the proof of Lemma~\ref{lem:openp}, where $r^{-2}\le\vr_{m+1}^{-2\beta_3-20}$, it is sufficient that $\frac14\nu\ell_{m+1}\ge(2\beta_3+21)\Theta_{m+1}$. Both follow from \eqref{eq:bdyI}. In Section~\ref{sec:eigen} we need that $e^{-\nu\ell_{m-1}}$ is much smaller than $R_m^{-C}$, $\vr_m$ and $\vr_0^{200}$, and this follows from \eqref{eq:bdyI}, too.
+> 
+> \emph{The end of the proof.} In Section~\ref{sec:limit} we get $|U(\theta)_x|\le R_m^C\vr_m^{1/2}\le\vr_m^{1/3}$ for $x\in B_m$. By (S3) $\Theta_0\to\infty$ for $L\to\infty$, and so $\sup_\theta\norm{U(\theta)}\to0$. The bounds in (b) and (f) are those of Section~\ref{subsec:end}, written with $\vr_{m-1}$ and $\vr_0$. For (g) we have now to know how the constants depend on $\ell_m/R_m$. By (S1) the set $S_m$ contains at most $\sum_{q\le m}C_dR_q^{d-1}\ell_q\le2C_dR_m^{d-1}\ell_m$ shell modes, and $|\cO_m|\le C_dR_m^{d-1}\ell_m\le C_dc_dR_m^d$ in the same way. So $|S_m|=|\La_m|-|\cO_m|\ge R_m^d$ if $c_d$ is small, and the estimate in (g) follows. The choice of $L$ and $\tau$ in Section~\ref{subsec:choice} does not change.
+> \end{proof}
+> 
+> The only condition that is not easily seen from the scales is the last one in (S5).
+> 
+> \begin{lemma}\label{lem:bad}
+> Suppose that $\sigma_n^{(m)}\ge\sigma_m$ for all $n\in S_m$, $m\ge1$. There is a number $C_1$, which depends only on $d$ and $p$, such that
+> \[
+> \log\cL_m\le C\sum_{q\in\mathsf Q_m}R_q^d\bigl(\log R_q+\log(m+1)\bigr),\qquad\mathsf Q_m=\{q\in\{1,\dots,m\}:b_{m-q+1}\Theta_q<C_1\log R_q\} .
+> \]
+> \end{lemma}
+> 
+> \begin{proof}
+> Since $1+|k|\le\varpi_k$, the logarithm of the expression in (S5) is at most
+> \[
+> \sum_n\Bigl(p(p+2)\log\bigl(1+k_n^2R_{q(n)}^{d+1}\bigr)-\sigma_n^{(m)}|k_n|\Bigr) .
+> \]
+> Let $n\in S^{(q)}$, $j=|k_n|\ge1$ and $\sigma=\sigma_n^{(m)}$. With $c_1=p(p+2)(d+2)$ the term of $n$ is at most $c_1\log R_q+c_1\log j-\sigma j$. If $\sigma\ge2c_1\log R_q$, this is negative, because $\log R_q\ge1$ and $\log j<j$. Otherwise it is at most $c_1\log R_q+c_1\log^+(c_1/\sigma)\le C(\log R_q+\log(m+1))$, since $\sigma\ge\sigma_m$. The second case is possible only if $q\in\mathsf Q_m$, with $C_1=20c_1$, and $S^{(q)}$ has at most $CR_q^d$ elements.
+> \end{proof}
+> 
+> \subsection{Proof of Theorem \texorpdfstring{\ref{thm:I}}{3}}\label{subsec:ratesproof}
+> Let $x_n$ be a maximum point of $|\vphi_n|$, $n\in S^{(m)}$. Then $x_n\in\hB_m$: outside $\hB_m$ we have $\psi_n=0$, and so $|\vphi_n|\le e^{-\nu\ell_{m-1}}$ by \eqref{eq:phipsi}, while $\max|\vphi_n|\ge|\hB_m|^{-1/2}-e^{-\nu\ell_{m-1}}$ is larger. Hence
+> \begin{equation}\label{eq:xnm}
+> R_{m-2}<|x_n|_\infty\le R_m\qquad(n\in S^{(m)},\ m\ge3) .
+> \end{equation}
+> 
+> \emph{Case} (i). Let $\kappa>2$. We choose a number $\kappa'\in(2,\kappa)$ and an integer $a\ge2$ with $a^{\kappa'}\ge A_0$. We put $\delta=\min\{1,\frac12(\kappa'-2)\}$ and
+> \[
+> R_m=L^{a^m},\qquad\Theta_m=(\log R_m)^{\kappa'},\qquad\ell_m=(\log R_m)^{2\kappa'},\qquad b_j=\frac\delta{8N_*\,j^{1+\delta}} .
+> \]
+> Then $\log R_{m+1}=a\log R_m$ and $\Theta_{m+1}=a^{\kappa'}\Theta_m$. So (S1)--(S4) are true with $A_1=a^{\kappa'}$ for large $L$. Since $\sum_jj^{-1-\delta}\le1+1/\delta$, the first condition in (S5) is true, and the second one follows from $b_{m-q+1}\str_q\ge\delta\,\Theta_q/(80N_*(m+1)^2)$ and $\Theta_q\ge5/\delta$. Let $q\in\mathsf Q_m$. Then $(\log R_q)^{\kappa'-1}\le C(m-q+1)^{1+\delta}\le Cm^{1+\delta}$, that is,
+> \[
+> \log R_q\le Cm^\vartheta,\qquad\vartheta=\frac{1+\delta}{\kappa'-1}<1 .
+> \]
+> By Lemma~\ref{lem:bad} $\log\cL_m\le\exp(Cm^\vartheta)$. If $\mathsf Q_m$ is not empty, then $\log L\le Cm^\vartheta$; so $m$ is large if $L$ is large. Since $\vartheta<1$, for every constant $C'$ the number $\exp(Cm^\vartheta)$ is smaller than $a^{\kappa'm}/C'\le\Theta_m/C'$ for large $m$. This proves (S5).
+> 
+> Proposition~\ref{prop:rates} gives the tori. For $n\in S^{(m)}$, $m\ge3$, we have $\log R_m=a^2\log R_{m-2}\le a^2\log|x_n|_\infty$ by \eqref{eq:xnm}, and so
+> \[
+> \rho_n\ge e^{-\Theta_m}\ge\exp\bigl(-a^{2\kappa'}(\log|x_n|_\infty)^{\kappa'}\bigr)\ge\exp\bigl(-(\log|x_n|_\infty)^\kappa\bigr)
+> \]
+> for all but finitely many $n$. This proves (i). In the other direction $\rho_n\le2\exp(-(\log|x_n|_\infty)^{\kappa'})$ and $|U(\theta)_x|\le\exp(-\frac13(\log|x|_\infty)^{\kappa'})$ for $|x|_\infty\ge1$. In (g) the quotient $\ell_m/R_m$ tends to zero faster than $R_m^{-1/2}$.
+> 
+> \emph{Case} (ii). Let $0<\eta\le c_d$ and put
+> \[
+> R_m=A_0^mL,\qquad\ell_m=\eta R_m,\qquad\Theta_m=c_0R_m,\qquad c_0=\frac{\nu\eta}{A_0^2},\qquad b_j=\frac1{8N_*\,j^2} .
+> \]
+> Then (S1)--(S4) are true with $a=2$ and $A_1=A_0$ for large $L$; note that $\Theta_{m+2}=\nu\eta R_m=\nu\ell_m$. The first two conditions in (S5) are satisfied as before. If $q\in\mathsf Q_m$, then $R_q\le Cm^2\log R_q$, and so $R_q\le Cm^3$. By Lemma~\ref{lem:bad} $\log\cL_m\le Cm^{3d+2}$, and $\mathsf Q_m$ is empty unless $L\le Cm^3$. Since $\Theta_m\ge c_0A_0^m$, (S5) follows as in case (i). By Proposition~\ref{prop:rates} $|U(\theta)_x|\le e^{-c_0R_m/3}\le e^{-c_0|x|_\infty/3}$ for $x\in B_m$. For $n\in S^{(m)}$, $m\ge3$, we have $R_m=A_0^2R_{m-2}\le A_0^2|x_n|_\infty$ and $|x_n|_\infty\le R_m$, and so
+> \[
+> e^{-\nu\eta|x_n|_\infty}\le e^{-\Theta_m}\le\rho_n\le2e^{-\Theta_m}\le2e^{-c_0|x_n|_\infty} .
+> \]
+> This proves (ii) with $c=c_0/3$ and $c'=\nu\eta$. In (g) we get $|S_m\setminus S^\flat|\le C_d\,\eta\,|S_m|$. So here the set $S^\flat$ does not have density one, but its density is close to one if $\eta$ is small. For $p=1$ we have $A_0>6\cdot10^8$ and $c<10^{-19}$; for $p\ge2$ the number $A_0$ is larger. In both cases $\sup_\theta\norm{U(\theta)}\to0$ as $L\to\infty$. This completes the proof of Theorem~\ref{thm:I}. \qed
+> 
+> \subsection{Limits of the method}\label{subsec:limits}
+> (1) \emph{The condition $\kappa>2$} comes from (S5). Suppose that $\Theta_m=(\log R_m)^\kappa$ and that (S2) and (S5) are true. We take $k_n=1$ for all $n\in S^{(q)}$ and $k_n=0$ for the other $n$. If $\sigma_n^{(m)}\le\log R_q$ for $n\in S^{(q)}$, then $\log\cL_m\ge cR_q^d\log R_q$ with some $c>0$. By (S2) this is much larger than $\Theta_m\le A_1^{m-q}(\log R_q)^\kappa$, as long as $m-q\le c'\log R_q$ with a small $c'>0$. So for all these $m$ we must have $b_{m-q+1}(\log R_q)^\kappa\ge10\log R_q$. Hence $b_j\ge10(\log R_q)^{1-\kappa}$ for $1\le j\le c'\log R_q$ and all $q$. Since $\log R_{q+1}\le C\log R_q$ by (S2), this gives $b_j\ge c\,j^{1-\kappa}$ for all large $j$, and for $\kappa\le2$ the sum in (S5) diverges. For actions that decay like a power of $1/|x_n|$, that is $\Theta_m=C\log R_m$, already (S3) is false. All this concerns only the present proof. If the linear part is diagonal and its frequencies are independent parameters, then smaller exponents are possible: according to the introduction of \cite{Co24} P\"oschel \cite{Po90} obtained all $\kappa>1$ for a coupling of nearest neighbours, and all $\kappa>2$ for more general short range couplings.
+> 
+> (2) \emph{Faster decay.} By (S4) and (S1) $\Theta_m\le R_m$. So actions that decay faster than exponentially are not covered. They would be smaller than the tails of the eigenfunctions at the distance $R_m$, and then the boundary terms, which are of the order of $e^{-\nu\ell_m}$, would not be small in comparison with the actions of the next stage.
+> \fi
+> 
+1924c2053
+< (1) \emph{The size of $\eps$.} About $\eps\ne0$ we use only the hypothesis (Loc) and the estimate \eqref{eq:P5}, which holds for every $\eps\ne0$. \ifH For $d=1$ (Loc) is always true. \else The hypothesis (Loc) is verified here only for small $|\eps|$. For $d=1$ and every $\eps\ne0$ the eigenfunctions are exponentially localized, too, and we expect that (Loc) holds; but we do not claim it. \fi For $d\ge2$ we know (Loc) only for small $|\eps|$. A bound like \eqref{eq:Loc} only for eigenvalues in a part of the spectrum, for example near the edges, is not sufficient for our proof, because all modes are opened.
+---
+> (1) \emph{The size of $\eps$.} About $\eps\ne0$ we use only the hypothesis (Loc) and the estimate \eqref{eq:P5}, which holds for every $\eps\ne0$. \ifH For $d=1$ (Loc) is always true. \else The hypothesis (Loc) is verified here only for small $|\eps|$. For $d=1$ and every $\eps\ne0$ the eigenfunctions are exponentially localized, too, and we expect that (Loc) holds; but we do not claim it. \fi For $d\ge2$ we know (Loc) only for small $|\eps|$, namely for $32\,d^2D_0|\eps|<1$. If (Loc) is proved for other values of $\eps$, then the theorems of this paper are true for them, too. A bound like \eqref{eq:Loc} only for eigenvalues in a part of the spectrum, for example near the edges, is not sufficient for our proof, because all modes are opened.
+1936c2065
+< The proofs were generated using Grok Bot using Grok Build. They were found by one AI agent, which had found the proof of \cite{CP4} before. A second AI agent read them completely and found no error.
+---
+> The proofs were generated using Grok Bot using Grok Build. They were found by one AI agent, which had found the proof of \cite{CP4} before. A second AI agent read them completely and found no error. Then there were two kinds of checks: audits, that is, complete checks by agents whose task was to find errors, and new proofs by agents that had not seen the proof.
+1938c2067
+< \emph{Theorem~\ref{thm:F} for small $|\eps|$.} Two further AI agents, which were asked to find errors, audited the proof independently of each other. Both found it valid; their small corrections are entered here. Then the theorem was proved again, twice, by AI agents that had received only the statement and the facts about $H$ that the first version of the proof quoted; one of them had received one sentence of hint in addition. The proof without a hint also uses a Birkhoff normal form around the torus of the stage before and a bounded number of KAM steps in each stage. The other one uses no normal form; it solves in each stage one equation for the torus and one for the reducibility of the linearized equation by contractions. These two proofs work with smaller ratios of the radii, $A^\alpha\ge1000$ and $A^\alpha\ge200$.
+---
+> \emph{Theorem~\ref{thm:F} for small $|\eps|$.} Two further AI agents audited the proof independently of each other. Both found it valid; their small corrections are entered here. Then the theorem was proved again, twice, by AI agents that had received only the statement and the facts about $H$ that the first version of the proof quoted; one of them had received one sentence of hint in addition. The proof without a hint also uses a Birkhoff normal form around the torus of the stage before and a bounded number of KAM steps in each stage. The other one uses no normal form; it solves in each stage one equation for the torus and one for the reducibility of the linearized equation by contractions. These two proofs work with smaller ratios of the radii, $A^\alpha\ge1000$ and $A^\alpha\ge200$.
+1941c2070
+< \emph{The hypothesis \textup{(Loc)} in the place of small $|\eps|$, and Appendix~\ref{sec:dimone}.} This part was audited by one AI agent, who found it valid with small corrections. Lemma~\ref{lem:dimone} was also proved again by an AI agent that had received only its statement.
+---
+> \emph{The hypothesis \textup{(Loc)} in the place of small $|\eps|$, and Appendix~\ref{sec:dimone}.} This part was audited by one AI agent, who found it valid with small corrections. Lemma~\ref{lem:dimone} was also proved again by an AI agent that had received only its statement. The explicit condition in Proposition~\ref{prop:loc}(a) was found by the auditing agent. It was proved again, with the same constants, by another agent that had received only the statement.
+1945c2074
+< \emph{Theorem~\ref{thm:G}.} The proof was audited by two AI agents, which were asked to find errors and worked independently of each other. Both found it valid with small corrections, which are entered here. For this paper the list of changes to the proof of Theorem~\ref{thm:F}, of which the first version of this proof consisted, was replaced by complete statements and proofs.
+---
+> \emph{Theorem~\ref{thm:G}.} The proof was audited by two AI agents, which worked independently of each other. Both found it valid with small corrections, which are entered here. The theorem was also proved by two further agents that saw the statement and the facts on the linear operator, but not the proof; one of them had a hint of a few lines, the other had none. Both agents had worked on the case $p=1$ before. The proof without a hint uses the $p$-th derivative of $k\cdot\omega$ in one amplitude and a normal form around the torus of the stage before, with $A^\alpha\ge1000p^2$. The other proof, which does not follow the hint, uses one normal form of fixed order for all modes together and then one KAM step for each of many thin rings. For this paper the list of changes to the proof of Theorem~\ref{thm:F}, of which the first version of our proof consisted, was replaced by complete statements and proofs.
+1949c2078
+< \emph{Theorem~\ref{thm:I}.} \textbf{[I-AUDIT: result of the audit; to be filled in.]}
+---
+> \emph{Theorem~\ref{thm:I}.} The proof was audited by one AI agent, who found it valid with small corrections, relative to Theorems~\ref{thm:F} and~\ref{thm:G}. The corrections are entered here. The theorem was not proved again by another agent. For this paper the conditions on the scales were checked again at all places where they are used; condition (S4) was simplified, and the widths $\ell_m$ in case (i) were changed.
+1952c2081,2083
+< \emph{This text.} A further AI agent wrote this paper. It checked every step and every constant again and found no gap. It gave the proof the present form, and it added or changed the following parts. The first version of the proof quoted three more facts about the eigenvalues and eigenfunctions of $H$ on $\Z^d$ from \cite{CP1}. Here they are replaced by the elementary argument in Section~\ref{subsec:eigen}. For this purpose the conditions on the cubes $\La_m$ were added to the definition of good potentials. Statement~(f) of Theorem~\ref{thm:F}, which was known before in a weaker form, the last two statements in (g), the first statement in Lemma~\ref{lem:flow}(a) and the calculations in the proofs of Lemmas~\ref{lem:mono} and~\ref{lem:open} were added or written out in more detail. \textbf{[F-REFEREES: result of the referees of this text; to be filled in.]}
+---
+> \emph{This text.} A further AI agent wrote this paper. It checked every step and every constant again and found no gap. It gave the proof the present form, and it added or changed the following parts. The first version of the proof quoted three more facts about the eigenvalues and eigenfunctions of $H$ on $\Z^d$ from \cite{CP1}. Here they are replaced by the elementary argument in Section~\ref{subsec:eigen}. For this purpose the conditions on the cubes $\La_m$ were added to the definition of good potentials. Statement~(f) of Theorem~\ref{thm:F}, which was known before in a weaker form, the bound for the error and the last two statements in (g), the first statement in Lemma~\ref{lem:flow}(a) and the calculations in the proofs of Lemmas~\ref{lem:mono} and~\ref{lem:open} were added or written out in more detail. \textbf{[F-REFEREES: result of the referees of this text; to be filled in.]}
+> 
+> \emph{The quoted estimate \eqref{eq:P5}.} It is taken from \cite{CP1}, a paper that was also generated by AI and is not refereed, either. The proof of the estimate was audited twice by AI agents, first by one that had no part in it, and then, together with the whole text of \cite{CP1}, by the agent that had found it. In contrast to the other parts of the proof it was not found again by an independent agent; the agents that proved Theorem~\ref{thm:F}\ifG{} and Theorem~\ref{thm:G}\fi{} again used it as a hypothesis. So all theorems of this paper depend on a theorem that has passed only one of the two kinds of checks.
+1954c2085
+< The theorem \eqref{eq:P5}, which is quoted from \cite{CP1}, was also generated by AI and is not refereed. All these agents use the same AI model, so common errors are possible. No human has checked the proofs.
+---
+> All these agents use the same AI model, so common errors are possible. No human has checked the proofs.
+2059a2191,2192
+> \bibitem[BoC26]{BoC26} R.~Bottini and L.~Corsi, \emph{Almost-periodic solutions for quasi-integrable Hamiltonian systems on an infinite lattice}, arXiv:2612.20670, 2026. Preprint.
+> 
+2124a2258,2259
+> 
+> \bibitem[TL26]{TL26} Z.~Tong and Y.~Li, \emph{What is the fate of full-dimensional tori with polynomial decay in nonlinear Schr\"odinger equations?}, arXiv:2610.22072v4, 2026. Preprint.

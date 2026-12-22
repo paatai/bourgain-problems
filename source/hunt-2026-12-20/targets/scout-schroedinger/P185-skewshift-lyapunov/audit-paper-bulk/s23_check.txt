@@ -1,0 +1,18 @@
+ell L_* = s^2/4                               max error 4.13e-15
+beta periodic                                 max error 1.95e-15
+|beta|=q^-1/2                                 max error 2.16e-15
+(2.5) beta shift                              max error 5.10e-15
+(2.6) second difference                       max error 4.78e-15
+Fourier inversion                             max error 2.91e-11
+(2.4) chirps                                  max error 6.94e-10
+(2.7) v_n                                     max error 5.28e-10
+(2.10) phase sum                              max error 5.17e-10
+phase at n_+                                  max error 4.45e-10
+phase at n_-                                  max error 4.60e-10
+(2.3) W_n                                     max error 1.00e-13
+det(1+W)=1                                    max error 2.24e-16
+(2.8): (rho/5)/min ratio  (must be <1)        max error 9.48e-02
+
+real	0m0.265s
+user	0m0.230s
+sys	0m0.036s

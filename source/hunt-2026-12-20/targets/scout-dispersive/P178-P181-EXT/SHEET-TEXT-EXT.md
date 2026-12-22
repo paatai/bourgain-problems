@@ -1,15 +1,15 @@
-# Paper 2 (all dimensions): texts for the sheets and the README (19:54 UTC, 22 December 2026)
+# Paper 2 (all dimensions): texts for the sheets and the README (19:54 UTC, updated for v3 at 20:27 UTC, 22 December 2026)
 
 For `papers/p181-ginzburg-landau-minimizers-all-dimensions.tex` and `.pdf`. **Only for the case that all gates of paper 2 are passed.**
 Both LaTeX blocks use only macros of the sheets. They were compiled in copies of the two sheets without errors: 6 printed lines (P181), 4 printed lines (P178).
-Before the installation check the number of pages (25 in v2, sha256 6a34d45abceb8813ba96755e8462e452f80d38a13155613c7afbeb819dbcfda9).
+Before the installation check the number of pages (26 in v3, sha256 f96714eba66bf5887ea7d23875ca803d7da8558561d069b453c146b17ea36873; the final version will have another sha256, because the Provenance changes).
 
 ## (a) Sheet of P181, section "Our progress"
 
 New paragraph directly before "The proofs are written up in the paper". The label of the section stays as it is.
 
 ```latex
-\emph{Every dimension.} In bounded smooth domains \(G\subset\R^N\), \(N\ge2\), the integrals over \(G\) of \(V_\varepsilon(u_\varepsilon)\), \(|\nabla|u_\varepsilon||^2\), \(|Ju_\varepsilon|\) and, for every \(\alpha>0\), \((1-|u_\varepsilon|^2)^\alpha|\nabla u_\varepsilon|^2\) are at most \(C(1+\int_G|\nabla w|^2)\). For fixed \(g\), \(|u_\varepsilon|\to1\) in \(H^1(G)\) if and only if the minimal energy is \(o(\log(1/\varepsilon))\). For \(N=2\) and fixed \(g\) most of these bounds were known. Second paper (25 pages, 2026, \texttt{papers/}\allowbreak\texttt{p181-ginzburg-landau-}\allowbreak\texttt{minimizers-all-}\allowbreak\texttt{dimensions.pdf}), AI-generated, not refereed; read by AI referees; the main estimates were proved again by AI agents from their statements, one with a hint.
+\emph{Every dimension.} In bounded smooth domains \(G\subset\R^N\), \(N\ge2\), the integrals over \(G\) of \(V_\varepsilon(u_\varepsilon)\), \(|\nabla|u_\varepsilon||^2\), \(|Ju_\varepsilon|\) and, for every \(\alpha>0\), \((1-|u_\varepsilon|^2)^\alpha|\nabla u_\varepsilon|^2\) are at most \(C(1+\int_G|\nabla w|^2)\). For fixed \(g\), \(|u_\varepsilon|\to1\) in \(H^1(G)\) if and only if the minimal energy is \(o(\log(1/\varepsilon))\). For \(N=2\) and fixed \(g\) most of these bounds were known. Second paper (26 pages, 2026, \texttt{papers/}\allowbreak\texttt{p181-ginzburg-landau-}\allowbreak\texttt{minimizers-all-}\allowbreak\texttt{dimensions.pdf}), AI-generated, not refereed; read by AI referees; the main estimates were proved again by AI agents from their statements, one with a hint.
 ```
 
 ## (b) Sheet of P178, section "Our progress"
@@ -33,4 +33,4 @@ For Theorem 2 (c), (d) with N other than 3 or general G, for the Jacobian as fou
 
 ## (e) Not to be used
 
-"Open Problems 1 and 4 were open in every dimension"; "new in dimension 2" (there only the uniform dependence on g is new, as far as we know); anything on lim of the potential or of the Jacobian integral; statements with L_G(g) for N other than 3 or for a boundary that is not simply connected; "for all solutions"; "proves (or disproves) the conjecture of Bethuel, Orlandi and Smets".
+"Open Problems 1 and 4 were open in every dimension"; "new in dimension 2" (there only the uniform dependence on g is new, as far as we know); anything on lim of the potential for N >= 3 or on lim of the Jacobian integral; the limit of the potential for N = 2 as a new result (known for smooth g and star-shaped G, Lefter-Radulescu 1996); Theorem 2 (a) for the potential in the interior as new (Pigati-Stern 2023, Theorem 1.1); statements with L_G(g) for N other than 3 or for a boundary that is not simply connected; "for all solutions"; "proves (or disproves) the conjecture of Bethuel, Orlandi and Smets".

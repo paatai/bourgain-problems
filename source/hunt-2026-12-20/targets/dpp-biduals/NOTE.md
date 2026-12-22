@@ -2,9 +2,11 @@
 
 Status line (updated 19:11 UTC, 22 Dec 2026): no case with d >= 2 settled. Sections marked "proved" are complete; sections marked "sketch" are not proofs.
 Files: CONSTRUCTOR-v3.md (decompositions, reduction to H^inf(B_d), H^inf(D^d), W^{k,inf}(T^d); audited, AUDIT.md), LOCAL-FORM.md (finite statement equivalent to the DPP of the bidual; proved, not audited),
-MODEL.md (the special case (L0) holds for one martingale model of Lip(R^2); proved, not audited), MODEL-2.md (the full finite form (L) holds uniformly for ALL scalar tree models; proved, not audited; contains MODEL.md),
-DISC.md (the method of MODEL-2.md gives a new proof of Bourgain's theorem that H^inf(D) has the DPP, and a weaker statement for the ball; proved, not audited), SHEET-TEXT.md, LOG.md.
+MODEL.md (the special case (L0) holds for one martingale model of Lip(R^2); proved, not audited), MODEL-2.md (the full finite form (L) holds uniformly for ALL scalar tree models; proved, audited: valid with minor fixes, AUDIT-BETTING.md; contains MODEL.md),
+DISC.md (the method of MODEL-2.md gives another proof of Bourgain's theorem that H^inf(D) has the DPP, and a weaker statement for the ball; proved, audited: valid with minor fixes), SHEET-TEXT.md, LOG.md.
+Correction to DISC.md 3.3 (the file is frozen): in the definition of HM the condition E int |a|^2 ds < infinity must be added; without it the integral need not be a martingale and the statement on the space Y is false (AUDIT-NOTE.md, N1).
 The LaTeX note "A betting argument for the Dunford-Pettis property" (work file /home/ubuntu/work/build/p035/p035-betting-dunford-pettis.tex, outside the repository) contains the results of MODEL-2.md and DISC.md with new, simplified proofs, and new results (LOG.md, entry 19:11 UTC). It decides no case of the question.
+Version 2 was audited completely (AUDIT-NOTE.md: valid with minor fixes); version 3 of 20:20 UTC contains all fixes (LOG.md, entry 20:23 UTC). Not all of it is independent of Bourgain's work of 1984: the DPP of L_1/Y_A and of F(V) themselves, but as far as we see not of their duals, also follows from it by Saccone's theorem on strongly tight subspaces.
 
 ## 1. The precise statement attacked
 

@@ -1,0 +1,107 @@
+paper paper_e64c/p185-lyapunov-exponent-skew-shift-bulk.tex e64cec7e24744b0e 722 non-empty lines
+part3.tex 4cec875ec7aa529c 94 lines; lines in the paper: 94
+  -- change 1
+     audited: {z_K^++z_K^-=2z_K+\chi',\qquad\chi'\in\R\text{}   ->   paper: {z_K^++z_K^-\equiv2z_K+\chi'\pmod{2\pi},\qquad\chi'\in\R\text{}
+  1 changed places
+part4.tex ffe8519aecac848f 80 lines; lines in the paper: 85
+  -- change 1
+     audited: {}   ->   paper: {\end{gathered} \end{equation}}
+  -- change 2
+     audited: {(1+R_n)(1-D_n-U_n+E_n')(1+R_{n-1})^{-1}=1-D_n+E_n'',\qquad|E_n''|\le}   ->   paper: {\begin{gathered} (1+R_n)(1-D_n-U_n+E_n')(1+R_{n-1})^{-1}=1-D_n+E_n'',\\ |E_n''|\le}
+     audited: {}   ->   paper: {\end{gathered}}
+  2 changed places
+part5.tex 0463cd9dc878ea55 179 lines; lines in the paper: 177
+  -- change 1
+     audited: {$T$ and $\eps_0$}\label{subsec:choice}}   ->   paper: {the constants}\label{subsec:choice}}
+  -- change 2
+     audited: {function $f$}\label{subsec:f}}   ->   paper: {gain in one cell}\label{subsec:f}}
+  -- change 3
+     audited: {$z_K^++z_K^-=2z_K+\chi'$,}   ->   paper: {that $z_K^++z_K^-\equiv2z_K+\chi'$ modulo $2\pi$,}
+  -- change 4
+     audited: {\subsection{The mean of $\log|f|$}   ->   paper: {\subsection{Mean values}
+  -- change 5
+     audited: {The bounds}   ->   paper: {In the proof}
+     audited: {}   ->   paper: {we now keep the series \eqref{eq:kapteyn} instead of its bound $\mathfrak K$. This gives a lower and an upper bound}
+     audited: {$\tau=h$}   ->   paper: {$m(h)$, and both}
+  -- change 6
+     audited: {The series is $O(s^{-1/2})$, and it is of this order for generic $s$ and $\beta$. So one cannot expect a better power than $A^{-5/2}$ in \eqref{eq:main}. \end{remark}}   ->   paper: {}
+  6 changed places
+all build parts of 20:06, one after the other: 706 lines
+  -- change 1
+     build: {}   ->   paper: {\usepackage{placeins}}
+  -- change 2
+     build: {$|E|<2$,}   ->   paper: {$0<|E|<2$,}
+     build: {}   ->   paper: {For a dense $G_\delta$ set of frequencies $\alpha$, which has measure $0$ in our construction, this applies to arbitrarily small couplings.}
+     build: {nothing}   ->   paper: {no lower bound for $L$ at single energies in $(-2,2)$}
+     build: {at single energies in $(-2,2)$}   ->   paper: {}
+     build: {nothing for}   ->   paper: {no lower bound at}
+  -- change 3
+     build: {This}   ->   paper: {For $E\ne0$ this}
+     build: {}   ->   paper: {At $E=0$ the leading term of the random model is about $0.914\,L_*$, by the formulas in \cite[Sections~2 and~8]{SSB}.}
+     build: {}   ->   paper: {and $E\ne0$}
+  -- change 4
+     build: {Part}   ->   paper: {The set $\cG$ that we construct has Lebesgue measure $0$, see the end of Section~\ref{sec:cor}. So}
+     build: {says nothing about the measure of $\cG$. We do}   ->   paper: {is a statement on special frequencies,}
+     build: {claim it for}   ->   paper: {on typical ones. For}
+     build: {$\alpha$, because}   ->   paper: {$\alpha$ one would need Theorem~\ref{thm:main} with a lower bound for}
+     build: {depends on $q$}   ->   paper: {}
+     build: {a way that}   ->   paper: {terms of $q$, which}
+     build: {control.}   ->   paper: {have in this paper.}
+  -- change 5
+     build: {only}   ->   paper: {no lower bound for $L$ at single energies. We have}
+     build: {means.}   ->   paper: {means, an upper bound at every energy, and bounds for the density of states at small scales (Corollary~\ref{cor:dos}).}
+  -- change 6
+     build: {It says}   ->   paper: {Parts (1) and (3) say}
+     build: {}   ->   paper: {single}
+     build: {}   ->   paper: {every}
+     build: {its}   ->   paper: {the}
+     build: {}   ->   paper: {of this operator}
+     build: {the}   ->   paper: {its}
+     build: {}   ->   paper: {and almost every $x$}
+     build: {}   ->   paper: {the}
+     build: {tiny:}   ->   paper: {not computed, and that (1) and (3) are statements on extremely small couplings:}
+  -- change 7
+     build: {}   ->   paper: {with $0<|E|<2$}
+     build: {}   ->   paper: {also}
+     build: {all energies,}   ->   paper: {$E=0$, with a different constant, and $E=\pm2$,}
+     build: {the introduction}   ->   paper: {Sections~1 and~2}
+  -- change 8
+     build: {We}   ->   paper: {In the cases (i) to (iii) we have no lower bound for $L$ at single energies, and we}
+     build: {the following points.}   ->   paper: {(iv).}
+     build: {Single energies}   ->   paper: {Energies}
+     build: {%%UNIFORM}   ->   paper: {}
+  -- change 9
+     build: {Hence}   ->   paper: {We use \eqref{eq:next}, where $\delta'$ is a small multiple of $s^{-1/2}$. So for fixed $\frac pq$ and $\kappa$ there are arbitrarily large $A$ and, for each of them, arbitrarily small $\eps$ with $\bigl|\frac{L(E)}{L_*(E)}-1\bigr|\ge cs^{-5/2}$. In this sense}
+  -- change 10
+     build: {}   ->   paper: {The set $\cG$ has measure $0$. Indeed, $\mathcal O_n$ has period $1$, and the second condition on $\lambda_n(q)$ gives $q\,\eps_n(q)\le C'n^{-6}q^{-4}$ with an absolute constant $C'$. So for large $n$ the measure of $\mathcal O_n\cap[0,1]$ is at most $2\sum_q(q+1)\,\eps_n(q)$, and this tends to $0$ for $n\to\infty$.}
+  -- change 11
+     build: {}   ->   paper: {By \eqref{eq:D} the number $\alpha$ is irrational. So the skew-shift is minimal, the spectrum of $H$ does not depend on $(x,y)$, and it is the support of $N_\lambda$. A gap is a component of its complement in $\R$.}
+  -- change 12
+     build: {}   ->   paper: {interval $[E-at,E+at]$ with $|E|\le2-\frac\delta2$ is contained in a gap. A}
+     build: {contains}   ->   paper: {of length more than $4at$ that meets $[-2+\delta,2-\delta]$ would contain}
+     build: {interval.}   ->   paper: {interval, because $at\le\frac\delta2$ for small $\lambda$. So the gaps that meet $[-2+\delta,2-\delta]$ have length at most $4at=4ak_0\lambda^2\Lambda^4$.}
+     build: {$I$.}   ->   paper: {$I$ by Theorem~\ref{thm:mean}(3), and each of them has length at most $C\lambda^2\Lambda^4$.}
+  -- change 13
+     build: {%%SHARP}   ->   paper: {}
+  -- change 14
+     build: {%%ENDSHARP}   ->   paper: {}
+  -- change 15
+     build: {@ROWS1@}   ->   paper: {$0/1$ & 1.782 & 272.92 & 273.13 (0.06) & 1.0008 & 1485.88 & 1485.93 (0.13) & 1.0000 \\ $0/1$ & 1.414 & 112.50 & 112.57 (0.06) & 1.0006 & 612.50 & 613.06 (0.17) & 1.0009 \\ $0/1$ & 0.908 & 70.85 & 70.84 (0.10) & 0.9998 & 385.76 & 385.73 (0.12) & 0.9999 \\ $0/1$ & 0.497 & 59.96 & 59.92 (0.08) & 0.9993 & 326.44 & 326.36 (0.15) & 0.9998 \\ $1/2$ & 1.722 & 217.08 & 217.01 (0.04) & 0.9997 & 1181.87 & 1182.24 (0.12) & 1.0003 \\ $1/2$ & 1.176 & 85.94 & 85.87 (0.07) & 0.9991 & 467.91 & 467.63 (0.13) & 0.9994 \\ $1/2$ & 0.558 & 61.00 & 61.05 (0.14) & 1.0008 & 332.10 & 332.16 (0.06) & 1.0002 \\ $1/3$ & 1.580 & 149.74 & 149.86 (0.07) & 1.0008 & 815.24 & 815.66 (0.07) & 1.0005 \\ $1/3$ & 1.323 & 99.97 & 100.01 (0.05) & 1.0004 & 544.28 & 544.17 (0.09) & 0.9998 \\ $1/3$ & 0.736 & 65.07 & 65.15 (0.04) & 1.0013 & 354.26 & 354.30 (0.11) & 1.0001 \\ $2/5$ & 1.541 & 138.44 & 138.34 (0.03) & 0.9993 & 753.74 & 752.91 (0.23) & 0.9989 \\ $2/5$ & 0.964 & 73.25 & 73.06 (0.02) & 0.9974 & 398.81 & 398.81 (0.07) & 1.0000 \\}
+  -- change 16
+     build: {@ROWS2@}   ->   paper: {$0/1$ & $0$ & 1 & 56.25 & 8.84 (0.84) & 0.16 \\ $1/2$ & $\sqrt2$ & 1 & 112.50 & 12.79 (0.17) & 0.11 \\ $1/2$ & $0$ & 2 & 56.25 & 452.64 (0.14) & 8.05 \\ $1/3$ & $\sqrt3$ & 1 & 225.00 & 35.69 (0.54) & 0.16 \\ $1/3$ & $1$ & 2 & 75.00 & 482.87 (0.13) & 6.44 \\ $1/3$ & $0$ & 3 & 56.25 & 8.87 (0.12) & 0.16 \\}
+  -- change 17
+     build: {}   ->   paper: {\FloatBarrier}
+  -- change 18
+     build: {PROVTEXT}   ->   paper: {All proofs and computations were made by AI agents. A first version of Theorem~\ref{thm:main}, for $A\ge A_0$ with an absolute constant $A_0$ that was not computed and with a relative error $O(\frac{\log A}A)$, was checked by two other AI agents in two separate hostile audits. Both found it valid. One of them found the formula \eqref{eq:modf} and derived from it a version with explicit constants ($A\ge70$, relative error $63A^{-2}$). Sections~\ref{sec:height} and \ref{sec:proof} use this formula at other heights. They were checked in a further hostile audit by another AI agent, which found them valid. The same agent checked Theorem~\ref{thm:mean} in one hostile audit. The proof that the power $A^{-5/2}$ is optimal (end of Remark~\ref{rem:next}), Remark~\ref{rem:soft}, the statement of Corollary~\ref{cor:dos} and the idea of its proof come from this agent. It also checked the printed proof of Corollary~\ref{cor:dos}. The proofs of Corollaries~\ref{cor:main} and~\ref{cor:dos} were checked by another AI agent in a further hostile audit, which found them valid. This other agent also found that the set $\cG$ of Corollary~\ref{cor:main} has measure $0$. There was no independent reconstruction of these results.}
+  -- change 19
+     build: {}   ->   paper: {Sections~1 and~2 and}
+     build: {introduction}   ->   paper: {part of Section~8 on $E=0$}
+  19 changed places
+old constants in the paper:
+  line 783: ..., that is $0.0069$ for $A=30$ and $0.0008$ for $A=70$, and \eqref{eq:final} allows for $\ell...
+  line 788: ...c|}{$A=30$, $\eps=10^{-7}$}&\multicolumn{3}{c}{$A=70$, $\eps=10^{-8}$}\\...
+  line 792: ...$0/1$ & 0.908 & 70.85 & 70.84 (0.10) & 0.9998 & 385.76 & 3...
+  line 792: ...$0/1$ & 0.908 & 70.85 & 70.84 (0.10) & 0.9998 & 385.76 & 385.73 (0...
+  line 795: ...76 & 85.94 & 85.87 (0.07) & 0.9991 & 467.91 & 467.63 (0.13) & 0.9994 \\...
+uses of eq:sumphase: [258, 403]
+lines with chi': [259, 403, 412, 565]

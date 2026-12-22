@@ -1,0 +1,10 @@
+eta about 0.001, s = 5, rho = 0.1, sin kappa >= 0.3, cells 2000
+q = 1                      n = 100 | L/L_*: min 0.897  5% 0.943  median 1.030  95% 1.096  max 1.112 | (N-N_0)q/eta: min -0.173  max 0.199 | median statistical error of L/L_* 0.0048
+q in [2,9]                 n = 100 | L/L_*: min 0.883  5% 0.936  median 1.004  95% 1.102  max 1.178 | (N-N_0)q/eta: min -0.279  max 0.321 | median statistical error of L/L_* 0.0049
+      largest deviation: p/q = 7/8 = [1, 7], kappa/pi = 0.5122, varrho = 0.097, L/L_* = 1.178
+q in [10,49]               n = 100 | L/L_*: min 0.872  5% 0.914  median 1.016  95% 1.113  max 1.253 | (N-N_0)q/eta: min -0.483  max 0.731 | median statistical error of L/L_* 0.0051
+      largest deviation: p/q = 5/47 = [9, 2, 2], kappa/pi = 0.8313, varrho = 0.071, L/L_* = 1.253
+q in [50,199]              n = 100 | L/L_*: min 0.830  5% 0.934  median 1.015  95% 1.120  max 1.214 | (N-N_0)q/eta: min -0.674  max 0.547 | median statistical error of L/L_* 0.0051
+      largest deviation: p/q = 73/76 = [1, 24, 3], kappa/pi = 0.1042, varrho = 0.917, L/L_* = 1.214
+q in [200,499]             n = 100 | L/L_*: min 0.747  5% 0.941  median 1.023  95% 1.083  max 1.149 | (N-N_0)q/eta: min -0.215  max 0.368 | median statistical error of L/L_* 0.0049
+      largest deviation: p/q = 109/249 = [2, 3, 1, 1, 15], kappa/pi = 0.7990, varrho = 0.943, L/L_* = 0.747

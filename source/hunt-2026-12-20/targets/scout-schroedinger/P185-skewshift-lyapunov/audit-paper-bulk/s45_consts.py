@@ -1,0 +1,20 @@
+# all numbers of Sections 4 and 5 as printed (60 digits)
+from mpmath import mp, mpf, sqrt, exp, log, cosh, sinh, tanh, sin, cos, asin, pi
+mp.dps=60
+u=1/sqrt(mpf(33)); h=mpf('2.7')*u; H=mpf('0.4701')
+def show(name,val,cmp,bound): 
+    ok = val<=mpf(bound) if cmp=='<=' else val>=mpf(bound); print('%-55s %-14s %s %-9s %s'%(name,mp.nstr(val,8),cmp,bound,'ok' if ok else 'FAILS'))
+show("s' >= 0.99*35",mpf('0.99')*35,'>=','33'); show('log10 iota (iota<=2g, s=35)',log(2*exp(mpf('0.01')-mpf(35)**2/4),10),'<=','-132')
+show('2.7*33^{-1/2}',h,'<=','0.4701'); show('2.7^2-1 against 2 pi',mpf('2.7')**2-1-2*pi,'>=','0')
+show('|D|>=1: e^{-0.9403}(2cosh1-2)',exp(-mpf('0.9403'))*(2*cosh(1)-2),'>=','0.42'); show('-log(1-x)/x at 1/e',-log(1-exp(-1))/exp(-1),'<=','1.247')
+d=asin((mpf(1)/2+u+mpf(10)**-132)*u); r=cosh(h)*(d/u)**2+2*d; show('|r|',r,'<=','0.7432'); show('sin 0.7432',sin(mpf('0.7432')),'<=','0.6768')
+show('|f|^2',exp(-mpf('0.9403'))*(2-mpf('1.3536')),'>=','0.252')
+def G(a,b): return log(2*cosh(a)-mpf('1.3536'))/2-mpf(b)/2+mpf(5)/4*exp(-mpf(b))
+show('[0,1/2]',G(mpf(0),mpf(1)/2),'>=','0.28'); show('[1/2,3/4]',G(mpf(1)/2,mpf(3)/4),'>=','0.16'); show('[3/4,1]',G(mpf(3)/4,mpf(1)),'>=','0.06')
+q=2/(sqrt(mpf(3))*pi)+mpf(2)/3*exp(1)*sqrt(mpf(33))*exp(-sqrt(mpf(33))); show('mean of e^{-|D|} times B',q,'<=','0.401'); show('5/4 of it',q*5/4,'<=','0.502')
+show("s' sinh h / s",mpf('1.01')*sinh(H),'<=','0.5'); show('norm of e_K',sqrt(1+exp(2*H)),'<=','1.9'); show('|v_2|',exp(H),'<=','1.7')
+hmin=1/sqrt(mpf('1.01')*35); w=exp(-mpf(35)**2/8); show('log10 omega/h',log(w/hmin,10),'<=','-60'); show('log10 g e^{s/2}/(omega h)',log(exp(mpf('0.01')-mpf(35)**2/4+mpf(35)/2)/(w*hmin),10),'<=','-55')
+show('factor of g e^{s/2} in r\'',(mpf('1.01')+1/(50*hmin)*exp(-mpf(35)/2))/mpf('0.49'),'<=','3')
+show('upper bound tau=0',mpf('0.01')+2*log(2),'<=','1.4'); show('(4B/pi)(cosh h-1)',4/pi*33*sinh(h)*(cosh(h)-1),'<=','2.305'); show('0.4701-log cosh 0.9402',H-log(cosh(2*H)),'>=','0')
+show('1.004/sqrt33',mpf('1.004')/sqrt(mpf(33)),'<=','0.175'); show('sum',mpf('0.01')+mpf('2.305')+2*log(2)+mpf('0.175'),'<=','3.88'); show('16*3.88',16*mpf('3.88'),'<=','62.1'); show('16*1.4',16*mpf('1.4'),'<=','22.4'); show('1-63/4900',1-mpf(63)/4900,'>=','0.98'); show('0.98*17/16',mpf('0.98')*17/16,'>=','1')
+show('2h <= 0.9402',2*h,'<=','0.9402'); show('2h+iota<=1',2*h,'<=','1')

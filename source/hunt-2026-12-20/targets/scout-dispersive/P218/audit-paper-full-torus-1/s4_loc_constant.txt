@@ -1,0 +1,8 @@
+(1) bathtub: 4 D0 (2 D0)^(-1/2) = 2.0  (8D0)^(1/2) = 2.0  v02: 1+4D0 = 3.0
+    D0=0.1 numeric integral 0.8940  (8D0)^(1/2) 0.8944
+    D0=0.5 numeric integral 1.9990  (8D0)^(1/2) 2.0000
+    D0=3.0 numeric integral 4.8966  (8D0)^(1/2) 4.8990
+d=1 eps=0.03125 q=0.707: max E|G|^(1/2)/(D1 q^r) = 0.9993 (x=y), 0.4920 (x!=y);  max E sum|psi psi|/(bound) = 0.2678  (all must be <=1)
+d=1 eps=0.05937 q=0.975: max E|G|^(1/2)/(D1 q^r) = 0.9972 (x=y), 0.4810 (x!=y);  max E sum|psi psi|/(bound) = 0.2812  (all must be <=1)
+d=2 eps=0.00781 q=0.707: max E|G|^(1/2)/(D1 q^r) = 1.0000 (x=y), 0.2587 (x!=y);  max E sum|psi psi|/(bound) = 0.1039  (all must be <=1)
+d=2 eps=0.01484 q=0.975: max E|G|^(1/2)/(D1 q^r) = 0.9999 (x=y), 0.2521 (x!=y);  max E sum|psi psi|/(bound) = 0.1168  (all must be <=1)

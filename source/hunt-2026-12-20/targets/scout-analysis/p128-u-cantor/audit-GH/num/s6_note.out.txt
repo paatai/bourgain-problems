@@ -1,0 +1,7 @@
+(1) min log(1+tanh^2)/min(1,x^2) = 0.4574420214204343
+    min [log(1+tanh^2 x)-2aD tanh 2x]/min(1,x^2) = 0.3369517432154588
+(2,3) min(.5,1.5/i)  n=400: identity error 3.06e-57, max[log(rho_i-1/A_i)-log rho_i+2^-i-1] 2.55e-57 (<=0), lower bound True, upper bound True, Y_n=14424.0, lambda_n=277.22, R_n*Y_n=1.018
+(2,3) 2/(i+3)        n=400: identity error 5.06e-57, max[log(rho_i-1/A_i)-log rho_i+2^-i-1] 5.1e-57 (<=0), lower bound True, upper bound True, Y_n=27316.0, lambda_n=277.22, R_n*Y_n=1.012
+(2,3) i^-1/2/2       n=120: identity error 1.15e-56, max[log(rho_i-1/A_i)-log rho_i+2^-i-1] 1.02e-56 (<=0), lower bound True, upper bound True, Y_n=64621.0, lambda_n=83.093, R_n*Y_n=1.018
+(2,3) random<=1/2    n=120: identity error 3.5e-46, max[log(rho_i-1/A_i)-log rho_i+2^-i-1] 7.01e-46 (<=0), lower bound True, upper bound True, Y_n=2.8507e+15, lambda_n=79.503, R_n*Y_n=2.042
+(2,3) 1/(i+1)        n=400: identity error 1.59e-58, max[log(rho_i-1/A_i)-log rho_i+2^-i-1] 1.59e-58 (<=0), lower bound True, upper bound True, Y_n=436.58, lambda_n=239.61, R_n*Y_n=1.089

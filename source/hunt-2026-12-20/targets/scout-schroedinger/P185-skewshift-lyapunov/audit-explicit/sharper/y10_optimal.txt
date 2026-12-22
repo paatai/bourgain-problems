@@ -1,0 +1,5 @@
+3169 values of s in [15, 400), terms k <= 400, tail times sqrt(s) at most 0.057
+sqrt(s) max|F|: min 0.289, max 1.047 (all s)
+sqrt(s) max|F|: min 0.408 for |cos(2s - 5pi/4)| >= 1/2;  (pi/4) sqrt(s) |J_2(2s)| there: min 0.203 (limit (pi/4)/(2 sqrt(pi)) = 0.222)
+min of max|F| - (pi/4)|J_2(2s)| times sqrt(s): 0.069 (must be >= -tail)
+done, 3 s

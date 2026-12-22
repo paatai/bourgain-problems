@@ -1,0 +1,20 @@
+(1) pointwise inequality
+  ok  on [0.05, 12] (interval arithmetic, bisection)
+  ok  on (0, 0.05]: 1.9^2/2 - 1 - 1/5 > 1.9^4 * 0.05^2/12
+  ok  on [12, oo): log 2 - 1/4 - 2 exp(-24) > 1/5
+  ok  log(1 + tanh(1)^2) = 0.4574 >= 0.45
+(2) the construction (iii) => (i) for random sequences
+  ok  (S) holds at every step of 300 runs (300 of them with Y_i > 100 at the end); smallest right - left = 1.7e-11
+(3) sum R_i < infinity gives an unbounded solution
+  ok  R_i s_i >= 1 for all i in 200 sequences (failures: 0)
+(4) backward continuation
+  ok  s_i/2 <= s_(i-1) <= s_i (failures: 0)
+(5) short form: t_i an unbounded solution, lam_i = sum log(1 + tanh(e_k t_k)^2), s_i = 2 t_i + lam_i
+  ok  equality in (S), relative error <= 3.2e-16 in 200 runs
+(6) shift: T_i = Y_i + sum_{k>i} delta_k satisfies T_i <= T_(i-1) + f(e_i T_i), and T_i <= solution with the same start
+  ok  no violation in 200 runs (violations: 0)
+all checks passed
+
+real	0m10.117s
+user	0m9.857s
+sys	0m0.029s

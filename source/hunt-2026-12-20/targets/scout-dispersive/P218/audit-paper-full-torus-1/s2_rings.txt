@@ -1,0 +1,35 @@
+
+== d=1, R=[60, 240, 720], ell=[8, 14, 22], eps=0.03, nu=0.7, |Lambda|=1441
+(1) |S|+|O_M| = 1397+44 = 1441, |Lambda_M| = 1441, orthonormality error 4.4e-15
+(2) m=2: shell residual in hatB max 3.5e-10, on Lambda 3.5e-10; bulk residual 1.6e-15;  exp(-2 nu ell_1)=1.4e-05
+(2) m=3: shell residual in hatB max 2.3e-15, on Lambda 2.3e-15; bulk residual 1.4e-15;  exp(-2 nu ell_2)=3.1e-09
+(3) eigenvectors matched injectively: True; |phi_n-psi_n| over S: max 7.6e-08, median 0.0e+00; |mu_n-E_n| max 2.9e-15
+(4) m=2: shell modes 44; maximum points |x|_inf in [53,74], claim (36,102): True; share of shell modes in S_m: 0.097, ell_m/R_m=0.058
+(4) m=3: shell modes 72; maximum points |x|_inf in [227,262], claim (198,306): True; share of shell modes in S_m: 0.083, ell_m/R_m=0.031
+(5) block 1|2: |Y|=44, boundary modes 16, active 8, c(a) injective: True, second largest |eta_c(a)| = 5.1e-06 (e^-nu ell = 3.7e-03)
+(6)  max |C - 2lam(1-d/2)T| = 8.3e-08 with the complete form minus A;  1.3e-02 if only the averages were carried
+(6) block 2|3 too large, skipped
+(7) identity and alternative: ok True
+
+== d=1, R=[60, 240, 720], ell=[8, 14, 22], eps=0.1, nu=0.5, |Lambda|=1441
+(1) |S|+|O_M| = 1397+44 = 1441, |Lambda_M| = 1441, orthonormality error 4.7e-15
+(2) m=2: shell residual in hatB max 7.9e-05, on Lambda 7.9e-05; bulk residual 3.6e-10;  exp(-2 nu ell_1)=3.4e-04
+(2) m=3: shell residual in hatB max 3.6e-10, on Lambda 3.6e-10; bulk residual 3.3e-12;  exp(-2 nu ell_2)=8.3e-07
+(3) eigenvectors matched injectively: True; |phi_n-psi_n| over S: max 1.2e-03, median 0.0e+00; |mu_n-E_n| max 3.6e-08
+(4) m=2: shell modes 44; maximum points |x|_inf in [53,74], claim (36,102): True; share of shell modes in S_m: 0.097, ell_m/R_m=0.058
+(4) m=3: shell modes 72; maximum points |x|_inf in [227,262], claim (198,306): True; share of shell modes in S_m: 0.083, ell_m/R_m=0.031
+(5) block 1|2: |Y|=44, boundary modes 16, active 8, c(a) injective: True, second largest |eta_c(a)| = 1.8e-03 (e^-nu ell = 1.8e-02)
+(6)  max |C - 2lam(1-d/2)T| = 1.8e-05 with the complete form minus A;  6.6e-02 if only the averages were carried
+(6) block 2|3 too large, skipped
+(7) identity and alternative: ok True
+
+== d=2, R=[6, 14, 24], ell=[1.6, 2.6, 4.0], eps=0.01, nu=0.9, |Lambda|=2401
+(1) |S|+|O_M| = 1681+720 = 2401, |Lambda_M| = 2401, orthonormality error 5.9e-15
+(2) m=2: shell residual in hatB max 5.2e-03, on Lambda 5.2e-03; bulk residual 5.2e-03;  exp(-2 nu ell_1)=5.6e-02
+(2) m=3: shell residual in hatB max 1.1e-03, on Lambda 1.1e-03; bulk residual 1.2e-06;  exp(-2 nu ell_2)=9.3e-03
+(3) eigenvectors matched injectively: True; |phi_n-psi_n| over S: max 1.0e-01, median 1.4e-07; |mu_n-E_n| max 2.5e-04
+(4) m=2: shell modes 156; maximum points |x|_inf in [6,8], claim (1,14): True; share of shell modes in S_m: 0.250, ell_m/R_m=0.186
+(4) m=3: shell modes 704; maximum points |x|_inf in [13,18], claim (6,26): True; share of shell modes in S_m: 0.512, ell_m/R_m=0.167
+(6) block 1|2 too large, skipped
+(6) block 2|3 too large, skipped
+(7) identity and alternative: ok True

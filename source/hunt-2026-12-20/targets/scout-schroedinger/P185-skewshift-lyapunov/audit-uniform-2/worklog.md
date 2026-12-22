@@ -1,0 +1,17 @@
+# Log of the second audit of Theorem U and Corollary V (P185)
+
+All times are true `date -u` times of the machine, 22 December 2026.
+
+- 19:54 Start. Order received. Frozen copies made (sha256 checked). The folder `audit-uniform/` (first auditor) is not read.
+- 19:55-20:03 First complete reading of the claim (527 lines) and of [D] (297 lines); every formula of Parts A, B, C and D recomputed by hand while reading. Protocol and sheet P185 read.
+- 20:03-20:05 u1_weyl_sup.py, u1b_growth.py: global suprema of the single and iterated sums (Part A). Bounded; increments of S2/q per unit of log q go to 0.
+- 20:05-20:10 u2_cell.c, u2_run.py: exact cell matrices against the model of the case q = 1. (Two bugs of mine on the way: overflow of llrintl for kappa/pi > 1/2, and an endless loop for q = 1; both repaired before the table u2_s2.5.txt was made.) Relative error about 5 sqrt(eta) for all q from 3 to 1009.
+- 20:11-20:18 u3_lyap.c, u3_run.py: L/L_* and density of states for 10 fractions, eta = 1.05e-3, s = 2.5 and 5 (u3_eta1e-3.txt).
+- 20:10-20:19 Second reading of Parts A, B, C with all formulas (while the table u3 was running); 20:20-20:26 of Part D.
+- 20:20-20:22 u5_counting.py: Fact 1.1, Lemmas 1.2 and 1.3 by brute force (first version mixed the two expansions of p/q; repaired).
+- 20:21-20:26 u4_scan.py: 100 random p/q of the class per line, s = 2.5, 5, 10 at eta = 1e-3 (the first run for s = 5 used the wrong range of varrho for q = 1 and was discarded). Large deviations only for varrho near rho/2; followed for eta -> 0 by hand (20:26): they disappear for all q.
+- 20:22-20:23 u6_identities.py: Lemma C.4, Lemma C.3 (exact rational phases), Lemma C.5.
+- 20:23 u7_block.py: Lemma C.1 with a full grid of x.
+- 20:24-20:28 u8_matched.py: comparison of p/q with a partner for q = 1. At eta = 1e-3 no correlation; a self test with q = 1 against q = 1 shows that eta = 1e-3 is too large for this comparison; repeated with eta = 1e-5.
+- 20:27 Second reading of [D], Sections 2 to 5, for hidden dependence on q.
+- 20:28 u1c_single.py: single sums for q up to 669297. Report started (Section 1, Parts A and B).

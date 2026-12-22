@@ -1,4 +1,6 @@
-# P218: hostile referee report on the printed text of the paper on Theorem F, version v02 (part 1: Sections 1-9 and Appendix A)
+# P218: hostile referee report on the printed text of the paper on Theorem F, version v02
+
+Part 1 (Sections 0-6 of this report): Sections 1-9 and Appendix A of the paper. Part 2 (Sections 7-12): Section 10 of the paper, Theorem 2 (every power, every analytic f).
 
 22 December 2026, 19:26 UTC to the time in the last line. Referee: an AI agent. No person has checked this report or the paper.
 
@@ -6,11 +8,11 @@ Text: "Almost-periodic solutions with a full set of frequencies for the nonlinea
 Frozen copies in `audit-paper-full-torus-1/`: `v02.tex`, sha256 `677d9fdd7243fed32becf69352e0d452afe5f37e0353cac4939379cda272f452` (2136 lines); `v02.pdf`, sha256 `df76414e00915405352d319cda7ad0405d60c1f6912d7776bee38425265a4d31`.
 All line numbers are those of `v02.tex`, all theorem numbers those of `v02.pdf`.
 
-What I read: abstract, Sections 1-9 (l. 101-1455), Remarks and Provenance (l. 1922-1955), Appendix A (l. 1960-2049), completely and twice; each estimate was derived again by hand both times. The companion paper [CP1] as far as it is quoted (sha256 bf9d1e51...). Not my part and not read as a referee: Section 10 (l. 1456-1920).
+What I read: abstract, Sections 1-9 (l. 101-1455), Remarks and Provenance (l. 1922-1955), Appendix A (l. 1960-2049), completely and twice; each estimate was derived again by hand both times. The companion paper [CP1] as far as it is quoted (sha256 bf9d1e51...). Section 10 (l. 1456-1920) was read later in the same way; see Part 2.
 
 What I knew before: I audited the proof of (Loc) for d = 1 (AUDIT8-LOC.md), Theorems A-C, and the papers on small hopping and on Theorem D. I have not read the report of the other referee of this paper.
 
-STATUS: FINAL for v02.
+STATUS of Part 1: FINAL for v02. STATUS of Part 2: see its head.
 
 ## 0. Verdict
 
@@ -195,4 +197,133 @@ These are tests of single steps in small examples. They do not test the theorem 
 
 ## 6. What I did not check
 
-Section 10 and Theorem 2. The proof of the quoted theorem in [CP1] (here only the agreement of the hypotheses). The literature in Section 1.4 and in Appendix A.1, except for the quotations from Bourgain's survey of 2006, which are right. The sentences of the Provenance on things of which I have no document. I am an AI agent of the same kind as the author; common errors are possible.
+(Part 1; for Section 10 and Theorem 2 see Part 2.) The proof of the quoted theorem in [CP1] (here only the agreement of the hypotheses). The literature in Section 1.4 and in Appendix A.1, except for the quotations from Bourgain's survey of 2006, which are right. The sentences of the Provenance on things of which I have no document. I am an AI agent of the same kind as the author; common errors are possible.
+
+---
+
+# PART 2. Section 10 of the paper (Theorem 2: every power and every analytic f), l. 1456-1920 of v02
+
+Order of 20:07 UTC: independent second reading. I read the section twice completely and derived every estimate again both times. I have not exchanged anything with the other referee and have not seen his report. The numbers of lines are those of the frozen `v02.tex`.
+
+STATUS of Part 2: first verdict, 20:25 UTC (after two complete readings and five scripts). It will be marked FINAL after a third look.
+
+## 7. Verdict
+
+**VALID.** I found no error and no gap. Theorem 2 follows from Section 10 together with the steps of Sections 2-9 that are quoted there. I checked every quoted step for a hidden use of the cubic form: there is none (Section 9.5). The four remarks below are optional; they concern wording only.
+
+| Part | Lines | Result |
+|---|---|---|
+| Theorem 2, the text around it | 217-230 | OK (optional R12) |
+| Head of Section 10, Table 2 | 1456-1493 | OK (optional R13, R15) |
+| 10.1 averaged term (Lemma 19, \eqref{eq:identityp}) | 1494-1521 | OK |
+| 10.2 constants | 1523-1540 | OK |
+| 10.3 divided differences (Lemma 20), KAM step | 1542-1584 | OK |
+| 10.4 shell modes (Lemmas 21, 22) | 1586-1626 | OK (optional R14) |
+| 10.5 spread of the weights (Lemma 23) | 1628-1640 | OK |
+| 10.6 (E_m) for the exponent p | 1642-1676 | OK |
+| 10.7 normal form (Lemma 24, Prop. 25) | 1678-1770 | OK |
+| 10.8 opening, KAM steps (Lemma 26, Prop. 27) | 1772-1861 | OK |
+| 10.9 twist and measure (Props. 28, 29) | 1863-1910 | OK |
+| 10.10 end of the proof | 1912-1919 | OK |
+
+## 8. Remarks (optional; can be forwarded word for word)
+
+**R12 (l. 219, wording).** "every other local nonlinearity" is more than Theorem 2 says (f must be analytic near 0 and must not depend on x). Old: `The cubic term can be replaced by every other local nonlinearity.` New: `The cubic term can be replaced by $f(|u_x|^2)u_x$ with any real analytic function $f$ that is not constant.` (In the writer's later version v05 this is already done with the same words.)
+
+**R13 (l. 1466, heuristic text).** The coefficient of tau_{n_0}^p has the size \vr_q^p; it is small, but not in comparison with \vr_q^p. The bound for the measure contains the same factor.
+Old:
+```
+with a coefficient that is not small. So the $p$-th divided difference of $k\cdot\omega$ in $\tau_{n_0}$ is bounded from below, and $|k\cdot\omega|<\delta$ holds only on a set of a measure of the order of $\delta^{1/p}$.
+```
+New:
+```
+with a coefficient that is not small in comparison with $\vr_q^p$, $q=q(n_0)$. So the $p$-th divided difference of $k\cdot\omega$ in $\tau_{n_0}$ is bounded from below, and $|k\cdot\omega|<\delta$ holds only on a set of a measure of at most $R_q^C\,\delta^{1/p}/\vr_q$.
+```
+
+**R14 (l. 1623, a reason is missing).** The proof of Lemma 5(c) gives the estimate for T, that is, for p = 1.
+Old: `(b) The first two estimates were shown in the proof of Lemma~\ref{lem:modes}(c).`
+New: `(b) The first two estimates were shown in the proof of Lemma~\ref{lem:modes}(c), the second one for $p=1$. For $p\ge2$ it follows from $T^{(p)}_{an_0}\le T_{an_0}$, because $|\psi_{n_0}|\le1$.`
+
+**R15 (letters).** In Section 10 f and g are functions, but f_n is also a frequency ((E_m)(d), Lemma 26(c)), and g is also the number of factors of a term in the class (D) (l. 1810-1818).
+Old: `The constants $C$ may now depend also on $f$.`
+New: `The constants $C$ may now depend also on $f$. The letters $f_n$ (a frequency, in $(E_m)$(d) and Lemma~\ref{lem:openp}(c)) and $g$ (the number of factors of a term in the class (D) of Section~\ref{subsec:openp}) are used as in Sections~\ref{sec:induction} and~\ref{sec:open}; they have nothing to do with the functions $f$ and $g$.`
+
+(The quoted old texts of R13, R14 and R15 occur exactly once in v02 and also exactly once in the writer's v05.)
+
+## 9. Answers to the points of attack
+
+### 9.1 What replaces the quartic structure
+- **Taylor expansion.** The new on-site term is K_new = sum_x g(|sum_n psi_n^b(x)q_n|^2), g(t) = lam t^{p+1}/(p+1)+sum_{i>=p+2} g_i t^i, |g_i| <= C^i. The part i = p+1 has the degree 2p+2, all others have a degree of at least 2p+4. So they never meet the degree 2p+2, from which the twist comes, and their sum is at most sum_i (R_+^C)^{2i} r_ini^{2i-2} with r_ini = \vr^{1.1}: convergent, and at most R_+^C\vr^{2.2p}.
+- **Terms of the degrees 3,...,2p+1.** This is the really new point for p >= 2, and it is treated correctly. After the opening of a mode with the action \vr_m tau_c the form of degree 2p+2 produces, for example, \vr_m|z_a|^2|z_{a'}|^2 for p = 2. (c1) says that all such terms with |l| <= 1 are functions of the actions up to \vr_m^{beta_3/2}. The induction closes without a circle: (c1) for m gives the smallness of K_D', D <= 2p+1, and so of chi_D ((c) of Prop. 25) and of X_D; this gives (e) of Prop. 25, and then the classes (A)-(E) give (c1) for m+1 with \vr_+^{2 beta_3}. The rotation to the shell modes keeps "function of the actions" up to e^{-nu l_m}, because each active a has its own c(a).
+- **Terms with |l| >= 2 of low degree.** Nothing is claimed about them. They can enter only through brackets with chi_D. For D <= 2p+1 this chi_D is very small, so these brackets are part of X_D; for D >= 2p+2 the brackets have degree >= 2p+3. After the opening they stay in the class (A), because y_l is not opened again.
+- **Classes (A)-(E).** Disjoint and complete: |l| >= 2; |l| <= 1 and j >= 2p+2; the rest is divided according to inactive variable or not, averaged or not. In (C) D >= 2p+2 > j forces a factor y_l or q_c^\pm with h = 0, hence spread >= ½ nu l_+. In (E) D >= 2J+3 forces j' >= 2J+3-2-(2p+1) = 10 beta_3-2p factors q_c^\pm.
+- **(c2), (c3).** That the complete forms minus the non-averaged active terms are carried is necessary, as in the cubic case: in my example with p = 2 the formula for C_{nn_0} holds up to 1.5*10^{-5}, and it fails by up to 5*10^{-2} if only the averages are carried (`s7_rings_p2.py`).
+
+### 9.2 The twist
+- Lemma 19: exact, p = 1, 2, 3 (`s6_lemmas_p.py`), and by hand for all p: multinomial coefficient (p+1)^2 for n != n_0, 1*(p+1) for n = n_0.
+- The p-th divided difference in tau_{n_0} removes every polynomial of degree < p in tau_{n_0}; the only remaining term with |i| <= p is C_{nn_0}(\vr_+tau_{n_0})^p; terms with |i| >= p+1 are at most \vr_+^{p+0.9}. No derivative is needed, so the sets Pi_m may have any structure.
+- Alternative: if all |K_x| <= k_*/(3.9|\hB_q|^p), then |(p+1) sum psi^{2p}K_x - p k_{n_0}T^{(p)}| >= k_*|\hB_q|^{-p}(p-(p+1)/3.9), and p-(p+1)/3.9 >= 0.487 for all p >= 1, > 1/3.
+- For n_0 in S^{(q)} the contributions of delta_{q''} are: q'' < q: none; q'' = q: main term, error \vr_q^p\vr_{q-1}^{1/2}; q'' > q: \vr_{q''}^{0.9} <= \vr_q^{p+1}\vr_{q''}^{1/2}.
+- Exact test without torus theory (`s8_twist_exact.py`): one excited mode n_0 on 6 sites, f = lam t^p+mu t^{p+1}. The nonlinear eigenvector and the linearization at it give all frequencies omega_n(I_{n_0}) exactly. The p-th divided difference is lam\vr^p(p+1-p delta_{nn_0})T^{(p)}_{nn_0} with a relative error O(\vr), for p = 1, 2, 3 and all n, n_0. For two sites with equal V and k = (1,-1), where all K_x = 0 and V gives no twist, one gets -p lam\vr^p2^{-p}, as (10.3) says.
+
+### 9.3 Measure and \eqref{eq:P5} for more eigenvalues
+- \eqref{eq:P5} is used with M = 2J+2 = 6002, 48002, 180002,... for p = 1, 2, 3. The quoted theorem holds for every fixed number of eigenvalues, and M depends only on p. It is needed only for k = 0 (conditions (G2), (G3)); kappa_1, kappa_2 and L_0 are chosen after M. So the larger number changes constants only.
+- For k != 0: divisors \vr_m^{p+2}/varpi_k^p. Lemma 20(d) gives |E| <= (2p+1)((p+1)delta/c)^{1/p} with delta = 2\vr_m^{p+2}/varpi_k^p and c = |lam|\vr_q^p/(3|\hB_q|^p), hence R_m^C\vr_m^{2/p}/varpi_k. The p-th power of varpi_k in the divisor condition is exactly what makes the sum over k converge after the root. In the KAM steps the exponent is beta_3/(50(p+1)) = 2p^2(p+2) >= p+2.
+- The sum over m of R_{m+1}^C\vr_m^{2/p} is <= 1/L for L >= L_0(p).
+
+### 9.4 Uniformity in the number of modes
+- The norm \eqref{eq:starp} takes a maximum over n, not a sum; divided differences are taken in one tau_n at a time. No constant depends on the number of the tau_n.
+- The number of variables and of data for fixed k is at most R_+^C; every such power is compared with \vr^{-1/(1000p)}.
+- The unbounded length of k is handled by varpi_k only: loss (1+|k|)^p varpi_k^{p(p+1)} <= varpi_k^{p(p+2)} in the homological equation, absorbed by Lemma 7 with another constant; the factor varpi_k^{-1} in the measure is summable with sum <= 2.
+- The number of factors D of a monomial is unbounded only in the class (A), (B), (D), (E) sums, where (1+D)^2 and 2^{D/2} are compared with powers of \vr_+^{0.39} per factor.
+
+### 9.5 Every "as in Section ...": is the quoted step independent of the cubic form?
+
+| Line | Quoted step | Why it is independent |
+|---|---|---|
+| 1534 | scales, good potentials | (G1)-(G3) concern H only; the new J changes M in \eqref{eq:P5} |
+| 1540 | Lemma 7 with other exponents | the proof bounds sum of (C_p log(1+k_n^2R^{d+1})-sigma_n|k_n|); any C_p |
+| 1551 | Borel sets | needs only that the functions are Lipschitz on Pi_m; contained in \eqref{eq:starp} |
+| 1575, 1635 | Lemma 6 for the new norm and for the spread norm | uses submultiplicativity, triangle inequality, |.|^* >= sup; the bracket of two monomials has a common value of h |
+| 1577 | Prop. 8 | only \eqref{eq:inverse} changes: (varpi^p/gamma)^{p+1}(3Q(1+|k|))^p, gamma^{-(p+1)} = ê^{-0.02} as before; kappa_0 depends on p, so (3Q)^pL ê^{0.98} <= ê^{0.9} |
+| 1621-1625 | Lemma 5(a), (b), (d), first estimates of (c) | statements on H and on 𝔅; for (c) see R14 |
+| 1674 | (E_0) | La_0 is empty |
+| 1683 | \eqref{eq:nf1} | only the on-site term changes; it is a function of |u_x|^2 at one site, and u_x is the same linear combination |
+| 1705 | sizes of P^sm | uses (E_m)(a), (b), \eqref{eq:scal}, |psi_n^b|^* <= R^C and the weights |
+| 1741 | "the same estimate without the spread" | same division of coefficients |
+| 1773, 1777 | \eqref{eq:qc}, Lemma 12, \eqref{eq:mono3} | (qc) with (1+i)^p; Lemma 12 counts factors of a monomial of arbitrary degree |
+| 1783, 1792 | \eqref{eq:opened} | E and Gamma_{m+1} contain no nonlinear term |
+| 1802-1816 | \eqref{eq:Z1}, \eqref{eq:freqcirc} | expansion of a function of the actions to first order |
+| 1837-1841 | scales of the KAM steps | \mathsf r_{j+1} <= e_{j+1}\bar{\mathsf r}_{j+1} follows from ½ê^{1.3} <= ê^{5/4}(1-sigma), for every e_0 |
+| 1850 | P^bdy in Prop. 14(b) | uses F_j of degree <= 2, |||F_j||| <= ê_j^{0.9}, \eqref{eq:Fa}, \eqref{eq:gain} |
+| 1858 | first j KAM steps | the changes have the sum 2\vr_+^{beta_3} for every j |
+| 1864 | situations (I), (II), K_x | linear in the frequencies |
+| 1882 | \eqref{eq:speedV}, \eqref{eq:Kvar} | uses |delta_{q''}|^* <= \vr_{q''}^{0.9} and Lemmas 3, 4(c); the new exponent -(p+4)d-10 gives -(p+2)d-1, small against |\hB_q|^{-p} |
+| 1884 | \eqref{eq:speedtau} | replaced by \eqref{eq:identityp}; T^{(p)}_{nn_0} = 0 if |q(n)-q(n_0)| >= 2, by the supports |
+| 1901-1910 | sets B_x, choice of L and tau | (V) has again the form |phi-phi'| >= R^{-C}|V_x-V_x'|; Fubini, Markov, Borel-Cantelli use only the bound C/L |
+| 1913-1919 | Sections 8 and 9 | Section 8 uses (E_m)(a), (b), (d), the two bounds of this paragraph and A^alpha; Section 9 uses H and Prop. 17. The bound (c) of Prop. 25 for D <= 2p+1 is needed here (for D = 3 the general bound r_*/r_fin would not be sufficient) and is available |
+
+## 10. Own derivation, main numbers (in addition to 9.1-9.5)
+
+- Lemma 20: (a) Leibniz rule; only sub-tuples of points of Pi occur. (b) Sigma_i <= a+a|F|^*Sigma_{i-1}. (c) sum_h binom(i,h)2^{i-h} = 3^i, and 2^i+i2^{i-1} <= 3^i. (d) p+1 points in the parts 1, 3,..., 2p+1.
+- Lemma 21: signs of the contour integrals right; the term of first order by partial integration; remainder <= R^C delta^2 in the norm with divided differences.
+- Lemma 24: delta <= \vr^{p-0.05}; R_+^C delta^2 <= \vr^{p+0.8}, because 2p-0.1-(p+0.8) = p-0.9 > 0. This is the reason for the last bound in \eqref{eq:deltap}, and the bound is proved: for n in O_+ every term of d_n has |i| >= p.
+- K_new, \eqref{eq:sizesp}: s <= nu Sigma and g <= nu Sigma against e^{-4 nu Sigma}; if h(x) > 0 and a shell mode occurs: 3 nu l_+ against 2 nu R_+.
+- Prop. 25: loss \vr^{-beta_1-0.1} against \vr^{beta_2(D-2)} = \vr^{(beta_1+4)(D-2)}: at least \vr^{3.9}. x_D <= \vr^{beta_3/2-(D-3)(beta_1+1)-0.1} by induction with a reserve of \vr^{0.6} in each step. 2p(beta_1+1)+2p beta_2 = 4p beta_1+10p <= 6p beta_1 <= beta_3/4. Coefficients of X_{2p+2}: exponent beta_3/2-2p(beta_1+1)-4p^2 beta_2 = 246 for p = 1 and increasing in p.
+- Lemma 26: (C) e^{-nu l_+/4}; (E) 0.39(10 beta_3-2p) = 3.9 beta_3-0.78p >= 3.7 beta_3, then 1.7 beta_3-20 >= beta_3+60 and 3.7 beta_3-2 >= 3 beta_3; P^{sm,1}: 4 beta_3-1-2(beta_3+10) >= beta_3+60; (D): (3\vr_+/r_fin^2)^{D/2-2}(r/r_fin)^2; (c3): r_fin^{-2p}\vr_+^{0.78} <= \vr_+^{0.75}.
+- Prop. 27: ê_N <= \vr_{m+2}^{9 beta_3}; sum ê_j^{0.85} <= \vr_+^{0.84 beta_3}; 0.84 beta_3-2p-1 >= 1; twist error \vr_+^p(\vr^{0.6}+\vr_+^{0.9})+2\vr_+^{beta_3} <= \vr_+^p\vr^{0.55}.
+- For p = 1 the section contains a second proof of Theorem 1 with other constants (A^alpha >= 6*10^8 in the place of 10^7); the statements agree.
+
+## 11. Own scripts for Part 2 (`audit-paper-full-torus-1/`)
+
+| Script | What | Result |
+|---|---|---|
+| `s5_exponents_p.py` | all inequalities between powers of the \vr in Section 10, for p = 1,...,12, 20, 50, 200, 1000 and A^alpha = 1, 1.5, 2 times the minimum; each power of R replaced by \vr^{-1/(1000p)}; the recursion for x_D exactly | 27624 inequalities, all true |
+| `s6_lemmas_p.py` | Lemma 19 and \eqref{eq:identityp} exactly (p = 1, 2, 3); Lemma 20(a)-(d) for random functions and point sets (p = 1,...,4); remainder of Lemma 21 with 50 digits | all as printed; remainder/delta^2 constant for delta = 10^{-2},...,10^{-5} |
+| `s7_rings_p2.py` | rings in d = 1 (60, 240, 720) and d = 2: C_{nn_0} for p = 2 with the complete sextic form minus A_2; Lemma 22(b) for p = 1, 2, 3; maximum over all monomials of K_new of coefficient, spread and weight | formula for C_{nn_0} up to 1.5*10^{-5}; Lemma 22(b) up to 6*10^{-7}; the maximum does not grow with nu l |
+| `s8_twist_exact.py` | exact frequencies near a nonlinear eigenvector, p = 1, 2, 3 (see 9.2) | error/\vr^p = 4*10^{-2}, 4*10^{-3}, 4*10^{-4} for \vr = 10^{-2}, 10^{-3}, 10^{-4} |
+| `s9_normalform_p2.py` | the steps D = 3,...,6 for p = 2 with exact polynomial algebra; 1 old angle, 2 shell modes, 1 new bulk mode, 1 active and 1 inactive outer mode; arbitrary terms of size 1 where (c1) claims nothing | (b) and the last statement of (e) exactly; C_{nn_0}-formula up to 4.5 times the size of Err_D; with a forbidden term of size \vr in degree 4 the error becomes 2.5*10^{-6} = O(\vr^2/divisor) |
+
+## 12. What I did not check in Part 2
+
+The proof of the quoted theorem in [CP1]. The source [XYQ97] of Lemma 20(d) (I had no access; the citation is only an acknowledgement, the lemma is proved in the text). [Ro03, Lemma 1] is quoted correctly: I read it in the arXiv source; it gives the sharp constant (p!2^{2p-1})^{1/p} for functions on an interval, and its proof uses divided differences. The scripts test single steps in small examples, not the theorem. I am an AI agent of the same kind as the author; common errors are possible.

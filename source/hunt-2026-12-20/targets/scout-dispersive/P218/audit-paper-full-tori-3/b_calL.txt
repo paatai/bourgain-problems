@@ -1,0 +1,24 @@
+case (ii): max over m of log cal L_m / Theta_m
+p=1 d=1 L=1e20  max_m log cal L_m/Theta_m = 3.086e+24
+p=1 d=1 L=1e30  max_m log cal L_m/Theta_m = 4.072e-277551
+p=1 d=1 L=1e40  max_m log cal L_m/Theta_m = 0.0
+p=1 d=1 L=1e60  max_m log cal L_m/Theta_m = 0.0
+p=1 d=3 L=1e20  max_m log cal L_m/Theta_m = 3.5664e+84
+p=1 d=3 L=1e30  max_m log cal L_m/Theta_m = 1.6847e-43876
+p=1 d=3 L=1e40  max_m log cal L_m/Theta_m = 0.0
+p=1 d=3 L=1e60  max_m log cal L_m/Theta_m = 0.0
+p=2 d=2 L=1e20  max_m log cal L_m/Theta_m = 1.8255e+59
+p=2 d=2 L=1e30  max_m log cal L_m/Theta_m = 8.0903e-5026
+p=2 d=2 L=1e40  max_m log cal L_m/Theta_m = 0.0
+p=2 d=2 L=1e60  max_m log cal L_m/Theta_m = 0.0
+case (i): max over m of log(log cal L_m) - log(Theta_m)   (must be -> -infinity)
+p=1 d=1 kappa=2.2 kappa'=2.1 a=15139 N*=6125  new b_j              ratio loglogcalL/logTheta: logL=1e20: 7.49e+4; logL=1e60: 749.0; logL=1e120: 0.749; logL=1e240: 7.49e-7
+p=1 d=1 kappa=2.2 kappa'=2.1 a=15139 N*=6125  old b_j=1/(8N*j^2)   ratio loglogcalL/logTheta: logL=1e20: 1.699e+317; logL=1e60: 4.069e+319; logL=1e120: 1.225e+321; logL=1e240: 7.333e+319
+p=1 d=3 kappa=2.2 kappa'=2.1 a=15139 N*=6125  new b_j              ratio loglogcalL/logTheta: logL=1e20: 2.247e+5; logL=1e60: 2247.0; logL=1e120: 2.247; logL=1e240: 2.247e-6
+p=1 d=3 kappa=2.2 kappa'=2.1 a=15139 N*=6125  old b_j=1/(8N*j^2)   ratio loglogcalL/logTheta: logL=1e20: 7.719e+321; logL=1e60: 1.221e+320; logL=1e120: 3.675e+321; logL=1e240: 2.2e+320
+p=2 d=2 kappa=2.6 kappa'=2.3 a=26846 N*=48143  new b_j              ratio loglogcalL/logTheta: logL=1e20: 228.9; logL=1e60: 0.002289; logL=1e120: 2.289e-12; logL=1e240: 2.289e-27
+p=2 d=2 kappa=2.6 kappa'=2.3 a=26846 N*=48143  old b_j=1/(8N*j^2)   ratio loglogcalL/logTheta: logL=1e20: 1.3e+212; logL=1e60: 1.795e+212; logL=1e120: 1.777e+210; logL=1e240: 4.678e+210
+p=1 d=1 kappa=3 kappa'=2.5 a=3246 N*=6125  new b_j              ratio loglogcalL/logTheta: logL=1e20: 0.05213; logL=1e60: 5.213e-10; logL=1e120: 5.213e-22; logL=1e240: 5.213e-46
+p=1 d=1 kappa=3 kappa'=2.5 a=3246 N*=6125  old b_j=1/(8N*j^2)   ratio loglogcalL/logTheta: logL=1e20: 2.022e+130; logL=1e60: 4.798e+131; logL=1e120: 9.73e+131; logL=1e240: 1.233e+129
+p=1 d=1 kappa=5 kappa'=3.5 a=323 N*=6125  new b_j              ratio loglogcalL/logTheta: logL=1e20: 1.597e-9; logL=1e60: 1.597e-26; logL=1e120: 1.597e-53; logL=1e240: 1.597e-104
+p=1 d=1 kappa=5 kappa'=3.5 a=323 N*=6125  old b_j=1/(8N*j^2)   ratio loglogcalL/logTheta: logL=1e20: 1.597e-6; logL=1e60: 1.597e-14; logL=1e120: 1.597e-29; logL=1e240: 1.597e-59
