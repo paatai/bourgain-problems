@@ -99,7 +99,8 @@ Tools used, all from the literature:
   (L^r(T; l^infty), L^infty(T; l^infty)): if J_R x = F_0 + F_1 with F_0 in L^infty(l^infty), F_1 in L^r(l^infty), then x = y + z with
   ||J_R y||_{L^infty(l^infty)} <= C_0 ||F_0|| and ||J_R z||_{L^r(l^infty)} <= C_0 ||F_1||. (Their definition of K-closedness, p. 76, is this one.
   Their proof is a sketch: "remaining details left to the reader".)
-- (CH) Carleson-Hunt: x^# := sup_n |R_n x| satisfies ||x^#||_q <= C_q ||x||_q for x in H^q, 1 < q < infinity.
+- (CH) Carleson-Hunt: x^# := sup_n |R_n x| satisfies ||x^#||_q <= C_q ||x||_q for x in H^q, 1 < q < infinity (Kislyakov-Xu, p. 94: "by the
+  Carleson-Hunt theorem J is an isomorphic embedding of H^p(T) into L^p(l^infty; T) for 1 < p < infinity").
 - (M) Maurey: pi_2(S) <= c(q,Y) pi_q(S) for S into a cotype 2 space Y, 2 < q < infinity (Kislyakov 1991, Cor. 1.2.4).
 
 **Theorem 1.** Let Y have cotype 2, let T: U -> Y be 2-summing, and let mu be a probability measure on K = N* x T with
@@ -139,10 +140,21 @@ Let N -> infinity. QED
 
 **Corollary 3 (multipliers).** Let 1 <= p <= 2 and let (lambda_k)_{k>=0} be a sequence such that f -> sum_k lambda_k f^(k) z^k maps U into L^p(T). Then
 it maps H^2 into L^p(T). So the multipliers from U to L^p, from the disc algebra to L^p, and from H^2 to L^p are the same. The same holds
-with L^p(T) replaced by any cotype 2 space of distributions on T whose norm is rotation-invariant.
+with L^p(T) replaced by any Banach space of cotype 2 that is continuously embedded in the distributions on T and has a rotation-invariant norm.
 
 *Proof.* By the closed graph theorem the map is bounded; it commutes with rotations, L^p has cotype 2, so Corollary 2 applies. The inclusions
-(H^2, L^p) into (A, L^p) into (U, L^p) are trivial. (For A this is part of Bourgain's theorem.) QED
+(H^2, L^p) into (A, L^p) into (U, L^p) are trivial. (For A the statement follows from Bourgain's theorem on operators from the disc algebra.) QED
+
+**Corollary 4 (averages over rotations, for every operator).** Let Y have cotype 2 and let T: U -> Y be bounded. Then for f in U
+
+  ( int_T ||T(f_eta)||^2 dm(eta) )^{1/2} <= C(Y) ||T|| ||f||_{L^2(T)}.
+
+*Proof.* For f in U the map eta -> f_eta is continuous from T to U (clear for polynomials, which are dense in U because sigma_N f -> f in U, and rotations
+are isometries). So T~f(eta) = T(f_eta) defines an operator T~: U -> C(T;Y) into L^2(T;Y) with ||T~|| <= ||T|| and ||T~(f_xi)|| = ||T~f||. The space
+L^2(T;Y) has cotype 2 with a constant depending only on that of Y. Apply Corollary 2 to T~. QED
+
+So for given f the bound ||T(f_eta)|| <= C ||T|| ||f||_2 holds for most eta. P032 asks for a bound by a Pietsch measure for all f simultaneously.
+(For Hilbert space Y the Corollary is elementary: int |T(f_eta)|^2 dm = sum_k |f^(k)|^2 |T z^k|^2 and |T z^k| <= ||T||.)
 
 *Remark.* Corollary 2 is false without cotype 2: for q > 2 the inclusion U -> L^q(T) is rotation-invariant and bounded, but not bounded on H^2.
 
@@ -186,13 +198,10 @@ by such Hilbertian subspaces are GT with uniform constants (Kislyakov, Pisier). 
 **Problem A.** For a finite abelian group Omega with normalized Haar measure and 1 <= tau <= |Omega|^{1/2} let
 Z_tau(Omega) = {Y : |Y| <= 1, |Y^| <= 1/tau}. Are the spaces Z_tau(Omega) GT* with constants independent of Omega and tau?
 
-This is the DFT instance of Section 4. It arises from U through the following model (heuristic). Near a point of the circle, write a function as a sum
-of pieces F_j on the shells |theta| ~ 2^-j. The contribution of F_j to S_n f(0) depends on n at scale 2^j only, and is given by
-the Fourier coefficients of a bounded function g_j at the 2^j-adic ancestors of n. This leads to the one-point model
-M = {(g_j) : |g_j| <= 1, all partial sums over j of g_j^(floor(n/2^j)) are <= 1}. Putting g_i(u) = g(2^{s_i} u) on tau consecutive
-levels gives a subspace isometric to Z_tau(T), and averaging over these levels gives a bounded projection onto it (checked in the model). So if
-Problem A has a negative answer, then the one-point model of U is not GT*. A transfer from the model to U itself (whose norm also controls the
-partial sums inside each shell) is not proved.
+This is the DFT instance of Section 4. The connection with U is heuristic only: near a point of the circle, write a function as a sum of pieces F_j on
+the shells |theta| ~ 2^-j; the contribution of F_j to S_n f(0) depends on n at scale 2^j and is given by Fourier coefficients of a bounded function
+on the shell; if tau pieces carry copies of one function g then the constraint |S_n f(0)| <= 1 becomes |g^| <= 1/tau. I have not proved any transfer from
+Problem A to U, in either direction. In particular the norm of U also controls the partial sums at the other points of each shell.
 
 *Remark (no bounded-complexity counterexample).* As |Omega| -> infinity with tau -> infinity, functions |Y| <= 1 with sup|Y^| <= 1/tau -> 0 converge
 (in an ultraproduct) to functions whose conditional expectation on the Kronecker factor vanishes; this kernel is complemented in L^infty and is

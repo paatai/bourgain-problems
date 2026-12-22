@@ -1,6 +1,7 @@
-# P284 (Simon's Problem 14, d >= 4): the integrated density of states of the continuum Anderson model and of the Poisson model is continuous in every dimension, for every single-site distribution
+# P284 (Simon's Problem 14, d >= 4): the integrated density of states of the continuum Anderson model and of the Poisson model is continuous in every dimension, for every non-degenerate single-site distribution of bounded support [C2]
 
-Author: scout-schroedinger (Cursor agent). 22 December 2026. Status: complete proof, not yet audited. One external theorem is used (quantitative unique continuation, Bourgain-Klein 2013, Theorem 3.4 = their version of Bourgain-Kenig 2005).
+Author: scout-schroedinger (Cursor agent; this text is AI-generated). 22 December 2026. Status: complete proof. Audited on 22 December 2026 by a second AI agent (`AUDIT.md`: valid with minor fixes; blind reconstruction in `BLIND.md`); no human expert has checked it.
+**The fixes of the audit are collected in Section 10, "Corrections after the audit". The marks [C1] ... [C5] in the text point to them. The proof is unchanged.** One external theorem is used (quantitative unique continuation, Bourgain-Klein 2013, Theorem 3.4 = their version of Bourgain-Kenig 2005).
 
 ## 1. Question, what was known, what is proved
 
@@ -30,7 +31,7 @@ In both models V_omega >= -K for a constant K >= 0, and V_omega is locally bound
 
 V_0 is a fixed function here; no periodicity or ergodicity is needed.
 
-**Corollary 2.** Assume in addition that V_0 is Z^d-periodic, u_j = u(.-j) in Model A (or, more generally, that V_0 is a bounded random field, stationary under Z^d and independent of the omega_j or of X). Then the IDS N(E) = E tr( chi 1_{(-infinity,E]}(H_omega) chi ), chi the indicator of [0,1)^d, satisfies for E <= E_0, eps <= eps_0
+**Corollary 2** [C3]**.** Assume in addition that V_0 is Z^d-periodic, u_j = u(.-j) in Model A (or, more generally, that V_0 is a bounded random field, stationary under Z^d and independent of the omega_j or of X). Then the IDS N(E) = E tr( chi 1_{(-infinity,E]}(H_omega) chi ), chi the indicator of [0,1)^d, satisfies for E <= E_0, eps <= eps_0
 
     N(E) - N(E-eps)  <=  C (log 1/eps)^{-d/4} (log log 1/eps)^{b}.
 
@@ -39,6 +40,8 @@ In particular **N is continuous on R, in every dimension d >= 2**.
 So adding to an arbitrary bounded stationary potential an independent alloy-type or Poisson term of any size (with any non-trivial distribution) makes the IDS continuous.
 
 ## 3. Idea
+
+[C4: three steps have published predecessors.]
 
 Change the law of the disorder a little: raise the parameter by s (for Bernoulli variables: p -> p+s). Compare the counting functions of the two laws with two different couplings.
 
@@ -83,7 +86,7 @@ theta f is supported in the union of CC, so (4.1) for g = theta f gives ||grad(t
 
 *Proof.* The spectral subspace has finite dimension. For tau >= 0 let phi(tau) = e^{tau(Ht - E_0)} psi, so ||phi(tau)|| <= ||psi||, and y(tau) = ||theta phi(tau)||^2 <= ||psi||^2. By Lemma 1, y' = 2<theta^2 phi, (Ht - E_0) phi> >= 4y - 2e^{-2am}||psi||^2. If y(0) > (1/2)e^{-2am}||psi||^2, then y grows exponentially; but y is bounded. QED
 
-**Lemma 4 (a local change of the potential moves few eigenvalues).** Let H = -Delta + V, H' = -Delta + V', with V, V' bounded on T_M, V, V' >= -K, and V = V' outside the closed set KK. There are C_1, m_0 (depending on d, K, E_0 only) such that for m >= m_0 and E <= E_0
+**Lemma 4 (a local change of the potential moves few eigenvalues)** [C4]**.** Let H = -Delta + V, H' = -Delta + V', with V, V' bounded on T_M, V, V' >= -K, and V = V' outside the closed set KK. There are C_1, m_0 (depending on d, K, E_0 only) such that for m >= m_0 and E <= E_0
 
     N_{H'}(E + C_1 e^{-am})  >=  N_H(E) - #CC(KK,m).
 
@@ -110,7 +113,7 @@ B(x_0,6Q+2) in Omega, 0 < delta <= min(dist(x_0,Theta),1/24). Then, with a const
 
 *Model A.* Choose theta_- < theta_+ with p_- := mu((-infinity,theta_-]) > 0, p_+ := mu([theta_+,infinity)) > 0; put p = min(p_-,p_+), theta_* = theta_+ - theta_-. Let mu_-, mu_+ be mu conditioned to (-infinity,theta_-], [theta_+,infinity). For 0 < s <= p/2 let **mu_s := mu + s(mu_+ - mu_-)**, a probability measure with the same bounds on the support.
 * Monotone coupling: if omega_j <= theta_-, replace omega_j with probability s/p_- by an independent variable of law mu_+; otherwise keep it. This gives omega'_j >= omega_j with law mu_s, independent for different j, and P(omega'_j - omega_j >= theta_*) >= s. Call such j *raised*.
-* Total variation: g = d mu_s/d mu satisfies |g - 1| <= s/p, so int g^2 d mu <= 1 + s^2/p^2, and for n variables TV(mu_s^n, mu^n) <= (1/2)( (1+s^2/p^2)^n - 1 )^{1/2} <= s sqrt(n)/p if n s^2 <= p^2.
+* Total variation [C4]: g = d mu_s/d mu satisfies |g - 1| <= s/p, so int g^2 d mu <= 1 + s^2/p^2, and for n variables TV(mu_s^n, mu^n) <= (1/2)( (1+s^2/p^2)^n - 1 )^{1/2} <= s sqrt(n)/p if n s^2 <= p^2.
 
 *Model B.* The changed law is the Poisson process of intensity rho + s, 0 < s <= rho.
 * Monotone coupling: X' = X u Y with Y an independent Poisson process of intensity s ("raised" points: the points of Y).
@@ -149,7 +152,7 @@ phi_1 satisfies (H-E)phi_1 = zeta with ||zeta|| <= eta||phi_1||, and P_c phi_1 =
 
     sum_{k bad} ||phi_1||^2_{Q_k} <= 4( e^{-2aL} + eta^2/4 ) ||phi_1||^2 <= (1/4)||phi_1||^2       for L >= L_0, eta^2 <= 1/8.                                    (6.2)
 
-Call k *dominating* if ||phi_1||^2_{T Q_k} <= 2T^d ||phi_1||^2_{Q_k}. As sum_k ||phi_1||^2_{T Q_k} = T^d ||phi_1||^2, the cubes that are not dominating carry at most half of ||phi_1||^2. With (6.2): the cubes that are dominating and not bad carry at least (1/4)||phi_1||^2.
+Call k *dominating* [C4] if ||phi_1||^2_{T Q_k} <= 2T^d ||phi_1||^2_{Q_k}. As sum_k ||phi_1||^2_{T Q_k} = T^d ||phi_1||^2, the cubes that are not dominating carry at most half of ||phi_1||^2. With (6.2): the cubes that are dominating and not bad carry at least (1/4)||phi_1||^2.
 
 Let k be dominating and not bad, ||phi_1||_{Q_k} > 0. Apply Theorem UC to psi = phi_1 with the potential V_omega - E, Omega = interior of T Q_k, Theta = Q_k, x_0 = the lift of x_k to the half-size cube of Q_k + L'e, delta = delta_0. The hypotheses hold: dist(x_0,Q_k) >= L'/4 >= 1/24; L'/4 <= Q <= 2 sqrt(d) L'; and every point of B(x_0,6Q+2) has distance (maximum norm)
 at most 3L'/2 + 12 sqrt(d) L' + 2 <= T L'/2 from the centre of Q_k. |V_omega - E| <= K_1 on T Q_k, with K_1 = C in Model A and K_1 = C log L in Model B. The logarithm of the quotient of norms is <= (1/2)log(2T^d). So
@@ -200,11 +203,11 @@ Apply Theorem 1 to intervals slightly larger than [E-eps,E]. If V_0 is random, f
 3. *Consistency.* A given configuration of Bernoulli variables in a cube of side l has probability at least e^{-C l^d}. If it is periodic with one defect, and the defect creates a bound state with an energy E_* in a gap of the periodic operator, then N(E_* + e^{-cl}) - N(E_* - e^{-cl}) >= e^{-C l^d}. So the modulus of continuity cannot be better than exp(-C (log 1/eps)^d) in such cases.
    The bound of Theorem 1 is far above this. No contradiction, and no claim of sharpness.
 4. *The order of the parameters.* 1 << L << r, L^{4/3} log L ~ log(1/eps) ~ r. Number of raised sites per block: s r^d ~ r^d L^{-d} log L -> infinity, but s r^{d/2} -> 0.
-5. `lemma_check.py`, `lemma_check.out`: Lemma 1 (as a matrix inequality) and Lemma 3 tested on a discretized circle with random V. Not part of the proof.
+5. [C5] `lemma_check.py`, `lemma_check.out`: Lemma 1 (as a matrix inequality) and Lemma 3 tested on a discretized circle with random V. Not part of the proof.
 
 ## 8. What this does and does not settle
 
-* **Settled (if the audit confirms the proof):** continuity of the IDS, at all energies and in every dimension, for the continuum Anderson model with an arbitrary non-degenerate single-site distribution of bounded support, and for repulsive Poisson potentials. For d >= 4 this answers the question of Germinet and Klein quoted in Section 1. For d = 2,3 continuity was known (Bourgain-Klein).
+* **Settled (if the audit confirms the proof):** continuity of the IDS, at all energies and in every dimension, for the continuum Anderson model with an arbitrary non-degenerate single-site distribution of bounded support, and for repulsive Poisson potentials. For d >= 4 this answers the question of Germinet and Klein quoted in Section 1. For Model A in d = 2,3 continuity was known (Bourgain-Klein) [C1].
 * **Not settled:** P284 / Simon's Problem 14 for general ergodic potentials in d >= 4 (for example quasi-periodic ones). Nothing is said about a potential without an independent random part.
 * The random part must be monotone (u_j >= 0). Sign-changing single-site potentials and random displacements are not covered.
 * The estimate is for expectations. It is too weak for multiscale analysis, so nothing about localization follows.
@@ -218,5 +221,30 @@ Apply Theorem 1 to intervals slightly larger than [E-eps,E]. If V_0 is random, f
 4. J.-M. Combes, P. Hislop, F. Klopp, Duke Math. J. 140 (2007), 469-498, arXiv:math-ph/0605029 (Theorem 1.1 read). Refereed.
 5. R. L. Frank, P. Ivanisvili, arXiv:2608.00802 (2026, unrefereed): quoted from the project's P284 sheet, for the remark on beta only.
 
-**Literature search** (22 December 2026): arXiv API (abstract search: integrated density of states with continuity/random/unique continuation/Poisson/generic; Wegner estimate with Bernoulli; Anderson-Bernoulli with density of states), web search (six queries). Newest related items: Klein-Tsang, arXiv:1408.7111 (d <= 3); Hislop-Marx, arXiv:1804.02444, 1904.01118 (continuity of the IDS in the
+**Literature search** (22 December 2026) [C4]: arXiv API (abstract search: integrated density of states with continuity/random/unique continuation/Poisson/generic; Wegner estimate with Bernoulli; Anderson-Bernoulli with density of states), web search (six queries). Newest related items: Klein-Tsang, arXiv:1408.7111 (d <= 3); Hislop-Marx, arXiv:1804.02444, 1904.01118 (continuity of the IDS in the
 single-site law, not in the energy); T. Kwan, arXiv:2511.03183 (survey). None proves continuity in the energy for distributions with atoms in d >= 4 at general energies. The method here (comparing a monotone coupling with a total variation coupling of two nearby laws) was not found.
+
+## 10. Corrections after the audit (22 December 2026)
+
+Source of the corrections: `AUDIT.md` in this folder. The proof of Theorem 1 and Corollary 2 was found correct and is not changed. "Read" means: I opened the source at the place quoted; "auditor" means: quoted from `AUDIT.md`, not opened by me.
+
+**[C1] What was known for d = 2, 3.** Old wording in Section 8: "For d = 2,3 continuity was known (Bourgain-Klein)". This is right for Model A only. Bourgain-Klein, Theorem 1.1, is for bounded potentials. A Poisson potential is unbounded: almost surely it exceeds every level on infinitely many disjoint balls of a fixed size. It is also not covered by A. Klein, C. S. S. Tsang, arXiv:1408.7111, Theorem 1.3 (read), who allow
+potentials in L^infinity + L^p with p > 2 (d = 2) and p > 6 (d = 3). So for Model B I know of no earlier proof of continuity at all energies for d = 2, 3 either. For Model A with d = 2, 3 only the modulus is new (exponent d/4 up to log log factors, instead of 1/4 and 1/8); at the bottom of the spectrum Germinet-Klein have a better modulus in every dimension.
+
+**[C2] Title.** Old title: "for every single-site distribution". The theorem needs a law of bounded support that is not a point mass.
+
+**[C3] Backgrounds with a larger period.** Germinet and Klein allow a periodic background V_per of period q in N. Corollary 2 covers this through its second case: let tau be uniform on {0,...,q-1}^d, independent of omega, and V_0(x) = V_per(x + tau). This random field is bounded, stationary under Z^d and independent of the rest, and the mean over tau in N(E) = E tr(chi 1_{(-infinity,E]}(H_omega) chi)
+gives q^{-d} E tr(chi_q 1_{(-infinity,E]}(H_omega) chi_q) with chi_q the indicator of [0,q)^d, which is the IDS of their Hamiltonian. So Corollary 2 answers their question for all q.
+
+**[C4] Credits that were missing.**
+* *One raised ball in every cube of side L, dominating cubes, unique continuation from the neighbouring cube* (Section 6.2): C. Rojas-Molina, I. Veselic, *Scale-free unique continuation estimates and applications to random Schroedinger operators*, Comm. Math. Phys. 320 (2013), 245-274, arXiv:1210.5623 (Corollary 2.2 and the definition of dominating sites in Section 5.2 read). Their Corollary 2.2 has the same dependence on the scale M, exponent C + C M^{4/3} K^{2/3}.
+  Extended from eigenfunctions to spectral subspaces by A. Klein, *Unique continuation principle for spectral projections of Schroedinger operators and optimal Wegner estimates for non-ergodic random Schroedinger operators*, Comm. Math. Phys. 323 (2013), 1229-1246, arXiv:1209.4863, Theorem 1.1 (Introduction and Section 2 read). New in Section 6.2 is the removal of the bad cubes with Lemma 2.
+* *A local change of the potential moves few eigenvalues* (Lemma 4): D. Hundertmark, R. Killip, S. Nakamura, P. Stollmann, I. Veselic, *Bounds on the spectral shift function and the density of states*, Comm. Math. Phys. 262 (2006), 489-503, arXiv:math-ph/0412078, Theorem 2 and (7) (read): Tr[rho(H_2) - rho(H_1)] <= C_E |log eps|^d for a compactly supported change of the potential and a switch function rho of width eps. The constant depends on the diameter
+  of the support, not on the height. Lemma 4 has the same content with an explicit dependence on the size of KK, which is needed here because the blocks grow with log(1/eps).
+* *A shift s of the parameter is hidden by the fluctuations of n variables if s sqrt(n) is small* (Section 6.1): J. T. Chayes, L. Chayes, D. S. Fisher, T. Spencer, Phys. Rev. Lett. 57 (1986), 2999-3002 (auditor, from lecture notes).
+* *Poisson potentials:* J.-M. Combes, P. D. Hislop, J. Funct. Anal. 124 (1994), 149-180 (random strengths with a bounded density), and A. Tip, J. Phys. A 27 (1994), 1057-1069 (special repulsive profiles, high energies) (both: auditor, abstracts).
+* What I still regard as new: the comparison of two nearby laws, from above with a monotone coupling and from below with a total variation coupling, and the theorem itself. Neither the audit nor I found it in the literature; a search cannot exclude it.
+
+**[C5] The numerical test.** In 3 of the 5 runs of `lemma_check.py` the space ran 1_{(-infinity,E_0]}(Ht) is zero, so the test of Lemma 3 is empty there. The audit has a better test of Lemmas 1 to 4 (`audit/lemma14_check.py`, d = 1 and 2, subspaces of dimension 5 to 28); it is consistent with the lemmas. The repository ignores `*.out`; a copy of the output is `lemma_check_out.txt`.
+
+**After these corrections the new part is:** continuity of the IDS at all energies for alloy-type potentials with atoms in the single-site law, d >= 4, and for repulsive Poisson potentials with fixed strength, d >= 2, with the modulus of Theorem 1. The status of P284 is unchanged (open for general ergodic potentials, d >= 4).

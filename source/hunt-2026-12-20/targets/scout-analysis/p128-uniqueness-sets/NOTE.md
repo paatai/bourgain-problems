@@ -45,3 +45,21 @@ The question is a structural one (which sets?). The answers below are yes/no sta
 
 ## 6. Openness check
 See section "Openness" in CONSTRUCTOR.md (it includes the companion paper of Vymenets, Algebra i Analiz 7:4 (1995), refs/vymenets95aa); the sweeps L15 and X2 found no later work on U or S_3 (13 citing papers of ABGHV, none after 2017).
+
+## 7. Corrections collected while CONSTRUCTOR.md is frozen (audit and blind reconstruction running)
+
+CONSTRUCTOR.md is the version of 10:00 UTC, 22 December 2026 (53022 bytes, sha256 d29c02de17d95446fae78992210e9cd142acf15dac7153cf92ffcd605f69a27c).
+*Note on the file:* at 10:29:18 UTC, before I knew that the audit had started, I had put the corrections 1-6 below into the file. At 10:32:02 UTC I restored the version
+of 10:00 UTC byte for byte. A reader who opened the file between these two times saw the corrected text.
+
+Reread as a hostile referee, line by line, 10:23-10:29 UTC: Sections 0-7 and the page images (GAFA pp. 533, 561-563; POMI 222 pp. 101-104). No error found in a proof of a theorem.
+All corrections concern single words or side remarks. None changes a theorem except number 1, which makes the hypothesis precise (and slightly weaker).
+
+| No. | Found (UTC) | Place in CONSTRUCTOR.md | Correction |
+|---|---|---|---|
+| 1 | 10:26 | Theorem 2(b), line 48 | "sup_k \|b_{k+1} - a\|/\|b_k - a\| < 1" should be "distinct b_k and limsup_k \|b_{k+1} - a\|/\|b_k - a\| < 1". Reason: \|.\| is the distance on T, so for points b_k in (0,c) with c > π the first few quotients of distances can be ≥ 1 although b_k decreases. The proof (4.4) renumbers the points by their order in I and uses only that all quotients w_{k+1}/w_k are < 1 and that their upper limit is < 1. |
+| 2 | 10:26 | 4.4, lines 260-261 | Say why q < 1: w is strictly increasing on I, so all quotients w_{k+1}/w_k are < 1, and their upper limit is < 1 because w(e^{iθ}) ~ const·θ^{1/2}. The sum of the \|b_k\|^{1/2} converges because the b_k decrease geometrically for large k. |
+| 3 | 10:27 | 4.3, line 247, choice of the disc V | "V contains no other point of E'" should be "the closure of V contains no other point of E', and V ∩ (D ∪ T) ⊂ Δ_l". Otherwise infinitely many p_j ∈ V ∩ 𝒫_0 could tend to a point of E' on the boundary of V, and (4.3) would not give sup{\|t_j\| : j ≥ J, p_j ∈ V ∩ 𝒫_0} → 0. Such a V exists because y is isolated in E' and Δ_l is a neighbourhood of y. |
+| 4 | 10:27 | Remark 2.4, line 161 (not used in any proof) | The comparison with \|ℓ\|²/(δ(δ+\|ℓ\|)) holds for \|ℓ\| ≤ π/2; the at most three longer arcs give a finite contribution. |
+| 5 | 10:28 | 5.4, line 326 (remark, Bourgain's case) | Assume δ_m ≤ 1; the estimate over (-δ_m,δ_m) is the same up to a constant factor. |
+| 6 | 10:28 | 5.6, line 341 | "d_k ≤ C k^{-5}" should be "d_k is comparable to k^{-5}": the lower bound is used in log(1/d_k) ≤ C log(k+1). (d_k = (k+1)^{-4} - (k+2)^{-4}.) |

@@ -3,6 +3,7 @@
 #   ./run_all.sh fast    exact checks only (exact_lambda.py, exact_forms.py, exact_energy.c), about 2 minutes on one core
 #   ./run_all.sh         everything, about 15 minutes of CPU time on one core
 # New outputs go to $W (default /tmp/p291_audit); compare them with the .out files and with out/ .
+# Expected differences: run times in exact_lambda.out, rounding in n4_p4_quadrature.txt, comment lines.
 set -e
 cd "$(dirname "$0")"
 W=${W:-/tmp/p291_audit}
@@ -32,6 +33,18 @@ done
 "$W/avgkernel" 4 180 0 4 1000 1 3 5 15 105 > "$W/avgkernel_n4_p4.txt"
 "$W/avgkernel" 6 82 0 3 200 1 3 5 15 > "$W/avgkernel_n6_p3.txt"
 "$W/avgkernel" 6 114 0 3 400 1 3 5 15 >> "$W/avgkernel_n6_p3.txt"
+
+# local factors of one kernel K_k (cross-check of the formulas in n6_model.py)
+: > "$W/localfac_n4_p4.txt"
+for a in "3 1 3 9 27" "9 1 3 9 27" "27 1 3 9 27" "81 1 3 9 27" "5 1 5 25" "25 1 5 25" "125 1 5 25" "7 1 7 49" "49 1 7 49"; do
+    "$W/localfac" 4 4 $a >> "$W/localfac_n4_p4.txt"
+done
+for s in 11 13 17 19 23 29 31 37 41 43 47; do "$W/localfac" 4 4 $s 1 $s >> "$W/localfac_n4_p4.txt"; done
+: > "$W/localfac_n6_p3.txt"
+for a in "3 1 3 9" "9 1 3 9" "27 1 3 9" "5 1 5 25" "25 1 5 25" "7 1 7 49" "49 1 7 49"; do
+    "$W/localfac" 6 3 $a >> "$W/localfac_n6_p3.txt"
+done
+for s in 11 13 17 19 23; do "$W/localfac" 6 3 $s 1 $s >> "$W/localfac_n6_p3.txt"; done
 
 # tables and models; they read the stored files in out/
 python3 growth.py > "$W/growth.out"

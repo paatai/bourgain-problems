@@ -57,7 +57,7 @@ Working notes on A (not yet a proof):
 
 09:54 CONSTRUCTOR.md: first complete version of Theorem A (spaces without finite cotype: PCP [Girardi-Johnson] and RNP [new order of choices]).
 
-10:2x PLAN FOR A COUNTEREXAMPLE TO THE PCP VERSION (idea, not yet a proof).
+10:04 PLAN FOR A COUNTEREXAMPLE TO THE PCP VERSION (idea, not yet a proof).
   Tree T with infinite branching: node t has children (n,i), n in N_t (infinite set, different for different t), i <= n.
   F_{t,n} = R^n with norm max(||a||_2, K_t sup_{S in S_n} |<a,y_S>|, c_t ||a||_1), y_S = m^{-1/2} sum_{i in S} theta_S(i) e_i, S_n = m_t-uniform
   hypergraph on [n] (random, high girth), theta_S balanced signs, K_t -> infinity, c_t -> 0 with |t|.
@@ -70,7 +70,7 @@ Working notes on A (not yet a proof):
   Constraints learnt: X must have finite cotype (Theorem A), and averages over many nodes must not symmetrize (so different n at different t).
   For the RNP this example does NOT work (bounded generic subsets of [n] give good bases with error eta >> c_t).
 
-10:1x COUNTEREXAMPLE PLAN ABANDONED; it led to a POSITIVE device ("telescoping l_1-noise"), which seems to settle sub-case A.
+10:18 COUNTEREXAMPLE PLAN ABANDONED; it led to a POSITIVE device ("telescoping l_1-noise"), which seems to settle sub-case A.
   Device. Let u^{(tau)}_l (l in I finite, tau = 1..q) be bounded vectors such that the spaces U_tau = span{u^{(tau)}_l : l} form an FDD (const <= 2), and let
   zeta^{(tau)}_l (l in I, tau <= q) be 2-equivalent to the l_1^{|I|q} basis, chosen AFTER the u's in the kernel of functionals norming the span of all u's
   (possible if X contains l_1^n uniformly). Put zeta^{(0)} = 0,
@@ -83,7 +83,7 @@ Working notes on A (not yet a proof):
   a good basis, with error 1/q. If averages do not stay large, one element from each far-out set gives a null basic sequence.
   ==> CLAIM TO WRITE: X fails the CPCP ==> X has a subspace with a basis failing the PCP (so the RNP). Then P003 (RNP) is reduced to spaces with the CPCP.
 
-10:4x THEOREM B (proof found, to be written and checked): X fails the CPCP ==> some subspace with a basis fails the PCP.
+10:25 THEOREM B (proof found, to be written and checked): X fails the CPCP ==> some subspace with a basis fails the PCP.
   Local step at x in K (K closed convex bounded, all weak neighbourhoods of diameter > 2 delta). For theta > 0:
    Case 1(theta): for all q, eps, E there are q successive (FDD) finite eps-null sets U_1..U_q in (K-x) n E such that the q-averages of norm >= theta
      are still eps-null. Then the telescoping device gives (eps+1/q)-null families of norm >= theta/2 in a space with basis constant <= 30.
@@ -94,3 +94,4 @@ Working notes on A (not yet a proof):
   Hence P003 (RNP version): only spaces with the CPCP (and of finite cotype) remain.
  Remarks for later: for non-convex K (PCP with CPCP) averages are not available; for the RNP at points of continuity x of C, averages of independent
  far moves tend to 0, so only finite-dimensional "common parts" V_* = span{e_i - x} in X** are the obstruction there.
+10:33 THEOREM B WRITTEN in CONSTRUCTOR.md, Section 5 (Lemmas 5-9), each step rechecked once while writing. Next: polish Theorem A, then the open cases (CPCP + finite cotype).

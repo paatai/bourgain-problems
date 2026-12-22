@@ -130,7 +130,8 @@ number of values k (details: `targets/short-deductions/AUDIT.md`, D1.4). So the 
 
 **The constructor's scripts** `check_sums.py`, `local_factor.py`, `check_limit.py`: rerun, output identical to the `.out` files.
 
-**My own checks.** `audit/run_all.sh` recomputes everything; `run_all.sh fast` does the exact part in about 2 minutes.
+**My own checks.** `audit/run_all.sh` recomputes all numbers below (15 minutes of CPU time; `run_all.sh fast`: the exact part, 2
+minutes). I ran all of it a second time: the outputs agree with the stored ones up to rounding.
 
 *Exact arithmetic* (`exact_sums.c`, `exact_lambda.py`, `exact_lambda.out`). S_M(l) is an integer obtained by counting the values
 l.b mod M over all b in C_M, not from the formulas. Confirmed exactly: N_s and |S_s(l)| for n = 3 to 8; (4.2) with multiplicities

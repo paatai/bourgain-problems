@@ -25,7 +25,7 @@ K_\varphi\le C_M\,E .
 \]
 The same bound holds if the exterior angles at the singular points are counted too, as in the definition of total curvature by inscribed polygons, because this adds at most \(\pi S_\varphi\).
 
-Theorem 2 follows from Theorem 1 and the upper bound \(\mathcal H^1(Z)\le C_M\sqrt E\) of Donnelly and Fefferman (real-analytic case). This is the only non-textbook result that is used.
+Theorem 2 follows from Theorem 1 and the upper bound \(\mathcal H^1(Z)\le C_M\sqrt E\) of Donnelly and Fefferman (real-analytic case). This is the only non-textbook result that is used. (For \(C^\infty\) metrics the known bound \(\mathcal H^1(Z)\le CE^{3/4}\) gives \(K_\varphi\le C_ME^{5/4}\), see section 8.)
 
 **Theorem 3 (local bound).** Let \(u\) be a real solution of \(\Delta u+Vu=0\) near \(\bar D_{12}\), with \(V\) as in (S) of section 1, for instance \(u\) harmonic. Put \(N=\log\big(\max_{\bar D_8}|u|/\max_{\bar D_1}|u|\big)\). If \(u\) has a zero in \(D_1\), let \(n\) be the number of critical points, with multiplicity, of \(u/p\) in \(\bar D_2\), where \(p\) is the positive solution of Lemma 1 (\(p=1\) if \(V=0\)). Then \(n\le C(1+N)\), and the curvature \(k_0\) of the nodal lines satisfies
 \[

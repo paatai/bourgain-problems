@@ -1,7 +1,7 @@
 # P128 — the classes U and S_3: a new necessary condition, and sharp conditions in the first classes where the answer is not constant
 
 Status of this file: CLAIM. Not audited yet, not reconstructed yet.
-Written 22 December 2026 (started 09:45 UTC); reread line by line as a hostile referee 10:25–10:55 UTC (corrections: definition of "lacunary" in Theorem 2(b), choice of V in 4.3, Remark 2.4, 5.4, 5.6; no change in the theorems). Verdict proposed: PARTIAL-CLAIM (the question asks for "the structure" of two classes of sets; it
+Written 22 December 2026 (started 09:45 UTC). Verdict proposed: PARTIAL-CLAIM (the question asks for "the structure" of two classes of sets; it
 has no final yes/no form). The file is self-contained: no theorem of the literature on U or S_3 is used in the proofs.
 
 ## 0. The question
@@ -45,7 +45,7 @@ porosity) and does not need countability.
 
 **Theorem 2.** Let E be a closed null set such that E'' is finite and every a ∈ E'' is a unilateral limit point of E.
 (a) If Σ_{b ∈ E_*} dist(b, E'')^{1/2} < ∞, then E ∉ U.
-(b) If E'' = {a} and E_* is lacunary at a (that is, E_* is finite, or E_* = {b_1, b_2, …} with distinct b_k and limsup_k |b_{k+1} − a| / |b_k − a| < 1), then E ∈ S_3.
+(b) If E'' = {a} and E_* is lacunary at a (that is, E_* is finite, or E_* = {b_1, b_2, …} with sup_k |b_{k+1} − a| / |b_k − a| < 1), then E ∈ S_3.
 (c) Both conditions are sharp. Let 0 < c < 2π and let b_k ∈ (0, c) decrease strictly to 0.
   If Σ b_k^{1/2} = ∞, there is a countable closed E ⊂ [0, c] with E' = {0} ∪ {b_k}, E'' = {0}, E_* = {b_k} and E ∈ U.
   If sup_k b_{k+1}/b_k = 1, there is a countable closed E ⊂ [0, c] with the same E', E'', E_* and E ∉ S_3.
@@ -158,7 +158,7 @@ In the inner sum |ω_i| ≤ |ω_j|. The ω_i with 2^n|ω_j| ≤ ρ_{c_i}(ω_j) <
 ≤ Σ_n 2^{n+3}·4^{−n} = 16. Hence the sum over the arcs that are not selected is ≤ 2·(64/49)·16·S(x) < 42 S(x), and T(x) ≤ 43 S(x). ∎
 
 **Remark 2.4 (connection with Vymenets' function).** For x ∈ E and ℓ ∈ 𝓛(E) with end points c, d he puts F_x^E = |c − d|/(|c − x||d − x|) on ℓ (chordal distances; +∞ if x is an end point). For x ∈ E'_b and δ = dist(x,ℓ) > 0 the
-integral of F_x^E over ℓ is comparable to |ℓ|²/(δ(δ + |ℓ|)) if |ℓ| ≤ π/2 (the at most three longer arcs give a finite contribution), and ∫_ℓ dist(θ,E) sin^{−2}((x − θ)/2) dθ is comparable to |ℓ|²/δ² if |ℓ| ≤ δ and is bounded below by a positive constant if |ℓ| > δ. If one of the two sums over ℓ is
+integral of F_x^E over ℓ is comparable to |ℓ|²/(δ(δ + |ℓ|)), and ∫_ℓ dist(θ,E) sin^{−2}((x − θ)/2) dθ is comparable to |ℓ|²/δ² if |ℓ| ≤ δ and is bounded below by a positive constant if |ℓ| > δ. If one of the two sums over ℓ is
 finite, only finitely many ℓ have |ℓ| > δ, so both are finite. Hence E_* = {x ∈ E : F_x^E ∈ L¹(T)}. This remark is not used below.
 
 ## 3. Proof of Theorem 1
@@ -244,7 +244,7 @@ converges uniformly there. Let z_0 = e^{iy}, y = p_l ∈ 𝒫_1. Then
 (4.3) t_j → 0 as p_j → y, p_j ∈ 𝒫_0.
 
 Indeed by (4.2), t_j = −h̃_0(p_j) − Σ_{i≠j} h̃_i(p_j) t_i. As p_j → y, h̃_i(p_j) → h̃_i(y) = m_{li} for each fixed i; and |h̃_i(p_j)| ≤ 2^{−i} for i ≠ j, i ≠ l (if p_j is so close to y that it lies in no Δ_i with p_i ∈ 𝒫_1, i ≠ l). By dominated convergence lim t_j = −h̃_0(y) − Σ_i m_{li} t_i = 0, by (4.2) with i replaced by l.
-Take a small disc V around z_0 whose closure contains no other point of E' and which (intersected with D ∪ T) lies in Δ_l, so that it meets no other Δ_i with p_i ∈ 𝒫_1; let V' be the disc with half the radius. For large j a set Δ_j that meets V' has p_j ∈ V ∩ 𝒫_0, and an infinite sequence of such p_j can only tend to y. So sup_{V'} Σ_{j≥J} |t_j H[h_j]| ≤ A_2 sup{|t_j| : j ≥ J, p_j ∈ V ∩ 𝒫_0} + ‖t‖ Σ_{j≥J} 2^{−j} → 0 as J → ∞, by (4.3). So K is continuous at z_0.
+Take a small disc V around z_0 that contains no other point of E' and meets no other Δ_i with p_i ∈ 𝒫_1, and let V' be the disc with half the radius. For large j a set Δ_j that meets V' has p_j ∈ V ∩ 𝒫_0. So sup_{V'} Σ_{j≥J} |t_j H[h_j]| ≤ A_2 sup{|t_j| : j ≥ J, p_j ∈ V ∩ 𝒫_0} + ‖t‖ Σ_{j≥J} 2^{−j} → 0 as J → ∞, by (4.3). So K is continuous at z_0.
 
 *Φ ∈ A(D), and Re Φ = 0 on E.* F is continuous and vanishes on E_* ∪ E'', where K is bounded; so Φ extends continuously, with the value 0 there. On I the function F is real, and Re K(p_i) = −h̃_0(p_i) − Σ_j t_j m_{ij} = 0 by (4.2). So Re Φ(p_i) = F(p_i) Re K(p_i) = 0.
 
@@ -257,8 +257,8 @@ Im K = h_0, because the supports of the h_j do not meet Y. So K ≢ 0, Φ ≢ 0,
 
 ### 4.4 Proof of (b)
 
-Let E'' = {a}; we may assume that a = 0 and that E lies on the side θ > 0 near 0. If E_* is finite, use Theorem 1. Let n = 1, Y, I, w = w_1, F be as in 4.1 (the sum of the |b_k|^{1/2} converges, because the b_k decrease geometrically for large k); here Y is an arc [−y*, 0] and I = (0, 2π − y*). Number the points of E_* so that b_1 > b_2 > … as elements of I (this changes the given numbering only for finitely many
-points), and let w_k = w(e^{ib_k}) > 0. As w is strictly increasing on I and w(e^{iθ}) ~ const·θ^{1/2} at 0, all quotients w_{k+1}/w_k are < 1 and their upper limit is < 1; so q := sup_k w_{k+1}/w_k < 1. For Re w ≥ 0 put
+Let E'' = {a}; we may assume that a = 0 and that E lies on the side θ > 0 near 0. If E_* is finite, use Theorem 1. Let n = 1, Y, I, w = w_1, F be as in 4.1 (the sum of the |b_k|^{1/2} converges); here Y is an arc [−y*, 0] and I = (0, 2π − y*). Number the points of E_* so that b_1 > b_2 > … as elements of I (this changes the given numbering only for finitely many
+points), and let w_k = w(e^{ib_k}) > 0. As w is strictly increasing on I and w(e^{iθ}) ~ const·θ^{1/2} at 0, q := sup_k w_{k+1}/w_k < 1. For Re w ≥ 0 put
   f_k(w) = (B_k(w)/B_k(w_k))·4ww_k/(w + w_k)², B_k(w) = ∏_{j≠k} (w − w_j)/(w + w_j).
 Then f_k(w_k) = 1, f_k(w_j) = 0 for j ≠ k, f_k is real for w > 0. |B_k| ≤ 1, |B_k(w_k)| ≥ β := ∏_{n≥1} ((1 − q^n)/(1 + q^n))² > 0. As |w + w_k|² ≥ |w|² + w_k², |f_k(w)| ≤ (4/β) min(|w|/w_k, w_k/|w|), and so Σ_k |f_k(w)| ≤ C_1 with C_1 = C_1(q). The functions f_k∘w belong to A(D) (they tend to 0 at the point 0 ∈ T) and are real on I.
 
@@ -323,7 +323,7 @@ For i → ∞ we get 2π ≤ 0. Contradiction. So E ∉ S_3. This completes the 
 
 If 0 may be approached from both sides, no condition on (b_k) is needed: *for every sequence b_k ↓ 0 in (0,c), 0 < c < π, there is a countable closed E with E' = {0} ∪ {b_k}, 0 ∈ E'_b, and E ∈ U.* This is a case of ABGHV, Theorem 3. In the present notation: in Lemma 7 replace Y_δ by
 [δ, 2π − δ]. Then Ω contains a neighbourhood of 1, 𝓕 is analytic there, and the zeros e^{ib_k} → 1 give 𝓕 = 0 by the identity theorem; no Blaschke condition appears. In 5.2 replace (0,δ_m) by (−δ_m,δ_m), and add to E a sequence of negative numbers that increases to 0, contains all −δ_m, and has gaps
-|ℓ| ≤ ζρ(ℓ)², ρ(ℓ) = dist(ℓ,0), where ζ ≤ 2s²/(mC_m) (s = sin(c)/(2c)) for the gaps in (−δ_m,0) (and δ_m ≤ 1); the estimate of the integral over (−δ_m,δ_m) is the same up to a constant factor. The one-sided and the two-sided case are really different; this is the point of Theorem 2.
+|ℓ| ≤ ζρ(ℓ)², ρ(ℓ) = dist(ℓ,0), where ζ ≤ 2s²/(mC_m) (s = sin(c)/(2c)) for the gaps in (−δ_m,0); the estimate of the integral over (−δ_m,δ_m) is the same. The one-sided and the two-sided case are really different; this is the point of Theorem 2.
 
 ### 5.5 The example of Vymenets
 
@@ -338,7 +338,7 @@ The same arc is overlooked on p. 120: for the set E there, sup_n F_{b_n}^E = +�
 
 Let b_k = (k + 1)^{−4}, c = 1. As b_{k+1}/b_k → 1, 5.3 gives a countable closed E ⊂ [0,1] with E_* = {b_k}, E ∉ S_3. As Σ b_k^{1/2} < ∞, Theorem 2(a) gives E ∉ U. *E can be chosen to be a Beurling–Carleson set, Σ_{ℓ∈𝓛(E)} |ℓ| log(1/|ℓ|) < ∞:* if (s_i,s_i') ⊂ (b_{k_i+1}/2, 2b_{k_i+1}) meets (b_{k+1},b_k), then b_{k+1} < 2b_{k_i+1},
 so i ≤ k_i ≤ C k, and in 5.3 we may take ζ_k = c_1/k with a small constant c_1. Take the gaps of the proof of (5.2): the gap whose farther end point has distance t from the nearest b_j has length min(t/2, ζ_kt²/4). Then the sum of |ℓ| log(1/|ℓ|) over ℓ ⊂ (b_{k+1},b_k) is at most C∫_0^{d_k} log(C/(ζ_kt²)) dt ≤ C'd_k log(k + 1) with
-d_k = b_k − b_{k+1}, which is comparable to k^{−5} (the at most C k points of Q in this interval split gaps; if a gap ℓ is split into n parts, the sum increases by at most |ℓ| log n), and Σ_k d_k log(k + 1) < ∞.
+d_k = b_k − b_{k+1} ≤ Ck^{−5} (the at most C k points of Q in this interval split gaps; if a gap ℓ is split into n parts, the sum increases by at most |ℓ| log n), and Σ_k d_k log(k + 1) < ∞.
 
 ## 6. Proof of Theorem 3
 

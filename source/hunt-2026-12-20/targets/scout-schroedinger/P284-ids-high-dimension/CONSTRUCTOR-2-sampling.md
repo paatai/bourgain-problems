@@ -1,6 +1,9 @@
 # P284, second result: for every ergodic system the integrated density of states is continuous for almost every sampling function, in every dimension
 
-Author: scout-schroedinger (Cursor agent). 22 December 2026. Status: complete proof, not yet audited. The proof is self-contained (no unique continuation theorem, no multiscale analysis). It is independent of `CONSTRUCTOR.md`; only for the identification of N with the limit of finite-volume counting functions I refer to Section 6.5 there.
+**This does not settle Simon's Problem 14 for d >= 4. It says nothing about any given potential.** [F3]
+
+Author: scout-schroedinger (Cursor agent; this text is AI-generated). 22 December 2026. Status: complete proof. Audited on 22 December 2026 by a second AI agent (`AUDIT-2-sampling.md`: valid with minor fixes; blind reconstruction in `BLIND-2-sampling.md`); no human expert has checked it.
+**The fixes of the audit are collected in Section 10, "Corrections after the audit". The marks [F1] ... [F7] in the text point to them (numbering of the audit). The proofs are unchanged.** The proof is self-contained (no unique continuation theorem, no multiscale analysis). It is independent of `CONSTRUCTOR.md`; only for the identification of N with the limit of finite-volume counting functions I refer to Section 6.5 there.
 
 ## 1. Statements
 
@@ -17,16 +20,16 @@ take a dense sequence h_i, g_i = eps_i h_i with eps_i > 0 small, t_i uniform on 
 
 So the exceptional set BAD = {f in X : N_f is not continuous} is a null set, with all its translates, for the law of every admissible series. In particular it is Haar null in the sense of Christensen ("shy", Hunt-Sauer-Yorke): there is one probability measure m on X with m(BAD + h) = 0 for all h in X.
 
-**Corollary 2 (generic).** The set of f in X with continuous N_f is a dense G_delta. (After Theorem 1 this is one line; not even Baire's theorem is needed. I do not regard it as a separate result.)
+**Corollary 2 (generic)** [F1]**.** The set of f in X with continuous N_f is a dense G_delta. (After Theorem 1 this is one line; not even Baire's theorem is needed. I do not regard it as a separate result.)
 
 **Answers to the obvious questions.**
-* *Quasi-periodic potentials are included*: Omega = T^nu, T_x omega = omega + Bx, for EVERY real nu x d matrix B for which the flow is ergodic (nB != 0 for 0 != n in Z^nu). No Diophantine condition. Example: let h, eps > 0 and let the numbers a_n, b_n be independent and uniform in [-eps e^{-h|n|}, eps e^{-h|n|}], n in Z^nu. Then almost surely
-  V(x) = sum_n ( a_n cos(2 pi n.Bx) + b_n sin(2 pi n.Bx) ) has a continuous IDS. Limit-periodic, almost periodic, random (Omega = a space of configurations) and mixed systems are included as well.
+* *Quasi-periodic potentials are included*: Omega = T^nu, T_x omega = omega + Bx, for EVERY real nu x d matrix B for which the flow is ergodic (nB != 0 for 0 != n in Z^nu). No Diophantine condition. Example: let h, eps > 0 and let the numbers a_n, b_n be independent and uniform in [-eps e^{-h|n|}, eps e^{-h|n|}], n in Z^nu. Then almost surely [F6]
+  V(x) = sum_n ( a_n cos(2 pi n.Bx) + b_n sin(2 pi n.Bx) ) has a continuous IDS. Limit-periodic, almost periodic, random (Omega = a space of configurations) and mixed systems are included as well [F3].
 * *The potential can be small*, and it can be large: if F is admissible then so is eps F for every eps > 0. So for every f_0 (and V^0) an arbitrarily small perturbation, as smooth as we like, almost surely gives a continuous IDS.
 * *The potential of one fixed f is not treated.* "Almost every" refers to infinitely many parameters. There is no statement about a.e. coupling constant lambda for a given lambda f, nor about a given trigonometric polynomial.
-* *N_f is the usual IDS*: for ergodic mu the normalized finite-volume counting functions converge almost surely to N_f at all its continuity points (Laplace transforms as in Section 6.5 of `CONSTRUCTOR.md`, with the ergodic theorem in place of the expectation).
+* *N_f is the usual IDS*: for ergodic mu the normalized finite-volume counting functions converge almost surely to N_f at all its continuity points (Laplace transforms as in Section 6.5 of `CONSTRUCTOR.md`, with the ergodic theorem in place of the expectation) [F5].
 
-**Proposition 3 (generic frequencies; a routine Baire argument on top of Thomas' theorem).** Let V^0 = 0, Omega = T^nu, T_x omega = omega + Bx, and let FF in C(T^nu) be sigma-compact for the sup norm, for example the set of ALL Hoelder continuous functions. There is a dense G_delta set of matrices B in R^{nu x d} such that for every f in FF the IDS of -Delta + f(omega + Bx) is continuous.
+**Proposition 3 (generic frequencies; a routine Baire argument on top of Thomas' theorem)** [F1, F4]**.** Let V^0 = 0, Omega = T^nu, T_x omega = omega + Bx, and let FF in C(T^nu) be sigma-compact for the sup norm, for example the set of ALL Hoelder continuous functions. There is a dense G_delta set of matrices B in R^{nu x d} such that for every f in FF the IDS of -Delta + f(omega + Bx) is continuous.
 
 For d <= 3 all this is contained in Bourgain-Klein (Invent. Math. 2013), who treat every bounded potential. The content is d >= 4.
 
@@ -54,7 +57,7 @@ N_f is nondecreasing and right continuous. Its jump at E is **eta_f({E}) := tau(
 
 ## 3. A jump that is stable to first order is rigid, and rigid jumps do not exist
 
-**Lemma 4.** Let f, g in C(Omega), J_k(f) = r > 0, s_n -> 0, s_n != 0, and J_k(f + s_n g) -> r. Then there are E <= k with eta_f({E}) = r and c in R such that, with P = 1_{{E}}(H^f),
+**Lemma 4** [F2, F7]**.** Let f, g in C(Omega), J_k(f) = r > 0, s_n -> 0, s_n != 0, and J_k(f + s_n g) -> r. Then there are E <= k with eta_f({E}) = r and c in R such that, with P = 1_{{E}}(H^f),
 
     P_omega g_omega P_omega = c P_omega       for almost every omega.
 
@@ -65,7 +68,7 @@ And ||(P_kappa - P)Q_n||_2 <= ||P_kappa - P||_2, whose square is the dN_f-measur
 (iii) From P(H^{f_n} - H^f)Q_n = (E_n - E)PQ_n we get PgQ_n = c_n PQ_n with c_n = (E_n-E)/s_n. As ||PgQ_n||_2 is bounded and ||PQ_n||_2 -> r^{1/2} > 0, c_n is bounded; let c_n -> c along a subsequence. Then
 PgP - cP = Pg(P-Q_n) + c_n P(Q_n - P) + (c_n - c)P -> 0 in ||.||_2. By Lemma 1(c) PgP = cP. QED
 
-**Lemma 5.** Assume that for almost every omega the map x -> T_x omega is injective. Let P in AA be a projection, 0 < tau(P) < infinity. Then it is not possible that for every g in C(Omega) there is a number c(g) with P_omega g_omega P_omega = c(g) P_omega for almost every omega.
+**Lemma 5** [F2]**.** Assume that for almost every omega the map x -> T_x omega is injective. Let P in AA be a projection, 0 < tau(P) < infinity. Then it is not possible that for every g in C(Omega) there is a number c(g) with P_omega g_omega P_omega = c(g) P_omega for almost every omega.
 
 *Proof.* Suppose it is. Using a countable dense subset of C(Omega) and approximation we find a set of full measure of omega for which the identity holds for all g in C(Omega) and x -> i(x) := T_x omega is injective. For such omega let phi, psi be orthonormal in ran P_omega. Then for all g in C(Omega)
 
@@ -83,7 +86,7 @@ There are countably many q. So we can fix one t in A for which the claim holds f
 
     G = union over E in EE of (G cap X_E),    EE = { E <= k : eta_f({E}) = r } (a finite set),    X_E = { g in C(Omega) : P^E g P^E in R P^E },  P^E = 1_{{E}}(H^f).
 
-These are finitely many subspaces of the vector space G over the field Q. A vector space over an infinite field is not the union of finitely many proper subspaces, so G is contained in one X_E. X_E is closed in C(Omega). G is dense in X, and X is dense in C(Omega). So X_E = C(Omega). This contradicts Lemma 5. Hence J_k(f_0+F) = 0 almost surely, for every k. QED
+These are finitely many subspaces of the vector space G over the field Q. A vector space over an infinite field is not the union of finitely many proper subspaces, so G is contained in one X_E. X_E is closed in C(Omega). G is dense in X, and X is dense in C(Omega) [F7]. So X_E = C(Omega). This contradicts Lemma 5. Hence J_k(f_0+F) = 0 almost surely, for every k. QED
 
 **Proof of Corollary 2.** The set of all f with continuous N_f is the intersection of the sets {J_k < 1/n}, which are open by Lemma 3. It is dense: for f_0 in X and an admissible F, eps F is admissible and tends to 0 in X as eps -> 0. QED
 
@@ -127,8 +130,8 @@ Hence for a compact set KK in C(T^nu) the set {B : J_k(B,f) < 1/n for all f in K
 
 ## 8. What this does and does not settle
 
-* New as far as I could find: in d >= 4, for every ergodic system (all quasi-periodic flows included), continuity of the IDS for almost every and for generic sampling functions of any regularity and any size; and for every Hoelder function over generic frequencies.
-* What is routine: Corollary 2 and Proposition 3. The content of the theorem is Lemma 4 plus Lemma 5 (short, but I did not find them in the literature).
+* New as far as I could find: in d >= 4, for every ergodic system (all quasi-periodic flows included), continuity of the IDS for almost every sampling function of any regularity and any size [F1].
+* What is routine: Corollary 2 and Proposition 3. The content of the theorem is Lemma 4 plus Lemma 5 [F2: both have forerunners].
 * Not settled: Problem 14 for a given f. I do not know whether there is any bounded ergodic potential in d >= 4 with a jump of the IDS. The theorem says only that such potentials are exceptional.
 * There is no modulus of continuity.
 
@@ -138,4 +141,35 @@ Hence for a compact set KK in C(T^nu) the set {B : J_k(B,f) < 1/n for all f in K
 * Y. Shi, *Absence of eigenvalues of analytic quasi-periodic Schroedinger operators on R^d*, Comm. Math. Phys. (2021), arXiv:2006.11925: Theorem 1.1, read. For analytic f, weak coupling and a large set of frequencies there are no eigenvalues in a bounded energy interval; this gives continuity of N in that interval, for every d. Refereed. It does not cover all energies.
 * Lattice operators (there the IDS is always continuous; quoted only for comparison, abstracts read): M. Boshernitzan, D. Damanik, arXiv:0708.1263; A. Gordon, A. Nemirovski, IMRN 2017, 2948-2963; R. Han, F. Yang, arXiv:1712.01782. They prove absence of eigenvalues for generic functions or generic frequencies.
 * Lemma 6 is due to L. Thomas (1973). I did not read the original paper; the proof is given in full.
-* Search on 22 December 2026: arXiv listing (abstracts with "integrated density of states" and generic / discontinuous / jump / limit-periodic / quasi-periodic; "generic continuous spectrum"; "absence of eigenvalues"), four web searches. No result on generic or almost every sampling function for the IDS in R^d was found.
+* Search on 22 December 2026 [F1, F2: incomplete]: arXiv listing (abstracts with "integrated density of states" and generic / discontinuous / jump / limit-periodic / quasi-periodic; "generic continuous spectrum"; "absence of eigenvalues"), four web searches. No result on generic or almost every sampling function for the IDS in R^d was found.
+
+## 10. Corrections after the audit (22 December 2026)
+
+Source of the corrections: `AUDIT-2-sampling.md` in this folder. The proofs of Theorem 1 and Corollary 2 were found correct and are not changed. "Read" means: I opened the source at the place quoted; "auditor" means: quoted from the audit, not opened by me.
+
+**[F1] Priority: Simon's argument gives more than Proposition 3 and a part of Corollary 2.** B. Simon, *Operators with singular continuous spectrum: I. General operators*, Ann. of Math. (2) 141 (1995), 131-145 (Theorem 1.1, the proof of Theorem 4.6 and Remarks 1, 3 at the end of Section 4 read). Theorem 1.1: in a complete metric space of self-adjoint operators whose topology is stronger than strong resolvent convergence, the operators
+without eigenvalues in a closed set C form a G_delta. Proof of Theorem 4.6, for -Delta + V on R^nu: "By using periodic v, we see that for Baire typical V has no point spectrum." Remark 1: for rational frequency the potential is periodic and there is no point spectrum, so for "Baire typical" frequency there is no point spectrum either; Remark 3: "The argument in Remark 1 applies to generic potentials, v, in spaces of limit periodic potentials."
+Together with Thomas' theorem (Lemma 6) this gives in every dimension: for generic B, all omega and all Hoelder f the operator -Delta + f(omega + Bx) has no eigenvalue at all (the step to R^d is written out in `AUDIT-2-sampling.md`, Section 6.1), and in limit-periodic systems (V^0 = 0 or continuous) the same holds for generic f. R. Han, F. Yang, J. Spectr. Theory 8 (2018), 1635-1645, arXiv:1712.01782 (Introduction read), say this for operators on Z^d:
+"by Wonderland Theorem, generic continuous spectrum follows from continuous spectrum for rational frequencies."
+So **Proposition 3 is not new**, and **Corollary 2 is not new for limit-periodic systems**. Simon's argument does not give "almost every f" (Theorem 1), and it does not give generic f over a fixed flow without periodic approximation, for example over a Diophantine B. Old wording in Section 8: "for almost every and for generic sampling functions of any regularity and any size; and for every Hoelder function over generic frequencies".
+
+**[F2] The mechanism is classical.** First-order perturbation arguments of this kind, and their predecessors:
+* Lemma 4 (a multiplicity that is stable to first order forces PgP = cP): generic simplicity of eigenvalues on compact manifolds, J. H. Albert, Proc. Amer. Math. Soc. 48 (1975), 413-418, and K. Uhlenbeck, Amer. J. Math. 98 (1976), 1059-1078 (both: auditor). In finite volume, with a rate: A. Dietlein, A. Elgart, J. Eur. Math. Soc. 23 (2021), 1257-1293, arXiv:1712.03925 (read): if n eigenvalues of A + sB stay within delta of their mean for |s| < eps,
+  then ||P_s(B - d/ds mean)P_s|| <= 9 (delta/eps)^{1/2}. Flat Landau bands are removed by a generic periodic potential with the derivative of the band energy in all directions: F. Klopp, Math. Ann. 347 (2010), 675-687, arXiv:0904.2891, Theorem 1 (read).
+* Last step of Lemma 5 (finite rank against infinite volume): L. Pastur; J. Avron, B. Simon, Duke Math. J. 50 (1983), 369-391, Lemma 2.8 (p. 377 read), for d = 1. They add: "We believe this result is true in higher dimension. We regard it as the analog of Thomas' result about absence of eigenvalues in the multidimensional periodic case." The trace of Section 2 is the standard one of Pastur and Shubin.
+* "Almost every" for eigenvalue problems (prevalence, codimension): R. Joly, J. Dynam. Differential Equations 19 (2007), 967-983, arXiv:0806.2712; M. Teytel, Comm. Pure Appl. Math. 52 (1999), 917-934. Generic parameter in strongly continuous families: A. Gordon, J. Spectr. Theory 3 (2013), 129-145 (all three: auditor). Almost sure simplicity in Anderson type models: S. Naboko, R. Nichols, G. Stolz, Ark. Mat. 51 (2013), 157-183, arXiv:1001.3440 (Introduction read).
+* What I still regard as new: the version for the trace in infinite volume (Lemmas 4, 5, 5'), where dense lying eigenvalues are handled by the compactness steps (i) and (ii), and the measure argument of Section 4. The combination is short.
+
+**[F3] Scope.** f is a typical sampling function; it is not the f of a given model. In particular "random systems are included" means a typical f on a space of configurations, not the Anderson or the Poisson model. For alloy-type models with laws without atoms the continuity was known before, with a modulus: J.-M. Combes, P. Hislop, F. Klopp, Duke Math. J. 140 (2007), 469-498. For laws with atoms see `CONSTRUCTOR.md`.
+For orbits without periods no property of -Delta is used. The argument also applies to operators that do have a jump at f = 0 (Landau Hamiltonian, flat bands). So this method cannot decide any given potential.
+
+**[F4] Proposition 3: ergodic B.** The set constructed in Section 6 contains all rational matrices. If nB = 0 for some 0 != n in Z^nu, the flow is not ergodic and the proof controls only the mean of the IDS over omega. Correction: intersect with the dense G_delta set {B : nB != 0 for all 0 != n in Z^nu}. (By [F1] a stronger statement holds for every omega.)
+
+**[F5] Finite volume.** Section 6.5 of `CONSTRUCTOR.md` proves the convergence of the expectations only. Proof of the almost sure statement: for t > 0 let F_t(omega) = e^{-tH_omega}(0,0), a bounded measurable function; e^{-tH_omega}(x,x) = F_t(T_x omega). By the pointwise ergodic theorem for R^d, for almost every omega and all rational t > 0, L^{-d} int_{[0,L)^d} F_t(T_x omega) dx -> int F_t dmu = int e^{-t lambda} dN_f(lambda).
+By the Feynman-Kac formula the trace of the heat semigroup on the cube (Dirichlet or periodic boundary conditions) differs from int_{[0,L)^d} e^{-tH_omega}(x,x) dx only by loops that leave the cube, so by at most C_t L^{d-1}. Convergence of the Laplace transforms at all rational t > 0 gives vague convergence of the normalized counting measures (they live on a fixed half line), hence convergence at the continuity points of N_f.
+
+**[F6] The example with fixed phase.** In the example omega = 0 is fixed. For V^0 = 0 the function F_t is continuous on T^nu and the flow is uniquely ergodic, so the convergence in [F5] holds for every omega.
+
+**[F7] Two remarks.** In the proof of Lemma 4, E_n exists for large n only (J_k(f_n) -> r > 0). The density of X in C(Omega) is used once, at the end of Section 4; for operators with flat bands it cannot be dropped (example in the audit, Section 4: Lieb lattice, X = functions that are arbitrary on one sublattice and constant on the other two).
+
+**After these corrections the new part is:** Theorem 1 (for every ergodic R^d-system the exceptional set of sampling functions is Haar null), and Corollary 2 for fixed flows that are not limit-periodic. No modulus of continuity. The status of P284 is unchanged (open).

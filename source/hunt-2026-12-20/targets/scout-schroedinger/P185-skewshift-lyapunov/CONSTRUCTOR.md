@@ -1,18 +1,21 @@
 # P185 (skew shift, small coupling): no lower bound for the zero-energy Lyapunov exponent that is uniform in the frequency
 
-Author: scout-schroedinger (Cursor agent). 22 December 2026. Status: complete proof modulo two cited refereed theorems of Avila (Acta Math. 2015), not yet audited.
+Author: scout-schroedinger (Cursor agent; this text is AI-generated). 22 December 2026. Status: complete proof modulo two cited refereed theorems of Avila (Acta Math. 2015). Audited on 22 December 2026 by a second AI agent (`AUDIT.md`: Theorems A and B valid with minor fixes, Theorem C and Corollary D valid); no human expert has checked it.
+
+**The fixes of the audit are collected in Section 9, "Corrections after the audit". The marks [C1] ... [C10] in the text point to them; where a mark stands, Section 9 has priority over the text. The proofs are unchanged.**
+In particular: Theorem A is to a large extent contained in published work, R. Han, W. Schlag, Adv. Math. 490 (2026), 110832, Theorem 1.7, for q >= 3, and J. Bourgain, S. Jitomirskaya, J. Stat. Phys. 108 (2002), Corollary 2, for q = 1 [C1, C2].
 
 ## 1. The question and what is answered
 
 P185 (Bourgain 2004) asks for a positive Lyapunov exponent and localization for the skew-shift Schroedinger operator at every coupling lambda > 0. The precise form of R. Han, M. Lemm, W. Schlag ("Weyl sums and the Lyapunov exponent for the
 skew-shift Schroedinger cocycle", J. Spectr. Theory 10 (2020), arXiv:1807.00233), Conjecture 1.1, is: for v_j = 2 cos 2 pi( binom(j,2) omega + j y + x ), omega irrational, L(lambda,E) > 0 for all lambda > 0 and all E. (The same for "omega irrational" in
-P. Kielstra, M. Lemm, arXiv:1904.08871, Conjecture 1.) Han-Lemm-Schlag study E = 0 and write: "The Figotin-Pastur asymptotics [L(lambda,0) ~ c lambda^2 as lambda -> 0] are expected to hold if Conjecture 1.1 is true."
+P. Kielstra, M. Lemm, arXiv:1904.08871, Conjecture 1 [C9].) Han-Lemm-Schlag study E = 0 and write: "The Figotin-Pastur asymptotics [L(lambda,0) ~ c lambda^2 as lambda -> 0] are expected to hold if Conjecture 1.1 is true." [C6]
 
 Answered here (the conjecture itself is **not** decided):
 
 * Can L_omega(lambda,0) be bounded below by a positive function of lambda alone, for all irrational (or all Diophantine) omega? **No.**
-* Do the Figotin-Pastur asymptotics hold at E = 0 for every irrational omega? **No.** They fail for topologically generic omega, whether or not Conjecture 1.1 is true. The same holds with lambda^2 replaced by any positive function of lambda.
-* As a by-product: the main theorem of the unpublished preprint arXiv:1206.1362 (a positive lower bound at small coupling for a modified skew-shift potential, uniform in omega) is false as stated for r = 2 and 0 < g <= 1, and its proof has a gap (Section 5).
+* Do the Figotin-Pastur asymptotics hold at E = 0 for every irrational omega? **No** [C6]. They fail for topologically generic omega, whether or not Conjecture 1.1 is true. The same holds with lambda^2 replaced by any positive function of lambda.
+* As a by-product: the main theorem of the unpublished preprint arXiv:1206.1362 (a positive lower bound at small coupling for a modified skew-shift potential, uniform in omega) is false as stated for r = 2 and 0 < g <= 1, and its proof has a gap (Section 5; exact scope in [C7]).
 
 ## 2. Statements
 
@@ -28,7 +31,7 @@ H psi(j) = psi(j+1) + psi(j-1) + lambda f(x_j,y_j) psi(j). At E = 0 the transfer
 
 (T_omega preserves Lebesgue measure, so the integrals are subadditive in n.) For irrational omega T_omega is ergodic, so L_omega(lambda) is the usual Lyapunov exponent at E = 0.
 
-**Theorem A.** Let f satisfy (H), let omega = p/q in lowest terms with **q odd**, and |lambda| < lambda_0(q) := 2 pi h/(q K). Then for every irrational y and all x-averages the exponent vanishes; so L_{p/q}(lambda) = 0. For f = 2 cos 2 pi x one can take lambda_0(q) = 0.33/q.
+**Theorem A** [C1, C2]**.** Let f satisfy (H), let omega = p/q in lowest terms with **q odd**, and |lambda| < lambda_0(q) := 2 pi h/(q K). Then for every irrational y the exponent averaged over x vanishes [C4]; so L_{p/q}(lambda) = 0. For f = 2 cos 2 pi x one can take lambda_0(q) = 0.33/q.
 If q = 1 and f(x,y) = 2 c(y) cos 2 pi(x+theta(y)) with |c(y)| <= 1 for all y, then L_0(lambda) = 0 for all |lambda| <= 1.
 
 **Theorem B.** Let f satisfy (H).
@@ -66,7 +69,7 @@ so G^{(n)}_z(û) = l(y+n omega) + psi(T^n z) + n m, and lim (1/n)G^{(n)}_z(t) = 
 
 ### 3.2 Proof of Theorem A
 
-Two theorems from A. Avila, *Global theory of one-frequency Schroedinger operators*, Acta Math. 215 (2015), 1-54 (read in the journal version, Section 1.3 there; arXiv:0905.3902). For beta irrational and B real analytic on T with values in SL(2,C) let L(beta,B) be the exponent, B_eps(x) = B(x+i eps); eps -> L(beta,B_eps) is convex.
+Two theorems from A. Avila, *Global theory of one-frequency Schroedinger operators*, Acta Math. 215 (2015), 1-54 (read in the journal version, Section 2.1, pp. 11-13 there [C3]; arXiv:0905.3902). For beta irrational and B real analytic on T with values in SL(2,C) let L(beta,B) be the exponent, B_eps(x) = B(x+i eps); eps -> L(beta,B_eps) is convex.
 
 > Theorem 5: the acceleration lim_{eps -> 0+} (L(beta,B_eps) - L(beta,B))/(2 pi eps) is an integer.
 > Theorem 6: assume L(beta,B) > 0. Then (beta,B) is regular (eps -> L(beta,B_eps) is affine near 0) if and only if it is uniformly hyperbolic.
@@ -103,14 +106,14 @@ If w_1(z) = 0, then phi_1(-2) = 1 by the equation H_z phi_1 = delta_{-1} at the 
    For even q, Lemma 1(a) fails (then 2m = q is possible), and numerically L_{1/2}(0.15) = 0.022 > 0.
 2. E = 0 is essential: the proof uses the symmetry (2). Nothing is claimed for E != 0.
 3. Theorem B does not contradict the results of Han-Lemm-Schlag. They bound averages of ||M_n||^2 to second order in perturbation theory, i.e. an upper bound for L, and only their expectation about L itself is affected.
-4. Consequence for a proof of Conjecture 1.1 at E = 0: every quantitative lower bound must depend on arithmetic properties of omega (e.g. on the Diophantine constant), already for each fixed lambda in (0,1].
+4. Consequence for a proof of Conjecture 1.1 at E = 0: every quantitative lower bound must depend on omega, already for each fixed lambda in (0,1] [C5].
 
 ## 5. The preprint arXiv:1206.1362
 
-H. Krueger, *An explicit skew-shift Schroedinger operator with positive Lyapunov exponent at small coupling* (2012; only version 1 on arXiv; unpublished, and cited as such by Han-Lemm-Schlag; TeX source read). I found no correction or withdrawal. Theorem 1.1 there: for r >= 2, omega Diophantine (kappa = inf_q q^2 ||q omega|| > 0), g > 0 and
+H. Krueger, *An explicit skew-shift Schroedinger operator with positive Lyapunov exponent at small coupling* (2012; only version 1 on arXiv; unpublished, and cited as such by Han-Lemm-Schlag; TeX source read). I found no correction or withdrawal [C7]. Theorem 1.1 there: for r >= 2, omega Diophantine (kappa = inf_q q^2 ||q omega|| > 0), g > 0 and
 f = cos 2 pi x_r - cos 2 pi(x_r + x_{r-1}), one has L_g(E) >= (1/4) log(1+g^2) for |E| <= eps(kappa,g). Corollary 2.3: L_g(0) = (1/2) log(1+g^2).
 
-**Corollary D.** For r = 2 and 0 < g <= 1, L_omega(g) -> 0 as omega -> 0 (E = 0). So for all sufficiently small omega, in particular for some (almost all small) omega with kappa > 0, both statements are false.
+**Corollary D** [C2, C7]**.** For r = 2 and 0 < g <= 1, L_omega(g) -> 0 as omega -> 0 (E = 0). So for all sufficiently small omega, in particular for some (almost all small) omega with kappa > 0, both statements are false.
 
 *Proof.* For r = 2 the potential is g f(x_j,y_j) with f(x,y) = cos 2 pi x - cos 2 pi(x+y) = 2 sin(pi y) sin(2 pi x + pi y), which is of the form 2 c(y) cos 2 pi(x+theta(y)) with |c| <= 1 and satisfies (H). By Theorem A (q = 1) L_0(g) = 0 for g <= 1. Use Theorem B's semicontinuity argument at omega = 0. Almost every omega has kappa > 0 (Borel-Cantelli). QED
 
@@ -131,7 +134,7 @@ For r >= 3 I only claim the gap in the proof, not that the statement is false.
 ## 7. Numerical sanity checks (not part of the proof)
 
 * `lyap_check.py` (double precision, 200 random (x,y)): L_{p/q}(lambda) for p/q = 0, 1/3, 2/5 and lambda = 0.3/q, 0.15/q is compatible with 0; for 1/2 it is positive.
-* **Caution.** Double precision is unreliable for this question. In `lyap_check.out` the mean at omega = 0, 1/3, 2/5 does not decay with n. This comes from one sample with y within 3e-5 of 1/2 (`outlier_check.py`), where the computed exponent seems to converge to a positive value (0.19 for omega = 0, lambda = 0.3), which would contradict Theorem A.
+* **Caution** [C8]**.** Double precision is unreliable for this question. In `lyap_check.out` the mean at omega = 0, 1/3, 2/5 does not decay with n. This comes from one sample with y within 3e-5 of 1/2 (`outlier_check.py`), where the computed exponent seems to converge to a positive value (0.19 for omega = 0, lambda = 0.3), which would contradict Theorem A.
   With 16000-bit arithmetic (`highprec_check.py`) the same products give 0.0008 at n = 110000 and 220000, and 6e-6 at n = 60000 for y = 0.501 + 1.4e-9 (double precision: 0.114). Reason: near y = 1/2 the norm grows to e^{70} ... e^{2760} and comes back, which rounding errors destroy. So values of L for the skew shift near E = 0 from double precision
   computations can be too large.
 
@@ -141,6 +144,45 @@ For r >= 3 I only claim the gap in the proof, not that the statement is false.
 2. R. Han, M. Lemm, W. Schlag, arXiv:1807.00233 (TeX read: Introduction, Section 2.1, remark on rational frequency). J. Spectr. Theory 10 (2020). Refereed.
 3. D. Damanik, J. Fillman, Z. Zhang, J. Spectr. Theory 13 (2023), 297-318, Corollary 1.4 (read). Refereed. Used only for the remark after Theorem C.
 4. H. Krueger, arXiv:1206.1362 (TeX read: Sections 1-3). **Not refereed; main theorem incorrect as stated, see Section 5.**
-5. P. M. Kielstra, M. Lemm, arXiv:1904.08871, Conjecture 1 (read). Preprint version read.
+5. P. M. Kielstra, M. Lemm, arXiv:1904.08871, Conjecture 1 (read). Preprint version read [C9].
 
-Literature search (22 December 2026, web): no statement of Theorems A, B or of the problem in Section 5 found. The ingredients (semicontinuity, rational approximation, Avila's theorems) are standard, so a specialist may know Theorem B.
+Literature search (22 December 2026, web) [C1: the statement on Theorem A in this paragraph is wrong]: no statement of Theorems A, B or of the problem in Section 5 found. The ingredients (semicontinuity, rational approximation, Avila's theorems) are standard, so a specialist may know Theorem B.
+
+## 9. Corrections after the audit (22 December 2026)
+
+Source of the corrections: `AUDIT.md` in this folder (sections quoted below). The proofs of Theorems A, B, C and Corollary D were found correct and are not changed. "Read" means: I opened the source myself at the place quoted; "auditor" means: quoted from `AUDIT.md`, not opened by me.
+
+**[C1] Credit for Theorem A, q >= 3.** R. Han, W. Schlag, *Non-perturbative localization for quasi-periodic Jacobi block matrices*, Adv. Math. 490 (2026), 110832, arXiv:2309.03423 (arXiv version read at Theorem 1.7 and Remark 1.8), Theorem 1.7: "For any reduced rational p/q, q >= 3, there exists lambda_0 = lambda_0(p/q) > 0 such that the skew-shift operator
+[potential 2 lambda cos(2 pi(x + ny + n(n-1)p/q))] has zero Lyapunov exponent for every y in DC [...] on the spectrum for 0 < |lambda| < lambda_0. The Lyapunov exponent here is averaged in x." Their frequency p/q is omega = 2p/q here, so all omega with odd denominator >= 3 are covered. Since E = 0 is in the spectrum (Lemma 1(a) excludes uniform hyperbolicity),
+Theorem A for the cosine and almost every y, with a non-explicit lambda_0, is contained in it.
+*What Theorem A adds:* the explicit bound 0.33/q, all irrational y, general f with (H), and a short proof. The same authors note (Remark 1.8) that energies E != 0 behave differently. *What is not in that paper:* the passage to irrational omega (Theorem B). So the sentence "no statement of Theorems A, B found" in Section 8 is replaced by: "Theorem A is essentially known; no statement of Theorem B was found."
+Theorem B follows in a few lines from Theorem A and upper semicontinuity, so a specialist may regard it as known.
+
+**[C2] Credit for q = 1.** J. Bourgain, S. Jitomirskaya, *Continuity of the Lyapunov exponent for quasiperiodic operators with analytic potential*, J. Stat. Phys. 108 (2002), 1203-1218, arXiv:math-ph/0110040, Corollary 2 (preprint read): for the potential lambda cos 2 pi(x + n omega), "L(E) = max(0, log(|lambda|/2)) for all E in sigma(H), all lambda and all irrational omega". With E = 0 in the spectrum of the almost Mathieu operator
+this is the case q = 1 of Theorem A, and it proves Corollary D without Avila's theorems.
+*Positive results for omega -> 0 at other energies:* J. Bourgain, *Positive Lyapounov exponents for most energies*, Lecture Notes in Math. 1745 (2000), 37-66, Proposition 5 (auditor, abstract only; also quoted as a theorem in H. Krueger, arXiv:0905.1791, which I read): for the cosine, small lambda and |omega| < eps(lambda) the exponent is positive for all E in [-2,2] outside a set whose measure tends to 0 as lambda -> 0. So for omega -> 0
+the energy E = 0 is exceptional. No conflict: at E = 0 the exponents of the limiting almost Mathieu operators are 0.
+*Physics forerunners of the mechanism* (a slowly varying phase; E = 0 extended for cos(pi alpha n^nu), 1 < nu < 2; effect of rounding errors): D. J. Thouless, Phys. Rev. Lett. 61 (1988), 2141; N. Brenner, S. Fishman, Nonlinearity 5 (1992), 211-235 (both: auditor).
+
+**[C3]** Avila's Definition 3, Remark 4, Theorems 5 and 6 are in Section 2.1 (pp. 11-13) of the journal version. "Section 1.3" is the numbering of the arXiv version.
+
+**[C4]** Old wording: "for every irrational y and all x-averages the exponent vanishes". Meant and proved: for every irrational y, the exponent averaged over x is 0.
+
+**[C5]** Old wording: "must depend on arithmetic properties of omega (e.g. on the Diophantine constant)". This is not proved. For a fixed lambda the theorem only shows a dependence on the distance of omega to 0 and to the finitely many p/q with q odd, q < 0.33/lambda.
+
+**[C6]** Han, Lemm and Schlag do not say for which omega they expect L ~ c lambda^2. Theorem B(ii) excludes the reading "for every irrational omega". It does not exclude the reading "for almost every omega" or "for a given Diophantine omega".
+
+**[C7] Exact scope of the statement on arXiv:1206.1362** (AUDIT.md, Sections 6.3 to 6.7).
+* *Proved:* r = 2, 0 < g <= 1, and all sufficiently small omega with kappa(omega) > 0 (almost every small omega): inequality (1.7) of Theorem 1.1 and formula (2.9) of Corollary 2.3 are false. How small omega must be is not explicit.
+* *Not proved here:* that they fail for r >= 3, or at a given frequency. (The audit has a computer-assisted upper bound, unchecked by others, for the golden mean, r = 2 and g = 0.5, 0.8, 1, 2, and statistical evidence for r = 3.)
+* *Also affected by the gap in the proof:* Theorem 3.1 of the preprint, which passes to the real part in the same way, hence Theorem 3.2 and the closing remark of its Section 3 on localization near E = 0 for r = 2. These are not shown to be false; they are not proved.
+* *Still true:* 0 is in the spectrum for all r >= 2, g > 0 and irrational omega; and L_g(E) >= log(g/2) for all E (Herman), so (1.7) holds for g^2 >= 8 + sqrt(80).
+* D. Damanik's survey (Ergodic Theory Dynam. Systems 37 (2017), 1681-1764, arXiv:1410.2445) repeats the result as Theorem 9.6.
+
+**[C8]** The warning concerns exponents that are 0 or very small. It is no objection to published values such as those of Kielstra and Lemm: at the golden mean, lambda = 1/2, E = 0 the audit reproduces their value 0.0807.
+
+**[C9]** P. M. Kielstra, M. Lemm: published in Commun. Math. Sci. 18 (2020), 1305-1314.
+
+**[C10]** The repository ignores files `*.out`. Copies of the recorded outputs with names ending in `_out.txt` are in this folder.
+
+**After these corrections the new part is:** Theorem B (at E = 0 no lower bound for the exponent that depends on lambda only, not even for Diophantine omega; failure of the law c lambda^2 for generic omega), Corollary D (error in arXiv:1206.1362), and in Theorem A the explicit constant, all irrational y, general f and the short proof. The status of P185 is unchanged (open).

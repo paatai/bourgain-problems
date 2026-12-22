@@ -27,3 +27,5 @@
 - 09:17 UTC. P284, second result: P284-ids-high-dimension/CONSTRUCTOR-2-sampling.md. For every ergodic R^d-system the IDS is continuous for almost every (hence for generic) sampling function, in every dimension; generic frequencies for all Hoelder functions.
   While rederiving the proof I saw that unique continuation is not needed: two orthonormal states with conj(phi)psi = 0 and |phi| = |psi| are already a contradiction. Hostile reread done. Reported.
 - Next: P311 / P263, then P192.
+- 10:36 UTC. Fixes of the three audits (P185, P284 first and second result) entered as dated sections "Corrections after the audit" with marks in the texts; proofs unchanged. Sources opened for this: Han-Schlag arXiv:2309.03423 (Theorem 1.7), Bourgain-Jitomirskaya math-ph/0110040 (Corollary 2), Simon Ann. of Math. 141 (1995), Han-Yang arXiv:1712.01782, Dietlein-Elgart arXiv:1712.03925, Klopp arXiv:0904.2891, Avron-Simon 1983 p. 377, Rojas-Molina-Veselic arXiv:1210.5623, Klein arXiv:1209.4863, Hundertmark et al. math-ph/0412078, Klein-Tsang arXiv:1408.7111.
+- P192: search for a sampling function f with a common gap at rational alpha (P192-skewshift-interval/), running.
