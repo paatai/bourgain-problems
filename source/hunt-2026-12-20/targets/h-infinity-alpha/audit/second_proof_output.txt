@@ -1,0 +1,18 @@
+family               pairs skip err(1) coarse err(1) fine | smallest slack / T in:      (1)      (2)       (3)      (4)      (5) | max ratio
+fam_cauchy             600    0       2.9e-09     2.9e-09 |                         1.6e-02  6.8e-05  -3.1e-15  2.7e-03  1.8e-06 |    0.5162
+fam_herglotz           600    0       2.2e-06     2.5e-07 |                         4.1e-02  7.5e-07  -3.2e-15  3.0e-02  5.7e-06 |    0.5284
+fam_sector             600    0       1.4e-10     1.4e-10 |                         7.1e-02  5.2e-03  -5.6e-16  3.9e-02  3.4e-06 |    0.4425
+fam_strip              600    0       6.7e-10     1.8e-12 |                         6.8e-02  1.2e-03  -3.1e-17  1.9e-01  1.1e-06 |    0.2242
+fam_outer_step         600    0       1.3e-05     8.4e-06 |                         5.2e-07  4.1e-12  -9.1e-14  3.5e-02  3.8e-06 |    0.5614
+fam_blaschke           600    0       3.8e-05     1.3e-06 |                         1.3e-01  2.8e-04  -2.3e-15  2.0e-04  2.2e-07 |    0.3050
+fam_singular_inner      30  570       2.8e-05     2.8e-05 |                         4.7e-02  5.0e-02   6.1e-07  2.8e-02  1.7e-02 |    0.5390
+fam_exp_poly           591    9       5.2e-07     1.9e-16 |                         4.3e-02  5.7e-04  -4.2e-17  1.2e-01  6.3e-08 |    0.2648
+fam_riesz              600    0       5.2e-04     4.0e-07 |                         1.1e-01  3.7e-03  -2.2e-15  4.9e-02  7.4e-07 |    0.4227
+fam_mix                600    0       6.4e-07     6.4e-07 |                         9.1e-02  1.5e-02  -1.5e-15  1.1e-02  3.3e-06 |    0.3670
+fam_lemma_extremal     600    0       4.8e-12     4.8e-12 |                         2.3e-03  1.3e-06   6.1e-09  5.7e-02  1.7e-08 |    0.4552
+
+6021 pairs (h, I) used; largest ratio log n * int_I Re h / ((pi/2+2/e) int|h|) = 0.5614 (a counterexample needs > 1)
+
+real	2m26.437s
+user	0m47.765s
+sys	0m7.581s
