@@ -1060,3 +1060,13 @@
   external checker is not finished. P218 Theorem G: complete blind reconstruction with a hint of a few lines
   (BLIND11-G.md); the proof does not follow the hint. P178: second complete blind reconstruction (BLIND-D-2.md, one
   sentence of hint).
+- 2026-12-22 11:35 PT: Two more blind reconstructions are complete and saved word for word. (1) P178/P181 extension,
+  limit eps -> 0 for fixed boundary data (Theorem 2 (a)-(d), N = 3), no hint, facts (K1)-(K3) given: RECONSTRUCTED
+  (`P178-P181-EXT/BLIND-LIM.md`). The text also gives an elementary lower bound Lambda(g) <= C int_{|u|<3/4} |grad
+  u|^2 for every map u with trace g and |u| <= 1 (every dimension, every smooth G), so the two-sided bounds and the
+  equivalences hold without the assumption that the boundary is simply connected if Lambda(g) replaces pi L_G(g). With
+  this all statements of the extension have two audits and one reconstruction each. (2) P128, Theorem F (null Cantor
+  sets outside U with sum P_k = infinity), one sentence of hint: RECONSTRUCTED (`p128-u-cantor/BLIND-F-2.md`), with a
+  cleaner construction (exact cosine factor, no boundary layer). Audits of Theorems F, G, H: valid with minor fixes
+  (`AUDIT-F.md`, `AUDIT-GH.md`, first complete versions). Three new blind tasks were given to workers that had
+  finished: P306 stronger form (no hint), P218 Theorem I (no hint), P035 note Theorems 1 and 2 (one line of hint).
