@@ -1225,3 +1225,12 @@
   the choice of a good radius, the vorticity set that is not isolated, the covering; second paper Sections 2 to 8: the
   same in all dimensions, the decay lemma, the lower bound for the potential near the vorticity set, the weights, both
   lower bounds). No error. One sentence in the Provenance of each paper says so.
+- 2026-12-22 14:07 PT: P218: own reading of the last papers by the coordinating agent. Read completely, every step
+  derived again: the paper with the amplitudes as parameters (Sections 2-10; Theorem A and the localization are quoted
+  there), the paper on the eigenvalues of the Anderson model (Sections 2-8), the paper with a positive density of
+  excited modes (Sections 2-7: fractional moments, good sites, splitting lemma, flows, KAM step with product
+  conditions, scheme, probability with rounded potential, density, finitely many good modes). No error, no change in
+  the mathematics. One sentence on this reading in the Provenance of the four papers
+  p218-almost-periodic-solutions-positive-density, -random-nls, -small-hopping (read earlier) and
+  p218-eigenvalues-anderson-model-nonresonance; page numbers unchanged (34, 31, 27, 36). This is a further audit by
+  the coordinator and does not change the gates: the eigenvalue bound is still not reconstructed.
