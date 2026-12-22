@@ -3,11 +3,12 @@
 Object: `CONSTRUCTOR.md`, version sha256 `a67894e60949a1fc3726c96c858baaa6d8e25504a93974bcdc23fb14dbe2d36f` (22 December 2026, 10:51 UTC), Section 5, lines 174-306.
 Copy: `audit/CONSTRUCTOR_later_a67894e6.md`. The same text is in version `dd82c49f…`.
 
-Theorem B was added after my assignment (Theorem A) was fixed. These are my notes from two readings, so that a later auditor can start faster. They do not replace an audit.
+Theorem B was added after my assignment (Theorem A) was fixed. These are my notes from three readings. They do not replace an audit. An auditor of Theorem B should form an own opinion before reading them.
+(The folder `audit-B/` of another worker appeared at 11:02 UTC. I did not read it.)
 
 **Statement.** If X fails the CPCP, then X has a subspace with a Schauder basis (constant ≤ 90) which fails the PCP, hence the RNP. (Real scalars; no other hypothesis on X.)
 
-**Result of the two readings: no gap found.**
+**Result of the three readings: no gap found.**
 
 | Place | What I checked | Result |
 |---|---|---|

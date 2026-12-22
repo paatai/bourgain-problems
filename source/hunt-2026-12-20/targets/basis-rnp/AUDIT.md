@@ -3,10 +3,12 @@
 - Date: 22 December 2026. Auditor: AI referee, separate from the constructor. No git command was run and nothing was sent to anybody outside the project.
 - **Audited version:** `CONSTRUCTOR.md` as I read it at 10:28 UTC (file time 09:53, 172 lines), sha256
   `df3b1a46ac10630f1f36da0f28354d15ab01c1345b46fd57eb49d8d0539395c9`. Copy: `audit/CONSTRUCTOR_reviewed_df3b1a46.md`. Line numbers below refer to this copy.
-- The file changed twice while I worked (sha256 `dd82c49f…` at 10:32, `a67894e6…` at 10:51). Theorem A and its proof are the same there, except for a clearer
-  notation paragraph at the start of Section 4 and one deleted remark in (4.5). So the verdict on Theorem A applies to these versions too.
-  They also contain a new Theorem B. **Theorem B is not part of the claim that I was asked to audit** (see Section 9).
+- The file changed twice while I worked: sha256 `dd82c49fc97d434102968ab46c55a700dd8703d86e25e562c7e3052e0470790b` (10:32 UTC) and
+  `a67894e60949a1fc3726c96c858baaa6d8e25504a93974bcdc23fb14dbe2d36f` (10:51 UTC, still current at 11:06 UTC; copy: `audit/CONSTRUCTOR_later_a67894e6.md`).
+  Theorem A and its proof are the same there, except for a clearer notation paragraph at the start of Section 4 and one deleted remark in (4.5).
+  So the verdict on Theorem A applies to these versions too. They also contain a new Theorem B. **Theorem B is not part of the claim that I was asked to audit** (see Section 9).
 - My files: `audit/check_bookkeeping.py` with `.out`, `audit/check_lemma5_later_version.py` with `.out`, `audit/THEOREM_B_first_check.md`, downloads in `audit/refs/`.
+- I did not read `BLIND.md` or the folder `audit-B/`, which other workers wrote at the same time.
 
 ## 0. Summary
 
@@ -16,13 +18,13 @@
 
 **The three most serious issues.** None is an error in the proof.
 
-1. **The new device is not needed, and the text says that it is.** Lines 16-18 say that the auxiliary space cannot be chosen when D is known. It can: D_p is known
+1. **The new device is not needed, and the text suggests that it is.** Lines 16-18 say that the auxiliary space cannot be chosen when D is known. It can: D_p is known
    before E_{p+1} is fixed, so the auxiliary space of D_p can be put into S_{p+1}, one step later. Then (b) follows from Bourgain's Lemma 20 and one remark of
    Girardi and Johnson, without the finite list of complements (Section 4). The statement (b) seems to be new, but it is a short modification of two known arguments,
    and it should be presented as such.
 2. **Scope and credit.** Nothing is proved for spaces of finite cotype. (a) is a special case of a stronger published result, Proposition 5 of Girardi-Johnson, which
-   also contains all Banach lattices. The list of open cases in Section 5 (line 170) omits the lattices, and it uses theorems of Wessel and of Ghoussoub-Maurey that
-   nobody in this project has read in the original.
+   also contains all Banach lattices. The list of open cases in Section 5 (line 170) omits the lattices. It also uses theorems of Wessel and of Ghoussoub-Maurey that
+   we know only from quotations in other papers, and it does not say so.
 3. **Small slips in the text.** A constant 5 must be 6 (line 72), the normalisation of the maps J_q is not stated, the existence of the set C is not explained (line 98),
    a working note "(sic: …)" was left in (4.5), and the restriction to real scalars is easy to lose in a public statement.
 
@@ -45,12 +47,12 @@ I compared the quotation with the page image; it is exact. Bourgain adds: "To th
 
 - **Answered:** the question for all real X without finite cotype, separable or not. The answer is "yes" there.
 - **Not answered:** every X of finite cotype, and so the problem itself. The direction of the claim is right: it is the contrapositive of Bourgain's question.
-- In Bourgain's paper the proof of the decomposition theorem has two cases (p. 141-142): I. X fails property (*), now called CPCP; II. X has (*) and fails the RNP.
+- In Bourgain's paper the proof of the decomposition theorem has two cases (p. 140): I. X fails property (*), now called CPCP; II. X has (*) and fails the RNP.
   For spaces without finite cotype, case I was known by Girardi-Johnson. The new part of (b) is case II.
-- Case II is not empty. By the note added in proof on p. 147 there is a space E with (*) and without the RNP. The space E ⊕ (Σ ℓ_∞^n)_2 has (*),
-  fails the RNP and has no finite cotype.
+- Case II is not empty. By the note added in proof on p. 147 (negative answer to his Problem 2) there is a space E with (*) and without the RNP. The space E ⊕ (Σ ℓ_∞^n)_2
+  fails the RNP and has no finite cotype. It also has (*): the second summand is reflexive, so one can first cut the projection of a convex set to it with a small slice, and then use (*) in E.
 
-**Suggested label.** Literature status: stays **OPEN**. Project disk: **partial** (half red, half green), after the blind reconstruction. The sentence is in Section 8.
+**Suggested label.** Literature status: stays **OPEN**. Project disk: **partial** (half red, half green). The sentence is in Section 8.
 
 ## 3. Step-by-step check
 
@@ -62,7 +64,7 @@ I compared the quotation with the page image; it is exact. Bourgain adds: "To th
 2. **(F2), OK.** Choquet's lemma; Lemma 1.3 of Rosenthal, Adv. Math. 70 (1988), with proof. It is used for K = C~ in (X**, w*), where the continuous functionals are the elements of X*, as needed.
 3. **(F3), OK.** I checked it with a direct proof. For r > 0 let D_r be the set of all (1-λ)x_0 + λx_1 with x_i in K_i, λ ≥ r. If J is in cl D_r, then sup_J x* ≤ sup_{K_1} x* for
    all x*, so J is in K_1, a contradiction. So J has a slice that misses cl D_r, and its diameter is at most diam K_0 + const·r < e for small r.
-4. **(F4), OK.** By the definitions; Girardi-Johnson, p. 212; Bourgain, Proposition 2.
+4. **(F4), OK.** RNP ⇒ PCP: every bounded set is dentable (Bourgain, p. 135), and a slice is relatively weakly open. PCP ⇒ CPCP: by definition. Both are quoted in Girardi-Johnson, p. 212; compare Bourgain, Proposition 2.
 5. **(F5), OK.** Bourgain, p. 135: the RNP is equivalent to the a.e. convergence of all uniformly bounded X-valued martingales on finite measure spaces.
 6. **Separability and scalars.** Separability is used nowhere. The proof is written for real scalars. The complex case is not a formal consequence, but every step works
    with the usual changes (real parts in slices, complex nets, complex Auerbach bases, kernels of complex functionals).
@@ -100,7 +102,7 @@ I compared the quotation with the page image; it is exact. Bourgain adds: "To th
 
 19. **Reduction to the CPCP, OK.** If X fails the CPCP, then it fails the PCP, and (a) with (F4) gives the claim.
 20. **The set C, OK, but the text only says "let C".** Reason: X has a bounded set that is not dentable. A slice of its closed convex hull always meets the set, so the closed convex hull has no slices of small diameter.
-    (Rosenthal, end of Section 1.) "C has no slice of diameter < e_0" is correct.
+    (Rosenthal 1988, remark after Corollary 1.10.) "C has no slice of diameter < e_0" is correct.
 21. **(4.1), OK.** (F2) in C~. The slice S = C itself is allowed. = Rosenthal, Corollary 1.7.
 22. **(4.2), OK.** C~ = co(G(S) ∪ Q) by Krein-Milman, and l < b/a = t/2, ||q-g|| ≤ 2. = Bourgain, Lemma 13 = Rosenthal, Lemma 1.8.
 23. **(4.3), OK.** Radii k, 2k, 3k, 6k; diam K^i ≤ 12k = e_0/5 < e_0. C\T is closed, convex and different from C, the minimal j is ≥ 1, and (F3) applies. It replaces Bourgain's Lemma 14, which cites Huff-Morris.
@@ -180,8 +182,8 @@ These checks only support the reading by hand. The verdict rests on Section 3.
 **Other sources that I read, in full or at the cited places.**
 - Bourgain, Studia Math. 67 (1980), 135-148: full text and page images.
 - Rosenthal, Adv. Math. 70 (1988), 1-58 (text extract): (4.1), (4.2), (4.5), (4.6) are there as quoted in Section 3. Nothing on bases or cotype.
-- López-Mena, Rocky Mountain J. Math. 27 (1997), 1177-1185: "it is unknown if RNP (PCP) is determined by subspaces with a Schauder basis". P. 1183 quotes Ghoussoub-Maurey, Theorem IV.6:
-  the PCP is determined by the subspaces with a basis if X does not contain ℓ_1.
+- López-Mena, Rocky Mountain J. Math. 27 (1997), 1177-1185 (text extract; the file `refs/lopezmena1997.pdf` of the constructor is a web page and not the paper). P. 1178: "it is unknown if RNP (PCP) is
+  determined by subspaces with a Schauder basis". P. 1183 quotes Ghoussoub-Maurey, Theorem IV.6: the PCP is determined by the subspaces with a basis if X does not contain ℓ_1.
 - López-Pérez and Soler-Arias, Studia Math. 219 (2013), 225-236 (arXiv:1309.3862): "It is a well known open problem [1] if PCP (resp. RNP) is determined by subspaces with a Schauder basis."
   The same authors, Extracta Math. 26 (2011), 317-325, Remark 2: open for the PCP.
 - Bossard-López, "The point of continuity property: descriptive complexity and ordinal index" (hdl 10525/558): a second quotation of the Ghoussoub-Maurey theorem. Bossard, Fund. Math. 172 (2002), 117-152: complexity of classes of spaces only.
@@ -197,39 +199,45 @@ These checks only support the reading by hand. The verdict rests on Section 3.
 **Not opened; known to me only from quotations.** Wessel (seminar notes, Paris 1985-86; quoted by Girardi-Johnson, p. 207), Ghoussoub-Maurey, J. Funct. Anal. 78 (1988), Bourgain's course of 1979 (Publ. Univ. Pierre et Marie Curie 36),
 Bourgain-Rosenthal 1980, Rosenthal, J. Funct. Anal. 76 (1988), Schachermayer, Lecture Notes in Math. 1267 (1987).
 
-**Searches.** Works that cite Girardi-Johnson (2) and Bourgain 1980 (about 45), by title; zbMATH; web searches with several formulations; recent arXiv lists. I found no earlier proof of (b).
-The word "new" rests on this search. Two AI-written, unrefereed texts on neighbouring questions turned up (hexagon:2612.02385, hexagon:2612.04508); I read only the abstracts, and they do not concern the RNP.
+**Searches.** Works that cite Girardi-Johnson (2) and Bourgain 1980 (39 to 48, depending on the database), by title; zbMATH; web searches with several formulations; arXiv and Hexagon lists of November and December 2026.
+I found no earlier proof of (b). The word "new" rests on this search. Two AI-written, unrefereed texts on neighbouring questions turned up; I read only their abstracts. hexagon:2612.02385 proposes a non-Hilbertian space all of whose
+infinite-dimensional subspaces with a basis are Hilbertian. hexagon:2612.04508 proposes renormings of the spaces that fail the RNP. Neither abstract mentions subspaces with a basis that fail the RNP.
 
 ## 8. Required fixes, label, public sentence
 
-**Fixes** ("done" = already changed in version `a67894e6`)
+**Fixes** (line numbers of the audited version; in brackets those of version `a67894e6`)
 
-1. Lines 16-18: delete "cannot be chosen when D is known". Say that the auxiliary space can be chosen one step later, and mention the simpler order of Section 4, or adopt it.
-2. Credits: (a) is a special case of Girardi-Johnson, Proposition 5, which also covers Banach lattices. Quote their remark on p. 211-212. For (4.5) and (4.6) quote Rosenthal 1988, Proposition 3.1 and Theorem 2.4,
-   since Bourgain's Lemmas 8 and 15-17 are weaker than the statements used.
-3. Line 170: add the Banach lattices to the PCP case. Say that Wessel's theorem and Ghoussoub-Maurey, Theorem IV.6, are used as quoted by Girardi-Johnson and by López-Mena.
-4. Lemma 4: replace 5 by 6, and state the normalisation of J_q and of the isomorphism W_{i(q)} → D_q.
-5. Line 98: one line on the existence of C (step 20).
+1. Lines 16-18 [20-22]: delete "cannot be chosen when D is known". Say that the auxiliary space can be chosen one step later, and mention the simpler order of Section 4, or adopt it.
+2. Credits: (a) is a special case of Girardi-Johnson, Proposition 5, which also covers Banach lattices. Quote their remark on p. 211-212. For (4.5) and (4.6) quote Rosenthal 1988, Proposition 3.1 and Theorem 2.4:
+   Bourgain's Lemmas 8 and 17 treat the sets V(S_i) and c(V(T_k)), and not whole slices.
+3. Line 170 [312]: add the Banach lattices to the PCP case. Say that Wessel's theorem and Ghoussoub-Maurey, Theorem IV.6, are used as quoted by Girardi-Johnson and by López-Mena.
+4. Lemma 4, line 72 [80]: replace 5 by 6, and state the normalisation of J_q and of the isomorphism W_{i(q)} → D_q.
+5. Line 98 [106]: one line on the existence of C (step 20).
 6. Keep "real" in every public statement, or add a remark on complex scalars.
-7. (4.5): remove "(sic: any b <= a/2)" (done).
+7. (4.5), line 122: remove "(sic: any b <= a/2)" [already done].
 8. Notation: S_p (subspaces), S_w (slices), S_X (spheres), and E, E_p, E(S), are too close to each other. Rename in the version for readers.
 
-**Sentence for the sheet and for the list of results that I accept:**
+**One sentence for the sheet:**
 
-> For real Banach spaces without finite cotype the answer is yes: if a real Banach space contains the spaces ℓ_∞^n uniformly and fails the Radon-Nikodym property, then it has a subspace with a Schauder basis that
-> fails the Radon-Nikodym property. So a counterexample to Bourgain's Problem 1 must have finite cotype, and for spaces of finite cotype the problem is open. (For the point of continuity property the same statement is due to
-> Girardi and Johnson, 1995. We found no earlier proof for the Radon-Nikodym property.)
+> For real Banach spaces without finite cotype the answer is yes: if such a space fails the Radon-Nikodym property, then it has a subspace with a Schauder basis that fails the Radon-Nikodym property; for spaces of finite cotype the problem is open.
+
+**Public text that I accept:**
+
+> If a real Banach space contains the spaces ℓ_∞^n uniformly (equivalently, has no finite cotype) and fails the Radon-Nikodym property, then it has a subspace with a Schauder basis that fails the Radon-Nikodym property.
+> So a counterexample to Bourgain's Problem 1 must have finite cotype, and for spaces of finite cotype the problem is open. (For the point of continuity property the same statement is due to Girardi and Johnson, 1995.
+> We found no earlier proof for the Radon-Nikodym property.)
 
 **Sentences that I do not accept:** "P003 is solved for a large class of spaces" without naming the class; any claim of novelty for (a); "the known technique fails for these spaces"; the same statement for complex spaces without a remark.
 
-The sheet itself is correct. If the result is added, the last paragraph of "What remains" can say: a counterexample to P003 has finite cotype and the CCP; if it is a Banach lattice or does not contain ℓ_1, then it also has the PCP.
+**The sheet as changed at 11:06 UTC today.** I read the new section "Our progress", the changed end of "What remains" and the line in `project_status.yaml`. They stay within the text above, and the credits are right. One small correction:
+"What stays open. All spaces of finite cotype" is slightly too strong, because by Wessel's theorem (as quoted by Girardi-Johnson) the spaces that fail the CCP are settled. Better: "Spaces of finite cotype, with the restrictions listed under 'What remains'."
 
 ## 9. Later versions: Theorem B (outside this verdict)
 
 Versions `dd82c49f` and `a67894e6` add Theorem B: *if X fails the CPCP, then X has a subspace with a Schauder basis (constant ≤ 90) which fails the PCP, and hence the RNP.* With Theorem A(b) this would show that a counterexample to P003 has
 the CPCP and finite cotype. That is much more than Theorem A.
 
-I read this proof line by line twice and found no gap; my notes are in `audit/THEOREM_B_first_check.md`. **This is not an audit of Theorem B**: nobody has checked its novelty beyond the searches above, and it needs its own audit
+I read this proof line by line three times and found no gap; my notes are in `audit/THEOREM_B_first_check.md`. **This is not an audit of Theorem B.** I did not search the literature for it separately, and it needs its own audit
 before anything about it is made public. If it is correct, it also contains Wessel's theorem as quoted by Girardi-Johnson, because the CPCP implies the CCP (p. 212 there).
 
 ## 10. Verdict
