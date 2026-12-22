@@ -64,7 +64,9 @@ RUNNING
 - Second reader P162 P423       bc-346fe84e-732a-5c3a-80c3-26fd20fddef4 -> lit-checks/P162.md, P423.md
 - P217 write-up (tau)           bc-97e14527-4650-5259-b865-c951def135ca -> targets/llr-tau/CONSTRUCTOR.md (by 14:00 UTC)
 - P257 write-up (E^{3/2})       bc-4c17a8f8-dd26-5a1a-a7b2-2212d31ce3db -> targets/nodal-curvature/CONSTRUCTOR.md (14:00)
-- P210 blind (cloud)            bc-a99e7468-9fe8-5113-a42a-eda7c864a8d0 -> BLIND.md in its final message
+- P210 audit                    bc-cb58da79-c651-5f47-9d8e-bfb0ced35f25 -> targets/bb-bounded-primitives/AUDIT.md
+- P210 blind, non-integer s     bc-a99e7468-9fe8-5113-a42a-eda7c864a8d0 (cloud) -> BLIND.md in its final message
+- P210 blind, integer s         bc-3816e8cc-08a2-5354-9d55-1b85316bd49b (cloud) -> BLIND.md in its final message
 - P217 blind (cloud)            bc-a0c40739-c238-5ee8-9e0e-23a9fe9eda1e -> BLIND.md in its final message (parts A, B)
 - P257 blind (cloud)            bc-989c760a-3d9b-5972-a4d2-ae0ac9556467 -> BLIND.md in its final message
 - P372 paper                bc-028f6eb7-294d-5332-92ce-7f4def06b66d -> papers/p372-tensor-powers-rademacher-sidon.tex/.pdf
@@ -80,9 +82,10 @@ RUNNING
   audited and blind-reconstructed). No comparison of the two proofs (closed with X5); credit facts only.
 - P370, P371: blinds running; audits: P370 (Eriksson's paper) running; P371 CONSTRUCTOR2.md needs a hostile audit when
   its worker reports (Theorem 1 mainly; credit Eriksson).
-- P210: X2 writes targets/bb-bounded-primitives/CONSTRUCTOR.md. The coordinator checked the lemma, (G), the duality step and
-  the passage to W^{s,p} line by line (22 Dec 06:30 UTC): correct for fractional s. Then: hostile audit (same VM), also of
-  the integer case (arXiv:2608.07845, and Arsenio arXiv:2609.33876 for p <= 2). Blind is running.
+- P210: targets/bb-bounded-primitives/CONSTRUCTOR.md is complete (06:22 UTC): all 0 < s < n, both readings of W^{s,p},
+  R^n, torus, Lipschitz domains; self-contained for integer s too. The coordinator checked Parts I and II line by line
+  (06:35 UTC): no error found. Audit and two blinds running. If they pass: GREEN (paper needed; credit Dai et al.,
+  Arsenio, Long-Zou). Journal page of the question is 297, not 291.
 - P217: after the write-up, hostile audit (same VM). The coordinator checked the SL(2,C) argument: correct given
   Breuillard-Gamburd Cor. 1.1. Disk: half if (A) passes both gates; the general case is conditional on arXiv:2608.00755.
 - P257: after the write-up, hostile audit. The disk is already half; the text improves from exp(C sqrt E) to E^{3/2}.

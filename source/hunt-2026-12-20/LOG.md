@@ -543,3 +543,7 @@
   targets/h-infinity-alpha/BLIND.md); the audit is still running. P371: CONSTRUCTOR2.md finished (negative answer to
   Bourgain-Lewko Problem 10.5 for every gamma < 1; the construction is credited to Eriksson's paper on Problem 10.4);
   hostile audit started (bc-64eaeadc), blind running.
+- 2026-12-21 22:24 PT: P210 (Bourgain-Brezis Open Problem 2): X2 delivered a self-contained claim for all 0 < s < n
+  and all form degrees (targets/bb-bounded-primitives/CONSTRUCTOR.md): Besov case for non-integer s, Bessel case for
+  integer s. I checked both parts line by line and found no error. Hostile audit started (bc-cb58da79); blind
+  reconstructions running for non-integer s (bc-a99e7468) and integer s (bc-3816e8cc).
