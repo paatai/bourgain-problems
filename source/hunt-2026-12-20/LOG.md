@@ -735,7 +735,7 @@
   partial claim (convergence of the averages for every real theta under a triple logarithm condition; o(log log N) for
   all f in L^2). Audit bc-166eac85, blind bc-ae707714. P284, second paper: audit VALID WITH MINOR FIXES; the writer
   makes the final version.
-- 2026-12-22 04:15 PT: 12:45 UTC. Gates finished: P027 (audit valid with minor fixes, blind reconstructed with the
+- 2026-12-22 04:15 PT: 12:15 UTC. Gates finished: P027 (audit valid with minor fixes, blind reconstructed with the
   exponent 1/2 up to logarithms), P141 (audit valid, blind reconstructed), P128 (audit valid, blind reconstructed;
   question stays open), P003 Theorem B (audit valid with minor fixes; blind running), P032 and P218 (blinds
   reconstructed; audits running). P217: the referee of the whole paper is done (Theorem 1 valid, Theorem 2 valid with
@@ -746,3 +746,10 @@
   files. P306 paper (14 pages) and its new sheet text committed (c60cb02). Literature corrections on the sheets P032,
   P119 (volume number only), P147, P151, P220 (8f05dd1). X2 reports that its three helpers b04, c8, b09 were stopped
   under the usage policy; nothing was relaunched, the scopes stay closed.
+- 2026-12-22 04:43 PT: 12:45 UTC. Blind reconstructions finished: P257 full bound (all three theorems of the task,
+  smooth metrics included), P191 (all parts), P213 for even n. The audits of all three are running. P334: the auditor
+  confirmed the final 17-page paper (VALID, four small recommendations). P032: remark only, the main theorem is in
+  print up to wording. P218: parts 2 and 3 went into both gates; a new writer prepares the paper on parts 1 to 3;
+  exact almost-periodic solutions (the full question) are attacked by the scout and independently by a second
+  constructor on another machine. P412: paper and sheets committed. Papers of P027 and P217 are complete and with
+  their auditors for the last reading; P141, P191, P192 and P257 have first versions.
