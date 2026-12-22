@@ -1219,3 +1219,9 @@
   4 and 8 to 10) and derived every step again: reduction and duality, the kernels k_W, the dyadic decomposition, the
   Lipschitz function on L^1(G), the choice of the grid, the four classes, the compactness lemma, the geometric form.
   No error. One sentence in the Provenance says so. The theorem is still not reconstructed from its statement.
+- 2026-12-22 13:47 PT: The coordinator read both P181/P178 papers from the tools to the proofs of the main theorems
+  and derived every step again (first paper Sections 2 to 7: the bound of the modulus by the potential, the energy
+  near the boundary with the random centre and Hardy's inequality, the differential inequality, repulsion in the mean,
+  the choice of a good radius, the vorticity set that is not isolated, the covering; second paper Sections 2 to 8: the
+  same in all dimensions, the decay lemma, the lower bound for the potential near the vorticity set, the weights, both
+  lower bounds). No error. One sentence in the Provenance of each paper says so.
