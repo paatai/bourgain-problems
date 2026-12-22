@@ -62,23 +62,25 @@ For which maps $\alpha{}$ does the nonlinear Roth bilinear form have the compact
 The catalog's one-line summary of the same question is: For which maps $\alpha{}$ does the nonlinear Roth bilinear form have the compactness property?.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence updated on 22~December 2026.
 
-Pointer in the status table: Durcik--Guo--Roos, TAMS 371 (2019); Gaitan--Lie (2020).
+Pointer in the status table: Joly--M{\'{e}}tivier--Rauch, Ann. of Math. 142 (1995); Durcik--Guo--Roos, TAMS 371 (2019); Gaitan--Lie (2020).
 
 \paragraph{Catalog}
 J. Bourgain, "A nonlinear version of Roth's theorem for sets of positive density in the real line", J. Anal. Math. 50 (1988) 169--181, final remarks (2): "Consider more generally, for $\alpha{}$ a smooth map from $\Re{}$ into itself, the bilinear operator T$_{\alpha{}}$(f,g) = $\int{}$ f(x+$\alpha{}$(y)) g(x+y) $\tau{}$(...)". The question is for which $\alpha{}$ the compactness (Roth-type) property holds.
 \paragraph{Evidence}
 \begin{itemize}
+\item Smooth maps with nonzero web curvature: J.-L. Joly, G. M{\'{e}}tivier, J. Rauch, "Trilinear compensated compactness and nonlinear geometric optics", Ann. of Math. 142 (1995) 121--169. We could not read this paper. We read the announcement, "Compacit{\'{e}} par compensation trilin{\'{e}}aire et optique g{\'{e}}om{\'{e}}trique non lin{\'{e}}aire", S{\'{e}}minaire EDP (Polytechnique) 1993--1994, expos{\'{e}} III. Th{\'{e}}or{\`{e}}me 4.1 there: if the curvature of the 3-web of three pairwise independent vector fields is not zero at a point, then near this point the product of three weakly convergent sequences, each bounded in \(L^2\) together with its derivative along the corresponding field, converges weakly to the product of the limits. For the functions \(f(x+\alpha(y))\), \(g(x+y)\), \(h(x)\) the curvature is \(\pm\kappa'(y)\) with \(\kappa=\alpha''/(\alpha'(\alpha'-1))\). According to M. Christ, arXiv:2007.12753v2, footnote 4, Theorem 2.2.3 of the Annals paper allows the curvature to vanish on a null set, under a stronger hypothesis on the functions.
+\item Remark (ours, unaudited): with a cut-off and a partition of unity, Th{\'{e}}or{\`{e}}me 4.1 gives the compactness property for every smooth \(\alpha\) such that \(\alpha'\notin\{0,1\}\) and \(\kappa'\ne0\) at almost every \(y\) with \(\tau(y)\ne0\). For real-analytic \(\alpha\) this and the resonance obstruction (Proposition 2.2 there) already give the complete answer.
 \item Polynomials: P. Durcik, S. Guo, J. Roos, "A polynomial Roth theorem on the real line", Trans. AMS 371 (2019) 6973--6993, arXiv:1704.01546.
 \item Non-flat smooth curves: A. Gaitan, V. Lie, "The boundedness of the (sub)bilinear maximal function along 'non-flat' smooth curves", arXiv:1903.11002 (J. Fourier Anal. Appl. 2020).
 \item Related smoothing inequalities: M. Christ, P. Durcik, J. Roos, Adv. Math. 390 (2021), arXiv:2008.10140; P. Durcik, J. Roos, "A new proof of an inequality of Bourgain", Math. Res. Lett. 31 (2024), arXiv:2210.01326.
 \item Linear $\alpha{}$ fails (Bourgain's 3-AP counterexample).
 \end{itemize}
 \paragraph{What remains}
-a characterization of the admissible $\alpha{}$, for example curves with flat points or infinitely many degeneracies, and sharp quantitative forms.
+a characterization of the admissible smooth $\alpha{}$, and sharp quantitative forms. By the remark above, isolated flat points do no harm to the compactness; the open case is that \(\kappa'\) vanishes on a set of positive measure (see Section 3).
 \paragraph{Most recent source confirming openness}
-no source states a full characterization. The partial results above cover polynomial and "non-flat" classes only.
+no source states a full characterization for smooth $\alpha{}$. The results above cover polynomials, "non-flat" curves, and smooth maps whose web curvature vanishes only on a null set.
 
 \section{Our progress}
 
@@ -90,7 +92,7 @@ There is a \(C^\infty\) map \(\alpha\) with \(\alpha'\ge2\), affine outside \([0
 
 A sufficient condition: if \(\alpha\in C^2\), \(\alpha'\notin\{0,1\}\) almost everywhere on \(\{\tau\ne0\}\), and \(\kappa=\alpha''/(\alpha'(\alpha'-1))\) has no level set of positive measure there, then (D) holds in Bourgain's \(L^2\) form, and so does (K). The proof bounds \(T_\alpha\) by a four-fold integral after two applications of the Cauchy--Schwarz inequality, integrates by parts where the Jacobian \(J\) of the associated change of variables is not small, and uses the hypothesis on \(\kappa\) to show that \(J\) vanishes only on a null set. The curvature may vanish on a set of positive measure: there is a \(C^\infty\) map with \(0<\alpha'<1\) whose web curvature vanishes to infinite order on a set of measure \(1/2\), for which (D) and (K) hold although no power gain does.
 
-For real-analytic \(\alpha\) the answer is essentially in the literature, though not stated there as an answer to this question: by the work of Christ and Zhou (J. Funct. Anal. 287 (2024)) and of Hsu and Lin, (D) holds exactly when \(\alpha\) is not exceptional. The characterization for smooth \(\alpha\) remains open.
+For real-analytic \(\alpha\) the answer is essentially in the literature, though not stated there as an answer to this question: by the theorem of Joly, M\'etivier and Rauch quoted above, and later by the work of Christ and Zhou (J. Funct. Anal. 287 (2024)) and of Hsu and Lin, (D) holds exactly when \(\alpha\) is not exceptional. The characterization for smooth \(\alpha\) remains open.
 
 The proofs are written up in the paper ``On a question of Bourgain about compactness for nonlinear Roth configurations in the real line'' (22 pages, 2026).
 

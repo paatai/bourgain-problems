@@ -31,7 +31,7 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 | P013 | DPP of C(K,X), L¹(X) for X with DPP | SOLVED (negative) | Talagrand, Israel J. Math. 44 (1983) | – |
 | P014 | ℓ∞(X_n) with DPP ⇒ ℓ∞(X_n*) with DPP? | STILL OPEN | Castillo–González, Acta Univ. Carolin. 35 (1994), Question 1(a) | 2 |
 | P015 | uniqueness of unconditional structure in classes 𝔛_n | SOLVED (negative) | BCLT, Mem. AMS 322 (1985) | – |
-| P018 | finite-dim P_λ spaces uniformly close to ℓ∞^d? | STILL OPEN (famous) | Zippin (small λ); arXiv:2611.19902 (2026) | 1 |
+| P018 | finite-dim P_λ spaces uniformly close to ℓ∞^d? | STILL OPEN (famous) | Zippin (small λ); Tomczak-Jaegermann 1989, Section 33 (unconditional bases); arXiv:2611.19902 (2026) | 1 |
 | P021 | complemented subspaces of H∞: ℓ∞ or H∞? | STILL OPEN | Bourgain, Israel J. Math. 45 (1983) (primarity); arXiv:2605.21711 (2026) | 1 |
 | P022 | α(n) → constant in "H∞ is a Grothendieck space", Thm 3 | UNCLEAR | Bourgain, Studia Math. 75 (1983), Zbl 0533.46035 | 2 |
 | P026 | does min-norm lifting from L¹/H¹₀ preserve Rademacher means? | UNCLEAR | Bourgain, Acta Math. 152 (1984) | 2 |
@@ -45,7 +45,7 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 | P038 | BCLT: unique unconditional basis passes from X to c0(X) | SOLVED (negative) | Casazza–Kalton, arXiv:math/9811145 | – |
 | P039 | BCLT spreading-model problem (Memoir Problem 11.6) | SOLVED (negative; unrefereed) | Albiac–Ansorena, arXiv:2603.07324 (2026) | – |
 | P040 | BCLT Memoir §11 open problems | PARTIALLY SOLVED | Casazza–Kalton 1998; Albiac–Ansorena arXiv:2603.07324 | 2 |
-| P041 | is K(E) needed in log N ≥ βK^{-q}n? | STILL OPEN | Bourgain–Milman, CRAS 300 (1985); Schechtman–Tomczak-Jaegermann 2020 | 2 |
+| P041 | is K(E) needed in log N ≥ βK^{-q}n? | STILL OPEN | Pisier 1981 (Conjecture 5; the case q = 2); Bourgain–Milman, CRAS 300 (1985); Pisier 2014 | 2 |
 | P043 | embeddings into low-dimensional normed spaces | SOLVED | Matoušek, Israel J. Math. 93 (1996); Naor, arXiv:1905.01280 | – |
 | P044 | Euclidean distortion: log n vs log n/log log n | SOLVED | Linial–London–Rabinovich, Combinatorica 15 (1995) | – |
 | P047 | cotype / finite cotype of A(D²)* | STILL OPEN | Bourgain, Israel J. Math. 48 (1984) | 1 |
@@ -164,10 +164,11 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 ### P018 Finite-dimensional P_λ spaces uniformly close to ℓ∞^d? (ZA-014) -- STATUS: STILL OPEN
 - Evidence:
   - Famous (the "P_λ problem"). Bourgain (Israel J. Math. 68 (1989), see P076) restates it as open.
-  - Known only for small λ: Zippin, Israel J. Math. 39 (1981), with the correction in Israel J. Math. 48 (1984).
+  - For all spaces the answer is known only when λ is close to 1: Zippin, Israel J. Math. 39 (1981), with the correction in Israel J. Math. 48 (1984).
+  - For every λ it is positive for spaces with a good unconditional basis: d(E, ℓ∞^{dim E}) ≤ K_G² unc{e_i}³ λ(E)² (Lindenstrauss–Pełczyński 1968), and d(E, ℓ∞^{dim E}) ≤ c(1 + log λ(E))^{7/2} λ(E) for real symmetric spaces (Schütt 1982). See N. Tomczak-Jaegermann, Banach–Mazur Distances and Finite-Dimensional Operator Ideals, Longman 1989, Theorems 33.5 and 33.7; the general question is Problem 33.1 there, "still open". (Corrected 22 December 2026.)
   - arXiv:2611.19902 (Nov 2026) proves "a quantitative stability estimate of order ε^{1/3} when the absolute projection constant is at most 1+ε. This improves Zippin's estimate of order ε^{1/8} in each fixed dimension".
   - Infinite-dimensional relative: Avilés et al. (Adv. Math., separably injective spaces): "it is not known if all injective spaces are isomorphic to 1-injective spaces".
-- What remains: the whole question for λ bounded away from 1.
+- What remains: spaces without a good unconditional basis, for λ bounded away from 1.
 - Searches done:
   - arXiv: P_λ / projection constant / injective finite-dimensional (2 irrelevant hits).
   - zbMATH (23 hits, none relevant).
@@ -293,11 +294,11 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 ### P041 Is the K-convexity constant needed in log N ≥ βK^{-q}n? (ZA-035) -- STATUS: STILL OPEN
 - Evidence:
   - Source: Bourgain–Milman, CRAS 300 (1985), Remarque 2.
-  - WORKER REMARK: dropping K(E) is the exponential-lower-bound form of Pisier's dichotomy problem for finite-cotype spaces. Maurey's argument gives it under K-convexity.
-  - No paper removes K(E). Schechtman–Tomczak-Jaegermann (2020, see P037) treat the general dichotomy as open.
-- What remains: whether log N ≥ β(C, q, C_q(E)) n holds without K(E). Since K(E) ≲ log n, the possible loss is (log n)^q.
+  - The bound without K(E) is Conjecture 5 of G. Pisier, "Remarques sur un résultat non publié de B. Maurey", Séminaire d'analyse fonctionnelle (École Polytechnique) 1980–81, exposé V, p. V.5. For q = 2 it is true (same page), so K(E) is not needed there; this was known before the question was asked. Maurey's argument gives it under K-convexity. (Added 22 December 2026.)
+  - No paper removes K(E) for q > 2. Schechtman–Tomczak-Jaegermann (2020, see P037) treat the general dichotomy as open.
+- What remains: whether log N ≥ β(C, q, C_q(E)) n holds without K(E) when q > 2. Since K(E) ≲ log n, the possible loss is (log n)^q.
 - Searches done: same as P037; zbMATH `ab:cotype & ab:"\ell_\infty^N"`.
-- Most recent source confirming openness: Schechtman–Tomczak-Jaegermann (2020), for the dichotomy framework.
+- Most recent source confirming openness: G. Pisier, Israel J. Math. 203 (2014) 223–273, arXiv:1212.2053, Section 6; for the dichotomy framework also Schechtman–Tomczak-Jaegermann (2020).
 - Attackability: 2.
 
 ### P043 Bourgain's 1985 question on embeddings into low-dimensional normed spaces (LD-028) -- STATUS: SOLVED
@@ -426,7 +427,7 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 
 ### P076 Finite-dimensional P_λ problem (ZB-017) -- STATUS: STILL OPEN
 - Evidence: the same problem as P018. Restated by Bourgain, Israel J. Math. 68 (1989). Most recent partial result: arXiv:2611.19902 (2026), near-1 regime only.
-- What remains: everything beyond λ near 1.
+- What remains: spaces without a good unconditional basis, for λ bounded away from 1 (see P018).
 - Searches done: as P018.
 - Most recent source confirming openness: arXiv:2611.19902 (2026).
 - Attackability: 1.

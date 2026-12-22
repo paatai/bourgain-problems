@@ -69,7 +69,7 @@ Which spaces X between W$^{1,d}$ and BMO admit F = $\Sigma{}$ R$_{j}$ Y$_{j}$ wi
 The catalog's one-line summary of the same question is: Which spaces X between W$^{1,d}$ and BMO admit F = $\Sigma{}$ R$_{j}$ Y$_{j}$ with bounded Y$_{j}$?.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence corrected on 22~December 2026.
 
 Pointer in the status table: Bousquet--Russ--Wang--Yung, arXiv:1709.01762.
 
@@ -77,13 +77,16 @@ Pointer in the status table: Bousquet--Russ--Wang--Yung, arXiv:1709.01762.
 Bourgain--Brezis, JAMS 16 (2003), pp. 395--396: "This raises the question what are the function spaces X, W$^{1,d}$ $\subset{}$ X $\subset{}$ BMO, such that every F $\in{}$ X has a decomposition (1.10) F = $\Sigma{}${}$_{j=1}${}$^{d}$ R$_{j}$ Y$_{j}$ where Y$_{j}$ $\in{}$ L\^{}$\infty{}$ or (assuming the Riesz transforms bounded on X) the stronger property Y$_{j}$ $\in{}$ L\^{}$\infty{}$ $\cap{}$ X."
 \paragraph{Evidence}
 \begin{itemize}
-\item The weak form (Y$_{j}$ $\in{}$ L\^{}$\infty{}$) holds for all of BMO by the Fefferman--Stein decomposition.
+\item The weak form (Y$_{j}$ $\in{}$ L$^{\infty}$) does not hold for all of BMO. The Fefferman--Stein decomposition has an extra term: every F in BMO can be written F = Y$_{0}$ + $\Sigma{}$ R$_{j}$ Y$_{j}$ with Y$_{0}$, \ldots, Y$_{d}$ $\in{}$ L$^{\infty}$ (Bourgain--Brezis, p.~395, (1.9)), and the question is for which X the term Y$_{0}$ can be dropped. For BMO it cannot be dropped. A. Uchiyama, Acta Math. 148 (1982) 215--241, Theorem 1 and Remark 1.2 (necessity after S. Janson, Math. Scand. 41 (1977) 140--152), shows that such a decomposition of BMO(R$^{n}$) needs a rank condition on the symbols. The Riesz transforms without the identity do not satisfy it, because their symbols are odd.
+\item Remark (ours, unaudited): on the torus already F(x) = h(x$_{1}$), with h continuous and its conjugate function unbounded, has no decomposition (1.10) with bounded Y$_{j}$ (average over the other variables). So no X that contains all continuous functions is admissible, even in the weak form.
+\item Weak form, a description by duality: L. Liu, J. Xiao, Appl. Comput. Harmon. Anal. 51 (2021) 17--55 (read as arXiv:1904.03994v2, Theorem 4.4). The sums $\Sigma{}$ R$_{j}$ Y$_{j}$ with Y$_{j}$ $\in{}$ L$^{\infty}$(R$^{n}$) form the space \(I_s([\mathring H^{s,1}_-]^*)\), 0 < s < 1, which contains W$^{1,n}$ for n $\ge{}$ 2. This is the largest X for the weak form; it is not a direct test.
 \item The strong form for X = W$^{1,d}$ is Bourgain--Brezis (2003, 2007).
 \item Critical fractional and Triebel--Lizorkin spaces: P. Bousquet, E. Russ, Y. Wang, P.-L. Yung, arXiv:1709.01762: [abs] "Bourgain and Brezis also asked whether this result can be extended to differential forms with coefficients in the fractional Sobolev space $\dot{W}^{s,p}$ with $sp=d$. We give a positive answer to this question, in the more general context of Triebel-Lizorkin spaces, provided that $d-\kappa{}\leq l\leq d-1$".
 \item A. Cohen, R. DeVore, E. Tadmor, arXiv:2405.12703 (2024): constructive bounded solutions of div u = f in critical spaces.
+\item Strong form, new examples: E. Curc{\u{a}}, arXiv:2604.23158v1 (April 2026, unrefereed), Theorem 2. If div(L$^{\infty}$ $\cap{}$ X) = div X, then the real interpolation spaces (L$^{\infty}$, X)$_{\theta,q}$, 0 < $\theta{}$ < 1, 1 $\le{}$ q < $\infty{}$, have the same property, under mild assumptions on X. These spaces need not contain W$^{1,d}$.
 \end{itemize}
 \paragraph{What remains}
-there is no characterization of the admissible X.
+there is no characterization of the admissible X; for the weak form only the description by duality above.
 
 \section{Our progress}
 No progress yet.

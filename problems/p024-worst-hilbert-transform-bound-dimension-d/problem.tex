@@ -63,22 +63,26 @@ In particular, what is $\sup_{\dim X=d}\sup_{\delta>0}(\delta\log N_\delta)$?"
 \paragraph{Short form recorded in the catalog index.} Worst Hilbert-transform bound in dimension d: what is $\sup_{\dim X=d}\sup_{\delta>0}\delta\log N_\delta$?.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence corrected on 22~December 2026.
 
-Pointer in the status table: Lorist--van Neerven, arXiv:2609.10444 (2026); $\sqrt{}$d upper bound.
+Pointer in the status table: Bourgain, Publ. Math. Orsay 83-01 (1983), expos{\'{e}} 3 (the worst Hilbert-transform constant is at least c d$^{1/3}$); $\sqrt{}$d upper bound.
 
 \paragraph{Catalog}
 J. Bourgain, "Some remarks on Banach spaces in which martingale difference sequences are unconditional", Ark. Mat. 21 (1983) 163--168, p. 167: [pdf] "It might be interesting to determine the worse bound on the Hilbert transform for dim X=d<$\infty{}$. In particular, what is $\sup_{\dim X=d}\sup_{\delta>0}(\delta\log N_\delta)$?"
 \paragraph{Evidence}
 \begin{itemize}
 \item Upper bound: S(d) $\le{}$ $\Vert$H$\Vert${}$_{\infty{},1}$ $\le{}$ C d(X, $\ell{}${}$_{2}${}$^{d}$) $\le{}$ C$\sqrt{}$d (John's theorem).
-\item Lower bound, sharpness of the UMD/Hilbert-transform comparison: E. Lorist, J. van Neerven, arXiv:2609.10444 (Sept 2026, unrefereed): [abs] "we construct explicit $2^n$-dimensional Banach spaces for which the Hilbert transform constant grows like $n$ and the UMD constant like $\sqrt n$, and a second family with the reverse behaviour."
-\item This gives Hilbert-transform constants $\gtrsim{}$ log d in dimension d. It does not determine the worst constant, nor S(d) itself.
-\item The cataloger sketches an unverified lower bound S(d) $\gtrsim{}$ d$^{1/3}$ via approximate-rank factorizations of the half-graph matrix.
+\item Lower bound for the worst Hilbert-transform constant, the first sentence of the question: J. Bourgain, "Sur les sommes de sinus", expos{\'{e}} 3 (1981--1982), Publ. Math. Orsay 83-01 (1983), pp. III.1--III.2. Let \(\alpha_n(H)\) be the largest norm of the Hilbert transform on \(L^2(E)\) for \(\dim E\le n\). The text recalls the question whether \(\alpha_n(H)\le C\log n\) (in its summary: a conjecture of B. Virot), and answers it negatively: "on montrera ici que \(\alpha_n(H)\ge c\,n^{1/3}\)" [we shall show here that \(\alpha_n(H)\ge c\,n^{1/3}\)]. The space E is spanned in \(L^\infty(\mathbb T)\) by n characters, and the proof uses n-term sums of sines with sup norm at most \(c\,n^{2/3}\). This is a statement about the Hilbert transform. S(d) is a different quantity, at most \(\|\mathscr H\|_{\infty,1}\) by the inequality (\(*\)) of the quotation, and the expos{\'{e}} does not mention it.
+\item Remark (ours, unaudited): the same construction, with a larger constant in the choice of the random frequencies, also gives S(d) \(\ge c\,d^{1/3}\), because the translates of the sine sum are separated in the sense of the definition of \(N_\delta\).
+\item\sloppy Sharpness of the UMD/Hilbert-transform comparison: E. Lorist, J. van Neerven, arXiv:2609.10444 (Sept 2026, unrefereed): [abs] "we construct explicit $2^n$-dimensional Banach spaces for which the Hilbert transform constant grows like $n$ and the UMD constant like $\sqrt n$, and a second family with the reverse behaviour."
+\item These spaces give Hilbert-transform constants $\gtrsim{}$ log d in dimension d, less than Bourgain's bound of 1983. They do not determine the worst constant, nor S(d) itself.
+\item M. Fishelson, M. Mohri, arXiv:2610.07740v2 (13 Nov 2026, unrefereed, AI-assisted by its own statement), treat the analogous constant \(\gamma(L,L)\) of the discrete Hilbert matrix for a norm ball L in \(\mathbb R^d\). Theorem 3.4 gives \(\gamma(L,L)\le\pi\sqrt d\) for every L; Theorem E.5 gives an L with \(\gamma(L,L)\ge c\,d^{1/3}\), by Bourgain's sine sums.
+\item Approximate rank of the triangular sign matrix (used under "Our progress"): N. Alon, T. Lee, A. Shraibman, S. Vempala, "The approximate rank of a matrix and its algorithmic applications", Proc. 45th ACM STOC (2013), 675--684, end of Section 2. Its $\varepsilon$-rank is \(\Omega(\log^2n)\) for every fixed \(\varepsilon<0.99\) and \(O(\log^3n/\varepsilon^2)\). With the reduction stated there, the bound \(O(\log^3n)\) gives again S(d) \(\ge c\,d^{1/3}\), and the gap between \(\log^2n\) and \(\log^3n\) is the gap between \(d^{1/2}\) and \(d^{1/3}\).
+\item UMD constants: Y. Qiu, thesis, Paris 2012 (HAL tel-00794951), Proposition 2.31, gives n-dimensional lattices with UMD$_2$ constant at least of order \(n^\theta\), \(\theta=\log(3/2)/\log4\). He credits the result to Bourgain (Math. Nachr. 119 (1984) 41--53; we have not read this paper and do not know its exponent). Question 2.50 asks for the order of growth of the largest UMD constant in dimension n.
 \item The same question (growth of the worst UMD/Hilbert constant in dimension d) is MathOverflow question 401621, which was unanswered when checked during this run.
 \end{itemize}
 \paragraph{Most recent source confirming openness}
-no paper determining the order of S(d), or of the worst d-dimensional Hilbert-transform constant, was found. The latest related work (Lorist--van Neerven 2026) treats only the $\beta{}$ versus $\hbar{}$ comparison.
+no paper determining the order of S(d), or of the worst d-dimensional Hilbert-transform constant, was found. The latest related works are Fishelson--Mohri (November 2026), with the bounds \(c\,d^{1/3}\) and \(C\sqrt d\), and Lorist--van Neerven (September 2026), who treat only the $\beta{}$ versus $\hbar{}$ comparison.
 
 \section{Our progress}
 \textbf{Label: verified (passed hostile audit and blind reconstruction).}
@@ -89,7 +93,7 @@ Let \(S(d)=\sup_{\dim X=d}\sup_{\delta>0}\delta\log N_\delta(X)\), the supremum 
 \]
 The lower bound comes from subspaces of \(\ell_\infty^n\) built from low-rank approximations of the triangular sign pattern. The upper bound is an explicit form of the order \(\sqrt d\), which is implicit in Bourgain's paper via John's theorem.
 
-The exact exponent remains open; it lies between \(1/3\) and \(1/2\), and it is tied to the approximate rank of the triangular \(0/1\) matrix \(\Delta_n\): \(T(d-1)\le S(d)\le4\,T(d+1)\) for \(d\ge2\), where \(T(d)\) is the supremum of \((1-2\varepsilon)\log n\) over \(n\ge2\) and \(0<\varepsilon<\tfrac12\) with \(\operatorname{rank}_\varepsilon(\Delta_n)\le d\). As consequences, the worst Hilbert-transform constant and the worst UMD constant of \(d\)-dimensional spaces grow at least like a constant times \(d^{1/3}\), improving the exponents (about \(0.146\) and \(0.29\)) that follow from Qiu's lattices, and the one-sided constants of Garling are not polylogarithmic in \(d\), already for Paley--Walsh martingales.
+The exact exponent remains open; it lies between \(1/3\) and \(1/2\), and it is tied to the approximate rank of the triangular \(0/1\) matrix \(\Delta_n\): \(T(d-1)\le S(d)\le4\,T(d+1)\) for \(d\ge2\), where \(T(d)\) is the supremum of \((1-2\varepsilon)\log n\) over \(n\ge2\) and \(0<\varepsilon<\tfrac12\) with \(\operatorname{rank}_\varepsilon(\Delta_n)\le d\). As consequences, the worst UMD constant of \(d\)-dimensional spaces grows at least like a constant times \(d^{1/3}\), improving the exponent (about \(0.29\)) that follows from Qiu's lattices, and the one-sided constants of Garling are not polylogarithmic in \(d\), already for Paley--Walsh martingales. The lower bound \(c\,d^{1/3}\) for the worst Hilbert-transform constant also follows, but it is not new: it is Bourgain's theorem of 1983 quoted above.
 
 The proof is written up in the paper ``The worst Hilbert transform in dimension \(d\) and the approximate rank of the triangular matrix'' (15 pages, 2026).
 

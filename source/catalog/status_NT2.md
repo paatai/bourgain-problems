@@ -29,7 +29,7 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
 | P297 | Which (d, nu) admit relations for every sigma | PARTIALLY SOLVED | Drungilas-Dubickas, Axioms 15 (2026) 765 | 4 |
 | P298 | Karatsuba's short Kloosterman claim | STILL OPEN | Bourgain-Garaev arXiv:1211.4184 | 1 |
 | P299 | PNT for monotone Boolean functions | STILL OPEN | targets/monotone-pnt/STATUS.md | 5 |
-| P301 | Schroedinger observability on T^n, L^infty potential | STILL OPEN | Burq-Zhu arXiv:2509.23965 | 1 |
+| P301 | Schroedinger observability on T^n, L^infty potential | STILL OPEN; revised 22 December 2026: PARTIALLY SOLVED | Bourgain, LNM 2116 (2014) 97-105 (n = 3); Burq-Zhu arXiv:2509.23965 | 1 |
 | P303 | Eigenvalue doubling, 2D quantum walks | STILL OPEN | targets/candidates/qw_doubling/SCOUT.md | 2 |
 | P304 | Angular equidistribution vs nodal count on T^2 | STILL OPEN | Buckley-Wigman arXiv:1511.04382 | 2 |
 | P305 | Subexponential bound for unit equations | STILL OPEN | Evertse-Gyory-Stewart arXiv:1806.00355 | 1 |
@@ -72,7 +72,7 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
 | P388 | Optimal Parsell-Vinogradov mean values | SOLVED | Guo-Zhang arXiv:1804.02488; Guo-Zorin-Kranich arXiv:1811.02207 | n/a |
 | P389 | Quantitative Oppenheim, one-parameter diagonal | STILL OPEN | Bourgain arXiv:1604.02087 | 3 |
 | P390 | Small gaps for alpha m^2+n^2, all quadratic alpha | SOLVED | Carmon arXiv:1612.00382 (Israel J. Math. 223 (2017)) | n/a |
-| P391 | Arbitrarily large gaps for Diophantine alpha | STILL OPEN | Aistleitner-Blomer-Radziwill arXiv:1809.07881 | 2 |
+| P391 | Arbitrarily large gaps for Diophantine alpha | STILL OPEN | Aistleitner-Blomer-Radziwill arXiv:1809.07881; Altman-Chase arXiv:2210.17466 | 2 |
 | P393 | Linnik's conjecture for shrinking regions | STILL OPEN | Humphries-Radziwill arXiv:1910.01360; Burrin-Groebner arXiv:2502.17678 | 1 |
 | P394 | Gaps between sums of two squares << n^eps | STILL OPEN | Kalmynin-Konyagin arXiv:1906.09100 | 1 |
 | P395 | Sharp exponent, Bourgain-Chang nonlinear Roth | STILL OPEN | Lewko arXiv:2604.27501 (delta = 1/4) | 3 |
@@ -143,6 +143,9 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
 - Attackability: 1.
 
 ### P292 Further improvement of the uniform resolvent region on the flat torus (AX1-074) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: the "best known" region below is out of date. Best known: abs(mu) >= lambda^{-1/2+kappa}
+  for n = 3 (Germain, Rydin Myerson, Pezzi, arXiv:2508.05573, with the criterion of Bourgain, Shao, Sogge, Yao) and
+  abs(mu) >= lambda^{-(3n-4)/(5n-4)+kappa} for n >= 4 (Germain, Rydin Myerson, arXiv:2104.13274); see the sheet.
 - Evidence:
   - Bourgain-Shao-Sogge-Yao, arXiv:1204.3927: exponent eps_n -> 0.
   - Hickman, arXiv:1907.08131: uniform resolvent bound on T^n for every n >= 3 in the region
@@ -235,9 +238,13 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
   open, and no later paper proves or disproves it.
 - Attackability: 5 (active target; candidate proof under audit).
 
-### P301 Observability for Schroedinger on T^n, n >= 3, with L^infty potential (AX2-001, LD-040) -- STATUS: STILL OPEN
+### P301 Observability for Schroedinger on T^n, n >= 3, with L^infty potential (AX2-001, LD-040) -- STATUS: STILL OPEN; revised 22 December 2026: PARTIALLY SOLVED
 - Evidence:
   - Bourgain-Burq-Zworski (JEMS 2013): T^2 with V in L^2.
+  - Added 22 December 2026: n = 3 was solved by J. Bourgain, "On the control problem for Schrödinger operators on
+    tori", Lecture Notes in Math. 2116, Springer 2014, 97-105 (abstract: "three dimensional torus with a bounded
+    spatially dependent potential"; quoted with these hypotheses in Burq-Zhu, Section 1.5). Open: n >= 4 for general
+    bounded V.
   - Burq-Zhu, arXiv:2509.23965 (2025): reduce the conjecture to integrability bounds for free waves and prove it on
     T^1.
   - Le Balc'h-Yu, arXiv:2605.02480, v3 (Sep 2026): the claimed potential result was withdrawn.
@@ -713,7 +720,8 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
   - Aistleitner-Blomer-Radziwill, arXiv:1809.07881: for almost all flat tori, infinitely many gaps at least 2.006
     times the mean. This is neither arbitrarily large nor for explicit alpha.
   - Lindenstrauss-Mohammadi-Wang, arXiv:2305.18261: Poisson pair correlation with a rate for explicit Diophantine
-    tori, which does not give large gaps.
+    tori.
+  - Corrected 22 December 2026 (the entry said that pair correlation does not give large gaps): for every Diophantine alpha the values alpha m^2 + n^2 have Poisson pair correlation (Eskin-Margulis-Mozes, Ann. of Math. 161 (2005), 679-725, Theorem 1.7), and this gives infinitely many gaps longer than 3/2 + 10^{-9} times the mean (Altman-Chase, Combin. Probab. Comput. 34 (2025), 283-297, arXiv:2210.17466, Theorem 1). The result 2.006 above is for almost all forms alpha_1 m^2 + alpha_2 mn + alpha_3 n^2 and says nothing about the rectangular forms.
   - Blomer-Radziwill, arXiv:2108.11162: small gaps.
 - Searches done: S2 citers of arXiv:1604.02413 (26); abstracts of the three papers above.
 - Most recent source confirming openness: no source proves arbitrarily large gaps for any explicit alpha. ABR 2018

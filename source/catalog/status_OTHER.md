@@ -25,7 +25,7 @@ Counts: SOLVED 33, PARTIALLY SOLVED 14, STILL OPEN 16, UNCLEAR 2, EXCLUDED-OWNER
 | P067 | Milman's averaged norm: Euclidean up to log n? | PARTIALLY SOLVED | Gluskin-Milman, LNM 1850 (2004) (lower bound); Skarmogiannis arXiv:2208.06365 with 2025-26 isotropic M-bounds (upper bound, worker's combination) | 3 |
 | P086 | long APs in A+A': the exponent | PARTIALLY SOLVED | Green, GAFA 12 (2002) (exponent 1/2); Ruzsa, Acta Arith. 60 (1991) (at most 2/3) | 1 |
 | P112 | uniform L^p bounds for toral eigenfunctions | PARTIALLY SOLVED | Xie-Zhang arXiv:2610.37423 (T^2, p < 6; unrefereed) | 2 |
-| P113 | Bourgain's discrete restriction conjecture on T^n, n >= 3 | PARTIALLY SOLVED | Bourgain-Demeter 2013/2015; Pezzi arXiv:2603.10927 | 1 |
+| P113 | Bourgain's discrete restriction conjecture on T^n, n >= 3 | PARTIALLY SOLVED | Bourgain-Demeter 2013/2015; Cook-Hughes-Palsson 2023; Pezzi arXiv:2603.10927 | 1 |
 | P133 | mass quantization for L^2-critical NLS; stability of Bourgain-Wang solutions | PARTIALLY SOLVED | Krieger-Schlag, JEMS 11 (2009); Merle-Raphael-Szeftel, Amer. J. Math. 135 (2013) | 1 |
 | P134 | sum-free subsets beyond abs(B)/3 | SOLVED | Bedert arXiv:2502.08624 (2025 preprint) | n/a |
 | P140 | Wick ordering substitute for abs(phi)^p, p not even | UNCLEAR | imprecise; Gubinelli-Koch-Oh arXiv:1703.05461, Oh-Okamoto-Robert arXiv:1905.06278 | 2 |
@@ -203,8 +203,11 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
 
 ### P113 Bourgain's discrete restriction conjecture on T^n, n >= 3 (ZB-048, LD-005, PL-038, AX1-075, AX2-028) -- STATUS: PARTIALLY SOLVED
 - Evidence: Proved with N^eps loss for p >= 2(n-1)/(n-3), n >= 4 (Bourgain-Demeter decoupling 2015 combined with
-  Bourgain-Demeter, Illinois J. Math. 57 (2013), arXiv:1205.2414, p >= 2n/(n-3)); loss removed for p > 2d/(d-4),
-  d >= 5 (D. Pezzi, arXiv:2603.10927, 2026; logarithmic loss in a larger range). Pezzi (2026): "Combining the results
+  Bourgain-Demeter, Illinois J. Math. 57 (2013), arXiv:1205.2414, p >= 2n/(n-3)). Without loss, for large p and n >= 5:
+  first Cook-Hughes-Palsson, Proc. Edinburgh Math. Soc. 66 (2023) 923-939 (arXiv:2004.02301; numbers of the journal), Theorem 1, for the sphere
+  p > 2 + 192/(n-4); with the better error bound of their Section 1.1 their proof gives p > 2n/(n-4) (our reading). This
+  range is also the theorem of D. Pezzi, arXiv:2603.10927v2 (2026), Theorem 1.2, unrefereed (logarithmic loss in a larger
+  range; the preprint does not cite the earlier result). Pezzi (2026): "Combining the results
   of these two papers yields the conjecture with loss when p >= 2(d-1)/(d-3)." T^3: only interpolation-type
   improvements (Mudgal) beyond the trivial p = 4 / p = infinity bounds.
 - What remains: the critical bound M_{p_c} << N^eps, p_c = 2n/(n-2), for every n >= 3; the range
@@ -625,6 +628,9 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
   natural random models fail).
 
 ### P291 Dos Santos Ferreira-Kenig-Salo question: uniform L^{2n/(n+2)} -> L^{2n/(n-2)} resolvent bounds on |Im zeta| >= delta (AX1-073) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: the best known region for flat tori is now the one on the sheet of P292: abs(mu) >=
+  lambda^{-1/2+kappa} for n = 3 (arXiv:2508.05573) and abs(mu) >= lambda^{-(3n-4)/(5n-4)+kappa} for n >= 4
+  (arXiv:2104.13274).
 - Evidence: negative for the round sphere and Zoll manifolds: Bourgain-Shao-Sogge-Yao, Comm. Math. Phys. 333
   (2015) 1483-1527, arXiv:1204.3927, Thm 1.1; a positive answer for any (M,g) would need N(lambda + 1/lambda) -
   N(lambda - 1/lambda) = O(lambda^{n-2}), "an almost impossibly strong condition". Flat tori, best known: J. Hickman,

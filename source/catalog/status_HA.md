@@ -25,11 +25,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 | P017 | Type p > 1 and distance to Hilbert space | STILL OPEN | Milman–Wolfson, Israel J. Math. 29 (1978) (qualitative only) | 1 |
 | P020 | Sine-sum problem (Bohr; "Bourgain–Konyagin") | PARTIALLY SOLVED | X. Hu, arXiv:2612.02554 (2026): N^{4/7−o(1)}; exact order open | 3 |
 | P023 | Sidon sets = finite unions of quasi-independent sets? | PARTIALLY SOLVED | Lewko, arXiv:2606.06669 (2026): bounded torsion; ℤ open | 1 |
-| P024 | Worst Hilbert-transform bound in dimension d | STILL OPEN | Lorist–van Neerven, arXiv:2609.10444 (2026); √d upper bound | 4 |
+| P024 | Worst Hilbert-transform bound in dimension d | STILL OPEN | Bourgain, Publ. Math. Orsay 83-01 (1983), exposé 3 (Hilbert-transform constant at least c d^{1/3}); √d upper bound | 4 |
 | P025 | C_Λ failing the Dunford–Pettis property | STILL OPEN | Castillo–González (1994), Question 3 | 2 |
 | P028 | Converse of Bourgain's sign-sequence theorem for Sidon sets | STILL OPEN | Pisier review (1984/85); no later work | 3 |
 | P032 | Grothendieck property of U* | STILL OPEN | Saccone, JFA 148 (1997); no answer for U* | 2 |
-| P034 | Pigno–Saeki problem: A(Λ) = B₀(Λ) forces Sidon? | STILL OPEN | Graham–McGehee (1979); Bourgain (1984–85) | 1 |
+| P034 | Pigno–Saeki problem: A(Λ) = B₀(Λ) forces Sidon? | STILL OPEN | Pigno–Saeki (1975); Graham–McGehee (1979); Bourgain (1984–85); Ramsey (1996) | 1 |
 | P036 | Sidon sets in the dual of ∏ℤ(4) | SOLVED (claimed; unrefereed) | Lewko, arXiv:2606.06669 (2026), Thm 1.1 | n/a |
 | P045 | Weights Δ₁ admitting the bidisc projection | UNCLEAR | no precise statement; no follow-up found | n/a |
 | P046 | ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection | STILL OPEN | Kislyakov, AIF 38 (1988) (open for 𝕋³) | 2 |
@@ -38,7 +38,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 | P054 | Dimension-free maximal bounds for all symmetric convex bodies, 1 < p ≤ 3/2 | STILL OPEN | BMSW arXiv:1812.00153; Niksiński arXiv:2608.17302 (2026) | 2 |
 | P056 | Chowla's cosine problem | PARTIALLY SOLVED | Bedert arXiv:2509.05260 (n^{1/5}); Yip arXiv:2610.01657 | 2 |
 | P059 | Dichotomy conjecture for restriction algebras | STILL OPEN | Kahane–Katznelson, C. R. 345 (2007) | 1 |
-| P063 | Nonlinear Roth on the real line: which maps α? | PARTIALLY SOLVED | Durcik–Guo–Roos, TAMS 371 (2019); Gaitan–Lie (2020) | 3 |
+| P063 | Nonlinear Roth on the real line: which maps α? | PARTIALLY SOLVED | Joly–Métivier–Rauch, Ann. of Math. 142 (1995); Durcik–Guo–Roos, TAMS 371 (2019); Gaitan–Lie (2020) | 3 |
 | P064 | Wiener–Wintner theorem for arithmetic sets (squares) | PARTIALLY SOLVED (claimed for primes; squares open) | Fornal et al., arXiv:2601.10459 (primes); BJT arXiv:2601.03999 | 2 |
 | P072 | Differentiation along C^∞ vector fields (Zygmund/Stein problem) | STILL OPEN | L. Zhang, arXiv:2605.04394v3 (2026) | 1 |
 | P073 | Open-problem list in "Almost sure convergence in ergodic theory" | UNCLEAR | problem list not obtained | n/a |
@@ -48,7 +48,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 | P083 | Bourgain's multi-frequency lemma: sharp K-dependence | STILL OPEN | Demeter RMI 26 (2010) (log^{1/4} lower bd); JFAA (2026) | 4 |
 | P084 | Bourgain–Wolff boundary unique continuation, smooth case | SOLVED (negative; claimed, unrefereed) | Qin–Zhan, arXiv:2608.01683 (2026) | n/a |
 | P085 | Double recurrence a.e. for two commuting transformations | SOLVED (claimed; unrefereed) | Guo–Xiao–Zhang, arXiv:2610.26388 (2026) | n/a |
-| P087 | Absolute continuity of Bernoulli convolutions | PARTIALLY SOLVED | Solomyak (1995); Kittle–Kogler arXiv:2611.17277 (2026) | 1 |
+| P087 | Absolute continuity of Bernoulli convolutions | PARTIALLY SOLVED | Solomyak (1995); Kittle–Kogler arXiv:2611.17277 (2026); Cheng–Fang–Ma–Zhang arXiv:2610.12072 and arXiv:2612.33422 (2026) | 1 |
 | P090 | General conditions for L²-maximal inequalities for multiplier sequences | UNCLEAR | programmatic (Bourgain entropy criterion, 1988) | n/a |
 | P091 | Kakeya conjectures (set and maximal) | SOLVED (claimed; unrefereed in general; R³ set case by Wang–Zahl 2025) | Wang–Zahl arXiv:2502.17655 (R³); Oct 2026 manuscript, Cor 9.1 | n/a |
 | P093 | Nikodym sets and the radial multiplier fact | SOLVED (claimed; unrefereed) for the Nikodym conjecture; radial-multiplier fact (5.5) not checked | Oct 2026 manuscript, (9.7) | n/a |
@@ -99,7 +99,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 | P421 | Small-scale case: can the Krawtchouk-type bound (eq:123) give ℓ^p, p < 2? | SOLVED (superseded; claimed in three independent unrefereed 2026 preprints) | Mao 2609.10083; Jin–Su 2609.08433; HNW 2609.10763 | n/a |
 | P424 | Bourgain–Demeter–Kemp Conjecture 9: ℓ⁴ decoupling for arbitrary real-analytic surfaces in R³ | SOLVED | Li–Yang, Amer. J. Math. 147 (2025) | n/a |
 | P425 | Decoupling the cone in R³ into square-like caps for 2 ≤ p ≤ 4 | SOLVED | Guth–Maldague, arXiv:2206.01093 (small caps) | n/a |
-| P426 | Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) | STILL OPEN (partial progress) | KMPWW arXiv:2411.09478v4; Guo–Xiao–Zhang arXiv:2610.26388 | 1 |
+| P426 | Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) | STILL OPEN (partial progress); revised 22 December 2026: PARTIALLY SOLVED (part claimed) | Ionescu–Magyar–Mirek–Szarek arXiv:2612.30203; Paik–Shmalo, Zenodo 25243773; KMPWW arXiv:2411.09478v4; Guo–Xiao–Zhang arXiv:2610.26388 | 1 |
 | P427 | Multi-parameter linear polynomial averages: Conjecture con:1, and characterize the good polynomials | SOLVED (claimed; unrefereed) | Hejna-Łyżwa et al., arXiv:2607.18160 (2026) | n/a |
 
 ---
@@ -158,8 +158,9 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Catalog: J. Bourgain, "Some remarks on Banach spaces in which martingale difference sequences are unconditional", Ark. Mat. 21 (1983) 163–168, p. 167: [pdf] "It might be interesting to determine the worse bound on the Hilbert transform for dim X=d<∞. In particular, what is $\sup_{\dim X=d}\sup_{\delta>0}(\delta\log N_\delta)$?"
 - Evidence:
   - Upper bound: S(d) ≤ ‖H‖_{∞,1} ≤ C d(X, ℓ₂^d) ≤ C√d (John's theorem).
-  - Lower bound, sharpness of the UMD/Hilbert-transform comparison: E. Lorist, J. van Neerven, arXiv:2609.10444 (Sept 2026, unrefereed): [abs] "we construct explicit $2^n$-dimensional Banach spaces for which the Hilbert transform constant grows like $n$ and the UMD constant like $\sqrt n$, and a second family with the reverse behaviour."
-  - This gives Hilbert-transform constants ≳ log d in dimension d. It does not determine the worst constant, nor S(d) itself.
+  - Lower bound for the worst Hilbert-transform constant (added 22 December 2026): J. Bourgain, "Sur les sommes de sinus", exposé 3, Publ. Math. Orsay 83-01 (1983), pp. III.1–III.2, proves α_n(H) ≥ c n^{1/3}, where α_n(H) is the largest norm of the Hilbert transform on L²(E) for dim E ≤ n. S(d) is a different, smaller quantity.
+  - Sharpness of the UMD/Hilbert-transform comparison: E. Lorist, J. van Neerven, arXiv:2609.10444 (Sept 2026, unrefereed): [abs] "we construct explicit $2^n$-dimensional Banach spaces for which the Hilbert transform constant grows like $n$ and the UMD constant like $\sqrt n$, and a second family with the reverse behaviour."
+  - These spaces give Hilbert-transform constants ≳ log d in dimension d, less than Bourgain's bound of 1983. They do not determine the worst constant, nor S(d) itself.
   - The cataloger sketches an unverified lower bound S(d) ≳ d^{1/3} via approximate-rank factorizations of the half-graph matrix.
   - The same question (growth of the worst UMD/Hilbert constant in dimension d) is MathOverflow question 401621, which was unanswered when checked during this run.
 - Searches done: arXiv API `abs:"Hilbert transform" AND abs:UMD AND abs:dimensional AND abs:constant` (1 hits; first listed: 2609.10444); arXiv API `abs:UMD AND abs:"finite-dimensional" AND abs:growth` (0 hits); an earlier WebSearch in this run on the worst Hilbert-transform/UMD constant of d-dimensional spaces (query string not logged) located MathOverflow question 401621 and the Lorist–van Neerven preprint.
@@ -201,11 +202,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 
 - Catalog: J. Bourgain, "Subspaces of ℓ^∞_N, arithmetical diameter and Sidon sets", LNM 1153 (1985) 96–127 (IHES/M/85/11), last section: [pdf] "In the last section of the paper, some partial results to the A(Λ) = Bo(A) problem are presented. ... This problem may be seen as a strong version of the "tilde problem"".
 - Evidence:
-  - Graham–McGehee, "Unsolved Problems" chapter (Essays in Commutative Harmonic Analysis, 1979), via the search snippet: [pdf] "Pigno and Saeki [1] have a curious characterization ofthe sets E such that A(E) ~ BiE)."
+  - The question was asked by L. Pigno and S. Saeki, "Fourier-Stieltjes transforms which vanish at infinity", Math. Z. 141 (1975) 83–91, p. 91: "We do not know whether or not property (α) characterizes Sidon sets if G is compact" ((α) is A(E) = B₀(E); every Sidon set has it, p. 90). C. C. Graham, O. C. McGehee, Essays in Commutative Harmonic Analysis (1979), Chapter 13: "Perhaps A(E) = C_o(E) whenever A(E) = B_o(E)." (Corrected 22 December 2026: the sentence quoted here before, on a "curious characterization", concerns another paper of Pigno and Saeki and another class of sets.)
   - Bourgain's partial results (1984, 1985) stand.
   - No later resolution was found.
 - Searches done: arXiv API `abs:Sidon AND abs:"Fourier-Stieltjes" AND abs:restriction AND abs:algebra` (0 hits); arXiv API `abs:Pigno AND abs:Saeki` (0 hits); WebSearch "Pigno Saeki problem A(E)=B_0(E) Sidon set open problem Fourier algebra restriction" (finds Pigno–Saeki 1973–74, Graham–McGehee's unsolved problems, and Ramsey 1995 on Sidon versus I₀ sets).
-- Most recent source confirming openness: no recent explicit statement was found; open by default.
+- Most recent source confirming openness: L. T. Ramsey, "Comparisons of Sidon and I₀ sets", Colloq. Math. 70 (1996) 103–132, remark after Proposition 5.
 - Attackability: 1. This is a thin-set problem close to the dichotomy and tilde problems, which have resisted for 50 years.
 
 ### P036 Sidon sets in the dual of ∏ℤ(4) (ZA-033) -- STATUS: SOLVED (claimed; unrefereed)
@@ -293,9 +294,10 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
   - Non-flat smooth curves: A. Gaitan, V. Lie, "The boundedness of the (sub)bilinear maximal function along 'non-flat' smooth curves", arXiv:1903.11002 (J. Fourier Anal. Appl. 2020).
   - Related smoothing inequalities: M. Christ, P. Durcik, J. Roos, Adv. Math. 390 (2021), arXiv:2008.10140; P. Durcik, J. Roos, "A new proof of an inequality of Bourgain", Math. Res. Lett. 31 (2024), arXiv:2210.01326.
   - Linear α fails (Bourgain's 3-AP counterexample).
-- What remains: a characterization of the admissible α, for example curves with flat points or infinitely many degeneracies, and sharp quantitative forms.
+  - Smooth α with nonzero web curvature (added 22 December 2026): J.-L. Joly, G. Métivier, J. Rauch, "Trilinear compensated compactness and nonlinear geometric optics", Ann. of Math. 142 (1995) 121–169 (not read; announcement: Séminaire EDP (Polytechnique) 1993–1994, exposé III, Théorème 4.1). With a cut-off and a partition of unity (own remark, unaudited) it gives the compactness for every smooth α with α' ∉ {0, 1} and κ' ≠ 0 almost everywhere, κ = α''/(α'(α'−1)); for real-analytic α this answers the question.
+- What remains: a characterization of the admissible smooth α (the open case is that κ' vanishes on a set of positive measure), and sharp quantitative forms.
 - Searches done: arXiv API `abs:"nonlinear Roth" AND abs:"positive density"` (0 hits); arXiv API `abs:Roth AND abs:curves AND abs:"positive density" AND abs:real` (0 hits); arXiv `ti:"Roth" AND ti:"real line"` (1 hit: 1704.01546); arXiv `au:Durcik AND au:Roos`.
-- Most recent source confirming openness: no source states a full characterization. The partial results above cover polynomial and "non-flat" classes only.
+- Most recent source confirming openness: no source states a full characterization for smooth α.
 - Attackability: 3. Specific borderline classes (for example α(y) = y log y-type, or curves with a single flat point) are concrete and checkable with the existing smoothing-inequality machinery.
 
 ### P064 Wiener–Wintner theorem for arithmetic sets (squares) (ZB-007) -- STATUS: PARTIALLY SOLVED (claimed for primes; squares open)
@@ -386,7 +388,8 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
   - S. Kittle, C. Kogler, arXiv:2611.17277 (Nov 2026), §1: [TeX] "Another important result is due to Shmerkin \cite{Shm19}*{Theorem~1.3}, who showed that $\nu_\lambda$ has a density in $L^p$ for every finite $p>1$ and all parameters $\lambda\in(1/2,1)$ outside a set of Hausdorff dimension zero."
   - Explicit parameters: Varjú (JAMS 2019) and Kittle–Kogler (2025), as recorded in the same paper: [TeX] "There was no progress on understanding absolute continuity for explicit $\lambda$ until Varjú \cite{Var19} proved in 2019 that $\nu_{\lambda}$ is absolutely continuous if $\lambda > 1 - c\min\{\log M_{\lambda}, (\log M_{\lambda})^{-2}\}$".
   - Kittle–Kogler 2026 give the first explicit non-Garsia examples with continuous density.
-- What remains: the full characterization, for example whether Pisot reciprocals are the only singular parameters, and whether every rational ξ ∈ (1/2, 1) gives an absolutely continuous measure.
+  - Claimed since then (added 22 December 2026; all unrefereed): the reciprocals of the two quartic Salem numbers in (1, 2) are singular parameters, so Pisot reciprocals are not the only ones (Cheng–Fang–Ma–Zhang, arXiv:2610.12072v2, Theorem 1.1); every rational ξ ∈ (1/2, 1) gives an absolutely continuous measure (the same authors, arXiv:2612.33422v1, Corollary C); ξ = 3^{-1/2} and ξ = 3^{-1/4} give absolutely continuous measures (Jiang–Xi, arXiv:2612.30267v1, Corollary 3.4).
+- What remains: a characterization of the singular parameters, for example Salem numbers of degree at least 6.
 - Searches done: none run here; this is a famous problem, and the key citations come from the Kittle–Kogler introduction.
 - Most recent source confirming openness: Kittle–Kogler, arXiv:2611.17277 (Nov 2026). It establishes only explicit examples, and its survey of results stops short of a characterization.
 - Attackability: 1. This is a famous problem.
@@ -481,7 +484,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 ### P121 Cone multipliers: for which surfaces is (μ*μ)^∧ ρ in L^p, p < 2? (ZB-055) -- STATUS: UNCLEAR (programmatic)
 
 - Catalog: J. Bourgain, "Estimates for cone multipliers", Oper. Theory Adv. Appl. 77 (1995) 41–60: "This fact and especially an understanding for what surfaces this phenomenon holds, seems of independent interest."
-- Evidence: the phenomenon (L^p bounds for (μ*μ)^∧, p < 2, away from the surface) is what bilinear restriction theory quantifies. Key works: Tao–Vargas–Vega (JAMS 1998); Wolff (Ann. of Math. 2001, cone); Tao (GAFA 2003, paraboloid); Lee and Vargas for general surfaces with transversality. These give sharp bilinear L^p bounds, p > (n+3)/(n+1), for surfaces with suitable curvature and transversality.
+- Evidence: the phenomenon (L^p bounds for (μ*μ)^∧, p < 2, away from the surface) is what bilinear restriction theory quantifies. Key works: Tao–Vargas–Vega (JAMS 1998); Wolff (Ann. of Math. 2001, cone); Tao (GAFA 2003, paraboloid); Lee and Vargas for general surfaces with transversality. These give sharp bilinear L^p bounds, p > (n+3)/(n+1), for surfaces with suitable curvature and transversality. A sufficient condition for general hypersurfaces (transversality and a condition on the shape operators): I. Bejenaru, IMRN 2017, 7109–7147, arXiv:1601.01000, Theorem 1.1 (added 22 December 2026). In the formula of the question ρ must multiply μ*μ before the Fourier transform is taken.
 - Searches done: arXiv API `abs:"cone multipliers" AND abs:convolution` (2 hits; first listed: 2511.05243, 2202.13584); arXiv API `abs:"bilinear restriction" AND abs:cone` (6 hits; first listed: 2208.02911, 2106.15619, 2005.10944).
 - Why UNCLEAR: the question is an invitation to understand a phenomenon rather than a precise statement. It is largely answered by bilinear restriction theory for curved and conical surfaces.
 - Attackability: n/a.
@@ -538,10 +541,12 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 
 - Catalog: Bourgain–Brezis, JAMS 16 (2003), pp. 395–396: "This raises the question what are the function spaces X, W^{1,d} ⊂ X ⊂ BMO, such that every F ∈ X has a decomposition (1.10) F = Σ_{j=1}^d R_j Y_j where Y_j ∈ L^∞ or (assuming the Riesz transforms bounded on X) the stronger property Y_j ∈ L^∞ ∩ X."
 - Evidence:
-  - The weak form (Y_j ∈ L^∞) holds for all of BMO by the Fefferman–Stein decomposition.
+  - The weak form (Y_j ∈ L^∞) does not hold for all of BMO (corrected 22 December 2026). The Fefferman–Stein decomposition has an extra bounded term Y_0 (Bourgain–Brezis, p. 395, (1.9)), and for BMO it cannot be dropped: Uchiyama, Acta Math. 148 (1982) 215–241, Theorem 1 and Remark 1.2 (after Janson, Math. Scand. 41 (1977) 140–152); the symbols of the Riesz transforms are odd, so his rank condition fails without the identity.
+  - Weak form, description by duality: Liu–Xiao, Appl. Comput. Harmon. Anal. 51 (2021) 17–55 (arXiv:1904.03994v2, Theorem 4.4).
   - The strong form for X = W^{1,d} is Bourgain–Brezis (2003, 2007).
   - Critical fractional and Triebel–Lizorkin spaces: P. Bousquet, E. Russ, Y. Wang, P.-L. Yung, arXiv:1709.01762: [abs] "Bourgain and Brezis also asked whether this result can be extended to differential forms with coefficients in the fractional Sobolev space $\dot{W}^{s,p}$ with $sp=d$. We give a positive answer to this question, in the more general context of Triebel-Lizorkin spaces, provided that $d-κ\leq l\leq d-1$".
   - A. Cohen, R. DeVore, E. Tadmor, arXiv:2405.12703 (2024): constructive bounded solutions of div u = f in critical spaces.
+  - Strong form, new examples by real interpolation: E. Curcă, arXiv:2604.23158v1 (2026, unrefereed), Theorem 2.
 - What remains: there is no characterization of the admissible X.
 - Searches done: arXiv API `abs:"div Y" AND abs:Bourgain AND abs:Brezis` (1 hits; first listed: 2405.12703); arXiv API `abs:"Riesz transforms" AND abs:"L^\infty" AND abs:BMO AND abs:decomposition` (3 hits; first listed: 2611.36081, 1904.03994, 1505.04375).
 - Attackability: 2. The question is programmatic. A specific new X (for example a Lorentz–Sobolev or Besov space) might be checkable, but no such target has been identified.
@@ -852,12 +857,13 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Searches done: arXiv API `abs:"small cap decoupling" AND abs:cone` (3 hits; first listed: 2305.00125, 2206.01093, 1908.09166); arXiv API `abs:decoupling AND abs:cone AND abs:"square-like"` (1 hits; first listed: 1908.09166); local reading of the Guth–Maldague TeX.
 - Attackability: n/a.
 
-### P426 Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) (AX3-070) -- STATUS: STILL OPEN (partial progress)
+### P426 Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) (AX3-070) -- STATUS: STILL OPEN (partial progress); revised 22 December 2026: PARTIALLY SOLVED (part claimed)
 
 - Catalog: Bourgain–Mirek–Stein–Wright, Forum Math. Pi 11 (2023), Conjecture con:3 ("Furstenberg--Bergelson--Leibman conjecture"), with the comment "Conjecture \ref{con:3} is one of the major open problems in pointwise ergodic theory, which seems to be very difficult due to its multilinear nature."
 - Evidence:
   - D. Kosz, M. Mirek, S. Peluse, R. Wan, J. Wright, arXiv:2411.09478v4 (rev. Sept 2026): pointwise convergence for commuting T₁,…,T_k and polynomials of distinct degrees; [abs] "This answers a question of Bergelson from 1996 in the affirmative for any polynomials with distinct degrees, and makes progress on the Furstenberg--Bergelson--Leibman conjecture."
   - Z. Guo, R. Xiao, S. Zhang, arXiv:2610.26388 (Oct 2026, unrefereed): [abs] "We prove that, for every fixed $F\in L^p(μ)$ and $G\in L^q(μ)$, the averages $$ \frac1N\sum_{n=1}^N F(S^nx)G(Q^nx) $$ converge almost everywhere as $N\to\infty$." This is the linear bilinear case for two commuting maps.
+  - Added 22 December 2026: one function and one parameter. Nilpotent groups of step two: Ionescu–Magyar–Mirek–Szarek, Invent. Math. 231 (2023), 1023–1140, arXiv:2112.03322 (refereed). Every step (claimed, unrefereed): Paik–Shmalo, Zenodo, doi:10.5281/zenodo.25243773 (15 Dec 2026, AI-generated, proof written out), Theorem 1; Ionescu–Magyar–Mirek–Szarek, arXiv:2612.30203 (16 Dec 2026, announcement without proof).
 - What remains: the general multilinear polynomial and nilpotent case.
 - Searches done: arXiv API `abs:"Furstenberg-Bergelson-Leibman"` (3 hits; first listed: 2411.09478, 2112.03322, 2008.00857); arXiv API `abs:"polynomial ergodic averages" AND abs:"pointwise convergence" AND abs:nilpotent` (0 hits); arXiv id lookups for 2411.09478 and 2610.26388.
 - Most recent source confirming openness: KMPWW v4 (Sept 2026), "makes progress on" the conjecture.
