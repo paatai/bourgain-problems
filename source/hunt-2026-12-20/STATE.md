@@ -38,7 +38,11 @@ FINISHED
 - P225 second reader bc-b4e36dd8 -> lit-checks/P225.md: CONFIRMED-PARTIAL.
 - P161 reader + audit bc-88ba0a54 -> lit-checks/P161.md: CONFIRMED-SOLVED (claimed; audited by this project) => YELLOW.
 - P256 -> lit-checks/P256.md: CONFIRMED-PARTIAL (reader finished P256 before it was stopped).
+- P022 blind bc-b504fc0a -> targets/h-infinity-alpha/BLIND.md: RECONSTRUCTED (two proofs; also: log n is the right order
+  for this example). Audit bc-40a630ae still running.
+- P371 general case bc-0484b80f -> targets/strong-elton/CONSTRUCTOR2.md: SOLVED CLAIM (negative for every gamma < 1).
 RUNNING
+- P371 audit (general case)     bc-64eaeadc-5826-5e79-816d-c26c7e507efa -> targets/strong-elton/AUDIT2.md
 - X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md; asked to write the P210 claim to
   targets/bb-bounded-primitives/CONSTRUCTOR.md and to clarify P024 (Bourgain, Publ. Math. Orsay 83-01, exp. 3).
 - X4 unclear-problem sources bc-274ded1c-d75f-5a00-b447-535a78002aa7 -> lit/X4.md
@@ -48,12 +52,9 @@ RUNNING
   -> targets/sign-converse/AUDIT-eriksson.md
 - P010 audit                bc-ceff18eb-c6c2-5cd8-a9e1-f8b1e81641a5 -> targets/ti-l1-complemented/AUDIT.md
 - P022 audit                bc-40a630ae-5225-5642-8bf6-e3d28059c958 -> targets/h-infinity-alpha/AUDIT.md
-- P022 blind (cloud)        bc-b504fc0a-1685-5525-b054-9810971446ba -> BLIND.md in its final message
 - P026 constructor          bc-663f6f6b-c1d9-5dec-9972-d54f92d41030 -> targets/min-norm-lifting/ (hints sent)
 - P027 constructor          bc-ac320e5b-82db-5d5b-bf22-59c2616a4e96 -> targets/disc-algebra-extension/
 - P032 constructor          bc-538e1b06-446b-5883-a4b5-48a6a21bd372 -> targets/u-dual-gt/
-- P371 general case         bc-0484b80f-e22c-53af-a9f0-b3b46166f8ef -> targets/strong-elton/CONSTRUCTOR2.md
-  (claims: every gamma < 1 fails; negative answer to BL 10.5; needs audit + blind; credit Eriksson)
 - Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
 - P371 blind (cloud)        bc-6970bde5-ecf4-5415-a3cc-6edc20769c4f -> BLIND.md in its final message (statement: every
   gamma < 1, M, beta: unit vectors in l_inf^N with RS(gamma), no partition into M beta-good sets)

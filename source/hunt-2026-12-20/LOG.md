@@ -539,3 +539,7 @@
   s), P217 (Long-Lubotzky-Reid conjecture through Breuillard-Gamburd and Becker-Breuillard) and P257 (total curvature
   of nodal lines, E^{3/2}). Write-ups for P217 and P257 and blind reconstructions for P210, P217, P257 started. P130
   is recorded as a lead only, because it overlaps with the stopped sweep X1.
+- 2026-12-21 22:16 PT: P022: blind reconstruction RECONSTRUCTED (two independent proofs, saved as
+  targets/h-infinity-alpha/BLIND.md); the audit is still running. P371: CONSTRUCTOR2.md finished (negative answer to
+  Bourgain-Lewko Problem 10.5 for every gamma < 1; the construction is credited to Eriksson's paper on Problem 10.4);
+  hostile audit started (bc-64eaeadc), blind running.
