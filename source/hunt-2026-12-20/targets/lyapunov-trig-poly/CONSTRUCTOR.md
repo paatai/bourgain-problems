@@ -2,6 +2,8 @@
 
 Own deduction of worker X2, 22 December 2026. AI-produced. NOT AUDITED. No computer is used in the proof; no explicit constant is obtained.
 
+[Added on 22 December 2026, after the audit: AUDIT.md, verdict VALID WITH MINOR FIXES; BLIND.md, blind reconstruction, successful. The text below is the audited one, only the marks [A1] to [A9] were added. They refer to the note at the end of this file, which contains the corrections. The version to be cited is the paper papers/p334-lyapunov-exponent-trigonometric-polynomials.tex.]
+
 ## 0. The question
 
 Source: J. Bourgain, E. Bourgain-Chang, "A note on Lyapunov exponents of deterministic strongly mixing potentials", J. Spectral Theory 5 (2015), arXiv:1312.6164, Section 1. Model (1.1):
@@ -19,11 +21,11 @@ Let K >= 2 be an integer and let f be a non-constant real trigonometric polynomi
     A(x) = A_E(x) = [[E - f(x), -1], [1, 0]],   M_n(x) = A(K^{n-1}x) ... A(Kx) A(x),
     L(E) = lim (1/n) int_0^1 log ||M_n(x)|| dx.
 
-**Theorem.** (1) L(E) > 0 for every E in R. (2) inf_{E in R} L(E) > 0. More generally, if F is a compact set of non-constant real trigonometric polynomials of degree <= D, then inf { L_f(E) : f in F, E in R } > 0.
+**Theorem.** (1) L(E) > 0 for every E in R. (2) inf_{E in R} L(E) > 0. More generally, if F is a compact set of non-constant real trigonometric polynomials of degree <= D, then inf { L_f(E) : f in F, E in R } > 0. [A5]
 
 (The coupling constant is part of f. So for fixed f the exponent of lambda f is uniformly positive for lambda in any compact subset of R \ {0}; for |lambda| large Herman's bound applies, so it is uniformly positive on |lambda| >= lambda_1 for every lambda_1 > 0.)
 
-**What was known.**
+**What was known.** [additions: A3]
 - Avila, Damanik, Zhang, Invent. Math. 231 (2023), 851-927, Theorem 7.1: for non-constant Hoelder f the set {L = 0} is discrete; it is empty for f in a residual set; inf L > 0 for f in an open dense subset of a small ball. Nothing about a given f at every energy.
 - Damanik, Killip, Comm. Math. Phys. 257 (2005), 287-290: L > 0 for almost every E.
 - Zhang, Comm. Math. Phys. 405 (2024), article 231, Section 1.1: "it's expected that uniform positivity holds for all couplings for general potentials. However, for a very long time the only known examples that uniform positivity holds are potentials given by trigonometric polynomials where Herman's [H] trick applies" (that is, for large lambda).
@@ -146,7 +148,7 @@ Divide by n and use convexity, lower semicontinuity and L(E) = 0: J(m) = 0. As F
 
     int Phi dmhat^{(j)} = int int g phi(x) int psi( H(x)^{-1} [G_j(x)G_j(0)^{-1}] G_j(0) v ) dtheta(v) dx dP.
 
-By 4.1, H(x)^{-1}G_j(x)G_j(0)^{-1} -> I uniformly for x in [0,1], for a.e. omega; so the inner integral is int psi(G_j(0)v) dtheta(v) + o(1), uniformly in x. The main term does not depend on x and int phi = 0. So int Phi dmhat^{(j)} -> 0 and int Phi dmhat = 0. As g, phi, psi are arbitrary, (H^omega(x)^{-1})_* mhat_{(x,omega)} does not depend on x. QED
+By 4.1, H(x)^{-1}G_j(x)G_j(0)^{-1} -> I uniformly for x in [0,1], for a.e. omega; so the inner integral is int psi(G_j(0)v) dtheta(v) + o(1), uniformly in x. The main term does not depend on x and int phi = 0. So int Phi dmhat^{(j)} -> 0 and int Phi dmhat = 0. As g, phi, psi are arbitrary, (H^omega(x)^{-1})_* mhat_{(x,omega)} does not depend on x. QED [measurability: A6]
 
 **4.6 The section.** By 4.4 and 4.5 there is an omega (fixed from now on) and a probability mu on P^1(R) with
 
@@ -168,7 +170,7 @@ This proves part (1) of the Theorem.
 
 ## 5. L(E_n) -> 0 is impossible
 
-**5.1 Reduction.** Suppose (2) fails for the compact set F. If |E - f(x)| >= 3 for all x, then |v_1| >= |v_2| implies that the first coordinate grows by a factor >= 2 in each step, so L >= log 2. So there are f_n in F and bounded E_n with L_{f_n}(E_n) -> 0; pass to a subsequence with f_n -> f_0 in F, E_n -> E_0. Write A_n, A for the matrices with (f_n,E_n), (f_0,E_0). A_n -> A uniformly on T. By part (1), L_0 := L_{f_0}(E_0) > 0 and L_n := L_{f_n}(E_n) > 0.
+**5.1 Reduction.** Suppose (2) fails for the compact set F. If |E - f(x)| >= 3 for all x, then |v_1| >= |v_2| implies that the first coordinate grows by a factor >= 2 in each step, so L >= log 2. So there are f_n in F and bounded E_n with L_{f_n}(E_n) -> 0; pass to a subsequence with f_n -> f_0 in F, E_n -> E_0. [A7] Write A_n, A for the matrices with (f_n,E_n), (f_0,E_0). A_n -> A uniformly on T. By part (1), L_0 := L_{f_0}(E_0) > 0 and L_n := L_{f_n}(E_n) > 0.
 
 **5.2 s-states pass to the limit.** By Oseledets' theorem for the non-invertible system there is for a.e. x a line E^s_n(x) with (1/k) log|A_n(K^{k-1}x)...A_n(x)v| -> -L_n for v in E^s_n(x), and A_n(x)E^s_n(x) = E^s_n(Kx). Let m_n be the measure with fibre measures delta_{E^s_n(x)}. Then A_n(x)_*(m_n)_x = (m_n)_{Kx} and int sigma_n dm_n = -L_n. Let m be a weak\* limit of (m_n). The relation A(x)_* m_x = m_{Kx} a.e. is equivalent to
 
@@ -179,6 +181,8 @@ so it passes to the limit. Hence, for A = A_{E_0}: A(x)_* m_x = m_{Kx} a.e., and
 **5.3 The unstable direction depends on x only.** Let mhat_{(x,omega)} = m_x; this is an Fhat-invariant measure over Leb x P. Let E^u(x,omega), E^s(x) be the Oseledets lines for A; E^s depends on x only. For v not in E^s the distance of the images of v to E^u tends to 0, so by invariance mhat is carried by E^u and E^s: m_x = alpha delta_{E^u(x,omega)} + (1-alpha) delta_{E^s(x)}, with alpha constant by ergodicity. 0 = int sigma dm = (2 alpha - 1) L_0, so alpha = 1/2. As m_x and E^s(x) do not depend on omega, E^u(x,omega) = zeta(x) for a.e. (x,omega), with a measurable zeta: [0,1) -> P^1(R),
 
     zeta(Kx) = A(x)zeta(x),   (1/k) log|M_k(x)v(x)| -> L_0 a.e.,   v(x) a unit vector in zeta(x).      (5.1)
+
+[A8: a shorter proof of the next lemma]
 
 **Lemma 3.** *If zeta is measurable and satisfies (5.1) with L_0 > 0, then there is a meromorphic function Z on C with Z = zeta a.e. on [0,1), Z(x+1) = Z(x) and Z(Kx) = A(x).Z(x).*
 
@@ -196,7 +200,7 @@ Then Q_j >= 1, Q_{j-1} c_j^{-2} <= kappa Q_j, and Q_j <= C e^{4 eps j} with C = 
 
     w -> ( e_3 + (+-1/c_j + e_4) w ) / ( +-c_j + e_1 + (b_j + e_2) w ),   |e_i| <= C_R K^{-j}.
 
-*The discs.* Let U_j = {|w| <= eta/Q_j}. If eta = eta(Lambda, kappa) is small and j >= J(R), the denominator has modulus >= kappa^{1/4} c_j on U_j, and for w in U_j the image w' satisfies
+*The discs.* Let U_j = {|w| <= eta/Q_j}. If eta = eta(Lambda, kappa) is small [eta <= 1, A7] and j >= J(R), the denominator has modulus >= kappa^{1/4} c_j on U_j, and for w in U_j the image w' satisfies
 
     Q_{j-1}|w'| <= kappa^{-1/4} [ Q_{j-1} c_j^{-2} |w| + 2 Lambda C_R Q_{j-1} K^{-j} ] <= kappa^{-1/4} [ kappa eta + o(1) ] <= kappa^{1/2} eta,
 
@@ -212,20 +216,20 @@ is holomorphic in |x - x_0| < R with values in U_j. Z(x) := R_0 B_1(x)...B_j(x).
 
 ## 6. Checks made
 
-1. *Numerics (one thread, no rigour).* K = 2, f = lambda cos 2 pi x, lambda = 0.1: L/lambda^2 = 0.058 (E = 0), 0.081 (E = 1), 0.118 (E = sqrt 2), 0.596 (E = 1.9); L = 0.058 at E = 2. The most dangerous case is f = g + g o T, where the second-order term of L vanishes near E = 0: for f = cos 2 pi x + cos 4 pi x the minimum near E = 0.12 is 0.0241 +- 0.0001; for f = (cos 2 pi x + cos 4 pi x)/2 the minimum near E = -0.23 is 0.00019 +- 0.000002, still positive. Programs: `/home/ubuntu/work/X2/p334/lyap.py`, `crit.c`.
-2. *Where f real is used:* only in the equality of the extreme exponents in Lemma 1, and there it is necessary (remark after Lemma 1).
+1. *Numerics (one thread, no rigour).* K = 2, f = lambda cos 2 pi x, lambda = 0.1: L/lambda^2 = 0.058 (E = 0), 0.081 (E = 1), 0.118 (E = sqrt 2), 0.596 (E = 1.9); L = 0.058 at E = 2. The most dangerous case is f = g + g o T, where the second-order term of L vanishes near E = 0: for f = cos 2 pi x + cos 4 pi x the minimum near E = 0.12 is 0.0241 +- 0.0001; for f = (cos 2 pi x + cos 4 pi x)/2 the minimum near E = -0.23 is 0.00019 +- 0.000002, still positive. Programs: `/home/ubuntu/work/X2/p334/lyap.py`, `crit.c`. [copies: A9]
+2. *Where f real is used:* only in the equality of the extreme exponents in Lemma 1, and there it is necessary (remark after Lemma 1). [WRONG as it stands. Replaced by A1.]
 3. *Where "trigonometric polynomial" is used:* growth of A in the plane (Proposition 2) and Lemma 1. For a general entire f the proof gives: if inf L = 0 near E, then E - f(x) = Z(Kx) + 1/Z(x) with a meromorphic Z of period 1 (or the version with two functions). This is Bjerkloev's example read backwards.
 
 ## 7. Relation to the literature; shorter version
 
-- 4.3-4.5 replace the invariance principle (Ledrappier, Lecture Notes in Math. 1186 (1986), 56-73; Avila-Viana, Invent. Math. 181 (2010); in the form of Avila-Damanik-Zhang, Proposition 4.5: if L = 0, every invariant measure is s- and u-invariant). A reader who accepts it can skip 4.2-4.5.
+- 4.3-4.5 replace the invariance principle (Ledrappier, Lecture Notes in Math. 1186 (1986), 56-73; Avila-Viana, Invent. Math. 181 (2010); in the form of Avila-Damanik-Zhang, Proposition 4.5: if L = 0, every invariant measure is s- and u-invariant) [the number is 4.8: A4]. A reader who accepts it can skip 4.2-4.5.
 - 5.2 is in M. Viana, J. Yang, "Continuity of Lyapunov exponents in the C^0 topology", Israel J. Math. 229 (2019), 461-485, arXiv:1612.09361, Corollary 3.4, Proposition 4.1 and Lemma 4.2 (numbers of arXiv v1). Their Theorem B: a C^{1+eps} cocycle over an expanding map without a continuous invariant section is a continuity point of the exponent. They also have an invariance principle without bunching (Theorem 6.1), which gives a C^1 version of Lemma 3. In their Example 2.3 (A_0 R_x) they exclude sections by a degree argument; for Schroedinger cocycles the degree is 0 and gives nothing. This is the place where Lemma 1 is needed.
 - New here, as far as the search shows: the entire extension of the section, its rationality, and Lemma 1, that is, the exclusion of sections for a given trigonometric polynomial at every energy.
 - Search (22 Dec 2026): works citing the source and Avila-Damanik-Zhang; arXiv full-text list for "doubling map", "expanding", "uniform positivity"; web searches. Recent papers read for this question: N. Chiem, arXiv:2606.10033 (anti-Hoelder potentials, large coupling); L. Li, W. Wang, S. Zhang, arXiv:2608.22626 (divergence-type operators near E = 0); Y. Peng, C. Wang, D. Piao, arXiv:2604.02839 and Y. Peng, D. Piao, J. Math. Phys. 67 (2026), 103501 (monotone potentials, title and abstract only); F. Metzger, thesis, Paris 6, 2017 (large trigonometric polynomials by Herman's method). All of them treat positivity at every energy for a given f as known only for large or small coupling or for monotone f.
 
 ## 8. Not covered
 
-- Model (1.2) of the source (hyperbolic toral automorphisms). The argument gives a rational section in two variables, but the replacement for Lemma 1 is missing.
+- Model (1.2) of the source (hyperbolic toral automorphisms). The argument gives a rational section in two variables, but the replacement for Lemma 1 is missing. [WITHDRAWN. Replaced by A2.]
 - No explicit lower bound. The project's computer-assisted theorem (cosine, |lambda| >= 0.1125) keeps its value because of its constants.
 - Anderson localization and Hoelder continuity of the density of states for all couplings. The source says that localization follows from positivity "using the arguments from [B-S]"; this was not checked and is not claimed.
 
@@ -237,3 +241,28 @@ is holomorphic in |x - x_0| < R with values in U_j. Z(x) := R_0 B_1(x)...B_j(x).
 4. Proposition 2: Jensen's formula with the base point 0, the count by periodicity.
 5. Lemma 3: the choice of the discs, and Z = zeta a.e. (infinitely many good n).
 6. 5.2-5.3: the limit of s-states and alpha = 1/2.
+
+## 10. Note of 22 December 2026, after the audit and the blind reconstruction
+
+Written by worker X2 (AI-generated). The audit found no error in the proof. SHA-256 of the audited text without this note and without the marks: d37a0d70b97cbf85de2d68d5df63d6838cb7368d3cb2ec4fd07e61b78336083b.
+
+**[A1] Section 6, item 2: replaced.** That f is real is used at three places: (a) in the equality of the two extreme exponents in Lemma 1, where it is necessary (remark after Lemma 1); (b) in all of Section 4, which needs matrices in SL_2(R): the action on P^1(R), the rotation-invariant measure theta, the entropy formula in 4.3, the barycenter in the upper half-plane in 4.6; (c) in 5.2 and 5.3 (measures on P^1(R)).
+
+**[A2] Section 8, first item: replaced.** Model (1.2) of the source (hyperbolic toral automorphisms): the statement of the theorem is false there, already for trigonometric polynomials. TORAL_EXAMPLE.md gives an explicit trigonometric polynomial with a zero of the exponent for every hyperbolic A in SL_2(Z). So Lemma 1 has no analogue in two variables. The remark that the argument "gives a rational section in two variables" was not proved and is withdrawn.
+
+**[A3] Section 1, "What was known": additions.**
+- V. Chulaevsky, T. Spencer, Comm. Math. Phys. 168 (1995), 455-466, Theorems 1-3: asymptotic formula for L as lambda -> 0, for |lambda|^{1/2} < |E| < 2 - |lambda|^{1/2}, in both models of the source.
+- C. Sadel, H. Schulz-Baldes, Adv. Theor. Math. Phys. 12 (2008), 1377-1399, Theorem 1: formulas also near E = 0 and E = +-2, if the spectral density of the process f(T^j x) is positive at 0 and pi. They say that under adequate hypotheses this gives positivity on the whole spectrum for small lambda; a part of the argument is only indicated.
+- For the cosine the spectral density is constant (1/2). So for the cosine and small lambda positivity at every energy was essentially known. Where the spectral density vanishes (for example at E = 0 for cos 2 pi x + cos 4 pi x, K = 2) these results give nothing.
+
+**[A4] Section 7, first item.** The statement "if L = 0, every invariant measure is s- and u-invariant" is Proposition 4.8 of the printed version of Avila-Damanik-Zhang (4.7 in arXiv v1). Proposition 4.5 (4.4 in arXiv v1) is Ledrappier's theorem for sigma-algebras.
+
+**[A5] Theorem, part (2).** The lower bound cannot be uniform in the degree of f. The Fourier partial sums of Bjerkloev's function f = exp(phi(Kx)) + exp(-phi(x)), phi(x) = cos 2 pi x, are bounded in every C^r norm and stay away from the constants, but they converge uniformly to f and L is upper semicontinuous, so their exponents at E = 0 tend to L_f(0) = 0. If "compact" is meant in the maximum norm, the bound on the degree is not needed (AUDIT.md, 9.3; Remark 12 of the paper).
+
+**[A6] Section 4.5.** H^omega(x) is jointly measurable in (x,omega), because it is a limit of functions that are continuous in x and depend on finitely many omega_i. So Phi is an admissible test function.
+
+**[A7] Section 5.** In 5.1 the degree of f_0 may be smaller than the degrees of the f_n. This does no harm: only "f_0 is not constant" is used. In the proof of Lemma 3 take eta <= 1.
+
+**[A8] Lemma 3.** The blind reconstruction (BLIND.md, A4 and A9, Step 3) has a much shorter proof. Let A(x)v(x) = chi(x)v(Kx) and chi_n = chi(y_1)...chi(y_n). Then the entire vector functions chi_n^{-1} G_n(x) v(y_n) converge locally uniformly on C, because ||G_n(x)|| <= C e^{n(L_0+eps)} also for complex x in a bounded set, |chi_n| >= e^{n(L_0-eps)}/C, and A(x_{-n-1}) - A(y_{n+1}) = O(K^{-n}). The limit lies in the unstable line for a.e. real x, by its behaviour under the inverse cocycle. No frames and no contracting discs are needed. The final version of the paper uses this proof (Lemmas 6 and 11 there). The proof above is correct as well (AUDIT.md, steps 23-26).
+
+**[A9] Section 6, item 1.** Copies of the programs are in this folder: scripts/lyap.py and scripts/crit.c.

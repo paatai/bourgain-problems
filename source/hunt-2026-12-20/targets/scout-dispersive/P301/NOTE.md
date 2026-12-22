@@ -1,3 +1,6 @@
 # P301, note (scout-dispersive, 22 December 2026)
 Question: observability on T^n, n >= 4, for V in L^infty. Plan: Burq-Zhu reduce it to "V is approximable by continuous functions in the norm of multipliers from free waves to L^2". Any positive fractional smoothness gives this in every dimension: decoupling with N^eps loss, frequency cubes, Galilean invariance.
 Second part: show that the class is not contained in the Burq-Zhu algebra (set with many tiny holes in "Latin square" position).
+
+Update 10:43 UTC. Current text: CONSTRUCTOR.md, version 2 (after the audit). Unconditional statement: Theorem 1A (V real, bounded, in W^{s,1}(T^d) for some s > 0; omega open; every T > 0; every d), new for d >= 4. Conditional on Burq-Zhu (preprint): Theorem 1 (unbounded V in W^{s,r}, r > (d+2)/2; some observation sets without interior).
+Ideas not claimed: (1) measurable omega' with 1_{omega'} in W^{s',1} also in the unconditional route (needs unique continuation from sets of positive measure; de Figueiredo-Gossez 1992, known to me only through Burq-Zhu); (2) a non-linear code c_3 = ab mod M in the construction of Section 4, to get a set E for which also the elementary argument of Section 4, Remark (1), fails.

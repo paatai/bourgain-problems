@@ -68,12 +68,12 @@ scripts/render_readme.py. Examples: coord/gates_a.py to gates_h.py (safe to run 
 GREEN, recorded: P014 (paper p014, 10 pages, final and committed 04e5a36; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
   with leanchecker and nanoda ended with EXIT 0 at 10:44 UTC, /home/ubuntu/work/lean-p014-check), P022, P026, P210 (credit line: integer s Dai et al.; the auditor advises against a
   plain "solved by this project"), P371 (credit Eriksson and Pisier; yellow is the alternative to name), P334 (x -> Kx, all non-constant
-  trigonometric polynomials; model (1.2) has counterexamples; paper p334, 16 pages), P306 (round spheres, literal reading; paper p306, 13 pages,
+  trigonometric polynomials; model (1.2) has counterexamples; paper p334, 17 pages, read by the coordinator), P306 (round spheres, literal reading; paper p306, 13 pages,
   with stronger theorems that the auditor still reads: P306/AUDIT-PAPER.md).
 HALF, recorded: P302, P049, P412, P413, P284 (two results), P069 (two results), P291 (label "passed hostile audit", no blind).
   P411 recorded without a disk.
-GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and blind passed, but three places of the proof text must be
-  repaired first: dispersive scout bc-a040bc91, then auditor bc-d8bf68b0 in P302/AUDIT-PAPER.md; then half); P257 with E^{3/2} (both gates;
+GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and blind passed; proof text repaired 10:43 UTC, the auditor
+  bc-d8bf68b0 checks the repairs, section 'Check of the repairs' in P301/AUDIT.md; then run coord/gates_i.py, half); P257 with E^{3/2} (both gates;
   waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (audit: status unchanged, text only; blind running; the
   corrections of the scout's text are done); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
 P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running (bc-098b8315, AUDIT-AB.md, 16:30), whole paper by a fresh

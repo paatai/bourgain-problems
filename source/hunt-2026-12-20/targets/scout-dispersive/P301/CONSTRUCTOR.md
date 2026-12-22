@@ -2,7 +2,8 @@
 
 scout-dispersive, 22 December 2026. VERSION 2, written after AUDIT.md (10:04 UTC) and BLIND.md (10:24 UTC). The audited version 1 is kept as
 CONSTRUCTOR_v1_audited.md (SHA-256 0bcf3773...). All changes are listed in Section 6, "Corrections after the audit"; the marks [C1] to [C6] in
-the text point to that list. AI-generated; checked by an AI referee; no human has checked it.
+the text point to that list. AI-generated. Version 1 was checked by an AI referee and both theorems were reconstructed by a blind AI worker; the corrections
+in this version have not been re-checked by the referee; no human has checked anything here.
 
 ## 0. Question and results
 
@@ -162,9 +163,9 @@ we get Proposition 24 of [AM] for V. (Version 1 used the absolute continuity of 
 <T_Gamma u_h, Q T_Gamma u_h>, where Q is K(sigma,eta_1,...,eta_k) taken at sigma = hD_s and eta_j = direction of P_{Lambda_j}D, multiplied by cut-offs 1-chi(|P_{Lambda_j}D|/R_j) of norm
 <= 1. The remainder with V-V_n is at most 2 sup||Q|| ||theta||_{L^2}delta_n(T), uniformly in h and in R_1,...,R_k. For the smooth V_n the commutators with the cut-offs and with the
 direction functions (on the support of the cut-offs) are O_n(1/R_j) and vanish in the limit. The restriction of the limit measure to sigma in R_{Lambda_1}, eta_j in
-R_{Lambda_{j+1}}(Lambda_j) (Lambda_{k+1} = Gamma) is invariant under the translations of s along sigma, eta_1, ..., eta_k. These generate a dense subgroup of the torus of s: if p in Z^d
-is orthogonal to Gamma and to sigma, eta_1, ..., eta_k, then successively p in Lambda_1, ..., p in Lambda_k, p in Gamma, so p = 0. So n -> infty is done as in 3a, and the law of Remark 28
-holds with V_Gamma.
+R_{Lambda_{j+1}}(Lambda_j) (Lambda_{k+1} = Gamma) is invariant under the translations of s along sigma, eta_1, ..., eta_k. These generate a dense subgroup of the torus of s: a character of this torus
+is e^{ip.s} with p orthogonal to Gamma and Np in Z^d for some integer N >= 1 (again a dual lattice); if p is orthogonal to sigma, eta_1, ..., eta_k, then successively Np in Lambda_1, ..., Np in Lambda_k,
+Np in Gamma, so p = 0. So n -> infty is done as in 3a, and the law of Remark 28 holds with V_Gamma.
  3c. Conclusion: Theorem 3 of [AM] (their Section 5.4) holds for V: for a.e. t, int mu(t,.,dxi) = sum_Gamma nu_Gamma(t), Gamma primitive,
      int b dnu_Gamma(t) = Tr( m_{<b>_Gamma} U^Gamma(t) sigma_Gamma U^Gamma(t)* )  for bounded b,  sigma_Gamma >= 0 of trace class on L^2(T_Gamma) (on all of it, see Step 2),          (3.2)
 where nu_Gamma(t) is the x-projection of a part of mu(t,.) that lives on xi orthogonal to Gamma; <b>_Gamma = average of b in the directions orthogonal to Gamma.
@@ -201,7 +202,9 @@ since [chi(h^2A),b] = O(h), and invisible solutions are excluded by the finite d
 STEP 6. By induction on the rank, (O_Lambda) holds for every primitive Lambda in Z^d; Lambda = Z^d is Theorem 1A. QED
 
 Remark. Smoothness of V enters only in Step 1, through eta_n -> 0. So Section 3' proves: if V is real and bounded and ||(V-V*rho_n)U_0(t)||_{L^2(T^d) -> L^2([0,2pi] x T^d)} -> 0, then the estimate holds.
-For bounded real V(x) and open omega this is [BZ, Theorem 1.8], here with a proof from refereed sources.
+(The averages V_Lambda inherit this hypothesis: they are averages of translates of V, and translations commute with U_0(t).) For bounded real V(x) and open omega this is [BZ, Theorem 1.8], here with a proof
+from refereed sources.
+Numerical check of Lemma 4: code/check_twist.py (Lambda = Z(1,1,0)+Z(0,1,1), index 3, all three classes, agreement up to 2e-13). It is not used in the proof.
 
 ## 4. Proof of Theorem 2
 
@@ -256,7 +259,7 @@ New, as far as we know: the statement of Theorem 1A for d >= 4, with a proof tha
 1_E not in A. In honesty: Theorem 1A is a short combination of known theorems. It proves the conjecture of Bourgain-Burq-Zworski for a large natural class of real, time-independent potentials in every dimension [C5].
 Open: general V in L^infty(T^n), n >= 4. The method needs a power gain, however small, so it cannot reach L^infty. Complex or time-dependent potentials and other tori are not treated.
 
-## 6. Corrections after the audit (22 December 2026; written 10:40 to 11:10 UTC)
+## 6. Corrections after the audit (22 December 2026; written 10:39 to 10:43 UTC)
 
 Audited text: version 1 of 08:41:59 UTC (CONSTRUCTOR_v1_audited.md). Numbers of steps refer to AUDIT.md, Section 3.
  [C1] (step 9; mandatory) Section 3', Step 2. Version 1 said that U_{V_Lambda} on L^2(T_Lambda) is the restriction of U_{V_Lambda} to the functions on T^d with frequencies in Lambda. FALSE: L^2(T_Lambda) has the frequencies of the

@@ -2,6 +2,8 @@
 
 Worker X2, 22 December 2026 (found before the second version of TORAL_EXAMPLE.md). AI-generated, not audited. It is meant as a remark in the paper; the theorem for all hyperbolic matrices is the one in TORAL_EXAMPLE.md, and nothing there depends on this file.
 
+[Added on 22 December 2026, after the audit: AUDIT.md, Section 8, verdict VALID, no correction. See the note at the end of this file. The text below is the audited one.]
+
 ## Statement
 
 A in SL_2(Z) is hyperbolic with ODD trace t, so |t| >= 3; D = t^2 - 4 (odd). w in Z^2 is a nonzero row vector. For x in R^2 and n in Z put
@@ -77,3 +79,12 @@ sin(pi w'(A+1)x) sin((t+2) pi w'(A-1)x).
 
 toral_remark_odd_trace.py (exact arithmetic with Laurent polynomials): 700 pairs (A,w), entries of A up to 6 in three places, traces +-3, +-5, ..., +-13. In all cases (ii) holds exactly,
 a and u_0 have period 1, a is not constant and a(0) = t^2 - 2.
+
+## Note of 22 December 2026, after the audit and the blind reconstruction
+
+Written by worker X2 (AI-generated). SHA-256 of the audited text without this note: 635d6d8f7a88909ee7f034709374698da9635d247ed4c44bd80a832b90b55ada.
+
+- *Audit (AUDIT.md, Section 8): VALID, nothing to correct.* The auditor's own exact check confirms the proposition for 417 pairs (A,w), 25 odd traces from -29 to 39, 202 pairs with negative trace.
+- *Blind reconstruction (BLIND.md): this family was not part of it.* The blind worker proved that there is an example for every odd trace, but with the formula of TORAL_EXAMPLE.md. So the family above passed the audit only.
+- *Addition from the audit to the last item of "Relation to TORAL_EXAMPLE.md".* For odd |t| >= 5 the examples are different even up to automorphisms and translations of T^2: the number of frequencies of a is t^2 in TORAL_EXAMPLE.md and |t|(t^2-3)/2 here (25 and 55 for |t| = 5).
+- In the paper papers/p334-lyapunov-exponent-trigonometric-polynomials.tex this is Remark 15(2).

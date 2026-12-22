@@ -2,6 +2,8 @@
 
 Coordinator's note, 22 December 2026, second version (08:49 UTC; the first version treated only even trace). AI-generated, not audited yet. It complements CONSTRUCTOR.md, which treats model (1.1), x -> Kx.
 
+[Added on 22 December 2026, after the audit: AUDIT.md, Sections 7 and 9, verdict VALID; BLIND.md, blind reconstruction, successful. The text below is the audited one, only the marks [A1] to [A3] were added. They refer to the note at the end of this file.]
+
 ## Statement
 
 Model (1.2) of Bourgain and Bourgain-Chang: H_x = Delta + V_x, V_x(j) = lambda f(A^j x), x in T^2 = R^2/Z^2, A in SL_2(Z) hyperbolic. L(E) is the Lyapunov exponent. U_m is the
@@ -19,7 +21,7 @@ Chebyshev polynomial, U_m(cos s) = sin((m+1)s)/sin s, for every integer m (so U_
 (iii) For the potential V_x(n) = -a(A^n x), and also for V_x(n) = a(A^n x), the Lyapunov exponent at the energy E = 0 is L(0) = 0.
 
 So for EVERY hyperbolic A in SL_2(Z) there is a non-constant real trigonometric polynomial f with L(E) = 0 at some energy: in model (1.2) positivity at every
-energy fails at intermediate coupling, already for trigonometric polynomials.
+energy fails at intermediate coupling, already for trigonometric polynomials. [not exact: replaced by A1]
 
 **Example (Arnold's cat map).** A = [[2,1],[1,1]], w = (1,0): a = 2f - 1 with
 
@@ -78,9 +80,23 @@ if (mu+nu)A - t mu is an integer multiple of mu - nu and (mu-nu)A - t mu is an i
 ## To check
 
 1. The proof, also for negative trace.
-2. Literature (checked by worker X2, 22 December 2026): A. Avila, D. Damanik, Z. Zhang, Invent. Math. 231 (2023), Theorem 7.1, prove that for a
+2. Literature (checked by worker X2, 22 December 2026): [REPLACED by the text in A2] A. Avila, D. Damanik, Z. Zhang, Invent. Math. 231 (2023), Theorem 7.1, prove that for a
    non-constant Hoelder function over such a base the set of energies with zero exponent is discrete. Their example of a non-empty set is the random
    dimer model (last example of their Section 7, after Corollary 7.8). They do not say whether the set can be non-empty for a trigonometric polynomial
    over a toral automorphism. K. Bjerkloev's examples are for x -> Kx with real-analytic functions.
    A second family of examples (odd trace) is in TORAL_REMARK_ODD_TRACE.md; nothing here depends on it.
-3. Consistency with Chulaevsky-Spencer (small coupling, which energies are excluded) and with Theorem 2 of the source.
+3. Consistency with Chulaevsky-Spencer (small coupling, which energies are excluded) and with Theorem 2 of the source. [checked: A3]
+
+## Note of 22 December 2026, after the audit and the blind reconstruction
+
+Written by worker X2 (AI-generated). The audit found no error in the proof. SHA-256 of the audited text without this note and without the marks: 3729b0f2d02c31437fb8adba1de54c679d3d4b67c53754b9b501477dd452248d.
+
+**[A1] The words "fails at intermediate coupling": replaced by the exact statement.** For the potential V_x(n) = lambda a(A^n x) there is positivity at every energy if |lambda| > 1, and a zero of the exponent, at E = 0, if |lambda| = 1. Reason for the first part: all non-constant coefficients of a are equal to 1, and Herman's method gives L(E) >= log|lambda| for every E (Remark 17 of the paper). So the examples lie exactly at the end of Herman's range, not strictly inside the intermediate range.
+
+**[A2] "To check", item 2: replaced by the following text of the auditor (AUDIT.md, 9.1).**
+
+> 2. Literature (22 December 2026; the search was not exhaustive). A. Avila, D. Damanik, Z. Zhang, Invent. Math. 231 (2023), 851-927, Theorem 7.1 and Corollary 7.2: over a hyperbolic toral automorphism the set Z_f = {E : L(E) = 0} is discrete for every non-constant Hoelder f, and empty for f in a residual set. They ask when it is discrete, finite or empty (Section 1.1). They note that it can be non-empty for locally constant f over shifts (after Corollary 7.8 they refer to V. Bucaj, arXiv:1608.01379, and give the random dimer model), and they do not say whether it can be non-empty over a toral automorphism. Examples with entire f over every hyperbolic toral automorphism follow at once from a formula of K. Bjerkloev (Comm. Math. Phys. 379 (2020), 353-360, Section 1, stated there for x -> bx): for every ergodic map T and every bounded measurable phi with integral 0, the potential f(T^n x) with f = exp(phi o T) + exp(-phi) has L(0) = 0. So the theorem is not the first smooth or analytic example over a toral automorphism. What may be new is that f is a trigonometric polynomial, given explicitly for every hyperbolic A in SL_2(Z); no earlier example of this kind was found. A second family of examples (odd trace) is in TORAL_REMARK_ODD_TRACE.md; nothing here depends on it.
+
+**[A3] "To check", items 1 and 3: done in the audit (AUDIT.md, 7.2 to 7.4).** The proof is correct also for negative trace. There is no conflict with Theorem 2 of the source, which needs A sufficiently mixing depending on f, while here the frequencies and the C^1 norm of f grow with A; and none with Chulaevsky-Spencer and Sadel-Schulz-Baldes, who let lambda tend to 0 for fixed f.
+
+**Blind reconstruction (BLIND.md, Part B).** The worker saw only these statements: the example 4 cos(2 pi x_1) cos(2 pi x_2) for A = [[2,1],[3,2]], the existence of an example for every even and for every odd trace, and the potential for Arnold's cat map with its energy E = 1. All of them were proved. The worker found the same formula for a, for every trace. The formula for general even trace with u_n = sin theta_n was checked in the audit only.

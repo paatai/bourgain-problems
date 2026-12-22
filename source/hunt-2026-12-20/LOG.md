@@ -683,3 +683,6 @@
   parameters: instability in analytic norms) and P168 (bounded Riesz decompositions). Sheet helper A cleans internal
   numbers and file names. P302 paper read completely by the coordinator, no objection; the referee is still working on
   it.
+- 2026-12-22 02:51 PT: P334 paper read completely by the coordinator (17 pages, version of 10:41 UTC): no objection.
+  P301: sheet text prepared (coord/gates_i.py), to be applied after the auditor bc-d8bf68b0 has confirmed the repairs
+  (asked at 10:52 UTC).
