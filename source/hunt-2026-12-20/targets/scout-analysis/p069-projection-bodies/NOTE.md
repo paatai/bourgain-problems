@@ -68,5 +68,8 @@ cylinder", "classification Π²K = cK 2026", "iterates of the projection body op
 - Sihan Chen (hexagonmath.org 2611.00401) and Yiqian Zhang (arXiv:2611.17926), November 2026: the analogous questions for the *polar* projection body; not our equation.
 - arXiv:2302.11973: "The global classification of fixed points of Π_i² has only been settled in the polytopal case by Weil and in the 1-homogeneous case by Schneider."
 - Saroglou, arXiv:1409.4347 (text searched for "revolution"): lower bounds and Π²K ⊂ 8|K|K for zonoids in R³ with equality for cylinders; no classification.
-Nothing found on solutions of Π²K = cK among bodies of revolution, or on global convergence of Π^kK.
+[Corrected 22 December 2026, 10:38 UTC, after `AUDIT-2.md`, F1.] The first version of this note said here: "Nothing found on solutions of Π²K = cK among bodies of revolution, or on global
+convergence of Π^kK." That was wrong: my search had missed problem N108 of the public repository `paatai/nazarov-problems` (AI-generated, not refereed, 9–10 December 2026). It proves for R³ that a body of
+revolution with Π²K = cK is strictly convex or a cylinder (Theorem C), that the cylinder is unstable to first order (Proposition D), and that every orbit goes to the ball or to the cylinder if its Lemma S (the strictly
+convex case, open there) holds. A comparison is in `CONSTRUCTOR-2-revolution.md`, Section 0.1. Nothing else found on these two points; the auditor's search agrees.
 The minimum of Petty's product does not give the classification: solutions are critical points, not only minimizers (the cylinder is one).

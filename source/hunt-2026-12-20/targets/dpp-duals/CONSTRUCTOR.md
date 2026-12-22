@@ -1,8 +1,9 @@
 # P014: the Dunford-Pettis property of an ℓ_∞-sum of finite dimensional spaces does not pass to the ℓ_∞-sum of the duals
 
 STATUS: **SOLVED CLAIM. The answer to Bourgain's question is NO.** One explicit sequence X_1, X_2, ... with dim X_L = 2^L
-(Theorem 1). Worker-generated (AI), unrefereed, written 22 December 2026. The proof below is complete; it has not been audited
-or formalized yet.
+(Theorem 1). Worker-generated (AI), unrefereed, written 22 December 2026. Hostile audit: AUDIT.md (valid). Blind
+reconstruction: BLIND.md. Formal proof in Lean 4: lean/. Shorter version: papers/p014-dunford-pettis-property-duals.pdf. The text
+below is the audited version; only this status line was changed afterwards.
 
 What is new and what is not:
 - Quoted as known: Mazur's theorem, the Riesz representation theorem (also on βℕ), and Grothendieck's theorem that ℓ_∞ has the

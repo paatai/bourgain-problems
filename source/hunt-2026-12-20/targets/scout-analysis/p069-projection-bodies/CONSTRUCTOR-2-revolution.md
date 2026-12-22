@@ -1,10 +1,13 @@
-# P069, second part — both questions answered for spaces whose ball is a body of revolution
+# P069, second part — spaces whose ball is a linear image of a body of revolution: question 1 answered in this class, question 2 described through the iteration [C3]
 
-Status of this file: CLAIM. Not audited yet, not reconstructed yet.
-Written 22 December 2026 (about 08:44–08:51 UTC). Verdict proposed: PARTIAL-CLAIM (complete answer inside one natural
-infinite-dimensional class of spaces, in every dimension n ≥ 3; the general questions stay open).
-This file is self-contained. It does not use `CONSTRUCTOR.md` (first part, already sent to audit). Its Theorem 3 contains
-Theorem 1 of the first part, in a stronger form and with another proof.
+Status of this file (AI-generated, not peer reviewed): audited by an AI referee, VALID WITH MINOR FIXES (`AUDIT-2.md`, text only);
+RECONSTRUCTED from the statement alone by another AI agent (`BLIND-2-revolution.md`). The fixes were put in on 22 December 2026; they are
+marked [C1]–[C7] in the text and listed at the end ("Corrections after the audit"). No proof was changed.
+Written 22 December 2026 (about 08:44–08:51 UTC). Verdict proposed: PARTIAL-CLAIM. In one natural infinite-dimensional class of
+spaces, in every dimension n ≥ 3, question 1 is answered; for question 2 the spaces of type (iii) in Theorem 3 are described only
+through the iteration, and none of them is known explicitly [C3]. The general questions stay open.
+This file is self-contained. It does not use `CONSTRUCTOR.md` (first part). Its Theorem 3 contains Theorem 1 of the first part, in a
+stronger form and with another proof.
 
 ## 0. The questions
 
@@ -17,8 +20,10 @@ problem sheet; Z(K) is the projection body, written ΠK below):
 > k = 1, 2, …?"
 
 I call them question 1 and question 2. Known before (as far as I could find, see NOTE.md): Weil (1971) answers both for
-polytopes. For bodies that are not polytopes only local statements near the ball were known for the equation Π²K = cK
-(Ivaki; Saroglou–Zvavitch; Ortega-Moreno–Schuster). The paper arXiv:2302.11973 says: "The global classification of fixed
+polytopes. For the equation Π²K = cK and bodies that are not polytopes there are local statements near the ball (Ivaki;
+Saroglou–Zvavitch; Ortega-Moreno–Schuster), and for R³ the results of problem N108 of the public repository `paatai/nazarov-problems`
+(9–10 December 2026), which already treats bodies of revolution [C1]. The first version of this file overlooked N108 and said that only local statements were
+known; that was wrong. Section 0.1 says what N108 contains and what is new here. The paper arXiv:2302.11973 says: "The global classification of fixed
 points of Π_i² has only been settled in the polytopal case by Weil [66] and in the 1-homogeneous case by Schneider [53]."
 
 **Definitions.** n ≥ 3 and m := n − 1 ≥ 2. A convex body is a compact convex set with interior points. A *body of revolution*
@@ -30,6 +35,9 @@ invariant under affine maps.
  (a) Π²K = cK for some c > 0.
  (b) Π^i K = A K for some i ≥ 1 and some A ∈ GL(n).
  (c) K is an ellipsoid with centre 0 or a cylinder with centre 0.
+Moreover [C2], Π²K is homothetic to K (that is, Π²K = cK + v for some c > 0, v ∈ R^n) if and only if K is an ellipsoid or a cylinder, with
+arbitrary centre. (This is the form of the question in W. Weil's Problem 1.44 of the AIM list. Proof: if Π²K = cK + v, then K' := K + v/c satisfies
+Π²K' = Π²K = cK', and K' is a body of revolution, so (c) holds for K'. Conversely, if K − w is as in (c), then Π²K = Π²(K − w) = c(K − w) = cK − cw.)
 
 **Theorem 2 (iterates).** Let n ≥ 3 and let K ⊂ R^n be a body of revolution that is not a cylinder. Then Π^k K → B_2^n in the
 Banach–Mazur distance as k → ∞. (If K is a cylinder, every Π^k K is a cylinder.)
@@ -46,10 +54,38 @@ isometry.
 In words: among these spaces the answer to question 1 is "exactly ℓ_2^n and ℓ_2^{n−1} ⊕_∞ R", and the answer to question 2 is
 "these two, and the spaces on the complete orbits that lead from the second one to the first one".
 
-**Remark on credit.** For K = the ball, Proposition 3 below is Petty's inequality for bodies of revolution. This is a theorem of
-F. Mielke-Sulz (arXiv:2609.13517, September 2026), whose proof also ends with Hölder's inequality; it was found independently by
-F. Dorrek (named there). The new point here is that the same argument works at an *arbitrary* solution of Π²K = cK without a
-facet orthogonal to the axis, because |ΠK|^{1/(n−1)} is a convex function of the slope of the profile. So critical points are
+**How much Theorem 3 says [C4].** No space of type (iii) is known explicitly. Π is injective on origin-symmetric bodies, up to linear maps
+(Aleksandrov's theorem, see (6.1)); therefore "k-fold projection body for every k" means the same as "has a complete backward orbit" for every space,
+and this part of (iii) is close to a restatement of the question. The content of Theorem 3 is that the orbit comes from
+ℓ_2^{n−1} ⊕_∞ R and goes to ℓ_2^n, and that there are such orbits (uncountably many spaces).
+
+### 0.1 Remark on credit, and what is new [C1]
+
+*Petty's inequality.* For K = the ball, Proposition 3 below is Petty's inequality for bodies of revolution. This is a theorem of
+F. Mielke-Sulz (arXiv:2609.13517, September 2026), whose proof also ends with Hölder's inequality; it was found independently, with AI
+systems, by F. Dorrek (named there; https://felixdorrek.com/writing/petty-conjecture, August 2026).
+
+*N108.* "Fixed points of the projection body operator in R³: finitely many atoms, bodies of revolution and a scalar equation", problem N108
+of the public repository `paatai/nazarov-problems`; AI-generated, checked by AI audits and blind reconstructions, not refereed. First write-up:
+9 December 2026 (`targets/projection-body-fixed-points/constructor_A.md`, commit feaf5aa7); version 4 of the paper: 10 December 2026
+(`paper/projection-body-fixed-points/main.tex`, commit 16c1e99a). I have read the introduction (all statements), the paragraphs "Dynamics" and "Open problems", and
+Theorem G2 of the later note `constructor_G.md` (commit 0de484ee). I have not checked its proofs. It does not treat question 2. It contains:
+
+| N108 | Here |
+|---|---|
+| Proposition (all dimensions): ΠK = TK with T linear implies Π²K = cK with c = |ΠK|/|K| | Theorem 1, (b) ⇒ (a), for i = 1 |
+| Theorem C (R³): a body of revolution with Π²K = cK is strictly convex or a cylinder (up to diag(α,α,β)) | Proposition 5 for n = 3; so Proposition 5 is new only for n ≥ 4 |
+| Theorem F (R³): a zonoid of revolution with ΠZ = TZ and absolutely continuous generating measure is an ellipsoid if the density (in the variable v_3², after normalization) is a polynomial, or has a monotone running mean, or if the body is close to the ball (L^p bound, p > 2) | special cases of Corollary 4(i) |
+| Lemma S, *open there* (R³): a strictly convex zonoid of revolution with ΠZ = diag(a,a,b)Z is an ellipsoid; the same question for Π²Z = cZ | follows from Corollary 4(i) (all n ≥ 3, for Π²Z = cZ, no assumption on the density) |
+| Proposition D (R³): the cylinder is unstable to first order under strictly convex perturbations | Lemma 6 is a nonlinear version, uniform in a neighbourhood, for all n ≥ 3 |
+| "Dynamics" (R³, conditional on Lemma S for Π²): every orbit of the normalized map converges to the ball or to the cylinder | first half of the proof of Theorem 2; here unconditional, for all n ≥ 3, and the cylinder is excluded as a limit |
+| Conjecture: the solutions are the linear images of products of segments, origin-symmetric planar bodies and balls | Theorem 1 confirms it for bodies of revolution |
+| Theorem A (R³, no symmetry): if ΠK = TK and the generating measure of K has finitely many atoms, then K is strictly convex or a linear image of a prism C × [−1,1] | not contained in this file; it is progress on question 1 beyond rotational symmetry |
+| Theorem G2 (note, marked there as not audited; all dimensions ≥ 3): L ⊂ K, Π²K = cK, Π²L = cL with the same c ⇒ L = K | not used here; with the inscribed cylinder it also gives Proposition 5 for all n ≥ 3 (see the second proof in Section 4) |
+
+*New here, as far as I can tell:* (1) the solutions without a flat top are ellipsoids (Proposition 3 and Corollary 4(i)), for every n ≥ 3; for n = 3 this is
+the case that N108 left open; (2) Theorem 1 for n ≥ 4, and with Π^iK = AK for all i; (3) Theorem 2, unconditionally; (4) Theorem 3. The key point of (1) is that the argument for Petty's inequality works at an *arbitrary*
+solution of Π²K = cK without a facet orthogonal to the axis, because |ΠK|^{1/(n−1)} is a convex function of the slope of the profile. So critical points are
 minimizers. Solutions with such a facet are excluded by a different argument (Section 4).
 
 ## 1. Preparations
@@ -124,6 +160,8 @@ D∖F and φ^t := t/|F| on F (if |F| > 0). By the symmetry of X, ∫φ^t = t in 
 (ii) R_K is even, concave and continuous on [−κ_m,κ_m], positive on the open interval, constant (= R_0 := R_K(0) = max R_K) on [−|F|,|F|], and
 R_K(κ_m) = bγ. For almost every t ∈ (0,κ_m), R_K'(t) = −τ(t).
 (iii) For s > 0 the point (R_K(t(s))e, t(s)) is a boundary point of ΠK with outer normal (e,s).
+[C6] (Two conventions for normals: here (e,s), so s is minus the slope dR/dt of the section radius as a function of the height; in Lemma 2 the normal is
+(sω,1), so there s is the slope of the profile, height as a function of the radius.)
 
 *Proof.* Let 0 ≤ t < κ_m, τ = τ(t) (τ(0) := 0). If |φ| ≤ 1 and ∫φ = t', then ∫φX = ∫φ(X+τ) − τt' ≤ ∫|X+τ| − τt'. For φ = φ^t, t' = t there is equality.
 This gives (i) for t ≥ 0, and R_K(t') ≤ R_K(t) − τ(t)(t'−t) for all t', so −τ(t) is a supergradient of R_K at t; the last statement of (ii)
@@ -139,10 +177,10 @@ concavity. (iii) The same computation with s instead of τ(t) and φ = sign(X+s)
 (1.7) ρ(s) = ½∫_{−κ_m}^{κ_m} R(t)^{m−1} ∫_{S^{m−1}} ω·e' sign(sω·e' − R'(t)) dσ(e') dt = mκ_m E[ U ∫_0^{κ_m} R(t)^{m−1} 1{τ(t) < sU} dt ]
 
 from the axis, in the direction ω. The function ρ is continuous and nondecreasing on (0,∞). The base radius of Π²K (the radius of its
-projection to R^m) is ρ(∞) = γ∫_0^{κ_m}R^{m−1}dt, and its flat top has radius ρ(0+) = γ|F|R_0^{m−1} (no flat top if |F| = 0). If p'' denotes the slope
-function of Π²K, defined on (0,ρ(∞)), then ρ(p''(r)) = r for almost every r with p''(r) > 0, and
+projection to R^m) is ρ(∞) = γ∫_0^{κ_m}R^{m−1}dt, and its flat top has radius ρ(0+) = γ|F|R_0^{m−1} (no flat top if |F| = 0). If p₂ denotes the slope
+function of Π²K (minus the derivative of its profile function f₂; the index 2 stands for Π² [C6]), defined on (0,ρ(∞)), then ρ(p₂(r)) = r for almost every r with p₂(r) > 0, and
 
-(1.8) |{y ∈ R^m : |y| < ρ(∞), p''(|y|) < s}| = κ_m ρ(s)^m for all s > 0.
+(1.8) |{y ∈ R^m : |y| < ρ(∞), p₂(|y|) < s}| = κ_m ρ(s)^m for all s > 0.
 
 *Proof.* Let L = ΠK. The lateral boundary of L is {(R(t)e',t) : e' ∈ S^{m−1}, |t| < κ_m}, with outer normal proportional to (e',−R'(t)) and area
 element R(t)^{m−1}(1+R'(t)²)^{1/2} dσ(e')dt. The rest of ∂L, up to a null set, are two discs with normals ±e_n. So for every Borel function g,
@@ -159,9 +197,9 @@ h_{ΠL}(ω,0) = ½∫|ω·e'|R^{m−1}dσdt = γ∫_0^{κ_m}R^{m−1}dt, the sam
 (the directional derivative of a support function is the support function of the face), that is
 ½∫_{ν·e_n = 0}|ν·(ω,0)|dS_L + ½∫_{ν·e_n ≠ 0} sign(ν·e_n) ν·(ω,0)dS_L = γ|F|R_0^{m−1} + 0,
 since R'(t) = 0 exactly for |t| < |F| (up to null sets) and ∫ω·e'dσ(e') = 0. By dominated convergence this is also ρ(0+) in (1.7).
-Finally, for a.e. r the profile of Π²K is differentiable at r, and then (rω, f''(r)) has the outer normal (p''(r)ω,1); if p''(r) > 0,
-uniqueness of the boundary point with this normal gives ρ(p''(r)) = r. Since the boundary point with normal (sω,1) has radius ρ(s), concavity gives
-p'' ≤ s on (0,ρ(s)) and p'' ≥ s on (ρ(s),ρ(∞)), and {p'' = s} is null, since an interval on which p'' = s would give more than one boundary point with
+Finally, for a.e. r the profile of Π²K is differentiable at r, and then (rω, f₂(r)) has the outer normal (p₂(r)ω,1); if p₂(r) > 0,
+uniqueness of the boundary point with this normal gives ρ(p₂(r)) = r. Since the boundary point with normal (sω,1) has radius ρ(s), concavity gives
+p₂ ≤ s on (0,ρ(s)) and p₂ ≥ s on (ρ(s),ρ(∞)), and {p₂ = s} is null, since an interval on which p₂ = s would give more than one boundary point with
 this normal. This is (1.8). ∎
 
 ## 2. Solutions in normal form
@@ -215,6 +253,12 @@ For M = K there is equality by Lemma 1(i); with (1.5) this says |ΠK| = c|K|. By
 Insert c = |ΠK|/|K| and take the m-th power: P(K) = |ΠK|/|K|^m ≤ |ΠM|/|M|^m = P(M). If P(M) = P(K), there is equality in Hölder's inequality, so
 R_M^m = λ^m R_K^m a.e., and R_M = λR_K by continuity. ∎
 
+**Remark [C5]: the hypothesis r_0(K) = 0 cannot be dropped.** For K = the cylinder D̄ × [−1,1] inequality (3.1) is false. Here R_K = γ is constant and c = κ_mγ^m. Let M be the double
+cone {|z| ≤ 1 − |y|}: q = 1, b' = 0, |M| = 2κ_m/(m+1). For Y := ω_y·e (the function X of M) one has ∫_{−κ_m}^{κ_m}φ^t(y)dt = 2 sign(Y(y)) |{|Y| < |Y(y)|}|, so by Lemma 1(i)
+∫R_M dt = 2∫_D |Y(y)| |{|Y| < |Y(y)|}| dy = κ_m² E max(U,U'). So the quotient of the left side and the right side of (3.1) is (m+1)E max(U,U')/(2mE U). For n = 3 it is
+3/π (E U = 2/π, E max(U,U') = 8/π²), for n = 4 it is 8/9 (U is uniform on (0,1)). Both are < 1. (Values found in the audit; the short derivation is mine.)
+So Section 4 is needed.
+
 **Corollary 4.** (i) If K ∈ 𝒮, Π²K = cK and r_0(K) = 0, then K is an ellipsoid.
 (ii) P(B_2^n) ≤ P(M) for all M ∈ 𝒮, and P(B_2^n) < P(C) for the cylinder C := D̄ × [−1,1].
 
@@ -262,6 +306,15 @@ s_1 < ∞ since |D'| > 0) it is contained in {y ∈ D' : p(|y|) ≤ s_1}, which 
 Now let |y| → r_0 in (4.2) along such y: 0 ≥ Δ(s_0). As R > 0 on (|F|,κ_m), this forces |{t ∈ (|F|,κ_m) : τ(t) < s_0u}| = 0 for almost every value u of U, that is
 |{y ∈ D' : p(|y|)|ω_y·e| < s_0u}| = 0. This is false for every u > 0, since |D'| > 0, p < ∞ and |ω_y·e| is arbitrarily small with positive probability. ∎
 
+**Second proof of Proposition 5 [C7]** (from the audit, `AUDIT-2.md`, item 14; N108 uses comparisons of this kind in R³). Let K ∈ 𝒮, Π²K = cK and r_0 := r_0(K) > 0. Compare the flat tops and the
+half-heights of cK and Π²K. By Lemma 2 cr_0 = γ|F|R_0^{m−1} with |F| = κ_mr_0^m. The half-height of Π²K is |ΠK | e_n^⊥| = κ_mR_0^m, so cf(0) = κ_mR_0^m. Division gives
+
+ R_0 = γ r_0^{m−1} f(0).
+
+Here R_0 = h_{ΠK}(e,0) is the volume of the projection of K to the hyperplane (e,0)^⊥. The cylinder Z_0 := {|y| ≤ r_0, |z| ≤ f(0)} is contained in K, and its projection to this hyperplane has the volume
+κ_{m−1}r_0^{m−1}·2f(0) = γr_0^{m−1}f(0), because γ = ∫_{S^{m−1}}|ω·e|dσ = 2κ_{m−1}. So the two projections, one contained in the other, have the same volume, and they coincide. Since m ≥ 2, the
+projection of K contains a point (y,0) with |y| = 1, y ⊥ e, and that of Z_0 only points with |y| ≤ r_0. So r_0 = 1. ∎
+
 Corollary 4(i) and Proposition 5 prove (a) ⇒ (c), and with Section 2 this proves **Theorem 1**. ∎
 
 (Where n ≥ 3 is used: for m = 1 we have U = 1, E max(U,U') = E U and m/2 = ½. Indeed in the plane every origin-symmetric body satisfies Π²K = 4K.)
@@ -289,7 +342,7 @@ null sets as the law of p(|y|)U'/U under dy⊗P, restricted to {p > 0}. As |{p >
 I(K) := ∫_D ψ(p_K(|y|))dy satisfies I(Φ²(K)) ≥ λ I(K) for all K ∈ 𝒰.
 
 *Proof.* *Step 1.* Let K ∈ 𝒥 with data (p,b), R = R_K, and let ρ be as in Lemma 2. The base radius of Π²K is ρ(∞), its half-height is H = |ΠK | e_n^⊥| = κ_mR_0^m. With θ := ρ(∞)/H the slope function of
-Φ²(K) is p̂(r) = θp''(ρ(∞)r). Let supp ψ ⊂ [a,a'], 0 < a < a' < ∞, ψ(0) := 0. By (1.8)
+Φ²(K) is p̂(r) = θp₂(ρ(∞)r). Let supp ψ ⊂ [a,a'], 0 < a < a' < ∞, ψ(0) := 0. By (1.8)
 
  I(Φ²(K)) = κ_m ρ(∞)^{−m} ∫_{(0,∞)} ψ(θs) d(ρ(s)^m) ≥ mκ_m ρ(∞)^{−m} ρ(a/θ)^{m−1} ∫_{(0,∞)} ψ(θs) dρ(s),
 
@@ -353,13 +406,28 @@ type (iii). P is a linear invariant, so different v give non-isometric spaces. �
 
 *Settled (if the proof is correct).*
 - Question 1 for all spaces of dimension n ≥ 3 whose unit ball is a linear image of a body of revolution: exactly ℓ_2^n and ℓ_2^{n−1} ⊕_∞ R. The same answer holds for "X isometric to the space with ball Z^i(B_X) for some i ≥ 1".
-- The equation Π²K = cK for bodies of revolution (all n ≥ 3), without regularity assumptions and without closeness to the ball. The classification of its solutions in general is an open problem (according to the problem sheet, Problem 1.44 of W. Weil in the AIM list); Milman–Shabelman–Yehudayoff, arXiv:2408.08171, call it "very interesting" at the end of their paper.
+- The equation Π²K = cK (also: Π²K homothetic to K [C2]) for bodies of revolution (all n ≥ 3), without regularity assumptions and without closeness to the ball. For n = 3 this proves Lemma S of N108, which was open there, also in the form for Π²; Theorem C of N108 had reduced the case n = 3 to it [C1]. The classification of its solutions in general is an open problem (according to the problem sheet, Problem 1.44 of W. Weil in the AIM list); Milman–Shabelman–Yehudayoff, arXiv:2408.08171, call it "very interesting" at the end of their paper.
 - Convergence of Π^kK to the ball for all bodies of revolution except cylinders. (Saroglou and Zvavitch, arXiv:1511.03381, proved this near the ball and wrote that it seems plausible for all K with absolutely continuous surface area measure.)
-- Question 2 for the same class of spaces, in terms of the dynamics: the two spaces above and the complete orbits that connect them. There are uncountably many such spaces in every dimension n ≥ 3, so the equivalence that Weil proved for polytopes fails for general convex bodies.
+- Question 2 for the same class of spaces, but only in terms of the dynamics: the two spaces above and the complete orbits that connect them. There are uncountably many such spaces in every dimension n ≥ 3, so the equivalence that Weil proved for polytopes fails for general convex bodies. This is not a description that one can check for a given body [C3], [C4].
 
 *Not settled.*
 - Both questions for spaces without rotational symmetry. All solutions of Π²K = cK that I know are ℓ_∞-sums of Euclidean spaces, planar spaces and lines; nothing here shows that there are no others.
+- The reason why the method stops: for a general base the horizontal sections of ΠK are not homothetic, and Minkowski's inequality for them goes in the wrong direction (`AUDIT-2.md`, Section 2.3).
 - An explicit formula for one space of type (iii), or a description that does not use the dynamics.
-- I do not claim novelty of Petty's inequality for bodies of revolution (Mielke-Sulz, arXiv:2609.13517).
+- I do not claim novelty of Petty's inequality for bodies of revolution (Mielke-Sulz, arXiv:2609.13517), nor of Proposition 5 for n = 3 (N108, Theorem C) [C1].
 
 *Numerical illustration (not used in the proof).* `check_revolution.py`, output `check_revolution.out`: for n = 3, 4, 5 the formulas (1.5), (1.7) are tested on the ball and on random bodies, (3.1) is tested for K = B on random M, and three orbits are followed; also the orbit that starts very close to the cylinder ends at the ball.
+
+## Corrections after the audit (22 December 2026, 10:37 UTC)
+
+Source: `AUDIT-2.md`, Section 6 (VALID WITH MINOR FIXES). Only the text was changed; the statements of Theorems 2 and 3 and all proofs are unchanged, Theorem 1 has one more sentence.
+
+| Mark | Item of the audit | What was changed |
+|---|---|---|
+| [C1] | F1 | N108 is cited; the wrong sentence "only local statements near the ball were known" is corrected (Section 0); new Section 0.1 with a comparison and with the list of what is new; Section 7. The same sentence in `NOTE.md` is corrected. |
+| [C2] | F2 | Theorem 1: the form "Π²K homothetic to K". |
+| [C3] | F3 | Title, status lines and Section 7: question 1 is answered in this class; question 2 is only described through the iteration. |
+| [C4] | F4 | Paragraph "How much Theorem 3 says" directly after Theorem 3. |
+| [C5] | F5 | Remark after Proposition 3: (3.1) is false for the cylinder. |
+| [C6] | F6 | The two conventions for normals; the slope function and the profile of Π²K are now called p₂ and f₂ (before: p'' and f''). |
+| [C7] | F7 | Second, shorter proof of Proposition 5 (found by the auditor). The first proof stays. |

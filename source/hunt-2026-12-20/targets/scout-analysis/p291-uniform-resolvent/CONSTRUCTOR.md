@@ -1,9 +1,12 @@
 # P291 — uniform resolvent bounds on {|Im zeta| >= delta}: negative answer on T^3 and on T^n for every even n >= 4
 
-Status of this file: CLAIM. Not audited yet, not reconstructed yet. (Constructor: scout-analysis, 22 Dec 2026.)
+Status of this file (AI-generated, not refereed): audited by an AI referee, VALID WITH MINOR FIXES (`AUDIT.md`; text only, no change in the theorems or
+in their proofs). There will be no blind reconstruction for this problem (decision of the coordinator, 22 Dec 2026, 10:31 UTC). The fixes are marked
+[C1]-[C6] in the text and listed in the last section. (Constructor: scout-analysis, 22 Dec 2026.)
 
 Verdict proposed: PARTIAL-CLAIM. The question is answered (negatively) for the square tori T^n with n = 3 and all even
-n >= 4, and for all rational tori of these dimensions. Odd n >= 5 and irrational tori stay open.
+n >= 4, and for all rational tori of these dimensions; by Baire's theorem also for a dense G_delta set of flat tori of these dimensions [C4].
+Odd n >= 5 (all tori) and almost every irrational torus stay open. For n = 3 and n = 4 the result was known in substance [C1].
 
 ## 1. The question from the source
 
@@ -28,7 +31,11 @@ spectral parameter z, for instance \tilde\Xi_delta = {z in C \ R_- : |Im z| >= d
 Re z >= 0} remains open."
 
 BSSY answer the question negatively for Zoll manifolds (their Theorem 1.1). The flat torus T^n = R^n/Z^n is their second main
-example (their Theorem 1.3 gives a positive region that stops far from R_opt).
+example (their Theorem 1.4 gives a positive region that stops far from R_opt) [C5].
+
+*Equivalent form [C5].* For the square torus and for every rational torus, the bound (1.1) on R_opt is equivalent to sup_k ||P_k||_{L^2 -> L^{2n/(n-2)}} < infinity (notation of
+Section 2). "Bound implies sup < infinity" is Lemma 1 below. The converse follows from BSSY, Theorem 1.3, with eps(lambda) = c/lambda, because a window of width c/lambda for
+sqrt(-Delta) contains a bounded number of the values k (details: `targets/short-deductions/AUDIT.md`, D1.4 (b), (c)). The converse is not used in this file.
 
 ## 2. The answer
 
@@ -268,18 +275,29 @@ relative error in (a) is O(M/X); in (c) it is O((M/X^{1/2})^{n+1}) = O(M^{-(n+1)
 N_M X^{-(n-2)/4} is O( (M/X^{1/2})^{n+1} X^{(n-2)/4} ) = O(M^{-3}); and integral_{Q_M} |Phi(X^{1/2}y)|^p dy >= X^{-n/2} * (1/2)||Phi||_p^p for
 large M, because X^{1/2}/M = M -> infinity. So Lambda(M) <= C sup_{k <= 2M^4} ||P_k||^2 for large M. With M = M_y we have log M <= C y, and
 Lambda(M_y) >= c (log y)^{c_n} by Mertens' theorem, c_n > 0. Hence sup_{k <= X} ||P_k||^2_{2 -> p} >= c (log log X)^{c_n} for large X. By
-Lemma 1, (1.1) also fails on { |Im zeta| >= mu(Re zeta) } for every increasing function mu with mu(t) = o( (log log t)^{c_n} ).
+Lemma 1, (1.1) also fails on { |Im zeta| >= mu(Re zeta) } for every positive [C6] increasing function mu with mu(t) = o( (log log t)^{c_n} ).
 
 (R2) *Relation to discrete restriction (sheets P112, P113).* (i) says that the supremum of ||f||_p/||f||_2 over the eigenfunctions f of -Delta
 on T^n is infinite at the critical exponent p = 2n/(n-2), for n = 3 and for even n >= 4.
-  - Bourgain, arXiv:1107.1129 (read: (0.7), (0.8) and (3.8)), states the loss-free conjecture for q < 2n/(n-2) and for q > 2n/(n-2) only. So
-    Theorem 1 does not contradict it; it shows that for these n the critical exponent had to be excluded.
-  - D. Pezzi, arXiv:2603.10927 (2026, unrefereed; read: Conjecture 1.1 in the Introduction), states
-    ||f||_p <~_eps N^eps ( N^{(d-2)/2 - d/p} + 1 ) ||f||_2 for all p >= 2 and adds: "The extra C_eps N^eps factor can be omitted if
-    d >= 5." By Theorem 1 the factor cannot be omitted at p = 2d/(d-2) when d >= 6 is even. (The same holds for the loss-free
-    formulations that include the endpoint p = 2d/(d-2) in Germain, Rydin Myerson, arXiv:2207.02967, Section 1: the general conjecture for arbitrary
-    tori at delta = C/lambda, and the version of Bourgain's conjecture quoted there with "p >= 2d/(d-2)".)
-  - The theorems of these papers are not affected, nor is the conjecture with N^eps, nor the loss-free conjecture for p != 2d/(d-2).
+  - Bourgain, arXiv:1107.1129 (read: (0.7), (0.8), (3.8) and the text around (3.10)), states the loss-free conjecture for q < 2n/(n-2) and for q > 2n/(n-2) only. So
+    Theorem 1 does not contradict it; it shows that for these n the loss-free bound cannot be extended to q = 2n/(n-2) [C1].
+  - [C1] The same paper asserts (i) in passing. After Corollary 4 it says: "Recall that for n >= 4 and R a large positive integer |R S^{(n-1)} ∩ Z^n| ~ R^{n-2}. (3.10) Thus Corollary 4
+    provides for any p = 2n/(n-1) an explicit construction of an 'almost' Lambda_p-set which is not a Lambda_q-set for q >= 2n/(n-2)." This includes the endpoint q = 2n/(n-2), for all n >= 4, also
+    odd n. No proof is given there, and the reason given, the number of points, proves the statement only for q > 2n/(n-2). So for even n >= 6 the statement (i) is not new as a
+    statement; we found no proof of it in the literature. For odd n >= 5 we know no proof.
+  - [C3] Bourgain's own conjecture at the endpoint has the factor N^eps (Bourgain, Demeter, arXiv:1205.2414, Introduction). It is not contradicted.
+  - [C3] D. Pezzi, arXiv:2603.10927v2 (2026, unrefereed; read: Conjecture 1.1 in the Introduction), states for the square torus
+    ||e_N||_p <~_eps N^eps ( N^{(d-2)/2 - d/p} + 1 ) ||e_N||_2 for all p >= 2 and adds: "The extra C_eps N^eps factor can be omitted if
+    d >= 5." Here N^2 can be any positive integer that is a sum of d squares. The displayed bound is not contradicted. The added sentence, as literally written, is contradicted by
+    Theorem 1 at the single exponent p = 2d/(d-2) and for even d >= 6. Nothing follows here for other exponents or for odd d.
+  - [C3] Loss-free wordings that include the endpoint p = 2d/(d-2) are also in Germain, Rydin Myerson, arXiv:2207.02967v2, (1.4) (arbitrary tori; at delta = C/lambda) and (1.6) (Bourgain's conjecture, quoted there with
+    "p >= 2d/(d-2)", which is not Bourgain's own wording); in Germain, Rydin Myerson, arXiv:2104.13274, (1.4); and in Germain's survey arXiv:2306.16981, (3.4). At p = 2d/(d-2) they are
+    contradicted for d = 3 and every even d >= 4. On T^3, Germain, Rydin Myerson, Pezzi, arXiv:2508.05573v3, say after Conjecture B: "The subpolynomial loss lambda^eps might be superfluous if
+    p < infinity". This fails at p = 6 by Theorem 1, and for all 6 <= p < infinity by the next item.
+  - [C2] *Dimensions 3 and 4: the loss-free bound fails for every p >= 2d/(d-2), by an elementary argument.* Let K_k(x) = sum_{|m|^2 = k} e(m.x). For |x| <= k^{-1/2}/6 we have |2 pi m.x| <= pi/3, so
+    K_k(x) >= r_d(k)/2. Hence ||K_k||_p/||K_k||_2 >= c ( r_d(k)/k^{(d-2)/2} )^{1/2} k^{(1/2)((d-2)/2 - d/p)}, and r_3(k)/k^{1/2}, r_4(k)/k are unbounded. So (0.8) of arXiv:1107.1129 needs
+    a loss (for example E^eps) for n = 3 and n = 4.
+  - The theorems of all these papers are not affected, nor is the conjecture with N^eps, nor, for d >= 5, the loss-free conjecture for p != 2d/(d-2) [C2].
 
 ## 8. What this does and does not settle
 
@@ -296,18 +314,41 @@ Settled (if the proof is correct):
     possible on T^n for n = 3 and even n >= 4. His conjecture (eps > 0) is not affected.
 
 Not settled:
-  - Odd n >= 5, square torus. The method gives nothing there: for odd n the sum in (4.1) is 0 for l != 0 with |l|^2 = 0, and |S_s(l)| = s^{(n-1)/2} if
-    |l|^2 != 0; so Lambda(s) = 1 + O(s^{-1-2/(n-2)}) and the product over primes converges. A positive answer for these n would be the loss-free
-    critical case of Bourgain's discrete restriction conjecture, which is open even with N^eps.
-  - Irrational tori: we know of no result in either direction for the region R_opt. The positive results that we read stop at much
+  - Odd n >= 5, square torus and the other rational tori. The method gives nothing there: for odd n the sum in (4.1) is 0 for l != 0 with |l|^2 = 0, and |S_s(l)| = s^{(n-1)/2} if
+    |l|^2 != 0; so Lambda(s) = 1 + O(s^{-1-2/(n-2)}) and the product over primes converges. [C6] Prime powers do not help either. Let M = s^J, s an odd prime. By the same completion of squares, the frequencies a/M with
+    a = s^{J-i}a', a' a unit, contribute to S_M(l)/M^{n-1} only if s^{J-i} divides l, and then a term of modulus s^{-in/2}|c_i|, where c_i is a complete sum over the units a' mod s^i:
+    a Ramanujan sum in |l'|^2 for even i (|c_i| <= s^i, and c_i = 0 unless s^{i-1} divides |l'|^2), and a Gauss sum for odd i (|c_i| <= s^{i-1/2}, and c_i = 0 unless s^{i-1} is the exact
+    power of s in |l'|^2), l' = l/s^{J-i}. Counting the l of exact order s^j one finds that they contribute O(s^{-j}) (j even) or O(s^{-j-2/(n-2)}) (j odd) to sum_l |S_M(l)/N_M|^p; the main term is i = j. Also
+    N_M/M^{n-1} = 1 + O(s^{-(n-2)}). So Lambda(s^J) = 1 + O(s^{-1-2/(n-2)}) uniformly in J, for s = 2 it is bounded, and Lambda(M) is bounded over all M (checked in `AUDIT.md`, item 26). So a proof of failure for odd n >= 5 needs another idea. A positive answer
+    for these n would be the loss-free critical case of Bourgain's discrete restriction conjecture, which is open even with N^eps.
+  - [C4] Irrational tori. Let n = 3 or n >= 4 even. For fixed C and delta the set of positive definite quadratic forms q for which some trigonometric polynomial u and some zeta with Im zeta = delta violate
+    ||u||_p <= C ||(Delta_q + zeta)u||_{p'} is open (for fixed u and zeta both sides are continuous in q), and it contains all rational forms, by Theorem 2 (the functions in the proof of Lemma 1 are trigonometric polynomials). Rational
+    forms are dense. Taking C and delta in {1, 2, 3, ...} and intersecting, Baire's theorem shows that the bound fails for every delta > 0 on a dense G_delta set of flat tori of dimension n. This says nothing about almost every torus.
+    *Almost every irrational torus stays open:* we know of no result in either direction for the region R_opt. The positive results that we read stop at much
     wider windows (for every flat T^3: spectral windows of width lambda^{-1/2+kappa} for sqrt(-Delta), Germain, Rydin Myerson, Pezzi,
     arXiv:2508.05573, Theorem 1.2; for generic tori: Germain, Rydin Myerson, arXiv:2207.02967).
   - Other manifolds; the optimal region on T^n; the true size of sup_{k <= X} ||P_k||.
 
-Relation to known results. For n = 3 and n = 4 a shorter proof exists: Theorem 1.2 of BSSY (or the kernel K_k near 0) with the classical facts that
-r_3(k)/k^{1/2} and r_4(k)/k are unbounded. The literature sweep of this hunt (lit/X2.md, entry P291) found this independently. We found no
-published statement of it. For even n >= 6 we found neither the statement nor the mechanism in the literature that we searched (papers citing
-arXiv:1204.3927, 1112.3216, 1907.08131; the papers of Germain, Rydin Myerson, Pezzi, Hickman, Bourgain-Demeter listed in LOG.md).
+Relation to known results [C1]. *n = 3 and n = 4: known in substance.* A shorter proof exists: Theorem 1.2 of BSSY (or the kernel K_k near 0) with the classical facts that
+r_3(k)/k^{1/2} and r_4(k)/k are unbounded. The literature sweep of this hunt (lit/X2.md, entry P291) found this independently. The statement on eigenfunctions, (i), is in print up to one line in dual form:
+Burq, Germain, Sorella, Zhu, Forum Math. Sigma 14 (2026), e47, arXiv:2507.16599, Theorem 3.3 (growth of the number of lattice points for d = 3, 4) and the proof of Proposition 5.3 (the trace inequality fails for measures with mass
+>~ lambda^{2-d} in balls of radius 1/lambda; apply it to the densities lambda^2 1_{B(0,1/lambda)}, which are bounded in L^{d/2}). We found no text that states the consequence for the region R_opt.
+*Even n >= 6:* we found no proof in the literature that we searched (papers citing arXiv:1204.3927, 1112.3216, 1907.08131; the papers of Germain, Rydin Myerson, Pezzi, Hickman, Bourgain-Demeter listed in LOG.md; the
+auditor's search, `AUDIT.md`, Section 5.2). The statement is asserted, without a proof at the endpoint, in Bourgain's arXiv:1107.1129 (see R2). The method, adding the contributions of the neighbourhoods of all rational points, is classical for
+critical exponents (it shows that the critical periodic Strichartz estimates fail in dimension 1 and 2; see `AUDIT.md`, Section 5.2). Inside this hunt, Theorem 3(b) of `targets/scout-dispersive/P302/CONSTRUCTOR.md` is statement (i) for the square torus, with a different analytic part.
 
 Computation. Not used in the proof. Sanity checks: check_sums.py (formulas for N_s and S_s(l) by brute force), local_factor.py (values
 of Lambda(M)), check_limit.py (the limit in Lemma 3 for n = 3, 4 on a grid); outputs in the .out files.
+
+## Corrections after the audit (22 December 2026, 10:55 UTC)
+
+Source: `AUDIT.md`, Section 6 (VALID WITH MINOR FIXES, text only). Theorems 1 and 2, R1 and their proofs are unchanged. There will be no blind reconstruction for P291.
+
+| Mark | Item | What was changed |
+|---|---|---|
+| [C1] | fix 1 | Attribution: Bourgain's sentence after (3.10) of arXiv:1107.1129 is quoted (R2); Burq-Germain-Sorella-Zhu is cited for n = 3, 4 (Section 8); "neither the statement nor the mechanism" is replaced by "no proof"; "had to be excluded" is replaced. |
+| [C2] | fix 2 | R2: for d = 3, 4 the loss-free bound is false for every p >= 2d/(d-2). The sentence on p != 2d/(d-2) is restricted to d >= 5. |
+| [C3] | fix 3 | R2: which printed loss-free conjectures are contradicted, where and for which d; three more places added; the conjectures with N^eps are not contradicted. |
+| [C4] | fix 4 | Summary at the top and Section 8: dense G_delta set of flat tori; "almost every irrational torus stays open". |
+| [C5] | fix 5 | Section 1: number of the torus theorem of BSSY (1.4, not 1.3); reference for the equivalent form. |
+| [C6] | fix 6 | Section 8: prime powers for odd n >= 5. R1: mu positive. |

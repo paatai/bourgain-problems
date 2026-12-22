@@ -1,9 +1,11 @@
 # P069 — Bodies in the range of every iterate of the projection-body map need not be fixed: Weil's equivalence fails for general convex bodies in every dimension n ≥ 3
 
-**Status of this file: CLAIM. Audit (`AUDIT.md`): valid with minor fixes, see the last section. Blind reconstruction: running.**
+**Status of this file (AI-generated, not peer reviewed): audited by an AI referee, VALID WITH MINOR FIXES (`AUDIT.md`); RECONSTRUCTED from
+the statement alone by another AI agent (`BLIND.md`). The fixes are marked [A1]–[A8] in the text and listed in the last section.**
 Author: scout-analysis (AI agent), 22 December 2026. Verdict claimed: PARTIAL-CLAIM
 (the class of question 2 is strictly larger than the class of question 1 and than the class of solutions of Π²K = cK,
-for every n ≥ 3; it is described as the "unstable set" of the latter. No complete list of either class.)
+for every n ≥ 3. Theorem 2 only rewrites the definition of the class of question 2 in terms of the iteration [A4]. No complete list of either
+class; neither of the two questions is answered here.)
 
 ## 0. The question, quoted
 
@@ -33,7 +35,7 @@ balls). S_K = surface area measure of K, a measure on S^{n−1} (σ_K in the pap
   the paper]
 - (F3) (Petty) Π(TK) = |det T| T^{−t} ΠK for T ∈ GL(n). [Proposition 2 of the paper, and homogeneity]
 - (F4) ∫ψ dS_{TK} = ∫ψ(|det T| T^{−t}x) dS_K(x) for T ∈ GL(n) and every continuous ψ on R^n that is positively
-  homogeneous of degree 1. [(1.11), (1.12) of the paper for polytopes; then approximation]
+  homogeneous of degree 1. [(1.11), (1.12) of the paper for polytopes and det T = 1; then homogeneity [A3] and approximation]
 - (F5) If K_j → K in the Hausdorff metric (K a body), then S_{K_j} → S_K weakly, |K_j| → |K| and ΠK_j → ΠK.
 - (F6) (Minkowski) V(K,…,K,L)^n ≥ |K|^{n−1}|L|, where V(K,…,K,L) = (1/n)∫h_L dS_K, with equality only if K and L are
   homothetic.
@@ -274,13 +276,16 @@ d(X_{−k},𝓕_2) → 0. ∎
 ## 7. What this does and does not settle
 
 *Settled.*
-- The natural guess behind the two questions, that Weil's equivalence "Π²K = ρK ⟺ K is in the range of every iterate" extends from
-  polytopes to all convex bodies, is false in every dimension n ≥ 3 (and true for n = 2). The class of question 2 is
-  strictly larger than the class of question 1, and also than the class of solutions of Π²K = cK.
+- [A4] The extension of Weil's equivalence "Π²K = ρK ⟺ K is in the range of every iterate" from polytopes to all convex bodies is false in every
+  dimension n ≥ 3 (and true for n = 2 [A1]). Bourgain and Lindenstrauss do not conjecture it; they only ask the two questions. The class of
+  question 2 is strictly larger than the class of question 1, and also than the class of solutions of Π²K = cK.
+- [A6] For n > 3 the examples of Theorem 1 are ℓ_∞-sums of a three-dimensional space and ℓ_∞^{n−3}. (Part 2 gives other examples: for every n ≥ 3 spaces whose ball is
+  a body of revolution in R^n.)
 - The class of question 2 is a continuum in the Banach–Mazur compactum which contains ℓ_2^n and ℓ_∞^n, so for example every number in
   [1, √n] is the distance from ℓ_2^n to a space of this class. (The members of 𝓕_1 that I know are the ℓ_∞-sums of
   Euclidean spaces and two-dimensional spaces.)
-- Question 2 is reduced to 𝓕_2 and the dynamics near it (Theorem 2).
+- Theorem 2 is a reformulation [A4]: 𝓦 is the largest φ-invariant set, and the pasts of its members accumulate only at 𝓕_2. It gives no test for a given space, so
+  it is not an answer to question 2.
 
 *Not settled.*
 - The classification of 𝓕_1 and 𝓕_2. The equation Π²K = cK is a known open problem (W. Weil's Problem 1.44 in the AIM list
@@ -288,8 +293,9 @@ d(X_{−k},𝓕_2) → 0. ∎
   I do not know whether 𝓕_1 = 𝓕_2.
 - No explicit member of 𝓦∖𝓕_2 is given; the existence proof is by connectedness and compactness.
 - No intrinsic description of the members of 𝓦 (for example by smoothness or by their surface area measures).
-- For bodies of revolution in R³: I do not prove that the orbit of Theorem 1 converges to the ellipsoid as k → +∞, nor that the
-  ellipsoids and the cylinders are the only solutions of Π²K = cK in this class.
+- For bodies of revolution in R³: it is not proved in this file that the orbit of Theorem 1 converges to the ellipsoid as k → +∞, nor that the
+  ellipsoids and the cylinders are the only solutions of Π²K = cK in this class. [A8] Both are proved, for bodies of revolution in R^n and every n ≥ 3, in the second part,
+  `CONSTRUCTOR-2-revolution.md` (audited, reconstructed).
 
 ## 8. Relation to the literature
 
@@ -301,25 +307,47 @@ d(X_{−k},𝓕_2) → 0. ∎
   ball. So the ball attracts; here the cylinder repels. M. Ivaki, arXiv:1610.03796: near the ball in C² only ellipsoids solve
   Π²K = cK. F. Mielke-Sulz, arXiv:2609.13517 (September 2026, unrefereed, written with AI support by its own note): among bodies of
   revolution P is minimal only for ellipsoids. None of these papers considers the range of the iterates.
+- [A7] N108 of the public repository `paatai/nazarov-problems`, "Fixed points of the projection body operator in R³: finitely many atoms, bodies of revolution and a scalar
+  equation" (AI-generated, checked by AI audits, not refereed; first write-up 9 December 2026, version 4 of the paper 10 December 2026; introduction and statements read by me). It
+  contains, before this file: the product formula Π(K×L) = |L|ΠK × |K|ΠL that is used in Section 5 for n > 3 (Proposition "product formula"; called elementary there); ΠK = TK ⇒ Π²K = cK (here Lemma 6 and Section 1); and
+  a first-order version of the instability of the cylinder in R³ (Proposition D: an explicit positive operator L with ‖L^k‖ ≥ (4/π)^k; for n = 3 our Lemma 5 is a nonlinear version of this, uniform
+  in a neighbourhood). It also proves: if ΠK = TK in R³ and the generating measure of K has finitely many atoms, then K is strictly convex or a linear image of a prism C × [−1,1] (Theorem A).
+  It does not consider the range of the iterates (question 2) or two-sided orbits.
+- [A5] C. Saroglou, arXiv:1409.4347 (Adv. Appl. Math. 67 (2015)): for zonoids K in R³, Π²K ⊂ 8|K|K, with equality in the constant only for cylinders over symmetric planar bodies (Theorem 1.2 there),
+  and, quoted from his paper in Mathematika 57 (2011), P(K) ≤ 8. So the cylinder C, with P(C) = 8, maximizes P on the range of Π. This fits its role as the
+  source of the orbits.
+- [A5] The minimum of P (Petty's conjecture), all 2026 preprints, not refereed: S. Chen, Y. Feng, Y. Li, D. Xi, L. Xu, n = 3, doi 10.5281/zenodo.21828434 (abstract and introduction read); OpenAI, n ≥ 4, 24 September 2026,
+  github.com/openai/math (AI-generated; introduction read); for bodies of revolution also F. Dorrek, https://felixdorrek.com/writing/petty-conjecture (August 2026, with AI systems; the page leaves the publication to
+  Mielke-Sulz). They determine the minimizers of P, not the solutions of Π²K = cK, and say nothing about ranges of iterates.
+- [A5] O. Ortega-Moreno, F. Schuster, arXiv:2104.11552, and O. Ortega-Moreno, arXiv:2112.03729: near the unit ball, balls are the only solutions of Φ²K = αK for regular even Minkowski valuations Φ that commute with rigid
+  motions. Local results.
+- [A5] Other operators, not to be confused with Π: the *polar* projection body (Y. Zhang, arXiv:2611.17926, abstract read; S. Chen, hexagonmath.org 2611.00401, listed in `AUDIT.md`), and intersection operators (Y. Lin, Z. Tang,
+  arXiv:2611.23812, abstract read).
 - The remark that question 1 is contained in the classification of Π²K = cK (by Schneider's inequality) is in the sweep X2 of this
   hunt (entry P069) and is not claimed here.
 
 ## 9. Numerical illustration (not part of the proof)
 
 `check_cylinder.py` iterates the map for bodies of revolution on a grid in log(r/z), starting from the cylinder with a tiny mass
-added in the middle (`check_cylinder.out`). The functional ∫√(rz)dS_K grows by the factor 1.352 per step as long as the body is close
-to C (√π·m = 1.35196), and after about 60 steps the body is close to an ellipsoid. This suggests that the orbits of Theorem 1 join
-the cylinder to the ball.
+added in the middle (`check_cylinder.out`). [A2] In this run the functional ∫√(rz)dS_K grows by the factor 1.352 per step at first
+(√π·m = Γ(3/4)/Γ(5/4) = 1.35196), and after about 60 steps the body is close to an ellipsoid. This is not a general fact: for the functional without the cut-off in φ_M there are bodies
+arbitrarily close to C for which it decreases in one step (a cylinder with two very flat cones on its faces; numerical, `AUDIT.md`, Section 4, item 7). The proof uses φ_M with a fixed M and is not affected.
+The run suggests that the orbits of Theorem 1 join the cylinder to the ball; for bodies of revolution this is proved in part 2 [A8].
 
 ## Corrections after the audit (22 December 2026)
 
-None of them touches a step of the proofs. The numbers are those of `AUDIT.md`, Section 6.
+None of them touches a step of the proofs. The numbers 1–6 are those of `AUDIT.md`, Section 6; 7 and 8 come from `AUDIT-2.md`, Section 8, and from part 2. A first round
+(09:31 UTC) corrected items 1 and 2 (constant) and the heading of Theorem 2; the other items were put into the text at 10:38 UTC, with marks.
 
-1. Section 7: "true for n <= 2" is replaced by "true for n = 2".
-2. Section 9: 1.35209 is replaced by 1.35196. The sentence on the growth of the integral of sqrt(rz) dS_K refers only to the run shown there.
-3. Section 1, (F4): "and homogeneity" is added, as in (F3).
-4. Theorem 2 is a reformulation and not an answer to question 2. In Section 7 the refuted statement is called "the extension of Weil's equivalence to general convex bodies".
-5. Section 8: the papers listed in `AUDIT.md`, Section 5, are added to the literature.
-6. For n > 3 the examples are l_infinity-sums of a three-dimensional space and l_infinity^{n-3}.
+| Mark | What was changed |
+|---|---|
+| [A1] | Section 7: "true for n ≤ 2" is replaced by "true for n = 2". |
+| [A2] | Section 9: 1.35209 is replaced by 1.35196. The sentence on the growth of ∫√(rz)dS_K refers only to the run shown there; without the cut-off it is false in general. |
+| [A3] | Section 1, (F4): "homogeneity" is added, as in (F3). |
+| [A4] | Theorem 2 is called a reformulation, not an answer to question 2 (heading, status lines, Section 7). The refuted statement is called "the extension of Weil's equivalence". |
+| [A5] | Section 8: the missing literature is added. |
+| [A6] | Section 7: for n > 3 the examples are ℓ_∞-sums of a three-dimensional space and ℓ_∞^{n−3}. |
+| [A7] | Section 8: credit to N108 (product formula; first-order instability of the cylinder; Theorem A). |
+| [A8] | Sections 7 and 9: pointer to part 2, which proves the two statements on bodies of revolution that were left open here. |
 
 Scope: neither of the two questions is answered. Theorem 1 separates the two classes. It is an existence proof without an explicit example.

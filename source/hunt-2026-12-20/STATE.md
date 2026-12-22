@@ -54,9 +54,10 @@ final report.
 Added 22 Dec 09:13 UTC: the hostile audit of the P293 text (bc-02e11dcc) was stopped under the usage policy at 09:08 UTC. The scope is
 closed: no audit, no half disk, nothing from this text on the sheet; what the auditor left in p293-kloosterman-kernel/audit/ is not used.
 
-Added 22 Dec 10:36 UTC: two more workers ended with status ERROR; the notice with the reason has not arrived yet: the dynamics scout
-(bc-9b5a5122; its P350 claim in progress; P408 was finished before) and the blind of P217's general theorem (bc-2fa9219a). Treated as
-stopped: no relaunch, no handover, unless the notice names a reason other than the usage policy.
+Added 22 Dec 10:40 UTC: two more workers were stopped under the usage policy (notices received 10:39 UTC): (1) the dynamics and decoupling
+scout (bc-9b5a5122): its search over P350 and the remaining dynamics and decoupling problems is closed; a P350 text, if any, stays unused; what
+it had finished and what passed an audit (P408, remark only) may be used; (2) the blind reconstruction of P217's general theorem
+(bc-2fa9219a): there will be no blind of the general theorem; the earlier blinds of A and B-conditional are not extended to it.
 
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
@@ -76,7 +77,7 @@ GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and b
   waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (audit: status unchanged, text only; blind running; the
   corrections of the scout's text are done); P408 (audit: only a remark on the sheet, no disk).
 P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running (bc-098b8315, AUDIT-AB.md, 16:30), whole paper by a fresh
-  referee (bc-6b6ea4f0, AUDIT-PAPER.md, 17:30). A and B-conditional were reconstructed blind before; there is no blind of the general theorem.
+  referee (bc-6b6ea4f0, AUDIT-PAPER.md, 17:30). A and B-conditional were reconstructed blind before; the blind of the general theorem was stopped by the platform.
   Label: only what passed. Name the choice (green or half) for the owner in the final report. Paper p217 (25 pages) has GATE places in the
   abstract and in Provenance. Credit: Avni-Gelander Theorem 1.5(3) for the main step of C.
 P110: both gates passed => YELLOW at assembly (Eriksson's record ARR-2026-6KNZRVKT3Z8TM96W, 17 Dec 2026, is earlier); paper p110
@@ -133,7 +134,7 @@ sign-converse/audit-eriksson/, short-deductions/audit/d2_check.py, the audit fol
 - N108 of paatai/nazarov-problems: its open Lemma S is proved by our P069 result for bodies of revolution (all n >= 3). Tell the owner; that
   repository is not touched.
 - Papers of the 5-day hunt cited on P028 (16 pages) and P181 (22 pages) are not in papers/; the sheets carry the corrections.
-- Final report: all stopped scopes (above, with X4 and the two ERROR workers); Eriksson's claim on P028 is unchecked by us; P210 credit
+- Final report: all stopped scopes (above, with X4, the dynamics scout and the blind of P217's general theorem); Eriksson's claim on P028 is unchecked by us; P210 credit
   wording; P371 yellow alternative; P110 yellow with green as the alternative; P231 disk; P217 choice; the manuscript of
   Bourgain-Jitomirskaya-Kachkovskiy is listed as "available upon request" (contacting the authors is the owner's choice); Talagrand 1983 and
   Cembranos-Mendoza (LNM 1676, pp. 107-109) not read for P014; Krueger's arXiv:1206.1362 (P185); earlier Eriksson results (P008, P009,
