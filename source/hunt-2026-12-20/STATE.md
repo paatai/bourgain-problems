@@ -75,7 +75,10 @@ RECONSTRUCTED for all four parts: half disk when paper and SHEET-TEXT are done (
 P318: blind RECONSTRUCTED; auditor bc-963c42a2 checks the later number 0.17380 (cert4d, 17:30); remark on the sheet only. P218: AUDIT2.md VALID WITH MINOR
 FIXES; its remark R0 (Lemma R, exponents of order m^3) was read line by line by the coordinator, second check AUDIT-R0.md by bc-b1e3401c (15:45); the paper
 (bc-8af58fdb, 16:30 / 19:30) uses R0, R1, R2; Theorem C has both gates (AUDIT3.md, BLIND3.md); the blind of part 2 (bc-49ac8ec9) is still running.
-P311/P263: first draft of a window theorem in scout-schroedinger/P311-P263-gap-window/CONSTRUCTOR.md (bc-6629abf8), to be reported; then audit and blind.
+P311/P263: gap in a window of frequencies without arithmetic conditions, and lower bounds for the cut-off (scout-schroedinger/P311-P263-gap-window/
+CONSTRUCTOR.md, sha 434ecc04, bc-6629abf8; read by the coordinator, no gap found). Started 13:14 UTC: audit bc-ce29b9c8-9af3-5b9e-9833-93c573e151e1 (15:30 / 17:30),
+blind bc-6c75abce-1163-5e41-a41f-b18abd756957 (cloud, 21:00; hint if asked: "Solovay-Kitaev with a quantitative dependence on lambda; for D wave packets and
+Foelner sets in SL_2(Z[x]/(x^k))"). Half disks for P311 and P263 if both agree.
 
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
