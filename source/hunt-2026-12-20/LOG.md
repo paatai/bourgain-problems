@@ -1127,3 +1127,10 @@
   10-12). Both found independently that the criterion can be written with a simple recursion. P035: the note on the
   betting argument audited: valid with minor fixes (AUDIT-NOTE.md). P185: the first of two auditors finished Theorem U
   and Corollary V (almost every frequency): valid with minor fixes.
+- 2026-12-22 12:23 PT: P306: the stronger form of the theorems (three equivalent statements for sums of zonal
+  harmonics without a condition on the coefficients; number of nodal domains on every closed manifold; explicit
+  example on S^2) was proved again by an agent that saw only the statement, without a hint (BLIND-STRONG.md; read
+  completely by the coordinator: right). An agent that had no part in the stronger form audits the paper now
+  (AUDIT-PAPER-2.md). P003: the main paper mentions the two formal proofs in Lean 4 (Theorem 1 for real scalars,
+  Theorem 2). P181/P178, second paper (every dimension): both auditors of the paper finished their first reading:
+  valid with minor fixes, no gap; the author makes version 3.
