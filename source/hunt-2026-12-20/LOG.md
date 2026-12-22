@@ -857,3 +857,8 @@
   P192, audit only: for almost every frequency and every N there are arbitrarily small couplings for which the
   spectrum has at least N gaps. The number of gaps is not shown to tend to infinity. Paper
   `papers/p192-many-gaps-skew-shift.pdf` with programs in `papers/ancillary/p192-many-gaps/`.
+- 2026-12-22 08:30 PT: P141: the second, independent hostile audit of the final paper is complete
+  (`scout-dispersive/P141/AUDIT-SECOND.md`): VALID, no error and no gap; the blind reconstruction was read there, too,
+  and no error was found in it. Changes of the paper (17 pages): the entry [Vi85], credit for the Gibbs measure of the
+  NLS (Lebowitz, Rose and Speer 1988; Bourgain 1994), the five numerical choices, a paragraph on the second audit.
+  Theorem 2, part (d) and the case of low temperature rest on audits only.

@@ -157,7 +157,7 @@ Vittot and Bellissard \cite{VB85} treat localized motions of identical rotators;
 
 \emph{Measures on the initial data.} Biasco, Corsi, Gentile and Procesi \cite[Theorem~2.3]{BCGP24} consider the quintic NLS on $\T$ with a convolution potential. They prove that for most potentials the initial data of almost periodic solutions have positive, and asymptotically full, product measure in a ball of Gevrey functions. Their proof also uses Fubini's theorem for the pair of the potential and the initial datum \cite[Section~6.2]{BCGP24}. The difference to Theorem~\ref{thm:main} is the set of data: Gevrey functions form a set of Gibbs measure zero. For the defocusing NLS on $\T$ and data distributed according to the Gibbs measure at inverse temperature $\beta$, Bambusi, Maiocchi and Turri \cite[Theorem~1.1]{BMT19} proved that with high probability each action $|u_n|^2$ is almost constant for times of order $\beta^{2+1/10}$. In Theorem~\ref{thm:main}(c),(d) the time is infinite, but the equation is a different one.
 
-\emph{What is new.} We found no theorem on invariant tori of positive Gibbs measure for equations of the type (3.9), or for another NLS that is not known to be integrable. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:levels} are new; this refers only to equations of the type (3.9). The method is mostly known: the iteration in Sections~\ref{sec:coord}--\ref{sec:survive} and the condition $\gamma>2$ are those of \cite{Po90}. Specific to the present problem are the choice of the variables $y_n$ in Section~\ref{subsec:idea}, which makes Fubini's theorem applicable to the Gibbs measure, and Lemma~\ref{lem:measure}.
+\emph{What is new.} We found no theorem on invariant tori of positive Gibbs measure for equations of the type (3.9), or for another NLS that is not known to be integrable. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:levels} are new; this refers only to equations of the type (3.9). The method is mostly known: the iteration in Sections~\ref{sec:coord}--\ref{sec:survive} and the condition $\gamma>2$ are those of \cite{Po90}. Part (a) of Theorem~\ref{thm:main} is routine, since $V*u$ is smooth; for the local equation on $\T$ the Gibbs measure was constructed in \cite{LRS88}, and its invariance was proved in \cite{Bo94}. Specific to the present problem are the choice of the variables $y_n$ in Section~\ref{subsec:idea}, which makes Fubini's theorem applicable to the Gibbs measure, and Lemma~\ref{lem:measure}.
 
 \subsection{Idea of the proof}\label{subsec:idea}
 We work with the \emph{normalized actions} $y_n=\lambda_n|u_n|^2$. Under $g_\lambda$ they are independent with the law $e^{-y}dy$, whatever $\lambda$ is. So we can run a KAM iteration on the set of all pairs $(\lambda,y)$ with a fixed product measure. The small divisor conditions remove a set of pairs of small measure, and by Fubini's theorem most multipliers $\lambda$ then have a large set of good actions $y$. No regularity of the tori with respect to $y$ is needed.
@@ -653,9 +653,11 @@ The proof was generated using Grok Bot using Grok Build. It is unrefereed and ha
 
 \emph{Blind reconstruction.} A third AI agent saw only the statement of parts (a), (b), (e) of Theorem~\ref{thm:main} and of part (c) for the polynomial $H(\tau z,\tau\bar z)$. It found a complete proof of its own. This proof works in the variables $u_n$, with another norm and with other small divisor conditions, which do not need Lemma~\ref{lem:count}. Theorem~\ref{thm:levels}, part (d) and the case of low temperature in (c) were not part of it.
 
-\emph{Changes after the audit.} The parameters in Table~\ref{tab:param} and the conditions in Lemma~\ref{lem:param} were simplified. Lemma~\ref{lem:measure} is stated separately and for general maps. In Lemma~\ref{lem:dyn} the dynamics on the tori is obtained from the convergence of the truncated flows in Lemma~\ref{lem:flow}(ii). The idea of the proof of the last statement in (e) is taken from the blind reconstruction. Theorem~\ref{thm:levels} is stronger than in the notes and has a new proof.
+\emph{Second audit.} A fourth AI agent, which had no part in the earlier work on this problem, checked this paper line by line before it had read the notes or the first audit, and found no error in the mathematics. It also read the blind reconstruction and found no error in it. Its only correction concerns the entry \cite{Vi85} of the bibliography. The credit for part (a) of Theorem~\ref{thm:main} was added on its suggestion.
 
-Two numerical tests were made; the proof does not depend on them. For the three modes $0,1,-1$ and the cubic nonlinearity, the vector field \eqref{eq:hameq} was compared with the one in the variables $u_n$, and one averaging step as in Section~\ref{sec:iter} was carried out; this tests the signs. The second agent evaluated the conditions (P1)--(P3) with a program of its own, in logarithmic form, for five choices of $(d,\gamma,c_V,\eta,m)$ and for values of $\log L_0$ from $10$ to $10^{12}$; the program (\texttt{audit/final\_params.py}) and its output are stored with the audit. The conditions fail for small $L_0$. They hold for all tested values with $\log L_0\ge3\cdot10^4$ in the four examples with $\gamma\ge3$, and with $\log L_0\ge10^{11}$ in the example with $\gamma=5/2$.
+\emph{Changes after the first audit.} The parameters in Table~\ref{tab:param} and the conditions in Lemma~\ref{lem:param} were simplified. Lemma~\ref{lem:measure} is stated separately and for general maps. In Lemma~\ref{lem:dyn} the dynamics on the tori is obtained from the convergence of the truncated flows in Lemma~\ref{lem:flow}(ii). The idea of the proof of the last statement in (e) is taken from the blind reconstruction. Theorem~\ref{thm:levels} is stronger than in the notes and has a new proof.
+
+Two numerical tests were made; the proof does not depend on them. For the three modes $0,1,-1$ and the cubic nonlinearity, the vector field \eqref{eq:hameq} was compared with the one in the variables $u_n$, and one averaging step as in Section~\ref{sec:iter} was carried out; this tests the signs. The second agent evaluated the conditions (P1)--(P3) with a program of its own, in logarithmic form, for the five choices $(1,3,1,\frac1{10},0)$, $(1,4,1,\frac1{10},100)$, $(2,4,1,\frac1{100},2)$, $(3,6,\frac12,\frac1{10},0)$, $(1,\frac52,1,\frac1{10},1)$ of $(d,\gamma,c_V,\eta,m)$ and for values of $\log L_0$ from $10$ to $10^{12}$; the program (\texttt{audit/final\_params.py}) and its output are stored with the audit. The conditions fail for small $L_0$. They hold for all tested values with $\log L_0\ge3\cdot10^4$ in the four examples with $\gamma\ge3$, and with $\log L_0\ge10^{11}$ in the example with $\gamma=5/2$.
 
 \begin{thebibliography}{99}
 
@@ -668,6 +670,8 @@ Two numerical tests were made; the proof does not depend on them. For the three 
 \bibitem[BMP23]{BMP23} L.~Biasco, J.~E.~Massetti and M.~Procesi, \emph{Small amplitude weak almost periodic solutions for the 1D NLS}, Duke Math. J. \textbf{172} (2023), no.~14, 2643--2714. Numbering of arXiv:2106.00499v3.
 
 \bibitem[BMT19]{BMT19} D.~Bambusi, A.~Maiocchi and L.~Turri, \emph{A large probability averaging theorem for the defocusing NLS}, Nonlinearity \textbf{32} (2019), no.~10, 3661--3694. Numbering of arXiv:1805.10072.
+
+\bibitem[Bo94]{Bo94} J.~Bourgain, \emph{Periodic nonlinear Schr\"odinger equation and invariant measures}, Comm. Math. Phys. \textbf{166} (1994), no.~1, 1--26.
 
 \bibitem[Bo96]{Bo96} J.~Bourgain, \emph{Construction of approximative and almost periodic solutions of perturbed linear Schr\"odinger and wave equations}, Geom. Funct. Anal. \textbf{6} (1996), no.~2, 201--230. We read the preprint IHES/M/95/80.
 
@@ -687,6 +691,8 @@ Two numerical tests were made; the proof does not depend on them. For the three 
 
 \bibitem[FSW86]{FSW86} J.~Fr\"ohlich, T.~Spencer and C.~E.~Wayne, \emph{Localization in disordered, nonlinear dynamical systems}, J. Stat. Phys. \textbf{42} (1986), no.~3--4, 247--274. We could read only the abstract and the first two pages; the theorem is restated in X.~Yuan, arXiv:1212.4559, Theorem~1.
 
+\bibitem[LRS88]{LRS88} J.~L.~Lebowitz, H.~A.~Rose and E.~R.~Speer, \emph{Statistical mechanics of the nonlinear Schr\"odinger equation}, J. Stat. Phys. \textbf{50} (1988), no.~3--4, 657--687.
+
 \bibitem[MV97]{MV97} H.~P.~McKean and K.~L.~Vaninsky, \emph{Cubic Schr\"odinger: the petit canonical ensemble in action-angle variables}, Comm. Pure Appl. Math. \textbf{50} (1997), no.~7, 593--622. We could read only the summary in \cite{Va97}.
 
 \bibitem[OQ13]{OQ13} T.~Oh and J.~Quastel, \emph{On invariant Gibbs measures conditioned on mass and momentum}, J. Math. Soc. Japan \textbf{65} (2013), no.~1, 13--35; arXiv:1012.3432.
@@ -701,7 +707,7 @@ Two numerical tests were made; the proof does not depend on them. For the three 
 
 \bibitem[VB85]{VB85} M.~Vittot and J.~Bellissard, \emph{Invariant tori for an infinite lattice of coupled classical rotators}, preprint CPT-85/P.1796, Centre de Physique Th\'eorique, Marseille, July 1985. Not published in a journal, as far as we know.
 
-\bibitem[Vi85]{Vi85} M.~Vittot, \emph{Th\'eorie classique des perturbations et grand nombre de degr\'es de libert\'e}, thesis, Universit\'e de Provence, Marseille, 1985. We could not find a copy and cite it from \cite{VB85}.
+\bibitem[Vi85]{Vi85} M.~Vittot, \emph{Th\'eorie classique des perturbations et grand nombre de degr\'es de libert\'e}, thesis, Universit\'e de Provence, Marseille, 1985. We could not find a copy. The title is taken from the references of \cite{Po90}; \cite{VB85} cites the thesis without a title, as preprint CPT-85/P.1775, in preparation.
 
 \end{thebibliography}
 
