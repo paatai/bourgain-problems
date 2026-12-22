@@ -291,6 +291,19 @@ P185 blind bc-6e5518ed: ERROR at 15:57, reason unknown (wait for the notice). Fu
 - P035: betting theorem reconstructed; audit running.
 - Still to record: P181, P178 (green), P218 additions, P185 Theorems C and D, P128 additions, P151 remark, P191 second note, P035 remark. Lists: coord/todo.txt, coord/final_report_draft.md.
 
+### Interim report 20:05 UTC (22 Dec, real clock)
+- **Green recorded since the last report: P181 and P178** (Open Problems 4 and 1 of Bourgain-Brezis-Mironescu 2004), paper of 31 pages (third version, with corrected references) and both sheets; record 11:22 PT.
+- P128: new paper (46 pages) and sheet installed: class S_3 characterized (audit only so far; one reconstruction running, bc-28a57655), Cantor sets in U (Theorem 7). Sparse sequences: Theorems F, G, H each audited and reconstructed twice; exact criterion found by a reconstruction (BLIND-F-1.md) and general criterion (BLIND-GH-2.md, VALID by bc-d8bf68b0, AUDIT-SPARSE.md); section by bc-97d0c454, first text 21:45, final 23:30.
+- P191: Theorem 5 on the sheet, second note (13 pages) installed.
+- Extension of P178/P181 to all N >= 2: all gates of the texts complete; paper 2 (bc-a040bc91), version 2 frozen (6a34d45a), read by bc-9b9f15c2 and bc-5d40ea46 (22:15), final 23:15.
+- P218: paper on full-dimensional tori (Theorems F, G, H, I) v02, referee 1 no gap (AUDIT-PAPER-FULL-TORI-1.md); v03 21:15; final 23:45. Reconstruction of Theorem I (bc-3c9fa28d) and a third one of Theorem F (bc-a3679af5) running.
+- P185: second paper (20 pages) read by bc-8d2d86cb; sharper constants audited by bc-ce29b9c8; NEW, not audited: Theorem U and Corollary V, uniform in q, almost every frequency (CONSTRUCTOR-5-uniform.md, bc-1a622f39): auditors bc-7a6f73d1 (AUDIT-7-uniform.md) and bc-b1e3401c (AUDIT-8-uniform-second.md), 22:45; third paper written by the author (/home/ubuntu/work/build/p185u), to be published only if both audits are positive.
+- P151: paper version B (31 pages) installed by bc-99c63902; bc-7f917a91 compares the last changes; then coord/gates_p151.py '2026-12-22 11:00' (remark, no disk).
+- P003: Lean proof of Theorem 1 (real scalars): own complete check finished, EXIT 0 (basis-rnp/audit-D/lean-t1/coordinator-check.out.txt); bc-00b863c3 reads the formal statements (20:40); then coord/gates_p003_lean.py.
+- P035: note version 2 read by bc-414f103e, reconstruction bc-f57dac88 (22:45); final 23:00.
+- P306: reconstruction of the stronger form running (bc-3dbaf12d, 22:45).
+- Lists: coord/todo.txt (last block), coord/final_report_draft.md.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d

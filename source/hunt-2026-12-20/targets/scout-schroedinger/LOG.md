@@ -84,3 +84,27 @@ Next: P311/P263 write-up; then extension of P192 (many gaps).
 - 22 December 2026, 19:07 UTC: floating point runs for A = 30 and 40 (`paper-bulk/num/a30.c`, `a30.out`), all inside the bound of the sharper theorem.
 - 22 December 2026, 19:07 UTC: Section 7 of AUDIT-4-bulk-A.md (Theorem D', A >= 70, error 63/A^2) read completely, no error found.
 - 22 December 2026, 19:15 UTC: second paper compiles in two versions (sharper theorem; Theorem D'). Constants of the second version checked again (`paper-bulk/num/check5b.py`).
+- 22 December 2026, 19:26 UTC: `CONSTRUCTOR-3-average.md`, version 3 (fixes F1 to F6 of AUDIT-3-average.md; proof unchanged), sha256 in `VERSION-3-average.txt`.
+- 22 December 2026, 19:23 UTC: `AUDIT-5-explicit.md` read (Theorem D' valid with minor fixes). The version of the second paper with Theorem D' (A >= 70, error 63/A^2) becomes the main version; the version with the sharper theorem stays outside of the papers folder as long as nobody has checked it.
+- 22 December 2026, 19:37 UTC: first complete version of the second P185 paper installed (`papers/p185-lyapunov-exponent-skew-shift-bulk.tex`, `.pdf`, 20 pages, main theorem = Theorem D'). The version with `part5.tex` is kept ready; `part5.tex` is under audit and not changed. `SHEET-TEXT.md`, fourth version, installed (checksum 2af9cf38...).
+- 22 December 2026, 19:46 UTC: sources for a possible later work on localization read (outside the repository): arXiv:1908.00229 (Shi, Yuan; complete), arXiv:1803.02034 (Han, Lemm, Schlag; Sections 2, 3 and 5: Riesz representation, splitting lemma, avalanche principle).
+- 22 December 2026, 19:51 UTC: message of the coordinator: no new constructions after 20:00 UTC. The following is a REMARK FOR LATER, a plan and not a result; no step of it is written out or checked.
+
+  **Remark for later: Anderson localization inside (-2,2) in the regime of Theorem 1 of the second P185 paper (q = 1).**
+  Aim: for 0 < rho <= 1/4 and 0 < eta <= 1 a number A_0(eta), and for every A_1 > A_0 a lambda_0 > 0, such that for 0 < lambda <= lambda_0 and for
+  alpha in a subset of J = [lambda^2/A_1^2, lambda^2/A_0^2] of relative measure >= 1 - eta, and almost every (x,y), the spectrum of H in
+  { 2 sin(pi rho/2) <= |E| <= 2 cos(pi rho/2) } is pure point with exponentially decaying eigenfunctions. Known and close to it (to be compared):
+  Bourgain, J. Anal. Math. 87 (2002), and C. Wang, CMR 2026 (some point spectrum near the upper edge, special frequencies).
+  Why the usual scheme could start here although lambda is small:
+  1. The cells of the proof of Theorem 1 are again a skew shift. For q = 1 put c_K = 1/2 - (x+K)/alpha and Y_K = y - (alpha/2) c_K^2. Then
+     theta_n = Y_K + (alpha/2)(n - c_K)^2 mod 1 for every K, and with X_K = Y_{K-1} - Y_K the step from one cell to the next one is
+     (X,Y) -> (X + omega, Y + X) with omega = -1/alpha mod 1. So the cocycle of the cell matrices T_K is a cocycle over a skew shift with a new
+     frequency omega, which is Diophantine on the scale needed here for most alpha in J, and with a LARGE exponent (about A^2/(16 sin^2 kappa)).
+  2. First scale: the bad set {y : |f(z_K)| small or |p_K| small} has measure <= exp(-c s^2) for real y, so m cells with m = exp(c s^2) give a
+     large deviation estimate for every x; the error of the cell matrices is relative per cell and does not grow with m.
+  3. Avalanche principle, averaging over the orbit (level sets are semialgebraic of degree (sm)^C, Weyl sums for the new frequency), splitting
+     lemma in y for fixed x (only subharmonicity in y is needed), John-Nirenberg: large deviations on all scales, uniformly in x.
+  4. Green's functions by Cramer's rule; double resonances for fixed lambda and moving alpha by a semialgebraic elimination along the directions
+     (1, j, j(j-1)/2) (three different values of j span the space); then the usual paving argument.
+  The weak points, where I would look first: the elimination in step 4 (the published lemmas are for d >= 3 or use both variables), the constants
+  that must be polynomial in s in step 3, and the size of A_0(eta) compared with the Diophantine constant in step 2.
