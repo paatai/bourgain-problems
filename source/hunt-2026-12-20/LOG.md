@@ -765,12 +765,12 @@
 - 2026-12-22 05:13 PT: 13:20 UTC. P311 and P263: draft of the window theorem read by the coordinator, audit and blind
   started. P003: the first of two audits of the full answer (AUDIT-C.md) finds no error and no gap in the frozen text
   and in the paper, also for complex scalars; it corrects the origin of the question (Diestel and Uhl 1976).
-- 2026-12-22 05:23 PT: 13:30 UTC. P047: the constructor's text (cotype-2 inequality in the dual of the bidisc algebra
+- 2026-12-22 05:23 PT: 13:23 UTC. P047: the constructor's text (cotype-2 inequality in the dual of the bidisc algebra
   for functionals of tensor rank at most k, constant C(1+log k), absolute constant for elementary tensors; L^p
   version) was read line by line by the coordinator, no gap found; audit and blind reconstruction started. The two
   questions of Bourgain stay open. Two more workers were stopped by the platform under the usage policy (sheet helper
   A, blind of P192); their scopes are closed.
-- 2026-12-22 05:28 PT: 13:55 UTC. P218: a complete text on exact quasi-periodic and almost-periodic solutions of the
+- 2026-12-22 05:28 PT: 13:28 UTC. P218: a complete text on exact quasi-periodic and almost-periodic solutions of the
   nonlinear random Schroedinger equation at fixed small hopping (for almost every potential, amplitudes as parameters)
   arrived; two audits and two blind reconstructions started. P263: a theorem on the density of states at all scales
   above exp(-lambda^(-1/12)) arrived; it was read by the coordinator (no gap), audit and blind reconstruction started.
