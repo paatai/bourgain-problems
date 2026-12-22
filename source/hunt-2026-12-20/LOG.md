@@ -1049,3 +1049,14 @@
   P178-P181-EXT/BLIND-B2.md (Theorem B in every dimension and the limit eps -> 0 for fixed data; no hint),
   P218/BLIND12-LOC2.md (localization with the explicit condition 32 d^2 D_0 |eps| < 1; no hint). The LaTeX text of
   Sections 12.8–16 of the P218 paper is complete (messages 26–35).
+- 2026-12-22 11:25 PT: P191: both texts are final and installed: the first paper (tex f48dee75…, three changed lines,
+  released by the auditor) and the second note `papers/p191-stability-small-data-affine-nonlinearity` ("All small
+  analytic data are stable beyond every power of 1/eps only for affine nonlinearities", 13 pages, tex 38627069…; final
+  verdict VALID WITH MINOR FIXES, text only, all entered: `nekhoroshev-all-data/next/AUDIT.md`, Section 8). Theorem 5
+  (affine / not affine) is on the sheet (audit and blind reconstruction with one sentence of hint). The disk stays
+  half. P035 betting method: AUDIT-BETTING.md final, VALID WITH MINOR FIXES (F1–F5); the note (18 pages) contains new
+  statements that still need an audit. P003: the constructor has closed his work (RNP yes; PCP open; Theorem U in
+  PCP-PARTIAL-5.md is not audited); a complete Lean proof of Theorem 1 for real scalars compiles, one check with an
+  external checker is not finished. P218 Theorem G: complete blind reconstruction with a hint of a few lines
+  (BLIND11-G.md); the proof does not follow the hint. P178: second complete blind reconstruction (BLIND-D-2.md, one
+  sentence of hint).

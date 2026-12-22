@@ -2319,12 +2319,17 @@ problems:
     the l^1 norms the exponent 4 is optimal. The same holds for Dirichlet and for Neumann conditions.
     Stronger form: for every given power of 1/eps and every delta > 0 there are, for all small eps,
     data of norm at most eps such that the norm of the solution exceeds this power at some time t <=
-    eps^(-4-delta), even if the solution is measured in a narrower strip, however narrow. Such a
-    failure was expected (Bernier and Camps 2025); for the quintic equation it was known in Sobolev
-    norms (Grebert and Thomann 2012). Not touched: the stability time conjectured by Bourgain,
-    nonlocal equations such as Schrodinger-Poisson, Sobolev norms when the first derivative of phi at
-    0 is not zero, and much weaker norms, where Bambusi (1999) has a positive result for certain
-    entire data'
+    eps^(-4-delta), even if the solution is measured in a narrower strip, however narrow. For periodic
+    data the condition on the second derivative can be removed (second note, passed hostile audit and
+    blind reconstruction): if phi is real analytic near 0 and not affine, and q is the least j >= 2
+    with nonzero j-th derivative at 0, then the stronger form holds with eps^(-2q-delta) in place of
+    eps^(-4-delta), and for the l^1 norms all small data are stable up to the time c eps^(-2q). So for
+    the l^1 norms all small data are stable for longer than every power of 1/eps if and only if phi is
+    affine near 0. Such a failure was expected (Bernier and Camps 2025); for the quintic equation it
+    was known in Sobolev norms (Grebert and Thomann 2012). Not touched: the stability time conjectured
+    by Bourgain, nonlocal equations such as Schrodinger-Poisson, Sobolev norms when the first
+    derivative of phi at 0 is not zero, and much weaker norms, where Bambusi (1999) has a positive
+    result for certain entire data'
   slug: bourgain-s-optimal-nekhoroshev-type-stability-ti
   pdf: problems/p191-bourgain-s-optimal-nekhoroshev-type-stability-ti/problem.pdf
   solution: ''
