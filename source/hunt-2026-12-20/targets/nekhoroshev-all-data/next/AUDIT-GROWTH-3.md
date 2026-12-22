@@ -4,7 +4,7 @@ Auditor (AI, Grok Build), 22 December 2026. Audited file: sha256 `a95caa76cf102c
 
 **FIRST VERDICT (18:18 UTC): VALID WITH MINOR FIXES.** The fixes concern only the text around the proof.
 
-- **The proof is correct.** I checked sections 0 to 4 completely, twice by hand and a third time while I wrote this report. I found no error and no gap. The proof uses only elementary facts, and all of them are proved in the text.
+- **The proof is correct.** I checked sections 0 to 4 completely by hand, four times, the last time after the first verdict. I found no error and no gap. The proof uses only elementary facts, and all of them are proved in the text.
 - **Most serious defect: the novelty sentence.** For \(q\ge3\) growth from small to large \(H^s\) norm is known for small positive \(s\) (\(0<s<\frac12-\frac1q\)). Section 5 refers to the credits of `GROWTH.md`, where growth "of positive order" is called new. For \(q\ge3\) this is false. Theorem 1 itself (\(\sigma>3\)) is not touched.
 - **Label.** Related result in dimension one. It answers the recorded question of none of the sheets P151, P122, P152.
 
@@ -182,14 +182,14 @@ Searches for \(q\ge3\): 20 queries in arXiv (`refs/arxiv_q.out`, 26 different pa
 
 All of them concern the text, none the proof.
 
-1. **Section 5, novelty (necessary).** Say: new, as far as we know, is growth of a norm of order at least \(\frac12\) (here \(\sigma>3\)) from data that are small in the same norm. Cite Carles–Gassot (circle, defocusing) and Christ–Colliander–Tao (line) for \(q\ge3\), \(0<s<\frac12-\frac1q\). The sentence "the credits there apply here as well" is not enough, because for \(q=2\) this range is empty.
+1. **Section 5, novelty (necessary).** Say: new, as far as we know, is growth of a norm of order at least \(\frac12\) (here \(\sigma>3\)) from data that are small in the same norm. Cite Carles–Gassot (circle, defocusing) and Christ–Colliander–Tao (line) for \(q\ge3\), \(0<s<\frac12-\frac1q\). The sentence "the credits there apply here as well" is not enough, because for \(q=2\) this range is empty. The paper drafts of the author for \(q=2\) (`paper/p151-version-A.tex`, state of 18:16 UTC) already have the right wording and both citations; one can copy them.
 2. **Section 5, \(\mathbb T^2\).** "for all defocusing powers" should be "for all defocusing equations with an analytic nonlinearity \(|u|^{2(d-1)}u+\dots\), \(d\ge2\)". One sentence on their negative evidence for the circle should be added. `GROWTH.md` quotes the remark of Haus and Procesi on the quintic case; for \(q\ge3\) the remark of Guardia, Haus and Procesi on resonances of any order \(k>2\) is the right one.
 3. **Section 0.** "The case \(\varphi'(0)\ne0\) stays open": add "as far as I know".
-4. **Section 5, heuristic paragraph.** "the four low modes" of a link: there are three (\(\alpha_r,\beta_r,g_r\)); \(g_r\) enters twice.
+4. **Section 5, heuristic paragraph.** "the four low modes" of a link: there are three (\(\alpha_r,\beta_r,g_r\)); \(g_r\) enters twice. The estimate \(O(\delta^4)\) itself is right as a heuristic: two of the three actions are at most of the size \(\delta^2M_{r-1}^{-\sigma}\), the balance forces the third one to be of this size too, so \(\kappa\lesssim\delta^4M_{r-1}^{-2\sigma}\).
 5. **Section 6.** In the audited version the text says that \(\Lambda\cup(-\Lambda)\) was tested for \(q=2,3\) and \(J=1,2\); the script has only \(J=1\) for \(q=3\). The two failed runs were not mentioned. The version of 17:46 corrects both. My section 5.1 covers the missing cases. The row \(q=4\), \(J=40\) can now be added.
 6. **Section 5, "I made no separate search for \(q\ge3\)".** Can be replaced by a reference to this audit.
 
-*Optional.* For publication one theorem for all \(q\ge2\) is enough; it contains Theorem 1 of `GROWTH.md`, and its arithmetic part is shorter. The explicit constants of `GROWTH.md` are needed only for the time bound in `GROWTH-2.md`.
+*Optional.* For publication one theorem for all \(q\ge2\) is enough; it contains Theorem 1 of `GROWTH.md`, and its arithmetic part is shorter. The explicit constants of `GROWTH.md` are needed only for the time bound in `GROWTH-2.md`. A free addition to the theorem: the data can also be real-valued. For even data \(u_0\) is real, because all \(a_\ell(0)\) are real; for odd data \(iu_0\) is real, and the equation is invariant under multiplication by \(i\).
 
 ## 8. Verdict
 
