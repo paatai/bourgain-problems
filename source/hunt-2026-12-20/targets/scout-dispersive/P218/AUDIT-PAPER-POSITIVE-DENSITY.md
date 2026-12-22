@@ -2,7 +2,7 @@
 
 22 December 2026. Auditor: an AI agent. No person has checked this text or the paper.
 
-STATUS: final verdict (17:54 UTC) for the paper of 17:36 UTC (`frozen-3`): both theorems VALID. F8, F9, S5 are entered. One change is still needed (F10, one sentence in "Provenance"); S6 and S7 are suggestions, see Section 1.1. `frozen-3` was read once more from the first to the last line (17:46-17:52 UTC); nothing new was found. I did not open Section 9.2 of AUDIT-PAPER-SMALL-HOPPING.md (the second reader of this paper) before this verdict.
+STATUS: FINAL (18:25 UTC), for the paper of 18:22 UTC (`frozen-4`, .tex sha256 `ef6844b0670e...`). Both theorems VALID. Every needed change is entered; one optional suggestion is left (S8, Section 1.1). The verdict was first given at 17:55 UTC for `frozen-3`, before I opened the notes of the second reader of this paper (Section 9).
 
 Audited versions (folder `audit-paper-posdens/`):
 
@@ -11,25 +11,42 @@ Audited versions (folder `audit-paper-posdens/`):
 | `frozen-1` (16:40 UTC) | `223a17c6fea85401b924bb10ae7d0909ecc658ee8fa5d8b986b1797c703e22b4` | `b89c8d1503f7dec7b1e5bf1b4df5b4d0d79ae29f6c56dd79bdba61c8a6347ec7` | 1343 lines, 32 pages |
 | `frozen-2` (17:09 UTC) | `cd97b694285a2821f3b2ab50db7fe82191e5689d8db4a305415fd301bd019a79` | `240a9b7b01b10032fd66ed5e8afe2437afd22fda202c62fa768492bcdd205889` | 1365 lines, 33 pages |
 | `frozen-3` (17:36 UTC) | `ec8a5fcd32cac8f40db20d65ac7abbda578a9736937b8e7840439f9f06c7a46c` | `0640df99991f9d9a48ca85d8551d09005f5e43c7e39073e174aed9f5f5c3e97c` | 1371 lines, 34 pages |
+| **`frozen-4` (18:22 UTC)** | **`ef6844b0670e577638a5d2fbdbe0345fb816fd66d3f14a9a1a023786f5e88283`** | **`16b0f20de0cc44d3ddb4bd97981534c9879aa8da3512b5ed4169da5975991f1e`** | 1371 lines, 34 pages |
 
-The full differences are in `frozen-2/`, `diff-1-2.txt`, and `frozen-3/diff-2-3.txt`; I read all of them. No number of a theorem, lemma, section or formula changed (the labels of the three .aux files are the same). `frozen-3` differs from `frozen-2` only in Sections 1.2 and 1.3, in one paragraph of "Provenance" and in three entries of the bibliography. "Line" means the line of the .tex file of `frozen-3`; in the finished findings F8, F9, S5 it means `frozen-2`.
+The full differences are in `frozen-2/`, `diff-1-2.txt`, in `frozen-3/diff-2-3.txt` and in `frozen-4/diff-3-4.txt`; I read all of them. No number of a theorem, lemma, section or formula changed (the 142 labels of the .aux files are the same). `frozen-3` differs from `frozen-2` only in Sections 1.2 and 1.3, in one paragraph of "Provenance" and in three entries of the bibliography. `frozen-4` differs from `frozen-3` in four lines only: 83 and 125 (S7), 153 (S6), 1295 (F10). So the complete reading of `frozen-3` counts for `frozen-4`. "Line" means the line of the .tex file of `frozen-3` and `frozen-4`; in the older findings F8, F9, S5 it means `frozen-2`.
 
 Short names: Theorem 1 = positive density (Theorem D of our files), Theorem 2 = finitely many good modes (Theorem C of our files), situation (I)/(II) as in Section 5.1 of the paper.
 
 ## 0. Verdicts
 
-For `frozen-3` (.tex sha256 `ec8a5fcd32ca...`):
+For `frozen-4` (.tex sha256 `ef6844b0670e577638a5d2fbdbe0345fb816fd66d3f14a9a1a023786f5e88283`):
 
 - **Theorem 1: VALID.** No error and no gap in the statement or in the proof.
 - **Theorem 2 (new proof, never audited before): VALID.** No error and no gap in the statement or in the proof. I read this proof as a new proof, line by line, four times on different passes, and tested its ingredients by computation (Section 5).
 
-There is no E and no G. The only change that is still needed is F10. It concerns one sentence in "Provenance", not a theorem and not a proof.
+There is no E and no G, and no needed fix is open. One suggestion is left (S8); the paper is correct without it.
 
 Kinds of findings: E = error, G = gap, F = fix that is needed, S = suggestion.
 
 ## 1. Findings
 
-### 1.1 Open in `frozen-3`
+### 1.1 Open in `frozen-4`: one suggestion
+
+**S8 (optional). Sections 1.2 (line 125) and 1.5(1) (line 179): the size of ε_0.** The paper says that ε_0 is less than 1.3·10^{−6} for d = 1 and the uniform distribution on [−1,1]. This is true, and Section 1.5(1) adds that other conditions are more restrictive. But a reader will take 10^{−6} for the size of ε_0, and this is wrong by twenty powers of ten. The bound (2.7) with A = 1 gives |φ_j(x)| ≤ |ε|^{3/4}(r+2)^{4d+4}e^{−8(r−1)} for |x−j| = r on an axis (leading term), and Theorem 2(i) claims |ε|^{1/2}e^{−6r}. For d = 1 and r = 2 this needs |ε|^{1/4} ≤ e^{−4}4^{−8}, that is, |ε| ≤ 6.1·10^{−27}, for every distribution of V. (For d = 2 one needs 4.5·10^{−38}, for d = 3 one needs 1.5·10^{−51}; script g.) Since the paragraph wants to tell the reader how weak the bound is, the smaller number is better.
+
+Old text, line 125: `The bound $\eps_0$ that the proof gives is extremely small: for $d=1$ and $V_x$ uniformly distributed on $[-1,1]$ it is less than $1.3\cdot10^{-6}$.`
+
+New text: `The bound $\eps_0$ that the proof gives is extremely small: for $d=1$ it is less than $10^{-26}$.`
+
+Old text, line 179: `The number $1.3\cdot10^{-6}$ after Theorem~\ref{thm:D} comes from the condition $q\le e^{-5}$ in Section~\ref{subsec:green} alone, and other conditions are more restrictive.`
+
+New text: `The number $10^{-26}$ after Theorem~\ref{thm:D} comes from one condition alone: the bound for $\vphi_j(x)$ in Theorem~\ref{thm:C}(i) is derived from \eqref{eq:G} with $A=1$, and for $d=1$ and $|x-j|=2$ this needs $4^8|\eps|^{3/4}e^{-8}\le|\eps|^{1/2}e^{-12}$.`
+
+(I compiled the paper with these two sentences: 34 pages, no warning.)
+
+### 1.1a Entered in `frozen-4`, checked with the difference of the files
+
+F10, S6 and S7 are entered word for word. The texts are kept here for the record.
 
 **F10. "Provenance", first paragraph (line 1295): what the second AI agent has read.**
 
@@ -49,7 +66,7 @@ Old text: `The parameters there are the eigenvalues of $-\partial_x^2+V$, whose 
 
 New text: `The parameters there are the square roots of the eigenvalues of $-\partial_x^2+V$, whose asymptotic behaviour is known,`
 
-**S7 (for the coordinator to decide). "Stays open", "remains open" (abstract, line 83; Section 1.2, line 125).** These are statements about the whole literature. They become false on the day when a paper on tori of full dimension for the lattice equation appears, also a paper of this project. The following words say the same about this paper and stay true in every case.
+**S7. "Stays open", "remains open" (abstract, line 83; Section 1.2, line 125).** These are statements about the whole literature. They become false on the day when a paper on tori of full dimension for the lattice equation appears, also a paper of this project. The following words say the same about this paper and stay true in every case.
 
 Old text, abstract: `So the tori do not have full dimension, and Bourgain's question of 2006 about almost-periodic solutions on a full set of frequencies stays open.`
 
@@ -59,7 +76,7 @@ Old text, line 125: `so the set of frequencies is not full, and Bourgain's quest
 
 New text: `so the set of frequencies is not full, and Theorem~\ref{thm:D} does not answer Bourgain's question of 2006.`
 
-### 1.1a Entered in `frozen-3`, checked with the difference of the files
+### 1.1b Entered in `frozen-3`, checked with the difference of the files
 
 F8, F9 and S5 are entered as proposed; S5 with other words ("returns to this question"), which agree with the abstract of [Wan26]. The texts of the findings are kept here for the record.
 
@@ -228,7 +245,7 @@ Every line was checked by hand. "Test" refers to Section 5. All items are OK; th
 - "S does not depend on λ, p and τ": (6.1) contains only ε, α, L and V. Correct.
 - "If L is replaced by 2L, then S changes only in a finite ball": the rings and roundings for 2L are those for L with the index m+1, for m ≥ 2. So the sets agree outside B(0,4L). Correct.
 - "for d = 1 and α = 1/2 our estimates need more than L = 10^{20}" (`frozen-3`): correct, script f. For L = 10^{20} the loss σ_j^{(m)} of the modes of the first ring falls below the size of log ϖ_k at m = 73, and at that time R_m^{α/2} is still smaller than the number of these modes. So the bound of Lemma 8 fails for m = 73, …, 227, and the weaker bound that (4.7) needs fails for m = 73, …, 91. For L ≥ 10^{23} both hold in this test; with the other constants of the proof L must be larger still (script a).
-- "other conditions are more restrictive" (Section 1.5(1)): correct. Example, d = 1: (2.7) with A = 1 and |x−j| = |y−j| = 1 contains the factor 3^{8} = 6561. So the proof of |φ_j(x) − δ_{xj}| ≤ |ε|^{1/2}e^{−6|x−j|} in Theorem 2(i) needs 6561|ε|^{3/4} ≤ |ε|^{1/2}e^{−6}, that is, |ε| ≤ 2.1·10^{−26}.
+- "other conditions are more restrictive" (Section 1.5(1)): correct, by twenty powers of ten for d = 1, see S8.
 - [Bo96] (`frozen-3`): the summary and Section 6 of the preprint IHES/M/95/80 (text in `audit5b/refs/text`) say what the paper says: wave equation with Dirichlet conditions, (6.1); "We will consider {λ_j} as parameters, by variation of the potential"; "λ_j = πj + O(1/j)"; the amplitudes |a_j| → 0 "sufficiently fast", Proposition 6.104; the author did not attempt to make the decay explicit (last remark). One word is not exact, see S6.
 - [DJY26], [Wan26] (`frozen-3`): agree with Theorem 1.1 of the first and with the abstract of the second.
 
@@ -278,6 +295,7 @@ All scripts and outputs are in `audit-paper-posdens/scripts/`, one core each.
 | `d_torus.py` (3 s) | Theorem 2 in finite boxes: invariant tori with b = 2, 3 computed directly, d = 1 and 2, p = 1, 2, λ = ±1, ε = 0.02, actions from 10^{-2} to 10^{-5} | 48 runs converge, residual ≤ 6·10^{-17}; \|ω−E\|/\|ρ\|^{1/3} ≤ 0.047 and error/(\|ρ\|^{5/6}e^{-dist/2}) ≤ 0.0063, both tend to 0; a direct integration up to t = 300 agrees up to 4·10^{-12} |
 | `e_rings.py` (6 s) | Theorem 1(c), (e) in a finite box: d = 1, 25 sites, random V, 3 modes in an inner and 3 in an outer ring (neighbours allowed), actions about 10^{-5} and 10^{-9}, ε = 10^{-3} | 12 runs, residual ≤ 4·10^{-18}; c_j ≥ 0.99999, \|h_j\| ≤ 0.0057 for the modes of both rings (theorem: 1/100), \|ω_j−V_j\| ≤ 0.023ε; a direct integration up to t = 200 agrees up to 3·10^{-13}, and \|u_j(t)\|/ρ_j^{1/2} stays in [0.994, 1.006] |
 | `f_size_of_L.py` (3 s) | the sentence on L = 10^{20} in Section 1.2 (`frozen-3`) | correct, see 3.8 |
+| `g_eps0.py` (1 s) | what Theorem 2(i) needs from ε_0, for d = 1, 2, 3 | 6.1·10^{−27}, 4.5·10^{−38}, 1.5·10^{−51}, see S8 |
 
 These tests cannot prove the theorems. They exclude sign errors, wrong exponents and wrong algebra.
 
@@ -305,7 +323,7 @@ Checked against the sources (texts in `audit5b/refs`, `audit5d-kam/refs`, `audit
 
 Search for a competing theorem (four searches on the topic and the papers above): I found no theorem with infinitely many frequencies for (1.2) with ε ≠ 0. All results with hopping that I found have finitely many frequencies. The sentence "Theorem 1 is new as far as we know", with the reservation on [FSW86] and [CLZZ26], is adequate. The word "first" does not occur in a claim.
 
-## 7. Formal rules (`frozen-3`)
+## 7. Formal rules (`frozen-4`)
 
 | rule | result |
 |---|---|
@@ -314,18 +332,18 @@ Search for a competing theorem (four searches on the topic and the papers above)
 | last two sentences of the abstract | OK, exact |
 | labels and citations | all resolve; 29 entries, all cited |
 | overfull or underfull boxes, warnings | none (own compilation, three runs) |
-| pages looked at as images | all pages of `frozen-2` and the changed pages 2-5 and 32-34 of `frozen-3`; the ink of all 34 pages lies in the text block (1 inch margins on both sides, measured on the images); no problem of layout |
+| pages looked at as images | all pages of `frozen-2`, the changed pages 2-5 and 32-34 of `frozen-3`, and the changed pages 1, 2, 4, 32, 33, 34 of `frozen-4`; the ink of all 34 pages lies in the text block (1 inch margins on both sides, measured on the images); no problem of layout |
 | pdf belongs to the tex | yes, the text is identical with my own compilation |
 | internal file names, names of workers or agents, coordinator, open marks | none |
-| provenance | every sentence that I can check is true: the two audits of Theorem 1, the audit of Theorem 2, the reconstruction (statement received, no hint, differences of the proofs, the exponent 1/2). "A second AI agent read them line by line and found no gap" is true only for the original proofs (F10). The paragraph on the two readers of this text is true with the verdict above: I worked without the report of the other reader (I have not opened it) and used numerical tests; all changes that I required (F1-F6, F8-F10) concern the introduction and "Provenance" |
+| provenance | every sentence that I can check is true: the two audits of Theorem 1, the audit of Theorem 2, the reconstruction (statement received, no hint, differences of the proofs, the exponent 1/2). The sentence on the second AI agent says now what this agent has read (F10). The paragraph on the two readers of this text is true with the verdict above: I gave my verdict before I opened the notes of the other reader, and I used numerical tests; all changes that I required (F1-F6, F8-F10) concern the introduction and "Provenance" |
 
 ## 8. The three most serious issues
 
-There is no serious issue in the mathematics. In the order of importance:
+There is no serious issue in the mathematics. What a reader should know, in the order of importance:
 
 1. The reservation on [FSW86, Section 4.2] and [CLZZ26]: nobody in this project could read these texts completely (both are behind a paywall, no open copy exists according to OpenAlex). The paper says so. A person has to read them before priority is claimed for Theorem 1. This is not a defect of the paper, but it is the largest open risk for the claim "new".
-2. F10: "Provenance" must say that the second AI agent read the original proofs, not the printed new proof of Theorem 2.
-3. S7: the words "stays open" and "remains open" for Bourgain's question of 2006 are true today as far as I know, but they will be wrong as soon as a paper on tori of full dimension for this equation appears.
+2. The theorems are qualitative. ε_0 is not explicit and extremely small (for d = 1 the estimates of the proof need at least |ε| ≤ 6.1·10^{−27}, see S8), L is astronomically large, and the tori have no typical initial data. The paper says this in Sections 1.2 and 1.5.
+3. All checks so far are by AI agents. The new form of the proof of Theorem 2 has two complete readings (this report and the second reader), but no independent reconstruction. "Provenance" says so.
 
 ## 9. Comparison with the second reader (written after the verdict of Section 0)
 
