@@ -1,0 +1,10 @@
+accuracy of Hilb's formula against scipy eval_legendre, times l^{1/2} (amplitude of P_l is l^{-1/2}):
+  l=5000  max error * l^(1/2) = 1.3e-05
+l = 10^5, ..., 10^9;  n = 300000 points, root mean square sampling error of one complex mean <= 0.0018
+  equal pair, delta = 0.05               band |x_3|<0.05   0.0453 0.0243 0.0090 0.0030 0.0038
+  antipodal pair, delta = 0.05           band |x_3|<0.05   0.0455 0.0235 0.0094 0.0041 0.0040
+  3 poles on a great circle 0, 0.1, 1.1  band |x_3|<0.05   0.0317 0.0082 0.0018 0.0015 0.0018
+  3 poles on a great circle, 60 deg      band |x_3|<0.05   0.0289 0.0075 0.0048 0.0032 0.0023
+  orthogonal frame                       band |x_3|<0.05   0.0152 0.0079 0.0039 0.0033 0.0031
+  Corollary 3, N = 100                   cap r = 0.15       0.0063 0.0033 0.0023 0.0022 0.0021
+total 570 s
