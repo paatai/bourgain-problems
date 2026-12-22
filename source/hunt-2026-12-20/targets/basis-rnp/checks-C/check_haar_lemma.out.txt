@@ -1,0 +1,14 @@
+h=2: max |entry| / (2^(-d/2)/2) on the chain = 1.0000 (must be <= 1);  max row/column sum of |Q_t| = 1.3536
+h=3: max |entry| / (2^(-d/2)/2) on the chain = 1.0000 (must be <= 1);  max row/column sum of |Q_t| = 1.4571
+h=4: max |entry| / (2^(-d/2)/2) on the chain = 1.0000 (must be <= 1);  max row/column sum of |Q_t| = 1.5821
+h=5: max |entry| / (2^(-d/2)/2) on the chain = 1.0000 (must be <= 1);  max row/column sum of |Q_t| = 1.6964
+h=6: max |entry| / (2^(-d/2)/2) on the chain = 1.0000 (must be <= 1);  max row/column sum of |Q_t| = 1.7879
+D=2 h=3 F=l1    largest ratio found  l1:1.19  l2:1.06  l4:1.10  sup:1.16  mix:1.07  order:1.05
+D=2 h=3 F=linf  largest ratio found  l1:1.17  l2:1.08  l4:1.09  sup:1.14  mix:1.07  order:1.08
+D=2 h=3 F=poly  largest ratio found  l1:1.33  l2:1.14  l4:1.11  sup:1.16  mix:1.10  order:1.06
+D=4 h=4 F=l1    largest ratio found  l1:1.23  l2:1.09  l4:1.15  sup:1.22  mix:1.09  order:1.03
+D=4 h=4 F=linf  largest ratio found  l1:1.24  l2:1.06  l4:1.06  sup:1.12  mix:1.05  order:1.03
+D=4 h=4 F=poly  largest ratio found  l1:1.19  l2:1.10  l4:1.10  sup:1.22  mix:1.09  order:1.05
+D=8 h=5 F=l1    largest ratio found  l1:1.21  l2:1.11  l4:1.20  sup:1.32  mix:1.10  order:1.05
+D=8 h=5 F=linf  largest ratio found  l1:1.20  l2:1.06  l4:1.09  sup:1.12  mix:1.06  order:1.03
+D=8 h=5 F=poly  largest ratio found  l1:1.25  l2:1.11  l4:1.17  sup:1.32  mix:1.09  order:1.05

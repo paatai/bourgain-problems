@@ -1,0 +1,16 @@
+largest ratio (left side)/(right side); a value > 1 would refute the text
+  N(Ta)<=c'N(a)                1.0000
+  H(Ta)<=8H(a)                 0.1745
+  |v|<=D^.5 2^(-n/4) H(a)      0.7908
+  N(dv)<=c'' 2^(n al/p)|v|     1.0000
+  H(dv)<=2H(a)                 0.6855
+  |Pa|<=N(a)                   1.0000
+  |J| (both parts)             1.0000
+RESULT: no contradiction
+
+full partial sums R_{k,m} on E, D = 2 and n as in the text (n large), p = 1:
+  n = 12, N = 4096, largest |R a|/|a| = 1.0000 (text: <= max(c',8)+3 = 11)
+
+real	0m38.717s
+user	0m38.682s
+sys	0m0.033s

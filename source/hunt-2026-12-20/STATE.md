@@ -230,6 +230,18 @@ Commit rule: only /home/ubuntu/work/commit.sh, never plain `git commit` and neve
 - P003, PCP version: partial result basis-rnp/PCP-PARTIAL.md in audit (bc-414f103e, 16:30); if valid, a short last section of the paper, prepared outside papers/ (bc-8e64abef, 18:30).
 - P047: comparison of the paper with the audited text by bc-5d40ea46 (16:30). P168: the same by bc-ca8eea7f (16:15).
 
+### Interim report 15:50 UTC (22 Dec)
+- Recorded and committed since 15:30: P218 blind of Theorem A (c016d1a; both gates of Theorem A are passed, the record is made about 18:00 after the referee's report on the paper),
+  P168 last corrections (b0a66ce), P311 and P263 half disks (bf66740).
+- New claims, checks ordered: P128 Part 2 (p128-s3/PART2.md, sha 64b11ec3...; Theorem C: E in S_3 iff |E| = 0 and inf D_E > 0; read completely by the coordinator, no error found): audit
+  bc-03334141 (AUDIT-PART2.md, 17:45 / 19:15), blinds bc-78c9244a (one-line hint) and bc-6b0cfa25 (no hint), 21:15. P185 (P185-skewshift-lyapunov/CONSTRUCTOR-2-edges.md, bc-6629abf8: positive
+  exponent for all energies |E| >= 2 + omega, almost every frequency, arbitrarily small couplings): audit bc-ce29b9c8 (AUDIT-2-edges.md, 17:45 / 19:00), blind bc-6e5518ed (one-line hint, 21:15).
+  P003, PCP: AUDIT-PCP.md final (Theorem P valid, no section in the paper, one changed paragraph in Section 1.6); Theorem Q (PCP-PARTIAL-2.md): audit bc-891bd550 (AUDIT-PCP-2.md, 17:00 / 18:00).
+- Finished audits: P334, Theorem 3 (lit/refs/X2/p334-toral/AUDIT.md, VALID; fixes F1, F2, F4 entered by bc-57d933c0; the blind bc-7913b03b still runs); P010 by-product
+  (ti-l1-complemented/AUDIT-BYPRODUCTS.md, VALID WITH MINOR FIXES): short note papers/p010-approximate-idempotents-abelian-groups.tex by bc-ac320e5b (17:45 / 19:00).
+- Second independent audits of final papers, ordered 15:31-15:38: P010 bc-510fd4fb, P032 bc-d8bf68b0, P141 bc-e60f42e4, P257 bc-9c8773e8, P027 bc-a86d81ab (reports AUDIT-3.md or AUDIT-SECOND.md,
+  17:45 / 19:15). If an error is found, the green disk is taken back until it is repaired.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d

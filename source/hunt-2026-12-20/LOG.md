@@ -778,3 +778,18 @@
   without hint has RECONSTRUCTED (a)-(d) for all p >= 1 (BLIND6-B.md, 7 parts, 15:28 UTC). Read completely by the
   coordinator, no gap found. With the two hostile audits (AUDIT5.md, AUDIT5B.md) both gates are passed. Theorem B
   (finitely many frequencies) stays audit only. Record as green after the referee report on the paper.
+- 2026-12-22 07:37 PT: P311 and P263 recorded as partial progress (46 partial, 42 solved). The auditor compared the
+  final paper and the sheet texts: VALID; his fixes F1-F6, O1-O6 are entered. P168: final comparison VALID, five
+  sentences on the sheet corrected. AUDIT-PAPER-EIGENVALUES.md (P218): all theorems valid as printed, paper valid with
+  minor fixes of wording and credit.
+- 2026-12-22 07:47 PT: - 2026-12-22 07:50 PT: audits finished: P003, the version of the problem for the PCP
+  (`basis-rnp/AUDIT-PCP.md`): Theorem P is correct, and it is a case of a theorem of Girardi and Johnson (1995) once a
+  local lemma is proved; for subspaces of L_1 and of Banach lattices without c_0 our Theorem 1 answers the PCP
+  question already. A stronger statement (Theorem Q, `PCP-PARTIAL-2.md`) is in audit. P010, by-product
+  (`ti-l1-complemented/AUDIT-BYPRODUCTS.md`): Theorem 2 of Cheung, Hatami, Zhao and Zilberstein (2024) extends to all
+  locally compact abelian groups, valid with minor fixes; it is not a problem of Bourgain. P334, zeros of the Lyapunov
+  exponent for toral automorphisms: audit without a gap, the reconstruction is still running. - 2026-12-22 07:50 PT:
+  new claims in audit and reconstruction: P128, Part 2 (a metric characterization of the class S_3,
+  `scout-analysis/p128-s3/PART2.md`); P185 (positive Lyapunov exponent at all energies near the edges of the spectrum,
+  for almost every frequency and arbitrarily small couplings, `P185-skewshift-lyapunov/CONSTRUCTOR-2-edges.md`).
+  Second independent audits of the final papers on P010, P027, P032, P141 and P257 are running.
