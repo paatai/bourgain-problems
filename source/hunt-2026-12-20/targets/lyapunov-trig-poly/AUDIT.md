@@ -10,9 +10,10 @@ Hostile referee, working alone, 22 December 2026. This report is AI-generated, a
 | TORAL_EXAMPLE.md (model (1.2), every hyperbolic A in SL_2(Z)) | VALID; "To check", item 2, must be corrected (text in 9.1) |
 | TORAL_REMARK_ODD_TRACE.md | VALID |
 | papers/p334-lyapunov-exponent-trigonometric-polynomials.tex, versions of 09:23:35 and 10:04:44 UTC (comparison only) | same theorems and proofs; no error in the proofs; one sentence in its Section 1.2 is not exact; small corrections in 9.3 |
-| **the same paper, final version (17 pages, sha256 968b4d1d...)** | **VALID, no required fix; see the addendum at the end of this file** |
+| **the same paper, final version (17 pages, sha256 968b4d1d...)** | **VALID, no required fix; see the addendum** |
+| **combined version with Theorem 3 (34 pages, sha256 0ca9d6c5...), comparison with its two sources only** | **merger CORRECT; four required fixes in the abstract and the introduction, none in a theorem or a proof. The proof of Theorem 3 was not checked here. See "Combined version" at the end of this file** |
 
-I found no gap and no error in the proofs. The objections concern the scope of the result, the missing constants, credit, and some side remarks.
+I found no gap and no error in the proofs of Theorems 1 and 2 (the proof of Theorem 3 of the combined version was not my task). The objections concern the scope of the result, the missing constants, credit, and some side remarks.
 
 The audited versions are listed in Section 12. TORAL_EXAMPLE.md was changed at 09:13:54 UTC, during the audit (new literature text in "To check", item 2). I read and checked the new file again completely. The paper was replaced at 10:04:44 UTC. I read both versions completely (9.3).
 
@@ -327,6 +328,7 @@ Own files in `audit/`:
 - `toral_check.py`, `.out`; `toral_lyap.c`, `toral_gen.py`: toral automorphisms.
 - `run_numerics.sh`, `numerics.out`: command lines and all numerical outputs (parts A to H).
 - `p334-final-version.tex`, `p334-audited-to-final.diff`, `check_final_version.py`, `.out`: for the addendum.
+- `combined/`: for the section "Combined version": copies of the compared texts; `compare_tokens.py`, `plain_context.py`, `new_sentences.py`, `lost_sentences.py`, `symbols.py`, `cross_references.py`, `shared_labels.py`, `macros.py`, `check_conventions.py`, `fixes.py`, each with its output (`.out`).
 - `refs/`: downloads, not for commit.
 
 ## Addendum: the final version of the paper
@@ -441,3 +443,254 @@ This holds for the text with the hash above. Changes of the Provenance and the f
 ### F.10 The notes
 
 CONSTRUCTOR.md, TORAL_EXAMPLE.md and TORAL_REMARK_ODD_TRACE.md were changed at 10:42:42 UTC. The audited texts are unchanged (hash of CONSTRUCTOR.md recovered, the other two compared by diff). Only marks and a note at the end were added. I read the additions. They agree with this report.
+
+## Combined version
+
+22 December 2026, 13:45 to 14:20 UTC. Text: `source/hunt-2026-12-20/lit/refs/X2/p334-toral/next/p334-lyapunov-exponent-trigonometric-polynomials.tex`, SHA-256 `0ca9d6c50b7cce7f0d35890d5a6d5edd70ec21aaf31d8030ac9c9c486195a849`, 34 pages. Copies of all files and my scripts are in `audit/combined/`.
+
+**Verdict on the merger: CORRECT, with four required fixes in the abstract and the introduction (C.5).** Statements and proofs of Theorems 1 and 2 are the audited ones. The text of Theorem 3, of Corollary 4 and of their proofs is the one in `P334_TORAL_THEOREM.tex` (`49d8a4f0...`). No step of a proof was changed. The four fixes concern no theorem and no proof.
+
+**I did not check the proof of Theorem 3.** This verdict says nothing about it.
+
+| Place | Verdict |
+|---|---|
+| Theorem 1, Sections 3 to 6 | OK, the audited text up to renamings and moves |
+| Theorem 2, Section 7 | OK, the audited text; Remark 19 is shortened |
+| Theorem 3, Corollary 4, Sections 8 to 15, Appendix A | OK as a copy; proof not judged here |
+| Section 2.1 (merged notation) | OK; "almost every" is not explained for the measure beta (S3) |
+| Cross references, citations, bibliography | OK |
+| Notation after the merger | two real clashes, both harmless for the proofs (S1, S2) |
+| Abstract, Sections 1 and 16 | four required fixes (R1 to R4) |
+| Provenance | correct; the GATE mark has to be replaced after both gates (R5) |
+| SHEET-TEXT.md | two required fixes (T1, T2) |
+
+### C.1 What was compared, and how
+
+*The accepted text.* The version that I accepted in the addendum is `968b4d1d...`. The present `papers/p334-...tex` is `4f9c6702...`. I read the difference. It consists of my own four recommendations and of my text for the Provenance, in my words. So `4f9c6702...` is accepted as well, and I compared with this file.
+
+*Method.* `compare_tokens.py` is independent of WORD-DIFF.txt and of the author's script. Every letter, command, number and sign in a formula is one token, and every word in the text is one token. Only white space is ignored. The program `diff -d` finds all differences. Pure renamings are counted, and all other differences are printed with their context. I read all of them, and with `plain_context.py` also the context of every renamed letter: each one is the right object.
+
+| Combined version | Source tokens | Differences | What they are |
+|---|---|---|---|
+| Theorem 1 | 228 | 3 | the potential is now quoted by its number (1.1) |
+| Theorem 2 | 175 | 11 | only the existence statement; the formula for f, "and so is -f", and the hypotheses on w and t are now in 1.5, with the same content |
+| Theorem 3 | 598 | 1 | one new sentence, "For the potentials (1.2) the following holds." |
+| Corollary 4 | 355 | 1 | one new sentence, "Let A and f be as in Theorem 3." |
+| its proof, and the paragraph after it | 330 | 0 | |
+| Section 3 | 2311 | 4 | last sentence of Remark 6 |
+| Section 4 | 1339 | 15 | A -> S, c_k -> a_k, E - f -> a |
+| Section 5 | 4657 | 98 | renamings; relative entropy, barycenter and compactness are quoted from 2.1; sigma(x,v) is written out; S -> inverse of That |
+| Section 6 | 3942 | 94 | the same; 6.1 is stated for a, then applied to a = E - lambda f |
+| Section 7 | 3299 | 38 | U_m -> calligraphic U_m; Remark 19: Herman's bound is quoted from Lemma 20, and the remark on the forced position from Theorem 3 |
+| Section 8 | 2166 | 37 | notation moved to 2.1; G_n is defined; new first paragraph |
+| Sections 9 to 13 | 14457 | 131 | renamings, two references to 2.1 |
+| Section 14 | 2312 | 23 | renamings, the barycenter is quoted from 2.1 |
+| Section 15 | 4591 | 25 | renamings, one reference to 2.1 |
+| Appendix A | 3569 | 45 | renamings |
+
+Sections 3 to 15 and the appendix together: 42643 tokens, 510 differences.
+
+*The rest* (Sections 1, 2, 16, Provenance). `new_sentences.py` lists the sentences that are in neither source: 164 of 322. I read all of them. `lost_sentences.py` lists the sentences of the sources that are gone. This check found R4. The 20 entries of the bibliography are those of the two sources; only two notes ("numbers of the journal version", "known to us only through ...") are now in the text of Section 16.
+
+*CORRESPONDENCE.md* is right. I compared its table of numbers with the labels in the compiled files. Its part 5 (new passages) should also name the paragraph on Theorem 2 in 1.7, which is reworded (S5).
+
+### C.2 Conventions of the merged text
+
+`check_conventions.py` (exact arithmetic, 800 pairs (A,w), entries of A at most 5, 3 <= |tr A| <= 7, both signs of the trace; no failure): for the f of (1.7), lambda = 1, E = 0, equation (1.6) holds with eps = -1 and U = cos theta_0 - cos theta_1; all conditions of Theorem 3(b) hold; for tr A > 0 one has lambda c_{k_u} = lambda c_{k_s} = -eps, as in Section 14.2, and a_s = c, a_u = 1/c with a = E - lambda f and c = eps, as in Proposition 26(i). So the signs of Sections 1.5, 7, 13 and 14 fit together. The numbers in Remark 32(4) are right.
+
+### C.3 Notation, cross references, hypotheses
+
+- *References.* I compiled a copy: 34 pages, no undefined and no multiple label. The PDF in the folder has the text of this source.
+- *Labels and macros.* A label or a macro that the two sources define in two ways would change the text without a trace in the token comparison. The sources share only one label (`sec:algebra`), and all references to it are right (`shared_labels.py`). No macro has two definitions, and none is undefined (`macros.py`).
+- *Dependence.* The proofs in Sections 3 to 6 use only Sections 1, 2 and themselves. The same is true for Sections 8 to 15 with the appendix, and for the proof in Section 7. Of 319 references only 4 lead from one part to another one (`cross_references.py`), all of them in Remarks 18 and 19. So "these three parts can be read independently of each other" is right.
+- *Hypotheses.* No hypothesis of one part is used in another part. Each statement says itself whether a is on T or on T^2 and whether it is not constant.
+- *Two clashes that the renaming has created:* delta in Section 14 (Dirac measures in 14.1, discriminant in 14.2, and delta_0 looks like a Dirac measure; S1), and a_n in Section 6 (a_d is a Fourier coefficient in 6.1, a_n is a function from 6.2 on; S2).
+- *Letters with two meanings in different parts, harmless:* varsigma (shift in 2.2; Riesz measure in Section 11; area measures in Section 15), Xi (Corollary 4(ii); 14.2), X (2.1; Section 11), G_j (Section 8; Step 1 in Section 10), c_0 (mean value of f; a constant in 14.2), L_1(E) (coupling 1) and L_n = L(a_n).
+
+### C.4 Abstract, introduction, Section 16
+
+I checked every sentence against the theorems, and the sentences on the literature against the texts in `audit/refs/` (Sections 1, 4 and 5 of Bourgain and Bourgain-Chang, with their Theorems 1 and 2; Section 1.1, Theorem 7.1, Corollary 7.2 and Remark 7.3 of Avila, Damanik and Zhang; Remark 1 of Sadel and Schulz-Baldes; Section 1 of Bjerkloev) and in arXiv:math/0209207v2 (Section 1 of Jarnicki and Pflug). Volume, number and pages of [JP03] agree with Crossref.
+
+- *Real-analytic f.* Nothing is claimed for real-analytic f in general. The abstract, "Scope" and 1.5 say that positivity at every energy is false there, in both models.
+- *Scope of each theorem.* Visible at once, in the abstract, in "Scope" and in the theorems, except for R3.
+- *New statements that I checked by hand:* the proof of Corollary 4; the index |tr A| - 2; (1.6) as a bounded solution u(j) = eps^j U(A^j x); the coupling lambda v(A^j x) with lambda not 0, 1, -1; D(s) = 1/2 for cos 2 pi (k.x + alpha); Remark 32. All correct.
+- *What is not right or not exact:* C.5 and C.6.
+
+### C.5 Required fixes
+
+`fixes.py` contains all fixes of C.5, C.6 and C.8 as exact strings, checks that each old wording occurs exactly once, and writes changed copies to a temporary folder. The changed paper compiles (34 pages, no undefined reference), and so does the sheet.
+
+**R1. Section 1.4, last paragraph (line 142): false in general.** If |c_{k_s}| > |c_{k_u}|, then Lemma 20 gives positivity already for |lambda| > 1/|c_{k_s}|, and the values +-1/|c_{k_u}| lie inside Herman's range. Example: the cat map and f = 2 cos 2 pi x_1 + 6 cos 2 pi x_2. Here k_u = (1,0), c_{k_u} = 1, and c_{k_s} = 3, so the two values are +-1, but Herman's range is |lambda| > 1/3. Section 1.6 has it right ("c = c_{k_u} or c = c_{k_s}"). `P334_TORAL_THEOREM.tex` has the same sentence in its Section 1.3.
+
+Old:
+
+    By Herman's bound $L_\lambda(E)\ge\log|\lambda c_{k_u}|$ (Lemma~\ref{lem:herman}) these two values are the end of the range of Herman's method. So below that range positivity always holds. At the two exceptional couplings it can fail (Theorem~\ref{thm:toral}), and it can hold (Corollary~\ref{cor:cosine}).
+
+New:
+
+    Herman's method gives $L_\lambda(E)\ge\log|\lambda c_{k_u}|$ and $L_\lambda(E)\ge\log|\lambda c_{k_s}|$ (Lemma~\ref{lem:herman}), so it covers the couplings with $|\lambda|\max(|c_{k_u}|,|c_{k_s}|)>1$. Below this range positivity always holds. A zero is possible only if $|c_{k_u}|=|c_{k_s}|$, and then the two exceptional values are the end of the range. At these values positivity can fail (Theorem~\ref{thm:toral}), and it can hold (Corollary~\ref{cor:cosine}).
+
+**R2. Section 1.7, paragraph on Theorem 3 (line 207): wrong equation.** With a constant c in place of eps in (1.6) one would get |lambda c_{k_s}| = |lambda c_{k_u}| = 1/|c|, and not the relation that is stated in the same sentence. The right equation is (13.2). The mistake is also in `P334_TORAL_THEOREM.tex`, Section 1.4; the proof there is not affected.
+
+Old:
+
+    then gives an equation of the form \eqref{eq:criterion} with a constant $c$ in place of $\eps$, and comparing the extreme frequencies on both sides one finds
+
+New:
+
+    then gives an equation $(E-\lambda f(x))\,U(x)=c^{-1}U(Ax)+c\,U(A^{-1}x)$ with a real constant $c\ne0$, which for $c=\eps$ is \eqref{eq:criterion}, and comparing the extreme frequencies on both sides one finds
+
+**R3. "Scope" (line 74): "non-constant" is missing.** For constant f the next sentence ("every f and every coupling") is false. The accepted paper had these words here.
+
+Old:
+
+    All three theorems are about trigonometric polynomials $f$.
+
+New:
+
+    All three theorems are about non-constant real trigonometric polynomials $f$.
+
+**R4. Abstract (line 67): the credit to Avila, Damanik and Zhang is gone.** The abstract of the accepted paper says that they had proved positivity outside a discrete set of energies for all couplings. This sentence was put in after my first report (9.3). It is needed more now, because their Theorem 7.1 and Corollary 7.2 cover both models.
+
+Old:
+
+    The lower bounds for the exponent are uniform in the energy, but not explicit.
+
+New:
+
+    The lower bounds for the exponent are uniform in the energy, but not explicit. Avila, Damanik and Zhang (2023) had proved in both models, for all $\lambda\ne0$, that the exponent is positive outside a discrete set of energies.
+
+**R5. Provenance (line 1241): the GATE mark** has to be replaced by the results of the two gates for Theorem 3, and only when both are finished. Pattern:
+
+    It passed a hostile audit by another AI worker [result, date, SHA-256 of the audited text] and a blind reconstruction by another one [result, date, what the worker was given]. The text of Sections~\ref{sec:not}--\ref{sec:unif} and of Appendix~\ref{sec:second} was compared token by token with the audited text; only the notation is different.
+
+### C.6 Recommended and optional fixes
+
+**S1. Section 14.2 (lines 1044 and 1046), the discriminant.** Write `\mathfrak d` for `\delta`, `\mathfrak d_0` for `\delta_0`, and `\sqrt{\mathfrak d}` for `\sqrt\delta`, at all eight places from "Let $\delta=\beta^2-4\alpha\gamma$" to the formula for `R_\pm`. The Dirac measures in 14.1 keep the letter.
+
+**S2. Section 6.2 (line 517).**
+
+Old:
+
+    such that $L(a_n)\to0$ for $a_n=E_n-f_n$.
+
+New:
+
+    such that $L(a_n)\to0$ for the functions $a_n=E_n-f_n$ (from here on $a_n$ is not a Fourier coefficient).
+
+**S3. Section 2.1 (line 246).** The accepted paper named the measure beta; "almost every omega" is used in Lemmas 8, 9 and 12.
+
+Old:
+
+    refer to the measure of $X$, or to Lebesgue measure on $\R$, $\R^2$ or $\C$.
+
+New:
+
+    refer to the measure of $X$, to the measure $\beta$ on the space $\Omega$ defined below, or to Lebesgue measure on $\R$, $\R^2$ or $\C$.
+
+**S4. Section 1.1 (lines 77 and 82).** "On $\Z$" is not right for (1.1), where the potential is defined for j >= 0 only. (The source says "on Z" in its Section 1, but "on Z_+" in its Theorem 1.)
+
+Old:
+
+    be discrete Schr\"odinger operators on $\Z$.
+    The matrix $A$ is hyperbolic if and only if $|\tr A|\ge3$.
+
+New:
+
+    be discrete Schr\"odinger operators.
+    The matrix $A$ is hyperbolic if and only if $|\tr A|\ge3$. In \eqref{eq:model1} the potential is defined for $j\ge0$, and $H_x$ is an operator on the half-line; in \eqref{eq:model2} it is an operator on $\Z$.
+
+**S5. Section 1.7, paragraph on Theorem 2 (line 205).** The printed equation holds for lambda = -1, E = 0 and the f of (1.7). In 1.5 the same U is used with lambda = 1 and eps = -1.
+
+Old:
+
+    They come from trigonometric polynomials $U$ with $U(Ax)+U(A^{-1}x)=(E-\lambda f(x))\,U(x)$, such as $U=\cos\theta_0-\cos\theta_1$; see Remark~\ref{rem:noanalogue}.
+
+New:
+
+    They come from trigonometric polynomials $U$ that satisfy \eqref{eq:criterion}: then $Z(x)=\eps\,U(x)/U(A^{-1}x)$ is a solution. An example is $U=\cos\theta_0-\cos\theta_1$; see Remark~\ref{rem:noanalogue}.
+
+**S6. Section 1.3 (line 131).** The item does not say what is not settled. `P334_TORAL_THEOREM.tex` said it (its Section 1.3).
+
+Old:
+
+    \item \emph{More general functions $f$.} See Remarks~\ref{rem:entire} and~\ref{rem:checks} for what the proofs give for entire functions.
+
+New:
+
+    \item \emph{More general functions $f$.} The theorems say nothing about functions that are not trigonometric polynomials. In both models there are entire functions $f$ with a zero of the exponent (Section~\ref{subsec:examples}), and we have no criterion. See Remarks~\ref{rem:entire} and~\ref{rem:checks} for what the proofs give for entire functions.
+
+**S7. Section 1.5 (line 175).** T is now the map of either model, but Bjerkloev states the formula for x -> bx only. The paper adds correctly that it works for every ergodic map.
+
+Old:
+
+    Bjerkl\"ov \cite[Section~1]{Bj20} observed the following. Let
+
+New:
+
+    Bjerkl\"ov \cite[Section~1]{Bj20} observed the following for the maps $x\mapsto Kx$. Let
+
+**S8. Provenance (line 1237).** See C.7.
+
+**Optional.**
+
+- O1, abstract: "a zero of the exponent gives an invariant section (or an invariant pair of sections) of the projective cocycle".
+- O2, "Scope": the lower bounds cannot be uniform in the degree in the second model either, by the same argument with phi = cos 2 pi x_1. So "for $x\mapsto Kx$" can be deleted there, and 1.5 can say: "The same argument works in the model \eqref{eq:model2}, with $\vphi(x)=\cos2\pi x_1$."
+- O3, 1.5: "So for general real-analytic functions $f$ the statement of Theorem 1 is false."
+- O4, 1.7: "These three parts can be read independently of each other; only Remarks 18 and 19 compare them."
+
+### C.7 Provenance: what it may say
+
+- *Theorems 1 and 2.* "The audit covers the final text of that paper" is right. The next sentence is right as well, and it can be made exact:
+
+Old:
+
+    For the present paper the notation was changed, so that it fits both models; the proofs in Sections~\ref{sec:algebra}--\ref{sec:toral} are otherwise the same.
+
+New:
+
+    For the present paper the notation was changed, so that it fits both models, some standard facts were moved to Section~\ref{subsec:common}, and Remark~\ref{rem:border} was shortened; the proofs in Sections~\ref{sec:algebra}--\ref{sec:toral} are otherwise the same. The auditor compared the two texts token by token and confirms this.
+
+- *Theorem 3.* The GATE mark must stay until both gates are finished. My comparison may be mentioned only as a comparison (last sentence of the pattern in R5). It holds for `49d8a4f0...`. If the audit of Theorem 3 leads to corrections, they must be made in both texts, and `compare_tokens.py` has to be run again for the changed places.
+- The other sentences of the Provenance agree with this report and with BLIND.md. My observation on the leading coefficient of modulus 1 is described correctly.
+- If fixes R1 to R4 and S1 to S8 are made with exactly these strings and nothing else is changed, the text has the SHA-256 `d47ed5e166cf501c78d94f20809cabab39c35e1cf71fa5d6fc537800cac43f19`; with O1 to O4 as well, `61abe1dff364fc47d3ee5367104af2da31d09ed4b3fa71f186bd97592ca0337f` (both with the GATE mark still in place). My verdict covers these two texts.
+
+### C.8 SHEET-TEXT.md
+
+SHA-256 `51043d5de3d802041a4c56d3de6284fe178d3677d94d481d8ed1959e88c531ac`. The three theorems are stated correctly, and the credit is complete. The LaTeX text compiles in a copy of the sheet. Fixes:
+
+**T1 (required), sheet, "Example of a zero", last sentence.** Same reason as R1.
+
+Old:
+
+    In general, the two exceptional couplings are the end of Herman's range: for \(|\lambda|>1/|c_{k_u}|\) positivity at every energy follows from Herman's method, and Theorem~3 adds the range \(0<|\lambda|<1/|c_{k_u}|\), where it was known only in the cases listed below.
+
+New:
+
+    In general, a zero is possible only at the end of Herman's range. Let \(k_s\) be defined like \(k_u\), with an eigenvector for the contracting eigenvalue. Herman's method gives positivity at every energy for \(|\lambda|>1/|c_{k_u}|\) and for \(|\lambda|>1/|c_{k_s}|\). Theorem~3 adds all \(\lambda\ne0\) below both numbers, where positivity was known only in the cases listed below.
+
+**T2 (required), README, status cell.** Trigonometric polynomials are real-analytic, so the sentence contradicts the theorem if it is read literally. The present README has a similar sentence in two rows (lines 46 and 255), "For real-analytic f the statement is false (Bjerklov)". There "For real-analytic f" should become "For general real-analytic f" in any case, also if Theorem 3 does not pass.
+
+Old:
+
+    For real-analytic f positivity at every energy is false in both models (Bjerklov).
+
+New:
+
+    For general real-analytic f positivity at every energy is false in both models (Bjerklov).
+
+**T3 (recommended), sheet, "What remains".** For lambda = 0 the exponent vanishes on [-2,2]. Old: "at every coupling, and for hyperbolic toral automorphisms at every coupling with the exception of at most two values". New: "at every coupling \(\lambda\ne0\), and for hyperbolic toral automorphisms at every coupling \(\lambda\ne0\) with the exception of at most two values".
+
+**T4 (recommended), README, title cell.** Same reason. "every nonzero coupling" instead of "every coupling", twice.
+
+**T5 (recommended), sheet, last paragraph.** The present sheet names the paper. Old: "The proofs are recorded in the project's files." New: "The proofs are written up in the paper ``The Lyapunov exponent for trigonometric polynomials over expanding circle maps and toral automorphisms'' (34 pages, 2026, \texttt{papers/}\allowbreak\texttt{p334-lyapunov-exponent-}\allowbreak\texttt{trigonometric-polynomials.pdf} in the repository)."
+
+**T6 (recommended), sheet, first paragraph.** Old: "For trigonometric polynomials \(f\), the class of functions that the source names, the exponent is positive". New: "For non-constant real trigonometric polynomials \(f\), the class of functions that the source names, the exponent is positive".
+
+**T7 (optional), sheet.** "no lower bound can be uniform in the degree of \(f\)" without "in the first model" (see O2).
+
+The label and the sentence "All three theorems passed a hostile audit and a blind reconstruction" are true only after both gates.
+
+### C.9 Not checked
+
+The proof of Theorem 3 and its use of [JP03]. I have not read the report of the other auditor. Also not checked: the numerical experiments of `P334_TORAL_THEOREM.tex`, Section 10, which are not in the combined version, and the papers that the text itself knows only through other papers ([Her83], [BS00], [Led86], [BGV03], [DE86]).

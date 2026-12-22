@@ -1,0 +1,21 @@
+1. the numbers b_j
+   n=       1  max b_j (2j)^(1/2) = 1.000000  b_1 = 0.7071
+   n=       2  max b_j (2j)^(1/2) = 1.000000  b_1 = 0.6667
+   n=       3  max b_j (2j)^(1/2) = 1.000000  b_1 = 0.6446
+   n=      10  max b_j (2j)^(1/2) = 1.000000  b_1 = 0.5870
+   n=     100  max b_j (2j)^(1/2) = 1.000000  b_1 = 0.5057
+   n=   10000  max b_j (2j)^(1/2) = 1.000000  b_1 = 0.4077
+   n= 1000000  max b_j (2j)^(1/2) = 1.000000  b_1 = 0.3498
+2. sup norm for independent phases (all lacunary cases are contained in this one)
+   n=    64  max|P_j| = 0.999999877477
+   n=  1000  max|P_j| = 1.000000000000
+   n= 20000  max|P_j| = 1.000000000000
+3. true functions on the circle, q_j = 4^j, and the kernel of Lemma 6
+   n=1 max|P_n|=0.707107  |P_n^(-4^j) - c|<=1.1e-16  other coefficients at k<=0: 4.3e-17  identity: 0.0e+00  |(rho*P)(1)|=0.5000 <= 2.8284
+   n=2 max|P_n|=0.875000  |P_n^(-4^j) - c|<=6.7e-17  other coefficients at k<=0: 4.6e-17  identity: 0.0e+00  |(rho*P)(1)|=0.7071 <= 2.8284
+   n=3 max|P_n|=0.939696  |P_n^(-4^j) - c|<=6.5e-17  other coefficients at k<=0: 5.7e-17  identity: 0.0e+00  |(rho*P)(1)|=0.8449 <= 2.8284
+   n=4 max|P_n|=0.968391  |P_n^(-4^j) - c|<=7.9e-17  other coefficients at k<=0: 6.0e-17  identity: 1.1e-16  |(rho*P)(1)|=0.9476 <= 2.8284
+   n=5 max|P_n|=0.982394  |P_n^(-4^j) - c|<=1.1e-16  other coefficients at k<=0: 7.0e-17  identity: 1.1e-16  |(rho*P)(1)|=0.5289 <= 2.8284
+   n=6 max|P_n|=0.989724  |P_n^(-4^j) - c|<=1.2e-16  other coefficients at k<=0: 7.4e-17  identity: 2.2e-16  |(rho*P)(1)|=0.5682 <= 2.8284
+   n=7 max|P_n|=0.993775  |P_n^(-4^j) - c|<=5.6e-17  other coefficients at k<=0: 8.0e-17  identity: 1.1e-16  |(rho*P)(1)|=0.6021 <= 2.8284
+all assertions passed

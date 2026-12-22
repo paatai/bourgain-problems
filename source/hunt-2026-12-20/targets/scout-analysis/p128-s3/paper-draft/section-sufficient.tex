@@ -1,0 +1,416 @@
+%% LaTeX version of ../PART2.md (sha256 64b11ec3...58d6b; audit ../AUDIT-PART2.md: VALID WITH MINOR FIXES, the fixes are entered here), in the notation of
+%% papers/p128-null-sets-uniqueness-harmonic-functions.tex. To be inserted before \section{A correction to the literature}
+%% The LaTeX text itself has not been audited. Proves the "if" part of Theorem \ref{thm:necessary}(a) in its new form:
+%% (a) E is in S_3 if and only if there is c>0 with D_E(x,y)>=c for all x,y in E_* with x\ne y.
+
+\section{The condition on \texorpdfstring{$D_E$}{DE} is sufficient}\label{sec:suff}
+
+In this section we prove the second half of Theorem~\ref{thm:necessary}(a). Let $E$ be a null set with
+\[
+\Delta:=\inf\{D_E(x,y):x,y\in E_*,\ x\ne y\}>0\qquad(\inf\emptyset=\infty).
+\]
+We show that $E\in S_3$. By Corollary~\ref{cor:only} we may assume that $E_*\ne\emptyset$.
+
+\emph{Conventions.} $C$ and $c$ are positive absolute constants that may change from line to line, and $C(A,\dots)$ depends only on the parameters shown. We write $s\asymp t$ if $cs\le t\le Cs$. For a measure $\tau$ let $|\tau|$ be its variation and $\|\tau\|=|\tau|(\T)$. For real $t$ let $t^\pm=\max(\pm t,0)$.
+
+\emph{Outline.} If $\|r^*\lambda\|$ is small for a measure $\lambda$ on $E_*$, then by duality there are small measures $\mu,\nu$ such that $\sigma=\lambda-\mu$ is almost invisible on every Whitney arc $W$: the integral $\int\Ree\Phi_v\,d\sigma$ is equal to $\int v'\,d\nu$ if $\supp v\subset W$. Let $V(W)$ be the size that the ``field'' of $\sigma$ would have on $W$ without any cancellation. On the one hand, $\Delta>0$ implies that $\sum_W|W|^2V(W)$ is at least a constant times $\|\lambda\|-\|\mu\|$ (Lemma~\ref{lem:lowerX}). On the other hand, $\sum_W|W|^2V(W)\le t\|\sigma\|+C(t)(\|\mu\|+\|\nu\|)$ for every $t>0$. For this we have to exclude that the contributions of different parts of $\sigma$ to the field cancel each other on many arcs. If only masses take part that are far from $W$, then $\sigma$ changes its sign in the chain of dyadic arcs that contain $W$, and this is paid by the variation of $\sigma$ (Lemma~\ref{lem:light}). If near masses take part, then the field cannot be small on the whole arc $W$, by compactness and unique continuation (Lemma~\ref{lem:compact}).
+
+\subsection{Reduction and duality}\label{ss:dual}
+
+Let $f_x$ be as in Section~\ref{sec:necessary}. The functions $f_x$, $x\in E_*$, have mutual distances at least $\Delta$ in the separable space $L^1(\T)$, so $E_*$ is countable. By Corollary~\ref{cor:only} and approximation in norm it is enough to find $\gamma<\infty$ such that
+\begin{equation}\label{eq:goal}
+\|\lambda\|\le\gamma\,\|r^*\lambda\|
+\end{equation}
+for all real measures $\lambda\ne0$ with a finite support $B\subset E_*$. Fix such a $\lambda$. For $\Phi\in\J_E$ we have $|\int_E\Ree\Phi\,d\lambda|\le\|r^*\lambda\|\,\|\Phi\|\le\sqrt2\,\|r^*\lambda\|\max(\max_\T|\Ree\Phi|,\max_\T|\Imm\Phi|)$. By the Hahn--Banach theorem there are real measures $\mu,\nu$ on $\T$ with
+\begin{equation}\label{eq:hb}
+\int_E\Ree\Phi\,d\lambda=\int_\T\Ree\Phi\,d\mu+\int_\T\Imm\Phi\,d\nu\quad(\Phi\in\J_E),\qquad\|\mu\|+\|\nu\|\le\sqrt2\,\|r^*\lambda\|.
+\end{equation}
+If $\|\mu\|>\|\lambda\|$, then \eqref{eq:goal} holds with $\gamma=\sqrt2$. So let $\|\mu\|\le\|\lambda\|$, and let
+\[
+\sigma=\lambda-\mu,\qquad\|\sigma\|\le2\|\lambda\|.
+\]
+For real $v\in C^\infty(\T)$ let $R_v=-\widetilde{(v')}$. If $\supp v\cap E=\emptyset$, then $\Phi_v\in\J_E$, $\Ree\Phi_v=R_v$ and $\Imm\Phi_v=v'$ on $\T$ by Lemma~\ref{lem:reform}(c), so
+\begin{equation}\label{eq:inv}
+\int_\T R_v\,d\sigma=\int_\T v'\,d\nu .
+\end{equation}
+
+\subsection{Whitney arcs and kernels}\label{ss:kernels}
+
+Let $\kappa_x'=\partial_\theta\kappa_x$, so $f_x=2\dist(\cdot,E)\kappa_x'$. For $x\in\T$ let
+\[
+h(x)=\int_\T\dist(\theta,E)\big(\kappa_x'(\theta)-\tfrac12\big)\,d\theta=\frac12\int_\T\dist(\theta,E)\cot^2((x-\theta)/2)\,d\theta\in(0,\infty].
+\]
+By Fatou's lemma $h$ is lower semicontinuous, and $h<\infty$ on $E_*$. So $m_E:=\min_\T h\in(0,\infty)$. Let
+\[
+\delta=\min(\Delta/8,\,m_E/4).
+\]
+As $B$ is finite and $f_b\in L^1(\T)$ for $b\in B$, there is a finite family $\mathcal F\subset\Wh(E)$ such that with $G=\bigcup_{W\in\mathcal F}W$
+\begin{equation}\label{eq:G}
+\frac12\int_G|f_b-f_{b'}|\,d\theta\ge2\delta\quad(b,b'\in B,\ b\ne b'),\qquad\int_G\dist(\theta,E)\big(\kappa_b'(\theta)-\tfrac12\big)\,d\theta\ge2\delta\quad(b\in B).
+\end{equation}
+The constants below do not depend on $\mathcal F$ and $B$. For $\theta\in W\in\Wh(E)$ we have $|W|\le\dist(\theta,E)\le2|W|$. Let $\theta_W$ be the centre of $W$ and $c_Q$ the centre of an arc $Q$ (we regard $\T$ as an arc of length $2\pi$; its centre $c_\T$ is chosen below). Let
+\[
+d_W(x)=|W|+|x-\theta_W|,\qquad d(Q,W)=|W|+|Q|+|c_Q-\theta_W|,\qquad m(Q)=|Q|\sum_{W\in\mathcal F}|W|^2d(Q,W)^{-3}.
+\]
+For $\theta\in W$ we have $d(Q,W)\ge|Q|+|\theta-c_Q|$. As $|W|\le d(Q,W)$, it follows that
+\begin{equation}\label{eq:mQ}
+m(Q)\le|Q|\sum_{W\in\mathcal F}|W|\,d(Q,W)^{-2}\le|Q|\int_\T(|Q|+|\theta-c_Q|)^{-2}\,d\theta\le2 .
+\end{equation}
+
+\begin{lemma}\label{lem:kW}
+For each $W\in\mathcal F$ there is a continuous function $k_W:\T\to(0,\infty)$ such that
+\begin{enumerate}
+\item[(a)] $k_W(x)\asymp d_W(x)^{-2}$ for $x\in\T$;
+\item[(b)] if $I$ is an arc, $|I|\le\pi$, and $d_W\ge t>0$ on $I$, then $|k_W(x)-k_W(y)|\le Ct^{-3}|I|$ for $x,y\in I$;
+\item[(c)] $|W|^2\,|\int_\T k_W\,d\sigma|\le C(|\nu|(W)+|\mu|(W))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $\rho(x,W)\le d_W(x)\le\frac32\rho(x,W)$. Let $v_W$ and $R_W=R_{v_W}$ be as in Lemma~\ref{lem:test}. By this lemma, its proof and \eqref{eq:parts}, $R_W\asymp|W|^2d_W^{-2}$ and $|R_W'|\le C|W|^2d_W^{-3}$ on $\T\setminus W$. Let $k_W=|W|^{-2}R_W$ on $\T\setminus W$, and let $k_W$ be affine on $\cl W$. As $|W|\le d_W\le\frac32|W|$ on $\cl W$, we get (a) and $|k_W'|\le Cd_W^{-3}$ except at the end points of $W$, and hence (b). By \eqref{eq:inv} $|\int R_W\,d\sigma|=|\int v_W'\,d\nu|\le A_1|\nu|(W)$. The measure $\lambda$ is carried by $E$, so $|\sigma|(W)=|\mu|(W)$. On $W$ we have $|R_W|\le A_1$ and $|W|^2k_W\le C$. So
+\[
+\Big||W|^2\int_\T k_W\,d\sigma-\int_\T R_W\,d\sigma\Big|=\Big|\int_W(|W|^2k_W-R_W)\,d\sigma\Big|\le C|\mu|(W),
+\]
+and (c) follows.
+\end{proof}
+
+\subsection{Dyadic arcs}\label{ss:dyadic}
+
+For $\omega\in[0,2\pi)$ and $j\ge0$ let $\mathcal Q_j=\mathcal Q_j(\omega)$ be the set of the $2^j$ arcs $[\omega+2\pi k2^{-j},\omega+2\pi(k+1)2^{-j})$, $0\le k<2^j$, and $\mathcal Q=\bigcup_j\mathcal Q_j$. So $\mathcal Q_0=\{\T\}$, and we take $c_\T=\omega+\pi$. The letters $Q,Q',Q^*,R,R'$ denote elements of $\mathcal Q$. For $Q\in\mathcal Q_j$ let $\operatorname{gen}(Q)=j$. For $i\le\operatorname{gen}(Q)$ let $Q^{(i)}\supset Q$ be the arc of generation $\operatorname{gen}(Q)-i$ that contains $Q$, and let $Q^{(i)}=\T$ for $i>\operatorname{gen}(Q)$. Let
+\[
+X=\sum_{Q\in\mathcal Q}m(Q)\,|\sigma(Q)| .
+\]
+This is finite, because $m(Q)\le|Q|\sum_{W\in\mathcal F}|W|^{-1}$. For $i\ge1$ let
+\[
+\operatorname{Ca}_i(Q^*)=\sum_{Q\subset Q^*,\ \operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i}|\sigma(Q)|\;-\;|\sigma(Q^*)|\ \ge0 .
+\]
+
+\begin{lemma}\label{lem:tele}
+For $i\ge1$ we have $\sum_{Q^*}\operatorname{Ca}_i(Q^*)\le i\|\sigma\|$ and $\sum_{\operatorname{gen}(Q)\ge i}m(Q^{(i)})|\sigma(Q)|\le X+2i\|\sigma\|$.
+\end{lemma}
+
+\begin{proof}
+Let $S_j=\sum_{Q\in\mathcal Q_j}|\sigma(Q)|\le\|\sigma\|$. The sum of $\operatorname{Ca}_i(Q^*)$ over $\operatorname{gen}(Q^*)\le n$ is $\sum_{j\le n}(S_{j+i}-S_j)\le\sum_{n<j\le n+i}S_j\le i\|\sigma\|$. The second sum is $\sum_{Q^*}m(Q^*)(|\sigma(Q^*)|+\operatorname{Ca}_i(Q^*))$. Use \eqref{eq:mQ}.
+\end{proof}
+
+\begin{lemma}\label{lem:rep}
+For every $\omega$ and $W\in\mathcal F$ there are numbers $a_Q(W)\asymp|Q|\,d(Q,W)^{-3}$, $Q\in\mathcal Q$, with $k_W(x)=\sum_{Q\ni x}a_Q(W)$ for all $x\in\T$. Hence $\int_\T k_W\,d\sigma=\sum_Qa_Q(W)\sigma(Q)$.
+\end{lemma}
+
+\begin{proof}
+Let $q_Q=|Q|\,d(Q,W)^{-3}$. If $x\in Q$, then $|x-c_Q|\le|Q|/2$, so $d(Q,W)\ge\max(|Q|,d_W(x))$ and $q_Q\le\min(|Q|\,d_W(x)^{-3},|Q|^{-2})$. Therefore $\sum_{Q\ni x}q_Q\le Cd_W(x)^{-2}$, and there is an absolute constant $c_1>0$ such that
+\[
+f(x):=k_W(x)-c_1\sum_{Q\ni x}q_Q\ge\tfrac12k_W(x)>0 .
+\]
+Let $\iota_Q=\inf_Qf$, $a_\T=c_1q_\T+\iota_\T$ and $a_Q=c_1q_Q+(\iota_Q-\iota_{Q^{(1)}})$ for $Q\ne\T$. Since $\iota_Q\ge\iota_{Q^{(1)}}\ge0$, we have $a_Q\ge c_1q_Q$. For the upper bound suppose first that $d(Q,W)\le8|Q|$. As $Q$ contains a point $x$ with $|x-\theta_W|\ge|Q|/4$, we have $\iota_Q\le k_W(x)\le C|Q|^{-2}\le Cq_Q$. Now let $d:=d(Q,W)>8|Q|$. Since $d(\T,W)<4\pi$, we have $Q\ne\T$, and $|Q|<d/8<\pi/2$. For $x\in Q^{(1)}$ we have $|x-c_Q|\le\frac32|Q|$, so $d\le d_W(x)+\frac52|Q|$ and $d_W(x)\ge d/2$. By Lemma~\ref{lem:kW}(b) the oscillation of $k_W$ on $Q^{(1)}$ is at most $Cq_Q$. The arcs $Q'\supset Q^{(1)}$ contribute the same number to $\sum_{Q'\ni x}q_{Q'}$ for all $x\in Q^{(1)}$, and the smaller arcs contribute at most $\sum_{l\ge0}2^{-l}|Q|(d/2)^{-3}=16q_Q$. So the oscillation of $f$ on $Q^{(1)}$ is at most $Cq_Q$, and $\iota_Q-\iota_{Q^{(1)}}\le Cq_Q$.
+
+Let $x\in Q_n\in\mathcal Q_n$ for $n\ge0$. Then $\sum_{j\le n}a_{Q_j}=c_1\sum_{j\le n}q_{Q_j}+\iota_{Q_n}$. For large $n$ the second case applies to $Q_n$, so $|\iota_{Q_n}-f(x)|\le Cq_{Q_n}\to0$. In the limit $\sum_{Q\ni x}a_Q=k_W(x)$. The last statement follows by Fubini's theorem, since $\sum_Qa_Q|\sigma|(Q)=\int k_W\,d|\sigma|<\infty$.
+\end{proof}
+
+For $W\in\mathcal F$ let $V(W)=\sum_Qa_Q(W)|\sigma(Q)|$. By Lemma~\ref{lem:rep}
+\begin{equation}\label{eq:VX}
+cX\le\sum_{W\in\mathcal F}|W|^2V(W)\le CX .
+\end{equation}
+
+\begin{lemma}\label{lem:lowerX}
+For every $\omega$ we have $\|\lambda\|\le\|\mu\|+C\delta^{-1}X$.
+\end{lemma}
+
+\begin{proof}
+Let $\varkappa(t)=\frac12\sin^{-2}(t/2)$ for $0<t\le\pi$. This function is decreasing, $\varkappa(\pi)=\frac12$, and $|\varkappa'(t)|\le Ct^{-3}$. For $\theta\in G$ let $t_Q(\theta)=\max(|c_Q-\theta|,\dist(\theta,E),\min(|Q|,\pi))$ and
+\[
+K_Q(\theta)=\dist(\theta,E)\,\varkappa(t_Q(\theta)),\qquad K_x(\theta)=\dist(\theta,E)\,\varkappa\big(\max(|x-\theta|,\dist(\theta,E))\big)\quad(x\in\T).
+\]
+These functions are in $L^1(G)$, whose norm is denoted by $\|\cdot\|$. For $b\in B$ we have $|b-\theta|\ge\dist(\theta,E)$, so $K_b=\frac12f_b$ on $G$. Moreover $t_\T=\pi$ and $K_\T=\frac12\dist(\cdot,E)$. By \eqref{eq:G} the distance between two different points $K_b,K_{b'}$, and between $K_b$ and $K_\T$, is at least $2\delta$. For $u\in L^1(G)$ let
+\[
+\mathcal U(u)=\sum_{b\in B}\sgn(\lambda(\{b\}))\,\big(1-\|u-K_b\|/\delta\big)^+ .
+\]
+At most one term is not $0$. So $|\mathcal U|\le1$, $\mathcal U(K_b)=\sgn\lambda(\{b\})$, $\mathcal U(K_\T)=0$. Also $\mathcal U$ is Lipschitz with constant $1/\delta$. This is clear for two points in the same ball $\{\|u-K_b\|<\delta\}$, or if one of them is in no such ball. For $u,u'$ in the balls around $K_b$ and $K_{b'}$, $b\ne b'$, we have $|\mathcal U(u)-\mathcal U(u')|\le2-(\|u-K_b\|+\|u'-K_{b'}\|)/\delta\le2-(2\delta-\|u-u'\|)/\delta=\|u-u'\|/\delta$.
+
+Since $\dist(G,E)>0$, we have $\mathcal U(K_Q)-\mathcal U(K_x)\to0$ for $x\in Q$, $|Q|\to0$, uniformly in $x$. So summation by parts over the generations gives
+\[
+\int_\T\mathcal U(K_x)\,d\sigma(x)=\mathcal U(K_\T)\sigma(\T)+\sum_{Q\ne\T}\big(\mathcal U(K_Q)-\mathcal U(K_{Q^{(1)}})\big)\sigma(Q),\qquad\mathcal U(K_\T)=0 .
+\]
+Let $Q\ne\T$. Then $|t_Q-t_{Q^{(1)}}|\le|Q|$ and $t_{Q^{(1)}}\ge\frac12t_Q$; the latter is clear if $t_Q$ is equal to $\dist(\theta,E)$ or $|Q|$, and if $t_Q=|c_Q-\theta|\ge|Q|$, then $t_{Q^{(1)}}\ge|c_{Q^{(1)}}-\theta|\ge t_Q-\frac12|Q|$. For $\theta\in W$ we have $t_Q\ge\frac13(|c_Q-\theta|+\dist(\theta,E)+|Q|)\ge\frac16d(Q,W)$. So $|K_Q-K_{Q^{(1)}}|\le C|W|\,|Q|\,d(Q,W)^{-3}$ on $W$, and hence $|\mathcal U(K_Q)-\mathcal U(K_{Q^{(1)}})|\le\delta^{-1}\|K_Q-K_{Q^{(1)}}\|\le C\delta^{-1}m(Q)$. Therefore $|\int\mathcal U(K_x)\,d\sigma(x)|\le C\delta^{-1}X$. On the other hand this integral is at least $\int\mathcal U(K_x)\,d\lambda(x)-\|\mu\|=\|\lambda\|-\|\mu\|$.
+\end{proof}
+
+\subsection{Choice of \texorpdfstring{$\omega$}{omega}}\label{ss:grid}
+
+Let $a,i_0\ge1$ and $i_1\ge2$ be integers, $A=2^a$ and $\eta=2^{-i_1}$. Let $\mathcal B$ be the set of all $Q$ with $Q^{(i_0)}\ne\T$ and $\dist(c_Q,\partial Q^{(i_0)})\le A|Q|$, and let
+\[
+Y=\sum_{Q\in\mathcal B}m(Q)|\sigma(Q)|,\qquad Z=\sum_{Q\ne\T}m(Q)\,e(Q),\qquad e(Q)=\sum_{Q'}\frac{|Q'|}{\eta|Q|}\,|\sigma(Q')|,
+\]
+where the last sum is over all $Q'\subset Q$ with $|Q'|\le2\eta|Q|$ and $\dist(c_{Q'},\partial Q)\le2\eta|Q|$.
+
+\begin{lemma}\label{lem:omega}
+There is $\omega\in[0,2\pi)$ such that $Y\le CA2^{-i_0}(X+\|\sigma\|)$ and $Z\le Ci_1\eta(X+\|\sigma\|)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbf E$ denote the mean value over $\omega\in[0,2\pi)$. The sums $X,Y,Z$ are bounded Borel functions of $\omega$. Fix $j$ and write $\omega=\omega_0+2\pi l2^{-j}$ with $0\le\omega_0<2\pi2^{-j}$ and $0\le l<2^j$. The set $\mathcal Q_j$ depends only on $\omega_0$. For $i\le j$ and $Q\in\mathcal Q_j$ let the \emph{position} of $Q$ in $Q^{(i)}$ be the number $k\in\{0,\dots,2^i-1\}$ of arcs of $\mathcal Q_j$ in $Q^{(i)}$ that lie before $Q$. For fixed $\omega_0$ and $Q\in\mathcal Q_j$ each position occurs for the same number of values $l$. So for each function $F\ge0$ of arcs and each set $\mathcal K$ of positions
+\begin{equation}\label{eq:pos}
+\mathbf E\sum F(Q)=2^{-i}\,\#\mathcal K\;\mathbf E\sum_{Q\in\mathcal Q_j}F(Q),
+\end{equation}
+where the sum on the left is over all $Q\in\mathcal Q_j$ whose position in $Q^{(i)}$ is in $\mathcal K$. If $Q$ has the position $k$ in $Q^{(i)}\ne\T$, then $\dist(c_Q,\partial Q^{(i)})=\min(k+\frac12,2^i-k-\frac12)|Q|$.
+
+At most $2A$ positions in $Q^{(i_0)}$ give $\dist(c_Q,\partial Q^{(i_0)})\le A|Q|$. By \eqref{eq:pos}, summed over $j$, $\mathbf EY\le2A2^{-i_0}\,\mathbf EX$. Next, $Z=\sum_{Q'}|\sigma(Q')|\sum_i(2^{-i}/\eta)\,m(Q'^{(i)})$, where the inner sum is over those $i$ with $Q'^{(i)}\ne\T$, $2^{-i}\le2\eta$ and $\dist(c_{Q'},\partial Q'^{(i)})\le2\eta2^i|Q'|$. For given $i$ with $2\eta2^i\ge1$ the last condition holds for at most $8\eta2^i$ positions. As $|c_{Q'}-c_{Q'^{(i)}}|\le2^i|Q'|/2$, the number $m(Q'^{(i)})$ is comparable to $2^i|Q'|\sum_W|W|^2(|W|+2^i|Q'|+|c_{Q'}-\theta_W|)^{-3}$, which depends only on $i$ and the arc $Q'$. So \eqref{eq:pos} and Lemma~\ref{lem:tele} give
+\[
+\mathbf EZ\le C\sum_{i\ge i_1-1}\frac{2^{-i}}\eta\,8\eta\,\mathbf E\sum_{\operatorname{gen}(Q')\ge i}m(Q'^{(i)})|\sigma(Q')|\le C\sum_{i\ge i_1-1}2^{-i}\,\mathbf E(X+2i\|\sigma\|)\le Ci_1\eta\,\mathbf E(X+\|\sigma\|).
+\]
+Hence $\mathbf E[Y/(A2^{-i_0})+Z/(i_1\eta)]\le C\,\mathbf E(X+\|\sigma\|)$, and there is $\omega$ for which this inequality holds without $\mathbf E$.
+\end{proof}
+
+From now on $\omega$ is as in Lemma~\ref{lem:omega}, for parameters $a,i_0,i_1$ that will be chosen at the end.
+
+\subsection{Four classes of arcs}\label{ss:classes}
+
+Let $L_1\ge2$ be another parameter and $L=AL_1$. We divide $\mathcal F$ into four classes and estimate the sum of $|W|^2V(W)$ over each of them.
+
+\emph{Class I: $|\int k_W\,d\sigma|\ge\frac12V(W)$.} By Lemma~\ref{lem:kW}(c), and since the arcs are pairwise disjoint,
+\begin{equation}\label{eq:I}
+\sum_{W\in\mathrm I}|W|^2V(W)\le C(\|\mu\|+\|\nu\|).
+\end{equation}
+If $W\notin\mathrm I$, then $V(W)>0$. The numbers $\sum_Qa_Q(W)\sigma(Q)^+$ and $\sum_Qa_Q(W)\sigma(Q)^-$ have the sum $V(W)$ and a difference of absolute value less than $\frac12V(W)$. So
+\begin{equation}\label{eq:quarter}
+\sum_Qa_Q(W)\sigma(Q)^\pm>\tfrac14V(W)\qquad\text{for both signs.}
+\end{equation}
+For $W\in\mathcal F$ we consider the following sets of arcs:
+\begin{itemize}
+\item $\mathcal Q_{\mathrm{far}}(W)$: all $Q$ with $A|Q|<d(Q,W)$;
+\item $\mathcal Q_{\mathrm{bad}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$ and $W\not\subset Q^{(i_0)}$;
+\item $\mathcal Q_{\mathrm{near}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$ and $d(Q,W)\le L|W|$;
+\item $\mathcal Q_{\mathrm{good}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$, $d(Q,W)>L|W|$ and $W\subset Q^{(i_0)}$.
+\end{itemize}
+Each $Q\in\mathcal Q$ belongs to at least one of them. Let $V_{\mathrm{far}}(W)$ be the sum of $a_Q(W)|\sigma(Q)|$ over $\mathcal Q_{\mathrm{far}}(W)$, and define $V_{\mathrm{bad}}(W)$ and $V_{\mathrm{near}}(W)$ in the same way.
+
+\emph{Class II: $W\notin\mathrm I$ and $V_{\mathrm{far}}(W)+V_{\mathrm{bad}}(W)\ge V(W)/32$.}
+
+\begin{lemma}\label{lem:II}
+$\sum_{W\in\mathrm{II}}|W|^2V(W)\le C(a/A+A2^{-i_0})(X+\|\sigma\|)$.
+\end{lemma}
+
+\begin{proof}
+Let $Q\in\mathcal Q_{\mathrm{far}}(W)$. Then $\operatorname{gen}(Q)\ge a$, because otherwise $A|Q|\ge4\pi$, while $d(Q,W)\le\frac72\pi$. So $|Q^{(a)}|=A|Q|<d(Q,W)$, and $d(Q^{(a)},W)\le d(Q,W)+\frac32A|Q|\le\frac52d(Q,W)$. Hence $a_Q(W)\le(C/A)\,|Q^{(a)}|\,d(Q^{(a)},W)^{-3}$, and by Lemma~\ref{lem:tele}
+\[
+\sum_{W\in\mathcal F}|W|^2V_{\mathrm{far}}(W)\le\frac CA\sum_{\operatorname{gen}(Q)\ge a}m(Q^{(a)})|\sigma(Q)|\le\frac CA(X+2a\|\sigma\|).
+\]
+Let $Q\in\mathcal Q_{\mathrm{bad}}(W)$. Then $Q^{(i_0)}\ne\T$, and there is $p\in W\setminus Q^{(i_0)}$. As $|p-c_Q|\le|c_Q-\theta_W|+\frac12|W|\le d(Q,W)\le A|Q|$, and the shorter arc between $c_Q$ and $p$ meets $\partial Q^{(i_0)}$, we have $Q\in\mathcal B$. So $\sum_{W\in\mathcal F}|W|^2V_{\mathrm{bad}}(W)\le CY$. Now use Lemma~\ref{lem:omega}.
+\end{proof}
+
+\emph{Class III: $W\notin\mathrm I\cup\mathrm{II}$ and $V_{\mathrm{near}}(W)\ge V(W)/32$. Class IV: all other arcs.} By \eqref{eq:quarter} we have for $W\in\mathrm{IV}$
+\begin{equation}\label{eq:goodarcs}
+\sum_{Q\in\mathcal Q_{\mathrm{good}}(W)}a_Q(W)\sigma(Q)^\pm\ge\tfrac14V(W)-\tfrac1{32}V(W)-\tfrac1{32}V(W)\ge\tfrac18V(W)\qquad\text{for both signs.}
+\end{equation}
+
+\subsection{Class IV: only masses far from \texorpdfstring{$W$}{W}}\label{ss:light}
+
+\begin{lemma}\label{lem:light}
+$\sum_{W\in\mathrm{IV}}|W|^2V(W)\le C(i_0)L_1^{-1}\|\sigma\|$.
+\end{lemma}
+
+\begin{proof}
+For $W\in\mathcal F$ let $\mathcal C(W)=\{R\in\mathcal Q:W\subset R,\ |R|>L_1|W|\}$. If $R\in\mathcal C(W)$ and $R\ne\T$, then $R^{(1)}\in\mathcal C(W)$. So, if $\mathcal C(W)\ne\emptyset$, then $\mathcal C(W)=\{Q_0\subsetneq Q_1\subsetneq\dots\subsetneq Q_n=\T\}$ with $|Q_l|=2^l|Q_0|$, and
+\begin{equation}\label{eq:Wl}
+|W|<2^{-l}|Q_l|/L_1 .
+\end{equation}
+
+\emph{Step 1: from $\mathcal Q_{\mathrm{good}}(W)$ to $\mathcal C(W)$.} Let $W\in\mathrm{IV}$, $Q\in\mathcal Q_{\mathrm{good}}(W)$ and $Q^*=Q^{(i_0)}$. Then $|Q^*|\ge|Q|\ge d(Q,W)/A>L_1|W|$ and $W\subset Q^*$, so $Q^*\in\mathcal C(W)$. Moreover $a_Q(W)\le C|Q|^{-2}\le C4^{i_0}|Q^*|^{-2}$. For $i\ge1$ the sum of $\sigma(Q)^\pm$ over all $Q\subset Q^*$ with $\operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i$ is
+\[
+\tfrac12\big(|\sigma(Q^*)|+\operatorname{Ca}_i(Q^*)\pm\sigma(Q^*)\big)=\sigma(Q^*)^\pm+\tfrac12\operatorname{Ca}_i(Q^*).
+\]
+If $Q^*\ne\T$, then $Q^{(i_0)}=Q^*$ means that $Q\subset Q^*$ and $\operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i_0$; if $Q^*=\T$, it means that $\operatorname{gen}(Q)\le i_0$. As $\operatorname{Ca}_i(\T)$ does not decrease when $i$ increases, in both cases the sum of $\sigma(Q)^\pm$ over all $Q$ with $Q^{(i_0)}=Q^*$ is at most $(i_0+1)(\sigma(Q^*)^\pm+\operatorname{Ca}_{i_0}(Q^*))$. So \eqref{eq:goodarcs} gives, with a constant $C_1=C_1(i_0)$,
+\begin{equation}\label{eq:chain}
+V(W)\le C_1\sum_{R\in\mathcal C(W)}|R|^{-2}\big(\sigma(R)^\pm+\operatorname{Ca}_{i_0}(R)\big)\qquad\text{for both signs.}
+\end{equation}
+For fixed $R$ the arcs $W$ with $R\in\mathcal C(W)$ are pairwise disjoint subsets of $R$ of length less than $|R|/L_1$, so the sum of $|W|^2$ over them is at most $|R|^2/L_1$. Let $\mathrm{IV}'$ be the set of those $W\in\mathrm{IV}$ for which $C_1\sum_{R\in\mathcal C(W)}|R|^{-2}\operatorname{Ca}_{i_0}(R)\ge\frac12V(W)$. Then
+\[
+\sum_{W\in\mathrm{IV}'}|W|^2V(W)\le\frac{2C_1}{L_1}\sum_R\operatorname{Ca}_{i_0}(R)\le\frac{2C_1i_0}{L_1}\|\sigma\| .
+\]
+
+\emph{Step 2: the scale of the positive and of the negative part.} Let $W\in\mathrm{IV}\setminus\mathrm{IV}'$ and $S^\pm(W)=\sum_{R\in\mathcal C(W)}|R|^{-2}\sigma(R)^\pm$. By \eqref{eq:chain}
+\begin{equation}\label{eq:Spm}
+V(W)\le2C_1S^\pm(W)\qquad\text{for both signs.}
+\end{equation}
+For $R\in\mathcal C(W)$ we have $d(R,W)\le3|R|$, so $|R|^{-2}\le C_2a_R(W)$ with an absolute constant $C_2$. Hence, for every $W\in\mathcal F$,
+\begin{equation}\label{eq:SV}
+\sum_{R\in\mathcal C(W)}|R|^{-2}|\sigma(R)|\le C_2V(W).
+\end{equation}
+Let $\mathcal C(W)=\{Q_0\subsetneq\dots\subsetneq Q_n=\T\}$, and let $i_\pm$ be the least index $i$ with $\sum_{l\le i}|Q_l|^{-2}\sigma(Q_l)^\pm\ge\frac12S^\pm(W)$. As $S^\pm(W)>0$, we have $\sigma(Q_{i_+})>0>\sigma(Q_{i_-})$, so $i_+\ne i_-$. We only consider the arcs $W$ with $i_+<i_-$ and call them arcs of type $+$. The others are treated in the same way with $-\sigma$ in place of $\sigma$.
+
+Let $W$ be of type $+$ and $c_0=\frac12(1-2^{-1/4})$, so $\sum_{l\ge0}c_02^{-l/4}=\frac12$. There is $l\le i_+$ with $|Q_l|^{-2}\sigma(Q_l)^+\ge c_02^{-l/4}S^+(W)$. Let $s(W)$ be the least such $l$, and $R(W)=Q_{s(W)}$. By \eqref{eq:Spm}, for $s=s(W)$ and $R=R(W)$,
+\begin{equation}\label{eq:VR}
+V(W)\le C_32^{s/4}|R|^{-2}\sigma(R),\qquad C_3=2C_1/c_0 .
+\end{equation}
+Let $\mathcal R_s$ be the finite set of all $R(W)$, where $W$ is of type $+$ and $s(W)=s$. Then $\sigma(R)>0$ for $R\in\mathcal R_s$. By \eqref{eq:Wl} the sum of $|W|^2$ over all $W$ of type $+$ with $s(W)=s$ and $R(W)=R$ is at most $2^{-s}|R|^2/L_1$. So
+\begin{equation}\label{eq:typeplus}
+\sum_{W\text{ of type }+}|W|^2V(W)\le\frac{C_3}{L_1}\sum_{s\ge0}2^{-3s/4}\sum_{R\in\mathcal R_s}\sigma(R).
+\end{equation}
+
+\emph{Step 3: growth.} Let $R\subsetneq R'$ be in $\mathcal R_s$, and let $\sigma(Q)>0$ for all $Q\in\mathcal Q$ with $R\subset Q\subset R'$. We claim that
+\begin{equation}\label{eq:growth}
+\sigma(R)\le C_42^{s/4}(|R|/|R'|)^2\sigma(R'),\qquad C_4=C_4(i_0).
+\end{equation}
+Let $W,W'$ be of type $+$ with $R(W)=R$, $R(W')=R'$ and $s(W)=s(W')=s$, and let $\mathcal C(W)=\{Q_0\subsetneq\dots\subsetneq Q_n\}$. So $R=Q_s$ and $s\le i_+<i_-$, where $i_\pm$ belong to $W$. The arc $Q_{i_-}$ contains $R$, and $\sigma(Q_{i_-})<0$. So $Q_{i_-}$ is not contained in $R'$, and hence $Q_{i_-}\supsetneq R'$. All $Q_l$ with $l\ge i_-$ contain $R'\in\mathcal C(W')$, so they belong to $\mathcal C(W')$. The indices $l<i_-$ contribute less than $\frac12S^-(W)$ to $S^-(W)$. By \eqref{eq:Spm}, by \eqref{eq:SV} for $W'$ and by \eqref{eq:VR} for $W'$
+\[
+V(W)\le2C_1S^-(W)\le4C_1\sum_{l\ge i_-}|Q_l|^{-2}\sigma(Q_l)^-\le4C_1C_2V(W')\le4C_1C_2C_32^{s/4}|R'|^{-2}\sigma(R').
+\]
+On the other hand $|R|^{-2}\sigma(R)\le C_2V(W)$ by \eqref{eq:SV}. This proves \eqref{eq:growth}.
+
+\emph{Step 4: the largest arcs.} For $R\in\mathcal R_s$ let $t(R)$ be the largest $R'\in\mathcal R_s$ such that $R\subset R'$ and $\sigma(Q)>0$ for all $Q\in\mathcal Q$ with $R\subset Q\subset R'$. Let $\mathcal M=\{t(R):R\in\mathcal R_s\}$. For $R_0\in\mathcal M$ there are at most $2^n$ arcs $R\subset R_0$ of generation $\operatorname{gen}(R_0)+n$, so by \eqref{eq:growth}
+\[
+\sum_{R:\,t(R)=R_0}\sigma(R)\le\sigma(R_0)+\sum_{n\ge1}2^nC_42^{s/4}4^{-n}\sigma(R_0)=(1+C_42^{s/4})\,\sigma(R_0).
+\]
+We claim that $\sum_{R\in\mathcal M}\sigma(R)\le\|\sigma\|$. Let $R_1\subsetneq R_2$ be in $\mathcal M$, $R_1=t(R)$. There is $Q\in\mathcal Q$ with $R_1\subsetneq Q\subsetneq R_2$ and $\sigma(Q)\le0$, since otherwise $\sigma>0$ on all dyadic arcs between $R$ and $R_2$, and $t(R)$ would contain $R_2$. For $R\in\mathcal M$ let $Q_1(R),Q_2(R),\dots$ be the maximal elements of the set of all $Q\subsetneq R$ with $\sigma(Q)\le0$ that contain an element of $\mathcal M$. They are pairwise disjoint, and there are finitely many of them. Let $H(R)=R\setminus\bigcup_kQ_k(R)$. Then
+\[
+\sigma(R)=\sigma(H(R))+\sum_k\sigma(Q_k(R))\le\sigma(H(R))\le|\sigma|(H(R)).
+\]
+The sets $H(R)$, $R\in\mathcal M$, are pairwise disjoint. This is clear for disjoint arcs, and if $R_1\subsetneq R_2$ are in $\mathcal M$, then $R_1$ is contained in some $Q_k(R_2)$, as we have just seen. So $\sum_{R\in\mathcal M}\sigma(R)\le\|\sigma\|$, and
+\[
+\sum_{R\in\mathcal R_s}\sigma(R)\le(1+C_42^{s/4})\|\sigma\| .
+\]
+As $\sum_s2^{-3s/4}(1+C_42^{s/4})<\infty$, the lemma follows from \eqref{eq:typeplus}.
+\end{proof}
+
+\subsection{Class III: near masses}\label{ss:heavy}
+
+For each $\eta$ we fix once and for all a function $\Lambda=\Lambda_\eta\in C^\infty(\R)$ with $0\le\Lambda\le1$, $\Lambda=0$ outside $[0,1]$, $\Lambda=1$ on $[\eta,1-\eta]$ and $|\Lambda'|\le2/\eta$. For $Q\ne\T$, $Q=[x_Q,x_Q+|Q|)$, let $\varphi_Q(x_Q+t)=\Lambda(t/|Q|)$ for $0\le t\le|Q|$ and $\varphi_Q=0$ on $\T\setminus Q$. Let $\varphi_\T=1$. Then $\varphi_Q\in C^\infty(\T)$.
+
+\begin{lemma}\label{lem:cut}
+$|\sigma(Q)-\int\varphi_Q\,d\sigma|\le e(Q)$ for $Q\ne\T$, with $e(Q)$ as in Section~\ref{ss:grid}.
+\end{lemma}
+
+\begin{proof}
+Let $\chi=1-\varphi_Q$ on $Q$. As $\chi(c_Q)=0$, summation by parts gives
+\[
+\sigma(Q)-\int_\T\varphi_Q\,d\sigma=\int_Q\chi\,d\sigma=\sum_{Q'\subsetneq Q}\big(\chi(c_{Q'})-\chi(c_{Q'^{(1)}})\big)\sigma(Q').
+\]
+Since $|c_{Q'}-c_{Q'^{(1)}}|=\frac12|Q'|$, each difference is at most $|Q'|/(\eta|Q|)$ in absolute value. If it is not $0$, then one of the two points has distance less than $\eta|Q|$ to $\partial Q$. If this is $c_{Q'}$, then $\frac12|Q'|\le\dist(c_{Q'},\partial Q)<\eta|Q|$. If it is $c_{Q'^{(1)}}$, then $|Q'|\le\dist(c_{Q'^{(1)}},\partial Q)<\eta|Q|$ and $\dist(c_{Q'},\partial Q)<2\eta|Q|$. So $Q'$ occurs in the sum $e(Q)$.
+\end{proof}
+
+For an arc $W$ let $\mathcal V(W)$ be the set of all real $v\in C^\infty(\T)$ whose support is a compact subset of $W$, with $|v'|\le1$ and $|v''|\le|W|^{-1}$.
+
+\begin{lemma}\label{lem:compact}
+Let $c_*>0$. There is $\eps_1>0$, depending only on $A,L,\eta,c_*$, with the following property. Let $\omega\in[0,2\pi)$ and $\mathcal Q=\mathcal Q(\omega)$, let $W\subset\T$ be an open arc with $|W|\le\pi/2$, let $\sigma$ be a real measure on $\T$, and let $V_0=\sum_{Q\in\mathcal Q}|Q|\,d(Q,W)^{-3}|\sigma(Q)|>0$. If
+\[
+\sum_{Q\in\mathcal Q_{\mathrm{near}}(W)}|Q|\,d(Q,W)^{-3}\Big|\int_\T\varphi_Q\,d\sigma\Big|\ge c_*V_0,
+\]
+then $|\sigma|(W)+\sup_{v\in\mathcal V(W)}|\int_\T R_v\,d\sigma|\ge\eps_1|W|^2V_0$.
+\end{lemma}
+
+We first draw the conclusion.
+
+\begin{lemma}\label{lem:III}
+$\sum_{W\in\mathrm{III}}|W|^2V(W)\le Ci_1\eta(X+\|\sigma\|)+C(A,L,\eta)(\|\mu\|+\|\nu\|)$.
+\end{lemma}
+
+\begin{proof}
+Let $V_{\mathrm{err}}(W)$ be the sum of $a_Q(W)e(Q)$ over all $Q\in\mathcal Q_{\mathrm{near}}(W)$ with $Q\ne\T$. By Lemma~\ref{lem:omega} $\sum_{W\in\mathcal F}|W|^2V_{\mathrm{err}}(W)\le CZ\le Ci_1\eta(X+\|\sigma\|)$. So the arcs $W\in\mathrm{III}$ with $V_{\mathrm{err}}(W)\ge V(W)/64$ contribute at most $Ci_1\eta(X+\|\sigma\|)$. Let $W\in\mathrm{III}$ and $V_{\mathrm{err}}(W)<V(W)/64$. By Lemma~\ref{lem:cut} the sum of $a_Q(W)|\int\varphi_Q\,d\sigma|$ over $\mathcal Q_{\mathrm{near}}(W)$ is at least $V_{\mathrm{near}}(W)-V_{\mathrm{err}}(W)\ge V(W)/64$. By Lemma~\ref{lem:rep} the assumption of Lemma~\ref{lem:compact} holds with an absolute constant $c_*$, and $V(W)\le CV_0$. For $v\in\mathcal V(W)$ we have $|\int R_v\,d\sigma|=|\int v'\,d\nu|\le|\nu|(W)$ by \eqref{eq:inv}, and $|\sigma|(W)=|\mu|(W)$. So $|W|^2V(W)\le C\eps_1^{-1}(|\mu|(W)+|\nu|(W))$. Sum over these arcs, which are pairwise disjoint.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:compact}]
+Suppose that the lemma is false for some $A,L,\eta,c_*$. Then there are $\omega_n,W_n,\sigma_n$ that satisfy the assumptions, such that with $w_n=|W_n|$ and $V_0=V_0(n)$
+\begin{equation}\label{eq:contra}
+w_n^2V_0(n)=1,\qquad|\sigma_n|(W_n)+\sup_{v\in\mathcal V(W_n)}\Big|\int_\T R_v\,d\sigma_n\Big|\to0 .
+\end{equation}
+By a rotation we may assume that $0$ is the centre of $W_n$. We identify $\T$ with $(-\pi,\pi]$, so $W_n=(-w_n/2,w_n/2)$ and $d_{W_n}(x)=w_n+|x|$. We may assume that $w_n\to w\in[0,\pi/2]$.
+
+\emph{Step 1.} There is an absolute constant $C$ such that $|\int f\,d\sigma_n|\le C$ for each $n$ and each Lipschitz function $f$ on $\T$ with $|f|\le w_n^2d_{W_n}^{-2}$ and $|f'|\le w_n^2d_{W_n}^{-3}$ almost everywhere. To see this we omit the index $n$. For $Q\in\mathcal Q$ let $y_Q\in\cl Q$ be a point with maximal distance from $0$. This distance is at least $|Q|/4$ and at least $|c_Q|$. So $d_W(y_Q)\ge\frac18d(Q,W)$ and $|f(y_Q)|\le64w^2d(Q,W)^{-2}$. We have
+\[
+\int_\T f\,d\sigma=f(y_\T)\sigma(\T)+\sum_{Q\ne\T}\big(f(y_Q)-f(y_{Q^{(1)}})\big)\sigma(Q).
+\]
+Since $d(\T,W)\le2|\T|$, we have $|f(y_\T)|\le Cw^2|\T|\,d(\T,W)^{-3}$. Let $Q\ne\T$. If $d(Q,W)\le8|Q|$, then $d(Q^{(1)},W)\ge d(Q,W)$, and $|f(y_Q)-f(y_{Q^{(1)}})|\le128w^2d(Q,W)^{-2}\le Cw^2|Q|\,d(Q,W)^{-3}$. If $d(Q,W)>8|Q|$, then $d_W\ge\frac12d(Q,W)$ on $Q^{(1)}$, as in the proof of Lemma~\ref{lem:rep}, and the bound for $f'$ gives the same estimate. So $|\int f\,d\sigma|\le Cw^2V_0=C$.
+
+\emph{Step 2.} If $Q\in\mathcal Q_{\mathrm{near}}(W_n)$, then $w_n/A\le|Q|\le Lw_n$ and $|c_Q|\le Lw_n$. So $\mathcal Q_{\mathrm{near}}(W_n)$ has at most $N=N(A,L)$ elements. As $|Q|\,d(Q,W_n)^{-3}\le w_n^{-2}$, the assumption of the lemma and \eqref{eq:contra} give an arc $P_n\in\mathcal Q_{\mathrm{near}}(W_n)$ with
+\begin{equation}\label{eq:Pn}
+\Big|\int_\T\varphi_{P_n}\,d\sigma_n\Big|\ge c_*/N .
+\end{equation}
+
+\emph{Step 3: the case $w=0$.} Let $\mathcal X$ be the space of all $h\in C^1(\R)$ for which $(1+|t|)^2|h(t)|$ and $(1+|t|)^3|h'(t)|$ tend to $0$ as $|t|\to\infty$, with the norm $\|h\|_{\mathcal X}=\sup_t\max((1+|t|)^2|h(t)|,(1+|t|)^3|h'(t)|)$. The functions with compact support are dense in $\mathcal X$: if $\Theta\in C^\infty(\R)$ has compact support, $\Theta=1$ on $[-1,1]$ and $\Theta_M(t)=\Theta(t/M)$, then $(1-\Theta_M)h\to0$ in $\mathcal X$ as $M\to\infty$. For $h\in C^1(\R)$ with compact support and large $n$ let $\langle\tau_n,h\rangle=\int h(x/w_n)\,d\sigma_n(x)$. By Step~1 $|\langle\tau_n,h\rangle|\le C\|h\|_{\mathcal X}$. For each $M$ the space of all $h\in C^1(\R)$ with support in $[-M,M]$ is separable. So after passing to a subsequence $\langle\tau_n,h\rangle\to\langle\tau,h\rangle$ for all $h\in C^1(\R)$ with compact support, and $\tau$ extends to a continuous linear functional on $\mathcal X$, also for complex functions. Moreover we have:
+\begin{quote}
+(*) Let $h_n\in C^1(\T)$ and $g_n(t)=h_n(w_nt)$ for $|t|\le\pi/w_n$. Suppose that $|g_n(t)|\le K(1+|t|)^{-3}$ and $|g_n'(t)|\le K(1+|t|)^{-4}$ with $K$ independent of $n$, and $g_n\to g$ in $C^1([-M,M])$ for all $M$. Then $g\in\mathcal X$ and $\int h_n\,d\sigma_n\to\langle\tau,g\rangle$.
+\end{quote}
+Indeed $\int h_n(x)\Theta_M(x/w_n)\,d\sigma_n(x)\to\langle\tau,g\Theta_M\rangle$ for fixed $M$. By Step~1 the integral of $h_n(x)(1-\Theta_M(x/w_n))$ is at most $CK/M$ in absolute value, and $\langle\tau,g\Theta_M\rangle\to\langle\tau,g\rangle$ as $M\to\infty$.
+
+(i) Let $W_0=(-\frac12,\frac12)$. If $h\in C^1(\R)$ has compact support in $W_0$, then $\langle\tau,h\rangle=0$, because $|\langle\tau_n,h\rangle|\le\max|h|\cdot|\sigma_n|(W_n)\to0$.
+
+(ii) Let $u\in C^\infty(\R)$ be real with compact support in $W_0$, $u_n(x)=w_n^2u(x/w_n)$ and $v_n=u_n'$. Then $v_n'(x)=u''(x/w_n)$ and $v_n''(x)=w_n^{-1}u'''(x/w_n)$, so $c_uv_n\in\mathcal V(W_n)$ with a constant $c_u>0$, and $\int R_{v_n}\,d\sigma_n\to0$ by \eqref{eq:contra}. For $w_n\le|x|\le\pi$ we get from \eqref{eq:parts}
+\[
+R_{v_n}(x)=\frac1{4\pi}\int_\T\frac{u_n'(\theta)\,d\theta}{\sin^2((x-\theta)/2)}=-\frac1{4\pi}\int_\T u_n(\theta)\,\frac{\cos((x-\theta)/2)}{\sin^3((x-\theta)/2)}\,d\theta,
+\]
+so $|R_{v_n}(x)|\le C_uw_n^3|x|^{-3}$ and $|R_{v_n}'(x)|\le C_uw_n^3|x|^{-4}$. We have $R_{v_n}=-\widetilde{(u_n'')}$ and $\cot(y/2)=2/y+k(y)$, where $k$ is real analytic on $(-2\pi,2\pi)$. So for $|t|\le M$ and large $n$
+\[
+R_{v_n}(w_nt)=-\frac1\pi\,\mathrm{p.v.}\!\int_\R\frac{u''(s)}{t-s}\,ds-\frac1{2\pi}\int_\T u_n(\theta)\,k''(w_nt-\theta)\,d\theta .
+\]
+The first term does not depend on $n$; we call it $g(t)$. The second term tends to $0$ in $C^1([-M,M])$. So (*) gives $\langle\tau,g\rangle=0$. For $t\notin\supp u$ we have $g(t)=-\frac2\pi\int_\R u(s)(t-s)^{-3}\,ds$.
+
+(iii) We show that $\tau=0$. For $z\in\C\setminus\R$ let $P(z)=\langle\tau,(\cdot-z)^{-3}\rangle$. Let $0<\alpha<\frac12$, and let $\chi_0\in C^\infty(\R)$ be $0$ on $[-\alpha,\alpha]$ and $1$ outside a compact subset of $W_0$. By (i) $P(z)=\langle\tau,\chi_0(\cdot-z)^{-3}\rangle$. The right side is an analytic function of $z\in\Omega_\alpha:=\C\setminus\{t\in\R:|t|\ge\alpha\}$. If $\supp u\subset(-\alpha,\alpha)$, then (i) and (ii) give
+\[
+0=\langle\tau,\chi_0g\rangle=-\frac2\pi\int_\R u(s)\,\langle\tau,\chi_0(\cdot-s)^{-3}\rangle\,ds .
+\]
+So this analytic function is $0$ on $(-\alpha,\alpha)$, hence on the connected set $\Omega_\alpha$, and $P=0$ on $\C\setminus\R$. Let $F\in C^\infty(\R)$ have compact support, and let $F_y$, $y>0$, be the convolution of $F$ with the Poisson kernel $y/(\pi(t^2+y^2))$ of the half-plane. As this kernel is equal to $\frac1{2\pi i}\big((-t-iy)^{-1}-(-t+iy)^{-1}\big)$, differentiation gives
+\[
+F_y''(t)=-\frac1{\pi i}\int_\R F(s)\big[(t-(s-iy))^{-3}-(t-(s+iy))^{-3}\big]\,ds ,
+\]
+so $\langle\tau,F_y''\rangle=-\frac1{\pi i}\int F(s)(P(s-iy)-P(s+iy))\,ds=0$. For $y\to0$ we have $F_y''\to F''$ in $\mathcal X$: the convergence in $C^1$ on compact sets is clear, and $|F_y''(t)|\le C_Fy|t|^{-4}$ and $|F_y'''(t)|\le C_Fy|t|^{-5}$ for large $|t|$. So $\langle\tau,F''\rangle=0$ for all $F$. Hence the distribution $\tau$ is an affine function, and by (i) it is $0$. By density $\langle\tau,h\rangle=0$ for all $h\in\mathcal X$.
+
+(iv) For large $n$ we have $P_n\ne\T$, because $|P_n|\le Lw_n$. Let $P_n=[w_nx_n,w_nx_n+w_nq_n)$. Then $q_n\in[1/A,L]$ and $|x_n|\le2L$. We may assume that $q_n\to q$ and $x_n\to x_0$. The functions $t\mapsto\varphi_{P_n}(w_nt)=\Lambda((t-x_n)/q_n)$ converge in $C^1$ to $\Lambda((t-x_0)/q)$, and their supports are in a fixed compact set. So $\int\varphi_{P_n}\,d\sigma_n\to\langle\tau,\Lambda((\cdot-x_0)/q)\rangle=0$, in contradiction to \eqref{eq:Pn}.
+
+\emph{Step 4: the case $w>0$.} For large $n$ we have $w_n\ge w/2$, and $d_{W_n}\le2\pi$. So Step~1 gives $|\int f\,d\sigma_n|\le C(w)\|f\|_{C^1(\T)}$ for $f\in C^1(\T)$. After passing to a subsequence $\int f\,d\sigma_n\to\langle\tau,f\rangle$ for all $f\in C^1(\T)$, where $\tau$ is a continuous linear functional. Let $W_\infty=(-w/2,w/2)$. As in (i), $\langle\tau,f\rangle=0$ if $\supp f\subset W_\infty$. If $v\in C^\infty(\T)$ is real with $\supp v\subset W_\infty$, then for some $c_v>0$ we have $c_vv\in\mathcal V(W_n)$ for all large $n$, so $\langle\tau,R_v\rangle=0$. For $z\in\C$, $|z|\ne1$, let $P(z)=\langle\tau,e^{ix}(e^{ix}-z)^{-2}\rangle$, where $x$ is the variable. Let $0<\alpha<w/2$, and let $\chi_0\in C^\infty(\T)$ be $0$ on $[-\alpha,\alpha]$ and $1$ outside a compact subset of $W_\infty$. As in (iii), $P$ extends to the function $\langle\tau,\chi_0(x)e^{ix}(e^{ix}-z)^{-2}\rangle$, which is analytic in the complement of the arc $\{e^{ix}:\alpha\le|x|\le\pi\}$. As $\sin^{-2}((x-\theta)/2)=-4e^{i\theta}e^{ix}(e^{ix}-e^{i\theta})^{-2}$, we get from \eqref{eq:parts}, for $\supp v\subset(-\alpha,\alpha)$,
+\[
+0=\langle\tau,R_v\rangle=\langle\tau,\chi_0R_v\rangle=-\frac1\pi\int_\T v(\theta)e^{i\theta}P(e^{i\theta})\,d\theta .
+\]
+So $P=0$ on an arc, and hence $P=0$. For $|z|<1$ we have $e^{ix}(e^{ix}-z)^{-2}=\sum_{k\ge1}kz^{k-1}e^{-ikx}$ with convergence in $C^1(\T)$. So $\langle\tau,e^{-ikx}\rangle=0$ for $k\ge1$, and also for $k\le-1$, since $\tau$ is real. Therefore $\langle\tau,f\rangle$ is a constant times $\int f\,dx$, and the constant is $0$, because $\langle\tau,f\rangle=0$ if $\supp f\subset W_\infty$. So $\tau=0$. The arcs $P_n$ satisfy $|P_n|\ge w/2A$, and $\varphi_{P_n}$ is $1$ or a translate of $\Lambda(\cdot/|P_n|)$. So a subsequence of $\varphi_{P_n}$ converges in $C^1(\T)$, and $\int\varphi_{P_n}\,d\sigma_n\to0$ along it, in contradiction to \eqref{eq:Pn}.
+\end{proof}
+
+\subsection{End of the proof}
+
+By \eqref{eq:VX}, \eqref{eq:I} and Lemmas~\ref{lem:II}, \ref{lem:light} and~\ref{lem:III}
+\begin{equation}\label{eq:sum}
+X\le C_5\Big\{\Big(\frac aA+A2^{-i_0}+i_1\eta\Big)(X+\|\sigma\|)+\frac{C(i_0)}{L_1}\|\sigma\|+C(A,L,\eta)(\|\mu\|+\|\nu\|)\Big\},
+\end{equation}
+where $A=2^a$, $\eta=2^{-i_1}$, $L=AL_1$ and $C_5$ is an absolute constant. Let $C_6$ be the constant in Lemma~\ref{lem:lowerX} and $t=\min(\frac14,\delta/(8C_6))$. We choose first $a$ with $C_5a/A\le t/8$, then $i_0$ with $C_5A2^{-i_0}\le t/8$, then $L_1$ with $C_5C(i_0)/L_1\le t/8$, then $i_1$ with $C_5i_1\eta\le t/8$. So all parameters depend only on $\delta$, and \eqref{eq:sum} becomes $X\le\frac t2(X+\|\sigma\|)+C(\delta)(\|\mu\|+\|\nu\|)$. As $X<\infty$ and $\|\sigma\|\le2\|\lambda\|$, we get $X\le2t\|\lambda\|+2C(\delta)(\|\mu\|+\|\nu\|)$. By Lemma~\ref{lem:lowerX} and the choice of $t$
+\[
+\|\lambda\|\le\|\mu\|+C_6\delta^{-1}X\le\tfrac14\|\lambda\|+C'(\delta)(\|\mu\|+\|\nu\|).
+\]
+With \eqref{eq:hb} this gives \eqref{eq:goal} with a constant $\gamma$ that depends only on $\delta$. So $E\in S_3$. This completes the proof of Theorem~\ref{thm:necessary}(a). \qed
+
+\begin{remark}\label{rem:pairs}
+The known criterion for $S_3$ (Section~\ref{ss:new}) is a condition on all pairs of measures. Theorem~\ref{thm:necessary}(a) says that it is enough to consider two point masses at points of $E_*$. In the proof this is due to Lemma~\ref{lem:lowerX}: its hypothesis concerns only the mutual distances of the functions $f_x$, and a function on a subset of $L^1(\T)$ that is defined by signs at the points $f_x$ extends to all of $L^1(\T)$ with the Lipschitz constant that it has on pairs of points. The constant $\gamma$ in \eqref{eq:goal} is not explicit, because Lemma~\ref{lem:compact} is proved by a compactness argument.
+\end{remark}
+
+\subsection{A geometric form of the condition}\label{ss:geom}
+
+For $x\in E$ and $R>0$ let
+\[
+t_R(x)=\int_{\{\theta\in\T:|\theta-x|<R\}}\frac{\dist(\theta,E)}{\sin^2((x-\theta)/2)}\,d\theta\in[0,\infty].
+\]
+Here and below $|\theta-x|\in[0,\pi]$ is the distance on $\T$. This number measures the gaps of $E$ that are seen from $x$ at distances less than $R$.
+
+\begin{proposition}\label{prop:geom}
+Let $E$ be a closed null set.
+\begin{itemize}
+\item[(a)] $E\in S_3$ if and only if there are $A<\infty$ and $c>0$ such that
+\begin{equation}\label{eq:geom}
+t_{A|x-y|}(x)+t_{A|x-y|}(y)\ge c\qquad\text{for all }x,y\in E\text{ with }x\ne y.
+\end{equation}
+\item[(b)] If $E\in S_3$ and $\varphi$ is a bi-Lipschitz homeomorphism of $\T$, then $\varphi(E)\in S_3$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) If $x\in E\setminus E_*$, then $t_R(x)=\infty$ for all $R>0$, because the integrand is bounded for $|\theta-x|\ge R$. So in \eqref{eq:geom} we may restrict ourselves to $x,y\in E_*$, and by Theorem~\ref{thm:necessary}(a) we have to show that \eqref{eq:geom} is equivalent to $\inf D_E(x,y)>0$. Let $x\ne y$ be points of $E_*$ and $d=|x-y|$. We use $t/\pi\le\sin(t/2)\le t/2$ for $0\le t\le\pi$ and $\dist(\theta,E)\le\min(|\theta-x|,|\theta-y|)$.
+
+Let $D_E(x',y')\ge\delta>0$ for all $x'\ne y'$ in $E_*$, and let $A\ge2$. If $|\theta-x|\ge Ad$, then $|\theta-y|\ge|\theta-x|/2$. The derivative of $\sin^{-2}(t/2)$ is at most $\pi^3t^{-3}$ in absolute value, so $|f_x(\theta)-f_y(\theta)|\le8\pi^3d|\theta-x|^{-2}$, and the integral of this over $\{|\theta-x|\ge Ad\}$ is at most $16\pi^3/A$. For $|\theta-x|<Ad$ we use $|f_x-f_y|\le f_x+f_y$ and $|\theta-y|<(A+1)d$. With $A=2+32\pi^3/\delta$ we get
+\[
+\delta\le D_E(x,y)\le t_{(A+1)d}(x)+t_{(A+1)d}(y)+\tfrac12\delta .
+\]
+This is \eqref{eq:geom} with $A+1$ and $\delta/2$ in place of $A$ and $c$.
+
+Conversely, let \eqref{eq:geom} hold, and let $m$ be a midpoint of $x$ and $y$. The identity $\sin^2a-\sin^2b=\sin(a-b)\sin(a+b)$ gives
+\[
+|f_x(\theta)-f_y(\theta)|=f_x(\theta)\,\frac{\sin(d/2)\,|\sin(\theta-m)|}{\sin^2((y-\theta)/2)} .
+\]
+Let $0<\zeta\le\frac14$. If $|\theta-x|<Ad$ and the distance of $\theta$ from $\{m,m+\pi\}$ is at least $\zeta d$, then the quotient is at least $\frac d\pi\cdot\frac{2\zeta d}\pi\cdot\frac4{(A+1)^2d^2}\ge\frac{\zeta}{2(A+1)^2}$, so $f_x(\theta)\le2(A+1)^2\zeta^{-1}|f_x(\theta)-f_y(\theta)|$. The other $\theta$ form a set of length at most $4\zeta d$, and for them $|\theta-x|\ge d/4$ and $f_x(\theta)\le\pi^2/|\theta-x|\le4\pi^2/d$. Hence $t_{Ad}(x)\le2(A+1)^2\zeta^{-1}D_E(x,y)+16\pi^2\zeta$. The same estimate holds for $t_{Ad}(y)$. If $\zeta$ is so small that $32\pi^2\zeta\le c/2$, then \eqref{eq:geom} implies $D_E(x,y)\ge c\zeta/(8(A+1)^2)$.
+
+(b) Let $K$ be a Lipschitz constant for $\varphi$ and $\varphi^{-1}$. Then $|\varphi(E)|=0$. The substitution $\theta'=\varphi(\theta)$ shows that for $x\in E$ and $R>0$ the number $t_R(\varphi(x))$ formed with $\varphi(E)$ is at least $c(K)\,t_{R/K}(x)$ with $c(K)>0$. Since $|\varphi(x)-\varphi(y)|\ge|x-y|/K$, condition \eqref{eq:geom} for $E$ with the constants $A,c$ implies \eqref{eq:geom} for $\varphi(E)$ with the constants $K^2A$ and $c(K)c$.
+\end{proof}

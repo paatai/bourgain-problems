@@ -1,0 +1,30 @@
+q_P * distance of phi_P to y^3 * (polynomials in y = 1/x of degree < K), |x| >= 1/2, in the norm dual to V_0; K = [0, 5, 10, 20, 40, 80]
+  P length 1/2, next to W          [0.637,1.137) res  32 (404 leaves): 2.51  1.18  0.8  0.461  0.175  0.00333   (1s)
+  P length 1/2, next to W          [0.637,1.137) res  64 (820 leaves): 4.99  2.52  2.46  2.29  1.73  0.685   (3s)
+  P length 1, at distance ~1       [1.137,2.137) res  32 (404 leaves): 4.46  3.41  2.33  2.19  1.97  1.26   (1s)
+  P length 1, at distance ~1       [1.137,2.137) res  64 (820 leaves): 3.38  2.61  1.8  1.66  1.59  1.33   (4s)
+  P length 2, contains part of W   [0.137,2.137) res  32 (404 leaves): 2.27  1.54  1.14  1.06  0.838  0.359   (1s)
+  P length 2, contains part of W   [0.137,2.137) res  64 (820 leaves): 2.98  2.09  1.56  1.45  1.31  nan   (4s)
+  P length 4 around W              [-3.863,0.137) res  32 (404 leaves): 1.83  1.54  1.17  0.914  nan  0.563   (1s)
+  P length 4 around W              [-3.863,0.137) res  64 (820 leaves): 2.39  2.04  1.61  1.25  1.14  nan   (3s)
+  P length 2, at distance ~3       [2.137,4.137) res  32 (404 leaves): 4.08  3.54  2.9  2.15  nan  1.76   (1s)
+  P length 2, at distance ~3       [2.137,4.137) res  64 (820 leaves): 3.08  2.67  2.32  1.64  1.51  nan   (3s)
+
+real	0m19.849s
+user	0m9.684s
+sys	0m0.074s
+q_P * distance of phi_P to y^3 * (polynomials in y = 1/x of degree < K), |x| >= 1/2, in the norm dual to V_0; gamma = 0.49 K = [0, 5, 10, 20, 40, 60, 80, 120]
+  P length 1/2, next to W          [0.637,1.137) res  32 (404 leaves): 0.83  0.627  0.461  0.25  0.0594  nan  nan  6.68e-09   (4s)
+  P length 1/2, next to W          [0.637,1.137) res  64 (820 leaves): 1.23  0.786  0.605  0.427  0.224  0.0641  nan  nan   (3s)
+  P length 1, at distance ~1       [1.137,2.137) res  32 (404 leaves): 1.07  0.861  0.693  0.499  nan  0.22  0.107  0.0347   (2s)
+  P length 1, at distance ~1       [1.137,2.137) res  64 (820 leaves): 1.07  0.873  0.714  0.527  0.36  nan  nan  nan   (7s)
+  P length 2, contains part of W   [0.137,2.137) res  32 (404 leaves): 0.61  0.389  0.267  0.192  0.074  0.0361  0.0148  0.00448   (1s)
+  P length 2, contains part of W   [0.137,2.137) res  64 (820 leaves): 0.596  0.38  0.266  0.203  0.0931  nan  nan  nan   (6s)
+  P length 4 around W              [-3.863,0.137) res  32 (404 leaves): 0.457  0.374  0.263  0.193  nan  0.0641  0.0438  0.0193   (1s)
+  P length 4 around W              [-3.863,0.137) res  64 (820 leaves): 0.441  0.362  0.264  0.19  0.126  0.0794  nan  nan   (3s)
+  P length 2, at distance ~3       [2.137,4.137) res  32 (404 leaves): 0.947  0.809  0.726  0.553  0.406  nan  0.289  nan   (1s)
+  P length 2, at distance ~3       [2.137,4.137) res  64 (820 leaves): 0.94  0.803  0.727  0.564  0.436  0.359  0.3  nan   (2s)
+
+real	0m30.196s
+user	0m27.312s
+sys	0m0.193s

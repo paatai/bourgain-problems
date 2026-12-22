@@ -1,0 +1,463 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={An operator from the disc algebra into B(l2) that does not extend to C(T)},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\makeatletter
+\@secpenalty=0 \@beginparpenalty=0 \@endparpenalty=0 \@itempenalty=0
+\makeatother
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CT}{C(\T)}
+\newcommand{\BH}{B(\ell^2)}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\pt}{\mathbin{\widehat{\otimes}_\pi}}
+\newcommand{\MAX}{\mathrm{MAX}}
+\newcommand{\BMO}{\mathrm{BMO}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[An operator from the disc algebra into $B(\ell^2)$]{An operator from the disc algebra into $B(\ell^2)$\\ that does not extend to $C(\mathbb T)$}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46E15; Secondary 46B28, 46J15, 46L07, 42A55}
+\keywords{Disc algebra, extension of operators, Riesz products, Paley's inequality, projective tensor product}
+
+\begin{abstract}
+Let $A$ be the disc algebra, considered as a subspace of the space $C(\mathbb T)$ of continuous functions on the unit circle. J.~Bourgain (Acta Math.\ 152 (1984), Section~2, Remark~(4)) asked for which Banach spaces $X$ every bounded operator $A\to X$ extends to a bounded operator $C(\mathbb T)\to X$, and he noted that the case $X=B(\ell^2)$ was unsettled. We show that the answer for $X=B(\ell^2)$ is no. In quantitative form, for every $d\ge3$ there is an operator of norm at most $1$ from $A$ into the space of $d\times d$ matrices such that all its extensions to $C(\mathbb T)$ have norm at least $c(\log d)^{1/2}(\log\log d)^{-3/2}$, where $c>0$ is an absolute constant. The operator comes from convolution with an average of Riesz products. On $A$ it satisfies a supremum bound and an $\ell^2$ bound. Each of the two bounds can be kept under extension to $C(\mathbb T)$, but by Paley's inequality not both. We do not characterize the spaces $X$ for which all operators extend. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\T$ be the unit circle with normalized Lebesgue measure $m$, and let $\CT$ be the space of continuous complex functions on $\T$ with the supremum norm $\norm{\cdot}_\infty$. The disc algebra $A$ is the closed linear span of the functions $1,z,z^2,\dots$ in $\CT$. In this paper \emph{operator} means bounded linear operator between Banach spaces. For Hilbert spaces $H,H'$ let $B(H,H')$ be the space of operators $H\to H'$ with the operator norm, and let $B(H)=B(H,H)$. We identify the space $M_d$ of complex $d\times d$ matrices with $B(\C^d)$, where $\C^d$ has the Euclidean norm. If $X$ is a Banach space and $u\colon A\to X$ is an operator, then an \emph{extension} of $u$ is an operator $U\colon\CT\to X$ that agrees with $u$ on $A$.
+
+Section~2 of Bourgain's paper \cite{Bo84} on the disc algebra ends with a list of remarks. The last one is this (p.~30; $\Pi$ is the circle).
+
+\begin{quote}\small
+(4) It should be mostly interesting to determine for what spaces $X$ it is true that any operator from $A$ into $X$ can be extended to $C(\Pi)$. This property is obviously true for $X=l^\infty$ and, by our results, if $X$ has a finite cotype (the extreme case in the other sense). The case $X=B(l^2,l^2)$ is unsettled and a positive solution will have applications in operator theory.
+\end{quote}
+
+\noindent We show that for $X=B(l^2,l^2)=\BH$ the property does not hold.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(i)] There is a bounded linear operator $u\colon A\to\BH$ that has no bounded linear extension $\CT\to\BH$.
+\item[(ii)] There is an absolute constant $c>0$ with the following property. For every integer $d\ge3$ there is an operator $u_d\colon A\to M_d$ with $\norm{u_d}\le1$ such that every extension $U\colon\CT\to M_d$ of $u_d$ satisfies
+\[
+\norm U\ge c\,(\log d)^{1/2}(\log\log d)^{-3/2}.
+\]
+\end{enumerate}
+\end{theorem}
+
+There is also an upper bound. By a theorem of Bourgain \cite[Corollary~2.6(i), p.~20]{Bo84} an operator $u\colon A\to X$ of finite rank $r\ge2$ into an arbitrary Banach space $X$ has an extension of norm at most $C\log r\,\norm u$, where $C$ is an absolute constant; see also \cite[Final Remarks, 1)]{Pi92} and \cite[Theorem~1.5.7, p.~27]{Ki91}. For general $X$ this is sharp \cite[Remark~(2), p.~30]{Bo84}. For $X=M_d$ we have $r\le d^2$, and so the bound is of order $\log d$.
+
+\medskip
+\noindent\emph{What was known.} For $X=\ell^\infty$ one applies the Hahn--Banach theorem in each coordinate. If $X$ has finite cotype, then every operator $A\to X$ is $p$-summing for some $p<\infty$ \cite[Corollary~2.8, p.~20]{Bo84}, and by a theorem of Mityagin and Pe{\l}czy\'nski $p$-summing operators on $A$, $1<p<\infty$, extend to $\CT$ \cite[Theorem~6.1]{GK01}. For cotype $2$ a shorter proof is in \cite{Pi92} (the theorem is stated on p.~2). The property fails for $X=A$, because $A$ is not complemented in $\CT$ \cite[Section~3, p.~10]{GK01}. For the Hardy space $H^1$ and $L^1(\T)$ in place of $A$ and $\CT$ the answer is negative by Paley's inequality, already for operators into $\ell^2$ \cite[Proposition~2.3, Section~6.a and proof of Proposition~6.2]{Kou90}. But all operators $A\to\ell^2$ extend to $\CT$.
+
+The operator $u$ in (i) is not completely bounded, because by the factorization theorem of Wittstock, Haagerup and Paulsen \cite[Theorem~13.3]{Pi12} every completely bounded map from the subspace $A$ of the $C^*$-algebra $\CT$ into $\BH$ has a completely bounded extension to $\CT$. However, Theorem~\ref{thm:main} is different from a theorem of Pisier. He constructed a polynomially bounded operator $T$ on a Hilbert space that is not similar to a contraction \cite[Corollary~1.2]{Pi97}. For this $T$ the homomorphism $f\mapsto f(T)$ on $A$ is bounded but not completely bounded. This does not answer Bourgain's question, because the homomorphism has a bounded linear extension to $\CT$ (Section~\ref{sec:pos}). Conversely, the operator $u$ that we construct maps the constant function $1$ to $0$, so it is not a homomorphism. Theorem~\ref{thm:main} gives no information about polynomially bounded operators or about the similarity problem.
+
+As far as we know, the case $X=\BH$ was open. We found no earlier answer, but our search was incomplete. We had no access to MathSciNet. We went through the lists of papers citing \cite{Bo84} in OpenAlex and zbMATH Open, but of most of them we saw only the title or a review. Some sources in which one could expect a remark on the question were not accessible to us, or we saw only a few pages of them. Among them are G.~Pisier's books \emph{Factorization of Linear Operators and Geometry of Banach Spaces} (CBMS Regional Conf.\ Ser.\ in Math.\ 60, 1986) and \emph{Similarity Problems and Completely Bounded Maps} (Lecture Notes in Math.\ 1618, second edition, 2001), and J.~Bourgain's papers \emph{Some consequences of Pisier's approach to interpolation} (Israel J.\ Math.\ 77 (1992), 165--185) and \emph{On the similarity problem for polynomially bounded operators on Hilbert space} (Israel J.\ Math.\ 54 (1986), 227--241).
+
+\medskip
+\noindent\emph{The idea.} Fix $n\ge1$ and consider on $\CT$ the norm $\max\{\norm g_\infty,\,n^{1/2}\norm g_2\}$, where $\norm\cdot_2$ is the norm of $L^2(\T)$. By averaging Riesz products we construct a trigonometric polynomial $\rho$ with $\norm\rho_1\le2$ such that $\abs{\hat\rho(k)}\le n^{-1/2}$ for $k\ge0$ and $\hat\rho(-4^j)=\kappa$ for $1\le j\le n$, where $\kappa$ is at least of order $(1+\log n)^{-1}$. For $f\in A$ only the coefficients at $k\ge0$ matter, and so the norm of $\rho*f$ is at most $2\norm f_\infty$. For each of the two terms of the norm alone there is a good extension to $\CT$, namely the convolution with $\rho$ for the first term and with $\sum_{k\ge0}\hat\rho(k)z^k$ for the second term. But no extension is good for both. Indeed, let $K$ be the norm of an extension. We may assume that it commutes with rotations. Then it is the convolution with a measure $\sigma$ such that $\norm\sigma\le K$ and $\abs{\hat\sigma(k)}\le n^{-1/2}K$ for all $k$. The coefficients of $\sigma-\rho$ at $k\ge0$ are $0$. So by the theorem of F.\ and M.\ Riesz and Paley's inequality, the $\ell^2$ norm of its coefficients at $-4,-4^2,\dots,-4^n$ is at most $2(K+2)$. This gives $n^{1/2}\kappa\le K+2(K+2)$. To pass to matrices, we replace $\rho*f$ by its values at the roots of unity of order $nN$, where $N=4^{n+1}$. The space of these families of numbers with the corresponding norm is isomorphic to a complemented subspace of a space of $nN\times N$ matrices, with a constant of order $(1+\log n)^{1/2}$ (Lemma~\ref{lem:compl}). The embedding multiplies the rows of a fixed matrix by the given numbers, and this fixed matrix is found by a random choice.
+
+\smallskip
+\noindent\emph{Credit.} Riesz products, Paley's inequality, the theorem of F.\ and M.\ Riesz, averaging over a group, and the estimate of random matrices with nets are standard tools. The measure $\mu$ in the proof of Lemma~\ref{lem:kernel} occurs in a well known proof of Bernstein's inequality with the constant $2\nu$ in place of $\nu$, where $\nu$ is the degree. We do not claim that Lemma~\ref{lem:compl} is new. New, as far as we know, are the operators $w_n$ of Section~\ref{sec:wn}, for which each of two bounds can be kept under extension but not both, and the observation that the space $X_n$, whose norm is the maximum of the two corresponding norms, sits well enough in a space of matrices to decide Bourgain's question. The formula for $\delta(g^k)$ in the proof of Theorem~\ref{thm:der} is from \cite[Section~1]{Pi97}.
+
+\smallskip
+\noindent\emph{What stays open.} Theorem~\ref{thm:main} answers the question for $X=\BH$ only. It remains open to describe all spaces $X$ for which every operator $A\to X$ has an extension. Proposition~\ref{prop:targets} gives only a sufficient condition for the existence of an operator without extension. We did not optimize (ii), and we do not know the right order of growth. With the constants of our proof the bound exceeds~$1$ only for $\log d>6\cdot10^7$. With the spaces $X_n$ that we use, an exponent larger than $\frac12$ is impossible (Remark~\ref{rem:exponent}). We also do not know whether the functional calculus of every polynomially bounded operator on a Hilbert space has a bounded extension to $\CT$.
+
+\section{A norm on finite sequences and spaces of matrices}\label{sec:space}
+
+For $n\ge1$ let
+\begin{equation}\label{eq:N}
+N=4^{n+1},\qquad G_n=\{s\in\T: s^{nN}=1\}.
+\end{equation}
+So $G_n$ is a group with $nN$ elements, and $N$ depends on $n$. Let $X_n$ be the space of all families $x=(x_s)_{s\in G_n}$ of complex numbers with the norm
+\begin{equation}\label{eq:X}
+\norm x_{X_n}=\max\Bigl\{\max_{s\in G_n}\abs{x_s},\ \Bigl(\frac1N\sum_{s\in G_n}\abs{x_s}^2\Bigr)^{1/2}\Bigr\}.
+\end{equation}
+Let $g$ be a trigonometric polynomial of degree less than $nN/2$. Then the degree of $\abs g^2$ is less than $nN$, so the mean value of $\abs g^2$ over the group $G_n$ is equal to its integral. Hence
+\begin{equation}\label{eq:values}
+\norm{(g(s))_{s\in G_n}}_{X_n}=\max\Bigl\{\max_{s\in G_n}\abs{g(s)},\ n^{1/2}\norm g_2\Bigr\},
+\end{equation}
+where $\norm\cdot_p$ is the norm of $L^p(\T)$.
+
+We write $\abs h$ for the Euclidean norm of a vector $h\in\C^N$ and $\ip\cdot\cdot$ for the inner product, which is linear in the first variable. Let $\ell^2(G_n)$ be the space of the families $(x_s)_{s\in G_n}$ with the Euclidean norm, and let $B_n$ be the space of all linear maps from $\C^N$ to $\ell^2(G_n)$ with the operator norm. So $B_n$ is a space of matrices with $nN$ rows and $N$ columns.
+
+\begin{lemma}\label{lem:rows}
+There are unit vectors $a_s\in\C^N$, $s\in G_n$, such that
+\begin{equation}\label{eq:rows}
+\sum_{s\in G_n}b_s\abs{\ip h{a_s}}^2\le48(1+\log n)\abs h^2
+\end{equation}
+for all $h\in\C^N$ and all real numbers $b_s$, $s\in G_n$, with $0\le b_s\le1$ and $\sum_sb_s\le N$.
+\end{lemma}
+
+\begin{proof}
+We write $\E$ for the expectation. Let the random vector $\omega$ be uniformly distributed on the unit sphere of $\C^N$, and let $h\in\C^N$ be a unit vector. We claim that
+\begin{equation}\label{eq:moment}
+\E\exp\bigl(\tfrac N2\abs{\ip h\omega}^2\bigr)\le2 .
+\end{equation}
+Let $\gamma$ be a random vector in $\C^N$ whose coordinates are independent standard complex Gaussian variables, normalized so that the expectation of the squared modulus is $1$. By unitary invariance we may assume that $\gamma=\abs\gamma\,\omega$, where $\abs\gamma$ and $\omega$ are independent. The variable $\abs{\ip h\gamma}^2$ is exponentially distributed with mean $1$, so $\E\abs{\ip h\gamma}^{2p}=p!$ for $p=0,1,2,\dots$. By Jensen's inequality $\E\abs\gamma^{2p}\ge(\E\abs\gamma^2)^p=N^p$. Since $\E\abs{\ip h\gamma}^{2p}=\E\abs\gamma^{2p}\,\E\abs{\ip h\omega}^{2p}$, we get $\E\abs{\ip h\omega}^{2p}\le p!\,N^{-p}$. By the exponential series the left side of \eqref{eq:moment} is at most $\sum_{p\ge0}2^{-p}=2$.
+
+Let $a_s$, $s\in G_n$, be independent and uniformly distributed on the unit sphere of $\C^N$, and put $\tau=12+2\log n$. Let $S\subset G_n$ be a set with $N$ elements and let $h$ be a unit vector. By \eqref{eq:moment} and Markov's inequality the probability of the event $\sum_{s\in S}\abs{\ip h{a_s}}^2\ge\tau$ is at most $2^Ne^{-N\tau/2}=(2e^{-6}n^{-1})^N$. The unit sphere of $\C^N$ is the unit sphere of a real Euclidean space of dimension $2N$, so it has a $\frac12$-net $\cN$ with at most $5^{2N}=25^N$ elements. The number of sets $S\subset G_n$ with $N$ elements is $\binom{nN}N\le(en)^N$. So the probability that this event occurs for some such $S$ and some $h\in\cN$ is at most $(en)^N\,25^N(2e^{-6}n^{-1})^N=(50e^{-5})^N<1$. We fix vectors $a_s$ for which it does not occur. For a set $S\subset G_n$ with $N$ elements let $T_S$ be the linear map $h\mapsto(\ip h{a_s})_{s\in S}$ from $\C^N$ to $\ell^2(S)$. Every unit vector $h$ has distance at most $\frac12$ from some $h'\in\cN$, so $\abs{T_Sh}\le\abs{T_Sh'}+\frac12\norm{T_S}\le\tau^{1/2}+\frac12\norm{T_S}$. Hence $\norm{T_S}\le2\tau^{1/2}$ and $\norm{T_S}^2\le4\tau\le48(1+\log n)$.
+
+Finally, let $h$ and $b_s$ be as in the lemma, and put $t_s=\abs{\ip h{a_s}}^2$. Let $S\subset G_n$ be a set of $N$ indices that carries the $N$ largest of the numbers $t_s$, and let $t=\min_{s\in S}t_s$. Then
+\[
+\sum_{s\in G_n}b_st_s-\sum_{s\in S}t_s=\sum_{s\notin S}b_st_s-\sum_{s\in S}(1-b_s)t_s\le t\Bigl(\sum_{s\notin S}b_s-\sum_{s\in S}(1-b_s)\Bigr)=t\Bigl(\sum_{s\in G_n}b_s-N\Bigr)\le0 .
+\]
+So the left side of \eqref{eq:rows} is at most $\sum_{s\in S}t_s=\abs{T_Sh}^2\le48(1+\log n)\abs h^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:compl}
+There are linear maps $J_n\colon X_n\to B_n$ and $E_n\colon B_n\to X_n$ such that $E_nJ_n$ is the identity of $X_n$, $\norm{J_n}\le7(1+\log n)^{1/2}$ and $\norm{E_n}\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $a_s$ be the vectors of Lemma~\ref{lem:rows} and define
+\[
+J_n(x)h=\bigl(x_s\ip h{a_s}\bigr)_{s\in G_n}\quad(x\in X_n,\ h\in\C^N),\qquad E_n(b)=\bigl((b\,a_s)_s\bigr)_{s\in G_n}\quad(b\in B_n),
+\]
+where $(b\,a_s)_s$ is the coordinate with index $s$ of the vector $b\,a_s\in\ell^2(G_n)$. If $\norm x_{X_n}\le1$, then the numbers $b_s=\abs{x_s}^2$ satisfy $0\le b_s\le1$ and $\sum_sb_s\le N$. So $\abs{J_n(x)h}^2\le48(1+\log n)\abs h^2$ by \eqref{eq:rows}, which gives the bound for $\norm{J_n}$. Next, let $e_s$ be the unit vectors of $\ell^2(G_n)$ and let $b^*$ be the adjoint of $b\in B_n$. Then $\abs{E_n(b)_s}=\abs{\ip{a_s}{b^*e_s}}\le\abs{b^*e_s}\le\norm b$, and
+\[
+\sum_{s\in G_n}\abs{E_n(b)_s}^2\le\sum_{s\in G_n}\abs{b^*e_s}^2\le N\norm b^2 .
+\]
+The last inequality holds because the middle term is the sum of the squared moduli of all entries of the matrix $b$, and $b$ has $N$ columns of Euclidean norm at most $\norm b$. So $\norm{E_n}\le1$. Finally, $E_n(J_n(x))_s=x_s\ip{a_s}{a_s}=x_s$.
+\end{proof}
+
+\section{Operators into \texorpdfstring{$X_n$}{Xn} without good extensions}\label{sec:wn}
+
+For $f\in L^1(\T)$ and $k\in\Z$ let $\hat f(k)=\int f\bar z^k\,dm$. For $f,g\in L^1(\T)$ let $(g*f)(z)=\int g(z\bar\zeta)f(\zeta)\,dm(\zeta)$, so that the Fourier coefficients of $g*f$ are $\hat g(k)\hat f(k)$. Let $H^1=\{h\in L^1(\T):\hat h(k)=0\text{ for }k<0\}$ and $H^1_0=\{h\in H^1:\hat h(0)=0\}$. We use Paley's inequality in the following form.
+
+\begin{lemma}\label{lem:paley}
+For $h\in H^1$ we have $\bigl(\sum_{j\ge1}\abs{\hat h(4^j)}^2\bigr)^{1/2}\le2\norm h_1$.
+\end{lemma}
+
+\begin{proof}
+By a theorem of F.~Riesz, $h=pq$ with functions $p,q\in H^2$ such that $\norm p_2^2=\norm q_2^2=\norm h_1$, where $H^2=H^1\cap L^2(\T)$. Let $D_j$ be the set of integers $l$ with $\frac124^j\le l\le4^j$. The sets $D_1,D_2,\dots$ are pairwise disjoint. In the sum $\hat h(4^j)=\sum_{a+b=4^j}\hat p(a)\hat q(b)$, $a,b\ge0$, at least one of the numbers $a,b$ is in $D_j$. By the Cauchy--Schwarz inequality
+\[
+\abs{\hat h(4^j)}\le\norm p_2\Bigl(\sum_{b\in D_j}\abs{\hat q(b)}^2\Bigr)^{1/2}+\norm q_2\Bigl(\sum_{a\in D_j}\abs{\hat p(a)}^2\Bigr)^{1/2}.
+\]
+We take the norm in $\ell^2$ with respect to $j$ and get the bound $2\norm p_2\norm q_2=2\norm h_1$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Let $n\ge1$, let $\rho$ be a trigonometric polynomial of degree less than $N/2$, and let $M,\kappa>0$ be numbers such that
+\begin{equation}\label{eq:rho}
+\norm\rho_1\le M,\qquad\abs{\hat\rho(k)}\le Mn^{-1/2}\quad(k\ge0),\qquad\abs{\hat\rho(-4^j)}\ge\kappa\quad(1\le j\le n).
+\end{equation}
+Then $w(f)=\bigl((\rho*f)(s)\bigr)_{s\in G_n}$ defines an operator $w\colon A\to X_n$ with $\norm w\le M$, and every extension $V\colon\CT\to X_n$ of $w$ satisfies $3\norm V\ge n^{1/2}\kappa-2M$.
+\end{proposition}
+
+\begin{proof}
+Let $f\in A$ and $\norm f_\infty\le1$. Then $\abs{\rho*f}\le\norm\rho_1\le M$ on $\T$. Since $\hat f(k)=0$ for $k<0$, we have
+\[
+n\norm{\rho*f}_2^2=n\sum_{k\ge0}\abs{\hat\rho(k)\hat f(k)}^2\le M^2\norm f_2^2\le M^2 .
+\]
+By \eqref{eq:values} this gives $\norm{w(f)}_{X_n}\le M$.
+
+Now let $V$ be an extension of $w$ and put $K=\norm V$. For $f\in\CT$ and $s\in G_n$ let $f_s(z)=f(\bar sz)$. We define
+\[
+\Phi(f)=\frac1{nN}\sum_{s\in G_n}V(f_s)_s\qquad(f\in\CT),
+\]
+where $V(f_s)_s$ is the coordinate with index $s$ of $V(f_s)$. This is a linear functional on $\CT$, and $\abs{\Phi(f)}\le K\norm f_\infty$ by the first term in \eqref{eq:X}. If $f\in A$, then $f_s\in A$ and $V(f_s)_s=(\rho*f_s)(s)=(\rho*f)(1)$ for all $s$, because convolution commutes with rotations. So $\Phi(f)=(\rho*f)(1)$ for $f\in A$. If $f=z^k$ with $k\in\Z$, then $f_s=\bar s^kz^k$. By the Cauchy--Schwarz inequality and the second term in \eqref{eq:X},
+\begin{equation}\label{eq:small}
+\abs{\Phi(z^k)}\le\frac1{nN}\sum_{s\in G_n}\abs{V(z^k)_s}\le\Bigl(\frac1{nN}\sum_{s\in G_n}\abs{V(z^k)_s}^2\Bigr)^{1/2}\le n^{-1/2}K\qquad(k\in\Z).
+\end{equation}
+
+The functional $f\mapsto\Phi(f)-(\rho*f)(1)$ on $\CT$ has norm at most $K+M$ and vanishes on $A$. By the theorem of F.\ and M.~Riesz there is $h\in H^1_0$ with $\norm h_1\le K+M$ such that
+\[
+\Phi(f)-(\rho*f)(1)=\int fh\,dm\qquad(f\in\CT).
+\]
+For $f=z^{-4^j}$ this says $\Phi(z^{-4^j})=\hat\rho(-4^j)+\hat h(4^j)$. By \eqref{eq:rho} and \eqref{eq:small}, $\kappa\le n^{-1/2}K+\abs{\hat h(4^j)}$ for $1\le j\le n$. We take the norm in $\ell^2$ with respect to $j=1,\dots,n$ and use Lemma~\ref{lem:paley}. The result is
+\[
+n^{1/2}\kappa\le K+2\norm h_1\le K+2(K+M)=3K+2M .\qedhere
+\]
+\end{proof}
+
+We now construct a function $\rho$ for which $n^{1/2}\kappa$ is large compared with $M$.
+
+\begin{lemma}\label{lem:kernel}
+Let $n\ge1$ and let $\nu$ be the smallest positive integer with $2^{-\nu}\le n^{-1/2}$. There is a trigonometric polynomial $\rho$ of degree less than $N/3$ such that $\norm\rho_1\le2$, $\hat\rho(0)=0$,
+\[
+\hat\rho(-4^j)=\frac1{2\nu}\quad(1\le j\le n)\qquad\text{and}\qquad\abs{\hat\rho(k)}\le n^{-1/2}\quad\text{for all other integers $k$}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F_\nu(y)=\sum_{\abs k<\nu}(1-\abs k/\nu)e^{iky}$ be the Fej\'er kernel, and let $\mu$ be the real measure on $[0,2\pi]$ with the density $\frac1{2\pi}\sin(\nu y)F_\nu(y)$. Since $F_\nu\ge0$ has mean value $1$, the total variation of $\mu$ is at most $1$. Write $t_+=\max(t,0)$. For $\abs k\le\nu$ the Fourier coefficients of $F_\nu$ give
+\[
+\int e^{iky}\,d\mu(y)=\frac1{2i}\Bigl(\Bigl(1-\frac{\abs{k+\nu}}\nu\Bigr)_+-\Bigl(1-\frac{\abs{k-\nu}}\nu\Bigr)_+\Bigr)=\frac{ik}{2\nu} .
+\]
+So $\int q\,d\mu=\frac1{2\nu}q'(0)$ for every trigonometric polynomial $q$ of degree at most $\nu$. We apply this to $q(y)=(\sin y)^p$. For $I_p=\int(\sin y)^p\,d\mu(y)$ we get
+\begin{equation}\label{eq:Ip}
+I_1=\frac1{2\nu},\qquad I_p=0\quad(p=0\text{ and }2\le p\le\nu),\qquad\abs{I_p}\le1\quad(p>\nu).
+\end{equation}
+
+For $\zeta\in\T$ and $y\in[0,2\pi]$ let
+\begin{equation}\label{eq:riesz}
+R_{\zeta,y}(z)=\prod_{j=1}^n\bigl(1+\sin y\,\re(\zeta z^{4^j})\bigr)=\sum_\eps\bigl(\tfrac12\sin y\bigr)^{\abs\eps}\zeta^{\sigma(\eps)}z^{k(\eps)} .
+\end{equation}
+Here $\eps=(\eps_1,\dots,\eps_n)$ runs over $\{-1,0,1\}^n$, and $\abs\eps=\sum_j\abs{\eps_j}$, $\sigma(\eps)=\sum_j\eps_j$, $k(\eps)=\sum_j\eps_j4^j$. The numbers $k(\eps)$ are pairwise different. Indeed, if $\sum_j\delta_j4^j=0$ with integers $\abs{\delta_j}\le2$ that are not all $0$, and $l$ is the largest index with $\delta_l\ne0$, then $4^l\le2\sum_{j<l}4^j<4^l$, a contradiction. In particular $k(\eps)=0$ only for $\eps=0$. So the function $R_{\zeta,y}$, which is nonnegative, has integral $1$, and $\norm{R_{\zeta,y}}_1=1$. Moreover, $\abs{k(\eps)}\le4+4^2+\dots+4^n<N/3$. Let
+\[
+\rho(z)=2\int_0^{2\pi}\!\!\int_\T\zeta R_{\zeta,y}(z)\,dm(\zeta)\,d\mu(y) .
+\]
+This is a trigonometric polynomial of degree less than $N/3$, and $\norm\rho_1\le2$. The integral over $\zeta$ removes from the sum in \eqref{eq:riesz} all terms with $\sigma(\eps)\ne-1$. So
+\[
+\hat\rho(k(\eps))=2^{1-\abs\eps}I_{\abs\eps}\qquad\text{if }\sigma(\eps)=-1,
+\]
+and all other Fourier coefficients of $\rho$ are $0$. In particular $\hat\rho(0)=0$. Let $\sigma(\eps)=-1$. If $\abs\eps=1$, then $k(\eps)=-4^j$ for some $j$, and the coefficient is $I_1=\frac1{2\nu}$. All numbers $-4^j$ with $1\le j\le n$ occur here. If $2\le\abs\eps\le\nu$, then the coefficient is $0$. If $\abs\eps>\nu$, then its modulus is at most $2^{1-\abs\eps}\le2^{-\nu}\le n^{-1/2}$.
+\end{proof}
+
+For $n\ge1$ let $w_n\colon A\to X_n$ be the operator $w_n(f)=\bigl((\rho*f)(s)\bigr)_{s\in G_n}$ with the function $\rho$ of Lemma~\ref{lem:kernel}. We have $\nu\le1+\log n$. So Proposition~\ref{prop:lower} with $M=2$ and $\kappa=\frac1{2\nu}$ gives $\norm{w_n}\le2$ and
+\begin{equation}\label{eq:wn}
+3\norm V\ge\frac{n^{1/2}}{2(1+\log n)}-4\qquad\text{for every extension $V\colon\CT\to X_n$ of $w_n$.}
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{proof}[Proof of \textup{(ii)}]
+Let $n\ge1$ and $d\ge nN=n4^{n+1}$. We add zero rows and zero columns and consider $B_n$ as a subspace of $M_d$. Let $Q\colon M_d\to B_n$ be the map that deletes these rows and columns, so $\norm Q\le1$. Put
+\begin{equation}\label{eq:ud}
+u_d=\frac1{14(1+\log n)^{1/2}}\,J_nw_n\colon A\to B_n\subset M_d .
+\end{equation}
+By Lemma~\ref{lem:compl} and $\norm{w_n}\le2$ we have $\norm{u_d}\le1$. If $U\colon\CT\to M_d$ is an extension of $u_d$, then $14(1+\log n)^{1/2}E_nQU$ is an extension of $E_nJ_nw_n=w_n$. So by \eqref{eq:wn}
+\begin{equation}\label{eq:lower}
+42(1+\log n)^{1/2}\,\norm U\ge\frac{n^{1/2}}{2(1+\log n)}-4 .
+\end{equation}
+
+Let $n_0$ be an integer such that $n^{1/2}\ge16(1+\log n)$ for all $n\ge n_0$. For $n\ge n_0$ the right side of \eqref{eq:lower} is at least $\frac14n^{1/2}(1+\log n)^{-1}$, and we get
+\[
+\norm U\ge\frac{n^{1/2}}{168\,(1+\log n)^{3/2}} .
+\]
+Let $d_0=n_04^{n_0+1}$. For $d\ge d_0$ let $n$ be the largest integer with $n4^{n+1}\le d$. Then $n\ge n_0>16$, and so $\log d\ge(n+1)\log4\ge n$ and $\log d<\log(n+1)+(n+2)\log4\le2n$. Hence
+\[
+\norm U\ge\frac{(\frac12\log d)^{1/2}}{168\,(1+\log\log d)^{3/2}}\qquad(d\ge d_0),
+\]
+which is the claim for $d\ge d_0$. For $3\le d<d_0$ let $u_d(f)=\hat f(0)e_{11}$, where $e_{11}$ is the first matrix unit. Then $\norm{u_d}=1$, and every extension has norm at least $1$. Since $(\log d)^{1/2}(\log\log d)^{-3/2}$ is bounded for $3\le d<d_0$, the claim holds for these $d$ too.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(i)}]
+Let $c_d=c(\log d)^{1/2}(\log\log d)^{-3/2}$ be the lower bound in (ii). Choose integers $d_0\le d_1<d_2<\dots$ with $c_{d_k}\ge k$ and define
+\[
+u\colon A\to B\Bigl(\bigoplus_{k\ge1}\C^{d_k}\Bigr)=\BH,\qquad u(f)=\bigoplus_{k\ge1}u_{d_k}(f) .
+\]
+Here $\bigoplus_k\C^{d_k}$ is the Hilbert space direct sum, and $u(f)$ is the block diagonal operator with the blocks $u_{d_k}(f)$. We have $\norm u\le1$. Suppose that $U\colon\CT\to\BH$ is an extension of $u$. Then the compression of $U$ to the block with number $k$ is an extension of $u_{d_k}$ of norm at most $\norm U$. So $\norm U\ge c_{d_k}\ge k$ for every $k$, a contradiction. Since $\hat\rho(0)=0$, the operators \eqref{eq:ud} map $1$ to $0$, and so does $u$.
+\end{proof}
+
+\begin{remark}\label{rem:exponent}
+(1) For the spaces $X_n$ the bound \eqref{eq:wn} is sharp up to a factor of order $1+\log n$. In fact, every operator $w\colon A\to X_n$ has an extension $V\colon\CT\to X_n$ with $\norm V\le n^{1/2}\norm w$. To see this, extend each of the functionals $f\mapsto w(f)_s$ to $\CT$ with the same norm, and note that $\norm x_{X_n}\le n^{1/2}\max_s\abs{x_s}$.
+
+(2) Simpler functions $\rho$ give smaller exponents. Let $0<a\le1$. If we replace $\sin y$ in \eqref{eq:riesz} by $a$ and omit the integral over $y$, then $\norm\rho_1\le2$, $\hat\rho(-4^j)=a$ for $1\le j\le n$, and all other coefficients have modulus at most $2(\frac a2)^3$, because $\abs\eps$ is odd if $\sigma(\eps)=-1$. With $a=\kappa=n^{-1/6}$ and $M=2$, Proposition~\ref{prop:lower} gives $3\norm V\ge n^{1/3}-4$. The function
+\[
+\rho(e^{ix})=\prod_{j=1}^n\bigl(1+a\cos(4^jx)\bigr)-i\prod_{j=1}^n\bigl(1+a\sin(4^jx)\bigr)-(1-i)
+\]
+contains only two Riesz products. We have $\norm\rho_1\le4$ and $\hat\rho(0)=0$. For $\eps\ne0$ the coefficient at $k(\eps)$ is $(\frac a2)^{\abs\eps}\bigl(1-i\prod_{\eps_j\ne0}(-i\eps_j)\bigr)$. So $\hat\rho(4^j)=0$ and $\hat\rho(-4^j)=a$, and the coefficients with $\abs\eps\ge2$ have modulus at most $\frac12a^2$. With $a=\kappa=n^{-1/4}$ and $M=4$ we get $3\norm V\ge n^{1/4}-8$.
+\end{remark}
+
+\section{Consequences}\label{sec:cons}
+
+In the literature that we have read, none of the statements of this section is posed as a question. Let $X$ be a Banach space such that every operator $A\to X$ has an extension $\CT\to X$. Then the restriction map from the space of operators $\CT\to X$ to the space of operators $A\to X$ is onto. By the open mapping theorem there is a constant $K$ such that
+\begin{equation}\label{eq:open}
+\text{every operator $u\colon A\to X$ has an extension $U\colon\CT\to X$ with $\norm U\le K\norm u$.}
+\end{equation}
+
+\subsection{Equivalent forms}
+Let $E\pt Y$ be the projective tensor product of Banach spaces $E$ and $Y$. Its dual space is the space of operators $u\colon E\to Y^*$ with the duality $\ip u{e\otimes y}=u(e)(y)$. An operator $v\colon Y\to L^1(\T)/H^1_0$ \emph{lifts} to $L^1(\T)$ if there is an operator $V\colon Y\to L^1(\T)$ such that $v(y)$ is the coset of $V(y)$ for all $y\in Y$. Let $S_1$ be the space of trace class operators on $\ell^2$, so that $S_1^*=\BH$. For a Banach space $E$ let $\MAX(E)$ be the maximal operator space structure on $E$. In it a $k\times k$ matrix with entries $x_{ij}\in E$ has the norm $\norm{(x_{ij})}_{M_k(\MAX(E))}=\sup_w\norm{(w(x_{ij}))}_{M_k(\BH)}$, where $w$ runs over all operators $E\to\BH$ with $\norm w\le1$. So every operator $w\colon E\to\BH$ is completely bounded on $\MAX(E)$, with completely bounded norm $\norm w$. The following proposition is standard duality.
+
+\begin{proposition}\label{prop:equiv}
+For a Banach space $Y$ the following statements are equivalent.
+\begin{enumerate}
+\item[(1)] Every operator $A\to Y^*$ has an extension $\CT\to Y^*$.
+\item[(2)] The canonical map $A\pt Y\to\CT\pt Y$ is an isomorphic embedding.
+\item[(3)] Every operator $Y\to L^1(\T)/H^1_0$ lifts to $L^1(\T)$.
+\end{enumerate}
+For $Y=S_1$ they are also equivalent to the following statement.
+\begin{enumerate}
+\item[(4)] The inclusion $\MAX(A)\to\MAX(\CT)$ is a complete isomorphism onto its image.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2). The adjoint of the canonical map in (2) is the restriction map from the space of operators $\CT\to Y^*$ to the space of operators $A\to Y^*$. An operator between Banach spaces is an isomorphic embedding if and only if its adjoint is onto.
+
+(1)$\Leftrightarrow$(3). Let $M(\T)=\CT^*$ be the space of complex measures on $\T$. By the theorem of F.\ and M.~Riesz the annihilator of $A$ in $M(\T)$ is $H^1_0$. So $A^*=M(\T)/H^1_0$ is the direct sum of $L^1(\T)/H^1_0$ and the space $M_s(\T)$ of singular measures. Operators $u\colon A\to Y^*$ correspond to operators $v\colon Y\to A^*$ by $v(y)(f)=u(f)(y)$, and the extensions of $u$ to $\CT$ correspond to the liftings of $v$, that is, to the operators $V\colon Y\to M(\T)$ such that $v(y)$ is the coset of $V(y)$ for all $y\in Y$. Assume (1) and let $v\colon Y\to L^1(\T)/H^1_0\subset A^*$ be an operator. It has a lifting $V\colon Y\to M(\T)$. Every measure $V(y)$ differs from an element of $L^1(\T)$ by an element of $H^1_0$, so $V(y)\in L^1(\T)$. This is (3). Conversely, assume (3) and let $v\colon Y\to A^*$ be an operator with the components $v_1\colon Y\to L^1(\T)/H^1_0$ and $v_2\colon Y\to M_s(\T)$. If $V_1\colon Y\to L^1(\T)$ is a lifting of $v_1$, then $V_1+v_2$ is a lifting of $v$. This is (1).
+
+(1)$\Rightarrow$(4) for $Y=S_1$. Let $K$ be the constant in \eqref{eq:open} for $X=\BH$, and let $(x_{ij})$ be a $k\times k$ matrix with entries in $A$. Its norm in $M_k(\MAX(\CT))$ is at most its norm in $M_k(\MAX(A))$, because restrictions of contractions are contractions. Conversely, let $w\colon A\to\BH$ be an operator with $\norm w\le1$ and let $W$ be an extension with $\norm W\le K$. Then $\norm{(w(x_{ij}))}=\norm{(W(x_{ij}))}\le K\norm{(x_{ij})}_{M_k(\MAX(\CT))}$. So the two norms are equivalent, uniformly in $k$.
+
+(4)$\Rightarrow$(1) for $Y=S_1$. Let $u\colon A\to\BH$ be an operator. It is completely bounded on $\MAX(A)$. By (4) it is completely bounded on the subspace $A$ of the operator space $\MAX(\CT)$. By the factorization theorem \cite[Theorem~13.3]{Pi12} it has a completely bounded extension $\MAX(\CT)\to\BH$. This is an extension in the sense of (1).
+\end{proof}
+
+By Theorem~\ref{thm:main}(i) the statement (1) is false for $Y=S_1$. So we have the following corollary.
+
+\begin{corollary}\label{cor:dual}
+\textup{(i)} The canonical map $A\pt S_1\to\CT\pt S_1$ is not an isomorphic embedding. \textup{(ii)} There is an operator $S_1\to L^1(\T)/H^1_0$ that does not lift to $L^1(\T)$. \textup{(iii)} The inclusion $\MAX(A)\to\MAX(\CT)$ is not a complete isomorphism onto its image.
+\end{corollary}
+
+In contrast, the canonical map $A\pt A\to\CT\pt\CT$ is an isomorphic embedding \cite[Section~6, Remark~(2), p.~45]{Bo84}, and operators from $\ell^\infty_r$ to $L^1(\T)/H^1_0$ lift to $L^1(\T)$ with bounds that do not depend on $r$ \cite[Theorem~0.2, p.~5]{Bo84}.
+
+\subsection{Other target spaces}
+The proof in Section~\ref{sec:proof} uses only that the target space contains well complemented copies of the spaces $X_n$.
+
+\begin{proposition}\label{prop:targets}
+Let $X$ be a Banach space. Suppose that for every $\delta>0$ there are $n\ge1$ and operators $j\colon X_n\to X$ and $e\colon X\to X_n$ such that $ej$ is the identity of $X_n$ and $\norm j\norm e\le\delta n^{1/2}(1+\log n)^{-1}$. Then there is an operator $A\to X$ that has no extension $\CT\to X$.
+\end{proposition}
+
+\begin{proof}
+Suppose that every operator $A\to X$ has an extension, and let $K$ be the constant in \eqref{eq:open}. Let $n,j,e$ be as in the assumption and put $\lambda=n^{1/2}(1+\log n)^{-1}$. The operator $jw_n$ has norm at most $2\norm j$, so it has an extension $U$ with $\norm U\le2K\norm j$. Then $eU$ is an extension of $ejw_n=w_n$, and \eqref{eq:wn} gives $\frac12\lambda-4\le6K\norm j\norm e\le6K\delta\lambda$. Since $1\le\norm j\norm e\le\delta\lambda$, we have $4\le4\delta\lambda$. Hence $\frac12\le(4+6K)\delta$, which is false for small $\delta$.
+\end{proof}
+
+We give three examples. The \emph{dyadic intervals} are $[i2^{-l},(i+1)2^{-l})$, $l\ge0$, $0\le i<2^l$. Let $h_J$ be the Haar function of the dyadic interval $J$, normalized in $L^2[0,1]$. Dyadic $\BMO$, taken modulo constants, is the space of all $b\in L^2[0,1]$ with integral $0$ and with finite norm
+\begin{equation}\label{eq:bmo}
+\norm b_{\BMO}=\sup_I\Bigl(\frac1{\abs I}\sum_{J\subset I}\abs{\ip b{h_J}}^2\Bigr)^{1/2},
+\end{equation}
+where $I$ and $J$ are dyadic intervals and $\abs I$ is the length of $I$. The number in parentheses is the mean over $I$ of $\abs{b-b_I}^2$, where $b_I$ is the mean of $b$ over $I$.
+
+\begin{corollary}\label{cor:targets}
+For each of the following spaces $X$ there is an operator $A\to X$ without extension.
+\begin{enumerate}
+\item[(a)] The Banach lattice $X=\bigl(\bigoplus_{n\ge1}X_n\bigr)_\infty$ of all bounded sequences $(x_n)$, $x_n\in X_n$, with the norm $\sup_n\norm{x_n}$. It is the dual space of the $\ell^1$ sum of the spaces $X_n^*$.
+\item[(b)] The space $X=K(\ell^2)$ of compact operators on $\ell^2$. There is even a norm limit $u\colon A\to K(\ell^2)$ of operators of finite rank that has no extension $\CT\to\BH$.
+\item[(c)] Dyadic $\BMO$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) The coordinate embeddings $X_n\to X$ and the coordinate projections $X\to X_n$ have norm $1$. So Proposition~\ref{prop:targets} applies.
+
+(b) The first statement follows from the second one. Let $c_d$ be the lower bound in Theorem~\ref{thm:main}(ii). Choose $d_1<d_2<\dots$ with $c_{d_k}\ge4^k$ and let $u(f)=\bigoplus_k2^{-k}u_{d_k}(f)$. The partial sums of $u$ have finite rank and converge to $u$ in norm. If $U\colon\CT\to\BH$ is an extension of $u$, then the compression of $2^kU$ to the block with number $k$ is an extension of $u_{d_k}$. So $2^k\norm U\ge4^k$ for all $k$, a contradiction.
+
+(c) Let $n$ be a power of $2$. Then $nN=2^q$ with an integer $q$. Let $\cD_i$, $0\le i\le n$, be the set of dyadic intervals of length $2^{-iq}$. For $1\le i\le n$ every interval in $\cD_{i-1}$ contains exactly $nN$ intervals of $\cD_i$. We label them by the elements of $G_n$. Let $s(J)$ be the label of $J\in\cD_i$. For $x\in X_n$ let
+\[
+j(x)=\sum_{i=1}^n\sum_{J\in\cD_i}\abs J^{1/2}x_{s(J)}h_J .
+\]
+Let $I$ be a dyadic interval and $1\le i\le n$. If $\abs I\ge2^{-(i-1)q}$, then $I$ is a union of intervals from $\cD_{i-1}$, and in each of them every label occurs once. So
+\[
+\sum_{J\in\cD_i,\,J\subset I}\abs{\ip{j(x)}{h_J}}^2=\sum_{J\in\cD_i,\,J\subset I}\abs J\,\abs{x_{s(J)}}^2=\frac{\abs I}{nN}\sum_{s\in G_n}\abs{x_s}^2 .
+\]
+There is at most one $i$ with $2^{-iq}\le\abs I<2^{-(i-1)q}$, and for this $i$ the same sum is at most $\abs I\max_s\abs{x_s}^2$. If $\abs I<2^{-iq}$, then the sum is empty. We add over $i$ and obtain $\norm{j(x)}_{\BMO}^2\le\max_s\abs{x_s}^2+\frac1N\sum_s\abs{x_s}^2\le2\norm x_{X_n}^2$.
+
+For $b\in\BMO$ and $s\in G_n$ let
+\[
+e(b)_s=\sum_{i=1}^n\ \sum_{J\in\cD_i,\,s(J)=s}N\abs J\,\beta_J,\qquad\beta_J=\abs J^{-1/2}\ip b{h_J}.
+\]
+For fixed $i$ and $s$ the intervals $J\in\cD_i$ with $s(J)=s$ have total length $1/(nN)$. So the weights $N\abs J$ have sum $1$, and $e(b)_s$ is a mean value of the numbers $\beta_J$. This implies $e(j(x))=x$. It also implies $\abs{e(b)_s}\le\sup_J\abs{\beta_J}\le\norm b_{\BMO}$, by \eqref{eq:bmo} with $I=J$. By convexity,
+\[
+\frac1N\sum_{s\in G_n}\abs{e(b)_s}^2\le\sum_{i=1}^n\sum_{J\in\cD_i}\abs J\,\abs{\beta_J}^2=\sum_{i=1}^n\sum_{J\in\cD_i}\abs{\ip b{h_J}}^2\le\norm b_{\BMO}^2,
+\]
+by \eqref{eq:bmo} with $I=[0,1)$. So $\norm j\norm e\le\sqrt2$ for all powers $n$ of $2$. Apply Proposition~\ref{prop:targets}.
+\end{proof}
+
+Up to an equivalent norm, dyadic $\BMO$ is the dual space of the dyadic Hardy space, which consists of all $f\in L^1[0,1]$ with integral $0$ whose dyadic square function is integrable. This is the duality of $H^1$ and $\BMO$ for martingales; see the remarks after Theorem~2.2 in \cite{Pi97} and the references there. Equivalent norms do not change the existence of extensions. So by Proposition~\ref{prop:equiv} there is an operator from the dyadic Hardy space to $L^1(\T)/H^1_0$ that does not lift to $L^1(\T)$.
+
+\subsection{The space \texorpdfstring{$H^\infty$}{H-infinity}}
+Let $H^\infty$ be the space of all $f\in L^\infty(\T)$ with $\hat f(k)=0$ for $k<0$.
+
+\begin{corollary}\label{cor:hinf}
+There is an operator $H^\infty\to\BH$ that has no extension $L^\infty(\T)\to\BH$.
+\end{corollary}
+
+\begin{proof}
+The formula for $w_n(f)$ makes sense for $f\in H^\infty$, and the first part of the proof of Proposition~\ref{prop:lower} shows that it defines an operator $H^\infty\to X_n$ of norm at most $2$. So the operator $u$ in the proof of Theorem~\ref{thm:main}(i) is the restriction to $A$ of an operator $H^\infty\to\BH$. If the latter had an extension $L^\infty(\T)\to\BH$, then the restriction of this extension to $\CT$ would be an extension of $u$.
+\end{proof}
+
+In contrast, operators from $H^\infty$ into a space of finite cotype factor through $L^\infty(\T)$ \cite[Added in proof, p.~46]{Bo84}.
+
+\section{A remark on Foguel--Hankel operators}\label{sec:pos}
+
+Bounded homomorphisms from $A$ to $\BH$ that are not completely bounded are natural candidates for operators without extension. In this section we show that Pisier's homomorphisms from \cite{Pi97} have extensions, so they are not counterexamples. Let $H_1$ and $H_2$ be Hilbert spaces.
+
+\begin{theorem}\label{thm:der}
+Let $\pi_1\colon A\to B(H_1)$ and $\pi_2\colon A\to B(H_2)$ be bounded unital homomorphisms, and let $\delta\colon A\to B(H_2,H_1)$ be an operator such that for all $f,g\in A$
+\begin{align}
+\delta(fg)&=\pi_1(f)\delta(g)+\delta(f)\pi_2(g),\label{eq:der}\\
+\pi_1(f)\delta(g)&=\delta(g)\pi_2(f).\label{eq:hank}
+\end{align}
+Then $\delta$ has an extension $\CT\to B(H_2,H_1)$ of norm at most $2e\norm\delta\norm{\pi_2}$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:der}, $\delta(1)=2\delta(1)$, so $\delta(1)=0$. We have $\delta(g^k)=k\,\delta(g)\pi_2(g^{k-1})$ for $g\in A$ and $k\ge1$. This follows by induction from \eqref{eq:der} and \eqref{eq:hank}:
+\[
+\delta(g^{k+1})=\pi_1(g)\delta(g^k)+\delta(g)\pi_2(g^k)=\delta(g^k)\pi_2(g)+\delta(g)\pi_2(g^k)=(k+1)\delta(g)\pi_2(g^k).
+\]
+The series $e^g=\sum_kg^k/k!$ converges in $A$. So $\delta(e^g)=\delta(g)\pi_2(e^g)$, and since $\pi_2$ is a unital homomorphism,
+\begin{equation}\label{eq:exp}
+\delta(g)=\delta(e^g)\,\pi_2(e^{-g})\qquad(g\in A).
+\end{equation}
+For a trigonometric polynomial $b$ let $P_+b=\sum_{k\ge0}\hat b(k)z^k$. First let $b$ be real-valued with $\norm b_\infty\le\frac12$, and put $g=2P_+b-\hat b(0)$. Then $g\in A$ and $\re g=b$ on $\T$. So $\norm{e^g}_\infty\le e^{1/2}$ and $\norm{e^{-g}}_\infty\le e^{1/2}$. Since $\delta(1)=0$, \eqref{eq:exp} gives
+\[
+\norm{\delta(P_+b)}=\tfrac12\norm{\delta(g)}\le\tfrac12e\,\norm\delta\norm{\pi_2}.
+\]
+By homogeneity $\norm{\delta(P_+b)}\le e\norm\delta\norm{\pi_2}\norm b_\infty$ for all real-valued $b$, and so $\norm{\delta(P_+b)}\le2e\norm\delta\norm{\pi_2}\norm b_\infty$ for all trigonometric polynomials $b$. These are dense in $\CT$. Hence $b\mapsto\delta(P_+b)$ extends to an operator on $\CT$ with norm at most $2e\norm\delta\norm{\pi_2}$. It agrees with $\delta$ on the polynomials in $z$, and so on $A$.
+\end{proof}
+
+An operator $T$ on a Hilbert space $H$ is \emph{polynomially bounded} if there is a constant $C$ with $\norm{f(T)}\le C\norm f_\infty$ for all polynomials $f$ in $z$. Then $f\mapsto f(T)$ extends by continuity to an operator $A\to B(H)$, the \emph{functional calculus} of $T$.
+
+\begin{corollary}\label{cor:fh}
+Let $T_1\in B(H_1)$ and $T_2\in B(H_2)$ be contractions, let $\Gamma\in B(H_2,H_1)$ satisfy $T_1\Gamma=\Gamma T_2$, and suppose that the operator
+\[
+T=\begin{pmatrix}T_1&\Gamma\\0&T_2\end{pmatrix}\in B(H_1\oplus H_2)
+\]
+is polynomially bounded. Then its functional calculus has an extension $\CT\to B(H_1\oplus H_2)$.
+\end{corollary}
+
+\begin{proof}
+By von Neumann's inequality $\pi_1(f)=f(T_1)$ and $\pi_2(f)=f(T_2)$ define contractive unital homomorphisms on $A$. Since $T_1\Gamma=\Gamma T_2$, the upper right entry of $T^k$ is $k\,\Gamma T_2^{k-1}$ for $k\ge1$. So for a polynomial $f$ the upper right entry of $f(T)$ is $\delta(f)=\Gamma f'(T_2)$, and $\delta$ extends to an operator $A\to B(H_2,H_1)$ because $T$ is polynomially bounded. For polynomials $f,g$ we have
+\[
+\pi_1(f)\delta(g)=f(T_1)\Gamma g'(T_2)=\Gamma f(T_2)g'(T_2)=\delta(g)\pi_2(f),
+\]
+which is \eqref{eq:hank}. The rule $(fg)'=fg'+f'g$ then gives \eqref{eq:der}. By continuity both hold on $A$. By Theorem~\ref{thm:der}, $\delta$ has an extension to $\CT$. By Sz.-Nagy's dilation theorem there are a Hilbert space $\widetilde H_1\supset H_1$ and a unitary operator $W$ on $\widetilde H_1$ such that $f(T_1)$ is the compression of $f(W)$ to $H_1$ for all $f\in A$. The compression of $f(W)$ to $H_1$ for $f\in\CT$ defines an extension of $\pi_1$. In the same way we extend $\pi_2$.
+\end{proof}
+
+Pisier's operators have this form. Let $S$ be the multiplication by $z$ on the Hardy space $H^2(H)$ of functions with values in a Hilbert space $H$, and let ${}^tS$ be its transpose on the dual space $H^2(H)^*$. The polynomially bounded operators in \cite[Corollary~1.2]{Pi97} that are not similar to contractions are the operators $T$ above with $H_1=H^2(H)^*$, $H_2=H^2(H)$, $T_1={}^tS$, $T_2=S$ and a Hankel operator $\Gamma$, that is, ${}^tS\,\Gamma=\Gamma S$ \cite[Section~1]{Pi97}. Such operators are called Foguel--Hankel operators \cite[Section~1.2]{DP97}; there ${}^tS$ is written as the adjoint of a shift. The functional calculus of Pisier's operators is not completely bounded \cite[Theorem~0.1]{Pi97}, but by Corollary~\ref{cor:fh} it has a bounded extension to $\CT$. This is implicit in \cite[Remark~3.1]{Pi97}, since by that remark the norm of $\delta(f)=\Gamma f'(S)$ is at most a constant times a $\BMO$ norm of $f$, and $P_+$ is bounded from $\CT$ to $\BMO$. We did not check whether Theorem~\ref{thm:der} is known.
+
+\section*{Provenance}
+The proof was found by an AI system (Grok Bot using Grok Build). A second AI agent, which had no part in finding it, checked a first version line by line. It found no error in the proofs and asked for corrections of some remarks, which have been made. The checked version contained Theorem~\ref{thm:main}(i), a lower bound with the exponent $\frac14$ for matrices of unspecified size, and the results of Sections~\ref{sec:cons} and~\ref{sec:pos}, some of them in a less general form. A third AI agent was given only the statement of Theorem~\ref{thm:main}, with the exponent $\frac14$, and a list of textbook theorems that it could use. It found a complete proof of its own.
+
+After that the text was revised. The first version used the function $\rho$ with two Riesz products in Remark~\ref{rem:exponent}(2), and the third agent used the other function in that remark. Lemma~\ref{lem:kernel}, which gives the exponent $\frac12$, was added later; the third agent had proved a bound of the same order with a similar function. Lemma~\ref{lem:rows}, the average over $\zeta$ in Lemma~\ref{lem:kernel}, the estimate \eqref{eq:small} and the form of Proposition~\ref{prop:lower} for a general function $\rho$ are taken from the proof of the third agent. The size of the matrices in Theorem~\ref{thm:main}(ii), Remark~\ref{rem:exponent}(1), Proposition~\ref{prop:equiv} for general $Y$, Proposition~\ref{prop:targets}, and Corollary~\ref{cor:fh} for general contractions were also added after the check. The second agent then read the whole paper in this form, including these additions. It found no error in the proofs and asked for small changes of the text, which have been made. The paper is unrefereed, and it has not been checked by a human.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bo84]{Bo84} J.~Bourgain, \emph{New Banach space properties of the disc algebra and $H^\infty$}, Acta Math. \textbf{152} (1984), 1--48.
+
+\bibitem[DP97]{DP97} K.~R.~Davidson and V.~I.~Paulsen, \emph{Polynomially bounded operators}, J. Reine Angew. Math. \textbf{487} (1997), 153--170.
+
+\bibitem[GK01]{GK01} T.~W.~Gamelin and S.~V.~Kislyakov, \emph{Uniform algebras as Banach spaces}, in: Handbook of the Geometry of Banach Spaces, Vol.~1, North-Holland, 2001, 671--706. Numbering and pages as in the preprint ESI~710 (1999).
+
+\bibitem[Ki91]{Ki91} S.~V.~Kislyakov, \emph{Absolutely summing operators on the disc algebra}, Algebra i Analiz \textbf{3} (1991), no.~4, 1--77 (Russian); English transl., St. Petersburg Math. J. \textbf{3} (1992), no.~4, 705--774. Pages of the Russian original.
+
+\bibitem[Kou90]{Kou90} O.~Kouba, \emph{$H^1$-projective spaces}, Quart. J. Math. Oxford Ser. (2) \textbf{41} (1990), 295--312. We read the version arXiv:math/0401336 (2004). Numbering as in this version.
+
+\bibitem[Pi92]{Pi92} G.~Pisier, \emph{A simple proof of a theorem of Jean Bourgain}, Michigan Math. J. \textbf{39} (1992), 475--484; arXiv:math/9201228. Pages as in the arXiv version.
+
+\bibitem[Pi97]{Pi97} G.~Pisier, \emph{A polynomially bounded operator on Hilbert space which is not similar to a contraction}, J. Amer. Math. Soc. \textbf{10} (1997), no.~2, 351--369; arXiv:math/9602207. Numbering as in the arXiv version.
+
+\bibitem[Pi12]{Pi12} G.~Pisier, \emph{Grothendieck's theorem, past and present}, Bull. Amer. Math. Soc. (N.S.) \textbf{49} (2012), no.~2, 237--323; arXiv:1101.4195. Numbering as in the arXiv version.
+
+\end{thebibliography}
+
+\end{document}

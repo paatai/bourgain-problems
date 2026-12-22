@@ -1,0 +1,19 @@
+delta = 1/  2  N =    4  sum_(l>N/2) (l+1) rho^l = 1.250  divided by delta^-2 e^(-delta N/4) = 0.515  delta^-2 e^(-1/(4 delta)) = 2.426  int|phi| = 1.073
+delta = 1/  3  N =   10  sum_(l>N/2) (l+1) rho^l = 2.370  divided by delta^-2 e^(-delta N/4) = 0.606  delta^-2 e^(-1/(4 delta)) = 4.251  int|phi| = 1.152
+delta = 1/  4  N =   16  sum_(l>N/2) (l+1) rho^l = 3.904  divided by delta^-2 e^(-delta N/4) = 0.663  delta^-2 e^(-1/(4 delta)) = 5.886  int|phi| = 1.217
+delta = 1/  8  N =   64  sum_(l>N/2) (l+1) rho^l = 4.001  divided by delta^-2 e^(-delta N/4) = 0.462  delta^-2 e^(-1/(4 delta)) = 8.661  int|phi| = 1.391
+delta = 1/ 16  N =  256  sum_(l>N/2) (l+1) rho^l = 0.562  divided by delta^-2 e^(-delta N/4) = 0.120  delta^-2 e^(-1/(4 delta)) = 4.689  int|phi| = 1.584
+a  largest relative error of (7.21), smooth Psi            9.7e-15
+a  relative L2 error of (7.21), Psi with peaks, grids 2^11, 2^13, 2^15, 2^17: 3.7e-05, 9.2e-07, 3.9e-07, 8.0e-09
+a  relative L2 error of (7.21), Psi with jumps, grids 2^11, 2^13, 2^15, 2^17: 1.6e-01, 7.8e-02, 3.8e-02, 1.9e-02
+b  largest excess of |phi_x^(l)| over (l+1) rho^l          8.4e-17   negative frequencies 5.3e-16
+d  largest P_rho*|phi| / |phi|  (bound 3)                  1.258
+d  largest |1-e^{iv}| / |1-rho e^{iv}|  (bound 2)          1.333
+d  largest |phi(t)| / (|phi(s)|(1+|1-e^{i(s-t)}||phi(t)|)) 1.000
+e  largest omega / P_rho*|Psi|^(1/2)  (bound 1)            1.000000
+e  smallest 3I / II omega(x)/omega(y)|phi(y-x)|  (>= 1)    3.000
+e  smallest II omega(x)/omega(y)|phi(y-x)| / int|phi|(>=1) 1.000000
+e  smallest int|phi| / ((1/pi) log(1/delta))  (>= 1)       1.795
+f  smallest (value of the test functions)/(I/3 - error)    1.550   (>= 1 up to the grid in x)
+f  int int (R F) e^{iNy} = 1, largest error, smooth Psi    2.8e-15
+g  Fourier coefficients of F for m, l >= 0, largest error  7.3e-12

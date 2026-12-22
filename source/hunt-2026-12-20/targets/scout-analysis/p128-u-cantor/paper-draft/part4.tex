@@ -1,0 +1,82 @@
+
+\subsection{Good points}\label{ss:Ugoodpoints}
+
+For $k\le i\le N$ and $x\in\T\setminus\cl{G_i}$ let
+\[
+d=\dist(x,G_i),\qquad V=\int_{G_i}|\theta-x|^{-2}\,d\theta,\qquad r=\min\Big(\frac d4,\frac1{M_iV}\Big).
+\]
+All gaps of generation at most $i$ are in $\mathcal G_i$. So $x\in E_i$ and $d\le L_i$. As $V\le2/d$ and $M_i\ge2$, we have $r\ge d/(2M_i)$.
+
+\begin{lemma}\label{lem:Upoints}
+There is a closed set $Z\subset[x-r/2,x+r/2]$ with $|Z|\ge r/2$ such that for each $x'\in Z$ there is a point $b\in E$, not an end point of a gap, with $|b-x'|\le\gamma r$ and
+\begin{align}
+&|b-\theta_\ell|\ge8\rho_j\ \text{ for each root }\ell\text{ of generation }j\in(i,N];\label{eq:U31}\\
+&\sum_{j=i+1}^Ne^{-M_j}\sum_\ell\frac{\rho_j^2}{|b-\theta_\ell|^2}\le(700A^{-1}+C_\gamma A^2c_0)\,e^{-M_i};\label{eq:U32}\\
+&\sum_{j=i+1}^N\sum_\ell\frac{(a_jL_{j-1})^2}{|b-\theta_\ell|^2}\le1;\label{eq:U33}\\
+&|b-\theta_\ell|\ge|\ell|\ \text{ for all late gaps }\ell,\quad\text{and}\quad\sum_{\ell\text{ late}}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le C_\gamma M_N^2\eta_N\le C_\gamma e^{-M_N}.\label{eq:U34}
+\end{align}
+In \eqref{eq:U32} and \eqref{eq:U33} the inner sums are over all roots $\ell$ of generation $j$.
+\end{lemma}
+
+\begin{proof}
+Let $I=[x-r/2,x+r/2]$. This interval does not meet $G_i$. Let $n\ge i$ be the smallest integer with $L_n\le\gamma r$. As $\gamma r<d/4<L_i$, we have $n>i$, $L_{n-1}>\gamma r$ and $L_n\ge0.49\gamma r$. For $i<j\le n$ we have $L_{j-1}>\gamma r$; we call $j$ \emph{medium} if $L_{j-1}<400r$ and \emph{large} if $L_{j-1}\ge400r$. There are at most $N_\gamma=\log_2(400/\gamma)+1$ medium generations. A root $\ell$ of a large generation $j\le N$ is called \emph{near} if $|x-\theta_\ell|\le0.01L_{j-1}$. For each $j$ there is at most one near root.
+
+\emph{If $\ell$ is a near root of generation $j$, then}
+\begin{equation}\label{eq:Unear}
+r\ge c_6A\rho_j,\qquad c_6=1/(2C_6).
+\end{equation}
+To prove this let $\mu\in\mathcal G_i$ and $\theta\in\mu$. By Lemma~\ref{lem:Usep}(a) $|\theta-x|\ge\dist(\ell,\mu)-0.01L_{j-1}\ge\frac34\dist(\ell,\mu)\ge0.03L_{j-1}$. So $d\ge0.03L_{j-1}$, and by Lemma~\ref{lem:Usep}(b) $V\le\frac{16}9C_6/(AM_j\rho_j)\le2C_6/(AM_i\rho_j)$. If $r=d/4$, then $r\ge0.0075L_{j-1}$, which contradicts $L_{j-1}\ge400r$. So $r=1/(M_iV)\ge A\rho_j/(2C_6)$.
+
+\emph{The exceptional set.} Let $X$ be the union of the following sets.
+\begin{enumerate}
+\item[(X1)] $\{|x'-\theta_\ell|\le\gamma_1L_{j-1}\}$ for all roots $\ell$ of the medium generations $j\le N$.
+\item[(X2)] $\{|x'-\theta_\ell|\le A^{1/2}\rho_j\}$ for all near roots $\ell$, where $j$ is the generation of $\ell$.
+\item[(X3)] All late gaps of the generations $j$ with $N<j\le n$.
+\item[(X4)] The set of all $x'\in I$ outside the set (X2) with $R(x')>A^{-1}$, where $R(x')=\sum\rho_j^2|x'-\theta_\ell|^{-2}$ and the sum is over all near roots $\ell$.
+\end{enumerate}
+We show that $|X\cap I|\le r/5$.
+
+(X1) For fixed $j$ the midpoints have mutual distances at least $L_{j-1}$. So at most $r/L_{j-1}+2$ of these intervals meet $I$, and their total length is at most $2\gamma_1(r+2L_{j-1})\le1700\gamma_1r$. We choose $\gamma_1=1/(34000N_\gamma)$. Then the set (X1) contributes at most $r/20$.
+
+(X2) If there is a near root, let $j_1$ be the smallest generation of a near root. By (P3) and \eqref{eq:Unear} the total length is at most $\sum_{j\ge j_1}2A^{1/2}\rho_j\le4.4A^{1/2}\rho_{j_1}\le4.4c_6^{-1}A^{-1/2}r\le r/20$, if $A$ is large.
+
+(X4) The integral of $R$ over the complement of the set (X2) is at most $\sum_{j\ge j_1}2\rho_j^2/(A^{1/2}\rho_j)\le4.4A^{-1/2}\rho_{j_1}\le4.4c_6^{-1}A^{-3/2}r$. So the length of the set (X4) is at most $4.4c_6^{-1}A^{-1/2}r\le r/20$.
+
+(X3) For a medium $j$ at most $r/L_{j-1}+2$ gaps of generation $j$ meet $I$, and their total length is at most $(r+2L_{j-1})a_j\le801a_kr$. All medium generations together give at most $r/40$, since $a_k$ is small. For a large $j$ at most one gap of generation $j$ meets $I$. Let $j_1>N$ be the smallest large generation for which there is such a gap $\ell$. The gaps in $\mathcal G_i$ have generation at most $N$, so their distance from $\ell$ is at least $L_{j_1}\ge0.49L_{j_1-1}$. As $\ell$ contains a point $y$ with $|y-x|\le r/2$, we get $d\ge0.49L_{j_1-1}-r/2\ge0.4L_{j_1-1}$ and $r\ge d/(2M_i)\ge0.2L_{j_1-1}/M_N$. So the late gaps of large generations that meet $I$ have total length at most $\sum_{j\ge j_1}a_jL_{j-1}\le2a_NL_{j_1-1}\le10a_NM_Nr\le10c_0r\le r/40$.
+
+Together we get $|X\cap I|\le r/5$. So there is a closed set $Z\subset I\setminus X$ with $|Z|\ge r/2$.
+
+\emph{Choice of $b$.} Let $x'\in Z$. First let $\ell$ be a root of a generation $j$ with $i<j\le\min(n,N)$. We claim that
+\begin{equation}\label{eq:Uxprime}
+|x'-\theta_\ell|>4\rho_j,\qquad\text{and}\quad|x'-\theta_\ell|\ge\gamma_1L_{j-1}\ \text{ if }\ell\text{ is not near.}
+\end{equation}
+If $j$ is medium, this follows from (X1), since $4\rho_j\le4Ac_0L_{j-1}<\gamma_1L_{j-1}$. If $\ell$ is near, it follows from (X2). If $j$ is large and $\ell$ is not near, then $|x'-\theta_\ell|>0.01L_{j-1}-r/2\ge0.008L_{j-1}$, and this is larger than $\gamma_1L_{j-1}$ and $4\rho_j$.
+
+Next we show that $x'\in E_n$. Suppose that $x'$ is in a gap $\mu$ (late or not) of generation at most $n$. As $I\cap G_i=\emptyset$, $\mu\notin\mathcal G_i$, and by (X3) $\mu$ is not late. By Lemma~\ref{lem:Ugroups} there are $j$ with $i<j\le\min(n,N)$ and a root $\ell$ of generation $j$ with $\mu\in\mathcal Q(\ell)$, and $|x'-\theta_\ell|\le3\rho_j+|\ell|\le4\rho_j$. This contradicts \eqref{eq:Uxprime}.
+
+Let $Q_0=I_n(x')$, let $Q_1$ be the left one of the two arcs of generation $n+1$ in $Q_0$, $Q_2$ the right one of the two arcs of generation $n+2$ in $Q_1$, and so on, alternately, and $\{b\}=\bigcap_mQ_m$. Then $b$ satisfies \eqref{eq:Utw}. So $b$ is not an end point of a gap, and $|b-x'|\le L_n\le\gamma r$.
+
+\emph{Proof of \eqref{eq:U31}--\eqref{eq:U33}.} Let $\ell$ be a root of generation $j\in(i,N]$. First let $j\le n$. Then $\ell\cap Q_0=\emptyset$, so $\dist(b,\ell)\ge L_n/12$, and also $\dist(b,\ell)\ge\dist(x',\ell)-L_n$. Hence $\dist(b,\ell)\ge\dist(x',\ell)/13$. By \eqref{eq:Uxprime} $|x'-\theta_\ell|>4\rho_j\ge4|\ell|$, so $\dist(x',\ell)\ge\frac12|x'-\theta_\ell|$ and $|b-\theta_\ell|\ge|x'-\theta_\ell|/26$. If $\ell$ is near, then $|b-\theta_\ell|\ge A^{1/2}\rho_j/26\ge8\rho_j$ for large $A$, and by (X4)
+\begin{equation}\label{eq:Unearsum}
+\sum_{\ell\text{ near}}\frac{\rho_j^2}{|b-\theta_\ell|^2}\le676R(x')\le676A^{-1}.
+\end{equation}
+If $\ell$ is not near, then $|b-\theta_\ell|\ge(\gamma_1/26)L_{j-1}\ge8\rho_j$, since $Ac_0$ is small. As the midpoints of the gaps of generation $j$ have mutual distances at least $L_{j-1}$, we get
+\begin{equation}\label{eq:Unotnear}
+\sum_{\substack{\ell\text{ root of generation }j\\ \text{not near}}}|b-\theta_\ell|^{-2}\le C_\gamma L_{j-1}^{-2}.
+\end{equation}
+Now let $j>n$. By \eqref{eq:Utw} $|b-\theta_\ell|\ge L_{j-1}/12$ for $\ell=\ell_j(b)$, and by \eqref{eq:Unum} the $m$-th of the other gaps of generation $j$ to the left (or right) of $b$ has distance at least $(m-0.51)L_{j-1}$ from $b$. So \eqref{eq:Unotnear} holds in this case, too, and \eqref{eq:U31} is clear.
+
+As $M_j\ge M_i$, the near roots contribute at most $676A^{-1}e^{-M_i}$ to \eqref{eq:U32}. By \eqref{eq:Unotnear} and \eqref{eq:Ukey} the other roots contribute at most
+\[
+\sum_{j>i}C_\gamma\frac{\rho_j^2}{L_{j-1}^2}\,e^{-M_j}=C_\gamma A^2\sum_{j>i}(M_ja_j)^2e^{-M_j}\le2C_\gamma A^2c_0e^{-M_i}.
+\]
+This proves \eqref{eq:U32}. As $a_jL_{j-1}=\rho_j/(AM_j)\le\rho_j$, the near roots contribute at most $676A^{-1}\le\frac12$ to \eqref{eq:U33}, and the others at most $C_\gamma\sum_{j>k}a_j^2\le C_\gamma h_k\le\frac12$, since $k$ is large.
+
+\emph{Proof of \eqref{eq:U34}.} Let $j>N$. The gaps of generation $j$ other than $\ell_j(b)$ have distance at least $(m-0.51)L_{j-1}$ from $b$, as before. We show that
+\begin{equation}\label{eq:U37}
+\dist(b,\ell_j(b))\ge c_\gamma L_{j-1}/M_N,\qquad c_\gamma=\gamma/500 .
+\end{equation}
+If $j>n$, this follows from \eqref{eq:Utw}. Let $j\le n$. Then $\ell_j(b)\cap Q_0=\emptyset$, and $\dist(b,\ell_j(b))\ge L_n/12\ge\gamma r/25\ge\gamma d/(50M_i)$. If $L_{j-1}\le10d$, this gives \eqref{eq:U37}. Let $L_{j-1}>10d$. Let $e$ be a point of $\cl{G_i}$ with $|x-e|=d$. It is an end point of a gap $\mu\in\mathcal G_i$. As $\mu$ has generation at most $N\le j-1$, $e$ is an end point of an arc $I'$ of generation $j-1$. Both $x$ and $I'$ lie on the side of $e$ that is opposite to $\mu$, and so does $b$, because $|b-x|\le r/2+\gamma r<0.3d$. As $|b-e|\le1.3d<L_{j-1}$, we have $b\in I'$. The gap $\ell_j(b)$ in $I'$ has distance $L_j$ from $e$. So $\dist(b,\ell_j(b))\ge L_j-1.3d\ge0.49L_{j-1}-0.13L_{j-1}$, and \eqref{eq:U37} holds.
+
+By \eqref{eq:U37} $|b-\theta_\ell|\ge|\ell|$ for $\ell=\ell_j(b)$, because $|\ell|\le a_NL_{j-1}$ and $a_NM_N\le c_0\le c_\gamma$; for the other gaps of generation $j$ this is clear. The sum of $|\ell|^2|b-\theta_\ell|^{-2}$ over all gaps of generation $j$ is at most $C_\gamma M_N^2\eps_j^2$. We sum over $j>N$ and use \eqref{eq:Ulate}.
+\end{proof}

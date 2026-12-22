@@ -1,0 +1,115 @@
+
+\subsection{Proof of part (a): parameters}\label{ss:Uparam}
+
+The estimate in part (b) is not sharp for two reasons. First, a small gap can be close to a much larger gap; then the harmonic measure of the large gap is not small on the circle in Lemma~\ref{lem:contour}(b). Therefore we put such a small gap into a group together with the large one. Second, we now use weights $e^{-M_j}$ that depend on the generation $j$. The number $M_j$ will be comparable to $1/h_j$. (It has nothing to do with $M_E(x)$.)
+
+In this part $(a_j)$ and $h_k$ are as in Theorem~\ref{thm:cantorU}(a), $\delta=1/32$, and $c_0$ is a new constant. We choose absolute constants in the order $\gamma$ (small), $A$ (large), $c_0$ (small, $c_0\le A^{-4}$); the conditions are collected in Section~\ref{ss:Umain}. The number $\gamma_1\in(0,\frac1{200})$ depends only on $\gamma$, and so do constants that are denoted by $C_\gamma\ge1$ and $c_\gamma\in(0,1)$. Then we choose $k$ large, depending on $E$, $(a_j)$ and these constants. So $a_k$ and $h_k$ are as small as we like. Let $\eps_0=1$ and $L_{-1}=4\pi$; then every gap of generation $j\ge0$ has length at most $\eps_jL_{j-1}$, and $L_{j-1}\le2^{-(j-i)}L_{i-1}$ for $0\le i\le j$. If $k$ is large, then for all $j\ge k$
+\begin{align}
+&\eps_i\le2^{\delta(j-i)}a_j\ \ (0\le i\le j),\qquad a_j\le2^\delta a_{j+1},\label{eq:Ureg}\\
+&L_i\ge0.45\cdot2^{-\delta(j-i)}L_{i-1}\ \ (1\le i\le j),\qquad P_i\le2^{2\delta(j-i)}P_j\ \ (0\le i\le j).\label{eq:UregL}
+\end{align}
+Indeed, let $k_1$ be so large that $\eps_i\le a_i\le0.02$ and $a_i\le2^{\delta/2}a_{i+1}$ for $i\ge k_1$. Then these estimates hold for $i\ge k_1$, even with the factor $2^{(\delta/2)(j-i)}$ in the first and $2^{\delta(j-i)}$ in the last one, because $1-\eps_i\ge2^{-\delta}$. For $i<k_1$ a constant appears that depends on $E$ and $k_1$. It is absorbed by the remaining part of the exponential factor if $k$ is large. In particular $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ and $\eps_j\le a_j$ for $j>k$.
+
+Let $N>k$ and $0<s\le h_k$ be numbers that are chosen below. For $k\le j\le N$ let
+\[
+M_j=\frac{c_0}{h_j+s},\qquad\rho_j=AM_ja_jL_{j-1},\qquad r_{ij}=AM_ja_j2^{-(j-i)/4}L_{i-1}\quad(0\le i<j,\ j>k).
+\]
+We need the following properties.
+
+(P1) As $h_j\ge a_j$, we have $M_ja_j\le c_0$ and $\rho_j\le Ac_0L_{j-1}$.
+
+(P2) As $h_{j-1}-h_j=a_{j-1}-a_j+a_j^2\ge a_j^2$, the sequence $M_j$ is non-decreasing. By \eqref{eq:Ureg} $h_j\le2^{2\delta}h_{j+1}$ if $k$ is large. So $M_p\le2^{(p-j)/16}M_j$ for $k\le j\le p$.
+
+(P3) It follows for $k<j\le p$ and $i<j$ that
+\[
+\rho_p\le2^{-\frac{15}{16}(p-j)}\rho_j,\quad r_{ip}\le2^{-\frac3{16}(p-j)}r_{ij},\quad r_{jp}\le2^{-\frac3{16}(p-j)}\rho_j\ (p>j),\quad r_{ij}\ge2^{\frac34(j-i)}\rho_j .
+\]
+
+(P4) Let $\Delta_j=M_j-M_{j-1}$ for $k<j\le N$. Then $\Delta_j=(h_{j-1}-h_j)M_jM_{j-1}/c_0\ge a_j^2M_j^2/(2c_0)$, and $e^{-M_{j-1}}-e^{-M_j}=e^{-M_j}(e^{\Delta_j}-1)\ge\Delta_je^{-M_j}$. Hence
+\begin{equation}\label{eq:Ukey}
+\sum_{i<j\le N}(M_ja_j)^2e^{-M_j}\le2c_0e^{-M_i}\qquad(k\le i\le N).
+\end{equation}
+
+(P5) Let $s=2c_0/\log(1/\eta_N)$. As $\eta_N\to0$, this number is at most $h_k$ if $N$ is large, and it tends to $0$ as $N\to\infty$. Then $M_N\le c_0/s=\frac12\log(1/\eta_N)$, and
+\begin{equation}\label{eq:Ulate}
+M_N^2\eta_N\le M_N^2e^{-2M_N}\le e^{-M_N}.
+\end{equation}
+
+(P6) $M_k\ge c_0/(2h_k)$ is as large as we like if $k$ is large.
+
+The estimate \eqref{eq:Ukey} is the reason for the choice of $M_j$: the far field of a gap $\ell$ of generation $j$ will turn out to be at most $CA^2e^{-M_j}(M_ja_jL_{j-1}/|y-\theta_\ell|)^2$, and at a good point $b\in E$ all these fields together are small in comparison with $e^{-M_i}$.
+
+From now on $k$, $N$ and $s$ are fixed. In the rest of the proof of part (a), ``gap'' means ``gap of generation at most $N$'', and the other gaps are called \emph{late gaps}.
+
+\subsection{Groups of gaps}\label{ss:Ugroups}
+
+A gap $\ell$ of generation $j>k$ is \emph{attached} to a gap $\ell'$ of generation $i<j$ if $\dist(\ell,\ell')\le r_{ij}$. We say that $\ell$ is \emph{connected} with $\ell'$ if $\ell=\ell'$ or if there is a chain $\ell=\mu_0,\mu_1,\dots,\mu_\nu=\ell'$ in which each $\mu_{q-1}$ is attached to $\mu_q$. (So the generations decrease along the chain, and all $\mu_q$ with $q<\nu$ have generation larger than $k$.) For $k\le j\le N$ let $\mathcal G_j$ be the set of all gaps that are connected with some gap of generation at most $j$, and $G_j$ the union of the gaps in $\mathcal G_j$. A gap of generation $j>k$ that is not in $\mathcal G_{j-1}$ is called a \emph{root}. A root of generation $j$ is not attached to any gap of generation $i<j$, so its distance from such a gap is larger than $r_{ij}$. For a root $\ell$ of generation $j$ let $\mathcal Q(\ell)$ be the set of all gaps in $\mathcal G_j\setminus\mathcal G_{j-1}$ that are connected with $\ell$.
+
+\begin{lemma}\label{lem:Ugroups}
+Let $\ell'$ be a gap of generation $j$.
+\begin{enumerate}
+\item[(a)] If $p>\max(j,k)$, then at most $6r_{jp}/L_{p-1}$ gaps of generation $p$ are attached to $\ell'$.
+\item[(b)] If $j>k$, then all gaps that are connected with $\ell'$ lie in the $3\rho_j$-neighbourhood of $\ell'$, and their total length, $\ell'$ included, is at most $2a_jL_{j-1}$.
+\item[(c)] For $k\le i\le N$ the set of all gaps that are not in $\mathcal G_i$ is the disjoint union of the sets $\mathcal Q(\ell)$, where $\ell$ runs through all roots of the generations $j\in(i,N]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:Unum} the gap of generation $p$ in the $m$-th arc of generation $p-1$ on one side of $\ell'$ has distance at least $(m-1)L_{p-1}+L_p\ge(m-0.51)L_{p-1}$ from $\ell'$. If it is attached to $\ell'$, then $m\le r_{jp}/L_{p-1}+0.51$, and $r_{jp}/L_{p-1}\ge0.49$ because $m\ge1$. So $m\le3r_{jp}/L_{p-1}$.
+
+(b) Let $\mu_0,\dots,\mu_\nu=\ell'$ be a chain and $j_q$ the generation of $\mu_q$. For each point of $\cl{\mu_{q-1}}$ there is a point of $\cl{\mu_q}$ whose distance is at most $|\mu_{q-1}|+r_{j_qj_{q-1}}$. By (P3) $r_{j_qj_{q-1}}\le\rho_{j_q}$, and $|\mu_{q-1}|\le a_{j_{q-1}}L_{j_{q-1}-1}=\rho_{j_{q-1}}/(AM_{j_{q-1}})\le\rho_{j_q}/100$. The numbers $j_q$ are different and at least $j$. So each point of $\mu_0$ has distance at most $1.01\sum_{n\ge0}2^{-15n/16}\rho_j\le3\rho_j$ from $\ell'$.
+
+Let $X_j$ be the maximum, over all gaps $\ell'$ of generation $j$, of the total length of the gaps that are connected with $\ell'$, divided by $a_jL_{j-1}$. By (a), (P3) and $a_p\le a_j$
+\[
+X_j\le1+\sum_{p>j}\frac{6r_{jp}}{L_{p-1}}\cdot\frac{X_pa_pL_{p-1}}{a_jL_{j-1}}\le1+6\max_{p>j}X_p\sum_{p>j}2^{-\frac3{16}(p-j)}\frac{\rho_j}{L_{j-1}}\le1+50Ac_0\max_{p>j}X_p .
+\]
+As $X_N\le1$ and $50Ac_0\le\frac12$, we get $X_j\le2$ by downward induction.
+
+(c) Let $\mu\notin\mathcal G_i$. As $\mathcal G_N$ contains all gaps, there is exactly one $j\in(i,N]$ with $\mu\in\mathcal G_j\setminus\mathcal G_{j-1}$. So $\mu$ is connected with a gap $\ell$ of generation at most $j$. As $\mu\notin\mathcal G_{j-1}$, $\ell$ has generation $j$ and is not in $\mathcal G_{j-1}$. So $\ell$ is a root and $\mu\in\mathcal Q(\ell)$. If $\mu\in\mathcal Q(\ell_1)\cap\mathcal Q(\ell_2)$ with roots $\ell_1\ne\ell_2$ of generation $j$, then $\dist(\ell_1,\ell_2)\le6\rho_j+|\mu|<\frac12L_{j-1}$ by (b). But $\dist(\ell_1,\ell_2)\ge2L_j\ge0.98L_{j-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Usep}
+Let $\ell$ be a root of generation $j\in(k,N]$ and $\mathcal L=\mathcal G_j\setminus\mathcal Q(\ell)$. (So $\mathcal G_i\subset\mathcal L$ for all $i<j$.) Then
+\begin{enumerate}
+\item[(a)] $\dist(\ell,\mu)\ge0.04L_{j-1}$ for all $\mu\in\mathcal L$;
+\item[(b)] $\sum_{\mu\in\mathcal L}|\mu|\dist(\ell,\mu)^{-2}\le C_6/(AM_j\rho_j)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each $\mu\in\mathcal L$ has at least one of the following types.
+\begin{enumerate}
+\item[(T0)] $\mu$ has generation $i<j$.
+\item[(T1)] $\mu$ is connected with a gap $\mu'\ne\ell$ of generation $j$.
+\item[(T2)] $\mu$ is connected with a gap $\mu'$ of generation $p>j$ that is attached to a gap $\mu''$ of generation $i<j$.
+\end{enumerate}
+Indeed, let $\mu\in\mathcal G_{j-1}$. Take a chain from $\mu$ to a gap of generation less than $j$, and let $\mu''$ be the first gap of generation less than $j$ in it. If $\mu''=\mu$, this is (T0). Otherwise let $\mu'$ be the gap before $\mu''$. It is in $\mathcal G_{j-1}$, so $\mu'\ne\ell$, and this is (T1) or (T2). If $\mu\notin\mathcal G_{j-1}$, then $\mu$ is connected with a gap of generation $j$, and this is not $\ell$, because $\mu\notin\mathcal Q(\ell)$. This is (T1).
+
+We note that by (P1)
+\begin{equation}\label{eq:Uaux}
+\frac{a_j}{L_{j-1}}=\frac{A(M_ja_j)^2}{M_j\rho_j}\le\frac1{AM_j\rho_j},\qquad\frac{a_j}{\rho_j}=\frac{M_ja_j}{M_j\rho_j}\le\frac1{AM_j\rho_j}.
+\end{equation}
+For $1\le i<j$ let $I$ be the arc of generation $i-1$ that contains $\ell$. We call the gap of generation $i$ in $I$ \emph{central}; for $i=0$ the only gap is called central. By \eqref{eq:Unum} and \eqref{eq:UregL} the gap of generation $i$ in the $m$-th arc of generation $i-1$ to the left (or right) of $I$ has distance at least $0.45\,m\,2^{-\delta(j-i)}L_{i-1}$ from $\ell$.
+
+\emph{Type (T0).} The distance is at least $L_j\ge0.49L_{j-1}$. The distance of the central gap of generation $i$ from $\ell$ is larger than $r_{ij}=(\rho_j/L_{j-1})2^{-(j-i)/4}L_{i-1}$. So this gap contributes to (b) at most
+\[
+\frac{\eps_iL_{i-1}}{r_{ij}^2}=\frac{\eps_iL_{j-1}}{\rho_j^2}\cdot\frac{L_{j-1}}{L_{i-1}}\,2^{(j-i)/2}\le\frac{2^{-(\frac12-\delta)(j-i)}}{AM_j\rho_j},
+\]
+because $\eps_i\le2^{\delta(j-i)}a_j$, $L_{j-1}/L_{i-1}\le2^{-(j-i)}$ and $a_jL_{j-1}/\rho_j=1/(AM_j)$. The sum over $i<j$ is at most $3/(AM_j\rho_j)$. The other gaps of generation $i\ge1$ contribute at most
+\[
+2\sum_{m\ge1}\frac{\eps_iL_{i-1}}{(0.45\,m\,2^{-\delta(j-i)}L_{i-1})^2}\le17\cdot2^{2\delta(j-i)}\frac{\eps_i}{L_{i-1}}\le17\cdot2^{-(1-3\delta)(j-i)}\frac{a_j}{L_{j-1}},
+\]
+and the sum over $i<j$ is at most $20a_j/L_{j-1}$.
+
+\emph{Type (T1).} The $m$-th gap $\mu'$ of generation $j$ to the left (or right) of $\ell$ has distance at least $(m-1)L_{j-1}+2L_j\ge0.98\,mL_{j-1}$ from $\ell$. By Lemma~\ref{lem:Ugroups}(b) the gaps that are connected with $\mu'$ have distance at least $0.9\,mL_{j-1}$ from $\ell$, and their total length is at most $2a_jL_{j-1}$. So all gaps of this type contribute at most $2\sum_m2a_jL_{j-1}(0.9\,mL_{j-1})^{-2}\le9a_j/L_{j-1}$.
+
+\emph{Type (T2).} Let $D=\dist(\ell,\mu'')$. Then $D>r_{ij}$ and $D\ge L_j$. By Lemma~\ref{lem:Ugroups}(b) each point of $\mu$ has distance at most $r_{ip}+|\mu'|+3\rho_p$ from $\mu''$. Here $r_{ip}\le2^{-3/16}r_{ij}\le0.88D$ and $|\mu'|+3\rho_p\le4\rho_j\le4Ac_0L_{j-1}\le0.01D$. So $\dist(\ell,\mu)\ge0.1D\ge0.04L_{j-1}$. For fixed $\mu''$ the total length of all these $\mu$ is, by Lemma~\ref{lem:Ugroups}(a) and~(b), at most
+\[
+\sum_{p>j}\frac{6r_{ip}}{L_{p-1}}\cdot2a_pL_{p-1}\le12a_jr_{ij}\sum_{n\ge1}2^{-3n/16}\le90a_jr_{ij} .
+\]
+So they contribute at most $9000a_jr_{ij}D^{-2}$. If $\mu''$ is the central gap of generation $i$, this is at most $9000a_j/r_{ij}\le9000\cdot2^{-\frac34(j-i)}a_j/\rho_j$ by (P3), and the sum over $i<j$ is at most $Ca_j/\rho_j$. As $r_{ij}\le Ac_02^{-(j-i)/4}L_{i-1}$, the other $\mu''$ of generation $i$ give at most
+\[
+2\sum_{m\ge1}\frac{9000\,a_jAc_02^{-(j-i)/4}L_{i-1}}{(0.45\,m\,2^{-\delta(j-i)}L_{i-1})^2}\le CAc_02^{-(\frac14-2\delta)(j-i)}\frac{a_j}{L_{i-1}},
+\]
+and the sum over $i<j$ is at most $CAc_0a_j/L_{j-1}$. By \eqref{eq:Uaux} all contributions together are at most $C/(AM_j\rho_j)$.
+\end{proof}

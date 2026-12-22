@@ -1,0 +1,765 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Arbitrarily large finite growth of high Sobolev norms for the quintic nonlinear Schr\"odinger equation on the circle},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\sB}{\mathsf{B}}
+\newcommand{\sE}{\mathsf{E}}
+\newcommand{\sK}{\mathsf{K}}
+\newcommand{\sN}{\mathsf{N}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\sU}{\mathsf{U}}
+\newcommand{\sV}{\mathsf{V}}
+\newcommand{\sX}{\mathsf{X}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\vrh}{\varrho}
+\newcommand{\hc}{\hat c}
+\newcommand{\he}{\hat e}
+\newcommand{\lb}{\langle}
+\newcommand{\rb}{\rangle}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title[Growth of high Sobolev norms for the quintic NLS on the circle]{Arbitrarily large finite growth of high Sobolev norms\\ for the quintic nonlinear Schr\"odinger equation\\ on the circle}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 35Q55; Secondary 35B34, 35B35, 37K55}
+\keywords{nonlinear Schr\"odinger equation, growth of Sobolev norms, energy transfer, resonances of degree six, virial identity}
+
+\begin{abstract}
+We consider the equation $iu_t+u_{xx}=\vphi(|u|^2)u$ on the circle, where $\vphi$ is real analytic near $0$, $\vphi'(0)=0$ and $\vphi''(0)\ne0$. The main example is the quintic equation, defocusing or focusing. Let $\sigma>3$. We prove that for all $0<\delta\le1\le K$ there is a trigonometric polynomial with $H^\sigma$ norm at most $\delta$ whose solution has $H^\sigma$ norm at least $K$ at some later time. For every fixed $A>1$ and all small $\eps$ there are data of size at most $\eps$ whose $H^\sigma$ norm grows to $A\eps$ within the time $C\eps^{-4}$, where $C$ depends on $A$. The exponent $4$ is optimal. The data are special. They can be chosen odd or even. On the two-dimensional torus the first statement is known for all $\sigma>1$, for the defocusing cubic equation by Colliander, Keel, Staffilani, Takaoka and Tao and for the defocusing quintic equation by Haus and Procesi. On the circle such growth was known for large data (Kuksin) and, from small data, for a nonlinearity that was constructed for this purpose (Bourgain). In our solutions almost all of the mass stays on finitely many low modes. A much smaller amplitude moves to higher and higher frequencies along a chain of resonances of degree six, like a free quantum particle on a finite path. We do not obtain a solution with an unbounded norm, and we give no bound for the time in terms of $\delta$ and $K$. We have no result for $1<\sigma\le3$, and none for equations with a cubic term, $\vphi'(0)\ne0$. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question and the theorem}\label{subsec:theorem}
+Let $\T=\R/2\pi\Z$. For a function $u=\sum_{n\in\Z}u_ne^{inx}$ on $\T$ and $\sigma\ge0$ let
+\[
+\|u\|_{H^\sigma}^2=\sum_{n\in\Z}(1+n^2)^\sigma|u_n|^2 .
+\]
+We consider the equation
+\begin{equation}\label{eq:nls}
+iu_t+u_{xx}=\vphi(|u|^2)u,\qquad x\in\T,
+\end{equation}
+where $\vphi$ is a real-valued function that is real analytic in a neighbourhood of $0\in\R$ and satisfies
+\begin{equation}\label{eq:phi}
+\vphi'(0)=0,\qquad\vphi''(0)\ne0 .
+\end{equation}
+The main example is $\vphi(y)=\pm y^2$, the quintic equation $iu_t+u_{xx}=\pm|u|^4u$, defocusing or focusing.
+
+If the norm $\|u(t)\|_{H^\sigma}$ with $\sigma>1$ becomes large while mass and energy stay bounded, then energy has moved to high frequencies. Does this happen? In a survey of 2002 Bourgain considers defocusing equations with periodic boundary conditions in dimension one, two and three, among them equations on the circle with an arbitrary power. After a theorem on global well-posedness he states the problem: ``True growth of Sobolev norms for $s>1$?'' He remarks that growth like a power of the time is possible for certain nonlinear wave equations in dimension one, which contain a selfadjoint multiplier, and he adds: ``No such examples are known for NLSs'' \cite[Section~9]{Bou02}. For the defocusing cubic equation on the two-dimensional torus Colliander, Keel, Staffilani, Takaoka and Tao \cite{CKSTT10} proved that for every $\sigma>1$ the $H^\sigma$ norm of a solution can grow from an arbitrarily small value to an arbitrarily large one. Haus and Procesi \cite[Theorem~1.1]{HP15} proved the same for the defocusing quintic equation on $\T^2$. For the quintic equation on the circle, growth of high Sobolev norms by any factor was known for \emph{large} data, whose size depends on the factor (Kuksin, see Section~\ref{subsec:known}). We prove a theorem for small data in $H^\sigma$.
+
+\begin{theorem}\label{thm:main}
+Let $\sigma>3$, and let $\vphi$ be as in \eqref{eq:phi}.
+\begin{enumerate}
+\item[(i)] For all $0<\delta\le1\le K$ there are a trigonometric polynomial $u_0$ and a time $T>0$ such that the solution $u$ of \eqref{eq:nls} with $u(0)=u_0$ exists on $[0,T]$ and
+\[
+\|u_0\|_{H^\sigma}\le\delta,\qquad\|u(T)\|_{H^\sigma}\ge K .
+\]
+\item[(ii)] For every $A>1$ there are $C,\eps_0>0$, which depend only on $\vphi$, $\sigma$ and $A$, such that for every $0<\eps<\eps_0$ there are a trigonometric polynomial $u_0$ and a time $0<T\le C\eps^{-4}$ such that the solution $u$ of \eqref{eq:nls} with $u(0)=u_0$ exists on $[0,T]$ and
+\[
+\|u_0\|_{H^\sigma}\le\eps,\qquad\|u(T)\|_{H^\sigma}\ge A\eps .
+\]
+\end{enumerate}
+In both parts $u_0$ can be chosen odd, and it can also be chosen even.
+\end{theorem}
+
+\emph{What is not proved.} The theorem gives no solution with an unbounded $H^\sigma$ norm. The solution in (i) depends on $\delta$ and $K$, and we know nothing about it after the time $T$. There is no rate for the growth in time: we give no bound for $T$ in terms of $\delta$ and $K$, and we do not say how $C$ in (ii) depends on $A$. In particular the theorem gives no example of growth like a power of the time. Bourgain's remark is about such examples. We have no result for $1<\sigma\le3$, and none for equations with a cubic term, that is, with $\vphi'(0)\ne0$. The obstacles are described in Section~\ref{sec:remarks}.
+
+We add some comments.
+
+\emph{Solutions.} By a solution on $[0,T]$ we mean a solution whose Fourier coefficients are absolutely summable and depend continuously on $t$ in the norm of $\ell^1$; see Section~\ref{subsec:local}. It is unique, and it is smooth in $x$, because $u_0$ is a trigonometric polynomial.
+
+\emph{The data.} Our data have $3J$ low modes with equal coefficients and one mode at a higher frequency, whose coefficient is smaller by the factor $\frac1{40J}$. (For odd and for even data there are also the negatives of these modes.) The low modes keep almost all of the mass. Only the small part moves, to frequencies that are larger than the first one by a factor of order $A^{1/\sigma}$, where $A=K/\delta$ in (i). So the high frequency is already present in the data, and the theorem does not describe a cascade that starts from low modes alone.
+
+\emph{Boundary conditions.} An odd solution satisfies $u(t,0)=u(t,\pi)=0$, and an even one satisfies $u_x(t,0)=u_x(t,\pi)=0$. So the theorem also holds for \eqref{eq:nls} on $[0,\pi]$ with Dirichlet and with Neumann conditions, if the norms are defined by the coefficients of the sine and the cosine series.
+
+\emph{The time $\eps^{-4}$ is optimal.} We may assume that $\vphi(0)=0$ (Section~\ref{sec:approx}). Since $H^\sigma(\T)$ is an algebra, $\|\vphi(|u|^2)u\|_{H^\sigma}\le C\|u\|_{H^\sigma}^5$ for small $u$. If $\|u_0\|_{H^\sigma}\le\eps$ and $\|u\|_{H^\sigma}\le A\eps$ on $[0,t]$, then Duhamel's formula gives $\|u(t)\|_{H^\sigma}\le\eps+CtA^5\eps^5$. So for every $A>1$ there is $c>0$ such that for all small $\eps$ \emph{all} data of size at most $\eps$ stay below $A\eps$ up to the time $c\,\eps^{-4}$.
+
+\emph{Other norms.} In (i) one can also achieve that $\sum_n|u_n(t)|\le\kappa$ for $0\le t\le T$, with any prescribed $\kappa>0$. So $|u(t,x)|$ stays small during the whole time, and the growth of the $H^\sigma$ norm comes only from high frequencies.
+
+\emph{The condition \eqref{eq:phi}.} For the cubic equation, $\vphi(y)=\pm y$, there is no such growth. This equation is completely integrable, and its conservation laws bound the $H^\sigma$ norms with integers $\sigma\ge1$ for all times; see \cite[Section~1]{CKSTT10}. In the defocusing case this holds for all real $\sigma\ge1$ \cite[Corollary~1.1]{KST17}. In Section~\ref{sec:remarks} we come back to equations with a cubic term.
+
+\subsection{What is known}\label{subsec:known}
+\emph{Dimension two.} The proof in \cite{CKSTT10} rests on resonances of the cubic equation, which are rectangles in $\Z^2$. The frequencies are arranged in generations. The common amplitudes $b_1,\dots,b_N$ of the generations satisfy the ``toy model''
+\[
+-i\dot b_j=-|b_j|^2b_j+2\,\bar b_j\,(b_{j-1}^2+b_{j+1}^2),
+\]
+and there are orbits for which almost all of the mass moves from one generation to the next, close to heteroclinic connections between periodic orbits. Guardia and Kaloshin \cite[Theorem~1]{GK15} estimated the time: they found solutions whose $H^\sigma$ norm grows by a factor $\mathcal K$ within the time $\mathcal K^c$. These data can be chosen small in $L^2$, but it is not claimed that they are small in $H^\sigma$. For growth from $\delta$ to $K$ in $H^\sigma$ the bound for the time is $\exp((K/\delta)^c)$ \cite[Theorem~0.1]{GK17}. Haus and Procesi \cite{HP15} treated the quintic equation, and Guardia, Haus and Procesi \cite[Theorem~1.4]{GHP16} treated defocusing equations with an analytic nonlinearity $\vphi(|u|^2)u$, with the same bound for the time. In these papers, too, rectangles are the building blocks. For the cubic equation there are also growing solutions that start close to quasi-periodic solutions which depend on one variable only \cite{GHHMP23}.
+
+\emph{Dimension one: negative evidence.} In dimension one there are no non-degenerate rectangles. The quintic equation has other resonant sets which exist there, for example six different frequencies with $k_1+k_2+k_3=k_4+k_5+k_6$ and $k_1^2+k_2^2+k_3^2=k_4^2+k_5^2+k_6^2$, or four frequencies with $k_1+2k_2=2k_3+k_4$ and $k_1^2+2k_2^2=2k_3^2+k_4^2$. Haus and Procesi studied these two types and found that ``there is no orbit transferring all the energy from some modes to others'' \cite[Section~1.2 and Appendix~C]{HP15}. They add that if one could prove diffusion in a toy model built with such sets, ``or other resonant sets that exist already in one dimension'', ``then one could hope to prove the same type of result for some one-dimensional (non-cubic) NLS'' \cite[Section~1.3]{HP15}. Guardia, Haus and Procesi consider sets which are unions of many resonances of order $k>2$ and contain no other simple resonances. Then ``one is left with a small perturbation of an action preserving system, having again two periodic orbits but no heteroclinic connection between them. While clearly this does not in any way constitute a proof, it gives some interesting negative evidence about the possibility of extending these results to the NLS on the circle'' \cite[Section~1]{GHP16}. In \cite[Section~1]{HP17} the difficulty is that ``even if it is still true that unstable solutions exist one is not able to prove full energy transfer''.
+
+Our proof is not covered by this evidence, for two reasons. The part of the solution that moves has a very small amplitude: if the low modes have amplitude $1$, then it is $\eta=\frac1{40J}$, where $J$ is the length of a chain of resonances. So its motion is almost linear. And no full transfer of mass from one generation to the next is needed: a fixed background of low modes keeps almost all of the mass. The price is the restriction $\sigma>3$, which makes the contribution of the background to the $H^\sigma$ norm small.
+
+\emph{The quintic equation on the circle.} Gr\'ebert and Thomann \cite[Theorems~1.3 and~1.4]{GT12} constructed solutions that exchange energy between the four modes $n,n+k,n+3k,n+4k$. The growth of the $H^\sigma$ norm which they allow ``is bounded by $c^s$ for some constant $c$'' \cite[Section~1]{GT12} (here $s=\sigma$). In Theorem~\ref{thm:main} the number $\sigma$ is fixed and the factor is arbitrary. Haus and Thomann \cite[Section~1.2]{HT13} found superpositions of arbitrarily many solutions of this kind, but ``there is no energy transfer between two different resonant clusters'', and in their example the $H^s$ norm ``is almost preserved''. Haus and Procesi \cite[Theorem~1.1]{HP17} found quasi-periodic solutions near the solutions with four modes. Takaoka studied similar exchanges between four modes for a derivative nonlinear Schr\"odinger equation \cite[Theorem~1.1]{Tak17}, and between four groups of neighbouring modes for the quintic equation on a long circle \cite[Theorem~1.2]{Tak20}.
+
+\emph{Upper bounds.} For the defocusing quintic equation on the circle and for all $\sigma>1$ and $\kappa>0$ one has
+\[
+\|u(t)\|_{H^\sigma}\le C\,(1+|t|)^{\frac{\sigma-1}2+\kappa},
+\]
+where $C$ depends on $\sigma$, $\kappa$ and $u(0)$. This is due to Bourgain \cite{Bou04}; see \cite[Section~1]{CKO12}. For higher powers see \cite[Theorem~1.2]{CKO12} and \cite[Theorem~1.2]{BPTV25}, and for earlier bounds \cite{Sta97,Soh11}.
+
+\emph{Large data.} Kuksin considered the defocusing equation $-iw_t=-h\Delta w+|w|^{2p}w$ with an integer $p\ge1$ and a small dispersion $h>0$, for odd periodic functions in dimension one, two and three. For $p=2$ in dimension one this is the quintic equation on the circle. Let $\|w\|_{L^2}\ge1$ and $m\ge2$. Within a time of order $h^{-1/3}$ the $C^m$ norm of $w$ becomes at least as large as a negative power of $h$ \cite[Theorem~9.1]{Kuk06}. For $m\ge4$ the same is true for mean values of the $H^m$ norm over long time intervals \cite[Theorem~9.3]{Kuk06}; see also \cite{Kuk97}. The function $h^{-1/(2p)}w(t/h,x)$ solves the equation with $h=1$. So this is growth by any factor for large data, and the size of the data depends on the factor; see also \cite[Section~1]{CKSTT10}. The cubic equation on the circle is included, and for this equation part (i) of Theorem~\ref{thm:main} is false, as we saw above.
+
+\emph{Norms of negative order.} For every $s<0$ the $H^s$ norm of a solution of the quintic equation on the circle can grow from an arbitrarily small value to an arbitrarily large one, for both signs and in an arbitrarily short time \cite[Theorem~1.1]{CK17}, \cite[Theorem~1.1]{Kis19}. There mass moves from high to low frequencies, and the $L^2$ norm of the data is large. So this is different from growth of $H^\sigma$ norms with $\sigma>0$.
+
+\emph{Constructed equations on the circle.} Bourgain \cite[Proposition~3 and Corollary~2]{Bou95} constructed a Hamiltonian equation $-iu_t=-u_{xx}+\Gamma(u)$ on the circle with a ``smooth and local'' nonlinear term $\Gamma(u)$ and with the following property: for a fixed number $s_0$, for all $s>0$ and for all $\delta>0$, the solutions with $\|u(0)\|_{H^s}<\delta$ do not stay in a bounded subset of $H^{s_0}$; see also \cite[Proposition~4.5]{Bou94}. The term $\Gamma(u)$ is real-valued, so it is not of the form $\vphi(|u|^2)u$. It is an infinite sum of small and rapidly oscillating terms, which are chosen for this purpose. For a wave equation with a cubic nonlinearity and a ``spectrally defined Laplacian'' Bourgain constructed solutions with divergent Sobolev norms \cite{Bou96}; see \cite[Section~1]{CKSTT10}.
+
+\emph{Other equations on the circle.} For the half-wave equation $iu_t-|D|u=|u|^2u$ G\'erard and Grellier \cite[Corollary~1]{GG12} found for every $\sigma>1$ a sequence of data that tends to zero and for which the $H^\sigma$ norm grows by factors that tend to infinity. This is an analogue of part (ii) of Theorem~\ref{thm:main}. The equation is not dispersive, and the proof uses the integrable cubic Szeg\H{o} equation. For the Schr\"odinger equation with a convolution potential and the nonlinearity $\cos(Nx)|u|^2u$, where the potential and $N$ depend on $\delta$ and $K$, growth from $\delta$ to $K$ was proved by Giuliani \cite[Theorem~2.3]{Giu21}, who also studied wave equations. For quasilinear equations it was proved by Maspero and Murgante \cite[Theorem~1.1]{MM26}, for $u_t=-i|D|^\alpha u+|u|^2u_x$ with $0<\alpha<1$, and by Langella, Maspero, Murgante and Terracina \cite[Theorem~1.1]{LMMT26}, for gravity water waves with constant vorticity. In the solutions of \cite{MM26} most of the mass stays on the two modes $\pm1$. These modes generate a transport operator which moves a much smaller part of the solution to high frequencies, and the growth is proved with a positive commutator. Our proof has the same structure, but the mechanism is different: equation \eqref{eq:nls} is semilinear, and we use exact resonances. For linear Schr\"odinger equations with a time-periodic potential Maspero \cite{Mas22} deduced growth of Sobolev norms from a Mourre estimate, that is, from the positivity of a commutator, for a resonant average of the potential.
+
+\subsection{The idea of the proof}\label{subsec:idea}
+Consider the quintic equation $iu_t+u_{xx}=|u|^4u$. The functions $V_n=e^{in^2t}u_n$ satisfy
+\[
+i\dot V_n=\sum_{n_1+n_2+n_3=n_1'+n_2'+n}e^{i\Omega t}\,V_{n_1}V_{n_2}V_{n_3}\bar V_{n_1'}\bar V_{n_2'},\qquad\Omega=n^2+n_1'^2+n_2'^2-n_1^2-n_2^2-n_3^2 .
+\]
+For small solutions and long times the terms with $\Omega\ne0$ average out. The terms with $\Omega=0$ correspond to two triples of integers with the same sum and the same sum of squares. As in \cite{CKSTT10,HP15} we look for a finite set of modes which is closed under these resonances and on which the resonant system is simple.
+
+\emph{One resonance.} We use resonances of the form
+\[
+M'+g+g=M+\alpha+\beta,\qquad M'^2+g^2+g^2=M^2+\alpha^2+\beta^2,
+\]
+where $M$ and $M'$ are high frequencies and $\alpha,\beta,g$ are low ones. An example is $g=0$, $M=n^2+n$, $\alpha=n+1$, $\beta=-n$, $M'=n^2+n+1$. Suppose that the three low modes have amplitude $1$ and that $M$ and $M'$ have small amplitudes $z$ and $z'$. To the first order in $z,z'$ the resonant system says that
+\[
+i\dot z=cz+6z',\qquad i\dot z'=cz'+6z
+\]
+with the same real constant $c$ in both equations. So the small amplitude moves from $M$ to $M'$ with a rate of order one. The low modes are needed for this, but they are not used up.
+
+\emph{A chain of resonances.} Let $M_0<M_1<\dots<M_J$ be high frequencies such that $M_{r-1}$ and $M_r$ are connected by a resonance with its own low modes $\alpha_r,\beta_r,g_r$. If all $3J$ low modes have amplitude $1$, then the small amplitudes $z_0,\dots,z_J$ of the high modes satisfy, up to an error,
+\[
+i\dot z_j=cz_j+6\,(z_{j-1}+z_{j+1})\qquad(0\le j\le J,\ z_{-1}=z_{J+1}=0) .
+\]
+This is the Schr\"odinger equation of a free particle on the path $\{0,\dots,J\}$. In contrast to the toy model above it is linear. If the particle starts at the point $0$, then its distance from $0$ grows proportionally to the time. So after a time of order $J$ a fixed part of the mass $\eta^2:=\sum_j|z_j|^2$ is found on modes $M_j$ with $j\ge cJ$. See Figure~\ref{fig:chain}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth,x=2.35cm,y=1.15cm,
+  high/.style={circle,draw,minimum size=10.5mm,inner sep=0pt,font=\small},
+  low/.style={rectangle,rounded corners=2pt,draw,inner sep=3pt,font=\small}]
+\node[high] (m0) at (0,0) {$M_0$};
+\node[high] (m1) at (1,0) {$M_1$};
+\node[high] (m2) at (2,0) {$M_2$};
+\node (dd) at (3,0) {$\cdots$};
+\node[high] (m3) at (4,0) {$M_{J-1}$};
+\node[high] (m4) at (5,0) {$M_J$};
+\draw[<->] (m0)--(m1); \draw[<->] (m1)--(m2); \draw[<->] (m2)--(dd); \draw[<->] (dd)--(m3); \draw[<->] (m3)--(m4);
+\node[low] (l1) at (0.5,-1.25) {$\alpha_1,\beta_1,g_1$};
+\node[low] (l2) at (1.5,-1.25) {$\alpha_2,\beta_2,g_2$};
+\node (l3) at (3,-1.25) {$\cdots$};
+\node[low] (l4) at (4.5,-1.25) {$\alpha_J,\beta_J,g_J$};
+\draw[densely dotted] (l1)--(0.5,0); \draw[densely dotted] (l2)--(1.5,0); \draw[densely dotted] (l4)--(4.5,0);
+\node[anchor=west,font=\small] at (5.45,0) {total mass $\eta^2$};
+\node[anchor=west,font=\small] at (5.45,-1.25) {amplitude $1$};
+\end{tikzpicture}
+\caption{The chain. The $r$-th link is the resonance $M_r+g_r+g_r=M_{r-1}+\alpha_r+\beta_r$. The small amplitude moves in the upper row. The low modes in the lower row are an almost fixed background.}
+\label{fig:chain}
+\end{figure}
+
+\emph{The sizes.} Up to a common factor, which makes all frequencies integers, we can take $M_0=1$, $\alpha_r\approx\frac1R$, $\beta_r\approx-\frac1R$ and $g_r\approx0$ with a large integer $R$. Then $M_r^2-M_{r-1}^2\approx\frac2{R^2}$. If $J$ is a large multiple of $R^2$, then $M_J$ is as large as we like, and the $H^\sigma$ norm of the high part grows by a large factor. The energy for this comes from the low modes, which dominate in the $H^1$ norm. But their contribution to the square of the $H^\sigma$ norm is at most of the order $JR^{-2\sigma}$, and for large $\sigma$ this is less than the contribution $\eta^2$ of the high part at the beginning. So we need $JR^{-2\sigma}\lesssim\eta^2$. On the other hand, $\eta$ must not be too large. The transport changes the squares of the low amplitudes by amounts up to $2\eta^2$. Since the total mass is about $3J$, this changes the frequencies of the low modes by amounts of the order $J\eta^2$, and these changes should not destroy the resonances during the time $J$. This leads to $\eta\lesssim\frac1J$. As $J$ is of the order $R^2$, both conditions together say that $R^{-2\sigma}\lesssim R^{-6}$. This is why we assume $\sigma>3$.
+
+\emph{What has to be proved.} First, the set of all modes $M_j,\alpha_r,\beta_r,g_r$ has to be closed under resonances, and it must not contain resonances other than those of the chain. For this we use a chain with $2J$ free parameters and choose a generic rational point (Section~\ref{sec:chains}). Second, the low modes have to keep their amplitudes. This follows from conservation laws. If $T_r=\sum_{j\ge r}|z_j|^2$ is the mass beyond the $r$-th link of the chain, then the amplitudes $A_r,B_r,G_r$ of the modes $\alpha_r,\beta_r,g_r$ satisfy for all times
+\[
+|A_r|^2=|B_r|^2=1-T_r,\qquad|G_r|^2=1+2T_r .
+\]
+Third, the coefficients of the hopping equation are only nearly constant, so the transport needs a robust proof. We use a virial identity: as long as $t\le J/80$, the second derivative of $\sum_jj^2|z_j|^2$ is at least $64\,\eta^2$ (Section~\ref{sec:system}). Finally, \eqref{eq:nls} is approximated by the resonant system in a standard way, with low modes of a small amplitude $\vrh$ and on the time scale $\vrh^{-4}$ (Section~\ref{sec:approx}). This gives part (ii) of the theorem. For part (i) we replace $x$ by $kx$ with a large integer $k$. This makes the $H^\sigma$ norm of the data as large as $\delta$ even if $\vrh$ is very small, and the error estimates do not depend on $k$ (Section~\ref{sec:proof}).
+
+\subsection{What seems to be new}\label{subsec:new}
+Growth of a high Sobolev norm by any factor is not new for the quintic equation on the circle if large data are allowed. As far as we know, the following is new: for a fixed equation $iu_t+u_{xx}=\vphi(|u|^2)u$ on the circle, growth of a Sobolev norm of positive order by any prescribed factor from data that are \emph{small} in this norm, and the bound $C\eps^{-4}$ for the time in part (ii). We did not find a result of this kind in the searches that we made (22 December 2026). These searches did not cover all papers that cite \cite{CKSTT10}, and we know \cite{Bou96}, \cite{Bou00}, \cite{Bou04} and \cite{Kuk97} only through abstracts and through other papers. For a specially constructed nonlinear term $\Gamma(u)$ there is the result of Bourgain \cite{Bou95} described above.
+
+The ingredients of the proof are known: resonances of degree six in dimension one \cite{GT12,HP15}, finite sets of modes that are closed under resonances and are chosen generically \cite{CKSTT10,HP15}, the approximation by the resonant system, and positive commutators \cite{Mas22,MM26}. What seems to be new is their combination: each link of the chain has its own low modes, which serve as an almost fixed background, and only a small amplitude moves. So the transport is almost a linear problem, and no heteroclinic orbits are needed.
+
+Chains of resonances with low modes of equal amplitude were used before in the companion paper \cite{SAD}, for analytic and Gevrey norms. There the length of the chain is fixed. A very small part of the mass at the end of the chain is enough, because the weights in the norm are exponential, and this part is found by an expansion for short times. For Sobolev norms the chain has to be long, and a fixed part of the mass has to travel far. For this we need an estimate for the transport that is uniform in the length of the chain.
+
+\section{Chains of resonances}\label{sec:chains}
+
+\subsection{One resonance and a chain}\label{subsec:chain}
+A \emph{relation} consists of two triples of integers, the \emph{left entries} $n_1,n_2,n_3$ and the \emph{right entries} $n_1',n_2',n_3'$, with
+\begin{equation}\label{eq:relation}
+n_1+n_2+n_3=n_1'+n_2'+n_3',\qquad n_1^2+n_2^2+n_3^2=n_1'^2+n_2'^2+n_3'^2 .
+\end{equation}
+The relation is \emph{trivial} if the right entries are a permutation of the left ones. The equations \eqref{eq:relation} make sense for real numbers, and they do not change if the same number is added to all six entries.
+
+We look for solutions of \eqref{eq:relation} with left entries $M',g,g$ and right entries $M,\alpha,\beta$. Put $P=M-g$, $a=\alpha-g$ and $b=\beta-g$. After subtracting $g$ from all entries we see that \eqref{eq:relation} is equivalent to $M'=M+a+b$ and $(P+a+b)^2=P^2+a^2+b^2$. The second equation says that $ab=-P(a+b)$, or $(a+P)(b+P)=P^2$. A rational parametrization of this curve is $a=\frac P{\xi-1}$, $b=-\frac P\xi$. This leads to the following definition.
+
+Let $J\ge1$. We use $2J$ variables $\xi_1,g_1,\dots,\xi_J,g_J$. Put $M_0=1$ and for $1\le r\le J$
+\begin{equation}\label{eq:chain}
+\begin{gathered}
+P_r=M_{r-1}-g_r,\qquad a_r=\frac{P_r}{\xi_r-1},\qquad b_r=-\frac{P_r}{\xi_r},\\
+M_r=M_{r-1}+a_r+b_r,\qquad\alpha_r=g_r+a_r,\qquad\beta_r=g_r+b_r .
+\end{gathered}
+\end{equation}
+These are rational functions of the variables. The functions with index $r$ depend only on the variables with index at most $r$. The function $M_{r-1}$ does not depend on $\xi_r$ and $g_r$, so $P_r$ is not identically zero. All denominators are products of powers of $\xi_1,\dots,\xi_J$ and $\xi_1-1,\dots,\xi_J-1$. We have $a_r+b_r=\frac{P_r}{\xi_r(\xi_r-1)}$ and therefore
+\begin{equation}\label{eq:ab}
+a_rb_r=-P_r(a_r+b_r) .
+\end{equation}
+Hence
+\[
+M_r^2-M_{r-1}^2=2M_{r-1}(a_r+b_r)+(a_r+b_r)^2=2(M_{r-1}-P_r)(a_r+b_r)+a_r^2+b_r^2=2g_r(a_r+b_r)+a_r^2+b_r^2,
+\]
+and the right-hand side is equal to $\alpha_r^2+\beta_r^2-2g_r^2$. So for $1\le r\le J$
+\begin{equation}\label{eq:link}
+M_r+2g_r=M_{r-1}+\alpha_r+\beta_r,\qquad M_r^2+2g_r^2=M_{r-1}^2+\alpha_r^2+\beta_r^2,
+\end{equation}
+and for $0\le j\le J$
+\begin{equation}\label{eq:sums}
+M_j=1+\sum_{r=1}^j(\alpha_r+\beta_r-2g_r),\qquad M_j^2=1+\sum_{r=1}^j(\alpha_r^2+\beta_r^2-2g_r^2) .
+\end{equation}
+
+\subsection{Linear relations}\label{subsec:linear}
+Let $\cL$ be the set of the $4J+1$ labels $M_0,\dots,M_J$ and $\alpha_r,\beta_r,g_r$ $(1\le r\le J)$. For $\ell\in\cL$ let $f_\ell$ be the function with this name. For $c=(c_\ell)\in\R^\cL$ put
+\[
+s_r(c)=\sum_{j=r}^Jc_{M_j}\quad(0\le r\le J)
+\]
+and for $1\le r\le J$
+\[
+\hc_{\alpha_r}=c_{\alpha_r}+s_r(c),\qquad\hc_{\beta_r}=c_{\beta_r}+s_r(c),\qquad\hc_{g_r}=c_{g_r}-2s_r(c) .
+\]
+These are the coefficients which one obtains when the functions $M_j$ and $M_j^2$ are eliminated: by \eqref{eq:sums}
+\begin{equation}\label{eq:reduced}
+\sum_\ell c_\ell f_\ell^m=s_0(c)+\sum_{r=1}^J\bigl(\hc_{\alpha_r}\alpha_r^m+\hc_{\beta_r}\beta_r^m+\hc_{g_r}g_r^m\bigr)\qquad(m=0,1,2),
+\end{equation}
+where the zeroth power is $1$.
+
+\begin{lemma}\label{lem:independent}
+The $3J+1$ functions $1,\alpha_r,\beta_r,g_r$ $(1\le r\le J)$ are linearly independent over $\R$, and so are the $3J+1$ functions $1,\alpha_r^2,\beta_r^2,g_r^2$. Hence, if $\sum_\ell c_\ell f_\ell=0$ identically or $\sum_\ell c_\ell f_\ell^2=0$ identically, then
+\begin{equation}\label{eq:zero}
+s_0(c)=0,\qquad\hc_{\alpha_r}=\hc_{\beta_r}=\hc_{g_r}=0\quad(1\le r\le J),\qquad\sum_\ell c_\ell=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that there is a non-trivial linear relation between the functions of one of the two families. The function $1$ cannot be the only one with a non-zero coefficient. Let $i$ be the largest index $r$ that occurs with a non-zero coefficient. We consider the functions as functions of $\xi_i$. Since $P_i$ does not depend on $\xi_i$ and is not identically zero, $\alpha_i=g_i+\frac{P_i}{\xi_i-1}$ has a simple pole at $\xi_i=1$ and $\alpha_i^2$ has a pole of order two there. In the same way $\beta_i=g_i-\frac{P_i}{\xi_i}$ and $\beta_i^2$ have poles at $\xi_i=0$. Apart from this, all functions in the relation are regular at both points. So the coefficients of $\alpha_i,\beta_i$ (of $\alpha_i^2,\beta_i^2$) vanish. Then $g_i$ (or $g_i^2$) is a linear combination of functions that do not depend on the variable $g_i$. This is a contradiction. The second statement follows from \eqref{eq:reduced}.
+\end{proof}
+
+For $1\le r\le J$ let $w^{(r)}\in\Z^\cL$ be the vector that belongs to the $r$-th link \eqref{eq:link}: its components are $1$ at $M_r$, $2$ at $g_r$, $-1$ at $M_{r-1},\alpha_r,\beta_r$, and $0$ at all other labels.
+
+\begin{lemma}\label{lem:six}
+Let $c\in\Z^\cL$ satisfy \eqref{eq:zero} and let $c\ne0$. Then $\sum_\ell|c_\ell|\ge6$, and equality holds only if $c=w^{(r)}$ or $c=-w^{(r)}$ for some $r$.
+\end{lemma}
+
+\begin{proof}
+Write $s_r=s_r(c)$ and $s_{J+1}=0$. By \eqref{eq:zero} $s_0=0$, $c_{\alpha_r}=c_{\beta_r}=-s_r$ and $c_{g_r}=2s_r$ for $1\le r\le J$, and $c_{M_j}=s_j-s_{j+1}$ for $0\le j\le J$. So the $s_r$ are integers, they do not all vanish, and
+\[
+\sum_\ell|c_\ell|=4\sum_{r=1}^J|s_r|+\sum_{j=0}^J|s_j-s_{j+1}|\ge4\sum_{r=1}^J|s_r|+2\max_r|s_r|\ge6 .
+\]
+Equality is possible only if $\sum_r|s_r|=1$. Then $s_r=\pm1$ for one $r$, the other $s_{r'}$ vanish, and $c=\pm w^{(r)}$.
+\end{proof}
+
+The next lemma is the reason why the chain is closed under resonances.
+
+\begin{lemma}\label{lem:squares}
+Let $c,e\in\R^\cL$, $\sum_\ell c_\ell=1$, and suppose that
+\begin{equation}\label{eq:square}
+\Bigl(\sum_\ell e_\ell f_\ell\Bigr)^2=\sum_\ell c_\ell f_\ell^2\qquad\text{identically.}
+\end{equation}
+Then there is a label $\ell_*\in\cL$ such that $\sum_\ell e_\ell f_\ell=f_{\ell_*}$ identically or $\sum_\ell e_\ell f_\ell=-f_{\ell_*}$ identically. If $e=c$, then the sign is $+$.
+\end{lemma}
+
+\begin{proof}
+Let $S=\sum_\ell e_\ell f_\ell$.
+
+\emph{Step 1: $S=pf_{\ell_*}$ for some number $p$ and some label $\ell_*$.} If all numbers $\he_{\alpha_r},\he_{\beta_r},\he_{g_r},\hc_{\alpha_r},\hc_{\beta_r},\hc_{g_r}$ vanish, then $S=s_0(e)=s_0(e)M_0$ by \eqref{eq:reduced}. Otherwise let $i$ be the largest index $r$ for which one of these six numbers is not zero. We write
+\[
+(p,p',p'')=(\he_{\alpha_i},\he_{\beta_i},\he_{g_i}),\qquad(q,q',q'')=(\hc_{\alpha_i},\hc_{\beta_i},\hc_{g_i}),
+\]
+and $a,b,g,P$ for $a_i,b_i,g_i,P_i$. Put
+\begin{gather*}
+Q=s_0(e)+\sum_{r<i}(\he_{\alpha_r}\alpha_r+\he_{\beta_r}\beta_r+\he_{g_r}g_r),\qquad D=s_0(c)+\sum_{r<i}(\hc_{\alpha_r}\alpha_r^2+\hc_{\beta_r}\beta_r^2+\hc_{g_r}g_r^2),\\
+L=Q+(p+p'+p'')\,g .
+\end{gather*}
+The functions $Q$ and $D$ do not depend on $\xi_i$ and $g_i$. Since $\alpha_i=g+a$ and $\beta_i=g+b$, \eqref{eq:square} is the identity
+\begin{equation}\label{eq:squareid}
+(L+pa+p'b)^2=D+(q+q'+q'')\,g^2+2g\,(qa+q'b)+qa^2+q'b^2 .
+\end{equation}
+As functions of $\xi_i$, $a$ has only a simple pole at $1$, $b$ has only a simple pole at $0$, and $L,D,g,P$ are constant. The poles of order two in \eqref{eq:squareid} give $q=p^2$ and $q'=p'^2$. By \eqref{eq:ab} $2pp'ab=-2pp'P(a+b)$. So the rest of \eqref{eq:squareid} is
+\[
+2p\,(L-p'P-pg)\,a+2p'\,(L-pP-p'g)\,b+L^2-D-(q+q'+q'')\,g^2=0 .
+\]
+Since $1,a,b$ are linearly independent as functions of $\xi_i$, we get
+\begin{equation}\label{eq:three}
+p\,(L-p'P-pg)=0,\qquad p'\,(L-pP-p'g)=0,\qquad L^2=D+(q+q'+q'')\,g^2 .
+\end{equation}
+There are four cases.
+\begin{itemize}
+\item \emph{$p\ne0$ and $p'\ne0$.} Then $L=p'P+pg=pP+p'g$, so $(p'-p)(P-g)=0$. Since $P-g=M_{i-1}-2g_i$ is not identically zero, $p'=p$ and $L=p(P+g)=pM_{i-1}$. Hence $S=L+p(a+b)=pM_i$.
+\item \emph{$p\ne0$ and $p'=0$.} Then $L=pg$ and $S=L+pa=p\,\alpha_i$.
+\item \emph{$p=0$ and $p'\ne0$.} In the same way $S=p'\beta_i$.
+\item \emph{$p=p'=0$.} Then $q=q'=0$, $L=Q+p''g_i$ and $L^2=D+q''g_i^2$. We compare the powers of $g_i$ and get $p''^2=q''$ and $2Qp''=0$. By the choice of $i$, $p''$ and $q''$ do not both vanish. So $p''\ne0$, $Q=0$ and $S=p''g_i$.
+\end{itemize}
+
+\emph{Step 2: $p=\pm1$.} We have $\sum_\ell c_\ell f_\ell^2=S^2=p^2f_{\ell_*}^2$. We apply Lemma~\ref{lem:independent} to the vector $c-p^2\delta_{\ell_*}$, where $\delta_{\ell_*}$ is the unit vector of the label $\ell_*$, and obtain $p^2=\sum_\ell c_\ell=1$. If $e=c$, then $\sum_\ell c_\ell f_\ell=pf_{\ell_*}$. In this case Lemma~\ref{lem:independent}, applied to $c-p\,\delta_{\ell_*}$, gives $p=\sum_\ell c_\ell=1$.
+\end{proof}
+
+\subsection{Integer modes}\label{subsec:integers}
+If we insert rational numbers for the variables and multiply all values by a common denominator, we obtain integers.
+
+\begin{lemma}\label{lem:generic}
+There is a polynomial $F\ne0$ in the variables $\xi_1,g_1,\dots,\xi_J,g_J$ such that the following holds at every rational point with $\xi_1,\dots,\xi_J>1$ and $F\ne0$. The $8J+2$ numbers $f_\ell$, $-f_\ell$ $(\ell\in\cL)$ are pairwise different. Let $d\ge1$ be an integer such that all numbers $df_\ell$ are integers, let $\Lambda=\{df_\ell:\ell\in\cL\}$, and let $\Lambda_*=\Lambda$ or $\Lambda_*=\Lambda\cup(-\Lambda)$. Then:
+\begin{enumerate}
+\item[(C1)] If five of the six entries of a relation are in $\Lambda_*$, then so is the sixth.
+\item[(C2)] If all entries of a relation are in $\Lambda_*$, then either the relation is trivial, or there are $r\in\{1,\dots,J\}$ and a sign $\theta\in\{1,-1\}$ such that one of its two triples is a permutation of $\theta d\,(M_r,g_r,g_r)$ and the other one is a permutation of $\theta d\,(M_{r-1},\alpha_r,\beta_r)$. If $\Lambda_*=\Lambda$, then $\theta=1$. Conversely, all these are relations.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\xi_1,\dots,\xi_J>1$ the denominators of the functions $f_\ell$ do not vanish. We consider the following functions:
+\begin{enumerate}
+\item[(a)] $f_\ell-f_{\ell'}$ for $\ell\ne\ell'$, and $f_\ell+f_{\ell'}$ for all $\ell,\ell'$;
+\item[(b)] $\bigl(\sum_\ell e_\ell f_\ell\bigr)^2-\sum_\ell c_\ell f_\ell^2$ for all $c,e\in\Z^\cL$ with $\sum_\ell c_\ell=1$, $\sum_\ell|c_\ell|\le5$ and $\sum_\ell|e_\ell|\le5$;
+\item[(c)] $\sum_\ell e_\ell f_\ell$ and $\sum_\ell c_\ell f_\ell^2$ for all $c,e\in\Z^\cL$ with $\sum_\ell|c_\ell|\le6$ and $\sum_\ell|e_\ell|\le6$.
+\end{enumerate}
+These are finitely many functions. Let $F$ be the product of the numerators of those functions that are not identically zero. The functions in (a) are not identically zero. For $f_\ell-f_{\ell'}$ this follows from Lemmas~\ref{lem:independent} and~\ref{lem:six}, because the vector of the coefficients is not zero and the sum of their absolute values is $2$. For $f_\ell+f_{\ell'}$ it follows from Lemma~\ref{lem:independent}, because the sum of the coefficients is $2\ne0$.
+
+Fix a rational point with $\xi_1,\dots,\xi_J>1$ and $F\ne0$. At this point a function from the list vanishes only if it is identically zero. By (a) the numbers $\pm f_\ell$ are pairwise different. So every element of $\Lambda_*$ is equal to $\theta df_\ell$ for a unique label $\ell$ and a unique sign $\theta$.
+
+\emph{Proof of} (C1). A relation remains a relation if its two triples are exchanged or if one of them is permuted. So we may assume that $n_3'$ is the sixth entry. For $\ell\in\cL$ let $c_\ell$ be the number of left entries with label $\ell$ minus the number of entries with label $\ell$ among $n_1',n_2'$. Let $e_\ell$ be defined in the same way, but with each entry counted with its sign $\theta$. Then $\sum_\ell c_\ell=3-2=1$, $\sum_\ell|c_\ell|\le5$ and $\sum_\ell|e_\ell|\le5$, and \eqref{eq:relation} says that
+\[
+n_3'=d\sum_\ell e_\ell f_\ell,\qquad n_3'^2=d^2\sum_\ell c_\ell f_\ell^2 .
+\]
+So the function in (b) that belongs to $c,e$ vanishes at our point. Hence it is identically zero, and by Lemma~\ref{lem:squares} $n_3'=\pm df_{\ell_*}$ for some label $\ell_*$. If $\Lambda_*=\Lambda$, then all signs are $+$, so $e=c$ and $n_3'=df_{\ell_*}$. In both cases $n_3'\in\Lambda_*$.
+
+\emph{Proof of} (C2). For $\theta=\pm1$ and $\ell\in\cL$ let $v^\theta_\ell$ be the number of left entries equal to $\theta df_\ell$ minus the number of right entries equal to $\theta df_\ell$. Put $c=v^++v^-$ and $e=v^+-v^-$. By \eqref{eq:relation} $\sum_\ell e_\ell f_\ell=0$ and $\sum_\ell c_\ell f_\ell^2=0$ at our point. These functions belong to (c), so they vanish identically. By Lemma~\ref{lem:independent} both $c$ and $e$ satisfy \eqref{eq:zero}. This is a system of linear equations, so $v^+=\frac12(c+e)$ and $v^-=\frac12(c-e)$ satisfy it, too. They are integer vectors, and $\sum_\ell|v^+_\ell|+\sum_\ell|v^-_\ell|\le6$. By Lemma~\ref{lem:six} there are two possibilities. If $v^+=v^-=0$, then the relation is trivial. Otherwise exactly one of the two vectors is not zero, say $v^\theta$, and $v^\theta=\pm w^{(r)}$ for some $r$. In this case $\sum_\ell|v^\theta_\ell|=6$, so all six entries have the sign $\theta$ and no number occurs on both sides. The left triple is given by the positive part of $v^\theta$ and the right triple by the negative part. This is the assertion. If $\Lambda_*=\Lambda$, then $v^-=0$ and $\theta=1$. The converse is \eqref{eq:link}.
+\end{proof}
+
+\begin{lemma}\label{lem:sizes}
+For all integers $J,R\ge1$ there is a rational point as in Lemma~\textup{\ref{lem:generic}} at which
+\begin{equation}\label{eq:sizes}
+|\alpha_r|,|\beta_r|,|g_r|\le\frac2R\quad(1\le r\le J),\qquad M_j>0,\quad M_j^2\ge1+\frac j{2R^2}\quad(0\le j\le J) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider first the point that is defined recursively by $g_r=0$ and $\xi_r=1+RM_{r-1}$. At this point $P_r=M_{r-1}$ and
+\[
+\alpha_r=a_r=\frac1R,\qquad\beta_r=b_r=-\frac{M_{r-1}}{1+RM_{r-1}}\in\Bigl(-\frac1R,0\Bigr),\qquad M_r=M_{r-1}+\frac1{R\,(1+RM_{r-1})} .
+\]
+So $M_J>\dots>M_0=1$ and $\xi_r>1$. By \eqref{eq:link} $M_r^2=M_{r-1}^2+\alpha_r^2+\beta_r^2>M_{r-1}^2+\frac1{R^2}$, hence $M_j^2\ge1+\frac j{R^2}$. For $r\ge1$ and $j\ge1$ all inequalities in \eqref{eq:sizes} are strict at this point. Since all functions are continuous there, the inequalities remain true in a neighbourhood. The zero set of the polynomial $F\ne0$ is closed and has no interior points. So the neighbourhood contains a rational point with $F\ne0$.
+\end{proof}
+
+\section{The resonant system on a chain}\label{sec:system}
+
+\subsection{The equations}\label{subsec:equations}
+We write $\|v\|_1=\sum_n|v_n|$ for the norm of $\ell^1(\Z)$. For $v=(v_n)\in\ell^1(\Z)$ let
+\begin{equation}\label{eq:R}
+\cR(v)_n=\sum v_{n_1}v_{n_2}v_{n_3}\bar v_{n_1'}\bar v_{n_2'}\qquad(n\in\Z),
+\end{equation}
+where the sum is over all $(n_1,n_2,n_3,n_1',n_2')\in\Z^5$ such that $n_1,n_2,n_3$ and $n_1',n_2',n$ are the two triples of a relation. We have $\|\cR(v)\|_1\le\|v\|_1^5$. For real $\mu\ne0$ we consider the \emph{resonant system}
+\begin{equation}\label{eq:system}
+i\dot v=\mu\,\cR(v) .
+\end{equation}
+
+Fix $J\ge1$, a rational point as in Lemma~\ref{lem:generic}, $d$ and $\Lambda$. We treat two cases at the same time.
+\begin{itemize}
+\item \emph{General data:} $\nu=1$ and $\Lambda_*=\Lambda$.
+\item \emph{Even or odd data:} $\nu=2$ and $\Lambda_*=\Lambda\cup(-\Lambda)$. In this case we consider only sequences with $v_{-n}=\kappa v_n$ for all $n$, where $\kappa=1$ for even and $\kappa=-1$ for odd data.
+\end{itemize}
+If $v$ is supported in $\Lambda_*$, then so is $\cR(v)$, by (C1). Relations are invariant under $n\mapsto-n$. So if $v_{-n}=\kappa v_n$ for all $n$, then $\cR(v)_{-n}=\kappa^5\cR(v)_n=\kappa\,\cR(v)_n$. This shows that \eqref{eq:system} is an ordinary differential equation on the finite-dimensional space of the sequences just described. Its unknowns are
+\begin{equation}\label{eq:unknowns}
+z_j=v_{dM_j}\quad(0\le j\le J),\qquad A_r=v_{d\alpha_r},\quad B_r=v_{d\beta_r},\quad G_r=v_{dg_r}\quad(1\le r\le J) .
+\end{equation}
+Put
+\[
+\Gamma_r=A_rB_r\bar G_r^{\,2}\quad(1\le r\le J),\qquad\Gamma_0=\Gamma_{J+1}=0,\qquad z_{-1}=z_{J+1}=0,
+\]
+\[
+p_1=\sum_{n\in\Lambda_*}|v_n|^2,\qquad p_2=\sum_{n\in\Lambda_*}|v_n|^4,\qquad\omega(y)=6p_1^2-3p_2-6p_1|y|^2+4|y|^4\quad(y\in\C) .
+\]
+
+\begin{lemma}\label{lem:equations}
+If $v$ is supported in $\Lambda_*$ (and $v_{-n}=\kappa v_n$ in the case $\nu=2$), then
+\begin{equation}\label{eq:components}
+\begin{aligned}
+\cR(v)_{dM_j}&=\omega(z_j)z_j+6\,\Gamma_jz_{j-1}+6\,\bar\Gamma_{j+1}z_{j+1},\\
+\cR(v)_{d\alpha_r}&=\omega(A_r)A_r+6\,z_r\bar z_{r-1}G_r^2\bar B_r,\\
+\cR(v)_{d\beta_r}&=\omega(B_r)B_r+6\,z_r\bar z_{r-1}G_r^2\bar A_r,\\
+\cR(v)_{dg_r}&=\omega(G_r)G_r+12\,\bar z_rz_{r-1}A_rB_r\bar G_r .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $n\in\Lambda$. We count the terms in \eqref{eq:R}.
+
+\emph{Non-trivial relations.} Since $n\in\Lambda$ and $n\notin-\Lambda$, the sign in (C2) is $\theta=1$. Let $n=dM_j$. If the right triple is a permutation of $d(M_j,g_j,g_j)$, then $j\ge1$ and $n_1'=n_2'=dg_j$, and there are $6$ possibilities for the left triple, the permutations of $d(M_{j-1},\alpha_j,\beta_j)$. If the right triple is a permutation of $d(M_j,\alpha_{j+1},\beta_{j+1})$, then $j<J$, there are $2$ possibilities for $(n_1',n_2')$ and $3$ possibilities for the left triple, the permutations of $d(M_{j+1},g_{j+1},g_{j+1})$. This gives the second and the third term in the first line. For $n=d\alpha_r$ there are $2$ possibilities for $(n_1',n_2')$, the orderings of $d(M_{r-1},\beta_r)$, and $3$ possibilities for the left triple. The case $n=d\beta_r$ is the same. For $n=dg_r$ there are $2$ possibilities for $(n_1',n_2')$, the orderings of $d(M_r,g_r)$, and $6$ possibilities for the left triple.
+
+\emph{Trivial relations.} Here the left triple is a permutation of $(n_1',n_2',n)$. Put $I_m=|v_m|^2$. All terms are multiples of $v_n$. If $n,m,m'$ are different, then the set $\{n,m,m'\}$ contributes the factor $6\cdot2\,I_mI_{m'}$. For $m\ne n$ the triple $n,m,m$ contributes $3I_m^2$ and the triple $n,n,m$ contributes $3\cdot2\,I_nI_m$. The triple $n,n,n$ contributes $I_n^2$. With $p=p_1-I_n$ and $p'=p_2-I_n^2$ the sum of all contributions is
+\[
+6(p^2-p')+3p'+6I_np+I_n^2=6p_1^2-3p_2-6p_1I_n+4I_n^2=\omega(v_n) .\qedhere
+\]
+\end{proof}
+
+\subsection{Transport along the chain}\label{subsec:transport}
+We start with amplitude $1$ on all low modes and with a small amplitude $\eta$ on the first high mode.
+
+\begin{proposition}\label{prop:transport}
+Let $\mu=1$, $J\ge5$ and $0<\eta\le\frac1{40J}$. Let $v$ be the solution of \eqref{eq:system} with
+\begin{equation}\label{eq:initial}
+A_r(0)=B_r(0)=G_r(0)=1\quad(1\le r\le J),\qquad z_0(0)=\eta,\qquad z_j(0)=0\quad(1\le j\le J) .
+\end{equation}
+It exists for all times, $\sum_{j=0}^J|z_j(t)|^2=\eta^2$ for all $t$, and at the time $t_*=\frac J{80}$
+\begin{equation}\label{eq:transport}
+\sum_{j=0}^Jj\,|z_j(t_*)|^2\ge\frac J{200}\,\eta^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Note that $\eta^2\le\frac1{40000}$ and $J^2\eta^2\le\frac1{1600}$.
+
+\emph{Step 1: conservation laws.} If $i\dot y=\omega y+f$ with a real function $\omega$, then $\frac d{dt}|y|^2=2\im(\bar yf)$. Put $Y_r=12\im(\Gamma_rz_{r-1}\bar z_r)$ for $1\le r\le J$ and $Y_0=Y_{J+1}=0$. By \eqref{eq:components}
+\[
+\tfrac d{dt}|z_j|^2=Y_j-Y_{j+1},\qquad\tfrac d{dt}|A_r|^2=\tfrac d{dt}|B_r|^2=-Y_r,\qquad\tfrac d{dt}|G_r|^2=2Y_r .
+\]
+Let $T_r=\sum_{j\ge r}|z_j|^2$ for $1\le r\le J+1$, so that $T_{J+1}=0$. Then $\dot T_r=Y_r$ and $T_r(0)=0$ for $1\le r\le J$. Hence for all times
+\begin{equation}\label{eq:conservation}
+\sum_{j=0}^J|z_j|^2=\eta^2,\qquad|A_r|^2=|B_r|^2=1-T_r,\qquad|G_r|^2=1+2T_r,\qquad0\le T_r\le\eta^2,
+\end{equation}
+and $p_1=\nu(3J+\eta^2)$ is constant. In particular the solution is bounded, and it exists for all times. Moreover $|\Gamma_r|=h(T_r)$ with $h(T)=(1-T)(1+2T)=1+T-2T^2$. For $0\le T\le\frac14$ we have $0\le h'(T)=1-4T\le1$ and $1\le h(T)\le1+T$. So
+\begin{equation}\label{eq:gamma}
+1\le|\Gamma_r|\le1+\eta^2\qquad(1\le r\le J) .
+\end{equation}
+
+\emph{Step 2: the variation of $\Gamma_r$.} Let $\varpi(I)=4I^2-6p_1I$, so that $\omega(y)=6p_1^2-3p_2+\varpi(|y|^2)$. From \eqref{eq:components} and \eqref{eq:conservation} we get
+\[
+\dot\Gamma_r=2i\bigl(\varpi(1+2T_r)-\varpi(1-T_r)\bigr)\Gamma_r+iz_r\bar z_{r-1}\bigl(24|A_r|^2|B_r|^2|G_r|^2-6|G_r|^4(|A_r|^2+|B_r|^2)\bigr) .
+\]
+Since $\varpi(I)-\varpi(I')=(I-I')\bigl(4(I+I')-6p_1\bigr)$ and $0\le4(2+T_r)\le6p_1$, the modulus of the first term is at most $2\cdot3T_r\cdot6p_1|\Gamma_r|$. The last bracket is equal to
+\[
+24(1-T_r)^2(1+2T_r)-12(1+2T_r)^2(1-T_r)=12\,h(T_r)\bigl(2(1-T_r)-(1+2T_r)\bigr)=12\,h(T_r)h'(T_r),
+\]
+and $|z_r\bar z_{r-1}|\le\frac12\eta^2$. With $p_1\le6J+2\eta^2$ and $J\ge5$ it follows that
+\begin{equation}\label{eq:gammadot}
+|\dot\Gamma_r|\le(36p_1+6)(1+\eta^2)\,\eta^2\le218\,J\eta^2 .
+\end{equation}
+
+\emph{Step 3: the operators.} On $\C^{J+1}$ with the inner product $\lb y,z\rb=\sum_{j=0}^J\bar y_jz_j$ we consider the matrices
+\begin{gather*}
+(\sS z)_j=\bar\Gamma_{j+1}z_{j+1},\qquad(\sS^*z)_j=\Gamma_jz_{j-1},\qquad(\sX z)_j=jz_j,\\
+\sK=6(\sS+\sS^*),\qquad\sV=6i(\sS-\sS^*),\qquad\sE=\diag\bigl(\varpi(|z_0(t)|^2),\dots,\varpi(|z_J(t)|^2)\bigr) .
+\end{gather*}
+$\sS^*$ is the adjoint of $\sS$, and $\sK,\sV,\sX,\sE$ are Hermitian. One can think of $\sX$ as the position, of $\sK$ as the kinetic energy and of $\sV$ as the velocity. By \eqref{eq:components} the vector $z=(z_0,\dots,z_J)$ satisfies
+\begin{equation}\label{eq:hopping}
+i\dot z=(\omega_c+\sE+\sK)\,z,\qquad\omega_c=6p_1^2-3p_2\in\R .
+\end{equation}
+So for every $C^1$ family $\sB(t)$ of Hermitian matrices
+\begin{equation}\label{eq:heisenberg}
+\tfrac d{dt}\lb z,\sB z\rb=\bigl\lb z,\bigl(i[\sE+\sK,\sB]+\dot{\sB}\bigr)z\bigr\rb .
+\end{equation}
+\emph{Bounds.} By \eqref{eq:gamma} $\|\sS\|=\max_r|\Gamma_r|\le1+\eta^2$, so $\|\sK\|,\|\sV\|\le12(1+\eta^2)\le12.01$. By \eqref{eq:gammadot} $\|\dot{\sK}\|,\|\dot{\sV}\|\le12\cdot218J\eta^2=2616J\eta^2$. For $0\le I\le\eta^2$ we have $|\varpi(I)|\le6p_1I$, so $\|\sE\|\le6p_1\eta^2\le36.01J\eta^2$.
+
+\emph{Commutators.} We have $[\sS,\sX]=\sS$ and $[\sS^*,\sX]=-\sS^*$, so
+\begin{equation}\label{eq:KX}
+i[\sK,\sX]=\sV .
+\end{equation}
+The matrices $\sS\sS^*$ and $\sS^*\sS$ are diagonal with the entries $|\Gamma_{j+1}|^2$ and $|\Gamma_j|^2$ $(0\le j\le J)$. So
+\begin{gather}
+i[\sK,\sV]=-36\,[\sS+\sS^*,\sS-\sS^*]=72\,[\sS,\sS^*]=72\diag\bigl(|\Gamma_{j+1}|^2-|\Gamma_j|^2\bigr),\label{eq:KV}\\
+\sV^2+\sK^2=36\bigl((\sS+\sS^*)^2-(\sS-\sS^*)^2\bigr)=72\,(\sS\sS^*+\sS^*\sS)=72\diag\bigl(|\Gamma_{j+1}|^2+|\Gamma_j|^2\bigr)\ge72 .\label{eq:VK}
+\end{gather}
+The last inequality follows from \eqref{eq:gamma}, because for every $0\le j\le J$ at least one of the numbers $j,j+1$ is in $\{1,\dots,J\}$.
+
+\emph{Step 4: the virial identity.} Let
+\[
+\cX(t)=\lb z,\sX^2z\rb=\sum_{j=0}^Jj^2|z_j(t)|^2 .
+\]
+Since $\sE$ commutes with $\sX$, \eqref{eq:heisenberg} and \eqref{eq:KX} give $\cX'=\lb z,(\sX\sV+\sV\sX)z\rb$ and
+\begin{equation}\label{eq:virial}
+\cX''=\bigl\lb z,\bigl(2\sV^2+\sX\,i[\sK,\sV]+i[\sK,\sV]\,\sX+\sX\sN+\sN\sX\bigr)z\bigr\rb,\qquad\sN=i[\sE,\sV]+\dot{\sV} .
+\end{equation}
+We estimate the terms from below for $0\le t\le t_*=\frac J{80}$.
+
+(a) By \eqref{eq:VK} $\lb z,\sV^2z\rb\ge72\eta^2-\|\sK z\|^2$. At $t=0$ the vector $\sK z$ has the entry $6\eta$ at $j=1$ and is zero elsewhere, so $\|\sK z(0)\|^2=36\eta^2$. By \eqref{eq:heisenberg} with $\sB=\sK^2$
+\[
+\Bigl|\tfrac d{dt}\|\sK z\|^2\Bigr|\le\bigl(2\|\sE\|\|\sK\|^2+2\|\sK\|\|\dot{\sK}\|\bigr)\eta^2\le(2\cdot36.01\cdot144.25+2\cdot12.01\cdot2616)\,J\eta^4\le73300\,J\eta^4 .
+\]
+So $\|\sK z\|^2\le36\eta^2+73300\,J\eta^4t_*\le36\eta^2+917\,J^2\eta^4$ and
+\[
+2\lb z,\sV^2z\rb\ge72\eta^2-1834\,J^2\eta^4 .
+\]
+
+(b) By \eqref{eq:KV} the second and the third term in \eqref{eq:virial} together are $144\sum_jj\bigl(|\Gamma_{j+1}|^2-|\Gamma_j|^2\bigr)|z_j|^2$. For $1\le j\le J-1$
+\[
+\bigl||\Gamma_{j+1}|^2-|\Gamma_j|^2\bigr|=\bigl|h(T_{j+1})^2-h(T_j)^2\bigr|\le2(1+\eta^2)\,|T_{j+1}-T_j|=2(1+\eta^2)|z_j|^2\le2.01\,\eta^2 .
+\]
+So these $j$ contribute at least $-144\cdot2.01\,J\eta^4\ge-290\,J\eta^4\ge-58\,J^2\eta^4$. The term with $j=J$ is equal to $-144\,J|\Gamma_J|^2|z_J|^2\ge-145\,J|z_J|^2$.
+
+(c) The amplitude $z_J$ is very small up to the time $t_*$. Let $\sU(t)=\exp\bigl(-i\int_0^t(\omega_c+\sE)\,dt'\bigr)$, a diagonal unitary matrix, and $y=\sU^{-1}z$. Then $i\dot y=\tilde{\sK}y$ with $\tilde{\sK}=\sU^{-1}\sK\sU$. We have $\|\tilde{\sK}\|\le12.01$, and only the entries of $\tilde{\sK}$ next to the diagonal are not zero. Consider the Picard series
+\[
+y(t)=\sum_{n\ge0}(-i)^n\int_{t>t_1>\dots>t_n>0}\tilde{\sK}(t_1)\cdots\tilde{\sK}(t_n)\,z(0)\,dt_n\cdots dt_1 .
+\]
+Since $z(0)$ is supported at $j=0$, the terms with $n<J$ have no component at $j=J$. We use $n!\ge(n/e)^n$ and $12.01\,e\,t_*\le0.4081\,J$ and get for $0\le t\le t_*$
+\[
+|z_J(t)|=|y_J(t)|\le\eta\sum_{n\ge J}\frac{(12.01\,t_*)^n}{n!}\le\eta\sum_{n\ge J}\Bigl(\frac{0.4081\,J}n\Bigr)^n\le\eta\,\frac{0.4081^J}{1-0.4081} .
+\]
+Hence $145\,J|z_J|^2\le145\cdot2.855\cdot J\cdot0.1666^J\eta^2\le0.3\,\eta^2$. For $J=5$ the coefficient is less than $0.27$, and $J\cdot0.1666^J$ decreases for $J\ge5$.
+
+(d) The matrix $\sN$ is Hermitian, and
+\[
+\|\sN\|\le2\|\sE\|\|\sV\|+\|\dot{\sV}\|\le(2\cdot36.01\cdot12.01+2616)\,J\eta^2\le3481\,J\eta^2 .
+\]
+So the last two terms in \eqref{eq:virial} are at least $-2\|\sX z\|\|\sN\|\|z\|\ge-2\cdot J\eta\cdot3481J\eta^2\cdot\eta=-6962\,J^2\eta^4$.
+
+Altogether, since $J^2\eta^2\le\frac1{1600}$, we have for $0\le t\le t_*$
+\[
+\cX''\ge72\eta^2-(1834+58+6962)\,J^2\eta^4-0.3\,\eta^2\ge72\eta^2-5.6\,\eta^2-0.3\,\eta^2\ge64\,\eta^2 .
+\]
+Since $\sX z(0)=0$, we have $\cX(0)=0$ and $\cX'(0)=2\re\lb\sX z(0),\sV z(0)\rb=0$. So $\cX(t_*)\ge32\,\eta^2t_*^2=\frac{J^2\eta^2}{200}$. Finally, $j^2\le Jj$ gives $\sum_jj|z_j(t_*)|^2\ge\frac1J\cX(t_*)\ge\frac{J\eta^2}{200}$.
+\end{proof}
+
+\subsection{Other values of \texorpdfstring{$\mu$}{mu}}\label{subsec:mu}
+Let $v$ be the solution in Proposition~\ref{prop:transport}. We have $\cR(\bar v)=\overline{\cR(v)}$. So for real $\mu\ne0$ the function
+\[
+v^{(\mu)}(\tau)=v(\mu\tau)\ \text{ if }\mu>0,\qquad v^{(\mu)}(\tau)=\overline{v(|\mu|\tau)}\ \text{ if }\mu<0,
+\]
+is the solution of \eqref{eq:system} with this $\mu$ and with the same real initial values \eqref{eq:initial}. Hence \eqref{eq:transport} holds for $v^{(\mu)}$ at the time
+\begin{equation}\label{eq:taustar}
+\tau_*=\frac J{80\,|\mu|} .
+\end{equation}
+
+\section{Approximation by the resonant system}\label{sec:approx}
+
+If we replace $u$ by $e^{i\vphi(0)t}u$, then $\vphi$ is replaced by $\vphi-\vphi(0)$. So we may assume that $\vphi(0)=0$. Then
+\begin{equation}\label{eq:mu}
+\vphi(y)=\mu y^2+\sum_{j\ge3}\vphi_jy^j,\qquad\mu=\tfrac12\vphi''(0)\ne0 .
+\end{equation}
+We fix $r_\vphi\in(0,1]$ with $\sum_{j\ge3}|\vphi_j|(2r_\vphi)^{2j}<\infty$. For a function $U$ on $\T$ let $\|U\|_1=\sum_m|U_m|$ be the $\ell^1$ norm of its Fourier coefficients. We have $\|UW\|_1\le\|U\|_1\|W\|_1$.
+
+\subsection{Dilation and local theory}\label{subsec:local}
+Let $k\ge1$ be an integer. If $U$ solves
+\begin{equation}\label{eq:dilated}
+iU_t+k^2U_{xx}=\vphi(|U|^2)U,\qquad x\in\T,
+\end{equation}
+then $u(t,x)=U(t,kx)$ solves \eqref{eq:nls}. We have $u_{km}=U_m$, and the other coefficients of $u$ vanish.
+
+The linear group of \eqref{eq:dilated} is isometric in $\ell^1$, and the nonlinearity $\sum_j\vphi_j|U|^{2j}U$ is Lipschitz continuous on the ball $\|U\|_1\le r_\vphi$. So for $\|U(0)\|_1<\frac12r_\vphi$ Duhamel's formula has a unique solution that is continuous in $t$ with values in $\ell^1$, and it can be continued as long as $\|U(t)\|_1<\frac12r_\vphi$.
+
+If $U(0)$ is a trigonometric polynomial, then $\sum_m(1+|m|)^\sigma|U_m(t)|$ is bounded on every compact interval on which the solution exists with $\|U(t)\|_1<\frac12r_\vphi$, for every $\sigma>0$. To see this, let $W\ge1$ and $\lambda_m=\min\{(1+|m|)^\sigma,W\}$. These weights satisfy $\lambda_{m_1+\dots+m_q}\le q^\sigma\sum_i\lambda_{m_i}$, so
+\[
+\sum_m\lambda_m\bigl|(|U|^{2j}U)_m\bigr|\le(2j+1)^{\sigma+1}\|U\|_1^{2j}\sum_m\lambda_m|U_m| .
+\]
+By the choice of $r_\vphi$ these estimates can be summed over $j$. Gronwall's inequality gives a bound for $\sum_m\lambda_m|U_m(t)|$ which does not depend on $W$, and we let $W\to\infty$. Hence the solution is smooth in $x$.
+
+\subsection{The approximation}\label{subsec:approx}
+Let $\mu$ be as in \eqref{eq:mu}.
+
+\begin{proposition}\label{prop:approx}
+Let $v\in C^1([0,\tau_*];\ell^1(\Z))$ be a solution of \eqref{eq:system} with support in a finite set. There are $\vrh_0,C>0$, which depend only on $\vphi$, $\tau_*$ and $\sup\|v\|_1$, such that for all integers $k\ge1$ and all $0<\vrh\le\vrh_0$ the solution $U$ of \eqref{eq:dilated} with $U_m(0)=\vrh\,v_m(0)$ exists on $[0,\vrh^{-4}\tau_*]$ and
+\begin{equation}\label{eq:approx}
+\sum_{m\in\Z}\bigl|U_m(t)-e^{-ik^2m^2t}\vrh\,v_m(\vrh^4t)\bigr|\le C\vrh^3\qquad(0\le t\le\vrh^{-4}\tau_*) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In this proof $C$ denotes constants that depend only on the quantities named in the proposition. Put $V_m(t)=e^{ik^2m^2t}U_m(t)$. By Duhamel's formula $V$ is continuously differentiable with values in $\ell^1$, and
+\[
+iV'=\mu\,\cR(V)+\mu\,\cN(t,V)+\cW(t,V),\qquad\cN(t,V)_m=\sum e^{ik^2\Omega t}\,V_{n_1}V_{n_2}V_{n_3}\bar V_{n_1'}\bar V_{n_2'},
+\]
+where the last sum is over all $(n_1,n_2,n_3,n_1',n_2')\in\Z^5$ with $n_1+n_2+n_3=n_1'+n_2'+m$ and
+\[
+\Omega:=m^2+n_1'^2+n_2'^2-n_1^2-n_2^2-n_3^2\ne0 .
+\]
+The term $\cW$ contains the powers $j\ge3$ in \eqref{eq:mu}, so $\|\cW(t,V)\|_1\le C\|V\|_1^7$ if $\|V\|_1\le r_\vphi$. In particular $\|V'\|_1\le C\|V\|_1^5$. Since $\cR$ is homogeneous of degree five, the function $\tilde v(t)=\vrh\,v(\vrh^4t)$ satisfies $i\tilde v'=\mu\,\cR(\tilde v)$, and $\tilde v(0)=V(0)$.
+
+Let $b=1+\sup\|v\|_1$, and let $[0,T')$ be the largest interval in $[0,\vrh^{-4}\tau_*]$ on which the solution exists and $\|V\|_1<2b\vrh$. We assume that $2b\vrh_0<\frac12r_\vphi$. Let $0\le t<T'$. Then we have the following estimates.
+\begin{itemize}
+\item $\int_0^t\|\cW\|_1\,dt'\le C\vrh^{-4}\vrh^7=C\vrh^3$.
+\item In $\int_0^t\cN\,dt'$ we integrate each term by parts. We have $|k^2\Omega|\ge1$, since $\Omega$ is a non-zero integer. So by the product rule the $\ell^1$ norm of this integral is at most
+\[
+2\sup\|V\|_1^5+5t\,\sup\|V\|_1^4\,\sup\|V'\|_1\le C\vrh^5+C\vrh^{-4}\vrh^9\le C\vrh^5 .
+\]
+\item $\|\cR(V)-\cR(\tilde v)\|_1\le C\vrh^4\|V-\tilde v\|_1$.
+\end{itemize}
+Hence $\|V(t)-\tilde v(t)\|_1\le C\vrh^3+C\vrh^4\int_0^t\|V-\tilde v\|_1\,dt'$. Since $\vrh^4t\le\tau_*$, Gronwall's inequality gives $\|V(t)-\tilde v(t)\|_1\le C\vrh^3$. If $\vrh_0$ is small enough, this implies $\|V(t)\|_1\le(b-1)\vrh+C\vrh^3\le b\vrh$ on $[0,T')$. So the solution can be continued, it exists on the whole interval $[0,\vrh^{-4}\tau_*]$, and the estimate holds there. This is \eqref{eq:approx}.
+\end{proof}
+
+It is important that $\vrh_0$ and $C$ do not depend on $k$.
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+Let $\sigma>3$ and $A\ge1$. We consider one of the three cases of general, even and odd data. All choices in Section~\ref{subsec:choice} depend only on $\vphi$, $\sigma$, $A$ and on the case.
+
+\subsection{The chain}\label{subsec:choice}
+Choose an integer $N\ge1$ with
+\begin{equation}\label{eq:N}
+(1+N)^\sigma\ge2^{\sigma+2}A^2 .
+\end{equation}
+For an integer $R\ge1$ put
+\begin{equation}\label{eq:J}
+J=400NR^2,\qquad\eta=\frac1{40J} .
+\end{equation}
+Then
+\[
+\frac{3J(2/R)^{2\sigma}}{\eta^2}=4800\,J^3\,4^\sigma R^{-2\sigma}=4800\,(400N)^3\,4^\sigma R^{6-2\sigma} .
+\]
+Since $\sigma>3$, we can fix $R$ so large that
+\begin{equation}\label{eq:low}
+3J\Bigl(\frac2R\Bigr)^{2\sigma}\le\eta^2 .
+\end{equation}
+This is the only place where $\sigma>3$ is used. Fix a rational point as in Lemma~\ref{lem:sizes} for these $J,R$, and $d,\Lambda,\Lambda_*,\nu$ as in Section~\ref{subsec:equations}. Let $v$ be the solution of \eqref{eq:system} with $\mu=\frac12\vphi''(0)$ and the initial values \eqref{eq:initial}, and with $v_{-n}=\kappa v_n$ in the case $\nu=2$. Let $\tau_*$ be as in \eqref{eq:taustar} and $z_j=v_{dM_j}(\tau_*)$. By Section~\ref{subsec:mu} the numbers $|z_j|^2/\eta^2$ have the sum $1$ and satisfy \eqref{eq:transport}. We use Jensen's inequality for the convex function $y\mapsto y^\sigma$ and then \eqref{eq:sizes}, \eqref{eq:transport} and \eqref{eq:J}:
+\begin{equation}\label{eq:jensen}
+\begin{aligned}
+\sum_{j=0}^JM_j^{2\sigma}|z_j|^2&\ge\eta^2\Bigl(\sum_{j=0}^JM_j^2\,\frac{|z_j|^2}{\eta^2}\Bigr)^\sigma\ge\eta^2\Bigl(1+\frac1{2R^2}\sum_{j=0}^Jj\,\frac{|z_j|^2}{\eta^2}\Bigr)^\sigma\\
+&\ge\eta^2\Bigl(1+\frac J{400R^2}\Bigr)^\sigma=(1+N)^\sigma\eta^2 .
+\end{aligned}
+\end{equation}
+
+\subsection{The solution and its norms}\label{subsec:norms}
+Let $\vrh_0$ and $C$ be as in Proposition~\ref{prop:approx} for this $v$. For an integer $k\ge1$ and $0<\vrh\le\vrh_0$ let $U$ be the solution in that proposition, and put
+\[
+u(t,x)=U(t,kx),\qquad T=\vrh^{-4}\tau_* .
+\]
+Then $u$ solves \eqref{eq:nls} on $[0,T]$, and $u(0)$ is a trigonometric polynomial. In the case $\nu=2$ it is even if $\kappa=1$ and odd if $\kappa=-1$. For general data
+\[
+u(0,x)=\vrh\Bigl(\eta\,e^{ikdx}+\sum_{r=1}^J\bigl(e^{ikd\alpha_rx}+e^{ikd\beta_rx}+e^{ikdg_rx}\bigr)\Bigr) .
+\]
+
+\emph{The norm at the time $0$.} By Lemma~\ref{lem:generic} the elements of $\Lambda_*$ are non-zero integers, so $1+k^2m^2\le2k^2m^2$ for $m\in\Lambda_*$. By \eqref{eq:sizes} and \eqref{eq:low}
+\begin{align*}
+\|u(0)\|_{H^\sigma}^2&=\vrh^2\sum_{m\in\Lambda_*}(1+k^2m^2)^\sigma|v_m(0)|^2\\
+&\le\nu\,2^\sigma(kd)^{2\sigma}\vrh^2\Bigl(\sum_{r=1}^J\bigl(|\alpha_r|^{2\sigma}+|\beta_r|^{2\sigma}+|g_r|^{2\sigma}\bigr)+\eta^2\Bigr)\le\nu\,2^{\sigma+1}(kd)^{2\sigma}\vrh^2\eta^2 .
+\end{align*}
+So $\|u(0)\|_{H^\sigma}\le\eps$, where
+\begin{equation}\label{eq:eps}
+\eps:=(\nu\,2^{\sigma+1})^{1/2}\,(kd)^\sigma\,\vrh\,\eta .
+\end{equation}
+
+\emph{The norm at the time $T$.} By \eqref{eq:approx}, Minkowski's inequality and \eqref{eq:jensen}
+\[
+\Bigl(\sum_{j=0}^JM_j^{2\sigma}|U_{dM_j}(T)|^2\Bigr)^{1/2}\ge\vrh\Bigl(\sum_{j=0}^JM_j^{2\sigma}|z_j|^2\Bigr)^{1/2}-C'\vrh^3\ge\vrh\,(1+N)^{\sigma/2}\eta-C'\vrh^3,
+\]
+where $C'=C\max_jM_j^\sigma$. There is $\vrh_1\in(0,\vrh_0]$, which does not depend on $k$, such that for $0<\vrh\le\vrh_1$ the right-hand side is at least $2^{-1/2}(1+N)^{\sigma/2}\vrh\,\eta$. In the case $\nu=2$ the modes $-dM_j$ give the same contribution as the modes $dM_j$. So by \eqref{eq:eps} and \eqref{eq:N}
+\begin{equation}\label{eq:final}
+\|u(T)\|_{H^\sigma}^2\ge\nu\,(kd)^{2\sigma}\,\tfrac12(1+N)^\sigma\vrh^2\eta^2=2^{-\sigma-2}(1+N)^\sigma\eps^2\ge A^2\eps^2 .
+\end{equation}
+
+\subsection{Conclusion}\label{subsec:conclusion}
+\emph{Part} (ii). Let $A>1$ and $k=1$. For given small $\eps$ we define $\vrh$ by \eqref{eq:eps}. Then $\vrh\le\vrh_1$, $\|u(0)\|_{H^\sigma}\le\eps$ and $\|u(T)\|_{H^\sigma}\ge A\eps$. The time is $T=\tau_*\vrh^{-4}=C\eps^{-4}$ with $C=\tau_*\,(\nu\,2^{\sigma+1})^2(d^\sigma\eta)^4$.
+
+\emph{Part} (i). Let $A=K/\delta$ and $\eps=\delta$. For $k\ge1$ we define $\vrh$ by \eqref{eq:eps}. Then $\vrh\to0$ as $k\to\infty$, and we choose $k$ so large that $\vrh\le\vrh_1$. Then $\|u(0)\|_{H^\sigma}\le\delta$ and $\|u(T)\|_{H^\sigma}\ge A\delta=K$.
+
+In both parts $\sum_n|u_n(t)|=\|U(t)\|_1\le2b\vrh$ on $[0,T]$ with $b=1+\sup\|v\|_1$, by the proof of Proposition~\ref{prop:approx}. In part (i) this is as small as we like if $k$ is large. This completes the proof of Theorem~\ref{thm:main} and of the comments after it.\qed
+
+\section{Remarks and open questions}\label{sec:remarks}
+
+\emph{The range $1<\sigma\le3$.} In dimension two the theorems of \cite{CKSTT10} and \cite{HP15} hold for all $\sigma>1$. We do not know whether Theorem~\ref{thm:main} is true for $1<\sigma\le3$. The proof uses $\sigma>3$ in \eqref{eq:low}. With $J$ links and low modes of size $1/R$, where $J$ is at least of the order $R^2$, the low modes contribute $JR^{-2\sigma}$ to the square of the norm. This has to be small compared with $\eta^2\le(40J)^{-2}$. The bound for $\eta$ in Proposition~\ref{prop:transport} keeps the change of the frequencies of the low modes small. We do not claim that $\sigma=3$ is a natural limit.
+
+\emph{Unbounded orbits.} The theorem gives growth by any finite factor, and the solution depends on the factor. We do not know whether \eqref{eq:nls} has a solution with $\limsup_{t\to\infty}\|u(t)\|_{H^\sigma}=\infty$. For the cubic equation on $\R\times\T^d$, $d\ge2$, such solutions exist \cite{HPTV15}.
+
+\emph{Rates.} In part (i) we give no bound for the time $T$ in terms of $\delta$ and $K$, and in part (ii) we do not say how $C$ depends on $A$. The reason is that the denominator $d$ comes from a generic choice in Lemma~\ref{lem:sizes}, and we do not control its size. The other numbers are finite but enormous. For $\sigma=4$ and $A=2$ our choices give $N=3$ and $J>10^{18}$. So the theorem is purely qualitative.
+
+\emph{Special data.} The data have $3J+1$ non-zero coefficients (twice as many for even and odd data), and they are special. The theorem says nothing about typical data. For equations with a cubic term, generic small data of size $\eps$ keep their size for times of order $\eps^{-M}$ with any $M$, if $\sigma$ is large \cite{BFG20}; an earlier result is in \cite{Bou00}, see \cite[Section~1]{BFG20}. The proofs use the cubic term.
+
+\emph{Equations with a cubic term.} If $\vphi'(0)\ne0$, then the cubic term changes the frequency of the mode $n$ by $-\vphi'(0)|u_n|^2$, up to a common term. For low modes of equal amplitude $\vrh$ these changes cancel in the resonances \eqref{eq:link}, but the transport of the small amplitude $\vrh\eta$ changes the actions of the low modes by amounts of order $\vrh^2\eta^2$. This detuning must be much smaller than the interaction, which has the strength $\vrh^4$. For fixed $\eta$ and small $\vrh$ this is not the case, so our proof does not work. (For analytic and Gevrey norms $\eta$ can be so small that a cubic term does no harm; see \cite{SAD}.)
+
+\emph{Nonlinearities of higher order.} If $\vphi'(0)=\vphi''(0)=0$ and $\vphi$ is not constant, then the first resonances have a higher degree. The chain of Section~\ref{sec:chains} still gives resonances, but there are more terms in the resonant system. We have not studied this case.
+
+\emph{Tori of higher dimension.} As in \cite[Section~1]{CKSTT10} one can use solutions that depend on fewer variables. Let $\T_\Gamma=\R^m/\Gamma$ be a flat torus and let $\gamma\ne0$ be a vector with $\gamma\cdot x\in2\pi\Z$ for all $x\in\Gamma$. If $w$ solves $iw_s+w_{yy}=|\gamma|^{-2}\vphi(|w|^2)w$ on the circle, then $u(t,x)=w(|\gamma|^2t,\gamma\cdot x)$ solves $iu_t+\Delta u=\vphi(|u|^2)u$ on $\T_\Gamma$. The function $|\gamma|^{-2}\vphi$ satisfies \eqref{eq:phi}, too, and the $H^\sigma$ norms of $u$ and $w$ are equivalent, with constants that depend on $\gamma$ and $\sigma$. So Theorem~\ref{thm:main}(i) holds on every flat torus, rational or irrational. For the defocusing quintic equation on the square torus $\T^2$ the theorem of Haus and Procesi is stronger, since it covers all $\sigma>1$.
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. The paper is unrefereed, and no human has checked the proofs.
+
+\emph{Audits.} Two AI agents, which had no part in finding the proof, audited it independently of each other, with the task to refute it. Both verdicts are ``valid with minor fixes'', and no gap was found. The fixes concern credits and sentences outside the proof, and they are made here. The audits concern an earlier text. Then another AI agent wrote this text and checked every step again.
+
+\emph{Independent proofs.} Two further AI agents found complete proofs of Theorem~\ref{thm:main}. One of them was given only the statement, and the other one the statement and a hint of one sentence.
+
+\emph{Computations.} The identities of Section~\ref{sec:chains}, the statements (C1) and (C2) at more than a thousand rational points with $J\le6$, the equations \eqref{eq:components} for $J\le2$ and the numerical constants in the proof of Proposition~\ref{prop:transport} were tested by exact computation. The proofs do not use these computations.
+
+\emph{Sources.} The papers in the list of references were read at the cited places, with the following exceptions. For \cite{HPTV15} and \cite{Kuk97} we read only the abstract. We cite \cite{Bou96} through \cite{CKSTT10}, \cite{Bou04} through \cite{CKO12}, \cite{Sta97} through \cite{GK15}, and \cite{Bou00} through \cite{BFG20}. The paper \cite{Bou95} was read in the preprint version. If a paper is also on arXiv, then the numbers of theorems and sections are those of the arXiv version.
+
+\begin{thebibliography}{99}
+
+\bibitem[BFG20]{BFG20} J.~Bernier, E.~Faou and B.~Gr\'ebert, \emph{Rational normal forms and stability of small solutions to nonlinear Schr\"odinger equations}, Ann. PDE \textbf{6} (2020), no.~2, Paper No.~14; arXiv:1812.11414.
+
+\bibitem[Bou94]{Bou94} J.~Bourgain, \emph{Harmonic analysis and nonlinear partial differential equations}, Proceedings of the International Congress of Mathematicians, Vol.~1, 2 (Z\"urich, 1994), Birkh\"auser, Basel, 1995, 31--44.
+
+\bibitem[Bou95]{Bou95} J.~Bourgain, \emph{Aspects of long time behaviour of solutions of nonlinear Hamiltonian evolution equations}, Geom. Funct. Anal. \textbf{5} (1995), no.~2, 105--140; preprint IHES/M/94/18.
+
+\bibitem[Bou96]{Bou96} J.~Bourgain, \emph{On the growth in time of higher Sobolev norms of smooth solutions of Hamiltonian PDE}, Internat. Math. Res. Notices \textbf{1996}, no.~6, 277--304.
+
+\bibitem[Bou00]{Bou00} J.~Bourgain, \emph{On diffusion in high-dimensional Hamiltonian systems and PDE}, J. Anal. Math. \textbf{80} (2000), 1--35.
+
+\bibitem[Bou02]{Bou02} J.~Bourgain, \emph{On the global Cauchy problem for the nonlinear Schr\"odinger equation}, Proc. Natl. Acad. Sci. USA \textbf{99} (2002), no.~24, 15262--15268.
+
+\bibitem[Bou04]{Bou04} J.~Bourgain, \emph{Remarks on stability and diffusion in high-dimensional Hamiltonian systems and partial differential equations}, Ergodic Theory Dynam. Systems \textbf{24} (2004), no.~5, 1331--1357.
+
+\bibitem[BPTV25]{BPTV25} D.~Berti, F.~Planchon, N.~Tzvetkov and N.~Visciglia, \emph{New bounds on the high Sobolev norms of the 1D NLS solutions}, J. Differential Equations \textbf{430} (2025), 113202; arXiv:2407.17993.
+
+\bibitem[CK17]{CK17} R.~Carles and T.~Kappeler, \emph{Norm-inflation with infinite loss of regularity for periodic NLS equations in negative Sobolev spaces}, Bull. Soc. Math. France \textbf{145} (2017), no.~4, 623--642; arXiv:1507.04218.
+
+\bibitem[CKO12]{CKO12} J.~Colliander, S.~Kwon and T.~Oh, \emph{A remark on normal forms and the ``upside-down'' $I$-method for periodic NLS: growth of higher Sobolev norms}, J. Anal. Math. \textbf{118} (2012), no.~1, 55--82; arXiv:1010.2501.
+
+\bibitem[CKSTT10]{CKSTT10} J.~Colliander, M.~Keel, G.~Staffilani, H.~Takaoka and T.~Tao, \emph{Transfer of energy to high frequencies in the cubic defocusing nonlinear Schr\"odinger equation}, Invent. Math. \textbf{181} (2010), no.~1, 39--113; arXiv:0808.1742.
+
+\bibitem[GG12]{GG12} P.~G\'erard and S.~Grellier, \emph{Effective integrable dynamics for a certain nonlinear wave equation}, Anal. PDE \textbf{5} (2012), no.~5, 1139--1155; arXiv:1110.5719.
+
+\bibitem[GHHMP23]{GHHMP23} M.~Guardia, Z.~Hani, E.~Haus, A.~Maspero and M.~Procesi, \emph{Strong nonlinear instability and growth of Sobolev norms near quasiperiodic finite gap tori for the 2D cubic NLS equation}, J. Eur. Math. Soc. \textbf{25} (2023), no.~4, 1497--1551; arXiv:1810.03694.
+
+\bibitem[GHP16]{GHP16} M.~Guardia, E.~Haus and M.~Procesi, \emph{Growth of Sobolev norms for the analytic NLS on $\mathbb T^2$}, Adv. Math. \textbf{301} (2016), 615--692; arXiv:1503.02468.
+
+\bibitem[Giu21]{Giu21} F.~Giuliani, \emph{Transfers of energy through fast diffusion channels in some resonant PDEs on the circle}, Discrete Contin. Dyn. Syst. \textbf{41} (2021), no.~11, 5057--5085; arXiv:2009.04228.
+
+\bibitem[GK15]{GK15} M.~Guardia and V.~Kaloshin, \emph{Growth of Sobolev norms in the cubic defocusing nonlinear Schr\"odinger equation}, J. Eur. Math. Soc. \textbf{17} (2015), no.~1, 71--149; arXiv:1205.5188.
+
+\bibitem[GK17]{GK17} M.~Guardia and V.~Kaloshin, \emph{Erratum to ``Growth of Sobolev norms in the cubic defocusing nonlinear Schr\"odinger equation''}, J. Eur. Math. Soc. \textbf{19} (2017), no.~2, 601--602.
+
+\bibitem[GT12]{GT12} B.~Gr\'ebert and L.~Thomann, \emph{Resonant dynamics for the quintic nonlinear Schr\"odinger equation}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{29} (2012), no.~3, 455--477; arXiv:1111.6827.
+
+\bibitem[HP15]{HP15} E.~Haus and M.~Procesi, \emph{Growth of Sobolev norms for the quintic NLS on $\mathbb T^2$}, Anal. PDE \textbf{8} (2015), no.~4, 883--922; arXiv:1405.1538.
+
+\bibitem[HP17]{HP17} E.~Haus and M.~Procesi, \emph{KAM for beating solutions of the quintic NLS}, Comm. Math. Phys. \textbf{354} (2017), no.~3, 1101--1132; arXiv:1609.01684.
+
+\bibitem[HPTV15]{HPTV15} Z.~Hani, B.~Pausader, N.~Tzvetkov and N.~Visciglia, \emph{Modified scattering for the cubic Schr\"odinger equation on product spaces and applications}, Forum Math. Pi \textbf{3} (2015), e4; arXiv:1311.2275.
+
+\bibitem[HT13]{HT13} E.~Haus and L.~Thomann, \emph{Dynamics on resonant clusters for the quintic non linear Schr\"odinger equation}, Dyn. Partial Differ. Equ. \textbf{10} (2013), no.~2, 157--169; arXiv:1210.7291.
+
+\bibitem[Kis19]{Kis19} N.~Kishimoto, \emph{A remark on norm inflation for nonlinear Schr\"odinger equations}, Commun. Pure Appl. Anal. \textbf{18} (2019), no.~3, 1375--1402; arXiv:1806.10066.
+
+\bibitem[KST17]{KST17} T.~Kappeler, B.~Schaad and P.~Topalov, \emph{Scattering-like phenomena of the periodic defocusing NLS equation}, Math. Res. Lett. \textbf{24} (2017), no.~3, 803--826; arXiv:1505.07394.
+
+\bibitem[Kuk97]{Kuk97} S.~B.~Kuksin, \emph{Oscillations in space-periodic nonlinear Schr\"odinger equations}, Geom. Funct. Anal. \textbf{7} (1997), no.~2, 338--363.
+
+\bibitem[Kuk06]{Kuk06} S.~B.~Kuksin, \emph{Hamiltonian PDEs}, with an appendix by D.~Bambusi, Handbook of dynamical systems, Vol.~1B, Elsevier, Amsterdam, 2006, 1087--1133.
+
+\bibitem[LMMT26]{LMMT26} B.~Langella, A.~Maspero, F.~Murgante and S.~Terracina, \emph{Transfer of energy for pure-gravity water waves with constant vorticity}, preprint (2026), arXiv:2604.08343.
+
+\bibitem[Mas22]{Mas22} A.~Maspero, \emph{Growth of Sobolev norms in linear Schr\"odinger equations as a dispersive phenomenon}, Adv. Math. \textbf{411} (2022), 108800; arXiv:2101.09055.
+
+\bibitem[MM26]{MM26} A.~Maspero and F.~Murgante, \emph{One dimensional energy cascades in a fractional quasilinear NLS}, Arch. Ration. Mech. Anal. \textbf{250} (2026), no.~1, Paper No.~3; arXiv:2408.01097.
+
+\bibitem[SAD]{SAD} \emph{Small analytic data for the cubic-quintic nonlinear Schr\"odinger equation on the circle: most, but not all, are stable for a long time}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+
+\bibitem[Soh11]{Soh11} V.~Sohinger, \emph{Bounds on the growth of high Sobolev norms of solutions to nonlinear Schr\"odinger equations on $S^1$}, Differential Integral Equations \textbf{24} (2011), no.~7--8, 653--718; arXiv:1003.5705.
+
+\bibitem[Sta97]{Sta97} G.~Staffilani, \emph{On the growth of high Sobolev norms of solutions for KdV and Schr\"odinger equations}, Duke Math. J. \textbf{86} (1997), no.~1, 109--142.
+
+\bibitem[Tak17]{Tak17} H.~Takaoka, \emph{Energy transfer model for the derivative nonlinear Schr\"odinger equations on the torus}, Discrete Contin. Dyn. Syst. \textbf{37} (2017), no.~11, 5819--5841; arXiv:1603.01947.
+
+\bibitem[Tak20]{Tak20} H.~Takaoka, \emph{Energy transfer model and large periodic boundary value problem for the quintic nonlinear Schr\"odinger equations}, Discrete Contin. Dyn. Syst. \textbf{40} (2020), no.~11, 6371--6398; arXiv:1905.13680.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,462 @@
+%% DRAFT, under audit. LaTeX version of ../THEOREM-E.md (Theorem E, sha256 b7913e17...2c78) and ../CONSTRUCTOR.md (Theorem D, sha256 2aebe89c...096a),
+%% in the notation of papers/p128-null-sets-uniqueness-harmonic-functions.tex. To be inserted before \section{A necessary condition for S_3}
+%% only if the audits confirm the proofs. The statement (Theorem \ref{thm:cantorU}) is in intro-theorem.tex.
+
+\section{Symmetric Cantor sets in \texorpdfstring{$U$}{U}: proof of Theorem~\ref{thm:cantorU}}\label{sec:cantorU}
+
+\subsection{Conventions}\label{ss:convU}
+
+Let $E$ be as in Theorem~\ref{thm:cantorU}. We use the notation of Section~\ref{ss:cantora}. The arc $\T\setminus E_0$ is called the gap of generation $0$. The letters $C,C_0,C_1,\dots\ge1$ and $c,c_0,c_1,\dots\in(0,1)$ denote absolute constants; $C$ and $c$ may change from line to line. Let $\Phi\in\J_E$, $\Ree\Phi=0$ on $E$, $|\Phi|\le1$ and $g=\Imm\Phi|_\T$. By Lemma~\ref{lem:reform}(b) we have to show that $\Phi=0$.
+
+We write $z=e^{iw}$ and consider functions of $z$ as functions of $w$. So $\D\setminus\{0\}$ becomes the half-plane $\mathbb H=\{\Imm w>0\}$ modulo $2\pi$, and $\T$ becomes the real line modulo $2\pi$. For $w=x+iy$ and $\theta\in\T$ let $|w-\theta|=(|x-\theta|^2+y^2)^{1/2}$, where $|x-\theta|$ is the distance on $\T$, and $\kappa_w(\theta)=\cot((w-\theta)/2)$. For $|\Ree u|\le\pi/2$ we have $|\sin u|^2=\sin^2(\Ree u)+\sinh^2(\Imm u)\ge\frac4{\pi^2}|u|^2$. Hence
+\begin{equation}\label{eq:Ukap}
+|\partial_\theta\kappa_w(\theta)|=|\partial_w\kappa_w(\theta)|=\tfrac12|\sin((w-\theta)/2)|^{-2}\le C|w-\theta|^{-2}.
+\end{equation}
+In the same way we see that the Poisson integral $\omega$ of the indicator function of a set $G\subset\T$ satisfies
+\begin{equation}\label{eq:Upoi}
+\omega(w)\le C\,\Imm w\int_G|w-\theta|^{-2}\,d\theta\qquad(0<\Imm w\le1).
+\end{equation}
+
+\emph{The field of a gap.} For a gap $\ell$ with midpoint $\theta_\ell$ let
+\[
+F_\ell(w)=-\frac1{2\pi}\int_\ell g\,\kappa_w\,d\theta\qquad(w\notin\cl\ell).
+\]
+This function is analytic, real on $\T\setminus\cl\ell$, and $F_\ell(\bar w)=\overline{F_\ell(w)}$. As $(e^{i\theta}+e^{iw})/(e^{i\theta}-e^{iw})=i\kappa_w(\theta)$, the function $iH[h]$ is equal to $-\frac1{2\pi}\int_\T h\kappa_w\,d\theta$. We have $\Phi=iH[g]$ (see the proof of Lemma~\ref{lem:balanced}) and $|E|=0$. So $\Phi=\sum_\ell F_\ell$ in $\mathbb H$. As $\int_\ell g\,d\theta=0$, we may replace $\kappa_w(\theta)$ by $\kappa_w(\theta)-\kappa_w(\theta_\ell)$ in $F_\ell$, and \eqref{eq:Ukap} gives
+\begin{equation}\label{eq:Udip}
+|F_\ell(y)|\le C|\ell|^2|y-\theta_\ell|^{-2}\qquad(y\in\T,\ |y-\theta_\ell|\ge|\ell|).
+\end{equation}
+Let $b\in E$ be not an end point of a gap, and let $\sum_\ell|\ell|^2|b-\theta_\ell|^{-2}<\infty$. Then
+\begin{equation}\label{eq:Ubal}
+\sum_\ell F_\ell(b)=\Ree\Phi(b)=0 .
+\end{equation}
+To see this, apply Lemma~\ref{lem:balanced} with the gaps of generation larger than $p$ as the first family. For large $p$ these gaps satisfy $|b-\theta_\ell|\ge|\ell|$, so $\dist(b,\ell)\ge\frac12|b-\theta_\ell|$, and the right side in the lemma is at most $C\sum|\ell|^2|b-\theta_\ell|^{-2}$, where the sum is over these gaps. It tends to $0$ as $p\to\infty$.
+
+\emph{Distances.} A gap of generation $j\ge1$ lies in the middle of an arc of generation $j-1$. So the midpoints of two gaps of the same generation $j\ge1$ have distance at least $L_{j-1}$, the distance of these gaps is at least $2L_j$, and the distance of a gap of generation $j\ge1$ from each gap of smaller generation is at least $L_j$. Let $x\in\T$. On each side of $x$ we number the arcs of generation $j-1$ that do not contain $x$, beginning at $x$; each arc is counted only on the side on which its gap of generation $j$ is closer to $x$. Then
+\begin{equation}\label{eq:Unum}
+\text{the gap of generation }j\text{ in the }m\text{-th of these arcs has distance at least }(m-1)L_{j-1}+L_j\text{ from }x .
+\end{equation}
+
+\subsection{Three lemmas}
+
+For a finite set $\mathcal G$ of gaps with union $G$ let $\Phi_{\mathcal G}=\sum_{\ell\in\mathcal G}F_\ell=iH[g1_G]$. This function is analytic outside $\cl G$, real on $\T\setminus\cl G$, and $\Phi_{\mathcal G}(\bar w)=\overline{\Phi_{\mathcal G}(w)}$. The first lemma is the main new tool: the field of a small gap, or of a group of gaps, is a contour integral of $\Phi_{\mathcal G}$ over a circle on which $\Phi_{\mathcal G}$ is already small.
+
+\begin{lemma}\label{lem:contour}
+Let $\mathcal G$ be a finite set of gaps with union $G$, let $C_0\ge1$, and suppose that $|\Phi_{\mathcal G}|\le C_0$ on $\T\setminus\cl G$ and almost everywhere on $G$. Let $\omega$ be the Poisson integral of $1_G$, let $M\ge0$ and $B=\max(\sup_{\T\setminus\cl G}|\Phi_{\mathcal G}|,\,e^{-M})$.
+\begin{enumerate}
+\item[(a)] $|\Phi_{\mathcal G}(w)|\le C_0Be^{M\omega(w)}$ for $w\in\mathbb H$.
+\item[(b)] Let $\theta_0\in\T$, $0<\rho\le\frac1{10}$ and $\mathcal Q\subset\mathcal G$. Suppose that the gaps in $\mathcal Q$ are contained in $\{|\theta-\theta_0|<3.1\rho\}$ and those in $\mathcal G\setminus\mathcal Q$ in $\{|\theta-\theta_0|>5\rho\}$, and that $M\omega(\zeta)\le K$ if $|\zeta-\theta_0|=4\rho$, $\zeta\in\mathbb H$. Then
+\[
+\Big|\sum_{\mu\in\mathcal Q}F_\mu(y)\Big|\le C\,C_0e^K\,\frac{B\rho^2}{|y-\theta_0|^2}\qquad(y\in\T,\ |y-\theta_0|\ge8\rho).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $\Phi_{\mathcal G}=iH[g1_G]$ is in the Hardy space $H^2(\D)$ and its boundary values are bounded by $C_0$ almost everywhere, we have $|\Phi_{\mathcal G}|\le C_0$ in $\D$. We may assume that $\Phi_{\mathcal G}\ne0$. The function $\log|\Phi_{\mathcal G}|-M\omega$ is subharmonic in $\D$ and bounded above. The set $G$ is a finite union of open arcs. At the points of $\T\setminus\cl G$ the upper limit of this function is at most $\log B$, and at the points of $G$ it is at most $\log C_0-M\le\log(C_0B)$. Only finitely many points of $\T$ remain. So (a) follows from the maximum principle.
+
+(b) Let $\mathcal C$ be the circle $|\zeta-\theta_0|=4\rho$ and $F=\sum_{\mu\in\mathcal Q}F_\mu$. By (a), by symmetry and by continuity $|\Phi_{\mathcal G}|\le C_0e^KB$ on $\mathcal C$. Let $y\in\T$, $|y-\theta_0|\ge8\rho$, and let $\theta\in\mu\in\mathcal Q$. The function $\zeta\mapsto\kappa_y(\zeta)=\cot((y-\zeta)/2)$ is analytic on and inside $\mathcal C$, and $\frac12\cot((\zeta-\theta)/2)$ has there only the pole $\zeta=\theta$, with residue $1$. So $\kappa_y(\theta)=\frac1{2\pi i}\oint_{\mathcal C}\kappa_y(\zeta)\,\frac12\cot((\zeta-\theta)/2)\,d\zeta$. We multiply by $-g(\theta)/2\pi$, integrate over $\mu$ and sum over $\mu\in\mathcal Q$:
+\[
+F(y)=\frac1{4\pi i}\oint_{\mathcal C}\kappa_y(\zeta)F(\zeta)\,d\zeta,\qquad\text{and similarly}\qquad\oint_{\mathcal C}F(\zeta)\,d\zeta=-2i\sum_{\mu\in\mathcal Q}\int_\mu g\,d\theta=0 .
+\]
+The function $\Phi_{\mathcal G}-F$ is analytic on and inside $\mathcal C$. So we may replace $F(\zeta)$ by $\Phi_{\mathcal G}(\zeta)$ in both integrals, and
+\[
+F(y)=\frac1{4\pi i}\oint_{\mathcal C}\big(\kappa_y(\zeta)-\kappa_y(\theta_0)\big)\Phi_{\mathcal G}(\zeta)\,d\zeta .
+\]
+By \eqref{eq:Ukap} $|\kappa_y(\zeta)-\kappa_y(\theta_0)|\le C\rho|y-\theta_0|^{-2}$ on $\mathcal C$, and the length of $\mathcal C$ is $8\pi\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ujensen}
+Let $k\ge1$, let $\mathcal G$ be a finite set of gaps that contains all gaps of generation at most $k$, and let $G$ be its union. Let $M\ge0$ and $K\ge1$. Suppose that $|\Phi_{\mathcal G}|\le K$ almost everywhere on $\T$, $|\Phi_{\mathcal G}|\le Ke^{-M}$ on $\T\setminus\cl G$, and $|\T\setminus G|\ge\frac12|E_k|$. Then for each $\alpha\in\D$
+\[
+|\Phi(\alpha)|\le Ke^{-c(\alpha)P_kM}+C(\alpha)P_k,
+\]
+where $c(\alpha),C(\alpha)>0$ depend only on $\alpha$ and $L_0$.
+\end{lemma}
+
+\begin{proof}
+Let $p=(1-|\alpha|)/(1+|\alpha|)$, so $P_\alpha\ge p$ on $\T$. By Jensen's inequality
+\[
+\log|\Phi_{\mathcal G}(\alpha)|\le\frac1{2\pi}\int_\T P_\alpha\log|\Phi_{\mathcal G}|\,d\theta\le\log K-\frac p{2\pi}\cdot\frac{L_0P_k}2\,M .
+\]
+Moreover $\Phi-\Phi_{\mathcal G}=iH[g1_{\T\setminus G}]$, and $\T\setminus G\subset E_k$. So $|\Phi(\alpha)-\Phi_{\mathcal G}(\alpha)|\le|E_k|/(\pi(1-|\alpha|))$.
+\end{proof}
+
+\begin{lemma}\label{lem:Utwo}
+There is an absolute constant $c_*\in(0,1)$ with the following property. Let $x\in\R$, $r>0$, and let $Z\subset[x-r/2,x+r/2]$ be closed, $|Z|\ge r/2$. Let $u$ be subharmonic in the disc $|w-x|<r$, $u\le m_2$ in this disc and $u\le m_1$ on $Z$, where $m_1\le m_2$. Then $u(x)\le c_*m_1+(1-c_*)m_2$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $x=0$, $r=1$ and $0\notin Z$. The function $v(w)=\int_Z\log|(1-tw)/(w-t)|\,dt$ is continuous and nonnegative in $|w|\le1$, harmonic in $\{|w|<1\}\setminus Z$, and $0$ for $|w|=1$. As $|1-tw|\le\frac32$ and $\int_{-1/2}^{1/2}\log^+(1/|w-t|)\,dt$ is bounded, $v\le C_*$. The function $u-m_2+(m_2-m_1)v/C_*$ is subharmonic in $\{|w|<1\}\setminus Z$, and its upper limits at the boundary are at most $0$: for $|w|\to1$ because $v\to0$, and at $Z$ because $u$ is upper semicontinuous, $u\le m_1$ on $Z$ and $v\le C_*$. So it is at most $0$ at the point $0$. There $v(0)=\int_Z\log(1/|t|)\,dt\ge\frac12\log2$. So $c_*=(\log2)/(2C_*)$ has the property.
+\end{proof}
+
+\subsection{Proof of part (b)}\label{ss:Upartb}
+
+We begin with part (b), because its proof is shorter and shows the idea. Let $c_0\in(0,1)$ be a small absolute constant, which is chosen at the end. For given $k$ let
+\begin{equation}\label{eq:UbM}
+M=c_0(\eta_k+\bar\eps_k)^{-1/2},\qquad\text{so}\qquad M^2\eta_k\le c_0^2,\quad M^2\bar\eps_k\le c_0^2 .
+\end{equation}
+Let $k$ be so large that $M\ge100/c_0$ and $\bar\eps_k$ is smaller than a suitable absolute constant ($\bar\eps_k\le\frac1{100}$, and $\bar\eps_k\le c_1/4$ with the constant $c_1$ of Lemma~\ref{lem:Ugood}). Then $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ for $j>k$. For $i\ge k$ let $\Phi_i=\sum F_\ell$, where the sum is over all gaps of generation at most $i$. The complement of the closure of their union is the interior $E_i^\circ$ of $E_i$. Let $\omega_i$ be the Poisson integral of $1_{\T\setminus E_i}$ and
+\[
+B_i=\max\Big(\sup_{E_i^\circ}|\Phi_i|,\,e^{-M}\Big).
+\]
+
+\begin{lemma}\label{lem:Ugood}
+Let $i\ge k$, let $x$ be an interior point of an arc $I$ of generation $i$, $d=\dist(x,\partial I)$, and let $100\bar\eps_k\le\tau\le\frac14$. There is a point $b\in E\cap I$, not an end point of a gap, with $|b-x|\le\tau d$ such that
+\begin{equation}\label{eq:Ugood}
+\dist(b,\ell)\ge c_1\tau L_{j-1}\ \text{ for each gap }\ell\subset E_i\text{ of generation }j,\qquad\sum_{\ell\subset E_i}\frac{|\ell|^2}{\dist(b,\ell)^2}\le C\Big(\eta_k+\frac{\bar\eps_k^2}{\tau^2}\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Choice of $b$.} If $x\in E$, let $x'=x$. Otherwise $x$ lies in a gap $\ell'\subset I$ of some generation $j>i$. The arc of generation $j-1$ that contains $\ell'$ is contained in $I$, so $d\ge L_j$ and $|\ell'|=\eps_jL_{j-1}\le2.1\,\bar\eps_kd$. Let $x'$ be an end point of $\ell'$. In both cases $x'\in E\cap I$ and $|x-x'|\le\tau d/40$. Let $n\ge i$ be the smallest integer with $L_n\le\tau d/4$. As $L_i\ge2d$, we have $n>i$, $L_{n-1}>\tau d/4$ and $L_n\ge\tau d/9$. Let $Q_0=I_n(x')$, let $Q_1$ be the left one of the two arcs of generation $n+1$ in $Q_0$, $Q_2$ the right one of the two arcs of generation $n+2$ in $Q_1$, $Q_3$ the left one in $Q_2$, and so on, alternately, and $\{b\}=\bigcap_mQ_m$. Then $|b-x|\le\tau d/40+\tau d/4\le\tau d$. As in \eqref{eq:twelve},
+\begin{equation}\label{eq:Utw}
+\dist(b,\ell_{n+m+1}(b))\ge\tfrac1{12}|Q_m|,\qquad\dist(b,\partial Q_m)\ge\tfrac1{12}|Q_m|\qquad(m\ge0).
+\end{equation}
+So $b$ is not an end point of a gap.
+
+\emph{The gaps $\ell_j(b)$, $j>i$.} (1) If $j>n$, then $\ell_j(b)$ is the gap of generation $j$ in $Q_{j-1-n}$, so $\dist(b,\ell_j(b))\ge L_{j-1}/12$. (2) Let $i<j\le n$. The gap $\ell_j(b)$ does not meet $Q_0$, so $\dist(b,\ell_j(b))\ge\dist(b,\partial Q_0)\ge L_n/12\ge\tau d/108$. If $L_{j-1}<10d$, this is at least $\tau L_{j-1}/1080$. (3) Let $i<j\le n$ and $L_{j-1}\ge10d$. Let $e$ be the end point of $I$ with $|x-e|=d$. So $|b-e|\le1.25\,d$. The arc of generation $j-1$ in $I$ with the end point $e$ contains all points of $I$ whose distance from $e$ is at most $L_{j-1}$, so it is $I_{j-1}(b)$. Its gap $\ell_j(b)$ has the distance $L_j$ from $e$. So $\dist(b,\ell_j(b))\ge L_j-1.25\,d\ge0.49L_{j-1}-0.125L_{j-1}\ge L_{j-1}/3$.
+
+\emph{The other gaps.} By \eqref{eq:Unum} the gap of generation $j>i$ in the $m$-th of the other arcs of generation $j-1$ to the left (or to the right) of $b$ has distance at least $(m-0.51)L_{j-1}$ from $b$. This proves the first part of \eqref{eq:Ugood}. In the sum, the gaps in (1) and (3) and the other gaps contribute at most $C\sum_{j>i}\eps_j^2\le C\eta_k$, and the gaps in (2) with $L_{j-1}<10d$ contribute at most $(108\,\bar\eps_k/\tau d)^2\sum L_{j-1}^2$, where the sum is over all $j$ with $L_{j-1}<10d$. It is at most $\frac43(10d)^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ubdd}
+There is an absolute constant $C_2$ such that $|\Phi_i|\le C_2$ on $E_i^\circ$ and almost everywhere on $\T\setminus E_i$, for all $i\ge k$.
+\end{lemma}
+
+\begin{proof}
+Almost everywhere on $\T\setminus E_i$ we have $\Phi_i=\Phi-\sum_{\ell\subset E_i}F_\ell$. Let $x\in\T\setminus E_i$. By \eqref{eq:Unum} and \eqref{eq:Udip} the gaps of generation $j>i$ contribute at most $C\eps_j^2$ to this sum at $x$. So $|\Phi_i(x)|\le1+C\eta_k\le C$.
+
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}, and take the point $b$ of this lemma for $\tau=\frac14$. For a gap $\ell\subset E_i$ of generation $j$ we have $\dist(b,\ell)\ge c_1L_{j-1}/4\ge\bar\eps_kL_{j-1}\ge|\ell|$. So \eqref{eq:Ubal}, \eqref{eq:Udip} and \eqref{eq:Ugood} give
+\begin{equation}\label{eq:Ubalb}
+|\Phi_i(b)|=\Big|\sum_{\ell\subset E_i}F_\ell(b)\Big|\le C(\eta_k+\bar\eps_k^2)\le C .
+\end{equation}
+The points $y$ between $x$ and $b$ have distance at least $\frac34d$ from $\T\setminus E_i$. So $|\Phi_i'(y)|\le C\int_{|\theta-y|\ge3d/4}|\theta-y|^{-2}\,d\theta\le C/d$ by \eqref{eq:Ukap}, and $|\Phi_i(x)|\le C$.
+\end{proof}
+
+So Lemma~\ref{lem:contour} can be applied to $\Phi_i$ with $C_0=C_2$. Let $K$ be the smallest number such that
+\begin{equation}\label{eq:UK}
+|F_\ell(y)|\le K\,\frac{M^2|\ell|^2}{|y-\theta_\ell|^2}\qquad\text{for all gaps }\ell\text{ of generation larger than }k\text{ and all }y\in\T\text{ with }|y-\theta_\ell|\ge2M|\ell| .
+\end{equation}
+By \eqref{eq:Udip} $K$ is finite.
+
+\begin{lemma}\label{lem:Ub1}
+If $c_0$ is small enough, then $B_i\le\max\big(e^{-M},\,C_3K(M^2\eta_k+M^4\bar\eps_k^2)\big)$ for all $i\ge k$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}. By \eqref{eq:Upoi} $\omega_i(w)\le C\,\Imm w\int_{|\theta-x|\ge d}|w-\theta|^{-2}\,d\theta\le C\,\Imm w/d$ for $w\in\mathbb H$, $|w-x|\le d/2$. So there is $c_2$ such that $M\omega_i(w)\le1$ for $w\in\mathbb H$, $|w-x|\le r:=c_2d/M$. By Lemma~\ref{lem:contour}(a), symmetry and continuity $|\Phi_i|\le3C_2B_i$ in the whole disc $|w-x|\le r$, and by Cauchy's estimate $|\Phi_i'|\le6C_2B_i/r$ for $|w-x|\le r/2$. Let $\gamma=c_2/(12C_2)$ and $\tau=\gamma/M$, so $\tau d=r/(12C_2)$. By \eqref{eq:UbM} $100\bar\eps_k\le100c_0^2/M\le\tau$ if $100c_0^2\le\gamma$. For the point $b$ of Lemma~\ref{lem:Ugood} we get
+\[
+|\Phi_i(x)-\Phi_i(b)|\le\frac r{12C_2}\cdot\frac{6C_2B_i}r=\tfrac12B_i .
+\]
+Let $\ell\subset E_i$ be a gap of generation $j$. Then $|b-\theta_\ell|\ge c_1\gamma L_{j-1}/M\ge2M\bar\eps_kL_{j-1}\ge2M|\ell|$ if $2c_0^2\le c_1\gamma$. So \eqref{eq:Ubal}, \eqref{eq:UK} and \eqref{eq:Ugood} give
+\[
+|\Phi_i(b)|\le KM^2\sum_{\ell\subset E_i}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le CK\Big(M^2\eta_k+\frac{M^4\bar\eps_k^2}{\gamma^2}\Big).
+\]
+We take the supremum over $x$ and get $\sup_{E_i^\circ}|\Phi_i|\le\frac12B_i+\frac12C_3K(M^2\eta_k+M^4\bar\eps_k^2)$ with an absolute constant $C_3$. If $B_i$ is equal to the left side, then $B_i\le C_3K(M^2\eta_k+M^4\bar\eps_k^2)$. Otherwise $B_i=e^{-M}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ub2}
+We have $K\le C_4\sup_{i>k}B_i$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell$ be a gap of generation $i>k$ and $\rho=M|\ell|/4$. By \eqref{eq:UbM} $\rho\le M\bar\eps_kL_{i-1}/4\le c_0^2L_{i-1}/M\le L_i/100$. The other gaps of generation at most $i$ have distance at least $L_i$ from $\ell$. We apply Lemma~\ref{lem:contour}(b) to the set $\mathcal G$ of all gaps of generation at most $i$, with $\mathcal Q=\{\ell\}$ and $\theta_0=\theta_\ell$. Let $\zeta\in\mathbb H$, $|\zeta-\theta_\ell|=4\rho$. Then $|\zeta-\theta|\ge2\rho$ for $\theta\in\ell$, and $|\zeta-\theta|\ge\frac12|\theta-\theta_\ell|$ for $\theta$ in the other gaps. So by \eqref{eq:Upoi}
+\[
+M\omega_i(\zeta)\le CM\rho\Big(\frac{|\ell|}{\rho^2}+\frac1{L_i}\Big)\le C(1+M^2\bar\eps_k)\le C .
+\]
+Hence $|F_\ell(y)|\le CB_i\rho^2|y-\theta_\ell|^{-2}$ if $|y-\theta_\ell|\ge8\rho=2M|\ell|$. This proves the lemma.
+\end{proof}
+
+By Lemmas~\ref{lem:Ub1} and~\ref{lem:Ub2} and \eqref{eq:UbM} $K\le C_4\max\big(e^{-M},\,C_3(c_0^2+c_0^4)K\big)$. Now we choose $c_0$ so small that also $C_4C_3(c_0^2+c_0^4)\le\frac12$. As $K<\infty$, we get $K\le C_4e^{-M}$, and Lemma~\ref{lem:Ub1} for $i=k$ gives $|\Phi_k|\le B_k\le C_5e^{-M}$ on $E_k^\circ$. By Lemma~\ref{lem:Ujensen}
+\[
+|\Phi(\alpha)|\le C_2C_5\exp\big(-c_0c(\alpha)P_k(\eta_k+\bar\eps_k)^{-1/2}\big)+C(\alpha)P_k
+\]
+for all $\alpha\in\D$ and all large $k$. Along a suitable sequence of indices $k$ the right side tends to $0$. So $\Phi=0$, and $E\in U$. \qed
+
+\subsection{Proof of part (a): parameters}\label{ss:Uparam}
+
+The estimate in part (b) is not sharp for two reasons. First, a small gap can be close to a much larger gap; then the harmonic measure of the large gap is not small on the circle in Lemma~\ref{lem:contour}(b). Therefore we put such a small gap into a group together with the large one. Second, we now use weights $e^{-M_j}$ that depend on the generation $j$. The number $M_j$ will be comparable to $1/h_j$. (It has nothing to do with $M_E(x)$.)
+
+In this part $(a_j)$ and $h_k$ are as in Theorem~\ref{thm:cantorU}(a), $\delta=1/32$, and $c_0$ is a new constant. We choose absolute constants in the order $\gamma$ (small), $A$ (large), $c_0$ (small, $c_0\le A^{-4}$); the conditions are collected in Section~\ref{ss:Umain}. The number $\gamma_1\in(0,\frac1{200})$ depends only on $\gamma$, and so do constants that are denoted by $C_\gamma\ge1$ and $c_\gamma\in(0,1)$. Then we choose $k$ large, depending on $E$, $(a_j)$ and these constants. So $a_k$ and $h_k$ are as small as we like. Let $\eps_0=1$ and $L_{-1}=4\pi$; then every gap of generation $j\ge0$ has length at most $\eps_jL_{j-1}$, and $L_{j-1}\le2^{-(j-i)}L_{i-1}$ for $0\le i\le j$. If $k$ is large, then for all $j\ge k$
+\begin{align}
+&\eps_i\le2^{\delta(j-i)}a_j\ \ (0\le i\le j),\qquad a_j\le2^\delta a_{j+1},\label{eq:Ureg}\\
+&L_i\ge0.45\cdot2^{-\delta(j-i)}L_{i-1}\ \ (1\le i\le j),\qquad P_i\le2^{2\delta(j-i)}P_j\ \ (0\le i\le j).\label{eq:UregL}
+\end{align}
+Indeed, let $k_1$ be so large that $\eps_i\le a_i\le0.02$ and $a_i\le2^{\delta/2}a_{i+1}$ for $i\ge k_1$. Then these estimates hold for $i\ge k_1$, even with the factor $2^{(\delta/2)(j-i)}$ in the first and $2^{\delta(j-i)}$ in the last one, because $1-\eps_i\ge2^{-\delta}$. For $i<k_1$ a constant appears that depends on $E$ and $k_1$. It is absorbed by the remaining part of the exponential factor if $k$ is large. In particular $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ and $\eps_j\le a_j$ for $j>k$.
+
+Let $N>k$ and $0<s\le h_k$ be numbers that are chosen below. For $k\le j\le N$ let
+\[
+M_j=\frac{c_0}{h_j+s},\qquad\rho_j=AM_ja_jL_{j-1},\qquad r_{ij}=AM_ja_j2^{-(j-i)/4}L_{i-1}\quad(0\le i<j,\ j>k).
+\]
+We need the following properties.
+
+(P1) As $h_j\ge a_j$, we have $M_ja_j\le c_0$ and $\rho_j\le Ac_0L_{j-1}$.
+
+(P2) As $h_{j-1}-h_j=a_{j-1}-a_j+a_j^2\ge a_j^2$, the sequence $M_j$ is non-decreasing. By \eqref{eq:Ureg} $h_j\le2^{2\delta}h_{j+1}$ if $k$ is large. So $M_p\le2^{(p-j)/16}M_j$ for $k\le j\le p$.
+
+(P3) It follows for $k<j\le p$ and $i<j$ that
+\[
+\rho_p\le2^{-\frac{15}{16}(p-j)}\rho_j,\quad r_{ip}\le2^{-\frac3{16}(p-j)}r_{ij},\quad r_{jp}\le2^{-\frac3{16}(p-j)}\rho_j\ (p>j),\quad r_{ij}\ge2^{\frac34(j-i)}\rho_j .
+\]
+
+(P4) Let $\Delta_j=M_j-M_{j-1}$ for $k<j\le N$. Then $\Delta_j=(h_{j-1}-h_j)M_jM_{j-1}/c_0\ge a_j^2M_j^2/(2c_0)$, and $e^{-M_{j-1}}-e^{-M_j}=e^{-M_j}(e^{\Delta_j}-1)\ge\Delta_je^{-M_j}$. Hence
+\begin{equation}\label{eq:Ukey}
+\sum_{i<j\le N}(M_ja_j)^2e^{-M_j}\le2c_0e^{-M_i}\qquad(k\le i\le N).
+\end{equation}
+
+(P5) Let $s=2c_0/\log(1/\eta_N)$. As $\eta_N\to0$, this number is at most $h_k$ if $N$ is large, and it tends to $0$ as $N\to\infty$. Then $M_N\le c_0/s=\frac12\log(1/\eta_N)$, and
+\begin{equation}\label{eq:Ulate}
+M_N^2\eta_N\le M_N^2e^{-2M_N}\le e^{-M_N}.
+\end{equation}
+
+(P6) $M_k\ge c_0/(2h_k)$ is as large as we like if $k$ is large.
+
+The estimate \eqref{eq:Ukey} is the reason for the choice of $M_j$: the far field of a gap $\ell$ of generation $j$ will turn out to be at most $CA^2e^{-M_j}(M_ja_jL_{j-1}/|y-\theta_\ell|)^2$, and at a good point $b\in E$ all these fields together are small in comparison with $e^{-M_i}$.
+
+From now on $k$, $N$ and $s$ are fixed. In the rest of the proof of part (a), ``gap'' means ``gap of generation at most $N$'', and the other gaps are called \emph{late gaps}.
+
+\subsection{Groups of gaps}\label{ss:Ugroups}
+
+A gap $\ell$ of generation $j>k$ is \emph{attached} to a gap $\ell'$ of generation $i<j$ if $\dist(\ell,\ell')\le r_{ij}$. We say that $\ell$ is \emph{connected} with $\ell'$ if $\ell=\ell'$ or if there is a chain $\ell=\mu_0,\mu_1,\dots,\mu_\nu=\ell'$ in which each $\mu_{q-1}$ is attached to $\mu_q$. (So the generations decrease along the chain, and all $\mu_q$ with $q<\nu$ have generation larger than $k$.) For $k\le j\le N$ let $\mathcal G_j$ be the set of all gaps that are connected with some gap of generation at most $j$, and $G_j$ the union of the gaps in $\mathcal G_j$. A gap of generation $j>k$ that is not in $\mathcal G_{j-1}$ is called a \emph{root}. A root of generation $j$ is not attached to any gap of generation $i<j$, so its distance from such a gap is larger than $r_{ij}$. For a root $\ell$ of generation $j$ let $\mathcal Q(\ell)$ be the set of all gaps in $\mathcal G_j\setminus\mathcal G_{j-1}$ that are connected with $\ell$.
+
+\begin{lemma}\label{lem:Ugroups}
+Let $\ell'$ be a gap of generation $j$.
+\begin{enumerate}
+\item[(a)] If $p>\max(j,k)$, then at most $6r_{jp}/L_{p-1}$ gaps of generation $p$ are attached to $\ell'$.
+\item[(b)] If $j>k$, then all gaps that are connected with $\ell'$ lie in the $3\rho_j$-neighbourhood of $\ell'$, and their total length, $\ell'$ included, is at most $2a_jL_{j-1}$.
+\item[(c)] For $k\le i\le N$ the set of all gaps that are not in $\mathcal G_i$ is the disjoint union of the sets $\mathcal Q(\ell)$, where $\ell$ runs through all roots of the generations $j\in(i,N]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:Unum} the gap of generation $p$ in the $m$-th arc of generation $p-1$ on one side of $\ell'$ has distance at least $(m-1)L_{p-1}+L_p\ge(m-0.51)L_{p-1}$ from $\ell'$. If it is attached to $\ell'$, then $m\le r_{jp}/L_{p-1}+0.51$, and $r_{jp}/L_{p-1}\ge0.49$ because $m\ge1$. So $m\le3r_{jp}/L_{p-1}$.
+
+(b) Let $\mu_0,\dots,\mu_\nu=\ell'$ be a chain and $j_q$ the generation of $\mu_q$. For each point of $\cl{\mu_{q-1}}$ there is a point of $\cl{\mu_q}$ whose distance is at most $|\mu_{q-1}|+r_{j_qj_{q-1}}$. By (P3) $r_{j_qj_{q-1}}\le\rho_{j_q}$, and $|\mu_{q-1}|\le a_{j_{q-1}}L_{j_{q-1}-1}=\rho_{j_{q-1}}/(AM_{j_{q-1}})\le\rho_{j_q}/100$. The numbers $j_q$ are different and at least $j$. So each point of $\mu_0$ has distance at most $1.01\sum_{n\ge0}2^{-15n/16}\rho_j\le3\rho_j$ from $\ell'$.
+
+Let $X_j$ be the maximum, over all gaps $\ell'$ of generation $j$, of the total length of the gaps that are connected with $\ell'$, divided by $a_jL_{j-1}$. By (a), (P3) and $a_p\le a_j$
+\[
+X_j\le1+\sum_{p>j}\frac{6r_{jp}}{L_{p-1}}\cdot\frac{X_pa_pL_{p-1}}{a_jL_{j-1}}\le1+6\max_{p>j}X_p\sum_{p>j}2^{-\frac3{16}(p-j)}\frac{\rho_j}{L_{j-1}}\le1+50Ac_0\max_{p>j}X_p .
+\]
+As $X_N\le1$ and $50Ac_0\le\frac12$, we get $X_j\le2$ by downward induction.
+
+(c) Let $\mu\notin\mathcal G_i$. As $\mathcal G_N$ contains all gaps, there is exactly one $j\in(i,N]$ with $\mu\in\mathcal G_j\setminus\mathcal G_{j-1}$. So $\mu$ is connected with a gap $\ell$ of generation at most $j$. As $\mu\notin\mathcal G_{j-1}$, $\ell$ has generation $j$ and is not in $\mathcal G_{j-1}$. So $\ell$ is a root and $\mu\in\mathcal Q(\ell)$. If $\mu\in\mathcal Q(\ell_1)\cap\mathcal Q(\ell_2)$ with roots $\ell_1\ne\ell_2$ of generation $j$, then $\dist(\ell_1,\ell_2)\le6\rho_j+|\mu|<\frac12L_{j-1}$ by (b). But $\dist(\ell_1,\ell_2)\ge2L_j\ge0.98L_{j-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Usep}
+Let $\ell$ be a root of generation $j\in(k,N]$ and $\mathcal L=\mathcal G_j\setminus\mathcal Q(\ell)$. (So $\mathcal G_i\subset\mathcal L$ for all $i<j$.) Then
+\begin{enumerate}
+\item[(a)] $\dist(\ell,\mu)\ge0.04L_{j-1}$ for all $\mu\in\mathcal L$;
+\item[(b)] $\sum_{\mu\in\mathcal L}|\mu|\dist(\ell,\mu)^{-2}\le C_6/(AM_j\rho_j)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each $\mu\in\mathcal L$ has at least one of the following types.
+\begin{enumerate}
+\item[(T0)] $\mu$ has generation $i<j$.
+\item[(T1)] $\mu$ is connected with a gap $\mu'\ne\ell$ of generation $j$.
+\item[(T2)] $\mu$ is connected with a gap $\mu'$ of generation $p>j$ that is attached to a gap $\mu''$ of generation $i<j$.
+\end{enumerate}
+Indeed, let $\mu\in\mathcal G_{j-1}$. Take a chain from $\mu$ to a gap of generation less than $j$, and let $\mu''$ be the first gap of generation less than $j$ in it. If $\mu''=\mu$, this is (T0). Otherwise let $\mu'$ be the gap before $\mu''$. It is in $\mathcal G_{j-1}$, so $\mu'\ne\ell$, and this is (T1) or (T2). If $\mu\notin\mathcal G_{j-1}$, then $\mu$ is connected with a gap of generation $j$, and this is not $\ell$, because $\mu\notin\mathcal Q(\ell)$. This is (T1).
+
+We note that by (P1)
+\begin{equation}\label{eq:Uaux}
+\frac{a_j}{L_{j-1}}=\frac{A(M_ja_j)^2}{M_j\rho_j}\le\frac1{AM_j\rho_j},\qquad\frac{a_j}{\rho_j}=\frac{M_ja_j}{M_j\rho_j}\le\frac1{AM_j\rho_j}.
+\end{equation}
+For $1\le i<j$ let $I$ be the arc of generation $i-1$ that contains $\ell$. We call the gap of generation $i$ in $I$ \emph{central}; for $i=0$ the only gap is called central. By \eqref{eq:Unum} and \eqref{eq:UregL} the gap of generation $i$ in the $m$-th arc of generation $i-1$ to the left (or right) of $I$ has distance at least $0.45\,m\,2^{-\delta(j-i)}L_{i-1}$ from $\ell$.
+
+\emph{Type (T0).} The distance is at least $L_j\ge0.49L_{j-1}$. The distance of the central gap of generation $i$ from $\ell$ is larger than $r_{ij}=(\rho_j/L_{j-1})2^{-(j-i)/4}L_{i-1}$. So this gap contributes to (b) at most
+\[
+\frac{\eps_iL_{i-1}}{r_{ij}^2}=\frac{\eps_iL_{j-1}}{\rho_j^2}\cdot\frac{L_{j-1}}{L_{i-1}}\,2^{(j-i)/2}\le\frac{2^{-(\frac12-\delta)(j-i)}}{AM_j\rho_j},
+\]
+because $\eps_i\le2^{\delta(j-i)}a_j$, $L_{j-1}/L_{i-1}\le2^{-(j-i)}$ and $a_jL_{j-1}/\rho_j=1/(AM_j)$. The sum over $i<j$ is at most $3/(AM_j\rho_j)$. The other gaps of generation $i\ge1$ contribute at most
+\[
+2\sum_{m\ge1}\frac{\eps_iL_{i-1}}{(0.45\,m\,2^{-\delta(j-i)}L_{i-1})^2}\le17\cdot2^{2\delta(j-i)}\frac{\eps_i}{L_{i-1}}\le17\cdot2^{-(1-3\delta)(j-i)}\frac{a_j}{L_{j-1}},
+\]
+and the sum over $i<j$ is at most $20a_j/L_{j-1}$.
+
+\emph{Type (T1).} The $m$-th gap $\mu'$ of generation $j$ to the left (or right) of $\ell$ has distance at least $(m-1)L_{j-1}+2L_j\ge0.98\,mL_{j-1}$ from $\ell$. By Lemma~\ref{lem:Ugroups}(b) the gaps that are connected with $\mu'$ have distance at least $0.9\,mL_{j-1}$ from $\ell$, and their total length is at most $2a_jL_{j-1}$. So all gaps of this type contribute at most $2\sum_m2a_jL_{j-1}(0.9\,mL_{j-1})^{-2}\le9a_j/L_{j-1}$.
+
+\emph{Type (T2).} Let $D=\dist(\ell,\mu'')$. Then $D>r_{ij}$ and $D\ge L_j$. By Lemma~\ref{lem:Ugroups}(b) each point of $\mu$ has distance at most $r_{ip}+|\mu'|+3\rho_p$ from $\mu''$. Here $r_{ip}\le2^{-3/16}r_{ij}\le0.88D$ and $|\mu'|+3\rho_p\le4\rho_j\le4Ac_0L_{j-1}\le0.01D$. So $\dist(\ell,\mu)\ge0.1D\ge0.04L_{j-1}$. For fixed $\mu''$ the total length of all these $\mu$ is, by Lemma~\ref{lem:Ugroups}(a) and~(b), at most
+\[
+\sum_{p>j}\frac{6r_{ip}}{L_{p-1}}\cdot2a_pL_{p-1}\le12a_jr_{ij}\sum_{n\ge1}2^{-3n/16}\le90a_jr_{ij} .
+\]
+So they contribute at most $9000a_jr_{ij}D^{-2}$. If $\mu''$ is the central gap of generation $i$, this is at most $9000a_j/r_{ij}\le9000\cdot2^{-\frac34(j-i)}a_j/\rho_j$ by (P3), and the sum over $i<j$ is at most $Ca_j/\rho_j$. As $r_{ij}\le Ac_02^{-(j-i)/4}L_{i-1}$, the other $\mu''$ of generation $i$ give at most
+\[
+2\sum_{m\ge1}\frac{9000\,a_jAc_02^{-(j-i)/4}L_{i-1}}{(0.45\,m\,2^{-\delta(j-i)}L_{i-1})^2}\le CAc_02^{-(\frac14-2\delta)(j-i)}\frac{a_j}{L_{i-1}},
+\]
+and the sum over $i<j$ is at most $CAc_0a_j/L_{j-1}$. By \eqref{eq:Uaux} all contributions together are at most $C/(AM_j\rho_j)$.
+\end{proof}
+
+\subsection{Good points}\label{ss:Ugoodpoints}
+
+For $k\le i\le N$ and $x\in\T\setminus\cl{G_i}$ let
+\[
+d=\dist(x,G_i),\qquad V=\int_{G_i}|\theta-x|^{-2}\,d\theta,\qquad r=\min\Big(\frac d4,\frac1{M_iV}\Big).
+\]
+All gaps of generation at most $i$ are in $\mathcal G_i$. So $x\in E_i$ and $d\le L_i$. As $V\le2/d$ and $M_i\ge2$, we have $r\ge d/(2M_i)$.
+
+\begin{lemma}\label{lem:Upoints}
+There is a closed set $Z\subset[x-r/2,x+r/2]$ with $|Z|\ge r/2$ such that for each $x'\in Z$ there is a point $b\in E$, not an end point of a gap, with $|b-x'|\le\gamma r$ and
+\begin{align}
+&|b-\theta_\ell|\ge8\rho_j\ \text{ for each root }\ell\text{ of generation }j\in(i,N];\label{eq:U31}\\
+&\sum_{j=i+1}^Ne^{-M_j}\sum_\ell\frac{\rho_j^2}{|b-\theta_\ell|^2}\le(700A^{-1}+C_\gamma A^2c_0)\,e^{-M_i};\label{eq:U32}\\
+&\sum_{j=i+1}^N\sum_\ell\frac{(a_jL_{j-1})^2}{|b-\theta_\ell|^2}\le1;\label{eq:U33}\\
+&|b-\theta_\ell|\ge|\ell|\ \text{ for all late gaps }\ell,\quad\text{and}\quad\sum_{\ell\text{ late}}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le C_\gamma M_N^2\eta_N\le C_\gamma e^{-M_N}.\label{eq:U34}
+\end{align}
+In \eqref{eq:U32} and \eqref{eq:U33} the inner sums are over all roots $\ell$ of generation $j$.
+\end{lemma}
+
+\begin{proof}
+Let $I=[x-r/2,x+r/2]$. This interval does not meet $G_i$. Let $n\ge i$ be the smallest integer with $L_n\le\gamma r$. As $\gamma r<d/4<L_i$, we have $n>i$, $L_{n-1}>\gamma r$ and $L_n\ge0.49\gamma r$. For $i<j\le n$ we have $L_{j-1}>\gamma r$; we call $j$ \emph{medium} if $L_{j-1}<400r$ and \emph{large} if $L_{j-1}\ge400r$. There are at most $N_\gamma=\log_2(400/\gamma)+1$ medium generations. A root $\ell$ of a large generation $j\le N$ is called \emph{near} if $|x-\theta_\ell|\le0.01L_{j-1}$. For each $j$ there is at most one near root.
+
+\emph{If $\ell$ is a near root of generation $j$, then}
+\begin{equation}\label{eq:Unear}
+r\ge c_6A\rho_j,\qquad c_6=1/(2C_6).
+\end{equation}
+To prove this let $\mu\in\mathcal G_i$ and $\theta\in\mu$. By Lemma~\ref{lem:Usep}(a) $|\theta-x|\ge\dist(\ell,\mu)-0.01L_{j-1}\ge\frac34\dist(\ell,\mu)\ge0.03L_{j-1}$. So $d\ge0.03L_{j-1}$, and by Lemma~\ref{lem:Usep}(b) $V\le\frac{16}9C_6/(AM_j\rho_j)\le2C_6/(AM_i\rho_j)$. If $r=d/4$, then $r\ge0.0075L_{j-1}$, which contradicts $L_{j-1}\ge400r$. So $r=1/(M_iV)\ge A\rho_j/(2C_6)$.
+
+\emph{The exceptional set.} Let $X$ be the union of the following sets.
+\begin{enumerate}
+\item[(X1)] $\{|x'-\theta_\ell|\le\gamma_1L_{j-1}\}$ for all roots $\ell$ of the medium generations $j\le N$.
+\item[(X2)] $\{|x'-\theta_\ell|\le A^{1/2}\rho_j\}$ for all near roots $\ell$, where $j$ is the generation of $\ell$.
+\item[(X3)] All late gaps of the generations $j$ with $N<j\le n$.
+\item[(X4)] The set of all $x'\in I$ outside the set (X2) with $R(x')>A^{-1}$, where $R(x')=\sum\rho_j^2|x'-\theta_\ell|^{-2}$ and the sum is over all near roots $\ell$.
+\end{enumerate}
+We show that $|X\cap I|\le r/5$.
+
+(X1) For fixed $j$ the midpoints have mutual distances at least $L_{j-1}$. So at most $r/L_{j-1}+2$ of these intervals meet $I$, and their total length is at most $2\gamma_1(r+2L_{j-1})\le1700\gamma_1r$. We choose $\gamma_1=1/(34000N_\gamma)$. Then the set (X1) contributes at most $r/20$.
+
+(X2) If there is a near root, let $j_1$ be the smallest generation of a near root. By (P3) and \eqref{eq:Unear} the total length is at most $\sum_{j\ge j_1}2A^{1/2}\rho_j\le4.4A^{1/2}\rho_{j_1}\le4.4c_6^{-1}A^{-1/2}r\le r/20$, if $A$ is large.
+
+(X4) The integral of $R$ over the complement of the set (X2) is at most $\sum_{j\ge j_1}2\rho_j^2/(A^{1/2}\rho_j)\le4.4A^{-1/2}\rho_{j_1}\le4.4c_6^{-1}A^{-3/2}r$. So the length of the set (X4) is at most $4.4c_6^{-1}A^{-1/2}r\le r/20$.
+
+(X3) For a medium $j$ at most $r/L_{j-1}+2$ gaps of generation $j$ meet $I$, and their total length is at most $(r+2L_{j-1})a_j\le801a_kr$. All medium generations together give at most $r/40$, since $a_k$ is small. For a large $j$ at most one gap of generation $j$ meets $I$. Let $j_1>N$ be the smallest large generation for which there is such a gap $\ell$. The gaps in $\mathcal G_i$ have generation at most $N$, so their distance from $\ell$ is at least $L_{j_1}\ge0.49L_{j_1-1}$. As $\ell$ contains a point $y$ with $|y-x|\le r/2$, we get $d\ge0.49L_{j_1-1}-r/2\ge0.4L_{j_1-1}$ and $r\ge d/(2M_i)\ge0.2L_{j_1-1}/M_N$. So the late gaps of large generations that meet $I$ have total length at most $\sum_{j\ge j_1}a_jL_{j-1}\le2a_NL_{j_1-1}\le10a_NM_Nr\le10c_0r\le r/40$.
+
+Together we get $|X\cap I|\le r/5$. So there is a closed set $Z\subset I\setminus X$ with $|Z|\ge r/2$.
+
+\emph{Choice of $b$.} Let $x'\in Z$. First let $\ell$ be a root of a generation $j$ with $i<j\le\min(n,N)$. We claim that
+\begin{equation}\label{eq:Uxprime}
+|x'-\theta_\ell|>4\rho_j,\qquad\text{and}\quad|x'-\theta_\ell|\ge\gamma_1L_{j-1}\ \text{ if }\ell\text{ is not near.}
+\end{equation}
+If $j$ is medium, this follows from (X1), since $4\rho_j\le4Ac_0L_{j-1}<\gamma_1L_{j-1}$. If $\ell$ is near, it follows from (X2). If $j$ is large and $\ell$ is not near, then $|x'-\theta_\ell|>0.01L_{j-1}-r/2\ge0.008L_{j-1}$, and this is larger than $\gamma_1L_{j-1}$ and $4\rho_j$.
+
+Next we show that $x'\in E_n$. Suppose that $x'$ is in a gap $\mu$ (late or not) of generation at most $n$. As $I\cap G_i=\emptyset$, $\mu\notin\mathcal G_i$, and by (X3) $\mu$ is not late. By Lemma~\ref{lem:Ugroups} there are $j$ with $i<j\le\min(n,N)$ and a root $\ell$ of generation $j$ with $\mu\in\mathcal Q(\ell)$, and $|x'-\theta_\ell|\le3\rho_j+|\ell|\le4\rho_j$. This contradicts \eqref{eq:Uxprime}.
+
+Let $Q_0=I_n(x')$, let $Q_1$ be the left one of the two arcs of generation $n+1$ in $Q_0$, $Q_2$ the right one of the two arcs of generation $n+2$ in $Q_1$, and so on, alternately, and $\{b\}=\bigcap_mQ_m$. Then $b$ satisfies \eqref{eq:Utw}. So $b$ is not an end point of a gap, and $|b-x'|\le L_n\le\gamma r$.
+
+\emph{Proof of \eqref{eq:U31}--\eqref{eq:U33}.} Let $\ell$ be a root of generation $j\in(i,N]$. First let $j\le n$. Then $\ell\cap Q_0=\emptyset$, so $\dist(b,\ell)\ge L_n/12$, and also $\dist(b,\ell)\ge\dist(x',\ell)-L_n$. Hence $\dist(b,\ell)\ge\dist(x',\ell)/13$. By \eqref{eq:Uxprime} $|x'-\theta_\ell|>4\rho_j\ge4|\ell|$, so $\dist(x',\ell)\ge\frac12|x'-\theta_\ell|$ and $|b-\theta_\ell|\ge|x'-\theta_\ell|/26$. If $\ell$ is near, then $|b-\theta_\ell|\ge A^{1/2}\rho_j/26\ge8\rho_j$ for large $A$, and by (X4)
+\begin{equation}\label{eq:Unearsum}
+\sum_{\ell\text{ near}}\frac{\rho_j^2}{|b-\theta_\ell|^2}\le676R(x')\le676A^{-1}.
+\end{equation}
+If $\ell$ is not near, then $|b-\theta_\ell|\ge(\gamma_1/26)L_{j-1}\ge8\rho_j$, since $Ac_0$ is small. As the midpoints of the gaps of generation $j$ have mutual distances at least $L_{j-1}$, we get
+\begin{equation}\label{eq:Unotnear}
+\sum_{\substack{\ell\text{ root of generation }j\\ \text{not near}}}|b-\theta_\ell|^{-2}\le C_\gamma L_{j-1}^{-2}.
+\end{equation}
+Now let $j>n$. By \eqref{eq:Utw} $|b-\theta_\ell|\ge L_{j-1}/12$ for $\ell=\ell_j(b)$, and by \eqref{eq:Unum} the $m$-th of the other gaps of generation $j$ to the left (or right) of $b$ has distance at least $(m-0.51)L_{j-1}$ from $b$. So \eqref{eq:Unotnear} holds in this case, too, and \eqref{eq:U31} is clear.
+
+As $M_j\ge M_i$, the near roots contribute at most $676A^{-1}e^{-M_i}$ to \eqref{eq:U32}. By \eqref{eq:Unotnear} and \eqref{eq:Ukey} the other roots contribute at most
+\[
+\sum_{j>i}C_\gamma\frac{\rho_j^2}{L_{j-1}^2}\,e^{-M_j}=C_\gamma A^2\sum_{j>i}(M_ja_j)^2e^{-M_j}\le2C_\gamma A^2c_0e^{-M_i}.
+\]
+This proves \eqref{eq:U32}. As $a_jL_{j-1}=\rho_j/(AM_j)\le\rho_j$, the near roots contribute at most $676A^{-1}\le\frac12$ to \eqref{eq:U33}, and the others at most $C_\gamma\sum_{j>k}a_j^2\le C_\gamma h_k\le\frac12$, since $k$ is large.
+
+\emph{Proof of \eqref{eq:U34}.} Let $j>N$. The gaps of generation $j$ other than $\ell_j(b)$ have distance at least $(m-0.51)L_{j-1}$ from $b$, as before. We show that
+\begin{equation}\label{eq:U37}
+\dist(b,\ell_j(b))\ge c_\gamma L_{j-1}/M_N,\qquad c_\gamma=\gamma/500 .
+\end{equation}
+If $j>n$, this follows from \eqref{eq:Utw}. Let $j\le n$. Then $\ell_j(b)\cap Q_0=\emptyset$, and $\dist(b,\ell_j(b))\ge L_n/12\ge\gamma r/25\ge\gamma d/(50M_i)$. If $L_{j-1}\le10d$, this gives \eqref{eq:U37}. Let $L_{j-1}>10d$. Let $e$ be a point of $\cl{G_i}$ with $|x-e|=d$. It is an end point of a gap $\mu\in\mathcal G_i$. As $\mu$ has generation at most $N\le j-1$, $e$ is an end point of an arc $I'$ of generation $j-1$. Both $x$ and $I'$ lie on the side of $e$ that is opposite to $\mu$, and so does $b$, because $|b-x|\le r/2+\gamma r<0.3d$. As $|b-e|\le1.3d<L_{j-1}$, we have $b\in I'$. The gap $\ell_j(b)$ in $I'$ has distance $L_j$ from $e$. So $\dist(b,\ell_j(b))\ge L_j-1.3d\ge0.49L_{j-1}-0.13L_{j-1}$, and \eqref{eq:U37} holds.
+
+By \eqref{eq:U37} $|b-\theta_\ell|\ge|\ell|$ for $\ell=\ell_j(b)$, because $|\ell|\le a_NL_{j-1}$ and $a_NM_N\le c_0\le c_\gamma$; for the other gaps of generation $j$ this is clear. The sum of $|\ell|^2|b-\theta_\ell|^{-2}$ over all gaps of generation $j$ is at most $C_\gamma M_N^2\eps_j^2$. We sum over $j>N$ and use \eqref{eq:Ulate}.
+\end{proof}
+
+\subsection{Bounds for \texorpdfstring{$\Phi_i$}{Phi i}}\label{ss:Ubounds}
+
+For $k\le i\le N$ let $\Phi_i=\Phi_{\mathcal G_i}=\sum_{\ell\in\mathcal G_i}F_\ell$, let $\omega_i$ be the Poisson integral of $1_{G_i}$, and
+\[
+S_i=\sup_{\T\setminus\cl{G_i}}|\Phi_i|,\qquad B_i=\max(S_i,e^{-M_i}).
+\]
+For a root $\ell$ let $F_{\mathcal Q(\ell)}=\sum_{\mu\in\mathcal Q(\ell)}F_\mu$. Let $j$ be the generation of $\ell$, and let $y\in\T$, $|y-\theta_\ell|\ge8\rho_j$. By Lemma~\ref{lem:Ugroups}(b) $|\theta_\mu-\theta_\ell|\le4\rho_j$ and $|\mu|\le\rho_j$ for $\mu\in\mathcal Q(\ell)$, so $|y-\theta_\mu|\ge\frac12|y-\theta_\ell|\ge|\mu|$. By \eqref{eq:Udip} and Lemma~\ref{lem:Ugroups}(b)
+\begin{equation}\label{eq:U41}
+\sum_{\mu\in\mathcal Q(\ell)}|F_\mu(y)|\le\frac C{|y-\theta_\ell|^2}\sum_{\mu\in\mathcal Q(\ell)}|\mu|^2\le\frac{C(a_jL_{j-1})^2}{|y-\theta_\ell|^2}.
+\end{equation}
+Let $x$ and $b$ be as in Lemma~\ref{lem:Upoints}. By \eqref{eq:U33}, \eqref{eq:U34} and \eqref{eq:U41} the condition for \eqref{eq:Ubal} is satisfied. So Lemma~\ref{lem:Ugroups}(c) gives
+\begin{equation}\label{eq:U42}
+\Phi_i(b)=-\sum_{j=i+1}^N\ \sum_{\ell\text{ root of generation }j}F_{\mathcal Q(\ell)}(b)-\sum_{\ell\text{ late}}F_\ell(b).
+\end{equation}
+
+\begin{lemma}\label{lem:U4}
+There is an absolute constant $C_7$ such that $|\Phi_i|\le C_7$ on $\T\setminus\cl{G_i}$ and almost everywhere on $G_i$, for $k\le i\le N$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\T\setminus\cl{G_i}$. We take $x'\in Z$ and $b$ from Lemma~\ref{lem:Upoints}. By \eqref{eq:U42}, \eqref{eq:U41}, \eqref{eq:U33}, \eqref{eq:Udip} and \eqref{eq:U34} $|\Phi_i(b)|\le C+C\,C_\gamma e^{-M_N}\le C$, because $M_N\ge M_k$ is large. We have $|b-x|\le r/2+\gamma r\le d/4$, and for the points $y$ between $b$ and $x$ \eqref{eq:Ukap} gives $|\Phi_i'(y)|\le C\int_{|\theta-y|\ge3d/4}|\theta-y|^{-2}\,d\theta\le C/d$. So $|\Phi_i(x)|\le C$.
+
+Almost everywhere on $G_i$ we have $\Phi_i=\Phi-\sum_{\ell\notin\mathcal G_i}F_\ell$, where the sum is over all gaps that are not in $\mathcal G_i$, late or not. Let $x\in\mu\in\mathcal G_i$. If $\ell$ is a root of generation $j\in(i,N]$, then $|x-\theta_\ell|\ge0.04L_{j-1}\ge8\rho_j$ by Lemma~\ref{lem:Usep}(a). So by \eqref{eq:U41} the sum of $|F_{\mathcal Q(\ell)}(x)|$ over the roots of generation $j$ is at most $Ca_j^2$. By \eqref{eq:Unum} and \eqref{eq:Udip} the late gaps contribute at most $C\sum_{j>N}\eps_j^2$. So $|\Phi_i(x)|\le1+C$.
+\end{proof}
+
+So Lemma~\ref{lem:contour} can be applied to $\Phi_i$ with $C_0=C_7$ and $M=M_i$.
+
+\begin{lemma}\label{lem:U5}
+\begin{enumerate}
+\item[(a)] Let $k\le i\le N$, and let $x$ and $r$ be as in Section~\ref{ss:Ugoodpoints}. Then $|\Phi_i(w)|\le C_8B_i$ for $|w-x|<r$.
+\item[(b)] Let $\ell$ be a root of generation $j\in(k,N]$ and $y\in\T$, $|y-\theta_\ell|\ge8\rho_j$. Then $|F_{\mathcal Q(\ell)}(y)|\le C_9B_j\rho_j^2|y-\theta_\ell|^{-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $|w-x|<r\le d/4$, then $|w-\theta|\ge\frac34|x-\theta|$ for $\theta\in G_i$. So by \eqref{eq:Upoi} $M_i\omega_i(w)\le CM_irV\le C$ for $w\in\mathbb H$, $|w-x|<r$. Now (a) follows from Lemma~\ref{lem:contour}(a), by symmetry and continuity.
+
+(b) We apply Lemma~\ref{lem:contour}(b) to $\mathcal G=\mathcal G_j$, $\mathcal Q=\mathcal Q(\ell)$, $\theta_0=\theta_\ell$, $\rho=\rho_j$ and $M=M_j$. By Lemma~\ref{lem:Ugroups}(b) and $|\ell|\le\rho_j/100$ the gaps in $\mathcal Q(\ell)$ are contained in $\{|\theta-\theta_\ell|<3.1\rho_j\}$. By Lemma~\ref{lem:Usep}(a) the other gaps in $\mathcal G_j$ have distance at least $0.04L_{j-1}\ge100\rho_j$ from $\ell$. Let $\zeta\in\mathbb H$, $|\zeta-\theta_\ell|=4\rho_j$. Then $|\zeta-\theta|\ge0.9\rho_j$ for $\theta$ in the gaps of $\mathcal Q(\ell)$, and $|\zeta-\theta|\ge\frac12\dist(\ell,\mu)$ for $\theta\in\mu\in\mathcal G_j\setminus\mathcal Q(\ell)$. By \eqref{eq:Upoi}, Lemma~\ref{lem:Ugroups}(b) and Lemma~\ref{lem:Usep}(b)
+\[
+\omega_j(\zeta)\le C\rho_j\Big(\frac{2a_jL_{j-1}}{(0.9\rho_j)^2}+\frac{4C_6}{AM_j\rho_j}\Big)\le\frac C{AM_j},
+\]
+since $a_jL_{j-1}=\rho_j/(AM_j)$. So $M_j\omega_j(\zeta)\le C$.
+\end{proof}
+
+\subsection{The main estimate}\label{ss:Umain}
+
+\begin{proposition}\label{prop:Umain}
+For a suitable choice of $\gamma$, $A$ and $c_0$ there is an absolute constant $K_0$ such that for all large $k$ and all $N\ge N(k)$
+\[
+|\Phi_i|\le K_0e^{-M_i}\ \text{ on }\T\setminus\cl{G_i}\qquad(k\le i\le N).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $K\ge1$ be the smallest number with $B_i\le Ke^{-M_i}$ for $k\le i\le N$. It is finite. Let $k\le i\le N$ and $x\in\T\setminus\cl{G_i}$, and take $r$ and $Z$ as in Section~\ref{ss:Ugoodpoints}.
+
+Let $x'\in Z$, and let $b$ be the point of Lemma~\ref{lem:Upoints}. By \eqref{eq:U42}, \eqref{eq:U31}, Lemma~\ref{lem:U5}(b), $B_j\le Ke^{-M_j}$, \eqref{eq:U32}, \eqref{eq:Udip} and \eqref{eq:U34}
+\[
+|\Phi_i(b)|\le C_9K\sum_{j=i+1}^Ne^{-M_j}\sum_\ell\frac{\rho_j^2}{|b-\theta_\ell|^2}+C\,C_\gamma e^{-M_N}\le\big(C_9(700A^{-1}+C_\gamma A^2c_0)K+C_\gamma'\big)e^{-M_i},
+\]
+where $C'_\gamma\ge1$ depends only on $\gamma$. By Lemma~\ref{lem:U5}(a) and Cauchy's estimate $|\Phi_i'|\le2.5\,C_8B_i/r$ for $|w-x|\le0.6r$. Both $x'$ and $b$ are in this disc if $\gamma\le0.1$, and $|b-x'|\le\gamma r$. So
+\[
+|\Phi_i(x')|\le(\varkappa K+C'_\gamma)e^{-M_i}\quad(x'\in Z),\qquad\varkappa=2.5\,\gamma C_8+C_9(700A^{-1}+C_\gamma A^2c_0).
+\]
+We apply Lemma~\ref{lem:Utwo} to $u=\log|\Phi_i|$ in $|w-x|<r$ with $e^{m_2}=C_8Ke^{-M_i}$ and $e^{m_1}=(\varkappa K+C'_\gamma)e^{-M_i}$ (if $\Phi_i=0$ or $m_1>m_2$, the following estimate is clear). We get
+\[
+S_i\le\max\Big(\varkappa K+C'_\gamma,\ (\varkappa K+C'_\gamma)^{c_*}(C_8K)^{1-c_*}\Big)e^{-M_i}\qquad(k\le i\le N).
+\]
+If $K>1$, then $B_i=Ke^{-M_i}$ for some $i$, and then $B_i=S_i$. So $K$ is at most the maximum on the right side. In all cases $K\le C_{10}(\varkappa K+C'_\gamma)$ with $C_{10}=C_8^{1/c_*}$.
+
+\emph{Choice of the constants.} The numbers $C_6,\dots,C_{10}$ and $c_*$ are absolute; they do not depend on $\gamma,A,c_0,k,N$ if $A$ is larger than an absolute constant. First we choose $\gamma\le0.1$ with $2.5\,\gamma C_8C_{10}\le\frac18$. This determines $\gamma_1$, $C_\gamma$, $c_\gamma$ and $C'_\gamma$. Then we choose $A$ so large that $700A^{-1}C_9C_{10}\le\frac18$ and that the conditions ``$A$ is large'' in Section~\ref{ss:Ugoodpoints} hold. Then we choose $c_0$ so small that $C_\gamma A^2c_0C_9C_{10}\le\frac18$, $c_0\le A^{-4}$, $Ac_0\le\gamma_1/1000$ and $c_0\le c_\gamma$. Last we choose $k$, and then $N$. So $\varkappa C_{10}\le\frac12$, and $K\le2C_{10}C'_\gamma=:K_0$.
+\end{proof}
+
+\subsection{End of the proof of part (a)}
+
+\emph{The length of $\T\setminus G_k$.} Up to finitely many points $\T\setminus G_k$ is the set $E_k$ without the gaps in $\mathcal G_k$ of generation larger than $k$. Each of these gaps is connected with a gap of a generation $p>k$ that is attached to a gap of a generation $i\le k$. By Lemma~\ref{lem:Ugroups}, for a fixed gap of generation $i\le k$ the total length of the gaps that arise in this way is at most
+\[
+\sum_{p>k}\frac{6r_{ip}}{L_{p-1}}\cdot2a_pL_{p-1}\le12a_kAc_0\sum_{p>k}2^{-(p-i)/4}L_{i-1}\le72Ac_0a_k2^{-(k-i)/4}L_{i-1}.
+\]
+For $i\ge1$ there are $2^{i-1}$ gaps of generation $i$, and by \eqref{eq:UregL} $2^{i-1}L_{i-1}=L_0P_{i-1}\le2^{2\delta(k-i+1)}L_0P_k$. For $i=0$ there is one gap, and $2^{-k/4}L_{-1}\le L_0P_k$ for large $k$, because $P_k\ge2^{-2\delta k}$. So the total length of all these gaps is at most $CAc_0a_kL_0P_k\le\frac12|E_k|$, and $|\T\setminus G_k|\ge\frac12|E_k|$.
+
+\emph{Conclusion.} By Proposition~\ref{prop:Umain}, Lemma~\ref{lem:U4} and Lemma~\ref{lem:Ujensen} with $\mathcal G=\mathcal G_k$, $M=M_k$ and $K=C_7K_0$ we have for all $\alpha\in\D$
+\[
+|\Phi(\alpha)|\le C_7K_0\exp\Big(-\frac{c_0c(\alpha)P_k}{h_k+s}\Big)+C(\alpha)P_k .
+\]
+The function $\Phi_k$ depends on $N$, but $\Phi$ does not. We let $N\to\infty$. Then $s\to0$, and we get this estimate with $s=0$ for all large $k$. Along a sequence of indices $k$ we have $P_k/h_k\to\infty$, and $P_k\to0$. So $\Phi=0$, and $E\in U$. This completes the proof of Theorem~\ref{thm:cantorU}. \qed
+
+\begin{remark}\label{rem:Ucarl}
+Theorem~\ref{thm:cantorU} agrees with Carleson's theorem, and it gives nothing if the sequence $kP_k$ is bounded. To see this, let $(a_j)$ and $h_k$ be as in (a), $\tau_k=\sum_{j>k}a_j^2$ and $m_k=\min(a_k,\tau_k)\le h_k$. For large $k$ and $k<n\le k+1/m_k$ we have $\sum_{k<j\le n}\eps_j\le\sum_{k<j\le n}a_j\le1$; if $m_k=\tau_k$, this follows from the Cauchy--Schwarz inequality. So $P_k\le e^2P_n$ for $k\le n\le k+1/m_k$. If $\sum_nP_n<\infty$, we sum over $n$ and see that $P_k/m_k$ is bounded. If $nP_n\le C$ for all $n\ge1$, we take $n=k+\lfloor1/m_k\rfloor\ge1/m_k$ and get $P_k\le e^2Cm_k$. In both cases $P_k/h_k$ is bounded, and (a) does not apply. In the same way, with $\bar\eps_k$ and $\eta_k$ in place of $a_k$ and $\tau_k$, we see that $P_k\le C'\min(\bar\eps_k,\eta_k)$ for all large $k$, and (b) does not apply.
+\end{remark}

@@ -86,3 +86,17 @@ Section 7 compared with CONSTRUCTOR-2.md:
 - The strip has measure at most delta/2, so the pointwise condition gives (7.3) with K itself. ||F_j||_1 <= K||f_j|| follows directly from the Cauchy-Schwarz inequality.
 - i_0 <= C(1+log K+log(1/theta)). N is an integer in Proposition 8. The remark on finite rank is precise: k_0 = ceil(2 delta^{-1} log(1/delta)), change at most delta in the supremum norm.
 - Small steps are written out: M > 0, truncation of F_j, the estimates of ||chi||_1, "for x != t" at the kernel of (1-P_delta)R_-.
+
+## Final form of version 2: draft/p047-v2-final.tex (27 pages) = draft/p047-v2.tex plus
+
+1. D1-D5, D6 (a)-(d), D7 of Section 9 of AUDIT-CONSTRUCTOR-2.md, word for word.
+2. Section 7.5: stronger form of Proposition 8 (no outer function Psi avoids the loss), with a complete proof; simpler remark on finite rank.
+3. Small changes in the abstract, in 1.5, in the first paragraph of Section 7, and in the Provenance.
+Old and new texts: draft/CHANGES-V2-FINAL.md.
+
+## Fallback: draft/p047-corrected-3.tex (18 pages) = installed paper (9083c297...) plus D3 and D6 (a)-(d), word for word. No strips.
+
+## First source of the inequality in NOTE-BOURGAIN-P9.md
+
+Found by the auditor (AUDIT.md, Section 7.8), checked by me in the text of the paper: Bourgain, Trans. Amer. Math. Soc. 286 (1984), Proposition 4.4, pp. 327-328, with proof. Proposition 9 of the paper of 1985 states it again without proof.
+The estimate of ||Phi Q alpha||_1 is in the proof of Proposition 5.4 of the paper of 1984. The note itself is not changed, because AUDIT.md quotes its checksum.

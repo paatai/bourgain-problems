@@ -1,0 +1,91 @@
+
+\subsection{Bounds for \texorpdfstring{$\Phi_i$}{Phi i}}\label{ss:Ubounds}
+
+For $k\le i\le N$ let $\Phi_i=\Phi_{\mathcal G_i}=\sum_{\ell\in\mathcal G_i}F_\ell$, let $\omega_i$ be the Poisson integral of $1_{G_i}$, and
+\[
+S_i=\sup_{\T\setminus\cl{G_i}}|\Phi_i|,\qquad B_i=\max(S_i,e^{-M_i}).
+\]
+For a root $\ell$ let $F_{\mathcal Q(\ell)}=\sum_{\mu\in\mathcal Q(\ell)}F_\mu$. Let $j$ be the generation of $\ell$, and let $y\in\T$, $|y-\theta_\ell|\ge8\rho_j$. By Lemma~\ref{lem:Ugroups}(b) $|\theta_\mu-\theta_\ell|\le4\rho_j$ and $|\mu|\le\rho_j$ for $\mu\in\mathcal Q(\ell)$, so $|y-\theta_\mu|\ge\frac12|y-\theta_\ell|\ge|\mu|$. By \eqref{eq:Udip} and Lemma~\ref{lem:Ugroups}(b)
+\begin{equation}\label{eq:U41}
+\sum_{\mu\in\mathcal Q(\ell)}|F_\mu(y)|\le\frac C{|y-\theta_\ell|^2}\sum_{\mu\in\mathcal Q(\ell)}|\mu|^2\le\frac{C(a_jL_{j-1})^2}{|y-\theta_\ell|^2}.
+\end{equation}
+Let $x$ and $b$ be as in Lemma~\ref{lem:Upoints}. By \eqref{eq:U33}, \eqref{eq:U34} and \eqref{eq:U41} the condition for \eqref{eq:Ubal} is satisfied. So Lemma~\ref{lem:Ugroups}(c) gives
+\begin{equation}\label{eq:U42}
+\Phi_i(b)=-\sum_{j=i+1}^N\ \sum_{\ell\text{ root of generation }j}F_{\mathcal Q(\ell)}(b)-\sum_{\ell\text{ late}}F_\ell(b).
+\end{equation}
+
+\begin{lemma}\label{lem:U4}
+There is an absolute constant $C_7$ such that $|\Phi_i|\le C_7$ on $\T\setminus\cl{G_i}$ and almost everywhere on $G_i$, for $k\le i\le N$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\T\setminus\cl{G_i}$. We take $x'\in Z$ and $b$ from Lemma~\ref{lem:Upoints}. By \eqref{eq:U42}, \eqref{eq:U41}, \eqref{eq:U33}, \eqref{eq:Udip} and \eqref{eq:U34} $|\Phi_i(b)|\le C+C\,C_\gamma e^{-M_N}\le C$, because $M_N\ge M_k$ is large. We have $|b-x|\le r/2+\gamma r\le d/4$, and for the points $y$ between $b$ and $x$ \eqref{eq:Ukap} gives $|\Phi_i'(y)|\le C\int_{|\theta-y|\ge3d/4}|\theta-y|^{-2}\,d\theta\le C/d$. So $|\Phi_i(x)|\le C$.
+
+Almost everywhere on $G_i$ we have $\Phi_i=\Phi-\sum_{\ell\notin\mathcal G_i}F_\ell$, where the sum is over all gaps that are not in $\mathcal G_i$, late or not. Let $x\in\mu\in\mathcal G_i$. If $\ell$ is a root of generation $j\in(i,N]$, then $|x-\theta_\ell|\ge0.04L_{j-1}\ge8\rho_j$ by Lemma~\ref{lem:Usep}(a). So by \eqref{eq:U41} the sum of $|F_{\mathcal Q(\ell)}(x)|$ over the roots of generation $j$ is at most $Ca_j^2$. By \eqref{eq:Unum} and \eqref{eq:Udip} the late gaps contribute at most $C\sum_{j>N}\eps_j^2$. So $|\Phi_i(x)|\le1+C$.
+\end{proof}
+
+So Lemma~\ref{lem:contour} can be applied to $\Phi_i$ with $C_0=C_7$ and $M=M_i$.
+
+\begin{lemma}\label{lem:U5}
+\begin{enumerate}
+\item[(a)] Let $k\le i\le N$, and let $x$ and $r$ be as in Section~\ref{ss:Ugoodpoints}. Then $|\Phi_i(w)|\le C_8B_i$ for $|w-x|<r$.
+\item[(b)] Let $\ell$ be a root of generation $j\in(k,N]$ and $y\in\T$, $|y-\theta_\ell|\ge8\rho_j$. Then $|F_{\mathcal Q(\ell)}(y)|\le C_9B_j\rho_j^2|y-\theta_\ell|^{-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $|w-x|<r\le d/4$, then $|w-\theta|\ge\frac34|x-\theta|$ for $\theta\in G_i$. So by \eqref{eq:Upoi} $M_i\omega_i(w)\le CM_irV\le C$ for $w\in\mathbb H$, $|w-x|<r$. Now (a) follows from Lemma~\ref{lem:contour}(a), by symmetry and continuity.
+
+(b) We apply Lemma~\ref{lem:contour}(b) to $\mathcal G=\mathcal G_j$, $\mathcal Q=\mathcal Q(\ell)$, $\theta_0=\theta_\ell$, $\rho=\rho_j$ and $M=M_j$. By Lemma~\ref{lem:Ugroups}(b) and $|\ell|\le\rho_j/100$ the gaps in $\mathcal Q(\ell)$ are contained in $\{|\theta-\theta_\ell|<3.1\rho_j\}$. By Lemma~\ref{lem:Usep}(a) the other gaps in $\mathcal G_j$ have distance at least $0.04L_{j-1}\ge100\rho_j$ from $\ell$. Let $\zeta\in\mathbb H$, $|\zeta-\theta_\ell|=4\rho_j$. Then $|\zeta-\theta|\ge0.9\rho_j$ for $\theta$ in the gaps of $\mathcal Q(\ell)$, and $|\zeta-\theta|\ge\frac12\dist(\ell,\mu)$ for $\theta\in\mu\in\mathcal G_j\setminus\mathcal Q(\ell)$. By \eqref{eq:Upoi}, Lemma~\ref{lem:Ugroups}(b) and Lemma~\ref{lem:Usep}(b)
+\[
+\omega_j(\zeta)\le C\rho_j\Big(\frac{2a_jL_{j-1}}{(0.9\rho_j)^2}+\frac{4C_6}{AM_j\rho_j}\Big)\le\frac C{AM_j},
+\]
+since $a_jL_{j-1}=\rho_j/(AM_j)$. So $M_j\omega_j(\zeta)\le C$.
+\end{proof}
+
+\subsection{The main estimate}\label{ss:Umain}
+
+\begin{proposition}\label{prop:Umain}
+For a suitable choice of $\gamma$, $A$ and $c_0$ there is an absolute constant $K_0$ such that for all large $k$ and all $N\ge N(k)$
+\[
+|\Phi_i|\le K_0e^{-M_i}\ \text{ on }\T\setminus\cl{G_i}\qquad(k\le i\le N).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $K\ge1$ be the smallest number with $B_i\le Ke^{-M_i}$ for $k\le i\le N$. It is finite. Let $k\le i\le N$ and $x\in\T\setminus\cl{G_i}$, and take $r$ and $Z$ as in Section~\ref{ss:Ugoodpoints}.
+
+Let $x'\in Z$, and let $b$ be the point of Lemma~\ref{lem:Upoints}. By \eqref{eq:U42}, \eqref{eq:U31}, Lemma~\ref{lem:U5}(b), $B_j\le Ke^{-M_j}$, \eqref{eq:U32}, \eqref{eq:Udip} and \eqref{eq:U34}
+\[
+|\Phi_i(b)|\le C_9K\sum_{j=i+1}^Ne^{-M_j}\sum_\ell\frac{\rho_j^2}{|b-\theta_\ell|^2}+C\,C_\gamma e^{-M_N}\le\big(C_9(700A^{-1}+C_\gamma A^2c_0)K+C_\gamma'\big)e^{-M_i},
+\]
+where $C'_\gamma\ge1$ depends only on $\gamma$. By Lemma~\ref{lem:U5}(a) and Cauchy's estimate $|\Phi_i'|\le2.5\,C_8B_i/r$ for $|w-x|\le0.6r$. Both $x'$ and $b$ are in this disc if $\gamma\le0.1$, and $|b-x'|\le\gamma r$. So
+\[
+|\Phi_i(x')|\le(\varkappa K+C'_\gamma)e^{-M_i}\quad(x'\in Z),\qquad\varkappa=2.5\,\gamma C_8+C_9(700A^{-1}+C_\gamma A^2c_0).
+\]
+We apply Lemma~\ref{lem:Utwo} to $u=\log|\Phi_i|$ in $|w-x|<r$ with $e^{m_2}=C_8Ke^{-M_i}$ and $e^{m_1}=(\varkappa K+C'_\gamma)e^{-M_i}$ (if $\Phi_i=0$ or $m_1>m_2$, the following estimate is clear). We get
+\[
+S_i\le\max\Big(\varkappa K+C'_\gamma,\ (\varkappa K+C'_\gamma)^{c_*}(C_8K)^{1-c_*}\Big)e^{-M_i}\qquad(k\le i\le N).
+\]
+If $K>1$, then $B_i=Ke^{-M_i}$ for some $i$, and then $B_i=S_i$. So $K$ is at most the maximum on the right side. In all cases $K\le C_{10}(\varkappa K+C'_\gamma)$ with $C_{10}=C_8^{1/c_*}$.
+
+\emph{Choice of the constants.} The numbers $C_6,\dots,C_{10}$ and $c_*$ are absolute; they do not depend on $\gamma,A,c_0,k,N$ if $A$ is larger than an absolute constant. First we choose $\gamma\le0.1$ with $2.5\,\gamma C_8C_{10}\le\frac18$. This determines $\gamma_1$, $C_\gamma$, $c_\gamma$ and $C'_\gamma$. Then we choose $A$ so large that $700A^{-1}C_9C_{10}\le\frac18$ and that the conditions ``$A$ is large'' in Section~\ref{ss:Ugoodpoints} hold. Then we choose $c_0$ so small that $C_\gamma A^2c_0C_9C_{10}\le\frac18$, $c_0\le A^{-4}$, $Ac_0\le\gamma_1/1000$ and $c_0\le c_\gamma$. Last we choose $k$, and then $N$. So $\varkappa C_{10}\le\frac12$, and $K\le2C_{10}C'_\gamma=:K_0$.
+\end{proof}
+
+\subsection{End of the proof of part (a)}
+
+\emph{The length of $\T\setminus G_k$.} Up to finitely many points $\T\setminus G_k$ is the set $E_k$ without the gaps in $\mathcal G_k$ of generation larger than $k$. Each of these gaps is connected with a gap of a generation $p>k$ that is attached to a gap of a generation $i\le k$. By Lemma~\ref{lem:Ugroups}, for a fixed gap of generation $i\le k$ the total length of the gaps that arise in this way is at most
+\[
+\sum_{p>k}\frac{6r_{ip}}{L_{p-1}}\cdot2a_pL_{p-1}\le12a_kAc_0\sum_{p>k}2^{-(p-i)/4}L_{i-1}\le72Ac_0a_k2^{-(k-i)/4}L_{i-1}.
+\]
+For $i\ge1$ there are $2^{i-1}$ gaps of generation $i$, and by \eqref{eq:UregL} $2^{i-1}L_{i-1}=L_0P_{i-1}\le2^{2\delta(k-i+1)}L_0P_k$. For $i=0$ there is one gap, and $2^{-k/4}L_{-1}\le L_0P_k$ for large $k$, because $P_k\ge2^{-2\delta k}$. So the total length of all these gaps is at most $CAc_0a_kL_0P_k\le\frac12|E_k|$, and $|\T\setminus G_k|\ge\frac12|E_k|$.
+
+\emph{Conclusion.} By Proposition~\ref{prop:Umain}, Lemma~\ref{lem:U4} and Lemma~\ref{lem:Ujensen} with $\mathcal G=\mathcal G_k$, $M=M_k$ and $K=C_7K_0$ we have for all $\alpha\in\D$
+\[
+|\Phi(\alpha)|\le C_7K_0\exp\Big(-\frac{c_0c(\alpha)P_k}{h_k+s}\Big)+C(\alpha)P_k .
+\]
+The function $\Phi_k$ depends on $N$, but $\Phi$ does not. We let $N\to\infty$. Then $s\to0$, and we get this estimate with $s=0$ for all large $k$. Along a sequence of indices $k$ we have $P_k/h_k\to\infty$, and $P_k\to0$. So $\Phi=0$, and $E\in U$. This completes the proof of Theorem~\ref{thm:cantorU}. \qed
+
+\begin{remark}\label{rem:Ucarl}
+Theorem~\ref{thm:cantorU} agrees with Carleson's theorem, and it gives nothing if the sequence $kP_k$ is bounded. To see this, let $(a_j)$ and $h_k$ be as in (a), $\tau_k=\sum_{j>k}a_j^2$ and $m_k=\min(a_k,\tau_k)\le h_k$. For large $k$ and $k<n\le k+1/m_k$ we have $\sum_{k<j\le n}\eps_j\le\sum_{k<j\le n}a_j\le1$; if $m_k=\tau_k$, this follows from the Cauchy--Schwarz inequality. So $P_k\le e^2P_n$ for $k\le n\le k+1/m_k$. If $\sum_nP_n<\infty$, we sum over $n$ and see that $P_k/m_k$ is bounded. If $nP_n\le C$ for all $n\ge1$, we take $n=k+\lfloor1/m_k\rfloor\ge1/m_k$ and get $P_k\le e^2Cm_k$. In both cases $P_k/h_k$ is bounded, and (a) does not apply. In the same way, with $\bar\eps_k$ and $\eta_k$ in place of $a_k$ and $\tau_k$, we see that $P_k\le C'\min(\bar\eps_k,\eta_k)$ for all large $k$, and (b) does not apply.
+\end{remark}

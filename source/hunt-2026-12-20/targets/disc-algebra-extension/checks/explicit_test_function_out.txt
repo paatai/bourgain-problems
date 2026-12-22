@@ -1,0 +1,14 @@
+Part 1: max over samples of n|P_j|^2/(5(j+1)), and max |P_n|
+  n=    64 random      ratio 0.651   max|P_n| 1.689
+  n=    64 adversarial ratio 0.846   max|P_n| 2.072
+  n=  1000 random      ratio 0.617   max|P_n| 1.494
+  n=  1000 adversarial ratio 0.816   max|P_n| 2.020
+  n= 20000 random      ratio 0.635   max|P_n| 1.431
+  n= 20000 adversarial ratio 0.804   max|P_n| 2.005
+Part 2: true polynomials
+  n=2 q=[1, 4]  |P_n|=1.5811 (bound 2.739)  F^ at k<=0: 4.8e-17  P^(-q_j)-n^-1/2: 1.3e-16  |rho|_1=1.1459  rho^(-q_j)-a: 1.5e-16  other coeff 0.0000 <= 0.1823  identity err 2.0e-16
+  n=3 q=[1, 4, 16]  |P_n|=1.7380 (bound 2.582)  F^ at k<=0: 7.9e-17  P^(-q_j)-n^-1/2: 5.9e-17  |rho|_1=1.3267  rho^(-q_j)-a: 1.6e-16  other coeff 0.1823 <= 0.1823  identity err 4.3e-16
+  n=4 q=[1, 4, 16, 107]  |P_n|=1.8087 (bound 2.500)  F^ at k<=0: 3.5e-17  P^(-q_j)-n^-1/2: 7.0e-17  |rho|_1=1.4507  rho^(-q_j)-a: 1.2e-16  other coeff 0.1823 <= 0.1823  identity err 3.3e-16
+  n=5 q=[1, 4, 21, 139, 878]  |P_n|=1.8375 (bound 2.449)  F^ at k<=0: 2.3e-17  P^(-q_j)-n^-1/2: 8.9e-17  |rho|_1=1.5439  rho^(-q_j)-a: 1.5e-16  other coeff 0.1823 <= 0.1823  identity err 4.8e-16
+  n=6 q=[1, 4, 21, 181, 1485, 12127]  |P_n|=1.8667 (bound 2.415)  F^ at k<=0: 3.1e-17  P^(-q_j)-n^-1/2: 1.3e-16  |rho|_1=1.6146  rho^(-q_j)-a: 2.6e-16  other coeff 0.1823 <= 0.1823  identity err 1.0e-15
+all assertions passed

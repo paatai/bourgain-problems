@@ -104,3 +104,46 @@ Final files: tex sha256 `d1d2793fed479ab340395694297c323972574b08b925194f10cf3f4
 ```latex
 With constants: let \(i_n\colon A\mathbin{\widehat\otimes_\pi}S_1^n\to C(\T)\mathbin{\widehat\otimes_\pi}S_1^n\) be the canonical map and \(K\ge1\). Then \(\|i_n(t)\|\ge K^{-1}\|t\|\) for all \(t\) if and only if every operator \(v\colon A\to M_n\) has an extension of norm at most \(K\|v\|\). If the inequality holds, then \(i_n(t)\mapsto v(t)\) is a functional of norm at most \(K\|v\|\) on the range of \(i_n\), and a Hahn--Banach extension of it is the operator we need. Conversely, \(\|t\|=\sup_{\|v\|\le1}|v(t)|\le K\|i_n(t)\|\), because \(v(t)=V(i_n(t))\) for an extension \(V\) of \(v\) with \(\|V\|\le K\).
 ```
+
+## 6. Changes after the second audit (`AUDIT-SECOND.md`, 22 December 2026)
+
+Verdict of the second audit for the version `d1d2793f`: VALID WITH MINOR FIXES, no error and no gap in the proofs. The coordinator accepted Fixes 1 to 3 and a remark with the second proof (16:32 UTC). Fix 4 is entered too.
+The changes are in the places of this table only. Everything else, in particular the abstract, Theorem 1, all lemmas and propositions with their proofs, and all numbers of statements and formulas, is the same letter by letter (`diff` of the two tex files).
+
+| `AUDIT-SECOND.md` | Place in the new file | Change |
+|---|---|---|
+| Fix 1 (longer version) | "What stays open", p. 3, l. 93 | "The bound (4.2) exceeds 1 only for log d > 6*10^7. With the first function of Remark 7(2) and a = 2n^{-1/6} the same argument gives a bound larger than 1 for all d with log d >= 8*10^5." |
+| Fix 2 | "The idea", new last paragraph, p. 2-3, l. 87; reference [Pi93], l. 473 | Theorem of Pisier for the pair L^1, L^infinity, and the sentence that the analogue for L^2, L^infinity is false |
+| Fix 3 | end of Section 6, p. 11, l. 448; reference [Bl98], l. 459 | One sentence on Theorem 1.2 of Blower |
+| Fix 4 | "Provenance", p. 11-12, l. 451 | What the third agent was given |
+| Section 5.2 | Remark 7(3), p. 7-8, l. 282-289 | Second proof of Theorem 1(i) with an explicit test function |
+| | "The idea", p. 2, l. 85 | One sentence in brackets that points to Remark 7(3) |
+| "Provenance after this audit" | "Provenance", p. 12, l. 455 (new paragraph); l. 453 lost its last sentence, which now stands at the end of l. 455 | Fourth agent; origin of the proof in Remark 7(3) |
+
+**What to check.**
+
+1. *Fix 1.* My own program `checks/size_of_d.py` (output `checks/size_of_d_out.txt`) gives: (4.2) is larger than 1 from n = 48 111 170 on, and then log(n 4^{n+1}) = 6.6696*10^7. The second bound (2n^{1/3} - 4)/(42 (1 + log n)^{1/2}) is increasing for n >= 9 and larger than 1 from n = 533 368 on, and then log(n 4^{n+1}) = 739 419.6. For log d = 8*10^5 it is 1.024.
+2. *Fix 2.* I read the abstract (p. 1) and Theorem 1 (p. 5) in arXiv:math/9212204v1. The text of the paper follows the abstract; the hypothesis of Theorem 1 is a weaker one, with a finite sequence of functions. In the abstract u has the extension L^infinity -> L_infinity(mu); the paper says more exactly that the restriction of u to H^infinity has it.
+   *The last sentence.* Let u(f) = rho*f on H^2, with rho as in Lemma 6. The convolution with P_+rho extends u to L^2 with norm at most n^{-1/2}, and the convolution with rho extends the restriction to H^infinity to L^infinity with norm at most 2. Suppose that one operator satisfies both bounds up to a factor C. We average over rotations and get a measure sigma with ||sigma|| <= 2C, |sigma^(k)| <= C n^{-1/2} for all k, and sigma^(k) = rho^(k) for k >= 0.
+   Then the argument of "The idea" gives n^{1/2} kappa <= C + 2(2C + 2), which is false for large n.
+3. *Fix 3.* I read pp. 179-181 of the scan at matwbn.icm.edu.pl, as images. Theorem 1.2: (i) the operator is similar to a contraction, (iii) the functional calculus extends to L^infinity with values in B(H) if the derivative of the symbol is in BMO(B(H)).
+4. *Remark 7(3).* The proof is that of Section 5.2. I derived it again from the beginning. Differences from `audit-second/remark-draft.tex`:
+   - q_1 = 1 instead of 4.
+   - The induction runs over |P_j|^2 <= 5(j+1)/n and not over a square root with an error term. The two steps that the text does not write out: if |P|^2 <= 5 and n >= 64, then |P'| <= (5 + 4/n)^{1/2} <= 9/4, and so the error adds at most 2(9/4) n^{-3/2} + n^{-3} < 1/n to the square. If |P| < n^{-1/2}, then |P_j|^2 <= (3 + 1/n)^2/n < 10/n.
+   - The last bound is written (n^{1/3} - 3)/(28 (1 + log n)^{1/2}). It is the same number as (2n^{1/3} - 6)/(56 (1 + log n)^{1/2}).
+   - Last sentence: "We did not check whether this construction of F is known."
+
+   My own program `checks/explicit_test_function.py` (output `checks/explicit_test_function_out.txt`) tests the recursion in the limit case for n = 64, 1000 and 20000, with errors and phases that are as bad as possible, and the construction with trigonometric polynomials for n = 2 to 6: the bound for |P_j|, the spectrum of F, the coefficients and the L^1 norm of rho, and the identity for (rho*F)(1).
+5. *Provenance.* "gave its verdict before it had read the reports of the other agents" follows your Section 0. "written in the present form, by the agent that had found the proof of Theorem 1" refers to the differences in item 4.
+
+**Files.** tex sha256 `32c04fff85202ed77ef80f3af4918fd8f7368dc2fdcd210b22ee34f7d24fec72`, pdf sha256 `26cbce108e69df2d7dbc524ba501a31ca15004811a01685adc641b509f9e0c5d` (12 pages; built outside the repository, no warning, no overfull line, all fonts Type 1). The old version `d1d2793f` is in `audit/p027_paper_final_d1d2793f.tex`.
+
+**Sheet** (`problems/p027-operators-b-l2-extend-c-t/problem.tex`, l. 102; not changed by me). The page is full: every text that is longer by one line makes a fourth page. The following text keeps 3 pages (tested on a copy).
+
+- Old: `(11 pages, 2026,` New: `(12 pages, 2026,`
+- Old: `A first version, with the exponent \(1/4\), passed a hostile audit and a blind reconstruction by other AI agents. The present form (exponent \(1/2\)) combines the two arguments; the auditing agent read it and found no error in the proofs.`
+- New: `A first version (exponent \(1/4\)) passed a hostile audit and a blind reconstruction by other AI agents. The present form (exponent \(1/2\)) combines the two arguments. Two auditing agents, the second without knowing the first report, found no error in it.`
+
+Longer text, with the second proof (4 pages): leave the old sentences and insert after "found no error in the proofs.":
+
+`A second auditing agent, which gave its verdict before it had read the first report, checked the whole paper line by line. It found no error in the proofs, and it gave a second proof of (i) with an explicit test function, which is now a remark in the paper.`

@@ -250,3 +250,16 @@ Remark: (a) would follow if for every common density w the class |F_j|<=K||f_j||
 - SHEET-TEXT-2.md (16:17 UTC): additions for problem.tex, project_status.yaml, problems.yaml if the version with strips is published; tested on scratch copies (sheet: 5 pages).
 - 16:17 UTC: message to the coordinator with two questions (corrected paper to papers/ now? replacements on the sheet?). Waiting for the answer and for the audit of CONSTRUCTOR-2.md.
 - To do after a positive verdict (at the latest 18:45 UTC): enter its corrections in draft/p047-v2.tex and SHEET-TEXT-2.md, rebuild in /tmp, look at the pages, copy .tex and .pdf to papers/, write old and new sha256 here, message by 19:15 UTC.
+
+## Notes R (22 December 2026, 16:31-16:50 UTC): final form of version 2
+
+- 16:31 UTC: the coordinator installed draft/p047-corrected-2 in papers/ (tex 9083c297..., pdf 69517686..., 18 pages; before: tex 088e2414..., pdf 379f38ea..., 17 pages) and entered S1-S6, Y1, Y2. Nothing is public yet. I do not write in papers/.
+- 16:36 UTC: instruction to prepare version 2 after the verdict on CONSTRUCTOR-2.md (VALID WITH MINOR FIXES).
+- draft/p047-v2-final.tex 584f2c16dc6ae027885422505d4fe767d5386dd84de9a82f18ea76e814fdd686
+- draft/p047-v2-final.pdf 5943ec5fd6dab56c03fb394f352b465e67841b62d8da3fbf26665146346685c3 (27 pages; all pages looked at)
+- SHEET-TEXT-2.md 2ed0c75bda69a4f79d95309761380cb55a4d1f4aae1b6ee53bf8fb29f95ade2f (new; the version read by the auditor is audit/draft-1615/SHEET-TEXT-2.md; tested on scratch copies, sheet: 5 pages)
+- draft/CHANGES-V2-FINAL.md: list for the comparison (until 18:30 UTC).
+- Fallback without strips, only audit texts D3, D6: draft/p047-corrected-3.tex c68bc98df11b053101db1ec795d2184158e536c485c2b3408e606a1fc4abee75, .pdf ce2bd55049d1023fde92a27c6ec074114b713bc000468cea16498180bef4ed5f (18 pages).
+- Stronger Proposition 8: checked completely; numerical sanity checks of the identity (7.21) and of P_rho*|phi| <= 3|phi| passed.
+- Second proof of Corollary 4.1 (audit/STRIPS-SECOND-PROOF.md): steps (S1)-(S7) checked completely, correct. Recommendation: keep the present proof.
+- To do: read the result of the comparison (18:30 UTC), enter what is asked for in the draft files, report by 19:15 UTC. The coordinator installs.

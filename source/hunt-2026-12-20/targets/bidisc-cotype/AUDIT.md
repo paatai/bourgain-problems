@@ -4,6 +4,7 @@ Hostile audit following `AUDIT_PROTOCOL.md`. Referee: AI worker (Grok Build), 22
 Audited text: `audit/CONSTRUCTOR-frozen-1323.md`, sha256 `abf176d71313520ee6a06f65d599218de14095b029c34d542b2fbc324a4e9484` (checked).
 State of this file: FINAL VERSION (14:49 UTC). A first complete version with the same verdicts was saved at 13:42 UTC.
 Section 7 (comparison with the paper of 15:20 UTC) was added at 15:52 UTC. Sections 0–6 were not changed. Its result: the verdicts hold for the paper; six small corrections.
+Section 7.8 (Bourgain's inequality for product measures) was added at 16:40 UTC; the former 7.8 is now 7.9. The supplement on strips has its own report, `AUDIT-CONSTRUCTOR-2.md`.
 Files of the referee: `audit/PROP4-SECOND-PROOF.md`, `audit/EASY-VERSION.md`, `audit/scripts/`, `audit/refs/` (sources).
 
 ## 0. Result in brief
@@ -603,7 +604,20 @@ with respect to the signs and \(y\). This half of the scheme is due to Bourgain;
   (iv) the condition with `‖f_j‖` in the first example of Section 7 (the slip of Correction 1 came in here; the audited text has only the densities `δ^{−1}1_{|x−y|<δ}`).
   So the sentence "Section 4.6 and the example for the sharpness of Lemma 1 are the only new mathematical text" is not exact.
 
-### 7.8 What I could not check
+### 7.8 Bourgain's inequality for product measures (added on 22 December 2026, 16:40 UTC)
+
+Objects: `NOTE-BOURGAIN-P9.md` (sha256 `0607f21e…`) and the paragraph "Product densities" in Section 1.5 of the public paper (sha256 `9083c297…`, 18 pages).
+**The quotation is right:** I compared it with the page image of Astérisque 131, p. 285, where Proposition 9 is stated without proof. **The deduction is right:** the infimum in (iii) is at
+most the norm of the functional, because `h/Φ` has no spectrum in `Λ` for a trigonometric polynomial `h ∈ 𝒵`; `Φα` and `ΦQα` represent the same functional; Khinchin, Minkowski and Hölder then
+give `Λ ≤ C_θM^θ(KΛ)^{1−θ}`. The passage to densities that depend on `j` (factor `n²` inside `K`), Claims B and C of the note, and the cotype `q` inequality for elementary tensors, `q > 2`, are
+also right. **The comparison with Theorem 2 is fair:** in Theorem 2 the densities may depend on `j`, the constant does not depend on `n`, and `K^κ` becomes `1+log K`; Corollary 1.1 is the end
+point `q = 2`. No verdict changes. **The credit needs two changes.** (1) The first source is Bourgain, Trans. AMS 286 (1984), Proposition 4.4, pp. 327–328, and there the proof is given; so
+"(1985)" must become "(1984)". (2) The estimate of `‖ΦQα‖_1` that the paper displays is in the proof of Proposition 5.4 of the same paper (p. 331), with the same function `Φ = Φ_1 ⊗ Φ_2`; what
+the paper adds is the mean over the signs. (I read the text of 1984 as OCR. The page numbers follow from its page breaks; the printed number 336 on file page 24 confirms the count.) The exact old and new wording is D6 in Section 9 of
+`AUDIT-CONSTRUCTOR-2.md`; it applies to the public paper, the sheet and the status files. **This was an omission of my audit:** the table in Section 5 lists Propositions 7, 8 and 10 of the paper of
+1985, but not Proposition 9, which stands on the same page as the question.
+
+### 7.9 What I could not check
 
 * Page images of Trans. AMS 286, Acta Math. 152, Pisier (1992) and Bourgain–Davis (1986). I read machine-read texts of these four.
 * Kislyakov (2000), except for the abstract. It is still the first source to look at before a stronger claim of novelty is made.

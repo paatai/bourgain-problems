@@ -1,0 +1,39 @@
+== python3 explicit_function.py 2 0.2 10 7 241
+beta=2 s=0.2 J=10: sup|F'| on the nodes = 2.08; |F| on E_J ~ 3.1e-13; largest |int_gap g|/(length sup) = 1.5e-11
+ k    max|Phi_k| on E_k   median      largest single term   ratio to k-1   predicted ratio 0.379
+ 1    1.202e-02          3.947e-03   2.273e-02                     | max at distance 0.40 L_k from a gap of generation 1
+ 2    4.149e-03          1.202e-03   2.691e-02             0.345   | max at distance 0.30 L_k from a gap of generation 0
+ 3    1.369e-03          3.943e-04   2.697e-02             0.330   | max at distance 0.35 L_k from a gap of generation 3
+ 4    4.911e-04          1.233e-04   2.675e-02             0.359   | max at distance 0.50 L_k from a gap of generation 4
+ 5    1.688e-04          4.297e-05   2.681e-02             0.344   | max at distance 0.40 L_k from a gap of generation 0
+ 6    6.061e-05          1.443e-05   2.683e-02             0.359   | max at distance 0.45 L_k from a gap of generation 3
+ 7    2.188e-05          4.690e-06   2.683e-02             0.361   | max at distance 0.40 L_k from a gap of generation 3
+== python3 explicit_function.py 3 0.1 10 7 241
+beta=3 s=0.1 J=10: sup|F'| on the nodes = 1.87; |F| on E_J ~ 8.2e-11; largest |int_gap g|/(length sup) = 1.4e-10
+ k    max|Phi_k| on E_k   median      largest single term   ratio to k-1   predicted ratio 0.637
+ 1    4.539e-02          1.694e-02   5.619e-02                     | max at distance 0.40 L_k from a gap of generation 1
+ 2    2.775e-02          8.745e-03   9.598e-02             0.611   | max at distance 0.15 L_k from a gap of generation 0
+ 3    1.467e-02          4.720e-03   9.598e-02             0.529   | max at distance 0.45 L_k from a gap of generation 0
+ 4    8.707e-03          2.707e-03   9.277e-02             0.593   | max at distance 0.20 L_k from a gap of generation 0
+ 5    4.926e-03          1.552e-03   9.364e-02             0.566   | max at distance 0.50 L_k from a gap of generation 5
+ 6    3.006e-03          8.937e-04   9.387e-02             0.610   | max at distance 0.25 L_k from a gap of generation 0
+ 7    1.730e-03          5.188e-04   9.393e-02             0.575   | max at distance 0.45 L_k from a gap of generation 7
+== python3 explicit_function.py 1.5 0.2 10 6 241
+beta=1.5 s=0.2 J=10: sup|F'| on the nodes = 2.34; |F| on E_J ~ 6.3e-17; largest |int_gap g|/(length sup) = 1.6e-11
+ k    max|Phi_k| on E_k   median      largest single term   ratio to k-1   predicted ratio 0.165
+ 1    3.068e-03          9.977e-04   8.845e-03                     | max at distance 0.35 L_k from a gap of generation 1
+ 2    6.005e-04          1.582e-04   9.432e-03             0.196   | max at distance 0.45 L_k from a gap of generation 0
+ 3    9.958e-05          2.324e-05   9.506e-03             0.166   | max at distance 0.40 L_k from a gap of generation 0
+ 4    1.703e-05          3.508e-06   9.536e-03             0.171   | max at distance 0.40 L_k from a gap of generation 2
+ 5    3.132e-06          5.414e-07   9.549e-03             0.184   | max at distance 0.45 L_k from a gap of generation 2
+ 6    5.639e-07          8.618e-08   9.554e-03             0.180   | max at distance 0.50 L_k from a gap of generation 6
+== python3 explicit_function.py 4 0.02 10 7 241
+beta=4 s=0.02 J=10: sup|F'| on the nodes = 1.94; |F| on E_J ~ 6.3e-10; largest |int_gap g|/(length sup) = 7.3e-10
+ k    max|Phi_k| on E_k   median      largest single term   ratio to k-1   predicted ratio 0.779
+ 1    8.459e-02          3.495e-02   8.601e-02                     | max at distance 0.45 L_k from a gap of generation 1
+ 2    7.689e-02          2.272e-02   1.904e-01             0.909   | max at distance 0.10 L_k from a gap of generation 0
+ 3    5.069e-02          1.652e-02   1.970e-01             0.659   | max at distance 0.10 L_k from a gap of generation 3
+ 4    3.849e-02          1.188e-02   1.954e-01             0.759   | max at distance 0.10 L_k from a gap of generation 2
+ 5    2.745e-02          8.664e-03   1.963e-01             0.713   | max at distance 0.10 L_k from a gap of generation 4
+ 6    2.072e-02          6.404e-03   1.964e-01             0.755   | max at distance 0.10 L_k from a gap of generation 2
+ 7    1.491e-02          4.644e-03   1.965e-01             0.720   | max at distance 0.20 L_k from a gap of generation 1

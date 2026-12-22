@@ -32,7 +32,7 @@ qualitative: the norms are unbounded.
 
 Result: CONSTRUCTOR.md. Sanity scripts (not part of the proof): check_sums.py, local_factor.py and their .out files.
 
-## Added 22 December 2026, 10:41 UTC (after `AUDIT.md`)
+## Added 22 December 2026, 10:40 UTC (after `AUDIT.md`)
 
 * The write-up was audited: VALID WITH MINOR FIXES (text only). All fixes are in `CONSTRUCTOR.md`, marked [C1]-[C6].
 * There will be no blind reconstruction for P291.

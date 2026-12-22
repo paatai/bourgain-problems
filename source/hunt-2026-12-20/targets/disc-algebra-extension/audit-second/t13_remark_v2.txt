@@ -1,0 +1,20 @@
+A. induction step
+   n(2|P'| n^-3/2 + n^-3) <= 0.562744140625 (must be <= 1)
+   (3 + 1/n)^2 = 9.093994140625 (must be <= 10)
+   worst value of n|P_j|^2/(5(j+1)) over the grid: 0.999998
+B. n = 64, first steps with true polynomials (grid 2^23)
+   j=1 q_j=       1 deg G_j=       0  n max|P_j|^2 =  1.0000  bound 5(j+1) = 10
+   j=2 q_j=       4 deg G_j=       3  n max|P_j|^2 =  5.0000  bound 5(j+1) = 15
+   j=3 q_j=      54 deg G_j=      53  n max|P_j|^2 =  9.0017  bound 5(j+1) = 20
+   j=4 q_j=     914 deg G_j=     913  n max|P_j|^2 = 12.9810  bound 5(j+1) = 25
+   j=5 q_j=   20704 deg G_j=   20703  n max|P_j|^2 = 16.9787  bound 5(j+1) = 30
+   j=6 q_j=  735474 deg G_j=  735473  n max|P_j|^2 = 20.9745  bound 5(j+1) = 35
+   largest coefficient of F at k <= 0: 1.5e-17
+C. complete construction, small n, q_1 = 1
+   n=3 q=[1, 4, 20] |P_n|=1.7307 F^(k<=0)<=8.3e-17 |rho|_1=1.4571 other=0.2500<=0.2500 (rho*F)(1)-(rho*P_n)(1)+n^(1/2)a=1.9e-16  (|P_n|+1)K0=4.730>=0.080
+   n=4 q=[1, 4, 24, 194] |P_n|=1.7954 F^(k<=0)<=5.6e-17 |rho|_1=1.5775 other=0.2500<=0.2500 (rho*F)(1)-(rho*P_n)(1)+n^(1/2)a=3.5e-16  (|P_n|+1)K0=5.591>=0.179
+   n=5 q=[1, 4, 24, 242, 2226] |P_n|=1.8402 F^(k<=0)<=2.8e-17 |rho|_1=1.6630 other=0.2500<=0.2500 (rho*F)(1)-(rho*P_n)(1)+n^(1/2)a=5.4e-16  (|P_n|+1)K0=6.351>=0.285
+D. numbers in 'What stays open'
+   (4.2): n=48111169: 0.999999995695, n=48111170: 1.00000000462, log(n 4^(n+1)) = 66696262.75
+   2n^(-1/6): n=533367: 0.999999982903, n=533368: 1.00000055759, log(n 4^(n+1)) = 739419.6241
+all assertions passed
