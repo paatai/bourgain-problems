@@ -29,3 +29,51 @@
 - Next: P311 / P263, then P192.
 - 10:36 UTC. Fixes of the three audits (P185, P284 first and second result) entered as dated sections "Corrections after the audit" with marks in the texts; proofs unchanged. Sources opened for this: Han-Schlag arXiv:2309.03423 (Theorem 1.7), Bourgain-Jitomirskaya math-ph/0110040 (Corollary 2), Simon Ann. of Math. 141 (1995), Han-Yang arXiv:1712.01782, Dietlein-Elgart arXiv:1712.03925, Klopp arXiv:0904.2891, Avron-Simon 1983 p. 377, Rojas-Molina-Veselic arXiv:1210.5623, Klein arXiv:1209.4863, Hundertmark et al. math-ph/0412078, Klein-Tsang arXiv:1408.7111.
 - P192: search for a sampling function f with a common gap at rational alpha (P192-skewshift-interval/), running.
+
+2026-12-22 11:00-11:55 UTC. P192: negative answer found. Lemma 1 (common gap of the operators -d^2/ds^2+(9/2)cos(s^2+phi)) verified with ball arithmetic (`P192-skewshift-interval/proof/verify_lemma1_out.txt`, 1191 intervals, 985 s). Written: `P192-skewshift-interval/CONSTRUCTOR.md`. Lattice check with dense matrices agrees (`proof/check_lattice_out.txt`). Literature: conjecture quoted in arXiv:0708.1263, 1410.2445, 1009.0913, 1309.0560, 1712.07900; closest earlier work Krueger 2011 (gaps at rational frequency for special phases).
+2026-12-22 12:04 UTC. Coordinator: P192 CONSTRUCTOR.md frozen, audit and blind reconstruction started; write the paper first.
+12:20-12:37 UTC. P192 paper written (15 pages), `papers/p192-skew-shift-spectral-gaps.tex/.pdf`, ancillary files `papers/ancillary/p192/` (rerun of the verification: 976 s). Additions with proofs and corrections of credit: `P192-skewshift-interval/NOTE.md`. Reported 12:38 UTC.
+Next: P311/P263 write-up; then extension of P192 (many gaps).
+2026-12-22 12:55 UTC. P311/P263: first draft of the window theorem written (P311-P263-gap-window/CONSTRUCTOR.md), hostile reread still to be done, not reported yet. Coordinator: audit of P192 is VALID WITH MINOR FIXES; now fixes in the paper.
+2026-12-22 13:05 UTC. P192 paper: all fixes of AUDIT.md (first version) entered; new version in papers/ (sha256 in P192-skewshift-interval/PAPER-VERSION.txt). New sources read: arXiv:2204.03543 Remark 1.2(e), arXiv:1904.08871 Section 1, arXiv:1610.00380 Section 1, arXiv:2309.06434 Propositions 6 and 7; the page of Bourgain's book only in the machine-made excerpt of the audit.
+2026-12-22 13:08 UTC. P311/P263: hostile reread of CONSTRUCTOR.md done (all steps recomputed). One gap in wording closed (Lemma 7(d): continuation around the pole), references completed, test of Lemma 7(c) added (check_packet.py). Reported to the coordinator.
+2026-12-22 13:25 UTC. P311/P263, second part: density of states at finite scales (P311-P263-gap-window/CONSTRUCTOR-2-density-of-states.md, Theorem E), from Corollary A' (CHANGES.md). Read for the credit: Theorem 1 of Hart-Virag (source of arXiv:1506.06385) and Sections 0, 3, 4 of arXiv:1307.6867. Hostile reread done, numerical check check_dos.py. SHEET-TEXT.md for P311 and P263, first version, 13:15 UTC. Next: paper on P311/P263.
+
+## 2026-12-22, 13:30 - 13:50 UTC
+- P311/P263: CONSTRUCTOR-3-furstenberg-measure.md (Theorem F, Proposition 6' with explicit windows, checks for CONSTRUCTOR-2);
+  CONSTRUCTOR-2 put back to the frozen version (sha256 6c0d79a1...).
+- Paper papers/p311-gap-window-anderson-bernoulli.tex/.pdf, version 1 (13:46 UTC, 17 pages), see
+  P311-P263-gap-window/PAPER-VERSION.txt. All proofs written out again and reread line by line; no error found.
+- 13:49 UTC, P192: paper version 3 (all fixes of AUDIT.md 11.6 and one optional sentence), ancillary files of the second proof,
+  SHEET-TEXT.md with S1 to S4, NOTE.md part D.
+- 13:53 UTC, P311/P263: SHEET-TEXT.md, second version (Theorem E first for P263, Theorem F, credits, paper); both sheets compile with the texts (test outside the repository).
+- 13:54 UTC, P311/P263: SHEET-TEXT.md has a new Section 4 with texts for P183 (same theorem, finite scales) and one line for P262.
+- 14:02 UTC, P311/P263: BLIND-E.md read (no error found); paper version 2 (Remark 21 with the second proof, Kittle, Provenance), SHEET-TEXT.md
+  with the status words "Theorem E reconstructed, all others audit only".
+
+## 2026-12-22, 14:04 - 14:54 UTC
+- 14:04 UTC, P311/P263: SHEET-TEXT.md, fourth version (P183 only as a cross-reference, decision of the coordinator).
+- 14:07 - 14:47 UTC, P192: many gaps. P192-skewshift-interval/CONSTRUCTOR-2-many-gaps.md, frozen 14:47 UTC (sha256 7c2624db...), with the
+  verification program and its outputs for mu = 2, 3, 4, 9/2 and floating-point checks in P192-skewshift-interval/many-gaps/. Statement: near
+  every rational with the right scaling at least c log(1/eta) - C gaps, so the number of gaps is unbounded for small coupling and almost every
+  frequency. Reported, audit pending.
+- 14:35 UTC, coordinator: the first P192 paper is final and committed; papers/p192-*, papers/ancillary/p192/ and the P192 sheet text are closed.
+- 14:50 UTC, P311/P263: paper version 3 (fixes P0 to P12 of AUDIT.md, new title, 18 pages, all pages looked at), PAPER-VERSION.txt.
+- 14:53 UTC, P311/P263: SHEET-TEXT.md, fifth version (fixes S1 to S19, contraction first on P263), all four sheets compile with the texts (test
+  outside the repository); CHANGES.md, Section 3.
+- Next: note papers/p192-many-gaps-skew-shift.tex (due 18:00 UTC).
+- 15:21 UTC: note papers/p192-many-gaps-skew-shift.tex/.pdf (16 pages) and papers/ancillary/p192-many-gaps/ finished; every page looked at; the
+  copy of verify_free_arc.py runs (mu = 2, VERIFIED, 75 s). Checksums in P192-skewshift-interval/NOTE-VERSION.txt.
+- 15:30 - 15:47 UTC, P185: new result, positive Lyapunov exponent for all energies |E| >= 2 + omega for almost every frequency and arbitrarily
+  small couplings (Theorem A: L = (k + o(1)) sqrt(pi eps) at |E| = 2 + pi eps k^2). P185-skewshift-lyapunov/CONSTRUCTOR-2-edges.md, frozen 15:47 UTC,
+  sha256 db390ca91c52260ce76c05948957f56a67a0f067893164a85d6295256ef57638 (also in VERSION-2-edges.txt). Programs in P185-skewshift-lyapunov/edges/.
+  Audit pending (AUDIT-2-edges.md), blind reconstruction of Theorem A on another machine.
+- 15:47 UTC: AUDIT-2-many-gaps.md read (VALID WITH MINOR FIXES, M1 to M4, S1 to S3). Next: fixes in the note on many gaps.
+- 15:49 UTC: note on many gaps, version 2 (audit fixes, 16 pages), papers/p192-many-gaps-skew-shift.*; checksums in NOTE-VERSION.txt.
+- 15:59 UTC: SHEET-TEXT.md and RELATION-2-edges.md for P185 written (P185-skewshift-lyapunov/); paper draft compiled outside the repository (/tmp/p185edges/build, 15 pages). C. Wang (CMR 2026) read: frequencies in [N_0^{-3},2N_0^{-3}].
+- 22 December 2026, 16:28 UTC: message of the coordinator: the independent reconstruction of Theorem A (P185, edges) was stopped by the platform and is not repeated. Version V2 deleted from `P185-skewshift-lyapunov/SHEET-TEXT.md` (sha256 98a9b9bbac188626009d2bdc0d77e0df0450e66347c527f0283a4591b5a868ab), required sentence put into the Provenance of the paper draft (outside the repository) and into the sheet text.
+- 22 December 2026, 16:38 UTC: new result `P185-skewshift-lyapunov/CONSTRUCTOR-3-average.md` (Theorem C: for almost every frequency and every small coupling the average of L over every energy window of length at least lambda^2 log^15(1/lambda) in the interior of [-2,2] is (1+o(1)) lambda^2/(4(4-E^2)); consequences). sha256 in `VERSION-3-average.txt`. Not audited.
+- 22 December 2026, 16:54 UTC: `CONSTRUCTOR-3-average.md`, second version: numbers for the fixed-energy check, source note on Chulaevsky-Spencer and Bourgain-Schlag (through arXiv:1312.6164), exact fourth moment of the Weyl sums with a remark why the statement is about averages (not used in the proof), wording of the dichotomy. The theorem and its proof are unchanged. Programs and outputs in `average/`. sha256 in `VERSION-3-average.txt`.
+- 22 December 2026, 16:55 UTC: attempts on positivity at points of the spectrum and on a pointwise upper bound for special couplings stopped (see ATTEMPTS.md). No new claims after this.
+- 22 December 2026, 17:17 UTC: `AUDIT-2-edges.md` (finished 16:56 UTC) read: valid with minor fixes, no error in the proof. Fixes F1 to F6 entered in `CONSTRUCTOR-2-edges.md` (Section 13), S1 to S6 in `SHEET-TEXT.md` and `RELATION-2-edges.md`. Sources of the new citations read at the cited places (first two pages of the three papers of Bourgain, introduction of Krueger's preprint of 2010, Theorem 1.1 of Wang, introduction of Han-Lemm-Schlag, ETDS 40). Paper with all fixes copied to `papers/p185-lyapunov-exponent-skew-shift-edges.tex/.pdf` (15 pages, all pages looked at). No git.
+

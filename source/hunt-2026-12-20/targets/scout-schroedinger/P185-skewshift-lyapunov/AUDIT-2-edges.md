@@ -7,7 +7,7 @@
 | `CONSTRUCTOR-2-edges.md`, state of 16:00 (saved 15:47, 46872 bytes); copy `audit-edges/CONSTRUCTOR-2-edges_frozen_1600.md` | `db390ca91c52260ce76c05948957f56a67a0f067893164a85d6295256ef57638` | **VALID WITH MINOR FIXES** (Section 7). Theorem A and Corollary B are right as stated. |
 | The same file at the end of the audit (Section 10) | the same | no change |
 
-There is no paper on P185 in `papers/` yet.
+There is no paper on P185 in `papers/` yet. (State of 16:56. The paper of 17:15 is compared with the audited text in **Section 12**, added at 18:40.)
 
 ## Verdict: VALID WITH MINOR FIXES
 
@@ -329,3 +329,137 @@ Short form for the README:
 | `own_identities.py`, `own_lemma2.py`, `own_eig.py`, `own_corB.py`, `own_corB_repeat.py` and their `.txt` files | checks of the formulas, of Lemma 2, of the band edges and of (8.2) |
 | `own_resolvent.py`, `own_resolvent_small_eta.py`, `own_resolvent_more_phases.py`, `own_resolvent_uniform_q.py` and their `.txt` files | checks of Lemmas 4 and 5 (4.7) |
 | `refs/` | downloaded papers and extracts (not for the repository) |
+
+## 12. Comparison with the paper (22 December 2026, 18:40 UTC)
+
+| File | sha256 | Result |
+|---|---|---|
+| `papers/p185-lyapunov-exponent-skew-shift-edges.tex` (17:15, 15 pages); copy `audit-edges/paper-1715/paper_frozen_dc249a2b.tex` | `dc249a2bdb5fce3d7de0d42ae0ae28a8c93237d728d862e78d0e052bd7d67d00` | **VALID WITH MINOR FIXES.** The theorem, the corollary, all proofs and all constants agree with the audited text. No formula and no step has to be changed. Two sentences in Remark 3 and one missing credit have to be corrected (12.6). |
+| `papers/p185-lyapunov-exponent-skew-shift-edges.pdf` | `d15bbf48e10d08fd7610cb9f3a11f9dc589ce983ce74bf64e61bc606812da9ce` | compiled from this file (12.7) |
+| `CONSTRUCTOR-2-edges.md`, state of 17:15 | `188923d6ddd35374b8956f5d3735c26d05f331bb4bfb6714e2ece1611277ff77` | F1 to F6 are entered word for word (checked by a program). Otherwise only Section 13 is new. |
+
+*Names.* [SG] = `papers/p192-skew-shift-spectral-gaps.tex`. [MG] in the paper is [N] in the text: `papers/p192-many-gaps-skew-shift.tex`. P1 to P5 are the corrections in 12.6.
+
+*How I compared.* I read Sections 2 to 7 of the paper three times from the first to the last line against the frozen text, and I derived every step again. A program (`audit-edges/paper-1715/compare_formulas.py`) compared all formulas, 732 in the text and 780 in the paper. It found 125 formulas of the text without a literal copy in the paper. I looked at each of them. They are the same formulas with other names (\(M\to N\), \(k_1\to k^*\), \(G\to\mathcal G\), \(L\to L_0\), \(\vartheta\to\chi\), \(\mathcal K_i\to M_i\)), or \(\frac1{16}\) is replaced by \(\frac1{32}\), or they belong to a place that the paper proves in more detail (12.3).
+
+### 12.1 Statements and steps
+
+| Text | Paper | Result |
+|---|---|---|
+| Theorem A | Theorem 1 | the same |
+| Corollary B, definition of \(\Lambda^+(\alpha)\), (a) to (d) | Corollary 2 | the same. In (c) the paper says that the set contains all irrational points of an open set of measure at least \(c'\). This is a little stronger, and the proof gives it. |
+| Corollary B (e) | Remark 3 | the same, with the numbers of F5 (\(j=N+2\), \(\kappa_N=\inf k_{N+2}\)). It agrees with the proof of [N, Theorem 1]. Wording: 12.6, P1 |
+| Section 3, reductions, complex phase, (3.1) to (3.4) | Sections 2.1 to 2.3, (2.1) to (2.6), Lemma 4 | the same; the Gauss sums are now proved |
+| (3.5), (3.6), (3.7), (3.8) | Section 2.4, (2.7) to (2.13), Lemmas 5 and 6 | the same estimates, now with full proofs |
+| Lemma 1 | Lemma 7 | the same |
+| Lemma 2, Corollary 3 | Lemma 8, Corollary 9 | the same |
+| Lemmas 4, 5 | Lemmas 10, 11 | the same |
+| Lemma 6, proof of Theorem A | Lemma 12, end of Section 6 | the same |
+| no counterpart | Remark 13 (rational \(\alpha\), fixed \(x\)) | new and right: Lemma 4 holds for fixed \(x\), and the bounds in Lemmas 7 and 12 hold for all \((x,y)\) |
+| Section 8 | Section 7 | the same |
+| Section 9 | Section 8 | all numbers agree with the text, with `edges/out.txt` and with `papers/ancillary/p192-many-gaps/model_eigenvalues_out.txt`. [N, Section 7] agrees with the three intervals. |
+
+### 12.2 Constants
+
+I checked these one by one: \(\eta_0\le\frac1{32}\) (then \(q\sqrt\varepsilon\le\frac14\), \(\ell\ge32q\), \(8q+4\le\ell\)); \(\frac7{8q}\) and \(|a_j|\le\frac{2q}{|j|}\); the blocks in \(W_K\); \(S=\eta^{-1/4}\) and the error \(C\eta^{1/4}\sqrt\varepsilon\); \(c_k=\frac1{\sqrt2}\min(1,\frac{k^2}2)\); \(\kappa_*=\frac14\min(\delta',k_*)\) with \(k_*-2\kappa_*>|r_*|\); \(\delta'=\min(\frac\delta3,\frac{k_0}2)\) and \(\frac{1+\tau}{1-\tau}\le3\); \(-2k_*^2\), \(-\frac32k_*^2\), \(\omega=\pi\varepsilon k_*^2\); in Section 7.3 the intervals \(J_n\), the condition \(4\eta_0<1\), \(\frac9{4\pi^2}>\frac15\) and \(c'=\frac{\eta_0}5\). All of them are right. The letters \(C\) depend only on \(\mu_1,k_0,k_1,\delta\), as the paper says; from Section 5 on they also depend on \(\delta'\) and on the \(\tau_i\), which are functions of these four numbers.
+
+### 12.3 What is new in the paper
+
+The text quoted (3.3) to (3.6) from [SG]. The paper proves them (Sections 2.3 and 2.4). **So Theorem 1 and Corollary 2 do not depend on [SG] any more.** I derived all these steps by hand: the Fourier expansion of the Gauss sum and \(|\beta_j|=q^{-1/2}\), \(c_K\), \(\gamma_K\), \(\varphi_K\); the bounds for \(a_j\) and \(a_0\); \(Q\); the mean square of \(P\) on blocks by Parseval; Lemmas 5 and 6; the primitive with the cut-off. They are right. The case \(q=1\) is right too (there the sums over \(j\ne0\) are empty).
+
+I also tested them with a program (`check_new_parts.py`): 160 random sets of parameters, \(1\le q\le200\), \(6\cdot10^{-4}\le\eta\le\frac1{32}\), \(0.2\le\mu\le5\), \(|\tau|\le1\). The expansion (2.4) holds with an error of \(10^{-8}\) (rounding). The explicit bounds in (2.7) and before (2.10) hold. All constants \(C\) in (2.8) to (2.10), (2.12), (2.13) and in Lemmas 5 and 6 were at most 5 (Lemma 5: 0.42, Lemma 6: 0.18, after division by \(\mu\)).
+
+Also right: the sentence on the measurability of \(\Lambda^+(\alpha)\) (O2); the paragraph on the size of the constants (O3); \(\alpha\in(0,1)\) without loss of generality in part (a).
+
+### 12.4 Fixes F1 to F6 and optional points
+
+| Fix | Where in the paper | Done? |
+|---|---|---|
+| F1 (Bourgain 2002, I and II) | Section 1.4, "Energies near the top" | yes. The potential, "point spectrum whose closure has positive measure", the small measure of the set of frequencies and the "tiny set" are right. One word is missing: P4 |
+| F2 (Krüger 2010, Wang 2026) | Section 1.4 | yes. The numbers of the theorems, the energy intervals and the conditions agree with the sources |
+| F3 (new and not new) | end of Section 1.4 | yes |
+| F4 (\(|E|<2+\omega\)) | abstract, Section 1.5 (i) | yes |
+| F5 (\(\kappa_N\)) | Remark 3 | yes |
+| F6 (status) | abstract, Provenance | yes |
+| O1 to O5 | Sections 1.2, 1.4, 2.1, 2.4, references | done. O6 and O7 are not used, this is fine |
+
+*Quotations and references.* I compared with the sources again: Han–Lemm–Schlag 2020 (both papers), Han–Schlag 2026 (Theorem 1.7), Krüger 2010, 2011 (J. Anal. Math., Theorems 2.6 to 2.8) and 2011 (DCDS), Wang 2026, Bourgain 2002 II (p. 221), Wang–Peng–Piao 2026 (title and authors, version 2), and the volume and page data of the journals (Crossref). No error.
+
+### 12.5 Section 8 of this report
+
+The abstract, Section 1.2 and Section 1.5 contain all restrictions of 8.2: \(|E|\ge2+\omega\), special couplings, nothing on the bulk, nothing on localization. None of the sentences of 8.3 occurs in the paper. The Provenance says: one hostile audit by another AI agent, one attempt of a reconstruction stopped and not repeated, no human check. This is right. The abstract says "unrefereed". The sheet (`problem.tex`, sha256 `447ed3be…`) contains the accepted sentence of 8.2 word for word, and the lines in `README.md` and `project_status.yaml` contain the restrictions.
+
+### 12.6 Corrections, exact old and new text
+
+I tested all of them together in a copy: it compiles, 15 pages, no undefined reference.
+
+**P1 (Remark 3, required).** The first sentence gives [SG] a result that only [MG] has: [SG] proves one gap, [MG] proves \(N\) gaps. In the last sentence "one step of which" is unclear: each of the two papers has its own computer-assisted step, and the remark needs only the one of [MG].
+
+Old:
+```latex
+In \cite{SG,MG} it is shown that for almost every $\alpha$ and every $N$ there are arbitrarily small $\lambda$ for which the spectrum of $H$ has at least $N$ gaps near $-2$.
+```
+New:
+```latex
+In \cite{MG} it is shown that for almost every $\alpha$ and every $N$ there are arbitrarily small $\lambda$ for which the spectrum of $H$ has at least $N$ gaps near $-2$; for $N=1$ this was proved in \cite{SG}.
+```
+Old:
+```latex
+This remark uses the unrefereed texts \cite{SG,MG}, one step of which is computer-assisted; the rest of the paper does not depend on them.
+```
+New:
+```latex
+This remark uses the unrefereed text \cite{MG}, one step of which is computer-assisted, and \cite{MG} uses some elementary statements from \cite{SG}. The rest of the paper does not depend on these two texts.
+```
+
+**P2 (credit, required).** The abstract says that the question goes back to Bourgain. But Bourgain himself gives the credit to physicists (Discrete Contin. Dyn. Syst. 10 (2004), p. 80, quoted on the sheet P185): "Models such as (5.2) were studied by Fishman and coauthors, who conjectured (and provided certain numerical and analytical evidence in it's favor, see [B-F]) that […] there is typically AL for any \(\lambda>0\) (also if \(\lambda\) is small)." I found this when I audited Theorem C. My Section 6 did not mention it.
+
+Old (abstract):
+```latex
+It is an open question, going back to Bourgain, whether its Lyapunov exponent
+```
+New:
+```latex
+It is an open question, asked by Bourgain and before him in the physics literature, whether its Lyapunov exponent
+```
+Old (Section 1.1):
+```latex
+It is expected that $H$ behaves like a Schr\"odinger operator with a random potential for every $\lambda\ne0$. For the exponent
+```
+New:
+```latex
+It is expected that $H$ behaves like a Schr\"odinger operator with a random potential for every $\lambda\ne0$. For small $\lambda$ and the potentials $\lambda\cos(\pi\alpha n^\nu)$, $\nu\ge2$, Griniasty and Fishman \cite{GF} concluded in 1988, from perturbation theory and computations, that all states are localized, with the localization length of the random model; see also \cite{BrF} and \cite[p.~80]{Bo04}. For the exponent
+```
+New references (before `Da17` and before `HLS20a`):
+```latex
+\bibitem[BrF92]{BrF} N.~Brenner and S.~Fishman, \emph{Pseudo-randomness and localization}, Nonlinearity \textbf{5} (1992), no.~1, 211--235. We read only the abstract.
+
+\bibitem[GF88]{GF} M.~Griniasty and S.~Fishman, \emph{Localization by pseudorandom potentials in one dimension}, Phys. Rev. Lett. \textbf{60} (1988), no.~13, 1334--1337.
+```
+
+**P3 (abstract, recommended).** Section 7.1 proves this for irrational \(\alpha\) and \(1\le\mu\le2\). (For irrational \(\alpha\) and \(1\le\mu\le\mu_1\) the same proof works, with constants that depend on \(\mu_1\).) For rational \(\alpha\) the spectrum depends on \((x,y)\), and nothing is proved for a given \((x,y)\).
+
+Old: `and for $\mu\ge1$ a part of the spectrum of $H$ lies in this region.`
+New: `and for irrational $\alpha$ and $1\le\mu\le2$ a part of the spectrum of $H$ lies in this region.`
+
+**P4 (Section 1.4, recommended).** Part II of Bourgain's paper is about quasi-periodic potentials with two frequencies, not about the skew-shift.
+
+Old: `he describes a proof that is similar to the one of this theorem: the frequencies are small,`
+New: `he describes a similar proof for quasi-periodic potentials with two frequencies: the frequencies are small,`
+
+**P5 (Remark 3, optional).** Inside of a gap \(L>0\) is trivial. So "at the same energies" says less than is meant.
+
+Old: `and the positive exponent occur at the same energies.`
+New: `and the positive exponent occur in the same range of energies.`
+
+### 12.7 Compilation
+
+`pdflatex` (two passes) in an empty folder: no error, 15 pages, no undefined reference, one overfull box of 1.2 pt (abstract). The text of the new PDF is the same as the text of the PDF in `papers/`.
+
+### 12.8 Result
+
+The verdict of this report holds for the paper: **Theorem 1 and Corollary 2 are right as stated, and their proofs are complete.** The label stays "partial progress (audited, not independently reconstructed)". The accepted sentences of Section 8 do not change. After P1 and P2 (and, better, P3 and P4) are entered, it is enough to compare the changed lines with 12.6. A new audit is needed only if something else is changed.
+
+*Not checked in the comparison:* the points of Section 9; [SG] and [MG] beyond the places that Remark 3 uses; Brenner–Fishman 1992 beyond the abstract. `CONSTRUCTOR-3-average.md` is audited in `AUDIT-3-average.md`. `CONSTRUCTOR-4-bulk.md` is not covered.
+
+*New files:* `audit-edges/paper-1715/` with the frozen paper, `compare_formulas.py`, `compare_formulas.txt`, `check_new_parts.py`, `check_new_parts.txt`.
