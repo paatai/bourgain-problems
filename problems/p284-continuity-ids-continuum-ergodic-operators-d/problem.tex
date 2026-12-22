@@ -77,7 +77,7 @@ Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated 
 \item\sloppy The conclusion (ours, a short deduction, checked by a second reader). Apply the estimate with \(Q^\beta\) in place of \(Q^{4/3}\) to this \(u\), with a fixed ball \(\Theta\), a fixed radius \(\delta\), and \(|x_0|\to\infty\). The estimate bounds \(\int_{B(x_0,\delta)}u^2\) from below by \(\exp(-C'Q^\beta\log Q)\), but this integral is at most \(\exp(-c'Q^{4/3})\). So \(\beta<\frac43\) is impossible for \(n\ge3\). Dimension \(d\ge4\) needs \(\beta<\frac d{d-1}\le\frac43\).
 \end{itemize}
 This does not decide whether the integrated density of states is continuous for \(d\ge4\). It shows that an estimate of this form, for all bounded real potentials, is not enough.
-\item\sloppy Added on 22~December 2026 (refereed), random potentials in every dimension: J.-M.~Combes, P.~D.~Hislop, F.~Klopp, Duke Math. J. 140 (2007), 469--498: the integrated density of states is continuous when the single-site law has no atoms. F.~Germinet, A.~Klein, J. Eur. Math. Soc. 15 (2013), 53--143: arbitrary laws, at energies near the bottom of the spectrum.
+\item\sloppy Added on 22~December 2026 (refereed), random potentials in every dimension: J.-M.~Combes, P.~D.~Hislop, F.~Klopp, Duke Math. J. 140 (2007), 469--498: the integrated density of states is continuous when the single-site law has no atoms. F.~Germinet, A.~Klein, J. Eur. Math. Soc. 15 (2013), 53--143: arbitrary laws, at energies near the bottom of the spectrum and, by their Remark~1.3, near edges of spectral gaps.
 \end{itemize}
 \paragraph{Most recent source confirming openness}
 none newer found. The restriction quoted from Bourgain-Klein 2013 still applies (no sharp quantitative unique continuation for d >= 4 is known for this purpose).
@@ -88,7 +88,7 @@ none newer found. The restriction quoted from Bourgain-Klein 2013 still applies 
 \textbf{Label: verified (passed hostile audit and blind reconstruction).} Two partial results of 22~December 2026. For general ergodic potentials the question stays open in every dimension \(d\ge4\).
 
 \subsection*{1. Random potentials, every dimension}
-Let \(d\ge2\) and \(H_\omega=-\Delta+V_0+V_\omega\) on \(L^2(\R^d)\), where \(V_0\) is bounded and periodic (or a bounded random field, stationary under \(\Z^d\) and independent of \(V_\omega\)). Let \(V_\omega\) be either an alloy-type potential \(\sum_{j\in\Z^d}\omega_j\,u(x-j)\), with independent \(\omega_j\) whose common law has bounded support and is not a point mass (Bernoulli variables are allowed), or a repulsive Poisson potential \(\sum_{z\in X}u(x-z)\). Here \(u\ge0\) is bounded, has compact support, and is bounded below by a positive constant on some ball.
+Let \(d\ge2\) and \(H_\omega=-\Delta+V_0+V_\omega\) on \(L^2(\R^d)\), where \(V_0\) is bounded and \(q\Z^d\)-periodic for some \(q\in\N\) (or a bounded random field, stationary under \(q\Z^d\) and independent of \(V_\omega\)). Let \(V_\omega\) be either an alloy-type potential \(\sum_{j\in\Z^d}\omega_j\,u(x-j)\), with independent \(\omega_j\) whose common law has bounded support and is not a point mass (Bernoulli variables are allowed), or a repulsive Poisson potential \(\sum_{z\in X}u(x-z)\). Here \(u\ge0\) is bounded, has compact support, and is bounded below by a positive constant on some ball.
 
 \emph{Theorem 1.} The integrated density of states \(N\) is continuous at every energy. More precisely, \(N(E)-N(E-\varepsilon)\le C(\log\frac1\varepsilon)^{-d/4}(\log\log\frac1\varepsilon)^{b}\) for \(E\le E_0\) and small \(\varepsilon\), where \(b\) and \(C\) do not depend on \(E\) and \(\varepsilon\).
 
@@ -96,7 +96,7 @@ For \(d\ge4\) this settles a point that F.~Germinet and A.~Klein (J. Eur. Math. 
 
 \emph{Idea of the proof.} One compares the expected eigenvalue counts for two nearby laws of the disorder, from above by a monotone coupling and from below by a total variation coupling on blocks. The only input beyond textbook facts is the quantitative unique continuation theorem of Bourgain and Klein (Theorem~3.4). Any exponent below \(2\) in place of \(\frac43\) would be enough here, so the obstruction described in the previous section does not matter for these potentials.
 
-\emph{Known before:} all bounded potentials for \(d\le3\) (Bourgain and Klein); laws without atoms for all \(d\) (J.-M.~Combes, P.~D.~Hislop, F.~Klopp, Duke Math. J. 140 (2007), 469--498); arbitrary laws for all \(d\) near the bottom of the spectrum (Germinet and Klein).
+\emph{Known before:} all bounded potentials for \(d\le3\) (Bourgain and Klein); laws without atoms for all \(d\) (J.-M.~Combes, P.~D.~Hislop, F.~Klopp, Duke Math. J. 140 (2007), 469--498); arbitrary laws for all \(d\) near the bottom of the spectrum and, by their Remark~1.3, near edges of spectral gaps (Germinet and Klein); for Poisson potentials the same near the bottom of the spectrum (their Remark~1.6).
 
 \subsection*{2. Almost every sampling function, every dimension}
 Let \(\R^d\) act continuously on a compact metric space \(\Omega\) with an ergodic measure, \(d\) arbitrary, and let \(V^0\) be a bounded Borel function on \(\Omega\).

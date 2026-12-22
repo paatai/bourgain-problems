@@ -1,0 +1,32 @@
+1. #{k in F_p^3 : |k|^2 = -1} against p^2 + p (paper, d = 3)
+   p= 3: 12 12 OK
+   p= 5: 30 30 OK
+   p= 7: 56 56 OK
+   p=11: 132 132 OK
+   p=13: 182 182 OK
+   p=17: 306 306 OK
+   p=19: 380 380 OK
+   p=23: 552 552 OK
+2. Lemma 10 and (5.3): sum over the cone S_p, direct summation
+   d=4 p=5: |S_p|=145 formula 145, bounds p^(d-1)=125 <= |S_p| <= 250: True; max error 8.9e-15; min over S_p^* sum 19.000 >= p^(d/2)/2 = 12.5
+   d=4 p=13: |S_p|=2353 formula 2353, bounds p^(d-1)=2197 <= |S_p| <= 4394: True; max error 6.1e-14; min over S_p^* sum 155.000 >= p^(d/2)/2 = 84.5
+   d=6 p=5: |S_p|=3225 formula 3225, bounds p^(d-1)=3125 <= |S_p| <= 6250: True; max error 1.9e-13; min over S_p^* sum 99.000 >= p^(d/2)/2 = 62.5
+   d=5 p=5 (odd d): max |sum over S_p| for 199 vectors k != 0 with |k|^2 = 0: 4.1e-14
+3. r_d(n)/n^(d/2-1): square n and all n (extra question: for d >= 5 no sphere is poor)
+   d=4: all n <= 1600: min 0.023 max 23.771;  n = m^2, m <= 40: min 0.023 max 14.329
+   d=5: all n <= 1600: min 6.761 max 19.620;  n = m^2, m <= 40: min 8.963 max 11.429
+   d=6: all n <= 1600: min 10.449 max 20.884;  n = m^2, m <= 40: min 10.599 max 16.665
+   d=8: all n <= 1600: min 14.000 max 19.139;  n = m^2, m <= 40: min 16.000 max 18.988
+   d=4, R = product of the odd primes <= y: r_4(R^2)/R^2 = 8 sigma(R^2)/R^2
+      y=  3: 11.556
+      y=  7: 16.668
+      y= 13: 19.839
+      y= 31: 24.883
+      y= 61: 28.902
+      y=127: 33.399
+      y=199: 36.605
+   d=4, R = 2^k: r_4(R^2)/R^2 = 24/4^k, for k = 1..5: [6.0, 1.5, 0.375, 0.09375, 0.0234375]
+4. last limit in Theorem 4: discrete W^{s,r} norm (periodic grid, d = 1 and d = 2)
+   d=1: ratio ||rho*V||/||V|| over 60 random nonnegative kernels of integral 1: between 0.1633 and 0.999893 (<= 1: True)
+   d=2: ratio ||rho*V||/||V|| over 60 random nonnegative kernels of integral 1: between 0.1001 and 0.999883 (<= 1: True)
+5. constants: cos(1) = 0.5403 > 1/2, cos(1/2) = 0.8776 > 1/2
