@@ -106,11 +106,9 @@ By (F4) and (a) we may assume that X has the CPCP: for every nonempty bounded co
 diam(U n A) < e. Let X fail the RNP and let C in B_X be a closed convex set which is not dentable: there is e_0 > 0 with x in cl co(C \ B(x,e_0)) for all x in C.
 Then C has no slice of diameter < e_0.
 
-Notation. C~ is the w*-closure of C in X**. For x* in X* and a > 0 the open slice is S = {x in C : x*(x) > sup x*(C) - a}, and S~ = {z in C~ : z(x*) > sup x*(C) - a}; S is w*-dense in S~, and
-S~ n C = S. "Slice" = open slice of C. E(S) = ext(C~) n S~, G(S) = w*-closed convex hull of E(S). E(S) is nonempty (Krein-Milman). If T in S then E(T) in E(S) [T~ in the w*-closure of S; if z in E(T)
-and T is a slice contained in S then T~ is contained in the w*-closure of S; to have T~ in S~ we always choose T as in (F2), i.e. with T~ in S~].
-
-Convention: T < S means that T is a slice with T~ in S~.
+Notation. C~ is the w*-closure of C in X**. For x* in X* and a > 0 we have the open slice S = {x in C : x*(x) > sup x*(C) - a} and S~ = {z in C~ : z(x*) > sup x*(C) - a}, a w*-open slice of C~. S is w*-dense in S~, and
+S~ n X = S (C is closed and convex, so C~ n X = C). "Slice" means: open slice of C. Two pairs (x*,a) which define the same S define the same S~ up to the closure; to avoid any ambiguity a slice is always given together with a pair (x*,a). E(S) = ext(C~) n S~, G(S) = w*-closed convex hull of E(S). E(S) is nonempty (Krein-Milman).
+**T < S means that T and S are slices with T~ in S~.** Then T in S, E(T) in E(S) and G(T) in G(S). (F2), applied to K = C~, gives slices T with T~ in a given w*-neighbourhood of a given point of E(S).
 
 (4.1) If S is a slice and V a w*-open set in X** which meets E(S), then there is T < S with T~ in V. [(F2) for K = C~ and e in E(S) n V.]
 
@@ -127,7 +125,7 @@ space is contained in finitely many balls of radius k.
 (4.4) For every slice S and every finite set A in X there is T < S with ||t - a|| > k for all t in T, a in A. [By (4.3) there is e in E(S) with ||e-a|| > k for all a in A; choose x_a* in B_{X*} with (e-a)(x_a*) > k and apply (4.1) with
 V = {z : (z-a)(x_a*) > k for all a in A}.]
 
-(4.5) For every slice S and e > 0 there are slices S_1,...,S_m < S and l_i > 0, sum l_i = 1, with diam(sum l_i S_i) < e. Proof: S given by x*, a. Let T be the slice given by x* and a/2 (sic: any b <= a/2). By the CPCP there is a weakly open U in X with U n T nonempty,
+(4.5) For every slice S and e > 0 there are slices S_1,...,S_m < S and l_i > 0, sum l_i = 1, with diam(sum l_i S_i) < e. Proof: S given by x*, a. Let T be the slice given by x* and a/2, M = sup x*(C). By the CPCP there is a weakly open U in X with U n T nonempty,
 diam(U n T) < e/2; let U~ be a w*-open set of X** with U~ n X = U. T~ n U~ is a nonempty relatively w*-open subset of C~ = w*-cl co ext(C~), so it contains some sum_{i<=n} m_i e_i, e_i in ext(C~), m_i > 0, sum m_i = 1. By (4.1) (with S replaced by C) there are slices S_i with e_i in S_i~,
 sum m_i S_i~ in U~ n T~, and S_i < S if e_i in S~. So diam(sum m_i S_i) < e/2. If I = {i : e_i in S~}, then M - a/2 < sum m_i e_i(x*) <= M - a sum_{i not in I} m_i, so m := sum_{i in I} m_i > 1/2, and
 diam(sum_{i in I} (m_i/m) S_i) <= (1/m) diam(sum_{i<=n} m_i S_i) < e.

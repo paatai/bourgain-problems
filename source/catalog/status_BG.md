@@ -94,6 +94,9 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: cataloger sources only (classical, settled).
 
 ### P003 RNP determined by subspaces with a Schauder basis? (ZA-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project, verified (passed hostile audit and blind
+  reconstruction, not checked by a human): the answer to Problem 1 is yes for real Banach spaces without finite
+  cotype, that is, a counterexample must have finite cotype. For spaces of finite cotype the question stays open.
 - Update of 22 December 2026: the sentence on the 1997 paper of López and Mena and the credit for the FDD version were
   wrong on the sheet and are corrected; Girardi–Johnson (1995) with the theorem of Wessel is added. The question stays
   open.
