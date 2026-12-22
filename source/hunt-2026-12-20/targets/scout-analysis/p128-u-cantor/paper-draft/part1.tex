@@ -1,6 +1,6 @@
-%% DRAFT, under audit. LaTeX version of ../THEOREM-E.md (Theorem E, sha256 b7913e17...2c78) and ../CONSTRUCTOR.md (Theorem D, sha256 2aebe89c...096a),
+%% DRAFT. Audited (../AUDIT.md, 22 Dec 2026, 18:12 UTC): VALID WITH MINOR FIXES; the fixes F1-F3 are entered here. LaTeX version of ../THEOREM-E.md (Theorem E, sha256 b7913e17...2c78) and ../CONSTRUCTOR.md (Theorem D, sha256 2aebe89c...096a),
 %% in the notation of papers/p128-null-sets-uniqueness-harmonic-functions.tex. To be inserted before \section{A necessary condition for S_3}
-%% only if the audits confirm the proofs. The statement (Theorem \ref{thm:cantorU}) is in intro-theorem.tex.
+%% The LaTeX text itself has not been read by the auditor. The statement (Theorem \ref{thm:cantorU}) is in intro-theorem.tex.
 
 \section{Symmetric Cantor sets in \texorpdfstring{$U$}{U}: proof of Theorem~\ref{thm:cantorU}}\label{sec:cantorU}
 
@@ -31,10 +31,13 @@ Let $b\in E$ be not an end point of a gap, and let $\sum_\ell|\ell|^2|b-\theta_\
 \end{equation}
 To see this, apply Lemma~\ref{lem:balanced} with the gaps of generation larger than $p$ as the first family. For large $p$ these gaps satisfy $|b-\theta_\ell|\ge|\ell|$, so $\dist(b,\ell)\ge\frac12|b-\theta_\ell|$, and the right side in the lemma is at most $C\sum|\ell|^2|b-\theta_\ell|^{-2}$, where the sum is over these gaps. It tends to $0$ as $p\to\infty$.
 
-\emph{Distances.} A gap of generation $j\ge1$ lies in the middle of an arc of generation $j-1$. So the midpoints of two gaps of the same generation $j\ge1$ have distance at least $L_{j-1}$, the distance of these gaps is at least $2L_j$, and the distance of a gap of generation $j\ge1$ from each gap of smaller generation is at least $L_j$. Let $x\in\T$. On each side of $x$ we number the arcs of generation $j-1$ that do not contain $x$, beginning at $x$; each arc is counted only on the side on which its gap of generation $j$ is closer to $x$. Then
+\emph{Distances.} A gap of generation $j\ge1$ lies in the middle of an arc of generation $j-1$. So the midpoints of two gaps of the same generation $j\ge1$ have distance at least $L_{j-1}$, the distance of these gaps is at least $2L_j$, and the distance of a gap of generation $j\ge1$ from each gap of smaller generation is at least $L_j$.
+
+\emph{Numbering.} When we number the arcs of a generation to the left and to the right of a point, an arc or a gap, we go around the whole circle, also through $\T\setminus E_0$. So each arc gets one number in each direction, and the lower bounds for its distance hold in the direction of the shorter way. Hence a sum over all arcs is at most the sum over both directions. In particular, let $x\in\T$ and $j\ge1$, and number the arcs of generation $j-1$ that do not contain $x$. In the direction of the shorter way
 \begin{equation}\label{eq:Unum}
-\text{the gap of generation }j\text{ in the }m\text{-th of these arcs has distance at least }(m-1)L_{j-1}+L_j\text{ from }x .
+\text{the gap of generation }j\text{ in the }m\text{-th arc has distance}\ \ge(m-1)L_{j-1}+L_j\ \text{ from }x .
 \end{equation}
+It would not be enough to count inside $E_0$ if $\T\setminus E_0$ is short. For example, let $L_0=2\pi-0.01$ and $\eps_j=0.02$ for $j\le6$. Then the last gap of generation $6$ has distance less than $0.1$ from the left end point of $E_0$, although in $E_0$ there are $30$ arcs of generation $5$ between them.
 
 \subsection{Three lemmas}
 

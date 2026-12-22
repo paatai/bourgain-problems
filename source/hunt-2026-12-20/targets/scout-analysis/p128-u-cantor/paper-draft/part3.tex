@@ -3,7 +3,7 @@
 
 The estimate in part (b) is not sharp for two reasons. First, a small gap can be close to a much larger gap; then the harmonic measure of the large gap is not small on the circle in Lemma~\ref{lem:contour}(b). Therefore we put such a small gap into a group together with the large one. Second, we now use weights $e^{-M_j}$ that depend on the generation $j$. The number $M_j$ will be comparable to $1/h_j$. (It has nothing to do with $M_E(x)$.)
 
-In this part $(a_j)$ and $h_k$ are as in Theorem~\ref{thm:cantorU}(a), $\delta=1/32$, and $c_0$ is a new constant. We choose absolute constants in the order $\gamma$ (small), $A$ (large), $c_0$ (small, $c_0\le A^{-4}$); the conditions are collected in Section~\ref{ss:Umain}. The number $\gamma_1\in(0,\frac1{200})$ depends only on $\gamma$, and so do constants that are denoted by $C_\gamma\ge1$ and $c_\gamma\in(0,1)$. Then we choose $k$ large, depending on $E$, $(a_j)$ and these constants. So $a_k$ and $h_k$ are as small as we like. Let $\eps_0=1$ and $L_{-1}=4\pi$; then every gap of generation $j\ge0$ has length at most $\eps_jL_{j-1}$, and $L_{j-1}\le2^{-(j-i)}L_{i-1}$ for $0\le i\le j$. If $k$ is large, then for all $j\ge k$
+In this part $(a_j)$ and $h_k$ are as in Theorem~\ref{thm:cantorU}(a), $\delta=1/32$, and $c_0$ is a new constant. We choose absolute constants in the order $\gamma$ (small), $A$ (large), $c_0$ (small), then $k$ and then $N$ (large). All conditions are collected in Section~\ref{ss:Uorder}; in particular $A\ge1352$, $c_0\le A^{-4}$ and $Ac_0\le\gamma_1/1000$. The number $\gamma_1\in(0,\frac1{200})$ depends only on $\gamma$, and so do constants that are denoted by $C_\gamma\ge1$ and $c_\gamma\in(0,1)$. The number $k$ is chosen large, depending on $E$, $(a_j)$ and these constants. So $a_k$ and $h_k$ are as small as we like. Let $\eps_0=1$ and $L_{-1}=4\pi$; then every gap of generation $j\ge0$ has length at most $\eps_jL_{j-1}$, and $L_{j-1}\le2^{-(j-i)}L_{i-1}$ for $0\le i\le j$. If $k$ is large, then for all $j\ge k$
 \begin{align}
 &\eps_i\le2^{\delta(j-i)}a_j\ \ (0\le i\le j),\qquad a_j\le2^\delta a_{j+1},\label{eq:Ureg}\\
 &L_i\ge0.45\cdot2^{-\delta(j-i)}L_{i-1}\ \ (1\le i\le j),\qquad P_i\le2^{2\delta(j-i)}P_j\ \ (0\le i\le j).\label{eq:UregL}
@@ -18,7 +18,7 @@ We need the following properties.
 
 (P1) As $h_j\ge a_j$, we have $M_ja_j\le c_0$ and $\rho_j\le Ac_0L_{j-1}$.
 
-(P2) As $h_{j-1}-h_j=a_{j-1}-a_j+a_j^2\ge a_j^2$, the sequence $M_j$ is non-decreasing. By \eqref{eq:Ureg} $h_j\le2^{2\delta}h_{j+1}$ if $k$ is large. So $M_p\le2^{(p-j)/16}M_j$ for $k\le j\le p$.
+(P2) As $h_{j-1}-h_j=a_{j-1}-a_j+a_j^2\ge a_j^2$, the sequence $M_j$ is non-decreasing. By \eqref{eq:Ureg} $h_j\le(2^\delta+a_{j+1})h_{j+1}\le2^{2\delta}h_{j+1}$ for $j\ge k$, since $a_{j+1}\le0.02$. So $M_p\le2^{(p-j)/16}M_j$ for $k\le j\le p$.
 
 (P3) It follows for $k<j\le p$ and $i<j$ that
 \[

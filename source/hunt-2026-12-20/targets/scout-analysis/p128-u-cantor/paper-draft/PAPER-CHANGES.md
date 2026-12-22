@@ -1,14 +1,20 @@
-# Changes in the paper P128 if Theorem E and Theorem D are confirmed
+# Changes in the paper P128 for Theorems E and D (class U, symmetric Cantor sets)
 
-Written 22 December 2026, 17:45 UTC. Paper: `papers/p128-null-sets-uniqueness-harmonic-functions.tex`,
-sha256 `ca6efcbc...2da9` (state of 17:41 UTC; only read, not changed).
+Written 22 December 2026, 17:45 UTC; revised 18:15 UTC after the audit. Paper:
+`papers/p128-null-sets-uniqueness-harmonic-functions.tex`, sha256 `ca6efcbc...2da9` (only read, not changed).
 The changes that belong to Theorem C (class S_3) are listed separately in `p128-s3/paper-draft/PAPER-CHANGES.md`.
 Both lists can be used together; places that occur in both are marked with (S_3).
 
-**State of the checks (17:45 UTC).** The frozen texts `../THEOREM-E.md` and `../CONSTRUCTOR.md` were read by the
-coordinator. The hostile audit (bc-490c768f) and the blind reconstruction are running. Nothing of this
-should go into the paper before the audit has confirmed it. The LaTeX text itself was compared step by step with
-the frozen texts only by me.
+**State of the checks (18:15 UTC).** `../AUDIT.md` (18:12 UTC, final): Theorem E and Theorem D with their corollaries are VALID WITH
+MINOR FIXES; no gap and no error. The blind reconstruction of Theorem E is running (final 21:30 UTC). The auditor has checked
+the frozen texts `../THEOREM-E.md` and `../CONSTRUCTOR.md`, not the LaTeX text. The LaTeX text was compared step by step with them only by me.
+Not in the frozen texts, hence not audited: the second half of Remark `rem:Ucarl` (if kP_k is bounded, then neither (a) nor (b) applies;
+the auditor notes the same fact in Section 6.4 of his report).
+
+**The fixes of the audit are entered:** F1 = paragraph "Numbering" in Section `ss:convU`, with the example; F2 = "eps-bar_k <= 1/400" at the beginning of
+Section `ss:Upartb`; F3 = (i) the estimate `eq:Ukap` is stated for all w, (ii) Section `ss:Uorder` "The order of the constants" with (K1)-(K8) and the sentence
+that K_0 (= N_0 in THEOREM-E.md) depends only on gamma (= kappa), (iii) "the finitely many other eps_j are arbitrary". The part beta > 1 is
+credited to Carleson in the corollary, in the paragraph after it and in the abstract.
 
 ## New text
 
@@ -28,9 +34,11 @@ old Theorem `thm:cantor`(b).
 
 ## Sentences that have to change
 
-1. **Abstract, (4).** Now: "we also give a condition which implies that it is in $U$, but for $U$ some cases stay open."
-   New: "if $\eps_j=O(1/j)$ and $\limsup_kk\prod_{j\le k}(1-\eps_j)=\infty$, then it is in $U$. So for
-   $\eps_j=\beta/(j+1)$ it is in $U$ if $\beta<1$ and not in $U$ if $\beta>1$; the case $\beta=1$ stays open."
+1. **Abstract, (4).** Now: "is in $S_3$ if and only if $\sum_j\eps_j^2=\infty$; we also give a condition which implies that it is in $U$,
+   but for $U$ some cases stay open."
+   New (second and third sentence in the words accepted in AUDIT.md, Section 6.3): "is in $S_3$ if and only if $\sum_j\eps_j^2=\infty$. If
+   $\eps_j=\beta/(j+1)$ for all large $j$, we prove that it is in $U$ if $\beta<1$. If $\beta>1$, then it is not in $U$ by a theorem of Carleson. We do not
+   decide the case $\beta=1$."
 
 2. **Paragraph after Theorem `thm:cantor`.** Now: "If $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and
    $\limsup_kP_k\log(1/\eta_k)<\infty$, then $E\notin S_3$, but Theorem~\ref{thm:cantor} does not decide whether $E\in U$.
@@ -68,16 +76,23 @@ old Theorem `thm:cantor`(b).
 
 8. **Section title** "Symmetric Cantor sets: proof of Theorem~\ref{thm:cantor}": no change needed.
 
-9. **Provenance.** Add a paragraph; the parts in square brackets depend on the checks:
+9. **Provenance.** Add a paragraph; the sentence in square brackets only if the blind reconstruction is successful:
    "\emph{The second theorem on symmetric Cantor sets.} Theorem~\ref{thm:cantorU}, Corollary~\ref{cor:threshold} and
-   Section~\ref{sec:cantorU} are due to the agent that found the other results, and were added last. [An agent that had no part in finding them
-   checked the proofs line by line and found no error.] [Another agent, which saw only the statement and a hint in one
-   sentence, proved it on its own.]" Nothing may be said here that has not happened. The sentence "The paper is
-   unrefereed, and no human has checked it." stays.
+   Section~\ref{sec:cantorU} are due to the agent that found the other results, and were added last. Another agent, which had no part in finding them,
+   checked the proofs line by line and found no error; it asked for small changes in the text, which are included here. [A further agent, which saw only the
+   statement of Theorem~\ref{thm:cantorU}(a) and a hint in one sentence, proved it on its own.]" The auditor's status line is: "one hostile audit by a second AI agent;
+   no blind reconstruction; not checked by a human expert". The sentence "The paper is unrefereed, and no human has checked it." stays.
 
-10. **Sheet P128** (`problems/p128-.../problem.tex`): item (4) of "Our progress" (now: "If sum eps_j^2 < infinity and
-    limsup P_k log(1/eta_k) = infinity, then E in U"), the sentence in "What remains" on Cantor sets, and the "State of the
-    checks". The status stays *partial*. In the yaml files: `problems.yaml` (our_progress) and `recorded_results.yaml`.
+10. **Sheet P128** (`problems/p128-.../problem.tex`), sentences accepted by the auditor (AUDIT.md, Section 6.3):
+    - "Our progress", new item (6): "Let E be a symmetric Cantor set of length zero as in (4). If eps_j = O(1/j) and limsup_k kP_k = infinity, then E in U.
+      In particular, suppose that beta = lim j eps_j exists in [0,infinity]. Then E in U if beta < 1, and E not in U if beta > 1; the second part is a theorem of Carleson.
+      The case beta = 1 is not decided, for example eps_j = 1/(j+1). Also E in U if sum_j eps_j^2 < infinity and limsup_k P_k(eta_k + sup_{j>k} eps_j)^{-1/2} = infinity;
+      this contains the sufficient condition in (4)."
+    - "What remains", instead of the present clause on symmetric Cantor sets: "for a symmetric Cantor set of length zero with sum_j eps_j^2 < infinity and
+      sum_k P_k = infinity to which none of the sufficient conditions in (4) and (6) applies, for example eps_j = 1/(j+1), whether E in U."
+    - The status stays *partial* (half disk). In the yaml files: `problems.yaml` (our_progress) and `recorded_results.yaml`.
+    - Not allowed (same section): "we describe U", "a complete classification of symmetric Cantor sets", "in U if and only if it is not a Beurling-Carleson set" (false),
+      "the case beta = 1 is settled", "threshold" without "the case beta = 1 is open".
 
 ## What stays open for symmetric Cantor sets (exact)
 
@@ -85,6 +100,8 @@ old Theorem `thm:cantor`(b).
 - U, general: E is in S_3 (hence not in U) if sum eps_j^2 = infinity; E is not in U if sum P_k < infinity; E is in U under
   (a) or (b) of Theorem `thm:cantorU`. Everything else is open.
 - U, with eps_j = O(1/j): open exactly if **k P_k is bounded and sum P_k = infinity**. Example: eps_j = 1/(j+1), P_k = 1/(k+1).
+  For eps_j = 1/j + gamma/(j log j) (large j) we have P_k ~ c/(k (log k)^gamma): E in U for gamma < 0, E not in U for gamma > 1 (Carleson),
+  open for 0 <= gamma <= 1 (AUDIT.md, Section 6.4).
 
 ## Note: if k P_k is bounded, neither condition can hold (proof; it is Remark `rem:Ucarl` of the new section)
 

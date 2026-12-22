@@ -46,7 +46,7 @@ since $a_jL_{j-1}=\rho_j/(AM_j)$. So $M_j\omega_j(\zeta)\le C$.
 \subsection{The main estimate}\label{ss:Umain}
 
 \begin{proposition}\label{prop:Umain}
-For a suitable choice of $\gamma$, $A$ and $c_0$ there is an absolute constant $K_0$ such that for all large $k$ and all $N\ge N(k)$
+Let $\gamma,A,c_0,k$ and $N$ be chosen as in Section~\ref{ss:Uorder}. There is a constant $K_0$ that depends only on $\gamma$ such that
 \[
 |\Phi_i|\le K_0e^{-M_i}\ \text{ on }\T\setminus\cl{G_i}\qquad(k\le i\le N).
 \]
@@ -69,10 +69,33 @@ S_i\le\max\Big(\varkappa K+C'_\gamma,\ (\varkappa K+C'_\gamma)^{c_*}(C_8K)^{1-c_
 \]
 If $K>1$, then $B_i=Ke^{-M_i}$ for some $i$, and then $B_i=S_i$. So $K$ is at most the maximum on the right side. In all cases $K\le C_{10}(\varkappa K+C'_\gamma)$ with $C_{10}=C_8^{1/c_*}$.
 
-\emph{Choice of the constants.} The numbers $C_6,\dots,C_{10}$ and $c_*$ are absolute; they do not depend on $\gamma,A,c_0,k,N$ if $A$ is larger than an absolute constant. First we choose $\gamma\le0.1$ with $2.5\,\gamma C_8C_{10}\le\frac18$. This determines $\gamma_1$, $C_\gamma$, $c_\gamma$ and $C'_\gamma$. Then we choose $A$ so large that $700A^{-1}C_9C_{10}\le\frac18$ and that the conditions ``$A$ is large'' in Section~\ref{ss:Ugoodpoints} hold. Then we choose $c_0$ so small that $C_\gamma A^2c_0C_9C_{10}\le\frac18$, $c_0\le A^{-4}$, $Ac_0\le\gamma_1/1000$ and $c_0\le c_\gamma$. Last we choose $k$, and then $N$. So $\varkappa C_{10}\le\frac12$, and $K\le2C_{10}C'_\gamma=:K_0$.
+So $\varkappa C_{10}\le\frac12$ by the choice of the constants in the next section, and $K\le2C_{10}C'_\gamma=:K_0$.
 \end{proof}
 
-\subsection{End of the proof of part (a)}
+\subsection{The order of the constants}\label{ss:Uorder}
+
+The constants are chosen in the following order.
+\begin{enumerate}
+\item[1.] The numbers $C_6$ (Lemma~\ref{lem:Usep}), $c_6=1/(2C_6)$, $C_7$ (Lemma~\ref{lem:U4}), $C_8,C_9$ (Lemma~\ref{lem:U5}), $c_*$ (Lemma~\ref{lem:Utwo}) and $C_{10}=C_8^{1/c_*}$ are absolute. They do not depend on $\gamma,A,c_0,k,N$, if the following side conditions hold: $A\ge1352$, $50Ac_0\le\frac12$, $Ac_0\le0.0004$, $Ac_0\le1$ and $AM_k\ge100$. In particular $C_7$ and $C_8$ do not depend on $A$, because we have used \eqref{eq:U33} in the proof of Lemma~\ref{lem:U4}, and not \eqref{eq:U32}, and because $M_irV\le1$ by the definition of $r$.
+\item[2.] $\gamma$ is chosen with $\gamma\le0.1$ and $2.5\,\gamma C_8C_{10}\le\frac18$. The numbers $N_\gamma$, $\gamma_1=1/(34000N_\gamma)$, $c_\gamma=\gamma/500$, $C_\gamma$ and $C'_\gamma$ depend only on $\gamma$.
+\item[3.] $A$ is chosen with $A^{1/2}\ge88/c_6$, $A^{1/2}\ge208$, $A\ge1352$ and $700A^{-1}C_9C_{10}\le\frac18$.
+\item[4.] $c_0$ is chosen with $c_0\le A^{-4}$, $Ac_0\le\gamma_1/1000$, $c_0\le c_\gamma$, $c_0\le\frac1{400}$ and $C_\gamma A^2c_0C_9C_{10}\le\frac18$.
+\item[5.] $k$ is chosen so large that the following eight conditions hold; then they hold for all larger $k$, too.
+\begin{enumerate}
+\item[(K1)] \eqref{eq:Ureg} and \eqref{eq:UregL} hold for $j\ge k$, and $\eps_j\le a_j$ for $j>k$.
+\item[(K2)] $a_k\le0.02$.
+\item[(K3)] $M_k\ge2$ and $AM_k\ge100$. (As $s\le h_k$, this follows from $c_0/(2h_k)\ge2$.)
+\item[(K4)] $801N_\gamma a_k\le\frac1{40}$ (set (X3) in Section~\ref{ss:Ugoodpoints}).
+\item[(K5)] $C_\gamma h_k\le\frac12$ (proof of \eqref{eq:U33}).
+\item[(K6)] $C\,C_\gamma e^{-M_k}\le1$ (proof of Lemma~\ref{lem:U4}).
+\item[(K7)] $CAc_0a_k\le\frac12$ and $2^{-k/4}\cdot4\pi\le L_0P_k$ (Section~\ref{ss:Uend}).
+\item[(K8)] $L_k\le1$.
+\end{enumerate}
+\item[6.] $N>k$ is chosen so large that $s=2c_0/\log(1/\eta_N)\le h_k$.
+\end{enumerate}
+By 2, 3 and 4 $\varkappa C_{10}\le\frac38$. The number $K_0=2C_{10}C'_\gamma$ depends only on $\gamma$. So it does not depend on $A,c_0,k,N$ and $s$, and there is no circle.
+
+\subsection{End of the proof of part (a)}\label{ss:Uend}
 
 \emph{The length of $\T\setminus G_k$.} Up to finitely many points $\T\setminus G_k$ is the set $E_k$ without the gaps in $\mathcal G_k$ of generation larger than $k$. Each of these gaps is connected with a gap of a generation $p>k$ that is attached to a gap of a generation $i\le k$. By Lemma~\ref{lem:Ugroups}, for a fixed gap of generation $i\le k$ the total length of the gaps that arise in this way is at most
 \[

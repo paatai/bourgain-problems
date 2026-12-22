@@ -1,6 +1,6 @@
-%% DRAFT, under audit. LaTeX version of ../THEOREM-E.md (Theorem E, sha256 b7913e17...2c78) and ../CONSTRUCTOR.md (Theorem D, sha256 2aebe89c...096a),
+%% DRAFT. Audited (../AUDIT.md, 22 Dec 2026, 18:12 UTC): VALID WITH MINOR FIXES; the fixes F1-F3 are entered here. LaTeX version of ../THEOREM-E.md (Theorem E, sha256 b7913e17...2c78) and ../CONSTRUCTOR.md (Theorem D, sha256 2aebe89c...096a),
 %% in the notation of papers/p128-null-sets-uniqueness-harmonic-functions.tex. To be inserted before \section{A necessary condition for S_3}
-%% only if the audits confirm the proofs. The statement (Theorem \ref{thm:cantorU}) is in intro-theorem.tex.
+%% The LaTeX text itself has not been read by the auditor. The statement (Theorem \ref{thm:cantorU}) is in intro-theorem.tex.
 
 \section{Symmetric Cantor sets in \texorpdfstring{$U$}{U}: proof of Theorem~\ref{thm:cantorU}}\label{sec:cantorU}
 
@@ -31,10 +31,13 @@ Let $b\in E$ be not an end point of a gap, and let $\sum_\ell|\ell|^2|b-\theta_\
 \end{equation}
 To see this, apply Lemma~\ref{lem:balanced} with the gaps of generation larger than $p$ as the first family. For large $p$ these gaps satisfy $|b-\theta_\ell|\ge|\ell|$, so $\dist(b,\ell)\ge\frac12|b-\theta_\ell|$, and the right side in the lemma is at most $C\sum|\ell|^2|b-\theta_\ell|^{-2}$, where the sum is over these gaps. It tends to $0$ as $p\to\infty$.
 
-\emph{Distances.} A gap of generation $j\ge1$ lies in the middle of an arc of generation $j-1$. So the midpoints of two gaps of the same generation $j\ge1$ have distance at least $L_{j-1}$, the distance of these gaps is at least $2L_j$, and the distance of a gap of generation $j\ge1$ from each gap of smaller generation is at least $L_j$. Let $x\in\T$. On each side of $x$ we number the arcs of generation $j-1$ that do not contain $x$, beginning at $x$; each arc is counted only on the side on which its gap of generation $j$ is closer to $x$. Then
+\emph{Distances.} A gap of generation $j\ge1$ lies in the middle of an arc of generation $j-1$. So the midpoints of two gaps of the same generation $j\ge1$ have distance at least $L_{j-1}$, the distance of these gaps is at least $2L_j$, and the distance of a gap of generation $j\ge1$ from each gap of smaller generation is at least $L_j$.
+
+\emph{Numbering.} When we number the arcs of a generation to the left and to the right of a point, an arc or a gap, we go around the whole circle, also through $\T\setminus E_0$. So each arc gets one number in each direction, and the lower bounds for its distance hold in the direction of the shorter way. Hence a sum over all arcs is at most the sum over both directions. In particular, let $x\in\T$ and $j\ge1$, and number the arcs of generation $j-1$ that do not contain $x$. In the direction of the shorter way
 \begin{equation}\label{eq:Unum}
-\text{the gap of generation }j\text{ in the }m\text{-th of these arcs has distance at least }(m-1)L_{j-1}+L_j\text{ from }x .
+\text{the gap of generation }j\text{ in the }m\text{-th arc has distance}\ \ge(m-1)L_{j-1}+L_j\ \text{ from }x .
 \end{equation}
+It would not be enough to count inside $E_0$ if $\T\setminus E_0$ is short. For example, let $L_0=2\pi-0.01$ and $\eps_j=0.02$ for $j\le6$. Then the last gap of generation $6$ has distance less than $0.1$ from the left end point of $E_0$, although in $E_0$ there are $30$ arcs of generation $5$ between them.
 
 \subsection{Three lemmas}
 
@@ -95,7 +98,7 @@ We begin with part (b), because its proof is shorter and shows the idea. Let $c_
 \begin{equation}\label{eq:UbM}
 M=c_0(\eta_k+\bar\eps_k)^{-1/2},\qquad\text{so}\qquad M^2\eta_k\le c_0^2,\quad M^2\bar\eps_k\le c_0^2 .
 \end{equation}
-Let $k$ be so large that $M\ge100/c_0$ and $\bar\eps_k$ is smaller than a suitable absolute constant ($\bar\eps_k\le\frac1{100}$, and $\bar\eps_k\le c_1/4$ with the constant $c_1$ of Lemma~\ref{lem:Ugood}). Then $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ for $j>k$. For $i\ge k$ let $\Phi_i=\sum F_\ell$, where the sum is over all gaps of generation at most $i$. The complement of the closure of their union is the interior $E_i^\circ$ of $E_i$. Let $\omega_i$ be the Poisson integral of $1_{\T\setminus E_i}$ and
+Let $k$ be so large that $M\ge100/c_0$ and $L_k\le1$. Then $\bar\eps_k\le c_0^2/M^2\le10^{-4}$. In particular $\bar\eps_k\le\frac1{400}$ and $\bar\eps_k\le c_1/4$, where $c_1=\frac1{1080}$ is the constant in Lemma~\ref{lem:Ugood}. Moreover $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ for $j>k$. For $i\ge k$ let $\Phi_i=\sum F_\ell$, where the sum is over all gaps of generation at most $i$. The complement of the closure of their union is the interior $E_i^\circ$ of $E_i$. Let $\omega_i$ be the Poisson integral of $1_{\T\setminus E_i}$ and
 \[
 B_i=\max\Big(\sup_{E_i^\circ}|\Phi_i|,\,e^{-M}\Big).
 \]
@@ -126,7 +129,7 @@ There is an absolute constant $C_2$ such that $|\Phi_i|\le C_2$ on $E_i^\circ$ a
 \begin{proof}
 Almost everywhere on $\T\setminus E_i$ we have $\Phi_i=\Phi-\sum_{\ell\subset E_i}F_\ell$. Let $x\in\T\setminus E_i$. By \eqref{eq:Unum} and \eqref{eq:Udip} the gaps of generation $j>i$ contribute at most $C\eps_j^2$ to this sum at $x$. So $|\Phi_i(x)|\le1+C\eta_k\le C$.
 
-Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}, and take the point $b$ of this lemma for $\tau=\frac14$. For a gap $\ell\subset E_i$ of generation $j$ we have $\dist(b,\ell)\ge c_1L_{j-1}/4\ge\bar\eps_kL_{j-1}\ge|\ell|$. So \eqref{eq:Ubal}, \eqref{eq:Udip} and \eqref{eq:Ugood} give
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}, and take the point $b$ of this lemma for $\tau=\frac14$. For a gap $\ell\subset E_i$ of generation $j$ we have $\dist(b,\ell)\ge c_1L_{j-1}/4\ge\bar\eps_kL_{j-1}\ge|\ell|$. (As $\bar\eps_k\le\frac1{400}$, the choice $\tau=\frac14$ is allowed.) So \eqref{eq:Ubal}, \eqref{eq:Udip} and \eqref{eq:Ugood} give
 \begin{equation}\label{eq:Ubalb}
 |\Phi_i(b)|=\Big|\sum_{\ell\subset E_i}F_\ell(b)\Big|\le C(\eta_k+\bar\eps_k^2)\le C .
 \end{equation}
@@ -144,13 +147,13 @@ If $c_0$ is small enough, then $B_i\le\max\big(e^{-M},\,C_3K(M^2\eta_k+M^4\bar\e
 \end{lemma}
 
 \begin{proof}
-Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}. By \eqref{eq:Upoi} $\omega_i(w)\le C\,\Imm w\int_{|\theta-x|\ge d}|w-\theta|^{-2}\,d\theta\le C\,\Imm w/d$ for $w\in\mathbb H$, $|w-x|\le d/2$. So there is $c_2$ such that $M\omega_i(w)\le1$ for $w\in\mathbb H$, $|w-x|\le r:=c_2d/M$. By Lemma~\ref{lem:contour}(a), symmetry and continuity $|\Phi_i|\le3C_2B_i$ in the whole disc $|w-x|\le r$, and by Cauchy's estimate $|\Phi_i'|\le6C_2B_i/r$ for $|w-x|\le r/2$. Let $\gamma=c_2/(12C_2)$ and $\tau=\gamma/M$, so $\tau d=r/(12C_2)$. By \eqref{eq:UbM} $100\bar\eps_k\le100c_0^2/M\le\tau$ if $100c_0^2\le\gamma$. For the point $b$ of Lemma~\ref{lem:Ugood} we get
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}. By \eqref{eq:Upoi} $\omega_i(w)\le C\,\Imm w\int_{|\theta-x|\ge d}|w-\theta|^{-2}\,d\theta\le C\,\Imm w/d$ for $w\in\mathbb H$, $|w-x|\le d/2$. So there is $c_2$ such that $M\omega_i(w)\le1$ for $w\in\mathbb H$, $|w-x|\le r:=c_2d/M$. By Lemma~\ref{lem:contour}(a), symmetry and continuity $|\Phi_i|\le3C_2B_i$ in the whole disc $|w-x|\le r$, and by Cauchy's estimate $|\Phi_i'|\le6C_2B_i/r$ for $|w-x|\le r/2$. Let $c_3=c_2/(12C_2)$ and $\tau=c_3/M$, so $\tau d=r/(12C_2)$. By \eqref{eq:UbM} $100\bar\eps_k\le100c_0^2/M\le\tau$ if $100c_0^2\le c_3$. For the point $b$ of Lemma~\ref{lem:Ugood} we get
 \[
 |\Phi_i(x)-\Phi_i(b)|\le\frac r{12C_2}\cdot\frac{6C_2B_i}r=\tfrac12B_i .
 \]
-Let $\ell\subset E_i$ be a gap of generation $j$. Then $|b-\theta_\ell|\ge c_1\gamma L_{j-1}/M\ge2M\bar\eps_kL_{j-1}\ge2M|\ell|$ if $2c_0^2\le c_1\gamma$. So \eqref{eq:Ubal}, \eqref{eq:UK} and \eqref{eq:Ugood} give
+Let $\ell\subset E_i$ be a gap of generation $j$. Then $|b-\theta_\ell|\ge c_1c_3L_{j-1}/M\ge2M\bar\eps_kL_{j-1}\ge2M|\ell|$ if $2c_0^2\le c_1c_3$. So \eqref{eq:Ubal}, \eqref{eq:UK} and \eqref{eq:Ugood} give
 \[
-|\Phi_i(b)|\le KM^2\sum_{\ell\subset E_i}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le CK\Big(M^2\eta_k+\frac{M^4\bar\eps_k^2}{\gamma^2}\Big).
+|\Phi_i(b)|\le KM^2\sum_{\ell\subset E_i}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le CK\Big(M^2\eta_k+\frac{M^4\bar\eps_k^2}{c_3^2}\Big).
 \]
 We take the supremum over $x$ and get $\sup_{E_i^\circ}|\Phi_i|\le\frac12B_i+\frac12C_3K(M^2\eta_k+M^4\bar\eps_k^2)$ with an absolute constant $C_3$. If $B_i$ is equal to the left side, then $B_i\le C_3K(M^2\eta_k+M^4\bar\eps_k^2)$. Otherwise $B_i=e^{-M}$.
 \end{proof}
@@ -177,7 +180,7 @@ for all $\alpha\in\D$ and all large $k$. Along a suitable sequence of indices $k
 
 The estimate in part (b) is not sharp for two reasons. First, a small gap can be close to a much larger gap; then the harmonic measure of the large gap is not small on the circle in Lemma~\ref{lem:contour}(b). Therefore we put such a small gap into a group together with the large one. Second, we now use weights $e^{-M_j}$ that depend on the generation $j$. The number $M_j$ will be comparable to $1/h_j$. (It has nothing to do with $M_E(x)$.)
 
-In this part $(a_j)$ and $h_k$ are as in Theorem~\ref{thm:cantorU}(a), $\delta=1/32$, and $c_0$ is a new constant. We choose absolute constants in the order $\gamma$ (small), $A$ (large), $c_0$ (small, $c_0\le A^{-4}$); the conditions are collected in Section~\ref{ss:Umain}. The number $\gamma_1\in(0,\frac1{200})$ depends only on $\gamma$, and so do constants that are denoted by $C_\gamma\ge1$ and $c_\gamma\in(0,1)$. Then we choose $k$ large, depending on $E$, $(a_j)$ and these constants. So $a_k$ and $h_k$ are as small as we like. Let $\eps_0=1$ and $L_{-1}=4\pi$; then every gap of generation $j\ge0$ has length at most $\eps_jL_{j-1}$, and $L_{j-1}\le2^{-(j-i)}L_{i-1}$ for $0\le i\le j$. If $k$ is large, then for all $j\ge k$
+In this part $(a_j)$ and $h_k$ are as in Theorem~\ref{thm:cantorU}(a), $\delta=1/32$, and $c_0$ is a new constant. We choose absolute constants in the order $\gamma$ (small), $A$ (large), $c_0$ (small), then $k$ and then $N$ (large). All conditions are collected in Section~\ref{ss:Uorder}; in particular $A\ge1352$, $c_0\le A^{-4}$ and $Ac_0\le\gamma_1/1000$. The number $\gamma_1\in(0,\frac1{200})$ depends only on $\gamma$, and so do constants that are denoted by $C_\gamma\ge1$ and $c_\gamma\in(0,1)$. The number $k$ is chosen large, depending on $E$, $(a_j)$ and these constants. So $a_k$ and $h_k$ are as small as we like. Let $\eps_0=1$ and $L_{-1}=4\pi$; then every gap of generation $j\ge0$ has length at most $\eps_jL_{j-1}$, and $L_{j-1}\le2^{-(j-i)}L_{i-1}$ for $0\le i\le j$. If $k$ is large, then for all $j\ge k$
 \begin{align}
 &\eps_i\le2^{\delta(j-i)}a_j\ \ (0\le i\le j),\qquad a_j\le2^\delta a_{j+1},\label{eq:Ureg}\\
 &L_i\ge0.45\cdot2^{-\delta(j-i)}L_{i-1}\ \ (1\le i\le j),\qquad P_i\le2^{2\delta(j-i)}P_j\ \ (0\le i\le j).\label{eq:UregL}
@@ -192,7 +195,7 @@ We need the following properties.
 
 (P1) As $h_j\ge a_j$, we have $M_ja_j\le c_0$ and $\rho_j\le Ac_0L_{j-1}$.
 
-(P2) As $h_{j-1}-h_j=a_{j-1}-a_j+a_j^2\ge a_j^2$, the sequence $M_j$ is non-decreasing. By \eqref{eq:Ureg} $h_j\le2^{2\delta}h_{j+1}$ if $k$ is large. So $M_p\le2^{(p-j)/16}M_j$ for $k\le j\le p$.
+(P2) As $h_{j-1}-h_j=a_{j-1}-a_j+a_j^2\ge a_j^2$, the sequence $M_j$ is non-decreasing. By \eqref{eq:Ureg} $h_j\le(2^\delta+a_{j+1})h_{j+1}\le2^{2\delta}h_{j+1}$ for $j\ge k$, since $a_{j+1}\le0.02$. So $M_p\le2^{(p-j)/16}M_j$ for $k\le j\le p$.
 
 (P3) It follows for $k<j\le p$ and $i<j$ that
 \[
@@ -417,7 +420,7 @@ since $a_jL_{j-1}=\rho_j/(AM_j)$. So $M_j\omega_j(\zeta)\le C$.
 \subsection{The main estimate}\label{ss:Umain}
 
 \begin{proposition}\label{prop:Umain}
-For a suitable choice of $\gamma$, $A$ and $c_0$ there is an absolute constant $K_0$ such that for all large $k$ and all $N\ge N(k)$
+Let $\gamma,A,c_0,k$ and $N$ be chosen as in Section~\ref{ss:Uorder}. There is a constant $K_0$ that depends only on $\gamma$ such that
 \[
 |\Phi_i|\le K_0e^{-M_i}\ \text{ on }\T\setminus\cl{G_i}\qquad(k\le i\le N).
 \]
@@ -440,10 +443,33 @@ S_i\le\max\Big(\varkappa K+C'_\gamma,\ (\varkappa K+C'_\gamma)^{c_*}(C_8K)^{1-c_
 \]
 If $K>1$, then $B_i=Ke^{-M_i}$ for some $i$, and then $B_i=S_i$. So $K$ is at most the maximum on the right side. In all cases $K\le C_{10}(\varkappa K+C'_\gamma)$ with $C_{10}=C_8^{1/c_*}$.
 
-\emph{Choice of the constants.} The numbers $C_6,\dots,C_{10}$ and $c_*$ are absolute; they do not depend on $\gamma,A,c_0,k,N$ if $A$ is larger than an absolute constant. First we choose $\gamma\le0.1$ with $2.5\,\gamma C_8C_{10}\le\frac18$. This determines $\gamma_1$, $C_\gamma$, $c_\gamma$ and $C'_\gamma$. Then we choose $A$ so large that $700A^{-1}C_9C_{10}\le\frac18$ and that the conditions ``$A$ is large'' in Section~\ref{ss:Ugoodpoints} hold. Then we choose $c_0$ so small that $C_\gamma A^2c_0C_9C_{10}\le\frac18$, $c_0\le A^{-4}$, $Ac_0\le\gamma_1/1000$ and $c_0\le c_\gamma$. Last we choose $k$, and then $N$. So $\varkappa C_{10}\le\frac12$, and $K\le2C_{10}C'_\gamma=:K_0$.
+So $\varkappa C_{10}\le\frac12$ by the choice of the constants in the next section, and $K\le2C_{10}C'_\gamma=:K_0$.
 \end{proof}
 
-\subsection{End of the proof of part (a)}
+\subsection{The order of the constants}\label{ss:Uorder}
+
+The constants are chosen in the following order.
+\begin{enumerate}
+\item[1.] The numbers $C_6$ (Lemma~\ref{lem:Usep}), $c_6=1/(2C_6)$, $C_7$ (Lemma~\ref{lem:U4}), $C_8,C_9$ (Lemma~\ref{lem:U5}), $c_*$ (Lemma~\ref{lem:Utwo}) and $C_{10}=C_8^{1/c_*}$ are absolute. They do not depend on $\gamma,A,c_0,k,N$, if the following side conditions hold: $A\ge1352$, $50Ac_0\le\frac12$, $Ac_0\le0.0004$, $Ac_0\le1$ and $AM_k\ge100$. In particular $C_7$ and $C_8$ do not depend on $A$, because we have used \eqref{eq:U33} in the proof of Lemma~\ref{lem:U4}, and not \eqref{eq:U32}, and because $M_irV\le1$ by the definition of $r$.
+\item[2.] $\gamma$ is chosen with $\gamma\le0.1$ and $2.5\,\gamma C_8C_{10}\le\frac18$. The numbers $N_\gamma$, $\gamma_1=1/(34000N_\gamma)$, $c_\gamma=\gamma/500$, $C_\gamma$ and $C'_\gamma$ depend only on $\gamma$.
+\item[3.] $A$ is chosen with $A^{1/2}\ge88/c_6$, $A^{1/2}\ge208$, $A\ge1352$ and $700A^{-1}C_9C_{10}\le\frac18$.
+\item[4.] $c_0$ is chosen with $c_0\le A^{-4}$, $Ac_0\le\gamma_1/1000$, $c_0\le c_\gamma$, $c_0\le\frac1{400}$ and $C_\gamma A^2c_0C_9C_{10}\le\frac18$.
+\item[5.] $k$ is chosen so large that the following eight conditions hold; then they hold for all larger $k$, too.
+\begin{enumerate}
+\item[(K1)] \eqref{eq:Ureg} and \eqref{eq:UregL} hold for $j\ge k$, and $\eps_j\le a_j$ for $j>k$.
+\item[(K2)] $a_k\le0.02$.
+\item[(K3)] $M_k\ge2$ and $AM_k\ge100$. (As $s\le h_k$, this follows from $c_0/(2h_k)\ge2$.)
+\item[(K4)] $801N_\gamma a_k\le\frac1{40}$ (set (X3) in Section~\ref{ss:Ugoodpoints}).
+\item[(K5)] $C_\gamma h_k\le\frac12$ (proof of \eqref{eq:U33}).
+\item[(K6)] $C\,C_\gamma e^{-M_k}\le1$ (proof of Lemma~\ref{lem:U4}).
+\item[(K7)] $CAc_0a_k\le\frac12$ and $2^{-k/4}\cdot4\pi\le L_0P_k$ (Section~\ref{ss:Uend}).
+\item[(K8)] $L_k\le1$.
+\end{enumerate}
+\item[6.] $N>k$ is chosen so large that $s=2c_0/\log(1/\eta_N)\le h_k$.
+\end{enumerate}
+By 2, 3 and 4 $\varkappa C_{10}\le\frac38$. The number $K_0=2C_{10}C'_\gamma$ depends only on $\gamma$. So it does not depend on $A,c_0,k,N$ and $s$, and there is no circle.
+
+\subsection{End of the proof of part (a)}\label{ss:Uend}
 
 \emph{The length of $\T\setminus G_k$.} Up to finitely many points $\T\setminus G_k$ is the set $E_k$ without the gaps in $\mathcal G_k$ of generation larger than $k$. Each of these gaps is connected with a gap of a generation $p>k$ that is attached to a gap of a generation $i\le k$. By Lemma~\ref{lem:Ugroups}, for a fixed gap of generation $i\le k$ the total length of the gaps that arise in this way is at most
 \[

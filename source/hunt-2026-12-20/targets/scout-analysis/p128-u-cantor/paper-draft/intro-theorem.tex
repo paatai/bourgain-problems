@@ -1,4 +1,4 @@
-%% DRAFT, under audit. Statement for Section 1.2 (Results), to be inserted after the paragraph that follows Theorem \ref{thm:cantor}.
+%% DRAFT. The theorem is audited (../AUDIT.md). Statement for Section 1.2 (Results), to be inserted after the paragraph that follows Theorem \ref{thm:cantor}.
 \begin{theorem}\label{thm:cantorU}
 Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}, and let $\sum_j\eps_j^2<\infty$.
 \begin{enumerate}
@@ -11,7 +11,7 @@ Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}, and let $\sum_
 Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}.
 \begin{enumerate}
 \item[(a)] If $\eps_j=O(1/j)$ and $\limsup_{k\to\infty}kP_k=\infty$, then $E\in U$.
-\item[(b)] If $\limsup_{j\to\infty}j\eps_j<1$, then $E\in U$. If $\liminf_{j\to\infty}j\eps_j>1$, then $E\notin U$.
+\item[(b)] If $\limsup_{j\to\infty}j\eps_j<1$, then $E\in U$. If $\liminf_{j\to\infty}j\eps_j>1$, then $E\notin U$ by Carleson's theorem.
 \end{enumerate}
 \end{corollary}
 
@@ -19,4 +19,4 @@ Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}.
 (a) Take $a_j=a/j$ with a large constant $a$ in Theorem~\ref{thm:cantorU}(a). Then $h_k\le(a+a^2)/k$. (b) If $j\eps_j\le\beta<1$ for all large $j$, then $kP_k\ge ck^{1-\beta}$ with some $c>0$, and (a) applies. If $j\eps_j\ge\beta>1$ for all large $j$, then $P_k=O(k^{-\beta})$, so $\sum_kP_k<\infty$, and $E\notin U$ by Carleson's theorem (Section~\ref{ss:BC}).
 \end{proof}
 
-So let $\eps_j=\beta/(j+1)$ for all large $j$. If $\beta<1$, then $E\in U$; if $\beta>1$, then $E\notin U$. We do not know what happens for $\beta=1$. More generally, if $\eps_j=O(1/j)$, then Corollary~\ref{cor:threshold}(a) and Carleson's theorem leave open exactly one case: \emph{the sequence $kP_k$ is bounded, but $\sum_kP_k=\infty$.} An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$. Theorem~\ref{thm:cantorU} gives nothing in this case, for any choice of $(a_j)$, see Remark~\ref{rem:Ucarl}. Part (b) of the theorem contains Theorem~\ref{thm:cantor}(b), because $\bar\eps_k\le\eta_k^{1/2}$. It does not follow from part (a): if $\eps_j=1/(4i)$ for $j=4^i$, $i\ge1$, and $\eps_j=2^{-j}$ for all other $j$, then $P_k(\eta_k+\bar\eps_k)^{-1/2}\ge ci^{1/4}$ for $k=4^i$, but every non-increasing majorant of $(\eps_j)$ has $\sum_ja_j^2=\infty$.
+So let $\eps_j=\beta/(j+1)$ for all large $j$ (the finitely many other $\eps_j\in(0,1)$ are arbitrary). If $\beta<1$, then $E\in U$. If $\beta>1$, then $E\notin U$ by a theorem of Carleson. We do not decide the case $\beta=1$. More generally, if $\eps_j=O(1/j)$, then Corollary~\ref{cor:threshold}(a) and Carleson's theorem leave open exactly one case: \emph{the sequence $kP_k$ is bounded, but $\sum_kP_k=\infty$.} An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$. Theorem~\ref{thm:cantorU} gives nothing in this case, for any choice of $(a_j)$, see Remark~\ref{rem:Ucarl}. Part (b) of the theorem contains Theorem~\ref{thm:cantor}(b), because $\bar\eps_k\le\eta_k^{1/2}$. It does not follow from part (a): if $\eps_j=1/(4i)$ for $j=4^i$, $i\ge1$, and $\eps_j=2^{-j}$ for all other $j$, then $P_k(\eta_k+\bar\eps_k)^{-1/2}\ge ci^{1/4}$ for $k=4^i$, but every non-increasing majorant of $(\eps_j)$ has $\sum_ja_j^2=\infty$.

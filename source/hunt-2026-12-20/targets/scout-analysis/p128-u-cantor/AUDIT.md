@@ -1,6 +1,6 @@
 # Hostile audit of P128, class U: Theorem E and Theorem D (symmetric Cantor sets)
 
-Auditor: hostile referee (audit agent). 22 December 2026. **State of this file: FIRST VERDICT (17:50 UTC); literature check and one numerical experiment still to come.**
+Auditor: hostile referee (audit agent). 22 December 2026. **State of this file: FINAL REPORT (18:12 UTC).** The first verdict was sent at about 17:45 UTC (copy: `audit/AUDIT-first-verdict-1745.md`); it did not change.
 
 Files audited (both frozen, in `audit/`):
 - (E) `THEOREM-E-frozen-1735.md`, sha256 `b7913e17888d46c40888ad7d5fbce3a09b9c0681c16933ed71eae7d0da002c78`;
@@ -8,9 +8,10 @@ Files audited (both frozen, in `audit/`):
 
 Both use "the paper" `papers/p128-null-sets-uniqueness-harmonic-functions.tex`, sha256 `ca6efcbc65f7ea795dc391b54a55f625681310196ae02c8161a2f59d67e32da9`
 (lem:reform, lem:positive, lem:balanced, thm:cantor, (eq:twelve), Section ss:BC). I hashed the three files; the hashes agree with the instruction.
-Before this first verdict I read no other file of the folder `scout-analysis`.
+Before the first verdict I read no other file of the folder `scout-analysis`. After it I opened only: the author's program `check/groups_check.py` and its output, the text of Vymenets' second paper in `scout-analysis/refs/`,
+and the lines on the literature in the two older audits of P128. I have not read `paper-draft/` and `critical/`.
 
-**First verdict. Theorem E and its Corollary: VALID WITH MINOR FIXES. Theorem D and its Corollary: VALID WITH MINOR FIXES. I found no gap and no error in either proof.**
+**Verdict. Theorem E and its Corollary: VALID WITH MINOR FIXES. Theorem D and its Corollary: VALID WITH MINOR FIXES. I found no gap and no error in either proof.**
 
 ## 1. Claim as stated
 
@@ -39,7 +40,7 @@ The label must stay "partial results; the question stays open".
 
 ## 3. Step-by-step check
 
-I derived every step again with pencil and paper, twice. "OK" means: I have a proof of the step as it is stated, with the stated constant. The numbers in brackets [1]–[12] are the points of my instruction.
+I derived every step again with pencil and paper, twice before the first verdict and once more after it, from the frozen texts. "OK" means: I have a proof of the step as it is stated, with the stated constant. The numbers in brackets [1]–[12] are the points of my instruction.
 
 ### 3.1 Theorem E
 
@@ -132,20 +133,107 @@ It is used in E: Lemma 1(a), Lemma 2 (T0), (T1), (T2), (3.6), the two places on 
 
 **F3 (E; optional).** (i) (1.1) is true for all w; delete "(|Im w| ≤ 1)" or keep it. (ii) Write the list of the conditions "k large" (Section 3.2 above) once in Section 6, in the paper. (iii) In the Corollary, "ε_j = β/(j+1) (for j > β)": add "the finitely many other ε_j ∈ (0,1) are arbitrary".
 
+### 3.5 Consistency tests [10]
+
+| No. | Known fact | Test | Result |
+|---|---|---|---|
+| T1 | Beurling–Carleson sets (closed, length zero, Σ\|ℓ\|log(1/\|ℓ\|) < ∞) are never in U. For symmetric Cantor sets this is the case ΣP_k < ∞. | Remark 2 of E. If P_k ≥ Kh_k, then P_n ≥ P_kexp(−2((n−k)h_k)^{1/2}) ≥ e^{−2}P_k for k < n ≤ k + 1/h_k, so the sum of P_n over this block is ≥ cK. So limsup P_k/h_k > 0 already gives ΣP_k = ∞. | no conflict |
+| T2 | S_3 ∩ U = ∅; a symmetric Cantor set of length zero is in S_3 iff Σε_j² = ∞ (thm:cantor(a)). | The hypotheses of E and of D contain Σε_j² < ∞. | no conflict |
+| T3 | A set for which E_* is finite is never in U. | Σε_j² < ∞ and (eq:twelve) give uncountably many points in E_*. | no conflict |
+| T4 | For the smaller class C^s, s > 1, the uniqueness sets are known: the closed sets that are not Beurling–Carleson sets (Vymenets, Algebra i Analiz 7:4, p. 126). | U is contained in this class. By T1 no set of Theorem E is a Beurling–Carleson set. | no conflict |
+| T5 | U is stable under larger closed sets; Beurling–Carleson sets and S_3 are stable under closed subsets. | No set of E or D is a subset of a set of the second kind, by T1 and T2. | no conflict |
+| T6 | For β > 1 there are functions Φ ≠ 0 (Carleson). The Proposition of Section 6 of E does not use β < 1, so it must be true for them: \|Φ^{(k)}\| must decay on E_k at least like e^{−ck}. | Computation by hand for outer functions and a numerical test, Section 4, item 4. The decay is there, with the predicted rate; the exponent tends to ∞ as β → 1+. This is what the theorem needs. | no conflict; good support |
+| T7 | "E ∈ U if and only if E is not a Beurling–Carleson set" is false, also for symmetric Cantor sets (Example ex:S3 of the paper: not Beurling–Carleson, but in S_3). | Theorem E does not claim it. It needs the regular majorant a_j. | no conflict; see the forbidden sentences in Section 6 |
+| T8 | β = 1. | ε_j = 1/(j+1) gives P_k = 1/(k+1) and h_k ≥ a_k ≥ 1/(k+1) for every admissible a. So P_k/h_k ≤ 1 and E does not apply. | the text says the same |
+
 ## 4. Computations rerun
 
 1. `audit/constants_check.py`, output `audit/constants_check.txt` (interval arithmetic): every numerical inequality of both proofs. No violation.
 2. `audit/groups_own.py`, output `audit/groups_own.txt`: own program for Section 2 of E, written before I opened the author's program. All 2^J gaps are listed (J = 16, 17; up to 131072 gaps), all chains are built, with a short arc T∖E_0 (the delicate case for F1). Six parameter sets.
    Lemma 1(a), (b), (c) and Lemma 2(a), (b) hold in all runs that satisfy the side conditions; each gap outside 𝒢^{(k)} is connected with exactly one root; smallest distance in Lemma 2(a) 0.21L_{j−1} (claimed 0.04L_{j−1}); largest value of the constant C_1 is 1.1, and it does not grow with the generation.
    (In the last run Ac_0 = 0.12, which violates 50Ac_0 ≤ ½; there the length in Lemma 1(b) is 1.06 times the claimed bound. This is not a counterexample.)
-3. Numerical experiment for finite Cantor sets: to come.
+3. The author's program `check/groups_check.py` (rerun, 14 seconds): the output is identical with `check/groups_check.txt`. (It works on an interval whose outer gap has relative length ½ with a constant a = 0.002. This violates (1.3) for i = 0, and
+   therefore it prints values C_1 ≈ 25 there. My program has no such effect. No contradiction with E.)
+4. `audit/explicit_function.py`, output `audit/explicit_function.txt` (test T6). Half-plane model, ε_j = β/(j+β) with β > 1, so E is a Beurling–Carleson set. F is the outer function with \|F\| ≈ dist(·,E)^{1+s}, and −iΦ = F′. So Φ ≠ 0, Re Φ = 0 on E
+   and ∫_ℓ Im Φ = 0 for every gap. Φ_k is the sum of the fields of the gaps of generation ≤ k. The table gives max\|Φ_k\| on points of E_k:
+
+   | β, s | k = 1 | last k | ratio of consecutive values | ratio predicted by hand, 2^{−(1+sβ)/(β−1)} |
+   |---|---|---|---|---|
+   | 1.5, 0.2 | 3.1·10^{−3} | 5.6·10^{−7} (k = 6) | 0.17 to 0.20 | 0.165 |
+   | 2, 0.2 | 1.2·10^{−2} | 2.2·10^{−5} (k = 7) | 0.33 to 0.36 | 0.379 |
+   | 3, 0.1 | 4.5·10^{−2} | 1.7·10^{−3} | 0.53 to 0.61 | 0.637 |
+   | 4, 0.02 | 8.5·10^{−2} | 1.5·10^{−2} | 0.66 to 0.91 | 0.779 |
+
+   For β = 2 the field of one single generation stays near 0.027. So the decay comes from cancellation between generations, as the Proposition in Section 6 of E says. The prediction uses that the mean of log(1/dist) over an arc of generation k is
+   ≈ k·log 2·β/(β−1). The exponent (1+sβ)/(β−1) tends to ∞ for β → 1+. This is a check of the mechanism, not a proof.
+5. Example for fix F1: L_0 = 2π − 0.01, all ε_j = 0.02, i = 6, point = left end of E_0, gap = the gap of generation 6 in the last arc of generation 5. Counting inside E_0 gives n = 31 and the "lower bound" (n−1)L_{i−1} + L_i = 5.40. The true distance on T is 0.097.
+6. Not done: the direct extremal problem for finite sets ("smallest sup of \|Re Φ\| on E_J for a normalized Φ"). It cannot show the threshold for small J. Jensen's inequality bounds the infimum from below only by exp(−C/P_J), and this is tiny for all β when J ≤ 12.
 
 ## 5. Literature check
 
-To come.
+### 5.1 Read by me
 
-## 6. Verdict (first)
+| Source | What it says on null sets in U and on Cantor sets |
+|---|---|
+| Aleksandrov, Bourgain, Giesecke, Havin, Vymenets, GAFA 5 (1995) 529–571 (scan, my own OCR `audit/refs/abghv95-ocr.txt`), and the preprint IHES M/94/24 (text layer) | No symmetric Cantor set. "Cantor" occurs only in the title of a reference (Humke, PAMS 1991). The null sets in U given there are the sets e ∪ E_0, where E_0 is any infinite closed null set and e a suitable countable set (Theorem 5.1); some of them are countable. No condition on a given set E is stated. "The gap between the necessary condition (1) and the sufficient condition (2) is immense." Section 1.5.2: Carleson's theorem in the form that Corollary (2) of E needs, "Carl ∩ U = ∅", and U is "only a proper part of the class of uniqueness sets for A¹". |
+| Vymenets, Zap. Nauchn. Sem. POMI 222 (1995) 78–123 (local scan with text layer, `lit/refs/X2/src/p128/vym222.pdf`); read: pp. 78–83 and 115–123, and a word search in all pages | No symmetric Cantor set; "Cantor" occurs only in the reference Humke. P. 80: a geometric description of the uniqueness sets for this class "remains unknown". P. 118: all null sets in U constructed so far (Bourgain's and those of Section 3 there) have, by construction, infinitely many points a at which the function F_a^E is integrable. The sets of Theorems D and E have this property, too (T3). Pp. 119–120: Carleson's theorem and "Carl ⊂ N∖U" with proof (u = Re G). Lemma 18 and its corollaries are on S_3, not on U. |
+| Vymenets, Algebra i Analiz 7:4 (1995) 123–156 (text); read: pp. 123–130, word search in the rest | P. 124: no description of U is known. P. 126: U is not the class of all non-Carleson sets; for C^s, s > 1, it is. No Cantor sets. |
+| Hedenmalm, arXiv:1312.4348 | Boundary data on arcs, not on null sets. |
 
-- **Theorem E and Corollary: VALID WITH MINOR FIXES (F1; F3 optional).**
-- **Theorem D and Corollary: VALID WITH MINOR FIXES (F1; F2 optional).**
-- Label: partial results; the question of the sheet stays open.
+### 5.2 Searches
+
+* Works that cite the paper in GAFA: 13 in OpenAlex, 11 in Semantic Scholar (lists in `audit/refs/`): Aparicio–Pidcock 1996, Vymenets 1997, Havin–Nikolski 2000, three papers of Marin and others, a paper on Kolmogorov volume and Kahane, van Berkel 2008,
+  Ivashkovich–Rosay 2010, Hedenmalm 2015, Baratchart–Bourgeois–Leblond 2015/16, Isakov 2017. By title and abstract none is on null sets in U or on Cantor sets. The paper in Zap. Nauchn. Sem. has no citing work in these data bases.
+* 12 queries in arXiv (`audit/refs/arxiv_queries.txt`) and web searches in English and Russian (simultaneous vanishing of a harmonic function and its normal derivative; uniqueness sets; Beurling–Carleson sets; Marcinkiewicz integral; names of the instruction): no result on U for Cantor sets.
+* Near, but different questions: Bourgain–Wolff 1990 and Wolff (dimension ≥ 3); Tolsa 2004.10721, 2405.04388 (boundary unique continuation, sets of positive measure); Motta 2604.12997 (discrete sets, fractional Laplacian); Khrushchev 1978, Beliaev–Havin 2001,
+  Limani–Malman, Bergqvist–Limani–Malman 2609.24307, Ivrii–Nicolau 2024 (Beurling–Carleson sets, other classes of functions); El-Fallah–Kellay–Ransford (Cantor sets and cyclic functions; their Cantor sets are Beurling–Carleson sets).
+* Not seen by me: the thesis of Vymenets (Bordeaux 1994; the abstract speaks of countable uniqueness sets, sufficient conditions for non-uniqueness and quantitative interpolation), and the English translations. I looked at citing works by title and abstract only.
+* Warning. A search engine produced the sentence that Vymenets' paper has "Cantor sets of length zero" as uniqueness sets, and another one that "a Cantor set of length zero is not a uniqueness set". Both sentences are false; the first is not in the paper.
+
+### 5.3 Conclusion
+
+As far as I can see, Theorems D and E are new, and so is the part "E ∈ U for β < 1". The part "E ∉ U for β > 1" is Carleson's theorem of 1952 together with the remark u = Re G (GAFA paper, Section 1.5.2; Vymenets, Zap. Nauchn. Sem. 222, p. 120). It must be credited.
+
+## 6. Verdict
+
+- **Theorem E and its Corollary: VALID WITH MINOR FIXES** (F1; F3 is optional).
+- **Theorem D and its Corollary: VALID WITH MINOR FIXES** (F1; F2 is optional).
+- I found no gap and no error. Every step was derived three times with pencil and paper; every numerical inequality was checked with interval arithmetic; the combinatorial part (Section 2 of E) was checked with an own program.
+
+### 6.1 The three most serious points
+
+1. **Numbering of the arcs (F1).** Read literally, several lower bounds for distances in E and D are false when the arc T∖E_0 is short (example in Section 4, item 5). One sentence repairs all of them. No constant changes.
+2. **Scope.** It is a partial result. The question of the five authors (structure of U) stays open. For symmetric Cantor sets β = 1 and irregular sequences stay open (Section 6.4). One half of the "threshold" (β > 1) is Carleson's theorem.
+3. **Presentation of the constants.** The proof of E works only in the order κ, A, c_0, k, J (s depends on c_0 and J), with eight conditions "k large". The paper must state this order once and say that N_0 depends on κ only. Without it a reader cannot see that there is no circle.
+
+### 6.2 Label and status
+
+Half disk: audited partial progress, the question stays open. Status line: "one hostile audit by a second AI agent; no blind reconstruction; not checked by a human expert". Because the threshold of Carleson's theorem is reached, I recommend a blind reconstruction of Theorem E before the result is presented as a main theorem.
+
+### 6.3 Sentences
+
+**Accepted for the sheet, "Our progress", new item (6):**
+> Let E be a symmetric Cantor set of length zero as in (4). If ε_j = O(1/j) and limsup_k kP_k = ∞, then E ∈ U. In particular, suppose that β = lim jε_j exists in [0,∞]. Then E ∈ U if β < 1, and E ∉ U if β > 1; the second part is a theorem of Carleson. The case β = 1 is not decided, for example ε_j = 1/(j+1). Also E ∈ U if Σ_jε_j² < ∞ and limsup_k P_k(η_k + sup_{j>k}ε_j)^{−1/2} = ∞; this contains the sufficient condition in (4).
+
+**Accepted for the sheet, "What remains" (instead of the present clause on symmetric Cantor sets):**
+> for a symmetric Cantor set of length zero with Σ_jε_j² < ∞ and Σ_kP_k = ∞ to which none of the sufficient conditions in (4) and (6) applies, for example ε_j = 1/(j+1), whether E ∈ U.
+
+**Accepted for the abstract:**
+> For symmetric Cantor sets of length zero whose j-th step removes the middle part of relative length β/(j+1) for all large j, we prove that E ∈ U if β < 1. If β > 1, then E ∉ U by a theorem of Carleson. We do not decide the case β = 1.
+
+**Not accepted:** "we describe (characterize) U"; "we solve the problem"; "a complete classification of symmetric Cantor sets"; "a symmetric Cantor set is in U if and only if it is not a Beurling–Carleson set" (false, T7); "E ∈ U for all symmetric Cantor sets with Σε_j² < ∞ and ΣP_k = ∞";
+"the case β = 1 is settled"; "we prove E ∉ U for β > 1" without credit to Carleson; "independently reconstructed", "refereed", "verified by an expert". The word "threshold" is acceptable only together with "the case β = 1 is open".
+
+### 6.4 The gap that remains for symmetric Cantor sets
+
+| Condition | Result |
+|---|---|
+| \|E\| > 0 | E ∈ U (classical) |
+| \|E\| = 0, Σε_j² = ∞ | E ∈ S_3, so E ∉ U (thm:cantor(a)) |
+| \|E\| = 0, ΣP_k < ∞ | Beurling–Carleson set, E ∉ U (Carleson) |
+| \|E\| = 0, Σε_j² < ∞, ΣP_k = ∞, and one of thm:cantor(b), D, E applies | E ∈ U |
+| \|E\| = 0, Σε_j² < ∞, ΣP_k = ∞, and none of them applies | **open** |
+
+* *Regular sequences.* Let ε_j = 1/j + γ/(j log j) for large j. Then P_k ~ c/(k(log k)^γ). So E ∈ U for γ < 0 (Corollary (1)), E ∉ U for γ > 1 (Carleson), and 0 ≤ γ ≤ 1 is open.
+  In general, for ε_j = O(1/j) the open case is exactly: kP_k is bounded and ΣP_k = ∞. (Then thm:cantor(b) and Theorem D do not apply either: P_n ≥ e^{−2}P_k for k < n ≤ k + 1/η_k, so P_k ≤ Cη_k.)
+* *Irregular sequences.* Let ε_{2^i} = β/i and ε_j = 2^{−j} for all other j. Then ΣP_k = ∞ for every β, and E ∈ U is proved for β < ½ (Theorem D). For β ≥ ½ it is open. Here the gap is large: P_k is only a power of 1/log k.
