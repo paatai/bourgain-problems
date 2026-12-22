@@ -50,3 +50,5 @@ All times UTC, 22 December 2026.
   of the remark for P136 corrected (the statement on the actions was only audited). NOTE.md: derivation and list of the changed places.
 - 13:47-13:49 Numbers of all 82 labels compared with the version of 13:19: unchanged. New text read once more. The two new citations compared with the
   sources (Maspero-Murgante: refs/2408.01097; Giuliani: audit/refs/2009.04228): equations and theorem numbers agree. Paper not changed after 13:44.
+- 14:35 Message from the coordinator: P191 is finished (paper tex 5631733c..., one change of wording by the coordinator). papers/p191-* and
+  SHEET-TEXT.md are frozen. An optional continuation goes into next/ (see next/LOG.md): the case phi''(0) = 0, phi not affine.

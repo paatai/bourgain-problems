@@ -10,7 +10,7 @@ AI-generated audit, unrefereed, 22 December 2026.
 - **Audited file 2, the paper:** `papers/p168-bounded-riesz-decompositions.tex` (913 lines, SHA-256
   `37168841f4aa14d62ed64995d535a3be9e979bb17968e13cf83add762c2c7a3e`, 14:04 UTC); see Section 13. Copy: `audit/p168_paper_v1.tex`.
   The **final version** (915 lines, SHA-256 `76733c347af25a70a1e0bdf8c0591f4dda0039401b1e591fe5f0e53a2883433a`, 15:14 UTC) is this file plus R1-R7;
-  see Section 15, which also has two corrections for the sheet. Copy: `audit/p168_paper_final.tex`.
+  see Section 15. Copy: `audit/p168_paper_final.tex`.
 - **Section 14** says which statements passed both gates and which only this audit.
 - **Question:** `problems/p168-which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x/problem.tex`.
 - **My files:** scripts and outputs in `audit/`. Downloads are in `audit/refs/`, which git ignores.
@@ -46,7 +46,7 @@ Q_α and for the main estimate of Theorem F I have separate arguments (Section 4
 | CONSTRUCTOR.md as a whole, versions 3 to 4b | **VALID WITH MINOR FIXES** | The 14 fixes (Section 7) concern novelty, credit and wording. No proof changes |
 | CONSTRUCTOR.md, **version 5** | **VALID** | All 14 fixes are entered (Section 12). No fix is open |
 | The paper of 14:04 UTC (Section 13) | **VALID WITH MINOR FIXES** | All proofs are VALID. The 7 changes R1-R7 concern credit and wording |
-| **The paper, final version** of 15:14 UTC (Section 15) | **VALID** | R1-R7 are entered, nothing else changed. No fix is open |
+| **The paper, final version** of 15:14 UTC (Section 15) | **VALID** | R1-R7 are entered, nothing else changed. One small change is recommended (R8, two sentences on an open case) |
 
 **The three most serious issues** (in versions 3 to 4b; all three are corrected in version 5)
 
@@ -64,7 +64,7 @@ Q_α and for the main estimate of Theorem F I have separate arguments (Section 4
    scales. It gives no condition on a general X. Theorem A is a criterion for one function, and it is a known reformulation.
    The last sentences of "What is complete and what is not" (Section 8 in version 3, Section 9 in version 4) should be weaker (F12).
    With Theorem F both forms are decided for all spaces of the two scales with W^{1,d} ⊂ X, 1 ≤ p < ∞, 1 ≤ q ≤ ∞. Not decided is the
-   strong form for p = 1, s > 1 and for q < 1, s > 1/p. These spaces are outside the literal range or are only quasi-Banach spaces.
+   strong form for p = 1, s > 1 (without the trivial cases of Section 15, S5) and for q < 1, s > 1/p. These spaces are outside the literal range or are only quasi-Banach spaces.
 
 **Short answers to the ten points of attack**
 
@@ -899,83 +899,74 @@ Spector-Stockdale-Stolyarov, Lemma 1.14; Zhang, Theorem 1.1 and Section 2; Arsé
 
 So the accepted public sentence (Section 9) contains two parts that passed only the audit: everything on F^s_{p,q} (with F^1_{1,q}), and that B^{1/p}_{p,1} has no strong property for p > d. "AI-generated and AI-audited" in that sentence is right for all parts. "Blind reconstruction" may be said only for the first table.
 
-## 15. Final comparison (22 December 2026, 15:20-15:45 UTC)
+## 15. Final comparison (22 December 2026, 15:20-15:40 UTC)
 
-**The final paper is VALID. No fix is open.** The sheet and SHEET-TEXT.md need two small corrections in the text about sources (S1, S2). No theorem, no label and no public sentence changes.
+**The final paper is VALID and certified.** One small change is recommended (R8), in two sentences on an open case.
+**The sheet is right after the changes S1-S4.** They were entered at 15:36 UTC, while I was finishing this section. One small change is still open (S5, the same point as R8). No theorem, no label and no public sentence changes.
 
 | File | SHA-256 | Result |
 |---|---|---|
 | `papers/p168-bounded-riesz-decompositions.tex` | `76733c34...` | Byte for byte equal to `audit/p168_paper_v1.tex` plus R1-R7 of 13.3. Nothing else differs |
-| `papers/p168-bounded-riesz-decompositions.pdf` | `cb44da65...` | Built from this .tex: my own build has the same 476669 bytes, except for the two dates and the file ID. 22 pages, no warning |
-| `SHEET-TEXT.md` | `cec714c0...` | Both corrections of 13.7 are entered, with "and for p = 1" added. This agrees with Section 14. "22 pages" in (a) and Section 0, items 2 and 3, are right. Open: S1, S2 |
-| `problems/p168-*/problem.tex` | `ec4fe066...` | "Evidence", "What remains" and "Our progress" are word for word the parts (b), (c), (a) of SHEET-TEXT.md. `problem.pdf` has the same text |
-| `project_status.yaml`, `problems.yaml`, `recorded_results.yaml`, `README.md`, `scripts/target_pages.py` | | The texts for P168 are those of part (d) |
+| `papers/p168-bounded-riesz-decompositions.pdf` | `cb44da65...` | Built from this .tex: my own build is the same file, except for the two dates and the file ID. 22 pages, no warning |
+| `SHEET-TEXT.md` | read: `cec714c0...`, now: `4ceb1405...` | Both corrections of 13.7 are entered, with "and for p = 1" added. This agrees with Section 14. "22 pages" is right. The new version differs from the one I read only by S1-S4 and the optional change |
+| `problems/p168-*/problem.tex` | read: `ec4fe066...`, now: `7db95768...` | "Evidence", "What remains" and "Our progress" are word for word the parts (b), (c), (a) of SHEET-TEXT.md, before and after the change. `problem.pdf` (5 pages) has the text of the new version |
+| `project_status.yaml`, `problems.yaml`, `recorded_results.yaml`, `README.md`, `scripts/target_pages.py` | | The texts for P168 agree with part (d) |
 
-Script: `audit/final_compare.py`, output `audit/final_compare.out` (first four rows). I also read R1-R7 once more in their places in the PDF.
+Script for the first four rows: `audit/final_compare.py`, output `audit/final_compare.out`. I also read R1-R7 once more in their places in the PDF.
 
-**Hostile reading of the three sections of the sheet.** I compared each sentence with the paper, with Section 14 and with the sources.
+**Hostile reading of the three sections of the sheet.** I compared each sentence with the paper, with Section 14 and with the sources. The definitions, the theorems, the examples, the list of new results and the paragraph on the gates are right. The exceptions are in this table. I had missed S1-S5 in 13.7, and R8 in 13.3.
 
-- "Our progress": the definitions, Theorems 1-3, the example Q_α, the list of new results, the open questions and the last paragraph on the gates are right. One credit is incomplete (S2).
-- "What remains": right.
-- "Evidence": right, except for the first words of item 5 (S1).
+| Point | Place on the sheet | Reason | State |
+|---|---|---|---|
+| **S1**, required | "Evidence", item 5: "Weak form, constructive proofs: A. Cohen, R. DeVore, E. Tadmor" | Wrong. Their Theorems 2.2 and 2.5 are in the section "Theory". The proof is duality and a test on sets of finite perimeter, (2.2) there, with the isoperimetric inequality and with the boxing inequality. A construction for general data in L^{d,∞} is left open in their paper (end of 3.3) | entered |
+| **S2**, required | "What was known": the weak form in Theorem 3 was credited only to Cohen, DeVore and Tadmor | For Ẇ^1L^{d,∞}, and so for all Ẇ^1E in BMO, it was known in a dual form: see the survey of Van Schaftingen, the text after Open Problem 3.2, and his paper of 2010. Item 4 of "Evidence" and the paper (1.4) say so | entered |
+| **S3**, recommended | "Evidence", item 3 | Liu and Xiao write in their abstract that their space "is indeed a solution to Bourgain-Brezis' problem". The paper reports this, the sheet did not | entered |
+| **S4**, recommended | "Our progress", notation | The strong form was asked only for spaces X on which the Riesz transforms are bounded. All spaces of the two scales have this property (paper, after Lemma 7), but the sheet did not say it for Theorem 1(b) | entered |
+| Optional | "What remains": "In the literature there is no characterization" | Nobody has searched all papers that cite Bourgain-Brezis. Better: "We know of no characterization" | entered |
+| **S5**, recommended | "What stays open": the strong form for p = 1, s > 1 | See below | **open** |
 
-I missed S1 and S2 when I read SHEET-TEXT.md at 14:50 UTC (13.7).
+**S5 and R8. Trivial cases in the open part.** The sheet and the paper say that the strong form is not known for p = 1, s > 1. For s = d this is not right for F^d_{1,q}, 1 ≤ q ≤ ∞, and for B^d_{1,1}. These spaces are contained in L^∞, and so Y_j = −R_jF is a solution. An example for d = 2 is the space of all F with second derivatives in the Hardy space H^1. The paper itself says this for B^{d/p}_{p,1} (1.4, on property (S)).
+Proof of the inclusion for F^d_{1,∞}, which contains the other spaces: let f_j = Δ_jF, and let f_j^* be as in Lemma 7 of the paper. Then g = sup_j 2^{jd}f_j^* is in L^1. On a ball of radius 2^{−j} we have g ≥ c2^{jd}‖f_j‖_∞. So the decreasing rearrangement g* satisfies ‖f_j‖_∞ ≤ C2^{−jd}g*(c2^{−jd}), and the sum of this over all j is at most C‖g‖_1.
 
-**S1. Required. A wrong description of a source.** Sheet l. 84, SHEET-TEXT.md l. 59. Theorems 2.2 and 2.5 of Cohen-DeVore-Tadmor are not proved by a construction. They are in their Section 2, "Theory". The proof is
-duality and a test on sets of finite perimeter, (2.2) there, with the isoperimetric inequality and with the boxing inequality. The constructions in their Sections 3 and 4 are for other data, for example L^d; Section 4.4 takes the existence as a hypothesis. Old:
+S5, sheet l. 120, SHEET-TEXT.md l. 43. Old:
 
 ```text
-\item Weak form, constructive proofs: A. Cohen, R. DeVore, E. Tadmor, in:
+the strong form for \(p=1\), \(s>1\) (these spaces do not contain \(\dot W^{1,d}\)).
 ```
 
 New:
 
 ```text
-\item Weak form for larger spaces, by duality and a test on sets of finite perimeter: A. Cohen, R. DeVore, E. Tadmor, in:
+the strong form for \(p=1\), \(s>1\), except for \(F^d_{1,q}\) and \(B^d_{1,1}\), which are contained in \(L^\infty\) (no space with \(p=1\), \(s>1\) contains \(\dot W^{1,d}\)).
 ```
 
-**S2. Required. Credit.** Sheet l. 118, SHEET-TEXT.md l. 41. The weak form for Ẇ^1L^{d,∞}, and so for all Ẇ^1E in BMO, was known before 2024 in a dual form (Van Schaftingen 2010, and his survey, the text after Open Problem 3.2). Item 4 of "Evidence" and the
-paper (1.4) say so. Old:
+R8, paper l. 101 (after Theorem 1). Old:
 
 ```text
-and the weak form to Cohen, DeVore and Tadmor.
+By (a) these spaces have property (W), and we do not know whether they have property (S). They do not contain $\dot W^{1,d}$ (Lemma~\ref{lem:basic}(d)), so they are outside the range of the question.
 ```
 
 New:
 
 ```text
-and the weak form to Van Schaftingen (in a dual form) and to Cohen, DeVore and Tadmor.
+By (a) these spaces have property (W). We do not know whether they have property (S), except for $F^d_{1,q}$ and $B^d_{1,1}$, which are contained in $L^\infty$, so that one can take $Y_j=-R_jF$. No space with $p=1$, $s>1$ contains $\dot W^{1,d}$ (Lemma~\ref{lem:basic}(d)), so these spaces are outside the range of the question.
 ```
 
-**S3. Recommended.** Sheet l. 82, SHEET-TEXT.md l. 57. Liu and Xiao call their theorem "a resolution of the Bourgain-Brezis problem". The paper says this, the sheet does not. Old:
+R8, paper l. 146 ("What stays open"). Old:
 
 ```text
-This is the largest \(X\) for the weak form; it is not a direct test.
+In our two scales we do not know whether the spaces with $p=1$, $s>1$ have property (S).
 ```
 
 New:
 
 ```text
-This is the largest \(X\) for the weak form. The authors regard this as a solution of the question; it is not a direct test for a given \(X\).
+In our two scales we do not know whether the spaces with $p=1$, $s>1$ have property (S), except for $F^d_{1,q}$ and $B^d_{1,1}$ (see the text after Theorem~\ref{thm:main}).
 ```
 
-**S4. Recommended.** Sheet l. 104, SHEET-TEXT.md l. 27. Bourgain and Brezis ask for the strong form only if the Riesz transforms are bounded on X. For Theorem 1(b) the sheet does not say that this holds. It holds for all these spaces (paper, after Lemma 7). Old:
-
-```text
-For \(s=d/p\) these are the classical homogeneous spaces of critical smoothness.
-```
-
-New:
-
-```text
-For \(s=d/p\) these are the classical homogeneous spaces of critical smoothness. The Riesz transforms are bounded on all these spaces.
-```
-
-Each old text occurs exactly once in both files. With S1-S4 the sheet compiles as before (5 pages, no new warning).
-Optional: in "What remains", "We know of no characterization of the admissible \(X\) in the literature" instead of "In the literature there is no characterization of the admissible \(X\)", because nobody has searched all the papers that cite Bourgain-Brezis.
+Each old text occurs exactly once. NOTE.md, l. 15, has the same sentence as the sheet; the exception should be added there too. With S5 the sheet has 5 pages, with R8 the paper has 22 pages, and there is no new warning. If the paper is already public, R8 can wait for the next version.
 
 **Two statements in "Evidence" that are not proved in the paper.** I derived them; both are right.
 
 - Item 10, "These spaces need not contain W^{1,d}". For X = W^{1,d} they never contain it. Otherwise K(t,f) ≤ Ct^θ‖f‖ for all f ∈ W^{1,d}. For large t this gives f = g+h with ‖g‖_∞ ≤ C_t‖f‖ and ‖h‖ ≤ ½‖f‖. Repeat this with h, and so on: f is bounded, a contradiction.
-- Item 11, X = H^{1/2}(T^d) ∩ 𝒲. By duality the strong form for X means ‖u‖_{H^{1/2}+W^{1,1}} ≤ C‖∇u‖_{H^{−1/2}+L^1} for mean-zero u, and Zhang's Theorem 1.1 excludes this. X is not invariant under the Riesz transforms: otherwise each Y ∈ L^∞ ∩ H^{1/2} with mean value 0 is
-  −ΣR_j(R_jY) ∈ X ⊂ 𝒲. But Y = h(x_1), h(t) = Σ_{k≥2} sin(kt)/(k log k), is bounded and in H^{1/2}, and its conjugate function is unbounded; so Y ∉ 𝒲 by item 2.
+- Item 11, X = H^{1/2}(T^d) ∩ 𝒲. By duality the strong form for X gives ‖u‖_{H^{1/2}+W^{1,1}} ≤ C‖∇u‖_{H^{−1/2}+L^1} for all smooth u with mean value 0, and Zhang's Theorem 1.1 excludes this. X is not invariant under the Riesz transforms. Otherwise each Y ∈ L^∞ ∩ H^{1/2} with mean value 0 is −ΣR_j(R_jY) ∈ X ⊂ 𝒲. But Y = h(x_1) with h(t) = Σ_{k≥2} sin(kt)/(k log k) is continuous and in H^{1/2}, and the conjugate function of h is unbounded; so Y ∉ 𝒲 by item 2.

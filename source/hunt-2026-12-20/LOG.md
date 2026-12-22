@@ -806,3 +806,13 @@
   from ours: the energy is the parameter, decaying half-line solutions are glued exactly at the origin, and the value
   V_0 is a bi-Lipschitz function of the energy. The audit (`P218/AUDIT6.md`) is positive too. Both rest on the lower
   bound (P4) for combinations of eigenvalues, which was audited twice and not reconstructed.
+- 2026-12-22 08:04 PT: P168: the last small change of the auditor (Section 15 of his report: two trivial cases in the
+  open part, F^d_{1,q} and B^d_{1,1}) is entered on the sheet and in the paper. New claim on the growth of Sobolev
+  norms (targets/nekhoroshev-all-data/next/GROWTH.md, author bc-d872b007): for the quintic Schroedinger equation on
+  the circle and every sigma > 3, small data in H^sigma whose norm grows by any factor, by a chain of resonances of
+  degree six on a fixed background of low modes. I checked the algebra and the constants by hand and saw no error. It
+  concerns P151 (Bourgain, PNAS 2002: "True growth of Sobolev norms for s > 1?"). Started: two hostile audits
+  (bc-7f917a91, bc-8817a38c), a literature check (bc-48ad2090), two blind workers (bc-d763958a with one line of hint,
+  bc-36dbb45c without), the paper (bc-99c63902). The continuation of P191 (all small data are stable beyond every
+  power if and only if the nonlinearity is affine) is with a hostile auditor (bc-0cac4965) and with the earlier blind
+  worker bc-f787e552.

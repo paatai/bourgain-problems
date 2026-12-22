@@ -12,7 +12,7 @@
 
 **Where the difficulty was.** At \(s=1/p\) the first plan was to prove the strong form; the gain and the loss of the construction are then equal. This led to the obstruction: a density on a hyperplane that varies slowly at every scale and still concentrates on small sets.
 
-**What stays open.** A condition on a general \(X\), for both forms. The strong form for \(p=1\), \(s>1\) (outside the range of the question), and for \(\dot W^1E\) if a Boyd index is \(0\) or \(1\).
+**What stays open.** A condition on a general \(X\), for both forms. The strong form for \(p=1\), \(s>1\), except for \(F^d_{1,q}\) and \(B^d_{1,1}\), which are contained in \(L^\infty\) (all these spaces are outside the range of the question), and for \(\dot W^1E\) if a Boyd index is \(0\) or \(1\).
 
 **State of the checks (22 December 2026).** `AUDIT.md`: valid with minor fixes (novelty, credit, wording), all entered. `BLIND.md`: an independent proof of the statements on \(B^s_{p,q}\) and of the existence of an invariant space with the weak and without the strong form. The statements on \(F^s_{p,q}\), on \(\dot W^1E\), on the torus, and the negative strong form of \(B^{1/p}_{p,1}\) for \(p>d\) passed the audit only. No human has checked the proofs.
 
