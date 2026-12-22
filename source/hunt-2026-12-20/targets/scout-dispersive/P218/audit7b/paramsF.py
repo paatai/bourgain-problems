@@ -70,3 +70,6 @@ if __name__ == "__main__":
         for c, k0 in ((3, 1e3), (100, 1e6)):
             k2, C, a, la, x, last = LL0(b, d, c, k0)
             print("    %d %.2f %3d %.0e | %.1e %.1e %6.1f | %7.1f | 10^%.1f | %s" % (d, b, c, k0, k2, C, la / math.log(10), x / math.log(10), (b * (x + la) - math.log(math.log(10))) / math.log(10), last), flush=True)
+    print("\n(3) geometry of the rings.  Needed: ell_m <= R_m/100 (in_m and out_m disjoint, the two boundaries of a ring far apart).  It follows from the second relation of 12.1 with C >= 1: ell_m/R_m = R_m^{-(1-beta)/2} <= A^{-2 beta}/10 <= 1e-15.")
+    print("    Not needed (only for the coarse wording of Lemma 35(a)): ell_{m+1} <= R_m/100; it follows from the same relation if C >= A.  Smallest log10 L for it:")
+    for b in (.1, .25, .5, .75, .9): la = 7 / b; print("    beta %.2f: log10 L >= %.1f" % (b, max(0., ((1 + b) / 2 * la + 2) / ((1 - b) / 2) - la)))

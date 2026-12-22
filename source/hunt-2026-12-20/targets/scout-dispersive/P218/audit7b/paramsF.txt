@@ -76,3 +76,10 @@ measure: thr/twist = 2 rho_m^3/rho_m, exponent of rho_m                         
     2 0.50 100 1e+06 | 3.1e+04 3.1e+06   14.0 |    86.2 | 10^49.8 | (b) rho_{m+2}^{-C} <= exp(ell_m/10)
     3 0.50   3 1e+03 | 4.7e+04 1.4e+05   14.0 |    81.2 | 10^47.3 | (b) rho_{m+2}^{-C} <= exp(ell_m/10)
     3 0.50 100 1e+06 | 4.7e+04 4.7e+06   14.0 |    87.1 | 10^50.2 | (b) rho_{m+2}^{-C} <= exp(ell_m/10)
+
+(3) third relation between the scales, used for Lemma 23(b), 28(c),(d), 35(a), not listed in 12.1: ell_{m+1} <= R_m/100 for m >= 1; smallest log10 L
+    beta 0.10: log10 L >= 20.0
+    beta 0.25: log10 L >= 24.0
+    beta 0.50: log10 L >= 36.0
+    beta 0.75: log10 L >= 72.0
+    beta 0.90: log10 L >= 180.0

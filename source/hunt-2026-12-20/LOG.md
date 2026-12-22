@@ -983,3 +983,11 @@
   pages) is final. The auditor compared it with his copy: exactly the four listed differences, all correct, and the
   PDF belongs to the source. A second auditor derived Section 4 again and found no error. Audited only; there was no
   reconstruction.
+- 2026-12-22 10:31 PT: P218, Theorem F (tori of full dimension, cubic equation, small hopping): both hostile audits
+  are positive (AUDIT7.md final, AUDIT7-KAM.md: valid with minor fixes, all of presentation; no error, no gap;
+  conditional only on the eigenvalue bound of this project). Two reconstructions from the statement are running. New
+  from the same author, saved word for word and frozen for the audits: Section 13 (Theorem G, every power p >= 1),
+  Section 14 (Theorem H, a localization hypothesis instead of small hopping; satisfied in dimension one for every
+  hopping), Section 15 (constants, overview), Section 16 (Theorem I, slower decay of the actions), Section 17 (one
+  main theorem, literature). Audits of G, H and I started; a blind reconstruction of G and one of the localization
+  lemma in dimension one started. Nothing of this is on the sheet yet.

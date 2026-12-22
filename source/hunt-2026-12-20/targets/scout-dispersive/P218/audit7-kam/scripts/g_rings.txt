@@ -1,0 +1,33 @@
+d=1, eps=0.05, R=[36, 108, 324], ell=[9.2, 18.2, 36.0]: |S^(m)| = [55, 126, 396], shell modes [0, 54, 108], left out_M 72, sites 649
+  (1) |S S^T-1| = 4.0e-15; support in Bh_q: True; max residual per stage: ['4.3e-11', '5.9e-11', '2.5e-15']
+  (2) block 2: 10 active, 8 inactive modes in out_1; active a: max over c != c(a) |eta_c(a)| = 3.0e-04, c(a) injective: True; inactive a: max T_la = 4.4e-11 (active: 2.9e-01), largest mixing of an inactive a: 0.41; max|sum_a eta_c(a)^2 T_la-T_ln| = 8.2e-16
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 1.0e+02, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 1.2e+02
+  (3) block 2: max|C_nn'-lam(2T-delta T)_nn'| = 4.1e-12; set A: 9810 index tuples, largest coefficient 2.4e-01; T^D-T: 4.5e-05
+  (2) block 3: 18 active, 18 inactive modes in out_2; active a: max over c != c(a) |eta_c(a)| = 8.1e-09, c(a) injective: True; inactive a: max T_la = 3.5e-15 (active: 2.5e-01), largest mixing of an inactive a: 0.63; max|sum_a eta_c(a)^2 T_la-T_ln| = 1.7e-16
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 2.1e+01, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 1.8e+01
+  (4) S -> eigenfunctions of H: injective True; every eigenfunction with centre at distance > 2 ell_M from the boundary is reached: True; max distance per stage: ['5.8e-08', '8.2e-08', '7.1e-08']
+  (5) dichotomy, worst case over all real (k,j) (linear program), for some n_0 (shell modes too): max of the two normalized twists >= [476.32 284.68 494.25 605.6  591.87 285.74 540.88 842.42 783.68 858.33
+ 650.71 411.27]  (>= 1.01 is what the proof gives)
+d=1, eps=0.4, R=[36, 108, 324], ell=[12.3, 26.5, 57.2]: |S^(m)| = [49, 116, 370], shell modes [0, 76, 166], left out_M 114, sites 649
+  (1) |S S^T-1| = 4.8e-15; support in Bh_q: True; max residual per stage: ['2.6e-02', '2.0e-02', '9.7e-04']
+  (2) block 2: 13 active, 11 inactive modes in out_1; active a: max over c != c(a) |eta_c(a)| = 4.5e-01, c(a) injective: True; inactive a: max T_la = 1.3e-01 (active: 2.1e-01), largest mixing of an inactive a: 0.62; max|sum_a eta_c(a)^2 T_la-T_ln| = 1.9e-02
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 6.0e+14, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 1.1e+14
+  (2) block 3: 26 active, 26 inactive modes in out_2; active a: max over c != c(a) |eta_c(a)| = 2.4e-02, c(a) injective: True; inactive a: max T_la = 1.5e-02 (active: 1.6e-01), largest mixing of an inactive a: 0.64; max|sum_a eta_c(a)^2 T_la-T_ln| = 9.3e-04
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 2.5e+34, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 5.5e+32
+  (4) S -> eigenfunctions of H: injective True; every eigenfunction with centre at distance > 2 ell_M from the boundary is reached: True; max distance per stage: ['2.2e-01', '2.0e-01', '2.1e-02']
+  (5) dichotomy, worst case over all real (k,j) (linear program), for some n_0 (shell modes too): max of the two normalized twists >= [ 85.82  82.43  73.75 132.02  26.46  32.06  68.34 237.05  36.76 144.75
+  18.52 655.07]  (>= 1.01 is what the proof gives)
+d=2, eps=0.02, R=[4, 8, 16], ell=[1.9, 2.5, 3.5]: |S^(m)| = [49, 120, 561], shell modes [0, 120, 359], left out_M 359, sites 1089
+  (1) |S S^T-1| = 4.7e-15; support in Bh_q: True; max residual per stage: ['1.3e-02', '1.1e-02', '5.5e-03']
+  (2) block 2: 32 active, 0 inactive modes in out_1; active a: max over c != c(a) |eta_c(a)| = 5.0e-01, c(a) injective: True; inactive a: max T_la = 0.0e+00 (active: 2.6e-01), largest mixing of an inactive a: 0.00; max|sum_a eta_c(a)^2 T_la-T_ln| = 1.9e-02
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 2.1e+00, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 2.1e+00
+  (2) block 3: 56 active, 64 inactive modes in out_2; active a: max over c != c(a) |eta_c(a)| = 3.1e-01, c(a) injective: True; inactive a: max T_la = 2.1e-03 (active: 3.3e-01), largest mixing of an inactive a: 0.67; max|sum_a eta_c(a)^2 T_la-T_ln| = 1.4e-03
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 1.0e+01, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 1.2e+01
+  (5) dichotomy, worst case over all real (k,j) (linear program), for some n_0 (shell modes too): max of the two normalized twists >= [1146.18 1054.9   539.44]  (>= 1.01 is what the proof gives)
+d=2, eps=0.1, R=[4, 8, 16], ell=[2.0, 2.8, 4.0]: |S^(m)| = [26, 144, 453], shell modes [0, 144, 453], left out_M 466, sites 1089
+  (1) |S S^T-1| = 4.2e-15; support in Bh_q: True; max residual per stage: ['5.2e-02', '6.0e-02', '5.6e-02']
+  (2) block 2: 22 active, 33 inactive modes in out_1; active a: max over c != c(a) |eta_c(a)| = 6.4e-01, c(a) injective: True; inactive a: max T_la = 1.1e-01 (active: 3.1e-01), largest mixing of an inactive a: 0.67; max|sum_a eta_c(a)^2 T_la-T_ln| = 2.6e-02
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 9.0e+00, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 8.9e+00
+  (2) block 3: 54 active, 65 inactive modes in out_2; active a: max over c != c(a) |eta_c(a)| = 6.1e-01, c(a) injective: True; inactive a: max T_la = 3.9e-01 (active: 3.2e-01), largest mixing of an inactive a: 0.67; max|sum_a eta_c(a)^2 T_la-T_ln| = 5.7e-02
+      (d) max w(n)^(3/2)|psi_n(x)|e^(-3h(x)/2) = 4.5e+01, max w(n)^(-3/2)|psi_n(x)|e^(3h(x)/2) = 4.3e+01
+  (5) dichotomy, worst case over all real (k,j) (linear program), for some n_0 (shell modes too): max of the two normalized twists >= [669.4   31.5  829.42]  (>= 1.01 is what the proof gives)

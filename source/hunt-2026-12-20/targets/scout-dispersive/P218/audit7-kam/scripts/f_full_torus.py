@@ -8,11 +8,13 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import linear_sum_assignment
 arg = sys.argv[1:] + [None] * 9
 case = arg[0] or "A"; eps = float(arg[1] or 0.02); rho1 = float(arg[2] or 1e-4); ratio = float(arg[3] or 1e-2); twist = arg[4]
-lam, Dmax, DEGn, DEGk, steps, rfac, etamin = 1.0, 6, 8, 6, 5, 0.05, 0.05
+import os
+lam, Dmax, DEGn, DEGk, steps, rfac, etamin = [1.0] + [int(v) for v in os.environ.get("TR", "6,8,6,5").split(",")] + [0.05, 0.05]
 CASES = {   # ring sizes, (n_in, n_out) of each ring, potential
  "A": ([3, 3], [(0, 1), (1, 0)], [0.62, -0.35, 0.153, 0.150, -0.81, 0.91]),                                  # shell pair 2,3 in resonance
  "B": ([3, 3, 3], [(0, 1), (1, 1), (1, 0)], [0.62, -0.35, 0.153, 0.150, -0.81, 0.910, 0.907, -0.12, 0.44]),  # two resonant shell pairs 2,3 and 5,6
  "C": ([4, 4], [(0, 2), (2, 0)], [0.62, 0.624, -0.35, 0.153, 0.150, -0.352, 0.91, -0.6]),                    # a resonant pair in ring 1, shell block of 4 modes with two resonant pairs
+ "G": ([5, 5], [(0, 3), (3, 0)], [0.62, -0.35, 0.21, -0.77, 0.4530, 0.4500, -0.12, 0.93, -0.56, 0.05]),           # regime of the theorem: rho_2 << rho_1^3, wide shell, forced oscillation g_n > rho_n^(1/2)
  "D": ([3, 2, 3], [(0, 1), (1, 1), (1, 0)], [0.62, -0.35, 0.153, 0.150, 0.91, 0.905, -0.81, 0.33]),          # ring 2 consists of shell modes only
 }
 sizes, io, V0 = CASES[case]; V0 = np.array(V0); N = len(V0); st = np.cumsum([0] + sizes)
@@ -22,12 +24,13 @@ def ring(V, I, ref=None):
     return w, Q * (np.sign(np.diag(Q)) if ref is None else np.sign((ref * Q).sum(0)))
 RI = [np.arange(st[i], st[i + 1]) for i in range(len(sizes))]; REF = [ring(V0, I)[1] for I in RI]
 nop = [(io[i - 1][1] if i else 0) + sizes[i] - io[i][1] for i in range(len(sizes))]          # number of modes opened at each stage
-tau0 = np.array([1.3, 1.8, 1.6, 1.15, 1.45, 1.05, 1.9, 1.25, 1.7])[:N]
+tau0 = np.array([1.3, 1.8, 1.6, 1.15, 1.45, 1.05, 1.9, 1.25, 1.7, 1.55])[:N]
 rho0 = np.concatenate([[rho1 * ratio ** i] * k for i, k in enumerate(nop)])
 def run(V, tau, quiet=False):
     inp = [lam, eps, len(sizes), Dmax, DEGn, DEGk, steps, rfac, etamin, N]; P = []; o = 0
     for i, I in enumerate(RI):
-        E, Q = ring(V, I, REF[i]); P.append(Q); inp += [sizes[i], io[i][0], io[i][1]] + list(E) + list(Q.ravel()) + list((rho0 * tau)[o:o + nop[i]]); o += nop[i]
+        E, Q = ring(V, I, REF[i]); P.append(Q); inp += [sizes[i], io[i][0], io[i][1]] + list(E) + list(Q.ravel()) + list((rho0 * tau)[o:o + nop[i]]); o += nop[i]; inp += [1.5 * np.sqrt((rho0 * tau)[o:o + nop[i + 1]].max()) if i + 1 < len(sizes) else 0.]
+    open("f_input.txt", "w").write(" ".join("%.17g" % v for v in inp))
     out = subprocess.run(["./f_full_torus"], input=" ".join("%.17g" % v for v in inp), capture_output=True, text=True)
     if not quiet: print(out.stdout, out.stderr)
     val = {l.split()[0]: np.array([float(v) for v in l.split()[1:]]) for l in out.stdout.splitlines() if l.startswith(("OMEGA", "PSI"))}
@@ -77,15 +80,28 @@ if __name__ == "__main__":
     print(f"CASE {case}: eps={eps}, rings {sizes}, V={V0}\nactions rho = {ro}\npsi_n^2 (rows = modes in the order of opening):\n{(psi**2).round(3)}")
     print("orthonormal basis: |psi psi^T-1| = %.1e" % np.abs(psi @ psi.T - np.eye(N)).max())
     print("om-E       :", om - E); print("lam(2T-diag T)rho:", lam * (2 * T @ ro - np.diag(T) * ro))
-    th = np.array([0.3, 1.7, 2.9, 4.4, 5.1, 0.9, 3.6, 2.2, 1.1])[:N]; u0 = torus(R, th, tau0); worst = 0
+    th = np.array([0.3, 1.7, 2.9, 4.4, 5.1, 0.9, 3.6, 2.2, 1.1, 5.7])[:N]; u0 = torus(R, th, tau0); worst = 0
     print("|<psi_n,U(theta)>|/rho_n^(1/2):", (np.abs(psi @ u0) / np.sqrt(ro)).round(4))
     for t in (1.0, 30.0, 400.0, 3000.0):
         q = solve_ivp(nls, (0, t), np.concatenate([u0.real, u0.imag]), rtol=1e-13, atol=1e-19, method="DOP853"); ut = q.y[:N, -1] + 1j * q.y[N:, -1]
         e = np.abs(psi @ (torus(R, th + t * om, tau0) - ut)) / np.sqrt(ro); lin = np.abs(psi @ ut - np.sqrt(ro) * np.exp(-1j * (th + t * E))) / np.sqrt(ro)
         print(f"t={t:7.1f}: error in the mode n, divided by rho_n^(1/2): {np.array2string(e, precision=1)};  linear flow: {np.array2string(lin, precision=1)}"); worst = max(worst, e.max())
     print("FULL TORUS OK" if worst < 1e-5 else "LARGE ERROR", "%.1e" % worst)
+    print("(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n")
+    q = np.repeat(np.arange(len(nop)), nop); res = []
+    for n in range(N):
+        val = []
+        for a in range(4):
+            for c in range(4):                    # theta_n takes 4 values; the other angles of the same stage are shifted together by 4 values
+                t2 = th.copy(); t2[q == q[n]] += np.pi / 2 * c; t2[n] = th[n] + np.pi / 2 * a; val.append((t2[n], psi[n] @ torus(R, t2, tau0)))
+        ang, Q = np.array([v[0] for v in val]), np.array([v[1] for v in val]); s0 = np.sqrt(ro[n]); g = Q.mean(); cn = (np.exp(1j * ang) * Q).mean(); res.append((abs(cn) / s0 - 1, np.abs(Q - g - cn * np.exp(-1j * ang)).max() / s0, abs(g) / s0))
+    print("  c_n/rho_n^(1/2)-1:", np.array2string(np.array([r[0] for r in res]), precision=1)); print("  h_n:", np.array2string(np.array([r[1] for r in res]), precision=1)); print("  g_n:", np.array2string(np.array([r[2] for r in res]), precision=3))
     if twist:
         h = 0.02; dt = np.zeros((N, N))
         for j in range(N):
             tp, tm = tau0.copy(), tau0.copy(); tp[j] += h; tm[j] -= h; dt[:, j] = (run(V0, tp, True)["om"] - run(V0, tm, True)["om"]) / (2 * h * rho0[j] * lam)
         F = 2 * T - np.diag(np.diag(T)); print("d omega_n/d tau_n0 / (lam rho_n0^0), all KAM steps of all stages, minus (2T-diag T): max over n, for each n0:", np.array2string(np.abs(dt - F).max(0), precision=1)); print("2T-diag T:\n", F.round(3))
+        h = 1e-4; dv = np.zeros((N, N))
+        for x in range(N):
+            vp, vm = V0.copy(), V0.copy(); vp[x] += h; vm[x] -= h; dv[:, x] = (run(vp, tau0, True)["om"] - run(vm, tau0, True)["om"]) / (2 * h)
+        print("d omega_n/d V_x minus psi_n(x)^2: max over x, for each n:", np.array2string(np.abs(dv - psi ** 2).max(1), precision=1))

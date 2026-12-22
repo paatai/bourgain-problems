@@ -17,7 +17,7 @@ typedef complex<double> cd;
 typedef unsigned __int128 key;
 typedef vector<vector<double>> Mat;
 static int b, nn, DEG = 6;
-static double THR = 1e-17, Rcur;
+static double THR = 1e-13, Rcur, Rh;                // two radii as in Prop. 29: Rcur for the terms of degree <= 2, Rh for the terms of degree >= 3
 static vector<double> S_;
 struct T { key k; cd c; };
 typedef vector<T> P;
@@ -37,10 +37,10 @@ static void layout(int b_, int n_) { b = b_; nn = n_; OFF = 0; for (int j = 0; j
 static int deg(key k) { int d = 0; for (int j = 0; j < b; j++) d += 2 * L(k, j); for (int x = 0; x < nn; x++) d += A(k, x) + B(k, x); return d; }
 static int k1(key k) { int d = 0; for (int j = 0; j < b; j++) d += abs(K(k, j)); return d; }
 static double sk(key k) { double d = 0; for (int j = 0; j < b; j++) d += S_[j] * abs(K(k, j)); return d; }
-static double sz(const T &t) { return abs(t.c) * pow(Rcur, deg(t.k)) * exp(sk(t.k)); }
+static double sz(const T &t) { int d = deg(t.k); return abs(t.c) * pow(d <= 2 ? Rcur : Rh, d - 2) * exp(sk(t.k)); }
 static P pack(const M &m) {
     P out; vector<pair<double, T>> v;
-    for (auto &q : m) { T t{q.first, q.second}; double s = sz(t); if (s > THR * Rcur * Rcur) v.push_back({s, t}); }
+    for (auto &q : m) { T t{q.first, q.second}; double s = sz(t); if (s > THR) v.push_back({s, t}); }
     sort(v.begin(), v.end(), [](const pair<double, T> &x, const pair<double, T> &y) { return x.first > y.first; });
     out.reserve(v.size()); for (auto &q : v) out.push_back(q.second); return out;
 }
@@ -51,10 +51,10 @@ static P br(const P &G, const P &F) {            // {G,F} = sum_j (G_th F_y - G_
     for (size_t i = 0; i < G.size(); i++) { sg[i] = sz(G[i]) * (1 + k1(G[i].k)); dg[i] = deg(G[i].k); }
     vector<double> sm(sg); for (size_t i = sm.size(); i-- > 1;) sm[i - 1] = max(sm[i - 1], sm[i]);
     for (auto &f : F) {
-        double sf = sz(f) * (1 + k1(f.k)) / (Rcur * Rcur) * 40; int df = deg(f.k);
+        double sf = sz(f) * (1 + k1(f.k)) * 40; int df = deg(f.k);
         for (size_t i = 0; i < G.size(); i++) {
-            if (sm[i] * sf < THR * Rcur * Rcur * 1e-2) break;
-            if (dg[i] + df - 2 > DEG || sg[i] * sf < THR * Rcur * Rcur * 1e-2) continue;
+            if (sm[i] * sf < THR * 1e-2) break;
+            if (dg[i] + df - 2 > DEG || sg[i] * sf < THR * 1e-2) continue;
             const T &g = G[i]; cd p = g.c * f.c; key kk = g.k + f.k - OFF;
             for (int j = 0; j < b; j++) { int w = K(g.k, j) * L(f.k, j) - L(g.k, j) * K(f.k, j); if (w) m[kk - uL(j)] += cd(0, w) * p; }
             for (int x = 0; x < nn; x++) { int w = A(g.k, x) * B(f.k, x) - B(g.k, x) * A(f.k, x); if (w) m[kk - uA(x) - uB(x)] += cd(0, -w) * p; }
@@ -107,7 +107,7 @@ static P open(const P &f, int n1, const vector<int> &ang, const vector<int> &nor
     return pack(m);
 }
 static P kam(P &Pn, vector<double> &om, vector<double> &Om, double &r, int stage, int nu, double etamin) {
-    Rcur = r; Pn = add(Pn, P()); double e = norm(part(Pn, 0, 2), r), ehi = norm(part(Pn, 3, 99), r); P R, hatN; M fm; double md = 9; int kmax = 0;
+    Rcur = r; Pn = add(Pn, P()); double e = norm(part(Pn, 0, 2), r), ehi = norm(part(Pn, 3, 99), Rh); P R, hatN; M fm; double md = 9; int kmax = 0;
     for (auto &t : Pn) {
         if (deg(t.k) > 2) continue; bool k0 = k1(t.k) == 0, diag = true; double dv = 0;
         for (int j = 0; j < b; j++) dv -= K(t.k, j) * om[j];
@@ -140,14 +140,14 @@ int main() {
     vector<vector<double>> Tpsi;                  // psi_n(x) for opened modes, all sites
     int Ntot = ri();
     for (int m = 1; m <= M_; m++) {
-        int n = ri(), nin = ri(), no = ri(); vector<double> E(n); for (auto &x : E) x = rd(); Mat psi = rm(n, n); int nb = nout + nin, nnew = nout + n; vector<double> rho_new(nnew - no); for (auto &x : rho_new) x = rd();
+        int n = ri(), nin = ri(), no = ri(); vector<double> E(n); for (auto &x : E) x = rd(); Mat psi = rm(n, n); int nb = nout + nin, nnew = nout + n; vector<double> rho_new(nnew - no); for (auto &x : rho_new) x = rd(); double rhigh = rd(); if (getenv("RHIGH") && rhigh > 0) rhigh = atof(getenv("RHIGH"));     // rhob: 1.5 times the largest amplitude of the next stage
         // new modes: 0..nb-1 = shell modes (block out_{m-1} u in_m), nb.. = other modes of ring m (order of the ring), the last `no' are out_m
         Mat BB(nb, vector<double>(nb)); for (int a = 0; a < nout; a++) BB[a][a] = Om[a]; for (int a = 0; a < nin; a++) BB[nout + a][nout + a] = E[a];
         for (int a = 0; a < nout; a++) for (int c = 0; c < nin; c++) BB[a][nout + c] = BB[nout + c][a] = eps * psi_last[a] * psi[0][c];
         vector<double> mu; Mat eta; if (nb) jacobi(BB, mu, eta);
         Mat Zo(nout, vector<double>(nnew)), Zn(n, vector<double>(nnew)); for (int a = 0; a < nout; a++) for (int c = 0; c < nb; c++) Zo[a][c] = eta[a][c]; for (int a = 0; a < n; a++) { if (a < nin) for (int c = 0; c < nb; c++) Zn[a][c] = eta[nout + a][c]; else Zn[a][nb + a - nin] = 1; }
         vector<double> Omn(nnew); for (int c = 0; c < nb; c++) Omn[c] = mu[c]; for (int a = nin; a < n; a++) Omn[nb + a - nin] = E[a];
-        double amp = 0; for (double q : rho_new) amp = max(amp, q); amp = sqrt(amp); Rcur = 1.5 * amp; DEG = DEGn;
+        double amp = 0; for (double q : rho_new) amp = max(amp, q); amp = sqrt(amp); Rcur = Rh = 1.5 * amp; DEG = DEGn;
         printf("STAGE %d: ring of %d sites, block of %d shell modes, %d modes opened, %d normal modes kept, old angles %d; amplitudes about %.2e\n", m, n, nb, nnew - no, no, (int)om.size(), amp);
         if (nb) { printf("  mu ="); for (double q : mu) printf(" %.6f", q); printf(";  eta^2 ="); for (int c = 0; c < nb; c++) { printf(" ("); for (int a = 0; a < nb; a++) printf("%.3f ", eta[a][c] * eta[a][c]); printf(")"); } printf("\n"); }
         // K = P^high(theta,y,Rot q) + quartic term of the ring; P^sm = P^low + coupling without the block entries
@@ -164,7 +164,7 @@ int main() {
         vector<vector<double>> pn(nnew, vector<double>(Ntot)); for (int q = 0; q < nnew; q++) { for (int a = 0; a < nout; a++) for (int x = 0; x < Ntot; x++) pn[q][x] += Zo[a][q] * psi_out[a][x]; for (int x = 0; x < n; x++) for (int a = 0; a < n; a++) pn[q][Nold + x] += psi[x][a] * Zn[a][q]; }
         printf("  |K|_{s,R,1} = %.2e (degree 3 part %.1e), |P^sm|_{s,R,1} = %.2e at R = %.1e; terms %zu, %zu\n", norm(Kk, Rcur), norm(part(Kk, 3, 3), Rcur), norm(Ps, Rcur), Rcur, Kk.size(), Ps.size());
         fprintf(ff, "STAGE %d %d %d %d %d %d\n", m, bold, nout, nin, n, no); fprintf(ff, "ETA"); for (auto &v : eta) for (double q : v) fprintf(ff, " %.17g", q); fprintf(ff, "\n");
-        for (int D = 3; D <= Dmax; D++) {
+        for (int D = 3; D <= Dmax && !(m == 1 && getenv("NOCHI1")); D++) {
             M ch; double md = 9; size_t cnt = 0;
             for (auto &t : Kk) { if (deg(t.k) != D) continue; int l1 = 0; double dv = 0; bool tr = k1(t.k) == 0; for (int j = 0; j < b; j++) { l1 += L(t.k, j); dv -= K(t.k, j) * om[j]; } if (l1 > 1) continue; for (int x = 0; x < nn; x++) { int d = A(t.k, x) - B(t.k, x); if (d) tr = false; dv += d * Omn[x]; } if (tr) continue; md = min(md, fabs(dv)); cnt++; ch[t.k] += -t.c / cd(0, dv); }
             P chi = pack(ch); if (chi.empty()) continue;
@@ -181,7 +181,7 @@ int main() {
         // Op
         vector<int> ang(nnew, -1), nor(nnew, -1); vector<double> R(bold + nnew - no, 0.); for (int j = 0; j < bold; j++) R[j] = RHO[j]; for (int c = 0; c < nnew - no; c++) { ang[c] = bold + c; R[bold + c] = rho_new[c]; } for (int a = 0; a < no; a++) nor[nnew - no + a] = a;
         int b2 = bold + nnew - no; for (int c = 0; c < nnew - no; c++) S_.push_back(0.1 * log(1 / rho_new[c])); DEG = DEGk; double rmin = 1; for (double q : rho_new) rmin = min(rmin, q); double r = rfac * sqrt(rmin);
-        Rcur = r; P tot = add(Kk, Ps); layout(bold, nnew); Pn = open(tot, nnew, ang, nor, R, b2, no); layout(bold, nnew); ub = open(un, nnew, ang, nor, R, b2, no); layout(b2, no); RHO = R;
+        DEG = DEGn; P tot = add(Kk, Ps); DEG = DEGk; Rcur = r; Rh = max(r, rhigh); Pn = open(tot, nnew, ang, nor, R, b2, no); layout(bold, nnew); ub = open(un, nnew, ang, nor, R, b2, no); layout(b2, no); RHO = R;
         for (int c = 0; c < nnew - no; c++) { om.push_back(Omn[c]); Tpsi.push_back(pn[c]); } Om.assign(Omn.begin() + nnew - no, Omn.end());
         dump("OPEN", P()); 
         for (int nu = 0; nu < steps; nu++) { P F = kam(Pn, om, Om, r, m, nu, etamin); dump("F", F); ub = lie(ub, F); if (norm(part(Pn, 0, 2), r) < 1e-13) break; }
@@ -189,7 +189,7 @@ int main() {
         psi_out.clear(); psi_last.clear(); for (int a = 0; a < no; a++) { psi_out.push_back(pn[nnew - no + a]); psi_last.push_back(psi[n - 1][n - no + a]); }
         if (no) { double e1 = 0, e2 = 0, tt = 0; for (int l = 0; l < b; l++) for (int a = 0; a < no; a++) for (int c = 0; c < no; c++) { double t = 0; if (a == c) for (int x = 0; x < Ntot; x++) t += pow(Tpsi[l][x] * psi_out[a][x], 2); double co = coef(Pn, OFF + uL(l) + uA(a) + uB(c)); e1 = max(e1, fabs(co - 2 * lam * t)); tt = max(tt, 2 * lam * t); }
             for (int a = 0; a < no; a++) { double t = 0; for (int x = 0; x < Ntot; x++) t += pow(psi_out[a][x], 4); double co = coef(Pn, OFF + 2 * uA(a) + 2 * uB(a)); e2 = max(e2, fabs(co - lam / 2 * t)); }
-            printf("  (E_%d)(c): max|c_{lab}-2lam delta T_{la}| = %.2e (largest 2lam T_{la} = %.2e), max|coeff(|z_a|^4)-(lam/2)sum psi_a^4| = %.2e, degree 3 part %.1e at r = %.1e\n", m, e1, tt, e2, norm(part(Pn, 3, 3), r), r); }
+            printf("  (E_%d)(c): max|c_{lab}-2lam delta T_{la}| = %.2e (largest 2lam T_{la} = %.2e), max|coeff(|z_a|^4)-(lam/2)sum psi_a^4| = %.2e, degree 3 part %.1e at rhob = %.1e\n", m, e1, tt, e2, norm(part(Pn, 3, 3), Rh), Rh); }
         nout = no; Nold += n;
     }
     fclose(ff); printf("OMEGA"); for (double q : om) printf(" %.17g", q); printf("\n");

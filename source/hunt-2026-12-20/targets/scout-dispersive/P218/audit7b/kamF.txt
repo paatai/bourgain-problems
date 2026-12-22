@@ -1,0 +1,15 @@
+(1) |P^high| = 1.00 at rb = 0.3, degrees 3 and 4, 298 monomials
+  e = 1e-02, r = 1e-03: |F|_r = 5.7e-03, |F|_rb = 5.7e-03; |P_+^low| = 3.9e-07 at r, 3.9e-07 at eta r (claim <= eh^{5/4} = 7.5e-03); |P_+^high-P^high|_{.8rb} = 1.4e-04 (claim <= eh^{0.85} = 3.6e-02)
+  e = 1e-03, r = 1e-04: |F|_r = 5.7e-04, |F|_rb = 5.7e-04; |P_+^low| = 3.9e-09 at r, 3.9e-09 at eta r (claim <= eh^{5/4} = 4.2e-04); |P_+^high-P^high|_{.8rb} = 1.4e-05 (claim <= eh^{0.85} = 5.1e-03)
+  e = 1e-04, r = 1e-05: |F|_r = 5.7e-05, |F|_rb = 5.7e-05; |P_+^low| = 3.9e-11 at r, 3.9e-11 at eta r (claim <= eh^{5/4} = 2.4e-05); |P_+^high-P^high|_{.8rb} = 1.4e-06 (claim <= eh^{0.85} = 7.2e-04)
+  e = 1e-05, r = 1e-06: |F|_r = 5.7e-06, |F|_rb = 5.7e-06; |P_+^low| = 3.9e-13 at r, 3.9e-13 at eta r (claim <= eh^{5/4} = 1.3e-06); |P_+^high-P^high|_{.8rb} = 1.4e-07 (claim <= eh^{0.85} = 1.0e-04)
+  exponents (last decade): P_+^low at r: 2.00, at eta r: 2.00; P_+^high-P^high: 1.00
+(2) out_m modes, active ones, in_{m+1} modes; max contribution of A to C_nn'; max|C_nn'-2(1-delta/2)T_nn'|; the same for C_ln; for comparison: error if ALL monomials alpha != beta (also inactive ones) were removed before the rotation
+  eps = 0.02, ell =  4, resonant pair True: 4 2 4; 1.1e-10; 4.3e-06; 6.2e-13; 7.5e-05
+  eps = 0.02, ell =  8, resonant pair True: 8 4 8; 2.8e-15; 6.7e-06; 9.7e-18; 7.5e-05
+  eps = 0.10, ell =  4, resonant pair True: 4 2 4; 3.6e-05; 3.5e-05; 8.8e-07; 6.6e-03
+  eps = 0.10, ell =  8, resonant pair True: 8 4 8; 5.0e-09; 2.5e-06; 1.8e-10; 6.6e-03
+  eps = 0.10, ell =  8, resonant pair False: 8 4 8; 8.3e-09; 1.3e-07; 6.8e-11; 2.3e-03
+  eps = 0.10, ell = 12, resonant pair True: 12 6 12; 9.7e-14; 9.6e-07; 2.2e-15; 6.6e-03
+(3) (12.6): largest log(lhs/rhs) over 20000 random monomials = -3.91 (must be <= 0), at (|l|, nu, j, k, t) = (0, 0, 1, [0, 0], np.float64(1.5))
+Tue Dec 22 06:02:35 PM UTC 2026

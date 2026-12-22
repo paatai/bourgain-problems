@@ -1,0 +1,5 @@
+M = 4437 vectors k, 1405 vectors l, 1409229 pairs
+eps = 0.05, amplitudes of the rings (0.03, 0.003, 0.0003), 60 random V: psi_n <-> eigenfunctions bijective in 60; torus found in 48; of these relative error (error of mode n / amplitude of mode n) at t = 300 below 1e-3 in 48 (median 8e-09); there |coef/I^{1/2}-1| <= 2.1e-03; twist error (first 12): median 1.1e-03, max 2.8e-03; 739 s
+eps = 0.05, amplitudes of the rings (0.01, 0.0001, 1e-06), 60 random V: psi_n <-> eigenfunctions bijective in 60; torus found in 60; of these relative error (error of mode n / amplitude of mode n) at t = 300 below 1e-3 in 60 (median 7e-11); there |coef/I^{1/2}-1| <= 3.0e-05; twist error (first 12): median 5.7e-04, max 4.5e-03; 196 s
+eps = 0.02, amplitudes of the rings (0.03, 0.003, 0.0003), 60 random V: psi_n <-> eigenfunctions bijective in 60; torus found in 54; of these relative error (error of mode n / amplitude of mode n) at t = 300 below 1e-3 in 54 (median 8e-10); there |coef/I^{1/2}-1| <= 4.3e-04; twist error (first 12): median 1.3e-04, max 1.5e-02; 386 s
+Tue Dec 22 06:31:06 PM UTC 2026
