@@ -322,6 +322,13 @@ P181/P178 version 3 (two auditors compare, 21:45), P035 note version 3 (bc-414f1
 P185 almost every frequency (second audit 22:45, paper 21:30/23:30), P128 with sparse sets (two auditors 22:30, paper 23:30),
 P218 full-dimensional tori (readers 22:30, paper 23:45), P003 CPCP blind (21:00). Then the record scripts (coord/todo.txt).
 
+### State 21:55 UTC (22 Dec)
+- All gates of the extension are closed. Installed since 20:45: P181 and P178 (two papers), P306 (paper after an independent audit), P035 (note, remark),
+  P128 (sparse Cantor sets), P218 (tori of full dimension, 56 pages), P185 (three papers). Records: 45 green, 45 half, 175 yellow.
+- `ATTEMPTS.md`, part "Extension": table of all results with their gates, stopped scopes, undone repairs, sources not read.
+- Left: one short comparison by an auditor (P185, uniform paper), reading by the coordinator, then assembly from 02:30 UTC (scan of new
+  files, push, new pull request) and the final report at about 04:05 UTC.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d

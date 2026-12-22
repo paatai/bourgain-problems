@@ -1210,3 +1210,8 @@
   energies outside of a finite union of short intervals. All of this is "audit only": there was no blind
   reconstruction, and none will be started. The question P185 stays open. Correction to the entry of 13:17: the
   comparison covered 42 papers (not 43) and 256 sheets.
+- 2026-12-22 13:34 PT: `ATTEMPTS.md` has a second part, "Extension": all results of 21 and 22 December with the number
+  of audits and reconstructions for each statement, what the reconstructing agents had received, the scopes that the
+  platform stopped, the repairs that stay undone and the sources that could not be read. `STATE.md`: new block (21:55
+  UTC). The coordinator finished the reading of the second P185 paper (Sections 2 to 7): every step was derived again,
+  no error.
