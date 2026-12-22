@@ -11,6 +11,10 @@ Read before the first verdict: `ccp/frozen/PCP-PARTIAL-2-frozen-1543.md` (sha256
 
 **BLIND-B.md (third complete proof, no one-line hint, K = 530): VALID (18:05 UTC). Section 11. "Independently discovered without a hint" must not be used (11.5).**
 
+**Final text of the note, `final.tex` (sha256 64c36497…) and `final.pdf` (6247cc5e…): RELEASED, read completely (18:53 UTC). Section 12.**
+
+**Main paper [RNP26] (b8c399dd…): lines 114 and 119 released; lines 139 and 847 need the replacement text of 12.3 (what the first blind worker received).**
+
 [GJ95] = M. Girardi, W. B. Johnson, *The complete continuity property and finite dimensional decompositions*, Canad. Math. Bull. 38 (1995), 207–214. I read the published version (Cambridge PDF, sha256 2d341c47…9ccd, `audit/refs/gj_published.pdf`), the final version on Girardi's page, and the older arXiv version math/9302204. "The note" = `NOTE-CCP-frozen-1614.md`. "The text" = Section 2 of `PCP-PARTIAL-2-frozen-1543.md`.
 
 ## 1. Claim as stated
@@ -447,8 +451,125 @@ Otherwise the reconstruction was clean, by the logs of the two workers on this m
 - Project: **verified (passed hostile audit and blind reconstruction)**. The long form is: one hostile audit of all statements; two blind reconstructions, one with a one-line hint and one without it; both requests named the standard tools; not checked by a human.
 - Sheet P003, in brackets after the statement: "(AI-generated proof; it passed a hostile audit and two blind reconstructions by AI agents; not checked by a human; we found no earlier proof.)"
 - `SENTENCES.md` of the writer is right. Its shorter bracket ("AI proof, checked by AI auditors, not by a human; we found no earlier proof") may also be used.
-- **For the coordinator, the main paper [RNP26] has the same point.** Its Provenance says of the two workers who proved Theorem 2: "One of them had no hint" (and Section 1.5, l. 139: "found without a hint"). But the statement that both workers received (copied word for word in `basis-rnp/BLIND-B.md` l. 22 and `BLIND-B2.md` l. 21) has a list "Known facts around it that you may use without proof": Bourgain's theorem on finite-dimensional decompositions, Rosenthal's ℓ_1 theorem and the theorem of Bourgain, Fremlin and Talagrand, James' distortion theorem, and the theorem of Pełczyński and of Johnson, Rosenthal and Zippin. It also says where the difficulty is. Step C of the printed proof uses Rosenthal and Bourgain–Fremlin–Talagrand. I propose to add there: "The requests to these two workers also listed known facts that may be used, among them Rosenthal's $\ell_1$ theorem, the theorem of Bourgain, Fremlin and Talagrand, and James' distortion theorem." In `BLIND-C.md` (Theorem 1) the statement has only definitions. I have not seen the full requests. This is outside my task; you decide.
+- **For the coordinator, the main paper [RNP26] has the same point.** (Added 18:53 UTC: this proposal is not enough; see items 117 and 118.) Its Provenance says of the two workers who proved Theorem 2: "One of them had no hint" (and Section 1.5, l. 139: "found without a hint"). But the statement that both workers received (copied word for word in `basis-rnp/BLIND-B.md` l. 22 and `BLIND-B2.md` l. 21) has a list "Known facts around it that you may use without proof": Bourgain's theorem on finite-dimensional decompositions, Rosenthal's ℓ_1 theorem and the theorem of Bourgain, Fremlin and Talagrand, James' distortion theorem, and the theorem of Pełczyński and of Johnson, Rosenthal and Zippin. It also says where the difficulty is. Step C of the printed proof uses Rosenthal and Bourgain–Fremlin–Talagrand. I propose to add there: "The requests to these two workers also listed known facts that may be used, among them Rosenthal's $\ell_1$ theorem, the theorem of Bourgain, Fremlin and Talagrand, and James' distortion theorem." In `BLIND-C.md` (Theorem 1) the statement has only definitions. I have not seen the full requests. This is outside my task; you decide.
 
 ### 11.7 Correction of my earlier report
 
 In Sections 7 and 9 (16:50 UTC) I wrote that BLIND-A saw "only the statements and one line of hint", and that it had no hint for the Corollary. This was taken from the header of the file. I had not read the request. It is not complete: the request named the tools, and Liapounoff's theorem is one of the tools for the Corollary. I have corrected these passages. The mathematical verdicts do not change.
+
+## 12. Final readings (22 December 2026, 18:40–18:53 UTC)
+
+| File | sha256 | |
+|---|---|---|
+| `versions/final.tex` (CCP note) | `64c36497e7985fa659c28cc43214863d701a8349bc967083179c0ed4ab3a8ec4` | 469 lines |
+| `versions/final.pdf` | `6247cc5e46cb68711ca82cb8d0ea0459b7fdd02d0ff04cf324472425d1d50859` | 13 pages |
+| `versions/second-final.diff` | `8b751cf6f9bc1e2648c91460353b4ae9f5f6802b411969dee8c436f02577a624` | complete: my own diff is the same |
+| `papers/p003-schauder-bases-radon-nikodym-property.tex` | `b8c399ddce96a4768aba8e7d95676114f8cf8eab85a545d9e4784a4a43e3a54c` | |
+| `papers/p003-schauder-bases-radon-nikodym-property.pdf` | `fd46f882e796ac41896ee523a0005c1121dbb17142dfa8e621ba75a595831d2e` | 24 pages |
+
+I compiled copies of both .tex files outside the repository. The text of the two PDFs is the same as the text of my builds. No undefined references, no overfull boxes.
+
+**VERDICT, CCP note: RELEASED, without changes.** I have now read the complete text of `final.tex`, line 1 to line 469, and found no error and no gap. So the sentence in the Provenance on "the complete text of this paper" is literally true for this file.
+
+**VERDICT, main paper: lines 114 and 119 RELEASED. Lines 139 and 847 NOT YET: replace three passages by the text in 12.3.** No statement and no proof is concerned. What the two lines say about the two workers of Theorem 2 is right. But they let the reader believe that the worker who proved Theorem 1 for spaces with the CPCP got only the statement. This is not true.
+
+### 12.1 The CCP note: the changed lines
+
+105. **217 (inside a proof).** OK. If I ⊋ I_i, then t would be an interior point of I, and I would be in the chain. So I is disjoint from I_i or lies in one half of I_i; h_{I_i} is constant on I, and ∫_0^t h_I = 0.
+106. **115.** OK. [Pe71] was read in the scan by the writer (`PAPER-NOTES.md` l. 128), so it is right that it is not in the list of works known only from quotations. [MP76, Théorème 1.1] was checked by both auditors of [RNP26].
+107. **120 (heuristic).** OK. P² = P gives P_12P_21 = P_11 − P_11², and consecutive projections differ by rank one. It is called heuristic, and nothing depends on it.
+108. **127.** True. The theorem gives a weakly null tree with ‖x_A‖ ≥ δ, basic in some order, whose sums g_A along initial segments lie in the set. Its closed span has a Schauder basis and contains all g_A. Each g_A is the weak limit of g_{(A,n)} = g_A + x_{(A,n)}. So the set of the g_A has no small relatively weakly open subsets. The main paper has the result of Ghoussoub and Maurey in Section 1.4, as cited. *Optional* (no reason to build again): "is violated by a **nonempty** subset A".
+109. **412, 416, 420.** OK. The first proof has dim G = D·2^h with the least h such that 2^{h/4} ≥ D. For D ≥ 2 this is less than 2D⁵; for D = 1 it is false, so "for D ≥ 2" is needed, and it is there.
+110. **424 (Remark 11).** All bounds derived again; right.
+   - w = 3/2: N ≤ 2(600CD)^{11.77}. The constant is 16 + 3C ≤ 19C.
+   - John: ‖x‖ ≤ |x| ≤ D^{1/2}‖x‖ holds for real and complex scalars. (2.11) then needs D^{1/2} in place of D; (2.13) and Section 2.7 stay the same.
+   - Weight w: the five terms are 2, Cw/(w−1), 2/(2−w), 2w/(2−w), 2/(w−1). The sum is the printed one. For an atom ‖Λ(1_Qx)‖ ≤ (2Cw/(2−w))w^{−r}‖x‖. This gives (w/√2)^r ≥ 200CwD^{1/2}/(2−w).
+   - w = 2^{3/4}: 21.79 + 2.47C ≤ 24.26C, so bc(G) ≤ 29.33C ≤ 30C. 200w/(2−w) = 1057.05 ≤ 1058, so N ≤ 2(1058C)⁴D².
+   - Lower bound: [Sz87, Proposition 5.2, p. 92] is, on the page image, dim Y·‖A‖·‖B‖·bc(Y) ≥ c(n/(1+ln n))^{3/2} for BA = I_X, with a real space X. Take for A the inclusion and for B the projection P.
+111. **430, 432, 433 (Provenance).** True. I compared the text with the requests that the two blind workers really received (the logs of the workers are on this machine). They are the two request files plus one sentence on short work steps. The hint is quoted word for word, and the names of the tools are complete. Between the request and the proof neither worker got any other message.
+112. **[LS12], [SA12].** The data agree with zbMATH and with the title page of the thesis. The handle 10481/21726 exists and leads to the repository of the University of Granada; the page itself did not load.
+113. **The rest of the text.** Sections 2 to 5 are, except for line 217, the text of `second.tex`. I read them once more, and also all remarks and all references. Items 73–95 stay valid.
+
+### 12.2 The main paper: the four lines
+
+114. **114.** Right, by item 108. The sentence on sets is needed, because Section 1.2 defines the PCP only for spaces. For closed bounded sets it agrees with the definition in the review and in the thesis (Def. 1.4). "Follows from a theorem of" is exact, because the theorem is about trees.
+115. **119.** Right, and consistent with 114.
+116. **847, the two workers of Theorem 2.** Right. The two requests have the same list. All four numbered facts and the sentence on the difficulty are in the paper. Only the elementary remark on decompositions with good bases is missing; harmless. Both hints in this line are quoted word for word. The worker without a hint was offered one and did not take it.
+117. **847 and 139, the worker of Theorem 1 (`BLIND-C.md`). Not right as it stands.** The file `BLIND-C.md` repeats only the definitions and the statement. But the request itself had one more paragraph, which the file does not repeat:
+
+> BACKGROUND (published, may be used). J. Bourgain, Dentability and finite-dimensional decompositions, Studia Math. 67 (1980), 135-148: every Banach space that fails the RNP has a closed subspace that has a finite-dimensional decomposition (FDD) and fails the RNP. The construction in that paper (case II) uses an operator T from L_1 to X, the convex sets C(A) = {Tf : f a probability density that vanishes off A}, small convex combinations of such sets, and an order of the choices in which the norming functionals are chosen before the points. An FDD with blocks of growing dimension does not give a basis in general.
+
+   And in the task: "If you can prove only a part (for example for spaces with non-trivial type, or for spaces that contain l_1^n uniformly), say exactly which part".
+
+   This is real help:
+   - The blind proof uses all of these tools, with the same letters T and C(A), and the functionals before the points.
+   - The sets C(A) are not even Bourgain's form. He works with slices, as Section 3.4 of the paper says. They are the form of *our* proof.
+   - The two examples of partial results are close to the two cases of the blind proof and to the cases (3) and (4) of the printed proof.
+
+   "Without a hint" may stay, because the request does not name the new ideas of the printed proof (two separated copies, random subtree, averages, telescoping lemma), and the worker did not ask for a hint. But the paper must say what the request contained. As it stands, "The requests to *these two* workers also listed known facts" (847) and "but, *like the second one*, with a list" (139) say the opposite by contrast.
+118. **847, the last attempt.** The same request had the same paragraph, word for word, and the hypothesis CPCP. At 18:38 UTC this worker had only partial results. So "has not led to a proof so far" is right; "for Theorem 1" is not exact.
+
+### 12.3 Exact replacement text for the main paper
+
+**(a) Line 847, beginning.** Replace
+
+```latex
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Two others independently proved
+```
+
+by
+
+```latex
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. But the request to this worker quoted Bourgain's theorem \cite{Bo80} and named tools for its proof in this case: an operator $T$ from $L_1$ to $X$, the convex sets $C(A)$ of Section~\ref{subsec:cells}, small convex combinations of such sets, and an order of the choices in which the norming functionals are chosen before the points. Our proof uses these tools, too. The request also said that a decomposition with blocks of growing dimension does not give a basis in general, and it named spaces of type $p>1$ and spaces that contain the spaces $\ell_1^n$ uniformly as examples of special cases. Two others independently proved
+```
+
+**(b) Line 847, near the end.** Replace
+
+```latex
+One more attempt, for Theorem~\ref{thm:main}, has not led to a proof so far. This worker has the following hint:
+```
+
+by
+
+```latex
+One more attempt, for Theorem~\ref{thm:main} and spaces that have the CPCP, has not led to a complete proof so far. The request to this worker has the same information on Bourgain's theorem and on the tools, and the following hint:
+```
+
+**(c) Line 139.** Replace
+
+```latex
+was found without a hint, but, like the second one, with a list of known facts that may be used (see ``Provenance'').
+```
+
+by
+
+```latex
+was found without a hint. The requests to all three workers also named known facts that may be used (see ``Provenance'').
+```
+
+Each old passage occurs exactly once. I built the paper with (a), (b) and (c) outside the repository: 24 pages, no overfull boxes, no undefined references. **With exactly these three replacements and no other change the main paper is released, too;** I need not see it again.
+
+If the last attempt succeeds, the prepared line for the case A1 needs the same information: "But the requests to both workers quoted Bourgain's theorem …".
+
+### 12.4 Other places with the same omission (for the coordinator)
+
+- `problems/p003-rnp-pcp-determined-subspaces-schauder-basis/problem.tex`, l. 103, and `SHEET-TEXT.md`, l. 47. Replace "`without a hint. The others proved Theorem~2,`" by
+
+```latex
+without a hint; but the request named Bourgain's theorem and tools for its proof in this case (an operator from \(L_1\) to \(X\), the images of the probability densities on a set, small convex combinations, the order of the choices). The others proved Theorem~2,
+```
+
+- `SHEET-TEXT.md`, l. 136 (case A1). After the first hint insert:
+
+```latex
+The requests to these two workers also named Bourgain's theorem and tools for its proof in this case (an operator from \(L_1\) to \(X\), the images of the probability densities on a set, small convex combinations, the order of the choices).
+```
+
+- `SHEET-TEXT.md` l. 148 and `PAPER-NOTES.md` l. 174 ("`BLIND-C.md`: definitions, nothing else") and l. 1227 ("The request of `BLIND-C.md` has no such list. So …") are wrong.
+- The header of `BLIND-C.md` ("saw only the statement") should mention the background paragraph.
+
+The label "verified for real scalars (passed hostile audit and blind reconstruction)" does not change.
+
+### 12.5 Correction of my own report
+
+In 11.6 I proposed the sentence on "these two workers" for the main paper. At that time I had compared only the files `BLIND-B.md`, `BLIND-B2.md` and `BLIND-C.md`, not the request behind `BLIND-C.md`. So the wrong contrast in lines 139 and 847 comes partly from my own proposal.

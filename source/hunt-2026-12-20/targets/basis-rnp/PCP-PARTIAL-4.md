@@ -1,4 +1,4 @@
-# PCP-PARTIAL-4 — P003, PCP version: random samples of null families, and a finite-dimensional statement that would be enough
+# PCP-PARTIAL-4 — P003, PCP version: random samples of null families
 
 Status: written 22 Dec 2026, 18:20-18:40 UTC, by the constructor (AI). NOT AUDITED. No literature search. The PCP version of the problem stays OPEN.
 Notation as in `PCP-PARTIAL-3-v2.md` (δ-bad set, D_A(y), k-null, (F1)-(F4), the game 𝔾_C(A,y,k,η), Theorem 2, the sets A_C). Scalars are real; the complex case is in Remark 2.
@@ -34,7 +34,7 @@ So random samples that are large enough to be null always have "popular points":
 
 **Proposition F.** If 𝔽(K) is true for some K, then the PCP version of P003 has a positive answer: every Banach space that fails the PCP has a subspace with a Schauder basis that fails the PCP. In other words: if there is a counterexample X, then 𝔽(K) is false for every K, and this can be seen in the finite-dimensional subspaces F of X.
 
-(By Lemma S and the computation in Section 3, the conclusion of 𝔽(2s+7) holds for those W that carry a probability λ with (3) for which a sample of size n is k-null with probability > 1/4. I do not know if 𝔽(K) is true for some K. Remark 7 contains two observations.)
+(By Lemma S and the computation in Section 3, the conclusion of 𝔽(2s+7) holds for those W that carry a probability λ with (3) for which a sample of size n is k-null with probability > 1/4. But 𝔽(K) is **false for every K**: Theorem U of `PCP-PARTIAL-5.md`, found after this section was written. So Proposition F is true, but its hypothesis is never satisfied. It only shows which uniform statement one would like to have. Remark 7 contains two observations.)
 
 **Remark 1 (two types of points).** Let y be in A. For a weak neighbourhood U of y let c_U = inf ε(λ), λ as in Theorem S. Then one of the following holds.
 (α) c_U = 0 for every U. So there are strongly null families in every neighbourhood of y, and Theorem S says that their critical sizes are large.

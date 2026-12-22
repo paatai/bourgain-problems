@@ -1,5 +1,5 @@
 <!-- Blind reconstruction for P003, full answer (no hint). Written by an AI agent (Claude Opus 5.6, Grok Build cloud agent bc-e55a1540-1d45-5777-a131-5148f8c1796f) that saw only
-the statement, not our proof; final message of 14:44 UTC, 22 December 2026, copied here without changes by the coordinator.
+the statement and one paragraph of background (Bourgain's theorem on finite-dimensional decompositions; tools for its proof: an operator T from L_1 to X, the convex sets C(A), small convex combinations, functionals chosen before the points), not our proof; final message of 14:44 UTC, 22 December 2026, copied here without changes by the coordinator.
 No human has checked this text. -->
 
 RECONSTRUCTED
