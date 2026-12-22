@@ -64,7 +64,7 @@ scripts/render_readme.py. Examples: coord/gates_a.py to gates_h.py (safe to run 
 (coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 38 partial.
 
 ### Results (updated 22 Dec 10:45 UTC)
-GREEN, recorded: P014 (paper p014, 10 pages, not committed yet; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
+GREEN, recorded: P014 (paper p014, 10 pages, final and committed 04e5a36; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
   with leanchecker and nanoda ended with EXIT 0 at 10:44 UTC, /home/ubuntu/work/lean-p014-check), P022, P026, P210 (credit line: integer s Dai et al.; the auditor advises against a
   plain "solved by this project"), P371 (credit Eriksson and Pisier; yellow is the alternative to name), P334 (x -> Kx, all non-constant
   trigonometric polynomials; model (1.2) has counterexamples; paper p334, 16 pages), P306 (round spheres, literal reading; paper p306, 13 pages,
@@ -79,8 +79,8 @@ P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running 
   referee (bc-6b6ea4f0, AUDIT-PAPER.md, 17:30). A and B-conditional were reconstructed blind before; there is no blind of the general theorem.
   Label: only what passed. Name the choice (green or half) for the owner in the final report. Paper p217 (25 pages) has GATE places in the
   abstract and in Provenance. Credit: Avni-Gelander Theorem 1.5(3) for the main step of C.
-P110: both gates passed => YELLOW at assembly (Eriksson's record ARR-2026-6KNZRVKT3Z8TM96W, 17 Dec 2026, is earlier); paper p110 by
-  bc-edbb4e74. P372 (paper), P370: YELLOW at assembly. P161: YELLOW. P162: YELLOW. P368: YELLOW. P423: YELLOW after the reader's last message.
+P110: both gates passed => YELLOW at assembly (Eriksson's record ARR-2026-6KNZRVKT3Z8TM96W, 17 Dec 2026, is earlier); paper p110
+  (9 pages) final and committed 04e5a36. P372 (paper), P370: YELLOW at assembly. P161: YELLOW. P162: YELLOW. P368: YELLOW. P423: YELLOW after the reader's last message.
 P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, P244: closed.
 
 ### New claims (22 Dec, 09:36 to 10:30 UTC), all read by the coordinator; audits on this VM, blinds on cloud VMs
