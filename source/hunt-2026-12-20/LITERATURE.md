@@ -95,7 +95,7 @@ A literature resolution is applied to the catalog only after a second reader con
 | P342 | explicit affine extractor, output (1-delta)k | Chattopadhyay arXiv:2612.20055 Thm 3.1 (ChatGPT Astra; no formal proof) | NEW PARTIAL | sheet at assembly |
 | P151 | smooth T^2 datum with ||u(t)||_{H^s} -> infinity | X. Chen hexagon:2612.00529 v2 Thms 1.1-1.3 (same paper as P152; AI-assisted, mix/some parts, no Lean) | RESOLVED-PREPRINT claimed (P152 precedent: not accepted without audit) | candidate |
 | P040 | BCLT memoir open problems (SHEET ERROR: stale) | Albiac-Ansorena Addendum, Positivity 26 (2022) No. 78 (REFEREED) resolves Problem 11.1 | SHEET ERROR (PARTIALLY SOLVED stands; add Addendum, drop 11.1) | sheet at assembly |
-| P028 | converse of Bourgain's sign-sequence theorem (AUDIT FLAG) | Eriksson AIRR ARR-2026-4ZYPFCET0B93P83H Thm 1.1 (full converse; AI-only, Lean checks only arithmetic) | NOT CONFIRMED (AI claim; audit Lemma 3.1) | no disk change |
+| P028 | converse of Bourgain's sign-sequence theorem | Eriksson AIRR ARR-2026-4ZYPFCET0B93P83H Thm 1.1 (full converse; AI-only, Lean checks only arithmetic) | NOT CONFIRMED (AI claim; not audited by us) | no disk change |
 | P122 | polynomial (s-1) Sobolev-growth bound, square T^2 | X. Chen hexagon:2612.00529 v2 Thm 1.3; K. Yang arXiv:2612.30487 | NEW PARTIAL | sheet at assembly |
 | P133 | L^2 mass decomposition (atoms >= ||Q||^2), not quantization | Lei Zhang arXiv:2612.14629 Thm 1.1 (Codex); Kwak-Kwon arXiv:2602.21968 | NEW PARTIAL | sheet at assembly |
 | P139 | focusing critical Gibbs mass threshold (2022 result sheet missed) | Oh-Sosoe-Tolomeo, Invent. Math. 2022, arXiv:1709.02045 | NEW PARTIAL (add to sheet) | sheet at assembly |

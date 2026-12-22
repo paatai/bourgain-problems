@@ -21,6 +21,8 @@ window stay in force (ATTACK_, AUDIT_, BLIND_, LIT_, LIT_CHECK_, MAPPING_PROTOCO
   of P286, P287 and P363, sweeps of new sources since 19 December, and forward-citation sweeps for number theory,
   additive combinatorics, combinatorics and geometric measure theory.
   Also closed (22 December, 06:09 UTC): listing L. Eriksson's AIRR records, and comparing his P372 paper with ours.
+  Also closed (22 December, 06:28 UTC): auditing L. Eriksson's preprint on the full converse in P028. Do not check it as
+  part of another task either; if something depends on it, write "unchecked".
 
 ## Facts established in the first window (use them, do not re-derive)
 - What the independently checked formal L-function statements cover (Sutherland's pages, checked in lit/M1.md): the

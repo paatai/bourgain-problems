@@ -547,3 +547,9 @@
   and all form degrees (targets/bb-bounded-primitives/CONSTRUCTOR.md): Besov case for non-integer s, Bessel case for
   integer s. I checked both parts line by line and found no error. Hostile audit started (bc-cb58da79); blind
   reconstructions running for non-integer s (bc-a99e7468) and integer s (bc-3816e8cc).
+- 2026-12-21 22:30 PT: P028: the platform stopped bc-03cf74b8 under the usage policy during its second task, the audit
+  of L. Eriksson's preprint claiming the full converse (ARR-2026-4ZYPFCET0B93P83H). No report was written. Per the
+  standing rule it stays stopped and the task is closed for everyone, the coordinator included. I ended its leftover
+  script (lemma21_exact.py). Its unfinished folder targets/sign-converse/audit-eriksson/ is not used and not
+  committed. The first task (audit of our own Theorem K, targets/sign-converse/AUDIT.md) was finished before the stop
+  and stands. The P028 disk does not change.

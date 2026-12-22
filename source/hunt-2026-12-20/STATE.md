@@ -26,6 +26,11 @@ reader (P256.md finished before the stop, P363 not done), discrete scout (nothin
 records up to 18 Dec, and the P372 comparison; bc-56b5bb69, stopped 21 Dec 22:09 PT; no file written, one interim
 message on P372 received before the stop). No status changes from these scopes, except that the finished P256.md may be
 used as it is, and that P372's credit rests on the coordinator's own reading of the source and on our own two gates.
+Added 22 Dec 06:28 UTC: P028, audit of L. Eriksson's preprint claiming the full converse (ARR-2026-4ZYPFCET0B93P83H;
+second task of bc-03cf74b8). No report was written; targets/sign-converse/audit-eriksson/ holds one unfinished script.
+Do not use, finish or commit that folder. Nobody audits this preprint, the coordinator included. P028 keeps its disk;
+the sheet may use only targets/sign-converse/AUDIT.md (our Theorem K). The final report must say that this check was
+stopped and that the preprint's claim is unchecked by us.
 
 ### Workers (model claude-opus-5-6, max effort; updated 21 Dec 22:05 PT)
 FINISHED
@@ -33,7 +38,8 @@ FINISHED
   (F2 wording). Blind Thm 1 bc-d6cdeb88 -> BLIND-thm1.md RECONSTRUCTED. Blind Thm 5 bc-1d6fc657 -> BLIND-thm5.md
   RECONSTRUCTED. => both gates passed. Open: priority/credit vs L. Eriksson AIRR ARR-2026-7PS6KN0T34826TC6 (15 Dec).
 - P371 audit bc-8deab0d7 -> targets/strong-elton/AUDIT.md: Thm 1 (L_1 case) VALID WITH MINOR FIXES; modest special case.
-- P028 audit bc-03cf74b8 -> targets/sign-converse/AUDIT.md: Thm K VALID (Key Lemma KL is false); Thms 1, 3 valid with
+- P028 audit of OUR claims (first task of bc-03cf74b8, finished 05:43 UTC, before its second task was stopped)
+  -> targets/sign-converse/AUDIT.md: Thm K VALID (Key Lemma KL is false); Thms 1, 3 valid with
   attribution fixes. Sheet sentence in AUDIT.md 7; the 16-page note must be corrected too.
 - P225 second reader bc-b4e36dd8 -> lit-checks/P225.md: CONFIRMED-PARTIAL.
 - P161 reader + audit bc-88ba0a54 -> lit-checks/P161.md: CONFIRMED-SOLVED (claimed; audited by this project) => YELLOW.
@@ -48,8 +54,6 @@ RUNNING
 - X4 unclear-problem sources bc-274ded1c-d75f-5a00-b447-535a78002aa7 -> lit/X4.md
 - P370: bc-69071bb6-db3c-5041-ab00-81d5407abd74 now HOSTILE AUDITOR of Eriksson's P370 paper
   (ARR-2026-2BW50K12FP9PRBJT, negative answer to BL 10.4) -> targets/ons-p370/AUDIT-eriksson.md
-- P028: bc-03cf74b8 now HOSTILE AUDITOR of Eriksson's full converse (ARR-2026-4ZYPFCET0B93P83H)
-  -> targets/sign-converse/AUDIT-eriksson.md
 - P010 audit                bc-ceff18eb-c6c2-5cd8-a9e1-f8b1e81641a5 -> targets/ti-l1-complemented/AUDIT.md
 - P022 audit                bc-40a630ae-5225-5642-8bf6-e3d28059c958 -> targets/h-infinity-alpha/AUDIT.md
 - P026 constructor          bc-663f6f6b-c1d9-5dec-9972-d54f92d41030 -> targets/min-norm-lifting/ (hints sent)
@@ -319,5 +323,5 @@ claimed with Lean). L03, L07b, M1 and M3 still running; M2 DONE (all 98 mapped) 
 - MISSING CATALOG ITEM candidate: Bourgain-Bulut (2014) optimal mass threshold, 2D radial disc (Oh-Sosoe-Tolomeo, Invent. Math. 2022). M1 to check.
 - P363: partially covered by the same rebuilt Zhang-Zhang Lean (J_k(P_n) <= C|P_n|^k for k>=4); the "almost all solutions trivial" part is untouched. Candidate reader.
 - SHEET NIT: P112 sheet's "(equivalently J_k...)" is not an equivalence (counting is the equal-coefficient case); fix at assembly.
-- AUDIT CANDIDATES (unverified AI full-resolution claims, launch audits only if time/load allow): P028 (Eriksson sign-converse, audit Lemma 3.1), P072 (Long Zygmund, audit; also check p-range), P151 (Chen T^2 growth, same paper as not-accepted P152).
+- AUDIT CANDIDATES (unverified AI full-resolution claims, launch audits only if time/load allow): P028 (CLOSED 22 Dec, do not audit), P072 (Long Zygmund, audit; also check p-range), P151 (Chen T^2 growth, same paper as not-accepted P152).
 - Candidates still needing a second reader (launch when load drops): P415 (Rudin, via OpenAI SharpHigherABC, no rebuild needed), P374 (RH remark decision).
