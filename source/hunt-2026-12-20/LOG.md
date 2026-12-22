@@ -721,3 +721,9 @@
   from the space U of uniformly convergent Taylor series into cotype 2 spaces; the question on the Grothendieck
   property stays open): read by the coordinator, audit bc-0ff3b166 (18:00) and blind bc-95fcc046 (21:30) started. The
   independent attempt at P257 (bc-e57598cd) had ended with an error at 08:18 UTC; it is left as it is.
+- 2026-12-22 03:31 PT: New claim on P191 (constructor bc-d872b007, 11:24 UTC): for i u_t + u_xx = phi(|u|^2) u on the
+  circle with phi''(0) not 0 there are trigonometric polynomials of size eps in any given Gevrey or analytic norm
+  whose solution leaves every ball of radius A eps before the time eps^(-4-delta), so in the theorems for most data
+  "most" cannot be replaced by "all"; the exponent 4 is optimal. Read completely by the coordinator, no gap found.
+  Partial progress at most (Bourgain's time itself is not touched). Audit bc-e60f42e4 (18:00) and blind bc-f787e552
+  (21:30) started at 11:31 UTC; the constructor writes the paper p191.

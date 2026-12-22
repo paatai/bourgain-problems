@@ -98,6 +98,7 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 | P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | bc-03334141 (17:00) | bc-d0bf85e0 (21:30) |
 | P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
 | P003 B (failure of the CPCP) | basis-rnp/ | bc-414f103e (AUDIT-B.md, 17:30) | bc-e1fe9dc3 (21:30) |
+| P191 (small data in Gevrey and analytic norms: "most" cannot be replaced by "all"; partial progress) | nekhoroshev-all-data/ | bc-e60f42e4 (AUDIT.md, 18:00) | bc-f787e552 (21:30); paper p191 by the constructor bc-d872b007 (first 15:30, final 19:00) |
 | P032 (operators from U with a spread Pietsch measure; question itself open) | u-dual-gt/ | bc-0ff3b166 (AUDIT.md, 18:00) | bc-95fcc046 (21:30) |
 | P218 (eigenvalues of random operators) | scout-dispersive/P218/ | bc-1a622f39 (17:00) | bc-66dfa9b4 (21:30) |
 | P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b) | DONE, reconstructed; recorded as a REMARK without a disk (gates_l.py, 11:20 UTC) |
