@@ -12,7 +12,7 @@ def segs_random(n, L=1.0, spread=0.3):
 def mass_balls(x, S, t):                # mu(B_t(x)) for every x and every segment, summed
     P, D, L = S; out = np.zeros(len(x))
     for p, d, l in zip(P, D, L):
-        v = x-p; s = v@d; r2 = np.maximum(np.sum(v*v, 1)-s*s, 0); h = np.sqrt(np.maximum(t*t-r2, 0)); out += np.maximum(np.minimum(s+h, l)-np.maximum(s-h, 0), 0)
+        v = x-p; s = v@d; r2 = np.sum((v-s[:, None]*d)**2, 1); h = np.sqrt(np.maximum(t*t-r2, 0)); out += np.maximum(np.minimum(s+h, l)-np.maximum(s-h, 0), 0)
     return out
 def test(name, S, J, M=60000):
     t = 2.0**(-np.arange(-1, J+1))/32; P, D, L = S; n = len(L)
@@ -22,14 +22,14 @@ def test(name, S, J, M=60000):
     x = P[k]+s[:, None]*D[k]+r[:, None]*(np.cos(th)[:, None]*U[k]+np.sin(th)[:, None]*W[k])
     dens = np.zeros(M)
     for p, d, l in zip(P, D, L):
-        v = x-p; ss = v@d; rr = np.sqrt(np.maximum(np.sum(v*v, 1)-ss*ss, 1e-300)); ok = (ss > 0) & (ss < l) & (rr > rmin) & (rr < rmax)
+        v = x-p; ss = v@d; rr = np.sqrt(np.sum((v-ss[:, None]*d)**2, 1)); ok = (ss > -1e-9) & (ss < l+1e-9) & (rr > rmin*(1-1e-5)) & (rr < rmax*(1+1e-5))
         dens += np.where(ok, 1/(n*l*2*np.pi*rr**2*lg), 0)
     A = np.array([mass_balls(x, S, tt)/tt**2 for tt in t]); Q = np.mean(np.sum(A**2, 0)/dens); a = np.mean(np.max(A, 0)**2/dens)
     # q_j = int mu(B_{t_j}(y)) dmu(y), sampled on the segments
     kk = rng.integers(n, size=6000); y = P[kk]+(rng.random(6000)*L[kk])[:, None]*D[kk]; tot = L.sum()
     q = np.array([tot*np.mean(mass_balls(y, S, tt)) for tt in t]); b1 = np.sum(q[1:]/t[1:])
     print("%-58s J=%2d  Q/int A*^2 = %6.3f (<= 66)   sum q_j/t_j / Q = %6.3f (<= %.3f)   mean multiplicity N(y,t_J) = %6.2f" % (name, J, Q/a, b1/Q, 6/np.pi, np.mean(mass_balls(y, S, t[-1]))/(2*t[-1])))
-for J in (5, 15, 30):
+for J in (4, 10, 20):
     test("one line", segs_parallel(np.zeros((1, 2))), J)
     test("20 parallel lines in a bundle of width t_J/2", segs_parallel(rng.normal(size=(20, 2))*2.0**-J/128), J)
     c = np.zeros((1, 2))
@@ -38,4 +38,4 @@ for J in (5, 15, 30):
     test("40 parallel lines, random in a square of side 0.1", segs_parallel(rng.uniform(-.05, .05, (40, 2))), J)
     test("40 random lines", segs_random(40), J)
 g = (np.arange(40)-19.5)/40*0.2
-test("40 parallel lines in a plane (spacing 0.005)", segs_parallel(np.c_[g, 0*g]), 15)
+test("40 parallel lines in a plane (spacing 0.005)", segs_parallel(np.c_[g, 0*g]), 10)

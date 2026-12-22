@@ -1,3 +1,11 @@
 one winding r=.1         eps 0.0400 K0   6.448 E    5.238 int V/K0  0.144 int|grad|u||^2/K0  0.368 B/K0  0.752 int V/(pi/2 #vort)  0.592 #vort 1 heights [0.044] t      3
 one winding r=.1         eps 0.0200 K0   6.439 E    6.891 int V/K0  0.201 int|grad|u||^2/K0  0.323 B/K0  0.820 int V/(pi/2 #vort)  0.826 #vort 1 heights [0.041] t      6
 one winding r=.1         eps 0.0100 K0   6.437 E    8.933 int V/K0  0.237 int|grad|u||^2/K0  0.272 B/K0  0.859 int V/(pi/2 #vort)  0.971 #vort 1 heights [0.033] t     25
+one winding r=.1         eps 0.0050 K0   6.436 E   11.120 int V/K0  0.243 int|grad|u||^2/K0  0.272 B/K0  0.837 int V/(pi/2 #vort)  0.994 #vort 1 heights [0.034] t    222
+dipole r=.1 dist .5      eps 0.0400 K0  11.123 E   10.511 int V/K0  0.177 int|grad|u||^2/K0  0.408 B/K0  0.839 int V/(pi/2 #vort)  0.625 #vort 2 heights [0.056 0.056] t    226
+dipole r=.1 dist .5      eps 0.0200 K0  11.108 E   13.906 int V/K0  0.240 int|grad|u||^2/K0  0.350 B/K0  0.922 int V/(pi/2 #vort)  0.848 #vort 2 heights [0.041 0.041] t    232
+dipole r=.1 dist .5      eps 0.0100 K0  11.104 E   18.032 int V/K0  0.276 int|grad|u||^2/K0  0.311 B/K0  0.965 int V/(pi/2 #vort)  0.976 #vort 2 heights [0.036 0.036] t    273
+dipole r=.1 dist .5      eps 0.0050 K0  11.103 E   22.400 int V/K0  0.281 int|grad|u||^2/K0  0.306 B/K0  0.940 int V/(pi/2 #vort)  0.994 #vort 2 heights [0.037 0.037] t    553
+g = exp(i 4 pi x)        eps 0.0400 K0  27.184 E   25.545 int V/K0  0.175 int|grad|u||^2/K0  0.368 B/K0  0.890 int V/(pi/2 #vort)  0.757 #vort 4 heights [0.056 0.056 0.056 0.056] t    557
+g = exp(i 4 pi x)        eps 0.0200 K0  27.146 E   33.572 int V/K0  0.220 int|grad|u||^2/K0  0.293 B/K0  0.945 int V/(pi/2 #vort)  0.951 #vort 4 heights [0.047 0.047 0.047 0.047] t    558
+g = exp(i 4 pi x)        eps 0.0100 K0  27.136 E   42.480 int V/K0  0.233 int|grad|u||^2/K0  0.255 B/K0  0.935 int V/(pi/2 #vort)  1.005 #vort 4 heights [0.042 0.042 0.042 0.042] t    577

@@ -1,0 +1,18 @@
+Poincare identity, N = 2 : True
+Poincare identity, N = 3 : True
+Poincare identity, N = 4 : True
+(6.2): rhs - a b = square/2 : 0
+(3.2): |grad zeta|^2/4 + zeta a^2 - a^2 = 0
+Lemma 10 (d), power of i in the second term: -1/4
+scaling of (2.1): t^{1-N/q} t^{N/q} = t^ 1
+A1 (i): t^{-1} t^{(q-N)/q} = t^ -N/q  should be -N/q : True
+A1 (ii): int A_j^2: t^ 2 - N ; int A_i A_j summed over j: t^ 2 - N
+Lemma 11: |grad f|_1^2/|B| : eps^ N - 2 ; count M eps^{N-2}; {D<2^j0 eps}: eps^{-2} M eps^N = M eps^ N - 2
+(D2): eps^{2-p} 2^{-(p-2)i}: exponent of 2^i eps in sup|grad u|^{p-2}: 2 - p
+N=2: q=3/2, q(N-1)=3/2 < N: True, 1<q<2: True, C_7=25/3
+N=3: q=5/4, q(N-1)=5/2 < N: True, 1<q<2: True, C_7=63/5
+N=4: q=7/6, q(N-1)=7/2 < N: True, 1<q<2: True, C_7=117/7
+N=5: q=9/8, q(N-1)=9/2 < N: True, 1<q<2: True, C_7=187/9
+N=6: q=11/10, q(N-1)=11/2 < N: True, 1<q<2: True, C_7=273/11
+N=7: q=13/12, q(N-1)=13/2 < N: True, 1<q<2: True, C_7=375/13
+N=8: q=15/14, q(N-1)=15/2 < N: True, 1<q<2: True, C_7=493/15

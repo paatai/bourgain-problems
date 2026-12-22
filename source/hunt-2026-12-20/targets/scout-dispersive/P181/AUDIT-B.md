@@ -117,7 +117,7 @@ Proposition 9 and Theorem C hold as stated.
 
 ## 4. Computations
 
-(a) Rerun of the author's scripts: see the end of this section.
+(a) Rerun of the author's scripts `checks.py`, `optF.py`, `profile.py` in a temporary folder: output identical to the `.out` files (`audit/B/b5_rerun_author_scripts.txt`). `strip_test.py` (18:13-18:22 UTC, not part of the frozen object) was read, not rerun; its output is consistent with (3.2) and (4.1).
 
 (b) `audit/B/b1_constants.py`, output `b1_constants.txt` (sympy and direct evaluation). The constant of (4e) is 6/pi^2 + 3/8 = 0.9829271 exactly in the limit eta -> 0; admissible positive values of eta, th, dl keep the whole main factor at 0.986-0.988 < 1. The counting J+1 >= k/8 holds for all k >= 109 in A1.
 
@@ -131,8 +131,9 @@ Proposition 9 and Theorem C hold as stated.
 
 The average energy off the core minus (pi/2) int rho|grad W|^2 log(1/kap) converges when kap -> 0 (63.674, 76.648, 169.950). So the slope is exactly the one of Lemma 3.2, it is below the main term of (3.2), and there is no hidden logarithm.
 
-(d) `audit/B/b3_strip.py`, outputs `b3_*.txt`. Numerical minimizers in the translation invariant case (cross-section: periodic strip of length 1 and height 1/2, eps from 1/32 to 1/256), started from the comparison map v_a of Step 2. Results are listed in section 4a as they arrive.
+(d) `audit/B/b4_wolff.py`, output `b4_wolff.txt`. The inequality of A1 (b) for length measures on straight segments in R^3 (one line; a bundle of 20 lines; a hierarchical bundle of 32 lines; 40 parallel lines at random; 40 lines in random directions; 40 lines in a plane), J = 4, 10, 20. Q / int A^{*2} lies between 1.50 and 1.99 (proved: <= 66), and (sum_j q_j/t_j)/Q between 0.12 and 0.31 (proved: <= 6/pi). No dependence on J. For one line the second ratio is (J+1)/(pi (J+2)); the program gives this.
 
+(e) `audit/B/b3_strip.py`, outputs `b3_*.txt`. Numerical minimizers in the translation invariant case. STRIP-TABLE-PLACEHOLDER
 
 ## 5. Quoted theorems
 
@@ -168,7 +169,7 @@ A1 uses from [BOS] only Theorem 1.1 (trivial range of E), Proposition 2.3, Propo
 10. eps near 1, eps near eps_0: trivial, checked.
 11. Consistency with what was known: for every g the logarithmic mean of int_G V_eps(u_eps) tends to (pi/2) L_G(g) (Corollary C of [OP4], from [BBM, Theorem 6]), and L_G(g) <= C ||g||^2. The Main Theorem is compatible with it, also in the linear dependence on ||g||^2.
 12. Dimension 2. Both proofs carry over (translation invariant configurations are a special case of dimension 3 per unit length; A1 needs only other powers of t_j). For fixed g the bound of the potential in dimension 2 is known (Struwe 1993/94, del Pino and Felmer 1998, Laurain and Petrides 2024 for H^{1/2} data). So the analogue of Theorem B in dimension 2 is true, not false.
-13. Numerical minimizers in the translation invariant case: section 4 (d).
+13. Numerical minimizers in the translation invariant case: section 4 (e).
 
 No counterexample and no tension was found.
 
@@ -177,7 +178,9 @@ No counterexample and no tension was found.
 Searches on 22 December 2026: web searches for the open problem, for Theorem B and for Theorem C; the lists of papers that cite [BBM] (127) and [BOS] (20) in Semantic Scholar (all titles read).
 
 - No later answer to OP 4 was found, and no statement like Theorem B or Theorem C.
-- [BOS] 2005: interior bound with the factor log(2+E/k), global bound with the weight |1+log dist|^{-1} (Corollary 1.4). Removing the logarithm "for suitable energy ranges" is mentioned there as plausible (p. 323).
+- What was known about OP 4 itself. For fixed g one has E <= C_g log(1/eps), so [BOS, Theorem 1.1 and Proposition 1.3; (3.13) in Remark 3.3] already bound |u_eps| in H^1(K) for every compact K in G. [BOS, Corollary 1.4] is a global bound with the weight |1+log dist(x,dG)|^{-1}. [BBM, (6.11), p. 63] give int_G |grad|u_eps||^p -> 0 for p < 2. So the open part was the layer at the boundary. The paper has to say this. (I read these places in both papers; the literature worker reports the same.)
+- For general g the ratio E(B_r)/(r log(r/eps)) is not bounded in balls close to dG. Theorem B together with [BOS, Theorem 1.1] would therefore leave a factor log(2+E/k) in the sum over the Whitney balls; Theorem C removes it. [BOS, p. 323] call this removal "tempting to believe" in suitable energy ranges.
+- Dimension 2: for smooth data and minimizers the bound of int |grad|u_eps||^2 is due to Bethuel, Brezis and Helein (book of 1994, Section IX.3; quoted from the literature worker, I did not open the book).
 - Canevari, Fu and Wang, arXiv:2606.27691 (preprint, June 2026): bound of the potential up to the boundary for minimizers, but for vacuum manifolds with finite fundamental group (S^1 is excluded), data with finitely many singular points and strongly convex domains. For S^1 they cite [BOS] (interior). Same hypothesis on the fundamental group in arXiv:2605.04442.
 - Ignat, Nguyen, Slastikov and Zarnescu, arXiv:2606.04615: maximum principle |u| <= 1 and gradient estimates for S^{N-1}-valued limits. It is not an H^1 bound of the modulus for data with singularities.
 - Sandier 2001: O(1) energy bounds for special data on strictly convex domains (already on the sheet). Dos Santos 2012, Contreras and Jerrard 2017, Roman, Sandier and Serfaty: energy expansions for special configurations or with magnetic field.

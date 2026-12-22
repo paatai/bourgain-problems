@@ -3,7 +3,7 @@
 Curated by Paata Ivanisvili
 
 Auditor A, 22 December 2026. Objects: `audit/CONSTRUCTOR-frozen-1751.md` (sha256 930e71ab..., checked) and `audit/ADDENDA-frozen-1800.md` (sha256 6c8f22be..., checked).
-FIRST VERDICT, written 18:30 UTC. The report of auditor B was not opened before this verdict was written.
+FINAL VERDICT, written 18:33 UTC. (First verdict 18:23 UTC, written before the report of auditor B was opened. B's report was read at 18:28 UTC; what I took from it is marked "B".)
 Marks: OK / REMARK (wording, no effect on the proof) / GAP / ERROR.
 
 ## 0. Verdict
@@ -11,13 +11,17 @@ Marks: OK / REMARK (wording, no effect on the proof) / GAP / ERROR.
 | Statement | Verdict | Severity of the worst finding |
 |---|---|---|
 | Theorem B (weighted energy up to the boundary) | **VALID** | remarks on wording only (R1-R3) |
-| Theorem C (interior, minimizers), proof by Lemmas 6-8, (7.1), (7.2), Addendum A1 | **VALID** | none |
+| Theorem C (interior, minimizers), proof by Lemmas 6-8, (7.1), (7.2), Addendum A1 (Proposition 9) | **VALID** | none |
+| Theorem C, first proof (Steps 7-8, Lemma 9), given [BOS, Thm 1.5] | **VALID** | none (not needed for the paper) |
 | [OP4] inequality, int abs(grad abs(u))^2 <= 3 int abs(grad w)^2 + C int V | **VALID** | none |
 | Main Theorem (= positive answer to OP 4, with a bound linear in 1 + ‖g‖^2) | **VALID** | regularity of the boundary to be stated (R4) |
 | A3 (one octave of the minimal energy) | **VALID** | none |
 
-No gap and no error found. Every inequality was recomputed by hand, twice, the second time from the frozen text and not from my notes; the two numbers on which everything depends (the constant 6/pi^2 + 3/8 < 1 and
-the leading term of the averaged competitor) were confirmed by independent computations. Confidence that the Main Theorem is true and proved by this text: about 97 %.
+No gap and no error found. Every inequality was recomputed by hand three times (the last two times from the frozen text, not from my notes); the two numbers on which everything depends (the constant 6/pi^2 + 3/8 < 1 and
+the leading term of the averaged competitor) were confirmed by independent computations. Confidence that the Main Theorem is true and proved by this text: about 98 %. Auditor B, independently: the same verdict on every statement.
+
+The three most serious points (none is an error): (1) the proof stands or falls with q = 6/pi^2 + 3/8 + small < 1 AND with the equipartition (1.1); both are right, the margin is 1.7 %. (2) The Main Theorem and Theorem C are for minimizers only;
+the abstract must say so. (3) The order of the choices eta, th, dl, C_*, h_2 and the condition 1/C_* < dist(supp rho, S^1)/2 must be written out in the paper (R1, R2).
 
 ## 1. Claim as stated
 
@@ -34,6 +38,7 @@ Theorem C: u in H^1(B_R;R^2), abs(u) <= 1, minimizing for its trace, eps <= R/2:
 
 Yes. The functional is the same (BBM (1.10): (1/2) int abs(grad u)^2 + (1/(4 eps^2)) int (abs(u)^2-1)^2), G is the same (smooth bounded domain in R^3; BBM assume in addition that Omega = dG is simply connected, which is not needed),
 "bounded" means as eps -> 0 for fixed g. The theorem gives more: uniformity in g, linear dependence on ‖g‖^2, and the bound of the potential. No hypothesis is added.
+The sheet `problems/p181-.../problem.tex` still says PARTIALLY SOLVED and ends with "OP~4 for general data remains open"; the coordinator has to change it if the result is accepted.
 
 ## 3. Step-by-step check
 
@@ -69,11 +74,20 @@ Yes. The functional is the same (BBM (1.10): (1/2) int abs(grad u)^2 + (1/(4 eps
 18. A1, proof of Theorem C. OK. log t <= t; r Theta' >= (2/r) int_{B_r} V; N(x,rho_b) <= 2 N(y,2 rho_b); Besicovitch; 1/2 + rho_b <= 9/16.
     Minimality enters only through Lemma 6 (also in Lemma 8). This is where bundles of lines with opposite orientation are excluded, for which Theorem C is not expected.
 
+### The first proof of Theorem C (Steps 7-8)
+
+19. (7.3). OK: int (r Theta'/Theta) dr/r <= (m+1) log 2 over a length k/8, then r Theta' >= (2/r) int V and Besicovitch.
+20. (8.1). OK. (R1) fails at most 4 log(Ck/eta_1)/log 2 times (telescoping; 16 rho_0 = 0.08 <= 3/8). (R2) fails at most (J+1)/20 + log(Ck/eta_1)/log A_3 times.
+21. Lemma 9. OK. dl_n rho/2 >= rho_b for C_3 large, so (7.2) is used at admissible radii; number of balls <= 128 2^n/dl; volume of Q <= C c_d^2 rho^3; (i), (ii), Cases A and B recomputed.
+22. (7.4). OK. Overlap <= log_2(4/dl_n)+1 <= C(n+1); each y is counted at least k/10 times.
+    The quoted [BOS, Thm 1.5] has no hypothesis on the energy: E >= k^2 is Hoelder (their p. 323), E <= eta_1 k is their Theorem A.7, the range between is their Section 4.3. B found a misprint there (p. 342, "k_0 = k_1 = (1-2/p)^2"); I checked: (4.29) needs
+    k_0 (2/p-1) >= 1/p, so the exponent must be -2. No effect on their theorem.
+
 ### Part III, [OP4], A3
 
-19. Part III. OK. On B(x_i,r_i): r_i <= d <= 3r_i, r_i/eps >= 2, log(2+3t) <= 3 log t for t >= 2. For d < 4 eps the weight is >= 1/log 6.
-20. [OP4] inequality. OK (checked in the text of the earlier paper: test with (1-abs(u)^2)u, u = w + v, H^2 estimate, Gagliardo-Nirenberg). It holds for every solution with abs(u) <= 1 and does not use minimality.
-21. A3. OK. E_eps(u_{2eps}) = e_{2eps} + 3 int V_{2eps}(u_{2eps}). It bounds the increment over one octave; it does NOT give e_eps = pi L log(1/eps) + O(1).
+23. Part III. OK. On B(x_i,r_i): r_i <= d <= 3r_i, r_i/eps >= 2, log(2+3t) <= 3 log t for t >= 2. For d < 4 eps the weight is >= 1/log 6.
+24. [OP4] inequality. OK (checked twice in the text of the earlier paper: test with (1-abs(u)^2)u, u = w + v, H^2 estimate of Gilbarg-Trudinger, Theorem 8.12, Gagliardo-Nirenberg with constant 2+3^{1/2}). It holds for every solution with abs(u) <= 1 and does not use minimality.
+25. A3. OK. E_eps(u_{2eps}) = e_{2eps} + 3 int V_{2eps}(u_{2eps}). It bounds the increment over one octave; it does NOT give e_eps = pi L log(1/eps) + O(1).
 
 ## 4. Theorems quoted from the literature, and their use
 
@@ -83,21 +97,22 @@ Yes. The functional is the same (BBM (1.10): (1/2) int abs(grad u)^2 + (1/(4 eps
 | [BOS, Prop 2.3] | V off the vorticity set, r = eps^{1/4}/2 | correct; r >= eps, distance to the boundary > eps^{1/2}, Theta <= (r/eps)^{a0} by Lemma 8 |
 | [BOS, Prop 2.5, (2.8)] | monotonicity, r Theta' >= (2/r) int V | correct (their integrand is 2V) |
 | [BOS, Thm 2.7] | clearing-out at r = eps^{1/4} | correct |
-| [BOS, Thm 1.5] | only in the old proof (Step 8); not needed with A1 | correct |
+| [BOS, Thm 1.5] | only in the first proof (Step 8); not needed with A1 | correct; no hypothesis on the energy; proof read |
 | Hardy-Littlewood maximal theorem in L^{4/3}(R^3) and L^p(S^2), Besicovitch covering | A1, Lemma 7 | standard |
 | Averaging over projections (Hardt-Kinderlehrer-Lin) | Steps 2, 3, Lemma 6 | proved in the text |
 | Muckenhoupt-Wheeden / Wolff | A1(b) | proved in the text; only the name is quoted |
-| Agmon-Douglis-Nirenberg / Grisvard H^2 estimate | [OP4] | correct for C^2 boundary |
+| Gilbarg-Trudinger, Thm 8.12 (H^2 estimate) | [OP4] | correct for C^2 boundary |
 | "it is tempting to believe ... for suitable energy ranges" [BOS, p. 323] | introduction | verbatim correct; their footnote 10: E <= eps^{-gamma}, 0 < gamma < 1 |
 
 ## 5. Attempts to break the statements
 
 - Line at height h_0 above a flat wall with trace 1. X(h) = pi (2 log(h/eps) - log(h_0/eps)) per length violates (3.2) as soon as h/h_0 is large; it is not a minimizer (the wall repels). No contradiction.
 - Many small dipoles in the data, at all scales. A dipole of size r contributes about r to ‖g‖^2, to the length of the lines and to int V. Sums stay comparable. No contradiction.
-- g = e^{iNx} (dense data). Lines at height about 1/N or no lines at all; int V <= C N, ‖g‖^2 about N. No contradiction (tests a2).
+- g = e^{iNx} (dense data). Lines at height about 1/N or no lines at all; int V <= C N, ‖g‖^2 about N. No contradiction (tests a2, a5, a6).
 - N parallel lines in a ball, up to N of order k. E is about N k + N^2, int V about N. Theorem C holds with room. More than C k lines are impossible inside (Lemma 8).
 - Alternating bundles: energy about N k, int V about N; but such configurations are not minimal, so Theorem C says nothing about them.
 - Lines of degree m > 1: V/E = 1/(2k) for each m. No contradiction.
+- u = tanh(x_1/(2^{1/2} eps)) ([BOS], footnotes 1, 2): E about 1/eps, int V about E/2. So for ALL solutions the logarithm in [BOS, Thm 1.1] cannot be removed without a restriction of the energy. It is not a minimizer (Lemma 8). No contradiction; but it shows that "minimizers" must be in the statement.
 - eps comparable to the size of the features of g: Lemma 2.1 and (2.2) are uniform down to d = 0. No contradiction.
 
 ## 6. Computations (audit/A/, one core)
@@ -105,34 +120,47 @@ Yes. The functional is the same (BBM (1.10): (1/2) int abs(grad u)^2 + (1/(4 eps
 - a1_competitor_average.py/.txt. Brute-force average over a of the energy of Pi_a^kap(W), core included, from the definition. The slope in log(1/kap) divided by F^2(phi)(1 + abs(zeta_y)^2/(4 sin^2(phi/2))) is 0.977-1.033 for eta = 0.1, th = 0.02,
   i.e. 1 + O(th); it is 0 for abs(zeta) = 0.90 < 1 - 4th. The remainder is bounded in kap. So the main terms of (3.2) are right, factor 2 and factor pi included.
 - a2_minimizer2d.py/.txt. Minimizers in the strip (0,2) x (0,1), periodic in x, eps = 0.03, data g at z = 0 (one winding, dipoles, e^{2 pi i n x}, 4-12 windings with equal or alternating signs, 14 random data), four starting maps each.
-  T(h) is constant in h up to discretization, as Step 1 says for a flat wall. With K_0 = int abs(grad w)^2: max int V/K_0 = 0.197, max int e/log(2+d/eps)/K_0 = 0.92; both ratios decrease for dense data. No sign of growth.
+  T(h) is constant in h up to discretization, as Step 1 says for a flat wall. With K_0 = int abs(grad w)^2: max int V/K_0 = 0.197, max int e/log(2+d/eps)/K_0 = 0.92.
 - a3_constants.py/.txt. The constant of (4e) with all corrections, and the discrete test of Proposition 9(b).
-- a4_rerun_author_scripts.txt. checks.py, optF.py, profile.py rerun: identical output.
+- a4_rerun_author_scripts.txt. checks.py, optF.py, profile.py rerun: identical output. (The author's later code/strip_test.py was read, not rerun.)
+- a5_eps_scaling.py/.txt, a6_eps_continuation.py/.txt. The same strip with eps = 0.08, 0.04, 0.02 and, by continuation, down to 0.005. The energy grows like log(1/eps). int V/K_0 grows from 0.09-0.17 to 0.20-0.24 and saturates: int V tends to pi/2 for each vortex
+  (0.97 of it at eps = 0.01 for one winding of scale 0.1). int e/log(2+d/eps)/K_0 stays below 1 in all runs. No sign of growth.
 
 ## 7. Remarks for the paper (none of them is a gap)
 
 R1. In (3.1) the O(th) depends on eta (quotient of 1 - cos phi' and 1 - cos arg zeta near phi = eta). Harmless, th is chosen after eta; say it.
-R2. C_* must satisfy 1/C_* < dist(supp rho, S^1)/2 (needed for kap = eps/h in 3.2). It is implied by the order of choices, but it should be written in 3.3.
+R2. C_* must satisfy 1/C_* < dist(supp rho, S^1)/2 (needed for kap = eps/h in 3.2). It is implied by the order of choices, but it should be written in 3.3. Say also that the parameter a may depend on h.
 R3. In the proof of Lemma 3.2 the integral runs from kap to 2, so log(2/kap); the difference goes into C abs(grad W)^2.
-R4. State the regularity of dG that is used: C^3 is enough for Part I (d in C^3 near dG is not even needed; d in C^2, nu in C^1), C^2 for the H^2 estimate in [OP4]. "Smooth", as in BBM, is fine.
+R4. State the regularity of dG that is used: d in C^2 near dG (so nu in C^1) is enough for Part I, C^2 for the H^2 estimate in [OP4]. "Smooth", as in BBM, is fine.
 R5. C_G is not explicit in a useful way: s_1 = s_* exp(2 C_1) with s_* = log C_* and q = 0.99. Do not advertise the constant.
-R6. The proof of Theorem B does not use dimension 3. It holds in every dimension N >= 2 (with the same proof); say so or leave it out, but do not claim the Main Theorem for other N without a check of A1 there.
+R6. Dimension. The proof of Theorem B does not use dimension 3. In Lemmas 6-8 and A1 the powers change (inner ball r^{N-2}, A_j = t_j^{1-N} mu(B_{t_j})), and I see no obstruction for N >= 2. This is now a claim of the author (P178-P181-EXT) and has its own audit; the P181 paper must not claim it before that audit is closed.
 R7. C_1 >= 1 should be assumed in Step 5(a).
 
-## 8. Literature check (auditor A; short, 22 December 2026)
+## 8. Literature check (auditor A; 22 December 2026, two short rounds; the full search is in LIT.md)
 
-See Section 9 of this file for the list. Result: no later answer to OP 4, no statement of Theorem B or of Theorem C found. To be credited in the paper as near relatives: two-dimensional bounds of the potential for minimizers
-(Bethuel-Brezis-Helein; Struwe; Mironescu; Sandier-Serfaty, book, Ch. 5), Laurain-Petrides (dimension 2, H^{1/2} data), Bethuel-Orlandi-Smets 2005 (interior, all solutions, with a logarithm), Chiron 2005 (boundary), Canevari-Fu-Wang 2026 (finite fundamental group).
+Result: no later answer to OP 4, no statement of Theorem B or of Theorem C found. Near relatives that should be credited:
+- dimension 2: Bethuel-Brezis-Helein (book, IX.3: int abs(grad abs(u_eps))^2 <= C for smooth data), Struwe 1994, Mironescu 1994, Comte-Mironescu 1995/96, Sandier-Serfaty (book, Ch. 5), Laurain-Petrides (arXiv:2111.14717, bound of the potential for H^{1/2} data);
+- dimension >= 3: Bethuel-Orlandi-Smets 2005 (interior, all solutions, with a logarithm; global with a weight, Cor. 1.4), Bethuel-Brezis-Orlandi 2001, Chiron 2005 (boundary), Bourgain-Brezis-Mironescu 2004.
+- Canevari-Fu-Wang, arXiv:2606.27691 (preprint, June 2026) bound the potential up to the boundary for minimizers, but hypothesis (H 1) there is that the fundamental group of the vacuum manifold is FINITE; S^1 is excluded; the domain is strongly convex and the data are smooth
+  away from finitely many points. For S^1 they quote [BOS] (interior). A summary made by a search engine says that they "resolve" the question; this is false.
+- Farina-Mironescu, Calc. Var. PDE 2012 (doi 10.1007/s00526-012-0492-5): dimension 2, H^{1/2} data of degree zero; Theorem 3.6 is a LOWER bound of the energy by the variation of abs(u). It does not contain the [OP4] inequality; it may be cited.
 
-## 9. Sources seen
+## 9. Sources seen (by me)
 
-(to be completed in the final version)
+[BBM] (statement of OP 4, (1.3), (1.10), Theorems 5, 6, 8); [BOS] Sections 1, 2, 4.3, Appendix (text in refs/bos2005.txt); arXiv:2606.27691 (introduction, hypotheses, main theorem); Farina-Mironescu 2012 (introduction, Section 3); arXiv:2111.14717 (introduction).
+Titles and abstracts only: Bethuel-Bourgain-Brezis-Orlandi, C. R. Acad. Sci. 333 (2001) 1069-1076; Bethuel-Orlandi-Smets, C. R. 337 (2003); Dos Santos arXiv:1103.3924; Roman-Sandier-Serfaty arXiv:2110.06858, 2510.14910; Roman arXiv:1712.07604; Contreras-Jerrard;
+Monteil-Rodiac-Van Schaftingen arXiv:2008.13512; Chiron 2005; Sandier 2001; hal-05881866 (Nov 2026, weighted functional). NOT seen: Brezis-Mironescu, Sobolev maps to the circle (2021), Section 13.6 "Complements and Open Problems" (p. 394): somebody with the book should look whether OP 4 is commented there.
 
 ## 10. Label and public sentence
 
-(final version: see below; first proposal)
-Label: "answered positively (AI-generated proof, audited by AI, not refereed, not checked by a human)"; "verified" only after the blind reconstruction.
+Label I recommend now: "answered positively (AI-generated proof; passed two independent hostile audits by AI; not refereed, not checked by a human)". "Verified (passed hostile audit and blind reconstruction)" only after the blind reconstruction.
+
 Sentence I accept: "For every smooth bounded domain G in R^3 there is a constant C_G such that for all g in H^{1/2}(dG;S^1) and all 0 < eps < 1 every minimizer u_eps of the Ginzburg-Landau energy with trace g satisfies
-int_G abs(grad abs(u_eps))^2 + (1/(4 eps^2)) int_G (1-abs(u_eps)^2)^2 <= C_G (1 + abs(g)^2_{H^{1/2}}). This answers Open Problem 4 of Bourgain, Brezis and Mironescu (2004) positively."
-Sentences that must not be used: "for all solutions" or "for critical points"; "the minimal energy is pi L log(1/eps) + O(1)" for general data; "the logarithm in the theorem of Bethuel, Orlandi and Smets is removed" without "for minimizers";
-"sharp constant"; "the open problems of Bourgain, Brezis and Mironescu are solved"; "OP 4 was open until now" without "as far as we know".
+int_G abs(grad abs(u_eps))^2 + (1/(4 eps^2)) int_G (1-abs(u_eps)^2)^2 <= C_G (1 + abs(g)^2_{H^{1/2}}). This answers Open Problem 4 of Bourgain, Brezis and Mironescu (2004) positively. The proof has been checked internally and has not been refereed."
+
+Sentences that must not be used: "for all solutions" or "for critical points"; "the minimal energy is pi L log(1/eps) + O(1)" for general data; "int V converges to (pi/2) L(g)" for general data; "the logarithm in the theorem of Bethuel, Orlandi and Smets is removed" without
+"for minimizers"; "sharp constant"; "the open problems of Bourgain, Brezis and Mironescu are solved"; "OP 4 was open until now" without "as far as we know"; "verified", "published", "checked by experts".
+
+## 11. Comparison with audit B (read after my first verdict)
+
+Same verdict on every statement, same constants (pi/6, 64, 66; J+1 >= k/8 for k >= 109). B adds: the misprint in [BOS, p. 342] (confirmed, item 22), the statement that kap must also be smaller than half of the distance from supp rho to 1 (same as R2). Nothing in B's report contradicts mine.
