@@ -2,6 +2,8 @@
 
 scout-dispersive, 22 December 2026. Status: complete proofs below, NOT yet audited.
 
+Correction, 22 December 2026, 11:27 UTC: the reference to condition (rho4) of Nazarov-Sodin was wrong in two places; it is in their Section 1.1.2, not 1.2.2. Both places are marked in square brackets. Nothing else was changed since the audited state (sha256 d3ea274fbe0b91f6645cb9e13c4a186b9dd084a471e3d50f93762280877273cc).
+
 ## 0. The question and the answer
 
 Bourgain (arXiv:1303.2881 = Israel J. Math. 201 (2014) 611-630, last section) explains how the random wave model (RWM) should be read for a single
@@ -186,7 +188,7 @@ Step 3 (identification). Almost surely n_R(F) = N(R;F) := number of connected co
 So dOmega is a finite union of compact connected C^2 hypersurfaces Gamma_1,...,Gamma_p, components of {F = 0} in B_R. By Jordan-Brouwer each Gamma_i has an interior and an exterior, and Omega lies in one of them. There is exactly one i with Omega in int(Gamma_i): if there were none, Omega together with the sets closure(int Gamma_i) would be a
 non-empty bounded open and closed subset of R^d; if Omega were in int(Gamma_1) and int(Gamma_2), then Gamma_2 in int(Gamma_1) and Gamma_1 in int(Gamma_2), while the connected unbounded set Gamma_1 u ext(Gamma_1), which does not meet Gamma_2, lies in ext(Gamma_2): a contradiction. Put out(Omega) = Gamma_i.
 The map out is injective (Omega contains the inner side of a neighbourhood of out(Omega)) and onto the set of components Gamma of {F = 0} in B_R: the nodal domain adjacent to Gamma from inside lies in int(Gamma), which is contained in B_R because the complement of B_R is connected and unbounded. This proves the claim.
-By Nazarov-Sodin (J. Math. Phys. Anal. Geom. 12 (2016), Theorem 1; conditions (rho1)-(rho4) hold for the uniform measure on S^{d-1}, see their Section 1.2.2 for (rho4)), E N(R;F)/|B_R| -> nu_d > 0 as R -> infty.                       (5.2)
+By Nazarov-Sodin (J. Math. Phys. Anal. Geom. 12 (2016), Theorem 1; conditions (rho1)-(rho4) hold for the uniform measure on S^{d-1}, see their Section 1.2.2 for (rho4) [correction of 22 December 2026: Section 1.1.2, not 1.2.2]), E N(R;F)/|B_R| -> nu_d > 0 as R -> infty.                       (5.2)
 
 Step 4 (lower bound). Let v(rho) = sigma(ball of radius rho) = |B_rho|(1+O(rho^2))/|S^d|. For a nodal domain Omega and p in Omega, {x: Omega in B(x,R/lambda)} is contained in B(p,R/lambda). Hence int n(f;x,R)dsigma(x) = sum_Omega sigma{x: Omega in B(x,R/lambda)} <= v(R/lambda)N(f), and by (5.1)
 liminf N(f_l)/l^d >= |S^d| E n_R(F)/|B_R| for every R; by (5.2) liminf N(f_l)/l^d >= |S^d|nu_d.
@@ -214,7 +216,7 @@ Read at the cited place (TeX sources and texts in targets/scout-dispersive/refs 
 - A. Sartori, On the universality of the Nazarov-Sodin constant, arXiv:2208.04208 (preprint): random non-Gaussian coefficients on S^2, expectation of the nodal count; its discussion mentions deterministic results only for T^2.
 - X. Han, Spherical harmonics and point configurations on the sphere, arXiv:2209.03403 (preprint): explicit quantum ergodic spherical harmonics as sums of Gaussian beams; no statement about local Gaussian statistics or nodal domains (text searched).
 - A. Garcia-Ruiz, arXiv:2305.14906 (preprint, v2 of October 2026): equivalence of two formulations of Berry's property; no example on the sphere. M. Ingremeau, A. Rivera, arXiv:2011.02943: evolved Lagrangian states, not eigenfunctions. M. Abert, N. Bergeron, E. Le Masson, arXiv:1810.05601: weak versions.
-- F. Nazarov, M. Sodin, arXiv:1507.02017 = J. Math. Phys. Anal. Geom. 12 (2016) 205-278, refereed: Theorem 1 with conditions (rho1)-(rho4), Sections 1.2.1-1.2.2. F. Nazarov, M. Sodin, arXiv:0706.2409 = Amer. J. Math. 131 (2009), refereed: random spherical harmonics on S^2.
+- F. Nazarov, M. Sodin, arXiv:1507.02017 = J. Math. Phys. Anal. Geom. 12 (2016) 205-278, refereed: Theorem 1 with conditions (rho1)-(rho4), Sections 1.2.1-1.2.2 [correction of 22 December 2026: Section 1.1, with 1.1.1 for (rho1)-(rho3) and 1.1.2 for (rho4)]. F. Nazarov, M. Sodin, arXiv:0706.2409 = Amer. J. Math. 131 (2009), refereed: random spherical harmonics on S^2.
 - G. Szego, Orthogonal Polynomials, Theorem 8.21.13 and (4.9.19) (OCR text of the book read at Theorem 8.21.13).
 Standard facts used without a page reference: Faber-Krahn on spheres, Bulinskaya's lemma, Jordan-Brouwer, Funk-Hecke, Bezout's inequality, Sard, interior elliptic estimates.
 

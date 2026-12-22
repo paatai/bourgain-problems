@@ -1,0 +1,544 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Explicit sums of zonal harmonics and the random wave model on round spheres},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sep}{sep}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\inn}{int}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\Av}{Av}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Zonal sums and the random wave model]{Explicit sums of zonal harmonics and\\ the random wave model on round spheres}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 58J50, 33C55; Secondary 35P20, 58J51, 60G15}
+\keywords{random wave model, spherical harmonics, zonal harmonics, nodal domains, local weak limits, equidistribution}
+
+\begin{abstract}
+In 2014 Bourgain showed that certain eigenfunctions of the flat torus follow the random wave model in a deterministic sense, and he remarked that he knew no other examples. We give explicit examples on the round sphere $S^d$ for every $d\ge2$. They are sums of $N(l)$ zonal harmonics of degree $l$, where $N(l)$ grows more slowly than any power of $l$ and the poles are not too close to each other. Under these assumptions the random wave model holds if and only if the poles, together with their antipodes and with the squares of the coefficients as weights, become equidistributed. We also show that every sequence of eigenfunctions on a closed manifold $M$ of dimension $d\ge2$ that satisfies the random wave model has $(|M|\,\nu_d+o(1))\lambda^d$ nodal domains, where $\lambda^2\to\infty$ is the eigenvalue and $\nu_d$ is the constant of Nazarov and Sodin; the lower bound is due to Ingremeau. Our examples use the large multiplicity of the eigenvalues of the sphere, and they are Gaussian only at typical points. We prove nothing about the arithmetic hyperbolic case that Bourgain mentions, about chaotic systems, or about typical eigenfunctions. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $f$ be a real eigenfunction of the Laplacian on a compact Riemannian manifold $M$, $-\Delta f=\lambda^2f$, with large $\lambda$. According to the random wave model (RWM), which goes back to Berry, $f$ should look on the scale $1/\lambda$ like a Gaussian random function whose spectral measure is uniform on the unit sphere, if the geodesic flow of $M$ is chaotic. Bourgain \cite{Bo14} studied deterministic versions of this statement. For a point $x$ of a surface $M$ he considers the function $\vphi_x(y)=f(\exp_x(\lambda^{-1}I_xy))$, $y\in\R^2$, where $I_x\colon\R^2\to T_xM$ is a linear isometry. If $x$ is chosen at random in $M$, then $\vphi_x$ is a random function, and its law can be compared with the Gaussian law. Bourgain showed that the two laws are close for suitable eigenfunctions of the flat torus $\T^2$, and that the number of their nodal domains is asymptotic to a constant of the Gaussian model times $\lambda^2$ \cite[Theorem~4]{Bo14}. In the last section (Section~5 of the arXiv version, which we quote) he explains how the method might be used on real analytic compact manifolds. He writes:
+
+\begin{quote}\small
+But we preferred to follow the procedure adopted earlier because it is more explicit and, in any case, we do not have examples at this point, other than the flat torus, where the RWM may be implemented deterministically.
+
+This discussion may however be of interest in the (arithmetic) hyperbolic case. (See [G-R-S] for some remarkable new results on nodal domains in this setting).
+
+Basically, the required behavior of the $(J_x)_{x\in M}$ may here in some sense be seen as a far generalization of the Gaussian distribution conjecture of the eigenfunctions.
+\end{quote}
+
+\noindent Here $J_x$ is the vector of the Taylor coefficients of $\vphi_x$ at $0$ up to a certain order. This is a remark and not a formally stated problem. We read it as the question whether the RWM can be implemented deterministically on manifolds that are not flat. Abert, Bergeron and Le Masson \cite[Problem~2]{ABL22} later asked explicitly whether a given compact manifold has a sequence of eigenfunctions with the Gaussian local limit. In this literal form we answer the question for round spheres: on $S^d$, for every $d\ge2$, there are explicit sequences of eigenfunctions that satisfy the RWM. They are constructed for this purpose. The arithmetic hyperbolic case remains open (Section~\ref{subsec:notcovered}).
+
+\subsection{Results}\label{subsec:results}
+Let $M$ be a closed Riemannian manifold of dimension $d\ge2$, $|M|$ its volume and $\sigma$ its normalized volume measure. For every $x\in M$ we fix a linear isometry $e_x\colon\R^d\to T_xM$ that depends measurably on $x$. For a function $f$ on $M$ and a number $\lambda>0$, given by the context, let
+\[
+f^x(z)=f\bigl(\exp_x(\lambda^{-1}e_xz)\bigr),\qquad z\in\R^d .
+\]
+Let $F$ be the real centred stationary Gaussian field on $\R^d$ with
+\begin{equation}\label{eq:cov}
+\EE F(z)F(z')=\gamma(z-z'),\qquad\gamma(z)=\int_{S^{d-1}}\cos\langle z,\omega\rangle\,d\omega ,
+\end{equation}
+where $d\omega$ is the normalized measure on $S^{d-1}$. For $d=2$ we have $\gamma(z)=J_0(|z|)$. The field $F$ is smooth and satisfies $\Delta F+F=0$. Let $B_R=\{z\in\R^d:|z|<R\}$.
+
+Let $f_n$ be real eigenfunctions on $M$, $-\Delta f_n=\lambda_n^2f_n$, with $\lambda_n\to\infty$. We say that the sequence \emph{satisfies the RWM} if for all $k\ge0$ and $R>0$, for every bounded continuous $G\colon C^k(\overline{B_R})\to\R$ and every $w\in L^1(\sigma)$,
+\begin{equation}\label{eq:RWM}
+\int_Mw(x)\,G(f_n^x)\,d\sigma(x)\longrightarrow\EE\,G(F)\int_Mw\,d\sigma\qquad(n\to\infty),
+\end{equation}
+where $f_n^x$ is formed with $\lambda=\lambda_n$. In other words, for every measurable $U\subset M$ with $\sigma(U)>0$ the law of $f_n^x$, where $x$ is uniformly distributed in $U$, converges to the law of $F$. This is the conclusion of Berry's conjecture in the formulation of Ingremeau \cite{In21}, who considers domains in $\R^d$ and flat tori; for closed manifolds see \cite[Conjecture~1]{ABL22} and \cite[Definition~3.3 and Theorem~1.1]{GR26}. It implies the property that Bourgain asks for, which concerns the case $w=1$. The choice of the isometries $e_x$ does not matter, as long as it does not depend on $n$ (Lemma~\ref{lem:tight}(iii)).
+
+Now let $S^d$ be the unit sphere in $\R^{d+1}$ and $\dist$ the geodesic distance. Let $\cH_l$ be the space of real spherical harmonics of degree $l$ on $S^d$, that is, of the eigenfunctions with $-\Delta f=l(l+d-1)f$, and let $M_l=\dim\cH_l$. Let $p_l$ be the Gegenbauer polynomial $C_l^{((d-1)/2)}$, normalized by $p_l(1)=1$. Then $x\mapsto p_l(\langle x,y\rangle)$ is the \emph{zonal harmonic} of degree $l$ with pole $y$. For $d=2$ this is the Legendre polynomial $P_l$, and $M_l=2l+1$. For $f\in\cH_l$ we always use $\lambda=\lambda_l=l+\frac{d-1}2$. This is not exactly the square root of the eigenvalue, but the quotient of the two numbers tends to $1$, and this does not change the notion of the RWM. For points $y_1,\dots,y_N\in S^d$ let $\sep(y_1,\dots,y_N)$ be the minimum of $1$ and of the numbers $\dist(y_i,y_j)$ and $\dist(y_i,-y_j)$ with $i<j$. Let $\delta_y$ be the point mass at $y$.
+
+\begin{theorem}\label{thm:main}
+For every $l$ in an infinite set of positive integers let $y_1,\dots,y_N$ be points of $S^d$, where $N=N(l)$ and $y_j=y_j(l)$, with $\rho_l=\sep(y_1,\dots,y_N)>0$, and let $c_1,\dots,c_N$ be real numbers with $\sum_jc_j^2=1$. Let
+\begin{equation}\label{eq:psi}
+\psi_l(x)=M_l^{1/2}\sum_{j=1}^Nc_j\,p_l(\langle x,y_j\rangle),\qquad x\in S^d .
+\end{equation}
+Suppose that, as $l\to\infty$,
+\begin{equation*}
+\text{\rm(S1)}\ \ \log N(l)=o(\log l)\qquad\text{and}\qquad\text{\rm(S2)}\ \ \log\frac1{\rho_l}=o(\log l).
+\end{equation*}
+Then the following conditions are equivalent.
+\begin{enumerate}
+\item[(i)] The sequence $\psi_l$ satisfies the RWM.
+\item[(ii)] If $x$ is uniformly distributed in $S^d$, then $\psi_l(x)$ converges in law to a standard normal variable.
+\item[(iii)] The pairs $\pm y_j$ with the weights $c_j^2$ become equidistributed, that is,
+\begin{equation*}
+\text{\rm(E)}\qquad\frac12\sum_{j=1}^Nc_j^2\,(\delta_{y_j}+\delta_{-y_j})\longrightarrow\sigma\quad\text{weakly}.
+\end{equation*}
+\end{enumerate}
+If they hold, then also $\int w\,\psi_l^2\,d\sigma\to\int w\,d\sigma$ for every $w\in C(S^d)$.
+\end{theorem}
+
+Let $\cN(f)$ be the number of nodal domains of $f$, that is, of connected components of $\{f\ne0\}$.
+
+\begin{theorem}\label{thm:nodal}
+Let $M$ be a closed Riemannian manifold of dimension $d\ge2$, and let $f_n$ be a sequence of eigenfunctions, $-\Delta f_n=\lambda_n^2f_n$ with $\lambda_n\to\infty$, that satisfies the RWM. Then
+\[
+\frac{\cN(f_n)}{\lambda_n^d}\longrightarrow|M|\,\nu_d\qquad(n\to\infty),
+\]
+where $\nu_d>0$ is the Nazarov--Sodin constant of $F$, that is, the limit as $R\to\infty$ of $\EE\bigl[$number of components of $\{F=0\}$ contained in $B_R\bigr]/|B_R|$.
+\end{theorem}
+
+The lower bound is due to Ingremeau, who also has the upper bound for $d=2$ under an additional assumption (Section~\ref{subsec:known}). For the functions of Theorem~\ref{thm:main} we get $\cN(\psi_l)/l^d\to|S^d|\,\nu_d$ if (E) holds. Here is a concrete example, where $\{a\}$ denotes the fractional part of $a$.
+
+\begin{corollary}\label{cor:explicit}
+Let $d=2$, and for $j=1,2,\dots$ let
+\[
+t_j=2\{j\sqrt3\}-1,\qquad y_j=\Bigl(\sqrt{1-t_j^2}\,\cos(2\pi j\sqrt2),\ \sqrt{1-t_j^2}\,\sin(2\pi j\sqrt2),\ t_j\Bigr)\in S^2 .
+\]
+Let $N(l)\to\infty$ be integers with $\log N(l)=o(\log l)$, for example $N(l)=\lfloor(\log l)^2\rfloor$ for $l\ge3$. Then the spherical harmonics
+\[
+\psi_l(x)=\Bigl(\frac{2l+1}{N(l)}\Bigr)^{1/2}\sum_{j=1}^{N(l)}P_l(\langle x,y_j\rangle)
+\]
+satisfy the RWM, and $\cN(\psi_l)/l^2\to4\pi\nu_2>0$.
+\end{corollary}
+
+\begin{corollary}\label{cor:double}
+Let $y_1,y_2,\dots\in S^d$ with $y_i\ne\pm y_j$ for $i\ne j$ and $\frac1{2N}\sum_{j\le N}(\delta_{y_j}+\delta_{-y_j})\to\sigma$ weakly. Let $\psi_{l,N}(x)=(M_l/N)^{1/2}\sum_{j\le N}p_l(\langle x,y_j\rangle)$. Then for all $k$, $R$, $G$, $w$ as in \eqref{eq:RWM}
+\[
+\lim_{N\to\infty}\limsup_{l\to\infty}\Bigl|\int w(x)\,G(\psi_{l,N}^x)\,d\sigma(x)-\EE\,G(F)\int w\,d\sigma\Bigr|=0,\qquad\lim_{N\to\infty}\limsup_{l\to\infty}\Bigl|\frac{\cN(\psi_{l,N})}{l^d}-|S^d|\nu_d\Bigr|=0 .
+\]
+\end{corollary}
+
+We add some comments. (a) The RWM describes $\psi_l$ only at typical points. For all choices of the poles and the weights we have $|c_j|\ge N^{-1/2}$ for some $j$, and then (S1), (S2) and \eqref{eq:decay} imply that $|\psi_l|\ge\frac13|c_j|M_l^{1/2}$ in a ball of radius $c/l$ around $y_j$, if $l$ is large. Hence $\|\psi_l\|_{L^p(\sigma)}\to\infty$ for every $p>2d/(d-1)$. For $d\ge3$ this includes the fourth moment. (b) We do not know how far (S1) and (S2), that is, $N(l)\le l^{o(1)}$ and $\rho_l\ge l^{-o(1)}$, can be relaxed. (c) Explicit sequences as in Corollary~\ref{cor:double} exist for every $d$. In spherical coordinates that transform $\sigma$ into the Lebesgue measure on $[0,1]^d$ one can take the points $(\{j\alpha_1\},\dots,\{j\alpha_d\})$, where $1,\alpha_1,\dots,\alpha_d$ are linearly independent over $\mathbb Q$. If $N(l)\to\infty$ slowly enough, then (S1), (S2) and (E) hold for the first $N(l)$ points and equal weights.
+
+\subsection{What was known, and what is new}\label{subsec:known}
+The table lists the closest results; an asterisk marks an unrefereed preprint. We use the numbering of the arXiv versions, except for \cite{NS16}.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\hline
+Functions & Result & Reference\\
+\hline
+$\T^2$, deterministic & nodal count & \cite[Thm.~4]{Bo14}, \cite[Thm.~1.3]{BW16}\\
+$\T^2$, explicit & RWM & \cite[Thm.~1]{In21}\\
+unit square, by reduction to $\T^2$ & RWM & \cite[Lemmas A.17, A.18]{EGP25}$^*$\\
+$\R^m$, explicit sums of plane waves & RWM, nodal count, double limit & \cite[Thms.~1.1, 1.7]{RS22}\\
+$S^2$, zonal sums with random poles & normal law at fixed points & \cite[Thms.~2.1, 2.3]{BDMT24}\\
+$S^{n-1}$, zonal sums, $n\to\infty$, $l$ fixed & normal law of the values & \cite[Thm.~3]{Me09}\\
+$S^d$, explicit zonal sums, $l\to\infty$ & RWM & Theorem \ref{thm:main}\\
+domain in $\R^d$, RWM assumed & lower bound for the nodal count & \cite[Section~5.3]{In21}\\
+closed manifold, RWM assumed & nodal count & Theorem \ref{thm:nodal}\\
+\hline
+\end{tabular}
+\end{center}
+\smallskip
+
+\emph{Flat tori and plane waves.} The eigenfunctions in \cite[Theorem~4]{Bo14} are sums $\sum_\xi a_\xi e^{2\pi i\langle x,\xi\rangle}$ for which the measures $\sum_\xi|a_\xi|^2\delta_{\xi/|\xi|}$ become equidistributed on the circle; condition (E) is of the same kind. In the abstract of \cite{EGP25} the torus $\T^2$ is called ``the only manifold for which the local limits of a sequence of high energy eigenfunctions are rigorously known to be given by random waves''. Romaniega and Sartori \cite{RS22} study explicit sums of $N$ plane waves on large balls in $\R^m$, where first the radius and then $N$ tends to infinity. Our functions are the analogue on the sphere, with point sources in place of plane waves, and Corollary~\ref{cor:double} corresponds to their double limit.
+
+\emph{Random functions.} It was to be expected that sequences with the RWM exist on spheres. For random elements of $\cH_l$ on $S^2$ Nazarov and Sodin \cite{NS09} proved that $\cN(f)/l^2$ is close to a positive constant with high probability, and an earlier version of \cite{In21} (arXiv:1712.03431v2, Section~5.4) states without proof that Berry's conjecture holds for them with high probability. For most $f\in\cH_l$ on $S^d$ the values are approximately normally distributed \cite[Theorem~16]{CMR18}. On every closed manifold Gass \cite[Theorem~1.1]{Ga23} proved the analogue of the RWM for almost all random sums of eigenfunctions with frequencies in $[0,\lambda]$ or in a shorter window; these are not single eigenfunctions.
+
+\emph{Sums of zonal harmonics.} Bourguin, Durastanti, Marinucci and Todino \cite{BDMT24} study the functions \eqref{eq:psi} on $S^2$ with equal weights and with a Poisson process as set of poles, and prove quantitative central limit theorems for the values at finitely many fixed points. In the present paper the poles are fixed and the point $x$ is random, as in the work of Meckes \cite{Me09} on sums of zonal harmonics of a fixed degree in high dimension. Han \cite[Theorem~1.1]{Ha26} obtained quantum ergodic sequences on $S^2$ as sums of Gaussian beams whose poles are separated and equidistributed.
+
+\emph{The number of nodal domains.} For a more general notion of convergence Abert, Bergeron and Le Masson \cite[Section~9]{ABL22} ``do not expect a straight continuity result'' for nodal domains. Ingremeau proved the lower bound in Theorem~\ref{thm:nodal} for domains in $\R^d$ \cite[Corollary~6]{In21}. For $d=2$ he also proved the upper bound if the nodal set of $f_n$ has length at most $C\lambda_n$ \cite[Corollary~7]{In21}, which is known on real analytic surfaces. In general, he writes, one would expect the upper bound, but it ``is not easy to show'', because the RWM gives no bound for the number of nodal domains whose diameter is much larger than $1/\lambda_n$. For sums of plane waves such a bound was proved in \cite[Proposition~1.5]{RS22}, and for trigonometric polynomials on $\T^d$ in \cite[Proposition~4.6]{Ro17} by means of sections by hyperplanes and B\'ezout's theorem. The second method also works for spherical harmonics, which are restrictions of polynomials. The proof in Section~\ref{sec:nodal} is different and applies to all closed manifolds. It is a variant of the integral-geometric argument of Nazarov and Sodin \cite[Sections~4.1, 6.2 and~8.2]{NS16} for random functions.
+
+In summary, we did not find the following in the literature (December 2026): explicit eigenfunctions with the RWM on a closed manifold that is not flat, the criterion of Theorem~\ref{thm:main}, and the upper bound in Theorem~\ref{thm:nodal}, except in the case mentioned above.
+
+\subsection{Outline of the proof}\label{subsec:outline}
+For Theorem~\ref{thm:main} we follow the scheme of Bourgain. At distance $\theta$ from its pole the zonal function $M_l^{1/2}p_l(\cos\theta)$ is close to a cosine with phase $\lambda\theta$ and amplitude $A_d(\sin\theta)^{-(d-1)/2}$, where $A_d$ is a constant. So in a ball of radius $\lambda^{-2/3}$ around a typical point $x_0$ the function $\psi_l$ is close to a sum of $N$ plane waves with the frequencies $\lambda\tau_j$, where $\tau_j$ is the unit tangent vector at $x_0$ that points to $y_j$. Its moments over this ball are those of a sum of $N$ cosines with independent random phases, unless some combination $\sum_jk_j\tau_j$ with bounded integers $k_j$, not all zero, is very small. On the torus such relations are excluded by arithmetic. On the sphere they are rare: the product of $|\sum_j\pm k_j\tau_j|^2$ over all choices of the signs is, up to a factor, a polynomial in $x_0$, and an inequality of Remez type applies. By the central limit theorem the local law at $x_0$ is then approximately Gaussian, and under (E) it is the law of $F$. Conversely, its variance is independent of $x_0$ only if (E) holds, because the multipliers of the kernel $(\sin\dist(x,y))^{-(d-1)}$ in even degrees are not zero.
+
+For Theorem~\ref{thm:nodal} we choose in every nodal domain $\Omega$ a point $p(\Omega)$ at which $|f_n|$ is maximal. By a mean value inequality $\Omega$ fills at least a fixed proportion of the ball of radius $1/\lambda_n$ around $p(\Omega)$. Hence every ball of radius $R/\lambda_n$ contains at most $CR^d$ of these points. Since this number is bounded, its mean value over all balls of radius $R/\lambda_n$ can be computed from the RWM, up to the nodal domains that meet the boundary of the ball. Their mean number is $O(R^{d-1})$ in the limit.
+
+\subsection{What is not covered}\label{subsec:notcovered}
+The geodesic flow of the round sphere is periodic, and our construction uses that the multiplicity $M_l$ grows like $l^{d-1}$. It says nothing about Berry's conjecture for chaotic systems, and it does not apply to arithmetic hyperbolic surfaces, where large multiplicities are not expected. These questions remain open. In arithmetic cases some moments are known to be asymptotically Gaussian: the third moment for Hecke eigenfunctions on $S^2$ \cite[Proposition~2.4]{BSSP03}, and the fourth moment for Hecke--Maass forms for $\mathrm{SL}_2(\Z)$ under the generalized Lindel\"of hypothesis \cite[Theorem~1.1]{BK17} and unconditionally for dihedral Maass newforms \cite[Theorem~1.9]{HK20}. On compact manifolds of negative curvature Ingremeau and Rivera \cite[Theorem~2.10]{IR22} found deterministic functions with Gaussian local limits: Lagrangian states with a generic phase that are propagated by the Schr\"odinger equation for a long time. They are not eigenfunctions.
+
+Theorem~\ref{thm:main} concerns special functions, namely sums of $l^{o(1)}$ zonal harmonics in a space of dimension of the order $l^{d-1}$. It says nothing about typical spherical harmonics, about orthonormal bases or about Hecke eigenfunctions, and for a single zonal harmonic the RWM is false. We give no rates of convergence.
+
+\section{Preliminaries}\label{sec:prelim}
+
+The letter $C$ denotes constants that depend only on $d$ and on parameters that are declared to be fixed; its value may change from line to line. We write $|\cdot|$ also for the Lebesgue measure.
+
+\subsection*{The isometries \texorpdfstring{$e_x$}{ex}}
+On $S^d$ we make the following choice, which is the same for all $l$. Let $p_0$ be the last unit vector of $\R^{d+1}$, and let $\pi\colon\R^d\to S^d\setminus\{p_0\}$ be the inverse stereographic projection. It is conformal: $D\pi(u)=2(1+|u|^2)^{-1}O_u$ with the linear isometry $O_uv=\bigl(v-\frac{2\langle u,v\rangle}{1+|u|^2}u,\ \frac{2\langle u,v\rangle}{1+|u|^2}\bigr)$ from $\R^d$ to $T_{\pi(u)}S^d$. We put $e_{\pi(u)}=O_u$; for $e_{p_0}$ we take any isometry. The derivative of $u\mapsto O_u$ is at most $C(1+|u|)^{-1}$. Hence, for $x=\pi(u)$, the derivative of $e_x$ with respect to $x$ is at most $C(1+|u|)\le C/\dist(x,p_0)$.
+
+\begin{lemma}\label{lem:tight}
+Let $f_l\in\cH_l$, where $l$ runs through an infinite set of positive integers.
+\begin{enumerate}
+\item[(i)] If $\sup_l\|f_l\|_{L^2(\sigma)}<\infty$, then $\limsup_{l\to\infty}\int\|f_l^x\|_{C^k(\overline{B_R})}^2\,d\sigma(x)<\infty$ for all $k\ge0$ and $R>0$.
+\item[(ii)] If $\sup_l\|f_l\|_{L^2(\sigma)}<\infty$, then $f_l$ satisfies the RWM if and only if for all $m\ge1$, $z_1,\dots,z_m\in\R^d$, $t\in\R^m$ and $w\in C(S^d)$
+\begin{equation}\label{eq:char}
+\int w(x)\exp\Bigl(i\sum_{a=1}^mt_af_l^x(z_a)\Bigr)d\sigma(x)\longrightarrow\exp\Bigl(-\frac12\sum_{a,b=1}^mt_at_b\,\gamma(z_a-z_b)\Bigr)\int w\,d\sigma .
+\end{equation}
+\item[(iii)] Let $e'_x\colon\R^d\to T_xS^d$, $x\in S^d$, be linear isometries that depend measurably on $x$ and do not depend on $l$. Then $f_l$ satisfies the RWM if and only if it does so with $e'_x$ in place of $e_x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The function $u=f_l^x$ satisfies $\Delta_gu+l(l+d-1)\lambda^{-2}u=0$ on $B_{2R}$. Here $g=g_\lambda$ is the round metric, multiplied by $\lambda^2$ and written in the coordinates $z\mapsto\exp_x(\lambda^{-1}e_xz)$. By symmetry it does not depend on $x$, and it converges to the Euclidean metric in $C^\infty(\overline{B_{2R}})$. So interior elliptic estimates give $\|u\|_{C^k(\overline{B_R})}\le C\|u\|_{L^2(B_{2R})}$. We integrate over $x$ and return to the sphere:
+\[
+\int\!\!\int_{B_{2R}}|f_l^x(z)|^2\,dz\,d\sigma(x)\le C\lambda^d\int\!\!\int_{\dist(x,y)<2R/\lambda}|f_l(y)|^2\,d\sigma(y)\,d\sigma(x)\le CR^d\|f_l\|_{L^2(\sigma)}^2 .
+\]
+
+(ii) If the RWM holds, take for $G$ the real and the imaginary part of $u\mapsto\exp(i\sum_at_au(z_a))$. Conversely, let \eqref{eq:char} hold. Since the exponentials are bounded and $C(S^d)$ is dense in $L^1(\sigma)$, it holds for all $w\in L^1(\sigma)$. Let $U\subset S^d$ with $\sigma(U)>0$. By (i), with $k+1$ in place of $k$, and by the compact embedding of $C^{k+1}(\overline{B_R})$ into $C^k(\overline{B_R})$ the laws of $f_l^x$, $x$ uniform in $U$, are tight in $C^k(\overline{B_R})$. The limits of their subsequences are determined by the finite-dimensional distributions, and by \eqref{eq:char} with $w=1_U$ these are the ones of $F$. This proves \eqref{eq:RWM} for $w=1_U$, and by linearity and density for all $w\in L^1(\sigma)$.
+
+(iii) We have $e'_x=e_xA(x)$ with a measurable map $A\colon S^d\to O(d)$ that does not depend on $l$, and the new local functions are $f_l^x\circ A(x)$. Suppose that the RWM holds with $e_x$. It is enough to consider bounded Lipschitz functions $G$ on $C^k(\overline{B_R})$ and bounded $w$. Let $\eps>0$. We divide $S^d$ into finitely many measurable sets $U_i$, independent of $l$, and choose $A_i\in O(d)$ with $|A(x)-A_i|\le\eps$ on $U_i$. Since $F\circ A_i$ has the same law as $F$, the RWM gives
+\[
+\sum_i\int_{U_i}w\,G(f_l^x\circ A_i)\,d\sigma\longrightarrow\sum_i\EE\,G(F\circ A_i)\int_{U_i}w\,d\sigma=\EE\,G(F)\int w\,d\sigma .
+\]
+If we replace $A_i$ by $A(x)$, then the left side changes at most by $\|w\|_\infty\int\Theta_\eps(f_l^x)\,d\sigma(x)$, where $\Theta_\eps(u)=\min\bigl(2\|G\|_\infty,\,C\eps\|u\|_{C^{k+1}(\overline{B_R})}\bigr)$. By the RWM, with $k+1$ in place of $k$, this error tends to $\|w\|_\infty\EE\,\Theta_\eps(F)$ as $l\to\infty$, and $\EE\,\Theta_\eps(F)\to0$ as $\eps\to0$. This proves the RWM for $e'_x$. For the converse we exchange $e_x$ and $e'_x$.
+\end{proof}
+
+The proof of (iii) works on every closed manifold. It is essential that the isometries do not depend on $l$: if for every $l$ one rotates $e_x$ so that the gradient of $f_l^x$ at $0$ is a multiple of the first unit vector, then the law of $F$ is no longer the limit.
+
+\subsection*{Zonal functions}
+In polar coordinates around a point of $S^d$ we have $d\sigma=c_d\sin^{d-1}\theta\,d\theta\,d\omega$ with $c_d^{-1}=\int_0^\pi\sin^{d-1}\theta\,d\theta$. Let $A_d>0$ be defined by $A_d^2c_d\pi=2$. Then
+\begin{equation}\label{eq:asym}
+M_l^{1/2}p_l(\cos\theta)=A_d(\sin\theta)^{-(d-1)/2}\Bigl\{\cos\Bigl(\lambda\theta-\frac{(d-1)\pi}4\Bigr)+O\Bigl(\frac1{l\sin\theta}\Bigr)\Bigr\},\qquad\frac1l\le\theta\le\pi-\frac1l .
+\end{equation}
+This follows from formula (8.21.18) of Szeg\H{o} \cite[Theorem~8.21.13]{Sz} for the Jacobi polynomial $P_l^{(\alpha,\alpha)}$ with $\alpha=(d-2)/2$, which is a multiple of $p_l$. The formula gives \eqref{eq:asym} with $K_l=(M_l/\pi l)^{1/2}\,2^{(d-1)/2}/P_l^{(\alpha,\alpha)}(1)$ in place of $A_d$. We have $M_l=\frac{(2l+d-1)\,(l+d-2)!}{l!\,(d-1)!}$, $P_l^{(\alpha,\alpha)}(1)=\binom{l+\alpha}l$ and $c_d=2^{1-d}(d-1)!\,\Gamma(d/2)^{-2}$, and Stirling's formula shows that $K_l=A_d(1+O(1/l))$. From \eqref{eq:asym} and $|p_l|\le1$ we also get
+\begin{equation}\label{eq:decay}
+|p_l(\cos\theta)|\le C(l\sin\theta)^{-(d-1)/2}\qquad(0<\theta<\pi).
+\end{equation}
+
+Since $M_lp_l(\langle x,y\rangle)$ is the reproducing kernel of $\cH_l$ in $L^2(\sigma)$, the integral of $p_l(\langle x,y\rangle)\,p_l(\langle x,y'\rangle)$ with respect to $d\sigma(x)$ is $p_l(\langle y,y'\rangle)/M_l$ for all $y,y'\in S^d$. Let $\psi_l$ be as in Theorem~\ref{thm:main}. For $i\ne j$ we have $\sin\dist(y_i,y_j)\ge2\rho_l/\pi$. So \eqref{eq:decay} gives, under (S1) and (S2),
+\begin{equation}\label{eq:norm}
+\bigl|\|\psi_l\|_{L^2(\sigma)}^2-1\bigr|=\Bigl|\sum_{i\ne j}c_ic_j\,p_l(\langle y_i,y_j\rangle)\Bigr|\le CN(l)\,(l\rho_l)^{-(d-1)/2}\longrightarrow0 .
+\end{equation}
+
+\subsection*{Directions}
+For $x,y\in S^d$ with $y\ne\pm x$ let
+\[
+s(x,y)=\sin\dist(x,y),\qquad\tau(x,y)=\frac{y-\langle x,y\rangle x}{s(x,y)}\in T_xS^d ,
+\]
+so $\tau(x,y)$ is the unit tangent vector at $x$ that points to $y$. For $x\ne p_0$ let $\omega(x,y)\in S^{d-1}$ be the vector with $e_x\omega(x,y)=\tau(x,y)$. Then $s(x,-y)=s(x,y)$ and $\omega(x,-y)=-\omega(x,y)$. Polar coordinates around $x$ give, for $h\in C(S^{d-1})$,
+\begin{equation}\label{eq:polar}
+\int s(x,y)^{-(d-1)}\,h(\omega(x,y))\,d\sigma(y)=c_d\pi\int_{S^{d-1}}h\,d\omega=\frac2{A_d^2}\int_{S^{d-1}}h\,d\omega .
+\end{equation}
+
+\begin{lemma}\label{lem:sums}
+Let $c_j=c_j(l)$ and $y_j=y_j(l)$ be as in Theorem~\ref{thm:main}, $h\in C(S^{d-1})$ and $g(x,y)=s(x,y)^{-(d-1)}h(\omega(x,y))$.
+\begin{enumerate}
+\item[(i)] If $\sum_jc_j^2\delta_{y_j}\to\mu$ weakly, then $\sum_jc_j^2\,g(x,y_j)\to\int g(x,y)\,d\mu(y)$ in $L^1(d\sigma(x))$.
+\item[(ii)] If $\max_jc_j^2\to0$, then $\max_jc_j^2\,s(x,y_j)^{-(d-1)}\to0$ in $\sigma$-measure.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $\eta>0$ let $\chi_\eta$ be a continuous function on $S^d\times S^d$ with values in $[0,1]$ that vanishes if $s(x,y)\le\eta$ or $\dist(x,p_0)\le\eta$, and equals $1$ if $s(x,y)\ge2\eta$ and $\dist(x,p_0)\ge2\eta$. The function $g_\eta=\chi_\eta g$ is continuous, so the functions $g_\eta(x,\cdot)$, $x\in S^d$, form a compact subset of $C(S^d)$. Therefore $\sum_jc_j^2\,g_\eta(x,y_j)\to\int g_\eta(x,y)\,d\mu(y)$ uniformly in $x$. Moreover, with $T_{\eta,y}=\{x:s(x,y)\le2\eta\text{ or }\dist(x,p_0)\le2\eta\}$,
+\[
+\sup_y\int|g-g_\eta|(x,y)\,d\sigma(x)\le\|h\|_\infty\,\sup_y\int_{T_{\eta,y}}s(x,y)^{-(d-1)}\,d\sigma(x)\longrightarrow0\qquad(\eta\to0),
+\]
+because the functions $s(\cdot,y)^{-(d-1)}$ are rotations of a single integrable function. The claim follows.
+
+(ii) Since $\sigma\{x:s(x,y)\le\eta\}\le C\eta^d$, we have for $\eps>0$
+\[
+\sigma\bigl\{x:c_j^2\,s(x,y_j)^{-(d-1)}\ge\eps\text{ for some }j\bigr\}\le C\sum_j\Bigl(\frac{c_j^2}\eps\Bigr)^{d/(d-1)}\le C\eps^{-d/(d-1)}\bigl(\max_jc_j^2\bigr)^{1/(d-1)}\longrightarrow0 .\qedhere
+\]
+\end{proof}
+
+\section{Integer combinations of directions}\label{sec:trans}
+
+We use the Remez inequality. It says that $\max|p|\le(C_0/|E|)^{2D}\sup_E|p|$ with an absolute constant $C_0$ for every trigonometric polynomial $p$ of degree at most $D\ge1$ and every measurable set $E\subset\R/2\pi\Z$ with $|E|>0$. A sharp form is \cite[Theorem~1.1]{TY20}.
+
+\begin{lemma}\label{lem:remez}
+If $P\not\equiv0$ is the restriction to $S^d$ of a polynomial of degree at most $D$, where $D\ge1$, then $\sigma\{|P|\le\eta\max|P|\}\le C_0c_d\,\eta^{1/(2D)}$ for every $\eta>0$.
+\end{lemma}
+
+\begin{proof}
+Let $E=\{|P|\le\eta\max|P|\}$, $\sigma(E)>0$, and let $|P(x_1)|=\max|P|$. Polar coordinates around $x_1$ show that some great circle through $x_1$ meets $E$ in a set of length at least $\sigma(E)/c_d$. On this circle $P$ is a trigonometric polynomial of degree at most $D$. By the Remez inequality $\max|P|\le(C_0c_d/\sigma(E))^{2D}\,\eta\max|P|$, and the claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:trans}
+Let $y_1,\dots,y_q\in S^d$ with $\rho=\sep(y_1,\dots,y_q)>0$, let $k_1,\dots,k_q$ be non-zero integers, and put $|k|=\sum_j|k_j|$, $V(x)=\sum_jk_j\,\tau(x,y_j)$ and $D=(q+1)2^{q+1}$. Then
+\[
+\sigma\{x:|V(x)|\le\kappa\}\le C\,\frac{|k|}\rho\,\kappa^{1/D}\qquad(0<\kappa\le1),
+\]
+where $C$ depends only on $d$.
+\end{lemma}
+
+\begin{proof}
+Write $s_j=s(x,y_j)$, $\tau_j=\tau(x,y_j)$ and $S=s_1\cdots s_q$. For a vector of signs $\eps\in\{1,-1\}^q$ let $W_\eps=\sum_j\eps_jk_j\tau_j$. Then
+\begin{equation}\label{eq:SW}
+SW_\eps=\sum_{j=1}^q\eps_jk_j\,(y_j-\langle x,y_j\rangle x)\prod_{i\ne j}s_i ,\qquad\text{and we put}\qquad R(x)=\prod_{\eps\in\{1,-1\}^q}|S(x)W_\eps(x)|^2 .
+\end{equation}
+
+\emph{The function $R$ is the restriction to $S^d$ of a polynomial of degree at most $D$.} We regard $s_1,\dots,s_q$ for a moment as independent variables. Then $|SW_\eps|^2$ is a polynomial in $(x,s_1,\dots,s_q)$ of degree at most $2(q+1)$. If $s_i$ is replaced by $-s_i$, then all terms of the sum in \eqref{eq:SW} change their sign, except the term with $j=i$. So $SW_\eps$ becomes $-SW_{\eps'}$, where $\eps'$ is $\eps$ with the $i$-th sign reversed. Hence the product over all $\eps$ is even in each $s_i$, that is, a polynomial in $x$ and the squares $s_i^2$. We substitute $s_i^2=1-\langle x,y_i\rangle^2$ and obtain a polynomial in $x$ of degree at most $2^q\cdot2(q+1)=D$.
+
+\emph{Upper bound.} We have $|SW_\eps|\le|k|$ for all $\eps$, and $W_\eps=V$ for $\eps=(1,\dots,1)$. Hence
+\begin{equation}\label{eq:sublevel}
+\{|V|\le\kappa\}\subset\bigl\{R\le\kappa^2|k|^{2^{q+1}}\bigr\}.
+\end{equation}
+
+\emph{Lower bound for $\max R$.} We look for a point near $y_1$ at which no $W_\eps$ is small. Let $u$ be a unit vector orthogonal to $y_1$, let $0<t\le\rho/4$ and $x=\cos t\,y_1+\sin t\,u$. Then $\tau_1(x)=\sin t\,y_1-\cos t\,u$, so $|\tau_1(x)+u|\le t$. All points of the segment from $y_1$ to $x$ have distance at least $3\rho/4$ from the points $\pm y_i$ with $i\ge2$, so that $s_i\ge\rho/3$ there. Since $\tau_i$ is minus the gradient of $\dist(\cdot,y_i)$, its derivative, as a function with values in $\R^{d+1}$, is at most $1/s_i$. Hence $|\tau_i(x)-\tau_i(y_1)|\le3t/\rho$ for $i\ge2$. With $a_\eps=\sum_{i\ge2}\eps_ik_i\tau_i(y_1)$, a vector orthogonal to $y_1$, we get
+\[
+\bigl|W_\eps(x)-(a_\eps-\eps_1k_1u)\bigr|\le\frac{3|k|t}\rho .
+\]
+Let $0<\eta\le1$. Since $|k_1|\ge1$, the set of all unit vectors $u\perp y_1$ with $|a_\eps-\eps_1k_1u|<\eta$ has diameter at most $2\eta$. So its normalized measure in the unit sphere $S^{d-1}$ of $y_1^\perp$ is at most $C\eta^{d-1}\le C\eta$. We take $\eta=c2^{-q}$ with a small constant $c=c(d)\le1$. Then the $2^q$ sets that belong to the different $\eps$ do not cover the sphere, and there is a $u$ with $|a_\eps-\eps_1k_1u|\ge\eta$ for all $\eps$. For this $u$ let $t=\eta\rho/(6|k|)$. Then $|W_\eps(x)|\ge\eta/2$ for all $\eps$, and $S(x)\ge\frac t2(\rho/3)^{q-1}$. Therefore
+\[
+\max R\ge R_*:=\Bigl[\frac t2\Bigl(\frac\rho3\Bigr)^{q-1}\frac\eta2\Bigr]^{2^{q+1}}=\Bigl[\frac{\eta^2\rho^q}{24\cdot3^{q-1}|k|}\Bigr]^{2^{q+1}} .
+\]
+
+\emph{Conclusion.} By \eqref{eq:sublevel} and Lemma~\ref{lem:remez}, and because $2^{q+1}/(2D)=1/(2(q+1))$,
+\[
+\sigma\{|V|\le\kappa\}\le C\Bigl(\frac{\kappa^2|k|^{2^{q+1}}}{R_*}\Bigr)^{1/(2D)}=C\kappa^{1/D}\Bigl(\frac{24\cdot3^{q-1}|k|^2}{\eta^2\rho^q}\Bigr)^{1/(2(q+1))}\le C\,\frac{|k|}\rho\,\kappa^{1/D}.
+\]
+In the last step we used $\eta^{-1/(q+1)}\le2/c$, $|k|\ge1$ and $\rho\le1$.
+\end{proof}
+
+\section{The local law on small balls}\label{sec:local}
+
+We fix $m\ge1$, $z_1,\dots,z_m\in\R^d$ and $t\in\R^m$, and put
+\[
+h(\omega)=\Bigl|\sum_at_ae^{i\langle z_a,\omega\rangle}\Bigr|^2=\sum_{a,b}t_at_b\cos\langle z_a-z_b,\omega\rangle\qquad(\omega\in S^{d-1}),
+\]
+an even continuous function. For $\psi_l$ as in \eqref{eq:psi} let
+\[
+\chi_l(x)=\exp\Bigl(i\sum_at_a\psi_l^x(z_a)\Bigr),\qquad b_j(x)=A_d|c_j|\,s(x,y_j)^{-(d-1)/2}\,h(\omega(x,y_j))^{1/2}.
+\]
+Let $r=\lambda^{-2/3}$. For a function $\Phi$ on the ball $\{v\in T_{x_0}S^d:|v|<r\}$ we write $\Av\Phi$ for its mean value over this ball. In this section the constants $C$ may also depend on $m$, $z_1,\dots,z_m$ and $t$.
+
+\begin{proposition}\label{prop:local}
+Let $\psi_l$ be as in \eqref{eq:psi} with {\rm(S1)} and {\rm(S2)}. Then
+\[
+\int\Bigl|\Av_v\chi_l(\exp_{x_0}v)-\prod_{j=1}^NJ_0(b_j(x_0))\Bigr|\,d\sigma(x_0)\longrightarrow0\qquad(l\to\infty),
+\]
+and therefore, for every $w\in C(S^d)$,
+\begin{equation}\label{eq:product}
+\int w\,\chi_l\,d\sigma-\int w\prod_{j=1}^NJ_0(b_j)\,d\sigma\longrightarrow0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The second statement follows from the first. Indeed, by invariance under rotations the integral of $\Av_v(w\chi_l)(\exp_{x_0}v)$ with respect to $d\sigma(x_0)$ is equal to $\int w\chi_l\,d\sigma$. If we replace $w(\exp_{x_0}v)$ by $w(x_0)$, then the error is at most the modulus of continuity of $w$ at $r$, which tends to $0$.
+
+For the first statement let $N=N(l)$ and $L=N\log l$. By (S1) we have $L^C\le l^{o(1)}$ for every $C$.
+
+\emph{Step 1 (plane waves).} Let $\cG_l$ be the set of all $x_0$ with $\dist(x_0,p_0)\ge L^{-2}$ and $s(x_0,y_j)\ge L^{-2}$ for $j=1,\dots,N$. Its complement has measure at most $C(N+1)L^{-2d}\to0$. Let $x_0\in\cG_l$, $|v|<r$, $x=\exp_{x_0}v$ and $x_a=\exp_x(\lambda^{-1}e_xz_a)$. We write $s_j=s(x_0,y_j)$, $\tau_j=\tau(x_0,y_j)$ and $\omega_j=\omega(x_0,y_j)$. Let $l$ be large. Then on the ball of radius $2r$ around $x_0$ we have $s(\cdot,y_j)\ge\frac12L^{-2}$ and $\dist(\cdot,p_0)\ge\frac12L^{-2}$, so there the first derivatives of $s(\cdot,y_j)$, $\tau(\cdot,y_j)$, $\omega(\cdot,y_j)$ and the second derivatives of $\dist(\cdot,y_j)$ are at most $CL^2$. The gradient of $\dist(\cdot,y_j)$ is $-\tau(\cdot,y_j)$. Therefore
+\[
+\lambda\dist(x_a,y_j)=\lambda\dist(x_0,y_j)-\lambda\langle v,\tau_j\rangle-\langle z_a,\omega_j\rangle+O\bigl(L^2(\lambda r^2+r+\lambda^{-1})\bigr),
+\]
+where $\lambda r^2=\lambda^{-1/3}$. Moreover $s(x_a,y_j)^{-(d-1)/2}=s_j^{-(d-1)/2}+O(L^Cr)$. We insert this into \eqref{eq:asym}. With
+\[
+\phi_j=\lambda\dist(x_0,y_j)-\frac{(d-1)\pi}4,\qquad\beta_j=A_dc_js_j^{-(d-1)/2}\sum_at_ae^{-i\langle z_a,\omega_j\rangle},\qquad|\beta_j|=b_j(x_0)=:b_j ,
+\]
+we obtain
+\begin{equation}\label{eq:XY}
+X(v):=\sum_at_a\psi_l^x(z_a)=Y(v)+O(L^C\lambda^{-1/3}),\qquad Y(v)=\sum_{j=1}^N\re\bigl[\beta_je^{i(\phi_j-\lambda\langle v,\tau_j\rangle)}\bigr],
+\end{equation}
+and $|Y|\le\sum_jb_j\le CL^C$.
+
+\emph{Step 2 (moments).} Let $\theta_1,\dots,\theta_N$ be independent random variables that are uniformly distributed in $\R/2\pi\Z$, and let $Y^*=\sum_j\re[\beta_je^{i\theta_j}]$. Let $n\ge1$. The power $Y(v)^n$ is $2^{-n}$ times a sum of products of $n$ factors $\beta_je^{i(\phi_j-\lambda\langle v,\tau_j\rangle)}$ or their conjugates. Such a product contains the exponential of $i\sum_jk_j\phi_j-i\lambda\langle v,V_k\rangle$ with $V_k=\sum_jk_j\tau_j$, where $k\in\Z^N$ and $|k|=\sum_j|k_j|\le n$.
+The products with $k=0$ do not depend on $v$, and together they contribute $\EE(Y^*)^n$. If $V_k\ne0$, then $|\Av_ve^{-i\lambda\langle v,V_k\rangle}|\le C(\lambda r|V_k|)^{-1}$. Let $\cB_n$ be the set of all $x_0$ such that $|V_k|\le\lambda^{-1/6}$ for some $k$ with $0<|k|\le n$. There are at most $(2N+1)^n$ vectors $k$ with $|k|\le n$. To each of them we apply Lemma~\ref{lem:trans} with the points $y_j$ for which $k_j\ne0$. There are at most $n$ such points, and their separation is at least $\rho_l$. With $D_n=(n+1)2^{n+1}$ this gives
+\[
+\sigma(\cB_n)\le(2N+1)^n\,\frac{Cn}{\rho_l}\,\lambda^{-1/(6D_n)}\longrightarrow0
+\]
+for every fixed $n$, by (S1) and (S2). If $x_0\in\cG_l\setminus\cB_n$, then $\lambda r|V_k|>\lambda^{1/6}$ for all $k$ with $0<|k|\le n$. Together with \eqref{eq:XY} we get
+\begin{equation}\label{eq:moments}
+\bigl|\Av X^n-\EE(Y^*)^n\bigr|\le C_nL^{C_n}\lambda^{-1/6}\longrightarrow0\qquad\text{uniformly in }x_0\in\cG_l\setminus\cB_n .
+\end{equation}
+
+\emph{Step 3 (characteristic functions).} If $\theta$ is uniformly distributed, then $\EE e^{ib\cos\theta}=J_0(b)$. Hence $\EE e^{iY^*}=\prod_jJ_0(b_j)$. Let $Q(x_0)=\sum_jb_j^2$. In the same way
+\[
+\sum_{n\ge0}\frac{\EE(Y^*)^n}{n!}\,\xi^n=\prod_j\sum_{i\ge0}\frac{(b_j\xi/2)^{2i}}{(i!)^2},
+\]
+and the coefficients on the right side are at most those of $\prod_je^{b_j^2\xi^2/4}=e^{Q\xi^2/4}$. So $\EE(Y^*)^n\le n!\,(Q/4)^{n/2}/(n/2)!$ for even $n$. Let $n$ be even and fixed. We have $\bigl|e^{iu}-\sum_{q<n}(iu)^q/q!\bigr|\le u^n/n!$ for real $u$, and $\cB_q\subset\cB_n$ for $q\le n$. Hence \eqref{eq:moments} gives for $x_0\in\cG_l\setminus\cB_n$
+\[
+\Bigl|\Av e^{iX}-\prod_jJ_0(b_j)\Bigr|\le\sum_{q=1}^{n}\frac{|\Av X^q-\EE(Y^*)^q|}{q!}+\frac{2\,\EE(Y^*)^n}{n!}\le o(1)+\frac2{(n/2)!}\Bigl(\frac{Q(x_0)}4\Bigr)^{n/2}.
+\]
+By \eqref{eq:polar}, $\int Q\,d\sigma\le\|h\|_\infty A_d^2\sum_jc_j^2\int s(x,y_j)^{-(d-1)}\,d\sigma(x)=2\|h\|_\infty$. So $\sigma\{Q>T\}\le2\|h\|_\infty/T$ for $T>0$. The integrand in the proposition is at most $2$, and the measures of $\cB_n$ and of the complement of $\cG_l$ tend to $0$. Therefore
+\[
+\limsup_{l\to\infty}\int\Bigl|\Av_v\chi_l(\exp_{x_0}v)-\prod_jJ_0(b_j(x_0))\Bigr|d\sigma(x_0)\le\frac{4\|h\|_\infty}T+\frac2{(n/2)!}\Bigl(\frac T4\Bigr)^{n/2}.
+\]
+We let first $n\to\infty$ and then $T\to\infty$.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:main}}{1} and of the corollaries}\label{sec:proof1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume (S1) and (S2). It is clear that (i) implies (ii). For the other implications we first describe the possible limits under the assumption that $\max_jc_j^2\to0$. In this case every subsequence has a further subsequence along which the measures $\sum_jc_j^2\delta_{y_j}$ converge weakly to a probability measure $\mu$. We consider such a subsequence. For $m$, $z_a$, $t$ and $h$ as in Section~\ref{sec:local}, Lemma~\ref{lem:sums} gives
+\[
+\sum_jb_j(x)^2\longrightarrow Q_\mu(x):=A_d^2\int s(x,y)^{-(d-1)}h(\omega(x,y))\,d\mu(y)\qquad\text{in }L^1(\sigma),
+\]
+and $\max_jb_j\to0$ in measure. Since $\log J_0(b)=-b^2/4+O(b^4)$ as $b\to0$, it follows that $\prod_jJ_0(b_j)\to e^{-Q_\mu/4}$ in measure. All these functions are bounded by $1$. So \eqref{eq:product} gives, along the subsequence and for every $w\in C(S^d)$,
+\begin{equation}\label{eq:limit}
+\int w(x)\exp\Bigl(i\sum_at_a\psi_l^x(z_a)\Bigr)d\sigma(x)\longrightarrow\int w(x)\,e^{-Q_\mu(x)/4}\,d\sigma(x).
+\end{equation}
+Since $h$ is even, $s(x,-y)=s(x,y)$ and $\omega(x,-y)=-\omega(x,y)$, the function $Q_\mu$ depends only on the symmetric measure $\mu^s(A)=\frac12(\mu(A)+\mu(-A))$. Condition (E) means that $\mu^s=\sigma$ for every limit $\mu$ that can occur here.
+
+\emph{\textup{(iii)} implies \textup{(i)}.} Let (E) hold. Then $\max_jc_j^2\to0$, because otherwise $\sigma$ would have an atom. By \eqref{eq:polar} we have $Q_\mu(x)=2\int h\,d\omega=2\sum_{a,b}t_at_b\,\gamma(z_a-z_b)$ for all $x\ne p_0$, and \eqref{eq:limit} becomes \eqref{eq:char}. The limit does not depend on the subsequence, and $\|\psi_l\|_{L^2(\sigma)}\to1$ by \eqref{eq:norm}. So the RWM follows from Lemma~\ref{lem:tight}(ii).
+
+By the RWM $\psi_l^2$ converges in law to $F(0)^2$. Since $\int\psi_l^2\,d\sigma\to1=\EE F(0)^2$, the functions $\psi_l^2$ are uniformly integrable. So \eqref{eq:RWM} also holds for $G(u)=u(0)^2$ and $w\in C(S^d)$. This is the last claim of the theorem.
+
+\emph{\textup{(ii)} implies \textup{(iii)}.} Let (ii) hold. We use \eqref{eq:product} with $w=1$, $m=1$, $z_1=0$ and an arbitrary $t_1=t\in\R$. Then $h=t^2$ and $b_j=|t|\,g_j$ with $g_j(x)=A_d|c_j|\,s(x,y_j)^{-(d-1)/2}$.
+
+First we show that $\max_jc_j^2\to0$. Let $\theta_1,\dots,\theta_N$ be independent random variables that are uniformly distributed in $\R/2\pi\Z$ and independent of $x$, and let $Z_l=\sum_jg_j(x)\cos\theta_j$. Its characteristic function is $\int\prod_jJ_0(tg_j)\,d\sigma$. So by (ii) and \eqref{eq:product} the law of $Z_l$ converges to the law of a standard normal variable $Z$. Fix $j$. Given $x$ and $\theta_j$, the sum of the other terms of $Z_l$ has a symmetric law, and hence $|Z_l|\ge g_j(x)|\cos\theta_j|$ with probability at least $\frac12$. Since $|\cos\theta_j|\ge\frac12$ with probability $\frac23$, we get for $T\ge A_d$
+\[
+\PP(|Z_l|\ge T)\ge\frac13\,\sigma\{x:g_j(x)\ge2T\}=\frac13\,\sigma\Bigl\{x:s(x,y_j)\le\Bigl(\frac{A_d|c_j|}{2T}\Bigr)^{2/(d-1)}\Bigr\}\ge c\,\Bigl(\frac{|c_j|}T\Bigr)^{2d/(d-1)},
+\]
+where $c>0$ depends only on $d$. Hence $\limsup_l\max_j|c_j|^{2d/(d-1)}\le c^{-1}T^{2d/(d-1)}\,\PP(|Z|\ge T)$ for every $T\ge A_d$. As $T\to\infty$ the right side tends to $0$.
+
+Now let $\mu$ be a limit as above, and let $Q(x)=A_d^2\int s(x,y)^{-(d-1)}\,d\mu(y)$. By (ii) and \eqref{eq:limit} we have $\int e^{-t^2Q/4}\,d\sigma=e^{-t^2/2}$ for all $t\in\R$. By the uniqueness of the Laplace transform $Q=2$ almost everywhere. Let $H$ be a spherical harmonic of even degree $n\ge2$. The mean value of $H$ over $\{x:\dist(x,y)=\theta\}$ is $H(y)\,p_n(\cos\theta)$. Therefore
+\[
+\int s(x,y)^{-(d-1)}H(x)\,d\sigma(x)=\kappa_nH(y),\qquad\kappa_n=c_d\int_0^\pi p_n(\cos\theta)\,d\theta .
+\]
+We claim that $\kappa_n>0$. Put $\alpha=(d-1)/2$, and let $a_i>0$ be the coefficients of the power series $(1-\xi)^{-\alpha}=\sum_ia_i\xi^i$. From the generating function
+\[
+\sum_{n\ge0}C_n^{(\alpha)}(\cos\theta)\,\xi^n=(1-2\xi\cos\theta+\xi^2)^{-\alpha}=(1-\xi e^{i\theta})^{-\alpha}(1-\xi e^{-i\theta})^{-\alpha}
+\]
+we get $C_n^{(\alpha)}(\cos\theta)=\sum_{i=0}^na_ia_{n-i}\cos((n-2i)\theta)$, and the integral of this function over $[0,\pi]$ is $\pi a_{n/2}^2>0$. This proves the claim. By Fubini's theorem $0=2\int H\,d\sigma=\int QH\,d\sigma=A_d^2\,\kappa_n\int H\,d\mu$, and so $\int H\,d\mu^s=\int H\,d\mu=0$. For spherical harmonics of odd degree the last equation holds by symmetry. Since the spherical harmonics span a dense subspace of $C(S^d)$, we conclude that $\mu^s=\sigma$. This holds for every limit $\mu$, and (E) follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:explicit}]
+We check the conditions of Theorem~\ref{thm:main} for $c_j=N(l)^{-1/2}$. (S1) is an assumption. For (E) we note that $1$, $\sqrt2$ and $\sqrt3$ are linearly independent over $\mathbb Q$. So the points $(j\sqrt2,j\sqrt3)$ are equidistributed in $\R^2/\Z^2$ by Weyl's theorem. The map that sends $(u_1,u_2)\in[0,1)^2$ to the point of $S^2$ with longitude $2\pi u_1$ and height $2u_2-1$ transports the Lebesgue measure to $\sigma$ (Archimedes), and as a map on the torus it is continuous except on the null set $\{u_2=0\}$. So the points $y_j$ are equidistributed with respect to $\sigma$, and so are the points $-y_j$.
+
+For (S2) let $\|a\|$ denote the distance from $a$ to the nearest integer. For integers $m\ge1$ and $p$ we have $|3m^2-p^2|\ge1$, and if $p$ is the integer nearest to $m\sqrt3$, then $m\sqrt3+p\le5m$. Hence $\|m\sqrt3\|\ge\frac1{5m}$. We have $\dist(y_i,\pm y_j)\ge|t_i\mp t_j|$, and for $1\le i<j\le N$
+\[
+|t_i-t_j|\ge2\|(j-i)\sqrt3\|\ge\frac2{5N},\qquad|t_i+t_j|=2\bigl|\{i\sqrt3\}+\{j\sqrt3\}-1\bigr|\ge2\|(i+j)\sqrt3\|\ge\frac1{5N}.
+\]
+So $\sep(y_1,\dots,y_N)\ge\frac1{5N}$, and (S2) follows from (S1). Now Theorems~\ref{thm:main} and~\ref{thm:nodal} give the assertions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:double}]
+Suppose that one of the two assertions is false. Then there are $\eps>0$ and integers $N_1<N_2<\dots$ such that for every $i$ the quantity in question is larger than $\eps$ for $N=N_i$ and infinitely many $l$. We choose $l_1<l_2<\dots$ among these $l$ such that $\log N_i$ and $\log(1/\sep(y_1,\dots,y_{N_i}))$ are at most $\frac1i\log l_i$. For the sequence $l=l_i$, with $N(l_i)=N_i$ and equal weights, the conditions (S1), (S2) and (E) hold. This contradicts Theorem~\ref{thm:main} or Theorem~\ref{thm:nodal}.
+\end{proof}
+
+\section{The number of nodal domains}\label{sec:nodal}
+
+Let $M$ and $f_n$ be as in Theorem~\ref{thm:nodal}. We write $|\cdot|$ also for the volume on $M$, and $B(x,\rho)$ for the open geodesic ball in $M$ with centre $x$ and radius $\rho$. The constants $C$, $c>0$ may now depend on $M$. For $G\in C^2(\overline{B_R})$ let $\cN_R(G)$ be the number of components of $\{z\in\overline{B_R}:G(z)\ne0\}$ that do not meet $\partial B_R$, and let $\beta_R(G)$ be the number of components of $\{z\in\partial B_R:G(z)\ne0\}$.
+
+\emph{Step 1 (continuity).} Let $R>1$, $K>0$, and let $\Phi$ be one of the two functions $\min(\cN_R,K)$ and $\min(\beta_R,K)$ on $C^2(\overline{B_R})$. We claim that
+\begin{equation}\label{eq:localcount}
+\int\Phi(f_n^x)\,d\sigma(x)\longrightarrow\EE\,\Phi(F)\qquad(n\to\infty),
+\end{equation}
+where the integral may be read as an upper or as a lower integral. Let $\cU_R$ be the set of all $G\in C^2(\overline{B_R})$ such that $\nabla G\ne0$ at every zero of $G$ in $\overline{B_R}$, and such that the component of $\nabla G$ tangent to $\partial B_R$ is different from $0$ at every zero of $G$ on $\partial B_R$. This set is open in $C^2(\overline{B_R})$, and $\cN_R$ and $\beta_R$ are locally constant on it. To see this let $H$ be close to $G\in\cU_R$ in $C^2$, and let $G_s=G+s(H-G)$ for $0\le s\le1$. There is a vector field $v_s$ on $\overline{B_R}$, of class $C^1$ in $z$ and continuous in $s$, that is tangent to $\partial B_R$ on $\partial B_R$ and satisfies $\partial_sG_s+\langle v_s,\nabla G_s\rangle=0$ near $\{G_s=0\}$. Indeed, away from $\partial B_R$ we can take a multiple of $\nabla G_s$, and near $\partial B_R$ a multiple of the component of $\nabla G_s$ tangent to the spheres $|z|=\mathrm{const}$; the partition of unity that joins them can be chosen independently of $s$. The flow of $v_s$ maps $\overline{B_R}$ and $\partial B_R$ to themselves and $\{G=0\}$ onto $\{H=0\}$. Hence $\cN_R(G)=\cN_R(H)$ and $\beta_R(G)=\beta_R(H)$.
+
+By Bulinskaya's lemma \cite[Lemma~6]{NS16} we have $F\in\cU_R$ almost surely. The lower and the upper semicontinuous envelopes $\Phi_*\le\Phi\le\Phi^*$ are bounded, and they are equal to $\Phi$ on $\cU_R$. So \eqref{eq:localcount} follows from the RWM with $k=2$ and $w=1$ and from the portmanteau theorem:
+\[
+\EE\,\Phi(F)=\EE\,\Phi_*(F)\le\liminf_{n\to\infty}\int\Phi_*(f_n^x)\,d\sigma(x),\qquad\limsup_{n\to\infty}\int\Phi^*(f_n^x)\,d\sigma(x)\le\EE\,\Phi^*(F)=\EE\,\Phi(F).
+\]
+
+\emph{Step 2 (the field $F$).} We claim that
+\begin{equation}\label{eq:NS}
+\frac{\EE\,\cN_R(F)}{|B_R|}\longrightarrow\nu_d\quad\text{and}\quad\frac{\EE\,\beta_R(F)}{|B_R|}\longrightarrow0\qquad(R\to\infty).
+\end{equation}
+By a lemma of Nazarov and Sodin \cite[Lemma~9]{NS16} we have $\EE\,\beta_R(F)\le CR^{d-1}$ for $R>1$. By their theorem \cite[Theorem~1]{NS16} the mean number of components of $\{F=0\}$ contained in $B_R$, divided by $|B_R|$, converges to a number $\nu_d>0$. The conditions of the theorem hold. Indeed, the spectral measure of $F$ is the uniform measure on a sphere with centre $0$. It has finite moments and no atoms, it is not supported on a hyperplane, and it satisfies the condition ($\rho4$), which gives $\nu_d>0$, by \cite[Section~1.1.2]{NS16}. So it remains to show that for $F\in\cU_R$ the number $\cN_R(F)$ is equal to the number of components of $\{F=0\}$ contained in $B_R$.
+
+Let $\Gamma\subset B_R$ be such a component, a compact connected hypersurface. By the Jordan--Brouwer theorem $\R^d\setminus\Gamma$ consists of a bounded domain $\inn\Gamma\subset B_R$ and an unbounded domain $\ext\Gamma$, both with boundary $\Gamma$. Let $\Omega(\Gamma)\subset\inn\Gamma$ be the component of $\{F\ne0\}$ that touches $\Gamma$ from inside. It is counted by $\cN_R(F)$. We show that $\Gamma\mapsto\Omega(\Gamma)$ is a bijection onto the set of components counted by $\cN_R(F)$. Let $\Omega$ be such a component. Since $\{F=0\}$ and $\partial B_R$ intersect transversally, $\overline\Omega$ does not meet $\partial B_R$. So $\Omega$ is a component of $\{F\ne0\}$, and $\partial\Omega$ is the union of finitely many components $\Gamma_1,\dots,\Gamma_p\subset B_R$ of $\{F=0\}$. For every $i$ we have either $\Omega\subset\inn\Gamma_i$ and $\Omega=\Omega(\Gamma_i)$, or $\Omega\subset\ext\Gamma_i$. The first case occurs for exactly one $i$. If it did not occur at all, then the non-empty bounded set $\overline\Omega\cup\inn\Gamma_1\cup\dots\cup\inn\Gamma_p$ would be both closed and open. If it occurred for $i$ and for $j\ne i$, then $\Gamma_j\subset\overline\Omega$ would be contained in $\inn\Gamma_i$, and $\Gamma_i$ in $\inn\Gamma_j$. But the connected unbounded set $\Gamma_i\cup\ext\Gamma_i$ would not meet $\Gamma_j$, and so it would be contained in $\ext\Gamma_j$, a contradiction. This proves \eqref{eq:NS}.
+
+\emph{Step 3 (a volume bound).} From now on we write $f=f_n$ and $\lambda=\lambda_n$, and we assume that $n$ is large. For every nodal domain $\Omega$ of $f$ we choose a point $p(\Omega)\in\Omega$ at which $|f|$ attains its maximum over $\overline\Omega$. We claim that
+\begin{equation}\label{eq:volume}
+\bigl|\Omega\cap B(p(\Omega),\lambda^{-1})\bigr|\ge c\lambda^{-d}.
+\end{equation}
+Let $u=|f|$ on $\Omega$ and $u=0$ on $M\setminus\Omega$. The function $u$ is continuous and satisfies $\Delta u+\lambda^2u\ge0$ in the weak sense. Hence $v(y,t)=u(y)\cosh(\lambda t)$ is a non-negative weak subsolution of the Laplace equation on $M\times\R$. If we multiply the metric of $M\times\R$ by $\lambda^2$, then on balls of radius $2$ it is close to the Euclidean metric, uniformly in the centre. So \eqref{eq:volume} follows from the mean value inequality for subsolutions: with $p=p(\Omega)$ we have
+\[
+u(p)^2=v(p,0)^2\le C\lambda^{d+1}\int_{B(p,1/\lambda)}\int_{-1/\lambda}^{1/\lambda}v(y,t)^2\,dt\,dy\le C\lambda^d\,u(p)^2\,\bigl|\Omega\cap B(p,\lambda^{-1})\bigr| .
+\]
+
+\emph{Step 4 (counting).} Let $R>1$. For $x\in M$ let $\cN(x)$ be the number of nodal domains $\Omega$ of $f$ with $p(\Omega)\in B(x,R/\lambda)$. By \eqref{eq:volume} we have $\cN(x)\le K_R:=CR^d$, because the sets $\Omega\cap B(p(\Omega),\lambda^{-1})$ are disjoint and contained in $B(x,(R+1)/\lambda)$. The nodal domains of $f$ that are contained in $B(x,R/\lambda)$ correspond to the components that are counted by $\cN_R(f^x)$, and they are counted by $\cN(x)$. If $p(\Omega)\in B(x,R/\lambda)$, but $\Omega$ is not contained in this ball, then $\Omega$ meets its boundary, because $\Omega$ is connected. Different nodal domains contain different components of $\{f\ne0\}\cap\partial B(x,R/\lambda)$, so there are at most $\beta_R(f^x)$ nodal domains of this kind. We obtain
+\begin{equation}\label{eq:sandwich}
+\cN_R(f^x)\le\cN(x)\le\min\bigl(\cN_R(f^x),K_R\bigr)+\min\bigl(\beta_R(f^x),K_R\bigr).
+\end{equation}
+On the other hand,
+\[
+\int\cN(x)\,d\sigma(x)=\sum_\Omega\sigma\bigl(B(p(\Omega),R/\lambda)\bigr)=(1+o(1))\,\frac{|B_R|}{|M|}\,\frac{\cN(f_n)}{\lambda_n^d}\qquad(n\to\infty).
+\]
+We integrate \eqref{eq:sandwich} and use \eqref{eq:localcount}. For all $R>1$ and $K>0$ this gives
+\[
+\EE\min\bigl(\cN_R(F),K\bigr)\le\liminf_{n\to\infty}\frac{|B_R|}{|M|}\,\frac{\cN(f_n)}{\lambda_n^d}\le\limsup_{n\to\infty}\frac{|B_R|}{|M|}\,\frac{\cN(f_n)}{\lambda_n^d}\le\EE\,\cN_R(F)+\EE\,\beta_R(F).
+\]
+We let first $K\to\infty$, divide by $|B_R|$, and let $R\to\infty$. By \eqref{eq:NS} the left side and the right side then tend to $\nu_d$. This proves Theorem~\ref{thm:nodal}.\qed
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build.
+% TODO (waiting for the coordinator): results of (1) the hostile audit and (2) the blind reconstruction.
+% (1) AUDIT.md of 22 December 2026, 09:52 UTC: VALID WITH MINOR FIXES; its fixes are in this version.
+% (2) BLIND.md: the three statements were reconstructed for every d >= 2.
+% Draft of the sentences, to be used only if and as far as they are true:
+%   An earlier version passed a hostile audit by a second AI agent and was reconstructed blind by a separate AI agent (December 2026).
+%   In that version Theorem~\ref{thm:main} had the additional assumption $\max_jc_j^2\to0$, and Theorem~\ref{thm:nodal} was proved for round spheres only.
+%   The arguments for the stronger statements in this paper go back to remarks of the auditing agent.
+% Notes for the auditor: the audited text is CONSTRUCTOR.md. This paper differs from it as follows.
+%   (a) Lemma 5(iii): no L^2 bound is assumed.
+%   (b) Lemma 8: the bound is C(|k|/rho) kappa^{1/D} with D = (q+1)2^{q+1}.
+%   (c) Proposition 9: N(l) -> infinity is not assumed; the losses are powers of L = N log l.
+%   (d) Theorem 1: condition (ii) is new, and max c_j^2 -> 0 is not assumed; see the proof of (ii) => (iii).
+%   (e) Theorem 2: Section 6 is new (marked points on a closed manifold instead of hyperplane sections of the sphere).
+%   (f) Comments (a) and (c) after Corollary 4.
+Formula \eqref{eq:asym} for $2\le d\le5$ and the degree of the polynomial $R$ in the proof of Lemma~\ref{lem:trans} for small $q$ were also tested by computer; the proof does not depend on this. The paper is unrefereed, and no human has checked the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[ABL22]{ABL22} M.~Abert, N.~Bergeron and E.~Le~Masson, \emph{Eigenfunctions and random waves in the Benjamini--Schramm limit}, arXiv:1810.05601v2, 2022. Preprint, not refereed.
+
+\bibitem[BDMT24]{BDMT24} S.~Bourguin, C.~Durastanti, D.~Marinucci and A.~P.~Todino, \emph{Spherical Poisson waves}, Electron. J. Probab. \textbf{29} (2024), 1--27; arXiv:2203.04721.
+
+\bibitem[BK17]{BK17} J.~Buttcane and R.~Khan, \emph{On the fourth moment of Hecke--Maass forms and the random wave conjecture}, Compos. Math. \textbf{153} (2017), no.~7, 1479--1511; arXiv:1606.06703.
+
+\bibitem[Bo14]{Bo14} J.~Bourgain, \emph{On toral eigenfunctions and the random wave model}, Israel J. Math. \textbf{201} (2014), no.~2, 611--630; arXiv:1303.2881.
+
+\bibitem[BSSP03]{BSSP03} S.~B\"ocherer, P.~Sarnak and R.~Schulze-Pillot, \emph{Arithmetic and equidistribution of measures on the sphere}, Comm. Math. Phys. \textbf{242} (2003), no.~1--2, 67--80; arXiv:math/0212100.
+
+\bibitem[BW16]{BW16} J.~Buckley and I.~Wigman, \emph{On the number of nodal domains of toral eigenfunctions}, Ann. Henri Poincar\'e \textbf{17} (2016), no.~11, 3027--3062; arXiv:1511.04382.
+
+\bibitem[CMR18]{CMR18} S.~Campese, D.~Marinucci and M.~Rossi, \emph{Approximate normality of high-energy hyperspherical eigenfunctions}, J. Math. Anal. Appl. \textbf{461} (2018), no.~1, 500--522; arXiv:1507.03463.
+
+\bibitem[EGP25]{EGP25} A.~Enciso, A.~Garc\'ia-Ruiz and D.~Peralta-Salas, \emph{Local limits of high energy eigenfunctions on integrable billiards}, arXiv:2502.01291v1, 2025. Preprint, not refereed.
+
+\bibitem[Ga23]{Ga23} L.~Gass, \emph{Almost-sure asymptotics for Riemannian random waves}, Bernoulli \textbf{29} (2023), no.~1, 625--651; arXiv:2005.06389v4.
+
+\bibitem[GR26]{GR26} A.~Garc\'ia-Ruiz, \emph{Equivalence of local weak and Benjamini--Schramm formulations of Berry's random wave model}, arXiv:2305.14906v2, 18 October 2026. Preprint, not refereed.
+
+\bibitem[Ha26]{Ha26} X.~Han, \emph{Spherical harmonics and point configurations on the sphere}, Geom. Funct. Anal. \textbf{36} (2026), no.~5, 1559--1586; arXiv:2209.03403v3.
+
+\bibitem[HK20]{HK20} P.~Humphries and R.~Khan, \emph{On the random wave conjecture for dihedral Maa\ss{} forms}, Geom. Funct. Anal. \textbf{30} (2020), no.~1, 34--125; arXiv:1904.05235.
+
+\bibitem[In21]{In21} M.~Ingremeau, \emph{Local weak limits of Laplace eigenfunctions}, Tunis. J. Math. \textbf{3} (2021), no.~3, 481--515; arXiv:1712.03431v3.
+
+\bibitem[IR22]{IR22} M.~Ingremeau and A.~Rivera, \emph{How Lagrangian states evolve into random waves}, J. \'Ec. polytech. Math. \textbf{9} (2022), 177--212; arXiv:2011.02943v2.
+
+\bibitem[Me09]{Me09} E.~Meckes, \emph{On the approximate normality of eigenfunctions of the Laplacian}, Trans. Amer. Math. Soc. \textbf{361} (2009), no.~10, 5377--5399; arXiv:0705.1342.
+
+\bibitem[NS09]{NS09} F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+
+\bibitem[NS16]{NS16} F.~Nazarov and M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J. Math. Phys. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017.
+
+\bibitem[Ro17]{Ro17} Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~22, 6990--7027; arXiv:1604.00638.
+
+\bibitem[RS22]{RS22} A.~Romaniega and A.~Sartori, \emph{Nodal set of monochromatic waves satisfying the random wave model}, J. Differential Equations \textbf{333} (2022), 1--54; arXiv:2011.03467.
+
+\bibitem[Sz75]{Sz} G.~Szeg\H{o}, \emph{Orthogonal polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Providence, RI, 1975.
+
+\bibitem[TY20]{TY20} S.~Tikhonov and P.~Yuditskii, \emph{Sharp Remez inequality}, Constr. Approx. \textbf{52} (2020), no.~2, 233--246; arXiv:1809.09726.
+
+\end{thebibliography}
+
+\end{document}

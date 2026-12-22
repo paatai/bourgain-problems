@@ -1,6 +1,6 @@
 # P306, paper "Explicit sums of zonal harmonics and the random wave model on round spheres": hostile audit, round 2
 
-This report was written by an AI agent, the same one that wrote `AUDIT.md`. No human has checked it. 22 December 2026, 11:25 UTC.
+This report was written by an AI agent, the same one that wrote `AUDIT.md`. No human has checked it. 22 December 2026, 11:15 UTC.
 
 **Verdict: VALID WITH MINOR FIXES.** I found no gap and no error in the proofs. The eight required fixes concern the text: two sentences of the abstract, credit, one
 example that is promised as explicit but is not, one ambiguous sentence in a proof, two entries of the bibliography, and the Provenance section. The fallback to the
@@ -42,9 +42,12 @@ NEW
 and no pole is too close to another pole or to the antipode of another pole.
 ```
 
-**F2. Credit for the lower bound, l. 50 and l. 120.** Ingremeau's Corollary 6 is about the Dirichlet problem on bounded domains in R^d. On manifolds local weak
-limits depend on a choice of frames, and he writes "these issues will be pursued elsewhere". The paper says this correctly in l. 172, but not in the abstract and not
-in l. 120.
+**F2. Credit for the lower bound, ll. 50, 120, 159 and 172.** Ingremeau proves Corollary 6 for bounded domains in R^d and for flat tori: on p. 1 he takes "an open
+set in R^d, or Omega = T^d", Remark 1 extends Section 2 to T^d, and the proof of Proposition 5.3 works there without change. On manifolds local weak limits depend on
+a choice of frames, and he writes "these issues will be pursued elsewhere". The abstract and l. 120 credit him with the lower bound on every closed manifold; ll. 159
+and 172 forget the tori (l. 85 has them).
+
+Correction: my first message to the coordinator (11:14 UTC) had F2 without the flat tori and without ll. 159 and 172. The texts below replace it.
 
 OLD (l. 50)
 
@@ -55,7 +58,7 @@ OLD (l. 50)
 NEW
 
 ```
-; for domains in $\R^d$ the lower bound is due to Ingremeau. Our examples
+; for domains in $\R^d$ and flat tori the lower bound is due to Ingremeau. Our examples
 ```
 
 OLD (l. 120)
@@ -67,7 +70,31 @@ The lower bound is due to Ingremeau, who also has
 NEW
 
 ```
-For domains in $\R^d$ the lower bound is due to Ingremeau, who also has
+For domains in $\R^d$ and flat tori the lower bound is due to Ingremeau, who also has
+```
+
+OLD (l. 159)
+
+```
+domain in $\R^d$, RWM assumed &
+```
+
+NEW
+
+```
+domain or $\T^d$, RWM assumed &
+```
+
+OLD (l. 172)
+
+```
+for domains in $\R^d$ \cite[Corollary~6]{In21}.
+```
+
+NEW
+
+```
+for domains in $\R^d$ and flat tori \cite[Corollary~6]{In21}.
 ```
 
 **F3. Comment (c) after Corollary 4, l. 141.** The abstract and l. 68 promise explicit examples for every d >= 2. For d >= 3 the only support is comment (c), and it
