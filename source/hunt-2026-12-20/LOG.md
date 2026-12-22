@@ -948,3 +948,8 @@
   interior theorem of P181 the constructor found a much shorter second proof (`P181/ADDENDA.md`, A1), which does not
   use the L^p estimate of Bethuel, Orlandi and Smets; also read completely, no error found. One paper with both
   answers is being written outside of the repository.
+- 2026-12-22 10:11 PT: P027: the second auditor compared the new version of the paper (12 pages): valid with one minor
+  fix, the credit for the explicit test function of the second proof of part (i). The function is of a kind
+  constructed by Fournier, Ark. Mat. 17 (1979), Theorem 3; the sentence and the reference are entered word for word.
+  Sheet and status line now speak of two hostile audits. Status notes of 22 December added to OPEN_STATUS.md for P027,
+  P257, P141, P192, P191, P217, P301 and P089.

@@ -263,6 +263,11 @@ Conventions.
 - Attackability: 1.
 
 ### P141 Invariant tori filling a set of positive Gibbs measure (PL-019) -- STATUS: STILL OPEN
+- Update of 22 December 2026: the suggestion of the source is carried out by this project for an equation with a
+  random Fourier multiplier and a smoothing nonlinearity, in every dimension (AI-generated proof; two hostile audits
+  and a blind reconstruction by AI, not checked by a human): invariant tori fill a set of positive Gibbs measure for
+  almost every multiplier. The multiplier -Laplacian and the local nonlinearity stay open. See the sheet and
+  papers/p141-*.pdf.
 - Evidence:
   - No result produces infinite-dimensional invariant tori of positive Gibbs measure.
   - Biasco-Corsi-Gentile-Procesi arXiv:2412.02648 build "an asymptotically full measure set of small-amplitude time almost-periodic solutions" for Gevrey data. Gevrey functions are Gibbs-null (the Gibbs measure lives on H^{1/2-}), so this does not address the question.
@@ -485,6 +490,10 @@ Conventions.
 - Attackability: 2.
 
 ### P191 Bourgain's conjectured optimal Nekhoroshev-type stability time (MEM-031, LD-035) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial result of this project (AI-generated proof; hostile audit and blind
+  reconstruction by AI, not checked by a human): for the NLS on the circle with a local analytic nonlinearity and
+  without external parameters the long stability times that are known for most data do not hold for all small data.
+  The stability time conjectured by Bourgain is not touched. See the sheet.
 - Evidence:
   - The time exp(α\|log ε\|^2/log\|log ε\|) has been reached in Gevrey settings. Bernier-Camps-Grebert-Wang arXiv:2310.16476: "for most of the initial data ... the solution ... remains smaller than 2ε for times of order exp(α\|log ε\|^2/log\|log ε\|). We stress out that this is the optimal time expected for PDEs as conjectured by Jean Bourgain".
   - Yu-Li arXiv:2512.16299 ("stability times matching Bourgain's conjectured optimal stability time") and arXiv:2512.16332; Biasco-Massetti-Procesi arXiv:1810.06440.
@@ -494,6 +503,11 @@ Conventions.
 - Attackability: 2.
 
 ### P192 Is the spectrum of the Chapter 15 quasi-periodic (skew-shift) model an interval? (PL-045) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial results of this project (AI-generated, partly computer-assisted; one hostile
+  audit by AI, no independent reconstruction, not checked by a human): for almost every frequency there are
+  arbitrarily small couplings for which the spectrum has a gap, a negative answer to the question as it is stated in
+  the book of Bourgain, Chapter 15. Most couplings, positivity of the Lyapunov exponent and localization stay open.
+  See the sheet.
 - Evidence:
   - Kruger, MMNP 5 (2010): "Showing that the spectrum of this model is actually an interval is an open problem (see Chapter 15 in [4])". Kruger arXiv:1009.0913 shows the skew-shift spectrum "contains larges interval in the semi-classical regime".
   - Bourgain-Chang arXiv:1309.0560: "our numerics establish a small upper bound on the gaps in the spectrum (conjectured to be absent)".
@@ -603,6 +617,10 @@ Conventions.
 - Attackability: 2.
 
 ### P257 Total curvature of nodal sets on real-analytic surfaces: K_φ << E, or any explicit K(E) (AX1-039) -- STATUS: STILL OPEN
+- Update of 22 December 2026: the stronger form of the question of Bourgain and Rudnick is answered positively by this
+  project (AI-generated proof; two hostile audits and a blind reconstruction by AI, not checked by a human): on every
+  compact real-analytic surface the total curvature of the nodal lines is at most C_M E, for all three definitions in
+  the source. Whether C_M E holds for smooth metrics stays open. See the sheet and papers/p257-*.pdf.
 - Evidence: no paper bounding the total curvature of nodal lines on general real-analytic surfaces was found. Hits concern random waves, curvature of level sets of random fields, or nodal intersections. Zelditch's survey arXiv:1808.03342 ("Local and global analysis of nodal sets") was found but not checked for this point.
 - Searches done: arXiv `abs:"curvature" AND abs:"nodal" AND (abs:"eigenfunctions" OR abs:"lines")` (138, scanned); `abs:"nodal" AND abs:"curvature" AND abs:"eigenfunctions"` (22); `(abs:"total curvature" OR abs:"curvature") AND abs:"nodal" AND (abs:"real-analytic" OR abs:"analytic" OR abs:"surface")` (84, mostly physics).
 - Most recent source confirming openness: the source itself (Bourgain-Rudnick 2010): "it is not clear to us if there is an estimate of the type ... for general real-analytic surfaces, or even, more modestly, any explicit bound $K_\varphi<K(E)$". No later source found.

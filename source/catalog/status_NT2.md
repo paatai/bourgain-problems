@@ -239,6 +239,10 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
 - Attackability: 5 (active target; candidate proof under audit).
 
 ### P301 Observability for Schroedinger on T^n, n >= 3, with L^infty potential (AX2-001, LD-040) -- STATUS: STILL OPEN; revised 22 December 2026: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (AI-generated proof; hostile audit and blind
+  reconstruction by AI, not checked by a human): observability on the standard torus of every dimension for real
+  bounded potentials with some positive fractional smoothness. General bounded potentials stay open for n >= 4. See
+  the sheet.
 - Evidence:
   - Bourgain-Burq-Zworski (JEMS 2013): T^2 with V in L^2.
   - Added 22 December 2026: n = 3 was solved by J. Bourgain, "On the control problem for Schrödinger operators on

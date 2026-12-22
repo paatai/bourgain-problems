@@ -234,6 +234,11 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 2. Precise, but possibly "no" by an explicit example in L¹/H¹₀. Low motivation since the goal is reached otherwise.
 
 ### P027 Do operators from the disc algebra into B(ℓ²) extend to C(𝕋)? (ZA-029) -- STATUS: UNCLEAR
+- Update of 22 December 2026: answered in the negative by this project (AI-generated proof; two hostile audits and a
+  blind reconstruction by AI, not checked by a human): there is a bounded operator from the disc algebra into B(l^2)
+  without a bounded extension to C(T), with a bound of order (log d)^(1/2) (log log d)^(-3/2) for the d x d matrices.
+  To describe all target spaces for which every operator extends stays open. See the sheet and
+  papers/p027-disc-algebra-operators-into-b-l2.pdf.
 - Evidence:
   - Question verified in Acta Math. 152 (1984), §2, Remarks (4). No later paper answers it.
   - Known: every rank-n operator on A extends with norm C log n. Pisier, Michigan Math. J. 39 (1992): "every rank n operator on A extends to the whole of C(T) with norm at most C Log n".
@@ -612,6 +617,12 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: arXiv API check.
 
 ### P217 Long–Lubotzky–Reid conjecture via moduli p^n (ZD-003) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (AI-generated proof; hostile audits by AI, the blind
+  reconstruction is complete for subgroups of SL(2,C) and conditional in general, not checked by a human): every
+  finitely generated subgroup of GL(n,C) with semisimple Zariski closure has property tau with respect to a nested
+  family of normal subgroups of finite index with trivial intersection. For connected and simply connected closures
+  the main step is due to Avni and Gelander (arXiv:2510.03492). The moduli p^n suggested by Bourgain and Gamburd are
+  not used, and that route stays open. See the sheet.
 - Evidence:
   - The conjecture: Long–Lubotzky–Reid, J. Topol. 1 (2008), §4. They proved a cofinal (not nested) τ-family for Kleinian groups: "Although Theorem 1.2 provides a co-final family, it does not provide a family which is co-final and nested."
   - Bourgain–Gamburd (CRAS 2008; JEMS 11 (2009)) suggested the p^n route.

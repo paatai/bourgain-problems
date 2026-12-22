@@ -894,6 +894,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p027"></a>
 
 ### P027 Do operators from the disc algebra into B(ℓ²) extend to C(𝕋)? (ZA-029) -- STATUS: UNCLEAR
+- Update of 22 December 2026: answered in the negative by this project (AI-generated proof; two hostile audits and a
+  blind reconstruction by AI, not checked by a human): there is a bounded operator from the disc algebra into B(l^2)
+  without a bounded extension to C(T), with a bound of order (log d)^(1/2) (log log d)^(-3/2) for the d x d matrices.
+  To describe all target spaces for which every operator extends stays open. See the sheet and
+  papers/p027-disc-algebra-operators-into-b-l2.pdf.
 - Evidence:
   - Question verified in Acta Math. 152 (1984), §2, Remarks (4). No later paper answers it.
   - Known: every rank-n operator on A extends with norm C log n. Pisier, Michigan Math. J. 39 (1992): "every rank n operator on A extends to the whole of C(T) with norm at most C Log n".
@@ -1769,6 +1774,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p089"></a>
 
 ### P089 Riesz-Raikov a.e. theorem (1/N) sum f(theta^n x) -> int f for non-algebraic theta (ZB-020) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (AI-generated proof; one hostile audit by AI, no
+  complete independent reconstruction, not checked by a human): for every real theta > 1 the averages converge almost
+  everywhere for all f in L^2 with sum_k |f^(k)|^2 (1 + log+ log+ log+ |k|)^2 < infinity. The question for all f in
+  L^2 stays open. See the sheet.
 - Evidence: Bourgain proves the L^2 statement for algebraic theta (Israel Math. Conf. Proc. 3 (1990)); extended to algebraic endomorphisms of R^p by J.-C. Lootgieter, Ann. Inst. Fourier 57 (2007) (doi 10.5802/aif.2252). For a FIXED f in L^1 the convergence holds for almost every theta > 1: E. Rio, "Lois fortes des grands nombres presque sures pour les sommes de Riesz-Raikov", Probab. Theory Relat. Fields 118 (2000), doi 10.1007/PL00008745, Theorem 1 (exceptional theta-set depends on f); K. Fukuyama, Colloq. Math. 90 (2001) (doi 10.4064/cm90-2-9) generalizes to lambda_k = mu_k^t for a.e. t.
 - What remains: Bourgain's actual question: is algebraicity needed, i.e. does a.e. convergence hold for all f in L^2 for every (or some explicit) transcendental theta, or is there a transcendental theta and f in L^2 with divergence? Undecided. Bourgain's companion theorem (a.e. convergence of f * mu_j for all f in L^infty iff theta algebraic, same paper) suggests algebraicity may matter.
 - Searches done: arXiv API abs:"Riesz-Raikov" OR abs:"Raikov" (no relevant hits); web "almost everywhere convergence (1/N) sum f(theta^n x) transcendental theta Bourgain algebraic theta Riesz-Raikov L^2 question"; web "Riesz-Raikov sums transcendental theta counterexample almost everywhere divergence ... Liouville number" (no counterexample reported).
@@ -2410,6 +2419,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p141"></a>
 
 ### P141 Invariant tori filling a set of positive Gibbs measure (PL-019) -- STATUS: STILL OPEN
+- Update of 22 December 2026: the suggestion of the source is carried out by this project for an equation with a
+  random Fourier multiplier and a smoothing nonlinearity, in every dimension (AI-generated proof; two hostile audits
+  and a blind reconstruction by AI, not checked by a human): invariant tori fill a set of positive Gibbs measure for
+  almost every multiplier. The multiplier -Laplacian and the local nonlinearity stay open. See the sheet and
+  papers/p141-*.pdf.
 - Evidence:
   - No result produces infinite-dimensional invariant tori of positive Gibbs measure.
   - Biasco-Corsi-Gentile-Procesi arXiv:2412.02648 build "an asymptotically full measure set of small-amplitude time almost-periodic solutions" for Gevrey data. Gevrey functions are Gibbs-null (the Gibbs measure lives on H^{1/2-}), so this does not address the question.
@@ -3053,6 +3067,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p191"></a>
 
 ### P191 Bourgain's conjectured optimal Nekhoroshev-type stability time (MEM-031, LD-035) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial result of this project (AI-generated proof; hostile audit and blind
+  reconstruction by AI, not checked by a human): for the NLS on the circle with a local analytic nonlinearity and
+  without external parameters the long stability times that are known for most data do not hold for all small data.
+  The stability time conjectured by Bourgain is not touched. See the sheet.
 - Evidence:
   - The time exp(α\|log ε\|^2/log\|log ε\|) has been reached in Gevrey settings. Bernier-Camps-Grebert-Wang arXiv:2310.16476: "for most of the initial data ... the solution ... remains smaller than 2ε for times of order exp(α\|log ε\|^2/log\|log ε\|). We stress out that this is the optimal time expected for PDEs as conjectured by Jean Bourgain".
   - Yu-Li arXiv:2512.16299 ("stability times matching Bourgain's conjectured optimal stability time") and arXiv:2512.16332; Biasco-Massetti-Procesi arXiv:1810.06440.
@@ -3066,6 +3084,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p192"></a>
 
 ### P192 Is the spectrum of the Chapter 15 quasi-periodic (skew-shift) model an interval? (PL-045) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial results of this project (AI-generated, partly computer-assisted; one hostile
+  audit by AI, no independent reconstruction, not checked by a human): for almost every frequency there are
+  arbitrarily small couplings for which the spectrum has a gap, a negative answer to the question as it is stated in
+  the book of Bourgain, Chapter 15. Most couplings, positivity of the Lyapunov exponent and localization stay open.
+  See the sheet.
 - Evidence:
   - Kruger, MMNP 5 (2010): "Showing that the spectrum of this model is actually an interval is an open problem (see Chapter 15 in [4])". Kruger arXiv:1009.0913 shows the skew-shift spectrum "contains larges interval in the semi-classical regime".
   - Bourgain-Chang arXiv:1309.0560: "our numerics establish a small upper bound on the gaps in the spectrum (conjectured to be absent)".
@@ -3402,6 +3425,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p217"></a>
 
 ### P217 Long–Lubotzky–Reid conjecture via moduli p^n (ZD-003) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (AI-generated proof; hostile audits by AI, the blind
+  reconstruction is complete for subgroups of SL(2,C) and conditional in general, not checked by a human): every
+  finitely generated subgroup of GL(n,C) with semisimple Zariski closure has property tau with respect to a nested
+  family of normal subgroups of finite index with trivial intersection. For connected and simply connected closures
+  the main step is due to Avni and Gelander (arXiv:2510.03492). The moduli p^n suggested by Bourgain and Gamburd are
+  not used, and that route stays open. See the sheet.
 - Evidence:
   - The conjecture: Long–Lubotzky–Reid, J. Topol. 1 (2008), §4. They proved a cofinal (not nested) τ-family for Kleinian groups: "Although Theorem 1.2 provides a co-final family, it does not provide a family which is co-final and nested."
   - Bourgain–Gamburd (CRAS 2008; JEMS 11 (2009)) suggested the p^n route.
@@ -3942,6 +3971,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p257"></a>
 
 ### P257 Total curvature of nodal sets on real-analytic surfaces: K_φ << E, or any explicit K(E) (AX1-039) -- STATUS: STILL OPEN
+- Update of 22 December 2026: the stronger form of the question of Bourgain and Rudnick is answered positively by this
+  project (AI-generated proof; two hostile audits and a blind reconstruction by AI, not checked by a human): on every
+  compact real-analytic surface the total curvature of the nodal lines is at most C_M E, for all three definitions in
+  the source. Whether C_M E holds for smooth metrics stays open. See the sheet and papers/p257-*.pdf.
 - Evidence: no paper bounding the total curvature of nodal lines on general real-analytic surfaces was found. Hits concern random waves, curvature of level sets of random fields, or nodal intersections. Zelditch's survey arXiv:1808.03342 ("Local and global analysis of nodal sets") was found but not checked for this point.
 - Searches done: arXiv `abs:"curvature" AND abs:"nodal" AND (abs:"eigenfunctions" OR abs:"lines")` (138, scanned); `abs:"nodal" AND abs:"curvature" AND abs:"eigenfunctions"` (22); `(abs:"total curvature" OR abs:"curvature") AND abs:"nodal" AND (abs:"real-analytic" OR abs:"analytic" OR abs:"surface")` (84, mostly physics).
 - Most recent source confirming openness: the source itself (Bourgain-Rudnick 2010): "it is not clear to us if there is an estimate of the type ... for general real-analytic surfaces, or even, more modestly, any explicit bound $K_\varphi<K(E)$". No later source found.
@@ -4557,6 +4590,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p301"></a>
 
 ### P301 Observability for Schroedinger on T^n, n >= 3, with L^infty potential (AX2-001, LD-040) -- STATUS: STILL OPEN; revised 22 December 2026: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (AI-generated proof; hostile audit and blind
+  reconstruction by AI, not checked by a human): observability on the standard torus of every dimension for real
+  bounded potentials with some positive fractional smoothness. General bounded potentials stay open for n >= 4. See
+  the sheet.
 - Evidence:
   - Bourgain-Burq-Zworski (JEMS 2013): T^2 with V in L^2.
   - Added 22 December 2026: n = 3 was solved by J. Bourgain, "On the control problem for Schrödinger operators on

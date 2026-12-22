@@ -147,3 +147,9 @@ The changes are in the places of this table only. Everything else, in particular
 Longer text, with the second proof (4 pages): leave the old sentences and insert after "found no error in the proofs.":
 
 `A second auditing agent, which gave its verdict before it had read the first report, checked the whole paper line by line. It found no error in the proofs, and it gave a second proof of (i) with an explicit test function, which is now a remark in the paper.`
+
+## 7. Last change (coordinator, 22 December 2026, 18:15 UTC)
+
+The second auditor compared the version `32c04fff` (`AUDIT-SECOND.md`, Section 11: valid with one minor fix, a credit). Fix 5 is entered word for word: the last sentence of Remark 7(3) ("We did not check whether this construction of F is known.") is replaced by the sentence on the functions of Fournier (Ark. Mat. 17 (1979), Theorem 3) and Nehari, and the reference [Fo79] is added. Nothing else is changed. Built outside the repository: 12 pages, no warning, no overfull line, all fonts Type 1. tex sha256 `a08ac5211d64e5399d0f2d1b57b1a0a5db8845d86eb73fa2da3162d70473d928`, pdf sha256 `ea69a861101c563a834a2a44004f388bb5c33cdf6248f958e2903061dcc6ea80`. The version `32c04fff` is kept in `audit/p027_paper_final_32c04fff.tex`.
+
+The text for the sheet (Section 6, short form) is applied, and the line in `project_status.yaml` now says "two hostile audits".
