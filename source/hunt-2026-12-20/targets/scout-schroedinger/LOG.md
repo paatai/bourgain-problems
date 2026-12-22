@@ -20,3 +20,10 @@
   real part (its (2.4) has complex diagonal entries), and the statement is false for r = 2, g <= 1, small omega (rigorous argument, plus multiprecision numbers at the golden mean).
   My own double precision test did not decay at omega = p/q. Cause: rounding errors near y = 1/2 (one sample); 16000-bit arithmetic gives decay. Recorded in the file.
 - 08:38 UTC: R3 written and reported (P185-skewshift-lyapunov/CONSTRUCTOR.md). The sheet of P185 cites 1206.1362 as evidence: told the coordinator.
+- 08:45 UTC. P311 dropped: the soft bound that comes out is exactly (0.13) of arXiv:1307.6867; the question needs more (see ATTEMPTS.md).
+- 09:05 UTC. P284: complete proof that the IDS of the continuum Anderson model (any non-degenerate law of bounded support, Bernoulli allowed) and of the repulsive Poisson model is log-Hoelder continuous in every dimension, at all energies. File P284-ids-high-dimension/CONSTRUCTOR.md. Literature search done (arXiv API, web, sources read). Hostile reread done once. Reported to the coordinator.
+- Next: generic / almost every potential in d >= 4 (P284, second file).
+- 09:13 UTC. Coordinator: CONSTRUCTOR.md (P284, first result) is frozen; audit, blind reconstruction and paper started.
+- 09:17 UTC. P284, second result: P284-ids-high-dimension/CONSTRUCTOR-2-sampling.md. For every ergodic R^d-system the IDS is continuous for almost every (hence for generic) sampling function, in every dimension; generic frequencies for all Hoelder functions.
+  While rederiving the proof I saw that unique continuation is not needed: two orthonormal states with conj(phi)psi = 0 and |phi| = |psi| are already a contradiction. Hostile reread done. Reported.
+- Next: P311 / P263, then P192.

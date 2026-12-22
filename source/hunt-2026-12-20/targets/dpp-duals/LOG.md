@@ -37,3 +37,15 @@ On the coordinator's five observations:
 4. (transitive subsets, lexicographic powers, growth dichotomy) The combs of Lemma 1 play the role of the transitive subsets. A growth
    dichotomy for all block sequences is not needed, because the X_L are not self-similar.
 5. (Schreier-type sequences) not used.
+
+## Lean 4 formalization of Theorem 1 (request of the coordinator, 08:30)
+- 08:35 Set-up: Lean 4.36.0 and the Mathlib build already on this machine (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842, used read-only
+  through LEAN_PATH, 2 threads). lean/env.sh, lean/build.sh.
+- 08:42 lean/DPPDuals/Statement.lean compiles: DPP, eta_l, the recursion (0.2), X_L with its norm, l_inf-sum = Mathlib's lp E inf,
+  Theorem1, NegativeAnswer.
+- 08:44 Weak.lean (convex combinations, Fact A, limits along ultrafilters, criterion (3.2), sums over signs).
+- 08:52 Tree.lean: Lemma 4 and Lemma 5.
+- 08:54 Big.lean (replaces the control measure nu, Lemma 7, Fact B). 08:58 Theta.lean (Lemma 6, Lemma 8). 09:00 Step.lean, 09:04 Sum.lean
+  (5.5, 5.6).
+- 09:05 FIRST HALF COMPLETE: theorem dunfordPettis_sum (L n -> inf): the l_inf-sum of the X (L n) has the DPP. No sorry; axioms: propext,
+  Classical.choice, Quot.sound. No error found in CONSTRUCTOR.md.

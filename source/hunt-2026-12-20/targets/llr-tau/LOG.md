@@ -34,6 +34,24 @@ All times UTC, 22 December 2026. Constructor worker (AI).
   groups that are *isomorphic* to groups over number fields (for example torsion-free f.g. Kleinian groups). Both added, and the
   description of the open part narrowed accordingly. The theorems and proofs are not affected.
 
+## The paper (22 December, 08:31-09:25 UTC)
+
+- 08:31 Request to write papers/p217-long-lubotzky-reid-property-tau.tex and .pdf while the audits run. All cited places were opened and
+  read again. New download: EGA IV_3 (Corollaire 9.5.6, p. 69; Théorème 9.7.7, p. 79; both read on the page images).
+- Differences from CONSTRUCTOR.md: a self-contained proof of the subgroup lemma for SL(2,F_p) (Lemma 7 of the paper); Noether
+  normalization over Q; EGA as source for the fibre statements; Proposition 14 counts all exceptional φ (at most p^{r-1/2});
+  Theorem B only as Remark 15; new Remarks 16-19 (covering group, arbitrary linear groups, algebraic subgroups, an example).
+- 09:19 Quotations of the .tex checked mechanically: scripts/quotecheck_tex.py, output scripts/quotecheck_tex.out (20 of 20 OK; the
+  Bezout inequality of Cafure-Matera is too short for the script and was compared by eye).
+- 09:20 First complete version compiled: 21 pages, no overfull boxes, no undefined references.
+- 09:21 Corrections in CONSTRUCTOR.md, all about credit and what was known: Section 12. NOTE.md adapted.
+
+**Concordance CONSTRUCTOR.md -> paper** (for the auditors' corrections). Theorem A -> Theorem 1; B -> Remark 15; C -> Theorem 2.
+Lemmas 1, 2, 3, 4 -> Lemmas 3, 4, 5, 6. Lemma 5 -> Lemma 7 (new proof). Lemma 6 -> Lemma 10. Lemma 7 -> Lemma 11. Lemma 8 -> Lemma 12.
+Proposition 9 -> Proposition 13. Proposition 10 -> Proposition 14 (stronger statement). Section 7, Step 0 -> Step 1; Step 1 -> Step 2;
+Step 2 -> Step 3, its part "What goodness gives" -> Step 4; Step 3 -> Step 5. Section 4.3 -> Remark 8; Section 4.4 -> Remark 9.
+Symbols: N -> m (size of the matrices of the group scheme), m -> M (denominators), M_0 -> delta_0, f_i -> xi_i.
+
 ## Literature check: what was searched
 
 OpenAlex lists of citing works (scripts/openalex_cites.py), 11 sources; see scripts/citing_lists.txt.

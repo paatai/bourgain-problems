@@ -22,7 +22,7 @@ kickoff asked for. Theorem C was added because it removes the unrefereed input.
    survives (Lemma 2, Proposition 9);
 2. the bookkeeping for non-connected closures and subgroups of finite index (Lemma 3, Section 5);
 3. for Theorem C, a proof that most specializations A → F_p have a uniform spectral gap (Proposition 10). **This step is not
-   new**: it is Theorem 1.5 of Avni-Gelander, arXiv:2510.03492 (unrefereed preprint, October 2025), for connected simply
+   new**: it is Theorem 1.5 of Avni-Gelander, arXiv:2510.03492 (preprint, October 2025; v2 revised after referees' reports), for connected simply
    connected closures. I re-prove it from refereed inputs, in the generality needed. The proof follows the same route.
 
 **Weakest points** (details in Section 9): for Theorem C, Lemma 7 and the use of two results of Salehi Golsefidy-Varjú as
@@ -30,7 +30,7 @@ black boxes; for Theorem B, the preprint; for Theorem A, nothing beyond the quot
 
 Contents: 1 the question; 2 the inputs word for word; 3 five elementary lemmas; 4 Theorem A; 5 set-up for semisimple groups;
 6 Theorem B; 7 Theorem C; 8 what is and is not claimed, credit, literature check; 9 reasons to doubt; 10 numerical check;
-11 sources read.
+11 sources read; 12 corrections of 22 December, 09:21 UTC.
 
 ---
 
@@ -93,12 +93,12 @@ Comments on the reading.
 - Co-final, not nested: [LLR], Proposition 3.1 (f.g. subgroups of SL(2,k), k a number field, that are not virtually soluble) and
   Theorem 1.2 (f.g. non-elementary Kleinian groups). Nested as well: [LLR], Proposition 4.1, for Kleinian groups of finite
   co-volume that contain an arithmetic Fuchsian subgroup.
-- Not co-final: [LLR], Theorem 4.2 above. For all n: Conder-Lubotzky-Schillewaert-Thillmany, arXiv:2009.08548, Corollary 5.3: a
+- Not co-final: [LLR], Theorem 4.2 above. For all n: Conder-Lubotzky-Schillewaert-Thilmany, arXiv:2009.08548, Corollary 5.3: a
   f.g. linear group in characteristic 0 that is not virtually solvable has normal subgroups of unbounded index with expanding
   quotients. These two proofs specialize Γ to a number field once and for all, and this loses the elements in the kernel of the
   specialization.
 
-(b) *Number fields.* If Γ ⊂ GL(n,k) with k a number field, the full conclusion was known, in two ways.
+(b) *Number fields.* If Γ ⊂ GL(n,k) with k a number field, the full conclusion was known, in two ways (a third one: Section 12, item 1).
 - [SGV], Corollary 6 (quoted in 2.3): take primes 𝔭_1, 𝔭_2, ... of k of large norm and N_j = kernel of reduction modulo 𝔭_1 ⋯ 𝔭_j.
 - A. Salehi Golsefidy, "Super-approximation, I: 𝔭-adic semisimple case" (IMRN; read as arXiv:1602.00403v2), Theorem 2: for a
   semisimple Zariski closure the Cayley graphs of π_{𝔭^m}(Γ), over all 𝔭 with Γ integral at 𝔭 and all m ≥ 1, form a family of
@@ -109,7 +109,7 @@ number field with semisimple Zariski closure. This includes all torsion-free f.g
 isomorphisms used in the proof of Theorem 1.2 in [LLR]. For closed hyperbolic 3-manifold groups the step from co-final to nested is
 recorded in A. Lubotzky, arXiv:1105.2389, Theorem 6.14 and Remark 6.15.
 
-(c) *What was open:* Γ with transcendental entries, unless Γ happens to be isomorphic to a group as in (b). A Γ with
+(c) *What was open:* Γ with transcendental entries, outside of three classes (**corrected: Section 12, item 2**). A Γ with
 transcendental entries need not have any faithful linear representation over a number field. Example:
 Γ_t = ⟨SL(2,Z), diag(t,t^{-1})⟩ with t transcendental. It contains (1 P(t²); 0 1) for every P ∈ Z[x,x^{-1}], hence a free
 abelian group of infinite rank. A f.g. subgroup of GL(n,K), K a number field, has no such subgroup. Indeed it lies in
@@ -857,7 +857,7 @@ Together with (G1) and the conclusion of Step 2 this proves Proposition 10, henc
   criterion). They do not mention property τ, [LLR], or co-final families, in v1 or v2.
 - The multiplicity argument in Lemma 2 and in Step 3 goes back to Sarnak-Xue and Bourgain-Gamburd.
 - Lemma 7 is in the tradition of Nori's paper; related statements are Lemma 3.7 and Proposition 3.5 of [BB26] and Lemma 2.6 of
-  Avni-Gelander. The proof given here is my own and should be checked first.
+  Avni-Gelander. The proof given here is my own and should be checked first. For SL_d see Section 12, item 3.
 
 *Cross-check of Theorem C by a third route.* If G is connected, one can lift Γ to the simply connected cover of G, take
 specializations with a gap from Avni-Gelander's Theorem 1.5, form products as in Lemma 2, and push down with the pigeonhole argument
@@ -976,7 +976,7 @@ Except for p = 17 the maximum is at t = ±1, where the image is that of SL(2,Z).
 *Read at the cited places* (copies in refs/, not committed): [LLR] published version and arXiv:0709.0101v1; Bourgain-Gamburd CRAS 346
 (2008) and JEMS 11 (2009); [BG10] arXiv:0911.3022v1; [BB26] arXiv:2608.00755v1 (**preprint**); [SGV] arXiv:1108.4900v3; Salehi Golsefidy
 arXiv:1602.00403v2; [Nori] scan of the journal; Breuillard arXiv:1407.3158; Breuillard-Green-Guralnick-Tao arXiv:1309.1975v2;
-Avni-Gelander arXiv:2510.03492v1 and v2 (**preprint**); Conder-Lubotzky-Schillewaert-Thillmany arXiv:2009.08548v1; Lubotzky
+Avni-Gelander arXiv:2510.03492v1 and v2 (**preprint**); Conder-Lubotzky-Schillewaert-Thilmany arXiv:2009.08548v1; Lubotzky
 arXiv:1105.2389; Breuillard-Lubotzky arXiv:1807.03879; [CM] arXiv:math/0405302v1; Giudici arXiv:math/0703685v1; Conrad, "Reductive group
 schemes" (author's pdf); Hoory-Linial-Wigderson, Bull. AMS 43 (2006); Stacks project Tags 0559, 05F7, 07NA. For [BG10], [SGV], [CM] and
 others the arXiv version was read, not the journal version.
@@ -990,3 +990,30 @@ does not check formulas. The passages from [Nori] were compared with the page im
 *Files in this folder:* CONSTRUCTOR.md (this file); NOTE.md (plan); LOG.md (dated log, search queries, corrections); scripts/:
 product_gap.py and specialisation_gap.py with .out files (Section 10), quotecheck.py and litcheck.py with .out files, citing_lists.txt,
 litq.py and openalex_cites.py (literature helpers); refs/ (downloads, git-ignored).
+
+---
+
+## 12. Corrections of 22 December 2026, 09:21 UTC (after the start of the audits)
+
+They concern credit and the description of what was known. No statement, proof or constant in Sections 2-7 was changed. The line
+numbers above are unchanged. The corrections were found while writing papers/p217-long-lubotzky-reid-property-tau.tex.
+
+1. *Section 1.3(b).* A third result for number fields was missing. J. Bourgain and A. Gamburd proved the expansion of
+   SL_d(Z/p^nZ), n → ∞, for one large prime p and every Zariski dense f.g. subgroup of SL_d(Z) (C. R. 346 (2008), p. 620, Theorem;
+   JEMS 11 (2009), Theorem 1.1). This gives the conclusion for these groups. On p. 621 of the C. R. note they say that the
+   result for SL_2(p^n) gives nested co-final families of covers of finite-volume hyperbolic 3-manifolds.
+2. *Section 1.3(c).* The first version said that everything with transcendental entries was open unless Γ is isomorphic to a group
+   over a number field, and it gave Γ_t as an example. This was wrong in two ways.
+   - If Γ has property (T), then every nested co-final family works. Some of these groups have transcendental entries, for example
+     the group generated by the elementary matrices in GL(n,R), n ≥ 3, R ⊂ C a f.g. ring (Lubotzky, arXiv:1105.2389, Proposition
+     1.12 and Theorem 2.6).
+   - If Γ contains a f.g. subgroup with algebraic entries that is Zariski dense in G^0, then the conclusion follows from [SGV],
+     Corollary 6, and [LLR], Proposition 2.1. **Γ_t belongs to this class**, because it contains SL(2,Z). The proof is Remark 18 of
+     the paper.
+   An example outside of all three classes: Γ generated by (1 1; 0 1), (1 0; b 1) and diag(a,a^{-1}) with a, b algebraically
+   independent over Q. The proof is Remark 19 of the paper.
+3. *Section 8.3, Lemma 7.* For SL_d the statement is not new: Bourgain and Gamburd (JEMS 11 (2009), p. 1058) deduce from Nori's work
+   that a proper subgroup of SL_d(q), q a large prime, "satisfies a nontrivial algebraic equation mod q".
+4. *Status of Avni-Gelander, line 25.* "Unrefereed preprint" was not exact. The acknowledgements of v2 say that it was revised
+   "following the referees corrections and advices" (with the use of ChatGPT). No publication is known to me. Section 8.3 had this right.
+5. Spelling: Thilmany.

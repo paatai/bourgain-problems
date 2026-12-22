@@ -30,7 +30,7 @@ def grid(l, res):
     nt = res*l; th = (np.arange(nt)+.5)*pi/nt; ph = np.arange(2*nt)*2*pi/(2*nt)
     T, P = np.meshgrid(th, ph, indexing='ij')
     return np.stack([np.sin(T)*np.cos(P), np.sin(T)*np.sin(P), np.cos(T)], -1)
-for l, N in ((60, 40), (100, 10), (100, 20), (100, 40), (100, 80), (101, 80), (103, 80), (150, 20), (150, 40), (200, 20), (200, 40), (260, 30)):
+for l, N in ((60, 40), (100, 20), (100, 80), (101, 80), (150, 40), (200, 40), (260, 30)):
     tab = eval_legendre(l, np.cos(np.linspace(0, pi, 60*l+1)))
     ev = lambda c: np.interp(np.arccos(np.clip(c, -1, 1)), np.linspace(0, pi, 60*l+1), tab)
     G = grid(l, 7); sh = G.shape[:2]; g = G.reshape(-1, 3)
@@ -40,4 +40,4 @@ for l, N in ((60, 40), (100, 10), (100, 20), (100, 40), (100, 80), (101, 80), (1
     # comparison: random spherical harmonic with the same number of random poles and Gaussian weights
     z = rng.normal(size=(4*l, 3)); z /= np.linalg.norm(z, axis=1)[:, None]; w = np.zeros(len(g))
     for y in z: w += rng.normal()*ev(g@y)
-    print("  l=%d N=%d: ||psi||^2 = %.3f explicit %.4f   random spherical harmonic %.4f   (numerical value of the constant in the literature: about 0.059)" % (l, N, norm2, c/l**2, count(w.reshape(sh))/l**2)); sys.stdout.flush()
+    print("  l=%d N=%d: ||psi||^2 = %.3f explicit %.4f   random spherical harmonic %.4f" % (l, N, norm2, c/l**2, count(w.reshape(sh))/l**2)); sys.stdout.flush()

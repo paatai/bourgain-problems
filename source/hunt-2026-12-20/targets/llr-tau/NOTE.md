@@ -8,8 +8,8 @@ Long-Lubotzky-Reid, J. Topol. 1 (2008), Section 4.2: "Let Γ be a finitely gener
 semi-simple. Then Γ has a co-final (nested) family L = {N_i} of finite index normal subgroups, for which Γ has Property τ with
 respect to L."
 
-Known before: Γ over a number field (Salehi Golsefidy-Varjú 2012; Salehi Golsefidy, Super-approximation I). Open part: Γ with
-transcendental entries, unless Γ is isomorphic to a group over a number field.
+Known before: Γ over a number field (Bourgain-Gamburd 2008/2009 for Γ in SL_d(Z); Salehi Golsefidy-Varjú 2012; Salehi Golsefidy,
+Super-approximation I). Open part: Γ with transcendental entries, outside of the classes in CONSTRUCTOR.md, Section 12, item 2.
 
 ## Why this is not constant-chasing
 

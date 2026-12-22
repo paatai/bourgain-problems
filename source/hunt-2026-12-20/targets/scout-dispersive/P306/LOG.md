@@ -3,3 +3,4 @@
 - 08:04-08:26: proof first with N(l) <= log log l (Jacobi-Anger expansion), then improved to N(l) = l^{o(1)} by moments; weights c_j; necessity of equidistribution; nodal count in all dimensions by sections.
 - 08:26-08:40: written; hostile reread (signs, constants in Lemma 3 and 4, uniformity in x_0, frame, semicontinuity, Step 6). No gap found.
 - code/checks.py (all identities confirmed), code/nodal.py (illustration).
+- 09:23: Section 7 of CONSTRUCTOR.md now cites the clean rerun code/nodal_run2.out (l <= 200; the case l = 260 was not reached within the time limit). The first output file mixed two of my runs and was deleted. No statement or proof changed.

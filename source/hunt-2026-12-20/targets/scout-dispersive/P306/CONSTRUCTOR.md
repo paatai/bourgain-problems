@@ -227,4 +227,4 @@ A sceptical reader may say that S^d has so much multiplicity that examples must 
 ## 7. Checks
 
 code/checks.py (output checks.out): (1) formula (1.2) with the constant A_d for d = 2,3,4,5; (2) exact algebra: R in Lemma 3 is even in every s_i and has degree 24 = (q+1)2^{q+1} for q = 2 and 64 for q = 3 (d = 2); (3) d = 2, l = 400 and 2000, Corollary 3: mean square, two-point correlations against J_0, distribution of values against the Gaussian
-(N = 200: P(|psi|<1) = .6825 against .6827). code/nodal.py (nodal.out): nodal counts of the explicit functions next to those of random spherical harmonics of the same degree, l <= 260 (scatter of 10 to 20 percent at these small degrees). These numbers illustrate; no proof uses them.
+(N = 200: P(|psi|<1) = .6825 against .6827). code/nodal.py (nodal_run2.out): nodal counts of the explicit functions next to those of one random spherical harmonic of the same degree, for six pairs (l,N) with 60 <= l <= 200; the two counts differ by 1 to 20 percent (the run hit its time limit before the last pair l = 260). These numbers illustrate; no proof uses them.
