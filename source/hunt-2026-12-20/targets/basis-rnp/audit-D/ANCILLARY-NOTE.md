@@ -1,0 +1,1 @@
+The folder `audit-D/ancillary-p003/` that several reports name is identical with `papers/ancillary/p003/` (30 files, 22 December 2026, 20:17 UTC). Only the copy in `papers/` is kept in the repository.

@@ -1,0 +1,73 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== Sec6.lean  sha256 6ae2e3432c9db263e74a9972dc49912bae25ac16addaaff7ca887d47139d5afc
+'P003.prop18' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Sec7.lean  sha256 91ea26507567f6c9692b6aa7e7c3e2eb3751cfb9af791a0e750073e96f9321a9
+'P003.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Sec5a.lean  sha256 9ff3226c015ffa33f67b7a89c53689978ba0de8c1c49f8fdefad864a3e17faca
+Sec5a.lean:78:10: warning: `Submodule.coe_norm` has been deprecated: use `norm_coe`
+'P003.stepA' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Sec5b.lean  sha256 dd4a072843b78f50683fd7e6c5a0fe276f963fc8b63eb8d5faed9591f7c00c26
+'P003.stepB' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Sec5c.lean  sha256 bc4b15782fe95b3837735856ac1b03e59fe11b7c7218fd2f401b98ad00cfb14c
+'P003.stepC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.case1' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Sec5d.lean  sha256 fff29744e6e9fe963da9b8ddc0e341fd8fb9845308d9df5e6acbaea6e3452fe5
+Sec5d.lean:301:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'P003.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.case2' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Final.lean  sha256 6475ca704ffce37096a262915e23315f43a97e83444096e5cb7956df340f4c86
+'P003.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.remark19' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Final2.lean  sha256 822858d5ec87912239966b5f542bfe3e33d85700664176646a42ed65e276f959
+'P003.theorem2_schauder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.remark19_schauder' depends on axioms: [propext, Classical.choice, Quot.sound]
+== StepC2.lean  sha256 338849b044134a77d72fe73764edccd75160c8f64eb1a47dd4dc06c242f3c9a2
+'P003.stepC'' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Final3.lean  sha256 62a3e1f5ebe499b3bac1b5d003daff88dce59db15b86ae3cad1fcf264c996f68
+'P003.theorem2_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.no_l1n_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Sec44c.lean  sha256 fffa53500bc84c9a37dea39184c0634f055a4a05ab74aa6853b44ec30e9eda5c
+'P003.lemma6_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPMart.lean  sha256 9c7d83b54c2e03f6cd03b2b238bb1d3513bbc527e7f36663f1a235c85cfd291e
+'P003.RNP.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPProd.lean  sha256 2dc2c8f9416a90a0553256ad009f8866697d2af3320d968e2306204a6535cfbc
+== RNPBush.lean  sha256 6f2ddf7362e4b550bd75e887622bf4e107ad4ea1fd1d5ae56f91ab7e5c55c385
+'P003.RNP.smallSlices' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPCells.lean  sha256 5504c497207e2bb0d87f8742f505ffc3423b9223ce7f0cf566aad91630ba0e3b
+'P003.exists_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPCalc.lean  sha256 01d98487976a2bc85c52d8945df410990b3120004fa7aab5745461132a06f411
+'P003.Cells.norming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.Cells.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.Cells.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPSigns.lean  sha256 c80b55d0578191771af8d0a01448d96ad546ea401d5347997a4cb69012f35752
+'P003.Cells.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPStep.lean  sha256 9c1ef4a57455d28e77fbe3670f07fd6dde81906397452d49980456ebcae5ccf9
+'P003.exists_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPTree.lean  sha256 b6f8273f0533dddd387bf9e2cc607c29881a8240d15a8a1684efd84741d7845d
+'P003.exists_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPAvg.lean  sha256 e2614aab7c799bc5b5dafb9bab1943aa74c2f0fc8181e3216ad2e1ea72a19477
+'P003.TreeData.cond_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPGlue.lean  sha256 5b2861b1aae4d7ca92468e51f201d93316579ba8141da6116ade4113b4a3450c
+'P003.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.exists_two_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPCaseA.lean  sha256 07ed1da33d60dd742323299ae0fa0f246746543b1de3fab7c2bb1051ae2c1155
+'P003.TreeData.caseA' depends on axioms: [propext, Classical.choice, Quot.sound]
+== RNPCaseB.lean  sha256 75ac5a40ba5572a6b03a16de745fd61080c06f86ea28e35e7527c778ea9251bd
+'P003.TreeData.caseB' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Theorem1.lean  sha256 a521ffee327a8fbdff18161d6bb6e2a1084c34fe23a08f749103a61d8ba23d60
+'P003.theorem1_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.theorem1_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+== TestRNP.lean  sha256 5dd458c30786a300b0abd8accd81adb5501c10745d185d1311f5fc020de751c8
+'P003.RNP_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.not_RNP_linfty' depends on axioms: [propext, Classical.choice, Quot.sound]
+All files were compiled without errors.
+
+real	3m53.238s
+user	2m38.958s
+sys	0m47.067s
+Tue Dec 22 07:07:08 PM UTC 2026

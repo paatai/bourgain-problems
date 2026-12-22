@@ -51,14 +51,14 @@ problems:
     at most 58) that fails the RNP. This answers Problem 2 of Diestel and Uhl (1976), which Bourgain
     repeated as Problem 1 (1980). The same question for the point of continuity property (PCP) is not
     answered. Addition: if the space is real and fails the convex point of continuity property (CPCP),
-    the subspace can be chosen without the PCP (for this addition there is also a formal proof in Lean
-    4). Verified for real scalars (passed hostile audit and blind reconstruction); for complex scalars
-    the proof only passed the audits. Known before: the theorem with finite-dimensional decompositions
-    in place of bases (Bourgain 1980), and bases for dual spaces (Bourgain, as reported by Diestel in
-    1978), for spaces that fail the complete continuity property (Wessel; Ghoussoub, Godefroy and
-    Maurey), for spaces without the PCP that do not contain l^1 (Ghoussoub and Maurey) or satisfy a
-    local condition (Girardi and Johnson), and for Banach lattices. We found no earlier proof of the
-    general case'
+    the subspace can be chosen without the PCP (for real spaces there are formal proofs of the theorem
+    on the RNP and of this addition in Lean 4). Verified for real scalars (passed hostile audit and
+    blind reconstruction); for complex scalars the proof only passed the audits. Known before: the
+    theorem with finite-dimensional decompositions in place of bases (Bourgain 1980), and bases for
+    dual spaces (Bourgain, as reported by Diestel in 1978), for spaces that fail the complete
+    continuity property (Wessel; Ghoussoub, Godefroy and Maurey), for spaces without the PCP that do
+    not contain l^1 (Ghoussoub and Maurey) or satisfy a local condition (Girardi and Johnson), and for
+    Banach lattices. We found no earlier proof of the general case'
   slug: rnp-pcp-determined-subspaces-schauder-basis
   pdf: problems/p003-rnp-pcp-determined-subspaces-schauder-basis/problem.pdf
   solution: ''
