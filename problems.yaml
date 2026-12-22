@@ -531,12 +531,12 @@ problems:
   area: Harmonic analysis
   year: 1985
   paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
-  status: UNCLEAR
-  status_label: UNCLEAR
-  our_progress: No progress yet.
-  slug: weights-admitting-bidisc-projection
-  pdf: problems/p045-weights-admitting-bidisc-projection/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'for log Δ₁ in L¹ such a projection exists if and only if log Δ₁ is in BMO: S. V. Kislyakov, ''Bourgain''s analytic projection revisited'', Proc. Amer. Math. Soc. 126 (1998), 3307–3314, Theorem 2; the necessity is Corollary 2.2 of S. V. Kisliakov and Q. Xu, Trans. Amer. Math. Soc. 343 (1994), 1–34. If the integral of log Δ₁ is −∞, then H^p(Δ₁) = L^p(Δ₁) and the identity works'
 - id: P046
   title: ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection
   area: Harmonic analysis
@@ -698,12 +698,12 @@ problems:
   area: Operator theory
   year: 1987
   paper: Bourgain–Tzafriri, Israel J. Math. 57 (1987)
-  status: UNCLEAR
-  status_label: UNCLEAR (formulation-dependent)
-  our_progress: No progress yet.
-  slug: infinite-dimensional-restricted-invertibility
-  pdf: problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (Casazza–Pfander formulation)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'positive answer to Problem 10.3 of P. G. Casazza and G. E. Pfander, ''Infinite dimensional restricted invertibility'', arXiv:0905.0656, by a short deduction of ours from refereed theorems (our check): taking one index from each block of about C‖L‖² consecutive integers gives, for every bounded L on ℓ₂ with ‖Le_i‖ = 1 for all i, a set J of uniform density at least A/‖L‖² with ‖Lx‖² ≥ B‖x‖² for all x supported on J, where A, B > 0 are universal (M. Bownik and I. Londner, Israel J. Math. 233 (2019), 113–131, Theorem 3.6 and Lemma 3.7); one can take A = cε² and B = 1 − ε for every 0 < ε < 1 (M. Bownik, Proc. London Math. Soc. 133 (2026), e70235, Corollary 4.8). The wording of the question in the 1987 paper was not accessible; the match is with Problem 10.3'
 - id: P061
   title: Mahler conjecture / reverse Santaló constant
   area: Convex and metric geometry
@@ -777,12 +777,12 @@ problems:
   area: Convex and metric geometry
   year: 1988
   paper: Bourgain et al., LNM 1317 (1988)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
-  slug: milman-s-averaged-norm-euclidean-up-log-n
-  pdf: problems/p067-milman-s-averaged-norm-euclidean-up-log-n/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (part claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'positive answer: for every symmetric convex body K in R^n, every number of vectors and every t, Milman''s averaged norm of t lies between c and C(log n)² times the Euclidean norm of t, by A. Giannopoulos, M. Pafis and N. Tziotziou, Bull. Hellenic Math. Soc. 69 (2025), 89–188, Theorem 10.15. Its bound for M(K) is from the unrefereed preprint P. Bizeul, B. Klartag, arXiv:2510.20511; the lower bound is due to E. Gluskin and V. Milman (2004). The single factor log n of Milman''s wording follows by applying Theorem 1.2 of P. Bizeul, Adv. Math. 507 (2026), 111388, twice (short deduction of ours, see our check)'
 - id: P068
   title: stability exponent for projection bodies / zonoids
   area: Convex and metric geometry
