@@ -630,10 +630,16 @@
   cause; treated as stopped. D8 (P035, bidual of C^1 is not a Grothendieck space): valid but not new (Hamad's note of
   15 December and a Lean-checked public record of 19 to 21 December); goes to the literature part of the sheet. Sheet
   helper A finished list A (32 sheets).
-- 2026-12-22 00:46 PT: 08:50 UTC. P412 dynamical part: blind RECONSTRUCTED (it adds an example showing that the
+- 2026-12-22 00:46 PT: 08:46 UTC. P412 dynamical part: blind RECONSTRUCTED (it adds an example showing that the
   exceptional set and the finite multiplicity cannot be dropped). New full claim P334: positive Lyapunov exponent at
   every energy for every non-constant real trigonometric polynomial over x -> Kx (X2's own proof, read by the
   coordinator); audit and blind started. For the second model of the source (toral automorphisms) the coordinator
   found a counterexample with L(0) = 0: A = [[2,1],[3,2]], V = 4 cos(2 pi x_1) cos(2 pi x_2), bounded solution sin(2
   pi (A^n x)_1); same audit, same blind. Literature round, list B: 36 sheets changed and committed, labels of P301 and
   P426 now PARTIALLY SOLVED. Papers on P306 and P014 assigned.
+- 2026-12-22 00:51 PT: P334, model (1.2): the counterexample now covers every hyperbolic A in SL_2(Z). u_n = cos
+  theta_n - cos theta_{n+1} is a bounded solution for an explicit trigonometric polynomial; for Arnold's cat map V =
+  2[cos 2 pi x_1 + cos 2 pi x_2 + cos 2 pi (2x_1+x_2) + cos 2 pi (3x_1+2x_2)] has L(1) = 0. Identity checked exactly
+  for 208 matrices, exponent checked numerically. Avila, Damanik and Zhang prove that the zero set is discrete for
+  every non-constant Hoelder f; their example of a non-empty zero set is the random dimer model. Auditor, blind and
+  paper writer informed.
