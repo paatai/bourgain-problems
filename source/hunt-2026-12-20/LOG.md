@@ -561,3 +561,8 @@
   reconstruction (bc-d13fa541) started. P010: audit finished (targets/ti-l1-complemented/AUDIT.md): the claims are
   correct, but known or short corollaries of known results. No disk change; the sheet's literature record gets
   corrected.
+- 2026-12-21 22:48 PT: P370: hostile audit of L. Eriksson's preprint (ARR-2026-2BW50K12FP9PRBJT) finished: valid with
+  editorial fixes, negative answer to the question as asked; the Lean files cover only a finite core. P370 becomes
+  yellow at assembly. P368: its only open part is the P372 question, so it becomes yellow together with P372. New
+  constructors on precise old questions that nobody here had attacked: P014 (bc-20a67136), P046 (bc-3eb38af1), P035
+  (bc-f5708174); all stop at 19:00 UTC.

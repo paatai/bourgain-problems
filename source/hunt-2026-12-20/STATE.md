@@ -50,6 +50,9 @@ FINISHED
 - P010 audit bc-ceff18eb -> targets/ti-l1-complemented/AUDIT.md (06:30 UTC): VALID WITH MINOR FIXES, but Theorems 1 and 8 are
   known and the rest are short corollaries of known results. Decision: NO half disk, P010 stays red; sheet text only
   (AUDIT.md 6.3 lists what the literature record misses).
+- P370 audit bc-69071bb6 -> targets/ons-p370/AUDIT-eriksson.md (06:33 UTC): L. Eriksson, AIRR ARR-2026-2BW50K12FP9PRBJT
+  (15 Dec 2026, AI-developed, unrefereed): VALID WITH MINOR FIXES (editorial). It answers P370 as asked, negatively. The Lean
+  files cover only a finite combinatorial core, not the theorem: do not call it formally verified.
 - P026 constructor bc-663f6f6b -> targets/min-norm-lifting/CONSTRUCTOR.md (06:30 UTC): SOLVED CLAIM, answer YES up to an
   absolute constant. The coordinator checked every step of Sections 1-6 (06:40 UTC): no error found.
 RUNNING
@@ -57,13 +60,14 @@ RUNNING
 - X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md; asked to write the P210 claim to
   targets/bb-bounded-primitives/CONSTRUCTOR.md and to clarify P024 (Bourgain, Publ. Math. Orsay 83-01, exp. 3).
 - X4 unclear-problem sources bc-274ded1c-d75f-5a00-b447-535a78002aa7 -> lit/X4.md
-- P370: bc-69071bb6-db3c-5041-ab00-81d5407abd74 now HOSTILE AUDITOR of Eriksson's P370 paper
-  (ARR-2026-2BW50K12FP9PRBJT, negative answer to BL 10.4) -> targets/ons-p370/AUDIT-eriksson.md
 - P022 audit                bc-40a630ae-5225-5642-8bf6-e3d28059c958 -> targets/h-infinity-alpha/AUDIT.md
 - P026 audit                    bc-c4e16545-4bbf-5cea-97f1-38188bf929d3 -> targets/min-norm-lifting/AUDIT.md
 - P026 blind (cloud)            bc-d13fa541-4f5d-55a6-92f2-631ef13812ba -> BLIND.md in its final message (statements: the
   one-sided inequality with the cone R_+^n, and Bourgain's question itself)
 - P027 constructor          bc-ac320e5b-82db-5d5b-bf22-59c2616a4e96 -> targets/disc-algebra-extension/
+- P014 constructor          bc-20a67136-e7d2-54db-8bd9-8cd8196860c9 -> targets/dpp-duals/ (until 19:00 UTC)
+- P046 constructor          bc-3eb38af1-f9df-5493-987f-9f089ef147b1 -> targets/tridisc-multipliers/ (until 19:00 UTC)
+- P035 constructor          bc-f5708174-847c-5a96-8712-d4f8ce90cd18 -> targets/dpp-biduals/ (until 19:00 UTC)
 - P032 constructor          bc-538e1b06-446b-5883-a4b5-48a6a21bd372 -> targets/u-dual-gt/
 - Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
 - P371 blind (cloud)        bc-6970bde5-ecf4-5415-a3cc-6edc20769c4f -> BLIND.md in its final message (statement: every
@@ -103,6 +107,13 @@ RUNNING
 - P130: lead only (arXiv:2610.22072v4, 20 Dec); overlaps with the stopped sweep X1, so no second reader, no status change.
 - X2 text updates (NEW PARTIAL and SHEET ERROR entries of lit/X2.md): a helper applies them when X2.md is complete.
 - P022: if audit and blind pass: green.
+- P368: YELLOW together with P372. Its Problem 10.2 is Pisier's theorem (psi_2: 2-fold tensor Sidon); its only open part, the
+  "Note added" (does Rademacher-Sidon give 2- or 3-fold tensor Sidon?), is P372: 3-fold yes, 2-fold no. Same credits as P372.
+- P369: stays half. Update its text ("Open: whether RS systems have Sidon two- or three-fold tensors" is now settled by P372).
+  Final report: tell the owner that Problem 10.3 as stated is answered by us (both gates passed on 5 Dec) and that the main
+  open point behind the half disk is now settled, so green is his call. Do not change the disk.
+- P370: YELLOW (literature solution, audited by this project), SOLVED (claimed), negative; credit L. Eriksson. Correct the sheet's
+  "What remains" (for characters psi_2 already implies Sidon; quasi-independent decomposition is P023).
 - P026: if audit and blind pass: GREEN (paper needed). Sheet: the question is at the end of Section 4, p. 40, not Section 3;
   status UNCLEAR -> SOLVED (by the hunt). Before calling it new: two Handbook chapters (Kislyakov; Gamelin-Kislyakov).
 - P010: red; correct the sheet from AUDIT.md 6.3 (Dor 1975 as quoted by Bourgain p. 133; Orsay 81-08 exp. 6 Thm IV.1 and
