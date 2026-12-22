@@ -1,11 +1,14 @@
-# CONSTRUCTOR — P372: Rademacher-Sidon implies ⊗³-Sidon
+# CONSTRUCTOR — P372: Rademacher-Sidon implies ⊗³-Sidon but not ⊗²-Sidon
 
-Status: **constructor's claim, not yet audited.** AI-generated (hunt worker,
-2026-12-21). The proof below is elementary and self-contained except for the
-converse direction in Corollary 2, which is quoted from the literature.
+Status: **constructor's claims, not yet audited.** AI-generated (hunt worker,
+2026-12-21). Both proofs are elementary and self-contained. The only results
+quoted from the literature are the converse direction in Corollary 2 and the
+facts combined in Corollary 6.
 
-Verdict for P372: **PARTIAL-CLAIM.** The k = 3 case is answered positively.
-The k = 2 case stays open (Section 6).
+Verdict for P372: **SOLVED-CLAIM.** The two cases go in opposite directions.
+For uniformly bounded orthonormal systems, Rademacher-Sidon implies
+$\otimes^3$-Sidon (Theorem 1, Corollary 2) but does not imply
+$\otimes^2$-Sidon (Theorem 5). Neither claim has been audited.
 
 ---
 
@@ -71,8 +74,8 @@ lemma) and Pisier (Chevet's inequality); see §4.
 **Corollary 3.** In the setting of Pisier's Theorem 2.7 (bounded $(\psi_n)$
 with a bounded biorthogonal system), $\otimes^4$-Sidon implies
 $\otimes^3$-Sidon. (Pisier's Remark 2.8 asks whether $\otimes^4$-Sidon implies
-$\otimes^2$-Sidon. That question stays open, and by Corollary 2 it is the same
-as asking whether $\otimes^3$-Sidon implies $\otimes^2$-Sidon.)
+$\otimes^2$-Sidon. By Theorem 5 below the answer is no, already for uniformly
+bounded real orthonormal systems.)
 
 *Proof.* By Pisier's Theorem 2.7, $\otimes^4$-Sidon implies RS, and Theorem 1
 then gives $\otimes^3$-Sidon (after the normalisation of §4). ∎
@@ -86,6 +89,50 @@ $(\psi^j_n)$ is RS with constant $\alpha_j$. Then
 $$\sum|a_k|\le 8\,\alpha_1^2\alpha_2^2\,C_0C_1C_2\,\Big\|\sum a_k\,\xi_k\otimes\psi^1_k\otimes\psi^2_k\Big\|_{L_\infty(T_0\times T_1\times T_2)}.$$
 Theorem 1 is the case $\xi=\psi^1=\psi^2=\psi$. In Theorem 1′ the first
 factor needs no RS property at all, only a bounded biorthogonal system.
+
+**Theorem 5 (the case k = 2 of P372 fails).** For every $L\ge1$, with
+$N=2^L-1$, there are a finite probability space $T_L$ and a real orthonormal
+system $\psi^{(L)}=(\psi_1,\dots,\psi_{2N})$ on $T_L$ such that
+
+* (a) $|\psi_i|\le\sqrt2$ everywhere;
+* (b) $\psi^{(L)}$ is RS with constant $4\sqrt2$ for real coefficients and
+  $8\sqrt2$ for complex coefficients;
+* (c) the $\otimes^2$-Sidon constant of $\psi^{(L)}$ is at least
+  $\sqrt{N/(2\log(4N+4))}$.
+
+Placing the systems $\psi^{(L)}$, $L=1,2,\dots$, on independent coordinates of
+$\prod_LT_L$ gives one real orthonormal system $(\varphi_i)_{i\ge1}$ with
+$|\varphi_i|\le\sqrt2$ that is RS (constant $8\sqrt2$ for real and $16\sqrt2$
+for complex coefficients) and whose two-fold tensor
+$(\varphi_i\otimes\varphi_i)$ is not Sidon.
+
+The bound in (c) is optimal up to a factor of order $\sqrt{\log N}$. For any
+orthonormal $\psi_1,\dots,\psi_n$ the system $(\psi_i\otimes\psi_i)$ is again
+orthonormal, in $L_2(T\times T)$, so
+$\sum|a_i|\le\sqrt n\,\|\sum a_i\psi_i\otimes\psi_i\|_2\le\sqrt n\,\|\sum a_i\psi_i\otimes\psi_i\|_\infty$.
+The system is explicit (§5.3): $f_n=(x_n+w_n(y))/\sqrt2$ and
+$g_n=(x_n-w_n(y))/\sqrt2$, where the $w_n$ are the non-trivial Walsh
+characters of $\mathbb Z_2^L$ and $x$ ranges over the sign vectors whose Walsh
+transform is flat.
+
+**Corollary 6 (both cases of P372).** For uniformly bounded orthonormal
+systems,
+$$\text{Sidon}\ \Longrightarrow\ \otimes^2\text{-Sidon}\ \Longrightarrow\ \otimes^3\text{-Sidon}\ \Longleftrightarrow\ \otimes^k\text{-Sidon for every }k\ge3\ \Longleftrightarrow\ \text{RS},$$
+and neither of the first two implications can be reversed. In particular, RS
+implies $\otimes^3$-Sidon but not $\otimes^2$-Sidon, and neither
+$\otimes^3$-Sidon nor $\otimes^4$-Sidon implies $\otimes^2$-Sidon. The last
+statement answers Pisier's Remark 2.8 negatively.
+
+*Proof.* The first two implications are Pisier's Remark 1.17, quoted in §4
+under (ii) ⇒ (iii): take $\Phi_n=\psi_n$, respectively
+$\Phi_n=\psi_n\otimes\psi_n$. The equivalences are Corollary 2.
+$\otimes^2$-Sidon does not imply Sidon: Pisier's JFAA Theorem 1 gives a
+uniformly bounded real orthonormal system that is subgaussian but not Sidon,
+and it is $\otimes^2$-Sidon by Pisier's MRL Theorem 1.1. (The JFAA definition
+of "subgaussian", $\int e^{|\sum x_n\varphi_n|^2/\beta^2}dm\le e$ whenever
+$\sum|x_n|^2\le1$, is MRL's (0.1) with $C=\beta$.)
+$\otimes^3$-Sidon does not imply $\otimes^2$-Sidon: the system of Theorem 5
+is RS, hence $\otimes^3$-Sidon by Corollary 2, but not $\otimes^2$-Sidon. ∎
 
 ## 3. Proof of Theorem 1
 

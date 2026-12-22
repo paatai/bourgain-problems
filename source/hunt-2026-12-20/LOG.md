@@ -449,3 +449,38 @@
   Radomskii (the unconditional part the hunt proved is the REDUCTION: restriction <= C M_n ..., both gates). Asking
   the user whether this merits the hunt's first full GREEN disk, a half red/half green (partial progress), or a yellow
   (conditional resolution, consistent with P315/P316/P232 which also rest on Radomskii).
+- 2026-12-21 20:14 PT: POST-WINDOW WRAP-UP (window closed 19:05 PT). Eight worker reports that were sent during the
+  window reached the coordinator only now: they queued while the coordinator waited for the owner's answer on the P231
+  disk (asked 21:35 PT Sun, still unanswered). Nothing new was launched after the deadline; this entry applies only
+  verdicts produced inside the window. - P277 Sarnak + P281 rank-one: fresh-VM rebuild audit (bc-43a17406) CONFIRMED.
+  Lean Pool @9504d6a built from source on a clean VM (17,187 jobs, exit 0, 2,687 Lean Pool modules); #print axioms and
+  a full proof-term walk give only propext/Classical.choice/Quot.sound for OrdinaryChowla.affineRealCutoff,
+  indexedShifts and GRH.New.grh; Lean's kernel re-checked every non-core module of the closure (2,687 + 5,544 modules,
+  0 failures, 0 interface mismatches; controls rejected planted sorry/axiom/skipKernelTC); GRH hypothesis is Mathlib's
+  Dirichlet LFunction nonvanishing for Re s > 1/2, every modulus and character; (Ch) for mu and for lambda derived in
+  Lean; EKLR Thm 4.10 + continuous-map reduction re-derived. Limitation: independent kernels (nanoda, con-ron,
+  leanchecker --fresh) ran out of resources on the whole closure, rejecting nothing. Not covered: Dedekind ERH (the
+  P225 gate). APPLIED both as yellow, SOLVED (claimed). - P092 all-d (d,2)-Besicovitch: reader bc-8440271b
+  CONFIRMED-SOLVED (claimed). Lean Kakeya maximal bound (mrklwk/kakeya-sharp @0ffa953) rebuilt from source, 3 std
+  axioms, static scan clean, Comparator accepted by nanoda and the Lean kernel; statement = Oberlin's hypothesis (12)
+  with k=2, p=d-1; Oberlin's refereed journal paper states the limiting/rescaling step; Bell-Fleissner-Kates-Keleti
+  arXiv:2610.37419v2 state the implication. Pattern = conditional literature theorem + formally verified hypothesis
+  (as P272/P389, P109, P315/P316), so APPLIED as yellow, SOLVED (claimed), not green; the project's own d=5 proof (Dec
+  5-11, audited + blind) is credited in the Solution text with links to source/targets/besicovitch-52/ and the former
+  sheet. The P092 hand-written page was removed from scripts/target_pages.py. - P061 Mahler: reader bc-cfc9a516 final:
+  leanchecker also re-checked all 302 modules of the general proof; all 539 modules replayed; verdict unchanged
+  (already yellow). - P372 rs-tensor (bc-69071bb6): SOLVED-CLAIM, unaudited: RS => tensor^3-Sidon (so RS <=>
+  tensor^k-Sidon for k >= 3) and an explicit RS system that is not tensor^2-Sidon. Highest-value unaudited claim of
+  the hunt; audit + blind NOT run (deadline passed). Disk stays red. - P371 strong-elton (bc-0484b80f): PARTIAL-CLAIM,
+  unaudited (L1/zonoid case with optimal gamma^-2 order; special C(K) classes; the L1 route provably cannot settle
+  10.5). Red. - P028 sign-converse (bc-950b55cd): PARTIAL-CLAIM, unaudited: Theorem K refutes the sheet's Key Lemma KL
+  (V(D) has order D log D). Converse undecided. Half disk unchanged. - P246 sphere-parallels (bc-3d59c45c): final
+  PARTIAL-CLAIM, unaudited (Thm A rational t0^2; Thm E cone xi=2 degrees {2,5}). Xie Zenodo claim not applied
+  (suspected paper mill; Prop 5.4 for j >= 2 unchecked). Disk unchanged. - P231: both green gates passed; disk NOT
+  applied, awaiting the owner. Precedent noted after asking: P252 and P410 are green with the same profile (our
+  deduction + an unrefereed 2026 input checked by our audit), which argues for green. - GRH-gated partials (P286,
+  P287, P416): the rebuild covers GRH for Dirichlet L-functions only; whether the BRS papers need only that GRH is
+  unchecked, so no change. P225 stays gated (needs Dedekind ERH). Catalog now: 22 literature resolutions this hunt
+  (yellow), 165 SOLVED in total, 262 sheets. Assembly items not done (deadline): sheet-text fixes for confirmed
+  partials and sheet errors (list in STATE.md), half-disk policy left as is (literature partials keep red disks per
+  the catalog convention; half disks are for this project's audited work).

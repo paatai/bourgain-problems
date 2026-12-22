@@ -1,0 +1,18 @@
+m = 8, |Y| = 1048576
+W_0 = sum_a w(a): numeric 10.6666666666, exact 32/3 = 10.6666666667
+P(0) = 10.6666666667 (should be W_0); min of P on a grid: 0.000e+00
+(1) Omega(R): direct truncated sum over Gamma^perp versus the average over Y; (2) Poisson bound
+  M = 1 trial 0: direct (|xi_f| <= 400; 200 nonzero xi in Gamma^perp by definition, 200 by K3(i)) = 1.666666, formula = 1.666667, truncation <= 7.0e-06; |Gamma| = 4, min_b sum_Gamma 128^M Phi_b/|Gamma| = 2.666667 >= 1 - Omega = -0.666667: OK
+  M = 1 trial 1: direct (|xi_f| <= 400; 200 nonzero xi in Gamma^perp by definition, 200 by K3(i)) = 1.666666, formula = 1.666667, truncation <= 7.0e-06; |Gamma| = 4, min_b sum_Gamma 128^M Phi_b/|Gamma| = 2.666667 >= 1 - Omega = -0.666667: OK
+  M = 1 trial 2: direct (|xi_f| <= 400; 100 nonzero xi in Gamma^perp by definition, 100 by K3(i)) = 0.333333, formula = 0.333333, truncation <= 7.0e-06; |Gamma| = 8, min_b sum_Gamma 128^M Phi_b/|Gamma| = 1.333333 >= 1 - Omega = 0.666667: OK
+  M = 2 trial 0: direct (|xi_f| <= 120; 1890 nonzero xi in Gamma^perp by definition, 1890 by K3(i)) = 2.555492, formula = 2.555556, truncation <= 5.5e-03; |Gamma| = 32, min_b sum_Gamma 128^M Phi_b/|Gamma| = 3.555556 >= 1 - Omega = -1.555556: OK
+  M = 2 trial 1: direct (|xi_f| <= 120; 3720 nonzero xi in Gamma^perp by definition, 3720 by K3(i)) = 6.110997, formula = 6.111111, truncation <= 5.5e-03; |Gamma| = 16, min_b sum_Gamma 128^M Phi_b/|Gamma| = 7.111111 >= 1 - Omega = -5.111111: OK
+  M = 2 trial 2: direct (|xi_f| <= 120; 1890 nonzero xi in Gamma^perp by definition, 1890 by K3(i)) = 2.555492, formula = 2.555556, truncation <= 5.5e-03; |Gamma| = 32, min_b sum_Gamma 128^M Phi_b/|Gamma| = 3.555556 >= 1 - Omega = -1.555556: OK
+  M = 3 trial 0: direct (|xi_f| <= 60; 28814 nonzero xi in Gamma^perp by definition, 28814 by K3(i)) = 17.959604, formula = 17.962963, truncation <= 7.1e-01; |Gamma| = 64, min_b sum_Gamma 128^M Phi_b/|Gamma| = 18.962963 >= 1 - Omega = -16.962963: OK
+  M = 3 trial 1: direct (|xi_f| <= 60; 14910 nonzero xi in Gamma^perp by definition, 14910 by K3(i)) = 8.479809, formula = 8.481481, truncation <= 7.1e-01; |Gamma| = 128, min_b sum_Gamma 128^M Phi_b/|Gamma| = 9.481481 >= 1 - Omega = -7.481481: OK
+  M = 3 trial 2: direct (|xi_f| <= 60; 14414 nonzero xi in Gamma^perp by definition, 14414 by K3(i)) = 8.479629, formula = 8.481481, truncation <= 7.1e-01; |Gamma| = 128, min_b sum_Gamma 128^M Phi_b/|Gamma| = 9.481481 >= 1 - Omega = -7.481481: OK
+(3) E_R Omega = E_y Z(y)^M - 1
+  Z(y) in [0.000000, 10.666667] (should lie in [0, W_0])
+  M = 1: E_y Z^M - 1 = 1.16667; mean of Omega over 400 random R = 1.21667 +- 0.10316
+  M = 2: E_y Z^M - 1 = 4.43750; mean of Omega over 400 random R = 4.39556 +- 0.46627
+  M = 3: E_y Z^M - 1 = 14.98553; mean of Omega over 400 random R = 15.94815 +- 1.59710

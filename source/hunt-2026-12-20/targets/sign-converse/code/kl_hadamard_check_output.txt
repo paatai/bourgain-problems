@@ -1,0 +1,14 @@
+m = 8: |Y| = 1048576 (expected 2^m m^(m/2) = 1048576 )
+  M =  8: best of <= 20 random R: 256 of 2^M = 256 patterns hit (seed 17, 131072 generic vertices) SHATTERED (certificate); |E|/m = 2.000
+    rows r_f: [[1, 1, 1, 1, 1, -1, 1, 1], [-1, -1, 1, -1, -1, -1, -1, -1], [1, -1, 1, -1, 1, 1, -1, -1], [1, 1, -1, 1, -1, -1, -1, -1], [-1, 1, 1, -1, -1, -1, -1, 1], [1, 1, 1, -1, 1, -1, 1, 1], [-1, 1, 1, -1, 1, -1, 1, 1], [-1, 1, -1, 1, 1, 1, 1, -1]]
+  M = 10: best of <= 20 random R: 256 of 2^M = 1024 patterns hit (seed 3, 65536 generic vertices) not certified; |E|/m = 2.250
+  M = 12: best of <= 20 random R: 64 of 2^M = 4096 patterns hit (seed 12, 98304 generic vertices) not certified; |E|/m = 2.500
+  M = 14: best of <= 20 random R: 256 of 2^M = 16384 patterns hit (seed 2, 65536 generic vertices) not certified; |E|/m = 2.750
+  M = 16: best of <= 20 random R: 0 of 2^M = 65536 patterns hit (seed 0, 0 generic vertices) not certified; |E|/m = 3.000
+  M = 18: best of <= 20 random R: 0 of 2^M = 262144 patterns hit (seed 0, 0 generic vertices) not certified; |E|/m = 3.250
+  M = 20: best of <= 20 random R: 0 of 2^M = 1048576 patterns hit (seed 0, 0 generic vertices) not certified; |E|/m = 3.500
+m = 16: batches of 1000000 uniform points of Y (|Y| = 2^16 16^8), at most 40 batches per M
+  M = 16: 65536 of 2^M = 65536 patterns hit after 15000000 sampled points SHATTERED (certificate); |E|/m = 2.000
+    rows r_f: [[1, 1, 1, 1, 1, -1, -1, 1, -1, 1, -1, 1, -1, 1, 1, -1], [1, -1, 1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1, -1, -1, -1], [1, -1, -1, -1, -1, 1, -1, 1, -1, -1, 1, 1, 1, -1, 1, 1], [-1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, -1], [1, -1, -1, -1, 1, -1, 1, -1, 1, -1, -1, -1, 1, 1, -1, 1], [1, -1, 1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, 1, 1, -1], [1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1, 1, -1, -1, -1, -1], [1, -1, 1, 1, 1, 1, -1, 1, -1, -1, -1, -1, -1, 1, -1, 1], [-1, 1, 1, 1, 1, -1, -1, -1, -1, -1, 1, -1, 1, -1, -1, 1], [1, -1, 1, 1, 1, 1, 1, -1, -1, 1, -1, -1, 1, -1, 1, 1], [1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1], [1, -1, 1, -1, 1, -1, 1, -1, 1, 1, -1, 1, 1, -1, 1, 1], [1, 1, -1, 1, 1, 1, -1, 1, -1, -1, 1, 1, 1, -1, -1, -1], [-1, 1, 1, 1, 1, -1, 1, -1, 1, 1, -1, -1, 1, -1, 1, 1], [1, -1, 1, -1, 1, -1, 1, 1, -1, 1, -1, 1, -1, 1, 1, -1], [-1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, -1, -1, -1]]
+  M = 20: 728932 of 2^M = 1048576 patterns hit after 40000000 sampled points not certified; |E|/m = 2.250
+  M = 24: 237331 of 2^M = 16777216 patterns hit after 40000000 sampled points not certified; |E|/m = 2.500

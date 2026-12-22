@@ -141,3 +141,12 @@ working notes; their order is exact, their times approximate.
   NOTE.md: literature update at the top.
 - Lesson for openness checks: search Zenodo too. The 20 Dec check covered only arXiv and the
   web, and the L03 literature batch also missed these preprints.
+- 21:40 PT: `factor_patterns.py 500 3` finished in 7 min 15 s (`out/factor_patterns_L500.txt`).
+  For ℓ ≤ 500 with M ≥ 2, Q̃_{ℓ,r} is reducible only at the same 4 pairs, each with a linear
+  factor, and none of the 123 750 irreducible factors of degree ≥ 2 is shared by two pairs. So
+  the census of rational roots with M ≥ 2 is complete up to ℓ = 500. CONSTRUCTOR §12 and §13
+  updated.
+- Assessed Xie's Proposition 3.6 (Newton polygon at the prime a + b(m+δ+d*)). It is the standard
+  Eisenstein-type edge at Y = ∞ of width m − d* and height 1, and looks routine. The unchecked
+  load-bearing part is the bound on a factor of degree 2 ≤ j ≤ εm (Lemmas 4.3–4.4, (5.2)), which
+  is what the irrational case needs.
