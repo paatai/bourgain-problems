@@ -1001,3 +1001,18 @@
   (P178-P181-EXT/CONSTRUCTOR.md, frozen copy in audit/): both results in every dimension N >= 2, with all weights
   (1-|u|^2)^a, a > 0, and for fixed data two-sided bounds by the length of the minimal connection; |u_eps| -> 1
   strongly in H^1 if and only if the minimal energy is o(log 1/eps). Two audits started.
+- 2026-12-22 10:45 PT: Finished reconstructions, all from the statement alone or with one sentence of hint: P181
+  Theorem C (potential of a minimizer in a ball; hint; P181/BLIND-C-2.md), growth of Sobolev norms for every power q
+  >= 2 (no hint; next/BLIND-GROWTH-3.md) and with a time bound for q = 2 (no hint, better exponent;
+  next/BLIND-GROWTH-TIME.md), P128 class U for symmetric Cantor sets (hint; p128-u-cantor/BLIND.md), second
+  reconstruction of the theorem of P218 on a positive density of excited modes (hint; P218/BLIND7.md). P218: three
+  papers (small hopping, positive density, amplitudes as parameters) released and committed; the sheet has now two
+  additions (positive density of excited modes: two audits, two reconstructions; finitely many given modes: audit
+  only). The green label rests on Theorem 1 as before. P185: final audits of the mean value theorem (Theorem C) and of
+  the edges paper: valid with minor fixes (missing credit to Griniasty and Fishman 1988). P151: audit of the time
+  bound: valid, two fixes on the literature. Literature on P181/P178: no earlier answer in dimension 3; in dimension 2
+  Open Problem 4 is a theorem of Monteil, Rodiac and Van Schaftingen (2021) for all data; the interior case follows
+  from Bethuel, Orlandi and Smets (2005). New orders: blind reconstruction of the interior estimates in every
+  dimension (extension of P181/P178), third attempts for P218 Theorem F and for P128 (class S_3), readers for the new
+  versions of the P128 and P151 papers, comparison of the second P191 note, last changes of the CCP note and of the
+  P003 paper.
