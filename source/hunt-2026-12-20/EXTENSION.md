@@ -23,6 +23,8 @@ window stay in force (ATTACK_, AUDIT_, BLIND_, LIT_, LIT_CHECK_, MAPPING_PROTOCO
   Also closed (22 December, 06:09 UTC): listing L. Eriksson's AIRR records, and comparing his P372 paper with ours.
   Also closed (22 December, 06:28 UTC): auditing L. Eriksson's preprint on the full converse in P028. Do not check it as
   part of another task either; if something depends on it, write "unchecked".
+  Also closed (22 December, 07:18 UTC): sources and precise formulations for the problems labelled UNCLEAR (worker X4). Do
+  not use `lit/X4.md` as a work list and do not check, extend or continue its entries.
 
 ## Facts established in the first window (use them, do not re-derive)
 - What the independently checked formal L-function statements cover (Sutherland's pages, checked in lit/M1.md): the

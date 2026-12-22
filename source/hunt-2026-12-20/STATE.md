@@ -31,6 +31,8 @@ second task of bc-03cf74b8). No report was written; targets/sign-converse/audit-
 Do not use, finish or commit that folder. Nobody audits this preprint, the coordinator included. P028 keeps its disk;
 the sheet may use only targets/sign-converse/AUDIT.md (our Theorem K). The final report must say that this check was
 stopped and that the preprint's claim is unchecked by us.
+Added 22 Dec 07:27 UTC: X4 (sources and precise formulations of the UNCLEAR problems; bc-274ded1c), stopped at about 07:18 UTC; lit/X4.md
+is partial (P387, P422 missing). The final report must list it.
 
 ### Workers (model claude-opus-5-6, max effort; updated 22 Dec 07:26 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
@@ -66,10 +68,13 @@ RUNNING, OTHERS
 - Second reader P162, P423: bc-346fe84e. X2 forward citations A: bc-57d933c0 (lit/X2.md, nearly complete).
 - Sheet texts, second round: list A bc-ecd440fa -> SHEET_UPDATES_2A.md; list B bc-842f5ea0 -> SHEET_UPDATES_2B.md. Rules in
   /home/ubuntu/work/coord/sheet_round2_common.md. Both until 18:00 UTC.
-STOPPED OR UNCLEAR
-- X4 (bc-274ded1c, sources of the UNCLEAR problems): status ERROR since about 07:18 UTC, no notice yet. Until the notice is read:
-  nobody works on its scope. If it says usage policy: closed for good; the finished entries of lit/X4.md may be used as they
-  are (P121 appendix saved as lit/refs/X4/p121/appendix_A.md).
+STOPPED BY THE PLATFORM (usage policy), closed for everybody
+- X4 (bc-274ded1c, sources and precise formulations of the UNCLEAR problems), stopped 22 Dec about 07:18 UTC; notice read 07:27 UTC. Its
+  scope is closed. lit/X4.md is a partial file: finished entries may be used as they are, nobody checks, extends or continues them;
+  P387 and P422 were not done; its own deductions (P121(b), parts of P140, remarks on P365) stay leads only (appendix saved in
+  lit/refs/X4/p121/appendix_A.md). The sheet helpers were told to leave X4.md aside (P073, P119, P132, P140, P143, P146, P150 get no
+  sheet change); the P244 writer works from the independent text of X2's helper only.
+- For the final report add X4 to the list of stopped workers above.
 
 ### Queue
 - When a gate result arrives: update this file, LOG.md, commit, backup. When both gates of P026, P371, P210, P110 have passed:
@@ -79,7 +84,11 @@ STOPPED OR UNCLEAR
 - P372, P370, P368 => yellow at assembly. P368: Problem 10.2 is Pisier's theorem; its only open part (the "Note added") is P372.
   P369 stays half; tell the owner that green is his call. P370: do not call it formally verified; correct "What remains".
 - P026 sheet: the question is at the end of Section 4, p. 40; status UNCLEAR -> SOLVED (by the hunt).
-- P161 yellow. P162, P423 yellow if the second reader confirms.
+- P161 yellow. P162: second reader CONFIRMED-SOLVED (old, refereed: Bourgain 1999, Delort 2010) => yellow (it leaves `partial`; the
+  solution text keeps Eriksson's example with its link). P423: CONFIRMED-SOLVED in dimension 2 (both items negative, claimed) =>
+  yellow after the reader's final message (Lean rebuild still running).
+- The texts for P161, P162, P368, P370, P372, P423 are ready in /home/ubuntu/work/coord/assembly_yellow.py (runs apply_lit.py). Run it
+  at assembly, when both sheet helpers have finished; then edit scripts/target_pages.py (P162), the literature sentence, README.
 - P130: lead only (arXiv:2610.22072v4, 20 Dec); overlaps with the stopped sweep X1, so no second reader, no status change.
 - P035 sheet: the "Grothendieck property" item should read E_n^{**}, answer negative for n >= 2 (X2.md); wait for the constructor.
 - P337 our_progress text and recorded_results entry: given to bc-ecd440fa.

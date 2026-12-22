@@ -590,3 +590,10 @@
   deductions of X2 started (bc-fd73a109). Three new scouts started: dispersive PDE (bc-a040bc91), Schroedinger
   operators (bc-6629abf8), dynamics and decoupling (bc-9b5a5122). The analysis scout reports that the resolvent region
   of P291 fails on the square tori of dimension 3 and of every even dimension at least 4; write-up in progress.
+- 2026-12-21 23:28 PT: The platform stopped the worker X4 (bc-274ded1c; sources and precise formulations of the
+  problems labelled UNCLEAR) under the usage policy at about 07:18 UTC. By the standing rule its scope is closed: the
+  file lit/X4.md is kept as it is, partial, and nobody continues it; the sheet helpers and the P244 writer were told
+  to leave it aside. Second reader (bc-346fe84e): P162 CONFIRMED-SOLVED, old and refereed (Bourgain 1999, Proposition
+  1; Delort 2010, Theorem 1.1); P423 CONFIRMED-SOLVED in dimension 2, both items negative (claimed; Choi; Hou, Qin,
+  Song and Zhang; with a short deduction of ours for the L^2 item); its Lean rebuild is still running. Both become
+  yellow at assembly.
