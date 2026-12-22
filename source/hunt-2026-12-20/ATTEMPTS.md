@@ -91,7 +91,10 @@ The part above describes the first window and keeps the verdicts of that time. S
 - The numbers in the tables are a summary. The section "Provenance" of each paper says exactly which statement was checked in
   which form, and what the reconstructing agents had received.
 - At the end the agent that coordinates the project read the proofs in the printed papers of all 16 new green disks and
-  derived the steps again, except for quoted theorems. It found no error. This reading is not counted in the tables.
+  derived the steps again, except for quoted theorems. It read the proofs of the new half disks in the same way, except
+  for P291 (for P049 and P089 the proofs are in the folders named in the table, for P413 in the paper of P412), and the
+  papers at P110, P372, P035 and P151. It found no error. The computer calculations in ball arithmetic for P192 were not
+  repeated. This agent uses the same AI model as the others, and its reading is not counted in the tables.
 
 Folders are relative to `targets/`. File names like `AUDIT*.md` and `BLIND*.md` in these folders contain the reports.
 

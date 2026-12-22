@@ -1265,3 +1265,14 @@
   gates. With this, the coordinating agent has read the proofs in all 44 papers that are new or changed against main.
   Correction to the entry of 13:41 PT: in the final paper the part on S_3 is in Sections 2 to 4 and 9 to 11, not 8 to
   10.
+- 2026-12-22 15:48 PT: Check of the sentence in the entry of 15:38 PT that the coordinating agent has read the proofs
+  in all 44 papers: the records of its work were searched for every paper, and they confirm it. Two points were
+  missing in this log. (1) The P185 paper on almost every frequency: the entry of 13:34 PT speaks of the bulk paper a
+  second time, not of this one. It was read completely in its first version at 12:53 to 12:59 PT, with a derivation of
+  Sections 2 to 10; the mathematical changes from this version to the installed text were checked only now, and they
+  are correct. (2) The P218 paper on small hopping was read in the version of 07:26 PT; the later changes in its proof
+  sections concern only the wording and the notation. In the other papers only the Provenance and the layout were
+  changed after the reading. In addition the coordinating agent has now read the proof for P089 and both proofs for
+  P049 (for these two there is no separate paper) and derived every step again, except for quoted theorems: no error.
+  The proof for P413 is in the P412 paper. So among the 34 new green and half disks only the proof for P291 was not
+  read in this pass. This is a further check and does not change the gates.
