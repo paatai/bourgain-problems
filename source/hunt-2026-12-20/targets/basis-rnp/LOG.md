@@ -152,3 +152,18 @@ Working notes on A (not yet a proof):
 - 14:26 PCP-PARTIAL.md written (Theorem P: positive answer for the PCP version if X contains the spaces l_p^n(F), F a f.d. subspace of X; e.g. for l_p(X) and for subspaces of L_1). Reread twice, two passages corrected at 14:27. Small numerical check: checks-C/check_lemma_P1.py, .out.
 - The PCP version in general is NOT decided. Several candidates for a counterexample were discarded (reasons in PCP-NOTES.md, V4, V6, V13, V19, V24).
 - CONSTRUCTOR-C.md, CONSTRUCTOR.md, CHANGES-C.md unchanged.
+
+## 22 Dec 2026, 15:14-17:45 UTC (PCP version, second part)
+- 15:14 message: PCP-PARTIAL.md with an auditor, do not change it; go on until 18:30 UTC; a list of excluded candidates is also useful.
+- 15:15-15:35 Steps 14, 15 of PCP-NOTES.md (Haar trick; checks-C/check_haar_lemma.py).
+- 15:43 PCP-PARTIAL-2.md written and frozen (Lemma H, Theorem Q, Theorem Q'), sha256 950f9df66a778b4fe178fcbf591572c10f616cebd6cd1adba82e4b9585dc9805.
+- 15:44 message: AUDIT-PCP.md: Theorem P VALID (credit to Girardi-Johnson 1995, Prop. 5). If there is no way to the full statement: write a proved description of a counterexample into PCP-PARTIAL-3.md.
+- 15:47 Step 16 and the first version of the list of excluded candidates.
+- 16:17 message: AUDIT-PCP-2.md: Lemma H, Theorem Q, Q' VALID (small fixes of credit). Last new claims now 19:00 UTC.
+- 16:18-16:41 Steps 17, 18 (labelled graphs, dilation trick, cotype-2 obstruction, plan for PCP-PARTIAL-3.md).
+- 16:41-16:52 PCP-PARTIAL-3.md written, strengthened (Theorem 4 (i), Corollary 5), re-read, frozen; sha256 104e32dfe7cf5d3d3d9cdb9d795ee97a71eb5c7c41d0a5234baa1efc0e8d83e5. Message to the coordinator at 16:52. NOT AUDITED at that time.
+- 16:53-17:14 Steps 20, 21 (question (Q), chain lemma; no claims).
+- 17:14-17:33 Steps 22, 23: new candidate (James-tree amalgam of random polytopes, random graph on the leaves). It is dead (DD4).
+- 17:33-17:43 Step 24: second line-by-line reading of PCP-PARTIAL-3.md, no error found; first reduction for (Q).
+- 17:44 List of excluded candidates completed in PCP-NOTES.md.
+- All frozen files unchanged (hashes in NOTE.md).

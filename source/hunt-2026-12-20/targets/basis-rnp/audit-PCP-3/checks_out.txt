@@ -1,0 +1,12 @@
+1. product of the norming factors = 1.589487 < 2; sum of the errors < delta/64; constant 2+16000C: ok
+2. {e_i-e_j} in l_1^6: 9948 sets of at most 6 differences; linearly independent <=> forest; for each of the 2931 independent sets one +-1 functional has |f| = 2 on all of it: ok
+3a. k = 1, all 1096 labelled graphs with 3, 4, 5 vertices: 1-null <=> chi > 2: ok
+3b. k = 2: K_9 is killed by 2 functionals, K_10 is not (pigeonhole); random packings reach at most 6 points: ok
+4. Case 1 example (M,n,k,k') = (19,2,1,3): sup_f avg|f| = 2/19 <= b = 1/2, mean norm 1.48 >= b n/4 = 0.25: ok
+4. Case 1 example (M,n,k,k') = (40,4,1,3): sup_f avg|f| = 1/10 <= b = 1/2, mean norm 2.66 >= b n/4 = 0.50: ok
+4. Case 1 example (M,n,k,k') = (100,6,1,4): sup_f avg|f| = 3/50 <= b = 1/2, mean norm 3.88 >= b n/4 = 0.75: ok
+5. Case 2 example m' = 2, N = 16: the dual vectors exist with kappa = 1, E_s f_s(sum s_l u_l) = m', (u_l) isometric to the l_1^m' basis: ok
+5. Case 2 example m' = 3, N = 32: the dual vectors exist with kappa = 1, E_s f_s(sum s_l u_l) = m', (u_l) isometric to the l_1^m' basis: ok
+5. Case 2 example m' = 4, N = 64: the dual vectors exist with kappa = 1, E_s f_s(sum s_l u_l) = m', (u_l) isometric to the l_1^m' basis: ok
+6. c_0: k^2 unit vectors are killed by k functionals, k^2+1 are not (counting): player II wins with one-dimensional answers: ok
+ALL CHECKS PASSED

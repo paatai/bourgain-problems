@@ -1,0 +1,12 @@
+{
+    "export_file_path": "/tmp/p003-export/export3.ndjson",
+    "use_stdin": false,
+    "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "pp_declars": ["P003.WeakOpen", "P003.PCP", "P003.CPCP", "P003.SmallSlices", "P003.HasL1n", "P003.theorem2_unconditional", "P003.no_l1n_unconditional"],
+    "pp_output_path": "/tmp/p003-export/pp3.txt",
+    "pp_to_stdout": false,
+    "print_success_message": true
+}

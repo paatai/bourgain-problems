@@ -1,0 +1,47 @@
+Clean rebuild, Tue Dec 22 04:31:31 PM UTC 2026
+Lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== Sec6.lean  sha256 6ae2e3432c9db263e74a9972dc49912bae25ac16addaaff7ca887d47139d5afc  lines 344
+'P003.prop18' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Sec7.lean  sha256 91ea26507567f6c9692b6aa7e7c3e2eb3751cfb9af791a0e750073e96f9321a9  lines 515
+'P003.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Sec5a.lean  sha256 9ff3226c015ffa33f67b7a89c53689978ba0de8c1c49f8fdefad864a3e17faca  lines 236
+Sec5a.lean:78:10: warning: `Submodule.coe_norm` has been deprecated: use `norm_coe`
+'P003.stepA' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Sec5b.lean  sha256 dd4a072843b78f50683fd7e6c5a0fe276f963fc8b63eb8d5faed9591f7c00c26  lines 272
+'P003.stepB' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Sec5c.lean  sha256 bc4b15782fe95b3837735856ac1b03e59fe11b7c7218fd2f401b98ad00cfb14c  lines 300
+'P003.stepC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.case1' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Sec5d.lean  sha256 fff29744e6e9fe963da9b8ddc0e341fd8fb9845308d9df5e6acbaea6e3452fe5  lines 640
+Sec5d.lean:301:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'P003.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.case2' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Final.lean  sha256 6475ca704ffce37096a262915e23315f43a97e83444096e5cb7956df340f4c86  lines 454
+'P003.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.remark19' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Final2.lean  sha256 822858d5ec87912239966b5f542bfe3e33d85700664176646a42ed65e276f959  lines 200
+'P003.theorem2_schauder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.remark19_schauder' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== StepC2.lean  sha256 338849b044134a77d72fe73764edccd75160c8f64eb1a47dd4dc06c242f3c9a2  lines 463
+'P003.stepC'' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Final3.lean  sha256 62a3e1f5ebe499b3bac1b5d003daff88dce59db15b86ae3cad1fcf264c996f68  lines 202
+'P003.theorem2_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P003.no_l1n_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+== Sec44c.lean  sha256 fffa53500bc84c9a37dea39184c0634f055a4a05ab74aa6853b44ec30e9eda5c  lines 261
+'P003.lemma6_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+end Tue Dec 22 04:32:57 PM UTC 2026

@@ -1,0 +1,26 @@
+ok   Part 1: matrix of 1_[0,s) = T_1+...+T_5, all 247 cuts, r <= 7: 0 wrong entries
+ok   Part 1: 0 <= b_k <= 1/2, b_k = beta_k or 1-beta_k, 0 <= beta_k < 1, (5.2); max b_k = 1/2
+ok   Lemma D: coefficients of 1_{A_i} are +-2^{k-r} on the branch, else 0
+ok   Lemma D: 2^-r (1 + 2(1+eta) sum_{k<r} (4/3)^k) <= 6(1+eta)(2/3)^r, r = 1..300
+     pieces of Lemma C in units (1+eta)^3 ||u||: T1 2, T2 3, T3 4, T4 6, T5 4
+ok   Lemma C: 2+3+4+6+4 = 19
+ok   Step 7: 19(1+eta)^4 + (2+eta)^2 = 23.811576 < 23.82
+ok   Step 7: 200*6(1+eta) = 1212
+ok   Step 7: 2 sqrt2/3 < 1
+ok   Step 8: sigma = 0.00505
+ok   Step 8: (1+sigma)/(1-sigma) < 1.0102 and constant 24.061803 < 24.1 < 25
+ok   Step 7: n = 1: least r = 121 satisfies (7.2)
+ok   Step 7: n = 2: least r = 145 satisfies (7.2)
+ok   Step 7: n = 3: least r = 158 satisfies (7.2)
+ok   Step 7: n = 10: least r = 199 satisfies (7.2)
+ok   Step 7: n = 100: least r = 277 satisfies (7.2)
+ok   Step 7: n = 10000: least r = 434 satisfies (7.2)
+ok   Section 3: 1.01*(2*25+1) = 51.51 < 52
+ok   Section 3 (B1): (3/4 - 1/4) d/(2c) = d/(4c), complex d/(8c)
+ok   Section 3 (B2): (3/4)(2/3) delta = delta/2, (3/4)(4/3) = 1
+ok   Section 4, item 10: general w gives 19 at w = 3/2
+     minimum of the general constant over sqrt2 < w < 2: 18.4853 at w = 1.4143
+     all cuts, r <= 11: exact norms  l1 2.647  linf 2.114  c 4.985
+     with random and periodic cuts, r = 40, 80:   l1 2.667  linf 2.333  c 6.187
+ok   Part 4: all exact model norms <= 19
+ALL OK

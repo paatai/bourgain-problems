@@ -1,28 +1,29 @@
-# NOTE — what is attacked, plan, obstacles (P003)
+# NOTE — state of the work on P003 (constructor), 22 Dec 2026
 
-Question. X fails the RNP (or the PCP). Does some subspace of X with a Schauder basis fail it?
+This file replaces the plan of 09:04 UTC. Everything below was written by an AI; the audits are audits by other AI workers. No human has checked it.
 
-Notation. K bounded subset of X all of whose nonempty relatively weakly open subsets have diameter > 2 delta. For x in K,
-D_x = {u : x+u in K, ||u|| >= delta}; 0 is in the weak closure of D_x cap E for every finite-codimensional E (approximately).
-A finite set {u_1..u_m} is (k,eps)-null if for all f_1..f_k in B_{X*} some i has |f_j(u_i)| <= eps for all j <= k.
+Question (Bourgain 1980, Problem 1; Diestel-Uhl 1976, Problem 2). X fails the RNP. Does some subspace of X with a Schauder basis fail the RNP? The same question for the PCP.
 
-## Sub-case A (first target): X fails the CPCP (K convex)
-Claim to prove: then X has a subspace with a basis which fails the PCP (hence the RNP). Plan:
- 1. Averages. If D^(s) = {u_1^(s),...,u_d^(s)}, s = 1..M, are finite subsets of K - x of BOUNDED cardinality d with
-    probability vectors p^(s) and small barycentres, and J_1,...,J_m are independent random selections, then
-    h_i = (1/M) sum_s u^(s)_{J_i(s)} is, for M large, an almost monotone basic sequence (concentration of measure) and
-    (k,eps)-null (Bessel). Only the lower bound ||h_i|| >= c is needed.
- 2. Reduction to d = 2 by splitting a convex combination into two halves; if every splitting is small the family is null
-    in mean.
- 3. Dichotomy at every x: either null movements with a lower bound theta (l_1 case), or movements of size c with null
-    error theta (Rosenthal's l_1 theorem, quantitative form).
- 4. No uniform theta is available; replace it by a ranking (well-foundedness) argument along the tree: small steps with
-    zero error until a big step with error 2^-n is possible.
- 5. A tree with summable errors and infinitely many big steps on every branch contradicts the PCP
-    (boundedly complete skipped blocking, Ghoussoub-Maurey).
+## RNP version: SOLVED-CLAIM (answer yes)
 
-## Sub-case B (possible counterexample for PCP and RNP)
-JT-like sum over a tree of finite-dimensional spaces F_t with badly behaved bases; l_1^+ behaviour inside F_t, l_2
-behaviour between incomparable nodes (so averages lose norm and step A.1 is not available). Needs: F_t such that no
-subspace G of the whole space with basis constant <= C comes theta(C)-close to a proportional part of the distinguished
-vectors of F_t. Not proved; candidate F_t: sparse Gluskin-type quotients of l_1^N, multi-scale.
+Theorem C. Every Banach space (real or complex) that fails the RNP has a subspace with a Schauder basis that fails the RNP.
+- `CONSTRUCTOR-C.md` (frozen, 12:16 UTC), sha256 679edeff244559e16eeb03c515752b15969dd81bf369abb6a961a6f3cdb77db9: complete proof, real scalars, basis constant <= 114.
+- `CHANGES-C.md` (last change 13:29 UTC), sha256 4414ecd81084c9d6afc7524e69aacafb3b90df193bb2a3748fc3e651440d1416: corrections of credits, complex scalars, Proposition D (Theorem B is not needed), optional constant 3+eps.
+- `CONSTRUCTOR.md` (frozen, 10:51 UTC), sha256 a67894e60949a1fc3726c96c858baaa6d8e25504a93974bcdc23fb14dbe2d36f: Theorems A (no finite cotype; for the PCP this case is Girardi-Johnson 1995) and B (failure of the CPCP).
+- Audits (not mine): `AUDIT.md`, `AUDIT-B.md`, `AUDIT-C.md`, `AUDIT-C2.md`.
+
+## PCP version: PARTIAL-CLAIM (open in general)
+
+- `PCP-PARTIAL.md` (frozen, 14:27 UTC), sha256 f603d6e40432319d4962443010919016eb7bb7d8f4b6f0ec20e08237c2cf7be5: Theorem P (yes if X contains the spaces l_p^n(F) uniformly). Audit: `AUDIT-PCP.md`, VALID.
+- `PCP-PARTIAL-2.md` (frozen, 15:43 UTC), sha256 950f9df66a778b4fe178fcbf591572c10f616cebd6cd1adba82e4b9585dc9805: Lemma H, Theorem Q, Theorem Q'. Audit: `AUDIT-PCP-2.md`, VALID with small fixes of credit.
+- `PCP-PARTIAL-3.md` (frozen, 16:52 UTC), sha256 104e32dfe7cf5d3d3d9cdb9d795ee97a71eb5c7c41d0a5234baa1efc0e8d83e5: what a counterexample must look like (game version, Theorem 1; player I must win, Theorem 2; l_1-systems of moves, Theorem 4; bad sets without l_1-sequences, Corollary 5; countable bound of ranks, Theorem 6). I read it twice line by line; I have not seen an audit of it.
+- `PCP-NOTES.md`: working notes (Steps 1-24 and later), with the LIST OF EXCLUDED CANDIDATES after Step 16. Notes only, no claims.
+
+## What is open
+
+- The PCP version in general. I have no counterexample and no proof.
+- Most useful sub-question, (Q) in Step 20 of `PCP-NOTES.md`: norms on R^M with eta ||b||_1 <= |||b||| <= ||b||_1; is there a subset of proportion eps(eta) on which the space has a basis constant bounded by an absolute constant? A positive answer would exclude all graph-type candidates.
+
+## Superseded files
+
+`CONSTRUCTOR-2.md` (first sketch of the proof of Theorem C). `checks-C/` contains small numerical sanity checks; they prove nothing.

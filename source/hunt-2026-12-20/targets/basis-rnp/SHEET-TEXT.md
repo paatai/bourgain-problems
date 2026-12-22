@@ -1,57 +1,21 @@
 # SHEET-TEXT: texts for P003
 
-Written on 22 December 2026 by the writer of the paper. State: 15:23 UTC, for the version of the paper of 15:23 UTC (23 pages). State of the blind reconstructions: **A2 and B3**. The disk becomes green.
+Written on 22 December 2026 by the writer of the paper. State: 17:10 UTC. These texts belong to the new version of the paper (24 pages, code **D1-A2-B1**): `AUDIT-D.md` is final and positive, and Theorem 2 has a blind proof without a hint (`BLIND-B.md`). The sheet in the repository still has my texts of 15:23 UTC.
 
-(d), the corrections on the origin of the question and on dual spaces, is on the sheet since 13:35 UTC. It is not repeated here.
+## What is new since 15:23 UTC
 
-## What the green disk rests on
+| Place | Change |
+|---|---|
+| (a), second paragraph | the words "`, one of two cases with a hint`" are deleted |
+| (a), "What stays open" | S1 of `AUDIT-PCP.md`: closed subspaces of L_1(mu), and of Banach lattices that do not contain c_0 |
+| (a), "How the proof was checked" | both theorems have two audits, by the same **two** auditors; formal proof of Theorem 2; three blind proofs |
+| (a), last paragraph | 24 pages |
+| (b), second paragraph | what a counterexample for the PCP must look like |
+| (c), both lines | the words "`, for spaces that fail the CPCP only with a hint`" are deleted; "(also the addition)" instead of "(the addition: one)"; the formal proof. **The README text also stands in `scripts/target_pages.py`, dictionary `OUR`, key `"P003"`; please change both.** |
+| (e), second part | the words "`, in one of two cases with a hint`" are deleted |
+| optional | S3, the remark on the PCP, or later the paragraph on the note about the CCP; see below |
 
-**`BLIND-C.md` does not prove the whole Theorem 1.** Its statement has the hypothesis that X has the CPCP. Theorem 1 of the paper does not have it. The other spaces are covered by `BLIND-B2.md`, and this worker had a hint.
-
-| Part of Theorem 1, real scalars | Blind proof | Hint |
-|---|---|---|
-| X has the CPCP | `BLIND-C.md` | none |
-| X fails the CPCP (this is Theorem 2) | `BLIND-B2.md` | one line; it names main ideas of our proof |
-
-Together the two proofs give Theorem 1 for all real spaces, without the constant 58. For complex scalars there is no reconstruction. So the sentence "Theorem 1 was reconstructed without a hint" is not right. All texts below say that one of the two cases was reconstructed with a hint. (a) quotes the hints.
-
-## If one more reconstruction succeeds
-
-In (a) the line after `% GATE` changes. Take the line from here. The codes are those of `PAPER-NOTES.md`, Section 8. Please read the three checks there first.
-
-**A1 and B3**: `BLIND-C2.md` (Theorem 1 with a hint) has a proof, too:
-
-```latex
-Three other AI workers, who had not seen the proofs, gave complete proofs for real scalars. Two of them proved Theorem~1 for spaces that have the CPCP, one without a hint and one with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' The third one proved Theorem~2 with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum \(h=h^1+\dots+h^q\) plus a telescoping noise \(\eta(\zeta^t-\zeta^{t-1})\) from a copy of \(\ell_1^n\) is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~1 for all real spaces, but not the constant~\(58\). They were not audited. One more attempt, for Theorem~2 without a hint, has not led to a proof so far.
-```
-
-**A2 and B1**: `BLIND-B.md` (Theorem 2 without a hint) has a proof, too:
-
-```latex
-Three other AI workers, who had not seen the proofs, gave complete proofs for real scalars. One of them proved Theorem~1 for spaces that have the CPCP, without a hint. The others proved Theorem~2, one without a hint and one with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum \(h=h^1+\dots+h^q\) plus a telescoping noise \(\eta(\zeta^t-\zeta^{t-1})\) from a copy of \(\ell_1^n\) is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~1 for all real spaces, but not the constant~\(58\). They were not audited. One more attempt, for Theorem~1, has not led to a proof so far. This worker has the following hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
-```
-
-**A1 and B1**: both have a proof:
-
-```latex
-Four other AI workers, who had not seen the proofs, gave complete proofs for real scalars. Two of them proved Theorem~1 for spaces that have the CPCP, one without a hint and one with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' The others proved Theorem~2, one without a hint and one with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum \(h=h^1+\dots+h^q\) plus a telescoping noise \(\eta(\zeta^t-\zeta^{t-1})\) from a copy of \(\ell_1^n\) is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~1 for all real spaces, but not the constant~\(58\). They were not audited.
-```
-
-With B1 (both cases then have a proof without a hint) also delete these words:
-
-- in the second paragraph of (a): "`, one of two cases with a hint`"
-- in both lines of (c): "`, for spaces that fail the CPCP only with a hint`"
-- in (e): "`, in one of two cases with a hint`"
-
-## Before use
-
-1. **Numbers.** The constant 58 and 23 pages. The paper has 23 pages in all four cases A1/A2, B1/B3.
-2. **Audits.** Theorem 1 and the list of changes for complex scalars (Section 4.4 of the paper) passed two independent hostile audits: `AUDIT-C.md`, Part B, and `AUDIT-C2.md`, Section 7. Theorem 2 passed one: `AUDIT-C2.md`, Section 7.4. Since the version of 13:57 UTC, which the second auditor read completely, three places of the paper have changed, none of them in Sections 2-7. See `PAPER-NOTES.md`, Section 12.
-3. **Label.** It has the form of the label of P010. "Verified for real scalars" is the recommendation of `AUDIT-C2.md`, Section 10.1; I added the words on the hint.
-4. **RNP and PCP.** The title of the sheet names both properties. The quoted Problem 1 is only about the RNP. The label, the first words of both lines in (c), the title line in (c), and (b) say that the question for the PCP stays open.
-5. In `problems.yaml` the `status` stays OPEN, because it is the literature verdict (as for P010).
-6. The text of `our_progress` also stands in `scripts/target_pages.py`, dictionary `OUR`, key `"P003"`. Please change both.
-7. **Tests.** (a) and (b) were compiled in copies of the present sheet for all four cases: 5 pages each, no overfull or underfull boxes, no undefined references. The YAML lines were read by PyYAML. In a copy outside the repository `scripts/render_readme.py` gave a green disk and the link to the paper.
+**A correction.** The text for the case "AUDIT-D positive" in my file of 16:02 UTC was wrong. It said that each theorem passed "two independent hostile audits", as if the audits of Theorem 2 were independent. There were two auditors, and both audited both theorems. The second auditor of Theorem 2 knew that the first audit had been positive (`AUDIT-D.md`, Sections 0 and 10, No. 4). Please do not use the old text. The texts below are right.
 
 ## (a) Section "Our progress" of `problems/p003-*/problem.tex`
 
@@ -61,7 +25,7 @@ It replaces the whole present section, from `\section{Our progress}` to the line
 \section{Our progress}
 \textbf{Label: answered positively for the RNP (AI-generated proof, audited by AI, not checked by a human). The question for the PCP stays open.}
 
-For the RNP the answer to the question is yes, for real and for complex Banach spaces. Verified for real scalars (passed hostile audit and blind reconstruction, one of two cases with a hint). For complex scalars the proof only passed the audits. See ``How the proof was checked'' below.
+For the RNP the answer to the question is yes, for real and for complex Banach spaces. Verified for real scalars (passed hostile audit and blind reconstruction). For complex scalars the proof only passed the audits. See ``How the proof was checked'' below.
 
 \emph{Theorem 1.} Let \(X\) be a real or complex Banach space that fails the RNP. Then \(X\) has a closed subspace that fails the RNP and has a Schauder basis with constant at most \(58\).
 
@@ -73,41 +37,41 @@ For the RNP the answer to the question is yes, for real and for complex Banach s
 
 \emph{What was known.} With finite-dimensional decompositions in place of bases the theorem is Bourgain's (1980). For bases the answer was known to be yes in the following cases: \(X\) is a dual space (Bourgain, as reported by Diestel in 1978; we found no published proof); \(X\) fails the complete continuity property (Wessel 1987; by the review Zbl 0664.46017 also Ghoussoub, Godefroy and Maurey); \(X\) fails the PCP and does not contain \(\ell^1\) (Ghoussoub and Maurey 1988); \(X\) fails the PCP and satisfies a local condition, property \((*\text{-}K)\), which holds for Banach lattices and for spaces without finite cotype (Girardi and Johnson 1995); \(X\) is a Banach lattice (by the previous case and a theorem of Ghoussoub and Maurey 1985, as quoted by Argyros and Petrakis); \(X\) has an unconditional finite-dimensional decomposition (if such a space fails the RNP, then it contains \(c_0\); see James 1993). For spaces that fail the RNP and have the CPCP, Girardi and Johnson write that their technique ``seems not to work'' (p.~214). We found no earlier proof of Theorem~1 or of Theorem~2. Theorem~1 contains our earlier partial result on spaces without finite cotype.
 
-\emph{What stays open.} The PCP version of the question: if \(X\) has the CPCP and fails the PCP, then Theorem~1 gives a subspace with a basis that fails the RNP, but perhaps none that fails the PCP. The CPCP version: it is known for spaces that do not contain \(\ell^1\) (L{\'{o}}pez-P{\'{e}}rez and Soler Arias 2011), and in Theorem~2 we only show that the subspace fails the PCP. The question of Girardi and Johnson for the complete continuity property is not treated.
+\emph{What stays open.} The PCP version of the question: if \(X\) has the CPCP and fails the PCP, then Theorem~1 gives a subspace with a basis that fails the RNP, but perhaps none that fails the PCP. For closed subspaces of \(L_1(\mu)\), and more generally of Banach lattices that do not contain \(c_0\), the question has a positive answer for the PCP, too. In these spaces the RNP and the PCP are equivalent: for \(L_1(\mu)\) by a theorem of Bourgain and Rosenthal (1980, quoted by Mart{\'{\i}}nez-Abej{\'{o}}n, Odell and Popov 2005, p.~176), and for lattices by a theorem of Ghoussoub and Maurey (1985, quoted by Argyros and Petrakis 1991, p.~20). So the subspace in Theorem~1 fails the PCP. The CPCP version: it is known for spaces that do not contain \(\ell^1\) (L{\'{o}}pez-P{\'{e}}rez and Soler Arias 2011), and in Theorem~2 we only show that the subspace fails the PCP. The question of Girardi and Johnson for the complete continuity property is not treated.
 
-\emph{How the proof was checked.} Theorem~1 passed two independent hostile audits by other AI workers, and Theorem~2 passed one. The proof is written for real scalars. A section of the paper lists the changes for complex scalars; both audits included this list.
+\emph{How the proof was checked.} Theorem~1 passed two independent hostile audits by other AI workers. The same two workers audited the proof of Theorem~2; the second one knew that the first audit of this proof had been positive, but not its details. This worker also wrote a formal proof of Theorem~2 in Lean~4 with Mathlib (\texttt{papers/}\allowbreak\texttt{ancillary/}\allowbreak\texttt{p003/}). That the formal statement has the same meaning as Theorem~2 was checked only by AI workers. The proofs are written for real scalars. For Theorem~1 a section of the paper lists the changes for complex scalars; both audits included this list.
 % GATE (blind reconstruction): only the next line changes when more results are there.
-Two other AI workers, who had not seen the proofs, gave complete proofs for real scalars. One of them proved Theorem~1 for spaces that have the CPCP, without a hint. The other one proved Theorem~2 with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum \(h=h^1+\dots+h^q\) plus a telescoping noise \(\eta(\zeta^t-\zeta^{t-1})\) from a copy of \(\ell_1^n\) is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~1 for all real spaces, but not the constant~\(58\). They were not audited. Two more attempts have not led to a proof so far: one for Theorem~2 without a hint, and one for Theorem~1 with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
+Three other AI workers, who had not seen the proofs, gave complete proofs for real scalars. One of them proved Theorem~1 for spaces that have the CPCP, without a hint. The others proved Theorem~2, one without a hint and one with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum \(h=h^1+\dots+h^q\) plus a telescoping noise \(\eta(\zeta^t-\zeta^{t-1})\) from a copy of \(\ell_1^n\) is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Already the two proofs without a hint together give Theorem~1 for all real spaces, but not the constant~\(58\). One of the two auditors read the three proofs line by line and found no error. One more attempt, for Theorem~1, has not led to a proof so far. This worker has the following hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
 
-The proofs are written up in the paper ``The Radon--Nikod\'ym property is determined by subspaces with a Schauder basis'' (23 pages, 2026, \texttt{papers/}\allowbreak\texttt{p003-}\allowbreak\texttt{schauder-}\allowbreak\texttt{bases-}\allowbreak\texttt{radon-}\allowbreak\texttt{nikodym-}\allowbreak\texttt{property.pdf}). They were generated by an AI system (Grok Bot using Grok Build). The paper is not refereed, and no human has checked it.
+The proofs are written up in the paper ``The Radon--Nikod\'ym property is determined by subspaces with a Schauder basis'' (24 pages, 2026, \texttt{papers/}\allowbreak\texttt{p003-}\allowbreak\texttt{schauder-}\allowbreak\texttt{bases-}\allowbreak\texttt{radon-}\allowbreak\texttt{nikodym-}\allowbreak\texttt{property.pdf}). They were generated by an AI system (Grok Bot using Grok Build). The paper is not refereed, and no human has checked it.
 ```
 
 ## (b) The paragraph "What remains"
 
-It replaces the present paragraph, from `\paragraph{What remains}` to the line before `\paragraph{Most recent source confirming openness}`. The present words "It is known in the dual settings above" go away with it. They are not exact for the RNP and the PCP (`AUDIT-C2.md`, Section 10.1).
+It replaces the present paragraph, from `\paragraph{What remains}` to the line before `\paragraph{Most recent source confirming openness}`.
 
 ```latex
 \paragraph{What remains}
 In the literature: whether every space that fails the RNP has a subspace with a basis that fails the RNP, and the same question for the PCP. For dual spaces Bourgain answered the first question positively (reported by Diestel, see ``Evidence''). With finite-dimensional decompositions in place of bases both questions have a positive answer: for the RNP this is Theorem 2 of Bourgain's paper (p.~136, just before Problem 1), and for the PCP it is Proposition 5.4 of J. Bourgain, "La propri{\'{e}}t{\'{e}} de Radon--Nikodym", Publ. Univ. Pierre et Marie Curie 36 (1979), as quoted by Girardi and Johnson. For the RNP the section ``Our progress'' gives a proof that the answer is yes; it is AI-generated, and no human has checked it. The question for the PCP stays open.
 
-{\sloppy Suppose that a real Banach space \(X\) fails the PCP and that all subspaces of \(X\) with a basis have the PCP. By the results above and by Theorem~2 in the section ``Our progress'', \(X\) has the CPCP (convex point of continuity property) and finite cotype, contains \(\ell^1\), and is not isomorphic to a Banach lattice.\par}
+{\sloppy Suppose that a real Banach space \(X\) fails the PCP and that all subspaces of \(X\) with a basis have the PCP. By the results above, by Theorem~2 and by the paragraph ``What stays open'' in the section ``Our progress'', \(X\) has the CPCP (convex point of continuity property) and finite cotype, contains \(\ell^1\), and is not isomorphic to a closed subspace of a Banach lattice that does not contain \(c_0\); in particular, it is isomorphic neither to a Banach lattice nor to a subspace of \(L_1(\mu)\).\par}
 ```
 
 ## (c) Lines for the lists
 
-**`project_status.yaml`**: delete the present line `P003` under `partial:`, and put this line under `solved:`.
+**`project_status.yaml`**, under `solved:`
 
 ```yaml
-  P003: 'for the Radon-Nikodym property (RNP) a positive answer, for real and for complex Banach spaces, to a question of Diestel and Uhl (1976) that Bourgain repeated as Problem 1 (Studia Math. 1980): every real or complex Banach space that fails the RNP has a closed subspace with a Schauder basis that fails the RNP; the same question for the point of continuity property (PCP) stays open; addition: if the space is real and fails the convex point of continuity property (CPCP), the subspace can be chosen without the PCP; no earlier proof found; 22 December 2026, AI-generated proof, passed two hostile audits by AI (the addition: one), verified for real scalars (passed hostile audit and blind reconstruction, for spaces that fail the CPCP only with a hint), not refereed, not checked by a human'
+  P003: 'for the Radon-Nikodym property (RNP) a positive answer, for real and for complex Banach spaces, to a question of Diestel and Uhl (1976) that Bourgain repeated as Problem 1 (Studia Math. 1980): every real or complex Banach space that fails the RNP has a closed subspace with a Schauder basis that fails the RNP; the same question for the point of continuity property (PCP) stays open; addition: if the space is real and fails the convex point of continuity property (CPCP), the subspace can be chosen without the PCP (for this addition there is also a formal proof in Lean 4); no earlier proof found; 22 December 2026, AI-generated proof, passed two hostile audits by AI (also the addition), verified for real scalars (passed hostile audit and blind reconstruction), not refereed, not checked by a human'
 ```
 
-**README table** (field `our_progress` of P003 in `problems.yaml`):
+**README table** (field `our_progress` of P003 in `problems.yaml`; the same text, without the quotation marks, in `scripts/target_pages.py`):
 
 ```yaml
-  our_progress: 'answered positively for the RNP (AI-generated proof, audited by AI, not refereed, not checked by a human), the question for the PCP stays open: every real or complex Banach space that fails the Radon-Nikodym property (RNP) has a closed subspace with a Schauder basis (constant at most 58) that fails the RNP. This answers Problem 2 of Diestel and Uhl (1976), which Bourgain repeated as Problem 1 (1980). The same question for the point of continuity property (PCP) is not answered. Addition: if the space is real and fails the convex point of continuity property (CPCP), the subspace can be chosen without the PCP. Verified for real scalars (passed hostile audit and blind reconstruction, for spaces that fail the CPCP only with a hint); for complex scalars the proof only passed the audits. Known before: the theorem with finite-dimensional decompositions in place of bases (Bourgain 1980), and bases for dual spaces (Bourgain, as reported by Diestel in 1978), for spaces that fail the complete continuity property (Wessel; Ghoussoub, Godefroy and Maurey), for spaces without the PCP that do not contain l^1 (Ghoussoub and Maurey) or satisfy a local condition (Girardi and Johnson), and for Banach lattices. We found no earlier proof of the general case'
+  our_progress: 'answered positively for the RNP (AI-generated proof, audited by AI, not refereed, not checked by a human), the question for the PCP stays open: every real or complex Banach space that fails the Radon-Nikodym property (RNP) has a closed subspace with a Schauder basis (constant at most 58) that fails the RNP. This answers Problem 2 of Diestel and Uhl (1976), which Bourgain repeated as Problem 1 (1980). The same question for the point of continuity property (PCP) is not answered. Addition: if the space is real and fails the convex point of continuity property (CPCP), the subspace can be chosen without the PCP (for this addition there is also a formal proof in Lean 4). Verified for real scalars (passed hostile audit and blind reconstruction); for complex scalars the proof only passed the audits. Known before: the theorem with finite-dimensional decompositions in place of bases (Bourgain 1980), and bases for dual spaces (Bourgain, as reported by Diestel in 1978), for spaces that fail the complete continuity property (Wessel; Ghoussoub, Godefroy and Maurey), for spaces without the PCP that do not contain l^1 (Ghoussoub and Maurey) or satisfy a local condition (Girardi and Johnson), and for Banach lattices. We found no earlier proof of the general case'
 ```
 
-**List of results** (entry P003 of `recorded_results.yaml`: title line and 8 keywords; the date is yours):
+**List of results** (entry P003 of `recorded_results.yaml`: title line and 8 keywords; the date is yours). Not changed:
 
 ```yaml
 P003:
@@ -120,20 +84,73 @@ The link to the paper appears by itself, because the file name begins with `pape
 
 ## (e) Sentences for announcements
 
-The first and the last part are the text that `AUDIT-C2.md`, Section 11.4, accepts, word for word.
-
 > An AI-generated, unrefereed proof, which no human has checked, shows that a real or complex Banach space has the Radon-Nikodym property if all its closed subspaces with a Schauder basis have it; this answers with yes a question that Diestel and Uhl asked in 1976 and that Bourgain repeated as Problem 1 in 1980.
 >
-> The proof passed two independent hostile audits and, for real scalars, a blind reconstruction by other AI workers, in one of two cases with a hint.
+> The proof passed two independent hostile audits and, for real scalars, a blind reconstruction by other AI workers.
 >
 > Known before were the same statement with finite-dimensional decompositions in place of bases and the case of dual spaces, both due to Bourgain, and other special cases (Wessel, Ghoussoub-Godefroy-Maurey, Ghoussoub-Maurey, Girardi-Johnson). We found no earlier proof of the general statement. The same questions for the PCP, the CPCP and the CCP are not settled.
 
 These parts must stay in every shorter form: AI-generated, unrefereed, not checked by a human; the question of Diestel and Uhl (1976); "we found no earlier proof"; the question for the PCP is open.
 
+## Optional: the remark on the PCP (S3)
+
+`AUDIT-PCP-2.md` is final (16:29 UTC, VALID WITH MINOR FIXES). So S3 may be used, with the label "audit only" that is in the text. It is a paragraph of its own in (a), directly after "What stays open". The wording is that of `AUDIT-PCP-2.md`, Section 7, with the credits to Girardi and Johnson (1995, Proposition 5), Szarek (1987, Proposition 5.5) and Pelczynski (1971). I added the definition of l_2(X), the word "closed", the words "for some K", and the last sentence. S2 of my older file is contained in S3 and is not needed any more.
+
+```latex
+\emph{Remark on the PCP. Audit only (AI-generated; one hostile audit by another AI worker, who also checked a second write-up of the same proof; no blind reconstruction; not checked by a human).} Let \(X\) be a real or complex Banach space, and suppose that there is a constant \(C\) such that every finite-dimensional subspace of \(X\) is \(C\)-isomorphic to a subspace of every closed finite-codimensional subspace of \(X\). If \(X\) fails the PCP, then \(X\) has a closed subspace with a Schauder basis that fails the PCP. In particular, any Banach space \(X\) has the PCP if and only if every closed subspace of \(\ell_2(X)\) with a Schauder basis has it. Here \(\ell_2(X)\) is the space of all sequences \((x_i)\) in \(X\) with \(\sum\|x_i\|^2<\infty\). The new part is a lemma: such spaces have, for some \(K\), the local property \((*\text{-}K)\) of Girardi and Johnson, and their Proposition~5 (1995) then gives the subspace. The proof of the lemma is a variant, with Haar functions, of constructions of Pe{\l}czy{\'{n}}ski (1971) and Szarek (1987, Proposition~5.5). We did not find the result in the literature. The proof is not in the paper.
+```
+
+## Later: when the note on the CCP is public
+
+**Only then**, and only if its audit and its label stay as they are now. The note is "Local bases far out in Banach spaces, and the complete continuity property". Three changes:
+
+1. In (a), at the end of "What stays open", replace the sentence "`The question of Girardi and Johnson for the complete continuity property is not treated.`" by "`For the question of Girardi and Johnson on the complete continuity property see the next paragraph.`"
+2. In (a), directly after "What stays open", add the following paragraph. It contains S3; so do not use S3 as well. The number of pages and the line after `% GATE` may still change.
+3. In (e), the last sentence becomes: "The same questions for the PCP and the CPCP are not settled."
+
+```latex
+\emph{A separate note on the CCP and the PCP (AI-generated, not refereed, not checked by a human).} A Banach space has the complete continuity property (CCP) if every bounded linear operator from \(L_1[0,1]\) into it maps weakly convergent sequences to norm convergent sequences. Girardi and Johnson (1995, p.~207) asked the same question for the CCP. The note answers it with yes: every real or complex Banach space that fails the CCP has a closed subspace with a Schauder basis that fails the CCP. The main step is that every infinite-dimensional Banach space has the local property \((**\text{-}K)\) of Girardi and Johnson with \(K=25\). The rest follows the proof of their Corollary~4. For the PCP the same method gives a special case. Let \(X\) be a real or complex Banach space, and suppose that there is a constant \(C\) such that every finite-dimensional subspace of \(X\) is \(C\)-isomorphic to a subspace of every closed finite-codimensional subspace of \(X\). If \(X\) fails the PCP, then \(X\) has a closed subspace with a Schauder basis that fails the PCP. In particular, any Banach space \(X\) has the PCP if and only if every closed subspace of \(\ell_2(X)\) with a Schauder basis has it. Here \(\ell_2(X)\) is the space of all sequences \((x_i)\) in \(X\) with \(\sum\|x_i\|^2<\infty\). The step from the local property to the subspace is Proposition~5 of Girardi and Johnson. The constructions are variants of those of Pe{\l}czy{\'{n}}ski (1971) and Szarek (1987). We found no earlier proof of these results. 
+% GATE (note on the CCP): the next line changes when the results are there.
+Another AI worker audited the note and found no error in the proofs. A further AI worker, who saw only the statements and a hint of one sentence, gave a complete proof of the result on the CCP. 
+The note is ``Local bases far out in Banach spaces, and the complete continuity property'' (12 pages, 2026, \texttt{papers/}\allowbreak\texttt{p003-}\allowbreak\texttt{local-}\allowbreak\texttt{bases-}\allowbreak\texttt{complete-}\allowbreak\texttt{continuity.pdf}).
+```
+
+## If the last blind attempt succeeds (A1 and B1)
+
+`BLIND-C2.md` (Theorem 1 for spaces that have the CPCP, with a hint) is the only blind that has no proof. If it gets one, only the line after `% GATE (blind reconstruction)` changes. The other texts stay as they are, because this part of Theorem 1 already has a proof without a hint (`BLIND-C.md`).
+
+```latex
+Four other AI workers, who had not seen the proofs, gave complete proofs for real scalars. Two of them proved Theorem~1 for spaces that have the CPCP, one without a hint and one with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' The others proved Theorem~2, one without a hint and one with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum \(h=h^1+\dots+h^q\) plus a telescoping noise \(\eta(\zeta^t-\zeta^{t-1})\) from a copy of \(\ell_1^n\) is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Already two proofs without a hint together give Theorem~1 for all real spaces, but not the constant~\(58\). One of the two auditors read the first three proofs line by line and found no error.
+```
+
+## What the green disk rests on
+
+| Part of Theorem 1, real scalars | Blind proof without a hint | Blind proof with a hint |
+|---|---|---|
+| X has the CPCP | `BLIND-C.md` | `BLIND-C2.md`, no proof so far |
+| X fails the CPCP (this is Theorem 2) | `BLIND-B.md` | `BLIND-B2.md` |
+
+`BLIND-C.md` and `BLIND-B.md` together give Theorem 1 for all real spaces, without the constant 58. No single worker proved the whole Theorem 1. For complex scalars there is no reconstruction. The auditor of `AUDIT-D.md` read the three blind proofs line by line (Section 13 there): no error, no gap.
+
+## Before use
+
+1. **Numbers.** The constant 58 and 24 pages.
+2. **Audits.** Theorem 1 and the list of changes for complex scalars (Section 4.4 of the paper): `AUDIT-C.md`, Part B, and `AUDIT-C2.md`, Section 7. Theorem 2: `AUDIT-B.md` (older form) and `AUDIT-C2.md`, Section 7.4 (printed form), by one auditor; `AUDIT-D.md` (printed form), by the auditor of `AUDIT-C.md`. S1 is not a new theorem and has the label of Theorem 1 (`AUDIT-PCP.md`, Section 7).
+3. **Formal proof.** It covers Theorem 2 only: real scalars, the RNP in the form (R3) of the paper, the constant 58, no unproved hypothesis, only the three standard axioms of Lean. The texts name the folder `papers/ancillary/p003/`, so this folder must be there. A checked copy is in `/home/ubuntu/work/build/p003-ancillary/p003/`.
+4. **RNP and PCP.** The title of the sheet names both properties. The quoted Problem 1 is only about the RNP. The label, the first words of both lines in (c), the title line in (c), and (b) say that the question for the PCP stays open. S1, S3 and the note do not change this: for the PCP they are about special spaces.
+5. In `problems.yaml` the `status` stays OPEN, because it is the literature verdict (as for P010).
+6. **Tests.** (a) and (b) were compiled in copies of the present sheet, without a remark, with S3, and with the paragraph on the note: 5 pages each, no overfull or underfull boxes, no undefined references. The YAML lines were read by PyYAML.
+
 ## Sentences that should not be used
 
-- "Theorem 1 was reconstructed without a hint": this is right only for real spaces that have the CPCP.
+- "Theorem 1 was reconstructed by one blind worker": two workers proved the two halves.
+- "Two independent audits of Theorem 2", or "three auditors": see the correction above.
+- "The answer to the question of Diestel and Uhl was checked by a computer": the formal proof covers Theorem 2, not Theorem 1.
 - "The question for the RNP and the PCP is answered", or "the RNP, the PCP and the CPCP are determined by the subspaces with a basis": only the RNP.
+- "The question for the PCP is answered": it stays open in general.
+- "We prove that the RNP and the PCP are equivalent for subspaces of L_1": this is known (Bourgain and Rosenthal 1980). New is only what Theorem 1 adds to it.
+- "A new method for the PCP": the method is that of Bourgain, Rosenthal, and Girardi and Johnson.
+- S3 without the credit to Girardi and Johnson (1995, Proposition 5), or without "audit only".
 - "We solved a problem posed by Bourgain in 1980": the question is not his, and the status is missing.
 - "Problem 1 is solved", without "AI-generated, unrefereed, not checked by a human" next to it.
 - "The proof has been verified" or "the theorem is established", without saying by whom.

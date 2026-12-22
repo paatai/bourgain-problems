@@ -17,9 +17,10 @@ Theorem 1 of the paper = Theorem C of `CONSTRUCTOR-C.md` (version 2, sha256 679e
 | 13:50 | 9bd32125... | 847903c9... | Theorem 1 for real or complex spaces; P1-P12 of `AUDIT-C2.md`, Section 7.7; new Provenance with one marked sentence; two more references: [Ja93], [Sc87b] |
 | 13:57 | c783e1a3... | 7e7ff9cf... | one more sentence in the Provenance (Section 11 below) |
 | 15:06 | 79be2b4c... | 5210366e... | one new paragraph at the end of Section 1.5, on another proof (Section 12 below); nothing else is changed |
-| 15:23 | 9d15ef1e... | f267a9bc... | **final version**; both hints and the state A2, B3 in the marked sentence; the paragraph on other proofs covers both; citation of [Sc87b] (Section 12 below) |
+| 15:23 | 9d15ef1e... | f267a9bc... | both hints and the state A2, B3 in the marked sentence; the paragraph on other proofs covers both; citation of [Sc87b] (Section 12 below) |
+| 17:06 | e6f5773c... | a2f41eb5... | **the version in `papers/`**; second audit of Theorem 2, formal proof, blind proof of Theorem 2 without a hint, Remark 20 (Section 13 below) |
 
-The final version has 23 pages, the five versions before it have 22, the others 21.
+The version of 17:06 UTC has 24 pages, the version of 15:23 UTC has 23, the five versions before it have 22, the others 21.
 
 **State of the audits.** The second auditor compared the versions of 13:50 and 13:57 UTC with the frozen version and checked every changed line. He also read the version of 13:57 UTC once completely, Sections 1-7 with all proofs (`AUDIT-C2.md`, Section 7.8, state of 14:07 UTC, sha256 a8a77b54...). Result: Theorem 1 VALID for real and for complex spaces, Theorem 2 VALID for real spaces; P1-P12 are all done. He has two new small points. P13, the citation of [Sc87b]: the paper has now his form, "Introduction and Theorem 2.1". The label of the sheet after the blind reconstructions, "verified for real scalars": entered in `SHEET-TEXT.md`.
 
@@ -98,11 +99,12 @@ None of the sentences that `AUDIT-B.md`, Section 10, rejects is in the paper.
 
 - **Theorem 1** (Sections 1.2, 2, 3, 4): two hostile audits by two AI workers who did not exchange messages. `AUDIT-C.md`, Part B: valid with minor fixes. `AUDIT-C2.md`, Section 7: valid. Both read the printed form (the frozen version) and compared later versions with it: the first one the version of 13:30 UTC, the second one the versions of 13:35 and 13:50 UTC. No error, no gap.
 - **Section 4.4** (complex scalars): both audits checked the list (a)-(c) item by item. `AUDIT-C.md`, Section 9.6: right; Lemma 9(c) was missing in the list and is added. `AUDIT-C2.md`, Section 7.3: right and complete. So Theorem 1 is now stated for real or complex spaces. A written-out complex proof does not exist. The Provenance says this.
-- **Theorem 2** (Sections 2, 5, 6, 7): one auditor. He is the author of `AUDIT-B.md` and of `AUDIT-C2.md`. He read first the older form in `CONSTRUCTOR.md` (constant 90) and then the printed form: valid, no error, no gap. `AUDIT-C.md` does not cover Theorem 2. The Provenance says this.
-- **Blind reconstructions** (real scalars): two complete proofs. `BLIND-C.md`: Theorem 1 for spaces that have the CPCP, without a hint. `BLIND-B2.md`: Theorem 2, with a hint. Together they give Theorem 1 for all real spaces, without the constant 58. See Sections 8 and 12.
-- **What no auditor has seen** in the final version: the last paragraph of Section 1.5, the marked line in the Provenance, and the new citation of [Sc87b]. The two proofs in this paragraph were not audited. The paper says so. Sections 2-7 are the same as in the version of 13:57 UTC, byte by byte.
+- **Theorem 2** (Sections 2, 5, 6, 7): two audits, by the same two workers. The author of `AUDIT-B.md` and `AUDIT-C2.md` read first the older form in `CONSTRUCTOR.md` (constant 90) and then the printed form. The author of `AUDIT-C.md` read the printed form (`AUDIT-D.md`, final, 16:40 UTC); he knew that the first audit had been positive, but not its details. Both: valid, no error, no gap. **There were two auditors for the whole paper, not three.** The Provenance says this.
+- **Formal proof of Theorem 2** in Lean 4 with Mathlib, by the author of `AUDIT-D.md` (Section 7 there): no unproved hypothesis, only the three standard axioms. See Section 13.5.
+- **Blind reconstructions** (real scalars): three complete proofs. `BLIND-C.md`: Theorem 1 for spaces that have the CPCP, without a hint. `BLIND-B.md`: Theorem 2, without a hint. `BLIND-B2.md`: Theorem 2, with a hint. The first two together give Theorem 1 for all real spaces, without the constant 58. The author of `AUDIT-D.md` read all three line by line: no error, no gap. See Section 8.
+- **What no auditor had seen** before `AUDIT-D.md` in the version of 15:23 UTC: the last paragraph of Section 1.5, the marked line in the Provenance, and the new citation of [Sc87b]. At that time the two proofs in this paragraph were not audited; the author of `AUDIT-D.md` has now read them. Sections 2-7 are the same as in the version of 13:57 UTC, byte by byte.
 - **The changes after the audits**: the second auditor checked all 25 changes in Section 10, also the numbers 15-19, and the statement of Theorem 1 for complex spaces. All are right. The first auditor has not seen them. The second auditor has also seen the sentence of Section 11 (Provenance).
-- **The auditor of Theorem 2 and Section 6.1.** The notion "negligible at (x, eps)" and the form of Section 6.1 follow a proposal of this auditor (`AUDIT-B.md`, Section 4, "small sets"). I took it over when I wrote the paper. He had no part in finding the proof, but for this section he is not a completely fresh reader. The paper says so now. `BLIND-B2.md` proves Theorem 2 without anything like Section 6, but it had a hint. So a proof from `BLIND-B.md` (no hint) is still worth waiting for.
+- **The auditor of Theorem 2 and Section 6.1.** The notion "negligible at (x, eps)" and the form of Section 6.1 follow a proposal of this auditor (`AUDIT-B.md`, Section 4, "small sets"). I took it over when I wrote the paper. He had no part in finding the proof, but for this section he is not a completely fresh reader. The paper says so now. The author of `AUDIT-D.md` is a fresh reader of Section 6, and the formal proof contains this section. `BLIND-B2.md` and `BLIND-B.md` prove Theorem 2 without Section 6.1.
 - Better constants: the best constant in Lemma 5 is 11, not 14 (`AUDIT-C.md`, Section 6.1; confirmed in `AUDIT-C2.md`, Section 10.2). Then 58 could be 46. The paper does not use this. Both audits refer to the statements with 14 and 58, and Remark 12 says that we did not try to find good constants.
 
 ## 7. Sources
@@ -139,7 +141,7 @@ For P4-P12 of `AUDIT-C2.md` (version of 13:50 UTC):
 - Hexagon (hexagonmath.org), with the script of the second auditor: 391 entries in functional analysis or with MSC 46B, the same entries as in his run of 13:31 UTC.
 - arXiv: queries on the RNP together with bases, on "determined by subspaces", on "Schauder basis determining"; all abstracts since 2025 with these key words.
 - zbMATH: "Radon-Nikodym property" with "Schauder basis"; "point of continuity property" with "basis"; "Krein-Milman property" with "basis". Two hits have hidden titles; by their DOI they are F. J. García-Pacheco and B. Zheng, *Geometric properties on non-complete spaces* (2011), and *On norm-attainment in (symmetric) tensor products* (arXiv:2104.06841). Both are on other questions.
-- Repeated at 15:11-15:17 UTC, before the final version, with the same queries. arXiv and zbMATH gave the same lists. Hexagon has one more entry (2612.06001, on quantum information), which has nothing to do with the question. In both runs two of the zbMATH queries gave the answer "not found". The search should be repeated on the day of publication. If the date changes, change it in Section 1.4 of the paper ("Our last search, on 22 December 2026, ...").
+- Repeated at 15:11-15:17 UTC, before the version of 15:23 UTC, with the same queries. arXiv and zbMATH gave the same lists. Hexagon has one more entry (2612.06001, on quantum information), which has nothing to do with the question. In both runs two of the zbMATH queries gave the answer "not found". The search should be repeated on the day of publication. If the date changes, change it in Section 1.4 of the paper ("Our last search, on 22 December 2026, ...").
 
 Other sources:
 
@@ -150,16 +152,16 @@ Other sources:
 
 ## 8. The one marked line (gate of the blind reconstructions)
 
-One line of the paper depends on the blind reconstructions. It is in the section "Provenance", in the paragraph "Blind reconstructions", directly after the comment `% GATE (blind reconstruction): ...`. The paper now has the line for **A2 and B3**.
+One line of the paper depends on the blind reconstructions. It is in the section "Provenance", in the paragraph "Blind reconstructions", directly after the comment `% GATE (blind reconstruction): ...`. The paper now has the line for **A2 and B1**, with the changes 5(b) and 5(c) of `AUDIT-D.md`.
 
 **The four blinds** (real scalars):
 
 | Statement | without a hint | with a hint |
 |---|---|---|
-| Theorem 1 **for spaces that have the CPCP** | `BLIND-C.md`, complete proof | `BLIND-C2.md`, running; please check its statement |
-| Theorem 2 (spaces that fail the CPCP) | `BLIND-B.md`, running | `BLIND-B2.md`, complete proof |
+| Theorem 1 **for spaces that have the CPCP** | `BLIND-C.md`, complete proof | `BLIND-C2.md`, running; the statement is the same as in `BLIND-C.md` |
+| Theorem 2 (spaces that fail the CPCP) | `BLIND-B.md`, complete proof (16:24 UTC) | `BLIND-B2.md`, complete proof |
 
-**`BLIND-C.md` alone is not a proof of Theorem 1.** Its statement is: "Let X be a Banach space that has the CPCP and fails the RNP. Then X has a closed infinite-dimensional subspace with a Schauder basis that fails the RNP." Theorem 1 has no hypothesis on the CPCP. The spaces that fail the CPCP are covered by `BLIND-B2.md`, and this worker had a hint. So "Theorem 1 was reconstructed without a hint" is not right as long as `BLIND-B.md` has no proof. The two proofs together do not give the constant 58: in `BLIND-C.md` the constant is 2 + 8/c_0, and c_0 depends on X.
+**`BLIND-C.md` alone is not a proof of Theorem 1.** Its statement is: "Let X be a Banach space that has the CPCP and fails the RNP. Then X has a closed infinite-dimensional subspace with a Schauder basis that fails the RNP." Theorem 1 has no hypothesis on the CPCP. The spaces that fail the CPCP are covered by `BLIND-B.md`, without a hint, and by `BLIND-B2.md`, with a hint. So Theorem 1 for real spaces was reconstructed without a hint, but in two halves by two workers. The proofs do not give the constant 58: in `BLIND-C.md` the constant is 2 + 8/c_0, and c_0 depends on X; in `BLIND-B.md` it is 1202.
 
 **The two hints, word for word:**
 
@@ -168,43 +170,27 @@ One line of the paper depends on the blind reconstructions. It is in the section
 
 How much they give away. The first one names the tree of Proposition 7 and the random subtree of Section 4. The second one names three main ideas of Theorem 2: flat averages of moves, the telescoping sum of Lemma 5, and the use of the moves themselves when the averages are small. It does not say how to get around the missing uniform lower bound (Section 6). The worker found his own way for this.
 
-**If one more worker has a proof.** First these checks in his report:
-
-1. The statement. For `BLIND-C2.md`: does it have the CPCP as hypothesis? If not, then it is a proof of the whole Theorem 1, and the sentence must say so.
-2. The proof is complete, and the hint is the one above. The worker without a hint got none, also not in a later message.
-3. **If a worker reports an error or a counterexample, or a step that he believes to be wrong, then this is not a question of wording.** Please check it first.
-
-Then replace the marked line by one of these:
-
-A2 and B3: this is the line in the paper now:
+The line in the paper now (A2 and B1):
 
 ```tex
-One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Another one proved Theorem~\ref{thm:cpcp} with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. Two more attempts have not led to a proof so far: one for Theorem~\ref{thm:cpcp} without a hint, and one for Theorem~\ref{thm:main} with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Two others independently proved Theorem~\ref{thm:cpcp}. One of them had no hint. The other one had this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Already the two proofs without a hint together give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. The three proofs are not printed here. One of the two auditors has read them line by line and found no error and no gap; otherwise only the AI workers who coordinated and wrote this paper have read them. One more attempt, for Theorem~\ref{thm:main}, has not led to a proof so far. This worker has the following hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
 ```
 
-A1 and B3:
+**If `BLIND-C2.md` gets a proof.** First these checks in the report:
+
+1. The statement. `BLIND-C2.md` has the CPCP as hypothesis, like `BLIND-C.md` (confirmed by the coordinator at 15:52 UTC). So it is not a proof of the whole Theorem 1.
+2. The proof is complete, and the hint is the one above.
+3. **If the worker reports an error or a counterexample, or a step that he believes to be wrong, then this is not a question of wording.** Please check it first.
+
+Then replace the marked line by this one (A1 and B1). If somebody has audited the new proof, change the words "three of them":
 
 ```tex
-Two such workers independently proved Theorem~\ref{thm:main} for spaces that have the CPCP. One of them had no hint. The other one had this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' Another one proved Theorem~\ref{thm:cpcp} with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. One more attempt, for Theorem~\ref{thm:cpcp} without a hint, has not led to a proof so far.
+Two such workers independently proved Theorem~\ref{thm:main} for spaces that have the CPCP. One of them had no hint. The other one had this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' Two others independently proved Theorem~\ref{thm:cpcp}. One of them had no hint. The other one had this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Already two proofs without a hint together give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. The four proofs are not printed here. One of the two auditors has read three of them line by line and found no error and no gap; otherwise only the AI workers who coordinated and wrote this paper have read them.
 ```
 
-A2 and B1:
+The words "so far" are true for a worker who is still running and for a worker who ended without a proof. So the paper needs no change if the last worker finds nothing. If he has a proof, the first sentence of the paragraph "Other proofs" at the end of Section 1.5 ("Three AI workers ...") stays true for the three proofs that are described there.
 
-```tex
-One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Two others independently proved Theorem~\ref{thm:cpcp}. One of them had no hint. The other one had this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. One more attempt, for Theorem~\ref{thm:main}, has not led to a proof so far. This worker has the following hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
-```
-
-A1 and B1:
-
-```tex
-Two such workers independently proved Theorem~\ref{thm:main} for spaces that have the CPCP. One of them had no hint. The other one had this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' Two others independently proved Theorem~\ref{thm:cpcp}. One of them had no hint. The other one had this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them.
-```
-
-The words "so far" are true for a worker who is still running and for a worker who ended without a proof. So the paper needs no change if the last two workers find nothing. The end of Section 1.5 says "Two AI workers ... found different ones"; if a third or fourth proof comes, this stays true for the two proofs that are described there.
-
-**Building the PDF.** `python3 /home/ubuntu/work/p003paper/gate/gate.py A1 B3` (outside the repository) takes the installed .tex, replaces the line, runs pdflatex three times, and prints the number of pages, the warnings, and sha256 and paths of the two files. Then copy them to `papers/`. The sentences are in `gate/pieces.json`. Without the script: replace the line by hand and run pdflatex three times.
-
-**Test with the final version:** all four cases have 23 pages, the same page breaks, no overfull or underfull boxes and no undefined references. `SHEET-TEXT.md` has the texts for the sheet under the same codes.
+**Building the PDF.** See Section 13.7.
 
 ## 9. Changes from the frozen version `audit-C/paper-frozen-1246.tex` to the version of 13:35 UTC
 
@@ -895,7 +881,7 @@ New:
 The formulation of Section~\ref{subsec:negl} follows a proposal that this auditor made after reading the older form.
 ```
 
-## 12. Changes from the version of 13:57 UTC to the final version of 15:23 UTC
+## 12. Changes from the version of 13:57 UTC to the version of 15:23 UTC
 
 The list is complete; it was made by a program from the two files. The version of 13:57 UTC is the last one that an auditor has read. Sections 2-7 did not change. The version of 15:06 UTC had only an older form of change 1.
 
@@ -955,3 +941,209 @@ One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, wit
 - The case without l_1 uses weakly null sequences of moves, as in the paper.
 
 These two checks are the work of one AI worker. They are not audits.
+
+## 13. The version of 17:06 UTC (code D1-A2-B1)
+
+State of 17:10 UTC. The files in `papers/`:
+
+- .tex sha256 `e6f5773ccaacd53f8a19a96ca928f7ff4cb081707f0873e5dd44584d25a97aa1`
+- .pdf sha256 `a2f41eb5a346c2d21dcf0fecd06691bcdcc5f34c2e20b4c23acdb9aefaa9a0fb`
+
+24 pages, no overfull or underfull boxes, no undefined references. I looked at all changed pages as images. Reasons for the new version: `AUDIT-D.md` is final (16:40 UTC, VALID), and Theorem 2 has a blind proof without a hint (`BLIND-B.md`, 16:24 UTC).
+
+**The paper names the folder `papers/ancillary/p003/` (formal proof). This folder must be in the repository when the paper is published.** See Section 13.6.
+
+**Decision of the coordinator (15:44 UTC):** the paper gets no section on the PCP. The results of `PCP-PARTIAL.md` and `PCP-PARTIAL-2.md` are not in the paper.
+
+### 13.1. All changes from the version of 15:23 UTC
+
+The list is complete; a program made it from the two files. The numbers of the theorems, lemmas, remarks, sections and formulas do not change; Remark 20 is new and is the last numbered statement. No statement and no proof in Sections 2-7 is changed.
+
+**1. Section 1.3, line 101.** `AUDIT-D.md`, No. 3, and one sentence of mine that points to the formal proof.
+
+Old:
+
+```tex
+The two proofs are independent of each other. The proof of Theorem~\ref{thm:main} is contained in Sections~\ref{sec:prelim}--\ref{sec:random}, the proof of Theorem~\ref{thm:cpcp} in Section~\ref{sec:prelim} and Sections~\ref{sec:local}--\ref{sec:proof2}. Besides textbook facts, the first proof uses only (R1), (R2) and a theorem of Pisier on type (see Lemma~\ref{lem:pisier}). The second proof uses Pisier's theorem and a theorem of Rosenthal and of Bourgain, Fremlin and Talagrand (see Section~\ref{subsec:dich}). In Sections~\ref{sec:prelim}--\ref{sec:proof2} all Banach spaces are real, except in Section~\ref{subsec:complex}. There we list the changes that the proof of Theorem~\ref{thm:main} needs for complex spaces. We do not treat Theorem~\ref{thm:cpcp} for complex spaces.
+```
+
+New:
+
+```tex
+The two proofs are independent of each other. The proof of Theorem~\ref{thm:main} is contained in Sections~\ref{sec:prelim}--\ref{sec:random}, the proof of Theorem~\ref{thm:cpcp} in Section~\ref{sec:prelim} and Sections~\ref{sec:local}--\ref{sec:proof2}. Besides textbook facts, the first proof uses only (R1), (R2) and a theorem of Pisier on type (see Lemma~\ref{lem:pisier}). The second proof uses Pisier's theorem and a theorem of Rosenthal and of Bourgain, Fremlin and Talagrand (see Section~\ref{subsec:dich}); the latter can be avoided, see Remark~\ref{rem:elementary}. There is also a formal proof of Theorem~\ref{thm:cpcp} in Lean~4 (see ``Provenance''). In Sections~\ref{sec:prelim}--\ref{sec:proof2} all Banach spaces are real, except in Section~\ref{subsec:complex}. There we list the changes that the proof of Theorem~\ref{thm:main} needs for complex spaces. We do not treat Theorem~\ref{thm:cpcp} for complex spaces.
+```
+
+**2. Section 1.4, paragraph "Sources", line 119.** Mine. This paragraph names the results that we know only from other papers, and the new text of Section 1.6 adds one. The author of `AUDIT-D.md` checked this change (his Section 14).
+
+Old:
+
+```tex
+\emph{Sources.} We know \cite{Bo79,GM85,GM88,JRZ71,We87} only from quotations in other papers, and Bourgain's result on dual spaces only from the report in \cite{Di78}. Of \cite{BR80,Lo99,LS11,LS12,Sc87} we have seen only the abstract, the first pages or a review. The memoir \cite{GGMS87}, a basic source on these properties, and the manuscript \cite{GGM85} were not available to us. None of these works is used in the proofs of the two theorems.
+```
+
+New:
+
+```tex
+\emph{Sources.} We know \cite{Bo79,GM85,GM88,JRZ71,We87} only from quotations in other papers. We know Bourgain's result on dual spaces only from the report in \cite{Di78}, and the result of Bourgain and Rosenthal that is quoted in Section~\ref{subsec:open} only from \cite{MOP05}. Of \cite{BR80,Lo99,LS11,LS12,Sc87} we have seen only the abstract, the first pages or a review. The memoir \cite{GGMS87}, a basic source on these properties, and the manuscript \cite{GGM85} were not available to us. None of these works is used in the proofs of the two theorems.
+```
+
+**3. Section 1.5, "Theorem 2", line 137.** `AUDIT-D.md`, No. 2. Only the sentence on the averages of q moves is changed.
+
+Old:
+
+```tex
+\emph{Theorem~\ref{thm:cpcp}.} If $X$ fails the CPCP, then there are a closed bounded convex set $K\subset X$ and $\kappa>0$ such that every $x\in K$ lies in the weak closure of $\{y\in K:\|y-x\|\ge\kappa\}$. One starts at a point of $K$, moves from it to finitely many other points of $K$, from each of these again to finitely many points, and so on. To get a set without small relatively weakly open subsets, the moves $y-x$ made at one point $x$ must form a \emph{null family}: for any $k$ functionals of norm at most~$1$, at least one of the moves is almost annihilated by all of them. This argument is known for decompositions; see \cite[Proposition~5]{GJ95}. For a basis the moves made at one point must lie in a space that has a basis with an absolute constant. Averages of $q$ successive moves are flat, and they are again moves, because $K$ is convex. So Lemma~\ref{lem:tel} applies if $X$ contains $\ell_1$. But averages may be small although the moves are not. We show that at every $x\in K$ one of two things happens: there are null families of averages with norms bounded from below, or there are null families of moves that are basic sequences themselves. So at every $x\in K$ there are good moves of size at least some $\ell(x)>0$ (Proposition~\ref{prop:local}). The number $\ell(x)$ may tend to $0$ along the construction. In Section~\ref{sec:uniform} we show that on a suitable part of $K$ one can always reach, by finitely many good moves with a small total error, points at a distance at least $\varrho$, where $\varrho>0$ is fixed.
+```
+
+New:
+
+```tex
+\emph{Theorem~\ref{thm:cpcp}.} If $X$ fails the CPCP, then there are a closed bounded convex set $K\subset X$ and $\kappa>0$ such that every $x\in K$ lies in the weak closure of $\{y\in K:\|y-x\|\ge\kappa\}$. One starts at a point of $K$, moves from it to finitely many other points of $K$, from each of these again to finitely many points, and so on. To get a set without small relatively weakly open subsets, the moves $y-x$ made at one point $x$ must form a \emph{null family}: for any $k$ functionals of norm at most~$1$, at least one of the moves is almost annihilated by all of them. This argument is known for decompositions; see \cite[Proposition~5]{GJ95}. For a basis the moves made at one point must lie in a space that has a basis with an absolute constant. Averages of $q$ moves that are made at the same point and chosen one after the other are flat, and they are again moves, because $K$ is convex. So Lemma~\ref{lem:tel} applies if $X$ contains $\ell_1$. But averages may be small although the moves are not. We show that at every $x\in K$ one of two things happens: there are null families of averages with norms bounded from below, or there are null families of moves that are basic sequences themselves. So at every $x\in K$ there are good moves of size at least some $\ell(x)>0$ (Proposition~\ref{prop:local}). The number $\ell(x)$ may tend to $0$ along the construction. In Section~\ref{sec:uniform} we show that on a suitable part of $K$ one can always reach, by finitely many good moves with a small total error, points at a distance at least $\varrho$, where $\varrho>0$ is fixed.
+```
+
+**4. Section 1.5, "Other proofs", line 139.** `AUDIT-D.md`, No. 6. I wrote "where (e_l) is the unit vector basis of a copy of l_1^n" for "where the vectors e_l form a basis of a copy", and I made two sentences out of the last one.
+
+Old:
+
+```tex
+\emph{Other proofs.} Two AI workers who had not seen our proofs found different ones (see ``Provenance''). The first proof, for Theorem~\ref{thm:main} and real spaces with the CPCP, uses neither random subtrees nor Pisier's theorem. Call cells $A_1,\dots,A_M$ (see Section~\ref{subsec:cells}) \emph{$\rho$-small} if the averages of points $x_i\in C(A_i)$ form a set of diameter at most~$\rho$. If for every $\rho>0$ every cell contains a cell $B$ such that, for some $M$, any $M$ cells in $B$ can be shrunk to $\rho$-small ones, then a binary tree suffices, and the CPCP is not needed. This covers all $X$ that do not contain the spaces $\ell_1^n$ uniformly. Otherwise every node gets two cells: the CPCP gives $\rho$-small families in one of them, the other one makes the block of the node similar to $\ell_1^n$, and the roles alternate from level to level. The second proof, for Theorem~\ref{thm:cpcp}, was found with a hint. It avoids Section~\ref{sec:uniform}: no point of the norm closure $S$ of the constructed set has relatively weakly open neighbourhoods in $S$ of arbitrarily small diameter.
+```
+
+New:
+
+```tex
+\emph{Other proofs.} Three AI workers who had not seen our proofs found different ones (see ``Provenance''). The first proof, for Theorem~\ref{thm:main} and real spaces with the CPCP, uses neither random subtrees nor Pisier's theorem. Call cells $A_1,\dots,A_M$ (see Section~\ref{subsec:cells}) \emph{$\rho$-small} if the averages of points $x_i\in C(A_i)$ form a set of diameter at most~$\rho$. If for every $\rho>0$ every cell contains a cell $B$ such that, for some $M$, any $M$ cells in $B$ can be shrunk to $\rho$-small ones, then a binary tree suffices, and the CPCP is not needed. This covers all $X$ that do not contain the spaces $\ell_1^n$ uniformly. Otherwise every node gets two cells: the CPCP gives $\rho$-small families in one of them, the other one makes the block of the node similar to $\ell_1^n$, and the roles alternate from level to level. The second proof, for Theorem~\ref{thm:cpcp}, was found with a hint. It avoids Section~\ref{sec:uniform}: no point of the norm closure $S$ of the constructed set has relatively weakly open neighbourhoods in $S$ of arbitrarily small diameter. The third proof, also for Theorem~\ref{thm:cpcp}, was found without a hint. To the average of $N$ moves along a branch $l$ of a finite tree it adds $\frac1Ne_l$, where $(e_l)$ is the unit vector basis of a copy of $\ell_1^n$ that is chosen after the tree. It replaces Section~\ref{sec:uniform} by another argument with ranks, which leads to points near which averages of arbitrarily small norm occur. There the moves themselves can be used, and they have a uniform size.
+```
+
+**5. Section 1.6, "The PCP", line 142.** From "By the results quoted above" on, this is the text of `AUDIT-PCP.md`, Section 8. Only the last sentence is mine: "`In particular, it is not isomorphic to a Banach lattice, because a space with finite cotype does not contain $c_0$.`" The author of `AUDIT-D.md` checked this change (his Section 14).
+
+Old:
+
+```tex
+\emph{The PCP.} Is the PCP determined by the subspaces with a Schauder basis? Let $X$ be a real Banach space that fails the PCP. If $X$ fails the CPCP, then Theorem~\ref{thm:cpcp} gives a subspace with a basis that fails the PCP. If $X$ has the CPCP, then Theorem~\ref{thm:main} gives a subspace with a basis that fails the RNP, but we do not know whether there is one that fails the PCP. By the results quoted above there is one if $X$ does not contain $\ell_1$ (see also Remark~\ref{rem:general}), if $X$ is isomorphic to a Banach lattice, or if $X$ contains the spaces $\ell_\infty^n$ uniformly. The last condition means that $X$ does not have finite cotype \cite[Th\'eor\`eme~1.1]{MP76}. So a counterexample, if there is one, has the CPCP and finite cotype, contains $\ell_1$, and is not isomorphic to a Banach lattice.
+```
+
+New:
+
+```tex
+\emph{The PCP.} Is the PCP determined by the subspaces with a Schauder basis? Let $X$ be a real Banach space that fails the PCP. If $X$ fails the CPCP, then Theorem~\ref{thm:cpcp} gives a subspace with a basis that fails the PCP. If $X$ has the CPCP, then Theorem~\ref{thm:main} gives a subspace with a basis that fails the RNP, but we do not know whether there is one that fails the PCP. By the results quoted above there is one if $X$ does not contain $\ell_1$ (see also Remark~\ref{rem:general}) or if $X$ contains the spaces $\ell_\infty^n$ uniformly. The last condition means that $X$ does not have finite cotype \cite[Th\'eor\`eme~1.1]{MP76}. There is also one if $X$ is isomorphic to a subspace of a Banach lattice that does not contain $c_0$, for example of $L_1(\mu)$. By a theorem of Ghoussoub and Maurey \cite{GM85} (quoted in \cite[p.~20]{AP91}) a separable subspace of such a lattice has the RNP if and only if it has the PCP, so the subspace in Theorem~\ref{thm:main} fails the PCP. For subspaces of $L_1(\mu)$ this equivalence is due to Bourgain and Rosenthal (quoted in \cite[p.~176]{MOP05}). So a counterexample, if there is one, has the CPCP and finite cotype, contains $\ell_1$, and is not isomorphic to a subspace of a Banach lattice that does not contain $c_0$. In particular, it is not isomorphic to a Banach lattice, because a space with finite cotype does not contain $c_0$.
+```
+
+**6. Section 6, first paragraph, line 662.** `AUDIT-D.md`, No. 1.
+
+Old:
+
+```tex
+The number $\ell(x)$ in Proposition~\ref{prop:local} depends on $x$. In this section we show that displacements of a fixed size can be reached by finitely many good steps with a small total error. We use only the completeness of $K$ and Proposition~\ref{prop:local}.
+```
+
+New:
+
+```tex
+The number $\ell(x)$ in Proposition~\ref{prop:local} depends on $x$. In this section we show that displacements of a fixed size can be reached by finitely many good steps with a small total error. We use only Proposition~\ref{prop:local}, the completeness of $K$ and $\diam K\le1$.
+```
+
+**7. Section 7, new Remark 20, line 826.** `AUDIT-D.md`, No. 7. Changes of mine: see Section 13.4.
+
+New:
+
+```tex
+\begin{remark}\label{rem:elementary}
+The theorem of Rosenthal and of Bourgain, Fremlin and Talagrand can be avoided in the proof of Theorem~\ref{thm:cpcp}, but not in Remark~\ref{rem:general}. Instead of Step~C it is enough to show: \emph{if $X$ has type $p$ for some $p>1$, then \textup{(II$_\theta$)} holds for every $\theta\in(0,\kappa/2]$.} Then Lemma~\ref{lem:pisier} applies in Case~2 as before.
+
+This follows from (b) and (c) below. By \eqref{eq:wclosure} there is an ultrafilter $\mathcal U$ on $D_x$ that converges weakly to $0$. We fix $\theta\in(0,\kappa/2]$, and we say that something holds \emph{for most $u$} if the set of these $u$ belongs to $\mathcal U$. For a weak$^*$ compact set $B\subset B_{X^*}$ and an integer $n\ge0$ let $I_n(B)$ be the statement: for most $u_1$, for most $u_2$, \dots, for most $u_n$ there is $f\in B$ with $f(u_i)\ge\theta$ for all $i\le n$. So $I_0(B)$ says that $B\neq\emptyset$, and $I_n(B)$ implies $I_{n-1}(B)$. If $I_n(B\cup B')$ holds, then $I_n(B)$ or $I_n(B')$ holds, because $\mathcal U$ is an ultrafilter.
+
+(a) \emph{If $I_n(B)$ holds, then $I_n(\{f\in B:f(w)\le\theta/2\})$ holds for most $w$.} Otherwise the set $W$ of all $w$ for which it fails belongs to $\mathcal U$. By induction on $m$ the statement $I_n(\{f\in B:f(w_i)\ge\theta/2\text{ for all }i\le m\})$ holds for all $w_1,\dots,w_m\in W$. In particular these sets are not empty. So by compactness there is $f\in B$ with $f(w)\ge\theta/2$ for all $w\in W$. This is impossible, because $\mathcal U$ converges weakly to $0$.
+
+(b) \emph{If $I_n(B_{X^*})$ holds for all $n$, then $X$ does not have type $p$ for any $p>1$.} We claim that for every $n$ there are $v_1,\dots,v_n\in D_x$ such that for every $\sigma\subset\{1,\dots,n\}$ there is $f_\sigma\in B_{X^*}$ with $f_\sigma(v_i)\ge\theta$ for $i\in\sigma$ and $f_\sigma(v_i)\le\theta/2$ for $i\notin\sigma$. To see this, we start with the single set $B_{X^*}$ and choose $v_1,\dots,v_n$ one after the other. After the choice of $v_i$ every set $B$ that we have is replaced by the two sets $\{f\in B:f(v_i)\ge\theta\}$ and $\{f\in B:f(v_i)\le\theta/2\}$, and $v_i$ is chosen such that $I_{n-i}$ holds for all the new sets. This is true for most $v_i$: for the sets of the first kind by the definition of $I_{n-i+1}(B)$, and for those of the second kind by~(a). In the end we have $2^n$ nonempty sets, one for every $\sigma$. This proves the claim. If $\tau$ is the complement of $\sigma=\{i:a_i\ge0\}$, then $2\|\sum_ia_iv_i\|\ge(f_\sigma-f_\tau)(\sum_ia_iv_i)\ge\frac\theta2\sum_i|a_i|$ for all real $a_i$. Since $\|v_i\|\le1$, this contradicts type $p>1$ for large $n$.
+
+(c) \emph{If $I_q(B_{X^*})$ fails for some $q$, then \textup{(II$_\theta$)} holds.} Let $\Ga,k,r$ be given, and put $R=2kq$. We choose $v_1,\dots,v_R\in D_x$ and the vectors $\hat v_t$ one after the other as in Step~A, with $U^t=\{v_t\}$. This needs only that finitely many functionals are small at $v_t$, which is true for most $v_t$. In addition we require for all $t_1<\dots<t_j\le t$ with $j\le q$: for most $u_{j+1}$, \dots, for most $u_q$ there is no $f\in B_{X^*}$ that is at least $\theta$ at all the vectors $v_{t_1},\dots,v_{t_j},u_{j+1},\dots,u_q$. For $t=0$ this is the assumption, and if it holds for $t-1$, then it holds for $t$ for most $v_t$. So in the end no $f\in B_{X^*}$ is at least $\theta$ at $q$ of the vectors $v_1,\dots,v_R$. As at the end of Step~B, $(v_1,\dots,v_R)$ is $(k,\theta)$-null.
+\end{remark}
+```
+
+**8. Provenance, "Audits", and the new paragraph "Formal proof", line 841.** "Audits": `AUDIT-D.md`, No. 4, word for word. "Formal proof": the auditor's text, shorter, with four additions: the RNP is used in the form (R3); the axioms; Lean does not check that the formal statement has the right meaning; the name of the folder with the files.
+
+Old:
+
+```tex
+\emph{Audits.} In a hostile audit an AI worker who had no part in finding a proof reads it line by line and tries to find an error. The proof of Theorem~\ref{thm:main} passed two such audits. The two auditors worked independently of each other, and both checked the proof as it is printed here. Both also checked the list of changes for complex scalars in Section~\ref{subsec:complex} and found it right. A complete proof for complex scalars is not written out. The proof of Theorem~\ref{thm:cpcp} was audited by one of them, first in an older form with other constants and then as it is printed here. The formulation of Section~\ref{subsec:negl} follows a proposal that this auditor made after reading the older form. No error and no gap was found in either proof. The auditors asked for corrections of credits, references and wording, for a sentence on measurability in Section~\ref{subsec:converge}, and for one more entry in the list of Section~\ref{subsec:complex}. These corrections have been made. They did not change the arguments.
+```
+
+New:
+
+```tex
+\emph{Audits.} In a hostile audit an AI worker who had no part in finding a proof reads it line by line and tries to find an error. The proof of Theorem~\ref{thm:main} passed two such audits. The two auditors worked independently of each other, and both checked the proof as it is printed here. Both also checked the list of changes for complex scalars in Section~\ref{subsec:complex} and found it right. A complete proof for complex scalars is not written out. The same two auditors checked the proof of Theorem~\ref{thm:cpcp}. One of them read it first in an older form with other constants and then as it is printed here. The formulation of Section~\ref{subsec:negl} follows a proposal that this auditor made after reading the older form. The other one read only the printed form, and knew that the first audit of this proof had been positive, but not its details. No error and no gap was found in either proof. The auditors asked for corrections of credits, references and wording, for a sentence on measurability in Section~\ref{subsec:converge}, and for one more entry in the list of Section~\ref{subsec:complex}. These corrections have been made. They did not change the arguments.
+
+\emph{Formal proof.} The auditor who read only the printed form also wrote a formal proof of Theorem~\ref{thm:cpcp} in Lean~4 with Mathlib. The formal statement uses the definitions of Section~\ref{subsec:def}, with the RNP in the form~(R3). It has no additional hypothesis, and the proof uses only the three standard axioms of Lean. The formal proof follows Sections~\ref{sec:local}--\ref{sec:proof2} with small changes: Step~C is replaced by the argument of Remark~\ref{rem:elementary}, which is due to this auditor, Pisier's theorem by an elementary argument, and the ranks and K\"onig's lemma by an induction. Lean checks the proof. That the formal statement has the same meaning as Theorem~\ref{thm:cpcp} was checked only by AI workers. Theorem~\ref{thm:main} has not been formalized. The files are ancillary files of this paper, in the directory \texttt{papers/ancillary/p003/} of the repository that contains it.
+```
+
+**9. Provenance, marked line, line 847.** Codes A2 and B1; `AUDIT-D.md`, No. 5.
+
+Old:
+
+```tex
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Another one proved Theorem~\ref{thm:cpcp} with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. Two more attempts have not led to a proof so far: one for Theorem~\ref{thm:cpcp} without a hint, and one for Theorem~\ref{thm:main} with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
+```
+
+New:
+
+```tex
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Two others independently proved Theorem~\ref{thm:cpcp}. One of them had no hint. The other one had this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Already the two proofs without a hint together give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. The three proofs are not printed here. One of the two auditors has read them line by line and found no error and no gap; otherwise only the AI workers who coordinated and wrote this paper have read them. One more attempt, for Theorem~\ref{thm:main}, has not led to a proof so far. This worker has the following hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
+```
+
+**10. References, line 901.** One new reference, for Section 1.6.
+
+New:
+
+```tex
+\bibitem[MOP05]{MOP05} A.~Mart\'{\i}nez-Abej\'on, E.~Odell and M.~M.~Popov, \emph{Some open problems on the classical function space $L_1$}, Mat. Stud. \textbf{24} (2005), no.~2, 173--191.
+```
+
+**Not audited:** the second sentence of number 1, my changes in number 7, and my additions in the second paragraph of number 8.
+
+### 13.2. Check of the quotations
+
+- **[AP91], p. 20, Remark 4**, in the machine text `audit-B/refs/argyros_petrakis1990_extract.txt`: "Let X be any separable Banach lattice not containing c0. In [G-M] it is proved that a closed convex bounded subset K of X has the RNP if and only if it has the point of continuity property." Their [G-M] is our [GM85]. The paper applies this to the unit ball of a separable subspace Y of the lattice L. Y lies in the closed sublattice that it generates, and this sublattice is separable and does not contain c_0. Y has the RNP (the PCP) if and only if its unit ball has it.
+- **[MOP05], p. 176**, in the text of the journal's pdf: "As it was shown by J. Bourgain and H. P. Rosenthal in [13], for subspaces of L1 the RNP and PCP are equivalent". Their [13] is "Geometrical implications of certain finite dimensional decompositions", Bull. Soc. Math. Belg. 32 (1980), 57-82. It is **not** our [BR80], which is their [12]. We have not seen [13]. In [MOP05] L_1 means L_1[0,1]. This is enough: a separable subspace of L_1(mu) is isometric to a subspace of L_1[0,1], and only a separable subspace is needed.
+- **[MP76], Théorème 1.1** (not new in this version). I could not open the article, because the server asks for a check that the reader is no robot. The statement itself is in B. Maurey's survey on type and cotype (`refs/maurey_type_cotype_survey.txt`, lines 48-50): the equivalence "between non-trivial cotype for X and the fact that X does not contain" the spaces l_infinity^n uniformly. The survey refers to the first note of Maurey and Pisier (C. R. Acad. Sci. Paris 277 (1973), 687-690); [MP76] is their long paper on the subject. The number "Théorème 1.1" was checked by the second auditor (`AUDIT-C2.md`, line 293), not by me.
+- **[GJ95], pp. 211-213** (for the sheet): definition of (*-K), Banach lattices, spaces without finite cotype, Proposition 5. Right.
+
+### 13.3. Does Theorem 1 cover what is used?
+
+Yes.
+
+- *"Isomorphic to a subspace of L".* Theorem 1 is applied to X itself, not to L. It gives a subspace Y of X with a Schauder basis that fails the RNP. Y is separable and isomorphic to a separable subspace of L. The RNP and the PCP do not change under isomorphisms. So Y fails the PCP. X may be nonseparable.
+- *Real scalars.* The paragraph in the paper is about real spaces ("Let X be a real Banach space that fails the PCP").
+- *Complex scalars* (needed only for the sheet, which does not say "real"). A complex space has the RNP (the PCP) if and only if it has it as a real space; see Section 4.4 of the paper. The complex L_1(mu), as a real space, is the sum of two copies of the real L_1(mu), and this is a real L_1-space. A complex Banach lattice is, as a real space, isomorphic to L + L (direct sum) for a real Banach lattice L. If the complex lattice does not contain c_0, then L does not contain it. Then L + L, which is a real Banach lattice, does not contain it either. So the two quoted theorems on real spaces apply. Theorem 1 for complex spaces has only the two audits, no blind reconstruction.
+
+### 13.4. My check of Remark 20
+
+I read the auditor's proof line by line and found it right. The points where an error could hide:
+
+- *Quantifiers.* For an ultrafilter "not for most u" is "for most u not". So the negation of I_n(B) is: for most u_1, ..., for most u_n there is no f in B with f(u_i) >= theta for all i. (c) uses this for t = 0.
+- *I_n of a union.* f in B or f in B' depends on (u_1, ..., u_n). The statement still splits, because "for most u: P(u) or Q(u)" gives "for most u: P(u)" or "for most u: Q(u)"; use this n times.
+- *(a).* The induction: if the statement holds for w_1, ..., w_m, divide the set by f(w_{m+1}) <= theta/2 or >= theta/2. The first part is contained in {f in B : f(w_{m+1}) <= theta/2}, for which I_n fails, because w_{m+1} is in W. So I_n holds for the second part. The empty set does not satisfy I_n. Compactness needs that B is weak* compact; the sets in (b) are weak* compact.
+- *(b).* From I_{n-i+1}(B) one gets I_{n-i} for the first set by definition, and for the second set by (a) and because I_{n-i+1} implies I_{n-i}.
+- *(c).* q >= 1, because I_0(B_{X*}) is true. The new conditions at step t are those with t_j = t; each of them follows for most v_t from the condition at step t-1 for t_1 < ... < t_{j-1}. There are finitely many. With j = q no quantifier is left.
+- *Use.* If X has type p > 1, then I_q(B_{X*}) fails for some q by (b), and (II_theta) holds by (c). So if (II_theta) fails, then X does not have type p for any p > 1, and this is the hypothesis of Lemma 6.
+
+My changes of the auditor's text: the sentence that Remark 19 does need the quoted theorem; "This follows from (b) and (c) below" and "We fix theta"; what I_0 says and that I_n implies I_{n-1}; in (b) the choice of the v_i is written out with the condition I_{n-i}; in (c) the words "with U^t = {v_t}". The same argument is a part of the formal proof (`StepC2.lean`).
+
+### 13.5. My check of the formal proof
+
+- I compiled all eleven files again from a copy (Lean 4.36.0, Mathlib v4.36.0, 90 seconds): no errors, two warnings on old names. Lean reports only the axioms propext, Classical.choice and Quot.sound.
+- I compared the definitions with Section 1.2 of the paper. `PCP`, `CPCP` and `SmallSlices` (R3) say the same as the paper. `Metric.diam` is the usual diameter for bounded sets, and the sets are bounded. `WeakOpen` is openness for Mathlib's weak topology of the space itself. `SchauderBasis` of Mathlib is the usual one (partial sums over 0, ..., n-1, not unconditional convergence), and `b.proj n` is the n-th partial sum projection. The space Y is a closed linear subspace with the norm of X.
+- What is not formalized: Theorem 1; the equivalence of (R3) with the definition of the RNP; Step C, Pisier's theorem, the ranks and Koenig's lemma in the printed form. The paper says this, except the point on (R3), where it says only which form is used.
+
+### 13.6. The folder with the formal proof
+
+`/home/ubuntu/work/build/p003-ancillary/p003/` is ready to be copied to `papers/ancillary/p003/`: the eleven .lean files (the same bytes as in `audit-D/lean/`), `README.md`, `check.sh` (tested), `check_out.txt`, `statements.txt` (definitions and final statements, printed by the external checker), `lean-toolchain`.
+
+### 13.7. The four checks before the text D1 is used, and how to build the paper
+
+1. Verdict VALID; No. 1, 2, 4 and 5 are entered, and also the optional No. 3, 6 and 7. No change of an argument. Right.
+2. The auditor had no part in finding a proof. He did not open `AUDIT-B.md` and `AUDIT-C2.md` before his first verdict, but he knew the verdict of the first audit. So the paper says "independently of each other" only for Theorem 1. **The text of my earlier version of this section, with "three auditors", was wrong and is deleted.**
+3. He read the printed Sections 2, 5, 6 and 7 completely (his Section 0).
+4. The sentence "The auditors asked for corrections of credits, references and wording, ..." covers his No. 1 and 2. The formal proof has a paragraph of its own.
+
+`python3 /home/ubuntu/work/p003paper/next/make_next.py D1 A2 B1 --from /home/ubuntu/work/p003paper/next/papers.1523.tex` builds this version from the version of 15:23 UTC. It writes nothing into the repository. With `--ccp` the last paragraph of Section 1.6 points to the note on the complete continuity property; this version (`out/D1-A2-B1-ccp/`, .tex sha256 `0854d63253988d0f...`) is for the time when the note is public. With A1 instead of A2 the program stops; take the line in Section 8.

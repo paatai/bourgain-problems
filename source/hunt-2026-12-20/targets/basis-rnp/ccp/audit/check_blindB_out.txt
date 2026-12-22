@@ -1,0 +1,20 @@
+Part 1: S <= 6, linear forms compared: 5460, differences or violated bounds: 0
+Part 2
+  (3.4) exp(1/2)                                                     1.6487 <= 2 True
+  (3.12)-(3.15) 4/(2^{1/4}-1)                                        21.1409 <= 21.15 True
+  (3.15) 2 + 21.15(y-1) - 22y at y = 2 (then decreasing... )         -20.8500 <= 0 True
+  (i) 2 + 2(2+sqrt2) + 22*2^{-2}                                     14.3284 <= 14.4 True
+  (iii) first: 4(2+sqrt2)                                            13.6569 <= 13.7 True
+  (iii) last: 88(sqrt2+1)                                            212.4508 <= 212.5 True
+  (iii) middle: 5 + 20(sqrt2+1)                                      53.2843 <= 53.3 True
+  (iii) sum                                                          279.5000 <= 279.5 True
+  (iv) first: 4 sum 2^{-r/4}                                         25.1409 <= 25.2 True
+  (iv) last: 88/(2^{3/4}-1)                                          129.0715 <= 129.1 True
+  (iv) middle: 5 + 10/(2^{1/4}-1) + 10/(2^{3/4}-1)                   72.5193 <= 72.6 True
+  (iv) sum                                                           226.9000 <= 226.9 True
+  (i)-(iv)                                                           525.8000 <= 530 True
+  (4.1) exp(1/3)                                                     1.3956 <= 2 True
+  Lemma 2: 1/2 - (3/4)/(5/4)                                         -0.1000 <= 0 True
+  constant of Y in Statement 2: 4K+2 = 2122
+  all ok: True
+  limit of the same computation: 4.41 + 2.00 + 15.07 + 52.80 = 74.28

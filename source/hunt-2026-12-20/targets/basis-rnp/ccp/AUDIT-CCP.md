@@ -5,6 +5,8 @@ Read before the first verdict: `ccp/frozen/PCP-PARTIAL-2-frozen-1543.md` (sha256
 
 **FIRST VERDICT (16:35 UTC): VALID WITH MINOR FIXES. The proof is complete and correct. The fixes concern only side remarks and references (Section 8).**
 
+**BLIND-A.md (second complete proof, K = 25): VALID (16:50 UTC). Section 9. Recommended as the main proof of the note.**
+
 [GJ95] = M. Girardi, W. B. Johnson, *The complete continuity property and finite dimensional decompositions*, Canad. Math. Bull. 38 (1995), 207–214. I read the published version (Cambridge PDF, sha256 2d341c47…9ccd, `audit/refs/gj_published.pdf`), the final version on Girardi's page, and the older arXiv version math/9302204. "The note" = `NOTE-CCP-frozen-1614.md`. "The text" = Section 2 of `PCP-PARTIAL-2-frozen-1543.md`.
 
 ## 1. Claim as stated
@@ -97,13 +99,13 @@ F+G is the space of all F-valued step functions on 2^h intervals. The Haar coeff
 
 No computation is part of the claim. I wrote two independent scripts (one core; `audit/`).
 
-- `check_haar_exact.py` → `check_haar_exact.out`: exact rational arithmetic. (a) (2.2)–(2.4) for h = 1,…,7 and all cuts r/2^h; full matrix for h ≤ 5: 0 violations, the bounds for c_j and q_{ji} are attained. (b) all numerical constants of Section 2: true. Unrounded coefficients in (A) for C = 1: 5.42 (‖a_0‖), 28.15 (N), 4.38 (Hilbert part).
-- `check_partial_sums.py` → `check_partial_sums.out`: random search for bad partial sums of the basis 1_Jx_l in the norm |||·|||, for D = 2, 3, 4, three norms on F and seven norms N. The largest ratio found is 2.3 (the claim is ≤ 57). This is weak evidence only.
+- `check_haar_exact.py` → `check_haar_exact_out.txt`: exact rational arithmetic. (a) (2.2)–(2.4) for h = 1,…,7 and all cuts r/2^h; full matrix for h ≤ 5: 0 violations, the bounds for c_j and q_{ji} are attained. (b) all numerical constants of Section 2: true. Unrounded coefficients in (A) for C = 1: 5.42 (‖a_0‖), 28.15 (N), 4.38 (Hilbert part).
+- `check_partial_sums.py` → `check_partial_sums_out.txt`: random search for bad partial sums of the basis 1_Jx_l in the norm |||·|||, for D = 2, 3, 4, three norms on F and seven norms N. The largest ratio found is 2.3 (the claim is ≤ 57). This is weak evidence only.
 
 After the first verdict:
 
 - `checks-C/check_haar_lemma.py` (constructor), rerun in `/tmp`: output identical with `checks-C/check_haar_lemma.out`. It tests the bounds for the matrix and random partial sums (largest ratio 1.33). It has no influence on the proof.
-- `check_P2_constants.py` → `check_P2_constants.out`: all constants of `audit-PCP/P2-local-basis-property.md` (K = 16(7C+9)), true. See Section 8, fix 1.
+- `check_P2_constants.py` → `check_P2_constants_out.txt`: all constants of `audit-PCP/P2-local-basis-property.md` (K = 16(7C+9)), true. See Section 8, fix 1.
 
 ## 5. Tests against known examples
 
@@ -124,6 +126,7 @@ After the first verdict:
 43. **[GJ95] and later papers.** OpenAlex gives 2 citing papers (Dilworth–Girardi–Kutzarova, Studia Math. 112 (1995); a paper of 1997), neither on this question. Girardi–Johnson, *Universal non-completely-continuous operators* (Israel J. Math. 1997) does not mention the question. arXiv: "complete continuity property" has 3 hits, only [GJ95] is on the subject. No answer found.
 44. **Local basis structure.** The question of Pełczyński ("does every Banach space have local basis structure?") was answered in the negative by Szarek 1987. Pujara, Math. Japon. 20 (1975) (name: "finite dimensional subspace basis property"; seen only through his thesis of 1971 and the review). MathOverflow 466498 (2024, with comments of W. B. Johnson): nothing on "far out". I went through the titles of the papers that cite Szarek 1987 (80), Johnson–Rosenthal–Zippin 1971 (about 200 of 280 because of a server limit) and Bourgain 1980 (46). No paper with Theorem R.
 45. **The usual superspace is different.** Pełczyński 1971 and Johnson–Rosenthal–Zippin 1971 (Cor. 4.12) put every finite-dimensional space into a finite-dimensional space with a good basis, as a complemented subspace. The complement contains ℓ_∞^k's or similar spaces, so it does not embed in every X. This is why [GJ95] need "fails cotype". Lemma H replaces it by copies of F and Hilbert spaces. I have not seen this construction elsewhere. The closest that I found is W. Lusky, J. Funct. Anal. 138 (1996), Lemma 2.2 (a gradual change between bases, but with factorizations through ℓ_p^m).
+45a. **Closest earlier result: Szarek 1987, Prop. 5.5 and Cor. 5.6** (after Pełczyński 1971 and 1976). Every finite-dimensional Y ⊂ X, dim X = ∞, lies in a finite-dimensional Y_1 ⊂ X with bc(Y_1) ≤ d(Y, ℓ_2^{dim Y})^{1/2}, so about (dim Y)^{1/4}. The proof is the direct predecessor of the method: functions on m points with values in Y, the constant functions are Y, the rest is a Hilbert space (Walsh matrix). There is no level between Y and the Hilbert space, and this costs D^{1/2}. New in the claim: the first Haar levels live in further copies of F. The price is that F must have copies far out. For all F at once the result is false (Szarek's space). The note must cite this.
 46. **FDD version for the CCP.** Besides [GJ95] also M. A. Petrakis, *Ultrafilters over ℕ and operators on L^1*, Rocky Mountain J. Math. 26 (1996), Theorem 7 (question of Argyros, 1992). It should be cited.
 47. **RNP/PCP/CPCP versions** (still called open): Bourgain, Studia Math. 67 (1980), Problem 1; López-Pérez–Mena, Rocky Mountain J. Math. 27 (1997); López-Pérez, J. Math. Anal. Appl. 239 (1999) ("long-standing question"); López-Pérez–Soler-Arias, Studia Math. 219 (2013) = arXiv 1309.3862 ("well known open problem"). None speaks of the CCP.
 48. **Machine-made results.** Archive of A. and P. Acuaviva (arXiv 2607.17388), 3144 records, searched again by me: nothing on the CCP or on local bases; one unverified record on arXiv 1309.3862 (weak-star PCP and Schauder bases, a partial extension). arXiv 2612.20015 (December 2026; FDDs and slow distortion): not related to this question.
@@ -145,37 +148,136 @@ I read the sheet `problems/p003-rnp-pcp-determined-subspaces-schauder-basis/prob
 
 The CCP is weaker than the RNP and the PCP (RNP ⇒ PCP ⇒ CCP). So the Corollary gives nothing for spaces that have the CCP and fail the RNP or the PCP. For the RNP it adds nothing to Theorem 1 of the sheet. The PCP question stays open.
 
-**Label:** answers a published question of Girardi and Johnson (1995); AI proof; checked by AI auditors only; not checked by a human; unpublished; no earlier proof found.
+**Label:** answers a published question of Girardi and Johnson (1995). AI-generated. Passed one hostile audit (this report) and one blind reconstruction (BLIND-A: another AI agent, statements and one line of hint for Theorem R, no hint for the Corollary). Not checked by a human. Unpublished. No earlier proof found. In the words of the project: **verified (passed hostile audit and blind reconstruction with a one-line hint)**. The PCP question of the sheet stays open.
 **Place:** separate short note. On the sheet P003 at most two sentences, in "What stays open", in place of the sentence quoted above. It is a neighbour of P003 and not a partial answer.
 
 Sentences that I accept:
 
-> Girardi and Johnson (Canad. Math. Bull. 38 (1995), p. 207) asked the same question for the complete continuity property (CCP). For the CCP the answer is yes: every Banach space that fails the CCP has a closed subspace with a Schauder basis that fails the CCP. (AI proof, checked by AI auditors, not by a human; we found no earlier proof.)
+> Girardi and Johnson (Canad. Math. Bull. 38 (1995), p. 207) asked the same question for the complete continuity property (CCP). For the CCP the answer is yes: every Banach space that fails the CCP has a closed subspace with a Schauder basis that fails the CCP. (AI-generated proof; it passed a hostile audit and a blind reconstruction with a one-line hint, both by AI agents; not checked by a human; we found no earlier proof.)
 
-> The proof shows that, for an absolute constant K, every infinite-dimensional Banach space has the property (\*\*-K) of Girardi and Johnson, and then uses their Corollary 4.
+> The proof shows that every infinite-dimensional Banach space has the property (\*\*-K) of Girardi and Johnson with K = 25.
 
 Sentences that must not be used:
 
 - "This solves P003", "This solves the PCP version", or "This is a partial answer to Bourgain's question". (Failing the CCP is a stronger hypothesis than failing the RNP, and the conclusion is about the CCP.)
 - "Every Banach space has local basis structure", or "has (\*-K)". This is false (Szarek).
-- "K = 257", unless the short note contains the proof with these constants (Section 8, fix 1).
+- "K = 257" or "K = 2001" next to a proof that gives 25 (Section 8, fix 1).
+- "Independently discovered" for Theorem R. The hint gave the idea. "Reconstructed with a one-line hint" is right.
 - "New" or "first" without "as far as we found". "Proved" without the label.
 - "Girardi and Johnson conjectured" (they did not).
 
 ## 8. Verdict
 
-**VALID WITH MINOR FIXES.** Lemma H, Lemma S, Theorem R (K = 2001) and the Corollary are correct as stated, for real and complex scalars. I found no gap.
+**FINAL VERDICT (22 December 2026, 16:50 UTC): VALID WITH MINOR FIXES.** Lemma H, Lemma S, Theorem R and the Corollary are correct as stated, for real and complex scalars. I found no gap. The second proof BLIND-A is VALID and gives K = 25 (Section 9).
 
-Minor fixes, none in the proof itself:
+Minor fixes, none in a proof:
 
-1. Note, Section 2, "K = 257 with the constants of `P2-local-basis-property.md`": this proof is not in the frozen texts. I read it after the first verdict. It is the same construction with the weight D^{−1} and 2^{h/4} ≥ 10D^{3/2}. It is correct, and 16(7C+9) = 257 for C = 1 + 1/112. So the number is right, but a text that uses it must contain that proof. With Lemma H as frozen the number is 2001. The two proofs have the same idea and are not independent of each other.
-2. Cite the **published** version of [GJ95] for (\*\*-K), Corollary 4 and the remark on p. 211. The arXiv version does not contain them.
-3. Say in one line that superspaces are taken **inside** the space. [GJ95] leave this to the reader.
-4. Section 4, Step C: say why η ≤ 1/2 (δ < 1/5, α_n ≤ 1), and that G_0 = {0} is allowed.
-5. Cite Petrakis 1996 for the FDD version.
-6. The Corollary should be stated with its own proof (as in Section 4 of the note), because the proof in [GJ95] is short and for real scalars.
-7. The remark in the note that Theorem Q' of `PCP-PARTIAL-2.md` follows from Theorem R is correct (choose V ⊂ X' with the (K,n_0)-local basis property before the null family). It is a side remark and not part of the claim.
+1. **Constant and main proof.** State Theorem R with K = 25 and print the proof of BLIND-A (Section 9.4, 9.5). Do not mention K = 257: this number needs `P2-local-basis-property.md`, a third form of the first proof. (I checked that proof after the first verdict. 16(7C+9) = 257 is right.)
+2. **[GJ95].** Cite the **published** version for (\*\*-K), Corollary 4 and the remark on p. 211. The arXiv version math/9302204 does not contain them.
+3. **Superspaces.** Say in one line that they are taken **inside** the space. [GJ95] leave this to the reader.
+4. **Closest earlier result.** Cite Szarek 1987, Prop. 5.5 and Cor. 5.6, and Pełczyński 1971, as the source of the method (item 45a).
+5. **Petrakis.** Cite M. A. Petrakis, Rocky Mountain J. Math. 26 (1996), no. 2, 707–717, Theorem 7, for the FDD version next to [GJ95].
+6. **Corollary.** Give it with its own proof (BLIND-A, Section 3), and say that with Theorem R it also follows from [GJ95, Cor. 4]. The proof there is short and for real scalars.
+7. Only if Step C of the frozen note is printed: say why η ≤ 1/2 (δ < 1/5, α_n ≤ 1), and that G_0 = {0} is allowed. With BLIND-A this point disappears.
+8. The remark that Theorem Q' of `PCP-PARTIAL-2.md` follows from Theorem R is correct (choose V ⊂ X' with the (K,n_0)-local basis property before the null family). It is a side remark and not part of the claim.
 
-**What was not checked:** no human has read the proof. There was no blind reconstruction. MathSciNet, Casazza's chapter and the full texts of Pujara 1975, Wessel 1987 and Mankiewicz–Nielsen 1990 were not available.
+**What was not checked:** no human has read the proof. BLIND-A had a hint for Theorem R. MathSciNet, Casazza's chapter and the full texts of Pujara 1975, Wessel 1987 and Mankiewicz–Nielsen 1990 were not available.
 
-**Files read after the first verdict:** the sheet, `SHEET-TEXT.md`, `AUDIT-PCP-2.md` (Sections 0–3, 8, 9), `audit-PCP/P2-local-basis-property.md`, `checks-C/check_haar_lemma.py`. They changed no point of Section 3.
+**Files read after the first verdict:** the sheet, `SHEET-TEXT.md`, `AUDIT-PCP-2.md` (Sections 0–3, 8, 9), `audit-PCP/P2-local-basis-property.md`, `checks-C/check_haar_lemma.py`, `BLIND-A.md`, and the project rules on labels. They changed no point of Section 3.
+
+## 9. The blind proof BLIND-A.md
+
+Text: `ccp/BLIND-A.md`, sha256 90e833d99f9eea03204f76cc4947dcacc3f83797421e1b2b94ce4c15ca0a51bc (checked), 379 lines. Checked line by line on 22 December, 16:40–16:50 UTC. By its header the author (an AI agent) saw only the two statements and one line of hint. The hint is only for Statement 1.
+
+**VERDICT ON BLIND-A: VALID. Every step is correct, for real and complex scalars. No gap, no error, no wrong constant. Theorem R holds with K = 25, and the basis of Y has constant ≤ 52.**
+
+### 9.1 Line-by-line check
+
+51. **Statements.** OK. Statement 1 is Theorem R (superspace E inside V; V depends on n and Z, not on F; K absolute). Statement 2 is the Corollary.
+52. **Lemma A (Mazur).** OK. |g_i\*(g)| ≥ 1 − ‖g − g_i‖ ≥ 1 − t.
+53. **Step 2, choice of V.** OK. M_n is compact, so it is a finite union of sets B_i with d(G,G') < 1+η inside each B_i. V avoids every B_i that can be avoided. This replaces Lemma S and is shorter. V is chosen before F.
+54. **(2.1).** OK. The class of F is not avoidable, because F ⊂ V ⊂ W_i for every avoidable i. So W ∩ V contains an F' of the same class.
+55. **Lemma B (a), (3.1), (3.2).** OK. J_0 is the inclusion of the given F. W comes from Lemma A, then J_k from (2.1) for W. (3.2) is true for k = 0 too.
+56. **Lemma B (b), Ramsey.** OK. log ν_κ is bounded and Lipschitz on the unit sphere of F^{q+1}, uniformly in κ. y_0 is a coordinate of ν_κ, so the given copy of F is under control. The precision 1+η does not depend on q = 2m.
+57. **(D1), (D3).** OK. The 2t indices p_{2i_s−1}, p_{2i_s} are increasing in s, and there is room for the 2(m−t) further indices.
+58. **(D2).** OK. Every v_t uses 2m increasing indices of M, the same pattern as u. The average telescopes. The error 2(1+η)²L^{−1}Σ‖x_i‖ tends to 0, because D_i and x_i do not depend on L. The factor is exactly (1+η)² = ρ.
+59. **(3.4)–(3.7).** OK. Only real multipliers. (3.7) uses the second half of (D1).
+60. **Step 4.** OK. 2^r − 1 = m. U(constant x) = x. U has values in V.
+61. **(5.1)–(5.4).** OK, by hand and by an exact computation for all cuts with r ≤ 7. The case that s is the left end point of some I_k is included (b_k = 0, β_k = 0).
+62. **Lemma C, the five pieces.** OK. In units (1+η)³‖u‖:
+    - T_1 ≤ 2. (3.5) with the multipliers s, β_I ∈ {0,1}, β_k ∈ [0,1).
+    - T_2 ≤ ½·3·2 = 3. (D1) and (3.4).
+    - T_3 ≤ ½·4·2 = 4. (3.7).
+    - T_4 ≤ 3·2 = 6. For fixed l the numbers of I_{k−l} and of I_k both increase with k, so (D3) moves D_{I_{k−l}} to D_{I_k}. The vectors are the same on both sides. Then (3.6) with multipliers of modulus ≤ ½.
+    - T_5 ≤ 2·2 = 4. The same argument.
+    - Sum 19. No sum over the r levels is estimated by the triangle inequality without a geometric factor.
+63. **Lemma D.** OK. Σ_{k<r}(4/3)^k = 3((4/3)^r − 1), and 1 − 6(1+η) < 0.
+64. **Step 7, parameters.** OK. τ, r, N, δ depend on n only, and r is fixed **before** Lemma B is applied with m = 2^r − 1. (7.2) is equivalent to (2√2/3)^r ≤ 1/(1212n²). (The least r is 121 for n = 1.)
+65. **(7.1), (7.3)–(7.5).** OK. W is chosen after U(S), and the e_ij are chosen in W ∩ V.
+66. **CLAIM.** OK. The step function of a partial sum is 1_{[0,(i_0−1)/N)}f + 1_{A_{i_0}}y. The bad partial sums of F act only inside one atom, and there ‖U(1_{A}y)‖ ≤ δ|y| ≤ δ|a|_2. No property of the basis (f_j) except (7.1) is used. 19(1+η)⁴ + (2+η)² = 23.8116 < 23.82.
+67. **Step 8.** OK. ‖Rx − x‖ ≤ δ(1+η)√N|x| ≤ (1+η)τ‖x‖, ‖P‖ ≤ n, σ = 0.00505. (R − id_F)P has values in V, so S_0|V is an isomorphism of V onto V. S_0x = Rx for x ∈ F, hence F ⊂ E ⊂ V. The constant is 24.0618 < 25.
+68. **Section 3, (B1).** OK. Uniform integrability, then truncation, then subtraction of the weak\* limit: 3d/4 − d/4, divided by 2c. In the complex case the real or the imaginary part.
+69. **Section 3, (B2).** OK, and this is the nicest step. The functional x\* is chosen for the function g, before Liapounoff's theorem is applied to the p+2 real densities φ_j, Re T\*x\*, Im T\*x\*. So ∫vφ_j = 0 is exact and ‖Tv‖ ≥ |x\*(Tv)| = ‖Tg‖ ≥ δ/2.
+70. **Section 3, Step 3.** OK. Order: Z_k, then n = 2^{k−1}, then V_k, then the finitely many functionals of V_k, then v_k, then F_k, then E_k. T(v_k1_A) ∈ V_k exactly. The span may have a smaller dimension and is enlarged inside V_k.
+71. **Section 3, Step 4.** OK. 1.01·(2·25+1) = 51.51 < 52. Grunblum's criterion.
+72. **Section 3, Step 5.** OK. θ is uniformly distributed, j is an isometry, j(r_k) = v_k a.e. (binary digits are unique outside the dyadic rationals), j(1_I) = 1_A with A ∈ π_{k−1}. So Tj maps the Haar functions into the E_k and L_1 into Y. ‖Tjr_k‖ = ‖Tv_k‖ ≥ δ/2 and r_k → 0 weakly.
+
+**Attacks that failed:** V dependent on F (no); a constant that grows with r, m or n (no, items 56, 58, 62); permutations in (D3) (not used); E not inside V (item 67); use of a good basis of F (no); complex multipliers (none).
+
+The remarks in its Section 1 and Section 4 are heuristics. I found nothing wrong in them. Item 10 there is right: for general w the 19 becomes 2 + w/(w−1) + 2/(2−w) + 2w/(2−w) + 2/(w−1). This is never below 18.48, so w = 3/2 is almost the best choice.
+
+### 9.2 Computations
+
+- `audit/check_blindA_exact.py` → `audit/check_blindA_exact_out.txt`: exact rational arithmetic, my own code. The matrix of f ↦ 1_{[0,s)}f is equal to T_1+…+T_5, entry by entry, for all 247 cuts with r ≤ 7. Lemma D and all numerical constants: true. In three model spaces (ℓ_1-sums, ℓ_∞-sums, c(F)) the exact norm of the truncation is at most 2.7, 2.4 and 6.2 (the claim is ≤ 19).
+- `audit/check_blindA_claim.py` → `audit/check_blindA_claim_out.txt`: random search for bad partial sums of the u_ij, n = 2, 3, 4, small r, 54 cases. The largest ratio is 3.4 (the claim is ≤ 23 for η = 0). Weak evidence only.
+
+### 9.3 Relation to the first proof
+
+| | First proof (Lemma H, note) | BLIND-A |
+|---|---|---|
+| Copies of F | constants 2; factor 2 for subsets | constants 1+η |
+| Haar functions | normalized in L_2 (w = √2) | weight w^k with w = 3/2 |
+| Hilbert norm | weight 2^{j/2} on level j, zero on the constant functions | flat ℓ_2-norm on the atoms, not zero on the constant functions |
+| Truncation on the Hilbert part | has to be estimated, twice | is a coordinate projection |
+| F ⊂ E | directly | after a small perturbation (Step 8) |
+| K | 2001 | 25 |
+| Corollary | a lower bound on every cell A_k, extreme points | one function v_k for all cells, Liapounoff |
+
+Both forms have the same reason: the Hilbert weight must grow relative to the weight of the copies of F by a fixed factor per level (2^{1/4} there, w/√2 here).
+
+**Independence.** For Theorem R the idea is the same, because the hint gave it. All details were found again. So BLIND-A confirms the theorem, but it is not an independent discovery of the idea. For the Corollary there was no hint, and the proof is really different in Steps B and C.
+
+### 9.4 Recommendation
+
+**Use BLIND-A as the main proof of both statements, with K = 25, if possible with the simplification of 9.6.** It is shorter, all constants can be checked by a reader in his head, the parameters depend on n only, and the proof of the Corollary needs no lower bound on single cells. The first proof should not be printed in full. One remark is enough: "Our first proof used Haar functions normalized in L_2 and a weighted Hilbert norm, and gave a larger constant." It can stay in the repository as a second proof.
+
+### 9.5 Points for the printed version (no errors)
+
+- Choose n, τ, r, N, δ **before** Lemma B. In BLIND-A the order becomes clear only at the end of Section 2.
+- Letters with two meanings: δ (Hilbert weight; lower bound for ‖Tv_k‖), e_k (sign) and e_ij (vectors), E_1 (Step 7; first block of Y), η_k.
+- Say that the distance in M_n is log d, so that "finite union of small sets" is clear.
+- Quote for the method: Pełczyński 1971 and **Szarek 1987, Prop. 5.5 and Cor. 5.6** (the closest earlier result, see item 45a).
+
+### 9.6 A simplification (not needed for the validity)
+
+Step 8 can be avoided. Put e'_ij = e_ij − N^{−1}Σ_{i'}e_{i'j} and u_ij = U(1_{A_i}f_j) + δe'_ij, with τ = 1/200, δ = τ/(n√N), (2√2/3)^r ≤ 1/(1212n).
+
+- Σ_i e'_ij = 0, so Σ_{i,j} f_j\*(x)u_ij = U(x) = x for x ∈ F. Hence F ⊂ E_1 directly.
+- Let ā_j = N^{−1}Σ_i a_ij and x_0 = ∫f = Σ_j ā_jf_j. Then Σa_ije'_ij = Σ(a_ij − ā_j)e_ij, so δ|a − ā|_2 ≤ (2+η)‖u‖. The rest is √N|x_0| ≤ √N·n‖x_0‖ ≤ √N·nρ(1+η)‖u‖. So δ|a|_2 ≤ (2+η+τ(1+η)³)‖u‖.
+- As before ‖u'‖ ≤ 19(1+η)³‖Uf‖ + (2+η)δ|a|_2 ≤ (19(1+η)⁴ + (2+η)(2+η+τ(1+η)³))‖u‖ ≤ 23.83‖u‖.
+
+So E = E_1 and K = 24, without P, R and S_0.
+
+After I had written these lines I opened the draft of the note. Its new Section 2 (`/home/ubuntu/work/build/p003ccp/newsec2.tex`, 16:44 UTC, sha256 316feb544024…) contains the same change (Φf = Λf + δS(f − ∫f)), found by its writer. So the change has been found twice. I read that file line by line: correct, for every F ⊂ Z that C-embeds in all finite-codimensional subspaces it gives F ⊂ G ⊂ Z with bc(G) ≤ 24C. Checked there: (2√2/3)^r ≤ 1/(600CD) is exactly what ‖Λ(1_Qx)‖ ≤ δ|x| needs; the five pieces give (16+3C)(1+η)³; δ|f|_2 ≤ (2.01 + 0.0101)‖Φf‖; 19(1+η)⁴C + 2.01·2.03 < 24C. **This form is the best one for a reader.** With C ≤ 25/24 it gives K = 25. (The comparison of the complete note comes later.)
+
+## 10. The complete note, version `second.tex` (check in progress)
+
+Text: `/home/ubuntu/work/build/p003ccp/versions/second.tex`, sha256 b2587dfdfd4f2d145bacc1f23e7d33a583a91f4ab43f75d98430e74685390b01 (checked).
+
+**Interim result (17:50 UTC): Sections 2 to 5 are correct, line by line. No gap found.** Section 2 is the file `newsec2.tex` of 9.6 with two letters renamed (token comparison). Still open: some quotations, Provenance.
+
+## 11. BLIND-B.md (check in progress)
+
+Text: `ccp/BLIND-B.md`, sha256 8053a3384f9eb9711c5b2ee9f572dfb2564e2ef5e8c88b4869ad0fabee8863b1 (checked).
+
+**Interim result (17:50 UTC): complete and correct, K = 530, dim E < 2n^5.** Details follow.
