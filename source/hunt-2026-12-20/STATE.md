@@ -32,7 +32,7 @@ Do not use, finish or commit that folder. Nobody audits this preprint, the coord
 the sheet may use only targets/sign-converse/AUDIT.md (our Theorem K). The final report must say that this check was
 stopped and that the preprint's claim is unchecked by us.
 
-### Workers (model claude-opus-5-6, max effort; updated 22 Dec 07:35 UTC)
+### Workers (model claude-opus-5-6, max effort; updated 22 Dec 07:26 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
 - P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
   passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).
@@ -60,7 +60,7 @@ RUNNING, OTHERS
 - Constructors until 19:00 UTC: P047 bc-c3c86e7b (bidisc-cotype), P003 bc-9d9157ef (basis-rnp), P035 bc-f5708174 (dpp-biduals),
   P046 bc-3eb38af1 (tridisc-multipliers), P014 bc-20a67136 (dpp-duals). Until 20:00: P027 bc-ac320e5b (disc-algebra-extension),
   P032 bc-538e1b06 (u-dual-gt), analysis scout bc-33dbd3cc (scout-analysis; now on P291).
-- New scouts since 07:50 UTC (until 19:30 UTC; common text /home/ubuntu/work/coord/scout_common.md): dispersive PDE bc-a040bc91
+- New scouts since 07:26 UTC (until 19:30 UTC; common text /home/ubuntu/work/coord/scout_common.md): dispersive PDE bc-a040bc91
   (targets/scout-dispersive), Schroedinger operators bc-6629abf8 (scout-schroedinger), dynamics and decoupling bc-9b5a5122
   (scout-dynamics). The analysis scout has P291 (region fails on square T^n for n = 3 and even n >= 4), then P128, P089, P303 ...
 - Second reader P162, P423: bc-346fe84e. X2 forward citations A: bc-57d933c0 (lit/X2.md, nearly complete).
