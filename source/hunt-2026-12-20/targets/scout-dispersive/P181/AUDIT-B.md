@@ -4,7 +4,7 @@ Hostile audit, auditor B, 22 December 2026, begun 17:57 UTC. The report of the o
 
 Objects: `audit/CONSTRUCTOR-frozen-1751.md` (sha256 930e71ab..., checked) and `audit/ADDENDA-frozen-1800.md` (sha256 6c8f22be..., checked). Scripts and outputs: `audit/B/`.
 
-STATE OF THIS FILE: first complete version; two passes by hand complete; numerical tests are being added in section 4.
+STATE OF THIS FILE: final, 22 December 2026. Sections 1-10: the frozen proof. Section 11: Section 5 of the paper (v1857). Section 12: comparison of the complete paper (v-install-1). Section 13: the six blind reconstructions.
 
 ## 0. Verdict in short
 
@@ -14,10 +14,13 @@ STATE OF THIS FILE: first complete version; two passes by hand complete; numeric
 | Theorem C, proof by A1 (Proposition 9) | VALID |
 | Theorem C, first proof (Steps 7-8, Lemma 9) | VALID (it also rests on [BOS, Theorem 1.5]) |
 | inequality [OP4] for int abs(grad abs(u))^2 | VALID |
-| Main Theorem | VALID |
+| Main Theorem (answers OP 4) | VALID |
 | A3 (0 <= e_eps - e_{2 eps} <= C_G (1 + norm(g)^2)) | VALID |
+| Theorem D and the bound of the Jacobian (answers OP 1), as in Section 6 of the paper | VALID (section 12) |
+| the paper, v-install-1, all sections | all theorems, corollaries and proofs VALID, no gap; one false clause in a remark (Section 8.4, question 1: a hypothesis on dG is missing; section 12.6, W7) |
+| the blind reconstructions B-1, B-2, C-1, C-2, D-1, D-2 | all VALID and complete (section 13) |
 
-No error and no gap was found. The remarks in section 8 are cosmetic.
+No error and no gap was found in the theorems and proofs. The remarks in section 8 are cosmetic. Four places of the public text should be changed: the clause in Section 8.4 (W7), the new sentence after Corollary 1.1 in v-install-2 (W8), the attribution of the two-dimensional result (W1, done in v-install-2), and the description of the hints (W5).
 
 ## 1. Claim as stated
 
@@ -34,6 +37,7 @@ G is a bounded domain in R^3 with smooth boundary, g in H^{1/2}(dG;S^1), 0 < eps
 | sheet (= [BBM], p. 101) | theorem |
 |---|---|
 | "OP 4. Let u^eps be a minimizer of E_eps in H^1_g with g in H^{1/2}(Omega;S^1). Is it true that \|u^eps\| is bounded in H^1(G)?" | int_G \|grad \|u_eps\|\|^2 <= C_G (1 + \|\|g\|\|^2) for all eps in (0,1), all g, all minimizers. |
+| (sheet P178, [BBM], p. 100) "OP 1. Let u^eps be a minimizer of E_eps in H^1_g with g in H^{1/2}(Omega;S^1). Is it true that int_G \|u^eps_{x_i} ^ u^eps_{x_j}\| <= C for all i, j as eps -> 0?" | int_G \|Ju_eps\| <= C_G (1 + \|\|g\|\|^2), Theorem A of the paper; checked in section 12. |
 
 Compared with the paper itself (text of the journal version): Omega = dG, G is a smooth bounded domain of R^3 with simply connected boundary, E_eps(u) = (1/2) int |grad u|^2 + (1/(4 eps^2)) int (|u|^2-1)^2, H^1_g = maps of H^1(G;R^2) equal to g on Omega. These are the objects of the theorem. |u_eps| <= 1 gives the L^2 part of the H^1 norm. So the theorem answers the question as stated, completely and with "yes". It gives more: no topological hypothesis on dG, a bound that is linear in 1 + ||g||^2, and the bound of the potential. "Bounded" in the question means: for fixed g as eps -> 0; the theorem is uniform on bounded sets of g.
 
@@ -133,7 +137,30 @@ The average energy off the core minus (pi/2) int rho|grad W|^2 log(1/kap) conver
 
 (d) `audit/B/b4_wolff.py`, output `b4_wolff.txt`. The inequality of A1 (b) for length measures on straight segments in R^3 (one line; a bundle of 20 lines; a hierarchical bundle of 32 lines; 40 parallel lines at random; 40 lines in random directions; 40 lines in a plane), J = 4, 10, 20. Q / int A^{*2} lies between 1.50 and 1.99 (proved: <= 66), and (sum_j q_j/t_j)/Q between 0.12 and 0.31 (proved: <= 6/pi). No dependence on J. For one line the second ratio is (J+1)/(pi (J+2)); the program gives this.
 
-(e) `audit/B/b3_strip.py`, outputs `b3_*.txt`. Numerical minimizers in the translation invariant case. STRIP-TABLE-PLACEHOLDER
+(e) `audit/B/b3_strip.py`, outputs `b3_single.txt`, `b3_dipole.txt`, `b3_nested.txt`, `b3_random.txt`. Numerical minimizers (L-BFGS, several starting maps, 3 grid points per eps) in the translation invariant case: cross-section (R/Z) x (0,1/2), data with loops (products of Blaschke factors and their conjugates) on the lower side, 1 on the upper side. K_0 is the Dirichlet integral of the harmonic extension, V the potential, WB the weighted energy of Theorem B, M = int abs(grad abs(u))^2, all per unit length. The four numbers in a cell belong to 1/eps = 32, 64, 128, 256.
+
+| data | V/(1+K_0) | WB/(1+K_0) | M/(1+K_0) |
+|---|---|---|---|
+| one loop of scale 2^-2 | .165 .182 .183 .183 | .675 .689 .658 .616 | .228 .206 .204 .199 |
+| one loop of scale 2^-4 | .107 .157 .196 .208 | .584 .662 .721 .724 | .333 .286 .251 .226 |
+| one loop of scale 2^-6 | .035 .067 .111 .162 | .423 .511 .593 .674 | .340 .370 .335 .295 |
+| dipole, scales .05/.2 | .142 .200 .254 .274 | .700 .811 .901 .924 | .434 .373 .321 .305 |
+| dipole, scales .02/.1 | .070 .110 .166 .225 | .535 .645 .748 .844 | .404 .406 .384 .334 |
+| dipole, scales .01/.03 (the minimizer has no vortices) | .033 .063 .061 .028 | .392 .503 .568 .545 | .342 .312 .113 .023 |
+| 3 nested loops | .125 .169 .201 .215 | .698 .791 .841 .837 | .370 .320 .268 .244 |
+| 5 nested loops | .089 .125 .160 .190 | .560 .688 .784 .836 | .363 .375 .348 .314 |
+| 7 nested loops (1/256 not finished in 20 minutes) | .097 .106 .124 | .580 .600 .658 | .388 .362 .348 |
+| 6 random loops | .042 .074 .116 .163 | .439 .552 .665 .761 | .316 .378 .383 .358 |
+| 12 random loops | .065 .060 .072 .085 | .546 .594 .638 .654 | .351 .231 .198 .147 |
+| 24 random loops | .040 .053 .070 .074 | .438 .536 .614 .652 | .298 .302 .276 .181 |
+
+All ratios stay below 1, while E itself grows like log(1/eps) and K_0 goes up to 54. Where the ratios still increase, the smallest loops are not yet resolved by eps; for one loop V tends to pi/2 per unit length. This is what Theorem B and the Main Theorem say. It is a plausibility test only: local minimizers of a discrete problem, dimension 2 times a line.
+
+(f) `audit/B/b7_section5.py`, output `b7_section5.txt`: constants and thresholds of Section 5 of the paper, see 11.3-11.8.
+
+(g) `audit/B/b6_flux.py`, output `b6_flux.txt`: the flux T(h) of Step 1 must be constant in h when both walls are flat. For one loop of scale 1/4 the oscillation of T, divided by max X'(h), is 0.0118, 0.0034, 0.0009 for 3, 6, 12 grid points per eps (1/eps = 32), and 0.0087, 0.0022 for 3, 6 points (1/eps = 64). It goes to 0 like the square of the grid size. So the larger oscillations of T that `b3_random.txt` shows for 3 points per eps are grid errors, and (1.1) is confirmed.
+
+(h) `audit/B/b8_torus.py`, output `b8_torus.txt`: solid torus with tube radius 1 and axis radius 3, g = e^{i theta} (degree 1 in each cross-section, L_G(g) = 0). Energy of the best map with one vortex circle, eps = 10^-1 to 10^-6: E/log(1/eps) falls from 67.4 to 49.5 and stays above the lower bound 2 pi^2 (b-a) = 39.5 of its limit; the circle moves to the inner wall. Used for 12.6, W7.
 
 ## 5. Quoted theorems
 
@@ -180,7 +207,7 @@ Searches on 22 December 2026: web searches for the open problem, for Theorem B a
 - No later answer to OP 4 was found, and no statement like Theorem B or Theorem C.
 - What was known about OP 4 itself. For fixed g one has E <= C_g log(1/eps), so [BOS, Theorem 1.1 and Proposition 1.3; (3.13) in Remark 3.3] already bound |u_eps| in H^1(K) for every compact K in G. [BOS, Corollary 1.4] is a global bound with the weight |1+log dist(x,dG)|^{-1}. [BBM, (6.11), p. 63] give int_G |grad|u_eps||^p -> 0 for p < 2. So the open part was the layer at the boundary. The paper has to say this. (I read these places in both papers; the literature worker reports the same.)
 - For general g the ratio E(B_r)/(r log(r/eps)) is not bounded in balls close to dG. Theorem B together with [BOS, Theorem 1.1] would therefore leave a factor log(2+E/k) in the sum over the Whitney balls; Theorem C removes it. [BOS, p. 323] call this removal "tempting to believe" in suitable energy ranges. On the same page they say that "it would be interesting to extend our estimates to boundary value problems"; the Main Theorem does this for minimizers with data of modulus 1. Both remarks belong in the introduction of the paper.
-- Dimension 2: for smooth data and minimizers the bound of int |grad|u_eps||^2 is due to Bethuel, Brezis and Helein (book of 1994, Section IX.3; quoted from the literature worker, I did not open the book).
+- Dimension 2: for smooth data and minimizers the bound of int |grad|u_eps||^2 is due to Bethuel, Brezis and Helein (book of 1994, Section IX.3; quoted from the literature worker, I did not open the book), for star-shaped domains; Struwe removed this restriction. For all data in H^{1/2}: Monteil, Rodiac and Van Schaftingen 2021, Theorem 7.3 (iii) (opened).
 - Canevari, Fu and Wang, arXiv:2606.27691 (preprint, June 2026): bound of the potential up to the boundary for minimizers, but for vacuum manifolds with finite fundamental group (S^1 is excluded), data with finitely many singular points and strongly convex domains. For S^1 they cite [BOS] (interior). Same hypothesis on the fundamental group in arXiv:2605.04442.
 - Ignat, Nguyen, Slastikov and Zarnescu, arXiv:2606.04615: maximum principle |u| <= 1 and gradient estimates for S^{N-1}-valued limits. It is not an H^1 bound of the modulus for data with singularities.
 - Sandier 2001: O(1) energy bounds for special data on strictly convex domains (already on the sheet). Dos Santos 2012, Contreras and Jerrard 2017, Roman, Sandier and Serfaty: energy expansions for special configurations or with magnetic field.
@@ -215,22 +242,31 @@ The full search belongs to the literature worker. As far as my search goes, Theo
 - Main Theorem: VALID. It answers Open Problem 4 as stated, positively and for all data.
 - A3: VALID.
 
-Errors: none. Gaps: none. Repairs: only the wording points of section 8.
+- Theorem D and the bound of the Jacobian (paper, Section 6): VALID. It answers Open Problem 1 as stated, positively and for all data (section 12).
 
-Label. Now: "passed hostile audit". The label "verified (passed hostile audit and blind reconstruction)" needs the blind reconstruction of Theorem B (Steps 1-5) and of Theorem C (Lemmas 6-8 and A1). The two critical ideas that a reconstruction must reproduce are: (i) both halves of the energy on S_h are at most X'(h) + CE, and the sum of the two constants is < 1; (ii) the strong type estimate of Proposition 9.
+Errors in theorems and proofs: none. Gaps: none. Repairs: the wording points of section 8, and 12.6 (one of them, W7, corrects a false clause in a remark of the paper).
+
+Label. "verified (passed hostile audit and blind reconstruction)" is supported for both open problems.
+- Hostile audit: OP 4 by A and B; OP 1 by C and, with the comparison of the paper, by B.
+- Blind reconstruction: each of Theorems B, C, D has a valid and complete proof by a worker that had only the statement and quoted facts, without any hint (B-1, C-1, D-1). The label rests on these. The second runs (B-2, C-2, D-2) had an outline of our proof as a hint; they count as further checks, not as blind reconstructions in the strict sense (section 13).
+- The label does not mean more: authors, auditors and reconstructing workers use the same AI model; no human has checked the proofs; the paper is not refereed.
 
 Public sentence that I would accept:
 
-"We answer Open Problem 4 of Bourgain, Brezis and Mironescu (Publ. Math. IHES 99 (2004), p. 101) positively: for every bounded domain G in R^3 with smooth boundary, every g in H^{1/2}(dG;S^1), every eps in (0,1) and every minimizer u_eps of the Ginzburg-Landau energy with u_eps = g on dG, one has int_G |grad |u_eps||^2 + int_G (1-|u_eps|^2)^2/(4 eps^2) <= C_G (1 + ||g||^2_{H^{1/2}}), where C_G depends only on G. In particular |u_eps| is bounded in H^1(G). The proof was checked internally (hostile audits); it has not been refereed."
+"We answer Open Problem 4 of Bourgain, Brezis and Mironescu (Publ. Math. IHES 99 (2004), p. 101) positively: for every bounded domain G in R^3 with smooth boundary, every g in H^{1/2}(dG;S^1), every eps in (0,1) and every minimizer u_eps of the Ginzburg-Landau energy with u_eps = g on dG, one has int_G |grad |u_eps||^2 + int_G (1-|u_eps|^2)^2/(4 eps^2) <= C_G (1 + ||g||^2_{H^{1/2}}), where C_G depends only on G. In particular |u_eps| is bounded in H^1(G). In the interior of G this was known (Bethuel, Orlandi and Smets 2005). The proof is AI-generated; it was checked by AI agents only and has not been refereed."
+
+For Open Problem 1: "We also answer Open Problem 1 of the same paper positively: int_G |Ju_eps| <= C_G (1 + ||g||^2_{H^{1/2}}) under the same hypotheses, where Ju is the vector of the 2 x 2 minors of the gradient. As far as we know this is new in dimension three, also in the interior of G." (with the same last sentence)
 
 Sentences that must not be used:
 
 - "for all solutions" or "for all critical points" (false; only the inequality [OP4] holds for all solutions with |u| <= 1);
 - "we prove the conjecture of Bethuel, Orlandi and Smets" (they call the estimate tempting to believe for suitable energy ranges and for all solutions; Theorem C is for minimizers);
-- "int_G V_eps(u_eps) converges to (pi/2) L_G(g)" for general g (open; only the logarithmic mean is known);
+- "int_G V_eps(u_eps) converges to (pi/2) L_G(g)" for general g (open; only the logarithmic mean is known, and only for simply connected dG);
+- any statement with L_G(g) and the energy without the hypothesis "dG simply connected" (false for a solid torus, 12.6, W7);
 - "e_eps = pi L_G(g) log(1/eps) + O(1) for all g" (does not follow; A3 bounds only the differences e_eps - e_{2 eps});
-- "answers the open problems of the paper of 2004" (only OP 4);
-- "verified by experts", "published", or the word "verified" before the blind reconstruction.
+- "answers all open problems of the paper of 2004" (only OP 1 and OP 4; OP 3 and the first part of OP 2 are due to Bethuel, Orlandi and Smets);
+- "verified by experts", "published", or "verified" without the words in brackets;
+- "proved again independently, twice" without saying that one run of each pair had an outline of our proof.
 
 ## 10. Comparison with audit A
 
@@ -238,7 +274,7 @@ AUDIT-A.md was opened at 18:33 UTC, after my first verdict had been sent (18:30 
 
 ## 11. Paper, Section 5
 
-Object: `v1857.tex`/`v1857.pdf` in `/home/ubuntu/work/build/p181/versions/` (sha256 tex 064c09a2f0333cc9..., pdf 62e2a4c77a23...; both checked). Read line by line on 22 December 2026, 19:00-20:00 UTC: Section 2 (tools), Section 5 completely (pp. 17-22 of the PDF). Every line was recomputed. Script `audit/B/b7_section5.py`, output `b7_section5.txt`.
+Object: `v1857.tex`/`v1857.pdf` in `/home/ubuntu/work/build/p181/versions/` (sha256 tex 064c09a2f0333cc9..., pdf 62e2a4c77a23...; both checked). Read line by line on 22 December 2026, 18:58-19:08 UTC: Section 2 (tools), Section 5 completely (pp. 17-22 of the PDF). Every line was recomputed. Script `audit/B/b7_section5.py`, output `b7_section5.txt`.
 
 | place | verdict |
 |---|---|
@@ -322,3 +358,168 @@ r = eps^{1/4}/2, |u| > 1 - sigma_0 in B_r(x) by the definition of S. Theta(x,r) 
 1. p. 21, "Small energy". Replace "and part (b) with $r=\frac18$ gives $V(x)\le C\eps^2$" by "and part (b) with $r=\frac18$ gives $V(x)\le C\eps^2$, since $\dist(x,\partial B_1)>\frac14>\sqrt\eps$ and $\Theta(x,\frac18)\le8E\le(8\eps)^{-\gamma_0}$ for small $\eps_0$".
 2. p. 22. Replace "Since $e^t-1\le Ct$ for $0\le t\le C$, we get" by "Since $e^t-1\le e^Mt$ for $0\le t\le M$, where $M$ is the constant on the right side of the last inequality, we get" (the two constants C in the sentence are different).
 3. p. 22, in the next display. Replace "$\le2r\bigl(\Theta(x,4r)-\Theta(x,2r)\bigr)\le\frac CkN(x,\rho_b)\,r\,\Theta(x,r)$" by "$\le2r\bigl(\Theta(x,4r)-\Theta(x,2r)\bigr)\le2r\bigl(\Theta(x,4r)-\Theta(x,r)\bigr)\le\frac CkN(x,\rho_b)\,r\,\Theta(x,r)$".
+
+## 12. Paper, complete comparison (v-install-1)
+
+Object: `/home/ubuntu/work/build/p181/versions/v-install-1.tex/.pdf` (30 pages; sha256 tex cf3c200d34bc814f..., pdf 00c1406141f01f4a..., both checked). The installed files `papers/p181-ginzburg-landau-minimizers-modulus-jacobian.tex/.pdf` have the same sums. Read on 22 December 2026, 19:17-19:33 UTC: abstract, Sections 1-8, Tables 1 and 2, provenance, all 34 references. Every formula of Sections 2, 3, 4, 6, 7, 8 was recomputed; Section 5 was recomputed for v1857 (section 11) and here only its changed lines. Compared with `P181/CONSTRUCTOR.md` (930e71ab...), `P181/ADDENDA.md`, `P178/CONSTRUCTOR.md` and `P181/LIT.md`.
+
+**Result. All theorems, corollaries and proofs of the paper are right and complete; no forbidden sentence. One clause in a remark (Section 8.4, question 1) is false without the hypothesis "dG simply connected" (W7). Outside of the mathematics one attribution (W1) and the description of the hints in the provenance (W5) should be corrected.**
+
+### 12.1 Statement by statement
+
+| paper | audited source | verdict |
+|---|---|---|
+| Theorem A, (1.3) | P181 Main Theorem; P178 Main Theorem | VALID |
+| Theorem B, (1.4) | P181 Theorem B | VALID |
+| Theorem C, (1.5) | P181 Theorem C; proof of Section 5, see section 11 | VALID |
+| Theorem D, (1.6), first integral | P178 Theorem D | VALID |
+| Theorem D, (1.6), second integral (local bound of abs(Ju)) | not in the source; from Lemma 6.1 (c) | VALID |
+| Corollary 1.1 | A3 is the case eps' = 2 eps; here all eps < eps', factor 2 C_G log(eps'/eps) | VALID |
+| Lemma 2.1, Theorem 2.2, Lemma 2.3, Section 2.5 | P181 Steps 2, 6, 7; [BOS05] | VALID; Theorem 2.2 is quoted with all hypotheses |
+| Proposition 3.1, Lemma 3.2 | [OP4], Theorem A and Lemma GN | VALID |
+| Lemmas 4.1-4.4, Steps 1-6, large eps | P181 Steps 1-5 | VALID |
+| Remark 4.6, homogeneous form | new | VALID (12.2) |
+| Lemmas 5.1-5.3, Proposition 5.4, Section 5.3 | section 11; the changed lines of v1913 and v-install-1 | VALID |
+| Lemma 6.1 (a), (b) | P178 (6.2), (6.3) | VALID |
+| Lemma 6.1 (c) | new | VALID |
+| (6.6), (6.7), Lemma 6.2, (6.8)-(6.12), Section 6.6 | P178 Steps 1-5 | VALID |
+| Remark 6.3 (both lower bounds) | new | VALID |
+| (7.1), Remark 7.1, Section 7.3 | P181 Part III; P178 Step 6; A3 | VALID |
+| (8.1), (8.2), data g_N, tanh | partly [OP4], Corollary C; partly new | VALID |
+| Tables 1 and 2, list of conditions for eps_0 (Section 6.5) | new | complete, and the order of the choices has no circle |
+
+### 12.2 Section 4 and the homogeneous form (special interest 1)
+
+Section 4 has the structure of Part I of the source. All constants were recomputed once more:
+
+- (4.2): X' - T and X' + T are exactly the two integrals; abs(T_ij) <= 3e; T(h') <= 2E/h_0 at one level.
+- (4.5): 1/max(s_*, log(d/eps)) <= 2/log(2 + d/eps), because log(2+t) <= 2 max(1, log t).
+- Lemma 4.2: alpha^2 = 3 pi/(2 (pi-eta)^3); eta = 1/200 gives 0.6111 + 0.3757 < 0.987.
+- Lemma 4.3: I_1 = (2/pi) F^2 s' int psi(t)/t dt and I_2 = F^2/(pi (1-cos)) s'^{-3} int psi(t) t dt are right; C_2 depends on eta only.
+- Lemma 4.4: mean of abs(grad beta_a(W))^2 over the angle = abs(grad W)^2/(2 r^2); the factor (pi/2) rho log(1/kappa) is right.
+- (4.16)-(4.19): the only logarithm outside of the main term is in the thin layer, and eps (1+k_h) <= h removes it. The cores cost C m(h)/h. a may depend on h; abs(u~_a) <= 2. Both points are now in the text (remarks 3 and 4 of section 8).
+- (4.23), (4.24): I <= a_0 + 2 (I P)^{1/2} gives I <= 4P + 2 a_0; on a hole V_eps(U) >= 4 theta^2/eps^2.
+- (4.28)-(4.34): gamma = 100/99, factor gamma/(gamma-1) = 100; s_1 = s_* e^{2 C_1}, C_1 >= 1.
+
+Remark 4.6 is right. The number 1 in K = 1 + norm(g)^2 is used at one place only, in Lemma 4.1 for the set {d >= h_0}. There abs(w) < 1/2 gives 1 - abs(w) > 1/2, the function 1 - abs(w) is in H^1_0(G), and Poincare's inequality gives abs({abs(w) < 1/2}) <= 4 int (1-abs(w))^2 <= C norm(g)^2. I went through all estimates of Sections 3, 4 and 7 with the question whether another additive constant occurs: (2.8), (3.3), (4.2)-(4.5), (4.16)-(4.34), (7.1) and Section 7.3 are linear in X, Y, E, norm(g)^2. None occurs. Theorems C and D have none by their form. BLIND-B-1 (item 10) found the same form independently. For constant g both sides are 0, as it must be.
+
+### 12.3 Section 6 against P178/CONSTRUCTOR.md
+
+- Lemma 6.1. (a): the right side of (6.1) equals (1/2)(zeta+tau)^{1/2} b^2 + (1/2)(1+tau)(zeta+tau)^{-1/2} a^2 >= (1+tau)^{1/2} ab. (b): the identity (6.5) was derived again; the limit tau -> 0 is monotone. (c): H <= zeta^2/(4 tau^{1/2}) = eps^2 V/tau^{1/2}; tau = eps^2 gives the constants 1/2 and 1/4 of (6.4).
+- (6.6): t_1 = 8t/7 <= 8/35, B_{t_1}(x) in B_1. Lemma 5.3 has no hypothesis on the energy or the trace, so it may be used at every scale. This is weak point (a) of the source; it is in order.
+- Lemma 6.2. (a): 50/81 = 0.6173, plus 0.04 for the shell, is less than 2/3. (b): log-derivative >= 1/(2t) on G; int_B dt/t >= (i/2) log 2; the part below 2^{i/4} eps has at most (i/4) log 2; (6/4) log 2 > 1. (c): M intervals of length 4 eps, so M >= 2^{i/4}/4; z_l in B_{7/8} because 11/16 + 1/32 < 7/8.
+- (6.8): Theorem 2.2 (b) is used with sigma_1 <= sigma_0, r = 2^i eps >= eps, dist > eps^{1/2}, C i^2 <= 2^{gamma_0 i}.
+- (6.9)-(6.12): the balls are centred in the vorticity set; radius 6 * 2^i eps <= 6/64 < 1/5; the disjoint balls lie in B_{19/32}, inside B_{5/8}; the sum of i^3 2^{-i/4} is finite; 2^{-I} <= 128 eps.
+- Section 6.6: the first half of (1.6) is used in the balls B_{3/8}(x_l) also for eps between (3/8) eps_0 and eps_0, where it is trivial. In order.
+- Remark 6.3: c i^{-4} 2^i eps follows from the proof with m log 2 >= 4 log i + C + 1. The second lower bound follows from [BBO01, Theorem 3, p. 447] and [BBO01, Theorem 2, p. 445] (both opened): with delta = delta_1 i^{-1/2} one gets P >= c i^{-9/2}. It confirms Lemma 6.2 by a different route, which uses minimality only through (6.6).
+
+The local bound of abs(Ju) in Theorem D is stronger than what the source states (the source has the Jacobian only in the global theorem). Its proof, (6.4) with a cut-off function between B_{1/2} and B_{5/8}, is right.
+
+### 12.4 Sections 3, 7 and 8
+
+- Section 3: (3.3) with 3 norm(g)^2 + 90 C_0 int V; 4 (2+3^{1/2}) = 14.93 < 15. The approximation in Lemma 3.2 is in W^{1,6} against L^{6/5}. In order.
+- Section 7.1: abs(x-x_i) <= (4/19) r_i; overlap at most 33^3; t^3-3t-2 = (t-2)(t+1)^2.
+- Section 7.3: with n steps the factor is n((eps'/eps)^{2/n} - 1) -> 2 log(eps'/eps). Contains A3 (with another constant).
+- Section 8.1: pi L_G(g) <= int abs(Ju) for every map with trace g. [BBM04, pp. 2-3 and Lemma 3] opened: L_G is defined with the geodesic distance of the closure of G, and the integral depends only on g and on Phi on dG. The replacement of Phi by min_y (Phi(y) + d_G(x,y)) is right. (8.2): f' = 2 int V from the two one-sided inequalities; the limit is [BBM04, Theorem 6]. Data g_N: norm(g_N)^2 <= C N and L_G = 2N. In order.
+- Section 8.2: "four places" is complete: (4.4), (4.15), Lemma 5.1, part (a) of Lemma 6.2. The solution tanh(x_1/(2^{1/2} eps)) is in [BOS05, p. 320, footnote 1]; the range eps^{-gamma} is their footnote 10.
+- Section 8.4: the three questions are open also after the audits. "The limit could only be (pi/2) L_G(g)" follows from (8.2) only for simply connected dG; Section 8.1 has this hypothesis, Section 8.4 does not repeat it. See W7. (In the first version of this section I had called the sentence right.)
+
+### 12.5 The introduction against LIT.md, Section 5 (special interest 2)
+
+| sentence of the paper | evidence | verdict |
+|---|---|---|
+| OP 1-4, quotation | [BBM04, pp. 100-101] | right |
+| minimal energy, compactness for p < 3/2, interior bounds for p < 2 | [BBM04, Theorems 6, 7', 8] | right |
+| OP 3 and the first part of OP 2 solved by [BOS03, BOS04]; note added in proof, p. 114 | text of p. 114, item 2) | right |
+| second part of OP 2 "is answered in another unrefereed AI-generated note" (P179) | sheet of P179: compactness up to the boundary, 15 pages | right |
+| dimension 2, smooth data: [BBH94, IX.3], [CM95, CM96], [Mir94], [Hon97], [Bre94, p. 234 and Theorem 7] | [Bre94] opened (pp. 229-236); LIT.md 1.2 | right, except that BBH94 needs star-shaped G: W1 below |
+| dimension 2, data in H^{1/2}: [MRV21, Theorem 7.3(iii)], [LP24, (3.2)] | MRV21 opened (Prop. 6.2, Theorem 7.3) | right |
+| int abs(grad abs(u))^p -> 0 for p < 2 | [BBM04, (6.11)] | right |
+| interior answer to OP 4 follows from [BOS05, Theorem 1.1, Proposition 1.3] and [BBM04, (5.4)] | opened | right; it says clearly that this part was known |
+| closed manifolds: [Ste21, (A.14), (A.15)] | LIT.md 1.1 | as in LIT.md |
+| weight abs(1+log dist)^{-1}: [BOS05, Corollary 1.4] | (1.5), p. 321 | right |
+| "it is tempting to believe", "for suitable energy ranges" | [BOS05, p. 323] | exact quotation; the paper adds "for minimizers" |
+| not possible for all solutions without a restriction on the energy | [BOS05, p. 320] | right |
+| bound along a sequence, idea of [Str93], factor 4/3 | recomputed; LIT.md 3I | right |
+| Jacobians of general maps are not bounded in L^1 | [BOS03, p. 382], [ABO05, Remark (iv)] | as in LIT.md 5B |
+| weight 1-abs(u)^2: [BOS05, (3.12), p. 332] | opened | right |
+| special data: [Riv96, LR99, San01, BBO01, Chi05, CFW26] | LIT.md 1.1 | as in LIT.md |
+| "as far as we know ... have not been answered before"; "Theorems B, C and D are new"; "our search was limited"; book of 2021, Section 13.6 not read | LIT.md 0, 5A, 5B, 5D | right, and as careful as LIT.md asks |
+| list of the papers of which only abstracts or first pages were seen | LIT.md 5D, 3I | right |
+| averaging: [FF60] after [BBM04, p. 53], [HKL86, Lemma 2.3], [HKL88, Lemma A.1] | p. 53 opened; LIT.md 3A | right |
+| Muckenhoupt-Wheeden, Adams, Hedberg-Wolff | LIT.md 3F | right |
+
+References: 34 items; every item is cited, and every citation has an item (script). Volume, year and pages of the 28 items with page ranges agree with LIT.md (script, all three on the same line of LIT.md). Of the other six, [BBH94], [BM21], [CFW26] agree with LIT.md; [GT01], [Ste70], [PS23] are NOT in LIT.md, and I compared them with Crossref and arXiv (arXiv:2204.06491 gives "Ars Inveniendi Analytica (2023), Paper No. 3"): right. Not checked: the number of pages of [PS23], and the second entries (errata, companion notes) except [BBO01], [CM95], [LR99].
+
+### 12.6 Does the text say more than the audits allow? (special interest 3)
+
+No, with two exceptions: a missing hypothesis in Section 8.4 (W7) and a phrase in the provenance (W5). In detail:
+
+- "all solutions": used only for Proposition 3.1, Lemma 6.1, Lemma 2.1, Theorem 2.2 and for quotations of [BOS05]. Section 8.2 says that Theorem C and the first half of (1.6) are false for general solutions, and that Theorem C says nothing about them.
+- The remark of [BOS05, p. 323] is quoted as a suggestion for all solutions. The paper does not claim to prove it.
+- Convergence of the potential or of the Jacobian is called open (Sections 8.1, 8.4). Only the logarithmic mean is stated.
+- No expansion with O(1) error is claimed; Corollary 1.1 is about increments.
+- OP 2 and OP 3 are not claimed; OP 1 and OP 4 are.
+- Provenance and abstract: AI-generated, unrefereed, not checked by a human: right. The number of audits and reconstructions is right (`P178/BLIND-D-2.md` is of 19:23 UTC and therefore not in v-install-1). The part on OP 1 has now been read by two auditors (C, and B in this section). One phrase is literally true but too favourable: "one sentence of hint", see W5.
+
+Changes that I recommend:
+
+- **W1 (attribution, should be done).** Section 1.3, "Dimension two". G is there any smooth bounded simply connected domain. The results of [BBH94] are for star-shaped domains; Struwe removed this restriction ([Bre94, pp. 229-230]; [MRV21, after Remark 7.5]; [Hon97, introduction]). Replace "proved that $\int_G|\nabla|u_\eps||^2$ is bounded. For every" by "proved that $\int_G|\nabla|u_\eps||^2$ is bounded. (The results of \cite{BBH94} are for star-shaped $G$; Struwe removed this restriction, see \cite[pp.~229--230]{Bre94}.) For every".
+- W2 (optional). Section 1.3, "Dimension three, the modulus", after the first sentence: "For the potential term the bound $o(\log(1/\eps))$ was known for all $g$ \cite[Corollary~5.6]{ABO05}." (LIT.md 5A.)
+- W3 (optional). Remark 4.5. "The minimality of $u$ is used only in" -> "Apart from $|u|\le1$ and the equation \eqref{eq:GL}, which gives \eqref{eq:halves}, the minimality of $u$ is used only in"; "is essential:" -> "is essential in this proof:". BLIND-B-2 proves Theorem B with another density; there both halves have the constant pi/4, and (4.2) is not needed.
+- W4 (optional). Section 1.4, Theorem D: "decreases faster than $2^{-ci}$" -> "decreases at least like $2^{-ci}$, with some $c>0$,".
+- **W5 (provenance, should be done; also on the sheet of P181).** "in one of the two cases together with one sentence of hint". The three hints are single sentences, but each is an outline of our proof; the one for Theorem B contains the competitor as a formula, Hardy's inequality and the instruction to check that the sum of the constants is less than 1. Replace \CHECKTEXT by (fitted to the first sentence of v-install-2): "The parts on Open Problem~4 and on Open Problem~1 were each read by two AI referees who were asked to find errors; one of these referees read the complete paper. Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} were each proved again twice by AI workers that had not seen our proof: once from the statement and known facts from the literature (for Theorem~\ref{thm:D} also Theorems~\ref{thm:B} and~\ref{thm:C}), and once with one additional sentence that outlines our proof. All these workers use the same AI model, so common blind spots are possible." At 19:32 UTC I had called this phrase right, after reading only the heads of the files; I corrected this at 19:42 UTC.
+- W6 (optional). Abstract of the working copy: "were known in dimension two and, for the modulus and the potential term, in the interior of $G$, by a theorem of Bethuel, Orlandi and Smets" can be read as if the result in dimension two were also theirs. Clearer: "were known in dimension two. For the modulus and the potential term they were also known in the interior of $G$, by a theorem of Bethuel, Orlandi and Smets."
+- **W7 (a false clause in a remark; must be done).** Section 8.4, question 1: "By (8.2) the limit of the first integral could only be $\frac\pi2L_G(g)$." (8.2) is proved for simply connected dG. Without this hypothesis the clause is false. Example: G = solid torus (tube radius a, axis radius b > a), g = e^{i theta}, theta = angle in the cross-section. g is smooth with values in S^1, so T(g) = 0 and L_G(g) = 0. Every cross-section carries the degree 1, so e_eps >= 2 pi (b-a) (pi log(1/eps) - C). As f' = 2 int V, the mean of int V over log(1/eps) tends to at least pi^2 (b-a) > 0. (`audit/B/b8_torus.txt`: a = 1, b = 3.) Replace the two sentences after the question by: "If $\partial G$ is simply connected, then by \eqref{eq:meanV} the limit of the first integral could only be $\frac\pi2L_G(g)$, and for the second one \eqref{eq:lowerJ} suggests $\pi L_G(g)$."
+- **W8 (v-install-2 only, should be done).** The new sentence after Corollary 1.1, "... and the leading term $\pi L_G(g)\log(1/\eps)$ were known \cite[(5.4) and Theorem~6]{BBM04}; for general $\partial G$ see \cite[Corollary~5.6]{ABO05}", can be read as if the leading term were the same for every G. I opened [ABO05] (version of 10 October 2005): the constant in Corollary 5.6 is the least mass of a current in a prescribed cobordism class (beta_2 = pi). Replace the last clause by: ". For general $\partial G$ and fixed $g$ the leading term is $\pi M\log(1/\eps)$, where $M$ is the least mass of a rectifiable one-dimensional current in $\overline G$ in a homology class determined by $g$ \cite[Corollary~5.6]{ABO05}; here $M>L_G(g)$ is possible, for instance if $G$ is a solid torus and $g$ is smooth and has degree one on the meridians."
+- W9 (optional, v-install-2). After (4.4): [ABO05, (5.5)] is O(log(1/eps)) for fixed g, without the dependence on g. "(This bound for $E$ is known for simply connected $\partial G$ \cite[(5.4)]{BBM04}; for general $\partial G$ and fixed $g$ see \cite[(5.5)]{ABO05}.)"
+
+W1-W3 were sent to the coordinator at about 19:32 UTC, W5 and W6 at about 19:42 UTC, W7-W9 at about 19:46 UTC.
+
+### 12.7 Changes against v1857, and changes after v-install-1
+
+- v1857 -> v1913: my three wordings of 11.10 (all entered as proposed), Remark 4.6, the first part of Remark 6.3, the list for eps_0, Table 2, the footnote on [PS23]. All right.
+- v1913 -> v-install-1: "and z_l in B_{7/8}" (needed for (6.7)); "with abs(u) <= 1" in the quotation of [BBO01, Theorem 3]; the function min_y(Phi(y) + d_G(x,y)) in Section 8.1; the one-sided argument for f' in Section 8.1. All right.
+- v-install-2 (draft), sha256 bff6e69ee367..., the 11 changes listed in `CHANGES-after-v-install-1.txt`: all compared; right, except W5 and the ambiguity W6. I opened the sources of the new sentences: [MRV21, Proposition 6.2 and Theorem 7.3 (iii), (vi)], and the erratum of Sandier 1998 (J. Funct. Anal. 171 (2000) 233), which says that for g in H^{1/2} the energy of the extension cannot be controlled by the H^{1/2} norm.
+- v-install-2, frozen at 19:42 UTC, tex sha256 a3be8753389b..., pdf 49cdf1170a95..., 31 pages: compared with v-install-1 word by word (15 places). W1-W4 are entered as proposed. New provenance sentence "one of these referees read the complete paper": right. The [ABO05] sentence on the potential term (o(log(1/eps)) for all g) is right: Corollary 5.6 with (1.5), k = 2, opened. The sentence on the companion paper (switched off) is right. Still to change: W5, W7, W8; optional W6, W9.
+
+## 13. Blind reconstructions
+
+Files: `P181/BLIND-B-1.md`, `BLIND-B-2.md`, `BLIND-C-1.md`, `BLIND-C-2.md`, `P178/BLIND-D-1.md`, `BLIND-D-2.md`. I recomputed every step of all six, in one pass each, before 19:40 UTC on 22 December 2026 (exception: Section 8 of D-2, a weaker result that is not used, was only read). Their authors are AI agents. What they were given I compared with the kickoff files (`coord/kickoffs/p181_blind_*.txt`, `p178_blind_*.txt`). The three files without hint contain the statements, known facts, a list of possible counterexamples and a list of points for the final check, but no outline of our proofs. They do give away the decomposition into Theorems B, C, D; for D the bound (I), E(B_{7/8}) <= C log(1/eps)^2, as a first statement to prove; and in the list of points for B the words "numerical constants that must be smaller than 1". I cannot check that the workers kept the rule not to open the repository.
+
+**Result: all six are VALID and complete. They contain more than was asked: BLIND-D-1 proves Theorem C as well, and BLIND-D-2 proves Theorems B and C as well.**
+
+| theorem | file | hint | uses | verdict |
+|---|---|---|---|---|
+| B | BLIND-B-1 | none | minimality, abs(u) <= 1, smoothness in G | VALID |
+| B | BLIND-B-2 | outline of our proof (one sentence) | the same | VALID |
+| B | BLIND-D-2, Section 10 | none for this part | minimality, (F4), Theorem C | VALID |
+| C | BLIND-C-1 | none | [BOS05, Theorems 1.1, 1.5 (q = 5/4)], monotonicity, (F4) | VALID |
+| C | BLIND-C-2 | outline of our first proof (one sentence) | [BOS05, Theorems 1.1, 1.5 (q = 4/3)], monotonicity, (F4) | VALID |
+| C | BLIND-D-1, Appendix A | none | monotonicity, clearing-out, bound off the vorticity set, (F4) | VALID |
+| C | BLIND-D-2, Section 9 | none for this part | bound off the vorticity set, (F4) | VALID |
+| D and the Jacobian | BLIND-D-1, Sections 3-5 | none | Theorems B, C, and the facts of [BOS05] | VALID |
+| D and the Jacobian | BLIND-D-2, Sections 4-7 | outline of Lemma 6.2 and of the summation (one sentence) | Theorems B, C, and the facts of [BOS05] | VALID |
+
+(F4) = the gradient bound abs(grad u) <= C/eps.
+
+**The hints.** B-2: "on each surface {d = h} the stress-energy tensor makes the normal and the tangential half of the energy equal up to O(E), so compare u in {d < h} with Pi_a(1 + (z/h)(U(y,h)-1)) v_0, ... averaged over a with a density adapted to the angle of U, integrate in h with Hardy's inequality, and check that the sum of the two leading constants is less than 1". C-2 and D-2 are of the same kind. So B-2, C-2 and D-2 (Sections 4-7) show that the outline can be completed to a proof; they are not evidence that the idea was found independently. (B-2 leaves the outline in two points: another projection, and no stress-energy tensor.) This evidence comes from B-1, C-1, D-1, and from the parts of D-1 and D-2 that nobody had asked for.
+
+**How the proofs differ.** This matters more than their number, because all workers use the same AI model.
+
+- B-1: heat flow of the boundary values on the slice instead of the harmonic extension, a homotopy with one random centre. Constant 0.8598 for the main term, 0.942 with all factors; it also gives the homogeneous form C_G norm(g)^2.
+- B-2: explicit map with an anisotropic core; both halves of the energy have the constant pi/4 (total 0.8505). No stress-energy tensor, no Euler equation.
+- D-2, Section 10: normal and tangential energy are not compared by the stress-energy tensor but by the weight (s/t)^{1/2}: int_0^infinity 2 e^{-x/2} dx = 4 fits the choice Lambda = 3 pi/8; constant 8/(3 pi) = 0.849. The cores on the slice are summed with Theorem C in Whitney balls.
+- C-1 and C-2 are near to the first proof (good scales, L^q estimates).
+- D-1, Appendix A: a competitor whose energy is linear in the L^1 norm of the tangential gradient on the sphere (BV phase, heat flow on S^2). From this: the energy near the set {Theta(x, eps^{1/2}) >= A L/2} is at most C 2^{-cA} E. Different from all other proofs.
+- D-2, Section 9: monotonicity at two centres controls the derivative along the line through them; filling two small caps gives a lower bound for the excess; summation with the exponent 4/3. Different from all other proofs.
+- D-1 and D-2 prove Theorem D by the same idea as P178 and the paper: spheres that miss the vorticity set make Theta grow like a power, against the bound C log^2. The bound of the Jacobian is obtained in two other ways: Caccioppoli's inequality for zeta with the weight 1/lambda (D-1), and in balls at distance 2^j eps (D-2). The lower bounds for int V in the ball of radius r are c r (log(r/eps))^{-8} and c r (log(r/eps))^{-10/3}; the paper has 2^{i/4} eps in Lemma 6.2 and i^{-4} 2^i eps in Remark 6.3.
+
+**Steps that I checked with most care.**
+
+- D-1: (3.1) and the differential inequality E'/E^2 >= 1/(4 C_1^2 L^2); (4.5) with 50/81 + 8/162 = 2/3; the choice rho_0 = r (C_6 M^2)^{-4}; (4.8); the test function zeta chi^2/lambda in (4.11); overlap 33^3 in (III). Appendix A: (A.2), (A.3); layer energy C(eW + N); volume of Z_j in B_{4 rho}(x_i); the doubling argument (sum over m gives H+1 <= C L/A); (A.7); the balls B_{r_j}(x_j) cover the rho_0/2-neighbourhood because 5/12 + 1/2 < 1.
+- D-2: (5.4) to (5.2) (logarithmic measure to Lebesgue measure, right direction); (5.3) by Fubini; Step 2 of Section 6 (2.85 r_j < 3 r_j). Section 9: Lemma 5; the identity for Y = f(r') g(x_3) (x_1, x_2, 0); C_20 does not depend on rho_1; (9.4) in both cases with kappa_k = c_11 2^{-k/3}; the interchange of x and x'; the constant C_17 does not depend on K_0. Section 10: int min(theta^2/r_0^2, 1) = pi; pi Lambda M r^2/r_0^2 = (1/4)(8/3) M r^2; degree -1 on the boundary of Q_0; (10.4); int e^{-(k-j)/2}/2 = 1; partial summation in 10.4 (ii) (the terms at the lower end are negative).
+
+**Consequences.** (1) Theorems B, C and D and the bound of the Jacobian have been reconstructed at least twice each, at least once without hint: Theorem B twice without hint, Theorem C three times, Theorem D once. Two of the proofs of Theorem C use neither [BOS05, Theorem 1.1] nor [BOS05, Theorem 1.5]. (2) Theorem D is reconstructed without conditions: both workers prove Theorem C on their own, and BLIND-D-2 proves Theorem B on its own. So the clause "for Theorem D also Theorems B and C" in the provenance of v-install-2 is right as a description of the task, and the result is stronger. (3) The conclusion [BOS05, Theorem 1.1] is not needed for minimizers.
+
+**Limits.** Same AI model for all authors and auditors; common blind spots are possible. No human has checked any of these texts.

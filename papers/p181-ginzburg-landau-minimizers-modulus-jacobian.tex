@@ -36,12 +36,12 @@
 \DeclareMathOperator{\Lip}{Lip}
 \DeclareMathOperator{\dive}{div}
 
-% Switch: set \EXTtrue to print the remark on other dimensions.
+% Switch: set \EXTtrue to print the remark on other dimensions (Section 8.3) and the reference [GL2].
 \newif\ifEXT
 \EXTfalse
 
 % Marked place: text on how the proofs were checked (Section "Provenance").
-\newcommand{\CHECKTEXT}{The part on Open Problem~4 was read by two AI referees who were asked to find errors. Theorem~\ref{thm:B} and Theorem~\ref{thm:C} were each proved again twice by AI workers that saw only the statement and known facts from the literature, in one of the two cases together with one sentence of hint. The part on Open Problem~1 was read by one AI referee. Theorem~\ref{thm:D} was proved again by an AI worker that saw only the statement, with Theorems~\ref{thm:B} and~\ref{thm:C} and known facts from \cite{BOS05} as given facts. All these workers use the same AI model, so common blind spots are possible.}
+\newcommand{\CHECKTEXT}{The parts on Open Problem~4 and on Open Problem~1 were each read by two AI referees who were asked to find errors; one of these referees read the complete paper. Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} were each proved again twice by AI workers that had not seen our proof: once from the statement and known facts from the literature alone (for Theorem~\ref{thm:D} also Theorems~\ref{thm:B} and~\ref{thm:C} as given facts, and Lemma~\ref{lem:polylog} as a first step to be proved), and once with one additional sentence that outlines our proof. All these workers use the same AI model, so common blind spots are possible.}
 
 \begin{document}
 
@@ -55,7 +55,7 @@
 \keywords{Ginzburg--Landau energy, minimizers, vortex lines, Jacobian, $H^{1/2}$ boundary data, potential term, a priori estimates}
 
 \begin{abstract}
-Let $G\subset\R^3$ be a smooth bounded domain, let $g\in H^{1/2}(\partial G;S^1)$, and let $u_\eps$ minimize the Ginzburg--Landau energy $\frac12\int_G|\nabla u|^2+\frac1{4\eps^2}\int_G(1-|u|^2)^2$ among all maps $u\in H^1(G;\R^2)$ with $u=g$ on $\partial G$. We prove that the Dirichlet integral of $|u_\eps|$, the potential term $\frac1{4\eps^2}\int_G(1-|u_\eps|^2)^2$ and the $L^1$ norm of the Jacobian of $u_\eps$ are bounded by $C_G(1+\|g\|_{H^{1/2}}^2)$ for all $0<\eps<1$. This gives positive answers to Open Problems 1 and 4 of Bourgain, Brezis and Mironescu (Publ. Math. IH\'ES 99 (2004)). Bounds of this kind were known in dimension two and, for the modulus and the potential term, in the interior of $G$. The proof has two parts. Near the boundary we compare $u_\eps$ with averaged projections and control their energy by Hardy's inequality; the constant in this step is smaller than one, and this gives a bound for the energy with the weight $1/\log(2+\dist(x,\partial G)/\eps)$. In the interior we prove that on balls of radius $R$ the potential term and the Jacobian of a minimizer are bounded by the energy divided by $\log(R/\eps)$. For the potential term this removes, for minimizers, the logarithmic factor in an estimate of Bethuel, Orlandi and Smets for all solutions. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+Let $G\subset\R^3$ be a smooth bounded domain, let $g\in H^{1/2}(\partial G;S^1)$, and let $u_\eps$ minimize the Ginzburg--Landau energy $\frac12\int_G|\nabla u|^2+\frac1{4\eps^2}\int_G(1-|u|^2)^2$ among all maps $u\in H^1(G;\R^2)$ with $u=g$ on $\partial G$. We prove that the Dirichlet integral of $|u_\eps|$, the potential term $\frac1{4\eps^2}\int_G(1-|u_\eps|^2)^2$ and the $L^1$ norm of the Jacobian of $u_\eps$ are bounded by $C_G(1+\|g\|_{H^{1/2}}^2)$ for all $0<\eps<1$. This gives positive answers to Open Problems 1 and 4 of Bourgain, Brezis and Mironescu (Publ. Math. IH\'ES 99 (2004)). Bounds of this kind were known in dimension two. For the modulus and the potential term they were also known in the interior of $G$, by a theorem of Bethuel, Orlandi and Smets. The proof has two parts. Near the boundary we compare $u_\eps$ with averaged projections and control their energy by Hardy's inequality; the constant in this step is smaller than one, and this gives a bound for the energy with the weight $1/\log(2+\dist(x,\partial G)/\eps)$. In the interior we prove that the integrals of the potential term and of the absolute value of the Jacobian of a minimizer over a ball of radius $R/2$ are at most $C/\log(R/\eps)$ times its energy in the concentric ball of radius $R$. For the potential term this removes, for minimizers, the second logarithm in an estimate of Bethuel, Orlandi and Smets for all solutions. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
 \end{abstract}
 
 \maketitle
@@ -138,7 +138,7 @@ There is an absolute constant $C$ with the following property. If $0<\eps\le R/2
 \end{equation}
 \end{mainthm}
 
-In Theorems~\ref{thm:C} and~\ref{thm:D} there is no hypothesis on the trace of $u$ on $\partial B_R$ and none on the size of the energy. The example of a straight vortex line indicates that the order is right: its energy per unit length is about $\pi\log(R/\eps)$, while its potential energy per unit length is about $\pi/2$ and the integral of $|Ju|$ per unit length is about $\pi$. Theorem~\ref{thm:A} also controls the minimal energy itself.
+In Theorems~\ref{thm:C} and~\ref{thm:D} there is no hypothesis on the trace of $u$ on $\partial B_R$ and none on the size of the energy. The example of a straight vortex line indicates that the order is right: its energy per unit length is about $\pi\log(R/\eps)$, while its potential energy per unit length is about $\pi/2$ and the integral of $|Ju|$ per unit length is about $\pi$. Theorem~\ref{thm:A} also controls the increments of the minimal energy.
 
 \begin{corollary}\label{cor:increment}
 Let $e_{\eps,g}=\min\{E_\eps(u;G):u\in H^1_g(G;\R^2)\}$. For $0<\eps<\eps'<1$
@@ -148,10 +148,12 @@ Let $e_{\eps,g}=\min\{E_\eps(u;G):u\in H^1_g(G;\R^2)\}$. For $0<\eps<\eps'<1$
 where $C_G$ is the constant in \eqref{eq:A}. In particular $e_{\eps,g}-e_{2\eps,g}$ is bounded for $0<\eps<1/2$.
 \end{corollary}
 
-\subsection{What was known}\label{subsec:known}
-\emph{Dimension two.} Let $G\subset\R^2$ be a smooth bounded simply connected domain, let $g$ be fixed and $\eps\to0$. For smooth $g:\partial G\to S^1$ Bethuel, Brezis and H\'elein \cite[Section~IX.3, p.~103]{BBH94} proved that $\int_G|\nabla|u_\eps||^2$ is bounded. For every $g\in H^{1/2}(\partial G;S^1)$ Monteil, Rodiac and Van Schaftingen \cite[Theorem~7.3(iii)]{MRV21} proved that $\int_G|\nabla|u_\eps||^2$ and the potential term are bounded; they treat Lipschitz domains and more general targets. Their theorem is for a fixed map $g$ and does not say how the bound depends on $g$, while the bound $C_G(1+\|g\|^2)$ in Theorem~\ref{thm:A} is explicit in $g$. For the potential term see also Laurain and Petrides \cite[(3.2)]{LP24}. The bound of $\int_G|\det\nabla u_\eps|$ for smooth $g$ is a theorem of Comte and Mironescu \cite{CM95,CM96}. Before, Mironescu \cite{Mir94} had proved that $\int_G(1-|u_\eps|)^\alpha|\nabla u_\eps|^2$ is bounded for $\alpha>0$, for smooth $g$ and star-shaped $G$; this was Open Problem~7 of \cite{BBH94}, and Hong \cite{Hon97} treated general domains. The results for smooth $g$ are stated together in Brezis' survey \cite[p.~234 and Theorem~7]{Bre94}. Since $1-|u|\le1-|u|^2\le2(1-|u|)$, the first integral in \eqref{eq:D} is, up to a factor between $1$ and $\sqrt2$, the integral of that problem with $\alpha=\frac12$. So Theorem~\ref{thm:D} can be seen as a three-dimensional form of it.
+For simply connected $\partial G$ the bound $e_{\eps,g}=O(\log(1/\eps))$ and the leading term $\pi L_G(g)\log(1/\eps)$ were known \cite[(5.4) and Theorem~6]{BBM04}; for general $\partial G$ see \cite[Corollary~5.6]{ABO05}. In dimension two, for fixed $g$, the minimal energy is known up to $o(1)$ \cite[Theorem~7.3(vi)]{MRV21}.
 
-\emph{Dimension three, the modulus.} Bourgain, Brezis and Mironescu proved that $\int_G|\nabla|u_\eps||^p\to0$ for every $p<2$ \cite[(6.11)]{BBM04}. In the interior the answer to Open Problem~4 follows from the work of Bethuel, Orlandi and Smets \cite{BOS05}, although they do not mention the problem. They proved \cite[Theorem~1.1]{BOS05} for \emph{all} solutions of the Ginzburg--Landau equation on the unit ball
+\subsection{What was known}\label{subsec:known}
+\emph{Dimension two.} Let $G\subset\R^2$ be a smooth bounded simply connected domain, let $g$ be fixed and $\eps\to0$. For smooth $g:\partial G\to S^1$ Bethuel, Brezis and H\'elein \cite[Section~IX.3, p.~103]{BBH94} proved that $\int_G|\nabla|u_\eps||^2$ is bounded. (The results of \cite{BBH94} are for star-shaped $G$; Struwe removed this restriction, see \cite[pp.~229--230]{Bre94}.) For every $g\in H^{1/2}(\partial G;S^1)$ Monteil, Rodiac and Van Schaftingen \cite[Theorem~7.3(iii)]{MRV21} proved that $\int_G|\nabla|u_\eps||^2$ and the potential term are bounded; they treat Lipschitz domains and more general targets. The bound follows there from a lower bound for the energy of every map with trace $g$ \cite[Proposition~6.2]{MRV21}, whose remainder controls both integrals with a constant that depends only on the domain and the potential; for the target $S^1$ they attribute it to Sandier \cite[Theorem~2]{San98}. The remainder contains the energy of an extension of $g$ with values in the target, and this energy is not controlled by the $H^{1/2}$ norm of $g$; see the erratum of \cite{San98}. For the potential term see also Laurain and Petrides \cite[(3.2)]{LP24}. The bound of $\int_G|\det\nabla u_\eps|$ for smooth $g$ is a theorem of Comte and Mironescu \cite{CM95,CM96}. Before, Mironescu \cite{Mir94} had proved that $\int_G(1-|u_\eps|)^\alpha|\nabla u_\eps|^2$ is bounded for $\alpha>0$, for smooth $g$ and star-shaped $G$; this was Open Problem~7 of \cite{BBH94}, and Hong \cite{Hon97} treated general domains. The results for smooth $g$ are stated together in Brezis' survey \cite[p.~234 and Theorem~7]{Bre94}. Since $1-|u|\le1-|u|^2\le2(1-|u|)$, the first integral in \eqref{eq:D} is, up to a factor between $1$ and $\sqrt2$, the integral of that problem with $\alpha=\frac12$. So Theorem~\ref{thm:D} can be seen as a three-dimensional form of it.
+
+\emph{Dimension three, the modulus.} Bourgain, Brezis and Mironescu proved that $\int_G|\nabla|u_\eps||^p\to0$ for every $p<2$ \cite[(6.11)]{BBM04}. For the potential term the bound $o(\log(1/\eps))$ was known for all $g$ \cite[Corollary~5.6]{ABO05}. In the interior the answer to Open Problem~4 follows from the work of Bethuel, Orlandi and Smets \cite{BOS05}, although they do not mention the problem. They proved \cite[Theorem~1.1]{BOS05} for \emph{all} solutions of the Ginzburg--Landau equation on the unit ball
 \begin{equation}\label{eq:BOS11}
 \int_{B_{1/2}}V_\eps(u)\le C\,\frac{E}{\log(1/\eps)}\log\Bigl(2+\frac{E}{\log(1/\eps)}\Bigr),\qquad E=E_\eps(u;B_1),
 \end{equation}
@@ -161,7 +163,7 @@ and they bounded $\int_{B_{1/2}}|\nabla|u||^2$ by the potential in $B_1$ \cite[P
 
 \emph{Special data in dimension three.} For boundary data with finitely many singular points the asymptotics of the energy were studied by Rivi\`ere \cite{Riv96}, Lin and Rivi\`ere \cite{LR99} and Sandier \cite{San01}. Bounds of the potential up to the boundary on the set $\{|u_\eps|\le1-\beta\}$ are contained in the work of Bethuel, Brezis and Orlandi \cite[Proposition~1]{BBO01}. Chiron \cite{Chi05} proved monotonicity formulas and clearing-out results up to the boundary for the Dirichlet and the Neumann problem. Canevari, Fu and Wang \cite[Theorem~C]{CFW26} bound the potential term up to the boundary for minimizers of functionals of Ginzburg--Landau type if the vacuum manifold has a finite fundamental group, for data with finitely many singular points on strongly convex domains; this does not include $S^1$. Partial answers to Open Problems~1 and~4, for special data such as those with two singular points on strictly convex domains, are contained in earlier unrefereed AI-generated notes of the collection to which this paper belongs.
 
-As far as we know, Open Problem~1 and, up to the boundary, Open Problem~4 have not been answered before for general $g\in H^{1/2}(\partial G;S^1)$, and Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} are new. Our search was limited. We did not have access to Section~13.6 (``Complements and open problems'') of the book of Brezis and Mironescu \cite{BM21}. We did not read \cite{BBH94} except for a few lines, and quote it after \cite{Bre94,Mir94}; we quote \cite{FF60} after \cite[p.~53]{BBM04}; and we have seen only the abstracts or the first pages of \cite{BOS04,CM95,CM96,JS02,Mir94,Str93}. Of most of the other papers we have read only the parts that we quote.
+As far as we know, Open Problem~1 and, up to the boundary, Open Problem~4 have not been answered before for general $g\in H^{1/2}(\partial G;S^1)$, and Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} are new. Our search was limited. We did not have access to Section~13.6 (``Complements and open problems'') of the book of Brezis and Mironescu \cite{BM21}. We did not read \cite{BBH94} except for a few lines, and quote it after \cite{Bre94,Mir94}; we quote \cite{FF60} after \cite[p.~53]{BBM04} and Theorem~2 of \cite{San98} after \cite{MRV21}; and we have seen only the abstracts or the first pages of \cite{BOS04,CM95,CM96,JS02,Mir94,Str93} and only the abstract and the erratum of \cite{San98}. Of most of the other papers we have read only the parts that we quote.
 
 \subsection{Idea of the proof}\label{subsec:idea}
 The energy of $u_\eps$ is in general of order $\log(1/\eps)$. A vortex line of length $\ell$ has energy about $\pi\ell\log(1/\eps)$, but only the energy at distance about $\eps$ from the line counts for the integrals in \eqref{eq:A}. So we have to gain a factor $\log(1/\eps)$ against the energy. In a ball of radius $R$ whose double is contained in $G$ one can hope to gain $\log(R/\eps)$; this is what Theorems~\ref{thm:C} and~\ref{thm:D} say. Near $\partial G$ the gain is only $\log(2+d(x)/\eps)$, and it would not be enough to know that the total energy is $O(\log(1/\eps))$: a priori a large part of the energy could sit close to $\partial G$. Theorem~\ref{thm:B} excludes this. The three theorems give Theorem~\ref{thm:A} by a covering of $G$ by balls whose radii are comparable to the distance to $\partial G$.
@@ -178,7 +180,7 @@ The energy $X(h)$ of $u$ in $\{0<d<h\}$ therefore satisfies a differential inequ
 
 \emph{Theorem~\ref{thm:C}.} By the arguments of \cite{BOS05} (monotonicity and clearing-out) the potential in a small ball around a vortex line is bounded by $1/\log(1/\eps)$ times the energy in this ball times the number $N$ of vortex lines which are near this ball. For general solutions $N$ can be large; this causes the logarithm in \eqref{eq:BOS11}. For minimizers we show that $N$ is bounded in the mean (Proposition~\ref{prop:repulsion}): $N$ vortex lines which stay together have, outside of a thin tube, energy $N^2$ and not only $N$ per unit length and unit of logarithmic scale, so they repel each other. The proof uses that the energy of a minimizer in a ball is bounded by its trace on the sphere, which makes a maximal function argument possible, and an inequality of Muckenhoupt and Wheeden \cite{MW74,Ada86} for the energy measure.
 
-\emph{Theorem~\ref{thm:D}.} Let $\zeta=1-|u|^2$. The Jacobian is controlled by $\zeta^{1/2}|\nabla u|^2$: there is a pointwise inequality, and the equation gives an identity for the remaining term. At distance $2^i\eps$ from the vorticity set $\zeta^{1/2}$ is of order $2^{-i}$ up to powers of $i$, and the energy in a ball of radius $2^i\eps$ is at most $Ci^2\,2^i\eps$; here minimality is used again. So the claim follows if the number of balls of radius $2^i\eps$ needed to cover the vorticity set decreases faster than $2^{-ci}$ in comparison with the number of balls of radius $\eps$. This is true because the vorticity set of a minimizer is not isolated at any scale (Lemma~\ref{lem:notisolated}): in dimension three a sphere that does not meet it carries a single-valued phase, and then the energy inside is bounded without a logarithm. A bound of this kind also follows from an estimate of Bethuel, Brezis and Orlandi \cite[Theorem~3]{BBO01} for all solutions, if one combines it with the bound $Ci^2\,2^i\eps$ for minimizers; see Remark~\ref{rem:moredense}.
+\emph{Theorem~\ref{thm:D}.} Let $\zeta=1-|u|^2$. The Jacobian is controlled by $\zeta^{1/2}|\nabla u|^2$: there is a pointwise inequality, and the equation gives an identity for the remaining term. At distance $2^i\eps$ from the vorticity set $\zeta^{1/2}$ is of order $2^{-i}$ up to powers of $i$, and the energy in a ball of radius $2^i\eps$ is at most $Ci^2\,2^i\eps$; here minimality is used again. So the claim follows if the number of balls of radius $2^i\eps$ needed to cover the vorticity set decreases at least like $2^{-ci}$, with some $c>0$, in comparison with the number of balls of radius $\eps$. This is true because the vorticity set of a minimizer is not isolated at any scale (Lemma~\ref{lem:notisolated}): in dimension three a sphere that does not meet it carries a single-valued phase, and then the energy inside is bounded without a logarithm. A bound of this kind also follows from an estimate of Bethuel, Brezis and Orlandi \cite[Theorem~3]{BBO01} for all solutions, if one combines it with the bound $Ci^2\,2^i\eps$ for minimizers; see Remark~\ref{rem:moredense}.
 
 The modulus is bounded by the potential (Section~\ref{sec:modulus}); this holds for all solutions. So the answer to Open Problem~4 uses Theorems~\ref{thm:B} and~\ref{thm:C}, and the answer to Open Problem~1 uses Theorems~\ref{thm:B} and~\ref{thm:D}. The proof of Theorem~\ref{thm:D} uses Theorem~\ref{thm:C}.
 
@@ -444,7 +446,7 @@ In particular $v_0\in H^1(G;\R^2)$. The estimate \eqref{eq:v0} says that the ene
 \begin{equation}\label{eq:energybound}
 E\le E_\eps(v_0;G)\le CKk .
 \end{equation}
-(This bound for $E$ is known, see \cite[(5.4)]{BBM04}.) Let $Y(h):=E_\eps(v_0;G_h)$ for $0<h\le h_0$. For $s_*\ge1$ and $s_1>s_*$ with $\eps e^{s_1}\le h_0$, Fubini's theorem gives
+(This bound for $E$ is known, see \cite[(5.4)]{BBM04} and \cite[(5.5)]{ABO05}.) Let $Y(h):=E_\eps(v_0;G_h)$ for $0<h\le h_0$. For $s_*\ge1$ and $s_1>s_*$ with $\eps e^{s_1}\le h_0$, Fubini's theorem gives
 \begin{equation}\label{eq:Ydata}
 \int_{s_*}^{s_1}Y(\eps e^s)\frac{ds}{s^2}\le\int_G\frac{e_\eps(v_0)}{\max(s_*,\log(d/\eps))}\,dx\le CK ,
 \end{equation}
@@ -814,7 +816,7 @@ E_\eps(u_\eps;G)\le E_\eps(v_0;G)\le\log\Bigl(2+\frac{\diam G}{\eps_G}\Bigr)CK .
 Since $\log(2+d/\eps)\ge\log2$, \eqref{eq:B} follows. The proof of Theorem~\ref{thm:B} is complete.\qed
 
 \begin{remark}\label{rem:growth}
-The minimality of $u$ is used only in \eqref{eq:energybound} and in \eqref{eq:compare}. That each half of the energy is at most $X'(h)+CE$, and not only at most $2X'(h)$, is essential: otherwise the constant in Lemma~\ref{lem:constant} would have to be doubled, and it would not be smaller than one.
+Apart from $|u|\le1$ and the equation \eqref{eq:GL}, which gives \eqref{eq:halves}, the minimality of $u$ is used only in \eqref{eq:energybound} and in \eqref{eq:compare}. That each half of the energy is at most $X'(h)+CE$, and not only at most $2X'(h)$, is essential in this proof: otherwise the constant in Lemma~\ref{lem:constant} would have to be doubled, and it would not be smaller than one.
 \end{remark}
 
 \begin{remark}\label{rem:homogeneous}
@@ -1375,7 +1377,7 @@ The answer to Open Problem~4 uses Theorem~\ref{thm:B}, Theorem~\ref{thm:C} and P
 The constant $C_G$ in our proof is very large, because it depends exponentially on the constant $C_1$ in \eqref{eq:41}. We have not tried to make it explicit. The smoothness of $\partial G$ is used only through bounds for the second derivatives of the distance function near $\partial G$ and through the $L^2$ estimate of second derivatives for the Dirichlet problem.
 \ifEXT
 
-\emph{Other dimensions and other weights.} The proof of Theorem~\ref{thm:B} does not use the dimension. The analogues of both theorems in every dimension $N\ge2$, and bounds of $\int_G(1-|u_\eps|^2)^\alpha|\nabla u_\eps|^2$ for every $\alpha>0$, are the subject of a second paper.
+\emph{Other dimensions and other weights.} The proof of Theorem~\ref{thm:B} does not use the dimension. The analogue of Theorem~\ref{thm:A} in every dimension $N\ge2$, bounds of $\int_G(1-|u_\eps|^2)^\alpha|\nabla u_\eps|^2$ for every $\alpha>0$, and upper and lower bounds of these quantities as $\eps\to0$ for fixed $g$ are the subject of a companion paper \cite{GL2}, which is also AI-generated and unrefereed. The questions in Section~\ref{subsec:open} are open there, too.
 \fi
 
 \subsection{Open questions}\label{subsec:open}
@@ -1387,7 +1389,7 @@ We mention three questions which we cannot answer.
 \end{enumerate}
 
 \section*{Provenance}
-The proofs were found by an AI system, Grok Bot using Grok Build. \CHECKTEXT{} The paper is unrefereed, and no human has checked the proofs.
+The proofs were generated by an AI system, Grok Bot using Grok Build. \CHECKTEXT{} The paper is unrefereed, and no human has checked the proofs.
 
 \begin{thebibliography}{BBM04}
 
@@ -1423,6 +1425,10 @@ The proofs were found by an AI system, Grok Bot using Grok Build. \CHECKTEXT{} T
 
 \bibitem[FF60]{FF60} H.~Federer and W.~H.~Fleming, \emph{Normal and integral currents}, Ann. of Math. (2) \textbf{72} (1960), 458--520.
 
+\ifEXT
+\bibitem[GL2]{GL2} \emph{Ginzburg--Landau minimizers with $H^{1/2}$ boundary data in all dimensions: the modulus, the Jacobian, and the limit $\eps\to0$}, curated by P.~Ivanisvili, December 2026. Companion paper in the same collection, AI-generated, unrefereed.
+
+\fi
 \bibitem[GT01]{GT01} D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, reprint of the 1998 edition, Classics in Mathematics, Springer, Berlin, 2001.
 
 \bibitem[HKL86]{HKL86} R.~Hardt, D.~Kinderlehrer and F.-H.~Lin, \emph{Existence and partial regularity of static liquid crystal configurations}, Comm. Math. Phys. \textbf{105} (1986), no.~4, 547--570.
@@ -1450,6 +1456,8 @@ The proofs were found by an AI system, Grok Bot using Grok Build. \CHECKTEXT{} T
 \bibitem[PS23]{PS23} A.~Pigati and D.~Stern, \emph{Quantization and non-quantization of energy for higher-dimensional Ginzburg--Landau vortices}, Ars Inveniendi Analytica (2023), Paper No.~3, 55~pp.
 
 \bibitem[Riv96]{Riv96} T.~Rivi\`ere, \emph{Line vortices in the $U(1)$-Higgs model}, ESAIM Control Optim. Calc. Var. \textbf{1} (1996), 77--167.
+
+\bibitem[San98]{San98} E.~Sandier, \emph{Lower bounds for the energy of unit vector fields and applications}, J. Funct. Anal. \textbf{152} (1998), no.~2, 379--403; erratum, ibid. \textbf{171} (2000), no.~1, 233.
 
 \bibitem[San01]{San01} E.~Sandier, \emph{Ginzburg--Landau minimizers from $\mathbf R^{n+1}$ to $\mathbf R^n$ and minimal connections}, Indiana Univ. Math. J. \textbf{50} (2001), no.~4, 1807--1844.
 

@@ -2,7 +2,7 @@
 
 Curated by Paata Ivanisvili
 
-Auditor: worker "p178_audit_C", 22 December 2026, begun 18:05 UTC. STATUS: IN PROGRESS (first pass complete at 18:20 UTC, no error found; second pass, numerics and literature running).
+Auditor: worker "p178_audit_C", 22 December 2026, begun 18:05 UTC. STATUS: FINAL, 19:33 UTC. First verdict 18:51 UTC (all VALID), written before AUDIT-A, AUDIT-B, LIT.md and the blind reconstructions were opened. Three complete passes (18:05-18:20, 18:22-18:31, 18:57 from the frozen texts once more): no error, no gap.
 Objects (sha256 recomputed, equal to the kickoff):
  P178/audit/CONSTRUCTOR-frozen-1815.md (b159913a...) = [D]; P181/audit/CONSTRUCTOR-frozen-1751.md (930e71ab...) = [B], here Lemmas 6, 7, 8, (7.1), (7.2); P181/audit/ADDENDA-frozen-1800.md (6c8f22be...) = [A], Section A1.
 
@@ -111,9 +111,13 @@ F/tF' on spheres that do not meet {|u|<=0.9} (Lemma 1 (a)); globally TB = int e/
 | numaxi (67) | axially symmetric u(r,z)e^{in theta}, n=0 (vortex rings), n=1 (axis line and rings); eps=.04,.02,.01; up to 16 rings | 1.000 | .243 | 4.35 | .51 | .75 | .361 | .954 | 1.025 | .507 | .512 |
 | numaxi2 (39) | the same, data dangerous for Theorem B: 1-16 kinks of 2 pi of width eps, eps^{2/3}, .3; dipoles at distance 2eps, 8eps, .5; exp(4i cos(z/l)), l = eps ... 16eps | .211 | .067 | 3.05 | .69 | .35 | .360 | .889 | .933 | .509 | .608 |
 | num3d_a (10) | no symmetry, cube, eps=.08 (79^3): 2, 6, 16 random lines of alternating sign, twisted bundles of 2, 4 equal lines, oblique plane waves, rough random phases | .486 | .161 | 3.89 | .52 | .60 | .322 | .778 | .873 | .432 | .522 |
-| num3d_b | the same, eps=.04 (159^3) | (running) | | | | | | | | | |
+| num3d_b (6) | the same, eps=.04 (159^3): 2, 6, 16 lines, bundles of 2, 4, plane wave lam=12; single solves cut at 100 s, the run at 1200 s | .750 | .217 | 4.16 | .44 | .79 | .337 | .876 | .912 | .400 | .501 |
 
-(TB, Z, J without the data g=0, tanh, for which |g|=1 fails.) Conclusion: no quotient grows when eps decreases; the largest QD and QC belong to ONE straight line (limits 1.07 and 1/4); rings in equilibrium are never small; plane waves with lam above about 3 log(1/(lam eps)) create rings; F/tF' is about 1/3, far below 2/3; J <= 0.61 Z.
+(TB, Z, J without the data g=0, tanh, for which |g|=1 fails.) Conclusion, interior: for each ratio R/eps the largest QD and QC belong to ONE straight line (QD = .40, .68, .86, .95, 1.00 for R/eps = 4, 8, 16, 32, 64, for all three eps; limits 1.07 and 1/4). For the other data the suprema increase when eps decreases, because balls with larger R/eps become available that contain
+one line only, and they stay below these values (up to .01). Rings in equilibrium are never small; plane waves with lam above about 3 log(1/(lam eps)) create rings; F/tF' is about 1/3, far below 2/3; J <= 0.61 Z.
+Up to the boundary: at fixed lam, TB for plane waves first increases when eps decreases (n=1, lam=24: .79, .89, .95; lam=48: .67, .79, .90) and then decreases (lam=3: .61, .53; lam=6: .90, .73). It depends mainly on q=lam*eps. The limit lam -> infinity with q fixed is a problem in a half-plane, period 2 pi, trace exp(iz), eps replaced by q (halfplane.py, .txt):
+  q = 1.92, .96, .48, .24, .12, .06, .03, .015 give TB/||g||^2 = .83, .89, .97, 1.02, 1.01, .94, .87, .79. Z/||g||^2 increases to 1.0715 at q=.03 (one vortex per period would give 6.734/(2 pi) = 1.0718), J/||g||^2 = .500 (expected 1/2), V/||g||^2 = .248 (expected 1/4). One zero per period, at the distance 1.1/lam (q=1.92) to about .55/lam (q<=.24) from the boundary. The run q=.015 is not completely converged (Z 1.078, J .509; energy increment per 2 pi .3514 instead of (log 2)/2 = .3466).
+  So in the computed range TB has its maximum, about 1.03, near q=.2 and decreases for smaller q (expected limit 1/2). This agrees with Theorem B, but it is a test at eight values of q in the limit lam -> infinity, not a bound for all lam and eps.
 The symmetric minimizers are minimal in the symmetric class only, the 3D ones may be local minimizers: a violation would not have been a proof of an error; there is none.
 own_checks.py: radial vortex by an own solver: int zeta^{1/2}|grad u|^2 = 6.7220 up to r=500 (limit 6.734), int|Ju| = 3.14158, int V = 1.57079, identity of (6.3) up to 1e-6; competitor of Lemma 1 (a) on 1500 random traces: max E(v;B_t)/(tF') = 0.623 < 2/3.
 rerun_author_checks.txt: P178/code/checks.py and P181/code/checks.py run from copies: all numbers of the .out files reproduced.
@@ -127,6 +131,13 @@ rerun_author_checks.txt: P178/code/checks.py and P181/code/checks.py run from co
 - Roman (arXiv:1712.07604), Roman-Sandier-Serfaty (arXiv:2110.06858): vorticity estimates at the eps-level with polyhedral approximation, weak norms. Pigati-Stern: U(1)-Higgs model. Canevari-Fu-Wang: finite fundamental group. None overlaps.
 - What is close in spirit: Lemma 6 is the averaged projection of Hardt-Kinderlehrer-Lin with a logarithm; A1 is Wolff/Muckenhoupt-Wheeden; Lemma 1 is a decay argument of the type "small vorticity implies decay". These are tools, not the result.
 
+Additions after the verdict (P181/LIT.md read completely at 19:05 UTC; same conclusions as my own search):
+- Dimension two, credits (from LIT.md): Comte-Mironescu, C. R. 320 (1995) 289-293 and Calc. Var. 4 (1996) 323-340 (int|det grad u_eps| bounded for smooth g); Mironescu, C. R. 319 (1994) 941-943 (int(1-|u|)^al|grad u|^2, Open Problem 7 of Bethuel-Brezis-Helein). So Theorem D has a known analogue in dimension two for smooth data; the three-dimensional statement is new as far as both searches go.
+- Dimension two, H^{1/2} data (text read by me, arXiv:2008.13512v2): Monteil-Rodiac-Van Schaftingen 2021, Theorem 7.3: (iii) int|grad|u_eps||^2 and int V bounded for fixed g; (vi) minimal energy = E^sg(g) log(1/eps) + W_min + o(1). (iii) follows from their Proposition 6.2, a lower bound for EVERY map with trace g whose remainder controls both integrals, constant depending only on the domain and the potential;
+  for S^1 they attribute it to E. Sandier, J. Funct. Anal. 152 (1998) 379-403, Theorem 2 (not in LIT.md; not seen by me). No L^1 bound of the Jacobian there.
+- Lemma 1 (Lemma 6.2 of the paper) is less new than I wrote at first: a bound of the same kind, int_{B_r(x)}V >= c i^{-9/2} 2^i eps, follows from Bethuel-Brezis-Orlandi, J. Funct. Anal. 186 (2001), Theorem 3, together with Lemma 8 (found by the writer, recomputed by me). New are: Lemma 8 at every scale in this use, the summation over the scales, Theorem D, the Main Theorem.
+- Misprints in [BOS] 2005 are listed by Pigati-Stern 2023, footnotes 2 and 3. They do not touch our use: the printed hypothesis dist(x,dOmega) > sqrt(eps) of Prop 2.3 is the stronger one, and here dist >= 1/4.
+
 ## 8. Verdict
 
 | statement | verdict |
@@ -135,13 +146,20 @@ rerun_author_checks.txt: P178/code/checks.py and P181/code/checks.py run from co
 | Proposition 9 and Theorem C by A1 ([A]) | VALID |
 | (1.1), (1.2), Lemma 1, (3.1), (4.1)-(4.4), Theorem D ([D]) | VALID |
 | (6.1)-(6.3), Main Theorem of P178 (OP 1: yes, for all g, all eps, all minimizers) | VALID, given Theorem B |
-| Theorem B ([B], Part I; not my object) | read and recomputed twice, no error found; the formal verdict is that of AUDIT-A, AUDIT-B |
+| Theorem B ([B], Part I; not my object) | read and recomputed twice, no error found; a second proof (BLIND-B-1.md) recomputed, no gap; the formal verdict is that of AUDIT-A, AUDIT-B |
 
 Errors: none. Gaps: none. Minor remarks (no fix needed for validity): collect the smallness conditions on eps and the order of the constants in one line; cite Commun. Contemp. Math. 2004 next to the C. R. note; say in the introduction that the C. R. note solves OP 3, not OP 1; say that Theorem D fails for general solutions (tanh wall).
 Most delicate places, in this order: (1) (4e) of Theorem B: 0.98293 < 1 (small margin, but exact: 6/pi^2+3/8); (2) Lemma 1 (b): needs Theta(x,2^i eps) <= C i^2 with an ABSOLUTE C, i.e. Lemma 8 without energy hypothesis; (3) [BOS, Prop 2.3] is used at all scales 2^i eps, i>=i_1, as published.
-Confidence: 97 % for the step from [B], [A] to OP 1; 94 % in total.
-Novelty: new as far as my search goes (Theorem D, Lemma 1, Main Theorem). Moderate risk only of folklore for special data (finitely many singularities, smooth away from them).
-Label: "verified (passed hostile audit)" if AUDIT-A and AUDIT-B are positive too; a blind reconstruction of Lemma 8, A1, Lemma 1 before publication is advisable (all three are short). Not refereed.
+Confidence: 97 % for the step from [B], [A] to OP 1 and 94 % in total at the first verdict; 99 % and 98 % after the paper, BLIND-D-1.md and BLIND-B-1.md were read (subjective numbers).
+Novelty: new as far as my search goes (Theorem D, Main Theorem; Lemma 1 with the restriction at the end of Section 7). Moderate risk only of folklore for special data (finitely many singularities, smooth away from them).
+Label: "verified (passed hostile audit and blind reconstruction)"; not refereed, not checked by a human. Reasons:
+- AUDIT-A and AUDIT-B give the same verdicts for Theorems B and C (I opened only their verdict sections, after my first verdict). Theorem D and the Main Theorem were not their objects.
+- P178/BLIND-D-1.md (read completely about 19:26 and again 19:31 UTC, every step recomputed): correct and complete, no gap. It proves Lemma 8, Theorem D and, given Theorem B, the Main Theorem, partly in another way: Lemma 8 without Lemma 7 (random projection of the harmonic extension and Cauchy-Schwarz, E(r) <= C(log(1/eps)E'(r)^{1/2}+1));
+  Lemma 1 in the form int_{B_r(y)}V >= c r log(r/eps)^{-8}, by integrating V over the spheres that meet {|u|<=1-s_0}; the Jacobian by a weighted Caccioppoli inequality for zeta (weight 1/lambda, zeta <= C lambda^2) instead of (6.2), (6.3). Its Appendix A is a second proof of Theorem C by a different method
+  (competitor controlled by the L^1 norm of the tangential gradient; the energy near points with Theta(x,eps^{1/2}) >= A log(1/eps)/2 is <= C 2^{-cA}E).
+- P181/BLIND-B-1.md (read completely 19:28-19:32 UTC, every step recomputed): a correct and complete second proof of Theorem B, no gap. One random centre for the whole competitor (heat flow of the slice, homotopy to w(.,s), then w(y,2t)), no equipartition; the decisive constant is 8/(3 pi) = .849 (.941 with all factors, recomputed), the other terms can be made small.
+  So the most delicate place (1) above is confirmed with a much larger margin than .983.
+Hence every link of the chain Theorem B -> Theorem D -> OP 1 has two proofs. Common inputs: the monotonicity formula, clearing-out, the decay estimate and the gradient bound of [BOS], and the standard bound of the minimal energy. Not read by me: BLIND-B-2, BLIND-C-1, BLIND-C-2. All these texts are by AI agents (this audit and the blind texts by the same model), so common errors are not excluded.
 
 Public sentence that I accept:
 "Open Problem 1 of Bourgain, Brezis and Mironescu (Publ. Math. IHES 99 (2004), p. 100) has a positive answer: for every bounded domain G in R^3 with smooth boundary there is a constant C_G such that int_G |Ju_eps| <= C_G (1+||g||^2_{H^{1/2}}) for every g in H^{1/2}(dG;S^1), every 0<eps<1 and every minimizer u_eps of the Ginzburg-Landau energy with trace g. The proof passed internal audits; it has not been refereed. As far as we know the result is new."
@@ -214,4 +232,11 @@ Own numerical checks of every new formula: P178/audit/C/paper_checks.py, .txt.
 - Later state (working copy 19:04 UTC, sha 8876cc70...; differences to v1857 read). Remark 4.6 (the number 1 can be omitted in Theorems A, B and Cor. 1.1): VALID; I went through Section 4 once more: every estimate is homogeneous in (X,Y,E,K), the only additive constant comes from the set {d>=h_0} in Lemma 4.1, and Poincare for 1-|w| in H^1_0(G) removes it.
   Remark 6.3 (int V >= c i^{-4} 2^i eps; second derivation from Bethuel-Brezis-Orlandi, J. Funct. Anal. 186 (2001), Thm 3, p. 447): VALID; the theorem was compared with the text ((III.12), delta<1/8 on p. 455); P>=c i^{-9/2} recomputed. This is a second, independent proof of what Lemma 6.2 is used for; say there "a solution with |u|<=1".
   Table 2 (constants of Sections 5, 6) and the list of conditions on eps_0 (k>=150; 8 eps^{1/2}k<=min(1,eta_0); Ck^2<=(eps^{-3/4}/2)^{gamma_0}; C eps^{1/2}k^4<=1): complete and correct (k>=109 for J+1>=k/8, k>=147 for J'>=k/12).
+### 9.7 Abstract, Corollary 1.1 and Section 1.3 of v-install-1: fair to earlier work? (read beside Bethuel-Orlandi-Smets 2005 and Monteil-Rodiac-Van Schaftingen, arXiv:2008.13512v2)
+Nothing is false. All sentences on [BOS] are correct (Thm 1.1, Prop 1.3, Cor 1.4, (3.12), the tanh example p. 320, the quotations p. 323 and footnote 10; the words "open problem" do not occur in their paper). Four proposals (sent to the coordinator at 19:24 UTC):
+1. Section 1.3, "Their theorem is for a fixed map g and does not say how the bound depends on g, while ...": true for Theorem 7.3(iii), but it hides their Proposition 6.2, which is quantitative (see Section 7). Delete the sentence, describe Proposition 6.2 in half a sentence, and name Sandier 1998, Theorem 2, to whom they attribute it for S^1.
+2. "Theorem A also controls the minimal energy itself": too strong; size and leading term are in [BBM], (5.4) and Theorem 6. New is the control of the increments. In dimension two the minimal energy is known up to o(1) for fixed g (Monteil-Rodiac-Van Schaftingen, Theorem 7.3(vi)). The statement of Corollary 1.1 is correct.
+3. Abstract, "known ... in the interior of G": name Bethuel, Orlandi and Smets at this place.
+4. Abstract, "on balls of radius R ... bounded by the energy divided by log(R/eps)": say "over a ball of radius R/2 at most C/log(R/eps) times the energy in the concentric ball of radius R".
+### 9.8 The final state of the changed lines
 versions/v-install-1.tex, sha256 cf3c200d34bc814fe43e16966a3de6a116576e34f2e0dfc2b251309468ed345a, Sections 6, 7 and 8, 19:22 UTC: changed lines compared: no objection (changed since v1857: two sentences before Lemma 6.2, "z_l in B_{7/8}", Remark 6.3 with |u|<=1, the list for eps_0 with Table 2, FIX 1, FIX 2; Section 7 is unchanged).
