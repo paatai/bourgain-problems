@@ -2,7 +2,7 @@
 
 Curated by Paata Ivanisvili
 
-**Status: CLAIM (supplement to `next/CONSTRUCTOR.md`, sha256 1ccd5ebe…); not audited, not reconstructed.** Written by an AI worker (Grok Build), 22 December 2026. "[C]" is `next/CONSTRUCTOR.md`; its notation is used everywhere, and its section, lemma and formula numbers are quoted as [C, …]. The only black box is the same as in [C] (Maspero, Nonlinearity 31 (2018), Theorems 1.1 and 1.2, used only through [C, Proposition 2]).
+**Status: CLAIM; not audited, not reconstructed. Only its author has checked it (second line-by-line reading on 22 December 2026, 19:46 to 19:55 UTC, no error found).** Written by an AI worker (Grok Build), 22 December 2026. "[C]" is `next/CONSTRUCTOR.md`; its sections 1 to 7 are the audited ones (`frozen/CONSTRUCTOR-frozen-1528.md`, sha256 1ccd5ebe…, `AUDIT.md`). Its notation is used everywhere, and its section, lemma and formula numbers are quoted as [C, …]. The only black box is the same as in [C] (Maspero, Nonlinearity 31 (2018), Theorems 1.1 and 1.2, used only through [C, Proposition 2]).
 
 ## 0. Result
 
@@ -220,10 +220,25 @@ and the rest is as in [C, 7.5]. Since \(\Psi=\mathrm{id}\), \(u(0)\) is a trigon
 ## 5. What is known, what is new, what stays open
 
 - *The case \(q=2\)* (\(\varphi''(0)\ne0\)) is contained in the note P191 (`papers/p191-…`, Theorems 3 and 4; (B3) is stated there with \(\vartheta=1\) only). The shift \(\varsigma\) and the comparison of the powers of \(\varsigma\) in Lemma 9′ are taken from its section 8.
-- *New, as far as I know:* the case \(q\ge3\), and so the equivalence in the Corollary for Dirichlet and Neumann conditions. The searches made for [C] gave no statement of this kind.
+- *New, as far as I know:* (B2) for \(q\ge3\), and with it the "only if" part of the equivalence for Dirichlet and Neumann conditions if \(\varphi''(0)=0\) and \(\varphi'(0)\ne0\). (B3) is an easy variant of the mechanism of Grébert and Thomann (2012) and is not counted as new. The searches made for [C] gave no statement of this kind.
 - *Proposition 2′.* For the defocusing equation and the Birkhoff map of Grébert and Kappeler in \(L^2\) this symmetry is known: B. Grébert, T. Kappeler, *Symmetries of the nonlinear Schrödinger equation*, Bull. Soc. Math. France 130 (2002), 603–618, Theorem 1.2: with \(\check\phi(x)=\phi(-x)\) the actions and angles satisfy \(I_k(\check\phi)=I_{-k}(\phi)\) and \(\theta_k(\check\phi)\equiv\theta_{-k}(\phi)\) mod \(2\pi\) (refereed; read at this place). They also describe the Dirichlet and Neumann subspaces in Birkhoff coordinates (their section 4.2). Here we need the symmetry for a map which is analytic in all spaces \(E_w\), and also for the focusing equation. Maspero's theorem does not mention the reflection, so we make his map symmetric. The argument works for every map with the properties (a) to (d) and \(\lambda\ne0\).
 - *Open:* the questions in [C, section 8], except the first one. For Sobolev norms and \(\varphi'(0)=0\), \(\varphi''(0)\ne0\) see `GROWTH.md`.
 
 ## 6. Sanity checks (not used in the proof)
 
 `scripts/check_relations_sym.py` (exact integers, all multisets) tests (R0′), (R1′), (R2′) and the matrix \(\mathcal A\) at random rational points with (2.2): \(q=2\), \(J=1,2,3\); \(q=3\), \(J=1,2\); \(q=4\), \(J=1\); 81 points, no violation. \(\mathcal A\) does not depend on the point; for \(q=3\), \(J=1\) it is \(\begin{pmatrix}3984&312\\312&3984\end{pmatrix}\).
+
+**Simulation of the full equation** (`scripts/nls_sym.c`, floating point; output and prediction in `scripts/sim_sym.out`). \(q=3\), \(J=1\), \(\varphi(y)=5y+0.05y^3\), \(\rho=0.2\), \(\eta=10^{-3}\), low modes \(\pm14,\pm20,\pm9\) (\(\mathsf D=30\), \(\xi_1=6\), \(\varsigma=\frac{14}{30}\)), chain \(44\to45\). The low modes have the action \(\rho^2\) in the normal form variable \(Z\), and the modes \(\pm20\) have the action \(\rho^2(1+\nu)\). As in [C, section 10], the resonance function in second order and \(g=312\mu\rho^6\) predict the maximum of \(|u_{45}|/\eta\):
+
+| data | \(\nu\) | predicted maximum, time | observed maximum, time |
+|---|---|---|---|
+| odd, not tuned | 0 | 0.551 at 867 | 0.542 at 873 |
+| odd, tuned | 0.01528 | 1.000 at 1573 | 0.999 at 1588 |
+| odd, too large | 0.03057 | 0.551 at 867 | 0.545 at 855 |
+| even, tuned | 0.01528 | 1.000 at 1573 | 1.002 at 1588 |
+
+With half the time step the second row does not change (0.999 at 1588). The point satisfies (2.2) and (R2′). It violates (R0′), and it violates (R1′) by the relation \(\{20,20,9,9,9,-9\}\leftrightarrow\{14,14,14,14,14,-12\}\) of length 6 and its mirror image. The corresponding terms are too small to be seen here.
+
+## 7. Changes after the first version (16:03 UTC)
+
+Entered at 19:54 UTC: status; section 5, second item (the claim of novelty, as in `AUDIT.md`, section 6, for [C]); the simulation in section 6. Sections 0 to 4 were not changed.

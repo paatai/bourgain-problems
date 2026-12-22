@@ -2,6 +2,8 @@
 
 Referee: the AI agent that wrote `AUDIT-GROWTH.md`. 22 December 2026.
 
+**Final verdicts:** version A (quintic equation): READY, Section 9. Version B (all powers, and a time bound for \(q=2\)), installed as `papers/p151-growth-sobolev-norms-nls-circle.tex`: **READY**, Section 16.
+
 **Object.** `papers/p151-growth-sobolev-norms-quintic-nls-circle.tex`. Two versions were read completely:
 
 | version | sha256 | frozen copy |
@@ -340,6 +342,54 @@ All five apply to the variant with one theorem as well; the old texts are the sa
 
 **Side remark on `SHEET-TEXT-GROWTH-B.md`** (18:43 UTC; I read it quickly, this was not part of the task). I found no false statement. Section 0, item 5, and the README line in (d) should get the same change as B2: "in norms of small positive order" instead of "norms of order less than 1/2".
 
-## 16. Final verdict on version B
+## 16. Final verdict on version B (20:06 UTC by the clock of the machine)
 
-To be added after the corrections of the writer.
+**Read files.** `papers/p151-growth-sobolev-norms-nls-circle.tex` (19:53:19 UTC, sha256 `c6a8252c3eef4ecf45fc86e66b6d8dc03c41473dad97b7d803fbd8d3387ea050`) and `.pdf` (31 pages, sha256 `e30a74c08302ccd171aab4099a2aea1d4edbd2e41c63a115438848c478f7bc86`). Frozen copies: `audit-paper-p151/paper-B-final-frozen.tex` and `.pdf`.
+
+**VERDICT: READY. No further change of the paper is needed.** B1 to B5 and the corrections 1 to 6 of the other reader (`AUDIT-GROWTH-2-TIME.md`, B7) are entered.
+
+### 16.1 The changed lines
+
+The `diff` against draft 2 (`2a004cc8…`) shows exactly the places in `paper/CHANGES-B.md` and no others. Sections 2 to 5 are identical byte for byte, and in Section 6 only one sentence of its introduction is different. All statements and numbers are the same.
+
+| line | change | result |
+| --- | --- | --- |
+| 58 | B2, "in norms of small positive order" | right |
+| 171 | B4, new sentence on the half-wave equation, [Che26b] | right; compared with the abstract and Theorem 1.1 of arXiv:2609.24930v2: the same equation, every \(\frac12<s<\frac32\), exponential growth |
+| 765 | "to the solution itself, after a normal form transformation" | the text of the other reader |
+| 1141 | B5, "between 2.8 and 3 times" | right: 2.812, 2.867, 2.901 |
+| 1147 | second proof with the smaller exponent | accurate and allowed, see 16.2 |
+| 1149 | [Che26] with the reservation and the name of the equation | right; compared with the abstract and Theorem 1 of arXiv:2612.24938v2 |
+| 1157 | B1, "stronger than part (i)" | right |
+| 1162–1165 | "Audits" | the text of Section 15, word for word |
+| 1169–1170 | "Independent proofs" | right, see 16.2 |
+| 1176 | "Sources" | right, see 16.2 |
+| 1201–1202 | entry [Che26b] | title, author and number agree with the arXiv record |
+
+### 16.2 The three questions of the coordinator
+
+1. **Line 1176, "only the abstract and the first pages" for [Che26b].** Keep it. B4 said "only the abstract", but the writer read the introduction with Theorem 1.1, so the printed sentence is the exact one.
+2. **Line 1147, exponent \((280\sigma-6)/(\sigma-3)\).** Accurate: it is the exponent of `BLIND-GROWTH-TIME.md`, where \(T\le CJ^{140\sigma-3}\delta^{-4}\) and \(J\le CA^{2/(\sigma-3)}\); it is smaller than \(648\sigma/(\sigma-3)\). The other reader checked that proof line by line (B8 of his report). I checked only its statement and this computation. Allowed: the sentence says that the proof is not printed and who checked it, and Theorem 2, Corollary 3, the abstract and the sheet texts do not use it.
+3. **Lines 1162–1170, who checked what.** Every sentence agrees with the reports and with the heads of the reconstructions: two audits for \(q=2\), a third agent for all \(q\), one of the first two for Theorem 2; Section 6 of the printed text by that agent, the rest by me; one hint of one sentence for the first reconstruction, none for the other three; the earlier problem of the third agent is `BLIND-B.md`; four low modes in each link in the reconstructions of the last two agents. Two sentences are statements of the writer about its own work, and I cannot check them: that it checked every step again, and that it read the proofs of the last two agents.
+
+### 16.3 Mechanical checks
+
+It compiles without warnings; the text of the installed PDF is identical to the text of my own compilation; all fonts are embedded; 42 entries, all cited; no undefined reference and no open place. I looked at the pages 1, 4, 5, 28, 29 and 30 as images. Script: `audit-paper-p151/final_check_B.py`.
+
+### 16.4 The sheet texts, `SHEET-TEXT-GROWTH-B.md` (sha256 `683e0b6d…`)
+
+**No sentence claims more than the paper.** I compared the text for P151 (a), the item for "What remains" (c), the bullet for P122 (b), the line for P191 (g) and the status lines (d) with Theorems 1 and 2, Corollary 3 and Sections 1.1, 1.2, 1.4 and 7. The bibliographic data agree with the references of the paper. For the P122 bullet I read Theorem 1.2 and Section 1 of arXiv:1010.2501. The two public sentences in (e) are word for word those of the audits. Nothing is proposed for P152. All three sheets compile with the new texts in scratch copies (P151 5 pages, P122 3, P191 5). P151 gets no disk as long as it is not in `project_status.yaml`.
+
+- **S8 (should be changed), line for P191.** The place is the paragraph "What was known", but this is a new result of this project. Also "\(A>1\)" and "for all small \(\varepsilon\)" are missing. (The wording was mine, S1 in Section 6, and I overlooked the place there.) Put it into "What stays open" instead, directly after "Sobolev norms for \(\varphi'(0)\ne0\).":
+
+```latex
+(If \(\varphi'(0)=0\) and \(\varphi\) is not constant, then for every \(\sigma>3\), every \(A>1\) and all small \(\varepsilon>0\) there are data of size at most \(\varepsilon\) in \(H^\sigma\) whose norm grows by the factor \(A\) within a time \(C_A\varepsilon^{-2q}\), with \(q\) as in Theorem~5; see ``Our progress'' on the sheet P151; AI-generated, not refereed, not checked by a human.)
+```
+
+- **S9 (optional), README line in (d).** For the general equation \(q\) is not defined. After "with first derivative zero at 0" add " (then q is the order of the first non-zero derivative)".
+- **Section 0, item 3.** "Still open: the comparison of the changed lines by the first auditor" is done with this section.
+- **README.** The row P151 now links both papers (version B as "paper 1", version A as "paper 2"). After version A is deleted from `papers/`, the README has to be rendered again.
+
+### 16.5 Limits
+
+In this round I read the changed lines and their paragraphs, not the whole paper again. The unchanged text is identical to draft 2, which I had read. I did not check the proof in Section 6; the other reader did. No human has checked this report.

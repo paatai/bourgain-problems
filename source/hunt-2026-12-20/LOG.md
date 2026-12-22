@@ -1110,3 +1110,11 @@
   completely on this machine by the coordinator (25 files, only the three standard axioms, three independent checkers
   of the exported proof, all without an error). P218: the first referee of the paper on full-dimensional tori finished
   Sections 1-9: no error and no gap.
+- 2026-12-22 12:08 PT: P151 (remark, no disk): version B of the paper compared with the audited draft by its first
+  auditor: ready, no further change (AUDIT-PAPER-P151.md, Section 16). Installed:
+  papers/p151-growth-sobolev-norms-nls-circle (31 pages), "Our progress" on the sheet P151 (finite growth of high
+  Sobolev norms from small data on the circle, every power q >= 2, sigma > 3; nothing on T^2, on unbounded orbits or
+  on rates), one bullet on P122 and one sentence on P191. P003: a reader who had no part in the proofs compared the
+  formal statements with the paper (audit-C2/LEAN-STATEMENTS.md): they are Theorem 1 for real scalars and Theorem 2,
+  no convention makes them empty or weaker; he also proved in Lean that the definition used agrees with the definition
+  in the book of Diestel and Uhl. Corrections in the README of the package.

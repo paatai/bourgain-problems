@@ -1836,7 +1836,20 @@ problems:
   paper: Bourgain, GAFA 2000 Visions in Math., Part I (2000)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
+  our_progress: 'No progress on T^2, on unbounded orbits or on rates. A partial result for the
+    one-dimensional case of the PNAS problem, for every power abs(u)^(2q) u with an integer q >= 2:
+    finite growth from small data, sigma > 3; verified (passed hostile audit and blind
+    reconstruction). For i u_t + u_xx = +- abs(u)^(2q) u on the circle and every sigma > 3: for all 0
+    < delta <= 1 <= K there are a trigonometric polynomial u_0 with H^sigma norm at most delta and a
+    time T such that the solution has H^sigma norm at least K at time T. For data of size eps growth
+    by a fixed factor A needs a time of order eps^(-2q) at least, and C eps^(-2q) is enough for
+    suitable data, with C depending on A. For q = 2 there is also a bound for the time that is
+    polynomial in A and 1/delta. The same holds for odd and for even data, and for phi(abs(u)^2) u
+    with phi real analytic near 0, not constant and with first derivative zero at 0 (then q is the
+    order of the first non-zero derivative). Growth on the circle was known for large data (Kuksin
+    1997), for other equations, and for the defocusing powers with q >= 3 in norms of small positive
+    order (Carles and Gassot 2025). Not proved: the range 1 < sigma <= 3, equations with a cubic term,
+    typical data. AI-generated, unrefereed, not checked by a human'
   slug: unbounded-h-s-orbits-true-growth-cubic-nls-t
   pdf: problems/p151-unbounded-h-s-orbits-true-growth-cubic-nls-t/problem.pdf
   solution: ''

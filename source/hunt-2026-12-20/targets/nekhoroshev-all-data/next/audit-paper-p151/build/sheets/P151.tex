@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\providecommand{\E}{\mathbb{E}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\title{Unbounded H$^{s}$ orbits / true growth for cubic NLS on T$^{2}$}
+\author{Curated by Paata Ivanisvili}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+\subsection{Citation}
+\paragraph{Paper.} J. Bourgain, "Problems in Hamiltonian PDE's", Geom. Funct. Anal., Special Volume GAFA 2000, Part I, 32-56, 2000. Link:  \url{https://doi.org/10.1007/978-3-0346-0422-2_2} 
+\paragraph{Location.} Section 5 (periodic boundary conditions), p. 43 (page given by the secondary sources)
+\paragraph{Year.} 2000.
+\paragraph{How the text was read.} secondary sources quoting it (named above)
+\paragraph{Catalog heading.} Bourgain, J., "Problems in Hamiltonian PDE's", Alon, N. (ed.) et al., GAFA 2000. Visions in mathematics---Towards 2000. Proceedings of a meeting, Tel Aviv, Israel, August 25--September 3, 1999. Part I. 32-56 (2000) (zbMATH 1050.35016)
+\paragraph{Link.} \url{https://zbmath.org/?q=an:1050.35016}
+
+\subsection{Verbatim quotation}
+\begin{quote}
+SECONDARY. X. Chen, arXiv:2611.24906 (v3, Nov 2026): "In Section 5 of his survey of Hamiltonian PDE, Bourgain asked whether a solution of the periodic equation with data in $H^s$ can exhibit unbounded Sobolev growth and how fast the growth can be [6, p. 43]." M. Guardia and V. Kaloshin, arXiv:1205.5188: "This is an indication of absence of a polynomial growth and motivated Bourgain [Bou00b] to pose the following question: Are there solutions in dimension 2 or higher with unbounded growth of $H^s$-norm for $s > 1$?"
+\end{quote}
+
+\paragraph{Further quotation.} Source: J. Bourgain, "On the global Cauchy problem for the nonlinear Schr{\"{o}}dinger equation", Proc. Natl. Acad. Sci. USA 99 (2002), 15262--15268. Location: Section~9 "IVP for NLS with Periodic Boundary Conditions", after the theorem on global wellposedness (d = 1, 2, 3).
+\begin{quote}
+"Problem. True growth of Sobolev norms for $s > 1$ ? Remark: Possible powerlike growth in IVP for 1D nonlinear wave equations of the form [formula (9.3) not displayed in the HTML] where $B$ = [formula not displayed] + o(1) is a selfadjoint multiplier. No such examples are known for NLSs."
+\end{quote}
+
+\paragraph{Further quotation.} Sources: X. Chen, "Infinite cascades for the defocusing cubic nonlinear Schr{\"{o}}dinger equation on the square torus", arXiv:2611.24906 (2026, unrefereed), Introduction (first quotation); the paper of Guardia, Hani, Haus, Maspero and Procesi named below, J. Eur. Math. Soc. 25 (2023), 1497--1551 (second quotation). Both refer to Section~5, p.~43, of the paper cited above, which was not read.
+\noindent\emph{These are the words of the sources named here, not Bourgain's own.}
+
+\begin{quote}
+"In Section 5 of his survey of Hamiltonian PDE, Bourgain asked whether a solution of the periodic equation with data in $H^{s}$ can exhibit unbounded Sobolev growth and how fast the growth can be [6, p. 43]."
+  Secondary (M. Guardia, Z. Hani, E. Haus, A. Maspero, M. Procesi, "Strong nonlinear instability and growth of Sobolev norms near quasiperiodic finite-gap tori for the 2D cubic NLS equation", J. Eur. Math. Soc.): "Despite all that, Bourgain's question about solutions exhibiting (1.4) remains open on T d (however a positive answer holds for the cylindrical domain R$\times{}$T d , [HPTV15] )."
+\end{quote}
+
+
+\subsection{Restatement}
+The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
+\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Question.}
+\begin{question}
+Kaloshin, arXiv:1205.5188: "This is an indication of absence of a polynomial growth and motivated Bourgain [Bou00b] to pose the following question: Are there solutions in dimension 2 or higher with unbounded growth of $H^s$-norm for $s > 1$?"
+\end{question}
+\paragraph{Short form recorded in the catalog index.} Growth of Sobolev norms for periodic NLS (cubic defocusing NLS on T$^{2}$): are there solutions with unbounded H$^{s}$ growth, and what is the true growth?
+
+\section{Previous results}
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}; evidence updated on 22~December 2026.
+
+Pointer in the status table: CKSTT 2010; Guardia-Kaloshin JEMS 2015; X. Chen arXiv:2611.24906 (claimed).
+
+\paragraph{Evidence}
+\begin{itemize}
+\item Large finite growth: CKSTT, Invent. Math. 181 (2010); Guardia-Kaloshin, JEMS 17 (2015).
+\item Unbounded orbits on R x T$^{2}$: Hani-Pausader-Tzvetkov-Visciglia, Forum Math. Pi 3 (2015). On \(\mathbb R\times\mathbb T^d\), \(d\ge2\), with a flat metric that satisfies a Diophantine condition (this excludes rectangular tori), small localized solutions stay bounded in \(H^s\) for large \(s\): N.~Camps, G.~Staffilani, Ann. PDE 12 (2026), article 12, arXiv:2404.16817, Theorem~1.3.
+\item X. Chen arXiv:2611.24906 (v3, Nov 2026, unrefereed): "For each finite $s>1$ we construct a solution of the defocusing cubic nonlinear Schr{\"{o}}dinger equation on the square two-torus with initial data in $H^s$ whose $H^s$ norm tends to infinity as $t\to+\infty$. The growth can be arbitrarily slow." Added on 22~December 2026: version~4 (15~December 2026, unrefereed, AI-assisted: the author used ChatGPT for exploring ideas, proof strategies and drafting) states a rate in Theorem~1.3: for every $2<s<\infty$ there is a solution with $\log\|u(t)\|_{H^s}$ comparable to $\sqrt{\log t/\log\log t}$ for all large $t$. The datum may depend on $s$.
+\item Added on 22~December 2026: more is claimed by X. Chen, "Smooth solutions with unbounded Sobolev norms for the defocusing cubic nonlinear Schr\"odinger equation on the square torus", Hexagon 2612.00529v2 (13~December 2026, unrefereed, recorded there as "A mix of human-written and AI-generated"), Theorems 1.1 and 1.2: one $C^\infty$ datum whose $H^s$ norm tends to infinity for every $s>1$, with exponent $s-1$ along a sequence of times. No independent check is known and the claim is not accepted here (see P152).
+\item Added on 22~December 2026, a truncated cubic nonlinearity: Z.~Hani, "Long-time instability and unbounded Sobolev orbits for some periodic nonlinear Schr\"odinger equations", Arch. Ration. Mech. Anal. 211 (2014), 929--964, arXiv:1210.7509 (refereed), Theorem~1.6. If only the interactions with bounded resonance function are kept, then for every $s>1$ there are global solutions on T$^{2}$ with unbounded $H^s$ norm. The full nonlinearity $|u|^2u$ is not covered.
+\item Added on 22~December 2026, focusing sign: X. Chen, "Logarithmic concentration for the focusing cubic Schr\"odinger equation on the two-dimensional torus", arXiv:2610.00241 (September 2026, unrefereed), Theorem~1.1: a $C^\infty$ datum with the mass of the ground state $Q$ whose solution is global and smooth, with $\|u(t)\|_{H^s}\sim\|Q\|_{\dot H^s}(2\log t/L)^s$ for every $s>0$ ($L$ is the period). The solution concentrates at one point. Already its $H^1$ norm grows, which conservation of energy excludes for the defocusing equation.
+\item Added on 22~December 2026, irrational tori (refereed). Finite growth by any factor on $\mathbb{T}^2_{(1,\omega)}$ for almost every $\omega$, $s\neq1$: F.~Giuliani, M.~Guardia, Nonlinear Anal. 220 (2022), 112865, arXiv:2110.15845, Theorem~2.1. Polynomial upper bounds on three-dimensional tori: Y.~Deng, P.~Germain, Int. Math. Res. Not. IMRN 2019, 2919--2950, arXiv:1702.04978, Theorem~1.1 (power between 3 and 5, a better exponent for generic tori than for all tori); Y.~Deng, Comm. Pure Appl. Math. 72 (2019), 801--834, arXiv:1702.05617, Theorem~1.1 (quintic power, small energy, generic tori).
+\item Half-wave analogue: Chen arXiv:2609.24930.
+\end{itemize}
+\paragraph{What remains}
+\begin{itemize}
+\item Refereeing or an independent check of Chen's claims.
+\item Unbounded orbits on irrational tori (only finite growth is recorded above).
+\item The "true growth" part (fast growth rates; see P152).
+\item In dimension one (second quotation above): growth by any finite factor from small data is proved in ``Our progress'' for the quintic equation and for all higher powers on the circle and \(s>3\) (AI-generated, not refereed, not checked by a human). Unbounded orbits, the growth of one fixed solution as \(t\to\infty\), the range \(1<s\le3\), and equations with a cubic term stay open there.
+\end{itemize}
+
+\section{Our progress}
+\textbf{No progress on \(\T^2\), on unbounded orbits or on rates. A partial result for the one-dimensional case of the PNAS problem, for every power \(|u|^{2q}u\) with an integer \(q\ge2\): finite growth from small data, \(\sigma>3\).}
+
+The status of the question on this sheet does not change. The PNAS problem is the second quotation above. In Section~9 of his paper of 2002 Bourgain considers defocusing equations with periodic boundary conditions in dimensions one, two and three. In dimensions one and two the power is arbitrary. He writes: ``Problem. True growth of Sobolev norms for \(s>1\)?'' Then he remarks that powerlike growth is possible for certain nonlinear wave equations in dimension one, which contain a selfadjoint multiplier, and he adds: ``No such examples are known for NLSs.'' Our theorem gives no such example. It gives growth by any prescribed finite factor for the quintic equation and for all higher powers on the circle (22 December 2026).
+
+\emph{Theorem.} Let \(\sigma>3\). Let \(\varphi\) be real-valued and real analytic near \(0\), not constant, with \(\varphi'(0)=0\), and let \(q\ge2\) be the smallest positive integer with \(\varphi^{(q)}(0)\ne0\). The main examples are \(\varphi(y)=\pm y^q\), that is, the equations \(iu_t+u_{xx}=\pm|u|^{2q}u\); for \(q=2\) this is the quintic equation. Consider \(iu_t+u_{xx}=\varphi(|u|^2)u\) on \(\R/2\pi\Z\).
+
+(i) For all \(0<\delta\le1\le K\) there are a trigonometric polynomial \(u_0\) with \(\|u_0\|_{H^\sigma}\le\delta\) and a time \(T>0\) such that the solution with \(u(0)=u_0\) exists on \([0,T]\) and \(\|u(T)\|_{H^\sigma}\ge K\).
+
+(ii) For every \(A>1\) there are \(C,\varepsilon_0>0\), which depend on \(\varphi\), \(\sigma\) and \(A\), such that for every \(0<\varepsilon<\varepsilon_0\) there are a trigonometric polynomial \(u_0\) with \(\|u_0\|_{H^\sigma}\le\varepsilon\) and a time \(0<T\le C\varepsilon^{-2q}\) such that the solution with \(u(0)=u_0\) exists on \([0,T]\) and \(\|u(T)\|_{H^\sigma}\ge A\varepsilon\). The exponent \(2q\) is optimal.
+
+(iii) Let \(q=2\) and \(b=648\sigma/(\sigma-3)\). There is a constant \(C\), which depends only on \(\varphi\) and \(\sigma\), such that for all \(0<\delta\le1\le A\) some trigonometric polynomial \(u_0\) with \(\|u_0\|_{H^\sigma}\le\delta\) has a global solution with \(\|u(T)\|_{H^\sigma}\ge A\delta\) at a time \(T\le CA^b\delta^{-4}\). So the largest \(H^\sigma\) norm that solutions starting in a fixed ball reach up to the time \(T\) grows at least like a very small power of \(T\). The solution depends on \(T\). Nothing follows for one fixed solution as \(t\to\infty\). The constant \(C\) is astronomically large.
+
+In all parts \(u_0\) can be chosen odd, and it can also be chosen even.
+
+\emph{What is not proved.} The theorem gives no solution with an unbounded norm, and no rate at which one solution grows as \(t\to\infty\). For \(q\ge3\) it gives no bound for \(T\) in terms of \(\delta\) and \(K\). It says nothing about \(1<\sigma\le3\), about equations with a cubic term (\(\varphi'(0)\ne0\)), about typical data, and about the cubic equation on \(\T^2\).
+
+\emph{Idea of the proof.} We use resonances of degree six \(M_r+2g_r=M_{r-1}+\alpha_r+\beta_r\), which hold also for the squares of these integers. They form a chain with high modes \(M_0,\dots,M_J\) and low modes \(\alpha_r,\beta_r,g_r\). All low modes have the same amplitude, and they keep almost all of the mass. A much smaller amplitude starts at \(M_0\) and moves along the chain like a free quantum particle on \(\{0,\dots,J\}\). By a virial identity its mean position reaches at least a fixed part of \(J\). For higher powers the same chain is used; \(q-2\) further low modes stand on both sides of each resonance. For \(\sigma>3\) the contribution of the low modes to the norm is small enough. For (iii) the frequencies are integers bounded by a power of \(J\), and the part of the solution outside the chain stays small for the whole time.
+
+\emph{What was known.} In dimension two growth from \(\delta\) to \(K\) is known for all \(s>1\): for the defocusing cubic equation see ``Evidence''; for the defocusing quintic equation E.~Haus, M.~Procesi, Anal. PDE 8 (2015), 883--922; for equations with an analytic nonlinearity, defocusing or focusing, M.~Guardia, E.~Haus, M.~Procesi, Adv. Math. 301 (2016), 615--692 (Theorem~1.4 and Remark~1.5). The last paper reports ``some interesting negative evidence'' for the circle. This evidence concerns a full transfer of energy between modes, which our proof does not use. On the circle, growth by any factor was known for \emph{large} data, for every power: S.~Kuksin, Geom. Funct. Anal. 7 (1997), 338--363 (read only in the abstract), and Handbook of Dynamical Systems 1B (2006), 1087--1133, Theorems 9.1 and 9.3. There the size of the data depends on the factor.
+
+For small data it was known for other equations on the circle: for a specially constructed equation \(-iu_t=-u_{xx}+\Gamma(u)\) (J.~Bourgain, Geom. Funct. Anal. 5 (1995), 105--140, Corollary~2, p.~133), for the cubic half-wave equation (P.~G\'erard, S.~Grellier, Anal. PDE 5 (2012), 1139--1155, Corollary~1), for equations with a potential that depends on \(\delta\) and \(K\) (F.~Giuliani, Discrete Contin. Dyn. Syst. 41 (2021), 5057--5085, Theorem~2.3), and for a quasilinear equation (A.~Maspero, F.~Murgante, Arch. Ration. Mech. Anal. 250 (2026), Paper No.~3, Theorem~1.1). For Szeg\H{o} equations there are even unbounded orbits, see the sheet P122. In norms of low order, growth from small to large values is known also for our equations, within a short time: for all \(s<0\) (R.~Carles, T.~Kappeler, Bull. Soc. Math. France 145 (2017), 623--642; N.~Kishimoto, Commun. Pure Appl. Anal. 18 (2019), 1375--1402), and for \(q\ge3\), the defocusing sign and \(0<s<\frac12-\frac1q\) (R.~Carles, L.~Gassot, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire 42 (2025), 715--753, Theorem~1.2 and Remark~1.3). For the quintic equation B.~Gr\'ebert and L.~Thomann (Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire 29 (2012), 455--477) found an exchange of energy between four modes; the growth is then ``bounded by \(c^s\) for some constant \(c\)''.
+
+As far as we know, the following is new: for a fixed equation \(iu_t+u_{xx}=\varphi(|u|^2)u\) on the circle, growth of a Sobolev norm of order at least \(\frac12\) (here \(\sigma>3\)) by any factor from data that are small in the same norm, and the bounds for the time. We found no earlier result of this kind in the searches that we made (22 December 2026).
+
+\emph{What stays open in dimension one.} A solution with an unbounded \(H^s\) norm, the growth of one fixed solution as \(t\to\infty\), the range \(1<s\le3\), and equations with a cubic term. The cubic equation itself is integrable, and its norms with integer \(s\ge1\) stay bounded.
+
+{\sloppy The proof is written up in the paper ``Arbitrarily large finite growth of high Sobolev norms for nonlinear Schr\"odinger equations without cubic term on the circle'' (31 pages, 2026, \texttt{papers/}\allowbreak\texttt{p151-}\allowbreak\texttt{growth-}\allowbreak\texttt{sobolev-}\allowbreak\texttt{norms-}\allowbreak\texttt{nls-}\allowbreak\texttt{circle.pdf}). It was generated by an AI system (Grok Bot using Grok Build). Other AI agents audited it with the task to refute it, and found no gap: two of them parts (i) and (ii) for \(q=2\), independently of each other, a third one parts (i) and (ii) for all \(q\), and one of the first two part (iii). The first two then checked the text of the paper line by line, each of them a different part, and found no error in the proofs. Three further AI agents proved the theorem again without seeing our proofs: the first one (i) and (ii) for \(q=2\), from the statement and a hint of one sentence; the second one (i) and (ii) for \(q=2\), and (iii), from the statements alone; the third one (i) and (ii) for all \(q\), from the statement alone. The paper is not refereed, and no human has checked the proof.\par}
+
+\bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
+\end{document}

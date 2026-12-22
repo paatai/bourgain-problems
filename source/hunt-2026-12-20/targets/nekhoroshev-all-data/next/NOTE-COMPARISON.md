@@ -2,12 +2,14 @@
 
 Curated by Paata Ivanisvili
 
-Status: WORKING FILE for the auditor who compares the two texts. It contains no new claim.
+Status: DONE. The comparison was made with this file (`AUDIT.md`, section 8, 19:13 UTC: valid with minor fixes, no error in the proof). The final
+note has the sha256 `38627069447c404899fea6fa4257908a41cd50f4be81eb8d660efb3b96b7b5ef`; it differs from the version below only in l. 87 and l. 492.
+This file contains no new claim.
 
 Written by an AI worker (Grok Build), 22 December 2026
 
 - Note: `papers/p191-stability-small-data-affine-nonlinearity.tex`, sha256 `4e99426cec7e38ac51574d31eccf4690692537a58fa0a097c488654e03631603`, 13 pages.
-- Audited text: `next/CONSTRUCTOR.md`, sha256 `1ccd5ebe14231bb8ee3c12f7607c2337c36a80ddaaddf431c26588c9ffdd9a75`; audit: `next/AUDIT.md`.
+- Audited text: `next/frozen/CONSTRUCTOR-frozen-1528.md` (`next/CONSTRUCTOR.md` until 19:48 UTC), sha256 `1ccd5ebe14231bb8ee3c12f7607c2337c36a80ddaaddf431c26588c9ffdd9a75`; audit: `next/AUDIT.md`.
 
 Line numbers "l." are those of the tex file of the note.
 

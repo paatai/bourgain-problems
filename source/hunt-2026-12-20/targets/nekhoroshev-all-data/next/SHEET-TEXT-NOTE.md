@@ -2,17 +2,20 @@
 
 Curated by Paata Ivanisvili
 
-Status: PROPOSAL of texts. No sheet and no status file was changed.
+Status: ENTERED. The coordinator entered part (a) at 18:42 UTC and parts (b) and (c) at 19:24 UTC. Checked by the author at 19:46 and
+19:55 UTC: all eleven texts of part (b) are on the sheet, each exactly once, and the texts of part (c) are in `README.md`,
+`problems.yaml` and `project_status.yaml`. Part (e) is new and is NOT to be entered now.
 
 Written by an AI worker (Grok Build), 22 December 2026
 
 The second note: `papers/p191-stability-small-data-affine-nonlinearity.tex` and `.pdf`, 13 pages, "All small analytic data are stable beyond
 every power of 1/eps only for affine nonlinearities". It proves Theorem 5 below.
 
-**What was checked by whom.** The proof was audited line by line in the longer version `next/CONSTRUCTOR.md` (`next/AUDIT.md`: valid with
+**What was checked by whom.** The proof was audited line by line in the longer version `next/frozen/CONSTRUCTOR-frozen-1528.md` (`next/AUDIT.md`: valid with
 minor fixes, no gap). All parts were proved a second time by another AI agent that saw the statement and a hint of one sentence
-(`next/BLIND-B.md`). The shorter text of the note still has to be compared with the audited version. Please enter the texts of part (b)
-only after this comparison.
+(`next/BLIND-B.md`). The auditor then compared the shorter text of the note with the audited version and read it line by line
+(`next/AUDIT.md`, section 8, 19:13 UTC: valid with minor fixes, no error in the proof). The final note contains his corrections: tex
+sha256 38627069447c404899fea6fa4257908a41cd50f4be81eb8d660efb3b96b7b5ef, 13 pages.
 
 The coordinator entered the sentence of part (a) at 18:42 UTC. The changes of part (b) were then tested again in a copy of this new sheet
 (`problems/p191-bourgain-s-optimal-nekhoroshev-type-stability-ti/problem.tex`, sha256 4f6f2fc2...) and compiled: every old text occurs
@@ -198,3 +201,33 @@ This text contains no apostrophe, so it can stand inside the YAML single quotes.
 - Anything about Sobolev norms, blow-up, growth in L^infinity or H^1, or an energy cascade.
 - "New: stability up to eps^(-2q)" or "new: growth for phi'(0) = 0". Both are easy consequences of known work (Maspero; Grebert and Thomann).
 - "A condition like phi''(0) != 0 is necessary".
+
+## (e) Only if `next/SYMMETRIC.md` passes an audit: odd and even data
+
+`next/SYMMETRIC.md` contains a proof of (B2) and (B3) for odd data and for even data (Dirichlet and Neumann conditions), for every q >= 2.
+Nobody except its author has checked it, and it is not in the note. Until it has passed an audit, the sheet must stay as it is. After that
+two texts change. The statement who checked it, and where the proof is printed, must then be added too.
+
+**1.** Old:
+
+```latex
+For periodic data the condition \(\varphi''(0)\ne0\) can be removed.
+```
+
+New:
+
+```latex
+The condition \(\varphi''(0)\ne0\) can be removed, for periodic data and also for odd data and for even data (Dirichlet and Neumann conditions).
+```
+
+**2.** Old:
+
+```latex
+Odd and even data, if \(\varphi''(0)=0\) and \(\varphi\) is not affine. Nonlocal equations
+```
+
+New:
+
+```latex
+Nonlocal equations
+```
