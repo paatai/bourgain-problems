@@ -553,3 +553,11 @@
   script (lemma21_exact.py). Its unfinished folder targets/sign-converse/audit-eriksson/ is not used and not
   committed. The first task (audit of our own Theorem K, targets/sign-converse/AUDIT.md) was finished before the stop
   and stands. The P028 disk does not change.
+- 2026-12-21 22:33 PT: P026 (Bourgain, Acta Math. 152, p. 40): bc-663f6f6b delivered a complete proof that
+  minimum-norm lifting preserves Rademacher means up to an absolute constant
+  (targets/min-norm-lifting/CONSTRUCTOR.md). The new step is a one-sided inequality for analytic vector functions and
+  the cone R_+^n, with an explicit plurisubharmonic function. I checked every step of Sections 1-6 and ran my own
+  eigenvalue test of the key estimate (60,000 cases, none negative). Hostile audit (bc-c4e16545) and blind
+  reconstruction (bc-d13fa541) started. P010: audit finished (targets/ti-l1-complemented/AUDIT.md): the claims are
+  correct, but known or short corollaries of known results. No disk change; the sheet's literature record gets
+  corrected.

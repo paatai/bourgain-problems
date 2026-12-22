@@ -1,0 +1,28 @@
+-- positive functions w (B_k = 1)
+one-sided dyadic tree 2^i 1[2^-i,2^(1-i))      n=  2 G=  256 M=  127   ratio 1.106
+nested 2^i 1[0,2^-i)                           n=  2 G=  256 M=  127   ratio 1.039
+one-sided dyadic tree 2^i 1[2^-i,2^(1-i))      n=  4 G=  256 M=  127   ratio 1.241
+nested 2^i 1[0,2^-i)                           n=  4 G=  256 M=  127   ratio 1.095
+one-sided dyadic tree 2^i 1[2^-i,2^(1-i))      n=  6 G=  256 M=  127   ratio 1.293
+nested 2^i 1[0,2^-i)                           n=  6 G=  256 M=  127   ratio 1.125
+one-sided dyadic tree 2^i 1[2^-i,2^(1-i))      n=  8 G= 1024 M=  511   ratio 1.314
+nested 2^i 1[0,2^-i)                           n=  8 G= 1024 M=  511   ratio 1.146
+one-sided dyadic tree 2^i 1[2^-i,2^(1-i))      n= 10 G= 4096 M= 2047   ratio 1.323
+nested 2^i 1[0,2^-i)                           n= 10 G= 4096 M= 2047   ratio 1.160
+indicators of n consecutive arcs               n=  4 G= 1024 M=  511   ratio 1.298
+logarithmic bumps (l^infinity counterexample)  n=  4 G= 1024 M=  511   ratio 1.010
+indicators of n consecutive arcs               n= 16 G= 1024 M=  511   ratio 1.424
+logarithmic bumps (l^infinity counterexample)  n= 16 G= 1024 M=  511   ratio 1.042
+indicators of n consecutive arcs               n= 64 G= 1024 M=  511   ratio 1.459
+logarithmic bumps (l^infinity counterexample)  n= 64 G= 1024 M=  511   ratio 1.060
+random positive step functions                 n=  4 G= 1024            worst ratio of 6: 1.038
+random positive step functions                 n=  8 G= 1024            worst ratio of 6: 1.111
+random positive step functions                 n= 16 G= 1024            worst ratio of 6: 1.166
+random positive step functions                 n= 32 G= 1024            worst ratio of 6: 1.217
+-- general minimal lifts f_k = w_k conj(B_k)
+random w_k conj(B_k)                           n=  2 G= 1024            worst ratio of 6: 1.015
+random w_k conj(B_k)                           n=  4 G= 1024            worst ratio of 6: 1.125
+random w_k conj(B_k)                           n=  8 G= 1024            worst ratio of 6: 1.071
+random w_k conj(B_k)                           n= 16 G= 1024            worst ratio of 6: 1.145
+random w_k conj(B_k)                           n= 32 G= 1024            worst ratio of 6: 1.185
+-- control: f_1 = 1, f_2 = conj(z), sum over signs (Section 0.4): 4/pi = 1.2732, 5/4

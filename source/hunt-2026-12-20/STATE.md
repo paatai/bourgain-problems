@@ -47,6 +47,11 @@ FINISHED
 - P022 blind bc-b504fc0a -> targets/h-infinity-alpha/BLIND.md: RECONSTRUCTED (two proofs; also: log n is the right order
   for this example). Audit bc-40a630ae still running.
 - P371 general case bc-0484b80f -> targets/strong-elton/CONSTRUCTOR2.md: SOLVED CLAIM (negative for every gamma < 1).
+- P010 audit bc-ceff18eb -> targets/ti-l1-complemented/AUDIT.md (06:30 UTC): VALID WITH MINOR FIXES, but Theorems 1 and 8 are
+  known and the rest are short corollaries of known results. Decision: NO half disk, P010 stays red; sheet text only
+  (AUDIT.md 6.3 lists what the literature record misses).
+- P026 constructor bc-663f6f6b -> targets/min-norm-lifting/CONSTRUCTOR.md (06:30 UTC): SOLVED CLAIM, answer YES up to an
+  absolute constant. The coordinator checked every step of Sections 1-6 (06:40 UTC): no error found.
 RUNNING
 - P371 audit (general case)     bc-64eaeadc-5826-5e79-816d-c26c7e507efa -> targets/strong-elton/AUDIT2.md
 - X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md; asked to write the P210 claim to
@@ -54,9 +59,10 @@ RUNNING
 - X4 unclear-problem sources bc-274ded1c-d75f-5a00-b447-535a78002aa7 -> lit/X4.md
 - P370: bc-69071bb6-db3c-5041-ab00-81d5407abd74 now HOSTILE AUDITOR of Eriksson's P370 paper
   (ARR-2026-2BW50K12FP9PRBJT, negative answer to BL 10.4) -> targets/ons-p370/AUDIT-eriksson.md
-- P010 audit                bc-ceff18eb-c6c2-5cd8-a9e1-f8b1e81641a5 -> targets/ti-l1-complemented/AUDIT.md
 - P022 audit                bc-40a630ae-5225-5642-8bf6-e3d28059c958 -> targets/h-infinity-alpha/AUDIT.md
-- P026 constructor          bc-663f6f6b-c1d9-5dec-9972-d54f92d41030 -> targets/min-norm-lifting/ (hints sent)
+- P026 audit                    bc-c4e16545-4bbf-5cea-97f1-38188bf929d3 -> targets/min-norm-lifting/AUDIT.md
+- P026 blind (cloud)            bc-d13fa541-4f5d-55a6-92f2-631ef13812ba -> BLIND.md in its final message (statements: the
+  one-sided inequality with the cone R_+^n, and Bourgain's question itself)
 - P027 constructor          bc-ac320e5b-82db-5d5b-bf22-59c2616a4e96 -> targets/disc-algebra-extension/
 - P032 constructor          bc-538e1b06-446b-5883-a4b5-48a6a21bd372 -> targets/u-dual-gt/
 - Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
@@ -97,7 +103,11 @@ RUNNING
 - P130: lead only (arXiv:2610.22072v4, 20 Dec); overlaps with the stopped sweep X1, so no second reader, no status change.
 - X2 text updates (NEW PARTIAL and SHEET ERROR entries of lit/X2.md): a helper applies them when X2.md is complete.
 - P022: if audit and blind pass: green.
-- P010, P371 (L_1 case): half or text only, after audit; P028 sheet + note correction (KL false).
+- P026: if audit and blind pass: GREEN (paper needed). Sheet: the question is at the end of Section 4, p. 40, not Section 3;
+  status UNCLEAR -> SOLVED (by the hunt). Before calling it new: two Handbook chapters (Kislyakov; Gamelin-Kislyakov).
+- P010: red; correct the sheet from AUDIT.md 6.3 (Dor 1975 as quoted by Bourgain p. 133; Orsay 81-08 exp. 6 Thm IV.1 and
+  Lefevre-Li 2001; Host-Mela-Parreau 1986; Speckhofer arXiv:2609.16735; problem restated as open in 1981 and 1989).
+- P371 (L_1 case): text only; P028 sheet + note correction (KL false).
 - P161 yellow; P225, P256 sheet text (P225 OPEN -> PARTIALLY SOLVED if the label rule allows).
 - Assembly backlog (sheet text only): see "Assembly notes" and "Sheet updates to make at assembly" below.
 

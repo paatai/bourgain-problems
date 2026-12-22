@@ -1,0 +1,12 @@
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/check_levi_v2.py:124: RuntimeWarning: invalid value encountered in divide
+  return v / np.linalg.norm(v)
+d dbar phi - (4-3cos)/4      = 0
+|d phi|^2 - r^2(1-c)(5-3c)/4 = 0
+closed Levi formulas vs circle averages, max relative deviation: 4.79e-06
+all margins below must be >= 0 (up to rounding):
+   alpha  -6.66134e-16
+   E      0.1
+   LA     -9.99201e-16
+   LG     0.89973
+   P      0.274813
+largest ratio L[E^{1/2}] / L[(A+delta)^{1/2}] seen on the sample: 17.548  (the proof uses 4000)
