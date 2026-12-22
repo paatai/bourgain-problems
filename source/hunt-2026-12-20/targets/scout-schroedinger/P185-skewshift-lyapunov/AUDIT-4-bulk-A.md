@@ -23,7 +23,7 @@ On the scale of the protocol: **VALID WITH MINOR FIXES**. I found no gap and no 
 
 1. Section 1 says that at \(E=0\) "the exponent does tend to 0 in this regime". In the regime of Theorem D this is wrong or empty (F1).
 2. The physics papers that predicted exactly this value and this mechanism in 1988 are not cited: Griniasty–Fishman and Thouless (F2).
-3. \(A_0\) is not computed. The proof as written gives about \(10^9\). The numerics of Section 7 are at \(A=3\) to \(12\), so they do not illustrate the proved range (F3). This can be cured: Section 7 of this report contains a direct replacement of Lemma 3 with \(A_0=70\) and an error of at most \(63/A^2\). That section is my own work and **has not been checked by anybody else**.
+3. \(A_0\) is not computed. The proof as written gives about \(10^9\). The numerics of its Section 7 are at \(A=4\) to \(12\), so they do not illustrate the proved range (F3). This can be cured: Section 7 of this report contains a direct replacement of Lemma 3 with \(A_0=70\) and an error of at most \(63/A^2\). That section is my own work and **has not been checked by anybody else**.
 
 ## 1. Claim as stated
 
@@ -102,11 +102,11 @@ All programs of my own are independent of `bulk/`. The orbits use exact phases m
 
 This is the claimed behaviour \(C_1/T+C_{1,T}\sqrt\varepsilon\). For 1/3 and 2/5 the error is still large at \(\varepsilon=10^{-6}\).
 
-**4.3 Lemma 2** (`predict2.py`). \(|a_T|e^{-s^2/8}=1.000000\pm10^{-6}\) for \(s=3,5,8\) and \(T\ge60\), after removing the boundary terms of first order.
+**4.3 Lemma 2** (`predict2.py`). \(|a_T|e^{-s^2/8}=1.000000\pm2\cdot10^{-6}\) for \(s=3,5,8\) and \(T\ge60\), after removing the boundary terms of first order.
 
 **4.4 (2.6) directly** (`lemma4.py`, `lemma4b.py`). \(|f_1|\) from exact cell matrices was compared with the prediction with *one* constant \(\kappa_1\) for all residues of \(K\) mod \(q\) (\(q=3,5\)), no fitted constant. The ratio is between \(0.91\) and \(1.10\) at \(\varepsilon=10^{-7}\) and tends to 1.
 
-**4.5 Lemmas 3 and 4** (`lemma3.py`, `lemma4_small_eps.py`). On the best line in \([\frac14,\frac12]\) the minimum of \(|f_1|\) is at least \(0.16\) for \(s=2\) to \(10\) and at least \(0.85\) for \(s\ge20\). So Lemma 3 is far from sharp. The cone condition with exact cell matrices holds with constant \(\ge0.40\) (needed \(0.1\)). The growth constant is \(\ge0.10\) for \(\varepsilon\le10^{-8}\) (needed \(0.025\)); at \(\varepsilon=10^{-6}\) it is only \(0.006\) for 1/3 and 2/5, which is the slow error of Lemma 1.
+**4.5 Lemmas 3 and 4** (`lemma3.py`, `lemma4_small_eps.py`). On the best line in \([\frac14,\frac12]\) the minimum of \(|f_1|\) is at least \(0.16\) for \(s=2\) to \(10\) and at least \(0.85\) for \(s\ge20\). So Lemma 3 is far from sharp. The cone condition with exact cell matrices holds with constant \(\ge0.39\) (needed \(0.1\)). The growth constant is \(\ge0.10\) for \(\varepsilon\le10^{-8}\) (needed \(0.025\)); at \(\varepsilon=10^{-6}\) it is only \(0.006\) for 1/3 and 2/5, which is the slow error of Lemma 1.
 
 **4.6 Section 5** (`convexity.py`). \(\ell\mathcal L(\tau)\) for \(17\) values \(\tau\in[0,1]\), \(q=1,2,3\): it agrees with \(\frac{s^2}4+\operatorname{mean}_\Gamma\log|f_1(\Gamma+i\tau)|+2\tau+\log|\kappa_1|\) within \(0.07,0.14,0.07\), without a fitted constant. The slopes are \(3,4,5,6\) as predicted.
 
@@ -122,11 +122,19 @@ This is the claimed behaviour \(C_1/T+C_{1,T}\sqrt\varepsilon\). For 1/3 and 2/5
 | same, \(\lvert E\rvert\le1.95\) | 81 | .829 to 1.078 | .032 | .011 |
 | `place9c.py`, \(\varepsilon=10^{-6}\) | 90 | .949 to 1.084 | .023 | .006 |
 
-(\(q=1,2,3\) and \(A=6,8,12\), ten random energies each. At \(\varepsilon=10^{-6}\) the rms of \(L/L_*-1\) is \(.035,.019,.009\) for \(A=6,8,12\).) The large deviations occur where \(s\sqrt{q\varepsilon}\) is not small, that is near \(E=\pm2\). They disappear when \(\varepsilon\to0\) (`place9_limit.py`): for \(q=1\), \(\varrho=0.05\), \(A=12\), \(s=38\) the ratio is \(.553,1.225,1.024(18),1.024(62)\) at \(\varepsilon=10^{-4},\dots,10^{-7}\). So the theorem is confirmed, and \(\varepsilon_0\) really depends strongly on \(\rho\), \(q\) and \(A\).
+(\(q=1,2,3\) and \(A=6,8,12\), ten random energies each. At \(\varepsilon=10^{-6}\) the rms of \(L/L_*-1\) is \(.035,.019,.009\) for \(A=6,8,12\).) The large deviations occur near \(E=\pm2\). They disappear when \(\varepsilon\to0\) (`place9_limit.py`): for \(q=1\), \(\varrho=0.05\), \(A=12\), \(s=38\) the ratio is \(.553,1.225,1.024(18),1.024(62)\) at \(\varepsilon=10^{-4},\dots,10^{-7}\).
+
+*What controls \(\varepsilon_0\)* (`scaling.py`, all 291 energies). The deviation of \(\ell L\) from the prediction is governed by the number \(X=s^2\sqrt{q\varepsilon}=\frac{A\lambda}{4-E^2}\). This is the size of the resonances of second order, that is of the terms \(\sigma'=\sigma\) in Step 3 of Lemma 1.
+
+| \(X\) | below .03 | .03–.06 | .06–.12 | .12–.25 | .25–.5 | .5–1 | 1–2 | 2–4 | above 4 |
+|---|---|---|---|---|---|---|---|---|---|
+| rms of \(\ell(L-\)prediction) | .03 | .05 | .06 | .08 | .22 | .48 | 1.9 | 9.1 | 176 |
+
+(`bigA.py` is included. Where my program for the prediction overflows, I used \(\frac{s^2}4\).) So the theorem is confirmed, the error of Lemma 1 has the right form, and \(\varepsilon_0\) must be small compared with \((4-E^2)^2/(qA^4)\). For the energies next to \(\pm2\) this is of order \(\rho^4/(q^5A_1^4)\) (numerical evidence, not a proof). In the regime \(X\ge1\) the conclusion can fail badly (ratio \(.147\)).
 
 *Near an excluded energy* (`place9_excluded.py`, \(A=8\), \(\varepsilon=10^{-5}\)). The ratio is not near 1 there, in a zone whose width is some multiples of \(\sqrt{q\varepsilon}\). So the exclusion is necessary.
 
-| \(q\), energy | \(\|2q\kappa/\pi\|=0\) | \(10^{-3}\) | \(3\cdot10^{-3}\) | \(5\cdot10^{-3}\) | \(2\cdot10^{-2}\) | \(5\cdot10^{-2}\) |
+| \(q\), energy | \(\lVert2q\kappa/\pi\rVert=0\) | \(10^{-3}\) | \(3\cdot10^{-3}\) | \(5\cdot10^{-3}\) | \(2\cdot10^{-2}\) | \(5\cdot10^{-2}\) |
 |---|---|---|---|---|---|---|
 | 1, \(E=0\) | .51 | .57 | .87 | 1.17 | 1.00 | 1.02 |
 | 2, \(E=0\) | 6.80 | 3.65 | 2.14 | 1.35 | .92 | .97 |
@@ -137,7 +145,7 @@ This is the claimed behaviour \(C_1/T+C_{1,T}\sqrt\varepsilon\). For 1/3 and 2/5
 
 *Inside the range of Section 7* (`bigA.py`): \(A=70\) and \(A=110\), see 7.8.
 
-*Other checks.* \(\alpha=\frac pq-\varepsilon\) and \(-E\) agree with 2.1. Rational \(\alpha=10^{-5}\) with fixed \(x\) (three \(x\), three energies): agreement with the prediction within \(0.4\) percent.
+*Other checks.* \(E\to-E\) (\(q=1,3,5\)) and \(\alpha\to-\alpha\) (\(q=1\)) leave the numerical value unchanged within the error bars, as 2.1 says. Rational \(\alpha=10^{-5}\) with fixed \(x\) (three \(x\), three energies): agreement with the prediction within \(0.5\) percent, so the remark on rational \(\alpha\) in Section 7, item 4 is right.
 
 **4.8 Programs of the author.** `ltau` (\(A=4,6\)), `cell.py`, `special` (\(q=1\), \(A=5\)) were run again: identical output (`audit-bulk/A/rerun/`). The numbers in Section 7 of the object agree with the output files, except for F5.
 
@@ -146,13 +154,14 @@ This is the claimed behaviour \(C_1/T+C_{1,T}\sqrt\varepsilon\). For 1/3 and 2/5
 **Read by me.**
 
 - R. Han, W. Schlag, arXiv:2309.03423 (Adv. Math. 490 (2026)), Theorem 1.7 with its remark and part of the proof: for \(p/q\) with \(q\ge3\) there is \(\lambda_0(p/q)>0\) such that the exponent of \(2\lambda\cos2\pi(x+ny+n(n-1)\frac pq)\), averaged over \(x\) for fixed Diophantine \(y\), vanishes on the spectrum for \(0<|\lambda|<\lambda_0\). **Consistent** with Theorem D: in the notation of the object \(\alpha=\frac{2p}q\) and the coupling is \(2\lambda\). Theorem D at \(\alpha=\frac1Q\) gives \(L>0\) at spectral energies for couplings \(A_0Q^{-1/2}\le\lambda\le A_1Q^{-1/2}\), \(Q\) large. So it only bounds \(\lambda_0(\frac1Q)\) from above. The remark of Han and Schlag names Bourgain's suggestion of positivity at small \(\lambda\) for the average over both phases.
-- H. Krüger, *On positive Lyapunov exponent for the skew-shift potential* (preprint 2010, unpublished), Introduction and Section 3: \(L\ge\gamma_0\lambda^2\) for \(0<\alpha<\alpha_0(\lambda)\), outside a set of energies of measure \(\le\tau\). From his Section 3, \(\alpha_0(\lambda)\) is of order \(\lambda^4\) (\(\lambda^2/\log^2\lambda\) with his remark). So his range and \(\alpha\asymp\lambda^2\) are essentially disjoint.
+- H. Krüger, *On positive Lyapunov exponent for the skew-shift potential* (preprint 2010, unpublished), Introduction and Section 3: \(L\ge\gamma_0\lambda^2\) for \(0<\alpha<\alpha_0(\lambda)\), outside a set of energies of measure \(\le\tau\). From his Section 3, \(\alpha_0(\lambda)\) is of order \(\lambda^4\) (\(\lambda^2/\log^2\lambda\) with his remark; the inverse is printed there, an obvious slip). So his range and \(\alpha\asymp\lambda^2\) are essentially disjoint.
 - H. Krüger, *Asymptotic of gaps at small coupling and applications to the skew-shift Schrödinger operator*, DCDS Suppl. 2011, 874–880: energies near \(2\cos\frac{\pi l}p\), small \(\lambda\) depending on \(p\). These are excluded energies of Theorem D. No overlap.
 - H. Krüger, arXiv:0905.1791, Theorem 2.6 (quotation of Bourgain's LNM result) and the result for skew-shifts on \(\mathbb T^K\) with large \(K\).
 - R. Han, M. Lemm, W. Schlag, arXiv:1807.00233 (J. Spectr. Theory 10 (2020)): perturbative upper bound at \(E=0\), consistent with Figotin–Pastur; and arXiv:1803.02034 (conditional).
 - M. Griniasty, S. Fishman, PRL 60 (1988) 1334–1337 (machine text of the full letter): for \(V_n=\lambda\cos(\pi\alpha|n|^\nu)\) second order perturbation theory gives \(\gamma=\frac{\lambda^2}{16\sin^2\theta}\) for \(\nu>1\), \(E=2\cos\theta\) (their equations (4) and (10)). For \(\nu=2\) this is exactly \(L_*(E)\). No theorem; perturbation theory and numerics.
 - D. J. Thouless, PRL 61 (1988) 2141 (abstract): "Away from the band center, localization is produced by local regions in which the Bragg condition allows backward scattering, and the result agrees with that obtained from perturbation theory", with a different behaviour at the band centre. This is the mechanism of the proof.
-- C. Wang, Commun. Math. Res. (2026), abstract; J. Bourgain, LNM 1745 (2000), first two pages.
+- C. Wang, Commun. Math. Res. (2026), doi 10.4208/cmr.2026-0041, abstract: positivity and localization for all \(\lambda>0\), but only for energies in an interval at the upper edge, \([\lambda\|f\|_\infty+2-\frac{\delta_f}2,\lambda\|f\|_\infty+2]\), outside a small set. No overlap with Theorem D.
+- J. Bourgain, LNM 1745 (2000), first two pages: positivity for small \(\lambda\) at most energies.
 
 **Not read:** the full texts of Bourgain, LNM 1745, and J. Anal. Math. 87 (2002), of Wang and of Thouless.
 
@@ -164,7 +173,7 @@ This is the claimed behaviour \(C_1/T+C_{1,T}\sqrt\varepsilon\). For 1/3 and 2/5
 
 - **F1 (Section 1, "What is not claimed").** "in particular at \(E=0\), where the exponent does tend to 0 in this regime" is wrong for the regime of Theorem D. There \(A\) is bounded and \(\varepsilon\to0\), and numerically \(L(0)/L_*(0)\) tends to a positive number that depends on \(A\) (\(q\) odd). `CONSTRUCTOR.md` is about fixed \(\lambda\) and \(\alpha\to p/q\), that is \(A\to\infty\). Suggested: "in particular at \(E=0\). The behaviour there is different: for fixed small \(\lambda\) and \(\alpha\to p/q\), \(q\) odd, the exponent tends to 0 (`CONSTRUCTOR.md`), while \(L_*(0)=\frac{\lambda^2}{16}\)." Section 7, item 3 is right.
 - **F2 (Section 8).** Add Griniasty–Fishman 1988 and Thouless 1988 (prediction of the value and of the mechanism), Han–Lemm–Schlag (arXiv:1807.00233 and 1803.02034), Krüger 2011 (energies near \(2\cos\frac{\pi l}p\)). Say clearly that the value \(L_*\) was predicted in 1988 and that the theorem is a proof in a special range of parameters. On the sheet Bourgain himself refers to the work of Fishman and coauthors.
-- **F3 (Theorem D and Section 7).** Say that \(A_0\) is not computed, that the proof as written gives a very large number (about \(10^9\)), and that the numerics at \(A=5\) to \(12\) test the mechanism, not the range of the theorem. Mention also the runs with \(A=3\) in `special.out` (\(L/L_*\) from \(.47\) to \(1.49\)) and the runs with \(q=3,5\). This fix changes if Section 7 of this report is confirmed and used.
+- **F3 (Theorem D and Section 7).** Say that \(A_0\) is not computed, that the proof as written gives a very large number (about \(10^9\)), and that the numerics at \(A=4\) to \(12\) test the mechanism, not the range of the theorem. Mention also the runs with \(A=3\) in `special.out` (\(L/L_*\) from \(.47\) to \(1.49\)) and the runs with \(q=3,5\). This fix changes if Section 7 of this report is confirmed and used.
 - **F4 (Section 7, item 4).** Give the normalization of Han and Schlag (\(\alpha=2p/q\), coupling \(2\lambda\), average over one phase only, the other one fixed and Diophantine). The comparison is right, because Theorem D holds for every fixed \(x\) when \(\alpha\) is rational.
 - **F5 (Section 7, item 1(i)).** `cell.out` uses \(\varepsilon=2\cdot10^{-4}\) for \(q=1\) (text: \(10^{-5}\) to \(10^{-4}\)), and the largest spread is \(9.5\) percent (text: 9).
 - **F6 (Section 8, optional).** Krüger's \(\alpha_0(\lambda)\) is of order \(\lambda^4\), or \(\lambda^2/\log^2\lambda\) with his remark. So the range \(\alpha\asymp\lambda^2\) is new also for most energies.
@@ -212,7 +221,7 @@ D=2B\sin w+2\tau+\iota,\qquad\theta=2s'\cosh\tau\cos w-2w+\beta .
 \]
 Then
 \[
-|f_1(\Gamma+i\tau)|^2=e^{-2\tau-\iota}\,(2\cosh D+2\cos\theta). \tag{7.5}
+|f_1(\Gamma+i\tau)|^2=|\kappa_1|\,e^{-2\tau}\,(2\cosh D+2\cos\theta)=e^{-2\tau-\iota}\,(2\cosh D+2\cos\theta). \tag{7.5}
 \]
 
 *Proof.* \(i\zeta(z)=is'(\cos w\cosh\tau-i\sin w\sinh\tau)=B\sin w+is'\cosh\tau\cos w\). So \(f_1=P+Q\) with \(|P|=e^{B\sin w}\), \(|Q|=e^{-\iota-2\tau-B\sin w}\) and \(\arg P-\arg Q\equiv2s'\cosh\tau\cos w-\arg\kappa_1-2\Gamma=\theta\), because \(2\Gamma=2w-2\phi_0\). Hence \(|P||Q|=e^{-2\tau-\iota}\), \(|P|/|Q|=e^D\), and \(|P+Q|^2=|P||Q|(e^D+e^{-D}+2\cos\theta)\). \(\square\)
@@ -338,18 +347,32 @@ Together with \(\ell L(E)\le\frac{s^2}4+1.397\) from (7.10), \(\ell L_*=\frac{s^
 
 ### 7.7 What changes in the text if the author uses it
 
-- Theorem D: "one can take \(A_0=70\)", error \(63/A^2\) in place of \(C_0\frac{\log A}A\). In the introduction "\(\frac1\ell(\frac{s^2}4-O(s\log s))\)" becomes "\(\frac1\ell(\frac{s^2}4-O(1))\)" (with heights of order \(s^{-1/2}\)).
+- Theorem D: "one can take \(A_0=70\)", error \(63/A^2\) in place of \(C_0\frac{\log A}A\). In the introduction "rate \(\frac1\ell(\frac{s^2}4-O(s\log s))\)" becomes "rate \(\frac1\ell(\frac{s^2}4-O(1))\)". In the second version the heights are of order \(s^{-1/2}\), and the average over \(y\) replaces the uniform rate.
 - Corollary E (a): \(L\ge0.98\,L_*\ge\frac{\lambda^2}{17}\) for \(\alpha\in[\frac{\lambda^2}{A_1^2},\frac{\lambda^2}{4900}]\). (c): the error is at most \(\frac{252}{n^2}\).
 - F3 becomes: "\(\varepsilon_0\) is not computed".
 - With the second version Lemma 4 of the object is not needed any more (Step 1 replaces it).
 
 ### 7.8 Numerical tests of this section
 
-- `explicit_iv.py`: every constant above in interval arithmetic, 46 inequalities, all true.
-- `explicit_mc.py`: (7.5) at 6000 random points, relative error \(2\cdot10^{-14}\). Lemma 3′ with \(\tau\) from the rule (7.7), 6300 random \((s',\phi_0,\kappa_1)\) with \(33\le s'\le3000\): \(\tau\) always exists; \(\min|f_1|\ge0.857\) in (a) (proved \(0.6\)) and \(\ge0.899\) in (b) (proved \(0.5\)); (7.6) and Step 2 hold in all cases. Step 1: products of 400 matrices \(T_K\) with random phases, \(s=5\) to \(36.5\): the logarithm of the norm agrees with \(\sum(2\log|a|+\log|f_1|+\log|p_K|)\) per cell up to \(10^{-3}\) (\(s=5\)), \(10^{-7}\) (\(s=8\)), \(10^{-14}\) (\(s\ge12\)).
-- `bigA.py`, `bigA_dev.py`: the exponent of the original operator for \(A=70\) and \(A=110\), inside the range of Theorem D′. Allowed for \(\varepsilon\to0\): \(\ell L-\frac{s^2}4\in[-3.88,1.40]\).
+- `explicit_iv.py`: the constants above in interval arithmetic, 53 inequalities, all true.
+- `explicit_mc.py`: (7.5) at 6000 random points, relative error \(2\cdot10^{-14}\). Lemma 3′ with \(\tau\) from the rule (7.7), 6300 random \((s',\phi_0,\kappa_1)\) with \(33\le s'\le3000\): \(\tau\) always exists; \(\min|f_1|\ge0.857\) in (a) (proved \(0.6\)) and \(\ge0.899\) in (b) (proved \(0.5\)); (7.6) (up to rounding for large \(|D|\)) and Step 2 hold in all cases. Step 1: products of 400 matrices \(T_K\) with random phases, \(s=5\) to \(36.5\): the logarithm of the norm agrees with \(\sum(2\log|a|+\log|f_1|+\log|p_K|)\) per cell up to \(2\cdot10^{-3}\) (\(s=5\)), \(10^{-7}\) (\(s=8\)), \(10^{-13}\) (\(s\ge12\)).
+- `bigA.py`, `bigA_dev.py`, `bigA_dev2.py`: the exponent of the original operator for \(A=70\) and \(A=110\), inside the range of Theorem D′. Allowed for \(\varepsilon\to0\): \(\ell L-\frac{s^2}4\in[-3.88,1.40]\).
 
-BIGA_TABLE
+  Table: \(\ell L-\frac{s^2}4\) (standard error).
+
+| \(p/q\), \(h\), \(\varrho\) | \(E\) | \(A=70\), \(\varepsilon=10^{-7}\) | \(A=70\), \(\varepsilon=10^{-8}\) | \(A=110\), \(\varepsilon=10^{-8}\) |
+|---|---|---|---|---|
+| 0/1, 0, .25 | 1.414 | +.09 (.05) | +.04 (.07) | −.18 (.13) |
+| 0/1, 0, .35 | .908 | +.25 (.05) | +.02 (.13) | −.06 (.11) |
+| 0/1, 0, .45 | .313 | +.14 (.04) | +.05 (.11) | +.11 (.10) |
+| 1/2, 1, .20 | −.618 | +.00 (.06) | −.00 (.11) | −.23 (.11) |
+| 1/2, 0, .40 | 1.618 | +.40 (.06) | +.35 (.07) | +.86 (.09) |
+| 1/3, 1, .20 | .618 | +.04 (.06) | +.02 (.09) | +.06 (.14) |
+| 2/3, 1, .33 | .354 | −.19 (.06) | +.08 (.08) | +.22 (.12) |
+
+  All 21 values lie in the allowed interval. \(L/L_*\) is between \(.9994\) and \(1.0007\); (7.1) allows \([.9871,1.0047]\) for \(A=70\) and \([.9948,1.0019]\) for \(A=110\). The sharper prediction of 4.7 is at most \(.08\) in modulus here (my program for it overflows for \(s>75\)). The line \(1/2,0,.40\) deviates from it significantly, because \(X=s^2\sqrt{q\varepsilon}\) is not small there. The deviation disappears with \(X\): for \(A=70\) it is \(+8.5\), \(+.3\), \(+.6\), \(+.35\), \(-.03\,(.11)\) at \(\varepsilon=10^{-6},10^{-7},3\cdot10^{-8},10^{-8},10^{-9}\), that is \(X=5.0,1.6,.87,.50,.16\). (The first value is outside the allowed interval. This is no contradiction: \(\varepsilon\) is not small enough.)
+- `bigA_tau.py`, `bigA_tau2.py`: Steps 1 and 3 for the original operator at complex phase, \(A=70\), \(q=1,2,3,5\), heights \(0,\tau,2\tau\) with \(\tau\) from (7.7). (Average over 16 equidistant \(y\) at fixed \(x\), 8 to 20 cells.) \(\ell\mathcal L\) is always below the upper bound (7.12). It differs from the right side of Step 1, \(2\log|a|+m(\tau)+2\tau\), by at most \(.24\) at \(X=.27\) to \(.41\), with both signs. (So for such \(\varepsilon\) it can be a little below the lower bound of Step 1, which is a limit statement.) For \(q=1\) the difference is \(-.06,+.22,-.09,+.007\,(.014),-.012\,(.007)\) at \(\varepsilon=3\cdot10^{-7},10^{-7},3\cdot10^{-8},10^{-8},3\cdot10^{-9}\). So Step 1 is sharp.
+- *Labels in my programs:* the comments in `explicit_iv.py` and `explicit_mc.py` use an older numbering. Their (7.2), (7.3), (7.6) are (7.5), (7.6), (7.9)/(7.12) here.
 
 ### 7.9 Points for the check by auditor B
 
@@ -364,13 +387,15 @@ BIGA_TABLE
 
 If the upper bound (7.12) and the bound at \(\tau=0\) are replaced by the exact growth as in Step 1, one should get \(\ell L(E)=\frac{s^2}4+\frac1{2\pi}\int_0^{2\pi}\log|f_1(\Gamma)|d\Gamma+o(1)\), where the integral is \(O(s^{-1/2})\) and oscillates. Then the true size of the error is \(A^{-5/2}\). This is the prediction that agrees with the numerics in 4.7. I have not written a proof.
 
+\(A_0=70\) is not optimal. It comes from \(s'\ge33\), which makes the interval of heights long enough for (7.7). With larger heights the same method should give a smaller \(A_0\). I have not carried this out.
+
 ## 8. Label and public sentences
 
 **Label.** "Partial progress (audited, not independently reconstructed)." If audit B is also positive, one may add "two hostile audits by AI agents". It must be said that no human has checked it. Not "solved", not "verified".
 
 **Accepted public sentence** (with the present proof):
 
-> There is an absolute constant \(A_0\) (not computed) with the following property. Let \(p/q\) be a reduced fraction, \(0<\rho\le\frac14\) and \(A_1\ge A_0\). If \(\alpha\) is close enough to \(p/q\) (depending on \(q,\rho,A_1\)) and \(\lambda=A\sqrt{q|\alpha-p/q|}\) with \(A_0\le A\le A_1\), then \(L(E)=\bigl(1+O(\frac{\log A}A)\bigr)\frac{\lambda^2}{4(4-E^2)}>0\) at every energy \(E=2\cos\kappa\) with \(\|2q\kappa/\pi\|\ge\rho\). For \(q=1\) this means: for every small \(\lambda\) and every \(\alpha\in[\lambda^2/A_1^2,\lambda^2/A_0^2]\) the exponent is positive on all of \([-2,2]\) except three short explicit intervals at \(-2\), \(0\) and \(2\). The pairs \((\alpha,\lambda)\) are special. Nothing is claimed for a typical fixed frequency at arbitrarily small couplings, for the excluded energies, or for localization. The question stays open.
+> There is an absolute constant \(A_0\) (not computed) with the following property. Let \(p/q\) be a reduced fraction, \(0<\rho\le\frac14\) and \(A_1\ge A_0\). If \(\alpha\) is close enough to \(p/q\) (depending on \(q,\rho,A_1\)) and \(\lambda=A\sqrt{q|\alpha-p/q|}\) with \(A_0\le A\le A_1\), then \(L(E)=\bigl(1+O(\frac{\log A}A)\bigr)\frac{\lambda^2}{4(4-E^2)}>0\) at every energy \(E=2\cos\kappa\) with \(\|2q\kappa/\pi\|\ge\rho\). For \(q=1\) this means: for every \(0<\lambda\le\lambda_0(\rho,A_1)\) and every \(\alpha\in[\lambda^2/A_1^2,\lambda^2/A_0^2]\) the exponent is positive on all of \([-2,2]\) except three explicit intervals at \(-2\), \(0\) and \(2\) of total length at most \(4\pi\rho\). The pairs \((\alpha,\lambda)\) are special. Nothing is claimed for a typical fixed frequency at arbitrarily small couplings, for the excluded energies, or for localization. The question stays open.
 
 With the credit: the value was predicted by Griniasty and Fishman and by Thouless (1988); Bourgain (2000) and Krüger (2010, unpublished) proved positivity for most energies when \(\alpha\) is much smaller.
 
@@ -380,7 +405,7 @@ If Section 7 is confirmed by somebody else: "\(A_0=70\)" and "\(1+O(A^{-2})\), e
 
 - "P185 is solved", "positivity at all energies", "positivity for all small couplings".
 - "for almost every \(\alpha\) at arbitrarily small couplings" (inside \((-2,2)\)); "for typical \(\alpha\)". The set \(\mathcal G\) in Corollary E(c) is a dense \(G_\delta\) set. Its measure may be zero.
-- An explicit \(A_0\) from the present text; an explicit \(\varepsilon_0\) from any text; "proved for \(A=5\) to \(12\)".
+- An explicit \(A_0\) from the present text; an explicit \(\varepsilon_0\) from any text; "proved for \(A=4\) to \(12\)".
 - "a new formula for the Lyapunov exponent". The value is from 1988 (and is the Figotin–Pastur value).
 - Anything on localization or on pure point spectrum. (b) only excludes absolutely continuous spectrum.
 - Anything on \(E=0\) and \(E=\pm2\), in particular "\(L(0)\to0\) in this regime".

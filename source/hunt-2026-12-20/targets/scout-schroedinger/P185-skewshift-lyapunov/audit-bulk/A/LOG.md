@@ -23,4 +23,16 @@
 - 18:21  arXiv listing June 2024 to December 2026 (`refs/arx2.py`, `refs/arx_abstracts.txt`): nothing that overlaps with Theorem D.
 - 18:22  FIRST VERDICT sent to the coordinator: VALID, three text fixes. (That message says "156 energies"; the right number is 180. Times in this log are system clock; the coordinator's clock is about 10 minutes ahead.)
 - 18:22-18:30  Text of Griniasty-Fishman, PRL 60 (1988) 1334-1337 read (refs/griniasty_fishman_1988_academia_text.txt, machine text): eq. (4), (10): gamma = lambda^2/(8 sin^2 theta) times the mean square of the two exponential sums, = lambda^2/(16 sin^2 theta) for nu > 1; only second order perturbation theory plus numerics, no theorem.
-  `stats9.py`: summary of `place9b.py`. `place9c.py`: 90 more energies at eps = 1e-6. `bigA.py`: A = 40, 80, 160.
+  `stats9.py`: summary of `place9b.py`. `place9c.py`: 90 more energies at eps = 1e-6.
+- 18:26  Request of the coordinator: full report now, with a separate section "A direct proof of Lemma 3 and explicit constants" (mine, not checked by anybody else). Auditor B will be asked to check that section. His report is not read.
+- 18:26-18:36  Section 7 worked out. First version: Lemma 3' (a) + Lemma 4 with constants: 10.5/A for A >= 70 (contains the announced A_0 = 160, 12/A). Second version: small heights tau ~ s^{-1/2}, growth averaged over y, convexity at 0, tau, 2 tau: error at most 63/A^2 for A >= 70.
+  `explicit_iv.py`: all constants in interval arithmetic (53 inequalities, ALL OK). `explicit_mc.py`: the statements at random parameters and for random products of the model matrices T_K.
+  Labels in these programs are older than the report: (7.2), (7.3), (7.6) there are (7.5), (7.6), (7.9)/(7.12) in the report.
+- 18:34-18:39  `bigA.py`: exponent of the original operator at A = 70 and 110, eps = 1e-7, 1e-8 (21 cases, all inside the bounds of Theorem D'). The last column "1.2 s^4 q eps" is a wrong guess for the finite-eps correction; ignore it. nan = overflow in predict2.py for s > 75.
+- 18:37-18:46  `bigA_dev.py`, `bigA_dev2.py`: the case 1/2, h = 0, varrho = .4 at eps = 1e-6 to 1e-9: the deviation from the prediction (+8.5, +.3, +.6, +.35, -.03(.11)) disappears with X = s^2 sqrt(q eps).
+  `scaling.py`: over all 291 energies the deviation is governed by X (rms .03 for X < .03, .5 for X about .7, 9 for X about 3).
+- 18:47-18:59  `bigA_tau.py`, `bigA_tau2.py`: Steps 1 and 3 of Section 7 for the original operator at complex phase, A = 70. (First run stopped: random y gave too large errors; now 16 equidistant y at fixed x.)
+  q = 1: ell L(tau) minus the right side of Step 1 = -.057, +.222, -.090, +.007(.014), -.012(.007) at eps = 3e-7, 1e-7, 3e-8, 1e-8, 3e-9. So Step 1 is sharp; the finite-eps deviation is of order X.
+- 18:40-18:50  Second complete reading of the object, all steps again by hand; nothing new. Second reading of my own Section 7 by hand; no error found (this is not an independent check).
+  Abstract of Wang (Commun. Math. Res. 2026) read in `audit-edges/refs/wang_cmr.txt`; first two pages of Bourgain LNM 1745 and Krueger's preprint were read there too (18:16-18:17).
+- 18:59-19:02  Report proofread; all 879 formulas compiled once with pdflatex in /tmp (no error). Object sha256 checked again: 799255cb..., unchanged. `out_predict2.txt` written again for Lemma 2. Hashes written (`SHA256SUMS.txt`). Final verdict sent. AUDIT-4-bulk-B.md and `audit-bulk/B/` were not opened.

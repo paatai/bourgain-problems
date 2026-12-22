@@ -7,7 +7,7 @@
 | `CONSTRUCTOR-2-edges.md`, state of 16:00 (saved 15:47, 46872 bytes); copy `audit-edges/CONSTRUCTOR-2-edges_frozen_1600.md` | `db390ca91c52260ce76c05948957f56a67a0f067893164a85d6295256ef57638` | **VALID WITH MINOR FIXES** (Section 7). Theorem A and Corollary B are right as stated. |
 | The same file at the end of the audit (Section 10) | the same | no change |
 
-There is no paper on P185 in `papers/` yet. (State of 16:56. The paper of 17:15 is compared with the audited text in **Section 12**, added at 18:40.)
+There is no paper on P185 in `papers/` yet. (State of 16:56. The paper of 17:15 is compared with the audited text in **Section 12**, added at 18:40; the corrected paper of 18:45 is checked in 12.9.)
 
 ## Verdict: VALID WITH MINOR FIXES
 
@@ -412,7 +412,7 @@ New:
 This remark uses the unrefereed text \cite{MG}, one step of which is computer-assisted, and \cite{MG} uses some elementary statements from \cite{SG}. The rest of the paper does not depend on these two texts.
 ```
 
-**P2 (credit, required).** The abstract says that the question goes back to Bourgain. But Bourgain himself gives the credit to physicists (Discrete Contin. Dyn. Syst. 10 (2004), p. 80, quoted on the sheet P185): "Models such as (5.2) were studied by Fishman and coauthors, who conjectured (and provided certain numerical and analytical evidence in it's favor, see [B-F]) that […] there is typically AL for any \(\lambda>0\) (also if \(\lambda\) is small)." I found this when I audited Theorem C. My Section 6 did not mention it.
+**P2 (credit, required).** The abstract says that the question goes back to Bourgain. But Bourgain himself gives the credit to physicists (Discrete Contin. Dyn. Syst. 10 (2004), p. 80, quoted on the sheet P185): "Models such as (5.2) were studied by Fishman and coauthors, who conjectured (and provided certain numerical and analytical evidence in it's favor, see [B-F]) that […] there is typically AL for any \(\lambda>0\) (also if \(\lambda\) is small)." I found this when I audited Theorem C. My Section 6 did not mention it. (The new text for Section 1.1 below is incomplete, see 12.9.)
 
 Old (abstract):
 ```latex
@@ -463,3 +463,9 @@ The verdict of this report holds for the paper: **Theorem 1 and Corollary 2 are 
 *Not checked in the comparison:* the points of Section 9; [SG] and [MG] beyond the places that Remark 3 uses; Brenner–Fishman 1992 beyond the abstract. `CONSTRUCTOR-3-average.md` is audited in `AUDIT-3-average.md`. `CONSTRUCTOR-4-bulk.md` is not covered.
 
 *New files:* `audit-edges/paper-1715/` with the frozen paper, `compare_formulas.py`, `compare_formulas.txt`, `check_new_parts.py`, `check_new_parts.txt`.
+
+### 12.9 Check of the corrected paper (22 December 2026, 19:05 UTC)
+
+`papers/p185-lyapunov-exponent-skew-shift-edges.tex` (`97b8b4ac8fdf41b9b711a13bbbc11865a3091b2bec7d66917cc5b9300ab636d2`), `.pdf` (`b0b7ff1006b914cf8741ae7ee12acf79a7104007fb4b6f7f0732fdf78ae7bb86`): P1 to P5 are entered word for word (a program applied 12.6 to the committed version `dc249a2b…` and compared). The only other change is the sentence "We read a machine-made text of the letter." at [GF88]. A new build gives the same 15 pages, pixel by pixel, and no undefined reference.
+
+**One line still has to change. The omission is mine (P2, Section 1.1).** The conclusion is attributed to the right authors, but they state it "for generic values of \(\alpha\) and \(\nu\)" and for \(|n|^\nu\) (abstract of the letter, publisher's text in OpenAlex). For rational \(\alpha\) and \(\nu=2\) the potential is periodic, and no state is localized. Old: `For small $\lambda$ and the potentials $\lambda\cos(\pi\alpha n^\nu)$, $\nu\ge2$, Griniasty and Fishman` New: `For small $\lambda$, generic $\alpha$ and the potentials $\lambda\cos(\pi\alpha|n|^\nu)$, $\nu\ge2$, Griniasty and Fishman` With exactly this change the tex has the sha256 `1f37ae450fcb7926ac765f038d199ab4c0c8fa89099e3216900157f2c9fead9d`. I compiled it: 15 pages, no undefined reference. The paper is then **RELEASED**, without a new check.

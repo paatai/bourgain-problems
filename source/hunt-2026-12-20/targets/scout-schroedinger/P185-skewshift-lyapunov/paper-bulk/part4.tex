@@ -1,0 +1,95 @@
+
+\section{The matrix of one cell}\label{sec:cell}
+
+For $T\ge1$ let $\mathcal U_\bullet^T$, $\bullet\in\{+,0,-\}$, be the solution operator from $t=-T$ to $t=T$ of the system $u'=B_\bullet(t)u$ with the matrices \eqref{eq:B}.
+
+\begin{lemma}\label{lem:cell}
+Let $T_K^{\rm ex}=\prod_{n\in\mathcal C_K}(1+W_n)$, with larger $n$ on the left. There are real numbers $\chi_1,\dots,\chi_4$, which depend on $\eps,T,q,\kappa,A$ but not on $K,x,y,\tau$, such that for $|\tau|\le1$, $T\ge C_1$ and $\eps\le\eps_1(T,q,\rho,A_1)$
+\[
+\|T_K^{\rm ex}-T_K\|\le\frac{C_1}T+C_{1,T}\sqrt\eps,\qquad T_K=e^{i\chi_4\sigma_3}\,\mathcal U_-^T\,e^{i\chi_3\sigma_3}\,\mathcal U_0^T\,e^{i\chi_2\sigma_3}\,\mathcal U_+^T\,e^{i\chi_1\sigma_3}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use that $\|\mathcal U_\bullet^T\|\le C_1$ uniformly in $T$. For $\bullet=0$ this is clear from \eqref{eq:U0} below, for $\bullet=\pm$ it is part of Lemma~\ref{lem:LZ}.
+
+\emph{Two facts on sums.} Let $G(f)=(1-e(-f))^{-1}=\frac12-\frac i2\cot\pi f$. For a function $\varphi$ on $\Z$ whose second difference $\dot\varphi(n)-\dot\varphi(n-1)$ is constant and equal to $\pm\eps$, $\pm2\eps$ or $0$, and at points with $\|\dot\varphi(n)\|_\T\ge4\eps$, we have
+\begin{equation}\label{eq:prim}
+\begin{gathered}
+e(\varphi(n))\,G(\dot\varphi(n))-e(\varphi(n-1))\,G(\dot\varphi(n-1))=e(\varphi(n))\bigl[1+O(|\Delta G|)\bigr],\\
+|\Delta G|=|G(\dot\varphi(n))-G(\dot\varphi(n-1))|\le\frac{C\eps}{\|\dot\varphi(n)\|_\T^2} .
+\end{gathered}
+\end{equation}
+So the sum of $e(\varphi(n))$ over an interval on which $\|\dot\varphi\|_\T\ge\omega\ge4\eps$ and $\dot\varphi$ does not pass an integer is at most $C/\omega$ in modulus, because the sum of the $|\Delta G|$ is at most $\sum_{k\ge0}C\eps(\omega+k\eps)^{-2}$. Let the second difference be $\pm2\eps$ and let $I$ be an interval of length at most $\ell+1$. As an affine function of a real variable, $\dot\varphi$ takes integer values at no more than $C$ points of distance at most $\eps^{-1/2}$ from $I$. We remove the $\eps^{-1/2}$-neighbourhoods of these points and use the bound with $\omega=c\,\eps^{1/2}$. So
+\begin{equation}\label{eq:gausssum}
+\Bigl|\sum_{n\in I}e(\varphi(n))\Bigr|\le C\eps^{-1/2}\qquad\text{if the second difference is }\pm2\eps\text{ and }|I|\le\ell+1 .
+\end{equation}
+
+\emph{Step 1: windows.} Let $I_\bullet=\{n:|n-n_\bullet|\le T/\sqrt\eps\}$. For small $\eps$ these three windows are disjoint and contained in the cell. In $I_\bullet$ write $W_n=\sqrt\eps B_\bullet(t_n)+\sqrt\eps Z_n$, $t_n=\sqrt\eps(n-n_\bullet)$. For the terms in $Z_n$ we have $\|\dot\varphi_{\mathfrak t}\|_\T\ge\frac\rho{5q}$ in $I_\bullet$ for small $\eps$. So $S_n=\sqrt\eps\sum_{m\le n,\,m\in I_\bullet}Z_m$ satisfies $|S_n|\le C_1\sqrt\eps$, and
+\[
+(1-S_n)(1+W_n)(1-S_{n-1})^{-1}=1+\bigl(\sqrt\eps B_\bullet(t_n)-S_nW_n\bigr)(1-S_{n-1})^{-1}=1+\sqrt\eps B_\bullet(t_n)+O(C_1\eps).
+\]
+There are at most $2T/\sqrt\eps+1$ steps of size $\sqrt\eps$. So $\prod_{I_\bullet}(1+W_n)=\mathcal U_\bullet^T+O(C_{1,T}\sqrt\eps)$.
+
+\emph{Step 2: between the windows, first transformation.} Outside of the windows $r(n)\ge T/\sqrt\eps$. Let $Q_n$ be the matrix that arises from $W_n$ if every term $\sqrt\eps\,\mathfrak a_{\mathfrak t}\,e(\varphi_{\mathfrak t}(n))$ is multiplied by $G(\dot\varphi_{\mathfrak t}(n))$. By \eqref{eq:nonres} and \eqref{eq:prim}
+\[
+|Q_n|\le\frac{C_1}{\sqrt\eps\,r(n)}\le\frac{C_1}T,\qquad Q_n-Q_{n-1}=W_n+E_n,\qquad|E_n|\le\frac{C_1}{\sqrt\eps\,r(n)^2}.
+\]
+Let $w_n=(1-Q_n)u_n$. Since $(1-Q_n)(1+W_n)=(1-Q_{n-1})-E_n-Q_nW_n$,
+\[
+w_n=(1-Q_nW_n+E_n')w_{n-1},\qquad|E_n'|\le C\bigl(|E_n|+|W_n||Q|^2\bigr)\le\frac{C_1}{\sqrt\eps\,r(n)^2},\qquad\sum_n|E_n'|\le\frac{C_1}T .
+\]
+Here $|Q|=\max(|Q_n|,|Q_{n-1}|)$, and $|W_n|\le C_1\sqrt\eps$ was used.
+
+\emph{Step 3: the second order term.} We have $|Q_nW_n|\le C_1/r(n)$. The entries of $Q_nW_n$ are sums of terms $\eps\,\mathfrak a_{\mathfrak t}\mathfrak a_{\mathfrak t'}G(\dot\varphi_{\mathfrak t}(n))\,e(\varphi_{\mathfrak t}(n)+\varphi_{\mathfrak t'}(n))$. We call $\mathfrak t=(j,\sigma,\varsigma)$ and $\mathfrak t'=(j',\sigma',\varsigma')$ \emph{paired} if $j=j'$, $\sigma'=-\sigma$ and $\varsigma+\varsigma'=0$. Then $\varphi_{\mathfrak t}+\varphi_{\mathfrak t'}=0$, and the factors $e^{\pm iz_K}$ cancel. Paired terms occur only in the diagonal entries. Let $\omega_{n,j}=\omega_n+\frac jq$. The contribution of $Q_{11}W_{11}$ to the entry 11 is $-\frac{s^2\eps}4\sum_j[G(\omega_{n,j})+G(-\omega_{n,j})]$ and that of $Q_{12}W_{21}$ is $\frac{s^2\eps}4\sum_j[G(\omega_{n,j}-\vartheta)+G(-\omega_{n,j}-\vartheta)]$, with signs from $i\cdot i=-1$ and $i\cdot(-i)=1$. Since $G(f)+G(-f)=1$, the real parts cancel, and the sum is $id_n$ with
+\[
+d_n=\frac{s^2\eps}8\sum_{j\in J}\bigl(\cot\pi(\vartheta-\omega_{n,j})+\cot\pi(\vartheta+\omega_{n,j})\bigr).
+\]
+With $\sum_{j\bmod q}\cot\pi(t+\frac jq)=q\cot\pi qt$ and $\bar u_n=q\omega_n=\frac{n-\frac12-c_K}\ell$ this is
+\begin{equation}\label{eq:drift}
+d_n=\frac{s^2}{8\ell}\bigl(\cot\pi(\varrho-\bar u_n)+\cot\pi(\varrho+\bar u_n)\bigr)\in\R .
+\end{equation}
+In the same way the paired part of the entry 22 is $-id_n$. So the paired part is $D_n=id_n\sigma_3$. It is a function of $n-c_K$ that depends only on $s,\varrho,\ell$, and $|d_n|\le C_1/r(n)$. Let $U_n=Q_nW_n-D_n$ be the unpaired part. Its terms are of two kinds.
+\begin{itemize}
+\item $\sigma'=-\sigma$: then $\dot\varphi_{\mathfrak t}+\dot\varphi_{\mathfrak t'}$ is the constant $\sigma\frac{j-j'}q$ with $j\ne j'$ (for $\varsigma+\varsigma'=0$) or $\sigma\frac{j-j'}q\pm\frac{\nk+\varrho}q$ (for $\varsigma+\varsigma'=\pm1$). It has distance at least $\frac\rho{2q}$ from $\Z$. So all partial sums of the exponentials are at most $C_1$.
+\item $\sigma'=\sigma$: the second difference of $\varphi_{\mathfrak t}+\varphi_{\mathfrak t'}$ is $\pm2\eps$, and \eqref{eq:gausssum} bounds the partial sums by $C\eps^{-1/2}$.
+\end{itemize}
+The complement of the windows in the cell consists of four intervals. We divide the two inner ones at their midpoints. This gives six intervals $\mathcal H$. Each of them has one end next to a window (the near end) and a far end, and $r(n)$ is the distance to the centre of this window and monotone in $\mathcal H$. The coefficients $\eps\,\mathfrak a_{\mathfrak t}\mathfrak a_{\mathfrak t'}G(\dot\varphi_{\mathfrak t}(n))$ are at most $C_1/r(n)$, and by \eqref{eq:prim} their variation over the part $\{r\ge r_0\}$ of $\mathcal H$ is at most $C_1/r_0$. By partial summation the sum of $U_m$ over all $m\in\mathcal H$ between $n$ and the far end is at most $\frac{C_1}{\sqrt\eps\,r(n)}$. Let $R_n$ be this sum over $m\le n$ if the far end is the left end of $\mathcal H$, and minus the sum over $m>n$ if the far end is the right end. Then $R_n-R_{n-1}=U_n$ and $|R_n|\le\frac{C_1}{\sqrt\eps\,r(n)}\le\frac{C_1}T$. For $w_n'=(1+R_n)w_n$ we get
+\[
+(1+R_n)(1-D_n-U_n+E_n')(1+R_{n-1})^{-1}=1-D_n+E_n'',\qquad|E_n''|\le C\bigl(|R|(|D_n|+|U_n|)+|E_n'|\bigr)\le\frac{C_1}{\sqrt\eps\,r(n)^2},
+\]
+with $|R|=\max(|R_n|,|R_{n-1}|)$. So $\sum_{\mathcal H}|E_n''|\le\frac{C_1}T$. Since $d_n$ is real and $\sum_{\mathcal H}d_n^2\le C_1\sqrt\eps/T$, we get $\prod_{\mathcal H}(1-D_n+E_n'')=\exp\bigl(-i\sigma_3\sum_{\mathcal H}d_n\bigr)+O(C_1/T)$. The transformations $1-Q$ and $1+R$ at the ends of $\mathcal H$ are $1+O(C_1/T)$. So
+\[
+\prod_{\mathcal H}(1+W_n)=\exp\Bigl(-i\sigma_3\sum_{\mathcal H}d_n\Bigr)+O(C_1/T).
+\]
+Finally $d_n$ is the function \eqref{eq:drift} of $n-c_K$, it has modulus at most $\frac{C_1\sqrt\eps}T$ and variation at most $\frac{C_1\sqrt\eps}T$ on $\mathcal H$, and the ends of $\mathcal H$ have fixed positions relative to $c_K$ up to rounding. So $\sum_{\mathcal H}d_n$ differs by at most $C_1\sqrt\eps/T$ from an integral that does not depend on $K,x,y$. Steps 1 to 3 give the lemma.
+\end{proof}
+
+\begin{lemma}[Landau--Zener]\label{lem:LZ}
+Let $\mathcal U^T=\begin{pmatrix}a_T&b_T\\\bar b_T&\bar a_T\end{pmatrix}$ be the matrix $\mathcal U_+^T$ for $z_K^+=0$. Then $|a_T|^2-|b_T|^2=1$, and $|a_T|\to e^{s^2/8}$ for $T\to\infty$, uniformly for $s$ in compact subsets of $(0,\infty)$. Moreover
+\[
+\mathcal U_+^T=\begin{pmatrix}a_T&b_Te^{-iz_K^+}\\\bar b_Te^{iz_K^+}&\bar a_T\end{pmatrix},\qquad\mathcal U_-^T=\begin{pmatrix}\bar a_T&-\bar b_Te^{iz_K^-}\\-b_Te^{-iz_K^-}&a_T\end{pmatrix}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $z_K^+=0$ the system is $w_1'=\frac{is}2e^{-i\pi t^2}w_2$, $w_2'=-\frac{is}2e^{i\pi t^2}w_1$. It preserves $|w_1|^2-|w_2|^2$ and commutes with $(w_1,w_2)\mapsto(\bar w_2,\bar w_1)$. This gives the form of $\mathcal U^T$. The formula for $\mathcal U_+^T$ follows by conjugation with $\mathrm{diag}(e^{-iz/2},e^{iz/2})$, $z=z_K^+$. For $z_K^-=0$ the matrix $B_-$ is $\sigma_3\overline{B_+}\sigma_3$ with $z_K^+=0$ in $B_+$. So $\mathcal U_-^T=\sigma_3\overline{\mathcal U^T}\sigma_3$, and again one conjugates.
+
+It remains to find $\lim|a_T|$. This is the transition probability of Landau and Zener for a hyperbolic system; we give the computation. The system implies $w_1''+2\pi itw_1'-\frac{s^2}4w_1=0$. Let $\nu=\frac{s^2}{8\pi}$ and
+\[
+w_1(t)=\int_{\cP}e^{i\xi t+i\xi^2/4\pi}\,\xi^{-1+i\nu}\,d\xi ,
+\]
+where the path $\cP$ comes from $-e^{i\pi/4}\infty$, passes below $0$ and goes to $e^{i\pi/4}\infty$, and $\arg\xi$ increases from $-\frac{3\pi}4$ to $\frac\pi4$. We have $w_1''=-\int_{\cP}e^{i\xi t+i\xi^2/4\pi}\xi^{1+i\nu}d\xi$, and an integration by parts gives $2\pi itw_1'=\int_{\cP}e^{i\xi t+i\xi^2/4\pi}(\xi^2+2\pi\nu)\xi^{-1+i\nu}d\xi$. Since $2\pi\nu=\frac{s^2}4$, this is a solution. Further $w_1'(t)=i\int_{\cP}e^{i\xi t+i\xi^2/4\pi}\xi^{i\nu}d\xi$ and $i\xi t+\frac{i\xi^2}{4\pi}=\frac i{4\pi}(\xi-\xi_0)^2-i\pi t^2$ with $\xi_0=-2\pi t$.
+
+\emph{$t\to-\infty$.} The line $\xi_0+e^{i\pi/4}\R$, $\xi_0>0$, passes below $0$, so $\cP$ can be moved to it. This gives $|w_1(t)|\le\frac C{|t|}$ and $|w_1'(t)|=2\pi+O(\frac1{|t|})$, because $|\xi_0^{i\nu}|=1$ and $\int_\R e^{-r^2/4\pi}dr=2\pi$.
+
+\emph{$t\to\infty$.} The line $\xi_0+e^{i\pi/4}\R$, $\xi_0<0$, passes above $0$. Cut the plane along the positive imaginary axis. Then $\cP$ can be moved to this line and a loop from $2\pi it$ around $0$ along the cut. At $\xi_0$ the argument is $-\pi$, so $|\xi_0^{i\nu}|=e^{\pi\nu}$. On the loop $\xi=ir$, $0<r\le2\pi t$, the integrand of $w_1'$ is at most $Ce^{-rt}$ in modulus, so the loop contributes $O(\frac1t)$. The part of the line beyond the cut is exponentially small. So $|w_1'(t)|=2\pi e^{\pi\nu}+O(\frac1t)$.
+
+Since $|w_2|=\frac2s|w_1'|$ we have $|w_1(-T)|\le\frac CT$, $|w_2(-T)|\to\frac{4\pi}s$ and $|w_2(T)|\to\frac{4\pi}se^{s^2/8}$. From $w_2(T)=\bar b_Tw_1(-T)+\bar a_Tw_2(-T)$ and $|b_T|\le|a_T|$ it follows first that $|a_T|$ is bounded and then that $|a_T|\to e^{s^2/8}$. All estimates are uniform for $s$ in compact sets.
+\end{proof}
+
+The system with the matrix $B_0$ is diagonal. So
+\begin{equation}\label{eq:U0}
+\mathcal U_0^T=e^{i\zeta(z_K)\sigma_3},\qquad\zeta(z)=\frac s2\bigl(e^{iz}F_T+e^{-iz}\overline{F_T}\bigr)=s|F_T|\cos(z+\arg F_T),\qquad F_T=\int_{-T}^Te^{i\pi t^2}dt ,
+\end{equation}
+and $F_T\to e^{i\pi/4}$ for $T\to\infty$.
