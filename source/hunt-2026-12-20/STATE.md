@@ -74,18 +74,21 @@ RESULTS SO FAR (see Queue for what is still missing for each)
 - P217 (Long-Lubotzky-Reid conjecture): SOLVED-CLAIM for all n from refereed inputs (targets/llr-tau/CONSTRUCTOR.md, Theorem C; Theorem A
   for SL(2,C)). Audits: bc-098b8315 (AUDIT-AB.md, A, B, literature, 16:30), bc-38a065be (AUDIT-C.md, 18:00); blind of the general
   theorem bc-2fa9219a (cloud, 21:00; A and B-conditional were reconstructed before). Paper by the constructor bc-97e14527
-  (papers/p217-*, first version 15:00). Both gates => GREEN (credit: Avni-Gelander Theorem 1.5(3) for the main step of C).
+  (papers/p217-*, first version of 21 pages 09:20). Audit C is on disk: VALID WITH MINOR FIXES, but [SGV] Proposition 8 and Corollary 6 rest on a
+  proof of Varju with an acknowledged error; the auditor gives routes R1, R2 from other refereed sources. The writer was asked
+  (09:35) to base the paper on R1, R2; then a fresh referee reads the whole paper (also Lemma 7, (6.1), Proposition 14, Remarks 16-19). Both gates => GREEN (credit: Avni-Gelander Theorem 1.5(3) for the main step of C).
 - P014 (Dunford-Pettis property of l_infinity-sums and duals): answer NO. Audit VALID, no change of the proof; blind RECONSTRUCTED
-  (09:20 UTC) => GREEN, recorded, sheet written (quotation corrected: (X_n)). Open: paper bc-e1c3e041 (papers/p014-*, draft 14:00;
-  then link and last line of the sheet), Lean bc-20a67136 (first half compiled 09:05; 19:30). For the owner: Talagrand 1983 and
+  (09:20 UTC) => GREEN, recorded, sheet written (quotation corrected: (X_n)). Open: paper bc-e1c3e041 (papers/p014-*, 10 pages, draft done 09:34; the proof is
+  shortened in six places, so the auditor reads it: AUDIT-PAPER.md, 13:30; then link and last line of the sheet), Lean bc-20a67136 (first half compiled 09:05; 19:30). For the owner: Talagrand 1983 and
   Cembranos-Mendoza (LNM 1676, pp. 107-109) could not be read.
 - P306 (random wave model realized by explicit eigenfunctions beyond flat tori): SOLVED-CLAIM of the dispersive scout for all round
   spheres (scout-dispersive/P306/: sums of N(l) zonal harmonics; nodal count). Audit bc-b4001605 (P306/AUDIT.md, 16:30); blind bc-c78f1c3f
-  RECONSTRUCTED A, B, C for all d >= 2 (09:20 UTC; it is still editing its text, save BLIND.md after its last message). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet text: coordinator, at assembly.
+  RECONSTRUCTED A, B, C for all d >= 2 (BLIND.md, corrected version of 09:30 UTC). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet text: coordinator, at assembly.
 - P334 (Lyapunov exponent over x -> Kx): SOLVED-CLAIM of X2 for every non-constant real trigonometric polynomial (targets/
   lyapunov-trig-poly/CONSTRUCTOR.md; coordinator read it, no error) and the coordinator's example L(E) = 0 for every hyperbolic A in
   SL_2(Z), model (1.2) (TORAL_EXAMPLE.md, second version 08:49 UTC). Audit bc-9c8773e8 (both, 17:30), blind bc-b0406a95 (cloud, both, 20:00), paper by X2
-  (papers/p334-*, 15:00). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet text: coordinator, at assembly.
+  (papers/p334-*, 16 pages, first version done 09:34; Bjerkloev's formula gives entire examples over every ergodic map, so ours are new
+  only as trigonometric polynomials). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet text: coordinator, at assembly.
 - P069 (projection bodies): PARTIAL-CLAIM of the analysis scout (scout-analysis/p069-projection-bodies/): Weil's equivalence fails
   for general bodies, n >= 3. Audit VALID WITH MINOR FIXES (text only; added to the file); blind bc-0120f71e (cloud, started 09:26,
   due 22:00). Both => half disk, label OPEN; accepted text in AUDIT.md, Section 6. Not the same as X2's stopped deduction D6.
