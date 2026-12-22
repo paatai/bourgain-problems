@@ -1,0 +1,25 @@
+A d=1: L=1:3 L=2:3 L=3:3 L=4:3 L=5:3 L=6:3 L=7:3 L=8:3 = 1+2dL^(d-1); recursion complete, no point twice
+A d=2: L=1:5 L=2:9 L=3:13 L=4:17 L=5:21 L=6:25 L=7:29 L=8:33 = 1+2dL^(d-1); recursion complete, no point twice
+A d=3: L=1:7 L=2:25 L=3:55 L=4:97 L=5:151 L=6:217 = 1+2dL^(d-1); recursion complete, no point twice
+A d=4: L=1:9 L=2:65 L=3:217 L=4:513 = 1+2dL^(d-1); recursion complete, no point twice
+B d=1, r_0=[1, 2, 3, 4, 5, 6, 7, 8]: cone inside Q for all positions of Q; (cube, l) pairs checked: 108
+B d=2, r_0=[1, 2, 3, 4, 5, 6]: cone inside Q for all positions of Q; (cube, l) pairs checked: 189
+B d=3, r_0=[1, 2, 3, 4]: cone inside Q for all positions of Q; (cube, l) pairs checked: 270
+B d=4, r_0=[1, 2, 3]: cone inside Q for all positions of Q; (cube, l) pairs checked: 96
+C d=1 m=1: r_0=1 r=3 S=4 L=12 q=3 < S^d=4, degrees 0..0
+C d=1 m=2: r_0=2 r=5 S=7 L=35 q=6 < S^d=7, degrees 0..2
+C d=1 m=3: r_0=2 r=5 S=10 L=50 q=9 < S^d=10, degrees 0..2
+C d=1 m=4: r_0=3 r=7 S=13 L=91 q=12 < S^d=13, degrees 0..4
+C d=2 m=1: r_0=1 r=3 S=14 L=42 q=169 < S^d=196, degrees 0..0
+C d=2 m=2: r_0=2 r=5 S=43 L=215 q=1722 < S^d=1849, degrees 0..2
+C d=2 m=3: r_0=2 r=5 S=64 L=320 q=3843 < S^d=4096, degrees 0..2
+C d=2 m=4: r_0=3 r=7 S=117 L=819 q=13108 < S^d=13689, degrees 0..4
+C d=3 m=1: r_0=1 r=3 S=56 L=168 q=169345 < S^d=175616, degrees 0..0
+C d=3 m=2: r_0=2 r=5 S=303 L=1515 q=27542702 < S^d=27818127, degrees 0..2
+C d=3 m=3: r_0=2 r=5 S=454 L=2270 q=92752203 < S^d=93576664, degrees 0..2
+C d=3 m=4: r_0=3 r=7 S=1181 L=8267 q=1640238940 < S^d=1647212741, degrees 0..4
+C d=4 m=1: r_0=1 r=3 S=218 L=654 q=2237810113 < S^d=2258530576, degrees 0..0
+C d=4 m=2: r_0=2 r=5 S=2003 L=10015 q=16072108054002 < S^d=16096216216081, degrees 0..2
+C d=4 m=3: r_0=2 r=5 S=3004 L=15020 q=81324432192003 < S^d=81432864768256, degrees 0..2
+C d=4 m=4: r_0=3 r=7 S=10981 L=76867 q=14533485209803620 < S^d=14540105784334321, degrees 0..4
+all assertions passed

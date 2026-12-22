@@ -1,0 +1,18 @@
+Part A. median of kappa(x): 0.42
+   max of kappa(x) for 0 <= x <    10 :       13.7      number of x with kappa > R/10: 2
+   max of kappa(x) for 0 <= x <   100 :       13.7      number of x with kappa > R/10: 1
+   max of kappa(x) for 0 <= x <  1000 :       50.1      number of x with kappa > R/10: 0
+   max of kappa(x) for 0 <= x <  5000 :     2681.2      number of x with kappa > R/10: 1
+   max of kappa(x) for 0 <= x < 20000 :     2681.2      number of x with kappa > R/10: 2
+Part B. worst site x = 3789: kappa = 208.6, |Omega| = 3.00e-04, |P| = 0.063, modes [28, 28, 29, 29]
+   delta 0.200 : D/delta = 1.0862   D/delta^3 = 27.15
+   delta 0.100 : D/delta = 1.0743   D/delta^3 = 107.43
+   delta 0.050 : D/delta = 1.2395   D/delta^3 = 495.79
+Part B. typical site x = 15418: kappa = 0.1, |Omega| = 2.98e-01, |P| = 0.036, modes [11, 16, 16, 16]
+   delta 0.200 : D/delta = 0.2152   D/delta^3 = 5.38
+   delta 0.100 : D/delta = 0.0536   D/delta^3 = 5.36
+   delta 0.050 : D/delta = 0.0135   D/delta^3 = 5.40
+
+real	0m26.292s
+user	0m10.489s
+sys	0m0.032s

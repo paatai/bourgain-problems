@@ -1,0 +1,23 @@
+1. (1.1): largest error 1.1e-14; derivative of E_j in t_k minus <phi_j,W_k phi_j>: 3.0e-09
+2. phi(x) + t phi(y) g(E) for all x and all 16 eigenvectors: largest error 4.3e-13
+3. path of 8 sites, V uniform on [0,2], I_1=(0.2, 0.5) I_2=(1.6, 1.9): mean/bound = 0.062 +- 0.000
+3. path of 8 sites, V uniform on [0,2], I_1=(-0.6, -0.3) I_2=(2.3, 2.6): mean/bound = 0.116 +- 0.000
+3. path of 8 sites, V uniform on [0,2], I_1=(0.9, 1.0) I_2=(1.0, 1.1): mean/bound = 0.000 +- 0.000
+3. path of 8 sites, V uniform on [0,12], I_1=(3.0, 4.0) I_2=(8.0, 9.0): mean/bound = 0.926 +- 0.004
+3. path of 8 sites, V uniform on [0,12], I_1=(5.0, 6.0) I_2=(5.0, 6.0): mean/bound = 0.088 +- 0.000
+3. path of 8 sites, V uniform on [0,60], I_1=(10.0, 16.0) I_2=(40.0, 46.0): mean/bound = 0.984 +- 0.005
+3. path of 8 sites, V uniform on [0,60], I_1=(30.0, 33.0) I_2=(30.0, 33.0): mean/bound = 0.155 +- 0.003
+4. distance  4, delta 0e+00: E_2-E_1 = 2.22e-02, max |det| = 2.44e-03, two-level prediction for the ratio delta/(E_2-E_1): 0.00e+00
+4. distance  4, delta 1e-06: E_2-E_1 = 2.22e-02, max |det| = 2.44e-03, two-level prediction for the ratio delta/(E_2-E_1): 4.50e-05
+4. distance  4, delta 1e-04: E_2-E_1 = 2.22e-02, max |det| = 3.22e-03, two-level prediction for the ratio delta/(E_2-E_1): 4.50e-03
+4. distance  4, delta 1e-02: E_2-E_1 = 2.40e-02, max |det| = 2.98e-01, two-level prediction for the ratio delta/(E_2-E_1): 4.16e-01
+4. distance  8, delta 0e+00: E_2-E_1 = 6.90e-05, max |det| = 7.72e-06, two-level prediction for the ratio delta/(E_2-E_1): 0.00e+00
+4. distance  8, delta 1e-06: E_2-E_1 = 6.90e-05, max |det| = 1.04e-02, two-level prediction for the ratio delta/(E_2-E_1): 1.45e-02
+4. distance  8, delta 1e-04: E_2-E_1 = 1.13e-04, max |det| = 6.33e-01, two-level prediction for the ratio delta/(E_2-E_1): 8.85e-01
+4. distance  8, delta 1e-02: E_2-E_1 = 8.94e-03, max |det| = 8.00e-01, two-level prediction for the ratio delta/(E_2-E_1): 1.12e+00
+4. distance 12, delta 0e+00: E_2-E_1 = 2.14e-07, max |det| = 2.40e-08, two-level prediction for the ratio delta/(E_2-E_1): 0.00e+00
+4. distance 12, delta 1e-06: E_2-E_1 = 9.20e-07, max |det| = 7.78e-01, two-level prediction for the ratio delta/(E_2-E_1): 1.09e+00
+4. distance 12, delta 1e-04: E_2-E_1 = 8.94e-05, max |det| = 8.00e-01, two-level prediction for the ratio delta/(E_2-E_1): 1.12e+00
+4. distance 12, delta 1e-02: E_2-E_1 = 8.94e-03, max |det| = 8.00e-01, two-level prediction for the ratio delta/(E_2-E_1): 1.12e+00
+5. 4 x 5 box, V constant: smallest max-norm distance of |psi_E|^2 and |psi_E'|^2 over the 10 mirror pairs: 1.9e-16
+5. 4 x 5 box, V random  : smallest max-norm distance of |psi_E|^2 and |psi_E'|^2 over the 10 mirror pairs: 7.7e-03
