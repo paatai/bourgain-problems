@@ -991,3 +991,13 @@
   hopping), Section 15 (constants, overview), Section 16 (Theorem I, slower decay of the actions), Section 17 (one
   main theorem, literature). Audits of G, H and I started; a blind reconstruction of G and one of the localization
   lemma in dimension one started. Nothing of this is on the sheet yet.
+- 2026-12-22 10:32 PT: P181 (Open Problem 4 of Bourgain, Brezis and Mironescu 2004): the two hostile audits
+  (AUDIT-A.md, AUDIT-B.md), made independently of each other, both say VALID for every part: Theorem B (weighted
+  energy up to the boundary), Theorem C (potential of minimizers in a ball), the inequality for the gradient of the
+  modulus, and the Main Theorem. No error, no gap; remarks on wording only. Reconstructions of Theorems B and C from
+  the statements are running. P178 (Open Problem 1): the first pass of its audit is complete, every step marked OK.
+  Literature report: no earlier answer found; in the interior the answer to Open Problem 4 follows from Bethuel,
+  Orlandi and Smets 2005; two-dimensional versions for smooth data are of 1994-1996. New claim of the same author
+  (P178-P181-EXT/CONSTRUCTOR.md, frozen copy in audit/): both results in every dimension N >= 2, with all weights
+  (1-|u|^2)^a, a > 0, and for fixed data two-sided bounds by the length of the minimal connection; |u_eps| -> 1
+  strongly in H^1 if and only if the minimal energy is o(log 1/eps). Two audits started.

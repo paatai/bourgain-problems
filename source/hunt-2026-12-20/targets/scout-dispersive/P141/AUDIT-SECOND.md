@@ -228,3 +228,5 @@ Old: `including Theorem~2, and found no error. The paper is not refereed, and no
 New: `including Theorem~2, and found no error. A fourth AI agent then made an independent audit of the final paper. It gave its verdict before it had read the first audit, and it found no error in the mathematics. The paper is not refereed, and no human has checked it.`
 
 **O4, lattices.** One could add L. Chierchia and P. Perfetti, J. Differential Equations 116 (1995), 172-201 (infinitely many rotators, fast growing frequencies), which the first audit lists. These data are also Gibbs-null.
+
+**Final version** (22 December 2026): `papers/p141-invariant-tori-positive-gibbs-measure.tex`, sha256 `a401294104b8a77ef7e78f0a2a65ed0f7323068ac2179caadeac871e2f9f2cbd`, 17 pages; byte-identical with the audited file after F1, O1, O2, O3 and O3b (`audit-second/fixes_on_copy.py`). Correction to the page remark in this section: only the sheet gave a page number, the README gives none.

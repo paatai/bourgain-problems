@@ -1,0 +1,9 @@
+-- one loop of scale r = 2^-2, g1 = 1
+  1/eps    32 K0   7.560 E    7.800 (start   11.165) V   1.417 M  1.948 WB   5.780 | V/(1+K0) 0.165 WB/(1+K0) 0.675 M/(1+K0) 0.228 | vort +1 -0 T in [-0.833,-0.082] it 193 0s pos(x,d/eps) [(np.float64(0.5), np.float64(2.2))]
+  1/eps    64 K0   7.560 E    9.958 (start   12.374) V   1.559 M  1.766 WB   5.896 | V/(1+K0) 0.182 WB/(1+K0) 0.689 M/(1+K0) 0.206 | vort +1 -0 T in [-1.234,-0.050] it 436 3s pos(x,d/eps) [(np.float64(0.5), np.float64(3.8))]
+  1/eps   128 K0   7.560 E   12.167 (start   15.432) V   1.564 M  1.749 WB   5.631 | V/(1+K0) 0.183 WB/(1+K0) 0.658 M/(1+K0) 0.204 | vort +1 -0 T in [-2.078,0.079] it 1440 31s pos(x,d/eps) [(np.float64(0.5), np.float64(8.2))]
+  1/eps   256 K0   7.560 E   14.360 (start   17.186) V   1.563 M  1.701 WB   5.269 | V/(1+K0) 0.183 WB/(1+K0) 0.616 M/(1+K0) 0.199 | vort +1 -0 T in [-3.961,0.387] it 1925 358s pos(x,d/eps) [(np.float64(0.5), np.float64(16.2))]
+-- one loop of scale r = 2^-4, g1 = 1
+  1/eps    32 K0   6.501 E    4.765 (start    9.029) V   0.801 M  2.496 WB   4.379 | V/(1+K0) 0.107 WB/(1+K0) 0.584 M/(1+K0) 0.333 | vort +1 -0 T in [-0.555,0.173] it 139 0s pos(x,d/eps) [(np.float64(0.5), np.float64(1.2))]
+  1/eps    64 K0   6.501 E    6.273 (start    9.949) V   1.176 M  2.148 WB   4.967 | V/(1+K0) 0.157 WB/(1+K0) 0.662 M/(1+K0) 0.286 | vort +1 -0 T in [-1.316,0.232] it 495 2s pos(x,d/eps) [(np.float64(0.5), np.float64(1.5))]
+  1/eps   128 K0   6.501 E    8.207 (start   10.611) V   1.473 M  1.880 WB   5.411 | V/(1+K0) 0.196 WB/(1+K0) 0.721 M/(1+K0) 0.251 | vort +1 -0 T in [-2.166,0.450] it 592 20s pos(x,d/eps) [(np.float64(0.5), np.float64(2.5))]

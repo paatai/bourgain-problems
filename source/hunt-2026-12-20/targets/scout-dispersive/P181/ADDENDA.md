@@ -43,3 +43,21 @@ Besicovitch's covering theorem and Proposition 9: int_S V <= (C/k) int_{B_{9/16}
 ## A3 (17:56 UTC). Corollary
 
 With Claim B of [OP4]: e_eps := min E_eps satisfies 0 <= e_eps - e_{2 eps} <= 3 int_G V_{2eps}(u_{2eps}) <= C_G (1+||g||^2) for ALL eps in (0,1/2). (Known before: only in the mean over log(1/eps).)
+
+## A4 (22 December 2026, 18:07-18:21 UTC). Second hostile rereading of Part I (Theorem B), and a numerical test. NO ERROR FOUND
+
+(i) Rereading. Every line of Steps 1-5 of the frozen text was derived again, without the first notes. No error. Remarks for the paper (no change of the proof):
+- (2.5): the implicit constant is 1/max(s_*, log(d/eps)) <= 1.56/log(2+d/eps) for s_* >= 1.
+- (3.1): the relative error of 1 - cos is O(th/eta), so th has to be small compared with eta. The order of choice in (4e) (eta, then th and dl, then C_*, then h_2) is the right one; C_* must also give 1/C_* < dist(supp rho, S^1)/2.
+- 3.3 (i): |u~| <= 3, not <= 1, in the layer; so V(u~) <= C (1-|u~|)^2/eps^2 uses (1+|u~|)^2 <= 16. The competitor need not have modulus <= 1.
+- (4b): F_1(arg .) is a Lipschitz function on the circle |zeta| = 1-4th, because F_1 vanishes near 0 and 2 pi. This is what the estimate of |f(be)-f(al)| uses.
+- Step 1 uses only interior regularity; no regularity of u at dG is needed.
+- Nothing in Steps 1-5 uses N = 3: all estimates are pointwise in y and one-dimensional in z.
+
+(ii) Test (code/strip_test.py, .out; 1 core). Cross-section (R/2Z) x [0,1], flat walls, data exp(pi i x) on z = 0 and 1 on z = 1; one vortex line is forced and runs at height 0.174 above the wall z = 0. Minimizers of the discrete energy (L-BFGS,
+gradient < 1e-7), eps = 0.02 and 0.01, grid eps/4. By slicing they are minimizers in three dimensions, per unit length. v_0(x,z) := g(x), so U has the trace 1 and Y(h) = (pi^2/2) 2h.
+- Flux identity of Step 1: T(h) = -0.20 for all h, up to a grid error of 0.2 near the core, where X'(h) reaches 103 (eps = 0.02) and 199 (eps = 0.01).
+- (3.2): for 12 pairs (h,eps), h between 0.12 and 0.42, h/eps between 9 and 42, the competitor u~_a of 3.3 was computed for 96 values of a (density rho). X(h) <= min_a E(u~_a;G_h) in every case. The average over a minus the main terms
+  k_h {...}, divided by m/h + hD + Y + (layer term), lies between 0.29 and 0.58 for both eps: no growth with k_h. So the main terms of (3.2) are right, including the constants.
+- (4.1) with C_* = 5, q = 0.99: Z(h_1) - 0.99 X(h_1) is negative for all h_1; Z/X <= 0.6.
+- int V per unit length: 1.0010 (pi/2) and 0.9979 (pi/2).

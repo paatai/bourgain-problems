@@ -1,0 +1,24 @@
+-- U = exp(iy)  max|U| 1.0000000000000002  min|U| 0.9999999999999998
+   kap   1e-01  average energy off the core   69.6556   minus (B) log(1/kap)   58.4274   minus (C) log(1/kap)   59.5967
+   kap   1e-02  average energy off the core   83.6170   minus (B) log(1/kap)   61.1606   minus (C) log(1/kap)   63.4993
+   kap   1e-03  average energy off the core   93.8461   minus (B) log(1/kap)   60.1615   minus (C) log(1/kap)   63.6696
+   kap   1e-04  average energy off the core  103.9090   minus (B) log(1/kap)   58.9962   minus (C) log(1/kap)   63.6737
+   kap   1e-05  average energy off the core  113.9680   minus (B) log(1/kap)   57.8270   minus (C) log(1/kap)   63.6738
+   kap   1e-06  average energy off the core  124.0269   minus (B) log(1/kap)   56.6576   minus (C) log(1/kap)   63.6738
+   slope at small kap 4.36850   (C) = 4.36850   (B) = 4.87635 = 3.43911 + 1.43723
+-- U = m(y) exp(iy), m has a dip to 0.05  max|U| 1.0000000000000002  min|U| 0.05004851762970341
+   kap   1e-01  average energy off the core   81.5859   minus (B) log(1/kap)   71.9950   minus (C) log(1/kap)   73.1543
+   kap   1e-02  average energy off the core   93.3519   minus (B) log(1/kap)   74.1701   minus (C) log(1/kap)   76.4886
+   kap   1e-03  average energy off the core  101.9394   minus (B) log(1/kap)   73.1667   minus (C) log(1/kap)   76.6445
+   kap   1e-04  average energy off the core  110.3748   minus (B) log(1/kap)   72.0111   minus (C) log(1/kap)   76.6483
+   kap   1e-05  average energy off the core  118.8065   minus (B) log(1/kap)   70.8520   minus (C) log(1/kap)   76.6484
+   kap   1e-06  average energy off the core  127.2381   minus (B) log(1/kap)   69.6927   minus (C) log(1/kap)   76.6484
+   slope at small kap 3.66180   (C) = 3.66180   (B) = 4.16528 = 2.90917 + 1.25610
+-- random trigonometric polynomial of degree 4, retracted to the disc  max|U| 1.0000000000000004  min|U| 0.5817710851334336
+   kap   1e-01  average energy off the core  189.0351   minus (B) log(1/kap)  154.2397   minus (C) log(1/kap)  162.4101
+   kap   1e-02  average energy off the core  222.5060   minus (B) log(1/kap)  152.9153   minus (C) log(1/kap)  169.2561
+   kap   1e-03  average energy off the core  249.8018   minus (B) log(1/kap)  145.4158   minus (C) log(1/kap)  169.9269
+   kap   1e-04  average energy off the core  276.4495   minus (B) log(1/kap)  137.2682   minus (C) log(1/kap)  169.9496
+   kap   1e-05  average energy off the core  303.0751   minus (B) log(1/kap)  129.0984   minus (C) log(1/kap)  169.9502
+   kap   1e-06  average energy off the core  329.7001   minus (B) log(1/kap)  120.9282   minus (C) log(1/kap)  169.9503
+   slope at small kap 11.56308   (C) = 11.56308   (B) = 15.11142 = 2.36758 + 12.74384

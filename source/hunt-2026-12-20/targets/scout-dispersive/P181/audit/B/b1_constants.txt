@@ -1,0 +1,27 @@
+== (4e) constant, exact ==
+al^2(eta) = -3*pi/(2*(eta - pi)**3)   al^2(0) = 3/(2*pi**2)
+4 sup F'^2 + F(pi)^2/4 at eta=0: 3/8 + 6/pi**2 0.9829271018540267
+ eta 0.005  total 0.9864367863408028  sup attained at pi: True
+ eta 0.01  total 0.9899670063447945  sup attained at pi: True
+ eta 0.02  total 0.9970896877323927  sup attained at pi: True
+ tan(phi/2)-phi/2 >= 0 on (0,pi): True
+== how small must th, C_*, h_2, dl be: the full factor in (4.1), main terms only ==
+ eta,th,dl 0.002 0.0001 0.001  8 th < eta: True  main factor 0.9871345706143099
+ eta,th,dl 0.004 0.0002 0.0005  8 th < eta: True  main factor 0.9883939712859271
+ eta,th,dl 0.001 5e-05 0.001  8 th < eta: True  main factor 0.9860133919510491
+== alternative constants (independent check that q<1 is not an accident) ==
+ line at height h over the level curve, tent: 2 al * sup F = 3/pi = 0.954929658551372 0.954929658551372
+ truncated tent: min of 2 al^2 phi0 = 0.8488263631567793 at phi0/pi = 0.7499999476800825 ; 8/(3 pi) = 0.8488263631567752
+== counting of scales ==
+ k 50  J+1 4  k/8 6.25  ok: False
+ k 100  J+1 13  k/8 12.5  ok: True
+ k 105  J+1 13  k/8 13.125  ok: False
+ k 108  J+1 14  k/8 13.5  ok: True
+ k 109  J+1 14  k/8 13.625  ok: True
+ k 112  J+1 15  k/8 14.0  ok: True
+ k 120  J+1 16  k/8 15.0  ok: True
+ k 200  J+1 31  k/8 25.0  ok: True
+ k 1000  J+1 175  k/8 125.0  ok: True
+ C3 10.0  J+1>=k/8 for all k > 346
+ C3 1000.0  J+1>=k/8 for all k > 474
+ C3 1000000.0  J+1>=k/8 for all k > 665
