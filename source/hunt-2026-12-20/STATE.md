@@ -66,7 +66,7 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   (cloud, 19:30). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet draft: helper B.
 - P334 (Lyapunov exponent over x -> Kx): SOLVED-CLAIM of X2 for every non-constant real trigonometric polynomial (targets/
   lyapunov-trig-poly/CONSTRUCTOR.md; coordinator read it, no error) and the coordinator's example L(E) = 0 for every hyperbolic A in
-  SL_2(Z), model (1.2) (TORAL_EXAMPLE.md, second version 08:57 UTC). Audit bc-9c8773e8 (both, 17:30), blind bc-b0406a95 (cloud, both, 20:00), paper by X2
+  SL_2(Z), model (1.2) (TORAL_EXAMPLE.md, second version 08:49 UTC). Audit bc-9c8773e8 (both, 17:30), blind bc-b0406a95 (cloud, both, 20:00), paper by X2
   (papers/p334-*, 15:00). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet draft: helper B.
 - P069 (projection bodies): PARTIAL-CLAIM of the analysis scout (scout-analysis/p069-projection-bodies/): Weil's equivalence fails
   for general bodies, n >= 3. Audit bc-7e8ecc47 (17:00) => half disk. Not the same as X2's stopped deduction D6.

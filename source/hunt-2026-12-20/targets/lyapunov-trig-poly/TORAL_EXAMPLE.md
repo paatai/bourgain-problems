@@ -1,6 +1,6 @@
 # P334, addition: model (1.2) of the source (toral automorphisms) is different
 
-Coordinator's note, 22 December 2026, second version (08:57 UTC; the first version treated only even trace). AI-generated, not audited yet. It complements CONSTRUCTOR.md, which treats model (1.1), x -> Kx.
+Coordinator's note, 22 December 2026, second version (08:49 UTC; the first version treated only even trace). AI-generated, not audited yet. It complements CONSTRUCTOR.md, which treats model (1.1), x -> Kx.
 
 ## Statement
 
