@@ -38,4 +38,4 @@ window stay in force (ATTACK_, AUDIT_, BLIND_, LIT_, LIT_CHECK_, MAPPING_PROTOCO
   P010 (ti-l1-complemented), P028 Theorem K (sign-converse); blind reconstructions of those that pass.
 - Second readers for the literature items left open in the first window.
 - A sweep of new sources since 19 December, and a forward-citation sweep.
-- New constructor attacks: P370, P371 (general case).
+- New constructor attacks: P026 (minimum-norm lifting), P027 (operators on the disc algebra), P370, P371 (general case).

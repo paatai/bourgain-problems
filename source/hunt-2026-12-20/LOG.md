@@ -492,3 +492,7 @@
   corrected (k = 2 settled negatively). Next: hostile audit and two blind reconstructions of P372 (Theorem 1, Theorem
   5); audits of P371, P246, P010, P028 Theorem K; second readers for P286/P287, P225, P416, P256, P161, P363, P280;
   new-source sweep since 19 Dec; constructors P370 and P371 (general).
+- 2026-12-21 21:18 PT: Extension workers launched: hostile audits of P372, P371, P246, P010 and P028 (Theorem K); two
+  blind reconstructions of P372 (Theorem 1 and Theorem 5) on fresh VMs; literature sweeps X1 (new sources since 19
+  December), X2 and X3 (forward citations); second readers for P286+P287, P225, P161 (with audit) and P256+P363;
+  constructors for P026, P027, P370 and the general case of P371. Ids in STATE.md.

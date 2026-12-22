@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-21 20:50 PT (extension running).
+Last updated: 2026-12-21 21:20 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -16,8 +16,32 @@ assembly 02:30 UTC (sub_ae0a5295), final report 03:50 UTC (sub_13cc6b5a). Unsubs
 Standing instructions: no user-facing message until the final report (about 04:05 UTC Dec 23); P231 disk untouched;
 pull requests #3, #4, #6, #7 untouched; no AskQuestion.
 
-### Workers (launched 21 Dec evening)
-(see the table below; update at every heartbeat)
+### Workers (launched 21 Dec 20:50-21:15 PT; model claude-opus-5-6, max effort)
+Gates (audits on the same VM; blind reconstructions on fresh cloud VMs from branch cursor/eriksson-second-batch-2eae):
+- P372 hostile audit        bc-ad048b5b-c824-5631-a76d-1bdf7ed396e7 -> targets/rs-tensor/AUDIT.md
+- P372 Thm 1 blind (cloud)  bc-d6cdeb88-7ede-511a-9168-591ba3b35549 -> BLIND.md pasted in its final message
+- P372 Thm 5 blind (cloud)  bc-1d6fc657-3934-54af-bc3c-5f0c341e3999 -> BLIND.md pasted in its final message
+- P371 hostile audit        bc-8deab0d7-9683-5d5e-ba96-b771df3fe853 -> targets/strong-elton/AUDIT.md
+- P246 hostile audit        bc-6de87395-a3f1-5d04-9742-08ed46fb3130 -> targets/sphere-parallels/AUDIT.md
+- P010 hostile audit        bc-ceff18eb-c6c2-5cd8-a9e1-f8b1e81641a5 -> targets/ti-l1-complemented/AUDIT.md
+- P028 Thm K audit          bc-03cf74b8-91f2-509f-a74d-10fff4ae3ccc -> targets/sign-converse/AUDIT.md
+Literature:
+- X1 new sources            bc-8166e182-0f1b-5e7a-8125-e360117773e4 -> lit/X1.md
+- X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md
+- X3 forward citations B    bc-c95dad21-4840-517d-8efb-6b2a9ae67cb5 -> lit/X3.md
+Second readers:
+- P286 + P287               bc-1ba2e524-1045-534d-bb72-999c1466c10c -> lit-checks/P286.md, P287.md
+- P225                      bc-b4e36dd8-7717-5d04-8917-95a070cecb93 -> lit-checks/P225.md
+- P161 (with audit)         bc-88ba0a54-1a67-54fb-9db5-8cec479229d5 -> lit-checks/P161.md
+- P256 + P363               bc-308a2162-244b-5cc1-94dd-7f4e55677213 -> lit-checks/P256.md, P363.md
+Constructors (stop 20:00 UTC 22 Dec):
+- P026                      bc-663f6f6b-c1d9-5dec-9972-d54f92d41030 -> targets/min-norm-lifting/
+- P027                      bc-ac320e5b-82db-5d5b-bf22-59c2616a4e96 -> targets/disc-algebra-extension/
+- P370 (continues P372 worker) bc-69071bb6-db3c-5041-ab00-81d5407abd74 -> targets/ons-p370/
+- P371 general case         bc-0484b80f-e22c-53af-a9f0-b3b46166f8ef -> targets/strong-elton/CONSTRUCTOR2.md
+Hint to send if the P372 Theorem 1 blind worker reports it is stuck: "use the bounded biorthogonal system in only one
+of the three factors and the Rademacher-Sidon property (through a Hahn-Banach duality argument) in the other two, with
+a Riesz product as in Pisier's JFAA Lemma 14".
 
 ### Queue
 - P372: audit + two blind reconstructions running. If both gates pass: GREEN (paper PDF, project_status `solved`,
