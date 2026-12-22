@@ -691,3 +691,20 @@
   not progress towards positivity) and a corrected evidence list: Krueger's unpublished preprint arXiv:1206.1362
   removed (Theorem 1.1 false as stated for r = 2, 0 < g <= 1, small Diophantine omega), Bourgain's Proposition 5
   (Lecture Notes in Math. 1745) added. Status OPEN, no disk.
+- 2026-12-22 03:07 PT: P003: the open case of Problem 1 is smaller. Theorem A (real spaces without finite cotype)
+  passed the hostile audit and the blind reconstruction, both finished at 11:00 UTC; recorded as a half disk
+  (coord/gates_k.py). New Theorem B (10:51 UTC): a space that fails the convex point of continuity property has a
+  subspace with a Schauder basis that fails the PCP. Read by the coordinator, no gap; audit bc-414f103e and blind
+  bc-e1fe9dc3 run since 11:00 UTC. The constructor works on the remaining case until 14:30 UTC and then writes the
+  paper.
+- 2026-12-22 03:07 PT: P218 (new claim, dispersive scout, 10:57 UTC): almost surely the eigenvalues of a random
+  Schroedinger operator on Z^d avoid every null set fixed in advance, so every finite set of eigenvalues is
+  Diophantine; squares of eigenfunctions are linearly independent. Read by the coordinator. The question on
+  almost-periodic solutions of the non-linear equation stays open, so this can be partial progress at most. Audit
+  bc-1a622f39 (17:00) and blind bc-66dfa9b4 (21:30) run since 11:06 UTC.
+- 2026-12-22 03:07 PT: Referee reports received: P302 paper (valid with minor fixes), P284 paper on random potentials
+  (valid with minor fixes, 8 fixes), P217 Theorems A and B (valid; required text changes in AUDIT-AB.md, Section 6.2),
+  P046 (valid, but no answer to the questions of Bourgain; remark only). Sent to the writers of P302 and P284. The
+  second P284 paper has a new proof; its auditor checks it (AUDIT-PAPER-2.md, 14:30 UTC). P284 sheet corrected:
+  periodic with integer periods, known cases near edges of spectral gaps and for Poisson potentials. P257: writer
+  started on a new paper with the linear bound; P141: writer started.

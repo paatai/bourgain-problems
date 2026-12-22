@@ -61,17 +61,19 @@ it had finished and what passed an audit (P408, remark only) may be used; (2) th
 
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
-scripts/render_readme.py. Examples: coord/gates_a.py to gates_h.py (safe to run again). Yellow changes only at assembly
-(coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 38 partial.
+scripts/render_readme.py. Examples: coord/gates_a.py to gates_k.py (safe to run again). Yellow changes only at assembly
+(coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 39 partial.
 
-### Results (updated 22 Dec 10:45 UTC)
+### Results (updated 22 Dec 11:10 UTC)
 GREEN, recorded: P014 (paper p014, 10 pages, final and committed 04e5a36; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
   with leanchecker and nanoda ended with EXIT 0 at 10:44 UTC, /home/ubuntu/work/lean-p014-check), P022, P026, P210 (credit line: integer s Dai et al.; the auditor advises against a
   plain "solved by this project"), P371 (credit Eriksson and Pisier; yellow is the alternative to name), P334 (x -> Kx, all non-constant
   trigonometric polynomials; model (1.2) has counterexamples; paper p334, 17 pages, read by the coordinator), P306 (round spheres, literal reading; paper p306, 13 pages,
   with stronger theorems that the auditor still reads: P306/AUDIT-PAPER.md).
 HALF, recorded: P302, P049, P412, P413, P284 (two results), P069 (two results), P291 (label "passed hostile audit", no blind).
-  P411 recorded without a disk.
+  P411 recorded without a disk. P003 (Theorem A: no finite cotype; audit and blind of 11:00 UTC; gates_k.py p003a). Theorem B of the same file
+  (spaces that fail the CPCP; read by the coordinator, no gap) has its own gates: audit bc-414f103e (basis-rnp/AUDIT-B.md, 17:30), blind bc-e1fe9dc3
+  (21:30; save as basis-rnp/BLIND-B.md); when both pass: gates_k.py p003b, still a half disk.
 GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and blind passed; proof text repaired 10:43 UTC, the auditor
   bc-d8bf68b0 checks the repairs, section 'Check of the repairs' in P301/AUDIT.md; then run coord/gates_i.py, half); P257 with E^{3/2} (both gates;
   waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (DONE 11:05 UTC: blind passed; sheet has the remark and
@@ -91,22 +93,27 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 | P257 (K <= C E) | nodal-curvature-log/ | bc-6aaaa0b6 (AUDIT.md, 16:30) | bc-2b651b8e (21:30); independent E log E: bc-e57598cd |
 | P141 | scout-dispersive/P141/ | bc-b1e3401c (17:00) | bc-de6b1138 (21:30) |
 | P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | bc-03334141 (17:00) | bc-d0bf85e0 (21:30) |
-| P003 (basis and RNP) | basis-rnp/ | bc-ffb5b796 (16:30) | bc-43a4836e (20:00) |
-| P046 (tridisc) | tridisc-multipliers/ | bc-9f28eb36 (14:30) | bc-bee74c8a (17:00) |
-| P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | bc-1225c44e (21:00) |
+| P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
+| P003 B (failure of the CPCP) | basis-rnp/ | bc-414f103e (AUDIT-B.md, 17:30) | bc-e1fe9dc3 (21:30) |
+| P218 (eigenvalues of random operators) | scout-dispersive/P218/ | bc-1a622f39 (17:00) | bc-66dfa9b4 (21:30) |
+| P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b); REMARK ONLY, no disk (sentence in AUDIT.md, Section 8; the sheet should also name Kislyakov 1981 Thm 6 and Fournier 1979 Thm 6) | bc-bee74c8a (17:00) |
+| P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | done; recorded without a disk |
 Save finished cloud blinds with `python3 /home/ubuntu/work/coord/save_blinds.py RUNDIR [ids]` (add new ids to its dictionary W); messages of
 workers: `python3 /home/ubuntu/work/coord/sent.py RUNDIR HH:MM MAXCHARS [ids]`; RUNDIR comes from the cursor-cloud tool batch-fetch-details.
 
 ### Papers and referees
-P014 bc-e1c3e041 (final wording, 12:30); P334 bc-57d933c0 (final, 13:00; then model (1.2) until 18:30); P306 bc-4c17a8f8 (waits for bc-b4001605,
+P014 (final); P334 bc-57d933c0 (final, 13:00; then model (1.2) until 18:30); P306 bc-4c17a8f8 (waits for bc-b4001605,
 P306/AUDIT-PAPER.md, 14:30); P412 bc-2752e8b6, 16 pages (referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md, 15:30); P302 bc-46bc7427, 10 pages
-(referee bc-d8bf68b0, P302/AUDIT-PAPER.md, 13:30); P284 bc-0d8956dc: random potentials, 13 pages (referee bc-e10be2d9, P284 AUDIT-PAPER.md, 13:30),
-and a second paper on almost every sampling function; P217 bc-97e14527 (referee bc-6b6ea4f0); P110 bc-edbb4e74.
+(referee's report applied by the writer since 11:06, final 12:30); P284 bc-0d8956dc: random potentials, 13 pages (report AUDIT-PAPER.md, 8 fixes,
+applied by the writer since 11:06, final 13:00) and a second paper on almost every sampling function, 11 pages, with a new combination of the two
+proofs (checked by bc-84aa6dd5, AUDIT-PAPER-2.md, 14:30); P217 bc-97e14527 (AUDIT-AB.md done: both theorems valid, required fixes in its Section 6.2;
+referee of the whole paper bc-6b6ea4f0, 17:30); P110 (final). New papers: P027 bc-ac320e5b (14:30); P141 bc-d3fbfe4e and P257 bc-4deca9f5 (first version
+15:30, final 18:30); P003 bc-9d9157ef (first version 17:30, final 19:00).
 When a paper is final: title and page count on the sheets (P302, P412 line 105, P413 line 90 say "No paper was written"), commit it.
 
 ### Constructors still running (stop 20:00 UTC; last new claims 18:30 UTC)
 P206 bc-0fbaaef0 and independently bc-be96cef3; P303 bc-853bf223; P257 bc-4deca9f5 (Sections 10 to 12); P047 bc-c3c86e7b (bidisc-cotype);
-P003 bc-9d9157ef; P035 bc-f5708174 (dpp-biduals); P046 bc-3eb38af1; P032 bc-538e1b06 (u-dual-gt); scouts: analysis bc-33dbd3cc (P069, P291 text
+P003 bc-9d9157ef (open case CPCP and finite cotype until 14:30, then the paper); P035 bc-f5708174 (dpp-biduals); P046 bc-3eb38af1; P032 bc-538e1b06 (u-dual-gt); scouts: analysis bc-33dbd3cc (P069, P291 text
 fixes, then P089), Schroedinger bc-6629abf8 (P185, P284 fixes, then P192, P311), dispersive bc-a040bc91 (P301). Second reader P162, P423:
 bc-346fe84e. P027: constructor bc-ac320e5b writes the paper papers/p027-disc-algebra-operators-into-b-l2 (since 10:46, due 14:30); the coordinator
 read the proof line by line and found no gap. New since 10:58 UTC (claims until 18:30, stop 19:30): P191 bc-d872b007 (targets/nekhoroshev-all-data/:
