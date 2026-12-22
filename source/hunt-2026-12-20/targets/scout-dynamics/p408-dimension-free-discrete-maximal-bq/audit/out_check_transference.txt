@@ -1,0 +1,27 @@
+1. counting error <= (m/2)^d in all cases; largest quotient error/(m/2)^d = 0.5
+2. d=2 r=1 p=2 R=5: ratio^p = 0.59344 >= delta^p sum|B_s|/|A| = 0.10492; claimed limit bound delta^p r = 0.16000; limit value = 0.68000
+2. d=2 r=1 p=2 R=20: ratio^p = 0.65660 >= delta^p sum|B_s|/|A| = 0.14459; claimed limit bound delta^p r = 0.16000; limit value = 0.68000
+2. d=2 r=1 p=2 R=80: ratio^p = 0.67404 >= delta^p sum|B_s|/|A| = 0.15604; claimed limit bound delta^p r = 0.16000; limit value = 0.68000
+2. d=3 r=1 p=2 R=5: ratio^p = 0.64812 >= delta^p sum|B_s|/|A| = 0.10054; claimed limit bound delta^p r = 0.18367; limit value = 0.75510
+2. d=3 r=1 p=2 R=20: ratio^p = 0.72552 >= delta^p sum|B_s|/|A| = 0.15808; claimed limit bound delta^p r = 0.18367; limit value = 0.75510
+2. d=3 r=1 p=2 R=50: ratio^p = 0.74303 >= delta^p sum|B_s|/|A| = 0.17298; claimed limit bound delta^p r = 0.18367; limit value = 0.75510
+2. d=4 r=1 p=2 R=5: ratio^p = 0.68163 >= delta^p sum|B_s|/|A| = 0.08850; claimed limit bound delta^p r = 0.19753; limit value = 0.80247
+2. d=4 r=1 p=2 R=12: ratio^p = 0.74811 >= delta^p sum|B_s|/|A| = 0.14151; claimed limit bound delta^p r = 0.19753; limit value = 0.80247
+2. d=5 r=2 p=2 R=4: ratio^p = 0.42683 >= delta^p sum|B_s|/|A| = 0.05923; claimed limit bound delta^p r = 0.20812; limit value = 0.47653
+2. d=5 r=2 p=2 R=7: ratio^p = 0.44927 >= delta^p sum|B_s|/|A| = 0.10176; claimed limit bound delta^p r = 0.20812; limit value = 0.47653
+2. d=5 r=2 p=1 R=7: ratio^p = 1.15466 >= delta^p sum|B_s|/|A| = 0.31545; claimed limit bound delta^p r = 0.64516; limit value = 1.05865
+3. d=8 r=3: sum_j max_s mu_s(j)^2 = 0.9239, norm on l^2 >= 0.9612; proof gives 0.3464
+3. d=11 r=4: sum_j max_s mu_s(j)^2 = 1.2281, norm on l^2 >= 1.1082; proof gives 0.4000
+3. d=30 r=10: sum_j max_s mu_s(j)^2 = 3.1706, norm on l^2 >= 1.7806; proof gives 0.6325
+3. d=74 r=25: sum_j max_s mu_s(j)^2 = 7.8662, norm on l^2 >= 2.8047; proof gives 1.0000
+3. d=100 r=33: sum_j max_s mu_s(j)^2 = 10.5268, norm on l^2 >= 3.2445; proof gives 1.1489
+3. d=300 r=100: sum_j max_s mu_s(j)^2 = 31.7208, norm on l^2 >= 5.6321; proof gives 2.0000
+3. d=1000 r=333: sum_j max_s mu_s(j)^2 = 105.6954, norm on l^2 >= 10.2808; proof gives 3.6497
+4. r=floor((d+1)/3): the exact limit bound for the l^2 norm exceeds 1 at d=10 (1.0091), not at d=9 (0.9874)
+4. r=floor((d+1)/3): the exact limit bound for the l^2 norm exceeds 2 at d=38 (2.0153), not at d=37 (1.9650)
+4. r=floor((d+1)/3): the exact limit bound for the l^2 norm exceeds 3 at d=86 (3.0224), not at d=85 (2.9900)
+4. r=floor((d+1)/3): the exact limit bound for the l^2 norm exceeds 5 at d=237 (5.0059), not at d=236 (4.9996)
+
+real	0m2.430s
+user	0m1.555s
+sys	0m0.745s

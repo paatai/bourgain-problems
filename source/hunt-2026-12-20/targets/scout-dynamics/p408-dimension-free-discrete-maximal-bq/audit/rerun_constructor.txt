@@ -1,0 +1,44 @@
+### check_body.py 8
+d=8 r=3 radii=[1.0, 1.3333, 1.6667]  vertices=184  lattice points checked (up to permutation)=3002  violations=0
+### check_body.py 11
+d=11 r=4 radii=[1.0, 1.25, 1.5, 1.75]  vertices=1122  lattice points checked (up to permutation)=12375  violations=0
+### check_dyadic.py 6 1 2 5
+d=6 ks=[1, 2, 5] eps=0.125: 1576 vectors up to permutation and sign, violations=0, time=3s
+classes found per dyadic scale: {0: {'top': 1}, 1: {'small': 3, 'top': 1}, 2: {'small': 21, 'top': 1}}
+### check_dyadic.py 7 1 3 6
+d=7 ks=[1, 3, 6] eps=0.125: 3361 vectors up to permutation and sign, violations=0, time=8s
+classes found per dyadic scale: {0: {'top': 1}, 1: {'small': 4, 'top': 1}, 2: {'small': 33, 'top': 1}}
+### check_dyadic.py 9 1 3 8
+d=9 ks=[1, 3, 8] eps=0.125: 12609 vectors up to permutation and sign, violations=0, time=40s
+classes found per dyadic scale: {0: {'top': 1}, 1: {'small': 4, 'top': 1}, 2: {'small': 34, 'top': 1}}
+### check_volume_formula.py
+d=3 rho=1.0 eta=0.3: MC 7.3090 formula 7.3093
+d=4 rho=2.0 eta=0.25: MC 46.1144 formula 46.0625
+d=5 rho=1.5 eta=0.5: MC 124.9313 formula 124.9000
+d=2: section volume 1.4142  (lower bound used 0.649)
+d=3: section volume 1.2990  (lower bound used 0.649)
+d=5: section volume 1.3393  (lower bound used 0.649)
+d=10: section volume 1.3611  (lower bound used 0.649)
+d=50: section volume 1.3758  (lower bound used 0.649)
+### maxratio.py brute
+(a) d=     8 r=    3 p=2.0: (sum_j max_s mu_s(j)^p)^(1/p) = 0.9612   r^(1/p)/5 = 0.3464
+(a) d=     8 r=    3 p=1.5: (sum_j max_s mu_s(j)^p)^(1/p) = 1.2917   r^(1/p)/5 = 0.4160
+(a) d=     8 r=    3 p=4.0: (sum_j max_s mu_s(j)^p)^(1/p) = 0.6306   r^(1/p)/5 = 0.2632
+(a) d=    11 r=    4 p=2.0: (sum_j max_s mu_s(j)^p)^(1/p) = 1.1082   r^(1/p)/5 = 0.4000
+(a) d=    11 r=    4 p=1.5: (sum_j max_s mu_s(j)^p)^(1/p) = 1.5590   r^(1/p)/5 = 0.5040
+(a) d=    11 r=    4 p=4.0: (sum_j max_s mu_s(j)^p)^(1/p) = 0.6772   r^(1/p)/5 = 0.2828
+(a) d=    30 r=   10 p=2.0: (sum_j max_s mu_s(j)^p)^(1/p) = 1.7806   r^(1/p)/5 = 0.6325
+(a) d=    30 r=   10 p=1.5: (sum_j max_s mu_s(j)^p)^(1/p) = 2.9148   r^(1/p)/5 = 0.9283
+(a) d=    30 r=   10 p=4.0: (sum_j max_s mu_s(j)^p)^(1/p) = 0.8627   r^(1/p)/5 = 0.3557
+(a) d=   100 r=   33 p=2.0: (sum_j max_s mu_s(j)^p)^(1/p) = 3.2445   r^(1/p)/5 = 1.1489
+(a) d=   100 r=   33 p=1.5: (sum_j max_s mu_s(j)^p)^(1/p) = 6.4757   r^(1/p)/5 = 2.0577
+(a) d=   100 r=   33 p=4.0: (sum_j max_s mu_s(j)^p)^(1/p) = 1.1680   r^(1/p)/5 = 0.4794
+(a) d=  1000 r=  333 p=2.0: (sum_j max_s mu_s(j)^p)^(1/p) = 10.2808   r^(1/p)/5 = 3.6497
+(a) d=  1000 r=  333 p=1.5: (sum_j max_s mu_s(j)^p)^(1/p) = 30.1428   r^(1/p)/5 = 9.6086
+(a) d=  1000 r=  333 p=4.0: (sum_j max_s mu_s(j)^p)^(1/p) = 2.0808   r^(1/p)/5 = 0.8544
+(a) d= 10000 r= 3333 p=2.0: (sum_j max_s mu_s(j)^p)^(1/p) = 32.5165   r^(1/p)/5 = 11.5464
+(a) d= 10000 r= 3333 p=1.5: (sum_j max_s mu_s(j)^p)^(1/p) = 139.9444   r^(1/p)/5 = 44.6259
+(a) d= 10000 r= 3333 p=4.0: (sum_j max_s mu_s(j)^p)^(1/p) = 3.7011   r^(1/p)/5 = 1.5196
+(b) d=8 box R=3 m=4: ||max_s M_ts f||_p/||f||_p = 1.0747  (p=1.5)
+(b) d=8 box R=3 m=4: ||max_s M_ts f||_p/||f||_p = 0.8421  (p=2.0)
+(b) d=8 box R=3 m=4: ||max_s M_ts f||_p/||f||_p = 0.6534  (p=4.0)
