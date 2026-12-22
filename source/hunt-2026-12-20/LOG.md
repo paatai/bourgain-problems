@@ -1078,3 +1078,16 @@
   part (Theorem 7, Corollary 8) valid. P218: Theorem G (all eigenmodes excited, every power and every non-constant
   real analytic nonlinearity) is reconstructed without a hint (BLIND11-G-B.md). State of Theorem G: two audits, two
   reconstructions; the eigenvalue bound used in it is audited twice and not reconstructed.
+- 2026-12-22 11:50 PT: P128: Theorem F (null symmetric Cantor sets with sum P_k = infinity outside the class U) is
+  reconstructed also without a hint (`p128-u-cantor/BLIND-F-1.md`, read completely by the coordinator, no error
+  found). The text contains more than the statement: an exact criterion for sets whose large steps are sufficiently
+  separated (condition (S) on the sequence e_i alone; if e_i = O(1/i), then E is in U if and only if sum R_i =
+  infinity). It is proposed for the paper together with the explicit criterion of BLIND-GH-2.md; two auditors read
+  both files. P178/P181 extension: the auditor accepts the lower bound int |Ju| >= Lambda(g) and Lemma 9 of
+  BLIND-LIM.md for every dimension and every smooth domain, and he found that the Jacobian can be added as a fourth
+  quantity in Theorem 2(b) (his proof is read by another auditor). P151: both readers of the paper (version B: every q
+  >= 2 and a polynomial bound for the time) found no error; corrections of a few sentences. P003: the formal proof of
+  Theorem 1 for real scalars (Lean 4, Mathlib) is complete, 25 files, checked by its author with three programs; the
+  coordinator runs the check again, and another worker compares the formal statements with the paper. P185: first
+  complete version of the second paper (energies inside (-2,2), 20 pages); a new reader checks it, above all Corollary
+  16.
