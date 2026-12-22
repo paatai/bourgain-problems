@@ -60,7 +60,7 @@ Conventions.
 | P155 | Nonperturbative localization for T^d shifts, d arbitrary | SOLVED | Bourgain, Ann. of Math. Studies 158 (2005) (as stated in Goldstein-Schlag-Voda arXiv:1610.00380) | n/a |
 | P156 | Better IDS regularity for Z^2 QP / skew-shift models | PARTIALLY SOLVED | Cao-Shi-Zhang arXiv:2303.01071, 2603.07180; W. Liu arXiv:2007.00578; K. Tao arXiv:1712.07900 | 1 |
 | P161 | Direct proof of the dual div-estimate for d > 2 | STILL OPEN | Arsenio arXiv:2608.04237 (2026); Van Schaftingen JEMS 15 (2013) | 2 |
-| P162 | Log growth for smooth potentials random in time | STILL OPEN | Hannani-Sohinger-Staffilani arXiv:2611.40025 (2026) | 2 |
+| P162 | Subpower growth for smooth potentials random in time | STILL OPEN; revised 22 December 2026: SOLVED | Bourgain, J. Anal. Math. 77 (1999), Proposition 1; Delort, IMRN 2010, Theorem 1.1 | n/a |
 | P163 | "Nonlinear analogues?" | UNCLEAR | too vague | n/a |
 | P164 | Ergodic properties of Gibbs measures | STILL OPEN | none found; openness stated in Ammari-Rout-Sohinger arXiv:2412.05354; recurrence only (Sy arXiv:1905.03866) | 1 |
 | P165 | Invariant measures on the line (infinite volume) | PARTIALLY SOLVED | Bourgain CMP 210 (2000); Tolomeo-Weber arXiv:2306.07697 (focusing); Bringmann-Staffilani arXiv:2505.22478; Forlano-Killip-Visan arXiv:2401.04292 | 2 |
@@ -116,7 +116,7 @@ Conventions.
 | P412 | FIKS conjecture (interaction-induced delocalization, AMO) | PARTIALLY SOLVED | source paper + BJK companion (as reported there) | 1 |
 | P413 | Localization at excluded energies inside the non-interacting spectrum | STILL OPEN | source | 1 |
 | P422 | Galilean boost: more examples; functional set-up for singular drifts | UNCLEAR | programmatic | n/a |
-| P423 | Euler: L^2 non-continuity and L^p-vorticity well-posedness | PARTIALLY SOLVED | Bruè-Colombo-Kumar, Duke Math. J. 175 (2026); Choi arXiv:2610.37653; Hou-Qin-Song-Zhang arXiv:2610.40552 | 2 |
+| P423 | Euler: L^2 non-continuity and L^p-vorticity well-posedness | PARTIALLY SOLVED; revised 22 December 2026: SOLVED (claimed; negative, dimension 2) | Choi arXiv:2610.37653; Hou-Qin-Song-Zhang arXiv:2610.40553; Bruè-Colombo-Kumar, Duke Math. J. 175 (2026) | n/a |
 
 ---
 
@@ -367,7 +367,14 @@ Conventions.
   - Van Schaftingen, JEMS 15 (2013), Section 9: "its proof relies on a difficult construction of J. Bourgain and H. Brezis [9] ... the result of J. Bourgain and H. Brezis has not been extended to other critical Sobolev spaces."
 - Attackability: 2.
 
-### P162 Slow growth for linear Schrödinger with smooth potentials random in time (PL-021, ZC-033) -- STATUS: STILL OPEN
+### P162 Slow growth for linear Schrödinger with smooth potentials random in time (PL-021, ZC-033) -- STATUS: STILL OPEN; revised 22 December 2026: SOLVED
+- Update of 22 December 2026: solved in the literature. The missing display (10.3) is the bound C_{eps,s} |t|^eps for
+  the H^s norm, not a logarithmic bound. It holds for every smooth real potential whose derivatives are all bounded in
+  space and time (Bourgain, J. Anal. Math. 77 (1999), 315-348, Proposition 1; Delort, IMRN 2010, 2305-2328, Theorem
+  1.1). Nothing else is assumed about the time dependence, so it holds for almost every realization of such a random
+  potential. Logarithmic growth holds for analytic and Gevrey potentials (Wang 2008, d = 1; Fang-Zhang 2012, every d)
+  and fails for some smooth stationary random potentials (Eriksson 2026, claimed, unrefereed). See
+  hunt-2026-12-20/lit-checks/P162.md. The guess "presumably logarithmic growth" below is wrong.
 - Evidence:
   - Source (PNAS 2002): the time-periodic and quasi-periodic cases are done; the bound is "conjectured also for smooth potentials with random behavior in time". It is presumably logarithmic growth, as in the quasi-periodic case (Bourgain, CMP 1999; W.-M. Wang 2008).
   - Hannani-Sohinger-Staffilani arXiv:2611.40025 (Nov 2026; full text read) construct random potentials with E\|\|u(t_j)\|\|_{H^1}^2 >= t_j^K. Their potentials have frequency support growing in time, so they are not smooth uniformly in time. Erdogan-Killip-Schlag (Markov in time, not smooth) is also rough in time.
@@ -893,13 +900,19 @@ Conventions.
   - Corrected 22 December 2026: non-uniform continuity of the solution map is known for both equations for s > 2, by another method: Inci, J. Differential Equations 264 (2018), 2660-2683, Theorem 1.2 (SQG); Inci, Z. Angew. Math. Phys. 69 (2018), Paper 103, Theorem 1.1 (Boussinesq).
 - Searches done: arXiv `abs:"Galilean boost" OR (abs:"non-uniform" AND abs:"Euler" AND abs:"data-to-solution")` (60, scanned); `abs:"Euler" AND (abs:"non-uniform" OR abs:"nonuniform") AND (abs:"continuity" OR abs:"depe...")` (0).
 
-### P423 Euler: non-continuity in L^2 and L^p-vorticity (Yudovich-type) well-posedness (ZD-040) -- STATUS: PARTIALLY SOLVED
+### P423 Euler: non-continuity in L^2 and L^p-vorticity (Yudovich-type) well-posedness (ZD-040) -- STATUS: PARTIALLY SOLVED; revised 22 December 2026: SOLVED (claimed; negative, dimension 2)
+- Update of 22 December 2026: both items have a negative answer in dimension 2 (claimed; unrefereed preprints, written
+  with AI help). Item (2): Choi, arXiv:2610.37653v1, Theorem 1.1 (its Lean proof was compiled and checked by this
+  project), and Hou-Qin-Song-Zhang, arXiv:2610.40553v1, Theorem 1.2 (arXiv:2610.40552 below is the companion paper).
+  Item (1): by short deductions of this project (AI-generated, not checked by a human) the solution operator has no
+  continuous extension to L^2(R^2) (also proved in Lean) or to L^2(T^d), d >= 2 (from a manuscript of Tao Tao and
+  Haiqi Zhang). Open: the L^2 question for finite-energy flows on R^d, d >= 3. See hunt-2026-12-20/lit-checks/P423.md.
 - Evidence: L^p vorticity non-uniqueness without forcing is now claimed.
   - Bruè-Colombo-Kumar arXiv:2408.07934 (Duke Math. J. 175 (2026)): "nonuniqueness of $L^\infty L^2$ weak solutions with vorticity in $L^\infty L^p$ for some $p>1$".
   - Choi arXiv:2610.37653 (Oct 2026, unrefereed): "two distinct solutions ... with the same initial vorticity in $\bigcap_{1\le p<\infty}L^p(\mathbb R^2)$".
   - Hou-Qin-Song-Zhang arXiv:2610.40552 (Oct 2026, unrefereed): a sharp uniqueness/non-uniqueness dichotomy (Yudovich-type envelopes) for neutral vortex arrays.
   - Forced non-uniqueness: Vishik (2018).
-- What remains: the L^2 non-continuity extension of the solution operator (not addressed in any paper found); refereeing of the 2026 claims; non-uniqueness for vorticity in L^p for a fixed finite p among all weak solutions.
+- What remains (revised 22 December 2026): the L^2 question for finite-energy flows on R^d, d >= 3; refereeing of the 2026 preprints.
 - Searches done: arXiv `abs:"Yudovich" AND (abs:"non-uniqueness" OR abs:"nonuniqueness")` (4); `abs:"Euler" AND abs:"vorticity" AND (abs:"non-uniqueness" OR abs:"nonuniqueness") AND (abs...)` (10); id lookups 2408.07934, 2610.37653, 2610.40552.
 - Attackability: 2.
 

@@ -481,6 +481,7 @@ it has no entry (see section 4).
 - Area: PDE (fluid dynamics)
 - Source of text: full text from the DOI landing page
 - First impression: famous/hard. Uniqueness for vorticity in \(L^p\), p finite, without forcing is open; Vishik's forced non-uniqueness is the main known result. Status: open (unverified). Not a 72h target.
+- Corrected 22 December 2026: in dimension 2 both items have a negative answer (claimed; unrefereed preprints). Vorticity in \(L^p\), every finite p, without force: Choi, arXiv:2610.37653v1, Theorem 1.1; Hou-Qin-Song-Zhang, arXiv:2610.40553v1, Theorem 1.2. No continuous extension of the solution operator to \(L^2(\mathbb R^2)\) or to \(L^2(\mathbb T^d)\), d >= 2: short deductions of this project from these preprints and from a manuscript of Tao Tao and Haiqi Zhang. Open: finite-energy flows on \(\mathbb R^d\), d >= 3. See `hunt-2026-12-20/lit-checks/P423.md`.
 
 ## 4. Records with no accessible full text
 

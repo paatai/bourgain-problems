@@ -71,7 +71,7 @@ A literature resolution is applied to the catalog only after a second reader con
 | P231 | uniform L^2 restriction for eigenfunctions on general C^2/C^inf curves on T^2, constant (L,K)-only | OUR Theorem A (CONSTRUCTOR.md) from Radomskii arXiv:2612.26799 Cor 1.2 | AUDIT VALID WITH MINOR FIXES (bc-552f1a0d) + BLIND RECONSTRUCTED (bc-1b8d4f4b, different route, C_0=91); conditional on Radomskii Cor 1.2  | both green gates passed; disk decision put to the owner, not applied |
 | P050 | large dilates of triangles in planar positive-density sets (Bourgain ICM 1986) | Hexagon 2611.00302 v1 (Durcik) + Palomar Lean Auto.triangles_in_the_plane (3 kernels) | CONFIRMED-SOLVED for the stated planar question (lit-checks/P050.md) | yes, 20:32 PT: yellow, SOLVED (claimed) |
 | P382 | BKM uniform mixing (Oh-Winter all q coprime to q_0) | arbitrary-q extension CLAIMED (Sarkar Adv.Math.409(2022) remark after Thm1.3 via He-de Saxce; restated arXiv:2606.18674v1 proves only cusped case) but proof NOT WRITTEN OUT | CONFIRMED-PARTIAL, stays OPEN (red); SHEET ERROR; lit-checks/P382.md | sheet fix at assembly |
-| P161 | Bourgain-Brezis bounded-primitive estimate in every dimension (claimed; unverified) | Dai-Deng-Shi-Wu-Yang arXiv:2608.07845 Thm 1.1 (AI-assisted "TARS"; Lemma 4.5 unchecked; Arsenio attribution concern) | reader pending (load) | no |
+| P161 | Bourgain-Brezis bounded-primitive estimate in every dimension (claimed; unverified) | Dai-Deng-Shi-Wu-Yang arXiv:2608.07845 Thm 1.1 (AI-assisted "TARS"; Lemma 4.5 unchecked; Arsenio attribution concern) | read and audited by this project on 22 December (lit-checks/P161.md): proof found correct, passage to the torus written out | yellow (claimed) |
 | P210 | NEW PARTIAL: all integer s and the full Bessel scale; fractional s, p>2, l<d-kappa not stated anywhere (settled in the extension: targets/bb-bounded-primitives; it also follows by traces from dimension n+1) | Dai-Deng-Shi-Wu-Yang arXiv:2608.07845 Thm 1.1 | not needed | sheet at assembly |
 | P189 | NEW PARTIAL (minor): 1D cubic random DNLS second moment bounded to a long time | Mi-Sun-Wang-Zhao arXiv:2612.26818 (human; ChatGPT only for editing) | not needed | sheet at assembly |
 | P206 | NEW PARTIAL: pairs with different winding numbers, hat f = hat g off 6Z (not the +- relation at every frequency) | Tao-Zou arXiv:2612.23661 Thm 1.1 | not needed | sheet at assembly |
@@ -80,7 +80,8 @@ A literature resolution is applied to the catalog only after a second reader con
 | P018 | NEW PARTIAL: dimension-free optimal-order bound d(V,l_inf) <= lambda/(22-21 lambda) for lambda<22/21 | Deregowska-Lewandowska arXiv:2612.13590 (human, unrefereed) | not needed | sheet at assembly |
 | P076 | NEW PARTIAL: same Deregowska-Lewandowska bound; main question (lambda bounded from 1) open | Deregowska-Lewandowska arXiv:2612.13590 | not needed | sheet at assembly |
 | P355 | NEW PARTIAL: concurrent human prior art for our verified T^2 result | Yang arXiv:2612.30487 (rank-two unit-time exponent); Liang-Shen-Wang arXiv:2609.21069 | not needed (affects our progress note) | sheet at assembly |
-| P423 | NEW PARTIAL: 2D Euler non-uniqueness in L^inf_t L^p (formal, Palomar); L^2 non-continuity half open | Palomar PALOMAR-2026-10-28-000008 (Tao Tao, Haiqi Zhang; Lean); Coiculescu arXiv:2610.30655/2611.10211 | not needed | sheet at assembly |
+| P423 | both items negative in dimension 2: two unforced planar flows with the same datum and vorticity in L^p, every p < infinity; no continuous extension of the solution operator to L^2(R^2) or to L^2(T^d), d >= 2 (our deduction; on R^2 also in Lean); finite-energy flows on R^d, d >= 3: open | Choi arXiv:2610.37653v1 Thm 1.1 (Lean rebuilt by the reader); Hou-Qin-Song-Zhang arXiv:2610.40553v1 Thm 1.2; Tao Tao, Haiqi Zhang (manuscript; Lean PALOMAR-2026-10-28-000008); all unrefereed | CONFIRMED-SOLVED (lit-checks/P423.md) | yes, assembly of 22 Dec: yellow, SOLVED (claimed; negative, dimension 2) |
+| P162 | t^eps growth of Sobolev norms for smooth potentials random in time: the remark belongs to a theorem with no condition on the time dependence; it does not ask for logarithmic growth | Bourgain, J. Anal. Math. 77 (1999), Prop. 1; Delort, IMRN 2010, Thm 1.1 (both refereed) | CONFIRMED-SOLVED (lit-checks/P162.md) | yes, assembly of 22 Dec: yellow, SOLVED |
 | P415 | Refined Rudin: Q(N;24,1) maximal squares | Cheng alphaXiv 2612.bcg Thm1 large-N (via Sutherland-checked OpenAI sharp_higher_abc; derivation unformalized) + Smith Lean 6..156 & N>=17877; MIDDLE 157..17876 NO checked source | CONFIRMED-PARTIAL (not yellow); lit-checks/P415.md; sheet openness source (GeWu) stale | PARTIALLY SOLVED (claimed) + half-disk at assembly |
 | P414 | Rudin's conjecture Q_k(N) << N^{1/k}: k=2 now unconditional | Kravatskiy arXiv:2611.37753 via formal abc (OpenAI ClassicalABC, Sutherland pass); Cushman-Glidewell arXiv:2612.27034 | NEW PARTIAL (k=2; k>=3 open) | sheet at assembly |
 | P375 | Markoff strong approximation every prime (SHEET ERROR: stale "what remains") | Martin arXiv:2510.07577 Thm 1.1 (human, all p outside 1/17280); Jiang arXiv:2611.24452 (p>10^180) | SHEET ERROR + NEW PARTIAL | sheet at assembly |
@@ -167,3 +168,20 @@ All four: partials, NOT full yellows even if GRH confirms.
 ### L03 no-change (swept)
 P304 P306 P257 P317 P258 P263 P311 P308 P291 P301 P302 P303 P244 -- no applicable new source (each sheet's own verified bound stands). P315 already SOLVED (claimed) applied.
 | P010 | Bourgain 1981 Problem 5: transl-invariant L^1 isomorphs | HUNT attack (targets/ti-l1-complemented): answered YES for every non-quasi-Cohen Lambda + 9 explicit classes (Thms 1-9); reduced to conjecture (*). NO counterexample. Thm1 known-in-substance (Lefevre-Li 2001), several are extensions of Kalton-Pelczynski | PARTIAL-CLAIM (problem stays OPEN/red); unaudited | our_progress sheet note at assembly; half-disk only if audited |
+
+## Extension of 22 December: problems recorded as solved in the literature
+
+These rows replace earlier rows for the same problems. The full solution text is in the Solution column of the README.
+
+| problem | verdict | details |
+|---|---|---|
+| P045 | SOLVED | `lit-checks/P045.md` |
+| P060 | SOLVED (Casazza–Pfander formulation) | `lit-checks/P060.md` |
+| P067 | SOLVED (part claimed) | `lit-checks/P067.md` |
+| P110 | SOLVED (claimed) | see the links in the Solution column |
+| P161 | SOLVED (claimed) | `lit-checks/P161.md` |
+| P162 | SOLVED | `lit-checks/P162.md` |
+| P368 | SOLVED (part claimed) | see the links in the Solution column |
+| P370 | SOLVED (claimed) | see the links in the Solution column |
+| P372 | SOLVED (claimed) | see the links in the Solution column |
+| P423 | SOLVED (claimed; negative, dimension 2) | `lit-checks/P423.md` |

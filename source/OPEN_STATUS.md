@@ -251,7 +251,7 @@ Sorted by problem number. Short name, key citation and attackability are the bat
 | [P159](#p159) | √q growth of the smooth Littlewood–Paley square-function constant | Bourgain–Brezis–Mironescu, J. Anal. Math. 87 (2002) | **UNCLEAR** | not located (cf. Chang–Wilson–Wolff 1985) | 3 |  |
 | [P160](#p160) | removing eps in Bourgain's Fourier-tail theorem | Bourgain, Israel J. Math. 131 (2002) | **SOLVED** | Kindler-Kirshner-O'Donnell, Israel J. Math. 225 (2018) | n/a |  |
 | [P161](#p161) | Direct proof of the dual div-estimate for d > 2 | Bourgain–Brezis, C. R. Math. Acad. Sci. Paris 334 (2002) | **STILL OPEN** | Arsenio arXiv:2608.04237 (2026); Van Schaftingen JEMS 15 (2013) | 2 |  |
-| [P162](#p162) | Log growth for smooth potentials random in time | Bourgain, PNAS 99 (2002) | **STILL OPEN** | Hannani-Sohinger-Staffilani arXiv:2611.40025 (2026) | 2 |  |
+| [P162](#p162) | Subpower growth for smooth potentials random in time | Bourgain, PNAS 99 (2002) | **STILL OPEN**; revised 22 December 2026: **SOLVED** | Bourgain, J. Anal. Math. 77 (1999), Proposition 1; Delort, IMRN 2010, Theorem 1.1 | n/a |  |
 | [P163](#p163) | "Nonlinear analogues?" | Bourgain, PNAS 99 (2002) | **UNCLEAR** | too vague | n/a |  |
 | [P164](#p164) | Ergodic properties of Gibbs measures | Bourgain, PNAS 99 (2002) | **STILL OPEN** | none found; openness stated in Ammari-Rout-Sohinger arXiv:2412.05354; recurrence only (Sy arXiv:1905.03866) | 1 |  |
 | [P165](#p165) | Invariant measures on the line (infinite volume) | Bourgain, PNAS 99 (2002) | **PARTIALLY SOLVED** [claimed] | Bourgain CMP 210 (2000); Tolomeo-Weber arXiv:2306.07697 (focusing); Bringmann-Staffilani arXiv:2505.22478; Forlano-Killip-Visan arXiv:2401.04292 | 2 |  |
@@ -512,7 +512,7 @@ Sorted by problem number. Short name, key citation and attackability are the bat
 | [P420](#p420) | pure decay estimate (eq:121) for the discrete ball multiplier | Bourgain et al., LNM 2256 (2020) | **SOLVED** (goal reached; (eq:121) itself false by worker's check) [claimed] | Jin-Su arXiv:2609.08433; Hormozi-Niksinski-Wrobel arXiv:2609.10763; Mao arXiv:2609.10083 | n/a |  |
 | [P421](#p421) | Small-scale case: can the Krawtchouk-type bound (eq:123) give ℓ^p, p < 2? | Bourgain et al., LNM 2256 (2020) | **SOLVED** (superseded; claimed in three independent unrefereed 2026 preprints) [claimed] | Mao 2609.10083; Jin–Su 2609.08433; HNW 2609.10763 | n/a |  |
 | [P422](#p422) | Galilean boost: more examples; functional set-up for singular drifts | Bourgain–Li, Commun. Math. Phys. 372 (2019) | **UNCLEAR** | programmatic | n/a |  |
-| [P423](#p423) | Euler: L^2 non-continuity and L^p-vorticity well-posedness | Bourgain–Li, Commun. Math. Phys. 372 (2019) | **PARTIALLY SOLVED** [part claimed] | Bruè-Colombo-Kumar, Duke Math. J. 175 (2026); Choi arXiv:2610.37653; Hou-Qin-Song-Zhang arXiv:2610.40552 | 2 |  |
+| [P423](#p423) | Euler: L^2 non-continuity and L^p-vorticity well-posedness | Bourgain–Li, Commun. Math. Phys. 372 (2019) | **PARTIALLY SOLVED** [part claimed]; revised 22 December 2026: **SOLVED (claimed; negative, dimension 2)** | Choi arXiv:2610.37653; Hou-Qin-Song-Zhang arXiv:2610.40553; Bruè-Colombo-Kumar, Duke Math. J. 175 (2026) | n/a |  |
 | [P424](#p424) | Bourgain–Demeter–Kemp Conjecture 9: ℓ⁴ decoupling for arbitrary real-analytic surfaces in R³ | Bourgain–Demeter–Kemp, LNM 2256 (2020) | **SOLVED** | Li–Yang, Amer. J. Math. 147 (2025) | n/a |  |
 | [P425](#p425) | Decoupling the cone in R³ into square-like caps for 2 ≤ p ≤ 4 | Bourgain–Demeter–Kemp, LNM 2256 (2020) | **SOLVED** | Guth–Maldague, arXiv:2206.01093 (small caps) | n/a |  |
 | [P426](#p426) | Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) | Bourgain et al., Forum Math. Pi 11 (2023) | **STILL OPEN** (partial progress); revised 22 December 2026: **PARTIALLY SOLVED (part claimed)** | Ionescu–Magyar–Mirek–Szarek arXiv:2612.30203; Paik–Shmalo, Zenodo 25243773; KMPWW arXiv:2411.09478v4; Guo–Xiao–Zhang arXiv:2610.26388 | 1 |  |
@@ -2696,7 +2696,14 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 
 <a id="p162"></a>
 
-### P162 Slow growth for linear Schrödinger with smooth potentials random in time (PL-021, ZC-033) -- STATUS: STILL OPEN
+### P162 Slow growth for linear Schrödinger with smooth potentials random in time (PL-021, ZC-033) -- STATUS: STILL OPEN; revised 22 December 2026: SOLVED
+- Update of 22 December 2026: solved in the literature. The missing display (10.3) is the bound C_{eps,s} |t|^eps for
+  the H^s norm, not a logarithmic bound. It holds for every smooth real potential whose derivatives are all bounded in
+  space and time (Bourgain, J. Anal. Math. 77 (1999), 315-348, Proposition 1; Delort, IMRN 2010, 2305-2328, Theorem
+  1.1). Nothing else is assumed about the time dependence, so it holds for almost every realization of such a random
+  potential. Logarithmic growth holds for analytic and Gevrey potentials (Wang 2008, d = 1; Fang-Zhang 2012, every d)
+  and fails for some smooth stationary random potentials (Eriksson 2026, claimed, unrefereed). See
+  hunt-2026-12-20/lit-checks/P162.md. The guess "presumably logarithmic growth" below is wrong.
 - Evidence:
   - Source (PNAS 2002): the time-periodic and quasi-periodic cases are done; the bound is "conjectured also for smooth potentials with random behavior in time". It is presumably logarithmic growth, as in the quasi-periodic case (Bourgain, CMP 1999; W.-M. Wang 2008).
   - Hannani-Sohinger-Staffilani arXiv:2611.40025 (Nov 2026; full text read) construct random potentials with E\|\|u(t_j)\|\|_{H^1}^2 >= t_j^K. Their potentials have frequency support growing in time, so they are not smooth uniformly in time. Erdogan-Killip-Schlag (Markov in time, not smooth) is also rough in time.
@@ -6415,13 +6422,19 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 
 <a id="p423"></a>
 
-### P423 Euler: non-continuity in L^2 and L^p-vorticity (Yudovich-type) well-posedness (ZD-040) -- STATUS: PARTIALLY SOLVED
+### P423 Euler: non-continuity in L^2 and L^p-vorticity (Yudovich-type) well-posedness (ZD-040) -- STATUS: PARTIALLY SOLVED; revised 22 December 2026: SOLVED (claimed; negative, dimension 2)
+- Update of 22 December 2026: both items have a negative answer in dimension 2 (claimed; unrefereed preprints, written
+  with AI help). Item (2): Choi, arXiv:2610.37653v1, Theorem 1.1 (its Lean proof was compiled and checked by this
+  project), and Hou-Qin-Song-Zhang, arXiv:2610.40553v1, Theorem 1.2 (arXiv:2610.40552 below is the companion paper).
+  Item (1): by short deductions of this project (AI-generated, not checked by a human) the solution operator has no
+  continuous extension to L^2(R^2) (also proved in Lean) or to L^2(T^d), d >= 2 (from a manuscript of Tao Tao and
+  Haiqi Zhang). Open: the L^2 question for finite-energy flows on R^d, d >= 3. See hunt-2026-12-20/lit-checks/P423.md.
 - Evidence: L^p vorticity non-uniqueness without forcing is now claimed.
   - Bruè-Colombo-Kumar arXiv:2408.07934 (Duke Math. J. 175 (2026)): "nonuniqueness of $L^\infty L^2$ weak solutions with vorticity in $L^\infty L^p$ for some $p>1$".
   - Choi arXiv:2610.37653 (Oct 2026, unrefereed): "two distinct solutions ... with the same initial vorticity in $\bigcap_{1\le p<\infty}L^p(\mathbb R^2)$".
   - Hou-Qin-Song-Zhang arXiv:2610.40552 (Oct 2026, unrefereed): a sharp uniqueness/non-uniqueness dichotomy (Yudovich-type envelopes) for neutral vortex arrays.
   - Forced non-uniqueness: Vishik (2018).
-- What remains: the L^2 non-continuity extension of the solution operator (not addressed in any paper found); refereeing of the 2026 claims; non-uniqueness for vorticity in L^p for a fixed finite p among all weak solutions.
+- What remains (revised 22 December 2026): the L^2 question for finite-energy flows on R^d, d >= 3; refereeing of the 2026 preprints.
 - Searches done: arXiv `abs:"Yudovich" AND (abs:"non-uniqueness" OR abs:"nonuniqueness")` (4); `abs:"Euler" AND abs:"vorticity" AND (abs:"non-uniqueness" OR abs:"nonuniqueness") AND (abs...)` (10); id lookups 2408.07934, 2610.37653, 2610.40552.
 - Attackability: 2.
 
@@ -6583,7 +6596,7 @@ None of the sources in (a)–(c) had a refereed version as far as the status che
 | C. Demeter, arXiv:2611.29806 | Nov 2026 | uniform L^2 restriction of T^4 eigenfunctions to the paraboloid P^3 | P233 | component of PARTIALLY SOLVED |
 | S. Chenakkod, M. Dereziński, X. Dong, arXiv:2508.14234 | Aug 2025 | Nelson-Nguyen conjecture up to sub-polylogarithmic factors | P329 | component of PARTIALLY SOLVED |
 | X. Li, Y. Zhong, arXiv:2610.02407 | Oct 2026 | non-malleable affine extractors for every constant entropy rate | P342 | component of PARTIALLY SOLVED |
-| H. Choi, arXiv:2610.37653; T. Y. Hou, X. Qin, P. Song, W. Zhang, arXiv:2610.40552 | Oct 2026 | non-uniqueness for 2D Euler with vorticity in all L^p, p < infinity; uniqueness/non-uniqueness dichotomy | P423 | component of PARTIALLY SOLVED |
+| H. Choi, arXiv:2610.37653; T. Y. Hou, X. Qin, P. Song, W. Zhang, arXiv:2610.40553, 2610.40552 | Oct 2026 | non-uniqueness for 2D Euler with vorticity in all L^p, p < infinity (2610.37653, 2610.40553); uniqueness/non-uniqueness dichotomy (2610.40552) | P423 | component of PARTIALLY SOLVED; revised 22 December 2026: SOLVED (claimed; negative, dimension 2) |
 
 **(c) Claimed progress on problems whose verdict does not change**
 
