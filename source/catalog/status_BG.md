@@ -401,6 +401,14 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 3. The random-tree / Kolountzakis-type methods are fresh, and a new special case (e.g. a two-fold super-lacunary sum) is plausible. The field is moving very fast, though.
 
 ### P060 Bourgain–Tzafriri question: infinite-dimensional restricted invertibility (LD-027) -- STATUS: UNCLEAR
+- Update of 22 December 2026: now listed as SOLVED (Casazza–Pfander formulation) (see the Solution column of
+  README.md). positive answer to Problem 10.3 of P. G. Casazza and G. E. Pfander, 'Infinite dimensional restricted
+  invertibility', arXiv:0905.0656, by a short deduction of ours from refereed theorems (our check): taking one index
+  from each block of about C‖L‖² consecutive integers gives, for every bounded L on ℓ₂ with ‖Le_i‖ = 1 for all i, a
+  set J of uniform density at least A/‖L‖² with ‖Lx‖² ≥ B‖x‖² for all x supported on J, where A, B > 0 are universal
+  (M. Bownik and I. Londner, Israel J. Math. 233 (2019), 113–131, Theorem 3.6 and Lemma 3.7); one can take A = cε² and
+  B = 1 − ε for every 0 < ε < 1 (M. Bownik, Proc. London Math. Soc. 133 (2026), e70235, Corollary 4.8). The wording of
+  the question in the 1987 paper was not accessible; the match is with Problem 10.3.
 - Evidence:
   - P. G. Casazza, G. E. Pfander, arXiv:0905.0656 (J. Funct. Anal. 2012). Abstract: "At the time of their work, the authors raised the question of a possible infinite dimensional version of the theorem." They give a density-based definition and "prove the strongest possible form of the infinite dimensional restricted invertibility theorem for $\ell_1$-localized operators and for Gabor frames with generating function in the Feichtinger Algebra."
   - The Kadison–Singer solution (MSS 2015) gives the Feichtinger conjecture: every bounded frame is a finite union of Riesz sequences.
@@ -573,6 +581,13 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: zbMATH `au:Papadimitrakis & ti:Busemann`; arXiv `Busemann-Petty AND (local OR perturbation)` (0 hits).
 
 ### P110 Equal-length segments: the logarithmic factor (ZB-013) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  for every n ≥ 3 the ball in R^n is within Hausdorff distance ε of a sum of at most c(n)ε^{−2(n−1)/(n+2)} segments of
+  equal length, so the logarithm is not needed. For n ≥ 5: J. Matoušek, Acta Math. 177 (1996), 55–73. For n = 3 and 4:
+  L. Eriksson, AIRR working paper ARR-2026-6KNZRVKT3Z8TM96W, version 1, 17 December 2026 (unrefereed, not evaluated by
+  this project), and, independently, a proof found by this project on 22 December 2026 without knowledge of that
+  paper, which passed our audit and blind reconstruction (paper). For general zonoids in R^3 equal lengths cannot give
+  Siegel's rate N^{−5/4} (same paper, our check).
 - Evidence:
   - Bourgain–Lindenstrauss (DCG 9 (1993)) have equal-length summands for the ball, with log factors.
   - Matoušek removed the log with equal lengths in ambient dimension ≥ 5 (d ≥ 4). Siegel, arXiv:2307.15285: "Moreover, it was shown that the upper bound when d ≥ 4 can be achieved using summands of equal length for all zonoids Z."

@@ -142,6 +142,13 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
   Dvoretzky"; zbMATH API query au:Schmuckenschlaeger ti:dependence (review read).
 
 ### P067 Milman's question: is |||t|||_K = avg over x_i in K of ||sum t_i x_i||_K Euclidean up to log n? (ZB-069) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (part claimed) (see the Solution column of README.md). positive
+  answer: for every symmetric convex body K in R^n, every number of vectors and every t, Milman's averaged norm of t
+  lies between c and C(log n)² times the Euclidean norm of t, by A. Giannopoulos, M. Pafis and N. Tziotziou, Bull.
+  Hellenic Math. Soc. 69 (2025), 89–188, Theorem 10.15. Its bound for M(K) is from the unrefereed preprint P. Bizeul,
+  B. Klartag, arXiv:2510.20511; the lower bound is due to E. Gluskin and V. Milman (2004). The single factor log n of
+  Milman's wording follows by applying Theorem 1.2 of P. Bizeul, Adv. Math. 507 (2026), 111388, twice (short deduction
+  of ours, see our check).
 - Statement (zbMATH review 0653.46015, H. Koenig): |||t|||_K = int_K...int_K ||sum_{i<=m} t_i x_i|| dx_1..dx_m/|K|^m on
   R^m; "general question by V. Milman whether the norm |||.|||_K is, up to (log n)-factors, close to the standard
   Euclidean norm on R^m." BMMP prove |||(1,..,1)||| >= c sqrt(m) (m >= n) via Steiner symmetrization.
@@ -823,6 +830,10 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
 - Attackability: 3 (an audit of the Xie-Zhang preprint is worthwhile; the k = 4 bound is a natural next target).
 
 ### P372 Rademacher-Sidon implies 2- or 3-fold tensor Sidon? (E2-NoteRS, AX3-006 part) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  the three-fold tensor of a Rademacher–Sidon system is Sidon, the two-fold tensor need not be. L. Eriksson, AIRR
+  working paper ARR-2026-7PS6KN0T34826TC6, version 1, 15 December 2026 (unrefereed). This project found a second proof
+  independently on 21 December 2026, with weaker constants; it passed our audit and blind reconstruction (paper).
 - Deep-status pointers: targets/sidon-union/STATUS.md and catalog/status_early.md, entry E2-NoteRS (verdict
   copied). Pisier, Math. Res. Lett. 24 (2017), Thm 2.7: randomly Sidon iff 4-fold tensor Sidon iff k-fold for every
   k >= 4; the 1-fold case is false (BL's example); k = 2, 3 unresolved. No later progress found.

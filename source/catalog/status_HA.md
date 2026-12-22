@@ -232,6 +232,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Searches done: arXiv API `abs:Sidon AND abs:dissociated AND abs:"finite union"` (0 hits); arXiv API `au:Lewko AND abs:Sidon` (2 hits; first listed: 2606.06669, 1504.05290).
 - Attackability: n/a (claimed solved). Worth a referee-style check of Lewko's prime-power decomposition (Theorem 1.2: at most ⌈s log₂ p / δ⌉ quasi-independent pieces).
 ### P045 Weights Δ₁ admitting the bidisc projection (ZA-037) -- STATUS: UNCLEAR
+- Update of 22 December 2026: now listed as SOLVED (see the Solution column of README.md). for log Δ₁ in L¹ such a
+  projection exists if and only if log Δ₁ is in BMO: S. V. Kislyakov, 'Bourgain's analytic projection revisited',
+  Proc. Amer. Math. Soc. 126 (1998), 3307–3314, Theorem 2; the necessity is Corollary 2.2 of S. V. Kisliakov and Q.
+  Xu, Trans. Amer. Math. Soc. 343 (1994), 1–34. If the integral of log Δ₁ is −∞, then H^p(Δ₁) = L^p(Δ₁) and the
+  identity works.
 
 - Catalog: J. Bourgain, "Some results on the bidisc algebra", Astérisque 131 (1985) 279–298, p. 281: [pdf] "It ray [may] be an interesting question to decide for what functions A^ [Δ₁] (if there is any restriction) a projection P verifying these conditions can be found. The proof of Th. 1 does net [not] clarify this point." Also p. 279: "several questions remain unsettled which seem natural."
 - Evidence: no follow-up literature addressing which weights Δ₁ (with Δ₁ ≥ Δ, log Δ ∈ L¹) admit a projection onto H^p(Δ₁) bounded on L^p(Δ₁) for 1 < p < ∞ and of weak type (1,1) was found.
@@ -787,6 +792,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: 2.
 
 ### P368 Tensor powers of ψ₂ / Rademacher–Sidon systems (AX3-006, LD-011, E2-2f) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (part claimed) (see the Solution column of README.md). the two-fold
+  tensor of a uniformly bounded ψ₂ orthonormal system is Sidon: G. Pisier, Math. Res. Lett. 24 (2017), 893–932,
+  Theorem 1.1. For Rademacher–Sidon systems (the note added in the source) the four-fold tensor is Sidon by the same
+  paper; the three-fold tensor is Sidon and the two-fold tensor need not be, by L. Eriksson, AIRR working paper
+  ARR-2026-7PS6KN0T34826TC6, 15 December 2026 (claimed, unrefereed), with a second proof by this project (see P372).
 
 - Copied from `catalog/status_early.md`:
   - E2-2f is SOLVED: G. Pisier, Math. Res. Lett. 24 (2017) 893–932, arXiv:1602.02430, Thm 1.1 (the two-fold tensor of a ψ₂ orthonormal system is Sidon).
@@ -796,6 +806,12 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: 2.
 
 ### P370 Is a uniformly bounded ψ₂ orthonormal system a finite union of Sidon systems? (AX3-008, E2-Decomp) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed),
+  negative answer: L. Eriksson, AIRR working paper ARR-2026-2BW50K12FP9PRBJT, version 1, 15 December 2026 (unrefereed,
+  AI-developed), Theorem 1, constructs a real orthonormal system bounded by √2 and ψ₂ with constant at most 4/√3 that
+  is not a finite union of Sidon systems. This project audited the proof (our audit) and proved the statement a second
+  time from the statement alone (blind reconstruction). The Lean files of the author cover only a finite combinatorial
+  core, not the theorem.
 
 - Copied from `catalog/status_early.md`, entry E2-Decomp (STILL OPEN, attackability 3). Key citation: Pisier, J. Fourier Anal. Appl. 25 (2019) 995–1007 ("Problem" paragraph).
 - Catalog: [TeX] "Is a uniformly bounded $\psi_2(C)$ OS a finite union of Sidon systems?"

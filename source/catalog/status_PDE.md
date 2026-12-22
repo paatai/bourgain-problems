@@ -353,6 +353,10 @@ Conventions.
 - Attackability: 1.
 
 ### P161 Direct proof of the dual div-estimate for d > 2 (ZC-007) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, arXiv:2608.07845v1 (2026, unrefereed, AI-assisted), prove (8) on R^d for
+  every d ≥ 2 directly, without solving div u = f: display (7.4) with p = n = d and ℓ = d−1, from the graph estimate
+  (1.4) and Theorem 4.1. This project audited the proof and wrote out the passage to the torus (our check).
 - Evidence:
   - The cataloger's SOLVED is not supported. Bourgain-Brezis say so three times:
     - CRAS 2002: "nous ne connaissons pas de preuve directe de (8) lorsque d > 2".

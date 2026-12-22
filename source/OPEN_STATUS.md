@@ -1141,6 +1141,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p045"></a>
 
 ### P045 Weights Δ₁ admitting the bidisc projection (ZA-037) -- STATUS: UNCLEAR
+- Update of 22 December 2026: now listed as SOLVED (see the Solution column of README.md). for log Δ₁ in L¹ such a
+  projection exists if and only if log Δ₁ is in BMO: S. V. Kislyakov, 'Bourgain's analytic projection revisited',
+  Proc. Amer. Math. Soc. 126 (1998), 3307–3314, Theorem 2; the necessity is Corollary 2.2 of S. V. Kisliakov and Q.
+  Xu, Trans. Amer. Math. Soc. 343 (1994), 1–34. If the integral of log Δ₁ is −∞, then H^p(Δ₁) = L^p(Δ₁) and the
+  identity works.
 
 - Catalog: J. Bourgain, "Some results on the bidisc algebra", Astérisque 131 (1985) 279–298, p. 281: [pdf] "It ray [may] be an interesting question to decide for what functions A^ [Δ₁] (if there is any restriction) a projection P verifying these conditions can be found. The proof of Th. 1 does net [not] clarify this point." Also p. 279: "several questions remain unsettled which seem natural."
 - Evidence: no follow-up literature addressing which weights Δ₁ (with Δ₁ ≥ Δ, log Δ ∈ L¹) admit a projection onto H^p(Δ₁) bounded on L^p(Δ₁) for 1 < p < ∞ and of weak type (1,1) was found.
@@ -1350,6 +1355,14 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p060"></a>
 
 ### P060 Bourgain–Tzafriri question: infinite-dimensional restricted invertibility (LD-027) -- STATUS: UNCLEAR
+- Update of 22 December 2026: now listed as SOLVED (Casazza–Pfander formulation) (see the Solution column of
+  README.md). positive answer to Problem 10.3 of P. G. Casazza and G. E. Pfander, 'Infinite dimensional restricted
+  invertibility', arXiv:0905.0656, by a short deduction of ours from refereed theorems (our check): taking one index
+  from each block of about C‖L‖² consecutive integers gives, for every bounded L on ℓ₂ with ‖Le_i‖ = 1 for all i, a
+  set J of uniform density at least A/‖L‖² with ‖Lx‖² ≥ B‖x‖² for all x supported on J, where A, B > 0 are universal
+  (M. Bownik and I. Londner, Israel J. Math. 233 (2019), 113–131, Theorem 3.6 and Lemma 3.7); one can take A = cε² and
+  B = 1 − ε for every 0 < ε < 1 (M. Bownik, Proc. London Math. Soc. 133 (2026), e70235, Corollary 4.8). The wording of
+  the question in the 1987 paper was not accessible; the match is with Problem 10.3.
 - Evidence:
   - P. G. Casazza, G. E. Pfander, arXiv:0905.0656 (J. Funct. Anal. 2012). Abstract: "At the time of their work, the authors raised the question of a possible infinite dimensional version of the theorem." They give a density-based definition and "prove the strongest possible form of the infinite dimensional restricted invertibility theorem for $\ell_1$-localized operators and for Gabor frames with generating function in the Feichtinger Algebra."
   - The Kadison–Singer solution (MSS 2015) gives the Feichtinger conjecture: every bounded frame is a finite union of Riesz sequences.
@@ -1445,6 +1458,13 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p067"></a>
 
 ### P067 Milman's question: is |||t|||_K = avg over x_i in K of ||sum t_i x_i||_K Euclidean up to log n? (ZB-069) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (part claimed) (see the Solution column of README.md). positive
+  answer: for every symmetric convex body K in R^n, every number of vectors and every t, Milman's averaged norm of t
+  lies between c and C(log n)² times the Euclidean norm of t, by A. Giannopoulos, M. Pafis and N. Tziotziou, Bull.
+  Hellenic Math. Soc. 69 (2025), 89–188, Theorem 10.15. Its bound for M(K) is from the unrefereed preprint P. Bizeul,
+  B. Klartag, arXiv:2510.20511; the lower bound is due to E. Gluskin and V. Milman (2004). The single factor log n of
+  Milman's wording follows by applying Theorem 1.2 of P. Bizeul, Adv. Math. 507 (2026), 111388, twice (short deduction
+  of ours, see our check).
 - Statement (zbMATH review 0653.46015, H. Koenig): |||t|||_K = int_K...int_K ||sum_{i<=m} t_i x_i|| dx_1..dx_m/|K|^m on
   R^m; "general question by V. Milman whether the norm |||.|||_K is, up to (log n)-factors, close to the standard
   Euclidean norm on R^m." BMMP prove |||(1,..,1)||| >= c sqrt(m) (m >= n) via Steiner symmetrization.
@@ -2033,6 +2053,13 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p110"></a>
 
 ### P110 Equal-length segments: the logarithmic factor (ZB-013) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  for every n ≥ 3 the ball in R^n is within Hausdorff distance ε of a sum of at most c(n)ε^{−2(n−1)/(n+2)} segments of
+  equal length, so the logarithm is not needed. For n ≥ 5: J. Matoušek, Acta Math. 177 (1996), 55–73. For n = 3 and 4:
+  L. Eriksson, AIRR working paper ARR-2026-6KNZRVKT3Z8TM96W, version 1, 17 December 2026 (unrefereed, not evaluated by
+  this project), and, independently, a proof found by this project on 22 December 2026 without knowledge of that
+  paper, which passed our audit and blind reconstruction (paper). For general zonoids in R^3 equal lengths cannot give
+  Siegel's rate N^{−5/4} (same paper, our check).
 - Evidence:
   - Bourgain–Lindenstrauss (DCG 9 (1993)) have equal-length summands for the ball, with log factors.
   - Matoušek removed the log with equal lengths in ambient dimension ≥ 5 (d ≥ 4). Siegel, arXiv:2307.15285: "Moreover, it was shown that the upper bound when d ≥ 4 can be achieved using summands of equal length for all zonoids Z."
@@ -2678,6 +2705,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p161"></a>
 
 ### P161 Direct proof of the dual div-estimate for d > 2 (ZC-007) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, arXiv:2608.07845v1 (2026, unrefereed, AI-assisted), prove (8) on R^d for
+  every d ≥ 2 directly, without solving div u = f: display (7.4) with p = n = d and ℓ = d−1, from the graph estimate
+  (1.4) and Theorem 4.1. This project audited the proof and wrote out the passage to the torus (our check).
 - Evidence:
   - The cataloger's SOLVED is not supported. Bourgain-Brezis say so three times:
     - CRAS 2002: "nous ne connaissons pas de preuve directe de (8) lorsque d > 2".
@@ -5604,6 +5635,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p368"></a>
 
 ### P368 Tensor powers of ψ₂ / Rademacher–Sidon systems (AX3-006, LD-011, E2-2f) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (part claimed) (see the Solution column of README.md). the two-fold
+  tensor of a uniformly bounded ψ₂ orthonormal system is Sidon: G. Pisier, Math. Res. Lett. 24 (2017), 893–932,
+  Theorem 1.1. For Rademacher–Sidon systems (the note added in the source) the four-fold tensor is Sidon by the same
+  paper; the three-fold tensor is Sidon and the two-fold tensor need not be, by L. Eriksson, AIRR working paper
+  ARR-2026-7PS6KN0T34826TC6, 15 December 2026 (claimed, unrefereed), with a second proof by this project (see P372).
 
 - Copied from `catalog/status_early.md`:
   - E2-2f is SOLVED: G. Pisier, Math. Res. Lett. 24 (2017) 893–932, arXiv:1602.02430, Thm 1.1 (the two-fold tensor of a ψ₂ orthonormal system is Sidon).
@@ -5632,6 +5668,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p370"></a>
 
 ### P370 Is a uniformly bounded ψ₂ orthonormal system a finite union of Sidon systems? (AX3-008, E2-Decomp) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed),
+  negative answer: L. Eriksson, AIRR working paper ARR-2026-2BW50K12FP9PRBJT, version 1, 15 December 2026 (unrefereed,
+  AI-developed), Theorem 1, constructs a real orthonormal system bounded by √2 and ψ₂ with constant at most 4/√3 that
+  is not a finite union of Sidon systems. This project audited the proof (our audit) and proved the statement a second
+  time from the statement alone (blind reconstruction). The Lean files of the author cover only a finite combinatorial
+  core, not the theorem.
 
 - Copied from `catalog/status_early.md`, entry E2-Decomp (STILL OPEN, attackability 3). Key citation: Pisier, J. Fourier Anal. Appl. 25 (2019) 995–1007 ("Problem" paragraph).
 - Catalog: [TeX] "Is a uniformly bounded $\psi_2(C)$ OS a finite union of Sidon systems?"
@@ -5665,6 +5707,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p372"></a>
 
 ### P372 Rademacher-Sidon implies 2- or 3-fold tensor Sidon? (E2-NoteRS, AX3-006 part) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  the three-fold tensor of a Rademacher–Sidon system is Sidon, the two-fold tensor need not be. L. Eriksson, AIRR
+  working paper ARR-2026-7PS6KN0T34826TC6, version 1, 15 December 2026 (unrefereed). This project found a second proof
+  independently on 21 December 2026, with weaker constants; it passed our audit and blind reconstruction (paper).
 - Deep-status pointers: targets/sidon-union/STATUS.md and catalog/status_early.md, entry E2-NoteRS (verdict
   copied). Pisier, Math. Res. Lett. 24 (2017), Thm 2.7: randomly Sidon iff 4-fold tensor Sidon iff k-fold for every
   k >= 4; the 1-fold case is false (BL's example); k = 2, 3 unresolved. No later progress found.
