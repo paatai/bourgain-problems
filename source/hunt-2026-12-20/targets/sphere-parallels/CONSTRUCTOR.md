@@ -569,7 +569,7 @@ At m = 1/3, f(1/3) = 1/9: only j = 3 contributes, giving (1/3, 4/9]. The same sc
 | `scripts/check_identity.py` | `out/check_identity.txt` | root identity as a congruence mod H, 2 ≤ ℓ ≤ 25 |
 | `scripts/lemmas_exact.py` | `out/lemmas_exact.txt` | [L1] parity ℓ ≤ 150; [L2] ODE ℓ ≤ 80; [L3] K-formula ℓ ≤ 60; [L4a] Lemma 7.1 from exact data ℓ ≤ 70; [L4b] piece bounds; [L5] Lemma 8.1 ℓ ≤ 200; [L6] 2-adic data ℓ ≤ 120 |
 | `scripts/rational_roots.py` | `out/rational_roots_L60.txt`, `out/rational_roots_L250.txt`, `out/rational_roots_L251-400.txt` (+ `.log`) | **all** rational roots of all Q̃_{ℓ,r}, ℓ ≤ 400, via exact factorisation over Z (FLINT) |
-| `scripts/factor_patterns.py` | `out/factor_patterns_L250.txt` | complete factorisation over Z of every Q̃_{ℓ,r} with M ≥ 2, ℓ ≤ 250: reducible only at (14,5), (14,10), (123,119), (124,119), each with a linear factor; no irreducible factor of degree ≥ 2 shared by two pairs (consistency check against Xie's Proposition 5.4; §13) |
+| `scripts/factor_patterns.py` | `out/factor_patterns_L250.txt`, `out/factor_patterns_L500.txt` (+ `.stdout`) | complete factorisation over Z of every Q̃_{ℓ,r} with M ≥ 2, ℓ ≤ 500: reducible only at (14,5), (14,10), (123,119), (124,119), each with a linear factor; none of the 123 750 irreducible factors of degree ≥ 2 is shared by two pairs (consistency check against Xie's Proposition 5.4; §13) |
 | `scripts/chain_at_roots.py` | `out/chain_at_roots_L250.txt` | every inequality of §§3–9 at every rational root with M ≥ 2 (there are none with 250 < ℓ ≤ 400) |
 | `scripts/exceptional.py` | `out/exceptional.txt` | §11 (used in the proof) |
 | `scripts/sanity_at_roots.py` (uses `scripts/bounds.py`) | `out/sanity_at_roots.txt` | earlier version of the chain check at the roots 1/c, c < 400, ℓ < 140: 5 roots, 0 violations |
@@ -586,7 +586,10 @@ every Q̃_{ℓ,r}):
 There are none with 250 < ℓ ≤ 400 (`out/rational_roots_L251-400.txt`, 300 rational roots, all
 with M = 1). Every other rational root for ℓ ≤ 400 has M = 1, i.e. n ∈ {2,3} and
 y0 = 1/(2ℓ−1) or 3/(2ℓ−1), as in Theorem D(3). In particular
-Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}; Theorem E extends this to all ℓ.
+Z(1/3) ∩ {ℓ ≤ 400} = {(2,0), (5,2)}; Theorem E extends this to all ℓ. The complete
+factorisation in `out/factor_patterns_L500.txt` extends the list of roots with M ≥ 2 to
+ℓ ≤ 500: every Q̃_{ℓ,r} with M ≥ 2 and ℓ ≤ 500 is irreducible except the four whose roots are
+listed above.
 
 **Finite-ℓ margins (exploratory, not a proof).** `scripts/finite_margin.py` evaluates both
 sides of (9.1) in floating point at fixed ℓ for every admissible r. It uses the level bounds
@@ -681,10 +684,10 @@ and 3.
   rational y0: explicit θ bounds for the tail, then a modular census. It was run only for 1/3.
 - No claim about the exact sets Z(y0) for y0 ≠ 1/3 beyond the census of §12.
 - Consistency check only, not a proof: exact factorisation of every Q̃_{ℓ,r} with M ≥ 2
-  (`out/factor_patterns_L250.txt`) finds Q̃_{ℓ,r} irreducible for all ℓ ≤ 250 except
-  (14,5), (14,10), (123,119) and (124,119). Each of these four has a linear factor. No
-  irreducible factor of degree ≥ 2 occurs for two different pairs. So for every algebraic y0
-  of degree ≥ 2, Z(y0) contains at most one pair with ℓ ≤ 250. This is what Xie's
+  (`out/factor_patterns_L500.txt`) finds Q̃_{ℓ,r} irreducible for all ℓ ≤ 500 except
+  (14,5), (14,10), (123,119) and (124,119). Each of these four has a linear factor. None of
+  the 123 750 irreducible factors of degree ≥ 2 occurs for two different pairs. So for every
+  algebraic y0 of degree ≥ 2, Z(y0) contains at most one pair with ℓ ≤ 500. This is what Xie's
   Proposition 5.4 and (5.5) predict.
 
 **What a second reader should check.** If Xie's Corollary 5.5 holds, P246's sphere question is

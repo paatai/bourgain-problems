@@ -1,0 +1,30 @@
+c_0 (quadrature)    = 0.473096435563329811136305704415
+4G/pi - log 2       = 0.473096435563329811136305704415
+delta_0 = log2 - c_0 = 0.220050744996615498280926417043   = 0.317466 log 2
+chord bound (2/pi) log 2 = 0.441271200305303186792912864236
+
+(2) Walsh identity sum_eps B(eps) = 4^n (exact) and max |p|^2/((n+1)|Sigma| B) at 200 random points:
+  {2^j : j < 8}                              n=8 |Sigma|=256  sum B = 4^n OK  max ratio 0.0241 (must be <= 1)
+  {1..8}                                     n=8 |Sigma|=37  sum B = 4^n OK  max ratio 0.0979 (must be <= 1)
+  B = {1,11,12,13,85,98,99,197}              n=8 |Sigma|=108  sum B = 4^n OK  max ratio 0.0467 (must be <= 1)
+  B_9 = {71,88,159,247,297,368,385,439,682}  n=9 |Sigma|=175  sum B = 4^n OK  max ratio 0.0103 (must be <= 1)
+  {3^j : j < 8}                              n=8 |Sigma|=256  sum B = 4^n OK  max ratio 0.0189 (must be <= 1)
+  {1,2,3,5,8,13,21,34}                       n=8 |Sigma|=88  sum B = 4^n OK  max ratio 0.0428 (must be <= 1)
+
+(3) Theorem 2'(a): sampled LHS = sum_eps max prod(1+|sin|) (lower bound) vs RHS = (n+1) 2^n |Sigma|:
+  {2^j : j < 8}                              |V|= 256  LHS>=18755.8  RHS=589824  ratio 0.0318
+  {1..8}                                     |V|=  44  LHS>=2578.3  RHS=85248  ratio 0.0302
+  B = {1,11,12,13,85,98,99,197}              |V|= 256  LHS>=16006.6  RHS=248832  ratio 0.0643
+  B_9 = {71,88,159,247,297,368,385,439,682}  |V|= 512  LHS>=50255.1  RHS=896000  ratio 0.0561
+  {3^j : j < 8}                              |V|= 256  LHS>=31050.3  RHS=589824  ratio 0.0526
+  {1,2,3,5,8,13,21,34}                       |V|= 152  LHS>=8002.5  RHS=202752  ratio 0.0395
+
+(4) Proposition E: log|Sigma| >= H(mu) - delta_0 n - log(n+1)   (H from exact cell lengths):
+  {2^j : j < 8}                              H/(n log 2)=1.0000  log|Sigma|=5.545  bound=1.588
+  {1..8}                                     H/(n log 2)=0.6525  log|Sigma|=3.611  bound=-0.339
+  B = {1,11,12,13,85,98,99,197}              H/(n log 2)=0.9473  log|Sigma|=4.682  bound=1.295
+  B_9 = {71,88,159,247,297,368,385,439,682}  H/(n log 2)=0.9411  log|Sigma|=5.165  bound=1.588
+  {3^j : j < 8}                              H/(n log 2)=0.9285  log|Sigma|=5.545  bound=1.191
+  {1,2,3,5,8,13,21,34}                       H/(n log 2)=0.8782  log|Sigma|=4.477  bound=0.912
+
+all checks passed

@@ -1,0 +1,14 @@
+m = 2, n = 4
+  (1) witnesses verified for all 2^4 patterns: 16
+  (2) random rational points: 16 distinct patterns of 16
+  (3) (-H_i, e_i) are relations: True; |det H| = 2, m^(m/2) = 2
+  (3) Vol(F_m) = 7; (4) |Sigma| = 12 (2^n = 16), #{-1,0,1}-relations = 4, qi = 3, log Vol/log|Sigma| = 0.783
+m = 4, n = 8
+  (1) witnesses verified for all 2^8 patterns: 256
+  (2) random rational points: 256 distinct patterns of 256
+  (3) (-H_i, e_i) are relations: True; |det H| = 16, m^(m/2) = 16
+  (3) Vol(F_m) = 145; (4) |Sigma| = 224 (2^n = 256), #{-1,0,1}-relations = 8, qi = 7, log Vol/log|Sigma| = 0.920
+m = 8, n = 16
+  (1) witnesses verified for all 2^16 patterns: 65536
+  (3) (-H_i, e_i) are relations: True; |det H| = 4096, m^(m/2) = 4096
+  (3) Vol(F_m) = 190145; (4) |Sigma| = 64512 (2^n = 65536), #{-1,0,1}-relations = 16, qi = None, log Vol/log|Sigma| = 1.098

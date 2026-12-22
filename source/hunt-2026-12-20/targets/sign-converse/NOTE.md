@@ -35,5 +35,26 @@ A partial result counts only if it is a new case (a new class of sets) or remove
 ## Known obstacles
 - Fragility (Lemma LPhi(c) of the project): a counterexample must have, for some coefficient vectors, all
   near-optimal points with a fixed proportion of the l1 mass on characters within eta of the real axis.
-- Counting alone is insufficient (random sets in {-1,0,1}^D are shattered up to ~0.6 D ln D elements), so any proof
+- Counting alone is insufficient (the record's heuristic HR(b): random sets in {-1,0,1}^D should be shattered up to
+  ~0.6 D ln D elements; proved at the end of the hunt in the weaker form V(D) >= c D log D, Theorem K), so any proof
   must use more than |V(F)| = 2^|F| and the cell count.
+
+## Status at the end of the hunt (21 December 2026)
+Verdict: PARTIAL-CLAIM. P028 is not decided. Details, proofs and the section "What this does and does not settle"
+are in CONSTRUCTOR.md (sec. 0 and 10); the dated record is LOG.md.
+- T1 done: Theorem 1 (own proof; 2^r <= |Sigma(A)| <= sum_{s <= r} C(n,s)^2, which implies Lewko's bound).
+- T2 done: Theorem 3 (C1 <=> exponential subset sums <=> exponentially small lazy-walk return probability <=>
+  Rademacher-Sidon margins for a subexponential proportion of sign vectors, all for shattered sets); Proposition G
+  (Gale-dual description); Theorems D and D' and Corollary D'' (C1 <=> control of non-principal near-returns).
+- T3 answered (CONSTRUCTOR sec. 8): (a) confirmed, with Lemma F as the exact substitute and Theorem 2' (the Riesz
+  product at sign witnesses needs no margin, only robust witnesses); (b) false for C = 1 (exponent >= 1.208 needed),
+  open for larger C, and its sign-free lattice form (Z) is false for every C (Proposition Z3); (c) (2) gives signs,
+  not magnitudes.
+- T4 open. Necessary conditions on a counterexample: fragility for every c (Corollary F), pattern entropy
+  <= (0.3175 + o(1))|F| log 2 (Proposition E), almost all patterns in a set of measure O(1/n) (Corollary R), dense
+  non-principal near-returns (Proposition S). The route through canonical lifts (Proposition Z) is closed by
+  Propositions Z2 and Z3.
+- The conditional route on the sheet (KL: the largest sign-shattered subset of {-1,0,1}^D has O(D) elements) is
+  closed: KL is false (Theorem K, CONSTRUCTOR sec. 7A). Hadamard rows plus about 0.07 m log m random sign vectors
+  are shattered in T^m, so V(D) is of order D log D. This makes rigorous the record's heuristic HR(b) (the
+  "Known obstacles" item above). It refutes a sufficient condition only; the sets have qi >= |E|/2.

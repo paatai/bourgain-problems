@@ -99,3 +99,153 @@
   Also considered and dropped: cell-based conditional-entropy lower bounds (order elements by size; each new element
   cuts only a fraction of the previous cells), too weak for sets of comparable elements; "Lemma F robustness" version
   of Proposition R (witnesses with <= n/16 arguments delta-close to {0, pi}); same spirit, not added.
+- 05:12-05:23 Larger local searches (n = 9, 10; code/se_9_11.txt, se_9_12.txt, se_10_13.txt, se_10_14.txt; exact
+  recomputation of the best sets): lowest shattered pattern-entropy ratios 0.9135, 0.9051 (n = 9), 0.9035, 0.9172
+  (n = 10). Slow decrease with n (0.907 at n = 6-8); numerical evidence only. Recorded in CONSTRUCTOR sec. 9.
+  Session entropy-search2 killed. Time box leaves ~14.5 h; continuing on the core question (entropy / robust
+  patterns of shattered sets, and possible counterexample structure).
+- 05:42-06:16 Two reductions from Theorem D, added to CONSTRUCTOR sec. 7. Corollary D1: |V(A)| <= 2^D C(n,D) Delta^D
+  for any injective lift E subset Z^D (Delta = geometric average D x D minor), so bounded Delta gives proportional
+  qi (via L5 representations) or rank (ambient coordinates); Hadamard (Delta <= sqrt D) recovers Theorem B up to a
+  constant, i.e. the log in Theorem B is Hadamard's bound. Honest caveat recorded: no natural family with bounded
+  Delta but unbounded heights in every basis is known to us, so no new class is claimed. Proposition Z: canonical
+  lift A'' (relations = saturation of the {-1,0,1}-relations) has the same q.i. sets, Sigma and Q as A, rank
+  d'' <= qi(A), and |V(A)| <= 2^{qi(A)} Vol(A''); so C1 follows from the sign-free statement (Z)
+  Vol(A'') <= e^{o(n)} |Sigma(A)|^C for shattered A. Checked by sympy (exact rank) that the {-1,0,1}-relations of
+  {N, ..., N+n} span {sum k = 0, sum j k = 0} for n = 4..8 (rank n - 1; fails for n = 3), which the Remark uses.
+  Considered and dropped as trivial: (1) an "average height" version of Theorem A (follows from the max-height
+  version by Markov); (2) a chain-rule entropy bound H(mu_F) >= sum_j c(q_j), q_j = order of f_j modulo the span of
+  the previous elements: the indices with q_j >= 2 already form a q.i. set, so it adds nothing for qi.
+- 06:16-06:18 Audit pass of Theorem 2', Proposition E, Lemma V, Proposition R, Corollary R (every step re-derived;
+  no error found). Consistency fix: Remark (1) after Corollary R already gives the entropy criterion with deficit
+  < 2/pi^2, i.e. C1 follows from H(mu_F) >= beta''|F| with beta'' > log 2 - 2/pi^2 = 0.4905 (= 0.708 log 2); the
+  summary (sec. 0), Remark (2) of Proposition E and sec. 10 (vii) quoted only 0.805; updated, with the short proof of
+  the C1 consequence written into Remark (1).
+- 06:20-06:45 Numerics for Proposition Z (exact; code/search_minsums.py, canonical_lift.py, test_Z.py,
+  search_Z1.py, z1_families.py). Shattered sets with few subset sums: smallest log_2|Sigma|/n found 0.828 to 0.851
+  for n = 8..12 (0.880 at n = 13, not converged); flat, no sign of decay (upper bounds for the minima only). Their
+  canonical lifts have d'' = 3 to 4 and Vol(A'') < |Sigma(A)|. On this evidence I wrote down "Conjecture Z1":
+  Vol(A'') <= C_0^{d''} poly(n) |Sigma(A)| for all A (which would give remark (b) and C1). Adversarial local search
+  (n = 8..12) found Vol/|Sigma| <= 5.61; Fibonacci-type chains and fans gave ratio -> 1.
+- 06:45-06:58 Conjecture Z1 is FALSE (retracted; now Proposition Z2). Counterexample: g_k = g_{k-1} - g_{k-2} -
+  g_{k-3} - g_{k-4} in Z^2 from (1,0), (0,1), (1,1), (1,-1); p(z) = z^4 - z^3 + z^2 + z + 1 has a complex root pair
+  of modulus rho, rho^2 = 2.1537 > 2, so det(g_{n-1}, g_n) grows like 2.1537^n while |Sigma| <= 2^n, with d'' = 2
+  fixed. Proof made rigorous: D_k = det(g_{k+1}, g_{k+2}) satisfies an exact order-5 recurrence (W^5 - 2W^4 - 2W + I
+  = 0 for W = wedge^2 C), a window lemma keeps the ratios in [2.136, 2.174] from the exact base D_9..D_13, and
+  distinctness of all g_k follows from interval bounds (L <= 3.2948, C_2 <= 1.2405: coincidences g_j = +-g_k need
+  k <= 7.6) plus an exact check for k <= 300 (code/z1_counterexample.py, code/z1_distinct.py and outputs). A bug
+  (mpf of a non-degenerate interval) crashed the first run of z1_distinct.py part (d); fixed by taking endpoints
+  with a 10^-20 safety factor, rerun passed. The family is not shattered for 8 <= n <= 13 (grid witnesses).
+  Rejected on the way: {2^i} u {3 * 2^i} (extra integer relations collapse d'' to 1).
+- 06:46-06:55 Condition (Z) itself (shattered A): Gale duals of random {-1,0,1} (n-2) x n matrices
+  (code/gale_random.py; exact Vol, |Sigma|, qi; patterns certified at exact rational grid points) are their own
+  canonical lifts with d'' = 2 and mostly shattered (8 of 12 draws at n = 13, 14). Best exponent
+  log Vol/log|Sigma| = 1.163, 1.227, 1.267 at n = 12, 13, 14, so (Z) needs C >= 1.267 (direct sums) and is
+  heuristically false for every C (maximal minors of random R are ~ n^{n/2}). Checked that gale_random.py computes
+  the true canonical lift (Hermite normal form of the column lattice, so e_i -> g_i is onto Z^2 with kernel the
+  saturated relation lattice). Recorded as the Remark after Proposition Z2; sec. 0, 9 and 10 updated. Session
+  minsums-search closed.
+- 06:58-07:05 Proposition Z2 text audited (canonical lift, window lemma, interval bounds re-derived); added the exact
+  growth rate (the D-recurrence has characteristic roots P = 2.1537, 1/P, -1 and a unit pair, so D_k = alpha P^k +
+  O(1) with alpha != 0), which the exponent 1.107 needs; the window lemma alone gives only 2.1. z1_distinct.py now
+  states and prints the +- case (g_j = -g_k) that the proof covers; output regenerated.
+- 07:00-07:08 Hostile audit of Theorems 1, 2, 3, Lemma F, Corollary F, Proposition G, Theorem D, D', Corollary D'',
+  Proposition S and its rank-1 consequence, Corollary D1, Proposition Z, sec. 8 (every step re-derived). No error.
+  Checked in passing: the strict inequality in Lemma F (ii) also holds for M = 1 (empty sum, and
+  sum_{m odd < M} 1/m < 1 + (log M)/2 for all M). Gap filled: the Remark after Proposition Z asserted that the
+  {-1,0,1}-relations of {N, ..., N+n} span a space of dimension n - 1 (sympy-checked for n <= 8 only); added the
+  induction (new index n enters only through e_{n-3} - e_{n-2} - e_{n-1} + e_n).
+- 07:05-07:08 Remark (b) exponent improved from 1.184 to 1.2079: the shattered 9-set {71, 88, 159, 247, 297, 368,
+  385, 439, 682} (|Sigma| = 175) found by the min-sums search, recomputed with exact fractions
+  (code/check_minsums_best.py, output saved; all best sets n = 8..12 confirmed shattered). Updated sec. 0, 8(b),
+  10 (vi).
+- 07:08-07:16 Proposition Z3: (Z) is FALSE for every C (replaces the random-Gale-dual heuristic). F_m = {e_i} u
+  {rows of the Sylvester-Hadamard matrix H_m} subset Z^m is shattered: for target parities (alpha, beta) take
+  x = pi(alpha + H^{-1} y) with y within sqrt(m)/4 of c = H 1/2 = (m/2, 0, ..., 0) in prescribed unit cells (the open
+  cube H(0,1)^m contains the ball of radius sqrt(m)/2 about c), using <h_i, a> = |a| mod 2. F_m is its own
+  canonical lift (relations (-h_i, e_i), identity block), Vol >= |det H| = m^{m/2}, |Sigma| <= 4^m. Exact checks
+  for m = 2, 4, 8 (code/hadamard_Z.py: witnesses for all 2^{2m} patterns, independent random-point count for
+  m <= 4, Vol(F_8) = 190145, |Sigma(F_8)| = 64512, qi = n - 1). Sec. 0, 7, 9, 10 updated.
+  Considered and dropped (time): stacking several Hadamard blocks, {e_i} u rows(H^(1)) u ... u rows(H^(k)), to
+  show V(D)/D -> infinity (the project's KL false). Shattering then needs the m-dimensional slice M(0,1)^m to meet
+  all 2^{km} parity classes of R^{km}; the volume count allows it for m >= 4^k/k but I found no proof. Such sets have
+  large qi anyway, so they would not bear on C1.
+- 07:16-07:27 Re-read of Proposition Z3: added the hypothesis m >= 2 (for m = 1, c = H 1/2 is not an integer and
+  e_1 = h_1). Started four more min-sums searches in tmux z1-search (n = 9, 10, 11, 10; seeds 41-44; outputs
+  sm_9_41.txt, sm_10_42.txt, sm_11_43.txt, sm_10_44.txt; 90-minute timeout each).
+- 07:16-07:27 Sharper Theorem 2'. At a sign witness every factor of Lewko's product is >= 1:
+  |1 - i eps_x x(y)|^2 = 2(1 + |Im x(y)|). The Cauchy-Schwarz bound and sum_eps B(eps) = 2^n (1 + t^2)^n hold for
+  every t > 0 (t <= 1/2 was needed only for the linear lower bound at arbitrary points), so t = 1 with exact
+  evaluation gives sum_{eps in V(A)} prod_x (1 + |Im x(y_eps)|) <= (n+1) 2^n |Sigma(A)| (any group, any witnesses),
+  and the Gibbs form log|Sigma| >= H(nu) + (log 2) E_nu rho - n log 2 - log(n+1), rho = best-witness
+  sum log_2(1 + |Im x|). Consequences: Proposition E with deficit delta_0 = 2 log 2 - 4G/pi = 0.2200 (G = Catalan;
+  c_0 = (1/pi) int_0^pi log(1 + sin) = 4G/pi - log 2 via the Fourier series of log(2 cos u)), i.e. entropy threshold
+  0.3175 n log 2 instead of 0.805 (and 0.708 via Proposition R); Proposition R becomes one line,
+  |Sigma| >= |P_beta| 2^{beta n}/((n+1) 2^n) (chord bound log_2(1 + s) >= s), hypothesis a < beta log 2 instead of
+  a < beta^2/2, no martingale; Corollary R: the bulk sees < 2^{(1 - beta + o(1)) n} patterns (1 - 2/pi = 0.3634
+  instead of 0.708). The old Theorem 2' follows from the new one (Remark (ii) there). Checks: code/riesz_exact_check.py
+  (c_0 by quadrature equals 4G/pi - log 2 to 30 digits; sum_eps B = 4^n exact; Cauchy-Schwarz and Theorem 2'(a)
+  sampled on six sets; Proposition E bound on exact entropies), output riesz_exact_check_output.txt. Rewrote sec. 3
+  (Theorem 2', Proposition E and remarks, Proposition R, Corollary R and remarks), sec. 0, 8(a), 8(c), 9, 10 (vii),
+  (viii). The coordinator's remark (a) still stands: the gain is the witness robustness, which shattering does not
+  bound below. These are constant improvements, not a new qualitative result; kept because the proofs get shorter.
+- 07:27-07:32 Closing status section added to NOTE.md. Sec. 0 answer (a) updated. Structured try for remark (b):
+  one-element extensions B_9 u {x}, x among the 400 most frequent differences of Sigma(B_9) (code/extend_b9.py,
+  output extend_b9_output.txt, exact): best shattered one has |Sigma| = 336, log2|Sigma|/10 = 0.8392 > 0.8279; no
+  improvement of the exponent 1.2079. (The script was first run from /tmp by mistake; moved into code/ and the /tmp
+  copy deleted.)
+- 07:32-07:37 Reproducibility pass. Reran the check scripts (numerics_check, check_minsums_best, z1_distinct,
+  z1_counterexample, riesz_exact_check, check_remark_b, hadamard_Z, check2d_more, lemmaV_check, entropy1d,
+  entropy_geom without arguments; gale_check 1, check2d 5, canonical_lift with the arguments used at 06:20-06:45,
+  test_Z 300 1 + 600 2, arguments recovered from this session's transcript): every saved output regenerates byte for
+  byte. Four quoted runs had no saved output; regenerated with their original arguments and saved:
+  z1_families_output.txt (z1_families.py 14), search1d_7_1.txt (search1d.py 7 3000 3000 1), ratio1d_8_2.txt and
+  ratio1d_10_3.txt (ratio1d.py 8 400 4000 2, 10 300 3000 3); all sets quoted in sec. 9 reappear. Sec. 9 now lists the
+  commands. Scratch copies (code/.rerun) and code/__pycache__ deleted.
+- 07:37-07:50 KL (the sheet's conditional route, V(D) = O(D)). Idea: Hadamard rows h_i plus M random rows r_f in
+  {-1,1}^m. At vertices u in H^{-1} Z^m the h-signs are free nearby (as in Proposition Z3), so it suffices that the
+  finite group Gamma = {(<r_f, u> mod 2)_f} meets every orthant class. Smoothed orthant count: a bump phi supported
+  in [1/4, 3/4] (autocorrelation of a triangle, Fourier weights w(a) = sinc^4(a/16) = O(a^{-4}), sum w = 32/3) and
+  Poisson summation on Gamma give "Omega(R) < 1 => shattered"; Gamma^perp = {xi : R^T xi in 2HZ^m}, and averaging over
+  random R gives exactly E Omega = E_z Z(Hz)^M - 1, Z(y) = sum_a w(a) prod_j cos(pi a y_j/m) in [0, 32/3]. Bad y
+  (a y/m near Z^m for some a <= A ~ 16 M^{1/3}) are counted via odd dilations (only a = 2^s matter) and integer
+  points near 2^{-s} H Z^m (|Hv| = sqrt(m)|v|). Result: E Omega < 0.29 when m^{1/6} >= 60 K^{1/3} (32/3)^K, M = Km,
+  so V(m) >= (K + 1)m with K of order log m: V(D) of order D log D, KL FALSE. Wrote code/kl_hadamard_check.py.
+- 07:50-08:00 code/kl_hadamard_check.py 40 (output kl_hadamard_check_output.txt, integer arithmetic): (V) certified
+  for m = 8, M = 8 (full enumeration of Y, |Y| = 2^20) and m = 16, M = 16 (sampling); m = 8, M = 10, 12, ..., 20
+  fails for 20 random R each (at m = 8 the vertex values lie in (1/4)Z and m e_f is in Gamma^perp; small-m
+  arithmetic, irrelevant to the asymptotics). Read the record's sec. 9-10 again: the heuristic HR(b) there predicted exactly this failure of KL (random
+  sets of size ~0.6 D ln D shattered) but lacked control of relations with large odd coefficients; the new proof
+  supplies it through the smoothing and the Hadamard structure. Web search (two queries: VC dimension of sign sin on
+  the cube; shattered integer frequency sets): nothing relevant found (not a literature verdict).
+- 08:00-08:08 Hostile re-check of the KL proof, step by step (vertex lemma with the (-1)^{n_i} sign flip; Fourier
+  coefficients of phi; Poisson on Gamma; Gamma^perp via the dual lattice and an elementary identity
+  1[v in 2HZ^m] = E_z e^{i pi <z, Hv>/m}; the average over R; |cos pi t| <= e^{-4||t||^2}; the bad-set count, in
+  particular the classes of 2^{-s}HZ^m mod 2mZ^m and the Gaussian lattice-point bound; the parameter chain). No error.
+  Added (4) of the proof: the expected number of {-1,0,1}-relations among the r_f tends to 0, so the shattered sets
+  have qi >= |E|/2 (not counterexamples to P028). code/kl_identity_check.py (output kl_identity_check_output.txt,
+  floating point, m = 8): direct truncated sums over Gamma^perp agree with the Y-averages, the Poisson inequality
+  holds for every b, and E_R Omega matches E_y Z^M - 1 (Monte Carlo). Wrote CONSTRUCTOR sec. 7A (Theorem K, Lemmas
+  K1-K5, proof, remarks) and updated sec. 0, the Remark after Theorem D, sec. 9, 10 (xi), NOTE status.
+- 08:12-08:35 Independent referee pass on sec. 7A by a read-only subagent (not shown my reasoning; it wrote no files):
+  Lemmas K1-K5 and proof steps (1)-(6) VALID, all numerical constants rechecked. Corrections it asked for, all made:
+  Remark (4) said "KL is sufficient but not necessary for C1" (unprovable while C1 is open; now "the record proves
+  KL => C1, not the converse"); Remark (3): m e_f is in Gamma^perp for every m, the dominant coincidence at m = 8 is
+  4 e_f for r_f of even weight (Sigma_{j != 0} w(4j) = 5/3 and Sigma_{j != 0} w(8j) = 1/3 are the M = 1 values in the
+  identity check), and the tested M are 10, 12, ..., 20; the identity check built Gamma^perp with the criterion of
+  Lemma K3(i), so it now computes Gamma^perp from the definition against all of Gamma and compares (identical in all
+  trials; output regenerated); notation (local notation declared, Pr for probabilities, Zeta(y), Rel(R), V^{-1}
+  defined, dummy index in the Sylvester recursion, "= 0 in R/2Z"); explicit constant c = 1/151 in step (6).
+- 08:35-08:55 The four 90-minute min-sums runs (sm_9_41, sm_10_42, sm_11_43, sm_10_44) ended by the timeout. Best
+  values: n = 9: |Sigma| = 175 again (another set), nothing smaller; n = 10: 0.8349 (|Sigma| = 326); n = 11: 0.8313
+  (|Sigma| = 566). Both new sets recomputed exactly (added to code/check_minsums_best.py, output regenerated):
+  shattered, qi = 6 and 7, log|V|/log|Sigma| = 1.1978 and 1.2029. None beats B_9, so the exponent bound 1.2079 of
+  sec. 8(b) is unchanged. Sec. 9 updated. NOTE "Known obstacles": the ~0.6 D ln D line is now marked as the record's
+  heuristic, proved in the weaker form V(D) >= c D log D (Theorem K).
+- 08:55-09:00 Final consistency read of CONSTRUCTOR sec. 0, 7A, 9, 10 and NOTE (statements, constants 0.07 log m and
+  c = 1/151, file lists agree). Considered whether the vertex mechanism of Theorem K can give small qi: with the
+  extra rows inside the {-1,0,1}-span of s generators, their patterns at the vertices are patterns of the
+  coefficient family on a finite subgroup of T^s, so that family must itself be shattered and qi does not drop
+  (circular); degenerate rows are slaved to the Hadamard perturbation. No counterexample route found. Closed my tmux
+  session z1-search (no processes of mine left running); removed code/__pycache__. End of hunt: final report sent to
+  the coordinator (Verdict PARTIAL-CLAIM). No git used at any point.
