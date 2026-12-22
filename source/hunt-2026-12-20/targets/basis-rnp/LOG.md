@@ -95,3 +95,60 @@ Working notes on A (not yet a proof):
  Remarks for later: for non-convex K (PCP with CPCP) averages are not available; for the RNP at points of continuity x of C, averages of independent
  far moves tend to 0, so only finite-dimensional "common parts" V_* = span{e_i - x} in X** are the obstruction there.
 10:33 THEOREM B WRITTEN in CONSTRUCTOR.md, Section 5 (Lemmas 5-9), each step rechecked once while writing. Next: polish Theorem A, then the open cases (CPCP + finite cotype).
+
+11:03 INSTRUCTIONS (coordinator): Theorem A audited (VALID WITH MINOR FIXES) and blindly reconstructed; read AUDIT.md, BLIND.md (done 11:05). Do NOT change Section 5 of CONSTRUCTOR.md
+  (audit B and blind B run on sha a67894e6). Plan: (1) until 14:30 UTC open case = CPCP + finite cotype + not RNP; (2) from 14:30 write
+  papers/p003-schauder-bases-radon-nikodym-property.tex/.pdf in the form of papers/p210-bounded-primitives-critical-sobolev.tex (author line "Curated by Paata Ivanisvili", no e-mail/affiliation,
+  Theorem 1 = Thm B, Theorem 2 = Thm A(b) with the auditor's order of choices [put the auxiliary space of D_p into S_{p+1}, one step later], GATE placeholders for Theorem 1,
+  12-16 pages, abstract's last sentences prescribed); (3) first complete version 17:30, final 19:00; report at both points.
+
+11:30 OPEN CASE (CPCP, finite cotype, not RNP). Analysis.
+ - The telescoping lemma also works for bush steps if one moves an AVERAGE of q independent nodes, y = (1/q) sum_t x_{w_t} -> (1/q) sum_t x_{w_t,i} (coupled choice of i):
+   the u_i^t = d_{w_t,i} lie in different FDD blocks. So: if averages of q far moves can stay >= theta for arbitrarily large q, positive answer (to be checked). 
+ - Remaining class (II): averages of q >= q_0(theta) independent far moves are < theta (B-convex behaviour of the moves). There the moves of size >= c use a single D_w.
+ - Rigidity: let G contain h_i = d_i + z_i (d_i in D = D_w, z_i in the rest Z), basis projections Q_n, |Q_n| <= K. If D is rigid (every A with |A d_i| <= K is lambda I + small),
+   some n has lambda_n ~ 1/2, and Q_n^2 = Q_n forces sum b_i d_i -> K-dominated by a sequence in Z: a second copy of D in Z.  If Z is much closer to Hilbert space
+   than D in dimension dim D: contradiction. This is Szarek's theorem (Acta Math. 159 (1987): FDD without basis) / Mankiewicz-Nielsen (Israel J. 1990: no large subspace has a basis).
+ ==> CANDIDATE COUNTEREXAMPLE TO P003 (RNP): tree of D_w's (dim D_w increasing very fast, D_w Szarek-type, exponents of non-Hilbertness decreasing to alpha_0), glued by a
+   Pisier-Xu type (nonreflexive, type > 1, finite cotype) tree norm, x_w = sum_{u <= w} d_u bounded martingale. Every subspace failing the RNP should be "large".
+   Constraints (Theorems A, B) are met: finite cotype, CPCP, class (II).
+
+11:34 COUNTEREXAMPLE FAILS, BUT IT SHOWS A POSSIBLE COMPLETE POSITIVE PROOF (RNP case under CPCP). Key observations:
+ (a) In the candidate (fast decay of averages of independent moves) a DYADIC SUBTREE survives: take a measure nu on the ends which uses two children of each node;
+     x'_w = barycentre of nu(.|w) = x_w + sum over deeper levels of averages of 2^j independent moves; if averages of q moves tend to 0 UNIFORMLY (multi-level moves),
+     the series converges in norm, x'_w is in X, and (x'_w) is a dyadic bush ==> subspace with a basis failing the RNP.
+ (b) If averages of q moves (coupled choices, uniform marginals) stay >= theta for arbitrarily large q, then the bush step
+     y = (1/q) sum_t x_{u_t} --> y_i = (1/q) sum_t x_{u_t, sigma_t(i)} is, up to 1/q, inside a space with basis constant 22 (telescoping lemma; u_i^t lie in different FDD blocks).
+ (c) Marginal problem (Strassen/Kellerer duality): either a coupling with uniform marginals puts mass >= c' on {||average|| >= theta}, or after removing a set of children of
+     small average measure ALL averages of the q nodes are < theta.
+ ==> DICHOTOMY (b)/(a). TO DO: make this precise in Bourgain's framework of slices (or operators T: L_1 -> X), uniformization of theta.
+
+11:34 INSTRUCTIONS (coordinator): I do not write the paper. Open case until 18:30 UTC (last time for new claims), stop 19:30. CONSTRUCTOR.md stays frozen; new work in CONSTRUCTOR-2.md.
+11:50 CONSTRUCTOR-2.md created: idea of a positive solution with games.
+11:59 MUCH SIMPLER PROOF saved in CONSTRUCTOR-2.md: node-wise FDD (D_s), two separated copies of each small combination, random dyadic subtree, flat increments, flat telescoping lemma.
+12:02 INSTRUCTIONS (coordinator): write the complete proof into the new file CONSTRUCTOR-C.md (Theorem C), freeze it, send the sha256; target 13:45 UTC. After that: PCP version.
+12:14 CONSTRUCTOR-C.md COMPLETE AND FROZEN. Theorem C: every real Banach space that fails the RNP has a subspace with a Schauder basis (constant <= 114) that fails the RNP.
+  X fails the CPCP: Theorem B (quoted). X has the CPCP: Theorem C' (new, full proof). So P003 (RNP version, real scalars) = YES, if Theorem B and Theorem C' are right.
+  sha256 of the frozen file: 918c4b7a4d1522918d4f56957ad6ed226835e06164c58765a982ead0ae5dfca7
+  Reread once in full after writing (each step was also checked before writing); no gap found. Sanity check of Lemma 9: checks-C/check_flat_telescoping.py (48 random examples, largest basis constant 4.9, bound 28).
+12:14 INSTRUCTIONS (coordinator): Theorem B passed the hostile audit (VALID WITH MINOR FIXES). Put the fixes ([T]_N, (F7), "real", scope, credits) into CONSTRUCTOR-C.md.
+12:17 CONSTRUCTOR-C.md VERSION 2, FROZEN. sha256 679edeff244559e16eeb03c515752b15969dd81bf369abb6a961a6f3cdb77db9
+  New: Appendix A (Theorem B: scope, credits, additions (1)-(6) to its proof), statement of Theorem B in Section 0, "real", one sentence each in Sections 7 and 8. Sections 1-6 and 9 are identical to version 1 (compared by script).
+12:17 INSTRUCTIONS (coordinator): CONSTRUCTOR-C.md is frozen for two auditors; corrections only in CHANGES-C.md. Order: (1) second hostile reading, (2) replacement texts for Theorem B, (3) PCP version or complex scalars. New claims until 18:30 UTC, end 20:00 UTC.
+12:18 The message gives 51107 bytes (= version 1, 918c4b7a) but sha256 679edeff (= version 2, 59447 bytes). On disk: version 2, not changed since 12:16:24. Version 1 saved as checks-C/CONSTRUCTOR-C.version1.md. Coordinator informed.
+12:22 Second hostile reading of CONSTRUCTOR-C.md, Sections 0-6: no error, no gap.
+12:24 CHANGES-C.md written: (1) reading, (2) replacement texts for Theorem B, (3) NEW: Proposition D, direct proof for spaces that fail the PCP, so Theorem B is not needed for Theorem C, (4) NEW: complex scalars, (5) structure for the paper.
+12:26 Coordinator informed about CHANGES-C.md (Theorem B not needed; complex scalars).
+13:14 AUDIT-C.md (another worker, 13:12): VALID WITH MINOR FIXES for the frozen text and for the paper (12:46), complex case right. Credits corrected in CHANGES-C.md, Section 6: the question is Problem 2 of Diestel-Uhl 1976.
+12:26-13:14 PCP version: thinking. Result so far: see PCP-NOTES.md.
+13:21-13:29 Literature check of a planned corollary ("type p > 1 and no RNP ==> bounded dyadic tree"). RESULT: THE TREE IS KNOWN (Bourgain, Studia Math. 68 (1980), 131-139, Prop. 3(2)). Not claimed as new. The paper of 13:00 already cites it.
+  refs/bourgain_arbre_diadique_1979.pdf downloaded (seminar talk 1978-79, exp. 29: subspaces of L^1 without RNP and without dyadic tree).
+  CHANGES-C.md: new Section 7 (basis constant: every lambda > 3 in place of 114, real and complex; same construction with other parameters; NOT audited; optional), new Section 8 (credit for trees), header table.
+  Sanity check checks-C/check_three_plus_eps.py: 11 examples, largest constant 2.94, never above the bound.
+  PCP-NOTES.md: (O6)-(O8) added.
+
+## 22 Dec 2026, 13:38-14:50 UTC (PCP version, short steps)
+- 13:38 instruction of the coordinator: short steps, save after at most 10 minutes to PCP-NOTES.md. Since then steps 1-12 are saved there (times in the headings).
+- 14:26 PCP-PARTIAL.md written (Theorem P: positive answer for the PCP version if X contains the spaces l_p^n(F), F a f.d. subspace of X; e.g. for l_p(X) and for subspaces of L_1). Reread twice, two passages corrected at 14:27. Small numerical check: checks-C/check_lemma_P1.py, .out.
+- The PCP version in general is NOT decided. Several candidates for a counterexample were discarded (reasons in PCP-NOTES.md, V4, V6, V13, V19, V24).
+- CONSTRUCTOR-C.md, CONSTRUCTOR.md, CHANGES-C.md unchanged.

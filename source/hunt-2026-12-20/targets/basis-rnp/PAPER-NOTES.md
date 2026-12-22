@@ -1,0 +1,957 @@
+# PAPER-NOTES: notes on the paper `papers/p003-schauder-bases-radon-nikodym-property.tex`
+
+22 December 2026. Written by the writer of the paper (AI). Real scalars, if nothing else is said.
+
+Title: "The Radon-Nikodym property is determined by subspaces with a Schauder basis".
+Theorem 1 of the paper = Theorem C of `CONSTRUCTOR-C.md` (version 2, sha256 679edeff...). Theorem 2 of the paper = Theorem B of `CONSTRUCTOR.md` (sha256 a67894e6...).
+
+**Versions.**
+
+| time (UTC) | .tex | .pdf | remark |
+|---|---|---|---|
+| 12:46 | e60ef880... | b483bc2e... | first complete version; frozen for the auditors as `audit-C/paper-frozen-1246.tex` |
+| 13:00 | ce6f67ea... | 52717e8b... | new paragraph in Section 1.5 on bounded dyadic trees, two more references |
+| 13:20 | a179e927... | 439fda3a... | fixes B1-B7 of `AUDIT-C.md`, Section 9.7 |
+| 13:30 | 8483a259... | 7a7e3641... | three more references: [Na92], [Pe71], [JRZ71]; page break before Proposition 7 |
+| 13:35 | a9c05431... | 199ab478... | fix B9 of `AUDIT-C.md`; two more references: [GU90], [Sc87] |
+| 13:50 | 9bd32125... | 847903c9... | Theorem 1 for real or complex spaces; P1-P12 of `AUDIT-C2.md`, Section 7.7; new Provenance with one marked sentence; two more references: [Ja93], [Sc87b] |
+| 13:57 | c783e1a3... | 7e7ff9cf... | one more sentence in the Provenance (Section 11 below) |
+| 15:06 | 79be2b4c... | 5210366e... | one new paragraph at the end of Section 1.5, on another proof (Section 12 below); nothing else is changed |
+| 15:23 | 9d15ef1e... | f267a9bc... | **final version**; both hints and the state A2, B3 in the marked sentence; the paragraph on other proofs covers both; citation of [Sc87b] (Section 12 below) |
+
+The final version has 23 pages, the five versions before it have 22, the others 21.
+
+**State of the audits.** The second auditor compared the versions of 13:50 and 13:57 UTC with the frozen version and checked every changed line. He also read the version of 13:57 UTC once completely, Sections 1-7 with all proofs (`AUDIT-C2.md`, Section 7.8, state of 14:07 UTC, sha256 a8a77b54...). Result: Theorem 1 VALID for real and for complex spaces, Theorem 2 VALID for real spaces; P1-P12 are all done. He has two new small points. P13, the citation of [Sc87b]: the paper has now his form, "Introduction and Theorem 2.1". The label of the sheet after the blind reconstructions, "verified for real scalars": entered in `SHEET-TEXT.md`.
+
+**Changes from 13:35 UTC to 13:50 UTC: Section 10, 25 places.** In Sections 2-7 of the paper there are five changes (numbers 15-19 of Section 10). They are wording, one credit and one page break. No formula, no statement of a lemma or proposition and no argument is changed. Sections 5, 6 and 7 are still identical with the frozen version, byte by byte.
+
+**Changes up to 13:35 UTC: Section 9.** It is the complete list from the frozen version to the version of 13:35 UTC. The auditor of `AUDIT-C.md` compared the version of 13:30 UTC with the frozen version (his Section 9.9). After that only these places changed: number 9 (the exposition [Sc87] is named), number 10 (last sentence), number 12 (credits in Section 3.4) and the references 20 and 23. In the version of 13:35 UTC Sections 2, 5, 6 and 7 are identical with the frozen version, byte by byte. Section 3 has a page break before Proposition 7 and new credits in the first paragraph of Section 3.4 (B9); the rest is identical. Section 4 has two new sentences (B5 in Section 4.2, B6 in Section 4.4(b)). No statement and no argument is changed.
+
+**Result of my own line-by-line check: I found no gap in Theorem 1 and no gap in Theorem 2.** The changes below are simplifications. None of them repairs an error of the sources.
+
+## 1. Where is what?
+
+| Paper | Source |
+|---|---|
+| (2.1)-(2.4), Lemma 3, Lemma 4 | C: Lemmas 6, 8, 10(c),(d) |
+| Lemma 5 (telescoping) | C: Lemma 9; Theorem B: Lemma 5 |
+| (2.8), Lemma 6, Lemma 11 | C: Lemma 7, Section 5.1 |
+| Section 2.4, Section 3.3 (spaces that fail the PCP) | CHANGES-C, Section 3 (Proposition D) |
+| Lemma 8, Lemma 9 (a), (b), (c), Lemma 10 | C: Lemmas 1, 2, 3, 4, 5 |
+| Section 3.5, Proposition 7 | C: Section 2 (proposal: CHANGES-C, Section 5) |
+| Section 4.1 | C: Section 3 |
+| Section 4.2 (all averages converge) | C: Section 4 (Case 1) |
+| Section 4.3 (some averages diverge) | C: Section 5 (Case 2) |
+| Section 4.4 (complex scalars) | CHANGES-C, Section 4 |
+| Lemma 13, Proposition 14 | Theorem B: Sections 5.1-5.3, Lemma 6 |
+| Lemmas 15, 16, 17, Proposition 18 | Theorem B: Section 5.4, Lemmas 7, 8, 9; `AUDIT-B.md`, Section 4 |
+| Section 7, Remark 19 | Theorem B: Section 5.5 and the Remark after it |
+
+## 2. Theorem 1: differences from `CONSTRUCTOR-C.md`
+
+These are the points in which the paper differs from the text that the auditors of Theorem C got first. All are in Sections 2-4 of the paper. `AUDIT-C.md`, Part B, covers the text of the paper itself.
+
+1. **No use of Theorem 2.** The source uses Theorem B for spaces that fail the CPCP. The paper treats all spaces that fail the PCP directly (Section 3.3), as in CHANGES-C, Section 3. So Theorem 1 does not depend on Theorem 2, and an error in Sections 5-7 would not touch Theorem 1. The other case is "X has the PCP". Only the CPCP is used there, and only in Lemma 9(b).
+2. **Separation of the limits, (4.6).** The source uses the convex sets of its (2.9) and points x_s. The paper uses only that the two groups of children are separated at the node itself (T1) and the monotonicity (T3). This is the argument (4.2') of CHANGES-C. It gives delta/2.
+3. **Telescoping lemma with the constant 14 instead of 28.** The paper assumes that U_1, ..., U_q, Z together are 2-monotone, and it normalizes the vectors by ||h|| <= eta (source: <= 3 eta). Then the parts are 2 + 6 + 6 = 14. The basis constant becomes 2 + 4*14 = 58 instead of 114. In the case that all averages converge it is 6, as in the source.
+4. **One proposition on the tree (Proposition 7).** Everything that Section 4 needs is in (T1)-(T4). The construction (Section 3) and the probabilistic part (Section 4) can be checked separately.
+5. **Smaller cells.** In a step the paper makes only the cell of the treated node small for the oscillation of the functionals (item (2)), not all pending cells. This is enough, because only x_c - x_s for children c of this node is corrected.
+6. **The two groups of children may have different numbers of elements and different weights.** This is needed in Section 3.3. In Section 3.5 they are equal.
+7. **Other letters.** kappa is the number of Lemma 8 or Section 2.4, delta = kappa/8 is the separation in (T1); the sum of all eps_m is at most kappa/16.
+
+Constants to check: (T1) kappa/2 - 2 eps_m and kappa/4 - 2 eps_m are at least kappa/8. (4.3) 4*2^{-(n-|u|)}. Lemma 11: 8C*2^{-(n-|u|)(1-1/p)}. Section 4.3: the sum of 2 eta_l + rho_l is at most 16 + 1 = 17, and ||M_n|| <= 21.
+
+## 3. Theorem 2: differences from `CONSTRUCTOR.md`, Section 5
+
+1. The audited version has the telescoping constant 22 and the basis constant 90. The paper has 14 and 58, because it uses the same telescoping lemma as Theorem 1. For this the admissible systems are 3/2-monotone, and the set Gamma' norms U_1 + ... + U_q up to the factor 4/3; 3/2 * 4/3 = 2.
+2. Section 6 is written with negligible sets, as `AUDIT-B.md`, Section 4, recommends.
+3. Case 1 of the proof of Proposition 14 uses r = min(eps, kappa)/4 (source: min(e, d)/2). Then r < kappa/2 holds, as the definition of (II) requires.
+4. The translation x_0 = 0 is used, so that the first node has z = 0.
+5. Kaplansky's theorem is not needed; Lemma 13(a) (compactness) is enough. The sentences "b > c for all states in T passes to [T]_N" and "w <= 1" of the source are not needed.
+
+## 4. The nine fixes of `AUDIT-B.md`, Section 9
+
+| Fix | Where in the paper |
+|---|---|
+| 1 scope | after Theorem 2; Section 1.6 |
+| 2 credits, sources not read | Section 1.4, "Bases" and "Sources" |
+| 3 "real" | abstract; Theorem 2; Section 1.3 (last paragraph); Section 1.6; Proposition 7. Theorem 1 is now for real or complex spaces |
+| 4 existence of [T]_N, ranks, order of eps and (Gamma, k) | Sections 6.2 and 7.1, (7.2), Table 2 |
+| 5 source for (F7), credit for null families | Step C in Section 5.4; Section 5.1 |
+| 6 ranges, the space {0} | Sections 2.1, 5.3, 5.4 |
+| 7 source for "the converse is false" (CCP and CPCP) | Section 1.4, first item |
+| 8 the telescoping lemma needs l_1 | Section 1.5; Case 2 in Section 5.5 |
+| 9 Theorem IV.6 of Ghoussoub-Maurey only as quoted; Banach lattices | Sections 1.4 and 1.6; Remark 19 gives a proof |
+
+None of the sentences that `AUDIT-B.md`, Section 10, rejects is in the paper.
+
+## 5. Additions that are not in the sources
+
+- Section 1.4, item on Banach lattices: for them the answer to the question follows from known results. This is remark 1 in `AUDIT-B.md`, Section 11. The theorem of Ghoussoub and Maurey (Lecture Notes in Math. 1166, 1985) is quoted from Argyros and Petrakis (1991), p. 20, Remark 4.
+- Table 2 (order of the choices for Theorem 2).
+- Section 1.5, paragraph after the list of ideas for Theorem 1, on bounded dyadic trees. The limits in the case "all averages converge" form such a tree.
+  - Bourgain, *A nondentable set without the tree property*, Studia Math. 68 (1980), 131-139, Proposition 3(2): a separable space that fails the RNP has a bounded dyadic tree if c_0 is not isomorphic to a quotient of it. The text is in `refs/`; I read the introduction and Proposition 3 with its proof. Type p > 1 passes to quotients, and c_0 has no type p > 1. So the existence of a tree in separable spaces of type p > 1 is **not** new. What Section 4.2 adds is that the tree lies in a subspace with a basis.
+  - Bourgain and Rosenthal, Israel J. Math. 37 (1980), 54-75: a subspace of L_1 that fails the RNP and has no bounded dyadic tree. I read only the abstract, and Bourgain's seminar talk of 1978-79 (Séminaire d'analyse fonctionnelle, exposé 29), which states the theorem. So the case "some averages diverge" cannot be avoided.
+  - I found no source for the random choice of a dyadic subtree. The reference list of the Bourgain-Rosenthal paper (zbMATH) has no work on type or B-convexity. The paper says "as far as we know".
+
+## 6. What is audited and what is not
+
+- **Theorem 1** (Sections 1.2, 2, 3, 4): two hostile audits by two AI workers who did not exchange messages. `AUDIT-C.md`, Part B: valid with minor fixes. `AUDIT-C2.md`, Section 7: valid. Both read the printed form (the frozen version) and compared later versions with it: the first one the version of 13:30 UTC, the second one the versions of 13:35 and 13:50 UTC. No error, no gap.
+- **Section 4.4** (complex scalars): both audits checked the list (a)-(c) item by item. `AUDIT-C.md`, Section 9.6: right; Lemma 9(c) was missing in the list and is added. `AUDIT-C2.md`, Section 7.3: right and complete. So Theorem 1 is now stated for real or complex spaces. A written-out complex proof does not exist. The Provenance says this.
+- **Theorem 2** (Sections 2, 5, 6, 7): one auditor. He is the author of `AUDIT-B.md` and of `AUDIT-C2.md`. He read first the older form in `CONSTRUCTOR.md` (constant 90) and then the printed form: valid, no error, no gap. `AUDIT-C.md` does not cover Theorem 2. The Provenance says this.
+- **Blind reconstructions** (real scalars): two complete proofs. `BLIND-C.md`: Theorem 1 for spaces that have the CPCP, without a hint. `BLIND-B2.md`: Theorem 2, with a hint. Together they give Theorem 1 for all real spaces, without the constant 58. See Sections 8 and 12.
+- **What no auditor has seen** in the final version: the last paragraph of Section 1.5, the marked line in the Provenance, and the new citation of [Sc87b]. The two proofs in this paragraph were not audited. The paper says so. Sections 2-7 are the same as in the version of 13:57 UTC, byte by byte.
+- **The changes after the audits**: the second auditor checked all 25 changes in Section 10, also the numbers 15-19, and the statement of Theorem 1 for complex spaces. All are right. The first auditor has not seen them. The second auditor has also seen the sentence of Section 11 (Provenance).
+- **The auditor of Theorem 2 and Section 6.1.** The notion "negligible at (x, eps)" and the form of Section 6.1 follow a proposal of this auditor (`AUDIT-B.md`, Section 4, "small sets"). I took it over when I wrote the paper. He had no part in finding the proof, but for this section he is not a completely fresh reader. The paper says so now. `BLIND-B2.md` proves Theorem 2 without anything like Section 6, but it had a hint. So a proof from `BLIND-B.md` (no hint) is still worth waiting for.
+- Better constants: the best constant in Lemma 5 is 11, not 14 (`AUDIT-C.md`, Section 6.1; confirmed in `AUDIT-C2.md`, Section 10.2). Then 58 could be 46. The paper does not use this. Both audits refer to the statements with 14 and 58, and Remark 12 says that we did not try to find good constants.
+
+## 7. Sources
+
+Places that I read myself for the fixes B1-B4:
+
+- Diestel and Uhl, Rocky Mountain J. Math. 6 (1976), 1-46: Problem 2, in a text version of the article (`refs/diestel_uhl1976_rmjm_text.txt`). I could not open the scan. So the paper cites the number of the problem and no page.
+- Diestel and Uhl, *Vector Measures* (1977), in a text version of the book: the question is on p. 87, in the Notes and Remarks to Chapter III. Also Theorem III.1.5 (R1), Corollary V.2.4 and Theorem V.2.8 (R2, the direction that is used), Theorem V.3.7 (R3).
+- Diestel, Séminaire Choquet 17 (1977/78), exp. 23, p. 23-04, in the scan (`refs/diestel1978_choquet.pdf`): (Q2) and the report on dual spaces. "Neither of these results is yet published and neither is easy." I searched for a published proof of the result on dual spaces and found none. López-Pérez and Soler Arias 2013 has a related result for the weak-star PCP, but it does not contain the result on the RNP, and it does not mention Bourgain's result on dual spaces.
+- Bourgain, Studia Math. 67 (1980): p. 135 (R2 as an equivalence), p. 136 (Problem 1 and the sentence after it), pp. 147-148 (his references [6] and [7] are the two works of Diestel and Uhl; the paper was received on May 13, 1977). He does not say from whom the question is.
+
+For the fix B9:
+
+- M. Girardi and J. J. Uhl, Bull. Austral. Math. Soc. 41 (1990), 411-415, read in `refs/girardi_uhl1990_bams41.pdf`. P. 411: "the usual approach [3]", where [3] is the memoir [GGMS87], "considers subsets of the form" T(F_A). These are exactly the sets C(A) of the paper. P. 412, Lemma: if S is a slice of the set of averages of T over subsets of A, then there is a smaller set B such that all averages over subsets of B are in S. This is (3.8).
+- Diestel and Uhl, *Vector Measures*, p. 135, Lemma V.3.6, read in the text version: a measure has a density if every set of positive measure contains, for every eps, a subset B of positive measure on which the averages have diameter < eps. Lemma 8 is the contraposition, with C(A) in place of the averages, and with one set B below which all diameters are large.
+
+More credits (not asked for in B1-B9):
+
+- Q. Na, *Schauder basis determining properties*, Acta Math. Sci. 12 (1992), 89-97. The auditor found this paper at 13:20 UTC. I read it only in the machine text `refs/na1992_text.txt`, because the server of the journal did not answer. Section 4, Problem 5: "Is the Radon-Nikodym property an SBDP?", where SBDP means that a property is determined by the subspaces with a Schauder basis. So this is one more paper that calls the question open. Theorem 3.14: the Asplund property is an SBDP. "In other words", the author adds, the RNP is an SBDP in a dual space. But his proof gives another statement: X* has the RNP if E* has the RNP for every subspace E of X with a basis. This E* is a quotient of X*, not a subspace. So it does not replace the missing proof of Bourgain's result on dual spaces, and the paper says "a related but different statement".
+- A. Pełczyński, Studia Math. 40 (1971), 239-243, Theorem 1, read in the scan (`refs/pelczynski1971_sm40119.pdf`): a separable space has the bounded approximation property if and only if it is a complemented subspace of a space with a basis. By his note "Added in proof", Johnson, Rosenthal and Zippin (Israel J. Math. 9, 1971) found essentially the same result independently. I did not see their paper.
+
+For P4-P12 of `AUDIT-C2.md` (version of 13:50 UTC):
+
+- W. Schachermayer, Trans. Amer. Math. Soc. 303 (1987), 673-687, in a text version (the server of the publisher refused the pdf). P. 673: "the assertion that (KMP) and (CPCP) imply (RNP) (which is an immediate consequence of our theorem)". This is in the introduction, and the paper cites it so (P13 of the second auditor). In the text version this passage is followed directly by the footnotes of the first page ("Received by the editors", copyright line) and by the page number 673, and only then the text goes on. I have not seen an image of the page. Theorem 2.1 is the statement for strongly regular sets.
+- H. P. Rosenthal, Adv. Math. 70 (1988), 1-58, in a text version. Theorem 1: "Suppose X fails the RNP but satisfies the CPCP. Then there exists a subspace Y of X so that Y has an FDD but fails the KMP." So P9 with an FDD in place of a basis is Rosenthal's theorem. The paper says so in Section 1.6.
+- R. C. James, Rocky Mountain J. Math. 23 (1993), 911-937, in a text version. P. 911: "A Banach space has KMP if it has RNP". Theorem 1.2, p. 914: if X has an unconditionally basic skipped-blocking FDD, then each of RNP, KMP, PCP, CPCP is equivalent to X having no subspace isomorphic to c_0. He calls the theorem "almost known". The paper uses only the case of an unconditional FDD, which is a special case.
+- Na 1992, Corollary 3.15: "The Krein-Milman property is a Schauder basis determining property in a dual space". Like Theorem 3.14, the proof gives a statement on X* and on E* for the subspaces E of X. The paper states it in this form. (The second auditor corrected his P4 in the same way.)
+- [AP91]: Crossref (22 February 1991) and zbMATH (Zbl 0737.47028) have the year 1991. The pages are 5-23 in zbMATH and 5-24 in Crossref; the paper has 5-23.
+- W. Schachermayer, Lecture Notes in Math. 1267 (1987), 96-112: only the abstract.
+- Not confirmed, so not cited: A. J. Guirao, V. Montesinos, V. Zizler, *Open Problems in the Geometry and Analysis of Banach Spaces* (2016). A search engine says that the question is in Section 4.9 (p. 86). I could not open this page.
+
+**Literature search of 22 December 2026, 13:41-13:53 UTC.** No work was found that answers the question.
+
+- Hexagon (hexagonmath.org), with the script of the second auditor: 391 entries in functional analysis or with MSC 46B, the same entries as in his run of 13:31 UTC.
+- arXiv: queries on the RNP together with bases, on "determined by subspaces", on "Schauder basis determining"; all abstracts since 2025 with these key words.
+- zbMATH: "Radon-Nikodym property" with "Schauder basis"; "point of continuity property" with "basis"; "Krein-Milman property" with "basis". Two hits have hidden titles; by their DOI they are F. J. García-Pacheco and B. Zheng, *Geometric properties on non-complete spaces* (2011), and *On norm-attainment in (symmetric) tensor products* (arXiv:2104.06841). Both are on other questions.
+- Repeated at 15:11-15:17 UTC, before the final version, with the same queries. arXiv and zbMATH gave the same lists. Hexagon has one more entry (2612.06001, on quantum information), which has nothing to do with the question. In both runs two of the zbMATH queries gave the answer "not found". The search should be repeated on the day of publication. If the date changes, change it in Section 1.4 of the paper ("Our last search, on 22 December 2026, ...").
+
+Other sources:
+
+- Only quoted, not read: Bourgain 1979 (course), Ghoussoub-Maurey 1985 and 1988, Johnson-Rosenthal-Zippin 1971, Wessel 1987, and Bourgain's result on dual spaces.
+- Only abstract, first pages or review: Bourgain-Rosenthal 1980, López 1999, López-Pérez and Soler Arias 2011 and 2012, Schachermayer's exposition in Lecture Notes in Math. 1267 (1987).
+- Not available: Memoirs AMS 378; the manuscript of Ghoussoub, Godefroy and Maurey (1985).
+- The paper says this in Section 1.4. No proof uses these works. The proofs use: Diestel-Uhl 1977 (the places above), Pisier 1973, and for Theorem 2 also Rosenthal 1978 / Bourgain-Fremlin-Talagrand 1978.
+
+## 8. The one marked line (gate of the blind reconstructions)
+
+One line of the paper depends on the blind reconstructions. It is in the section "Provenance", in the paragraph "Blind reconstructions", directly after the comment `% GATE (blind reconstruction): ...`. The paper now has the line for **A2 and B3**.
+
+**The four blinds** (real scalars):
+
+| Statement | without a hint | with a hint |
+|---|---|---|
+| Theorem 1 **for spaces that have the CPCP** | `BLIND-C.md`, complete proof | `BLIND-C2.md`, running; please check its statement |
+| Theorem 2 (spaces that fail the CPCP) | `BLIND-B.md`, running | `BLIND-B2.md`, complete proof |
+
+**`BLIND-C.md` alone is not a proof of Theorem 1.** Its statement is: "Let X be a Banach space that has the CPCP and fails the RNP. Then X has a closed infinite-dimensional subspace with a Schauder basis that fails the RNP." Theorem 1 has no hypothesis on the CPCP. The spaces that fail the CPCP are covered by `BLIND-B2.md`, and this worker had a hint. So "Theorem 1 was reconstructed without a hint" is not right as long as `BLIND-B.md` has no proof. The two proofs together do not give the constant 58: in `BLIND-C.md` the constant is 2 + 8/c_0, and c_0 depends on X.
+
+**The two hints, word for word:**
+
+- Theorem 1 (`BLIND-C2.md`): "Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree."
+- Theorem 2 (`BLIND-B2.md`): "In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum h = h^1 + ... + h^q plus a telescoping noise eta(zeta^t - zeta^{t-1}) from a copy of l_1^n is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves."
+
+How much they give away. The first one names the tree of Proposition 7 and the random subtree of Section 4. The second one names three main ideas of Theorem 2: flat averages of moves, the telescoping sum of Lemma 5, and the use of the moves themselves when the averages are small. It does not say how to get around the missing uniform lower bound (Section 6). The worker found his own way for this.
+
+**If one more worker has a proof.** First these checks in his report:
+
+1. The statement. For `BLIND-C2.md`: does it have the CPCP as hypothesis? If not, then it is a proof of the whole Theorem 1, and the sentence must say so.
+2. The proof is complete, and the hint is the one above. The worker without a hint got none, also not in a later message.
+3. **If a worker reports an error or a counterexample, or a step that he believes to be wrong, then this is not a question of wording.** Please check it first.
+
+Then replace the marked line by one of these:
+
+A2 and B3: this is the line in the paper now:
+
+```tex
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Another one proved Theorem~\ref{thm:cpcp} with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. Two more attempts have not led to a proof so far: one for Theorem~\ref{thm:cpcp} without a hint, and one for Theorem~\ref{thm:main} with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
+```
+
+A1 and B3:
+
+```tex
+Two such workers independently proved Theorem~\ref{thm:main} for spaces that have the CPCP. One of them had no hint. The other one had this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' Another one proved Theorem~\ref{thm:cpcp} with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. One more attempt, for Theorem~\ref{thm:cpcp} without a hint, has not led to a proof so far.
+```
+
+A2 and B1:
+
+```tex
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Two others independently proved Theorem~\ref{thm:cpcp}. One of them had no hint. The other one had this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. One more attempt, for Theorem~\ref{thm:main}, has not led to a proof so far. This worker has the following hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
+```
+
+A1 and B1:
+
+```tex
+Two such workers independently proved Theorem~\ref{thm:main} for spaces that have the CPCP. One of them had no hint. The other one had this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.'' Two others independently proved Theorem~\ref{thm:cpcp}. One of them had no hint. The other one had this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them.
+```
+
+The words "so far" are true for a worker who is still running and for a worker who ended without a proof. So the paper needs no change if the last two workers find nothing. The end of Section 1.5 says "Two AI workers ... found different ones"; if a third or fourth proof comes, this stays true for the two proofs that are described there.
+
+**Building the PDF.** `python3 /home/ubuntu/work/p003paper/gate/gate.py A1 B3` (outside the repository) takes the installed .tex, replaces the line, runs pdflatex three times, and prints the number of pages, the warnings, and sha256 and paths of the two files. Then copy them to `papers/`. The sentences are in `gate/pieces.json`. Without the script: replace the line by hand and run pdflatex three times.
+
+**Test with the final version:** all four cases have 23 pages, the same page breaks, no overfull or underfull boxes and no undefined references. `SHEET-TEXT.md` has the texts for the sheet under the same codes.
+
+## 9. Changes from the frozen version `audit-C/paper-frozen-1246.tex` to the version of 13:35 UTC
+
+"Line" is the line number in the .tex file. B1-B9 are the fixes of `AUDIT-C.md`, Section 9.7. The list is complete: it was made by a program from the two files.
+
+**1. Abstract.** Frozen line 46, new line 46. Reason: B1.
+
+Old:
+
+```tex
+In 1980 Bourgain asked whether a Banach space has the Radon--Nikod\'ym property (RNP) if all its subspaces with a Schauder basis have it.
+The version of Bourgain's question for the PCP stays open.
+```
+
+New:
+
+```tex
+Diestel and Uhl asked in 1976, and Bourgain again in 1980, whether a Banach space has the Radon--Nikod\'ym property (RNP) if all its subspaces with a Schauder basis have it.
+The version of the question for the PCP stays open.
+```
+
+**2. Section 1.1, first paragraph.** Frozen line 55, new line 55-61. Reason: B1.
+
+Old:
+
+```tex
+In 1980 Bourgain proved the following theorem about the Radon--Nikod\'ym property (RNP) \cite[p.~136]{Bo80}. The definitions are recalled in Section~\ref{subsec:def}. In this paper a subspace is always a closed linear subspace.
+```
+
+New:
+
+```tex
+In 1976 Diestel and Uhl asked the following question about the Radon--Nikod\'ym property (RNP) \cite[Problem~2]{DU76}. The definitions are recalled in Section~\ref{subsec:def}. In this paper a subspace is always a closed linear subspace.
+
+\begin{quote}\small
+\textbf{Problem 2.} If every closed subspace of $X$ possessing a Schauder basis possesses the Radon-Nikodym property, then need $X$ also possess it?
+\end{quote}
+
+\noindent They repeated the question in their book \cite[p.~87]{DU77}. In 1980 Bourgain proved the following theorem \cite[p.~136]{Bo80}.
+```
+
+**3. Section 1.1, after Bourgain's Theorem 2.** Frozen line 61-67, new line 67. Reason: B1.
+
+Old:
+
+```tex
+\noindent Then he asks:
+
+\begin{quote}\small
+\textbf{Problem 1.} If every subspace of $X$ possessing a Schauder basis possesses the RNP, then need $X$ also possess it?
+\end{quote}
+
+\noindent He adds: ``To the best of my knowledge, this problem is still open.'' A space with a finite-dimensional decomposition need not have a basis \cite[Theorem~1.1]{Sz87}. So the theorem does not answer the question.
+```
+
+New:
+
+```tex
+\noindent Then he states the same question again, as his Problem~1: ``If every subspace of $X$ possessing a Schauder basis possesses the RNP, then need $X$ also possess it? To the best of my knowledge, this problem is still open.'' Both works of Diestel and Uhl are in his list of references. A space with a finite-dimensional decomposition need not have a basis \cite[Theorem~1.1]{Sz87}. So the theorem does not answer the question.
+```
+
+**4. Section 1.2, (R2).** Frozen line 77, new line 77. Reason: B4.
+
+Old:
+
+```tex
+\item[(R2)] Every uniformly bounded $X$-valued martingale on a probability space converges almost surely \cite[Section~V.2]{DU77}.
+```
+
+New:
+
+```tex
+\item[(R2)] Every uniformly bounded $X$-valued martingale on a probability space converges almost surely \cite[p.~135]{Bo80}.
+We use only that this follows from the RNP; see \cite[Corollary~V.2.4 and Theorem~V.2.8]{DU77}.
+```
+
+**5. Section 1.4, "Bases".** Frozen line 106, new line 106. Reason: B2. [Na92] is an addition of the writer (source: Section 7 of these notes).
+
+Old:
+
+```tex
+\emph{Bases.} The question is stated as open in \cite[p.~207]{GJ95}, and together with its version for the PCP in \cite[p.~1178]{LM97}, \cite{Lo99} and \cite{LS13}.
+```
+
+New:
+
+```tex
+\emph{Bases.} The question is stated as open in \cite[p.~23-04]{Di78}, \cite[Section~4]{Na92} and \cite[p.~207]{GJ95}, and together with its version for the PCP in \cite[p.~1178]{LM97}, \cite{Lo99} and \cite{LS13}.
+```
+
+**6. Section 1.4, new first item of the list.** Frozen line none, new line 109. Reason: B2. The last sentence, on [Na92], is an addition of the writer.
+
+Old: nothing.
+
+New:
+
+```tex
+\item For dual spaces a positive answer is due to Bourgain. Diestel reports \cite[p.~23-04]{Di78}: ``If $X$ is a dual space, then Bourgain has shown $X$ has the RNP provided each subspace of $X$ having Schauder basis has the RNP.'' The proof was not published at that time, and we did not find it in the literature. A related but different statement is \cite[Theorem~3.14]{Na92}: $X^*$ has the RNP if $E^*$ has the RNP for every subspace $E$ of $X$ with a Schauder basis.
+```
+
+**7. Section 1.4, item on Banach lattices.** Frozen line 112, new line 113. Reason: B1.
+
+Old:
+
+```tex
+\item For Banach lattices a positive answer to Bourgain's question follows from known results.
+```
+
+New:
+
+```tex
+\item For Banach lattices a positive answer also follows from known results.
+```
+
+**8. Section 1.4, "What is new".** Frozen line 116, new line 117. Reason: optional remark in `AUDIT-C.md`, Section 9.7, on Pelczynski and on Johnson, Rosenthal and Zippin.
+
+Old: nothing.
+
+New:
+
+```tex
+(after: pcp}, also Proposition~\ref{prop:local} and Section~\ref{sec:uniform}.)
+It is an old idea to correct a decomposition by additional finite-dimensional spaces: every space with an FDD is a complemented subspace of a space with a Schauder basis \cite[Theorem~1]{Pe71}, \cite{JRZ71}.
+There the space becomes larger.
+Here the additional vectors must lie in~$X$.
+```
+
+**9. Section 1.4, "Sources".** Frozen line 118, new line 119. Reason: B2 and B9; [BR80] (change 10) and [JRZ71] (change 8) are added to the lists.
+
+Old:
+
+```tex
+\emph{Sources.} We know \cite{Bo79,GM85,GM88,We87} only from quotations in other papers.
+Of \cite{Lo99,LS11,LS12} we have seen only the abstract, the first pages or a review.
+The memoir \cite{GGMS87}, a basic source on these properties, and the manuscript \cite{GGM85} were not available to us.
+```
+
+New:
+
+```tex
+\emph{Sources.} We know \cite{Bo79,GM85,GM88,JRZ71,We87} only from quotations in other papers, and Bourgain's result on dual spaces only from the report in \cite{Di78}.
+Of \cite{BR80,Lo99,LS11,LS12} we have seen only the abstract, the first pages or a review.
+The memoir \cite{GGMS87}, a basic source on these properties, the manuscript \cite{GGM85} and the exposition \cite{Sc87} of Bourgain's construction were not available to us.
+```
+
+**10. Section 1.5, new paragraph after step (4).** Frozen line none, new line 135. Reason: credit for bounded dyadic trees (own addition, already in the version of 13:00 UTC). The last sentence has the clearer wording of `AUDIT-C.md`, Section 9.9.
+
+Old: nothing.
+
+New:
+
+```tex
+\noindent In general the case~(4) cannot be avoided. The limits in~(3) form a \emph{bounded dyadic tree}, that is, a bounded set in which every point is the midpoint of two points of the set whose distance is at least a fixed positive number. Bourgain and Rosenthal \cite{BR80} constructed a subspace of $L_1$ that fails the RNP and contains no bounded dyadic tree. On the other hand, Bourgain \cite[Proposition~3]{Bo80b} proved that a separable space that fails the RNP contains a bounded dyadic tree if no quotient of it is isomorphic to $c_0$. This includes the separable spaces of type $p>1$, because type passes to quotients. For spaces of type $p>1$ only the case~(3) occurs.
+```
+
+**11. Section 3.1, before Proposition 7.** Frozen line none, new line 270. Reason: layout only: the statement of Proposition 7 was split between two pages.
+
+Old: nothing.
+
+New:
+
+```tex
+\pagebreak
+```
+
+**12. Section 3.4, first paragraph.** Frozen line 325, new line 329. Reason: B9: credits for the sets C(A), Lemma 8 and (3.8).
+
+Old:
+
+```tex
+He works with slices.
+We use the images of densities under an operator.
+```
+
+New:
+
+```tex
+He works with slices; see also the exposition \cite{Sc87}.
+We use the images of the densities on a set under an operator, that is, the sets $C(A)$ of the next lemma.
+They are a usual tool \cite{GGMS87}, \cite[p.~411]{GU90}.
+The next lemma is a form of \cite[Lemma~V.3.6]{DU77}, and \eqref{eq:push} is a form of the lemma in \cite[p.~412]{GU90}.
+```
+
+**13. Section 4.2, first sentences.** Frozen line 527, new line 531. Reason: B5.
+
+Old: nothing.
+
+New:
+
+```tex
+For every word $u$ the set on which $(Y_{u,n})_n$ converges is measurable, because every $Y_{u,n}$ has only finitely many values.
+```
+
+**14. Section 4.4, item (b).** Frozen line 572, new line 576. Reason: B6.
+
+Old: nothing.
+
+New:
+
+```tex
+(after:  to $\re g$ and $\operatorname{Im}g$, with $\eta/2$ instead of $\eta$.)
+In the proof of Lemma~\ref{lem:cells}(c) we choose $g\in B_{X^*}$ with $\re g(y_0-x_0)>\kappa/2$ and apply \eqref{eq:push} to $-\re g$ and $\re g$.
+```
+
+**15. Provenance, first paragraph.** Frozen line 820, new line 824. Reason: B7.
+
+Old: nothing.
+
+New:
+
+```tex
+(after: The proofs were generated by an AI system (Grok Bot using Grok Build).)
+No human has checked them.
+The paper is unrefereed.
+```
+
+**16. Provenance, Theorem 1.** Frozen line 822, new line 826-828. Reason: B7; the gate of the second audit stays open.
+
+Old:
+
+```tex
+[GATE: audit of Theorem 1]
+```
+
+New:
+
+```tex
+\emph{Theorem~\ref{thm:main}.} A separate AI worker read the proof line by line in a hostile audit. The audit covered Sections~\ref{subsec:def}, \ref{sec:prelim}, \ref{sec:tree} and~\ref{sec:random}, including the list of changes for complex scalars in Section~\ref{subsec:complex}, and also an older and longer version of the proof. It found no error and no gap. It asked for corrections of credits, references and wording. These corrections have been made. They did not change the arguments.
+
+[GATE: second audit of Theorem 1]
+```
+
+**17. Provenance, Theorem 2.** Frozen line 826, new line 832. Reason: B7; two sentences on the older version of the proof of Theorem 1 are deleted, because the audit now covers the proof in the paper.
+
+Old:
+
+```tex
+\noindent The audited version of the proof of Theorem~\ref{thm:main} used Theorem~\ref{thm:cpcp} for the spaces that fail the CPCP.
+It had a longer proof of \eqref{eq:separated} and the constant $114$ instead of $58$.
+The proof of Theorem~\ref{thm:cpcp} passed a hostile audit by a separate AI worker.
+```
+
+New:
+
+```tex
+\emph{Theorem~\ref{thm:cpcp}.} The proof passed a hostile audit by a separate AI worker.
+```
+
+**18. Provenance, last paragraph.** Frozen line 830, new line none. Reason: B7; the audit covered Section 4.4, and the other two sentences are now in the first paragraph.
+
+Old:
+
+```tex
+\noindent Section~\ref{subsec:complex} on complex scalars was not part of the audits. No human has checked the proofs. The paper is unrefereed.
+```
+
+New: nothing (deleted).
+
+**19. References.** Frozen line none, new line 846-852. Reason: B3: [Di78], [DU76]. The references [Bo80b], [BR80] belong to the new paragraph in Section 1.5.
+
+Old: nothing.
+
+New:
+
+```tex
+\bibitem[Bo80b]{Bo80b} J.~Bourgain, \emph{A nondentable set without the tree property}, Studia Math. \textbf{68} (1980), no.~2, 131--139.
+
+\bibitem[BR80]{BR80} J.~Bourgain and H.~P.~Rosenthal, \emph{Martingales valued in certain subspaces of $L^1$}, Israel J. Math. \textbf{37} (1980), no.~1--2, 54--75.
+
+\bibitem[Di78]{Di78} J.~Diestel, \emph{Some problems arising in connection with the theory of vector measures}, S\'eminaire Choquet, Initiation \`a l'analyse \textbf{17} (1977/78), no.~2, exp.~no.~23, 11~pp.
+
+\bibitem[DU76]{DU76} J.~Diestel and J.~J.~Uhl, Jr., \emph{The Radon--Nikodym theorem for Banach space valued measures}, Rocky Mountain J. Math. \textbf{6} (1976), no.~1, 1--46.
+```
+
+**20. References.** Frozen line none, new line 868. Reason: B9.
+
+Old: nothing.
+
+New:
+
+```tex
+\bibitem[GU90]{GU90} M.~Girardi and J.~J.~Uhl, Jr., \emph{Slices, RNP, strong regularity, and martingales}, Bull. Austral. Math. Soc. \textbf{41} (1990), no.~3, 411--415.
+```
+
+**21. References.** Frozen line none, new line 872. Reason: see "What is new".
+
+Old: nothing.
+
+New:
+
+```tex
+\bibitem[JRZ71]{JRZ71} W.~B.~Johnson, H.~P.~Rosenthal and M.~Zippin, \emph{On bases, finite dimensional decompositions and weaker structures in Banach spaces}, Israel J. Math. \textbf{9} (1971), no.~4, 488--506.
+```
+
+**22. References.** Frozen line none, new line 888-890. Reason: see "What is new" and "Bases".
+
+Old: nothing.
+
+New:
+
+```tex
+\bibitem[Na92]{Na92} Q.~Na, \emph{Schauder basis determining properties}, Acta Math. Sci. (English Ed.) \textbf{12} (1992), no.~1, 89--97.
+
+\bibitem[Pe71]{Pe71} A.~Pe\l czy\'nski, \emph{Any separable Banach space with the bounded approximation property is a complemented subspace of a Banach space with a basis}, Studia Math. \textbf{40} (1971), no.~3, 239--243.
+```
+
+**23. References.** Frozen line none, new line 902. Reason: B9.
+
+Old: nothing.
+
+New:
+
+```tex
+\bibitem[Sc87]{Sc87} W.~Schachermayer, \emph{On a theorem of J.~Bourgain on finite dimensional decompositions and the Radon--Nikodym property}, Geometrical Aspects of Functional Analysis (1985/86), Lecture Notes in Math., vol.~1267, Springer, Berlin, 1987, 96--112.
+```
+
+## 10. Changes from the version of 13:35 UTC to the version of 13:50 UTC
+
+"Line" is the line number in the .tex file. P1-P12 are the points of `AUDIT-C2.md`, Section 7.7; P2, P3 and P8 were done before. The list is complete: it was made by a program from the two files.
+
+**1. Abstract.** 13:35 line 46, new line 46. Reason: "real or complex" (the coordinator's decision after both audits).
+
+Old:
+
+```tex
+We give a proof that the answer is yes for real Banach spaces: every real Banach space that fails the RNP has a subspace with a Schauder basis that fails the RNP.
+```
+
+New:
+
+```tex
+We give a proof that the answer is yes: every real or complex Banach space that fails the RNP has a subspace with a Schauder basis that fails the RNP.
+```
+
+**2. Section 1.1, last paragraph.** 13:35 line 69, new line 69. Reason: "real or complex".
+
+Old:
+
+```tex
+We give a proof that the answer is yes for real Banach spaces.
+```
+
+New:
+
+```tex
+We give a proof that the answer is yes, for real and for complex Banach spaces.
+```
+
+**3. Section 1.2, first sentences.** 13:35 line 72, new line 72. Reason: "real or complex".
+
+Old:
+
+```tex
+Let $X$ be a real Banach space.
+```
+
+New:
+
+```tex
+Let $X$ be a real or complex Banach space.
+If $X$ is complex, then subspaces, linear spans and the coefficients of bases are complex.
+```
+
+**4. Section 1.2, (R3).** 13:35 line 78, new line 78. Reason: "real or complex".
+
+Old: nothing.
+
+New:
+
+```tex
+(after: $ and $a>0$, of arbitrarily small diameter \cite[Theorem~V.3.7]{DU77}.)
+If $X$ is complex, then $x^*$ is replaced by $\re x^*$ here.
+```
+
+**5. Section 1.2, "Bases and decompositions".** 13:35 line 87, new line 87. Reason: "real or complex": the coefficients are scalars.
+
+Old:
+
+```tex
+\emph{Bases and decompositions.} A finite or infinite sequence $(e_n)$ of nonzero vectors in $X$ is a \emph{basic sequence with constant at most $\beta$} if $\|\sum_{n\le m}a_ne_n\|\le\beta\,\|\sum_{n\le m'}a_ne_n\|$ for all $m\le m'$ and all real numbers $a_n$.
+```
+
+New:
+
+```tex
+\emph{Bases and decompositions.} A finite or infinite sequence $(e_n)$ of nonzero vectors in $X$ is a \emph{basic sequence with constant at most $\beta$} if $\|\sum_{n\le m}a_ne_n\|\le\beta\,\|\sum_{n\le m'}a_ne_n\|$ for all $m\le m'$ and all scalars $a_n$.
+```
+
+**6. Theorem 1.** 13:35 line 92, new line 92. Reason: "real or complex". The proof is in Sections 2-4.3 for real scalars and in Section 4.4 for complex scalars.
+
+Old:
+
+```tex
+Let $X$ be a real Banach space.
+```
+
+New:
+
+```tex
+Let $X$ be a real or complex Banach space.
+```
+
+**7. Section 1.3, first paragraph after Theorem 2.** 13:35 line 99, new line 99. Reason: "real or complex".
+
+Old:
+
+```tex
+Since the RNP passes to subspaces, Theorem~\ref{thm:main} says that a real Banach space has the RNP if and only if all its subspaces with a Schauder basis have it.
+For spaces that fail the CPCP, Theorem~\ref{thm:cpcp} gives more than Theorem~\ref{thm:main}, because the subspace fails the PCP.
+```
+
+New:
+
+```tex
+Since the RNP passes to subspaces, Theorem~\ref{thm:main} says that a real or complex Banach space has the RNP if and only if all its subspaces with a Schauder basis have it.
+For real spaces that fail the CPCP, Theorem~\ref{thm:cpcp} gives more than Theorem~\ref{thm:main}, because the subspace fails the PCP.
+```
+
+**8. Section 1.3, second paragraph after Theorem 2.** 13:35 line 101, new line 101. Reason: "real or complex".
+
+Old:
+
+```tex
+All Banach spaces are real, except in Section~\ref{subsec:complex}.
+```
+
+New:
+
+```tex
+In Sections~\ref{sec:prelim}--\ref{sec:proof2} all Banach spaces are real, except in Section~\ref{subsec:complex}.
+```
+
+**9. Section 1.4, "Decompositions".** 13:35 line 104, new line 104. Reason: P5.
+
+Old: nothing.
+
+New:
+
+```tex
+(after: Hare \cite{Ha90} proved the analogue for the CPCP.)
+The more difficult part of Bourgain's proof, the case of spaces with the CPCP, is explained in \cite{Sc87} and \cite{Ro88a}.
+```
+
+**10. Section 1.4, "Bases".** 13:35 line 106, new line 106. Reason: P6. The search was repeated today; the result is in Section 7.
+
+Old:
+
+```tex
+We found no later work that answers it.
+```
+
+New:
+
+```tex
+Our last search, on 22 December 2026, found no work that answers it.
+```
+
+**11. Section 1.4, item on Banach lattices.** 13:35 line 113, new line 113. Reason: P7 (year of [AP91]) and P11 (unconditional decompositions).
+
+Old:
+
+```tex
+A separable Banach lattice that fails the RNP and does not contain $c_0$ also fails the PCP \cite{GM85} (quoted in \cite[p.~20]{AP90}), and then \cite[Proposition~5]{GJ95} applies.
+```
+
+New:
+
+```tex
+A separable Banach lattice that fails the RNP and does not contain $c_0$ also fails the PCP \cite{GM85} (quoted in \cite[p.~20]{AP91}), and then \cite[Proposition~5]{GJ95} applies.
+(after:  the closed sublattice generated by a separable subspace is separable.)
+The answer is also positive if $X$ has an FDD for which all expansions $x=\sum_nx_n$ converge unconditionally, because then $X$ fails the RNP only if it contains $c_0$; see \cite[Theorem~1.2]{Ja93}, which treats more general decompositions.
+```
+
+**12. Section 1.4, "Sources".** 13:35 line 119, new line 119. Reason: of [Sc87] I have now read the abstract, so it moves to the second list.
+
+Old:
+
+```tex
+Of \cite{BR80,Lo99,LS11,LS12} we have seen only the abstract, the first pages or a review.
+The memoir \cite{GGMS87}, a basic source on these properties, the manuscript \cite{GGM85} and the exposition \cite{Sc87} of Bourgain's construction were not available to us.
+```
+
+New:
+
+```tex
+Of \cite{BR80,Lo99,LS11,LS12,Sc87} we have seen only the abstract, the first pages or a review.
+The memoir \cite{GGMS87}, a basic source on these properties, and the manuscript \cite{GGM85} were not available to us.
+```
+
+**13. Section 1.6, "The PCP".** 13:35 line 140, new line 140. Reason: Theorem 2 is for real spaces only.
+
+Old:
+
+```tex
+Let $X$ fail the PCP.
+```
+
+New:
+
+```tex
+Let $X$ be a real Banach space that fails the PCP.
+```
+
+**14. Section 1.6, new last paragraph.** 13:35 line none, new line 146. Reason: P9 and P4.
+
+Old: nothing.
+
+New:
+
+```tex
+\emph{The KMP.} A Banach space has the \emph{Krein--Milman property} (KMP) if each of its closed bounded convex subsets is the closed convex hull of its extreme points. The RNP implies the KMP \cite[p.~911]{Ja93}. By a theorem of Schachermayer, the two properties are equivalent for spaces with the CPCP \cite[p.~673 and Theorem~2.1]{Sc87b}. The CPCP passes to subspaces. So, if $X$ has the CPCP and fails the RNP, then the subspace with a Schauder basis in Theorem~\ref{thm:main} fails the KMP. With an FDD in place of a basis this is \cite[Theorem~1]{Ro88a}. Hence, for spaces with the CPCP, the KMP is determined by the subspaces with a Schauder basis. We do not know whether this is true for all Banach spaces. The abstract of \cite{Na92} lists the KMP among the properties that are determined by these subspaces. But the text proves only that $X^*$ has the KMP if $E^*$ has the KMP for every subspace $E$ of $X$ with a Schauder basis \cite[Corollary~3.15]{Na92}.
+```
+
+**15. Section 2.1, before (2.1).** 13:35 line 151, new line 153. Reason: P10. **Text of Sections 2-7.** Wording only.
+
+Old:
+
+```tex
+Since the unit sphere of $E$ is compact, there is a finite set $\Ga\subset B_{X^*}$ with
+```
+
+New:
+
+```tex
+Since the unit sphere of $E$ is compact, there is a finite nonempty set $\Ga\subset B_{X^*}$ (if $E=\{0\}$, let $\Ga=\{0\}$) with
+```
+
+**16. Section 3.1, before Proposition 7.** 13:35 line 270, new line none. Reason: layout only: the page break from the list in Section 9, number 11, is not needed any more. **Text of Sections 2-7**, but nothing that a reader sees.
+
+Old:
+
+```tex
+\pagebreak
+```
+
+New: nothing (deleted).
+
+**17. Section 3.4, first paragraph.** 13:35 line 329, new line 330. Reason: P12. **Text of Sections 2-7.** Credit only.
+
+Old:
+
+```tex
+They are a usual tool \cite{GGMS87}, \cite[p.~411]{GU90}.
+```
+
+New:
+
+```tex
+They are a usual tool; see \cite[p.~411]{GU90} and the memoir \cite{GGMS87} quoted there.
+```
+
+**18. Section 4.3, last sentence.** 13:35 line 566, new line 567. Reason: "real or complex". **Text of Sections 2-7.** The proof is not changed; the sentence says what is proved at this point.
+
+Old:
+
+```tex
+This completes the proof of Theorem~\ref{thm:main}.\qed
+```
+
+New:
+
+```tex
+This completes the proof of Theorem~\ref{thm:main} for real Banach spaces.\qed
+```
+
+**19. Section 4.4, first sentences.** 13:35 line 573, new line 574. Reason: "real or complex". **Text of Sections 2-7.** The list (a)-(c) is not changed.
+
+Old:
+
+```tex
+Theorem~\ref{thm:main} also holds for complex Banach spaces, with complex subspaces and complex Schauder bases.
+```
+
+New:
+
+```tex
+It remains to prove Theorem~\ref{thm:main} for complex Banach spaces.
+Here subspaces and Schauder bases are complex.
+```
+
+**20. Provenance, first paragraph.** 13:35 line 824, new line 825. Reason: P1.
+
+Old:
+
+```tex
+No human has checked them.
+The paper is unrefereed.
+```
+
+New:
+
+```tex
+The paper is unrefereed, and no human has checked the proofs.
+```
+
+**21. Provenance, audits.** 13:35 line 826, new line 827. Reason: P1.
+
+Old:
+
+```tex
+\emph{Theorem~\ref{thm:main}.} A separate AI worker read the proof line by line in a hostile audit.
+The audit covered Sections~\ref{subsec:def}, \ref{sec:prelim}, \ref{sec:tree} and~\ref{sec:random}, including the list of changes for complex scalars in Section~\ref{subsec:complex}, and also an older and longer version of the proof.
+It found no error and no gap.
+It asked for corrections of credits, references and wording.
+```
+
+New:
+
+```tex
+\emph{Audits.} In a hostile audit an AI worker who had no part in finding a proof reads it line by line and tries to find an error.
+The proof of Theorem~\ref{thm:main} passed two such audits.
+The two auditors worked independently of each other, and both checked the proof as it is printed here.
+Both also checked the list of changes for complex scalars in Section~\ref{subsec:complex} and found it right.
+A complete proof for complex scalars is not written out.
+The proof of Theorem~\ref{thm:cpcp} was audited by one of them, first in an older form with other constants and then as it is printed here.
+No error and no gap was found in either proof.
+The auditors asked for corrections of credits, references and wording, for a sentence on measurability in Section~\ref{subsec:converge}, and for one more entry in the list of Section~\ref{subsec:complex}.
+```
+
+**22. Provenance, blind reconstructions.** 13:35 line 828-834, new line 829-831. Reason: P1. The three old placeholders are replaced by one marked sentence (Section 8).
+
+Old:
+
+```tex
+[GATE: second audit of Theorem 1]
+
+[GATE: blind reconstruction of Theorem 1]
+
+\emph{Theorem~\ref{thm:cpcp}.} The proof passed a hostile audit by a separate AI worker. The audit found no error and no gap. It asked for corrections of the text: on the scope of the theorem, on credits, and on the definition of the sets $\forced{\cT}{\cN}$. The audited version had a slightly different telescoping lemma and the constant $90$ instead of $58$.
+
+[GATE: blind reconstruction of Theorem 2]
+```
+
+New:
+
+```tex
+\emph{Blind reconstructions.} In a blind reconstruction an AI worker who has not seen the proof tries to prove the theorem. The reconstructions are for real scalars only.
+% GATE (blind reconstruction): only the next line changes when the results are there.
+They are not finished.
+```
+
+**23. References.** 13:35 line 838, new line 835. Reason: P7.
+
+Old:
+
+```tex
+\bibitem[AP90]{AP90} S.~Argyros and M.~Petrakis, \emph{A property of non-strongly regular operators}, Geometry of Banach Spaces (Strobl, 1989), London Math.
+Press, Cambridge, 1990, 5--23.
+```
+
+New:
+
+```tex
+\bibitem[AP91]{AP91} S.~Argyros and M.~Petrakis, \emph{A property of non-strongly regular operators}, Geometry of Banach Spaces (Strobl, 1989), London Math.
+Press, Cambridge, 1991, 5--23.
+```
+
+**24. References.** 13:35 line none, new line 869. Reason: P11; also for "the RNP implies the KMP".
+
+Old: nothing.
+
+New:
+
+```tex
+\bibitem[Ja93]{Ja93} R.~C.~James, \emph{Some interesting Banach spaces}, Rocky Mountain J. Math. \textbf{23} (1993), no.~3, 911--937.
+```
+
+**25. References.** 13:35 line none, new line 903. Reason: P9.
+
+Old: nothing.
+
+New:
+
+```tex
+\bibitem[Sc87b]{Sc87b} W.~Schachermayer, \emph{The Radon--Nikodym property and the Krein--Milman property are equivalent for strongly regular sets}, Trans. Amer. Math. Soc. \textbf{303} (1987), no.~2, 673--687.
+```
+
+## 11. Change from the version of 13:50 UTC to the version of 13:57 UTC
+
+**1. Provenance, paragraph "Audits".** 13:50 line 827, new line 827. Reason: the auditor of Theorem 2 says in his report (`AUDIT-C2.md`, "My own part in the text") that the form of Section 6.1 follows a reformulation which he proposed in `AUDIT-B.md`, Section 4. The reader should know this.
+
+Old: nothing.
+
+New:
+
+```tex
+(after:  in an older form with other constants and then as it is printed here.)
+The formulation of Section~\ref{subsec:negl} follows a proposal that this auditor made after reading the older form.
+```
+
+## 12. Changes from the version of 13:57 UTC to the final version of 15:23 UTC
+
+The list is complete; it was made by a program from the two files. The version of 13:57 UTC is the last one that an auditor has read. Sections 2-7 did not change. The version of 15:06 UTC had only an older form of change 1.
+
+**1. Section 1.5, new last paragraph.** 13:57 line none, new line 139. Reason: `BLIND-C.md` and `BLIND-B2.md` are two different proofs. Proposed by the coordinator as an option. The first one also shows that the CPCP is not needed for spaces that do not contain the spaces l_1^n uniformly. It has no number, so the numbers of the lemmas, remarks and formulas do not change.
+
+Old: nothing.
+
+New:
+
+```tex
+\emph{Other proofs.} Two AI workers who had not seen our proofs found different ones (see ``Provenance''). The first proof, for Theorem~\ref{thm:main} and real spaces with the CPCP, uses neither random subtrees nor Pisier's theorem. Call cells $A_1,\dots,A_M$ (see Section~\ref{subsec:cells}) \emph{$\rho$-small} if the averages of points $x_i\in C(A_i)$ form a set of diameter at most~$\rho$. If for every $\rho>0$ every cell contains a cell $B$ such that, for some $M$, any $M$ cells in $B$ can be shrunk to $\rho$-small ones, then a binary tree suffices, and the CPCP is not needed. This covers all $X$ that do not contain the spaces $\ell_1^n$ uniformly. Otherwise every node gets two cells: the CPCP gives $\rho$-small families in one of them, the other one makes the block of the node similar to $\ell_1^n$, and the roles alternate from level to level. The second proof, for Theorem~\ref{thm:cpcp}, was found with a hint. It avoids Section~\ref{sec:uniform}: no point of the norm closure $S$ of the constructed set has relatively weakly open neighbourhoods in $S$ of arbitrarily small diameter.
+```
+
+**2. Section 1.6, paragraph "The KMP".** 13:57 line 146, new line 148. Reason: fix P13 of `AUDIT-C2.md`: "[Sc87b, Introduction and Theorem 2.1]" in place of the page number.
+
+Old:
+
+```tex
+\emph{The KMP.} A Banach space has the \emph{Krein--Milman property} (KMP) if each of its closed bounded convex subsets is the closed convex hull of its extreme points. The RNP implies the KMP \cite[p.~911]{Ja93}. By a theorem of Schachermayer, the two properties are equivalent for spaces with the CPCP \cite[p.~673 and Theorem~2.1]{Sc87b}. The CPCP passes to subspaces. So, if $X$ has the CPCP and fails the RNP, then the subspace with a Schauder basis in Theorem~\ref{thm:main} fails the KMP. With an FDD in place of a basis this is \cite[Theorem~1]{Ro88a}. Hence, for spaces with the CPCP, the KMP is determined by the subspaces with a Schauder basis. We do not know whether this is true for all Banach spaces. The abstract of \cite{Na92} lists the KMP among the properties that are determined by these subspaces. But the text proves only that $X^*$ has the KMP if $E^*$ has the KMP for every subspace $E$ of $X$ with a Schauder basis \cite[Corollary~3.15]{Na92}.
+```
+
+New:
+
+```tex
+\emph{The KMP.} A Banach space has the \emph{Krein--Milman property} (KMP) if each of its closed bounded convex subsets is the closed convex hull of its extreme points. The RNP implies the KMP \cite[p.~911]{Ja93}. By a theorem of Schachermayer, the two properties are equivalent for spaces with the CPCP \cite[Introduction and Theorem~2.1]{Sc87b}. The CPCP passes to subspaces. So, if $X$ has the CPCP and fails the RNP, then the subspace with a Schauder basis in Theorem~\ref{thm:main} fails the KMP. With an FDD in place of a basis this is \cite[Theorem~1]{Ro88a}. Hence, for spaces with the CPCP, the KMP is determined by the subspaces with a Schauder basis. We do not know whether this is true for all Banach spaces. The abstract of \cite{Na92} lists the KMP among the properties that are determined by these subspaces. But the text proves only that $X^*$ has the KMP if $E^*$ has the KMP for every subspace $E$ of $X$ with a Schauder basis \cite[Corollary~3.15]{Na92}.
+```
+
+**3. Provenance, paragraph "Blind reconstructions", the marked line.** 13:57 line 831, new line 833. Reason: state A2, B3, with both hints word for word (Section 8).
+
+Old:
+
+```tex
+They are not finished.
+```
+
+New:
+
+```tex
+One such worker proved Theorem~\ref{thm:main} for spaces that have the CPCP, without a hint. Another one proved Theorem~\ref{thm:cpcp} with this hint: ``In a convex set the averages of successive far-out moves are again moves, and they are flat; a flat sum $h=h^1+\dots+h^q$ plus a telescoping noise $\eta(\zeta^t-\zeta^{t-1})$ from a copy of $\ell_1^n$ is a sum of vectors that form a basic sequence; at points where all such averages become small, use the moves themselves.'' Together these proofs give Theorem~\ref{thm:main} for all real spaces, but not the constant~$58$; see the end of Section~\ref{subsec:ideas}. They are not printed here, and they were not audited; only the AI workers who coordinated and wrote this paper have read them. Two more attempts have not led to a proof so far: one for Theorem~\ref{thm:cpcp} without a hint, and one for Theorem~\ref{thm:main} with this hint: ``Build one large tree with one block of the FDD for each node, where the children of a node come in two separated copies of the same small convex combination, and look at a random dyadic subtree.''
+```
+
+**My check of `BLIND-C.md`** (sha256 91fab365..., read on 22 December 2026, 14:57-15:05 UTC). I read Sections 1-9 line by line with all constants. I found no error and no gap. In detail:
+
+- (1), (2), Lemma 1 (the operator), Lemma 2 (small tuples from the CPCP): right.
+- (3): (q M_0 rho + 2r)/N <= rho + 2M_0/N <= 2 rho: right.
+- Lemma 3: more than delta m/4 terms are at least delta/2; the minimal family; the colours; theta = (psi_sigma - psi_{-sigma})/2: right.
+- Lemma 4 (functionals before points), Lemma 5 (7e + 5e^2 <= 2 for e <= 1/16), Proposition 6 (exp(5/8) < 2; constant 2 + 8/c_0): right.
+- Case I with c_0 = eps^2/64 (its three subcases) and the stages: right. The CPCP is not used there.
+- Case II with c_0 = delta/64 (from 5 delta/256) and the two alternating components: right.
+- Section 9 (the increments are at least c_0 at every point): right.
+- Section 11, first remark: Case II gives the spaces l_1^n uniformly with constant 16/delta. So every X that fails the RNP and does not contain them uniformly is in Case I: right.
+
+**My check of `BLIND-B2.md`** (sha256 215237ee..., read on 22 December 2026, about 15:10 UTC). I read the whole proof line by line with all constants. I found no error and no gap. The statement is exactly Theorem 2, with the constant 30 in place of 58. What is different from the paper:
+
+- Every point a of the convex set gets a number c(a). It measures how large the averages of far-out moves can be kept. This takes the place of the dichotomy (I), (II) in Section 5.4.
+- Section 6 of the paper is not needed. In the norm closure S of the constructed set every point x has a number kappa(x) > 0 such that all relatively weakly open neighbourhoods of x in S have diameter at least kappa(x). If the subspace had the PCP, then some point of S would have such neighbourhoods of arbitrarily small diameter, because S is complete. So a uniform lower bound is not needed.
+- The case without l_1 uses weakly null sequences of moves, as in the paper.
+
+These two checks are the work of one AI worker. They are not audits.

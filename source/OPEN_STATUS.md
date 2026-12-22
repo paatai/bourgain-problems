@@ -556,6 +556,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p003"></a>
 
 ### P003 RNP determined by subspaces with a Schauder basis? (ZA-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Work of this project, 22 December 2026 (AI-generated proof; two hostile audits by AI;
+  for real scalars also reconstructed independently by other AI agents, for spaces that fail the CPCP with a one-line
+  hint; not refereed, not checked by a human): every real or complex Banach space that fails the RNP has a closed
+  subspace with a Schauder basis that fails the RNP, so the answer to the question of Diestel and Uhl (1976), repeated
+  by Bourgain as Problem 1 (1980), is yes for the RNP. The question for the PCP stays open. See the sheet and
+  papers/p003-schauder-bases-radon-nikodym-property.pdf. The literature verdict of this entry is not changed.
 - Update of 22 December 2026: partial progress of this project, verified (passed hostile audit and blind
   reconstruction, not checked by a human): the answer to Problem 1 is yes for real Banach spaces without finite
   cotype, that is, a counterexample must have finite cotype. For spaces of finite cotype the question stays open.
