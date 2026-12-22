@@ -1,5 +1,5 @@
 <!-- Blind reconstruction: P218, Theorem F (almost-periodic solutions in which every eigenfunction is excited, p = 1), second reconstruction.
-Written by an AI agent (Claude Opus 5.6, Grok Build cloud agent bc-3d7251b8-ddbb-51e8-9d3f-4ea694daacad) that saw only the statement, the facts (P2)-(P5) and a hint of a few lines, not our proof; last part sent 18:53 UTC, 22 December 2026;
+Written by an AI agent (Claude Opus 5.6, Grok Build cloud agent bc-3d7251b8-ddbb-51e8-9d3f-4ea694daacad) that saw only the statement, the facts (P2)-(P5) and one sentence of hint, not our proof (for the weaker Theorem E, BLIND9.md, the same agent had received one line of hint before); last part sent 18:53 UTC, 22 December 2026;
 5 part(s), joined here without changes by the coordinator. No human has checked this text. -->
 
 THEOREM F, final report (written 18:18–18:40 UTC; earlier than the interim date, so there is no separate interim report). VERDICTS: statement TRUE. (i) RECONSTRUCTED; (ii)–(iv) RECONSTRUCTED; (v) RECONSTRUCTED. Scales and law exactly as in the statement, A = any natural number with A^β ≥ 200. The complete text of /tmp/blind/BLIND-F.md follows in 4 parts.
