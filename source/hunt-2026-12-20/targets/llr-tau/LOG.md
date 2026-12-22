@@ -81,6 +81,24 @@ Symbols: N -> m (size of the matrices of the group scheme), m -> M (denominators
 - *New numbers in the paper:* Proposition 15 is new; Remarks 15-19 became 16-20; Remark 21 is new. Lemmas 1-12, Propositions 13 and 14, and
   formula (6.1) keep their numbers. Formulas in Section 7: (7.2)-(7.8) are new.
 
+## 22 December 2026, 11:07-11:45 UTC: next version of the paper after AUDIT-AB.md
+
+- Task: prepare the changes of AUDIT-AB.md, Section 6.2, in next/; the file in papers/ stays frozen while the second referee reads it.
+- Sources fetched and read at the cited places (copies in refs/): Long-Lubotzky-Reid p. 156; Lubotzky-Żuk (2003), Question 1.14; Abért-Elek
+  arXiv:1005.3188, Corollary 9; Ferudun, Zenodo 10.5281/zenodo.23137155; Lubotzky-Meiri arXiv:1107.3666, Proposition 3.7;
+  Ershov-Jaikin-Zapirain arXiv:0809.4095, Theorem 1.1; Kassabov-Nikolov arXiv:math/0502112, Theorem 5; Salehi Golsefidy-Srinivas (JEMS 2026,
+  author's version; Trans. AMS 2025, NSF repository); Sabatini arXiv:2606.03801, Theorem 1.1; Breuillard-Green-Guralnick-Tao pp. 50-51;
+  Longo-Salehi Golsefidy p. 4; Salehi Golsefidy-Varjú, Question 4; Lubotzky arXiv:1105.2389, Conjecture 2.25; Varjú arXiv:1001.3664, Theorem 1;
+  Becker-Breuillard p. 3, Remark (d); the final version of Breuillard-Gamburd (E. Breuillard's web page).
+- Found on the way: Bourgain-Gamburd-Sarnak, Invent. Math. 179 (2010), Theorem 1.2 (p. 565) and pp. 587-589 (induction with "old" and "new"
+  representations). The proof of Lemma 2 (Lemma 4 of the paper) has the same structure. Credit added in the paper and in CONSTRUCTOR.md.
+- The Ferudun note could not be downloaded from Zenodo (challenge page, 403); it was read from the copy on eulersolve.org.
+- A second Zenodo preprint on the same question (10.5281/zenodo.25119368, "Two expanding normal chains whose intersections lose expansion",
+  12 December 2026) is known only from a search extract. Not read, not cited.
+- next/: tex and pdf (27 pages, no warnings, numbering unchanged, 27 of 27 quotations OK), CHANGES.md, changes.diff, sheet-remark.tex.
+- CONSTRUCTOR.md: Section 14 added; pointers in lines 33, 112, 141, 836, 889, 891, 914, 1013; no line number changed.
+- scripts/quotecheck_tex.py now takes the file as an optional argument.
+
 ## Literature check: what was searched
 
 OpenAlex lists of citing works (scripts/openalex_cites.py), 11 sources; see scripts/citing_lists.txt.

@@ -38,9 +38,9 @@ Added 22 Dec 08:28 UTC: two more workers were stopped under the usage policy: (1
 (bc-fd73a109); D1 (P291) and D8 (P035) were finished and may be used, D2 (P280), D3 (P041), D4 (P163), D5 (P190), D6 (P069, X2's
 deduction) are closed: no audit, no half disks from them; a turn started by an older queued message was stopped by the coordinator;
 (2) the write-up of P244 (bc-b4920ece); targets/sector-remainder/ is unfinished: do not use, finish, audit or commit; P244 keeps its
-disk. Two sub-helpers of X2 also ended with an error of unknown cause (c8 = bc-accbe6bb: older sources of P338, P341, P344, P350, P355,
+disk. Three sub-helpers of X2 were stopped as well (X2 found on 22 Dec, 11:49 UTC, that the reason was the usage policy, for b09 = bc-e1f078dd, recent citations of the eigenfunction and nodal set problems, too) (c8 = bc-accbe6bb: older sources of P338, P341, P344, P350, P355,
 P376, P382, P385, P399, P400, P402, P406, P407, P408, P411, P412, P413, P423, P426, P429; b04 = bc-fe159a4b: recent citations of 13
-problems); treated as stopped: these searches stay undone (say so in the final report). b09's finished note may be used.
+problems): these searches stay undone (say so in the final report). b09's note was finished before its stop and may be used; its scope is not continued.
 
 Added 22 Dec 09:07 UTC: two more workers were stopped under the usage policy. (1) The blind reconstruction of P291
 (bc-d63b8732), stopped about 08:39 UTC: there will be no blind for P291; its label can only say "passed hostile audit";
@@ -68,7 +68,7 @@ recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet
 scripts/render_readme.py. Examples: coord/gates_a.py to gates_m.py (safe to run again). Yellow changes only at assembly
 (coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 40 partial.
 
-### Results (updated 22 Dec 12:25 UTC)
+### Results (updated 22 Dec 12:45 UTC)
 GREEN, recorded: P014 (paper p014, 10 pages, final and committed 04e5a36; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
   with leanchecker and nanoda ended with EXIT 0 at 10:44 UTC, /home/ubuntu/work/lean-p014-check), P022, P026, P210 (credit line: integer s Dai et al.; the auditor advises against a
   plain "solved by this project"), P371 (credit Eriksson and Pisier; yellow is the alternative to name), P334 (x -> Kx, all non-constant
@@ -81,8 +81,8 @@ HALF, recorded: P301 (11:22 UTC, gates_i.py, 8b587d3), P302, P049, P412, P413, P
 GATES PASSED, NOT RECORDED YET: P257 with E^{3/2} (both gates;
   waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (DONE 11:05 UTC: blind passed; sheet has the remark and
   the corrected evidence list, Krueger arXiv:1206.1362 is no longer evidence; recorded without a disk, status OPEN); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
-P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running (bc-098b8315, AUDIT-AB.md, 16:30), whole paper by a fresh
-  referee (bc-6b6ea4f0, AUDIT-PAPER.md, 17:30). A and B-conditional were reconstructed blind before; the blind of the general theorem was stopped by the platform.
+P217 (Long-Lubotzky-Reid): audits: C, A/B and the whole paper (AUDIT-PAPER.md, 12:08 UTC: Theorem 1 valid, Theorem 2 valid with minor fixes) are DONE. The writer
+  bc-97e14527 makes the final version and SHEET-TEXT.md (14:30). A and B-conditional were reconstructed blind before; the blind of the general theorem was stopped by the platform.
   Label: only what passed. Name the choice (green or half) for the owner in the final report. Paper p217 (25 pages) has GATE places in the
   abstract and in Provenance. Credit: Avni-Gelander Theorem 1.5(3) for the main step of C.
 P110: both gates passed => YELLOW at assembly (Eriksson's record ARR-2026-6KNZRVKT3Z8TM96W, 17 Dec 2026, is earlier); paper p110
@@ -92,24 +92,30 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 ### New claims (22 Dec, 09:36 to 10:30 UTC), all read by the coordinator; audits on this VM, blinds on cloud VMs
 | Problem | Files (targets/) | Audit | Blind |
 |---|---|---|---|
-| P027 (extension from the disc algebra) | disc-algebra-extension/ | bc-52ab63a5 (AUDIT.md, 14:30) | bc-e208e518 (17:00) |
+| P027 (extension from the disc algebra; answer NO for B(l^2)) | disc-algebra-extension/ | DONE 11:36: valid, minor fixes | DONE 11:30: reconstructed, exponent 1/2 up to logs. **GREEN**; to record with SHEET-TEXT.md of the paper writer bc-ac320e5b (14:30) |
 | P257 (K <= C E) | nodal-curvature-log/ | bc-6aaaa0b6 (AUDIT.md, 16:30) | bc-2b651b8e (21:30); independent E log E: bc-e57598cd |
-| P141 | scout-dispersive/P141/ | bc-b1e3401c (17:00) | bc-de6b1138 (21:30) |
-| P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | bc-03334141 (17:00) | bc-d0bf85e0 (21:30) |
+| P141 (invariant tori of positive Gibbs measure) | scout-dispersive/P141/ | DONE 11:36: valid, minor fixes ("suggestion", not "question"; Vittot-Bellissard 1985) | DONE 11:25: reconstructed. **GREEN**; to record with SHEET-TEXT.md of the paper writer bc-d3fbfe4e (15:30) |
+| P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | DONE 12:05: valid, minor fixes; question stays open | DONE: reconstructed, all parts. **HALF**; paper and SHEET-TEXT.md by bc-97d0c454 (first 17:00, final 19:00) |
 | P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
-| P003 B (failure of the CPCP) | basis-rnp/ | bc-414f103e (AUDIT-B.md, 17:30) | bc-e1fe9dc3 (21:30) |
+| P003 B (failure of the CPCP) | basis-rnp/ | DONE 12:03: valid, minor fixes (AUDIT-B.md) | bc-e1fe9dc3 (21:30) |
 | **P003 C: FULL ANSWER YES to Bourgain's Problem 1 (1980)** (claim since 11:50 UTC; every real space without the RNP has a subspace with a basis without the RNP; case CPCP by a random dyadic subtree and flat telescoping; the coordinator checked the idea step by step, no gap) | basis-rnp/CONSTRUCTOR-2.md (sketch), CONSTRUCTOR-C.md (complete text, about 13:45) | launch as soon as the text is frozen (two auditors) | bc-e55a1540 (no hint; one hint after 15:30: "one large tree, two separated copies of the same small combination, random dyadic subtree") and bc-a3891ac0 (with this hint), both 21:30 |
 | P089 (Riesz-Raikov averages for every real theta; partial: triple logarithm) | scout-analysis/p089-riesz-raikov/ | bc-166eac85 (AUDIT.md, first 15:00, final 17:00) | bc-ae707714 (21:30) |
 | P191 (small data in Gevrey and analytic norms: "most" cannot be replaced by "all"; partial progress) | nekhoroshev-all-data/ | bc-e60f42e4 (AUDIT.md, 18:00) | bc-f787e552 (21:30); paper p191 by the constructor bc-d872b007 (first 15:30, final 19:00) |
-| P032 (operators from U with a spread Pietsch measure; question itself open) | u-dual-gt/ | bc-0ff3b166 (AUDIT.md, 18:00) | bc-95fcc046 (21:30) |
-| P218 (eigenvalues of random operators) | scout-dispersive/P218/ | bc-1a622f39 (17:00) | bc-66dfa9b4 (21:30) |
+| P032 (operators from U with a spread Pietsch measure; question itself open) | u-dual-gt/ | bc-0ff3b166 (AUDIT.md, 18:00) | DONE 11:42: reconstructed, a bit stronger |
+| P218 (eigenvalues of random operators) | scout-dispersive/P218/ | bc-1a622f39 (17:00) | DONE 11:26: reconstructed |
 | P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b) | DONE, reconstructed; recorded as a REMARK without a disk (gates_l.py, 11:20 UTC) |
+| **P334, model (1.2)** (toral automorphisms: for trigonometric polynomials the exponent can vanish only at lambda = ±1/|c_{k_u}|, the end of Herman's range; exact description of the zeros; claim of 11:27) | lit/refs/X2/p334-toral/ (P334_TORAL_THEOREM.tex, sha 49d8a4f0) | bc-7a6f73d1 (AUDIT.md, first 15:30, final 17:30) | bc-7913b03b (21:30); if both pass: Theorem 3 of the P334 paper (combined version by bc-57d933c0 in p334-toral/next/, 19:30), sheet P334 |
+| **P192** (gap in the spectrum of the skew-shift operator at small coupling; negative answer to the question as stated in Bourgain's book, p. 114) | scout-schroedinger/P192-skewshift-interval/ | bc-490c768f (first 15:30, final 17:30) | bc-e69cc6c7 (21:30); paper p192 by bc-6629abf8 (16:30/19:30) |
+| P318 (nodal domains of random waves: upper bound 0.1924 for 4 pi c_LS, strictness of Swerling's bound; partial) | random-wave-count/ | bc-963c42a2 (15:30/17:30) | bc-7eb83c23 (21:30) |
+| P168 (Riesz decompositions with bounded functions; partial) | riesz-bounded-decomposition/ | bc-ca8eea7f (16:00/18:00) | bc-9c36c5d5 (21:30) |
 | P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | done; recorded without a disk |
 Save finished cloud blinds with `python3 /home/ubuntu/work/coord/save_blinds.py RUNDIR [ids]` (add new ids to its dictionary W); messages of
 workers: `python3 /home/ubuntu/work/coord/sent.py RUNDIR HH:MM MAXCHARS [ids]`; RUNDIR comes from the cursor-cloud tool batch-fetch-details.
 
 ### Papers and referees
-P014, P110, P302 (11 pages, bca74af) and P284 on random potentials (13 pages, c8df1c4) are final and committed. P334 bc-57d933c0 (read by the
+P014, P110, P302 (11 pages, bca74af), P284 on random potentials (13 pages, c8df1c4) and P306 (14 pages, c60cb02) are final and committed.
+P334: 17 pages, final since 10:43, not committed yet: the auditor bc-9c8773e8 checks the new Lemmas 6, 7, 11 and Remark 12 (14:30).
+P257: first version (18 pages) since 11:38, the auditor reads the paper too. P128: new writer bc-97d0c454. The rest of this paragraph is older: P334 bc-57d933c0 (read by the
 coordinator; final 13:00; then model (1.2) until 18:30). P306 bc-4c17a8f8 (referee: valid with minor fixes; the writer makes the final version, 12:45, and
 proposes the new sheet text). P412 bc-2752e8b6 (16 pages, read completely by the coordinator, no objection; referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md,
 15:30; then AI sentence in the abstract and Provenance). P284, second paper on almost every sampling function bc-0d8956dc (11 pages, read by the coordinator;

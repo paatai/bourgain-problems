@@ -1,0 +1,16 @@
+Rerun of ../sanity_check.py (constructor's script, unchanged) by the referee, Tue Dec 22 10:58:17 AM UTC 2026
+56676c06441b2760f528ac69011bb8d31387ba51af20d68262b3fa7fb763053c
+n=2: ||rho||_1=1.192 (<=4), max|rhohat(4^j)|=7.0e-16 (0), max|rhohat(-4^j)-kappa|=2.1e-15 (0), max_(k>=0)|rhohat|=0.2500 (<= kappa^2/2 = 0.3536), ||F||_inf=1.500 (<= 1.649), max|Fhat(-4^j)-i/(2sqrt n)|=9.1e-16
+n=3: ||rho||_1=1.273 (<=4), max|rhohat(4^j)|=5.3e-16 (0), max|rhohat(-4^j)-kappa|=5.4e-15 (0), max_(k>=0)|rhohat|=0.2041 (<= kappa^2/2 = 0.2887), ||F||_inf=1.540 (<= 1.649), max|Fhat(-4^j)-i/(2sqrt n)|=2.6e-15
+n=4: ||rho||_1=1.336 (<=4), max|rhohat(4^j)|=1.2e-15 (0), max|rhohat(-4^j)-kappa|=2.2e-14 (0), max_(k>=0)|rhohat|=0.1768 (<= kappa^2/2 = 0.2500), ||F||_inf=1.562 (<= 1.649), max|Fhat(-4^j)-i/(2sqrt n)|=7.7e-15
+n=6: ||rho||_1=1.440 (<=4), max|rhohat(4^j)|=1.2e-14 (0), max|rhohat(-4^j)-kappa|=3.1e-13 (0), max_(k>=0)|rhohat|=0.1443 (<= kappa^2/2 = 0.2041), ||F||_inf=1.588 (<= 1.649), max|Fhat(-4^j)-i/(2sqrt n)|=1.0e-13
+n=8: ||rho||_1=1.523 (<=4), max|rhohat(4^j)|=1.5e-13 (0), max|rhohat(-4^j)-kappa|=4.6e-12 (0), max_(k>=0)|rhohat|=0.1250 (<= kappa^2/2 = 0.1768), ||F||_inf=1.602 (<= 1.649), max|Fhat(-4^j)-i/(2sqrt n)|=1.4e-12
+n=4, N=60: ||G_F||^2/(1+|F|/N), local search over |F|=k: [(1, np.float64(0.98)), (2, np.float64(1.24)), (7, np.float64(1.8)), (15, np.float64(2.24)), (30, np.float64(2.69)), (60, np.float64(2.84)), (120, np.float64(2.51)), (240, np.float64(1.71))];  L_n = 145
+n=16, N=60: ||G_F||^2/(1+|F|/N), local search over |F|=k: [(1, np.float64(0.98)), (2, np.float64(1.14)), (7, np.float64(1.94)), (15, np.float64(2.57)), (30, np.float64(2.98)), (60, np.float64(3.6)), (120, np.float64(3.53)), (240, np.float64(3.07)), (480, np.float64(2.29)), (960, np.float64(1.41))];  L_n = 167
+n=64, N=40: ||G_F||^2/(1+|F|/N), local search over |F|=k: [(1, np.float64(0.98)), (2, np.float64(1.24)), (5, np.float64(1.88)), (10, np.float64(2.59)), (20, np.float64(3.45)), (40, np.float64(3.88)), (80, np.float64(4.3)), (160, np.float64(4.09)), (1280, np.float64(2.05)), (2560, np.float64(1.22))];  L_n = 190
+n=3, N=60, m=180: max ||u(f)|| over a few f in A, ||f||<=1: 0.359;  obvious extension at F/||F||: 0.766
+n=4, N=180, m=720: max ||u(f)|| over a few f in A, ||f||<=1: 0.262;  obvious extension at F/||F||: 0.760
+
+real	0m5.259s
+user	0m2.685s
+sys	0m0.111s

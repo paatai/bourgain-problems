@@ -1,0 +1,25 @@
+A5. Section 7, Step 1 and N(b)
+  J=17, q=12, eta=4.25e-04: |S_k|/|E_k| = 0.825 (claimed >= 0.75);  min dist/(theta_1 L) = 12.51 (>= 1);  max N(b)/eta = 614.5 (bound 2.0e+08)
+  J=17, q=11, eta=5.27e-04: |S_k|/|E_k| = 0.819 (claimed >= 0.75);  min dist/(theta_1 L) = 11.53 (>= 1);  max N(b)/eta = 256.5 (bound 1.7e+08)
+  J=17, q=12, eta=3.78e-04: |S_k|/|E_k| = 0.840 (claimed >= 0.75);  min dist/(theta_1 L) = 12.84 (>= 1);  max N(b)/eta = 444.8 (bound 2.0e+08)
+  J=17, q=13, eta=1.57e-04: |S_k|/|E_k| = 0.841 (claimed >= 0.75);  min dist/(theta_1 L) = 13.68 (>= 1);  max N(b)/eta = 2168.0 (bound 2.3e+08)
+  constant of Step 1: distance to the removed arc >= (7/16)^2/2 = 0.0957 >= 1/12 = 0.0833
+  example of (b): N_i = ceil(exp(5^i)), k = last step of block i:  lower bound of P_k log(1/eta_k)
+     i = 1:  P_k = 0.36664,  log(1/eta_k) = 25.0,  product = 9.16604
+     i = 2:  P_k = 0.13488,  log(1/eta_k) = 125.0,  product = 16.86
+     i = 3:  P_k = 0.04962,  log(1/eta_k) = 625.0,  product = 31.0122
+     i = 4:  P_k = 0.018254,  log(1/eta_k) = 3125.0,  product = 57.0438
+     i = 5:  P_k = 0.0067153,  log(1/eta_k) = 15625.0,  product = 104.926
+     i = 6:  P_k = 0.0024704,  log(1/eta_k) = 78125.0,  product = 193.001
+     i = 7:  P_k = 0.00090881,  log(1/eta_k) = 390625.0,  product = 355.005
+  example of (a): eps_j = 1/(2 sqrt i) for j = 4^i, 2^-j otherwise:  sum of eps_j^2, P_k, sum of P_j (j <= k)
+     k = 4^1 :  sum eps^2 = 0.5781,  P_k = 0.16406,  sum P_j = 1.367
+     k = 4^3 :  sum eps^2 = 0.7878,  P_k = 0.07082,  sum P_j = 7.921
+     k = 4^5 :  sum eps^2 = 0.9003,  P_k = 0.04124,  sum P_j = 62.29
+     k = 4^7 :  sum eps^2 = 0.9776,  P_k = 0.02662,  sum P_j = 592.3
+     k = 4^9 :  sum eps^2 = 1.0367,  P_k = 0.01826,  sum P_j = 6209
+     k = 4^11:  sum eps^2 = 1.0844,  P_k = 0.01306,  sum P_j = 6.893e+04
+
+real	0m8.987s
+user	0m5.684s
+sys	0m0.004s

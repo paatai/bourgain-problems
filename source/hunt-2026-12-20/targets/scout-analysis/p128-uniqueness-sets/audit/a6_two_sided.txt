@@ -1,0 +1,18 @@
+A6, part 1: approximation of the kernel K_xi/(xi^2+1) by combinations of kappa_{b_k}, k = j+1..j+m_j
+  j=2  m_j=  5  xi=(0.0 - 2.0j) max error on beta_j <= theta <= 2 pi - beta_j: 0.123;  |sum t - 1/(xi^2+1)| = 0.115;  log10(sum|t|) = 2.25543, log10(B_j) = 4.56961
+  j=3  m_j= 20  xi=(0.0 - 2.0j) max error on beta_j <= theta <= 2 pi - beta_j: 0.0153;  |sum t - 1/(xi^2+1)| = 0.00796;  log10(sum|t|) = 54.2282, log10(B_j) = 66.1273
+  j=4  m_j= 56  xi=(0.0 - 2.0j) max error on beta_j <= theta <= 2 pi - beta_j: 0.00287;  |sum t - 1/(xi^2+1)| = 0.00145;  log10(sum|t|) = 458.585, log10(B_j) = 503.688
+  j=5  m_j=146  xi=(0.0 - 2.0j) max error on beta_j <= theta <= 2 pi - beta_j: 0.000523;  |sum t - 1/(xi^2+1)| = 0.000262;  log10(sum|t|) = 3179.31, log10(B_j) = 3333.78
+  j=2  m_j=  5  xi=(0.5 - 1.5j) max error on beta_j <= theta <= 2 pi - beta_j: 0.314;  |sum t - 1/(xi^2+1)| = 0.249;  log10(sum|t|) = 2.51292, log10(B_j) = 4.56961
+  j=3  m_j= 20  xi=(0.5 - 1.5j) max error on beta_j <= theta <= 2 pi - beta_j: 0.11;  |sum t - 1/(xi^2+1)| = 0.0801;  log10(sum|t|) = 54.9849, log10(B_j) = 66.1273
+  j=4  m_j= 56  xi=(0.5 - 1.5j) max error on beta_j <= theta <= 2 pi - beta_j: 0.0527;  |sum t - 1/(xi^2+1)| = 0.0358;  log10(sum|t|) = 459.739, log10(B_j) = 503.688
+  j=5  m_j=146  xi=(0.5 - 1.5j) max error on beta_j <= theta <= 2 pi - beta_j: 0.0236;  |sum t - 1/(xi^2+1)| = 0.0154;  log10(sum|t|) = 3180.85, log10(B_j) = 3333.78
+A6, part 2: the measure of the printed Lemma 3
+  j=3  n= 20  b=(0.0 + 0.0j)     Re phi(b)^2 = -1.0 (<= -1);  phases equal mod pi up to 1.6e-339;  P_mu(b) = (1.0 - 9.0654e-681j), conjugate P_mu(b) = (0.0 + 0.0j)
+  j=3  n= 20  b=(0.2 + 0.0j)     Re phi(b)^2 = -2.25 (<= -1);  phases equal mod pi up to 1.6e-339;  P_mu(b) = (0.99998 + 0.0038945j), conjugate P_mu(b) = (-0.0038945 - 1.5168e-5j)
+  j=3  n= 20  b=(0.2 + 0.1j)     Re phi(b)^2 = -2.041 (<= -1);  phases equal mod pi up to 1.6e-339;  P_mu(b) = (0.18575 - 0.3889j), conjugate P_mu(b) = (0.3889 - 0.81425j)
+  j=3  n= 20  b=(0.3 - 0.2j)     Re phi(b)^2 = -2.125 (<= -1);  phases equal mod pi up to 1.6e-339;  P_mu(b) = (0.85288 - 0.35423j), conjugate P_mu(b) = (0.35423 - 0.14712j)
+
+real	0m40.648s
+user	0m40.507s
+sys	0m0.140s

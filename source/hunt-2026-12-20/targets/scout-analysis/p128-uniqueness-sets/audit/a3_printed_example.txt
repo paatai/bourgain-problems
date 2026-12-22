@@ -1,0 +1,25 @@
+A3. set of p. 120 truncated to n <= N, m <= n^2 + M - 1
+  N=2 M=  5:   22 isolated points, off-diagonal row sum 0.067, sup|t| = 0.010, G = -0.000 v^0 + -0.128 v^1 + 0.436 v^2 + -0.436 v^3
+     integral of g over (pi/2, 2 pi): -4.3e-18;  over the other complementary arcs: max 2.6e-23
+     |p.v. int g cot((p-.)/2)| over all p in E: max 6.5e-18   (for comparison: int|g| over the lower half circle = 0.0558)
+     sup|Phi| on the lower half circle 0.0379, near the upper one 0.0031;  max|g| on the lower half circle 0.0378
+  N=4 M= 12:  100 isolated points, off-diagonal row sum 0.289, sup|t| = 0.012, G = 0.000 v^0 + -0.128 v^1 + 0.436 v^2 + -0.436 v^3
+     integral of g over (pi/2, 2 pi): -7.8e-18;  over the other complementary arcs: max 2.6e-23
+     |p.v. int g cot((p-.)/2)| over all p in E: max 8.4e-18   (for comparison: int|g| over the lower half circle = 0.0558)
+     sup|Phi| on the lower half circle 0.0379, near the upper one 0.0031;  max|g| on the lower half circle 0.0378
+  N=6 M= 25:  306 isolated points, off-diagonal row sum 0.523, sup|t| = 0.012, G = 0.000 v^0 + -0.128 v^1 + 0.436 v^2 + -0.436 v^3
+     integral of g over (pi/2, 2 pi): -2.6e-18;  over the other complementary arcs: max 2.6e-23
+     |p.v. int g cot((p-.)/2)| over all p in E: max 9.5e-18   (for comparison: int|g| over the lower half circle = 0.0558)
+     sup|Phi| on the lower half circle 0.0379, near the upper one 0.0031;  max|g| on the lower half circle 0.0378
+  N=8 M= 45:  728 isolated points, off-diagonal row sum 0.683, sup|t| = 0.012, G = 0.000 v^0 + -0.128 v^1 + 0.436 v^2 + -0.436 v^3
+     integral of g over (pi/2, 2 pi): -8.7e-18;  over the other complementary arcs: max 2.6e-23
+     |p.v. int g cot((p-.)/2)| over all p in E: max 1.1e-17   (for comparison: int|g| over the lower half circle = 0.0558)
+     sup|Phi| on the lower half circle 0.0379, near the upper one 0.0031;  max|g| on the lower half circle 0.0378
+  N=10 M= 60: 1210 isolated points, off-diagonal row sum 0.768, sup|t| = 0.012, G = -0.000 v^0 + -0.128 v^1 + 0.436 v^2 + -0.436 v^3
+     integral of g over (pi/2, 2 pi): -6.9e-18;  over the other complementary arcs: max 2.6e-23
+     |p.v. int g cot((p-.)/2)| over all p in E: max 1.2e-17   (for comparison: int|g| over the lower half circle = 0.0558)
+     sup|Phi| on the lower half circle 0.0379, near the upper one 0.0031;  max|g| on the lower half circle 0.0378
+
+real	0m3.859s
+user	0m3.692s
+sys	0m0.144s

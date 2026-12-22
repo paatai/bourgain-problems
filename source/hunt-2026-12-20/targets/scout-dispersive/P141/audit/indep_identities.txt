@@ -1,0 +1,13 @@
+T1  max |dF/dubar_n - N_n| = 3.21e-10
+T2  variation over [0,20]: energy 2.5e-10, momentum 9.9e-12 (conserved), mass 3.6e+00 (not conserved)
+T2  identity (1.2) with R=1: max |lhs-rhs| = 3.6e-06
+T4  26 monomials, smallest |k.lambda| for k != 0: 1.370
+T3  max deviation of (thetadot, ydot) = 8.9e-16
+T4  |{h,chi} + P^K| = 1.7e-16
+T4  g=0.1: (H o Phi - h - [P])/g^2 = -0.236088,  (1/2){P+[P],chi} = -0.255809,  remainder/g^3 = +0.1972
+T4  g=0.01: (H o Phi - h - [P])/g^2 = -0.253753,  (1/2){P+[P],chi} = -0.255809,  remainder/g^3 = +0.2056
+T4  g=0.001: (H o Phi - h - [P])/g^2 = -0.255602,  (1/2){P+[P],chi} = -0.255809,  remainder/g^3 = +0.2065
+T4  g=0.1: max |DPhi^T Omega DPhi - Omega| = 2.0e-11, det DPhi - 1 = -6.3e-11, max |DPhi - 1| = 0.07
+T5  g=0.02: observed frequency shift/g [0.64834 0.38841 0.35268], lambda d[F]/dy [0.65366 0.39078 0.35463], difference/g^2 [-0.266 -0.119 -0.098]; oscillation of y / g [0.926 0.448 0.357]
+T5  g=0.01: observed frequency shift/g [0.64968 0.38801 0.35233], lambda d[F]/dy [0.65235 0.3892  0.35331], difference/g^2 [-0.267 -0.119 -0.098]; oscillation of y / g [0.926 0.449 0.358]
+T5  g=0.005: observed frequency shift/g [0.65036 0.38781 0.35216], lambda d[F]/dy [0.6517  0.3884  0.35265], difference/g^2 [-0.268 -0.119 -0.098]; oscillation of y / g [0.926 0.45  0.359]

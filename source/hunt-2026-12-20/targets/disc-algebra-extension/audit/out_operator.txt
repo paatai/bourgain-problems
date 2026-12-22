@@ -1,0 +1,15 @@
+n=2 N=25 m=50: lower bounds for ||u_n^0|_A||: random 0.124, second order 0.570, Blaschke 0.130, exponential 0.155, ascent 0.570; claimed upper bound 46.7; kappa*||G|| = 1.916
+n=3 N=60 m=180: lower bounds for ||u_n^0|_A||: random 0.103, second order 0.369, Blaschke 0.110, exponential 0.102, ascent 0.369; claimed upper bound 47.8; kappa*||G|| = 2.010
+n=4 N=175 m=700: lower bounds for ||u_n^0|_A||: random 0.059, second order 0.338, Blaschke 0.211, exponential 0.084, ascent 0.338; claimed upper bound 48.6; kappa*||G|| = 2.108
+n=5 N=560 m=2800: lower bounds for ||u_n^0|_A||: random 0.035, second order 0.300, Blaschke 0.109, exponential 0.065, ascent 0.300; claimed upper bound 49.2; kappa*||G|| = 2.149
+extension by the Riesz projection of rho: ||P_+rho||_1 (quadrature), and ||rho||_1
+  n=1: ||P_+rho||_1=0.0000  ||rho||_1=1.0000  n^(1/4)=1.0000
+  n=2: ||P_+rho||_1=0.3196  ||rho||_1=1.1929  n^(1/4)=1.1892
+  n=3: ||P_+rho||_1=0.4525  ||rho||_1=1.2756  n^(1/4)=1.3161
+  n=4: ||P_+rho||_1=0.5381  ||rho||_1=1.3339  n^(1/4)=1.4142
+  n=5: ||P_+rho||_1=0.6021  ||rho||_1=1.3900  n^(1/4)=1.4953
+  n=6: ||P_+rho||_1=0.6525  ||rho||_1=1.4398  n^(1/4)=1.5651
+  n=7: ||P_+rho||_1=0.7013  ||rho||_1=1.4832  n^(1/4)=1.6266
+  n=8: ||P_+rho||_1=0.7463  ||rho||_1=1.5227  n^(1/4)=1.6818
+  n=9: ||P_+rho||_1=0.7879  ||rho||_1=1.5584  n^(1/4)=1.7321
+  n=10: ||P_+rho||_1=0.8267  ||rho||_1=1.5914  n^(1/4)=1.7783

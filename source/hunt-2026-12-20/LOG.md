@@ -735,3 +735,14 @@
   partial claim (convergence of the averages for every real theta under a triple logarithm condition; o(log log N) for
   all f in L^2). Audit bc-166eac85, blind bc-ae707714. P284, second paper: audit VALID WITH MINOR FIXES; the writer
   makes the final version.
+- 2026-12-22 04:15 PT: 12:45 UTC. Gates finished: P027 (audit valid with minor fixes, blind reconstructed with the
+  exponent 1/2 up to logarithms), P141 (audit valid, blind reconstructed), P128 (audit valid, blind reconstructed;
+  question stays open), P003 Theorem B (audit valid with minor fixes; blind running), P032 and P218 (blinds
+  reconstructed; audits running). P217: the referee of the whole paper is done (Theorem 1 valid, Theorem 2 valid with
+  minor fixes; one printed proof in a source needs a small addition). New claim P334, model (1.2): for toral
+  automorphisms and trigonometric polynomials the exponent can vanish only at the end of Herman's range. Audit
+  bc-7a6f73d1 and blind bc-7913b03b started; the writer prepares a combined paper in lit/refs/X2/p334-toral/next/. New
+  paper writer for P128 (bc-97d0c454). The writers of P027, P141, P217, P003, P257, P128 also write SHEET-TEXT.md
+  files. P306 paper (14 pages) and its new sheet text committed (c60cb02). Literature corrections on the sheets P032,
+  P119 (volume number only), P147, P151, P220 (8f05dd1). X2 reports that its three helpers b04, c8, b09 were stopped
+  under the usage policy; nothing was relaunched, the scopes stay closed.

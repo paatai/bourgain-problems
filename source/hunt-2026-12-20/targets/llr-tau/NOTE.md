@@ -1,7 +1,8 @@
 # NOTE: P217, Long-Lubotzky-Reid conjecture (llr-tau)
 
 22 December 2026, constructor worker (AI). The full write-up is CONSTRUCTOR.md (Section 13 replaces a part of Section 7). Status:
-SOLVED-CLAIM. AUDIT-C.md (Theorem C): valid with minor fixes; the fixes are made. The other audits are open.
+SOLVED-CLAIM. AUDIT-C.md (Theorem C): valid with minor fixes; the fixes are made. AUDIT-AB.md (Theorems A and B): valid (B is conditional);
+the changes in the text are in CONSTRUCTOR.md, Section 14, and in the next version of the paper (next/). The report on the paper is open.
 
 ## Statement attacked
 
@@ -10,7 +11,8 @@ semi-simple. Then Γ has a co-final (nested) family L = {N_i} of finite index no
 respect to L."
 
 Known before: Γ over a number field (Bourgain-Gamburd 2008/2009 for Γ in SL_d(Z); Salehi Golsefidy-Varjú 2012; Salehi Golsefidy,
-Super-approximation I). Open part: Γ with transcendental entries, outside of the classes in CONSTRUCTOR.md, Section 12, item 2.
+Super-approximation I). Open part: Γ with transcendental entries, outside of the classes in CONSTRUCTOR.md, Section 12, item 2
+(see also Section 14, item 1).
 
 ## Why this is not constant-chasing
 
@@ -29,7 +31,7 @@ The question is whether a family exists at all. No numerical constant is improve
 ## Obstacles, and how they are met
 
 - One fixed specialization to a number field loses the elements in its kernel. Hence a new φ_j for each prime.
-- Property τ can fail for intersections. Hence the very sparse sequence of primes (Lemma 2).
+- Property τ can fail for intersections (CONSTRUCTOR.md, Section 14, item 3). Hence the very sparse sequence of primes (Lemma 2).
 - The closure may be non-connected or not simply connected. Hence the kernels are taken on Γ, and the finite groups are
   𝒢(F_p)^+ (Section 5, Lemma 3).
 - For Γ with transcendental entries, a given φ: A → F_p can kill short non-trivial words. Hence a count over all φ, which shows that

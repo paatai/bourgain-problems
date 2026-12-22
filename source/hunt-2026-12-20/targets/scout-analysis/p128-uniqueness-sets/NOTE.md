@@ -63,3 +63,8 @@ All corrections concern single words or side remarks. None changes a theorem exc
 | 4 | 10:27 | Remark 2.4, line 161 (not used in any proof) | The comparison with \|ℓ\|²/(δ(δ+\|ℓ\|)) holds for \|ℓ\| ≤ π/2; the at most three longer arcs give a finite contribution. |
 | 5 | 10:28 | 5.4, line 326 (remark, Bourgain's case) | Assume δ_m ≤ 1; the estimate over (-δ_m,δ_m) is the same up to a constant factor. |
 | 6 | 10:28 | 5.6, line 341 | "d_k ≤ C k^{-5}" should be "d_k is comparable to k^{-5}": the lower bound is used in log(1/d_k) ≤ C log(k+1). (d_k = (k+1)^{-4} - (k+2)^{-4}.) |
+
+## 8. After the audit and the reconstruction (12:15 UTC)
+
+AUDIT.md (12:04 UTC): VALID WITH MINOR FIXES. BLIND.md (12:08 UTC): all parts RECONSTRUCTED. The fixes 1–6 of the audit, its small points and my list in Section 7 are in a *separate* file, `CONSTRUCTOR-corrected.md` (marks [D1]–[D13], list in
+its Section 10). CONSTRUCTOR.md is still the frozen version (sha256 d29c02de…). `SECOND-READING.md`: I have checked the auditor's Remarks C and D (what remains true in Vymenets' paper) as a second reader; no gap found.

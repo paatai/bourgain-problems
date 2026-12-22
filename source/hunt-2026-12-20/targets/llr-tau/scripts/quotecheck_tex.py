@@ -7,7 +7,8 @@ import glob, os, re, unicodedata
 
 MINW, MINRUN = 6, 4
 here = os.path.dirname(os.path.abspath(__file__))
-tex = os.path.join(here, "..", "..", "..", "..", "..", "papers", "p217-long-lubotzky-reid-property-tau.tex")
+import sys
+tex = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "..", "..", "..", "..", "papers", "p217-long-lubotzky-reid-property-tau.tex")
 
 
 def squash(t):

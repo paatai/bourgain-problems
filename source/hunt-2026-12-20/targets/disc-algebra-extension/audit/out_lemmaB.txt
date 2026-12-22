@@ -1,0 +1,31 @@
+base 4 n=1: 3^n=3 distinct frequencies, degree D=4, #supp rhohat=1, #supp in k>=0: 0, max_(k>=0)|rhohat| = sqrt(0) * kappa^2/4, all assertions hold
+base 4 n=2: 3^n=9 distinct frequencies, degree D=20, #supp rhohat=6, #supp in k>=0: 2, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 4 n=3: 3^n=27 distinct frequencies, degree D=84, #supp rhohat=19, #supp in k>=0: 8, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 4 n=4: 3^n=81 distinct frequencies, degree D=340, #supp rhohat=60, #supp in k>=0: 28, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 4 n=5: 3^n=243 distinct frequencies, degree D=1364, #supp rhohat=181, #supp in k>=0: 88, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 4 n=6: 3^n=729 distinct frequencies, degree D=5460, #supp rhohat=546, #supp in k>=0: 270, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 4 n=7: 3^n=2187 distinct frequencies, degree D=21844, #supp rhohat=1639, #supp in k>=0: 816, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 4 n=8: 3^n=6561 distinct frequencies, degree D=87380, #supp rhohat=4920, #supp in k>=0: 2456, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 4 n=9: 3^n=19683 distinct frequencies, degree D=349524, #supp rhohat=14761, #supp in k>=0: 7376, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=1: 3^n=3 distinct frequencies, degree D=3, #supp rhohat=1, #supp in k>=0: 0, max_(k>=0)|rhohat| = sqrt(0) * kappa^2/4, all assertions hold
+base 3 n=2: 3^n=9 distinct frequencies, degree D=12, #supp rhohat=6, #supp in k>=0: 2, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=3: 3^n=27 distinct frequencies, degree D=39, #supp rhohat=19, #supp in k>=0: 8, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=4: 3^n=81 distinct frequencies, degree D=120, #supp rhohat=60, #supp in k>=0: 28, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=5: 3^n=243 distinct frequencies, degree D=363, #supp rhohat=181, #supp in k>=0: 88, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=6: 3^n=729 distinct frequencies, degree D=1092, #supp rhohat=546, #supp in k>=0: 270, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=7: 3^n=2187 distinct frequencies, degree D=3279, #supp rhohat=1639, #supp in k>=0: 816, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=8: 3^n=6561 distinct frequencies, degree D=9840, #supp rhohat=4920, #supp in k>=0: 2456, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+base 3 n=9: 3^n=19683 distinct frequencies, degree D=29523, #supp rhohat=14761, #supp in k>=0: 7376, max_(k>=0)|rhohat| = sqrt(2) * kappa^2/4, all assertions hold
+n=1: kappa=1.0000 min g1=0.00e+00 min g2=0.00e+00 mean g1=1.000000000000 ||rho||_1=1.0000 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=2: kappa=0.8409 min g1=6.45e-02 min g2=4.01e-02 mean g1=1.000000000000 ||rho||_1=1.1921 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=3: kappa=0.7598 min g1=4.10e-02 min g2=2.33e-02 mean g1=1.000000000000 ||rho||_1=1.2727 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=4: kappa=0.7071 min g1=2.59e-02 min g2=1.55e-02 mean g1=1.000000000000 ||rho||_1=1.3357 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=5: kappa=0.6687 min g1=1.64e-02 min g2=9.21e-03 mean g1=1.000000000000 ||rho||_1=1.3904 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=6: kappa=0.6389 min g1=1.05e-02 min g2=5.66e-03 mean g1=1.000000000000 ||rho||_1=1.4400 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=7: kappa=0.6148 min g1=6.80e-03 min g2=3.76e-03 mean g1=1.000000000000 ||rho||_1=1.4832 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=8: kappa=0.5946 min g1=4.47e-03 min g2=2.33e-03 mean g1=1.000000000000 ||rho||_1=1.5225 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+n=9: kappa=0.5774 min g1=2.98e-03 min g2=1.49e-03 mean g1=1.000000000000 ||rho||_1=1.5584 (claim <= 4, sharp trivial bound 2+sqrt2=3.4142)
+
+real	0m12.037s
+user	0m0.970s
+sys	0m1.054s

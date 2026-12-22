@@ -30,7 +30,7 @@ black boxes [these two are no longer used: see Section 13]; for Theorem B, the p
 
 Contents: 1 the question; 2 the inputs word for word; 3 five elementary lemmas; 4 Theorem A; 5 set-up for semisimple groups;
 6 Theorem B; 7 Theorem C; 8 what is and is not claimed, credit, literature check; 9 reasons to doubt; 10 numerical check;
-11 sources read; 12 corrections of 22 December, 09:21 UTC; 13 revision after AUDIT-C.md (it replaces a part of Section 7).
+11 sources read; 12 corrections of 22 December, 09:21 UTC; 13 revision after AUDIT-C.md (it replaces a part of Section 7); 14 corrections after AUDIT-AB.md.
 
 ---
 
@@ -109,7 +109,7 @@ number field with semisimple Zariski closure. This includes all torsion-free f.g
 isomorphisms used in the proof of Theorem 1.2 in [LLR]. For closed hyperbolic 3-manifold groups the step from co-final to nested is
 recorded in A. Lubotzky, arXiv:1105.2389, Theorem 6.14 and Remark 6.15.
 
-(c) *What was open:* Γ with transcendental entries, outside of three classes (**corrected: Section 12, item 2**). A Γ with
+(c) *What was open:* Γ with transcendental entries, outside of three classes (**corrected: Section 12, item 2, and Section 14, item 1**). A Γ with
 transcendental entries need not have any faithful linear representation over a number field. Example:
 Γ_t = ⟨SL(2,Z), diag(t,t^{-1})⟩ with t transcendental. It contains (1 P(t²); 0 1) for every P ∈ Z[x,x^{-1}], hence a free
 abelian group of infinite rank. A f.g. subgroup of GL(n,K), K a number field, has no such subgroup. Indeed it lies in
@@ -138,7 +138,7 @@ Table of dependence.
 ### 2.1 Breuillard-Gamburd [BG10]
 
 E. Breuillard, A. Gamburd, "Strong uniform expansion in SL(2,p)", Geom. Funct. Anal. 20 (2010) 1201-1209. Read as
-arXiv:0911.3022v1 (I had no access to the journal version).
+arXiv:0911.3022v1 (I had no access to the journal version; for the authors' final version see Section 14, item 9).
 
 > "Corollary 1.1. There is a function ε(c) > 0 with ε(c) → 0 as c → 0 such that for all c > 0 and all X > 1 the number of
 > rational primes p less than X for which some Cayley graph of SL(2,p) fails to be a c-expander is at most X^{ε(c)}."
@@ -833,7 +833,7 @@ Together with (G1) and the conclusion of Step 2 this proves Proposition 10, henc
 
 ### 8.2 Not claimed
 
-- *Property τ for all congruence quotients.* Question 4 of [SGV] (attributed to Lubotzky) and Conjecture 2.25 of arXiv:1105.2389 ask
+- *Property τ for all congruence quotients.* Question 4 of [SGV] (attributed to Lubotzky) and Conjecture 2.25 of arXiv:1105.2389 [**false as written: Section 14, item 2**] ask
   for all finite-index ideals of the coefficient ring. This is much stronger and is not touched here.
 - *The route suggested by Bourgain and Gamburd* (moduli p^n). Nothing is proved about p-adic spectral gaps for groups with
   transcendental entries. The proof avoids this question.
@@ -886,9 +886,9 @@ entries, in sources from before 19 December 2026. **Nothing found.** What was do
   and 2611.21492 (table in scripts/litcheck.out).
 - *Title and abstract queries* in the local arXiv metadata index (19 queries, listed in LOG.md), and two web searches.
 - *Openness in the literature.* Two sources pose a stronger question, for all finite-index ideals of the coefficient ring: Question 4
-  (Lubotzky) in [SGV] (2012), and Conjecture 2.25 in Lubotzky's survey arXiv:1105.2389. The sheet of P217 (6 December 2026) lists
+  (Lubotzky) in [SGV] (2012), and Conjecture 2.25 in Lubotzky's survey arXiv:1105.2389 [**false as written: Section 14, item 2**]. The sheet of P217 (6 December 2026) lists
   transcendental entries as the open part. lit/L15.md (this hunt) reports the same after its own search.
-- A. Ferudun, Zenodo 10.5281/zenodo.23137155 (AI-assisted, unrefereed; **not read by me**, known only through lit/L15.md) is said to give
+- A. Ferudun, Zenodo 10.5281/zenodo.23137155 (AI-assisted, unrefereed; [**now read: Section 14, item 3**]) gives
   normal subgroups of a free group with property τ whose successive intersections lose it. This shows that Lemma 2 needs a
   hypothesis. There is no conflict: the sequence in Lemma 2 is very sparse.
 
@@ -911,7 +911,7 @@ only.
    for #Hom(A,F_p) needs a degree bound for the fibres that does not depend on 𝔭.
 5. **Theorem B rests on a preprint** whose proof uses another preprint (arXiv:2512.15364) and a paper "in preparation". Lemma 3.7 of
    the preprint is stated imprecisely (its first sentences fail without the density hypothesis); I do not use it.
-6. **[BG10] was read as arXiv v1**, not in the journal version. The result is described in the same way in the introduction of
+6. **[BG10] was read as arXiv v1**, not in the journal version. [The final version has the same statement: Section 14, item 9.] The result is described in the same way in the introduction of
    [BB26] (Breuillard is an author of both): "except for some zero-density set of primes p, the family of all Cayley graphs of
    SL2(p) forms a family of expander graphs". For pairs of generators, and a set of primes of density one, it is Theorem 3.5 of
    Breuillard-Lubotzky, arXiv:1807.03879. Theorem A would follow in the same way from the weaker statement (zero density, uniform
@@ -1010,7 +1010,7 @@ numbers above are unchanged. The corrections were found while writing papers/p21
    - If Γ contains a f.g. subgroup with algebraic entries that is Zariski dense in G^0, then the conclusion follows from [SGV],
      Corollary 6, and [LLR], Proposition 2.1. **Γ_t belongs to this class**, because it contains SL(2,Z). The proof is Remark 18 of
      the paper.
-   An example outside of all three classes: Γ generated by (1 1; 0 1), (1 0; b 1) and diag(a,a^{-1}) with a, b algebraically
+   An example outside of all three classes [**proved only for the given matrices and their conjugates: Section 14, item 1**]: Γ generated by (1 1; 0 1), (1 0; b 1) and diag(a,a^{-1}) with a, b algebraically
    independent over Q. The proof is Remark 19 of the paper.
 3. *Section 8.3, Lemma 7.* For SL_d the statement is not new: Bourgain and Gamburd (JEMS 11 (2009), p. 1058) deduce from Nori's work
    that a proper subgroup of SL_d(q), q a large prime, "satisfies a nontrivial algebraic equation mod q".
@@ -1338,3 +1338,66 @@ Proposition 7, which we use in Step 1, is proved in [SGV], Section 3, without th
   the inequality in the proof of Lemma 2, not an instance of the lemma.
 - *Section 12, item 2.* Remarks 18 and 19 of the paper are now Remarks 19 and 20.
 - *Who should check 13.4 and 13.6?* The auditor of C proposed both routes. So they should be read by someone else.
+
+---
+
+## 14. Corrections after AUDIT-AB.md (22 December 2026, 11:40 UTC)
+
+The auditor of Theorems A and B found no gap in the mathematics. He asked for the changes in the text that are listed here. No statement of a
+theorem and no proof changes. I read every source in this section at the cited place. The same changes are made in the next version of the paper
+(next/p217-long-lubotzky-reid-property-tau.tex).
+
+**Errors.**
+
+1. *Section 12, item 2: the example Γ generated by (1 1; 0 1), (1 0; b 1) and diag(a,a^{-1}).* "Outside of all three classes" is proved only for
+   the given matrices and their conjugates. Two of the three facts concern the abstract group: Γ is not isomorphic to a linear group over a
+   number field, and Γ does not have property (T). The third fact, that Γ contains no Zariski dense subgroup with algebraic entries, concerns
+   the given matrices. But the conclusion depends only on the abstract group. For an algebraic number β ≠ 0 the substitution b → β maps Γ onto
+   the group Γ_β generated by (1 1; 0 1), (1 0; β 1) and diag(a,a^{-1}). It contains the group generated by the first two matrices, which is
+   Zariski dense and has algebraic entries. If Γ → Γ_β is injective for some β, then the conclusion for Γ follows from the results over number
+   fields. I do not know whether there is such a β. AUDIT-AB.md, 4.3, reports a computer search that found no relation for β = 4.
+2. *Sections 8.2 and 8.4: Conjecture 2.25 of arXiv:1105.2389 is false as written.* It assumes only that the identity component of the Zariski
+   closure is perfect. B. Longo and A. Salehi Golsefidy (arXiv:1908.07014, p. 4): "It turns out that this conjecture is false in this
+   generality (see [SGV12, Example 5])". Question 4 of [SGV], for semisimple closures, is not affected.
+3. *Section 8.4: intersections of normal subgroups.* The note of A. Ferudun was cited without having been read. I have now read it. Theorem 1 (p. 1)
+   gives normal subgroups H_1, H_2, ... of finite index in a free group of finite rank such that the group has property τ with respect to {H_j},
+   but not with respect to {H_1 ∩ ... ∩ H_j}. Corollary 3 (p. 3) gives the same with ∩_j H_j = {1} for a quotient of the free group. The proof
+   is short. I found no error in it, if Kassabov's theorem on expanders for alternating groups is taken as given. The note says (p. 4) that it
+   is unrefereed and was developed with AI assistance. The question is older: A. Lubotzky and A. Żuk, "On property (τ)" (manuscript, 2003),
+   Question 1.14, p. 19: "We do not know the answer even if L = {N_i} is a family of normal subgroups." M. Abért and G. Elek
+   (arXiv:1005.3188, Corollary 9) showed that the answer is no for subgroups that are not normal.
+
+**Missing credit.**
+
+4. *Products of different primes as a way to a nested family.* [LLR], p. 156: "Recent work of Bourgain, Gamburd and Sarnak [4] extends some
+   of [3] to products of primes, and may yet eventually lead to a co-final nested family in groups Γ as above." The proof of [LLR],
+   Proposition 4.1, uses such products. J. Bourgain, A. Gamburd and P. Sarnak, "Affine linear sieve, expanders, and sum-product" (Invent. Math.
+   179 (2010) 559-644), Theorem 1.2, p. 565, prove the uniform gap for all square-free moduli for Zariski dense subgroups of SL_2(Z). **The proof
+   (pp. 587-589) is an induction on the number of prime factors, with "old" and "new" representations and the multiplicity argument for the new
+   ones. The proof of Lemma 2 has the same structure.** What is different in Lemma 2 is the bound for the number of returns: the gap of the last
+   factor suffices, because this factor is very large. AUDIT-AB.md does not mention pp. 587-589. P. P. Varjú (arXiv:1001.3664, Theorem 1, p. 2)
+   treats square-free moduli for certain subgroups of SL_d(O_K).
+5. *The nearest results to Lemma 2.* [BGGT15] (arXiv:1309.1975), Proposition 8.4: two factors without a common simple factor, with a constant that
+   depends on the number of simple factors and on the rank. The first case of its proof (p. 51: "Suppose first that |G_2| ≤ |G_1|^{β/5}") is the
+   argument of Lemma 2 for two factors. A. Salehi Golsefidy and S. Srinivas: SL_2(F_p) × SL_2(F_p) ("Random walks on direct products of
+   groups", JEMS 28 (2026), Theorem 1); two quasi-random factors of comparable size, and moduli with a bounded number of prime factors ("Random walk
+   on group extensions", Trans. AMS 378 (2025), Theorem A, Theorem E, Corollary F). L. Sabatini, arXiv:2606.03801 (preprint), Theorem 1.1:
+   quasi-random groups, with a constant that depends on the exponent of quasi-randomness. The products in Lemma 2 have no fixed exponent,
+   because every representation of H_1 is a representation of the product.
+6. *Section 5.5: kernels on the whole group, and a normal subgroup of finite index with controlled images.* The same device is in A. Lubotzky and
+   C. Meiri, arXiv:1107.3666, Proposition 3.7 (pp. 13-14), for f.g. subgroups of GL_n(Q) with semisimple Zariski closure.
+7. *Section 7, Step 1: small mass on subvarieties from a uniform gap modulo p.* [BB26], p. 3, Remark (d): "Conversely, uniform expansion for G(p) in
+   combination with the Lang-Weil estimates implies these anti-concentration bounds."
+8. *Section 12, item 2: groups with transcendental entries and property (T) or τ.* The direct sources are M. Ershov and A. Jaikin-Zapirain,
+   arXiv:0809.4095, Theorem 1.1, and M. Kassabov and N. Nikolov, arXiv:math/0502112, Theorem 5: the groups SL_d(Z[x_1,...,x_k]), d ≥ 3, have
+   property τ with respect to all normal subgroups of finite index.
+
+**Settled doubt.**
+
+9. *Section 2.1 and Section 9, item 6.* I compared the authors' final version of [BG10] (web page of E. Breuillard) with arXiv:0911.3022v1. Theorem
+   1.1 and Corollary 1.1 have the same wording.
+
+*The route through the moduli p^n.* Nothing changes in Section 8.2: nothing is proved about it here for groups with transcendental entries. A uniform
+gap modulo all powers of one prime is open in general, but not for every such group. For groups with property (T) it is clear. For
+Γ_t = ⟨SL(2,Z), diag(t,t^{-1})⟩, with t mapped to a transcendental unit of Z_p, p large, it follows from the theorem of Bourgain and Gamburd for
+SL_2(Z/p^nZ) (C. R. 346 (2008), p. 620), because SL(2,Z) already maps onto SL(2,Z/p^nZ).
