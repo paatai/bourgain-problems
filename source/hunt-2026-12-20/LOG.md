@@ -566,3 +566,5 @@
   yellow at assembly. P368: its only open part is the P372 question, so it becomes yellow together with P372. New
   constructors on precise old questions that nobody here had attacked: P014 (bc-20a67136), P046 (bc-3eb38af1), P035
   (bc-f5708174); all stop at 19:00 UTC.
+- 2026-12-21 22:49 PT: P010: literature corrections from the audit (Dor 1975, Orsay 1981, Host-Mela-Parreau 1986,
+  Lefevre-Li 2001, Speckhofer 2026) handed to the sheet helper; disk stays red.

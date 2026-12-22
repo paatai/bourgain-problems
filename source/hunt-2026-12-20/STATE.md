@@ -94,8 +94,8 @@ RUNNING
   six days before ours. Theorem and proof read at the source by the coordinator; X5's interim message (before it was stopped) reported no gap. Paper writer told to present ours as a
   second, independent proof. Disk: YELLOW (literature solution, credit Eriksson; independent proof by this project
   audited and blind-reconstructed). No comparison of the two proofs (closed with X5); credit facts only.
-- P370, P371: blinds running; audits: P370 (Eriksson's paper) running; P371 CONSTRUCTOR2.md needs a hostile audit when
-  its worker reports (Theorem 1 mainly; credit Eriksson).
+- P370: audit finished, blind running. P371: audit of CONSTRUCTOR2.md (bc-64eaeadc) and blind (bc-6970bde5) running;
+  credit Eriksson's tree construction (his P370 preprint) and say that he cites a companion manuscript that we could not find.
 - P210: targets/bb-bounded-primitives/CONSTRUCTOR.md is complete (06:22 UTC): all 0 < s < n, both readings of W^{s,p},
   R^n, torus, Lipschitz domains; self-contained for integer s too. The coordinator checked Parts I and II line by line
   (06:35 UTC): no error found. Audit and two blinds running. If they pass: GREEN (paper needed; credit Dai et al.,
