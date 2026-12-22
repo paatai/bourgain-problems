@@ -770,3 +770,7 @@
   version) was read line by line by the coordinator, no gap found; audit and blind reconstruction started. The two
   questions of Bourgain stay open. Two more workers were stopped by the platform under the usage policy (sheet helper
   A, blind of P192); their scopes are closed.
+- 2026-12-22 05:28 PT: 13:55 UTC. P218: a complete text on exact quasi-periodic and almost-periodic solutions of the
+  nonlinear random Schroedinger equation at fixed small hopping (for almost every potential, amplitudes as parameters)
+  arrived; two audits and two blind reconstructions started. P263: a theorem on the density of states at all scales
+  above exp(-lambda^(-1/12)) arrived; it was read by the coordinator (no gap), audit and blind reconstruction started.
