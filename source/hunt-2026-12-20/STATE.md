@@ -223,6 +223,13 @@ Commit rule: only /home/ubuntu/work/commit.sh, never plain `git commit` and neve
 - P047: audit final (valid, credits to add). P128: new S_3 theorem valid, paper almost final. P069: paper final, committed; earlier proof of the classification credited.
 - STOPPED BY THE PLATFORM UNDER THE USAGE POLICY (notices of 15:15 UTC), closed, nobody continues them: P047 blind bc-3c928dae (14:30), P046 constructor bc-3eb38af1 (14:38). ERROR, reason not known yet, treated as closed: P089 second blind bc-92c64339 (14:52).
 
+### Interim report 15:30 UTC (22 Dec)
+- Recorded and committed since 15:10: P168 half (b731168), P047 half, audit only (35aef8f), P003 GREEN for the RNP, PCP open (56bc7c2). P032 green and P128 half were recorded before. P069: final paper compared with the audited one, credits corrected (1709252), closed. project_status: 42 solved, 44 partial.
+- P311 and P263: script ready (coord/gates_p311.py), waits for the comparison of the final paper (bc-ce29b9c8).
+- P218: new blinds for the statements F (p-dominant modes) and G (such modes exist for d = 1 and every eps != 0) of CONSTRUCTOR6.md from the two workers that had reconstructed Theorem D: bc-3ce22679, bc-3c9fa28d (final 20:30 UTC; save as P218/BLIND8.md, BLIND8-B.md).
+- P003, PCP version: partial result basis-rnp/PCP-PARTIAL.md in audit (bc-414f103e, 16:30); if valid, a short last section of the paper, prepared outside papers/ (bc-8e64abef, 18:30).
+- P047: comparison of the paper with the audited text by bc-5d40ea46 (16:30). P168: the same by bc-ca8eea7f (16:15).
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d
