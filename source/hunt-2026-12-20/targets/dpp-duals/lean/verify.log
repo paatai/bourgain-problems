@@ -1,0 +1,43 @@
+== 2026-12-22 09:52 UTC, Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== forbidden words in the sources (expected: none)
+== build
+ok Statement 13 s
+ok Weak 13 s
+ok Tree 31 s
+ok Big 15 s
+ok Theta 26 s
+ok Step 15 s
+ok Sum 25 s
+ok Duals 20 s
+'DPPDuals.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DPPDuals.negativeAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok Main 10 s
+ok StatementComplex 12 s
+'DPPDuals.theorem1C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DPPDuals.negativeAnswerC' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok Complex 17 s
+ok Sanity 12 s
+== leanchecker (one module per call)
+ok DPPDuals.Big
+ok DPPDuals.Complex
+ok DPPDuals.Duals
+ok DPPDuals.Main
+ok DPPDuals.Sanity
+ok DPPDuals.StatementComplex
+ok DPPDuals.Statement
+ok DPPDuals.Step
+ok DPPDuals.Sum
+ok DPPDuals.Theta
+ok DPPDuals.Tree
+ok DPPDuals.Weak
+== nanoda: the four main theorems with everything they depend on
+Checked 39013 declarations with no errors
+theorems and axioms seen by nanoda:
+theorem DPPDuals.theorem1 : DPPDuals.Theorem1 := _
+theorem DPPDuals.negativeAnswer : DPPDuals.NegativeAnswer := _
+theorem DPPDuals.theorem1C : DPPDuals.Theorem1C := _
+theorem DPPDuals.negativeAnswerC : DPPDuals.NegativeAnswerC := _
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+== all checks passed
