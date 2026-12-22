@@ -1,0 +1,25 @@
+(a) L=3: |U|=112, p=0.875000, min over all 128 theta: #pairs=96, #triples=10752 -> 3-fold constant <= 4 sqrt2: True
+(a) L=4: |U|=32256, p=0.984375, min over all 32768 theta: #pairs=31744, #triples=1024149504 -> 3-fold constant <= 4 sqrt2: True
+    pairings with p and q verified in integers: True
+(b)  L      N        t       N/t (2-fold constant >=)   p (sampled)
+     3      7      6.97      1.005                  0.8688   (median of max|S_x| = 5)
+     4     15     11.17      1.343                  0.9845   (median of max|S_x| = 9)
+     5     31     17.34      1.787                  0.9718   (median of max|S_x| = 13)
+     6     63     26.43      2.383                  0.9415   (median of max|S_x| = 21)
+     7    127     39.81      3.190                  0.9537   (median of max|S_x| = 31)
+     8    255     59.46      4.289                  0.9620   (median of max|S_x| = 47)
+     9    511     88.27      5.789                  0.9503   (median of max|S_x| = 73)
+    10   1023    130.45      7.842                  0.9520   (median of max|S_x| = 109)
+    11   2047    192.07     10.658                  0.9630   (median of max|S_x| = 161)
+    12   4095    281.92     14.526                  0.9600   (median of max|S_x| = 240)
+    16  proved lower bound N/t = 51.2   (RS constant <= 4 sqrt2 = 5.657 for every L)
+    20  proved lower bound N/t = 185.4   (RS constant <= 4 sqrt2 = 5.657 for every L)
+    30  proved lower bound N/t = 4919.8   (RS constant <= 4 sqrt2 = 5.657 for every L)
+    40  proved lower bound N/t = 137419.2   (RS constant <= 4 sqrt2 = 5.657 for every L)
+(c) Sidon constant of (f_n) alone, lower bound sqrt2 ((N+1) sqrt(m/3) - m) / (m t + N + 1), best m <= 2^(L/2):
+    L=10: m=8, Sidon constant of (f_n) >= 1.14
+    L=20: m=185, Sidon constant of (f_n) >= 5.56
+    L=30: m=4920, Sidon constant of (f_n) >= 28.64
+    L=40: m=137419, Sidon constant of (f_n) >= 151.34
+    L=60: m=115818062, Sidon constant of (f_n) >= 4393.52
+ALL CHECKS PASSED: True

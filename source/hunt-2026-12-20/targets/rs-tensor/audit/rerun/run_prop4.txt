@@ -1,0 +1,14 @@
+(c) N=2: min ratio ||F||_inf/(|a|+|b|) over random trials = 1.445  (claimed >= 1/6 = 0.167)
+(c) N=3: min ratio ||F||_inf/(|a|+|b|) over random trials = 1.544  (claimed >= 1/6 = 0.167)
+(c) N=4: min ratio ||F||_inf/(|a|+|b|) over random trials = 1.372  (claimed >= 1/6 = 0.167)
+(c) N=5: min ratio ||F||_inf/(|a|+|b|) over random trials = 1.419  (claimed >= 1/6 = 0.167)
+(c) N=6: min ratio ||F||_inf/(|a|+|b|) over random trials = 1.454  (claimed >= 1/6 = 0.167)
+(d) N=8: N / E||2 sum g_j cos(j x)||_inf ~ 0.96   (sqrt(N/log N) = 1.96)
+(d) N=32: N / E||2 sum g_j cos(j x)||_inf ~ 1.53   (sqrt(N/log N) = 3.04)
+(d) N=128: N / E||2 sum g_j cos(j x)||_inf ~ 2.51   (sqrt(N/log N) = 5.14)
+(d) N=512: N / E||2 sum g_j cos(j x)||_inf ~ 4.48   (sqrt(N/log N) = 9.06)
+(d) N=2048: N / E||2 sum g_j cos(j x)||_inf ~ 8.14   (sqrt(N/log N) = 16.39)
+
+real	0m46.053s
+user	3m31.121s
+sys	0m35.833s
