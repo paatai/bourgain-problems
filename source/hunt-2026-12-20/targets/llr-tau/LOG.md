@@ -99,6 +99,23 @@ Symbols: N -> m (size of the matrices of the group scheme), m -> M (denominators
 - CONSTRUCTOR.md: Section 14 added; pointers in lines 33, 112, 141, 836, 889, 891, 914, 1013; no line number changed.
 - scripts/quotecheck_tex.py now takes the file as an optional argument.
 
+## 22 December 2026, 12:13-12:48 UTC: final version of the paper after AUDIT-PAPER.md
+
+- Task: merge R1, R2, R4b, O1, O2, O4, O5, O7 into the version of 11:40 UTC, check the provenance facts, copy to papers/, write SHEET-TEXT.md.
+- R2 checked line by line in Salehi Golsefidy-Varjú, arXiv:1108.4900v3, Propositions 7, 16, 17, 20, 21 and Section 3.3, and in Super-approximation I,
+  arXiv:1602.00403v2, p. 12. I agree: the published proof of Proposition 17 has the gap, and the referee's repair is correct. Details: CONSTRUCTOR.md, 15.1.
+- My first idea for a different repair (Jordan's theorem) has a hole: the invariant line that it gives is not defined over a fixed local field.
+  A variant with the theorems of Minkowski and Schur works (CONSTRUCTOR.md, 15.2). Not in the paper.
+- Read at the cited places for R4b, O1, O2, O7: Breuillard (2015), pp. 3-4, Theorems 1.4, 5.1 and 7.2; Lubotzky-Meiri, Propositions 2.7 and 5.2;
+  Becker-Breuillard, arXiv:2512.15364v1, Theorem 1.3 and Section 1.5.3; Breuillard-Green-Tao, arXiv:1005.1881v1, Theorem 2.3; Pyber-Szabó,
+  arXiv:1005.1858v2, Theorem 4.
+- 12:36 Final version built and copied to papers/: 28 pages, no warnings, no overfull boxes, no undefined references; all pages viewed; 27 of 27
+  quotations OK. Compared with the version that the referee read: theorems, lemmas, propositions, proofs, displayed formulas and all 79 labels are
+  identical; among the numbered environments only Remarks 20 and 21 differ. All differences: next/CHANGES.md, next/changes.diff.
+- 12:41 SHEET-TEXT.md written and test-compiled with a copy of the sheet in /tmp. The sheet and the status files were not edited.
+- Direct argument without Proposition 7 of Salehi Golsefidy-Varjú written down: next/DIRECT-ESCAPE.md (one page, not audited, not in the paper).
+- CONSTRUCTOR.md: Section 15 appended. No other line changed.
+
 ## Literature check: what was searched
 
 OpenAlex lists of citing works (scripts/openalex_cites.py), 11 sources; see scripts/citing_lists.txt.

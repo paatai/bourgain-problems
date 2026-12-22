@@ -1,0 +1,59 @@
+old 05e0a43ae1ae0181aec0a777d773c1f4c9c195dfec9b9a95153e86f983a065da
+new d6baa9adf28ba45d4a53a4bbb0a0d24cf3098f9affe52e0b05d6d85fc71b1323
+
+theorem      old   2  new   2  identical   2  same order True
+proposition  old   3  new   3  identical   3  same order True
+lemma        old   8  new   8  identical   8  same order True
+proof        old  16  new  16  identical  16  same order True
+equation     old  22  new  22  identical  22  same order True
+align        old   0  new   0  identical   0  same order True
+quote        old   9  new   9  identical   9  same order True
+tabular      old   1  new   1  identical   1  same order True
+remark       old   8  new   8  identical   6  same order True
+             only in old: ['rem:example', 'rem:oldroute']
+             only in new: ['rem:example', 'rem:oldroute']
+
+labels       old 79  new 79  identical list: True
+bibliography old 22  new 35  added: ['AE12', 'BB25', 'BGS10', 'BGT11', 'EJZ10', 'Fe26', 'KN06', 'LM12', 'LZ03', 'PS16', 'SGS25', 'SGS26', 'Sa26']  removed: []
+cited without entry: []  entry without citation: []
+placeholders: []
+
+changed    \documentclass[11pt]{amsart}
+unchanged  \section{Introduction}
+unchanged  \subsection{The question}
+changed    \subsection{Results}
+changed    \subsection{What was known, and what is new}
+changed    \subsection{Outline of the proof}
+changed    \subsection{What is not covered}
+unchanged  \section{Results that we quote}
+unchanged  \subsection{Uniform expansion in \texorpdfstring{$\SL(2,p)$}{SL(2,p)}}
+changed    \subsection{Escape from subgroups}
+unchanged  \subsection{Approximate subgroups}
+unchanged  \subsection{Nori's theorems}
+unchanged  \subsection{Split group schemes}
+unchanged  \subsection{Varieties over finite fields}
+unchanged  \section{Expansion, sparse products and specializations}
+unchanged  \subsection{Averaging operators}
+changed    \subsection{Very sparse products}
+unchanged  \subsection{Subgroups of finite index}
+unchanged  \subsection{Existence of specializations}
+unchanged  \section{Subgroups of \texorpdfstring{$\SL(2,\C)$}{SL(2,C)}}
+unchanged  \section{A split model over \texorpdfstring{$\Z$}{Z}}
+unchanged  \subsection{Set-up}
+unchanged  \subsection{Homomorphisms from \texorpdfstring{$\SL_2$}{SL2}}
+unchanged  \subsection{The groups \texorpdfstring{$H_p$}{Hp}}
+unchanged  \subsection{Subgroups that do not contain \texorpdfstring{$H_p$}{Hp}}
+unchanged  \section{Reduction to a uniform gap}
+changed    \subsection{The coefficient ring and two reductions}
+unchanged  \subsection{From a uniform gap to a nested co-final family}
+unchanged  \section{Most specializations have a uniform gap}
+unchanged  \subsection{A criterion for a spectral gap}
+unchanged  \subsection{Step 1: a specialization to a number field}
+changed    \subsection{Step 2: exponentially small mass on hypersurfaces}
+unchanged  \subsection{Step 3: good specializations}
+unchanged  \subsection{Step 4: transfer to \texorpdfstring{$\cG(\Fp)$}{G(Fp)}}
+unchanged  \subsection{Step 5: conclusion}
+changed    \section{Proof of Theorem~\ref{thm:main} and remarks}
+changed    \section{Credit and earlier work}
+changed    \section*{Provenance}
+removed sections: []

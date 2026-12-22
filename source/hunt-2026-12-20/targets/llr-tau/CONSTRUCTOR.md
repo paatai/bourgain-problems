@@ -1401,3 +1401,57 @@ theorem and no proof changes. I read every source in this section at the cited p
 gap modulo all powers of one prime is open in general, but not for every such group. For groups with property (T) it is clear. For
 Γ_t = ⟨SL(2,Z), diag(t,t^{-1})⟩, with t mapped to a transcendental unit of Z_p, p large, it follows from the theorem of Bourgain and Gamburd for
 SL_2(Z/p^nZ) (C. R. 346 (2008), p. 620), because SL(2,Z) already maps onto SL(2,Z/p^nZ).
+
+---
+
+## 15. After AUDIT-PAPER.md: a gap in a quoted proof, and ways around it (22 December 2026, 12:48 UTC)
+
+The referee of the paper found no error in the proofs. He found that the published proof of [SGV], Proposition 7, which is used in Section 13.6
+(Step 1 of the paper, Claim 2), needs a small addition. I checked this line by line at the source (arXiv:1108.4900v3, pp. 17-19 and 24-29) and agree.
+The final version of the paper is papers/p217-long-lubotzky-reid-property-tau.tex, 28 pages; the changes are listed in next/CHANGES.md.
+
+### 15.1 The gap and the repair
+
+- *Where.* [SGV], Proposition 17, p. 19: "If H is not a normal subgroup, then, in the representation ∧^{dim h} Ad, [w] = ∧^{dim h} h ∈ W is H-invariant,
+  but it is not L-invariant." This is false if H^0 is normal and H is not: the line depends on H^0 only. Examples: a finite subgroup of SL_2 that is
+  not central (for the binary icosahedral group the statement of Proposition 17 with the list ρ_1 = Ad fails, because the group is irreducible on the Lie algebra); in a
+  product L_1 × L_2 also L_1 × F with F ⊂ L_2 finite and not central, so the restriction to infinite subgroups in [SG], p. 12, does not help.
+- *Repair (the referee's).* Let H^0 be normal. Some simple factor L_i is not contained in H, it commutes with H^0, and so H acts on Lie(L_i) through a finite
+  group. This representation is in the list of Proposition 17 (second half of the first case). All representations of the list are injective on the
+  free group Γ' of Proposition 20. Hence Γ' ∩ H is finite, so it is trivial. The proof of Proposition 7 uses only that few elements of Γ' of a given
+  length lie in ℒ_δ(H^♯) ⊂ H. So nothing else changes.
+- *Injectivity.* By the properties 1-4 of Proposition 21 there is ping-pong for each ρ_i: for a reduced word g_l...g_1 choose a letter h ≠ g_1^{-1}, g_l and a
+  point x ∈ K_h; then g_l...g_1 x ∈ K_{g_l}, and this set is disjoint from K_h. [SG], p. 12, states it: "For any i, ρ_i(Ω') freely generates a subgroup of ρ_i(Γ)".
+
+### 15.2 A repair of Proposition 17 itself (not in the paper)
+
+It is enough to have Proposition 17 for subgroups H that are Zariski closures of subgroups of 𝔾(ℚ), because ℒ_δ(H^♯) ⊂ Γ ⊂ 𝔾(ℚ). Let κ be a number field over which 𝔾
+splits, and let H^0 be normal, L_i ⊄ H. The image F_0 of H in GL(Lie L_i) is a finite subgroup of GL_N(κ), N = dim L_i. By Minkowski and Schur |F_0| ≤ B(N, κ). So
+F_0 has no irreducible κ-representation of dimension greater than B. Take an irreducible representation π_i of the adjoint group of L_i with dim π_i > B. It has a
+subspace W over κ that is invariant under H, 0 ≠ W ≠ π_i. The line ∧^{dim W} W in ∧^{dim W} π_i is defined over κ and invariant under H, but not under 𝔾. If the
+non-trivial irreducible components of all ∧^j π_i are added to the list, Proposition 17 is true for these H.
+
+*Jordan's theorem alone is not enough.* It gives an H-invariant line in a representation from a finite list over the algebraic closure only. The field of definition of
+the line depends on H, but the ping-pong in [SGV], Section 3.2, uses points of the projective space over one fixed local field K_i.
+
+### 15.3 Ways to avoid [SGV], Proposition 7
+
+1. *A quotation.* [BB25] = O. Becker, E. Breuillard, arXiv:2512.15364v1, Theorem 1.3 (preprint, not refereed), gives the bound for the mass of hypersurfaces (Step 2, formula (7.9) of
+   the paper) at once: 1 ∈ S_1 and S_1 generates a Zariski dense subgroup, so β ≥ 1/k. Steps 1 and 2 are then not needed. The paper says this at the end of Step 2.
+2. *Another quotation.* [Br15], Theorem 5.1: exponentially small mass on proper algebraic subgroups, uniformly in the subgroup. Published, but the proof refers to
+   an unpublished note.
+3. *A direct argument*, about one page: **next/DIRECT-ESCAPE.md** (all steps are written down, not audited, not in the paper). A uniform bound for all proper algebraic subgroups
+   follows from Furstenberg's lemma on projective spaces over local fields, and a dimension count passes from hypersurfaces to subgroups. It needs neither [SGV] nor a specialization to a number field.
+4. *[SG] for infinite subgroups is not a way out.* Its Proposition 22 is derived from [SGV], Propositions 17, 20 and 7, and its Theorem 21 quotes [SGV], Corollary 6. For infinite subgroups
+   there is the same gap (L_1 × F above), with the same repair.
+
+### 15.4 State of the gates
+
+| Text | Verdict |
+|---|---|
+| AUDIT-C.md: Theorem C, earlier version (without Section 13) | valid with minor fixes; "no gap in the constructor's own argument" |
+| AUDIT-AB.md: Theorems A and B, introduction, literature | A valid; B valid as a conditional statement |
+| BLIND.md | (A) reconstructed; (B) reconstructed, conditional on [BB26], Theorem 3.1. No reconstruction of Theorem C (Proposition 14 of the paper) |
+| AUDIT-PAPER.md: the whole paper | Theorem 1 valid; Theorem 2 valid with minor fixes; all fixes are in the final version |
+
+No human has checked the proof.

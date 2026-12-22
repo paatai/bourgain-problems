@@ -2,7 +2,14 @@
 
 22 December 2026, constructor worker (AI). The full write-up is CONSTRUCTOR.md (Section 13 replaces a part of Section 7). Status:
 SOLVED-CLAIM. AUDIT-C.md (Theorem C): valid with minor fixes; the fixes are made. AUDIT-AB.md (Theorems A and B): valid (B is conditional);
-the changes in the text are in CONSTRUCTOR.md, Section 14, and in the next version of the paper (next/). The report on the paper is open.
+the changes in the text are in CONSTRUCTOR.md, Section 14. AUDIT-PAPER.md (the whole paper): Theorem 1 valid, Theorem 2 valid with minor fixes; the
+fixes are made. BLIND.md: Theorem A reconstructed; Theorem B reconstructed, conditional on the preprint of Becker and Breuillard. There is no blind
+reconstruction of the proof of Theorem C, and no human has checked it.
+
+- Final version of the paper: papers/p217-long-lubotzky-reid-property-tau.tex and .pdf (28 pages). Changes since the version that was audited: next/CHANGES.md.
+- Texts for the sheet, project_status.yaml, the README and the list of results: SHEET-TEXT.md.
+- A gap in a quoted proof (Salehi Golsefidy-Varjú, Proposition 17), its repair, and ways around it: CONSTRUCTOR.md, Section 15, and
+  next/DIRECT-ESCAPE.md (not audited).
 
 ## Statement attacked
 

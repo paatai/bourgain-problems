@@ -7,7 +7,7 @@
 - sha256 of the pdf: `9b46bbe47cb3f5ebfce506a5cd478b77222ea3447036150f719978ac6b417af7`
 - sha256 of the tex: `05e0a43ae1ae0181aec0a777d773c1f4c9c195dfec9b9a95153e86f983a065da`
 
-Both files were still the same when I finished (12:09 UTC). All numbers of theorems, formulas and pages below refer to this pdf.
+Both files were still the same when I finished (12:09 UTC). All numbers of theorems, formulas and pages below refer to this pdf. Section 13 checks the final version of 12:36 UTC (28 pages), in which the fixes are made.
 
 **Order of reading.** I read the whole paper and its sources first, and I wrote down my verdict at 10:59 UTC (`audit-paper/own-verdict-before-comparison.md`). Only after that did I open CONSTRUCTOR.md, AUDIT-C.md, AUDIT-AB.md, BLIND.md and LOG.md. Section 8 compares. I read all proofs line by line seven times.
 
@@ -578,3 +578,125 @@ I do not accept "belongs to none of the known classes" for the group of Remark 2
 
 - **Theorem 1: VALID.** It rests on one deep theorem, which is published and refereed, and on standard facts.
 - **Theorem 2: VALID WITH MINOR FIXES.** The fixes are R1–R6 in Section 9. Only R2 concerns the mathematics: it adds a short argument that is missing in the published proof of a quoted theorem. No statement and no proof in the paper has to change.
+
+## 13. Final version
+
+Checked on 22 December 2026, 12:41–12:56 UTC, by the same referee. The paper and the sheet texts were still the same when I finished.
+
+**Object.** `papers/p217-long-lubotzky-reid-property-tau.tex` and `.pdf`, version of 12:36 UTC, 28 pages.
+
+- sha256 of the tex: `d6baa9adf28ba45d4a53a4bbb0a0d24cf3098f9affe52e0b05d6d85fc71b1323`
+- sha256 of the pdf: `ab4a9ae2864c070ec91f2c298f67bccfac470d08984c495c31f3d7495040167f`
+
+**Result.** All required fixes are made, and I found nothing new that is wrong. No required correction remains.
+
+| Statement | Verdict for the final version |
+|---|---|
+| Theorem 1 | **VALID** |
+| Theorem 2 | **VALID** (the fixes R1–R6 are in the paper) |
+
+The public sentence in Section 11 does not change.
+
+### 13.1 What changed since the refereed version
+
+I compared the two tex files word by word, and also by a program (`audit-paper/compare_versions.py`, output in `audit-paper/compare_versions-output.txt`).
+
+- **No statement and no proof has changed.** The 2 theorems, 3 propositions, 8 lemmas, 16 proofs, 22 numbered formulas, 9 long quotations, the table and all 79 labels are the same, character by character. Sections 4, 5, 6.2, 7.1, 7.2 and 7.4–7.6 are not changed at all.
+- Changed are the abstract, Sections 1.2–1.5, the note in Section 2.2, the remarks after Lemma 4, one sentence on earlier work in Section 6.1, the paragraph on earlier work at the end of Section 7.3, Remarks 20 and 21, Section 9, Provenance and the bibliography (13 new entries).
+- The tex file compiles without warnings and gives the text of the pdf. There is no placeholder and no missing reference. Every entry of the bibliography is cited.
+
+| Fix (Section 9) | Place in the final version | Done correctly |
+|---|---|---|
+| R1 (audits, blind reconstruction) | abstract, Provenance | yes |
+| R2 (gap in the proof of [SGV12, Proposition 17]) | note in Section 2.2, Remark 21 | yes; I compared the note once more with [SGV12, Sections 3.1–3.3] |
+| R3 (example) | Section 1.3, Remark 20 | yes |
+| R4 (credit) | Sections 1.3, 1.4, 3.2, 9 | yes |
+| R5 ([Lu12, Conjecture 2.25] is false as stated) | Section 1.5 | yes |
+| R6 (moduli p^n: "open in general") | Sections 1.2, 1.5 | yes |
+| O1–O7 (optional) | abstract, Sections 1.3, 6.1, 7.3, 9 | yes |
+
+The writer mostly used own words and added some sources. I compared the new sentences with the sources: [LLR08, p. 156], [BGS10], [Va12, Theorem 1], [EJZ10], [KN06], [Br15, pp. 3–4], [BG08b], [BG09], [LSG22, p. 4], [LZ03], [AE12], [Fe26], [BGGT15, Proposition 8.4], [SGS25], [SGS26], [Sa26], [LM12], [BB25], [BB26] and [Lu12]. They are right.
+
+### 13.2 Abstract, introduction and Provenance
+
+I read them once more in the final form. They are right.
+
+- **Audits and blind reconstruction.** The text agrees with AUDIT-C.md, AUDIT-AB.md, this report and BLIND.md. The abstract says that the blind reconstruction is complete for subgroups of SL(2,ℂ) and conditional on an unrefereed theorem in general. Provenance says that there is no blind reconstruction of the proof of Proposition 14. Both places say that no human has checked the proof. One phrase about the second audit could be more exact (F2 below).
+- **Preprints.** [AG25] and [BB26] are called preprints or unrefereed wherever the reader needs it: abstract, Section 1.3, Section 9, Provenance and bibliography. No proof uses them.
+- **Moduli p^n.** Sections 1.2 and 1.5 say that the paper does not use them, that it proves nothing about them for transcendental entries, and that the question is open in general. The two examples with a positive answer in Section 1.5 are right.
+
+### 13.3 Sheet texts
+
+`SHEET-TEXT.md`, version of 12:41 UTC, sha256 `f095033319bdb48c40ac6972cdb376fa5e88fb4d8da6a036a1f6a45f6f33b7a0`. I checked the blocks (a), (b) and (d) against the paper and the sources, and I compiled them in a copy of the sheet (4 pages, no errors). They are right, apart from the corrections S1–S3 below. I was not asked to check block (c).
+
+On the decision about the disk: the facts are stated correctly there. My audit is not a blind reconstruction of Proposition 14. So for general n the second condition of the rule in `project_status.yaml` is not met as the rule is written.
+
+### 13.4 Remaining corrections
+
+**Paper, required: none.**
+
+**Paper, optional: F1 and F2.** Every old text occurs exactly once.
+
+**F1** (Section 1.2, first paragraph after Theorem 2, p. 2). The paper neither cites nor explains the collection. Old text:
+
+```latex
+The approach through the moduli $p^n$, which is part of this question as it is recorded in the Bourgain problem collection, is not used here,
+```
+
+New text:
+
+```latex
+The approach through the moduli $p^n$ that Bourgain and Gamburd suggested is not used here,
+```
+
+**F2** (Provenance, second paragraph, p. 27). The second auditor checked the proof in the working notes. Of the paper this auditor read the introduction, the remarks, the credits and the references, but not the proofs. Old text:
+
+```latex
+The second audit concerned the proof of Theorem~\ref{thm:sl2}, the introduction and the literature, and it found no error in the proof.
+```
+
+New text:
+
+```latex
+The second audit concerned the proof of Theorem~\ref{thm:sl2} in our working notes, and the introduction, the remarks and the references of this paper. It found no error in the proof.
+```
+
+**Sheet texts: S1 and S2 recommended, S3 optional. Block (d): none.**
+
+**S1** (block (a), "What was known"). The paper now credits Breuillard for this. Old text:
+
+```latex
+(Long, Lubotzky and Reid 2008 for \(SL(2,\C)\); M.~Conder,
+```
+
+New text:
+
+```latex
+(Long, Lubotzky and Reid 2008 for \(SL(2,\C)\); E.~Breuillard 2015, for a subgroup of finite index; M.~Conder,
+```
+
+**S2** (block (b)). The section "Our progress" contains the theorem and the idea, not the proof, and a reader of this paragraph alone should see the status. Old text:
+
+```latex
+The section ``Our progress'' contains a proof for all these groups.
+```
+
+New text:
+
+```latex
+The section ``Our progress'' reports a proof for all these groups; it was generated by AI, it is not refereed, and no human has checked it.
+```
+
+**S3** (block (a), last paragraph, same reason as F2). Old text:
+
+```latex
+the second the proof for \(SL(2,\C)\), the introduction and the literature, the third the whole paper.
+```
+
+New text:
+
+```latex
+the second the proof for \(SL(2,\C)\) in the working notes, the introduction and the literature, the third the whole paper.
+```
+
+I tried all five replacements in copies. The paper still has 28 pages and the sheet 4 pages, without new warnings. If exactly F1 and F2 are made, the sha256 of the tex is `c69239e8816120119c2721ea3d3833b3809f606d370c456092618f0937716228`. If exactly S1–S3 are made, the sha256 of SHEET-TEXT.md is `fdccf9577e65a8673c8c6285252b15208437b8d32e6784fbdfbb5a75b22dae0c`. My verdict holds for these files too.

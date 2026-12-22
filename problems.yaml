@@ -2511,12 +2511,23 @@ problems:
   solution: ''
 - id: P217
   title: Long–Lubotzky–Reid conjecture
-  area: Banach spaces and functional analysis
+  area: Combinatorics, Boolean analysis, and theoretical computer science
   year: 2008
   paper: Bourgain–Gamburd, C. R. Math. Acad. Sci. Paris 346 (2008)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'full proof, passed hostile audits; the blind reconstruction is complete for
+    subgroups of SL(2,C) and conditional for the general case: a proof of the conjecture of Long,
+    Lubotzky and Reid, in the stronger form with a nested family. Every finitely generated subgroup
+    Gamma of GL(n,C) with semisimple Zariski closure, connected or not, has a decreasing sequence of
+    normal subgroups N_j of finite index with trivial intersection such that the Cayley graphs of the
+    quotients Gamma/N_j are a family of expanders (property tau). The N_j are the common kernels of
+    reductions modulo different primes p_1, ..., p_j from a very sparse sequence. The approach of
+    Bourgain and Gamburd through the moduli p^n is not used, and for transcendental entries nothing is
+    proved about it. Known before: entries in a number field (Bourgain-Gamburd, Salehi
+    Golsefidy-Varju, Salehi Golsefidy) and some other classes; for connected and simply connected
+    closures the main step of the general case is due to Avni and Gelander (preprint,
+    arXiv:2510.03492). Property tau for all congruence subgroups stays open'
   slug: long-lubotzky-reid-conjecture
   pdf: problems/p217-long-lubotzky-reid-conjecture/problem.pdf
   solution: ''
