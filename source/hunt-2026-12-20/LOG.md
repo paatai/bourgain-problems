@@ -1215,3 +1215,7 @@
   platform stopped, the repairs that stay undone and the sources that could not be read. `STATE.md`: new block (21:55
   UTC). The coordinator finished the reading of the second P185 paper (Sections 2 to 7): every step was derived again,
   no error.
+- 2026-12-22 13:41 PT: The coordinator read the proof of the characterization of S_3 in the P128 paper (Sections 2 to
+  4 and 8 to 10) and derived every step again: reduction and duality, the kernels k_W, the dyadic decomposition, the
+  Lipschitz function on L^1(G), the choice of the grid, the four classes, the compactness lemma, the geometric form.
+  No error. One sentence in the Provenance says so. The theorem is still not reconstructed from its statement.
