@@ -269,7 +269,9 @@ problems:
   paper: Bourgain, Stud. Math. 75 (1983)
   status: UNCLEAR
   status_label: UNCLEAR
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is no, since
+    alpha(n) >= c delta_1 log n for all large n (short argument); the exact order of growth of alpha(n)
+    is open'
   slug: n-constant-h-grothendieck-space-thm
   pdf: problems/p022-n-constant-h-grothendieck-space-thm/problem.pdf
   solution: ''
@@ -319,7 +321,8 @@ problems:
   paper: Bourgain, Acta Math. 152 (1984)
   status: UNCLEAR
   status_label: UNCLEAR
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is yes, up to an
+    absolute constant; the analogue with the maximum over signs in place of the average is open'
   slug: min-norm-lifting-l1-h10-preserve-rademacher-mean
   pdf: problems/p026-min-norm-lifting-l1-h10-preserve-rademacher-mean/problem.pdf
   solution: ''
@@ -2404,7 +2407,9 @@ problems:
   paper: Bourgain–Brezis, JEMS 9 (2007)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is yes for all
+    0 < s < n; our part is the case of non-integer s with 2 < p <= n - l, the other cases were known,
+    in part only from unrefereed preprints of 2026'
   slug: bb-jems-open-problem-bounded-primitives-critical
   pdf: problems/p210-bb-jems-open-problem-bounded-primitives-critical/problem.pdf
   solution: ''
@@ -4218,7 +4223,9 @@ problems:
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is no for every
+    gamma < 1, for real and for complex scalars, by a construction of L. Eriksson; the variant with
+    constants that depend on the space is open for general spaces of finite cotype'
   slug: e2-strongelton-partition-problem-bl-problem
   pdf: problems/p371-e2-strongelton-partition-problem-bl-problem/problem.pdf
   solution: ''

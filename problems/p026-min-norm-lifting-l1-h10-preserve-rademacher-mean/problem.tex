@@ -36,8 +36,8 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} as ZA-022 (b). Link: as ZA-022 (b)
-\paragraph{Location.} end of \S{}3
+\paragraph{Paper.} J. Bourgain, "New Banach space properties of the disc algebra and $H^\infty$", Acta Math. 152 (1984), 1--48.
+\paragraph{Location.} Remark (2) after Corollary 4.4, end of \S{}4 (p. 40)
 \paragraph{Year.} 1984.
 \paragraph{How the text was read.} journal text (OCR via the DOI)
 \paragraph{Catalog heading.} Bourgain, J., "New Banach space properties of the disc algebra and $H^{\infty}$", Acta Math. 152, 1-48 (1984) (zbMATH 0574.46039)
@@ -51,29 +51,49 @@
 
 \subsection{Restatement}
 The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
-\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Definitions.} Let \(\Pi\) be the circle with normalized Haar measure, \(H^1_0=\{f\in L^1(\Pi):\hat f(n)=0\text{ for }n\le0\}\), and \(q:L^1(\Pi)\to L^1(\Pi)/H^1_0\) the quotient map. For each \(x\in L^1/H^1_0\) there is a unique \(f\in L^1\) with \(q(f)=x\) and \(\|f\|_1=\|x\|\). The map \(x\mapsto\sigma(x)=f\) is the minimum-norm lifting (p.~3 of the paper). The Rademacher mean of a finite sequence \((x_m)\) is \(\int\|\sum\varepsilon_mx_m\|\,d\varepsilon\), the average over random signs \(\varepsilon_m=\pm1\).
+
+The remark says that for \(x_1,\dots,x_n\in L^1/H^1_0\) there are \(f_m\in L^1\) with \(q(f_m)=x_m\) and
+\[\int\Big\|\sum_m\varepsilon_mf_m\Big\|_1d\varepsilon\le C\int\Big\|\sum_m\varepsilon_mx_m\Big\|\,d\varepsilon.\]
+These \(f_m\) may depend on the whole sequence. The question is whether the same holds for \(f_m=\sigma(x_m)\), with an absolute constant \(C\). The reverse inequality always holds with constant 1. A constant \(C>1\) is needed: for \(x_1=q(1)\) and \(x_2=q(\bar z)\) the two averages are \(4/\pi\) and \(5/4\).
 \paragraph{Question.}
 \begin{question}
 Does the minimum-norm lifting from $L^1/H^1_0$ preserve Rademacher means?
 \end{question}
-The catalog's one-line summary of the same question is: Does the minimum-norm lifting from $L^1/H^1_0$ preserve Rademacher means?.
+The catalog's one-line summary of the same question is: Does the minimum-norm lifting from $L^1/H^1_0$ preserve Rademacher means?
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}.
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}; evidence updated on 22~December 2026.
 
 Pointer in the status table: Bourgain, Acta Math. 152 (1984).
 
 \paragraph{Evidence}
 \begin{itemize}
-\item Acta Math. 152 (1984): "Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means."
-\item The goal behind the question (cotype 2 of L$^{1}$/H$^{1}${}$_{0}$, liftings with Rademacher control) was reached by other routes: Acta 152, and Pisier, Michigan Math. J. 39 (1992) 475--484 (math/9201228, Zbl 0787.47021).
-\item The minimum-norm question itself was never revisited.
+\item Acta Math. 152 (1984), p.~40: "Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means."
+\item A special case is Corollary 4.4 of the same paper (p.~39): to each \(\delta>0\) corresponds \(\delta_1>0\) such that if \(\int\|\sum\varepsilon_mc_m\sigma(x_m)\|_1d\varepsilon\ge\delta\sum|c_m|\|x_m\|\) for all \((c_m)\), then \(\int\|\sum\varepsilon_mc_mx_m\|\,d\varepsilon\ge\delta_1\sum|c_m|\|x_m\|\) for all \((c_m)\).
+\item The goal behind the question (cotype 2 of $L^1/H^1_0$, liftings with Rademacher control) was reached by other routes: Acta 152; J. Bourgain, W. J. Davis, Trans. Amer. Math. Soc. 294 (1986) 501--515, proof of Theorem 2.1, with an explicit lifting that depends on the whole sequence; and Pisier, Michigan Math. J. 39 (1992) 475--484 (math/9201228, Zbl 0787.47021).
+\item We found no later work on the minimum-norm question itself (search up to 22~December 2026). The full text of J. Bourgain, "Some consequences of Pisier's approach to interpolation", Israel J. Math. 77 (1992) 165--185, was not available to us.
 \end{itemize}
 \paragraph{What remains}
-the literal question about the (nonlinear) minimum-norm lifting.
+in the literature: the question about the (nonlinear) minimum-norm lifting. It is answered in the next section.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+The answer is yes, up to an absolute constant.
+
+\emph{Theorem.} There is an absolute constant \(C\) such that for every \(n\) and all \(x_1,\dots,x_n\in L^1/H^1_0\)
+\[\int\Big\|\sum_{m=1}^n\varepsilon_m\sigma(x_m)\Big\|_1d\varepsilon\le C\int\Big\|\sum_{m=1}^n\varepsilon_mx_m\Big\|\,d\varepsilon .\]
+More precisely, up to an absolute constant the minimal lifts have the smallest square function among all lifts: if \(f_m=\sigma(x_m)\) and \(q(g_m)=x_m\), then \(\int(\sum|f_m|^2)^{1/2}\le K\int(\sum|g_m|^2)^{1/2}\) with an absolute constant \(K\).
+
+\emph{Idea of the proof.} For a minimal lift \(f_m\) there is \(u_m\in H^\infty\) with \(|u_m|\le1\) and \(u_mf_m=|f_m|\). This reduces the theorem to the inequality
+\[\int|h|\le K'\int\operatorname{dist}(h,\R_+^n)\qquad\text{for } h=(h_1,\dots,h_n),\ h_j\in H^1_0,\]
+with the Euclidean norm and distance on \(\C^n\) and a constant \(K'\) that does not depend on \(n\). It is proved with an explicit plurisubharmonic function on \(\C^n\), and one can take \(K'=34+24\sqrt2\) and \(K=K'+1\). Good lifts \(g_m\) that depend on the whole sequence exist by the theorem of Bourgain stated in the same remark. The inequality has an equivalent form for Toeplitz operators: \(\sum_kT_{e_k}^2\ge c\,I\) on \(H^2\) for all \(e_k\ge0\) with \(\sum_ke_k^2=1\), where \(c>0\) does not depend on the number of the functions \(e_k\).
+
+\emph{Credit.} Good lifts that depend on the whole sequence: Bourgain (1984), with other proofs by Bourgain and Davis (1986) and Pisier (1992). The case of Rademacher \(\ell^1\)-sequences for \(\sigma\): Bourgain, Corollary 4.4. Inequalities for analytic functions through plurisubharmonic minorants: B. Hollenbeck, N. J. Kalton, I. E. Verbitsky, Studia Math. 157 (2003) 237--278. A related scalar inequality for Hardy martingales: Bourgain, Trans. Amer. Math. Soc. 278 (1983) 689--702, Proposition 10. We did not find the inequality for \(\operatorname{dist}(h,\R_+^n)\), the comparison of square functions, or the answer to the question in the literature; experts have not been asked.
+
+\emph{What stays open.} Nothing of the question in this reading. For the lifting \(\sigma\), the analogue with the maximum over signs in place of the average is open (for lifts that depend on the whole sequence it is Theorem 0.2 of Bourgain's paper, p.~5). The best constants are not known.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

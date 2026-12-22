@@ -94,11 +94,15 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: cataloger sources only (classical, settled).
 
 ### P003 RNP determined by subspaces with a Schauder basis? (ZA-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: the sentence on the 1997 paper of López and Mena and the credit for the FDD version were
+  wrong on the sheet and are corrected; Girardi–Johnson (1995) with the theorem of Wessel is added. The question stays
+  open.
 - Evidence:
   - G. López Pérez, J. A. Soler Arias, "Weak-star point of continuity property and Schauder bases", Studia Math. 219 (2013) 225–236, arXiv:1309.3862: "It is a well known open problem [1] if PCP (resp. RNP) is determined by subspaces with a Schauder basis."
   - Partial results there: Cor. 2.10 shows w*-PCP is determined by subspaces with a basis inside duals of separable spaces. Cor. 2.11: "Let X be a separable Banach space. Then X* has RNP if, and only if, every subspace of X* with a Schauder basis has w*-PCP."
-  - López-Pérez–Mena-Jurado, Rocky Mountain J. Math. 27 (1997) 1177–1185 (DOI 10.1216/rmjm/1181071867): PCP is determined by subspaces with a shrinking FDD. The abstract says "it is unknown if RNP (PCP) is determined by subspaces with a Schauder basis".
-- What remains: the general question, i.e. whether a space failing RNP contains a subspace with a basis failing RNP. It is open even for PCP. It is known for FDDs (Bourgain–Rosenthal) and in separable dual settings (above).
+  - G. López, J. F. Mena, Rocky Mountain J. Math. 27 (1997) 1177–1185 (DOI 10.1216/rmjm/1181071867), Corollary 5: if X has a shrinking FDD and every subspace of X with a shrinking Schauder basis has the PCP, then X has the PCP. For spaces not containing ℓ¹ the PCP is determined by subspaces with a basis (Ghoussoub–Maurey, J. Funct. Anal. 78 (1988), Theorem IV.6, as quoted there). P. 1178: "it is unknown if RNP (PCP) is determined by subspaces with a Schauder basis".
+  - M. Girardi, W. B. Johnson, Canad. Math. Bull. 38 (1995) 207–214 (arXiv:math/9302204 is a shorter version): a space that fails the complete continuity property (CCP) has a subspace with a basis that fails the RNP (Wessel, as quoted there). Proposition 5: a Banach lattice, or a space containing the ℓ_∞^n uniformly, that fails the PCP has a subspace with a basis that fails the PCP. The general question is called open there (p. 207).
+- What remains: the general question, i.e. whether a space failing RNP contains a subspace with a basis failing RNP. It is open even for PCP. It is known with FDDs in place of bases (RNP: Theorem 2 of the paper of the question; PCP: Bourgain 1979, as quoted by Girardi–Johnson) and in the dual settings above. A counterexample must have the CCP.
 - Searches done:
   - zbMATH: `ab:"Radon-Nikodym" & ab:basis & ab:subspace` (15 hits).
   - arXiv: RNP + (Schauder basis | basic sequence | FDD) (1 relevant hit).
@@ -189,19 +193,29 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 1.
 
 ### P022 Can α(n) be replaced by a constant in Theorem 3 of "H∞ is a Grothendieck space"? (ZA-020) -- STATUS: UNCLEAR
+- Update of 22 December 2026: answered in the negative by this project (verified: passed hostile audit and blind
+  reconstruction; no human referee). α(n) ≥ c δ₁ log n for all large n, with an absolute constant c > 0; the examples
+  are the normalized indicator functions of n equal arcs. The argument is short and uses a localized form of the
+  classical L log L theorem of M. Riesz and Zygmund. The order of growth of the best α(n) stays open. See the sheet
+  and papers/p022-h-infinity-grothendieck-alpha.pdf.
 - Evidence:
   - Source: J. Bourgain, "H∞ is a Grothendieck space", Studia Math. 75 (1983), Zbl 0533.46035.
   - Acta Math. 152 (1984), Thm 4.1, gives a related selection theorem of a different shape. It assumes ‖q(f_m)‖ > (1−δ²)‖f_m‖ plus a disjoint-mass condition and produces g_m with Σ|g_m| ≤ 1, ⟨f_m, g_m⟩ = δ₁‖f_m‖. That does not settle whether α(n) can be a constant.
-- What remains: the question as asked. No source addresses it.
+  - No answer was found in print. P. Wojtaszczyk, "Banach Spaces for Analysts" (Cambridge Univ. Press, 1991), could not be checked.
+- What remains: in the literature, the question as asked; no source that addresses it was found. After the result of this project (see the note above): the order of growth of the best α(n).
 - Searches done: OpenAlex citers of the Studia 75 paper (58 works, titles screened, none relevant); zbMATH review; Acta 152 full text.
 - Attackability: 2. Precise, but it needs the original Theorem 3 context.
 
 ### P026 Does the minimum-norm lifting from L¹/H¹₀ preserve Rademacher means? (ZA-028) -- STATUS: UNCLEAR
+- Update of 22 December 2026: answered by this project: yes, up to an absolute constant (verified: passed hostile
+  audit and blind reconstruction; no human referee). More precisely, up to a constant the minimal lifts have the
+  smallest square function among all lifts. The question stands in Remark (2) after Corollary 4.4, at the end of §4
+  (p. 40), not at the end of §3. The analogue with the maximum over signs stays open. See the sheet.
 - Evidence:
   - Acta Math. 152 (1984): "Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means."
   - The goal behind the question (cotype 2 of L¹/H¹₀, liftings with Rademacher control) was reached by other routes: Acta 152, and Pisier, Michigan Math. J. 39 (1992) 475–484 (math/9201228, Zbl 0787.47021).
-  - The minimum-norm question itself was never revisited.
-- What remains: the literal question about the (nonlinear) minimum-norm lifting.
+  - No later work on the minimum-norm question itself was found.
+- What remains: in the literature, the literal question about the (nonlinear) minimum-norm lifting; answered by this project, see the note above.
 - Searches done: Acta 152 full text; Pisier math/9201228 full text; zbMATH/OpenAlex search for "minimum norm lifting" (nothing).
 - Attackability: 2. Precise, but possibly "no" by an explicit example in L¹/H¹₀. Low motivation since the goal is reached otherwise.
 
@@ -250,11 +264,15 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: cataloger sources.
 
 ### P035 DPP of biduals / weak completeness of duals of ball/polydisc algebras and smooth-function spaces (ZA-030) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: Problem 18 of González and Kania is about the bidual E_n^{**} (the stars were lost on
+  the sheet) and about the Grothendieck property, which is independent of the Dunford–Pettis property. Its negative
+  answer (15 to 21 December 2026, unrefereed) is added. The Dunford–Pettis property of the biduals stays open.
 - Evidence:
   - Weak completeness of duals is settled. González–Kania, arXiv:2102.03838 (Japan. J. Math. 2021): "In [18], Bourgain proved that for every n ∈ N the dual space of E_n is weakly sequentially complete." Here E_n = C¹([0,1]^n). Saccone (Studia Math. 114 (1995)) treats the ball/polydisc algebras.
-  - DPP of the biduals is not settled. González–Kania pose "Problem 18. Let n ⩾ 2. Is E_n^{**} a Grothendieck space?"
+  - DPP of the biduals: no proof and no counterexample was found. S. F. Saccone, MSRI Publ. 33 (1998), p. 146: "It is not currently known whether H^∞(B_n) has the Dunford–Pettis property or the Pełczyński property when n > 1."
+  - The Grothendieck property is another question, independent of the DPP. González–Kania pose "Problem 18. Let n ⩾ 2. Is E_n^{**} a Grothendieck space?" The answer is no, in unrefereed sources: E_n^{**} is mapped onto W^{1,∞}([0,1]^n), and Lipschitz spaces over sets that contain a square are mapped onto c_0 (S. Hamad, hexagon:2612.02454, 15 December 2026, AI-generated); a refutation for n = 2 checked by Lean is recorded at https://lefttosolve.com/p/mo-319944 (21 December 2026, review by people pending).
   - Kazaniecki–Tselishchev–Wojciechowski, "Schur property for jump parts of gradient measures", arXiv:2307.08396v2 (2024), work on DPP of W^{1,1}: DPP of SBV ⇔ DPP of W^{1,1}, "establishing Dunford–Pettis property (or its absence), which is our ultimate goal".
-- What remains: DPP of the biduals; DPP of W^{1,1}(ℝ^n), n ≥ 2; the Grothendieck property of E_n**.
+- What remains: DPP of the biduals; DPP of W^{1,1}(ℝ^n), n ≥ 2.
 - Searches done: arXiv `Dunford-Pettis AND (Sobolev OR C^1 OR ball algebra)`; OpenAlex citers of Bourgain's Studia 77 paper; zbMATH.
 - Most recent source confirming openness: KTW arXiv:2307.08396v2 (2024), quote above.
 - Attackability: 2.
@@ -312,8 +330,11 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: cataloger source.
 
 ### P047 Cotype, or even finite cotype, of A(D²)* (ZA-039) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Bourgain asked the same two questions in Trans. Amer. Math. Soc. 286 (1984), Section 6,
+  Problem 1; the partial result given there is added. The question stays open.
 - Evidence:
   - J. Bourgain, Israel J. Math. 48 (1984) shows A(D²)* is not finitely representable in A(D)*. The cotype question is left open.
+  - J. Bourgain, Trans. Amer. Math. Soc. 286 (1984) 313–337, Section 6, Problem 1 (p. 333), asks the same two questions. Partial result there (Corollary 5.2, p. 330, and the text after Problem 1): the cotype 2 inequality holds for the elements Σ x_α ⊗ y_α with x_α in A(D)* and y_α in a fixed reflexive subspace of A(D)*, with a constant that depends on this subspace.
   - No later paper addresses the cotype of duals of polydisc algebras.
 - What remains: the question.
 - Searches done: zbMATH `bidisc|polydisc & cotype` (84 hits screened, nothing relevant); arXiv polydisc algebra dual cotype (27 irrelevant hits).
@@ -616,11 +637,17 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 4. A negative answer is claimed and needs auditing; the variant is precise.
 
 ### P371 "Strong Elton" partition problem (AX3-009, E2-StrongElton) -- STATUS: STILL OPEN
+- Update of 22 December 2026: answered in the negative by this project for every γ < 1, for real and for complex
+  scalars (verified: passed hostile audit and blind reconstruction; the statement is also checked in Lean 4; no human
+  referee). The construction is due to L. Eriksson, who introduced it for Problem 10.4. For real scalars his published
+  systems already give the negative answer by a short argument, so this answer should be credited to him. For γ = 1
+  the answer is trivially yes. See the sheet.
 - Copied from the deep status `targets/sidon-union/STATUS.md` (row E2-StrongElton and §3).
 - Evidence:
   - Bourgain–Lewko (2017), Problem 10.5. No literature beyond BL.
   - [WORKER-CLAIM, elementary] A positive answer to 10.5 implies a positive answer to 10.4, so any counterexample to 10.4 refutes 10.5. The deep status calls 10.5 "the 'easier to refute' of the two".
-- What remains: the problem.
+  - G. Pisier, J. Fourier Anal. Appl. 25 (2019) 995–1007 (arXiv:1704.02969), problem after Remark 6, proposes a type of construction against 10.4. L. Eriksson, AIRR working paper ARR-2026-2BW50K12FP9PRBJT (15 December 2026, AI-assisted, unrefereed), gives such a construction and mentions a manuscript on 10.5; no public version of that manuscript was found.
+- What remains: in the literature, a public proof of the answer; see the note above for the result of this project. Open: constants that depend on the space, for general spaces of finite cotype.
 - Searches done: see the deep status.
 - Most recent source confirming openness: Bourgain–Lewko (2017). No later mention found (deep status).
 - Attackability: 3. The deep status estimates a counterexample via Pisier's route at ≤ 10% within 40 h (for 10.4).

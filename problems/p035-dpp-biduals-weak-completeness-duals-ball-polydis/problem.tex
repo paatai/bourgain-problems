@@ -59,18 +59,20 @@ DPP of the biduals, and weak completeness of the duals, of ball/polydisc algebra
 The catalog's one-line summary of the same question is: DPP of the biduals, and weak completeness of the duals, of ball/polydisc algebras and smooth-function spaces.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence corrected on 22~December 2026.
 
 Pointer in the status table: Gonz{\'{a}}lez--Kania, arXiv:2102.03838; Saccone, Studia 114 (1995).
 
 \paragraph{Evidence}
 \begin{itemize}
 \item Weak completeness of duals is settled. Gonz{\'{a}}lez--Kania, arXiv:2102.03838 (Japan. J. Math. 2021): "In [18], Bourgain proved that for every n $\in{}$ N the dual space of E$_{n}$ is weakly sequentially complete." Here E$_{n}$ = C$^{1}$([0,1]$^{n}$). Saccone (Studia Math. 114 (1995)) treats the ball/polydisc algebras.
-\item DPP of the biduals is not settled. Gonz{\'{a}}lez--Kania pose "Problem 18. Let n $\geqslant{}$ 2. Is E$_{n}${}$^{}$ a Grothendieck space?"
+\item DPP of the biduals: no proof and no counterexample was found. A closely related question is stated as open by S. F. Saccone, "Tight uniform algebras", in: Holomorphic Spaces, MSRI Publ. 33 (1998), p.~146: "It is not currently known whether \(H^\infty(B_n)\) has the Dunford--Pettis property or the Pe{\l}czy{\'{n}}ski property when \(n>1\)."
+\item \emph{The Grothendieck property of the biduals is another question, and its answer is no} (unrefereed sources). Gonz{\'{a}}lez and Kania ask in Problem 18 of the paper above: "Let \(n\ge2\). Is \(E_n^{**}\) a Grothendieck space?" (A space \(X\) is a Grothendieck space if every weak*-convergent sequence in \(X^*\) converges weakly.) This property and the Dunford--Pettis property are independent: \(\ell^2\) has only the first, \(c_0\) has only the second. So Problem 18 is no evidence for or against the DPP.
+The answer to Problem 18 is negative for every \(n\ge2\). The space \(E_n^{**}\) is mapped onto \(W^{1,\infty}([0,1]^n)\), the space of Lipschitz functions on the cube, and Lipschitz spaces over sets that contain a square are mapped onto \(c_0\), which is not a Grothendieck space. The second step is Corollary 3.1 of S. Hamad, "The Grothendieck property of Lipschitz spaces over normed spaces", hexagon:2612.02454v1 (15 December 2026; unrefereed, AI-generated). The refutation for \(n=2\) is also recorded, checked by Lean, as problem mo-319944 at \url{https://lefttosolve.com/p/mo-319944} (21 December 2026; the review of the formal statement and of its novelty by people was still pending on 22 December). We checked the proof; it also works for \(C^k([0,1]^n)\) with \(k\ge1\) and \(n\ge2\). The DPP of the biduals is not affected and stays open.
 \item Kazaniecki--Tselishchev--Wojciechowski, "Schur property for jump parts of gradient measures", arXiv:2307.08396v2 (2024), work on DPP of W$^{1,1}$: DPP of SBV $\Leftrightarrow{}$ DPP of W$^{1,1}$, "establishing Dunford--Pettis property (or its absence), which is our ultimate goal".
 \end{itemize}
 \paragraph{What remains}
-DPP of the biduals; DPP of W$^{1,1}$($\mathbb{R}${}$^{n}$), n $\ge{}$ 2; the Grothendieck property of E$_{n}$.
+DPP of the biduals; DPP of W$^{1,1}$($\mathbb{R}${}$^{n}$), n $\ge{}$ 2. The Grothendieck property of \(E_n^{**}\) (Problem 18 of Gonz{\'{a}}lez and Kania) was also listed here; it is answered above, in unrefereed sources.
 \paragraph{Most recent source confirming openness}
 KTW arXiv:2307.08396v2 (2024), quote above.
 

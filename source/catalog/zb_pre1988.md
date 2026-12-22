@@ -364,7 +364,7 @@ The table lists 51 zbMATH records read in full and 4 related preprints. Secondar
 
 ### ZA-028  Does the minimum-norm lifting from $L^1/H^1_0$ preserve Rademacher means?
 - Paper: as ZA-022 (b). Link: as ZA-022 (b)
-- Location: end of §3
+- Location: Remark (2) after Corollary 4.4, end of §4 (p. 40)
 - Quote: "Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means."
 - Type: question (implicit wording)
 - Area: Banach spaces / Hardy spaces
