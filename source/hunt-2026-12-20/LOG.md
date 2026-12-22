@@ -496,3 +496,26 @@
   blind reconstructions of P372 (Theorem 1 and Theorem 5) on fresh VMs; literature sweeps X1 (new sources since 19
   December), X2 and X3 (forward citations); second readers for P286+P287, P225, P161 (with audit) and P256+P363;
   constructors for P026, P027, P370 and the general case of P371. Ids in STATE.md.
+- 2026-12-21 22:02 PT: Extension, second round (21 Dec 21:20-22:05 PT). - P022 (Studia 1983, remark 3: may alpha(n) be
+  a constant in Theorem 3?): claimed negative answer in targets/h-infinity-alpha/CONSTRUCTOR.md. Quoted from the
+  archived scan (pp. 193-195, 214-215). Example: indicators of n arcs of length 1/n; key inequality log n * int_I Re h
+  <= C int |h| for h in H^infty with Re h >= 0 (test against -log(1 - r z)). Hence alpha(n) >= c delta_1 log n.
+  Hostile audit bc-40a630ae and blind reconstruction (cloud) bc-b504fc0a launched. - P372: hostile audit bc-ad048b5b
+  finished (Theorem 1 VALID WITH MINOR FIXES F1, F3, F4; Theorem 5 VALID, wording F2); both blind reconstructions
+  RECONSTRUCTED (bc-d6cdeb88 for Theorem 1 with K = 32 alpha^4 C^3; bc-1d6fc657 for Theorem 5), saved as BLIND-thm1.md
+  and BLIND-thm5.md. Both gates passed. - P371 (L_1 case) audit bc-8deab0d7: VALID WITH MINOR FIXES, a modest special
+  case assembled from Dor, Rosenthal and the Bourgain-Ball matrix splitting. The P371 worker then found a claimed
+  negative answer to BL 10.4 (P370) by L. Eriksson (AIRR ARR-2026-2BW50K12FP9PRBJT, 15 Dec 2026) and writes a negative
+  answer to 10.5 (P371) for every gamma < 1. - P370: the constructor is now hostile auditor of Eriksson's P370 paper.
+  X5 (bc-56b5bb69) lists his records up to 18 December and compares his P372 paper (ARR-2026-7PS6KN0T34826TC6) with
+  ours. - P028 audit bc-03cf74b8: Theorem K VALID (the sheet's Key Lemma KL is false: explicit quasi-independent
+  sign-shattered sets with D log D elements); Theorems 1 and 3 valid with attribution fixes. The auditor now audits
+  Eriksson's claimed full converse (ARR-2026-4ZYPFCET0B93P83H). - P161: second reader with audit bc-88ba0a54,
+  CONFIRMED-SOLVED (claimed; arXiv:2608.07845; audited by this project). - P225: second reader bc-b4e36dd8,
+  CONFIRMED-PARTIAL. P256: second reader, CONFIRMED-PARTIAL. - X2 found: P210, the case left open on the sheet seems
+  to follow from a short argument (own deduction, to be audited); P024, Bourgain already had the lower bound n^{1/3}
+  for the worst Hilbert-transform constant (Publ. Math. Orsay 83-01, 1983, exp. 3). - New workers: P032 constructor
+  (bc-538e1b06), X4 sources for the UNCLEAR problems (bc-274ded1c), analysis scout (bc-33dbd3cc). - STOPPED BY THE
+  PLATFORM (usage policy), not continued by order of Paata Ivanisvili: X1 (new sources since 19 December, partial), X3
+  (forward citations, number theory and combinatorics), P246 audit, P286+P287 second reader, P363 second reader (P256
+  finished before the stop), discrete scout.

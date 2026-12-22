@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-21 21:20 PT (extension running).
+Last updated: 2026-12-21 22:05 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -16,40 +16,53 @@ assembly 02:30 UTC (sub_ae0a5295), final report 03:50 UTC (sub_13cc6b5a). Unsubs
 Standing instructions: no user-facing message until the final report (about 04:05 UTC Dec 23); P231 disk untouched;
 pull requests #3, #4, #6, #7 untouched; no AskQuestion.
 
-### Workers (launched 21 Dec 20:50-21:15 PT; model claude-opus-5-6, max effort)
-Gates (audits on the same VM; blind reconstructions on fresh cloud VMs from branch cursor/eriksson-second-batch-2eae):
-- P372 hostile audit        bc-ad048b5b-c824-5631-a76d-1bdf7ed396e7 -> targets/rs-tensor/AUDIT.md
-- P372 Thm 1 blind (cloud)  bc-d6cdeb88-7ede-511a-9168-591ba3b35549 -> BLIND.md pasted in its final message
-- P372 Thm 5 blind (cloud)  bc-1d6fc657-3934-54af-bc3c-5f0c341e3999 -> BLIND.md pasted in its final message
-- P371 hostile audit        bc-8deab0d7-9683-5d5e-ba96-b771df3fe853 -> targets/strong-elton/AUDIT.md
-- P246 hostile audit        bc-6de87395-a3f1-5d04-9742-08ed46fb3130 -> targets/sphere-parallels/AUDIT.md
-- P010 hostile audit        bc-ceff18eb-c6c2-5cd8-a9e1-f8b1e81641a5 -> targets/ti-l1-complemented/AUDIT.md
-- P028 Thm K audit          bc-03cf74b8-91f2-509f-a74d-10fff4ae3ccc -> targets/sign-converse/AUDIT.md
-Literature:
-- X1 new sources            bc-8166e182-0f1b-5e7a-8125-e360117773e4 -> lit/X1.md
-- X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md
-- X3 forward citations B    bc-c95dad21-4840-517d-8efb-6b2a9ae67cb5 -> lit/X3.md
-Second readers:
-- P286 + P287               bc-1ba2e524-1045-534d-bb72-999c1466c10c -> lit-checks/P286.md, P287.md
-- P225                      bc-b4e36dd8-7717-5d04-8917-95a070cecb93 -> lit-checks/P225.md
-- P161 (with audit)         bc-88ba0a54-1a67-54fb-9db5-8cec479229d5 -> lit-checks/P161.md
-- P256 + P363               bc-308a2162-244b-5cc1-94dd-7f4e55677213 -> lit-checks/P256.md, P363.md
-Constructors (stop 20:00 UTC 22 Dec):
-- P026                      bc-663f6f6b-c1d9-5dec-9972-d54f92d41030 -> targets/min-norm-lifting/
-- P027                      bc-ac320e5b-82db-5d5b-bf22-59c2616a4e96 -> targets/disc-algebra-extension/
-- P370 (continues P372 worker) bc-69071bb6-db3c-5041-ab00-81d5407abd74 -> targets/ons-p370/
+### Rule from Paata, 21 Dec 22:01 PT (governs everything below)
+"Leave every worker that the platform stopped under the usage policy stopped. Do not relaunch, resume, or reword those
+workers, and do not hand their scope to another worker. Continue with work that was not stopped."
+Stopped workers, and scopes nobody works on again: X1 (new sources since 19 Dec; lit/X1.md is partial), X3 (forward
+citations, number theory and combinatorics; nothing done), P246 audit (nothing written; a relaunch from 21:58 PT,
+bc-779e7b24, was stopped at 22:02 PT before it wrote anything), P286+P287 second reader (nothing written), P256+P363 second
+reader (P256.md finished before the stop, P363 not done), discrete scout (nothing done). No status changes from these
+scopes, except that the finished P256.md may be used as it is.
+
+### Workers (model claude-opus-5-6, max effort; updated 21 Dec 22:05 PT)
+FINISHED
+- P372 hostile audit  bc-ad048b5b -> targets/rs-tensor/AUDIT.md: Thm 1 VALID WITH MINOR FIXES (F1, F3, F4), Thm 5 VALID
+  (F2 wording). Blind Thm 1 bc-d6cdeb88 -> BLIND-thm1.md RECONSTRUCTED. Blind Thm 5 bc-1d6fc657 -> BLIND-thm5.md
+  RECONSTRUCTED. => both gates passed. Open: priority/credit vs L. Eriksson AIRR ARR-2026-7PS6KN0T34826TC6 (15 Dec).
+- P371 audit bc-8deab0d7 -> targets/strong-elton/AUDIT.md: Thm 1 (L_1 case) VALID WITH MINOR FIXES; modest special case.
+- P028 audit bc-03cf74b8 -> targets/sign-converse/AUDIT.md: Thm K VALID (Key Lemma KL is false); Thms 1, 3 valid with
+  attribution fixes. Sheet sentence in AUDIT.md 7; the 16-page note must be corrected too.
+- P225 second reader bc-b4e36dd8 -> lit-checks/P225.md: CONFIRMED-PARTIAL.
+- P161 reader + audit bc-88ba0a54 -> lit-checks/P161.md: CONFIRMED-SOLVED (claimed; audited by this project) => YELLOW.
+- P256 -> lit-checks/P256.md: CONFIRMED-PARTIAL (reader finished P256 before it was stopped).
+RUNNING
+- X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md; asked to write the P210 claim to
+  targets/bb-bounded-primitives/CONSTRUCTOR.md and to clarify P024 (Bourgain, Publ. Math. Orsay 83-01, exp. 3).
+- X4 unclear-problem sources bc-274ded1c-d75f-5a00-b447-535a78002aa7 -> lit/X4.md
+- X5 Eriksson AIRR records (up to 18 Dec) + P372 comparison bc-56b5bb69-3f81-5001-8d0a-5c3c074e1ccb -> lit/X5.md
+- P370: bc-69071bb6-db3c-5041-ab00-81d5407abd74 now HOSTILE AUDITOR of Eriksson's P370 paper
+  (ARR-2026-2BW50K12FP9PRBJT, negative answer to BL 10.4) -> targets/ons-p370/AUDIT-eriksson.md
+- P028: bc-03cf74b8 now HOSTILE AUDITOR of Eriksson's full converse (ARR-2026-4ZYPFCET0B93P83H)
+  -> targets/sign-converse/AUDIT-eriksson.md
+- P010 audit                bc-ceff18eb-c6c2-5cd8-a9e1-f8b1e81641a5 -> targets/ti-l1-complemented/AUDIT.md
+- P022 audit                bc-40a630ae-5225-5642-8bf6-e3d28059c958 -> targets/h-infinity-alpha/AUDIT.md
+- P022 blind (cloud)        bc-b504fc0a-1685-5525-b054-9810971446ba -> BLIND.md in its final message
+- P026 constructor          bc-663f6f6b-c1d9-5dec-9972-d54f92d41030 -> targets/min-norm-lifting/ (hints sent)
+- P027 constructor          bc-ac320e5b-82db-5d5b-bf22-59c2616a4e96 -> targets/disc-algebra-extension/
+- P032 constructor          bc-538e1b06-446b-5883-a4b5-48a6a21bd372 -> targets/u-dual-gt/
 - P371 general case         bc-0484b80f-e22c-53af-a9f0-b3b46166f8ef -> targets/strong-elton/CONSTRUCTOR2.md
-Hint to send if the P372 Theorem 1 blind worker reports it is stuck: "use the bounded biorthogonal system in only one
-of the three factors and the Rademacher-Sidon property (through a Hahn-Banach duality argument) in the other two, with
-a Riesz product as in Pisier's JFAA Lemma 14".
+  (claims: every gamma < 1 fails; negative answer to BL 10.5; needs audit + blind; credit Eriksson)
+- Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
 
 ### Queue
-- P372: audit + two blind reconstructions running. If both gates pass: GREEN (paper PDF, project_status `solved`,
-  recorded_results, our_progress; then P368 (note part) and P369 ("open" remark) texts).
-- P371, P246, P010, P028 (Theorem K): audits; then blinds; then half disks (P371, P010 new half; P246 PARTIALLY SOLVED ->
-  half; P028 sheet text only).
-- Literature: second readers for P286/P287, P225, P416, P256, P161, P363, P280; P115 stays EXCLUDED unless a reader says
-  otherwise; new-source sweep since 19 Dec; forward-citation sweep.
+- P372 GREEN at assembly (both gates passed): paper PDF with F1-F4 applied, project_status `solved`, recorded_results,
+  our_progress; credit Eriksson's earlier independent claim if X5 confirms it; then P368 (note part) and P369 texts.
+- P370, P371: after the audits, blind reconstruction of each statement (cloud VM); then status.
+- P210: when X2's claim file is ready: hostile audit (same VM) + blind reconstruction (cloud VM).
+- P022: if audit and blind pass: green.
+- P010, P371 (L_1 case): half or text only, after audit; P028 sheet + note correction (KL false).
+- P161 yellow; P225, P256 sheet text (P225 OPEN -> PARTIALLY SOLVED if the label rule allows).
 - Assembly backlog (sheet text only): see "Assembly notes" and "Sheet updates to make at assembly" below.
 
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)

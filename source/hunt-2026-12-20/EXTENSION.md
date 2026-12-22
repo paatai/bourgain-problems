@@ -17,6 +17,9 @@ window stay in force (ATTACK_, AUDIT_, BLIND_, LIT_, LIT_CHECK_, MAPPING_PROTOCO
 - Do not work on P358 or P232: they overlap open pull requests of another contributor.
 - Never cite a source you have not fetched and read at the place you cite. Mark AI-generated or unrefereed sources.
 - If you are blocked by a content safeguard, stop, say so in your final message, and list what you covered.
+- Closed for this extension, by decision of Paata Ivanisvili (do not work on them): the audit of P246, second readings
+  of P286, P287 and P363, sweeps of new sources since 19 December, and forward-citation sweeps for number theory,
+  additive combinatorics, combinatorics and geometric measure theory.
 
 ## Facts established in the first window (use them, do not re-derive)
 - What the independently checked formal L-function statements cover (Sutherland's pages, checked in lit/M1.md): the
