@@ -244,6 +244,15 @@ Commit rule: only /home/ubuntu/work/commit.sh, never plain `git commit` and neve
 - Second independent audits of final papers, ordered 15:31-15:38: P010 bc-510fd4fb, P032 bc-d8bf68b0, P141 bc-e60f42e4, P257 bc-9c8773e8, P027 bc-a86d81ab (reports AUDIT-3.md or AUDIT-SECOND.md,
   17:45 / 19:15). If an error is found, the green disk is taken back until it is repaired.
 
+### Interim report 16:20 UTC (22 Dec)
+New claims: (1) GROWTH (P151): growth of Sobolev norms for the quintic NLS on the circle, sigma > 3 (next/GROWTH.md); audits bc-7f917a91, bc-8817a38c,
+literature bc-48ad2090, blinds bc-d763958a (hint), bc-36dbb45c, paper bc-99c63902; the author bc-d872b007 tries a polynomial bound for the time.
+(2) P191 continuation (next/CONSTRUCTOR.md): audit bc-0cac4965, blind bc-f787e552. (3) CCP: every Banach space that fails the complete continuity property has a
+subspace with a basis that fails it (basis-rnp/audit-PCP-2/NOTE-CCP.md; second half of the question of Girardi and Johnson 1995): audit bc-00b863c3
+(basis-rnp/ccp/AUDIT-CCP.md), blinds bc-ec1c17d9 (hint), bc-3565b5c6 (no hint), note by bc-8e64abef. All read completely by the coordinator, no error seen.
+Done: P218, d = 1: second reconstruction (BLIND8-B.md). First verdicts VALID: P010 AUDIT-3, P141 AUDIT-SECOND, P003 AUDIT-D (with a Lean derivation of Theorem 2), AUDIT-PCP-2.
+P185 blind bc-6e5518ed: ERROR at 15:57, reason unknown (wait for the notice). Full list with times: /home/ubuntu/work/coord/todo.txt.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d

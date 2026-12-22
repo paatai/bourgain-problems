@@ -826,3 +826,11 @@
   complete text in P218/BLIND8-B.md, read by the coordinator, no gap. So these two steps have one hostile audit and
   two independent reconstructions. The blind for the exponent of the skew-shift near the edges (P185, bc-6e5518ed)
   ended with an error at 15:57 UTC; reason not known yet, nobody continues it for the moment.
+- 2026-12-22 08:18 PT: P003, a new claim by the auditor of the partial result on the PCP
+  (basis-rnp/audit-PCP-2/NOTE-CCP.md): the lemma with Haar functions, together with a compactness argument, shows that
+  every infinite-dimensional Banach space has the property (**-K) of Girardi and Johnson (1995) with an absolute
+  constant; by their Corollary 4 every Banach space that fails the complete continuity property has a subspace with a
+  Schauder basis that fails it. They had called this open. Read completely by the coordinator, no error seen. A new
+  hostile auditor (bc-00b863c3) and two blind workers (bc-ec1c17d9 with a hint, bc-3565b5c6 without) started at 16:20
+  UTC; a short note is being written. The second audits of P010, P141 and of Theorem 2 of P003 have first verdicts
+  VALID; for the last one there is also a derivation in Lean 4 from Rosenthal's theorem.
