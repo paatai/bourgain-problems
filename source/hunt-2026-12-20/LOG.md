@@ -1186,3 +1186,11 @@
   result, two hostile audits, not independently reconstructed. The two readers of the second paper (inside the
   spectrum, special frequencies) are finished: valid with minor fixes (literature, one table, provenance); the writer
   makes the final version.
+- 2026-12-22 13:14 PT: P218, tori of full dimension (Theorems F, G, H, I): the paper "Almost-periodic solutions with a
+  full set of frequencies for the nonlinear random Schroedinger equation on the lattice" (56 pages,
+  `papers/p218-full-dimensional-tori-random-nls.pdf`) is installed. Three readers of the printed text
+  (`P218/AUDIT-PAPER-FULL-TORI-1.md`, `-2.md`, `-3.md`): valid, given the estimate (P5) for the eigenvalues. The
+  coordinator read the complete text, too, and found no error; this sentence is the only change after version 9. The
+  sheet has a new section "Our progress" (Theorems 1 to 4), the record is now "2026-12-22 11:23", and the four older
+  P218 papers point to the new one. The estimate (P5) was audited twice (once by the agent that had found it) and read
+  completely by two further agents; it was not reconstructed.

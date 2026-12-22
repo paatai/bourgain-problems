@@ -2690,19 +2690,27 @@ problems:
   paper: Bourgain–Wang, JEMS 10 (2008)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is yes for
-    small hopping, in the sense of infinitely many frequencies: for small abs(eps) > 0, every integer
-    p >= 1, every real lambda and almost every V there are arbitrarily small solutions that are almost
-    periodic in time with infinitely many rationally independent frequencies and localized in space,
-    uniformly in time, and no arithmetic information on the eigenvalues is needed (only localization
-    for small abs(eps)); the excited sites can have a lower density of at least 1 - C abs(eps)^(1/8)
-    (audited twice, two independent reconstructions); also a Diophantine bound for all finite sets of
-    eigenvalues in the localized regime (audited, not reconstructed), and from it almost-periodic
-    solutions for fixed V with the amplitudes as parameters, for d = 1 and every eps != 0, too; not
-    answered: tori of full dimension (Bourgain 2006), larger hopping for d >= 2, typical data'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is yes. For
+    independent V_x with bounded densities and supports, for small abs(eps) and, if d = 1, for every
+    eps != 0, for every nonconstant real analytic f (in particular lambda abs(u)^(2p) u, p >= 1) and
+    almost every V there are arbitrarily small solutions that are almost periodic in time on a full
+    set of frequencies: every eigenfunction of eps Delta + V has a positive action and its own
+    frequency (invariant tori of full dimension, the last item of problem (b) of Bourgain, 2006, for
+    his equation (1.1)). This proof uses a bound for linear combinations of eigenvalues from the same
+    project that was audited twice, but not reconstructed; for small abs(eps) and infinitely many, but
+    not all frequencies there is a second proof without this bound. Also a Diophantine bound for all
+    finite sets of eigenvalues in the localized regime (audited, not reconstructed), and
+    almost-periodic solutions for fixed V with the amplitudes as parameters. Not answered: more
+    general interactions, discrete laws, larger hopping for d >= 2, typical data'
   slug: almost-periodic-solutions-nonlinear-random-schro
   pdf: problems/p218-almost-periodic-solutions-nonlinear-random-schro/problem.pdf
   solution: ''
+  papers:
+  - papers/p218-full-dimensional-tori-random-nls.pdf
+  - papers/p218-eigenvalues-anderson-model-nonresonance.pdf
+  - papers/p218-almost-periodic-solutions-small-hopping.pdf
+  - papers/p218-almost-periodic-solutions-positive-density.pdf
+  - papers/p218-almost-periodic-solutions-random-nls.pdf
 - id: P219
   title: Bourgain-Clozel-Kahane sign uncertainty constant
   area: Harmonic analysis

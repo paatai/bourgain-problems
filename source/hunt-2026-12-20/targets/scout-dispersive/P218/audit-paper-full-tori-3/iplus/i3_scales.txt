@@ -1,0 +1,13 @@
+exponents p=1..12, D=2..64: violations 0
+kappa=2.0 A=2 p=1 d=1: D=4 M=140 q=2.21e+8 C_6=25000; all conditions for log L >= 10^29.5; the last ones to become true: count: C c^-1 <= x^3
+kappa=1.5 A=2 p=1 d=1: D=3 M=110 q=8.06e+7 C_6=25000; all conditions for log L >= 10^31.0; the last ones to become true: strip
+kappa=1.5 A=2 p=2 d=3: D=3 M=320 q=1.97e+9 C_6=57000; all conditions for log L >= 10^35.5; the last ones to become true: strip
+kappa=1.5 A=3 p=1 d=2: D=6 M=200 q=7.65e+8 C_6=41000; all conditions for log L >= 10^33.5; the last ones to become true: strip
+kappa=1.2 A=2 p=1 d=1: D=3 M=110 q=6.45e+7 C_6=25000; all conditions for log L >= 10^79.0; the last ones to become true: strip
+kappa=1.05 A=2 p=1 d=1: D=3 M=110 q=5.64e+7 C_6=25000; all conditions for log L >= 10^327.5; the last ones to become true: strip
+borderline law, A=2 p=1 d=1: C_*=1.28e+14; all conditions for log L >= 10^30.0; last: count: C c^-1 <= x^3
+borderline law, A=2 p=2 d=2: C_*=9.72e+15; all conditions for log L >= 10^33.5; last: count: C c^-1 <= x^3
+
+real	0m0.596s
+user	0m0.584s
+sys	0m0.012s

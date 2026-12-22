@@ -1,6 +1,6 @@
-# P218: hostile referee report on the printed text of the paper on Theorem F, versions v02, v05 and v08
+# P218: hostile referee report on the printed text of the paper on Theorem F, versions v02, v05, v08 and v09
 
-Part 1 (Sections 0-6 of this report): Sections 1-9 and Appendix A of the paper, v02. Part 2 (Sections 7-12): Section 10 of the paper, Theorem 2 (every power, every analytic f). Part 3 (Sections 13-19): comparison v02 -> v05 and Section 11 of v05 (other rates). Part 4 (Sections 20-23): comparison v05 -> v08, the text on the referees in the Provenance.
+Part 1 (Sections 0-6 of this report): Sections 1-9 and Appendix A of the paper, v02. Part 2 (Sections 7-12): Section 10 of the paper, Theorem 2 (every power, every analytic f). Part 3 (Sections 13-19): comparison v02 -> v05 and Section 11 of v05 (other rates). Part 4 (Sections 20-23): comparison v05 -> v08, the text on the referees in the Provenance. Part 5 (Sections 24-26): comparison v08 -> v09.
 
 22 December 2026, 19:26 UTC to the time in the last line. Referee: an AI agent. No person has checked this report or the paper.
 
@@ -12,7 +12,7 @@ What I read: abstract, Sections 1-9 (l. 101-1455), Remarks and Provenance (l. 19
 
 What I knew before: I audited the proof of (Loc) for d = 1 (AUDIT8-LOC.md), Theorems A-C, and the papers on small hopping and on Theorem D. I have not read the report of the other referee of this paper.
 
-STATUS: all four parts are FINAL (Part 1 for v02; Parts 2 and 3 for v05; Part 4 for v08).
+STATUS: all five parts are FINAL (Part 1 for v02; Parts 2 and 3 for v05; Part 4 for v08; Part 5 for v09). Final verdict for v09: VALID, given the quoted theorem \eqref{eq:P5} (Section 24).
 
 ## 0. Verdict
 
@@ -507,3 +507,41 @@ New: `Moreover one of the two agents that audited Theorem~\ref{thm:F} and the AI
 What the other agents read (I compared only the heads of their files). The proof of \eqref{eq:P5}. Changes after v08.
 
 End of Part 4: 22 December 2026, 21:00 UTC by the clock of this machine.
+
+---
+
+# PART 5. Comparison v08 -> v09
+
+Order of 21:05 UTC (clock of this machine). Text: `v09.tex`, sha256 `ce58c726273762d2583bbc66a3eac9a2ea2e2b49664f509192f9f5da84faf88f` (2277 lines); `v09.pdf`, sha256 `8d905f54de8c23500e74c6437fb5209934f7952478b79eaf9cdade9f77da34c9`. Frozen copies in `audit-paper-full-torus-1/`. Numbers of lines are those of `v09.tex`.
+
+STATUS of Part 5: FINAL for v09.
+
+## 24. Verdict
+
+**All changes are right; v09 is VALID as v08 was. Nothing has to be changed before publication.** Six blocks of lines differ (`s14_compare_v09.py`, word by word; the plain line diff shows the same six). They are remarks, Provenance and two layout commands; no theorem, lemma, formula or proof is touched. All references and all 37 citations are resolved, no placeholder. My own run of pdflatex gives no warning, 56 pages, and the same text as `v09.pdf`.
+
+## 25. The changed lines
+
+| Line | Change | Check |
+|---|---|---|
+| 2046 | remark (1) in Section 11.3 (printed number; the order says 11.4) | right; agrees with `AUDIT-PAPER-FULL-TORI-3.md`, Section 6, see Section 26 |
+| 2048 | remark (2) shortened | right: (S1) gives nu l_m <= R_m/20, and with (S4) Theta_m <= R_m. For actions with Theta_m/R_m -> infinity the number e^{-nu l_m} is much larger than e^{-Theta_m}, so the boundary terms are not small against such actions |
+| 2083 | R19, both places | entered word for word, right |
+| 2085-2086 | R20 | entered word for word, right. No conflict with "None of the three agents checked the proof of (2.7)" in l. 2083: the auditor of Theorem 1 who read this proof (`AUDIT5E-KAM.md`) is none of the three readers of the text. (By the heads of their reports, reader 2 opened `AUDIT8-KAM.md` and reader 3 opened the files `CONSTRUCTOR5*` only after writing their own parts; the auditor in question wrote the first file and had worked with the others before. The first reader is me.) |
+| 2085, 2266 | two commands \enlargethispage | layout only: pages 53 and 56 are one and two lines longer; I looked at both, the text stays inside the page |
+| 2088 | "one AI model" for "the same AI model" | right, same meaning |
+
+## 26. Remark (1), sentence by sentence, against Section 6 of the third report
+
+- "So the condition kappa > 2 is not a limit of the method": 6.7 and text (I-1) there. It rests on the next sentences, not on a proof in the paper, and the paper says so.
+- "obtained (i), together with (a)-(e), for every kappa > 1": 6.1 and 6.2. The file gives rho_n >= exp(-C(log|x_n|)^kappa) for every kappa > 1; with a smaller exponent in (1,kappa) this is (i) as printed. (f) and (g) are rightly not claimed: they are only a remark of the auditor.
+- "and even rho_n >= exp(-C log|x_n| log log|x_n|) with a large constant C": the addendum in 6.1. The file has C_* log R'_m log log R'_m with log R'_m <= a^2 log|x_n|, so the bound holds with a larger constant. It has to be read "for all but finitely many n", as (i); this is clear from the sentence.
+- "norms with an additional factor e^{gamma w}", "C log log R instead of C log R": 6.3 (c)-(f), and (6.7) of `BLIND13-RATES.md`.
+- "One further AI agent audited this proof and found no gap": 6.7. It is the third reader of the text; "further" refers to the agent that found the proof, so the word is right here.
+- "It is not contained in this paper": true.
+- "smaller exponents were known before" ([Co24] on [Pö90]): true, read at the source for Part 4.
+- The sentence "All this concerns only the present proof" is gone. The title "Limits of this proof" and l. 243 ("not reached by our proof") say it, so nothing is lost. Abstract, Theorem 3, l. 243 and l. 2078 agree with the new remark.
+
+What I did not check in Part 5: the proof of kappa > 1 itself. I read Section 6 of `BLIND13-RATES.md` once and saw no error, but this is no audit; the order asks only for the agreement with the third report. As before: the proof of \eqref{eq:P5}.
+
+End of Part 5 and of this report: 22 December 2026, 21:10 UTC by the clock of this machine.
