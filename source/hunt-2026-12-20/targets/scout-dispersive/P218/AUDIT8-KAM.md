@@ -1,8 +1,8 @@
 # AUDIT8-KAM: independent hostile audit of Theorem G (all modes, every power p >= 1, every nonconstant analytic nonlinearity)
 
-Independent sub-agent, 22 December 2026. AI audit of an AI-generated proof; no person has checked this text. FINAL VERSION. (The first version, sent at 19:18 UTC, is kept as `audit8-kam/AUDIT8-KAM.first-version.md`; the verdict is the same. The changes are listed in Section 11.)
+Independent sub-agent, 22 December 2026. AI audit of an AI-generated proof; no person has checked this text. FINAL VERSION. (The first version, sent at 19:18 by the clock of this machine, which is about 23 minutes behind the clock of the coordinator, is kept as `audit8-kam/AUDIT8-KAM.first-version.md`; the verdict is the same. The changes are listed in Section 11.)
 
-Audited text: `audit8/CONSTRUCTOR5-section13-all-powers-frozen-1830.md` (sha256 b6e47cfe694f9b576061706f602b064f6f790ddfbae33267fc4add6f1255ca95), Section 13, read three times completely; every estimate was derived again by hand.
+Audited text: `audit8/CONSTRUCTOR5-section13-all-powers-frozen-1830.md` (sha256 b6e47cfe694f9b576061706f602b064f6f790ddfbae33267fc4add6f1255ca95), Section 13, read four times completely; every estimate was derived again by hand.
 Section 13 is a list of changes. So I also went once more through Section 12 (`audit7/CONSTRUCTOR5-section12-frozen-1732.md`) line by line and asked at every line: does it use p = 1, and if so, does Section 13 say what replaces it? I used my audits of Sections 1, 2, 5, 10, 11 (AUDIT5D-KAM.md, AUDIT5E-KAM.md) and of Section 12 (AUDIT7-KAM.md), and read again the proofs of Lemma 5, Prop. 24 and Lemma 23 for the new norm.
 
 Before the first version I had not read `AUDIT8.md`, any other file AUDIT8-*, or Sections 14, 16, 17. After it was sent I read `AUDIT8.md` (Section 11). My scripts and outputs are in `audit8-kam/scripts/`, the literature notes in `audit8-kam/refs/LITERATURE-G.md`. No file of the author was changed.
@@ -35,7 +35,7 @@ A constant f(0) != 0 is added to V, so all nonconstant f are covered.
 | Large eps in d = 1 | not answered here |
 | Nonlinearities that are not functions of abs(u_x)^2 at one site, or not analytic at 0 (e.g. abs(u)^q u, q not an even integer) | not covered |
 
-**The public sentence that I accept** (with a positive final verdict of both auditors; nothing may be added that claims priority, "first" or "open since", until a person has read Section 4.2 of Froehlich-Spencer-Wayne 1986):
+**The public sentence that I accept** (both auditors have now given a positive final verdict; nothing may be added that claims priority, "first" or "open since", until a person has read Section 4.2 of Froehlich-Spencer-Wayne 1986):
 
 > Let p >= 1 be an integer, and let the V_x be independent and bounded with bounded densities. For small hopping 0 < |eps| <= eps_0, lambda != 0 and almost every V, the equation i du/dt = (eps Delta+V)u+lambda|u|^{2p}u on Z^d has exact solutions, very small and almost periodic in time, on invariant tori of full dimension: every eigenfunction of H = eps Delta+V has a positive action and its own frequency, the frequencies are rationally independent, and the actions decay like exp(-c|x|^beta), where beta < 1 can be chosen. The same holds for every nonconstant real analytic f(|u|^2)u in place of lambda|u|^{2p}u. This is the equation for which Bourgain and Wang (2008) constructed quasi-periodic solutions and left almost-periodic solutions open. The proof was found and checked by AI systems; no mathematician has checked it. It uses another result of this project, a quantitative non-resonance theorem for the eigenvalues of the Anderson model.
 
@@ -55,7 +55,7 @@ The sentences that were not acceptable for Theorem F stay so, with one exception
 **Point 2. The spread norm (Lemma 37, (13.6)) in place of w^{3/2}: OK.**
 - For a bracket term the value sets of h on the variables of M and of M' have a common element: h(n) for a common variable q_n, and 0 if theta_l is in M and y_l in M'. All variables of the result come from M or M'. Two intervals with a common point: the spreads add. Then the majorant proof of Lemma 5 applies to e^{sp}. Script b: 15373 result monomials, no violation.
 - (13.6): for h(x) = 0 one has max h(n_j) <= Sig, so sp <= Sig, g <= Sig. For h(x) > 0 without shell modes: sp <= Sig, and g <= Sig because a monomial has at least 4 factors, so the two weights in the numerator meet two in the denominator. With a shell mode: sp+g <= 3 max h <= C ell_{m+1} against e^{-R_{m+1}/2}. So sp+g <= 2Sig, and the decay e^{-4Sig} leaves e^{-2Sig} for the sums over the n_j. (The text writes 4Sig, which is weaker.)
-- P^{sm} also has to be estimated with e^{sp}; the text says "as in 12.4". I checked it: P^{low} has sp = 0; in P^{bd} and Y a mode with h(n) > 0 sits at distance about R_{m+1} from the inner boundary; so e^{sp}w(n) <= e^{2h(n)} is harmless.
+- P^{sm} is needed only without the factor e^{sp}: it is transformed separately from K, and in Lemma 39 only its norms with w = 1 and w = w_{m+1} occur. So the estimate of 12.4, made there even for w_{m+1}^{3/2}, applies without change. (My first version said that e^{sp} is needed for P^{sm} too. That was wrong; nothing depends on it.)
 - *What it is good for.* Class (C) of Lemma 39: by (b') such a monomial has degree >= 2p+2, and j <= 2p+1, so it contains a y_l or a q_c^± with h = 0, together with an inactive variable with h >= ell_{m+1}/2. So e^{sp} >= e^{ell_{m+1}/2}, and this beats (r_f/r)^2. For p >= 2 the old argument (three weights) would not be enough, because up to 2p+1 factors z_a can occur. The new argument is right, and simpler.
 
 **Point 3. Prop. 38 (terms of the degrees 3,...,2p+1; coefficients in degree 2p+2): OK.**
@@ -143,26 +143,44 @@ Powers R^C and the constant factors are absorbed for L >= L_0, where L_0 depends
 | a_constants.py | all inequalities between exponents of Section 13, for p = 1,...,60 | none fails; the smallest rooms are in the table of point 7 |
 | b_lemmas.py | (13.2), (13.3) by exact expansion, p <= 4; Lemma 36(a), (b) for rough random functions, p <= 3; Lemma 36(d), p <= 6; Lemma 37; Lemma 23' with p = 3; (13.6) | exact equality; all ratios <= 1 (0.998 for 1/F, p = 1, so (b) is nearly sharp there); at most 0.33 of the bound; 15373 result monomials, no violation; 0.42 and 0.026; sp+g <= 2Sig in all cases |
 | d_slope.py | slope of k.omega in one amplitude, p = 2 | vanishes inside the case (tau): Section 5, item 2 |
-| c_scheme_p.cpp, .py | the scheme of the text itself (normal form, opening, KAM steps) for any p, f = lam t^p+c t^{p+1}, on a chain of 6 sites (rings 3+3), eps = 0.02, one resonant shell pair (eta_c(a)^2 = 0.54/0.46), all 6 modes opened. The torus is then compared with a direct integration of the equation up to t = 3000, and the p-th divided differences of all 6 frequencies in all 6 amplitudes are formed | next table |
+| c_scheme_p.cpp, .py | the scheme of the text itself (normal form, opening, KAM steps) for any p, f = lam t^p+c t^{p+1}, on chains of 6 sites (rings 3+3), 8 (4+4), 9 (3+3+3) or 10 sites (5+5), eps = 0.02 (0.005 in G2), with a resonant pair in every shell (eta_c(a)^2 about 0.54/0.46; 0.64/0.36 in G2), all modes opened. The torus is then compared with a direct integration of the equation up to t = 3000, and in A1, A2, P1, P3t the p-th divided differences of all 6 frequencies in all 6 amplitudes are formed | next table |
+| e_truncation.py | one oscillator with a small constant force: error of the frequency if (rho+y)^{1/2} is expanded up to y^2, y^3, y^4 | explains the error of G1 (below) |
+| f_removed_terms.py | data of C1: exact contribution of the monomials 𝒜_2 of (c3), after the rotation, to the coefficients C_{nn_0} | largest entry 1.930*10^{-4}; this is the whole deviation 1.93*10^{-4} that C1 and C1b show in Prop. 38(e) |
 
-| Run | p, c | actions rho_n | error of the torus at t = 3000, relative to each mode; in brackets the error of the linear flow | largest difference between Delta^p omega_n/rho_{n_0}^p and lam(p+1-p delta)T^{(p)}_{nn_0}, over all n, n_0 |
+| Run | p, c | actions rho_n | error of the torus at t = 3000, worst mode, relative to rho_n^{1/2}; in brackets the same for the linear flow | largest difference between Delta^p omega_n/rho_{n_0}^p and lam(p+1-p delta)T^{(p)}_{nn_0}, over all n, n_0 |
 |---|---|---|---|---|
 | A1 | 2, 0 | 1.8*10^{-2} to 1.0*10^{-4} | 4.1*10^{-8} (0.93) | 2.3*10^{-3} (entries up to 1) |
-| A2 | 2, 0 | 5.4*10^{-3} to 3.1*10^{-4} | 2.5*10^{-8} (0.1) | 2.0*10^{-4}; and 5*10^{-6} (all digits that I printed) if T is formed with the exact eigenfunctions of H |
+| A2 | 2, 0 | 5.4*10^{-3} to 3.1*10^{-4} | 2.5*10^{-8} (0.1) | 2.0*10^{-4}; and 8.5*10^{-7} if T is formed with the exact eigenfunctions of H |
 | A3 | 2, 10 | as A1 | 1.5*10^{-6} (1.1) | not computed |
-| P1 | 1, 0 | 1.8*10^{-3} to 1.0*10^{-5} | 7.3*10^{-5} (1.9) | 2.3*10^{-3} |
+| P1 | 1, 0 | 1.8*10^{-3} to 1.0*10^{-5} | 7.3*10^{-5} (1.9), truncation at degree 8 | 2.3*10^{-3} |
+| P1b | 1, 0 | as P1 | 1.2*10^{-7} (1.9), truncation at degree 10 | not computed |
 | P3 | 3, 0 | 5.4*10^{-2} to 9.4*10^{-4} | 9.4*10^{-7} (0.46) | not computed |
+| P3t | 3, 0 | 1.8*10^{-2} to 1.0*10^{-3} | 1.1*10^{-9} (0.013) | 2.6*10^{-4}; and 2.7*10^{-5} with the exact eigenfunctions (rounding: rho^3 is about 10^{-9}) |
+| B1, B1b, B1c, three rings, 9 modes | 2, 0 | 1.8*10^{-2} to 9.5*10^{-6} | B1: 1.1*10^{-5}; B1c, higher truncation: 3.3*10^{-9} (0.93) | not computed |
+| G1, G1b, 10 modes (rings 5+5) | 2, 0 | ring 1: 4*10^{-2}, 5*10^{-2}; ring 2: about 10^{-10} | G1: 2.9*10^{-4}; G1b, one degree more in the actions: 9.0*10^{-6} (3.7) | below the rounding |
+| G2, eps = 0.005 | 2, 0 | ring 1 as G1; ring 2: about 10^{-13} | 2.2*10^{-5} for the mode with g_n = 28.6 rho_n^{1/2}, at most 1.1*10^{-7} for all others (29) | below the rounding |
+| C1, C1b, 8 modes (rings 4+4), a resonant pair in ring 1, 4 modes in the shell block | 2, 0 | 5.4*10^{-3} to 3.2*10^{-4} | C1: 2.4*10^{-5} for the pair of ring 1, at most 2.8*10^{-8} for the others; C1b, degree 10 instead of 8 in stage 1: 3.1*10^{-8} (0.2) | not computed |
+| C1n = C1 without the normal form of stage 1 (control) | 2, 0 | as C1 | 2.0*10^{-9} (0.2) | not computed |
 
 What the runs show:
-- *The twist (13.5).* In A1 and A2 the terms of lower degree are visible: max_n |omega_n(tau_{n_0} = 2)-omega_n(tau_{n_0} = 1)|/rho_{n_0}^p is 4.8 and 5.5 for the resonant pair in A1 (3 would be the value without them). They disappear completely in the second divided difference. This is the main new mechanism of the proof, and it works. (In the toy the rings are only 3 sites wide. So the psi_n of the text are eigenfunctions only up to a linear coupling of 6*10^{-4}; this explains the difference 2.0*10^{-4} in A2. In the theorem this coupling is e^{-ell}.)
-- *(c1).* At the end of stage 1 the terms of degree 3, 4, 5 with |l| <= 1 that are not functions of y and |z_a|^2 have norm <= 1.8*10^{-8} (A1); the terms that are such functions are present in degree 4 (1.8*10^{-7}). For p = 3 also in degree 6.
-- *(c2), (c3).* Errors of the coefficients 1.8*10^{-5} and 6.0*10^{-6} in A1 (largest coefficients 4.7*10^{-3} and 0.33).
-- *Prop. 38(e).* Exact in stage 1 (4*10^{-16}, also for p = 1, 3); in stage 2 the errors are <= 8*10^{-6} (A1), 2*10^{-8} (A2), 4*10^{-5} (P1), 7*10^{-7} (P3).
-- *Prop. 38(b').* No term of degree <= 2p+1 contains a new variable: exactly 0 in all runs.
-- *Higher terms of f* (A3): the identities stay; the new terms appear only in the errors, for example 1.1*10^{-3} in (c3), of the order c rho_l psi_l(x)^2 with an old mode l.
-- *(12.12).* |c_n/rho_n^{1/2}-1| <= 1.3*10^{-6}, h_n <= 4.5*10^{-4}, |g_n| <= 1.7*10^{-2}rho_n^{1/2} (forced oscillation of the shell pair) in all runs.
+- *The twist (13.5).* In A1, A2, P3t the terms of lower degree are visible: max_n |omega_n(tau_{n_0} = 2)-omega_n(tau_{n_0} = 1)|/rho_{n_0}^p is up to 5.5 in A1 and 4.7 in A2 for the resonant pair (3 would be the value without them), and 13.8 and 18.7 in P3t (7 without them). They disappear completely in the p-th divided difference. This is the main new mechanism of the proof, and it works for p = 2 and p = 3. (In the toy the rings are only 3 sites wide. So the psi_n of the text are eigenfunctions only up to a linear coupling of 6*10^{-4}; this explains the difference 2.0*10^{-4} in A2 and 2.6*10^{-4} in P3t. In the theorem this coupling is e^{-ell}.)
+- *(c1).* At the end of stage 1 the terms of degree 3, 4, 5 with |l| <= 1 that are not functions of y and |z_a|^2 have norm <= 1.8*10^{-8} (A1); the terms that are such functions are present in degree 4 (1.8*10^{-7}). For p = 3 also in degree 6. In B1, B1b, B1c the statement is reproduced at the end of stage 2 (norm 3.1*10^{-6} in degree 3, 1.3*10^{-11} in degree 4), and stage 3 starts from it. In C1b (two modes wait for stage 2) the forbidden coefficients of degree 3, 4, 5 are <= 1.8*10^{-7}.
+- *Control for (c1)-(c3).* C1n has the same data, but the normal form of stage 1 is left out. Then the forbidden coefficients are 1.5*10^{-5} in degree 3 and 1.1*10^{-3} in degree 5, and in degree 6 the monomials with k = 0, alpha != beta have coefficients up to 3.9*10^{-2} (3.1*10^{-8} in C1b). So the test is sensitive, and the normal form does what the text says. (The torus of C1n is correct too: in the toy the next actions are not small enough to make the normal form necessary.)
+- *(c2), (c3).* Errors of the coefficients 1.8*10^{-5} and 6.0*10^{-6} in A1 (largest coefficients 4.7*10^{-3} and 0.33); in B1 at the end of stage 2: 4.9*10^{-7} and 0.
+- *Prop. 38(e).* Exact in stage 1 (4*10^{-16}, also for p = 1, 3); in stage 2 the errors are <= 8*10^{-6} (A1), 2*10^{-8} (A2), 4*10^{-5} (P1), 7*10^{-7} (P3), 1.9*10^{-7} (B1); in stage 3 of B1, B1b, B1c 1.4*10^{-7} for n in S_2 (largest coefficient 1.2*10^{-4}) and <= 2*10^{-6} for new n. In C1, C1b the error is 1.93*10^{-4} (coefficients up to 1). This is exactly the term 𝒜_2: script f computes from the data of C1 what the removed monomials contribute after the rotation, and gets 1.930*10^{-4}; in C1n, where nothing was removed, the error is 1.8*10^{-7}. The contribution is proportional to the small entries of eta, here up to 1.7*10^{-2}, in the theorem <= e^{-ell_m}. So the proof of (e) names the right error term.
+- *Prop. 38(b').* No term of degree <= 2p+1 contains a new variable: exactly 0 in all runs and stages.
+- *Higher terms of f* (A3): the identities stay; the new terms appear only in the errors, for example 1.1*10^{-3} in (c3) and 1.36*10^{-3} in Prop. 38(e). They come from the terms of degree 8 of the Hamiltonian that contain one old action rho_l; a calculation by hand, (c/4)*144*rho_l*psi_l(x)^2*0.54^2*0.46 with c = 10, rho_l = 1.8*10^{-2}, psi_l(x)^2 = 1.6*10^{-3}, gives 1.4*10^{-3} for the second number.
+- *The next actions far below rho_m^{p+2}, as in the theorem* (G1b, G2). The torus exists, and (12.12) holds: in G2 one shell mode has the forced oscillation g_n = 28.6 rho_n^{1/2}, but its Fourier coefficient at its own frequency is rho_n^{1/2} up to 6*10^{-9}, and h_n <= 5*10^{-7} for it.
+- *(12.12)* in all runs: |c_n/rho_n^{1/2}-1| <= 1.3*10^{-6}, h_n <= 5.6*10^{-4}.
 
-*What they do not show.* The theorem needs rho_{m+1} = rho_m^{A^beta} with A^beta >= 6*10^8. No computer can reach this. The runs test the algebra: which terms occur, their signs and coefficients, and that the composition of the transformations is right. They say nothing about the estimates for L >= L_0. The error of P1 grows linearly in t (2.4*10^{-8} per unit of time), as an error of a frequency does; I expect that it comes from the truncation at degree 8. More runs are in progress (P1 with a higher degree; three rings with p = 2; the third divided differences for p = 3); their results will be in the final version.
+*Where the errors come from.* From the truncation of the expansions, not from the scheme. I checked this in all runs with an error above 10^{-5}:
+- P1: the error grows linearly in t, as an error of a frequency does; with the degree 10 instead of 8 it falls from 7.3*10^{-5} to 1.2*10^{-7}.
+- C1: with the degree 10 instead of 8 in stage 1 it falls from 2.4*10^{-5} to 3.1*10^{-8}.
+- G1: the frequencies of the resonant pair in ring 2 are wrong by 3*10^{-8} and 10^{-7}. The reason is that (rho_n+y_n)^{1/2} was expanded only up to y_n^3, while a linear coupling (in the theorem e^{-ell_m/2}, here not small) drives these modes with 1.6% of their amplitude; a model with one oscillator (script e) gives the error -5*10^{-8} for this. With one more power of y_n (G1b) the errors of the two modes fall from 1.0*10^{-4} and 2.9*10^{-4} to 6*10^{-8} and 3*10^{-7}.
+- B1: with the degree 10 instead of 8 in the normal forms of the stages 1 and 2 (B1b) the errors of the two modes of stage 1 fall from 2.8*10^{-7} and 2.7*10^{-6} to 2.3*10^{-10} and 4.7*10^{-8}. The errors of the resonant pair of the first shell, 4.8*10^{-6} and 1.1*10^{-5}, fall only when also one more power of y_n is kept, as in G1. Then (B1c) the largest error of all nine modes is 3.3*10^{-9}.
+- G2: the number 2.2*10^{-5} belongs to the mode whose forced oscillation is 28.6 times larger than rho_n^{1/2}; relative to its real amplitude it is 8*10^{-7}.
+
+*What the runs do not show.* The theorem needs rho_{m+1} = rho_m^{A^beta} with A^beta >= 6*10^8, and ell_m much larger than R_m^beta. No computer can reach this. The runs test the algebra: which terms occur, their signs and coefficients, and that the composition of the transformations is right. They say nothing about the estimates for L >= L_0.
 
 ## 7. Fixes and remarks for the author
 
@@ -175,7 +193,7 @@ What the runs show:
 
 *Remarks:*
 6. In (13.6) one has sp+g <= 2Sig; this is clearer than the bound with 4Sig, and it shows that a factor e^{-2Sig} is left for the summation.
-7. Say in 13.6 why P^{sm} is small also with e^{sp} (point 2, third item).
+7. (Withdrawn. The first version asked for the estimate of P^{sm} with e^{sp}; it is not needed, see point 2, third item.)
 8. Lemma 36(d) is a form of Pyartli's lemma (1969), a standard tool under Ruessmann's non-degeneracy condition. K. Rogers, "Sharp van der Corput estimates and minimal divided differences" (arXiv:math/0311013), proves it with divided differences; his proof works for a measurable set E and gives the better bound |E| <= (2^{2p-1}delta/c)^{1/p}. In KAM theory see also J. Xu, J. You, Q. Qiu, Math. Z. 226 (1997), 375-387, Lemma 2.1 (found by the other auditor). Cite them.
 9. Tell the reader why |delta_q(a)|^* <= rho_q^{p-0.05} is needed for a in out_q (point 4, third item). It is easy to overlook.
 10. The name 𝒜_i, E (energy, set in Lemma 36(d)), kap (max|k_n|, |X_D|, constants kap_i) and (13.2) (formula and section) have several meanings.
@@ -201,3 +219,27 @@ Table with what I read: `audit8-kam/refs/LITERATURE-G.md`. Summary:
 **VALID WITH MINOR FIXES** (fixes 1-5 of Section 7). The result is conditional only on (P5), a theorem of this project, and on standard facts about localization for the identification with the eigenfunctions of H.
 
 Three most serious issues: (1) dependence on (P5) for 2J+2 eigenvalues (48002 for p = 2) and on Sections 1 to 12, all of it checked only by AI agents, and the form of the text (changes of changes); (2) narrow scope: small hopping, extremely small solutions, existence only; (3) priority: FSW 1986 Section 4.2 and Cong-Liu-Zhang-Zhao 2026 must be read by a person before anything is said about novelty.
+
+## 11. Comparison with `AUDIT8.md`; changes against my first version
+
+I read `AUDIT8.md` (final version, file time 19:07, sha256 7e718f270508766e409f92b42c7c4b0741e2ed1c6266f7e369ee1661c9c8e9b0) completely, after my first verdict was sent. The other files AUDIT8-* I have not read.
+
+*Agreement.*
+- The verdict is the same (valid with minor fixes), and there is no contradiction in any step.
+- The required changes are the same: measurability; the quantifiers of (P5) and what the constants and the null set depend on; one complete text for general p; the changes for Theorem F.
+- Each of us read Section 12 line by line and found that the list of changes in Section 13 is complete.
+- We found the same critical numbers separately: tuples of length 6002, 48002, 180002; r_f = rho_m^{60002} for p = 1; dichotomy 0.487 (p = 1), 1.23 (p = 2); class (E) 2279 >= 2220 (p = 1); second order in (13.5) 1.85 >= 1.8 (p = 1); sp+g <= 2Sig; rho_m^{246} for the coefficients of X_{2p+2} (p = 1).
+
+*Different methods in the numerical tests.* He computed complete tori with five frequencies by an iteration that does not use the scheme (p = 2, 3, also f = t^2+3t^3, also strong hierarchies of the actions), tested the alternative (tau) of Prop. 40 for 186 vectors k, and carried out two stages of the scheme in polynomial algebra with two active waiting modes; there each step of the first normal form lowers the forbidden coefficients by the factor rho^p. I ran the scheme of the text itself to the end (normal form, opening, KAM steps), with up to three rings, compared the resulting torus with a direct integration of the equation, and formed the divided differences of the frequencies that the scheme gives. Both ways confirm (13.5), (c1)-(c3), Prop. 38(b') and (e).
+
+*Taken over from him* (marked in the text): the formulation of fix 1 with continuity; in fix 2, that eps_0 does not contain V_*; remark 11; the reference Xu-You-Qiu. I also support his proposals to put remark 1 of 13.10 (why (c1) is needed) before the proof, and to state the sizes of the solutions. He gives, for d = 1 and beta = 1/2, a largest action of about 10^(-10^56), 10^(-10^65), 10^(-10^71) for p = 1, 2, 3. This fits my constants: A^beta >= 6.0*10^8 gives A >= 3.6*10^17, and with his L_0 >= 10^95 one gets R_1^{1/2} >= 10^56.
+
+*His public sentence* has the same content as mine. It adds that the theorem "answers the question on almost-periodic solutions that Bourgain and Wang left open in 2008", for small hopping, and the last item of problem (b) of Bourgain (2006) for his equation (1.1). I can accept this too, with "to our knowledge" or after a person has read Section 4.2 of Froehlich-Spencer-Wayne 1986: the sentence is true also if an older answer exists, but readers will understand "first".
+
+*A limit of both audits.* Each of us has also audited the earlier sections of the same author, so a common blind spot is possible. I agree with him that a blind reconstruction of Prop. 38 and Lemma 39 by somebody who has not seen the text would be the most useful next test.
+
+*Changes against the first version* (the verdict, the fixes 1 to 5 and the public sentence did not change):
+1. Corrected: Section 5, item 4. Higher terms of f also enter together with old actions.
+2. Corrected: P^{sm} is not needed with e^{sp} (point 2, third item); remark 7 is withdrawn. I found this when I read Section 13 a fourth time.
+3. Better formulated: fixes 1 and 2, remark 8. New: remark 11.
+4. New in Section 6: the runs P1b, P3t, B1 (with B1b, B1c), G1, G1b, G2, C1, C1b, C1n; the comparison of A2 with the exact eigenfunctions of H; the scripts e and f; the explanation of all errors above 10^{-5}. No run contradicts the text.

@@ -9,3 +9,15 @@ n= 7 lam=0.0625 M=9.51 | on E_n: max|f~|/m=4.139 (<=4+), max|f^|/m=14.567 (<=5),
       result: -log max|F| on E_n = 15.319  >= D+ = 12.513 ?  True;   -log max|F-f| = 10.281 >= s = 3 ? True;   D=16
       int over the slit of Im f~ minus d_i, relative: -1.0e-07 8.9e-10 4.6e-09  max|d_i|/lam^1.5=9.26e-08
       [113 s]
+n= 9 lam=0.0156 M=9.51 | on E_n: max|f~|/m=3.234 (<=4+), max|f^|/m=4.851 (<=5), |Im f^| 0e+00 | on E_0: max|f~|e^(D-(1-e')M)=0.671 (<=4+) | off E_0: |f~-f|/m=9.71e+00, |d_0|/m=6.5e-04, sum|d_i|/m=3.1e-01, max|f^-f~|/m=1.14e+01 | z_1: |f~-f|/m=9.8e-03
+      result: -log max|F| on E_n = 16.442  >= D+ = 12.513 ?  True;   -log max|F-f| = 10.304 >= s = 3 ? True;   D=16
+      int over the slit of Im f~ minus d_i, relative: -1.0e-07 6.1e-10 3.4e-10  max|d_i|/lam^1.5=7.02e-08
+      [689 s]
+n= 8 lam=0.0312 M=11.08 | on E_n: max|f~|/m=3.185 (<=4+), max|f^|/m=3.369 (<=5), |Im f^| 0e+00 | on E_0: max|f~|e^(D-(1-e')M)=0.211 (<=4+) | off E_0: |f~-f|/m=2.76e+00, |d_0|/m=6.8e-04, sum|d_i|/m=8.7e-02, max|f^-f~|/m=5.46e+00 | z_1: |f~-f|/m=2.8e-03
+      result: -log max|F| on E_n = 19.368  >= D+ = 15.083 ?  True;   -log max|F-f| = 12.465 >= s = 4 ? True;   D=20
+      int over the slit of Im f~ minus d_i, relative: -1.0e-07 6.9e-10 1.7e-09  max|d_i|/lam^1.5=9.37e-10
+      [880 s]
+n= 8 lam=0.0312 M=7.43 | on E_n: max|f~|/m=3.366 (<=4+), max|f^|/m=5.766 (<=5), |Im f^| 0e+00 | on E_0: max|f~|e^(D-(1-e')M)=0.784 (<=4+) | off E_0: |f~-f|/m=1.70e+01, |d_0|/m=4.2e-03, sum|d_i|/m=5.4e-01, max|f^-f~|/m=1.37e+01 | z_1: |f~-f|/m=1.7e-02
+      result: -log max|F| on E_n = 13.166  >= D+ = 9.433 ?  True;   -log max|F-f| = 9.089 >= s = 2 ? True;   D=13
+      int over the slit of Im f~ minus d_i, relative: -1.0e-07 6.9e-10 1.7e-09  max|d_i|/lam^1.5=1.64e-06
+      [1071 s]

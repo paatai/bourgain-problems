@@ -11,3 +11,6 @@
 
 - Lemma 1, 2, 3, Proposition (Steps 1 to 5), Section 4 and Corollary: every formula derived again. No error found so far.
 - To do: numerical test of one large step with own script; literature; consistency tests; wording.
+
+19:16-19:35 UTC. AUDIT-F.md written. Verdict: VALID WITH MINOR FIXES (F1-F5, wording). Numerical runs finished (5 parameter sets, all bounds of the Proposition hold). Literature: refs/ (scripts and outputs). THEOREM-F.md was changed by the author at 19:16 UTC (only the reference T7 -> Section 6.4).
+Correction of my own first draft: item 4 of Section 4 first said that C^1 is not enough for the Carleson condition; this was wrong (Lipschitz and Jensen suffice) and is corrected.

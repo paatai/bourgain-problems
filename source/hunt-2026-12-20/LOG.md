@@ -1118,3 +1118,12 @@
   formal statements with the paper (audit-C2/LEAN-STATEMENTS.md): they are Theorem 1 for real scalars and Theorem 2,
   no convention makes them empty or weaker; he also proved in Lean that the definition used agrees with the definition
   in the book of Diestel and Uhl. Corrections in the README of the package.
+- 2026-12-22 12:14 PT: P218: the second audit of Theorem G (tori of full dimension for every power) is final: valid
+  with minor fixes (AUDIT8-KAM.md). Two more independent proofs arrived: Theorem F a third time, by a different route
+  (BLIND10-C.md: all modes opened from the start, one step per ring, potential and actions used together as
+  parameters), and Theorem I on other rates of decay (BLIND13-RATES.md: every kappa > 2 and exponential decay, as
+  claimed; and more, every kappa > 1, not audited yet). P128: the exact criterion for symmetric Cantor sets with
+  sufficiently separated large steps was read by two auditors: valid (AUDIT-SPARSE.md, Part II; AUDIT.md, Sections
+  10-12). Both found independently that the criterion can be written with a simple recursion. P035: the note on the
+  betting argument audited: valid with minor fixes (AUDIT-NOTE.md). P185: the first of two auditors finished Theorem U
+  and Corollary V (almost every frequency): valid with minor fixes.
