@@ -36,7 +36,7 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} J. Bourgain, G. Kozma, "One cannot hear the winding number", JEMS 9 (2007); arXiv:math/0612192, 2006. Link:  \url{https://arxiv.org/abs/math/0612192} 
+{\sloppy \paragraph{Paper.} J. Bourgain, G. Kozma, "One cannot hear the winding number", JEMS 9 (2007); arXiv:math/0612192, 2006. Link:  \url{https://arxiv.org/abs/math/0612192}\par}
 \paragraph{Location.} Section 1 (Introduction), paragraph right after the main Theorem (continuous f,g: T -> T with |f\^{}(n)| = |g\^{}(n)| and different winding numbers).
 \paragraph{Year.} 2006.
 \paragraph{How the text was read.} arXiv full text (TeX)
@@ -45,7 +45,7 @@
 
 \subsection{Verbatim quotation}
 \begin{quote}
-"The constructed $f$ and $g$ are highly singular. We made no attempt to optimize the construction in this respect nor do we believe that our techniques are adequate for this purpose. In fact, even forcing $f$ and $g$ to be continuous, as opposed to just $\textbackslash VMO $, required a non-negligible increase in the complexity of the proof. Another interesting question which we cannot address at this is time is whether one can strengthen $|\widehat{f}(n)|=|\widehat{g}(n)|$ to $\widehat{f}(n)=\pm\widehat{g}(n)$."
+"The constructed $f$ and $g$ are highly singular. We made no attempt to optimize the construction in this respect nor do we believe that our techniques are adequate for this purpose. In fact, even forcing $f$ and $g$ to be continuous, as opposed to just VMO, required a non-negligible increase in the complexity of the proof. Another interesting question which we cannot address at this is time is whether one can strengthen $|\widehat{f}(n)|=|\widehat{g}(n)|$ to $\widehat{f}(n)=\pm\widehat{g}(n)$."
 \end{quote}
 
 
@@ -77,7 +77,7 @@ Write \(\widehat g(n)=\lambda_n\widehat f(n)\) with \(|\lambda_n|=1\). If \(\lam
 
 This is partial progress: the question asks for \(\widehat f(n)=\pm\widehat g(n)\) at every frequency, and the construction needs non-real phases on an infinite (though arbitrarily sparse) set. The question with signs at every frequency remains open, as the paper states.
 
-The proof is Lluis Eriksson's, in the paper ``Sparse phase exceptions and the winding number'' (2026), AIRR record \url{https://airr.science/papers/ARR-2026-661T1SYYZ48Q8VYP/}, with LaTeX source, Lean~4 files and exact rational checks in \url{https://github.com/lluiseriksson/bourgain-problems-lean/tree/main/P206} (commit a9f156d, MIT licence). The Lean~4.36.0 files build without errors, with no \texttt{sorry} and no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and the exact-arithmetic script \texttt{exact.py} passes. They formalize algebraic and combinatorial pieces only; the circle maps, winding numbers and Fourier analysis are in the paper.
+{\sloppy The proof is Lluis Eriksson's, in the paper ``Sparse phase exceptions and the winding number'' (2026), AIRR record \url{https://airr.science/papers/ARR-2026-661T1SYYZ48Q8VYP/}, with LaTeX source, Lean~4 files and exact rational checks in \url{https://github.com/lluiseriksson/bourgain-problems-lean/tree/main/P206} (commit a9f156d, MIT licence). The Lean~4.36.0 files build without errors, with no \texttt{sorry} and no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and the exact-arithmetic script \texttt{exact.py} passes. They formalize algebraic and combinatorial pieces only; the circle maps, winding numbers and Fourier analysis are in the paper.\par}
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

@@ -59,7 +59,7 @@ The quotation is the statement as recorded. The lines below separate that statem
 \begin{question}
 Is there $\Lambda\subset\mathbb Z$ with $C_\Lambda$ failing the Dunford--Pettis property?
 \end{question}
-The catalog's one-line summary of the same question is: Is there $\Lambda\subset\mathbb Z$ with $C_\Lambda$ failing the Dunford--Pettis property?.
+The catalog's one-line summary of the same question is: Is there $\Lambda\subset\mathbb Z$ with $C_\Lambda$ failing the Dunford--Pettis property?
 
 \section{Previous results}
 Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
@@ -67,7 +67,7 @@ Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
 Pointer in the status table: Castillo--Gonz{\'{a}}lez (1994), Question 3.
 
 \paragraph{Catalog}
-Bourgain (Acta paper, as ZA-022 (b)), end of paper: "Finally, let us notice that apparently no example is known of a subset $\Lambda{}$ of $\mathbb{Z}$ for which $C_\Lambda$ fails Dunford-Pettis property."
+Bourgain (Acta Math. 152 (1984), the paper cited above), end of the paper: "Finally, let us notice that apparently no example is known of a subset $\Lambda{}$ of $\mathbb{Z}$ for which $C_\Lambda$ fails Dunford-Pettis property."
 \paragraph{Evidence}
 \begin{itemize}
 \item J. M. F. Castillo, M. Gonz{\'{a}}lez, "On the Dunford-Pettis property in Banach spaces", Acta Univ. Carolin. Math. Phys. 35 (1994) 5--12: [pdf] "QUESTION 3 [B4, p. 29] Is it possible to find A c= Z so that CA(J) fails the DPP?" (OCR: A = $\Lambda{}$, J = T.)
@@ -83,7 +83,7 @@ Yes. Put \(L_0=1\) and \(L_{k+1}=2^{k+4}L_k\), and let \(\Lambda\subset\N\) cons
 
 The sine and cosine factors are spherical coordinates. On a product of independent circles the corresponding polynomials span an isometric copy of \(\ell^2\), and averaging over reflections of the circle variables gives a contractive projection onto it. The rapid growth of the \(L_k\) lets every point of the product be approximated by a point of the circle \(t\mapsto(e^{iL_kt})_k\), at the cost of a factor at most \(2\) in the uniform norm. Our check of every step found no gap.
 
-The proof is Lluis Eriksson's, in the paper ``A set \(\Lambda\subset\N\) for which \(C_\Lambda(\T)\) fails the Dunford--Pettis property'' (2026), AIRR record \url{https://airr.science/papers/ARR-2026-55MVTF4Q74996RS2/}, with Lean~4 files and exact rational checks in \url{https://github.com/lluiseriksson/bourgain-problems-lean/tree/main/P025} (commit de16b7d, MIT licence). The Lean~4.36.0 files build without errors, with no \texttt{sorry} and no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and the exact-arithmetic script \texttt{exact.py} passes. They formalize the positivity and distinctness of the frequencies and algebraic versions of the projection and restriction estimates; the passage to \(C_\Lambda(\T)\) and the Dunford--Pettis conclusion are proved in the paper.
+{\sloppy The proof is Lluis Eriksson's, in the paper ``A set \(\Lambda\subset\N\) for which \(C_\Lambda(\T)\) fails the Dunford--Pettis property'' (2026), AIRR record \url{https://airr.science/papers/ARR-2026-55MVTF4Q74996RS2/}, with Lean~4 files and exact rational checks in \url{https://github.com/lluiseriksson/bourgain-problems-lean/tree/main/P025} (commit de16b7d, MIT licence). The Lean~4.36.0 files build without errors, with no \texttt{sorry} and no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and the exact-arithmetic script \texttt{exact.py} passes. They formalize the positivity and distinctness of the frequencies and algebraic versions of the projection and restriction estimates; the passage to \(C_\Lambda(\T)\) and the Dunford--Pettis conclusion are proved in the paper.\par}
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

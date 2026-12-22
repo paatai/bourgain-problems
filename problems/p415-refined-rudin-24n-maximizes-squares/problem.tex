@@ -37,7 +37,7 @@
 \section{Statement}
 \subsection{Citation}
 \paragraph{Paper.} J. Bourgain, C. Demeter, "On the number of kth powers inside arithmetic progressions", arXiv:1811.11919, 2018. Link:  \url{https://arxiv.org/abs/1811.11919} 
-\paragraph{Location.} \S{}1 (l.86--87)
+\paragraph{Location.} Section~1, p.~1
 \paragraph{Year.} 2018.
 \paragraph{How the text was read.} arXiv full text (TeX)
 \paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "On the number of $k$th powers inside arithmetic progressions"; arXiv:1811.11919v2 (2018-11-29)
@@ -65,7 +65,7 @@ Pointer in the status table: Cheng, alphaXiv 2612.bcg (all large N); Smith, Lean
 
 \paragraph{Evidence}
 \begin{itemize}
-\item Bombieri-Granville-Pintz, Duke 66 (1992): Q(N; q, a) <= sqrt((8/3)N) + o(sqrt N), with the maximum attained only by 24n-23, provided q << exp(c log N log log N) and N is large (quoted in the deep-status file).
+\item\sloppy E. Bombieri, A. Granville, J. Pintz, "Squares in arithmetic progressions", Duke Math. J. 66 (1992), 369--385, Introduction (p.~3 of the author's version, \url{https://dms.umontreal.ca/~andrew/PDF/SquaresinAPs.pdf}). Let \(Q(N;q,a)\) be the number of squares among the numbers \(qn+a\), \(n=1,\dots,N\). Then \(Q(N;q,a)\le\sqrt{\tfrac83N}+o(\sqrt N)\) if \(q\ll\exp(c\log N\log\log N)\) with a fixed \(c<1/(2\log2)\), and for large \(N\) the maximum is attained only by \(24n-23\), \(n=1,\dots,N\). This is the progression of the question.
 \item Gonzalez-Jimenez-Xarles, arXiv:1301.5122 (LMS J. Comput. Math. 17 (2014)): verified for 6 <= N <= 52.
 \item The Zenodo preprint 10.5281/zenodo.24711079 (Dec 2026; unrefereed) claims the strong and super-strong forms for q with at most (1-eta) log$_{2}$ N odd prime factors, and for all q under abc (k >= 4 form). This describes its first version (1 Dec 2026); the second version (13 Dec 2026, unrefereed) claims the equality for all sufficiently large N, derived from a theorem of OpenAI's abc paper.
 \item Below, \(Q(N;24,1)\) is the number of squares in \(\{24n+1:0\le n\le N-1\}\) and \(Q(N)\) is the largest number of squares in an arithmetic progression of length \(N\). L. Cheng, "Proof of the Bombieri--Granville--Pintz Conjecture", alphaXiv 2612.bcg v1 (14 Dec 2026, unrefereed), Theorem 1: \(Q(N)=Q(N;24,1)=\sqrt{8N/3}+O(1)\) for every \(N\ge N_0\), with \(N_0\) ineffective and all maximizing progressions classified (claimed; derived by hand from OpenAI's Lean theorem \texttt{sharp\_higher\_abc}, which passes all of A.~V.~Sutherland's checks; the derivation is not formalized, and the paper contains no statement on the use of AI).
