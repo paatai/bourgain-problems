@@ -782,20 +782,27 @@
   final paper and the sheet texts: VALID; his fixes F1-F6, O1-O6 are entered. P168: final comparison VALID, five
   sentences on the sheet corrected. AUDIT-PAPER-EIGENVALUES.md (P218): all theorems valid as printed, paper valid with
   minor fixes of wording and credit.
-- 2026-12-22 07:47 PT: - 2026-12-22 07:50 PT: audits finished: P003, the version of the problem for the PCP
-  (`basis-rnp/AUDIT-PCP.md`): Theorem P is correct, and it is a case of a theorem of Girardi and Johnson (1995) once a
-  local lemma is proved; for subspaces of L_1 and of Banach lattices without c_0 our Theorem 1 answers the PCP
-  question already. A stronger statement (Theorem Q, `PCP-PARTIAL-2.md`) is in audit. P010, by-product
-  (`ti-l1-complemented/AUDIT-BYPRODUCTS.md`): Theorem 2 of Cheung, Hatami, Zhao and Zilberstein (2024) extends to all
-  locally compact abelian groups, valid with minor fixes; it is not a problem of Bourgain. P334, zeros of the Lyapunov
-  exponent for toral automorphisms: audit without a gap, the reconstruction is still running. - 2026-12-22 07:50 PT:
-  new claims in audit and reconstruction: P128, Part 2 (a metric characterization of the class S_3,
-  `scout-analysis/p128-s3/PART2.md`); P185 (positive Lyapunov exponent at all energies near the edges of the spectrum,
-  for almost every frequency and arbitrarily small couplings, `P185-skewshift-lyapunov/CONSTRUCTOR-2-edges.md`).
-  Second independent audits of the final papers on P010, P027, P032, P141 and P257 are running.
-- 2026-12-22 07:48 PT: - 2026-12-22 07:52 PT: P218 recorded as solved for small hopping (green): the theorem on
+- 2026-12-22 07:47 PT: audits finished: P003, the version of the problem for the PCP (`basis-rnp/AUDIT-PCP.md`):
+  Theorem P is correct, and it is a case of a theorem of Girardi and Johnson (1995) once a local lemma is proved; for
+  subspaces of L_1 and of Banach lattices without c_0 our Theorem 1 answers the PCP question already. A stronger
+  statement (Theorem Q, `PCP-PARTIAL-2.md`) is in audit. P010, by-product (`ti-l1-complemented/AUDIT-BYPRODUCTS.md`):
+  Theorem 2 of Cheung, Hatami, Zhao and Zilberstein (2024) extends to all locally compact abelian groups, valid with
+  minor fixes; it is not a problem of Bourgain. P334, zeros of the Lyapunov exponent for toral automorphisms: audit
+  without a gap, the reconstruction is still running.
+- 2026-12-22 07:47 PT: new claims in audit and reconstruction: P128, Part 2 (a metric characterization of the class
+  S_3, `scout-analysis/p128-s3/PART2.md`); P185 (positive Lyapunov exponent at all energies near the edges of the
+  spectrum, for almost every frequency and arbitrarily small couplings,
+  `P185-skewshift-lyapunov/CONSTRUCTOR-2-edges.md`). Second independent audits of the final papers on P010, P027,
+  P032, P141 and P257 are running.
+- 2026-12-22 07:48 PT: P218 recorded as solved for small hopping (green): the theorem on
   almost-periodic solutions passed two hostile audits (`P218/AUDIT5.md`, `AUDIT5B.md`) and a blind reconstruction
   without a hint (`P218/BLIND6-B.md`, finished 07:28 PT). The limits are written next to the disk: small |eps| only,
   infinitely many frequencies in the sense of Bourgain and Wang (2008), no tori of full dimension. The bounds for
   combinations of eigenvalues are audited only, except for part (a) of Theorem 2. The papers follow when their
   referees' remarks are entered.
+- 2026-12-22 07:50 PT: P218, case d = 1 and every hopping eps != 0: the blind reconstruction of the statements F
+  (dominant modes) and G (such modes exist, their centres have positive lower density) is finished, both RECONSTRUCTED
+  (`P218/BLIND8.md`, 15:44 UTC). It was read completely by the coordinator, no gap found. The proof of G is different
+  from ours: the energy is the parameter, decaying half-line solutions are glued exactly at the origin, and the value
+  V_0 is a bi-Lipschitz function of the energy. The audit (`P218/AUDIT6.md`) is positive too. Both rest on the lower
+  bound (P4) for combinations of eigenvalues, which was audited twice and not reconstructed.
