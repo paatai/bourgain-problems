@@ -59,6 +59,13 @@ RUNNING
   gamma < 1, M, beta: unit vectors in l_inf^N with RS(gamma), no partition into M beta-good sets)
 - P370 blind (cloud)        bc-493fb768-5833-596d-a4ea-c86236a1b94b -> BLIND.md in its final message (statement: a
   uniformly bounded psi_2 orthonormal system that is not a finite union of Sidon systems)
+- Second reader P045 P060 P067  bc-1687419f-cbc2-5d47-859f-a373a92b4a29 -> lit-checks/P045.md, P060.md, P067.md
+- Second reader P162 P423       bc-346fe84e-732a-5c3a-80c3-26fd20fddef4 -> lit-checks/P162.md, P423.md
+- P217 write-up (tau)           bc-97e14527-4650-5259-b865-c951def135ca -> targets/llr-tau/CONSTRUCTOR.md (by 14:00 UTC)
+- P257 write-up (E^{3/2})       bc-4c17a8f8-dd26-5a1a-a7b2-2212d31ce3db -> targets/nodal-curvature/CONSTRUCTOR.md (14:00)
+- P210 blind (cloud)            bc-a99e7468-9fe8-5113-a42a-eda7c864a8d0 -> BLIND.md in its final message
+- P217 blind (cloud)            bc-a0c40739-c238-5ee8-9e0e-23a9fe9eda1e -> BLIND.md in its final message (parts A, B)
+- P257 blind (cloud)            bc-989c760a-3d9b-5972-a4d2-ae0ac9556467 -> BLIND.md in its final message
 - P372 paper                bc-028f6eb7-294d-5332-92ce-7f4def06b66d -> papers/p372-tensor-powers-rademacher-sidon.tex/.pdf
   (fixes F1-F4; leaves the line "% ERIKSSON: to be completed by the coordinator" in the credit section)
 - Sheet text updates        bc-ecd440fa-0d59-5ca6-93c1-509610b38a88 -> problems/*/problem.tex, problems.yaml (texts and
@@ -72,7 +79,15 @@ RUNNING
   audited and blind-reconstructed). No comparison of the two proofs (closed with X5); credit facts only.
 - P370, P371: blinds running; audits: P370 (Eriksson's paper) running; P371 CONSTRUCTOR2.md needs a hostile audit when
   its worker reports (Theorem 1 mainly; credit Eriksson).
-- P210: when X2's claim file is ready: hostile audit (same VM) + blind reconstruction (cloud VM).
+- P210: X2 writes targets/bb-bounded-primitives/CONSTRUCTOR.md. The coordinator checked the lemma, (G), the duality step and
+  the passage to W^{s,p} line by line (22 Dec 06:30 UTC): correct for fractional s. Then: hostile audit (same VM), also of
+  the integer case (arXiv:2608.07845, and Arsenio arXiv:2609.33876 for p <= 2). Blind is running.
+- P217: after the write-up, hostile audit (same VM). The coordinator checked the SL(2,C) argument: correct given
+  Breuillard-Gamburd Cor. 1.1. Disk: half if (A) passes both gates; the general case is conditional on arXiv:2608.00755.
+- P257: after the write-up, hostile audit. The disk is already half; the text improves from exp(C sqrt E) to E^{3/2}.
+- P045, P060, P067, P162, P423: yellow if the second reader confirms.
+- P130: lead only (arXiv:2610.22072v4, 20 Dec); overlaps with the stopped sweep X1, so no second reader, no status change.
+- X2 text updates (NEW PARTIAL and SHEET ERROR entries of lit/X2.md): a helper applies them when X2.md is complete.
 - P022: if audit and blind pass: green.
 - P010, P371 (L_1 case): half or text only, after audit; P028 sheet + note correction (KL false).
 - P161 yellow; P225, P256 sheet text (P225 OPEN -> PARTIALLY SOLVED if the label rule allows).

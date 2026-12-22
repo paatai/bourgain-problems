@@ -534,3 +534,8 @@
   with ours. No file lit/X5.md exists. What remains usable: its interim message of 06:06 UTC and my own reading of the
   theorem and proof at the source. The P372 paper writer was told to drop the comparison and to state only the credit
   facts.
+- 2026-12-21 22:15 PT: X2 (forward citations, analysis) has 53 entries so far. New: P045, P060, P067, P162, P423
+  reported as RESOLVED (second readers started); own deductions for P210 (Bourgain-Brezis Open Problem 2, fractional
+  s), P217 (Long-Lubotzky-Reid conjecture through Breuillard-Gamburd and Becker-Breuillard) and P257 (total curvature
+  of nodal lines, E^{3/2}). Write-ups for P217 and P257 and blind reconstructions for P210, P217, P257 started. P130
+  is recorded as a lead only, because it overlaps with the stopped sweep X1.
