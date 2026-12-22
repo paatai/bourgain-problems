@@ -63,9 +63,9 @@ Added 22 Dec 11:20 UTC: the independent second attempt at the linear bound of P2
 after 11 messages; the reason is not visible. It is treated like a stop: not relaunched, nobody continues it. The blind reconstruction of the full
 bound (bc-2b651b8e) is a different worker, was started later and is not affected. The final report lists it.
 
-Added 22 Dec 13:00 UTC: two workers ended with an ERROR and without a visible reason: (1) sheet helper A (bc-ecd440fa, 12:12:27 UTC), after 87
-sheets, P064 and P129 (committed); (2) the blind reconstruction of P192 (bc-e69cc6c7, 12:24:24 UTC). No notice has arrived. Rule: a policy notice, or no
-reason, counts as a stop; then the scope is closed, nobody continues it, and the final report lists it. Consequence: P192 has no blind
+Added 22 Dec 13:00 UTC, CONFIRMED 13:16 UTC (both notices say: blocked under the usage policy): two more workers were stopped: (1) sheet helper A (bc-ecd440fa,
+12:12:27 UTC), after 87 sheets, P064 and P129 (committed); (2) the blind reconstruction of P192 (bc-e69cc6c7, 12:24:24 UTC). Both scopes are closed:
+nobody continues them, and the final report lists them. Consequence: P192 has no blind
 reconstruction, so it can only be recorded as a half disk with the label "passed hostile audit". Undone by helper A (list for the final report):
 raw transcriptions on P136, P150, P162, P178, P179, P256, P286, P288, P293, P296, P321, P332, P402; TeX labels printed as text and margin overflows;
 names of our own papers on 54 sheets; some titles in problems.yaml; verdict lines of P127, P212, P213, P252, P299, P328, P345, P369, P417.
@@ -126,7 +126,7 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 | P213 (singular elements of matrix subspaces, even n: indefinite det, or (N) and one element of odd corank, is enough; adds to an existing half disk) | scout-analysis/p213-even-n/ (sha a8352549) | DONE 12:44: valid, minor fixes. RECORDED 12:56 (39debdd, half disk unchanged) | **DONE 12:33: RECONSTRUCTED** (example part only for even n >= 4, as in our text) |
 | P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b) | DONE, reconstructed; recorded as a REMARK without a disk (gates_l.py, 11:20 UTC) |
 | **P334, model (1.2)** (toral automorphisms: for trigonometric polynomials the exponent can vanish only at lambda = ±1/|c_{k_u}|, the end of Herman's range; exact description of the zeros; claim of 11:27) | lit/refs/X2/p334-toral/ (P334_TORAL_THEOREM.tex, sha 49d8a4f0) | bc-7a6f73d1 (AUDIT.md, first 15:30, final 17:30) | bc-7913b03b (21:30); if both pass: Theorem 3 of the P334 paper (combined version by bc-57d933c0 in p334-toral/next/, 19:30), sheet P334 |
-| **P192** (gap in the spectrum of the skew-shift operator at small coupling; negative answer to the question as stated in Bourgain's book, p. 114) | scout-schroedinger/P192-skewshift-interval/ | 12:51: VALID WITH MINOR FIXES (almost every alpha has small couplings with a gap); bc-490c768f still reads the paper (17:30) | none (worker ended with an error, see above); half disk, audit only; paper p192 by bc-6629abf8 (16:30/19:30) |
+| **P192** (gap in the spectrum of the skew-shift operator at small coupling; negative answer to the question as stated in Bourgain's book, p. 114) | scout-schroedinger/P192-skewshift-interval/ | 12:51: VALID WITH MINOR FIXES (almost every alpha has small couplings with a gap); bc-490c768f still reads the paper (17:30) | none (stopped by the platform under the usage policy, see above; not replaced); half disk, audit only; paper p192 by bc-6629abf8 (16:30/19:30) |
 | P318 (nodal domains of random waves: upper bound 0.1924 for 4 pi c_LS, strictness of Swerling's bound; partial) | random-wave-count/ | 12:51: valid, minor fixes, but Eriksson (15 Dec 2026) has the better earlier number: REMARK ONLY, corrected literature on P318 and P307 | bc-7eb83c23 (21:30) |
 | P168 (Riesz decompositions with bounded functions; partial) | riesz-bounded-decomposition/ | bc-ca8eea7f (16:00/18:00) | bc-9c36c5d5 (21:30) |
 | P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | done; recorded without a disk |
@@ -158,7 +158,7 @@ instability of some small analytic data for NLS on the circle, so "most" cannot 
 (targets/riesz-bounded-decomposition/: geometric criterion for the weak form, Besov scale, weak versus strong form). P318 bc-bf002b73 (since 11:20,
 targets/random-wave-count/: upper bounds for the number of nodal domains of the random wave from calibrations of the geodesic curvature; the
 coordinator's numerics are in coord/p318/; first version 15:00, claims until 18:30).
-Sheet helper A (bc-ecd440fa): 24 sheets done (754571b); second task since 10:39: internal numbers and file names on about 75 sheets, due 16:00. Do NOT commit or use: targets/sector-remainder/, sphere-parallels/audit/,
+Sheet helper A (bc-ecd440fa): stopped by the platform at 12:12 UTC (usage policy), see above. Do NOT commit or use: targets/sector-remainder/, sphere-parallels/audit/,
 sign-converse/audit-eriksson/, short-deductions/audit/d2_check.py, the audit folder of the P293 text.
 
 ### Queue
@@ -188,6 +188,7 @@ sign-converse/audit-eriksson/, short-deductions/audit/d2_check.py, the audit fol
   Bourgain-Jitomirskaya-Kachkovskiy is listed as "available upon request" (contacting the authors is the owner's choice); Talagrand 1983 and
   Cembranos-Mendoza (LNM 1676, pp. 107-109) not read for P014; Krueger's arXiv:1206.1362 (P185); earlier Eriksson results (P008, P009,
   P017, P025, P077, P088, P159, P367) are green in project_status.yaml, hunt literature is yellow.
+P121: the analysis scout had an idea of his own at 12:31 UTC and closed the problem himself at 13:12, because P121(b) belongs to X4; nothing is used.
 STOPPED BY THE PLATFORM, details for X4: lit/X4.md is a partial file: finished entries may be used as they are, nobody checks, extends or
   continues them; P387 and P422 were not done; its own deductions (P121(b), parts of P140, remarks on P365) stay leads only (appendix in
   lit/refs/X4/p121/appendix_A.md). P073, P119, P132, P140, P143, P146, P150 get no sheet change from it.
