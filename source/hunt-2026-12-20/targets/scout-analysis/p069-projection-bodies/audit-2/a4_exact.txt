@@ -1,0 +1,14 @@
+R^4: (1.1), (1.4), Lemma 1(iii), (1.7) for s<p and s>p, rho(0+): claimed = direct, exactly (sympy), for the bodies
+  r0=0, p=1, b=0:  P = 512*pi**2/315 = 16.042024;  Pi^2K: flat top/base radius = 0 (K: 0);  (base radius ratio)/(height ratio) = 8/5 = 1.60000
+  r0=1/2, p=2, b=0:  P = 76832*pi**2/50625 = 14.978794;  Pi^2K: flat top/base radius = 15/71 (K: 1/2);  (base radius ratio)/(height ratio) = 71/70 = 1.01429
+  r0=1/2, p=7/5, b=3/10:  P = 33859552*pi**2/24361803 = 13.717391;  Pi^2K: flat top/base radius = 108375/625871 (K: 1/2);  (base radius ratio)/(height ratio) = 625871/614125 = 1.01913
+  r0=1/20, p=3/2, b=1/5:  P = 20381377957524938976*pi**2/13953918326455519055 = 14.415746;  Pi^2K: flat top/base radius = 69676445/348887700741 (K: 1/20);  (base radius ratio)/(height ratio) = 1511846703211/1040408676740 = 1.45313
+(3.1), n=4, K = cylinder, M = double cone: lhs/rhs = 8/9  (< 1: the inequality is false for a body with flat top)
+(3.1), n=4, K = ball,     M = double cone: lhs/rhs = 16/15
+(3.1), n=3, K = cylinder, M = double cone: lhs/rhs = 3/pi = 0.954930
+P(double cone), n=3: 9 ; P(C): n=3: 8 , n=4: 3*pi**2/2 ; P(B): n=3: 3*pi**2/4 , n=4: 1024/81
+m=2: E max(U,U') = 8/pi**2 , m E max/(2 E U) = 4/pi ;  m=3: 2 ;  Lambda_0 for m=3: 8/3
+
+real	0m1.761s
+user	0m1.571s
+sys	0m0.088s

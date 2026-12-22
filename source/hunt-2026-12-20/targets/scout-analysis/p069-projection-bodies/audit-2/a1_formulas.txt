@@ -1,0 +1,42 @@
+===== n = 3 =====   P(ball) = 7.40220
+[ellipsoid 1:0.37]  |K| = 1.549840, P(K) = 7.40220, h_Pi2K/h_K: min 11.47220 max 11.47228  (max/min = 1.000007)
+     (1.4)/Lemma 1(iii): max rel. error R 4.9e-14, t 3.0e-16;  (1.7) rho(s) vs direct: 3.3e-05
+     flat top of Pi^2K: direct 0.000004, claimed 0.000000;  base radius: direct 11.472224, claimed 11.472252;  half height: direct 4.244718, claimed 4.244718
+[cylinder]  |K| = 6.283185, P(K) = 8.00000, h_Pi2K/h_K: min 50.26548 max 50.26548  (max/min = 1.000000)
+     Weil determinant formula vs direct, relative difference: [-4.74e-06 -1.99e-06  5.08e-07] 
+[double cone]  |K| = 2.094395, P(K) = 8.99984, h_Pi2K/h_K: min 12.56637 max 18.81588  (max/min = 1.497320)
+     (1.4)/Lemma 1(iii): max rel. error R 3.3e-16, t 2.8e-16;  (1.7) rho(s) vs direct: 8.7e-05
+     flat top of Pi^2K: direct 0.000002, claimed 0.000000;  base radius: direct 15.999623, claimed 16.000000;  half height: direct 12.566371, claimed 12.566371
+     Weil determinant formula vs direct, relative difference: [-2.82e-06  1.92e-06  2.00e-05] 
+[truncated double cone r0=.5]  |K| = 3.665191, P(K) = 8.26521, h_Pi2K/h_K: min 27.07722 max 30.62918  (max/min = 1.131179)
+     (1.4)/Lemma 1(iii): max rel. error R 1.5e-16, t 2.8e-16;  (1.7) rho(s) vs direct: 1.1e-04
+     flat top of Pi^2K: direct 9.424780, claimed 9.424778;  base radius: direct 27.424163, claimed 27.424778;  half height: direct 28.274334, claimed 28.274334
+     Weil determinant formula vs direct, relative difference: [-2.77e-06 -8.65e-07  1.46e-05] 
+[truncated cone r0=.5 belt .3]  |K| = 4.450590, P(K) = 7.83537, h_Pi2K/h_K: min 32.62604 max 35.26840  (max/min = 1.080990)
+     (1.4)/Lemma 1(iii): max rel. error R 2.3e-15, t 2.8e-16;  (1.7) rho(s) vs direct: 1.6e-04
+     flat top of Pi^2K: direct 10.367258, claimed 10.367256;  base radius: direct 34.276625, claimed 34.276989;  half height: direct 34.211944, claimed 34.211944
+     Weil determinant formula vs direct, relative difference: [-1.63e-06  8.02e-08  8.71e-06] 
+[small flat top r0=.05 + belt .2]  |K| = 3.855776, P(K) = 7.54926, h_Pi2K/h_K: min 27.93381 max 29.50288  (max/min = 1.056171)
+     (1.4)/Lemma 1(iii): max rel. error R 1.8e-15, t 4.2e-16;  (1.7) rho(s) vs direct: 1.7e-04
+     flat top of Pi^2K: direct 0.093833, claimed 0.093829;  base radius: direct 28.868037, claimed 28.868167;  half height: direct 28.023505, claimed 28.023505
+===== n = 4 =====   P(ball) = 12.64198
+[ellipsoid 1:0.37]  |K| = 1.825859, P(K) = 12.64198, h_Pi2K/h_K: min 42.14515 max 42.14551  (max/min = 1.000008)
+     (1.4)/Lemma 1(iii): max rel. error R 1.6e-13, t 6.4e-16;  (1.7) rho(s) vs direct: 4.3e-06
+     flat top of Pi^2K: direct 0.000017, claimed 0.000000;  base radius: direct 42.145289, claimed 42.145451;  half height: direct 15.593707, claimed 15.593707
+[cylinder]  |K| = 8.377580, P(K) = 14.80441, h_Pi2K/h_K: min 1039.03030 max 1039.03030  (max/min = 1.000000)
+     Weil determinant formula vs direct, relative difference: [ 0.  0. -0.] (MC std [0.000604 0.000425 0.00051 ])
+[double cone]  |K| = 2.094395, P(K) = 16.04187, h_Pi2K/h_K: min 38.48260 max 70.27372  (max/min = 1.826117)
+     (1.4)/Lemma 1(iii): max rel. error R 4.2e-16, t 3.2e-16;  (1.7) rho(s) vs direct: 1.2e-05
+     flat top of Pi^2K: direct 0.000013, claimed 0.000000;  base radius: direct 61.571573, claimed 61.572165;  half height: direct 38.482604, claimed 38.482604
+     Weil determinant formula vs direct, relative difference: [-7.00e-05  1.31e-04  4.06e-04] (MC std [0.000352 0.000424 0.000418])
+[truncated double cone r0=.5]  |K| = 3.926991, P(K) = 14.97868, h_Pi2K/h_K: min 192.84074 max 232.75085  (max/min = 1.206959)
+     (1.4)/Lemma 1(iii): max rel. error R 4.8e-16, t 4.2e-16;  (1.7) rho(s) vs direct: 1.3e-05
+     flat top of Pi^2K: direct 44.194887, claimed 44.194865;  base radius: direct 209.187441, claimed 209.189027;  half height: direct 206.242705, claimed 206.242705
+     Weil determinant formula vs direct, relative difference: [ 1.58e-05 -3.76e-06  3.07e-04] (MC std [0.000396 0.000393 0.000414])
+[truncated cone r0=.5 belt .3]  |K| = 5.262168, P(K) = 13.71730, h_Pi2K/h_K: min 342.88418 max 382.72008  (max/min = 1.116179)
+     (1.4)/Lemma 1(iii): max rel. error R 2.0e-16, t 2.7e-16;  (1.7) rho(s) vs direct: 1.5e-05
+     flat top of Pi^2K: direct 65.164927, claimed 65.164878;  base radius: direct 376.328208, claimed 376.330401;  half height: direct 369.267642, claimed 369.267642
+     Weil determinant formula vs direct, relative difference: [ 3.23e-04 -3.90e-04 -4.53e-05] (MC std [0.0004   0.000396 0.0004  ])
+[small flat top r0=.05 + belt .2]  |K| = 4.460301, P(K) = 13.08938, h_Pi2K/h_K: min 239.47148 max 263.72939  (max/min = 1.101298)
+     (1.4)/Lemma 1(iii): max rel. error R 1.2e-16, t 2.1e-16;  (1.7) rho(s) vs direct: 1.3e-05
+     flat top of Pi^2K: direct 0.048952, claimed 0.048911;  base radius: direct 259.003114, claimed 259.004597;  half height: direct 240.117627, claimed 240.117627
