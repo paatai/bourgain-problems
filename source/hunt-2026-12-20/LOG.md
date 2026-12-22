@@ -753,3 +753,7 @@
   exact almost-periodic solutions (the full question) are attacked by the scout and independently by a second
   constructor on another machine. P412: paper and sheets committed. Papers of P027 and P217 are complete and with
   their auditors for the last reading; P141, P191, P192 and P257 have first versions.
+- 2026-12-22 04:59 PT: 12:55-13:05 UTC. P213: the two criteria for even n on the sheet (both gates passed). P217:
+  referee's last reading VALID, two small wording changes, paper (28 pages), sheet, half disk recorded. P334: paper
+  committed (17 pages), sheet names it. Audits read: P257 (final, green), P192, P191, P089, P318, P218 part 3;
+  decisions in STATE.md. P027: new proof of Theorem 1 in the paper read line by line by the coordinator, no gap.

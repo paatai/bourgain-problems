@@ -63,10 +63,17 @@ Added 22 Dec 11:20 UTC: the independent second attempt at the linear bound of P2
 after 11 messages; the reason is not visible. It is treated like a stop: not relaunched, nobody continues it. The blind reconstruction of the full
 bound (bc-2b651b8e) is a different worker, was started later and is not affected. The final report lists it.
 
+Added 22 Dec 13:00 UTC: two workers ended with an ERROR and without a visible reason: (1) sheet helper A (bc-ecd440fa, 12:12:27 UTC), after 87
+sheets, P064 and P129 (committed); (2) the blind reconstruction of P192 (bc-e69cc6c7, 12:24:24 UTC). No notice has arrived. Rule: a policy notice, or no
+reason, counts as a stop; then the scope is closed, nobody continues it, and the final report lists it. Consequence: P192 has no blind
+reconstruction, so it can only be recorded as a half disk with the label "passed hostile audit". Undone by helper A (list for the final report):
+raw transcriptions on P136, P150, P162, P178, P179, P256, P286, P288, P293, P296, P321, P332, P402; TeX labels printed as text and margin overflows;
+names of our own papers on 54 sheets; some titles in problems.yaml; verdict lines of P127, P212, P213, P252, P299, P328, P345, P369, P417.
+
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
 scripts/render_readme.py. Examples: coord/gates_a.py to gates_m.py (safe to run again). Yellow changes only at assembly
-(coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 40 partial.
+(coord/assembly_yellow.py). README now (13:00 UTC): 259 sheets, 168 solved; project_status: 36 solved, 41 partial.
 
 ### Results (updated 22 Dec 12:15 UTC)
 GREEN, recorded: P014 (paper p014, 10 pages, final and committed 04e5a36; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
@@ -78,13 +85,12 @@ HALF, recorded: P301 (11:22 UTC, gates_i.py, 8b587d3), P302, P049, P412, P413, P
   P411 recorded without a disk. P003 (Theorem A: no finite cotype; audit and blind of 11:00 UTC; gates_k.py p003a). Theorem B of the same file
   (spaces that fail the CPCP; read by the coordinator, no gap) has its own gates: audit bc-414f103e (basis-rnp/AUDIT-B.md, 17:30), blind bc-e1fe9dc3
   (21:30; save as basis-rnp/BLIND-B.md); when both pass: gates_k.py p003b, still a half disk.
-GATES PASSED, NOT RECORDED YET: P257 with E^{3/2} (both gates;
-  waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (DONE 11:05 UTC: blind passed; sheet has the remark and
+GATES PASSED, NOT RECORDED YET: P257, full bound K <= C E (audit final 12:49, blind 12:18): **GREEN**, as soon as the paper is final (14:30);
+  P185 (DONE 11:05 UTC: blind passed; sheet has the remark and
   the corrected evidence list, Krueger arXiv:1206.1362 is no longer evidence; recorded without a disk, status OPEN); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
-P217 (Long-Lubotzky-Reid): audits: C, A/B and the whole paper (AUDIT-PAPER.md, 12:08 UTC: Theorem 1 valid, Theorem 2 valid with minor fixes) are DONE. The writer
-  bc-97e14527 makes the final version and SHEET-TEXT.md (14:30). A and B-conditional were reconstructed blind before; the blind of the general theorem was stopped by the platform.
-  Label: only what passed. Name the choice (green or half) for the owner in the final report. Paper p217 (25 pages) has GATE places in the
-  abstract and in Provenance. Credit: Avni-Gelander Theorem 1.5(3) for the main step of C.
+P217 (Long-Lubotzky-Reid): RECORDED 12:57 UTC as a half disk (gates_p217.py, 75df8d4); paper p217 (28 pages) final and committed; AUDIT-PAPER.md Section 13:
+  Theorems 1 and 2 VALID in the final version. Label: full proof, passed hostile audits; the blind reconstruction is complete for subgroups of
+  SL(2,C) and conditional for the general case. The final report names the choice (green or half) for the owner.
 P110: both gates passed => YELLOW at assembly (Eriksson's record ARR-2026-6KNZRVKT3Z8TM96W, 17 Dec 2026, is earlier); paper p110
   (9 pages) final and committed 04e5a36. P372 (paper), P370: YELLOW at assembly. P161: YELLOW. P162: YELLOW. P368: YELLOW. P423: YELLOW after the reader's last message.
 P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, P244: closed.
@@ -93,25 +99,25 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 | Problem | Files (targets/) | Audit | Blind |
 |---|---|---|---|
 | P027 (extension from the disc algebra; answer NO for B(l^2)) | disc-algebra-extension/ | DONE 11:36: valid, minor fixes | DONE 11:30: reconstructed, exponent 1/2 up to logs. **GREEN**; to record with SHEET-TEXT.md of the paper writer bc-ac320e5b (14:30) |
-| P257 (K <= C E) | nodal-curvature-log/ | bc-6aaaa0b6 (AUDIT.md, 17:00) | **DONE 12:18: RECONSTRUCTED** (smooth metrics, analytic metrics, local bound; not part of the task: polygons, necessity of the logarithm); the independent attempt at E log E ended with an error and was left as it is |
+| P257 (K <= C E) | nodal-curvature-log/ | DONE 12:49: valid, minor fixes, claim and paper (AUDIT.md) | **DONE 12:18: RECONSTRUCTED** (smooth metrics, analytic metrics, local bound; not part of the task: polygons, necessity of the logarithm); the independent attempt at E log E ended with an error and was left as it is |
 | P141 (invariant tori of positive Gibbs measure) | scout-dispersive/P141/ | DONE 11:36: valid, minor fixes ("suggestion", not "question"; Vittot-Bellissard 1985) | DONE 11:25: reconstructed. **GREEN**; to record with SHEET-TEXT.md of the paper writer bc-d3fbfe4e (15:30) |
 | P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | DONE 12:05: valid, minor fixes; question stays open | DONE: reconstructed, all parts. **HALF**; paper and SHEET-TEXT.md by bc-97d0c454 (first 17:00, final 19:00) |
 | P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
 | P003 B (failure of the CPCP) | basis-rnp/ | DONE 12:03: valid, minor fixes (AUDIT-B.md) | bc-e1fe9dc3 (21:30) |
-| **P003 C: FULL ANSWER YES to Bourgain's Problem 1 (1980)** (every real space without the RNP has a subspace with a basis without the RNP; case CPCP by a random dyadic subtree and flat telescoping; complete text read line by line by the coordinator, no gap) | basis-rnp/CONSTRUCTOR-C.md (version 2, frozen 12:16, sha 679edeff; Appendix A: the fixes for Theorem B; copy in audit-C/) | two auditors since 12:17: bc-c1115074 (AUDIT-C.md) and bc-414f103e (AUDIT-C2.md); first verdicts 15:00, final 17:00 | bc-e55a1540 (no hint), bc-a3891ac0 (one-line hint), 21:30; paper by bc-8e64abef (17:00/19:30) |
-| P089 (Riesz-Raikov averages for every real theta; partial: triple logarithm) | scout-analysis/p089-riesz-raikov/ | bc-166eac85 (AUDIT.md, first 15:00, final 17:00) | bc-ae707714 (21:30) |
-| P191 (small data in Gevrey and analytic norms: "most" cannot be replaced by "all"; partial progress) | nekhoroshev-all-data/ | bc-e60f42e4 (AUDIT.md, 18:00) | **DONE 12:36: RECONSTRUCTED** (all parts); paper p191 by the constructor bc-d872b007 (first 15:30, final 19:00) |
+| **P003 C: FULL ANSWER YES to Bourgain's Problem 1 (1980)** (every real space without the RNP has a subspace with a basis without the RNP; case CPCP by a random dyadic subtree and flat telescoping; complete text read line by line by the coordinator, no gap) | basis-rnp/CONSTRUCTOR-C.md (version 2, frozen 12:16, sha 679edeff; Appendix A: the fixes for Theorem B; copy in audit-C/) | paper with the simplified complete proof (12:46, sha e60ef880, frozen copy audit-C/paper-frozen-1246.tex) read line by line by the coordinator, no gap; auditors read it too; two auditors since 12:17: bc-c1115074 (AUDIT-C.md) and bc-414f103e (AUDIT-C2.md); first verdicts 15:00, final 17:00 | bc-e55a1540 (no hint), bc-a3891ac0 (one-line hint), 21:30; paper by bc-8e64abef (17:00/19:30) |
+| P089 (Riesz-Raikov averages for every real theta; partial: triple logarithm) | scout-analysis/p089-riesz-raikov/ | first report 12:49: valid, minor fixes (literature); half disk if the blind agrees; bc-166eac85 (final 17:00) | bc-ae707714 (21:30) |
+| P191 (small data in Gevrey and analytic norms: "most" cannot be replaced by "all"; partial progress) | nekhoroshev-all-data/ | 12:36: valid, minor fixes; Theorem 4 (any loss of the strip) and the paper still with bc-e60f42e4 (18:00) | **DONE 12:36: RECONSTRUCTED** (all parts); paper p191 by the constructor bc-d872b007 (first 15:30, final 19:00) |
 | P032 (operators from U with a spread Pietsch measure; question itself open) | u-dual-gt/ | bc-0ff3b166 (AUDIT.md): VALID WITH MINOR FIXES, but in print up to wording (Kislyakov 1988, Kislyakov and Xu 1996): REMARK ONLY, no half disk; a small addition (CONSTRUCTOR-2.md: if U* has the Grothendieck property then U* has cotype 2) is being checked | DONE 11:42: reconstructed, a bit stronger |
 | P218 part 1 (every finite set of distinct eigenvalues is Diophantine; qualitative) | scout-dispersive/P218/CONSTRUCTOR.md (sha 56fdfac1) | DONE 12:21: VALID WITH MINOR FIXES (AUDIT.md) | DONE 11:26: reconstructed |
 | P218 part 2 (Wegner estimate for m-tuples without localization; Diophantine bounds with polynomial loss in the centres for all tuples at once; read line by line by the coordinator, no gap) | P218/CONSTRUCTOR2.md (sha 85f58658) | bc-1a622f39 (AUDIT2.md, 15:00/16:30) | bc-49ac8ec9 (21:00, one-line hint) |
-| P218 part 3 (long-time localization of the nonlinear equation at fixed hopping, |t| <= lam^-M; almost-periodic approximate solutions; a problem named in arXiv:2612.26818; read by the coordinator, no gap) | P218/CONSTRUCTOR3.md (sha 6f2e8471) | bc-b1e3401c (AUDIT3.md, 15:00/16:30) | bc-65e4f1fb (20:00) |
+| P218 part 3 (long-time localization of the nonlinear equation at fixed hopping, |t| <= lam^-M; almost-periodic approximate solutions; a problem named in arXiv:2612.26818; read by the coordinator, no gap) | P218/CONSTRUCTOR3.md (sha 6f2e8471) | DONE 12:53: VALID WITH MINOR FIXES, conditional on part 2 (AUDIT3.md): related result, not a step to exact solutions | bc-65e4f1fb (20:00) |
 | P218 paper on parts 1 to 3 (new writer bc-8af58fdb since 12:50) | papers/p218-eigenvalues-anderson-model-nonresonance.tex, P218/SHEET-TEXT.md | first version 16:30 | final 19:30; the sheet stays OPEN, half disk |
 | P218 EXACT almost-periodic solutions (full question; plan of the coordinator: KAM with the amplitudes as parameters, non-diagonal normal form, one mode at a time) | P218/CONSTRUCTOR4.md (finite tori), CONSTRUCTOR5.md (infinite) | constructors: dispersive scout bc-a040bc91 (19:00) and, independently, bc-052f9c76 (cloud, 19:00, status 16:00) | not yet |
-| P213 (singular elements of matrix subspaces, even n: indefinite det, or (N) and one element of odd corank, is enough; adds to an existing half disk) | scout-analysis/p213-even-n/ (sha a8352549) | bc-9f28eb36 (AUDIT.md, 14:30) | **DONE 12:33: RECONSTRUCTED** (example part only for even n >= 4, as in our text) |
+| P213 (singular elements of matrix subspaces, even n: indefinite det, or (N) and one element of odd corank, is enough; adds to an existing half disk) | scout-analysis/p213-even-n/ (sha a8352549) | DONE 12:44: valid, minor fixes. RECORDED 12:56 (39debdd, half disk unchanged) | **DONE 12:33: RECONSTRUCTED** (example part only for even n >= 4, as in our text) |
 | P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b) | DONE, reconstructed; recorded as a REMARK without a disk (gates_l.py, 11:20 UTC) |
 | **P334, model (1.2)** (toral automorphisms: for trigonometric polynomials the exponent can vanish only at lambda = ±1/|c_{k_u}|, the end of Herman's range; exact description of the zeros; claim of 11:27) | lit/refs/X2/p334-toral/ (P334_TORAL_THEOREM.tex, sha 49d8a4f0) | bc-7a6f73d1 (AUDIT.md, first 15:30, final 17:30) | bc-7913b03b (21:30); if both pass: Theorem 3 of the P334 paper (combined version by bc-57d933c0 in p334-toral/next/, 19:30), sheet P334 |
-| **P192** (gap in the spectrum of the skew-shift operator at small coupling; negative answer to the question as stated in Bourgain's book, p. 114) | scout-schroedinger/P192-skewshift-interval/ | bc-490c768f (first 15:30, final 17:30) | bc-e69cc6c7 (21:30); paper p192 by bc-6629abf8 (16:30/19:30) |
-| P318 (nodal domains of random waves: upper bound 0.1924 for 4 pi c_LS, strictness of Swerling's bound; partial) | random-wave-count/ | bc-963c42a2 (15:30/17:30) | bc-7eb83c23 (21:30) |
+| **P192** (gap in the spectrum of the skew-shift operator at small coupling; negative answer to the question as stated in Bourgain's book, p. 114) | scout-schroedinger/P192-skewshift-interval/ | 12:51: VALID WITH MINOR FIXES (almost every alpha has small couplings with a gap); bc-490c768f still reads the paper (17:30) | none (worker ended with an error, see above); half disk, audit only; paper p192 by bc-6629abf8 (16:30/19:30) |
+| P318 (nodal domains of random waves: upper bound 0.1924 for 4 pi c_LS, strictness of Swerling's bound; partial) | random-wave-count/ | 12:51: valid, minor fixes, but Eriksson (15 Dec 2026) has the better earlier number: REMARK ONLY, corrected literature on P318 and P307 | bc-7eb83c23 (21:30) |
 | P168 (Riesz decompositions with bounded functions; partial) | riesz-bounded-decomposition/ | bc-ca8eea7f (16:00/18:00) | bc-9c36c5d5 (21:30) |
 | P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | done; recorded without a disk |
 Save finished cloud blinds with `python3 /home/ubuntu/work/coord/save_blinds.py RUNDIR [ids]` (add new ids to its dictionary W); messages of
@@ -120,7 +126,7 @@ workers: `python3 /home/ubuntu/work/coord/sent.py RUNDIR HH:MM MAXCHARS [ids]`; 
 ### Papers and referees
 P014, P110, P302 (11 pages, bca74af), P284 on random potentials (13 pages, c8df1c4) and P306 (14 pages, c60cb02) are final and committed.
 P284, second paper (12 pages, f709f9a) and P412 (16 pages, dc43965; sheets P412, P413 name it) are final and committed.
-P334: 17 pages, final since 10:43, not committed yet: the auditor bc-9c8773e8 checks the new Lemmas 6, 7, 11 and Remark 12 (14:30).
+P334: 17 pages, final and committed (7ed9404), read again by the auditor; sheet names it. P217: 28 pages, final and committed (75df8d4).
 P257: first version (18 pages) since 11:38, read completely by the coordinator (no objection), the auditor reads the paper too. P128: new writer bc-97d0c454. The rest of this paragraph is older: P334 bc-57d933c0 (read by the
 coordinator; final 13:00; then model (1.2) until 18:30). P306 bc-4c17a8f8 (referee: valid with minor fixes; the writer makes the final version, 12:45, and
 proposes the new sheet text). P412 bc-2752e8b6 (16 pages, read completely by the coordinator, no objection; referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md,
