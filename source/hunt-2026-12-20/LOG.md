@@ -1134,3 +1134,14 @@
   (AUDIT-PAPER-2.md). P003: the main paper mentions the two formal proofs in Lean 4 (Theorem 1 for real scalars,
   Theorem 2). P181/P178, second paper (every dimension): both auditors of the paper finished their first reading:
   valid with minor fixes, no gap; the author makes version 3.
+- 2026-12-22 12:43 PT: Literature assembly: P110, P161, P162, P368, P370, P372 and P423 are yellow now (their sheets
+  are removed), dated notes in the status files; README rendered again (45 green, 45 half, 175 yellow). General
+  sentence on AI-generated proofs in the head of the README. Final arXiv queries of 20:05-20:08 UTC for P003, P010,
+  P032, P035, P128, P151, P181, P185, P218: no earlier or competing answer seen. P035: the two theorems of the note on
+  the betting method were proved a second time by another agent (definitions, statements and one paragraph with the
+  main ideas); read completely, no gap (`dpp-biduals/BLIND-NOTE.md`). P128: the third attempt to reconstruct the
+  characterization of S_3 ended with a technical error; no further attempt. The class S_3 stays "one hostile audit".
+  The new section on sparse large steps was read completely; two auditors compare the printed text. P306: Theorems 1,
+  2 and Corollary 3 in the stronger form were reconstructed without a hint (`P306/BLIND-STRONG.md`); an independent
+  audit of the printed paper is running. P185: second paper with the sharper theorem and the paper on almost every
+  frequency are being read.

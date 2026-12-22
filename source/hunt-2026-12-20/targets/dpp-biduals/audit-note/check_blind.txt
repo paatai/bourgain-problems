@@ -1,0 +1,15 @@
+Part 1: 14 labels, 6 sets J (one of them is the set of all labels), depth 4
+h = 1/100   mean sup |Psi - transform - R| = 0.03565, mean sup |G_J - transform| = 0.09948; max(w-v, v/2-w) = 0.0e+00
+            Psi in [-0.000, 0.488], kap in [0.961, 1.488], max |u_J| = 6.309, max |G_J| = 9.052, crossings of Z_J = 2.5: 1683
+h = 1/400   mean sup |Psi - transform - R| = 0.01421, mean sup |G_J - transform| = 0.02826; max(w-v, v/2-w) = 0.0e+00
+            Psi in [-0.000, 0.496], kap in [0.950, 1.496], max |u_J| = 5.982, max |G_J| = 7.790, crossings of Z_J = 2.5: 2728
+h = 1/1600  mean sup |Psi - transform - R| = 0.00394, mean sup |G_J - transform| = 0.00698; max(w-v, v/2-w) = 0.0e+00
+            Psi in [-0.000, 0.497], kap in [0.947, 1.497], max |u_J| = 4.285, max |G_J| = 5.395, crossings of Z_J = 2.5: 5468
+Part 2: 8 trees, 60000 paths each, h = 1/40
+transform: 185 conditions, max |E[G|I+]-E[G|I-]| = 0.1388, max z-score = 2.58, mean z^2 = 1.01; max |u_J| = 13.80, max |G_J| = 19.51
+control phi(Z_J) M_J: 53 conditions, max violation 2.018, max z-score 505
+ALL CHECKS PASSED
+
+real	2m37.373s
+user	2m37.348s
+sys	0m0.005s

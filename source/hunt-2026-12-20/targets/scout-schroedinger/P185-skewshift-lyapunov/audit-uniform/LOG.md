@@ -20,9 +20,9 @@
 | 20:10 | Verdict on all parts sent to the coordinator. |
 | 20:17 | Error in `partD_match2.py` found and corrected (see below). |
 | 20:19–20:23 | Reruns of all other programs in `uniform/` (`rerun_all.sh`): same numbers. |
-| 20:27–@END@ | `partD_match5.py`: spread over the fractions for decreasing \(\eta\). |
+| 20:26–20:36 | `partD_match5.py`: spread over the fractions for decreasing \(\eta\). |
 | 20:30 | Object read once more against the text of the report. Nothing new. |
-| @FIN@ | Report finished, hashes written, final message sent. |
+| 20:36–20:39 | Numbers of all tables compared with the outputs, report finished, generated files (`*.so`, `__pycache__`, binaries) removed, hashes written, final message sent. |
 
 ## Own errors, corrected
 

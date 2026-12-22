@@ -313,6 +313,15 @@ P306 stronger form (blind 22:45), P003 CPCP blind, P128 S_3 blind (22:45). Recor
 (/home/ubuntu/work/coord/testcopy.sh): gates_p218F.py, gates_p185b.py, gates_p035b.py, gates_ext.py; list in coord/todo.txt.
 Assembly 02:30 UTC, final report about 04:00 UTC.
 
+### State 20:45 UTC (22 Dec)
+Done since 20:25: literature assembly (P110, P161, P162, P368, P370, P372, P423 yellow; 45 green, 45 half, 175 yellow, 252 sheets;
+commit e71820d) with dated notes in OPEN_STATUS.md; second proof of the P035 theorems read completely; P306 stronger form
+reconstructed without a hint; third P128 S_3 reconstruction ended with a technical error (S_3 stays audit only, no further attempt);
+new P128 section on sparse large steps read completely, no error. Running: P306 paper audit (bc-dbfedff0, 22:10), second paper for
+P181/P178 version 3 (two auditors compare, 21:45), P035 note version 3 (bc-414f103e, 21:45), P185 second paper version 2 (22:15),
+P185 almost every frequency (second audit 22:45, paper 21:30/23:30), P128 with sparse sets (two auditors 22:30, paper 23:30),
+P218 full-dimensional tori (readers 22:30, paper 23:45), P003 CPCP blind (21:00). Then the record scripts (coord/todo.txt).
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d

@@ -1,6 +1,6 @@
-# P218: hostile referee report on the printed text of the paper on Theorem F, version v02
+# P218: hostile referee report on the printed text of the paper on Theorem F, versions v02 and v05
 
-Part 1 (Sections 0-6 of this report): Sections 1-9 and Appendix A of the paper. Part 2 (Sections 7-12): Section 10 of the paper, Theorem 2 (every power, every analytic f).
+Part 1 (Sections 0-6 of this report): Sections 1-9 and Appendix A of the paper, v02. Part 2 (Sections 7-12): Section 10 of the paper, Theorem 2 (every power, every analytic f). Part 3 (Sections 13-19): comparison v02 -> v05 and Section 11 of v05 (other rates).
 
 22 December 2026, 19:26 UTC to the time in the last line. Referee: an AI agent. No person has checked this report or the paper.
 
@@ -12,7 +12,7 @@ What I read: abstract, Sections 1-9 (l. 101-1455), Remarks and Provenance (l. 19
 
 What I knew before: I audited the proof of (Loc) for d = 1 (AUDIT8-LOC.md), Theorems A-C, and the papers on small hopping and on Theorem D. I have not read the report of the other referee of this paper.
 
-STATUS of Part 1: FINAL for v02. STATUS of Part 2: see its head.
+STATUS: all three parts are FINAL (Part 1 for v02; Parts 2 and 3 for v05).
 
 ## 0. Verdict
 
@@ -205,7 +205,7 @@ These are tests of single steps in small examples. They do not test the theorem 
 
 Order of 20:07 UTC: independent second reading. I read the section twice completely and derived every estimate again both times. I have not exchanged anything with the other referee and have not seen his report. The numbers of lines are those of the frozen `v02.tex`.
 
-STATUS of Part 2: first verdict, 20:25 UTC (after two complete readings and five scripts). It will be marked FINAL after a third look.
+STATUS of Part 2: FINAL (first verdict 20:25 UTC after two complete readings and five scripts; then a third complete reading in v05, l. 1464-1928, without any new remark).
 
 ## 7. Verdict
 
@@ -327,3 +327,122 @@ New: `The constants $C$ may now depend also on $f$. The letters $f_n$ (a frequen
 ## 12. What I did not check in Part 2
 
 The proof of the quoted theorem in [CP1]. The source [XYQ97] of Lemma 20(d) (I had no access; the citation is only an acknowledgement, the lemma is proved in the text). [Ro03, Lemma 1] is quoted correctly: I read it in the arXiv source; it gives the sharp constant (p!2^{2p-1})^{1/p} for functions on an interval, and its proof uses divided differences. The scripts test single steps in small examples, not the theorem. I am an AI agent of the same kind as the author; common errors are possible.
+
+---
+
+# PART 3. Comparison v02 -> v05, final word on Section 10, and Section 11
+
+Order of 20:39 UTC (coordinator's clock). Text: `v05.tex`, sha256 `23b14213a75a19ef242d4a30bdce382e46e655db17fc05c8ddd54dde28135fce` (frozen copy in `audit-paper-full-torus-1/`, printed with 56 pages, no "??"). In this part all numbers of lines are those of `v05.tex`.
+
+STATUS of Part 3: FINAL for v05.
+
+## 13. Verdict
+
+**Sections 1-9 and Appendix A of v05: VALID.** 56 blocks of lines differ between v02 and v05. I read all of them and derived every new estimate again. No error and no gap. Sections 4, 5, 7 and Appendix A have no changed line. All references and all citations are resolved.
+
+**Section 10 of v05: VALID, FINAL.** One line of Table 2 is changed (l. 1494, right). I read the section a third time completely, in v05, and derived every estimate again; nothing new. R13-R15 stay optional.
+
+**Section 11 of v05 (Theorem 3, other rates; new, not part of the order): VALID** relative to Section 10. I read it twice, derived every estimate, and made my own list of all places in Sections 2-10 where relations between the scales are used (Section 16). Everything that is needed follows from (S1)-(S5).
+
+Two small corrections (R16, R17), one optional remark (R18), one placeholder that is still open (l. 2081).
+
+## 14. The changes
+
+### 14.1 My remarks of Part 1
+
+| Remark | State in v05 |
+|---|---|
+| R1, R2, R3, R4, R5(ii), R7, R9, R10, R11, R12 | entered correctly. S^\flat is used for the modes with nearly constant modulus, S' only for index sets (Sections 3 and 6) |
+| R6 (explicit condition for (Loc)) | entered in the form 0 < 32d^2D_0|eps| < 1, see 14.2 |
+| R8 | entered in another, equivalent form: \eqref{eq:div} is required for all k != 0 and all |j| <= 2, so also for j = 0 |
+| R5(iii) | open: `\textbf{[F-REFEREES: ...]}` in l. 2081; text in Section 17 |
+
+### 14.2 New statements in v05, own derivation
+
+- **Prop. 1(a).** q = 2dD_1|eps|^{1/2}, D_1 = (8D_0)^{1/2}: q < 1 is the same as 32d^2D_0|eps| < 1. mu_* = log(1/q), C_loc = D_0(2V_*+4d|eps|) = D_0|I| >= 1, because 1 <= 2V_*D_0. The rearrangement argument for \eqref{eq:apriori} is right. For the uniform law on [-1,1] (D_0 = 1/2): |eps| < 1/(16d^2). Nothing in Sections 2-9 uses nu = 1 or small |eps|.
+- **\eqref{eq:div} with j = 0 (l. 734-741, 1124-1132).** The set of conditions in the KAM steps is the same as before; the number of data for fixed k in Prop. 16 does not change.
+- **Theorem 1(g), new bound rho_n.** \eqref{eq:qprime}: Phi^nf moves q_n by at most r_* c_q = 8\vr_{q-1}^{120}\vr_q, Phi^(q) by \vr_q^{200}, the tail is \vr_q^{10}. So for modes that are not shell modes |h_n| <= ½\vr_q^{1/2}, and \eqref{eq:replace} gives another ½\vr_m. Sum: <= rho_n. For Theorem 2 the same: checked with the two bounds of Section 10.10 for p = 1,...,12, 50, 1000. A direct computation of the flow agrees with (g) and with comment (3) (script s11).
+- **Theorem 2(b) for f(0) != 0:** mu_n+f(0) in the place of mu_n. Right. **Scaling:** delta = lambda c^{2p}. Right.
+- **Comment (1):** example alpha = 1/2: A >= 10^{14}, first cube of a side > 10^{42}, |u_x| < 10^{-10^{20}}. Right (log10 of \vr_1^{1/2} is -1.5*10^{20}). The rate 10^{-7} in dimension one: 1.7*10^{-7}. Remark (3): J = 24000 and A^alpha > 1.5*10^{10} for p = 2 (1.536*10^{10}). Right.
+- **[CP1]:** Theorem 4(iii) there would be sufficient, too (l. 377): right, because (G2), (G3) need only some positive power of eta, and kappa_1 is chosen afterwards. That (P5) was audited twice but not found again by an independent agent agrees with the Provenance of [CP1].
+- **Literature (read at the source):** [TL26] (arXiv:2610.22072v4: quintic equation on the circle, almost every multiplier, not every one; the earlier result on lattices of weakly coupled oscillators is described there), [BoC26] (arXiv:2612.20670), [GSW26] (hopping eps_x with |eps_x| <= eps e^{-rho|x|}, term delta|u|^{2p}u). The three descriptions are right.
+- **Provenance:** compared with the heads of BLIND9, 9-B, 10, 10-B, 10-C, 11-G, 11-G-B, 11-LOC, 12-LOC2, 13-RATES and with the heads of the audits of Theorems 1-3 and of (Loc). Right except for R17.
+
+## 15. Remarks (can be forwarded word for word)
+
+**R16 (l. 205, comment (1); false for q = 1).** B_1 is the full cube |x| <= R_1, and R_0 = L is not zero. So for q = 1 the function does not vanish for |x| <= R_0. The conclusion n in S^(m) is right.
+Old:
+```
+the function $\vphi_n$ is close to a function that vanishes outside $\{x:R_{q-1}<|x|_\infty\le R_q\}$ (see \eqref{eq:phipsi}).
+```
+New:
+```
+the function $\vphi_n$ is close to a function that vanishes outside $\{x:R_{q-1}<|x|_\infty\le R_q\}$, or outside $\{x:|x|_\infty\le R_1\}$ if $q=1$ (see \eqref{eq:phipsi}).
+```
+
+**R17 (l. 2074, Provenance of Theorem 2; not exact).** According to the heads of the files only one of the two agents had treated the case p = 1 before: bc-e6e18e3b (BLIND11-G-B) had proved Theorem 1 in BLIND10-B. The agent bc-3c9fa28d (BLIND11-G) had proved other theorems before (BLIND4, BLIND8-B), not Theorem 1.
+Old:
+```
+one of them had a hint of a few lines, the other had none. Both agents had worked on the case $p=1$ before.
+```
+New:
+```
+one of them had a hint of a few lines, the other had none, but had proved Theorem~\ref{thm:F} before.
+```
+
+**R18 (l. 1976, proof of Prop. 30; optional).** The proof says that it considers all places where relations between the scales are used. Two harmless places are missing in the list.
+Old:
+```
+are still at least $\frac12R_m\ge10\ell_m$.
+```
+New:
+```
+are still at least $\frac12R_m\ge10\ell_m$. For the same reason the factor $e^{-2\nu R_{m+1}}$ compensates $e^{3\nu\ell_{m+1}}$ in the proof of \eqref{eq:sizesp}, and $R_m-3\ell_m$ and $R_{m-1}+3\ell_m$ increase with $m$, as the last part of the proof of \textup{(g)} requires.
+```
+
+(The old texts of R16, R17, R18 occur exactly once in v05.)
+
+## 16. Section 11: own list of the places
+
+Theta_m = -log \vr_m. "R^C" stands for a power whose exponent does not depend on m and L.
+
+| Place | What is needed | Follows from |
+|---|---|---|
+| \eqref{eq:Pgood}, \eqref{eq:varpi}, Prop. 29 (sums over m) | sum R_m^{-1} <= C/L; rings are \ell_*-regular | (S1) |
+| 2.5, 2.6, 10.4: \cO_m and \cI_m disjoint, distances >= ½R_m >= 10 l_m | l_m <= R_m/20, R_{m-1} <= R_m/100 | (S1) |
+| Lemmas 4, 21: R_m^C against \vr_{m-1}^{1/2} and e^{-4 nu l_{m-1}} | C log R_m <= Theta_{m-1}, nu l_{m-1} | (S3), (S4) |
+| Lemmas 5, 22: R_{m+1}^C e^{-2 nu l_m} <= e^{-nu l_m} | C log R_{m+1} <= nu l_m | (S3), (S4) |
+| strips, sigma_m, Lemma 7 | s >= ½ str_q >= 4; sigma >= sigma_m; \cL_m | (S5), (S3) |
+| Lemma 24: e^{-nu l_m/2} much smaller than \vr_{m-1}^{1/2} | nu l_m >= Theta_{m+2} | (S4) |
+| \eqref{eq:sizesp}: P^bdy, Y, K_new | ½ nu l_m >= 4 beta_3 Theta_{m+1}; 2.5 nu l_{m+1} >= 4 beta_3 Theta_{m+1}; 2R_{m+1} >= 3 l_{m+1} | \eqref{eq:bdyI}; (S1) (R18) |
+| Prop. 25: divisors, r_fin, (d), Z_D after the rotation | Q_m, \cL_m <= \vr_m^{-small}; r_fin >= \vr_{m+1}^{1/(10^4p)}; R_{m+2}^C r_fin^{-3} <= e^{½ nu l_{m+1}}; nu l_m >= beta_3 Theta_m | (S3), (S5), (S2), \eqref{eq:bdyI} |
+| Lemma 26: class (C), P^{ex,2}, (c2) | ¼ nu l_{m+1} >= (2 beta_3+21) Theta_{m+1}; distance >= ½R_{m+1} | \eqref{eq:bdyI}, (S1) |
+| KAM steps, Prop. 27 | Q_{m+1} = R_{m+2}^{kappa_3}, \cL_{m+1} <= \vr_{m+1}^{-small}; ê_N <= \vr_{m+2}^{9 beta_3}; R_{m+2}^C <= e^{½ nu l_{m+1}} | (S3), (S5), second half of (S2), (S4) |
+| Prop. 28 | |\hB_q|^p <= \vr_{q-2}^{-small}; R_{q-1} >= R_q^{1/a}; \vr_{q''}^{0.4} <= \vr_q^{p+1} | (S3) (here the shift by 2 is used), (S1), (S2) |
+| Prop. 29 | R_{m+1}^C\vr_m^{2/p} <= R_m^{-1} | (S3) |
+| Section 8 | (r_*/r_fin)^{2p}; \vr_{q+1}^{0.4} <= \vr_q^{11}; \vr_{m+1}^{0.9} against \vr_m^{p+2}; R_q^C <= \vr_{q-2}^{-1}; e^{-nu l_m/2} <= \vr_{m+1} | (S2), (S3), \eqref{eq:bdyI} |
+| Prop. 18 | ½R_{q-1} >= 10 l_{q-1}; R_m^C/g_{m+1} <= e^{nu l_m}; l_{m+1} >= 2 l_m | (S1), (S3), (S4) |
+| Section 9.2 | nu l_{m-1} >= Theta_m+1; R_1^C e^{-2 nu l_0} <= \vr_0^{201}; number of the shell modes; monotonicity of R_m-3 l_m | \eqref{eq:bdyI}, (S1) (R18) |
+
+- Lemma 31 (\ref{lem:bad}): p(p+2)log(1+j^2R^{d+1}) <= c_1(log R+log j) with c_1 = p(p+2)(d+2); for sigma >= 2c_1 log R the term is negative; otherwise at most c_1 log R+c_1 log^+(c_1/sigma). Right.
+- Case (i): delta <= (kappa'-2)/2 gives 1+delta <= kappa'/2 < kappa'-1, so theta < 1; sum b_j <= (1+delta)/(8N_*) <= 1/(4N_*). Case (ii): Theta_{m+2} = nu l_m; c_0 = nu eta/A_0^2; c' = c_0A_0^2. No circle: J and A_0 depend on p, then a, A_1, N, N_*, then b_j, then kappa_i, then L_0. A_0 >= 10^6 beta_3 because p beta_2 >= 10.
+- Section 11.3: the lower bound for \cL_m and the divergence of sum b_j for kappa <= 2 are right. The sentence on [Co24] and [Pö90] at its end I did not check at the source.
+
+## 17. Sentence for the Provenance (replaces my part of the placeholder in l. 2081)
+
+```
+Another AI agent, whose task was to find errors, read Sections~\ref{sec:intro}--\ref{sec:rates} and Appendix~\ref{sec:dimone} of this text completely (the part on \textup{(Loc)} it had audited before), derived every estimate in them again and tested the main formulas with its own scripts; it found no error and no gap in the proofs, its small corrections are entered here, and it checked neither the proof of \eqref{eq:P5} in \cite{CP1} nor all statements about the literature.
+```
+This is exact for the text of v05 with R13-R18. The words in parentheses are necessary: I am the auditing agent of the paragraph on (Loc) in the Provenance (AUDIT8-LOC.md), and the explicit condition in Prop. 1(a) is my own addition; it was reconstructed in BLIND12-LOC2.md.
+
+## 18. Own scripts for Part 3 (`audit-paper-full-torus-1/`)
+
+| Script | What | Result |
+|---|---|---|
+| `s10_compare_v05.py` | changed blocks, state of R1-R12, use of S' and S^\flat, references, citations, constants for p = 1, 2, 3, bound for h_n | see Section 14 |
+| `s11_error_in_g.py` | cubic equation, d = 1, eps = 0.1 and 0.2, rings |x| <= 15 (actions 10^{-2}tau) and 15 < |x| <= 70 (actions r_2 tau, r_2 = 10^{-4},...,10^{-7}), t <= 600, 5 potentials; half of the oscillation of |<phi_n,u(t)>| | modes of ring 2 at a distance > 32 from ring 1: 0.04 to 1.7 times rho_n. Modes at a distance of 1 or 2: up to 68 rho_n^{1/2}, growing like (10^{-2}/r_2)^{1/2}. So for actions that jump so much at the boundary of a ring the exclusion of the modes near the boundary in (g) is not a defect of the proof. (Start on the unperturbed torus, finite time: an illustration, no test of the theorem.) |
+| `s12_rates.py` | (S1)-(S5) with the constants of the paper; the smallest L for which (S5) holds with C = 10^6 for all m that were tried | case (ii) with eta = 1/20, nu = 1/4: L >= 10^{21} to 10^{25} for p = 1, 2 and d = 1, 2, 3; case (i), p = 1, d = 1: log10(log L) >= 284, 61, 20, 7.7, 2.2 for kappa' = 2.05, 2.2, 2.5, 3, 4: finite for every kappa' > 2, as proved |
+
+## 19. What I did not check in Part 3
+
+The proof of \eqref{eq:P5} in [CP1]. The sources that Section 1.5 cites, except those named in 14.2 and the quotations from Bourgain's survey of 2006. Changes after v05. I have not seen the reports of the other referees of this paper.

@@ -20,3 +20,7 @@ All times are true `date -u` times of the machine, 22 December 2026.
 - 20:29-20:31 Literature search (web), short: nothing found on almost every frequency at small coupling. Read: Han-Schlag arXiv:2309.03423, Theorem 1.7 and the remarks after it; introduction of arXiv:2611.18320.
 - 20:29-20:30 u2_run.py for q = 4181 to 98924.
 - 20:30-20:31 u9_random_alpha.py: random alpha with a_{k+1} >= 1000.
+- 20:35-20:39 Third reading of Parts A to D and of [D] (to write the report with exact references); report: Sections 1 to 4 written.
+- 20:38-20:39 Two more web searches: nothing new found.
+- 20:37-20:41 u9_random_alpha.py with a_{k+1} >= 30000 (a first run of 20:31 with too many sites was stopped at 20:36 and repeated with a bound for the number of sites).
+- 20:41 u10_eta_to_0.py started (large deviations at s = 10 followed for eta -> 0; before only printed by hand at 20:26).

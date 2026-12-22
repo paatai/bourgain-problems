@@ -1,7 +1,5 @@
 # P185, uniform version of Theorem D (Theorem U and Corollary V, almost every frequency): hostile audit
 
-**DRAFT, DO NOT USE YET (20:15 UTC).** The verdict is final. The numbers in Section 4 are being compared with the output files.
-
 Auditor A, 22 December 2026. This report was written by an AI agent. I had no part in finding the proof. No human has checked the object or this report. Times are system clock (UTC).
 
 - **Object:** `CONSTRUCTOR-5-uniform.md`, final state of 19:47, 65268 bytes, 527 lines, sha256 `6255fc04d7759a2a283855d0be147ed85afc706ae62d42f393a2c724690f4e39` (my copy: `audit-uniform/frozen-sys1951.md`; the author's copy `uniform/CONSTRUCTOR-5-uniform_frozen.md` has the same hash). Author: the second referee of Theorem D.
@@ -119,7 +117,7 @@ One core. Floating point, except the exact and high precision parts of tests 3, 
 | 2 | `partA_nolog.py` | is there a hidden \(\log N\)? \(N=4\) to \(q\), \(q\) up to 4181 | iterated sums \(/N\) between 1.0 and 3.2 for the golden mean, no growth like \(\log N\). Outside the class: up to 43.6 for \(1/4001\), so the method needs a condition |
 | 3 | `count12.py` | Lemmas 1.2, 1.3, Fact 1.1, 17892 random cases | count \(\le7.96\,\mathsf a(L)L\Delta\); \(\min\lVert hp/q\rVert\,2q_{i+1}=1.012\); \(\max\mathsf a(L)/(6M\Lambda^2)=0.61\) |
 | 4 | `partB_block.py` | (C.2), supremum over all initial pieces of a block, \(\delta=0.1\), \(\tau=1\), 1500 random \((x,y,\kappa)\), \(q\) up to 2584 | \(\lvert X\rvert\), \(\lvert\mathbb X\rvert\), third-order remainder, divided by the bounds without the constants: at most 5.7, 10.2, 12.8, no growth with \(q\). For \(p=1\), \(q=4001\): 8.8, 38, 113 |
-| 5 | `partC_cell.py` | exact cell product against \(\mathcal T_K\), \(q\) up to 1597, \(\eta=2^{-10}\) to \(2^{-16}\), \(\tau=0,1\), 4 samples each | the relative error decreases on the whole with \(\eta\) and \(1/T\) and does not depend visibly on \(q\) (for \(\eta=2^{-16}\), \(T=16\), \(\tau=0\): 0.04 to 0.19) |
+| 5 | `partC_cell.py` | exact cell product against \(\mathcal T_K\), \(q\) up to 1597, \(\eta=2^{-10}\) to \(2^{-16}\), \(\tau=0,1\), 4 samples each | the relative error decreases on the whole with \(\eta\) and \(1/T\) and shows no trend with \(q\) (for \(\eta=2^{-16}\), \(T=16\), \(\tau=0\): 0.04 to 0.19) |
 | 6 | `partC_fixed.py`, `partC_fixed2.py` | the same with \(s=2\), \(\varrho=0.27\), \(\tau=\frac12\) and \(T\) fixed; maximum over \(\Gamma_K\) of \(\lVert T^{\rm ex}-\mathcal T_K\rVert\), where \(\lVert\mathcal T_K\rVert\) is up to 26 | \(\eta=2^{-12}\), \(T=5\), 48 values of \(\Gamma_K\), 11 fractions with \(q=1\) to 10946: 3.2 to 4.0, mean 1.7 to 2.0. \(\eta=2^{-14}\), \(T=10\), \(q\le1597\): 2.5 to 3.2. \(\eta=2^{-16}\), \(T=20\), \(q\le611\): 0.88 to 1.11. No trend in \(q\); \(p=1\) and \(305/611\) behave in the same way |
 | 7 | `partC_identity.py` | (C.6), 60 random cases, 60 digits; Lemma C.5 for true blocks from the definition | deviation \(10^{-58}\); the constant in Lemma C.5 is at most 0.13 for \(\frac1\eta=10^2,10^4,10^6\), \(q\) up to 1597 |
 | 8 | `partD_lyap.py`, `partD_match2.py` to `partD_match5.py` | \(L/L_*\) for true sequences | see below |
@@ -153,7 +151,15 @@ The mean is near 1 and the spread shrinks when \(\eta\) decreases. There is no t
 
 So \(L/L_*\) depends on \(s,\varrho,\eta,\chi'\), and only weakly on \(p/q\). The differences between the fractions are at most 0.07, 0.04 and 0.015 for the three values of \(\eta\). This agrees with Lemma C.6: when \(\eta\to0\), two fractions can only differ through the numbers mod 1 that are listed in test 8c. The cases \(q=1\) and \(1/610\) are not different from the others.
 
-*Test 8c: the outlier 0.372* (`partD_match3.py`, `partD_match4.py`, `partD_match5.py`). It has \(s=7.87\), \(\varrho=0.074\), \(\frac1\eta=512.6\), so \(\varrho/\sqrt\eta=1.7\). The three resonances overlap, and Lemma C.6 says nothing for such an \(\eta\). By Lemma C.3 the product of the limit matrices \(\mathcal T_K\), after the mean over \(x\) and \(y\), depends on \(p/q\) and \(h\) only through three numbers mod 1: \(\frac1\eta+\frac{\bar p}q\), \(\frac{\bar ph}q-\frac\varrho\eta\) (with \(p\bar p\equiv1\) mod \(q\)) and \(\frac{\chi'}{2\pi}\). I took six other fractions of the class \(\mathcal C_3\) with \(q=89\) to 2003, the same \(s,\varrho\), the same three numbers and nearly the same \(\eta\). They give 0.38 to 0.41. So the small value has nothing to do with the size of \(q\). @MATCH5@
+*Test 8c: the outlier 0.372* (`partD_match3.py`, `partD_match4.py`, `partD_match5.py`). It has \(s=7.87\), \(\varrho=0.074\), \(\frac1\eta=512.6\), so \(\varrho/\sqrt\eta=1.7\). The three resonances overlap, and Lemma C.6 says nothing for such an \(\eta\). By Lemmas C.3 and C.6 the product of the limit matrices \(\mathcal T_K\), after the mean over \(x\) and \(y\), depends on \(p/q\) and \(h\) only through three numbers mod 1: \(\frac1\eta+\frac{\bar p}q\), \(\frac{\bar ph}q-\frac\varrho\eta\) (with \(p\bar p\equiv1\) mod \(q\)) and \(\frac{\chi'}{2\pi}\). I took other fractions of the class \(\mathcal C_3\) with the same \(s,\varrho\), nearly the same \(\eta\), and the same three numbers up to 0.03:
+
+| parameters of | its value | six fractions, \(q=89\) to 2003 | seven fractions, \(q=89\) to 1597 |
+|---|---|---|---|
+| 987/1597, \(h=1398\) (the outlier) | 0.373 | 0.38 to 0.41 | 0.36 to 0.53 |
+| 377/610, \(h=133\) | 0.472 | 0.34 to 0.49 | 0.34 to 0.47 |
+| 0/1 | 0.829 | 0.79 to 0.85 | 0.80 to 0.86 |
+
+So small values occur for all sizes of \(q\). The differences between the fractions are effects of the finite \(\eta\) (for example, the amplitudes \(g_\nu(m)\) vary with \(m\) and depend on \(p/q\), Lemma C.2). They become small when \(\eta\) decreases: for these three sets of parameters and a fourth one (\(s=5\), \(\varrho=0.3\)) the largest spread over the fractions is 0.175 at \(\frac1\eta\approx512\), 0.069 at 2048 and 0.020 at 8192 (there \(q\le610\)). For two of the four sets the spread decreases only from 2048 to 8192, not from 512 to 2048.
 
 *Test 9.* \((N_\lambda-N_0)\frac q\eta\) for 10 random energies and one with \(\|2q\kappa/\pi\|=\rho=0.1\); \(q=1,8,34,144,610,1337\):
 
@@ -195,7 +201,7 @@ In all of these the frequency is small or is chosen after \(\lambda\), or positi
 
 All are small. None changes a statement.
 
-- **F1 (Lemma 1.2).** The line "\(|h\varepsilon|\le\frac1{16q}\le\frac\Delta2\)" is false for \(L=8q+1\) and \(\Delta=\frac1L\), and it does not follow from \(\Delta\ge\frac1{9q}\). Fix: take \(\eta\le\frac1{72}\), or count \(\|hp/q+\gamma\|\le2\Delta\).
+- **F1 (Lemma 1.2).** The line "\(|h\varepsilon|\le\frac1{16q}\le\frac\Delta2\)" is false for \(L=8q+1\) and \(\Delta=\frac1L\), and it does not follow from \(\Delta\ge\frac1{9q}\). Fix: take \(\eta\le\frac1{72}\) everywhere, or count \(\|hp/q+\gamma\|\le2\Delta\).
 - **F2 (start of Section 1).** Replace \(\alpha\) by \(\alpha-\lfloor p/q\rfloor\), not by \(\alpha-\lfloor\alpha\rfloor\). (For \(p/q=1\) and \(\alpha\) slightly smaller than 1 the two are different.) Also: \(\mathsf a(L)\) is defined for integers; for real \(2D\) read \(\lceil2D\rceil\), and \(\lceil D\rceil\) for \(D\).
 - **F3 (Lemma 5.3).** If \(c_0\) is so close to 1 that \(\{\sin\kappa\ge c_0\}\) lies in the excluded interval around \(\kappa=\frac\pi2\), then \(\sin\kappa_1<c_0\) and Lemma 5.2 cannot be used at \(\kappa_1\). In this case \(4\rho+c_0\ge1\) and the claim is trivial. Say so, or assume \(c_0\le\frac12\).
 - **F4 (references).** Add the references of Section 5: Fiedler, Jurkat and Körner; Cellarosi and Selk; Young, Lyons, Gubinelli; and for the comparison Krüger (DCDS Suppl. 2011).
@@ -203,7 +209,7 @@ All are small. None changes a statement.
 
 ## 7. Label, accepted and forbidden sentences
 
-**Label:** "partial result, passed one hostile audit, not independently reconstructed". The part [D] on which it rests has two audits. (Since 20:06 there is a folder `audit-uniform-2/` of another agent. I have not read it.)
+**Label:** "partial result, passed one hostile audit, not independently reconstructed". The part [D] on which it rests has two audits. (A second audit by another agent is under way: `audit-uniform-2/`, `AUDIT-8-uniform-second.md`. I have not read it.)
 
 **Accepted:**
 
@@ -216,7 +222,7 @@ All are small. None changes a statement.
 **Forbidden:**
 
 - "for all small \(\lambda\)", "for every irrational \(\alpha\)", "for the golden mean", "for Diophantine \(\alpha\)" (if all partial quotients are below \(1/\eta_0\), nothing is proved);
-- "positive on the spectrum", "at every energy", "at \(E=0\)", "near \(\pm2\)";
+- "positive on the spectrum", "at every energy", "at \(E=0\)", "near \(\pm2\)" (as consequences of this object);
 - "Anderson localization", "pure point spectrum", "solves P185", "proves the conjecture of Bourgain";
 - "verified" or "checked" without "by an AI audit"; any sentence that a human has checked it;
 - Theorem U or Corollary V **with explicit constants** (\(A\ge70\) and \(63/A^2\), or \(A\ge30\) and \(34A^{-5/2}\)). Such a version is plausible: the explicit proofs also use only the form of \(T_K\) and an error that can be made as small as one likes depending on \(s_1\). But it is not in the object. I am the author of the first pair of constants, so I cannot be its referee. Corollary V does not need these constants.

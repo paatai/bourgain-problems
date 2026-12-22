@@ -47,5 +47,5 @@ if __name__ == '__main__':
         libc.srand(seed)
         for t in ts:
             X, Y = R64(), R64(); s, W, m, G = orbit(p, q, eps, A, cells, X, Y, t); a = auth[(p, q, float(A), eps, round(t, 3))]; o = own.get((p, q, float(A), eps, '%.4f' % (2 * cos(pi * t))), '?')
-            print('%d/%d A=%d t=%.2f E=%.4f | %s | %+.3f | %+.3f (%.3f) | %+.3f %s%s' % (p, q, A, t, 2 * cos(pi * t), ' '.join('%.2f' % v for v in W), m, a[0] - s * s / 4, a[1], float(o.split()[0]) - s * s / 4, o.split()[1], '   <== all cells have almost the same phase' if W[0] > .5 else ''))
+            print('%d/%d A=%d t=%.2f E=%.4f | %s | %+.3f | %+.3f (%.3f) | %+.3f %s%s' % (p, q, A, t, 2 * cos(pi * t), ' '.join('%.2f' % v for v in W), m, a[0] - s * s / 4, a[1], float(o.split()[0]) - s * s / 4, o.split()[1], '   <== the phases of all cells lie on a short arc' if W[0] > .5 else ''))
     print('done')

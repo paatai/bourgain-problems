@@ -6,7 +6,7 @@ Auditor B, 22 December 2026, begun 18:31 UTC, first verdict 19:27 UTC (Section 1
 Object: `audit/CONSTRUCTOR-frozen-1835.md`, sha256 8a6fdcd1250f658be17c4fb267872974aec67f6ab33aff000fe3cc1a9f9d0b23 (checked). "Line n" means a line of this file.
 Base texts, hashes checked: P181/audit/CONSTRUCTOR-frozen-1751.md (930e71ab...), P181/audit/ADDENDA-frozen-1800.md (6c8f22be...), P178/audit/CONSTRUCTOR-frozen-1815.md (b159913a...).
 The report of auditor A was not opened before the first verdict was written (time of the first verdict: see the log).
-FINAL VERSION, 22 December 2026, 20:21 UTC. Sections 1-10: the extension; Section 11: paper 2 (versions 1 and 2); Section 12: comparison with auditors A and C; Section 13: comparison with the three reconstructions; Section 14: final verdict, label, public sentences.
+FINAL VERSION, 22 December 2026, 20:21 UTC; Section 15 (version 3 of paper 2) added at 20:39 UTC. Sections 1-10: the extension; Section 11: paper 2 (versions 1 and 2); Section 12: comparison with auditors A and C; Section 13: comparison with the three reconstructions; Section 14: final verdict, label, public sentences; Section 15: version 3 against version 2.
 What has changed since the first version (frozen copy: audit/B/AUDIT-EXT-B.first-version.md) is marked "[corrected]". No verdict about a proof has changed.
 
 ## Log
@@ -18,6 +18,7 @@ What has changed since the first version (frozen copy: audit/B/AUDIT-EXT-B.first
 - 19:30-19:56: paper 2, version 1: Prop. 9.1 (source [ABO05] opened), Sections 6, 3, 4, 5 (Section 11.1-11.5); BLIND-LIM.md, Lemma 9. The derivation of Sections 3-5 from the text of the paper is my third one.
 - 19:56-20:08: paper 2, version 2: diff and complete reading (11.6-11.9); first part sent 20:08.
 - 20:08-20:21: after my verdicts: AUDIT-EXT-A.md, AUDIT-PAPER2-C.md, second reading of BLIND-N.md, BLIND-B2.md, BLIND-LIM.md (Appendix B recomputed), P181/BLIND-B-1.md recomputed; Sections 2-5 of version 2 derived once more; Sections 12-14; corrections in Sections 7-10.
+- 20:30-20:39: paper 2, version 3: complete diff against version 2, sources of the new citations ([LR96], [Ste21], [PS23], Villegas) opened, scripts v3_checks.py and fixes_v3.py; Section 15.
 
 ## 1. Claim as stated
 
@@ -448,3 +449,48 @@ TEXT FOR THE PLACE HOLDER in the section "Provenance" (if version 3 = version 2 
 (Optional, one more honest detail: after "that saw only the statement and known facts" add "; the decomposition of the proof into these statements was thus given to them".)
 
 Confidence that Theorems 1 and 2 are true as printed in version 2: about 97 %. The main risk is not a single step but a common blind spot of agents of the same model; a human expert should look first at Proposition 3.1 (Sections 4.1-4.6 of the first paper), Proposition 5.2 and Lemma 6.1.
+
+## 15. Version 3 against version 2 (begun 20:30 UTC, 22 December 2026)
+
+Object: versions/v3.tex, sha256 f96714eba66bf5887ea7d23875ca803d7da8558561d069b453c146b17ea36873; frozen copy audit/B/paper/frozen-v3-f96714eb.tex. Compiled by me: 26 pages, no undefined references, text identical with versions/v3.pdf. I read the complete diff v2 -> v3 and a word diff of v2 + v2-fixes-BC.diff against v3. The report of auditor C on version 3 was not opened.
+
+### 15.1 Places that were in no list (line numbers of v3.tex)
+
+- l. 786 (Remark 7.2). RIGHT. M^2 = k, k = log(1/eps): the left side of (7.4) is (1-eps^2 k)^{p/2} k^{p/2} abs(B_{3/4}); on the right eps^{2-p} int V = (1/4) eps^{4-p} k^2 abs(B_{4/5}) -> 0 for p < 4, and E = abs(B_1)(k/2 - eps^2 k^2/4) = O(k). So the right side is O(1) with the summand 1 and O(k) with CE, and k^{p/2}/k -> infinity for p > 2. M < 1/eps holds.
+- l. 923 (Prop. 8.4, N = 2). RIGHT. For smooth g: U = W + phi, W smooth, phi in H^1_0; the integral of the Jacobian is continuous in H^1. General g: g_n smooth, g_n -> g in H^{1/2}, U_n = U + (harmonic extension of g_n - g) -> U in H^1, and deg g_n = deg g for large n. The remark on the misprint is right: in the TeX source of arXiv:2008.13512 (v2) the example after Definition 3.3 says "deg(g) = d ... = pi abs(d)^2, and a minimal topological resolution is given by abs(d) maps of degree 1", which gives pi abs(d).
+- l. 973-981 (Section 9.4). RIGHT, every step. First inequality with s = eps, t = lambda eps: e_{lambda eps} - e_eps <= (lambda^{-2}-1) v(eps). lambda < 1: lower bound; lambda > 1: the factor is negative, upper bound; both equal to Lambda log(1/lambda)/(lambda^{-2}-1) -> Lambda/2. [MRV21, Theorem 7.3 (vi)] compared with the TeX source: the limit is W_min, an infimum that depends only on g (and F), so it is the same for all sequences. "If and only if": if v converges, then to Lambda/2 by (9.2), and (9.1) gives (9.3) for all lambda; the converse is the argument for N = 2. True for every choice of the minimizers.
+- Credit to Lefter-Radulescu: RIGHT. I opened the article (numdam). G smooth, simply connected, star-shaped, g smooth of degree d > 0; Theorem 2: (1-abs(u)^2)^2 w/(4 eps^2) -> (pi/2) sum delta_{a_j} weakly* in C(closure of G), "we now generalize another result from [BBH4]". With w = 1 the total mass is pi d/2 = Lambda/2.
+- l. 153, 728 (Modica 1989). RIGHT: Villegas, arXiv:2003.04400, Theorem 2.2, attributes to this article exactly the statement that is used (R^{1-N} E(B_R) nondecreasing, energy >= c R^{N-1} for R >= 1).
+
+### 15.2 The other changes
+
+- l. 46, 58, 84, 117, 119, 122, 594, 958, 984, 988: right. (l. 984: the derivation of (8.3) uses only the equation, abs(u) <= 1 and 1-abs(u)^2 in H^1_0.)
+- l. 128, Stern: compared with the text of the published article: (A.14) is the bound of the potential, (A.15) that of abs(d abs(u)^2)^2 + (1-abs(u)^2) abs(du)^2. Right.
+- l. 132, Pigati-Stern: compared with the TeX source, Theorem 1.1, (1.4): n >= 3, interior, limit of W(u)/eps^2 at most C(K) times the concentrated part; "C ... possibly on our sequence of solutions" is their own sentence. Right.
+- l. 132, example g = exp(2 pi i r^{-alpha}), r < 1: continuous at r = 1. Right.
+- l. 948 (data with Lambda > 0 for every G): right. The small half-spheres around the (N-3)-sphere form a family with N-2 parameters and fill a set of positive measure; on almost all of them the trace has degree +-1.
+- Bibliography: LR96, Mod89, Ste21 are right.
+- l. 960 (new title of 9.4) and l. 32 (sentence on the two referees): right, see 15.4.
+- Complete list of the changed lines (diff): 32, 46, 58, 84, 117, 119, 122, 128, 132, 134, 153, 594, 728, 786, 923, 948, 958, 960, 973-981, 984, 988, 1035, 1045, 1060. It agrees with CHANGES-v2-v3.md; nothing else differs.
+- Numbers (audit/B/paper/v3_checks.py, .txt): plane waves, N = 2, left side/right side of (7.4) with CE: p = 3: 3.4, 6.8, 13.7, 27.3 for eps = 1e-4, 1e-16, 1e-64, 1e-256 (it grows like k^{p/2-1}); p = 4: bounded by 3.5; p = 5: tends to 0. Unit disc, degree one: v = 1.56860, 1.57047, 1.57072 for eps = 0.05, 0.02, 0.01, pi/2 = 1.57080; all inequalities of l. 979 hold for lambda = 0.5, ..., 2.
+
+### 15.3 The only change that I ask for (credit, no mathematics)
+
+l. 134. [Mod89] was seen only through the paper of Villegas, not in an abstract or on a first page; and what l. 975 says about [BBH94] is taken from [LR96] ("We now generalize another result from [BBH4]").
+  Old: "We quote \cite{BBH94} after \cite{Bre94,Mir94}, \cite{Str93,Str94} after \cite{Bre94,GL1}, and \cite{San98} after \cite{MRV21}. We have seen only the abstracts or the first pages of \cite{BBBO01,BOS04,CM95,CM96,Mir94,Mod85,Mod89}."
+  New: "We quote \cite{BBH94} after \cite{Bre94,LR96,Mir94}, \cite{Str93,Str94} after \cite{Bre94,GL1}, \cite{San98} after \cite{MRV21}, and \cite{Mod89} after S.~Villegas (arXiv:2003.04400, Theorem~2.2). We have seen only the abstracts or the first pages of \cite{BBBO01,BOS04,CM95,CM96,Mir94,Mod85}."
+The old text occurs once. Version 3 with this change and with the text of 15.4 compiles: 26 pages, no warnings (audit/B/paper/fixes_v3.py, .txt).
+
+### 15.4 The sentences for the section "Provenance"
+
+1. "The second version ... was read completely by two AI referees who were asked to find errors; one of them had also read the first text." TRUE; I am the one who had read the first text (frozen copy of 18:35).
+2. "They found no error in the proofs." TRUE.
+3. "They corrected two statements in Section 9, one of which was also in the introduction, and proposed changes of the wording and of the credits." TRUE: 9.3 and 1.2 (found by both), 9.5 (found by C, checked by me).
+4. "Lemma 6.4 for N other than 3 was proposed by one of them and checked by the other." TRUE: proposed by me (11.3), checked by C.
+5. "Both then compared the third version with the second one." TRUE for me with this section.
+6. Already in version 3: "The proof that the potential energy converges for N = 2 ... is due to the two AI referees of this paper, who found it independently of each other." TRUE for me: my proof (W1) was sent at 20:08, I opened the report of C at 20:14.
+
+### 15.5 Verdict on version 3
+
+DIFF VALID: no error; no theorem, lemma or proof is damaged; the two false sentences of version 2 are repaired; the new statement (N = 2: int V -> Lambda(g)/2; for every N the criterion (9.3)) is proved. One minor fix (15.3). With it the text of paper 2 is VALID WITHOUT FURTHER FIXES from my side. Table of Section 14, label and confidence (about 97 %) are unchanged.
+Not opened: the original of [Mod89] (the proof is in the text, l. 724-728) and [BBH94]. Compared with the sources: [MRV21], [PS23], [LR96] (scan), [Ste21] (text of the published article), [BOS05], [BBO01], Villegas.

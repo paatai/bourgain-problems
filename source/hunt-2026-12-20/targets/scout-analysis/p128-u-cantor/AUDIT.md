@@ -798,3 +798,34 @@ New: `and for a symmetric Cantor set of length zero with \(\sum_j\varepsilon_j^2
 * That the thresholds are explicit in both directions. They are explicit only for E ∈ U (condition (A3), 11.9), not for E ∉ U.
 * That for sparse sequences ΣR_i = ∞ is equivalent to E ∈ U. This needs sup i·e_i < ∞ (see 10.4), and for E ∉ U it needs "sufficiently separated".
 * That in Theorem 7(a) the condition on limsup cannot be replaced by ΣP_k = ∞. The new sets outside U do not show this, because they have no majorant (a_j) with Σa_j² < ∞. (This is fix F3 in `AUDIT-F.md`.) For Theorem 4(b) and Theorem 7(b) the sentence is right.
+
+# Fifth part (22 December 2026, 20:30 UTC and later): Section 14 of the paper, "Symmetric Cantor sets with sparse large steps"
+
+## 13. The printed Section 14
+
+### 13.1 File
+
+`/home/ubuntu/work/p128-paper/v8-s3/read-S-1/p128-null-sets-uniqueness-harmonic-functions.tex`, 2160 lines, sha256 `ef7205b347cdd868e22793710674eb9e530e9ab01ff295afb34a935613faa51f`; PDF `b01dfb73479d…`, 54 pages. My copy: `/home/ubuntu/work/audit-p128U/readS1/paper-ef7205b3.tex`. Section 14 is l. 1827–2102. The letters here are those of the paper: δ_i (large steps), τ_i (separation), T_i (solution of the recursion (14.3)), f(x) = log cosh x.
+
+### 13.2 The five places that are not in the audited files
+
+| Place | Result |
+|---|---|
+| 1. "Numbers", l. 2074–2085 | **VALID.** Derived again: u_i ∈ (0,½); f(x) ≤ xf'(x) gives T_i(1 − u_i) ≤ T_{i−1}; so Π(1 − u_m)^{−1} ≥ T_i/T_0 → ∞, Σu_i = ∞ and μ_i → ∞. μ_i − μ_{i−1} = ½u_iμ_i. The tangent of f at δ_iT_i, taken at δ_iM_i = δ_iT_i + ½δ_iμ_i, gives t_i − t_{i−1} < f(δ_iM_i), strictly because ½δ_iμ_i > 0. So δ'_i exists, ρ_{i−1}/Q_i < ρ_i and ν_i > 0. ρ_i cosh M_i ≤ e^{−μ_i/2} → 0. This replaces (S) and Lemma R completely for part (b) |
+| 2. End of the proof of (a), l. 1991–1995 | **VALID.** Σγ_i < ∞ by the hypothesis with A + 1. t_i − t_{i−1} = Y_i − Y_{i−1} − γ_i ≤ f(δ_iY_i) ≤ f(δ_it_i). T_{i−1} = T_i − f(δ_iT_i) ≥ (1 − δ_i)T_i > 0 for the first terms. Comparison by induction. Only δ_i ≤ ½, R_i → 0 (for \|E\| = 0) and the condition on τ_i are used |
+| 3. Proposition 61(a), l. 1876, and (b), l. 1878–1891 | **VALID.** (a) R_iT_i ≥ T − log 2·ΣR_m, and R_i → 0. (b) is Lemma 3 of `BLIND-GH-2.md` with δ_i = 0. All constants checked: aC_0² ≤ 1/8, (1 + 1/(4i))(i − 1) ≤ i, min(x_i,1) ≥ min(a,1/C_0)·iδ_i |
+| 4. Step 5 of the one-step lemma, l. 2063–2067 | **VALID.** \|σ_ℓ\| ≤ Ch² and ψ_ℓ ≤ C/h give ‖b_1‖ ≤ Ch; \|ψ'_ℓ\| ≤ C/h² gives ‖b'_1‖ ≤ C. (14.11) with s = h gives ‖b̃_1‖ ≤ Ch(1 + log(π/h)) → 0. (14.11) itself holds even with the factor 2/π. This is shorter than Claim 3 of the blind file and has the same size |
+| 5a. "By a fixed rule", l. 2095 | **VALID.** The rule for the solution can be: T is the smallest integer for which (T_i) is unbounded (by comparison all larger initial values are then possible, too). F⁺ is given by an explicit formula |
+| 5b. Remark 64(ii), l. 1918 | **VALID.** R_i ≥ c/log²(i+1), and T_{2^m} ≥ the m-th term of the other solution, by induction with the monotonicity of x − f(δx) |
+| 5c. Remark 64(iii), l. 1920 | **VALID.** Same proof as in 12.1, item 2. (1 − j_i)·(log 2)/8 + j_i → ∞ is the contradiction |
+
+Tests: `audit/s14_check.py`, `s14_check.txt`. All checks passed. (The first run had wrong "BAD" lines, because tanh was rounded to 1 in my test; the text was not concerned.)
+
+### 13.3 One false sentence: Remark 64(iv), l. 1922
+
+"If β > 1, we do not know whether the sets in Corollary 62 are in U." This is false for k_i = i³ and β > 3. Then P_k is comparable to i^{−β} for i³ ≤ k < (i+1)³, so ΣP_k is comparable to Σi^{2−β} < ∞. So E is a Beurling–Carleson set and E ∉ U by Carleson's theorem.
+
+Old: `(iv) If $\beta>1$, we do not know whether the sets in Corollary~\ref{cor:sparseU} are in $U$, because the bounds in Theorem~\ref{thm:sparse}(b) are not explicit.`
+
+New: `(iv) Now let $\beta>1$ in Corollary~\ref{cor:sparseU}. If $k_i=i^3$ and $\beta>3$, then $\sum_kP_k<\infty$, and $E\notin U$ by Carleson's theorem. In the other cases, $k_i=2^i$ or $1<\beta\le3$, we have $\sum_kP_k=\infty$, and we do not know whether $E\in U$, because the bounds in Theorem~\ref{thm:sparse}(b) are not explicit.`
+
