@@ -221,7 +221,7 @@ Commit rule: only /home/ubuntu/work/commit.sh, never plain `git commit` and neve
 - P010 recorded as solved (green, commit 05afb42). P032: final audit VALID; the writer enters the last wording fixes. P003: Theorem 2 reconstructed with a hint of one line (BLIND-B2.md), Theorem 1 without a hint (BLIND-C.md), both audits passed -> green when the paper is final (17:00).
 - P218: AUDIT5.md VALID (Theorems A, B). New Theorems C and D of the same author (CONSTRUCTOR5-section9-given-modes.md, CONSTRUCTOR5-section10-positive-density.md): tori with a density >= 1-C|eps|^{1/8} of excited modes. Audits bc-b1e3401c (AUDIT5D.md), bc-987df316 (AUDIT5D-KAM.md), bc-ad943327 (AUDIT5C.md), blind bc-a3679af5 (cloud, hint), paper by bc-e496505e. d = 1, every eps: CONSTRUCTOR6.md, audit bc-8d2d86cb (AUDIT6.md).
 - P047: audit final (valid, credits to add). P128: new S_3 theorem valid, paper almost final. P069: paper final, committed; earlier proof of the classification credited.
-- ERROR, reasons not known yet, treated as closed: P047 blind bc-3c928dae (14:30), P089 second blind bc-92c64339 (14:52), P046 constructor bc-3eb38af1 (14:38).
+- STOPPED BY THE PLATFORM UNDER THE USAGE POLICY (notices of 15:15 UTC), closed, nobody continues them: P047 blind bc-3c928dae (14:30), P046 constructor bc-3eb38af1 (14:38). ERROR, reason not known yet, treated as closed: P089 second blind bc-92c64339 (14:52).
 
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
