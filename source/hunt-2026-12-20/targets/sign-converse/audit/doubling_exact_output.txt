@@ -1,0 +1,17 @@
+D = 1: |E| = 1, V(1) = 1
+D = 2: |E| = 3 = 1.500 D, all 2^3 patterns realized exactly; q.i.: True
+D = 4: |E| = 8 = 2.000 D, all 2^8 patterns realized exactly; q.i.: True
+D = 8: |E| = 20 = 2.500 D, 1048576 of 2^20 patterns; q.i.: True
+the 28 vectors of {-1,0,1}^8:
+  (0,0,0,1,0,0,0,1)   (0,0,1,-1,0,0,1,-1)   (0,1,-1,-1,0,1,-1,-1)   (0,1,0,-1,0,1,0,-1)
+  (1,-1,-1,1,1,-1,-1,1)   (1,-1,0,-1,1,-1,0,-1)   (1,0,-1,-1,1,0,-1,-1)   (1,0,0,0,1,0,0,0)
+  (1,0,1,1,1,0,1,1)   (1,1,-1,1,1,1,-1,1)   (1,1,1,-1,1,1,1,-1)   (1,1,1,0,1,1,1,0)
+  (0,0,0,1,0,0,0,-1)   (0,0,1,-1,0,0,-1,1)   (0,1,-1,-1,0,-1,1,1)   (0,1,0,-1,0,-1,0,1)
+  (1,-1,-1,1,-1,1,1,-1)   (1,-1,0,-1,-1,1,0,1)   (1,0,-1,-1,-1,0,1,1)   (1,0,0,0,-1,0,0,0)
+  (1,0,1,1,-1,0,-1,-1)   (1,1,-1,1,-1,-1,1,-1)   (1,1,1,-1,-1,-1,-1,1)   (1,1,1,0,-1,-1,-1,0)
+  (1,0,0,0,0,0,0,0)   (0,1,0,0,0,0,0,0)   (0,0,1,0,0,0,0,0)   (0,0,0,1,0,0,0,0)
+patterns verified: 268435456 of 2^28 = 268435456; failures: 0
+ALL PATTERNS REALIZED: the 28-element set is sign-shattered in T^8, so V(8) >= 28.
+D = 16: |E| = 64 = 4.000 D; 2000 random target patterns realized exactly by the recursive witness (all of them by the lemma)
+D = 32: |E| = 144 = 4.500 D; 300 random target patterns realized exactly by the recursive witness (all of them by the lemma)
+lower bounds from the recursion: V(4) >= 12, V(8) >= 28, V(16) >= 64, V(32) >= 144, V(64) >= 320, V(128) >= 704, V(256) >= 1536, V(512) >= 3328, V(1024) >= 7168

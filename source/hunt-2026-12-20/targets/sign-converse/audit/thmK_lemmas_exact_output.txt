@@ -1,0 +1,54 @@
+[PASS] K2: (T*T)(s) = B4(8s)/8 (81 rational points, exact)
+[PASS] K2: P(t) = sum_a w(a) e^{i pi a t} = 16 B4(8t) at 200 random t  max error 6.9e-11 (truncation)
+[PASS] K2: 0 <= P <= 32/3, P(0) = 32/3
+[PASS] K2: phi vanishes outside [1/4,3/4] + 2Z and phi(x - b) > 0 forces floor(x) = b mod 2
+[PASS] K4: cos(pi t) <= exp(-pi^2 t^2/2) <= exp(-4 t^2) on [0,1/2] (grid)
+[PASS] K3(i) Gamma^perp criterion, m=2, M=3
+[PASS] K2/K3(ii) Omega+1 = mean of prod P over Gamma vs full sum over Gamma^perp, m=2, M=3  max relative difference 1.1e-12
+[PASS] K2 lower bound for every b (exact), m=2, M=3
+[PASS] K2 => (V) whenever Omega < 1, m=2, M=3  0 of 6 matrices have Omega < 1
+[PASS] K3(i) Gamma^perp criterion, m=4, M=4
+[PASS] K2/K3(ii) Omega+1 = mean of prod P over Gamma vs full sum over Gamma^perp, m=4, M=4  max relative difference 8.2e-13
+[PASS] K2 lower bound for every b (exact), m=4, M=4
+[PASS] K2 => (V) whenever Omega < 1, m=4, M=4  0 of 6 matrices have Omega < 1
+[PASS] K3(i) Gamma^perp criterion, m=8, M=4
+[PASS] K2/K3(ii) Omega+1 = mean of prod P over Gamma vs full sum over Gamma^perp, m=8, M=4  max relative difference 4.2e-13
+[PASS] K2 lower bound for every b (exact), m=8, M=4
+[PASS] K2 => (V) whenever Omega < 1, m=8, M=4  0 of 6 matrices have Omega < 1
+[PASS] K3(i) Gamma^perp criterion, m=16, M=3
+[PASS] K2/K3(ii) Omega+1 = mean of prod P over Gamma vs full sum over Gamma^perp, m=16, M=3  max relative difference 1.3e-13
+[PASS] K2 lower bound for every b (exact), m=16, M=3
+[PASS] K2 => (V) whenever Omega < 1, m=16, M=3  2 of 6 matrices have Omega < 1
+[PASS] K3(i) Gamma^perp criterion, m=32, M=3
+[PASS] K2/K3(ii) Omega+1 = mean of prod P over Gamma vs full sum over Gamma^perp, m=32, M=3  max relative difference 0.0e+00
+[PASS] K2 lower bound for every b (exact), m=32, M=3
+[PASS] K2 => (V) whenever Omega < 1, m=32, M=3  4 of 4 matrices have Omega < 1
+[PASS] K3(i) Gamma^perp criterion, m=64, M=2
+[PASS] K2/K3(ii) Omega+1 = mean of prod P over Gamma vs full sum over Gamma^perp, m=64, M=2  max relative difference 0.0e+00
+[PASS] K2 lower bound for every b (exact), m=64, M=2
+[PASS] K2 => (V) whenever Omega < 1, m=64, M=2  4 of 4 matrices have Omega < 1
+[PASS] K3(ii) exact over all z, m = 2, 4, M <= 3
+[PASS] K3(iii) E_R Omega(R) = E_z Zeta(Hz)^M - 1, exact over all R and z, m=2, M=1  value 4.33333
+[PASS] K3(iii) E_R Omega(R) = E_z Zeta(Hz)^M - 1, exact over all R and z, m=2, M=2  value 41.6667
+[PASS] K3(iii) E_R Omega(R) = E_z Zeta(Hz)^M - 1, exact over all R and z, m=2, M=3  value 378.259
+[PASS] K3(iii) E_R Omega(R) = E_z Zeta(Hz)^M - 1, exact over all R and z, m=4, M=1  value 3
+[PASS] K3(iii) E_R Omega(R) = E_z Zeta(Hz)^M - 1, exact over all R and z, m=4, M=2  value 19.4444
+[PASS] Y = HZ^8/16Z^8 has 2^8 8^4 = 2^20 elements
+[PASS] K3(iii) 0 <= Zeta <= W0 on Y  max Zeta = 10.6667
+[PASS] K3(iii) m=8, M=1: exact over all 2^8 matrices R  E_R Omega = 1.16667
+[PASS] K3(iii) m=8, M=2: exact over all 2^16 matrices R  E_R Omega = 4.4375
+[PASS] K5 change of variables, exact for all z in (Z/4)^2 and all a < 2
+[PASS] K5 for m=2: Pr <= (sqrt e (2^s + sqrt(2 pi l))/sqrt m)^m for all a < m, 159 pairs (a, l)  max ratio Pr/bound = 0.1887
+[PASS] K5 change of variables, exact for all z in (Z/8)^4 and all a < 4
+[PASS] K5 for m=4: Pr <= (sqrt e (2^s + sqrt(2 pi l))/sqrt m)^m for all a < m, 477 pairs (a, l)  max ratio Pr/bound = 0.0424
+[PASS] K5 for m=8: Pr <= (sqrt e (2^s + sqrt(2 pi l))/sqrt m)^m for all a < m, 1113 pairs (a, l)  max ratio Pr/bound = 0.0061
+[PASS] |HZ^m/2mZ^m| = 2^m m^(m/2) for m=2
+[PASS] |HZ^m/2mZ^m| = 2^m m^(m/2) for m=4
+[PASS] |HZ^m/2mZ^m| = 2^m m^(m/2) for m=8
+[PASS] K5 one-dimensional sum <= 1 + sqrt(pi/t), 650 pairs (t, x)
+[PASS] K1: explicit rational witnesses for all 2^16 patterns of the 16-set (m = 8, M = 8)
+ALL PASS
+
+real	0m40.944s
+user	0m27.208s
+sys	0m10.571s
