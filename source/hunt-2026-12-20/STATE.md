@@ -253,6 +253,15 @@ subspace with a basis that fails it (basis-rnp/audit-PCP-2/NOTE-CCP.md; second h
 Done: P218, d = 1: second reconstruction (BLIND8-B.md). First verdicts VALID: P010 AUDIT-3, P141 AUDIT-SECOND, P003 AUDIT-D (with a Lean derivation of Theorem 2), AUDIT-PCP-2.
 P185 blind bc-6e5518ed: ERROR at 15:57, reason unknown (wait for the notice). Full list with times: /home/ubuntu/work/coord/todo.txt.
 
+### Interim report 16:35 UTC (22 Dec)
+- STOPPED BY THE PLATFORM UNDER THE USAGE POLICY (notice of 16:19 UTC): blind of P185 (exponent of the skew-shift near the edges), bc-6e5518ed. Closed: nobody repeats, continues or
+  rewords it. The audit bc-ce29b9c8 was not stopped and goes on; the result can be "audit only" at best.
+- Complete blind reconstructions, saved word for word and read by the coordinator (1636c4d): P218 Theorem A with a hint of one line (BLIND6.md), P218 Theorem D without a hint (BLIND7-B.md,
+  exponent 1/2; this exponent is not audited), P003 Theorem 2 without a hint (basis-rnp/BLIND-B.md).
+- Recorded: P192 many gaps, addition, audit only (28ea6f1). P047: corrected paper and sheet, credit to Bourgain 1985, Proposition 9 (63144c1). P141: second independent audit valid, paper 17 pages
+  (6b0230c). P185 sheet: condition on the frequency in C. Wang's theorem (4f845ba).
+- Second audits with first verdict VALID, only wording and credit to change: P010, P032, P257, P027; the writers bc-ac320e5b, bc-538e1b06, bc-4deca9f5 make new versions (18:00 to 18:30).
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d
