@@ -54,6 +54,10 @@ RUNNING
 - P371 general case         bc-0484b80f-e22c-53af-a9f0-b3b46166f8ef -> targets/strong-elton/CONSTRUCTOR2.md
   (claims: every gamma < 1 fails; negative answer to BL 10.5; needs audit + blind; credit Eriksson)
 - Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
+- P371 blind (cloud)        bc-6970bde5-ecf4-5415-a3cc-6edc20769c4f -> BLIND.md in its final message (statement: every
+  gamma < 1, M, beta: unit vectors in l_inf^N with RS(gamma), no partition into M beta-good sets)
+- P370 blind (cloud)        bc-493fb768-5833-596d-a4ea-c86236a1b94b -> BLIND.md in its final message (statement: a
+  uniformly bounded psi_2 orthonormal system that is not a finite union of Sidon systems)
 - P372 paper                bc-028f6eb7-294d-5332-92ce-7f4def06b66d -> papers/p372-tensor-powers-rademacher-sidon.tex/.pdf
   (fixes F1-F4; leaves the line "% ERIKSSON: to be completed by the coordinator" in the credit section)
 - Sheet text updates        bc-ecd440fa-0d59-5ca6-93c1-509610b38a88 -> problems/*/problem.tex, problems.yaml (texts and
@@ -63,7 +67,8 @@ RUNNING
 ### Queue
 - P372 GREEN at assembly (both gates passed): paper PDF with F1-F4 applied, project_status `solved`, recorded_results,
   our_progress; credit Eriksson's earlier independent claim if X5 confirms it; then P368 (note part) and P369 texts.
-- P370, P371: after the audits, blind reconstruction of each statement (cloud VM); then status.
+- P370, P371: blinds running; audits: P370 (Eriksson's paper) running; P371 CONSTRUCTOR2.md needs a hostile audit when
+  its worker reports (Theorem 1 mainly; credit Eriksson).
 - P210: when X2's claim file is ready: hostile audit (same VM) + blind reconstruction (cloud VM).
 - P022: if audit and blind pass: green.
 - P010, P371 (L_1 case): half or text only, after audit; P028 sheet + note correction (KL false).
