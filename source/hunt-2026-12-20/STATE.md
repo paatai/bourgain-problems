@@ -108,8 +108,11 @@ When a paper is final: title and page count on the sheets (P302, P412 line 105, 
 P206 bc-0fbaaef0 and independently bc-be96cef3; P303 bc-853bf223; P257 bc-4deca9f5 (Sections 10 to 12); P047 bc-c3c86e7b (bidisc-cotype);
 P003 bc-9d9157ef; P035 bc-f5708174 (dpp-biduals); P046 bc-3eb38af1; P032 bc-538e1b06 (u-dual-gt); scouts: analysis bc-33dbd3cc (P069, P291 text
 fixes, then P089), Schroedinger bc-6629abf8 (P185, P284 fixes, then P192, P311), dispersive bc-a040bc91 (P301). Second reader P162, P423:
-bc-346fe84e. The P027 constructor bc-ac320e5b is idle and may write the P027 paper after its gates.
-Sheet helper A (bc-ecd440fa) is finished (24 sheets, 754571b). Do NOT commit or use: targets/sector-remainder/, sphere-parallels/audit/,
+bc-346fe84e. P027: constructor bc-ac320e5b writes the paper papers/p027-disc-algebra-operators-into-b-l2 (since 10:46, due 14:30); the coordinator
+read the proof line by line and found no gap. New since 10:58 UTC (claims until 18:30, stop 19:30): P191 bc-d872b007 (targets/nekhoroshev-all-data/:
+instability of some small analytic data for NLS on the circle, so "most" cannot be replaced by "all") and P168 bc-99c63902
+(targets/riesz-bounded-decomposition/: geometric criterion for the weak form, Besov scale, weak versus strong form).
+Sheet helper A (bc-ecd440fa): 24 sheets done (754571b); second task since 10:39: internal numbers and file names on about 75 sheets, due 16:00. Do NOT commit or use: targets/sector-remainder/, sphere-parallels/audit/,
 sign-converse/audit-eriksson/, short-deductions/audit/d2_check.py, the audit folder of the P293 text.
 
 ### Queue

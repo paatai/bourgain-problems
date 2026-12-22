@@ -677,3 +677,9 @@
   the bound K <= C E, P141, P003, P046, P128 (46c0a5a). For each an audit on this VM and a blind on a cloud VM were
   started; list in STATE.md. Whole-paper referees: P217, P412, P306, P302, P284. - Two workers ended with status ERROR
   (dynamics scout, blind of P217's general theorem); treated as stopped.
+- 2026-12-22 02:50 PT: 22 Dec 10:45-11:00 UTC. Two more platform stops recorded (dynamics scout, blind of P217's
+  general theorem). P408: audited remark on the sheet, no disk. P027: the coordinator checked the main proof line by
+  line; the constructor writes the paper while audit and blind run. Two new constructors: P191 (small data without
+  parameters: instability in analytic norms) and P168 (bounded Riesz decompositions). Sheet helper A cleans internal
+  numbers and file names. P302 paper read completely by the coordinator, no objection; the referee is still working on
+  it.
