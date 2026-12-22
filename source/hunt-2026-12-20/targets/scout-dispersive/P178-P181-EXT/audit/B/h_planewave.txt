@@ -1,0 +1,18 @@
+residual of -u'' - eps^-2 u(1-|u|^2): 0   V = M**4*epsilon**2/4   |grad u|^2 = -M**4*epsilon**2 + M**2
+N=3. Columns: p, eps, M | left side of (3.11), eps^{2-p} int V + 1, quotient | right side of (D2) without constant: eps^{2-p} int_{B_5/8} V + k^{p-2} E, quotient (left side over B_1/2)
+p=2.5 eps=  1e-02 M=k=  4.61 |        80.21        1.241       64.6 |        95.33    0.249
+p=2.5 eps=  1e-04 M=k=  9.21 |        454.9        1.004        453 |        539.2     0.25
+p=2.5 eps=  1e-08 M=k= 18.42 |         2574            1   2.57e+03 |         3050     0.25
+p=3.0 eps=  1e-02 M=k=  4.61 |          172        3.411       50.4 |        205.5    0.248
+p=3.0 eps=  1e-04 M=k=  9.21 |         1381        1.386        996 |         1637     0.25
+p=3.0 eps=  1e-08 M=k= 18.42 |    1.105e+04        1.001    1.1e+04 |    1.309e+04     0.25
+p=3.5 eps=  1e-02 M=k=  4.61 |          369        25.11       14.7 |          450    0.243
+p=3.5 eps=  1e-04 M=k=  9.21 |         4190        39.58        106 |         4985    0.249
+p=3.5 eps=  1e-08 M=k= 18.42 |    4.741e+04        7.173   6.61e+03 |    5.619e+04     0.25
+p=4.0 eps=  1e-02 M=k=  4.61 |        791.4        242.1       3.27 |         1056    0.222
+p=4.0 eps=  1e-04 M=k=  9.21 |    1.272e+04         3859        3.3 |    1.691e+04    0.223
+p=4.0 eps=  1e-08 M=k= 18.42 |    2.035e+05    6.173e+04        3.3 |    2.706e+05    0.223
+p=5.0 eps=  1e-02 M=k=  4.61 |         3641    2.412e+04      0.151 |    1.583e+04   0.0681
+p=5.0 eps=  1e-04 M=k=  9.21 |    1.171e+05    3.858e+07    0.00304 |    1.854e+07  0.00187
+p=5.0 eps=  1e-08 M=k= 18.42 |    3.748e+06    6.173e+12   6.07e-07 |    2.944e+12 3.77e-07
+For 2 < p < 4 the quotient of (3.11) grows like k^p; so (3.11) cannot hold for 2 < p < 4 without a term that contains the energy. (D2) is consistent.

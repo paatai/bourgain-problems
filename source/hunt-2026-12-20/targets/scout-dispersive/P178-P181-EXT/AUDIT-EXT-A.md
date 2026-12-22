@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Auditor A (the auditor A of P181), 22 December 2026. Object: `audit/CONSTRUCTOR-frozen-1835.md`, sha256 8a6fdcd1250f658be17c4fb267872974aec67f6ab33aff000fe3cc1a9f9d0b23 (checked 18:40 UTC).
 Independent audit: the first verdict (written and sent 18:58 UTC) was written before `AUDIT-EXT-B.md` and `audit/B/` were opened. B's working version was read at 18:58 UTC, directly after my verdict was sent; what I took from it is marked "B".
-FINAL REPORT (19:00 UTC; test e6 to be added). No verdict changed since the first one. Marks: OK / REMARK (wording or citation, no effect on the proof) / GAP / ERROR.
+FINAL REPORT, closed 19:04 UTC. No verdict changed since the first one. Marks: OK / REMARK (wording or citation, no effect on the proof) / GAP / ERROR.
 [BBM] = Publ. Math. IHES 99 (2004); [BOS] = Ann. SNS Pisa (5) 4 (2005); [BBO] = Bethuel-Brezis-Orlandi, J. Funct. Anal. 186 (2001) 432-520.
 
 ## 0. Verdict
@@ -90,6 +90,9 @@ Theorem 2 is not an open problem of [BBM]. It sharpens [BBM, (6.11)] (abs(grad a
   int abs(Ju)/(pi om) decreases to 1 from above in every dimension (1.003, 1.006, 1.008, 1.011 at eps = 0.0025), as Theorem 2 (c) demands; int V/(pi om/2) tends to 1; int abs(grad abs(u))^2/om decreases towards the value 1.7536 of one straight vortex (B); the weights al = 1 and 0.5 have settled (3.84, 6.73; B: 3.837, 6.73), al = 0.25 is at 12.0 (limit 12.6, B), al = 0.1 at 21.6 (limit 31.1, B); same picture for p = 4, 3 and for p = 2.5, 2.1; ratios of (3.2) <= 0.67.
   Energy in {d < A eps}, A = 1, 4, 16: tends to 0, about halved with each halving of eps, in agreement with (1.2). int e/log(2+d/eps)/(pi om) = 1.38-1.81 at eps = 0.0025 and decreasing, in agreement with (1.1). 2 int V (mean of the values at eps and 2 eps) agrees with the difference quotient of e_eps with respect to log(1/eps) within 1 % for eps <= 0.04, and within 2 % for all eps.
 - e5_grid.py/.txt. Grid test, N = 3 and 5, 8, 16 and 32 points per eps at eps = 0.0025: int V/om = 1.5766, 1.5703, 1.5683 (N = 3), below pi/2 on the fine grids; int abs(Ju)/(pi om) = 1.0028, 1.0029, 1.0030; the other values change by less than 0.7 %.
+- e6_slab3d.py/.txt. N = 3 without symmetry: periodic slab, four singular points per cell on the boundary, dipoles of length 2 x0 = 0.5, 0.25, 0.125, minimal connection L = 4 x0 lying IN the boundary; approximate minimizers (conjugate gradients, continuation in eps, up to 144^3 cells), eps = 0.16, 0.08, 0.04, 0.02. K0 = int abs(grad w)^2.
+  int abs(Ju)/(pi L) is > 1 in all 12 cases and decreases for small eps (1.15, 1.25, 1.38 at eps = 0.02), as Theorem 2 (c) demands. Largest values divided by K0: int V 0.18, int abs(grad abs(u))^2 0.54, int abs(Ju) 0.52, int e/log(2+d/eps) 0.98; at eps = 0.02: 0.18, 0.24, 0.43, 0.90. The energy in {d < A eps} decreases with eps (A = 1: from the first step on; A = 2: from eps = 0.08 on), although L lies in the boundary; this agrees with (1.2).
+  Ratios of (3.2) <= 0.57. A stopping tolerance 100 times smaller changes nothing in the printed digits (one case).
 
 ## 5. Quoted theorems
 

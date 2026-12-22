@@ -1016,3 +1016,19 @@
   dimension (extension of P181/P178), third attempts for P218 Theorem F and for P128 (class S_3), readers for the new
   versions of the P128 and P151 papers, comparison of the second P191 note, last changes of the CCP note and of the
   P003 paper.
+- 2026-12-22 11:06 PT: Extension, results between 10:45 and 11:10 PT. (1) P181 and P178 (Open Problems 4 and 1 of
+  Bourgain-Brezis-Mironescu 2004, all boundary data in H^{1/2}, dimension 3): all gates passed (P181: two audits,
+  Theorem B reconstructed twice, Theorem C twice; P178: audit valid, complete reconstruction without a hint). They
+  become green when the paper and the sheet texts are ready. Extension to every dimension N >= 2, all weights and
+  two-sided bounds by the minimal connection: first of two audits final, VALID, no gap; it notes that one lemma
+  follows from a theorem of Bethuel-Brezis-Orlandi (2001) and that dimension 2 is partly known. (2) P218: Theorem F
+  (tori with all modes, cubic equation, small hopping) reconstructed twice, once without a hint; Theorem G (every
+  power): two audits, first verdicts valid with minor fixes; Theorem I (other rates): first verdict valid with minor
+  fixes; Theorem H (localization as the only hypothesis): audit final, its key lemma reconstructed. (3) P003: separate
+  note on the complete continuity property released and installed; the main paper and the sheet now say what the
+  request to one of the reconstructing workers contained. (4) P035 by-product (betting method): both statements
+  reconstructed with one line of hint. (5) P185: corrected edges paper released and installed; an improvement with
+  explicit constants for energies inside (-2,2), found by an auditor, is being checked by another agent. (6) P128: new
+  claim, Theorem F: sparse symmetric Cantor sets with sum eps_j^2 finite and sum P_k infinite that are not in U; audit
+  and two reconstructions started. Two of three reconstructions of the characterization of S_3 ended with a technical
+  error and are not continued.

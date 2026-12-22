@@ -1,0 +1,17 @@
+Lemma 5.1 (1): 2*1024/49 = 41.7959 (<= 42)
+Prop. 5.4 (b): (4+sqrt(17))^2 = 65.9848 (<= 66); 2*(16 pi/3)*(6/pi) = 64.0000 (= 64)
+J+1 >= k/8 for all k > 105.36
+J' >= k/12 for all k > 144.17
+area of the cap |w-w'|^2 < 0.01: 0.0313  pi v = 0.0314
+area of the cap |w-w'|^2 < 0.25: 0.7840  pi v = 0.7854
+area of the cap |w-w'|^2 < 1.00: 3.1371  pi v = 3.1416
+area of the cap |w-w'|^2 < 3.00: 9.4216  pi v = 9.4248
+f = exp(i M w_3), M =   0.1: A = 0.0419, I^(2/3) = 0.4338, ratio 0.0965
+f = exp(i M w_3), M =   1.0: A = 3.9249, I^(2/3) = 4.3376, ratio 0.9049
+f = exp(i M w_3), M =  10.0: A = 92.4211, I^(2/3) = 43.3756, ratio 2.1307
+f = exp(i M w_3), M = 100.0: A = 980.6773, I^(2/3) = 433.7563, ratio 2.2609
+f = exp(i M w_3), M = 300.0: A = 2954.5981, I^(2/3) = 1301.2690, ratio 2.2706
+f = tanh(w_3/delta), delta = 0.30: A = 10.4718, I^(2/3) = 6.7245, ratio 1.5573
+f = tanh(w_3/delta), delta = 0.10: A = 18.4883, I^(2/3) = 9.8896, ratio 1.8695
+f = tanh(w_3/delta), delta = 0.03: A = 27.7593, I^(2/3) = 14.8048, ratio 1.8750
+f = tanh(w_3/delta), delta = 0.01: A = 36.4318, I^(2/3) = 21.3562, ratio 1.7059

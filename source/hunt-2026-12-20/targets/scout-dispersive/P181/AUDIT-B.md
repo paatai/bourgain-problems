@@ -235,3 +235,90 @@ Sentences that must not be used:
 ## 10. Comparison with audit A
 
 AUDIT-A.md was opened at 18:33 UTC, after my first verdict had been sent (18:30 UTC). A has the same verdict on every statement and the same constants (pi/6, 64, 66, k >= 109, 0.98293). From A I took only the hint C_1 >= 1 and the remark on the regularity of dG (items 12, 13 of section 8). Nothing in A contradicts this report. From LIT.md I took the reference to the book of 1994 for dimension 2; the statement on the interior version of OP 4 I checked myself in [BOS].
+
+## 11. Paper, Section 5
+
+Object: `v1857.tex`/`v1857.pdf` in `/home/ubuntu/work/build/p181/versions/` (sha256 tex 064c09a2f0333cc9..., pdf 62e2a4c77a23...; both checked). Read line by line on 22 December 2026, 19:00-20:00 UTC: Section 2 (tools), Section 5 completely (pp. 17-22 of the PDF). Every line was recomputed. Script `audit/B/b7_section5.py`, output `b7_section5.txt`.
+
+| place | verdict |
+|---|---|
+| (2) Section 5.3, "Small energy", p. 21 | VALID |
+| (3) Lemma 5.2, pp. 18-19 | VALID |
+| (4) Section 5.3, "The set S", p. 22 | VALID |
+| Lemma 5.1, pp. 17-18 | VALID |
+| Lemma 5.3, p. 19 | VALID |
+| Proposition 5.4, pp. 20-21, now without a hypothesis on E | VALID |
+| Section 5 proves Theorem C with a constant that does not depend on E, eps, R or the trace | VALID |
+
+No error, no gap. No replacement of text is needed. Three optional changes of wording are at the end of this section.
+
+### 11.1 Tools used by Section 5
+
+- Lemma 2.1 and (2.5). OK. 3e - |grad u|^2 = e + 2V. Integration of Theta' from r to r' gives 2(1/r - 1/r') int_{B_r} V.
+- Theorem 2.2 is [BOS05, Theorem 2.7] and [BOS05, Proposition 2.3] with N = 3; the hypotheses are quoted completely (r >= eps, dist > eps^{1/2}, Theta <= (r/eps)^{gamma_0}).
+- The misprints in [BOS05]. I opened [PS23] = arXiv:2204.06491; footnotes 2 and 3 are on p. 51 and say what the paper says. I checked the effect on Theorem 2.2 myself. Footnote 2 concerns the bound |u| <= 1 + C eps^2/dist^2, which is not needed because |u| <= 1. Footnote 3: the right side of (A.21) has no power of eps. Then (A.23) follows from the last estimate on p. 347 for 2 < q <= 4, because (1-rho^2)^{q/(q-2)} <= (1-rho^2)^2: the power of eps is beta_q = (2-alpha_0)(q-2)/q > 0. (A.25) follows from this and from (A.20) with q = 2 (power 2(2-alpha_0)/3 for N = 3). Step 6 of the proof (scaling with r_0 = c eps^{beta_q/3}) then works for small alpha_0. So Theorem 2.1 and Proposition 2.3 of [BOS05] are correct as stated.
+- Lemma 2.3 (averaging). OK. The mean factor 16/pi is one over the area; 2/kappa = max(16, 2 delta/eps); the core terms are kappa^2/delta^2 and kappa^2/eps^2, both at most C min(eps^{-2}, delta^{-2}) where they occur.
+- (2.7), (2.12). OK. The covering lemma covers the centres (the set S), not the union of the balls. This is all that is used. The chosen ball that meets B_{r(x)}(x) has the larger or equal radius, because the radii are treated in decreasing order; so |x-x_l| < 2 r(x_l).
+
+### 11.2 Lemma 5.1
+
+(1) 2 (1024/49) = 41.8 <= 42. (2) W is smooth up to the sphere because f is; at delta_0 one has |W| <= 1/2, at delta = 0 one has |W| >= 3/4. t >= r'/2 >= 3r/8 gives the last inequality. (3) W - b is the harmonic extension of f - b; int |f-b|^2 <= r A by (5.3); |b| < 5/8; the set {|f| >= 3/4} has measure <= 64 r A <= 2 pi r^2; eps int V(f) >= c r^2/eps >= c r. Shell: 1-|W_a| <= C(1-|f|), so V(W_a) <= C V(f), and |d_r W_a|^2 <= C eps^{-2} (1-|f|)^2 <= C V(f). The competitor is continuous, in H^1(B_r), with trace f. OK.
+
+### 11.3 (3) Lemma 5.2
+
+- The part of S^2 with |w-w'|^2 < v is a cap of height v/2, so its area is pi v (0 < v <= 4). Hence the kernel s^{-2} beta(|w-w'|^2/s^2) has integral pi int_0^1 beta = 1 for all w and all s <= 1/2 (4/s^2 >= 16 > 1). So its derivatives in s and w have integral 0. They are bounded by C s^{-3} and vanish outside of the cap. OK.
+- b = 0: C s^{-3} pi s^2 = C/s. b = mean value: Poincare's inequality in W^{1,1} of a cap with radius <= 1/2 has the constant C s. This gives C m_s. OK.
+- (5.6): min(a,b)^2 <= a^{1/2} b^{3/2} with a = 1/s, b = m_s. OK.
+- Jensen for the convex function sigma^{3/2} and Fubini: int m_s^{3/2} <= I, because the area of the cap does not depend on the centre and |w-w'| is symmetric. This replaces the maximal theorem. OK.
+- (5.7): in the shell |grad W|^2 = |d_s f_s|^2 + (1-s)^{-2} |grad_tau f_s|^2; in {t < 1/2} the energy is at most C int (|f_{1/2}-b_1|^2 + |grad_tau f_{1/2}|^2). W is continuous, in H^1 and has the trace f. OK.
+- Choice of s_0: s_0 = I^{-2/3} gives C(2 I^{2/3} + I^{2/3}); in the other case I < 2^{3/2}, so C I <= C I^{2/3}. The last term is <= C min(1,I) <= C I^{2/3}. For I = 0 the map f is constant and both sides are 0. OK.
+- Scaling: A(x,r) = r A(unit sphere), int over the unit sphere of |grad_tau f|^{3/2} = r^{-1/2} int over dB_r of |grad_tau u|^{3/2}. OK.
+- Test (`b7_section5.txt`): for f = exp(iM w_3), M = 0.1 to 300, the ratio A/I^{2/3} is at most 2.28; for f = tanh(w_3/delta), delta = 0.3 to 0.01, at most 1.88. It stays bounded.
+
+### 11.4 Lemma 5.3
+
+By (5.3) and l <= (l(l+1))^{1/2}: A(0,r) <= sum ||f_l|| (l(l+1))^{1/2} ||f_l||/r <= ||f|| ||grad_tau f||. So Lemma 5.2 is indeed not needed. ||f||^2 <= 4 pi r^2, ||grad_tau f||^2 <= 2 Phi'. The two alternatives follow with C_4 k Phi'^{1/2} >= Phi/2 or C_4 eps Phi' >= Phi/2. The interval has length 1/16. Second alternative: log(Phi(15/16)/Phi(7/8)) >= (1/32)/(2 C_4 eps) = 1/(64 C_4 eps), and Phi(15/16) <= C eps^{-2} because |grad u| <= C/eps in B_{1-eps}. First alternative: 1/Phi(7/8) >= (1/32)/(4 C_4^2 k^2). So Phi(7/8) <= 128 C_4^2 k^2 or <= 1. The bound does not depend on E. OK.
+
+### 11.5 Proposition 5.4
+
+- E < eps^{1/2} k: N(y, 2 eps^{1/8}) <= E/(2 eps^{1/8} k) < eps^{3/8}/2 < 1, and the integral is <= E. So the case is trivial and no hypothesis on E is needed. OK.
+- J+1 >= k/8 for all k > 105.4 (computed; the crude inequality in the text gives k >= 109). OK.
+- (a) A_j vanishes for |x| >= 5/8 + 1/16 = 11/16. For |x| < 11/16 and r < 2t <= 1/8 the closed ball lies in B_{13/16}; r >= 2 eps^{1/8} >= 4 eps. Mean over r in (t,2t): the first term by Jensen, the second is C (eps/t) E(B_{2t}(x)) <= C (eps/t) k^2 by Lemma 5.3. Division by k t^2: t^{-1} (t^{-3/2})^{2/3} = (t^{-3})^{2/3}. The remainder: eps k t^{-3} <= eps^{5/8} k/8 <= eps^{1/2} if eps^{1/8} k <= 1. Then (max f)^{4/3} and the maximal theorem in L^{4/3}; eps <= eps^{1/2} k <= E. OK.
+- (b) Constants pi/6, 4 pi/3, 16 pi/3, 32, 64, (4+17^{1/2})^2 = 65.98 <= 66: all recomputed. The index i-1 = -1 occurs for i = 0, and t_{-1} = 1/16 is in the list. Q is finite: finite sum, mu has a bounded density with bounded support. The constants do not depend on J. OK.
+- (c) 9/16 + 1/32 = 19/32 < 5/8. t_j >= 2 eps^{1/8}, monotonicity. OK.
+
+### 11.6 (2) "Small energy", p. 21
+
+- x in B_{3/4}: B_{1/4}(x) lies in B_1, Theta(x,1/4) = 4 E(B_{1/4}(x)) <= 4E < 4 eps^{1/2} k < eta_0 log(1/(4 eps)) for small eps. Theorem 2.2(a) with r = 1/4 gives |u| > 1 - sigma_0 in B_{1/8}(x). OK.
+- Theorem 2.2(b) with r = 1/8: dist(x, dB_1) > 1/4 > eps^{1/2} and Theta(x,1/8) <= 8E <= (8 eps)^{-gamma_0}. So V <= C eps^2 8^4 (1+8E)^2 <= C eps^2 in B_{1/16}(x). Hence zeta = 2 eps V^{1/2} <= C eps^2 on B_{3/4}. OK.
+- Delta zeta = -2|grad u|^2 - 2 u . Delta u = 2 eps^{-2} |u|^2 zeta - 2|grad u|^2. OK.
+- grad zeta . grad(chi^2 zeta) = |grad(chi zeta)|^2 - zeta^2 |grad chi|^2, so the sign of the last step is right. |u|^2 >= 1/4 gives the first inequality. OK.
+- Left side >= (2 eps^2)^{-1} int_{B_{1/2}} zeta^2 = 2 int_{B_{1/2}} V. Right side: 2 C eps^2 int |grad u|^2 <= 4 C eps^2 E, and int zeta^2 |grad chi|^2 <= C eps^2 int V <= C eps^2 E. So int_{B_{1/2}} V <= C eps^2 E <= C E/k. OK.
+- So [BOS05, Theorem 1.1] is no longer needed. From [BOS05] only Theorem 2.7, Proposition 2.3 and the monotonicity formula (proved in the text) remain.
+
+### 11.7 The set B_{1/2} minus S, p. 21
+
+r = eps^{1/4}/2, |u| > 1 - sigma_0 in B_r(x) by the definition of S. Theta(x,r) <= Theta(x,3/8) <= C k^2 because B_{3/8}(x) lies in B_{7/8}. V(x) <= 16 C eps (1+C k^2)^2 <= C eps k^4 <= eps^{1/2} <= E/k. The last inequality is E >= eps^{1/2} k. OK.
+
+### 11.8 (4) The set S, p. 22
+
+- (5.10): log(eps^{1/4}/eps) = 3k/4. Upper bound by Lemma 5.3, because B_{3/8}(x) lies in B_{7/8}. OK.
+- J' = floor(k/(8 log 4)) >= k/12 for all k > 144.2 (computed). Since 4 r_j = r_{j-1}, the sum telescopes to log(Theta(x,rho_b)/Theta(x,r_{J'})). All terms are >= 0, so one of them is at most 1/J' times the sum. By (5.10) this is <= (12/(eta_1 k)) N(x,rho_b) <= C. OK.
+- (2.5) with the radii 2r and 4r: 2(1/(2r) - 1/(4r)) = 1/(2r), so int_{B_{2r}} V <= 2r (Theta(x,4r) - Theta(x,2r)) <= 2r (Theta(x,4r) - Theta(x,r)). 4r <= rho_b, so all balls lie in B_1. r Theta(x,r) = int_{B_r(x)} e. OK.
+- |y-x| < r <= rho_b: B_{rho_b}(x) is contained in B_{2 rho_b}(y), so N(x,rho_b) <= 2 N(y,2 rho_b). OK.
+- Covering: finitely many radii, S bounded and open. The potential is integrated over the balls with radius 2r(x_l), which cover S; the energy is integrated over the balls with radius r(x_l), which are disjoint. This is why the step with 2r and 4r is needed, and it is there. The disjoint balls lie in B_{1/2+rho_b/4}, contained in B_{9/16}. Then Proposition 5.4 with 2 rho_b = 2 eps^{1/8}. Besicovitch's theorem is not needed. OK.
+
+### 11.9 Section 5 as a whole
+
+- Conditions on eps_0, all with absolute constants: k >= 109; k >= 145; 2 eps^{1/8} <= 1/32; eps^{1/8} k <= 1; C k^2 <= (eps^{-3/4}/2)^{gamma_0}; C eps k^4 <= eps^{1/2}; exp(-1/(64 C_4 eps)) C eps^{-2} <= 1; 4 eps^{1/2} k < eta_0 log(1/(4 eps)); 8 eps^{1/2} k <= (8 eps)^{-gamma_0}. There are finitely many. None contains E, R or the trace.
+- eps_0 <= eps <= 1/2: int V <= E <= log(1/eps_0) E/log(1/eps). OK.
+- Order of the choices: sigma_0, gamma_0, eta_0 (Theorem 2.2), then c_0, C_4, then eps_0. No circle. Lemma 5.3 uses Lemma 5.1 only; Proposition 5.4 uses Lemmas 5.1, 5.2, 5.3; Theorem C uses Lemma 5.3, Proposition 5.4 and Theorem 2.2.
+- Minimality enters only through Lemma 5.1. |u| = 1 on the sphere is never used, only |u| <= 1.
+- Scaling to R: the factor is R^{-1} on both sides, eps becomes eps/R. OK.
+- Citations. [BM01, Corollary 3.2] with s_1 = 0, p_1 = p', s_2 = 1, p_2 = p, theta = 1/2 and [BBM04, (5.36)] are the L^{p'}-W^{1,p} form; the L^infinity form follows on a set of finite measure ("a form of" is right). [Ada86, Proposition 3.1] is the inequality for measures (both places after LIT.md; I read (5.36) myself). Remark 5.5 is right: M_1 mu = sup t^{-2} mu(B_t), I_1 mu = int |x-y|^{-2} dmu, and the Wolff potential for alpha = 1, p = 2, n = 3 is int t^{-1} mu(B_t) dt/t.
+
+### 11.10 Optional wording (not needed for the validity)
+
+1. p. 21, "Small energy". Replace "and part (b) with $r=\frac18$ gives $V(x)\le C\eps^2$" by "and part (b) with $r=\frac18$ gives $V(x)\le C\eps^2$, since $\dist(x,\partial B_1)>\frac14>\sqrt\eps$ and $\Theta(x,\frac18)\le8E\le(8\eps)^{-\gamma_0}$ for small $\eps_0$".
+2. p. 22. Replace "Since $e^t-1\le Ct$ for $0\le t\le C$, we get" by "Since $e^t-1\le e^Mt$ for $0\le t\le M$, where $M$ is the constant on the right side of the last inequality, we get" (the two constants C in the sentence are different).
+3. p. 22, in the next display. Replace "$\le2r\bigl(\Theta(x,4r)-\Theta(x,2r)\bigr)\le\frac CkN(x,\rho_b)\,r\,\Theta(x,r)$" by "$\le2r\bigl(\Theta(x,4r)-\Theta(x,2r)\bigr)\le2r\bigl(\Theta(x,4r)-\Theta(x,r)\bigr)\le\frac CkN(x,\rho_b)\,r\,\Theta(x,r)$".

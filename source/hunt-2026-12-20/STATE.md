@@ -283,6 +283,14 @@ P185 blind bc-6e5518ed: ERROR at 15:57, reason unknown (wait for the notice). Fu
 - **P035** betting method: audit bc-414f103e, blind bc-ec1c17d9, note bc-f5708174.
 - P047, P010, P032, P334, P027, P192 finished. Backup: the bundle is split into parts in the store.
 
+### Interim report 19:10 UTC (22 Dec, real clock)
+- **P181 and P178: all gates passed.** Paper (N = 3) by bc-becaccb3, first complete version 21:00, then sheets green. Extension to all N: audit A final VALID; audit B and three reconstructions running; paper 2 by bc-a040bc91.
+- P218: Theorem F has two audits and two reconstructions; G (every power) two positive first verdicts, two reconstructions running; I first verdict positive; H audited. One paper for F, G, H, I by bc-e496505e.
+- P003: CCP note and corrected main paper installed (commit f661b4d). P185: edges paper corrected and released (a3f6f51).
+- New tasks: P128 Theorem F (audit bc-d8bf68b0, reconstructions bc-ec1c17d9 without and bc-3d7251b8 with a hint); P185 explicit constants (audit bc-ce29b9c8 -> AUDIT-5-explicit.md).
+- P035: betting theorem reconstructed; audit running.
+- Still to record: P181, P178 (green), P218 additions, P185 Theorems C and D, P128 additions, P151 remark, P191 second note, P035 remark. Lists: coord/todo.txt, coord/final_report_draft.md.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d

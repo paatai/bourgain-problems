@@ -120,3 +120,51 @@ Classical tools (maximal theorem in L^{4/3}, Besicovitch, Calderon-Zygmund, Poin
 - e_tests2d.py (own minimizer gl2d.py, unit disc, N = 2): 34 boundary data at eps = 0.05 and 0.025: exp(i d theta) up to d = 64, steps of width down to 0.06, pairs of steps, random phases with amplitude up to 30, exp(iA cos n theta), directions of Gaussian fields; ||g||^2 up to 654. Largest values of Q/(1+||g||^2):
   int V 0.241, int|grad|u||^2 0.535, int|Ju| 0.518, zeta^{1/4} 1.59, zeta^{1/2} 1.02, zeta 0.650, p = 2.5: 1.45, p = 4: 0.373, Theorem B 0.978. No growth with ||g||. Lemma 8: E(B_{7/8})/k^2 <= 2.12.
 - f_rings3d.py (N = 3, solid cylinder, axisymmetric, data exp(i phi(z)) with 1 to 4 full turns, L_G(g) = 0): ||g||^2 between 41 and 162, eps = 0.08, 0.04, 0.02. Largest values of Q/(1+||g||^2): int V 0.186, int|grad|u||^2 0.491, int|Ju| 0.479, zeta^{1/4} 1.08, zeta^{1/2} 0.835, zeta 0.593, eps int|grad u|^3 0.547, Theorem B 0.821.
+- h_planewave.py: the plane wave (1-eps^2M^2)^{1/2} exp(iMx_1) against [BOS, (3.11)] and against (D2), see finding F1.
+
+## 6. Attempts to break the statements by examples
+
+1. Many lines close together (N = 2: exp(i d theta), d up to 64; N = 3 by adding a variable). All quotients stay bounded, those of int V and of the L^p integrals even decrease when d eps grows. Lemma 8 (E <= Ck^2 inside) is what limits the number of lines per ball: E(B_{7/8})/k^2 <= 2.12 in all runs.
+2. Vortex rings (N = 3, L_G(g) = 0): for moderate eps the minimizer has 1 to 4 rings, int V is about (pi/2) times their length; no contradiction with Theorem 2 (d), because the rings disappear when eps is small enough (their energy grows like pi length log(1/eps), the energy of the map without rings stays bounded). See i_rings_limit.py.
+   Lemma 10: a ring of radius rho = 2^j eps alone in B_{2r}(x), r = 2^i eps, would give int V about rho. A ring can only be in equilibrium in an outer flow of speed about log(rho/eps)/rho, and (2.2) allows at most the speed C i/r at scale r; so rho/r >= c j/i. This is compatible with the bound i^{-C_7} r and explains why a power of i has to be lost. For N = 2 the lemma is trivial (int V >= c near a zero, r^{N-2} = 1).
+3. Dipoles at all scales on dG (sum l_j < infinity, sum l_j log(1/l_j) = infinity): each dipole adds about l_j to ||g||^2 and (pi/2) l_j to int V; its line stays at distance <= C l_j from dG, so it adds only O(l_j) to the integral in Theorem B, although it adds pi l_j log(l_j/eps) to the energy. The example shows that the weight in Theorem B is needed; no contradiction.
+4. L_G(g) = 0 and e_eps(g) unbounded (g = exp(i|x|^{-a}) near a point of dG, 1/2 <= a < 1, N = 3): the zeros of w lie at depth about |x|^{1+a}; int_{|w|<1/2} d^{-2} is about int r^{-a} dr < infinity, and the part from d < A eps tends to 0. In agreement with (1.2) and (d).
+5. G not simply connected. Solid torus with winding number 1 on the meridians: g is smooth, T(g) = 0, but Lam(g) > 0 (a line along the core is forced). (a), (b) and the first three statements of (d) are true there; the statements with L_G would be false, and they are claimed only for dG simply connected. Annulus (N = 2): Lam(g) = pi|d_1-d_2|. OK
+6. Solutions that are not minimizers: nothing is claimed. The proofs use minimality in Lemma 6 (so in (2.1), (2.2), Theorem C, Lemma 10) and in Part I.
+7. al -> 0 and p -> 2: the constants must blow up (script c: like pi/al and 2pi/(p-2)); the text does not claim uniformity. OK
+
+## 7. Findings (all minor; none concerns a proof)
+
+F1 (credit, and an opportunity). [BOS, Lemma 3.1, (3.4), and Remark 3.2, (3.11), pp. 329-331] is not mentioned in the text. For ALL solutions and N >= 2 it says
+     int_{B_{3/4}} |grad u|^p <= C_p ( eps^{2-p} int_{B_{4/5}} V + 1 )   for p >= 4,   and: "We conjecture actually that inequality (3.11) is true for every p > 2."
+   Consequences.
+   (a) "New: ... (3) also for N = 3" (line 175) has to be qualified. For p >= 4 the interior estimate is known, given the bound of int V; with the harmonic part estimated by the energy (|grad w| <= C k_r/r instead of <= C/r) the same proof gives (3) for p >= 4 from Theorems B and C alone, without Lemma 10. New is the range 2 < p < 4.
+   (b) (D2) settles, for minimizers, the inequality conjectured there, with the additional term k^{p-2}E. Such a term is NECESSARY for 2 < p < 4: the plane wave u = (1-eps^2M^2)^{1/2} exp(iMx_1) is a solution with |u| <= 1, V = eps^2M^4/4, and for fixed M and eps -> 0 the left side of (3.11) tends to c M^p, the right side to C_p.
+       The same happens for minimizers with data exp(iMx_1) (they converge to exp(iMx_1) for eps -> 0, int V -> 0). So the conjecture is false as printed for 2 < p < 4, for p >= 4 it is a theorem. Checked in h_planewave.py: with M = k the quotient of (3.11) for p = 3 is 50, 996, 11000 for eps = 1e-2, 1e-4, 1e-8; the quotient of (D2) is 0.25.
+   This is worth two sentences in the paper: it is the best motivation for (3) and (D2).
+F2 (credit). The weight zeta^1 is [BOS, (3.12)]: int_{B_{3/4}} zeta|grad u|^2 <= C( int_{B_{4/5}} V + eps (int V)^{1/2} ) for all solutions, N >= 2. So for al >= 1 (2) follows from the bound of int V in the interior. New in N >= 3 is 0 < al < 1 (al > 3/8 is P178 for N = 3).
+F3 (credit). The scheme of Lemma 10 (a) (a new modulus tau(|u|)|u| = 1 off the vorticity set, |J u~| <= CV, current = harmonic gradient + part controlled by the vorticity) is [BOS, Sections 4.1, 4.2, (4.7), (4.11)]. New is its quantitative use at one scale (int V < i^{-C_7}r^{N-2}) against clearing-out. One sentence of credit.
+F4 (credit, dimension 2). "So the analogues of OP 1 and OP 4 ... hold in every dimension" (line 18) and the paragraph "Known" say nothing about N = 2, where most of the statements are known for fixed g. See Section 8. The headline should say N >= 3, or give the credits for N = 2.
+F5 (wording). Theorem 2 (d): "int_G V -> 0" and "|u_eps| -> 1" have to be read for the whole family eps -> 0, not along one sequence eps_n. The proof of (ii) => (i) sums over dyadic values 2^{-n}eps' and needs all of them. One added phrase.
+F6 (constants). J+1 >= k/8 in Theorem C (i) needs k >= 106, that is eps_0 <= 1e-46. This is allowed ("as small as needed"), but a reader who tests numbers will stop here; J+1 >= k/16 for k >= 60, say, or the remark "for eps small" as in ADDENDA A1 helps.
+F7 (constants). In (c) the constants depend on G and, for the weights, on al; "independent of g" is right.
+F8 (references). For the misprints in the appendix of [BOS] cite Pigati-Stern, arXiv:2204.06491, footnotes 2 and 3 (they found the first slip of Section 4 independently). The second slip (r_0 = 0 for N = 2) concerns only N = 2.
+F9 (notation). N is the dimension and N(x,r) = Theta(x,r)/k in Theorem C. Two letters would be better.
+
+## 8. Novelty: what stays new for N = 2, N = 3, N >= 4
+
+Sources opened by me: [BOS], [BBM], Monteil-Rodiac-Van Schaftingen (MRV) arXiv:2008.13512 (Theorems 7.1, 7.3, Remark 7.4), abstracts and theorems of Canevari-Fu-Wang arXiv:2605.04442 and 2606.27691, Bourgain-Brezis 2007 (Thm 21), Bethuel-Bourgain-Brezis-Orlandi 2001, Mironescu 1994 (abstract). P181/LIT.md for the rest. Web searches 18:53-19:05 UTC.
+MRV, Theorem 7.3 (iii), checked in the text: for g in W^{1/2,2}(dOmega,N) and minimizers, sup_n int( |D dist(u_n,N)|^2/2 + F(u_n)/eps_n^2 ) + sup_t t^2 |{|Du_n| >= t}| < infinity (for a subsequence of any sequence, hence for the whole family). For S^1 they credit the weak L^2 bound to Serfaty-Tice 2008, Prop. 1.3.
+
+| Statement | N = 2 | N = 3 | N >= 4 |
+|---|---|---|---|
+| Thm 1 (1), int V + int abs(grad abs(u))^2 | known for each fixed g (MRV 2021, Thm 7.3 (iii); smooth g: BBH 1994, Hong 1997; int V also Laurain-Petrides 2024). NEW: only the bound C_G(1+norm(g)^2), uniform in g and eps | P181 (this project) | NEW (interior bounds for fixed g: BOS 2005, Thm 1.1, Prop. 1.3, Cor. 1.4) |
+| Thm 1 (1), int abs(Ju) | known for smooth g (Comte-Mironescu 1995, 1996); fixed g in H^{1/2}: follows from MRV and Comte-Mironescu by localization, not stated anywhere. NEW: uniformity in g | P178 (this project) | NEW, also in the interior |
+| Thm 1 (2), weights | known for smooth g (Mironescu 1994, Hong 1997); fixed g in H^{1/2}: by localization. NEW: uniformity in g | al >= 1 interior: BOS (3.12); al > 3/8: P178. NEW: 0 < al <= 3/8 | al >= 1 interior: BOS (3.12). NEW: 0 < al < 1, and all al up to the boundary |
+| Thm 1 (3), p > 2 | fixed g: follows at once from the weak L^2 bound of MRV and abs(grad u) <= C/eps. NEW: uniformity in g | p >= 4 interior: BOS (3.11). NEW: 2 < p < 4, and p >= 4 up to the boundary | as for N = 3 |
+| Theorem B in R^N, Prop. 1 | NEW | Theorem B: P181. NEW: Prop. 1 | NEW |
+| Thm 2 (a), (b), (d) | nothing essentially new: for simply connected G Lam(g) = pi abs(deg g), the limits are known (BBH, MRV), and e_eps(g) = o(log) means deg g = 0, e_eps(g) = O(1) | NEW. ((a) for int V and int abs(grad abs(u))^2 in the interior: BOS. (d) for e_eps(g) = O(1): easy and known) | NEW |
+| Thm 2 (c) | not claimed | NEW (the lower bound of int abs(Ju) is immediate from [BBM, (1.3)]) | not claimed |
+| Lemma 10, Theorem D | Lemma 10 is trivial for N = 2 (int V >= c near a zero) | NEW as a statement; Theorem D for al = 1/2 is P178 | NEW |
+
+No source was found that contains one of the entries marked NEW. This is a search of limited depth, not a proof of novelty. Nearest relatives: Canevari-Fu-Wang 2606.27691, Theorem C (N = 3, finite fundamental group, so not S^1); Bethuel-Brezis-Orlandi 2001, Prop. 1 (special data, constants depend on M_0); Stern 2021, (A.14), (A.15) (closed manifolds, all solutions, weight zeta^1).

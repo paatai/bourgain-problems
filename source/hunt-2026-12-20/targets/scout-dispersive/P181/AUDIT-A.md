@@ -134,9 +134,9 @@ R3. In the proof of Lemma 3.2 the integral runs from kap to 2, so log(2/kap); th
 R4. State the regularity of dG that is used: d in C^2 near dG (so nu in C^1) is enough for Part I, C^2 for the H^2 estimate in [OP4]. "Smooth", as in BBM, is fine.
 R5. C_G is not explicit in a useful way: s_1 = s_* exp(2 C_1) with s_* = log C_* and q = 0.99. Do not advertise the constant.
 R6. Dimension. The proof of Theorem B does not use dimension 3. In Lemmas 6-8 and A1 the powers change (inner ball r^{N-2}, A_j = t_j^{1-N} mu(B_{t_j})), and I see no obstruction for N >= 2 (rho_b = eps^{1/8} works for every N). This is now a claim of the author (P178-P181-EXT) and has its own audit (`P178-P181-EXT/AUDIT-EXT-A.md`); the P181 paper must not claim it before that audit is closed.
+R7. C_1 >= 1 should be assumed in Step 5(a).
 R8. [BOS, Thm 1.1] is not needed for Theorem C. If E < eps^{1/2} k, then Theta(x,1/2) < eta_0 log(1/(2 eps)) for x in B_{1/2}, so by clearing-out {abs(u) <= 1-s0} does not meet B_{1/4}(x), and [BOS, Prop. A.4] gives int_{B_{1/2}} V <= C eps^beta E <= C E/k. So the paper needs from [BOS] only monotonicity, clearing-out and the estimates
 off the vorticity set. Clearing-out ([BOS, Thm 2.7]) is only stated there; the proof is in Bethuel-Brezis-Orlandi, J. Funct. Anal. 186 (2001), Theorem 2, p. 444 (all N >= 2; the erratum concerns another proposition). Cite that theorem.
-R7. C_1 >= 1 should be assumed in Step 5(a).
 
 ## 8. Literature check (auditor A; 22 December 2026, two short rounds; the full search is in LIT.md)
 
