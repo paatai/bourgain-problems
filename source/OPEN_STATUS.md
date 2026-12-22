@@ -959,7 +959,7 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 - Catalog: J. Bourgain (ICM 1983 paper, PL-001), p. 948: "It is not known whether or not $U^*$ has the Grothendieck property."
 - Evidence:
   - S. F. Saccone, "The Pełczyński property for tight subspaces", J. Funct. Anal. 148 (1997), arXiv:math/9612210, Theorem 4.1: [abs/TeX] "(c) $U^{*}$ is weakly sequentially complete. (d) $U$ and $U^{*}$ have the Dunford-Pettis property."
-  - S. F. Saccone, Proc. AMS 127 (1999) proves the same properties for the two-sided space U_C.
+  - S. F. Saccone, Proc. Amer. Math. Soc. 128 (2000), 1813-1823, proves the same properties for the two-sided space U_C.
   - P. Lefèvre, L. Rodríguez-Piazza, Math. Ann. 337 (2007), "On the structure of spaces of uniformly convergent Fourier series".
   - None states the Grothendieck property for U*.
 - Searches done: arXiv API `abs:"uniformly convergent Fourier series" AND abs:Banach` (0 hits); arXiv API `abs:"Grothendieck property" AND abs:"disc algebra"` (0 hits); WebSearch "space U uniformly convergent Fourier series dual U* Grothendieck property Bourgain open" (finds Saccone 1997/1999 and Lefèvre–Rodríguez-Piazza 2007, none proving it).
