@@ -9,7 +9,8 @@ Hostile referee, working alone, 22 December 2026. This report is AI-generated, a
 | CONSTRUCTOR.md (model (1.1), x -> Kx) | VALID WITH MINOR FIXES (list in Section 10) |
 | TORAL_EXAMPLE.md (model (1.2), every hyperbolic A in SL_2(Z)) | VALID; "To check", item 2, must be corrected (text in 9.1) |
 | TORAL_REMARK_ODD_TRACE.md | VALID |
-| papers/p334-lyapunov-exponent-trigonometric-polynomials.tex (comparison only) | same theorems and proofs; no error in the proofs; one sentence in its Section 1.2 is not exact; small corrections in 9.3 |
+| papers/p334-lyapunov-exponent-trigonometric-polynomials.tex, versions of 09:23:35 and 10:04:44 UTC (comparison only) | same theorems and proofs; no error in the proofs; one sentence in its Section 1.2 is not exact; small corrections in 9.3 |
+| **the same paper, final version (17 pages, sha256 968b4d1d...)** | **VALID, no required fix; see the addendum at the end of this file** |
 
 I found no gap and no error in the proofs. The objections concern the scope of the result, the missing constants, credit, and some side remarks.
 
@@ -265,6 +266,8 @@ The second version already contains corrections suggested in an earlier draft of
 4. *Provenance.* Two placeholders ("GATE") are still there.
 5. *Not verifiable by me:* "Theorems 1-3" of Chulaevsky-Spencer (paper not opened). The range |lambda|^{1/2} < |E| < 2 - |lambda|^{1/2} agrees with Bjerkloev's description of it.
 
+Items 1 to 4 are done in the final version (see the addendum).
+
 *The proof of (c) gives more* (own observation, AI-generated, not refereed, not needed for any verdict). For every non-constant real trigonometric polynomial f there are delta > 0 and c > 0 such that L_g(E) >= c for every real E and every real continuous g with sup|g - f| <= delta. Suppose not. Then there are g_n -> f uniformly and bounded E_n with L_{g_n}(E_n) -> 0. If L_{g_n}(E_n) > 0, take the measure on the stable lines, as in Section 6.3 of the paper. If L_{g_n}(E_n) = 0, take the invariant measure of Sections 5.2 and 5.3, which work for every continuous potential. In both cases the limit measure satisfies (6.2), and the rest of the proof concerns only f. So inf_E L_g(E) > 0 for all g in an open and dense subset of C(T). I did not search the literature for this statement. Compare Viana-Yang, Theorem B, and Avila-Damanik-Zhang, Theorem 7.1.
 
 Volume and pages of Chiem 2026, Sadel-Schulz-Baldes 2008, Bjerkloev 2020, Herman 1983 and the source agree with Crossref.
@@ -314,7 +317,8 @@ SHA-256 of the audited files (checked again at the end of the audit):
     635d6d8f7a88909ee7f034709374698da9635d247ed4c44bd80a832b90b55ada  TORAL_REMARK_ODD_TRACE.md
     f97534870308b6fbf17502a9a625347bac513c44d560fe472deb06987b29c4fd  toral_remark_odd_trace.py
     d1f6781d7ca3aa29e15471bc656f8159bca51688694f16327d6c87194d87508d  papers/p334-lyapunov-exponent-trigonometric-polynomials.tex (09:23:35 UTC, replaced)
-    af108e96ee764423fbadc8bc0ad130380ec44801ab4670d7cff89dae59dc8c9f  the same file (10:04:44 UTC)
+    af108e96ee764423fbadc8bc0ad130380ec44801ab4670d7cff89dae59dc8c9f  the same file (10:04:44 UTC, replaced)
+    968b4d1d2c9601f5c906182842f819c01f53d22a9c6a9af99d4fef98e70fcd4c  the same file, final version (see the addendum)
 
 Own files in `audit/`:
 
@@ -322,4 +326,118 @@ Own files in `audit/`:
 - `lyap_audit.c`, `control_precision.c`, `search_small.c`, `search_small.py`, `truncations.py`: exponents over x -> Kx.
 - `toral_check.py`, `.out`; `toral_lyap.c`, `toral_gen.py`: toral automorphisms.
 - `run_numerics.sh`, `numerics.out`: command lines and all numerical outputs (parts A to H).
+- `p334-final-version.tex`, `p334-audited-to-final.diff`, `check_final_version.py`, `.out`: for the addendum.
 - `refs/`: downloads, not for commit.
+
+## Addendum: the final version of the paper
+
+22 December 2026, 12:11 to 12:35 UTC. Text: `papers/p334-lyapunov-exponent-trigonometric-polynomials.tex`, SHA-256 `968b4d1d2c9601f5c906182842f819c01f53d22a9c6a9af99d4fef98e70fcd4c`, 17 pages. Copy: `audit/p334-final-version.tex`.
+
+**Verdict: VALID. No required fix. The Provenance may say that the audit covers the final text** (wording in F.8).
+
+| Place | Verdict |
+|---|---|
+| Lemma 6 (growth along backward orbits) | OK |
+| Lemma 7, first two lines of the proof | OK |
+| Lemma 11 (analytic continuation of the unstable direction) | OK |
+| Everything that depends on Lemma 11: Theorem 1(c) and (b), Remark 12, Remark 18 | OK |
+| Remark 12 (perturbations) | OK; one sentence of credit is recommended (F.7) |
+| Abstract, "Scope", Sections 1.2, 1.3, 1.5 | OK, they agree with this report |
+| Provenance | correct when it was written; to be updated after this addendum |
+
+### F.1 What was compared
+
+I read the final text completely. I also compared it line by line with the version audited in 9.3 (`af108e96...`; a copy with this hash was in the working folder of the author of the paper). The result is `audit/p334-audited-to-final.diff`. Only these places were changed:
+
+- the abstract; the new paragraph "Scope"; one sentence in 1.2; in 1.3 the sentences on [BR25], on formula (6) of Sadel and Schulz-Baldes and on the open and dense set; one sentence in 1.5;
+- in Section 2 the definition of M_n, now for complex x (needed for Lemma 6, correct);
+- the title and the first lines of 5.1, Lemma 6, the first lines of the proof of Lemma 7, Lemma 11, Remark 12;
+- the Provenance, one entry of the bibliography, one unused macro.
+
+Everything else is identical. So the rest of this report applies to the final text. The numbers have moved: the old Lemmas 6 to 10 are now Lemmas 7 to 11, and the old Remarks 13, 15 and 16 (quoted above) are now Remarks 15, 17 and 18. The PDF in `papers/` has the text of this source. All references are resolved, and nothing refers to a removed formula.
+
+### F.2 Lemma 6: OK
+
+Claim: for a.e. omega, limsup (1/n) log max_{|x| <= R} ||G_n(x)|| <= L(E) for all R > 0 (x complex).
+
+1. *Choice of N and kappa.* N exists because L(E) is an infimum. log||M_N|| is continuous with period 1, hence uniformly continuous on |Im y| <= 1. So kappa exists.
+2. *Factorisation.* For z = x + t we have z_{-j} = x_{-j} + t/K^j, and K^i z_{-n} differs from z_{-(n-i)} by an integer. So the formula is right, also for r = 0.
+3. *The constant C.* The number of i with K^{-iN}R > kappa does not depend on n, x, omega. The arguments of these factors and of the last factor lie in |Im y| <= R, so the factors are bounded. Here log||M_N(x_{-iN})|| >= 0 is needed, and it is stated. So C depends only on N, R, kappa.
+4. *Birkhoff.* S^N is ergodic, S^{iN}(x,omega) has the first coordinate x_{-iN}, and lN/n -> 1. The bound is L(E) + 2 eps.
+5. *Limits and Fubini.* eps -> 0 and R -> infinity through sequences, one x for a.e. omega, and |y - x| <= R + 1. Correct.
+
+The lemma uses neither L(E) = 0 nor that f is a polynomial. An entire f with period 1 is enough.
+
+### F.3 Lemma 7, first two lines: OK
+
+Lemma 6 and L(E) = 0 give limsup (1/n) log||G_n(0)|| <= 0 < (1/8) log K, and this is (5.1). The rest of the proof is the old one (step 13 above).
+
+### F.4 Lemma 11: OK
+
+1. *chi.* chi is real and measurable, 1/Lambda <= |chi| <= Lambda, and (1/k) log|M_k zetahat| is a Birkhoff average of log|chi|. So int log|chi| = L_0.
+2. *Step 1, identities.* T y_{n+1} = y_n gives h_n(x_0) = zetahat(x_0) and the formula for h_{n+1} - h_n, for a.e. (x_0,omega) and all n, because S preserves the measure. x_{-n-1} - y_{n+1} = (x - x_0)/K^{n+1} is right, because both points are built with the same omega.
+3. *Step 1, estimate.* With eps = (1/4) log K the bound is e^{2 eps n} K^{-n} = K^{-n/2}. Lemma 6 is used here at an energy with L(E) = L_0 > 0. The size of L_0 plays no role: no bunching condition is hidden.
+4. *Step 2, (6.5).* G_{m+n}^omega(x) = G_m^omega(x) G_n^{shift^m omega}(x_{-m}), and chi_{m+n} is chi_m times the number chi_n that belongs to S^m(x_0,omega). The limit exists for all m and a.e. (x_0,omega), because S preserves the measure.
+5. *Step 2, recurrence.* max |h| over |x - x_0| <= 1 is a finite measurable function of (x_0,omega), so B_0 exists. S is ergodic, so there are infinitely many good m. |x_{-m} - y_m| = |x - x_0|/K^m <= 1. The right-hand side of (6.5) tends to 0 because L_0 > 0.
+6. *Step 2, Oseledets.* G_m^omega(x)^{-1} is the backward cocycle over That. It is applied to the vector h(x), which is real for real x. This is needed, and it is stated. The null sets are combined correctly: the Oseledets statement holds for a.e. x for all omega in a set of full measure, and a.e. (x_0,omega) has its omega in this set.
+7. *Step 3.* h(x_0) != 0, so the zeros of h are isolated and Z = zeta a.e. on [0,1). Kx - j lies in (0,1). The identity theorem and j = 0, 1 give the equation and period 1. The case Z = infinity (constant) is allowed in the lemma, and Proposition 5 covers it.
+8. *Hypothesis.* The old lemma was stated for every measurable zeta with (6.3), the new one only for the zeta of Section 6.4, because Step 2 uses E^u(x,omega) = zeta(x). This is enough: the lemma is applied only to this zeta. The conclusions are the same as before.
+
+The text agrees with BLIND.md (Lemma 4 and A9, Steps 2 to 4). The translation of the notation is right.
+
+### F.5 What depends on Lemma 11: OK
+
+- *Theorem 1(c).* Z_1 = Z_2 = Z has period 1, hence period 2, and satisfies (4.1). This contradicts Proposition 5.
+- *Theorem 1(b)* follows from (c) and Herman's bound (6.1), as before. *Theorem 1(a)* uses Lemma 6 through Lemma 7, and does not use Lemma 11.
+- *Remark 12* uses Sections 6.4 and 6.5 for f only, with L_f(E) > 0 by part (a).
+- *Remark 18 (entire f).* Lemmas 6, 7 and 11 use only that f is entire with period 1 and real on R. So the remark stays correct.
+- *Section 8* quotes Lemmas 7 and 11 for the entire extension. This is still what they contain.
+
+### F.6 Remark 12: OK
+
+1. *Reduction.* If the claim fails, there are g_n -> f uniformly and E_n with L_{g_n}(E_n) -> 0. The norms of the g_n are bounded, so the cone argument of 6.2 bounds the E_n.
+2. *Case L_{g_n}(E_n) > 0.* Section 6.3 needs only that A_n is continuous.
+3. *Case L_{g_n}(E_n) = 0.* Sections 5.2 and 5.3 need only that A_n is continuous (F_n is continuous, the densities rho_j are continuous and positive, Q maps C(T) to C(T)). Lemma 7, which needs analyticity, is not used there.
+4. *Bound for int sigma_n dm_n.* In both cases m_n is invariant under F_n. So the integral is an average of (1/k) log|M_k vhat|, which lies between -(1/k) log||M_k|| and (1/k) log||M_k||. For k -> infinity its modulus is at most L_{g_n}(E_n).
+5. *Limit.* As in 6.3, every weak limit satisfies (6.2). The rest concerns only f.
+6. *Consequences.* The union of the balls is open. It is dense, because the non-constant trigonometric polynomials are dense in C(T). A set that is compact in the maximum norm is covered by finitely many balls.
+
+The remark is my own observation, so this check is not independent. There is an independent confirmation: Proposition 3 of BLIND.md is proved for arbitrary continuous A_j -> A with L(A_j) -> 0. So A9 of BLIND.md, read with any continuous functions f_j -> f, proves Remark 12. No theorem of the paper depends on the remark.
+
+### F.7 The changed sentences, and recommendations
+
+- *Abstract, "Scope", 1.5.* Model, class of f, "no explicit bound", "not uniform in the degree", false for general real-analytic f, false for toral automorphisms already for trigonometric polynomials, "is not decided here": all this agrees with Sections 2 and 10 above.
+- *1.2.* The inexact sentence (9.3, item 1) is replaced by the wording proposed there.
+- *1.3, [BR25].* Compared with the text of the journal: Theorem 1.1 (lambda > 2, b >= lambda^3, a class that contains all non-constant real-analytic functions) and Remark 1.1, item 2. The quotation is exact. Volume, year and pages agree with Crossref.
+- *1.3, small coupling.* Formula (6) of the arXiv version of Sadel and Schulz-Baldes has D_V(k), and their Theorem 1(i) has D_V(pi). Correct (9.3, item 3).
+- *1.3, open and dense set.* This is the last sentence of Theorem 7.1 of Avila, Damanik and Zhang. Correct (9.3, item 2).
+- *Provenance.* The placeholders are gone (9.3, item 4). The description agrees with this report and with BLIND.md.
+
+**Required fixes: none.** Recommended, not a condition for the verdict:
+
+1. *Remark 12, credit.* Viana and Yang (arXiv:1612.09361, Introduction, Theorems A and B, read) discovered that over expanding maps the exponent can be bounded away from zero on a C^0-neighbourhood of an SL(2)-cocycle. Section 8 of the paper describes their Theorem B only as a theorem on continuity and does not name the C^0 topology. Remark 12 should have one sentence of credit, for example: "Viana and Yang [VY19, Theorems A and B] discovered that over expanding maps the exponent can be bounded away from zero on a ball in the maximum norm; they prove this for single cocycles." Remark 12 is not a direct corollary of Theorem B: that theorem assumes that the cocycle has no continuous invariant section at all, and every uniformly hyperbolic cocycle has one. In three web searches I found no earlier version of Remark 12.
+2. *1.2.* "The Fourier partial sums ... stay away from the constants": the partial sum of order 0 is a constant. Exact: "the non-constant Fourier partial sums". (The inexact wording is mine.)
+3. *1.3.* The open and dense set is a subset of the Hoelder functions with small maximum norm, in the Hoelder topology.
+4. *Provenance.* The statement given to the blind worker contained the remark that (a) is false for general real-analytic f.
+
+### F.8 Provenance
+
+The audit now covers the final text. Proposed wording for the beginning of the paragraph on the audit:
+
+> *The audit* covers the final text. In a first round the auditor checked the whole paper, with all examples and remarks, and found no error in the proofs. The corrections concern the scope of the results, the credit and the description of earlier work. After this round Lemma 6, the present proof of Lemma 11 and Remark 12 were inserted. In a second round the auditor checked these places, and everything that depends on them, line by line and found no error.
+
+In the paragraph on the blind reconstruction the sentence "They were inserted after the audit and replace a longer argument, which the auditor had checked" should then read: "They replace a longer argument, which had passed the audit as well."
+
+This holds for the text with the hash above. Changes of the Provenance and the four recommendations do not affect it. A change in a statement or a proof would.
+
+### F.9 Computations
+
+`check_final_version.py`, `.out` (floating point, no rigour):
+
+- *Lemma 6.* The factorisation holds at random complex points for K = 2, 3, 5 (relative error at most 2e-11). For the cosine, K = 2, E = 0.86, R = 2, the left-hand side is 0.049 and 0.051 at n = 20000 for two omega; L = 0.047, statistical error about 0.002.
+- *Lemma 11.* Test with a known section: f = exp(phi(Kx)) + exp(-phi(x)), E = 0, Z = -e^phi, L_0 = int phi = 0.05, 0.3, 1.5, K = 2, 3. Here the limit h can be computed by hand: h(x) = exp(sum_{i>=1} [phi(x_{-i}) - phi(y_i)]) (Z(x),1)/|(Z(x_0),1)|. The program confirms this limit at complex x, the formula for h_{n+1} - h_n, and (6.5), with relative errors of at most 5e-11. The increments decay like K^{-n(1+o(1))}, also for L_0 = 1.5 > log K.
+- *Remark 12.* For cos 2 pi x + delta h, K = 2, four functions h (a sum with the frequencies 1, 3, 9, 27; cos 62 pi x; cos 4 pi x; -cos 4 pi x), the minimum of L over E is 0.0472 for delta = 0, between 0.0468 and 0.0476 for delta = 0.02, and between 0.0435 and 0.0495 for delta = 0.1.
+
+### F.10 The notes
+
+CONSTRUCTOR.md, TORAL_EXAMPLE.md and TORAL_REMARK_ODD_TRACE.md were changed at 10:42:42 UTC. The audited texts are unchanged (hash of CONSTRUCTOR.md recovered, the other two compared by diff). Only marks and a note at the end were added. I read the additions. They agree with this report.
