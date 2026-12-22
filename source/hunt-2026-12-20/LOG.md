@@ -1100,3 +1100,13 @@
   uniform version of the theorem inside (-2,2) is written (`CONSTRUCTOR-5-uniform.md`, Theorem U and Corollary V: for
   almost every frequency there are intervals of couplings tending to 0 on which the exponent is close to the predicted
   value for most energies); it is NOT audited yet.
+- 2026-12-22 12:02 PT: P181/P178: auditor B closed his report (AUDIT-B.md): all theorems and proofs of the paper
+  valid, both sheets read as printed, nothing wrong. Two sentences outside the proofs were wrong or unclear for
+  domains whose boundary is not simply connected (question 1 in Section 8.4, and the sentence on the leading term of
+  the minimal energy after Corollary 1.1); they are corrected in the installed paper (his patch, 31 pages, tex
+  13679659...). P185: the sharper theorem inside (-2,2) (A >= 30, error 34 A^(-5/2)) passed its audit
+  (AUDIT-6-sharper.md, valid with minor fixes in the text). P128: BLIND-GH-2.md (general criterion for Cantor sets in
+  U) audited: valid (AUDIT-SPARSE.md, Part I). P003: the formal proof of Theorem 1 for real scalars was checked
+  completely on this machine by the coordinator (25 files, only the three standard axioms, three independent checkers
+  of the exported proof, all without an error). P218: the first referee of the paper on full-dimensional tori finished
+  Sections 1-9: no error and no gap.

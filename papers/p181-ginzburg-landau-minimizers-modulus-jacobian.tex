@@ -41,7 +41,7 @@
 \EXTfalse
 
 % Marked place: text on how the proofs were checked (Section "Provenance").
-\newcommand{\CHECKTEXT}{The parts on Open Problem~4 and on Open Problem~1 were each read by two AI referees who were asked to find errors; one of these referees read the complete paper. Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} were each proved again twice by AI workers that had not seen our proof: once from the statement and known facts from the literature alone (for Theorem~\ref{thm:D} also Theorems~\ref{thm:B} and~\ref{thm:C} as given facts, and Lemma~\ref{lem:polylog} as a first step to be proved), and once with one additional sentence that outlines our proof. All these workers use the same AI model, so common blind spots are possible.}
+\newcommand{\CHECKTEXT}{The parts on Open Problem~4 and on Open Problem~1 were each read by two AI referees who were asked to find errors; one of these referees read the complete paper. Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} were each proved again twice by AI workers that had not seen our proof: once from the statement, known facts from the literature and a short list of points to check (for Theorem~\ref{thm:D} also Theorems~\ref{thm:B} and~\ref{thm:C} as given facts, and Lemma~\ref{lem:polylog} as a first step to be proved), and once with one additional sentence that outlines our proof. All these workers use the same AI model, so common blind spots are possible.}
 
 \begin{document}
 
@@ -148,7 +148,7 @@ Let $e_{\eps,g}=\min\{E_\eps(u;G):u\in H^1_g(G;\R^2)\}$. For $0<\eps<\eps'<1$
 where $C_G$ is the constant in \eqref{eq:A}. In particular $e_{\eps,g}-e_{2\eps,g}$ is bounded for $0<\eps<1/2$.
 \end{corollary}
 
-For simply connected $\partial G$ the bound $e_{\eps,g}=O(\log(1/\eps))$ and the leading term $\pi L_G(g)\log(1/\eps)$ were known \cite[(5.4) and Theorem~6]{BBM04}; for general $\partial G$ see \cite[Corollary~5.6]{ABO05}. In dimension two, for fixed $g$, the minimal energy is known up to $o(1)$ \cite[Theorem~7.3(vi)]{MRV21}.
+For simply connected $\partial G$ the bound $e_{\eps,g}=O(\log(1/\eps))$ and the leading term $\pi L_G(g)\log(1/\eps)$ were known \cite[(5.4) and Theorem~6]{BBM04}. For general $\partial G$ and fixed $g$ the leading term is $\pi M\log(1/\eps)$, where $M$ is the least mass of a rectifiable one-dimensional current in $\overline G$ in a homology class determined by $g$ \cite[Corollary~5.6]{ABO05}; here $M>L_G(g)$ is possible, for instance if $G$ is a solid torus and $g$ is smooth and has degree one on the meridians. In dimension two, for fixed $g$, the minimal energy is known up to $o(1)$ \cite[Theorem~7.3(vi)]{MRV21}.
 
 \subsection{What was known}\label{subsec:known}
 \emph{Dimension two.} Let $G\subset\R^2$ be a smooth bounded simply connected domain, let $g$ be fixed and $\eps\to0$. For smooth $g:\partial G\to S^1$ Bethuel, Brezis and H\'elein \cite[Section~IX.3, p.~103]{BBH94} proved that $\int_G|\nabla|u_\eps||^2$ is bounded. (The results of \cite{BBH94} are for star-shaped $G$; Struwe removed this restriction, see \cite[pp.~229--230]{Bre94}.) For every $g\in H^{1/2}(\partial G;S^1)$ Monteil, Rodiac and Van Schaftingen \cite[Theorem~7.3(iii)]{MRV21} proved that $\int_G|\nabla|u_\eps||^2$ and the potential term are bounded; they treat Lipschitz domains and more general targets. The bound follows there from a lower bound for the energy of every map with trace $g$ \cite[Proposition~6.2]{MRV21}, whose remainder controls both integrals with a constant that depends only on the domain and the potential; for the target $S^1$ they attribute it to Sandier \cite[Theorem~2]{San98}. The remainder contains the energy of an extension of $g$ with values in the target, and this energy is not controlled by the $H^{1/2}$ norm of $g$; see the erratum of \cite{San98}. For the potential term see also Laurain and Petrides \cite[(3.2)]{LP24}. The bound of $\int_G|\det\nabla u_\eps|$ for smooth $g$ is a theorem of Comte and Mironescu \cite{CM95,CM96}. Before, Mironescu \cite{Mir94} had proved that $\int_G(1-|u_\eps|)^\alpha|\nabla u_\eps|^2$ is bounded for $\alpha>0$, for smooth $g$ and star-shaped $G$; this was Open Problem~7 of \cite{BBH94}, and Hong \cite{Hon97} treated general domains. The results for smooth $g$ are stated together in Brezis' survey \cite[p.~234 and Theorem~7]{Bre94}. Since $1-|u|\le1-|u|^2\le2(1-|u|)$, the first integral in \eqref{eq:D} is, up to a factor between $1$ and $\sqrt2$, the integral of that problem with $\alpha=\frac12$. So Theorem~\ref{thm:D} can be seen as a three-dimensional form of it.
@@ -446,7 +446,7 @@ In particular $v_0\in H^1(G;\R^2)$. The estimate \eqref{eq:v0} says that the ene
 \begin{equation}\label{eq:energybound}
 E\le E_\eps(v_0;G)\le CKk .
 \end{equation}
-(This bound for $E$ is known, see \cite[(5.4)]{BBM04} and \cite[(5.5)]{ABO05}.) Let $Y(h):=E_\eps(v_0;G_h)$ for $0<h\le h_0$. For $s_*\ge1$ and $s_1>s_*$ with $\eps e^{s_1}\le h_0$, Fubini's theorem gives
+(This bound for $E$ is known for simply connected $\partial G$ \cite[(5.4)]{BBM04}; for general $\partial G$ and fixed $g$ see \cite[(5.5)]{ABO05}.) Let $Y(h):=E_\eps(v_0;G_h)$ for $0<h\le h_0$. For $s_*\ge1$ and $s_1>s_*$ with $\eps e^{s_1}\le h_0$, Fubini's theorem gives
 \begin{equation}\label{eq:Ydata}
 \int_{s_*}^{s_1}Y(\eps e^s)\frac{ds}{s^2}\le\int_G\frac{e_\eps(v_0)}{\max(s_*,\log(d/\eps))}\,dx\le CK ,
 \end{equation}
@@ -1383,7 +1383,7 @@ The constant $C_G$ in our proof is very large, because it depends exponentially 
 \subsection{Open questions}\label{subsec:open}
 We mention three questions which we cannot answer.
 \begin{enumerate}
-\item Do $\int_GV_\eps(u_\eps)$ and $\int_G|Ju_\eps|$ converge as $\eps\to0$? By \eqref{eq:meanV} the limit of the first integral could only be $\frac\pi2L_G(g)$. For the second one \eqref{eq:lowerJ} suggests $\pi L_G(g)$.
+\item Do $\int_GV_\eps(u_\eps)$ and $\int_G|Ju_\eps|$ converge as $\eps\to0$? If $\partial G$ is simply connected, then by \eqref{eq:meanV} the limit of the first integral could only be $\frac\pi2L_G(g)$, and for the second one \eqref{eq:lowerJ} suggests $\pi L_G(g)$.
 \item What are the best constants in Theorems~\ref{thm:C} and~\ref{thm:D}, for small $\eps$?
 \item For which solutions that are not minimizers do Theorems~\ref{thm:C} and~\ref{thm:D} remain true?
 \end{enumerate}

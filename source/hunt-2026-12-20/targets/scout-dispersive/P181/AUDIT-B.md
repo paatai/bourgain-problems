@@ -4,7 +4,7 @@ Hostile audit, auditor B, 22 December 2026, begun 17:57 UTC. The report of the o
 
 Objects: `audit/CONSTRUCTOR-frozen-1751.md` (sha256 930e71ab..., checked) and `audit/ADDENDA-frozen-1800.md` (sha256 6c8f22be..., checked). Scripts and outputs: `audit/B/`.
 
-STATE OF THIS FILE: final, 22 December 2026. Sections 1-10: the frozen proof. Section 11: Section 5 of the paper (v1857). Section 12: comparison of the complete paper (v-install-1). Section 13: the six blind reconstructions.
+STATE OF THIS FILE: closed, 22 December 2026, 19:58 UTC. The final verdict refers to the installed version v-install-3 (section 14). Sections 1-10: the frozen proof. Section 11: Section 5 of the paper (v1857). Section 12: comparison of the complete paper (v-install-1). Section 13: the six blind reconstructions. Section 14: installed version, printed sheets, final verdict.
 
 ## 0. Verdict in short
 
@@ -17,10 +17,10 @@ STATE OF THIS FILE: final, 22 December 2026. Sections 1-10: the frozen proof. Se
 | Main Theorem (answers OP 4) | VALID |
 | A3 (0 <= e_eps - e_{2 eps} <= C_G (1 + norm(g)^2)) | VALID |
 | Theorem D and the bound of the Jacobian (answers OP 1), as in Section 6 of the paper | VALID (section 12) |
-| the paper, v-install-1, all sections | all theorems, corollaries and proofs VALID, no gap; one false clause in a remark (Section 8.4, question 1: a hypothesis on dG is missing; section 12.6, W7) |
+| the paper, v-install-1 (all sections) and v-install-3 (all changes) | all theorems, corollaries and proofs VALID, no gap; one false clause in a remark (Section 8.4, question 1: a hypothesis on dG is missing; section 12.6, W7) |
 | the blind reconstructions B-1, B-2, C-1, C-2, D-1, D-2 | all VALID and complete (section 13) |
 
-No error and no gap was found in the theorems and proofs. The remarks in section 8 are cosmetic. Four places of the public text should be changed: the clause in Section 8.4 (W7), the new sentence after Corollary 1.1 in v-install-2 (W8), the attribution of the two-dimensional result (W1, done in v-install-2), and the description of the hints (W5).
+No error and no gap was found in the theorems and proofs. The remarks in section 8 are cosmetic. In v-install-3 the attribution of the two-dimensional result (W1) and the description of the hints (W5) are corrected; the false clause in Section 8.4 (W7) and the ambiguous sentence after Corollary 1.1 (W8) are NOT yet corrected.
 
 ## 1. Claim as stated
 
@@ -483,9 +483,11 @@ W1-W3 were sent to the coordinator at about 19:32 UTC, W5 and W6 at about 19:42 
 - v-install-2 (draft), sha256 bff6e69ee367..., the 11 changes listed in `CHANGES-after-v-install-1.txt`: all compared; right, except W5 and the ambiguity W6. I opened the sources of the new sentences: [MRV21, Proposition 6.2 and Theorem 7.3 (iii), (vi)], and the erratum of Sandier 1998 (J. Funct. Anal. 171 (2000) 233), which says that for g in H^{1/2} the energy of the extension cannot be controlled by the H^{1/2} norm.
 - v-install-2, frozen at 19:42 UTC, tex sha256 a3be8753389b..., pdf 49cdf1170a95..., 31 pages: compared with v-install-1 word by word (15 places). W1-W4 are entered as proposed. New provenance sentence "one of these referees read the complete paper": right. The [ABO05] sentence on the potential term (o(log(1/eps)) for all g) is right: Corollary 5.6 with (1.5), k = 2, opened. The sentence on the companion paper (switched off) is right. Still to change: W5, W7, W8; optional W6, W9.
 
+- v-install-3, frozen at 19:50 UTC, installed: see section 14.
+
 ## 13. Blind reconstructions
 
-Files: `P181/BLIND-B-1.md`, `BLIND-B-2.md`, `BLIND-C-1.md`, `BLIND-C-2.md`, `P178/BLIND-D-1.md`, `BLIND-D-2.md`. I recomputed every step of all six, in one pass each, before 19:40 UTC on 22 December 2026 (exception: Section 8 of D-2, a weaker result that is not used, was only read). Their authors are AI agents. What they were given I compared with the kickoff files (`coord/kickoffs/p181_blind_*.txt`, `p178_blind_*.txt`). The three files without hint contain the statements, known facts, a list of possible counterexamples and a list of points for the final check, but no outline of our proofs. They do give away the decomposition into Theorems B, C, D; for D the bound (I), E(B_{7/8}) <= C log(1/eps)^2, as a first statement to prove; and in the list of points for B the words "numerical constants that must be smaller than 1". I cannot check that the workers kept the rule not to open the repository.
+Files: `P181/BLIND-B-1.md`, `BLIND-B-2.md`, `BLIND-C-1.md`, `BLIND-C-2.md`, `P178/BLIND-D-1.md`, `BLIND-D-2.md`. I recomputed every step of all six, in one pass each, before 19:40 UTC on 22 December 2026 (exception: Section 8 of D-2, a weaker result that is not used, was only read). Their authors are AI agents. What they were given I compared with the kickoff files (`coord/kickoffs/p181_blind_*.txt`, `p178_blind_*.txt`). The three files without hint contain the statements, known facts, a list of possible counterexamples and a list of points for the final check, but no outline of our proofs. They do give away the decomposition into Theorems B, C, D; for D the bound (I), E(B_{7/8}) <= C log(1/eps)^2, as a first statement to prove; and in the list of points for B the words "admissibility of competitors; numerical constants that must be smaller than 1". I cannot check that the workers kept the rule not to open the repository.
 
 **Result: all six are VALID and complete. They contain more than was asked: BLIND-D-1 proves Theorem C as well, and BLIND-D-2 proves Theorems B and C as well.**
 
@@ -523,3 +525,56 @@ Files: `P181/BLIND-B-1.md`, `BLIND-B-2.md`, `BLIND-C-1.md`, `BLIND-C-2.md`, `P17
 **Consequences.** (1) Theorems B, C and D and the bound of the Jacobian have been reconstructed at least twice each, at least once without hint: Theorem B twice without hint, Theorem C three times, Theorem D once. Two of the proofs of Theorem C use neither [BOS05, Theorem 1.1] nor [BOS05, Theorem 1.5]. (2) Theorem D is reconstructed without conditions: both workers prove Theorem C on their own, and BLIND-D-2 proves Theorem B on its own. So the clause "for Theorem D also Theorems B and C" in the provenance of v-install-2 is right as a description of the task, and the result is stronger. (3) The conclusion [BOS05, Theorem 1.1] is not needed for minimizers.
 
 **Limits.** Same AI model for all authors and auditors; common blind spots are possible. No human has checked any of these texts.
+
+## 14. Installed version, printed sheets, final verdict
+
+22 December 2026, 19:53-19:58 UTC.
+
+### 14.1 Objects
+
+| file | sha256 |
+|---|---|
+| `papers/p181-ginzburg-landau-minimizers-modulus-jacobian.tex` = `versions/v-install-3.tex` | 47f6c0ddfa2ba6d1ea2a63f7527fa2d9a558f1dd08c4a37250991675ecd5e218 |
+| `papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf` = `versions/v-install-3.pdf` (31 pages) | d0ef3968dc944c00470e23be90c65043cd0e8abd118be792aa7326ebf562bf8b |
+| `problems/p181-h-bound-abs-u-eps-up-boundary-ihes-op/problem.pdf` (3 pages) | 2b63c37974e68eafea81a7bc3a31f7b1d062ebb2dc55ee86111ba2ad57d7bdcd |
+| `problems/p178-bbm-ihes-open-problem-l-bound-jacobians/problem.pdf` (3 pages) | a827fcf56645836b5b15281d7891525c7acf0665b94ca8760ed19d3f7021b9fb |
+
+### 14.2 v-install-1 -> v-install-3
+
+Compared word by word: 15 places. Thirteen of them are unchanged since v-install-2 (12.7). Against v-install-2 only two places changed:
+
+- \CHECKTEXT (W5): now "once from the statement and known facts from the literature alone (for Theorem D also Theorems B and C as given facts, and Lemma 5.3 as a first step to be proved), and once with one additional sentence that outlines our proof". Right, except for the word "alone", see W10.
+- Abstract (W6): entered as proposed. Right.
+
+No displayed formula, no statement and no proof changed after v-install-1. No unresolved reference in the PDF.
+
+NOT entered (my message of 19:46 UTC came four minutes before the version was frozen):
+
+- **W7: the false clause in Section 8.4, question 1 (p. 30, line 1386) is still in the installed paper.** "By (8.2) the limit of the first integral could only be (pi/2) L_G(g)" is false for a solid torus; the hypothesis "dG simply connected" is missing.
+- **W8: the sentence after Corollary 1.1 (p. 3, line 151)** can be read as if the leading term were pi L_G(g) log(1/eps) for every G.
+- W9 (optional): the bracket after (4.4), line 449.
+- W10 (optional, new): line 44, "known facts from the literature alone". The three task files without a hint also contained a short list of points to check. For Theorem B it names "admissibility of competitors" and "numerical constants that must be smaller than 1". Exact wording: "once from the statement, known facts from the literature and a short list of points to check (for Theorem D also ...)".
+
+`audit/B/w7-w10.patch.txt` contains the four replacements as a patch for v-install-3 (`patch -p1`). The result has the sha256 136796598cba3be17a1b9e947e8ea62ada79bc29a3bca40dcb7a77092884b375. I compiled it: 31 pages, no unresolved reference, no overfull line.
+
+### 14.3 The two sheets as printed
+
+P181, "Our progress": statement, (1) (= Proposition 3.1), (2) (= Theorem B, constant 6/pi^2 + 3/8 = 0.983), (3) (= Theorem C) and (4) agree with the paper. The known estimate for all solutions, with log(2 + E/log(1/eps)), is written for the unit ball. "What was known": right; the star-shaped domains are now mentioned. Label and description of the checks: right.
+
+P178, "Our progress": statement (= Theorem A and (6.3), constant 1 in the first inequality), pointwise bound (recomputed), (2) (= Theorem D) and (3) agree with the paper. "What was known": right. "read this part and found none; one of them read the complete paper": right for this part; in the complete paper I found W7. "An estimate conjectured by Bethuel, Orlandi and Smets fails for 2 < p < 4": right. It is [BOS05, (3.11)] with the remark on p > 2 after it. For u = (1-l^2)^{1/2} exp(i l x_1/eps) the left side is of order (l/eps)^p and the right side of order l^4 eps^{-p} + 1; with l = eps^{p/4} the quotient tends to infinity for p < 4.
+
+Not checked by me: the other statements in the two paragraphs "Earlier partial results" (among them the number 214), and the lines on Sandier 2001 in Section 2 of the sheets.
+
+Optional: (a) P181, title and "Evidence": "u_e ps", "E_e ps" are printed instead of u_eps, E_eps. (b) P181, "What was known": "Proposition 6.2 of the same paper" stands after the names of Bethuel, Brezis, Helein and Struwe; clearer "Proposition 6.2 of the paper of Monteil, Rodiac and Van Schaftingen". (c) Both sheets, "saw only the statement ...": the same addition as in W10. (d) P178: the quotation of OP 1 is printed with "[greek-small-letter-epsilon]" etc. and is hard to read.
+
+### 14.4 Final verdict
+
+For v-install-3 (tex 47f6c0dd..., pdf d0ef3968...):
+
+- Theorems A, B, C, D, Corollary 1.1, Proposition 3.1, Remark 4.6 and all lemmas: VALID. No error and no gap in any proof.
+- Open Problems 4 and 1 of [BBM04] are answered as stated, positively and for all data g in H^{1/2}(dG;S^1).
+- One false clause in a remark (W7) and one ambiguous sentence (W8). They touch no theorem and no proof.
+- Label "verified (passed hostile audit and blind reconstruction)": supported for P181 and P178, with the meaning given in section 9: AI agents only, one AI model, no human, not refereed.
+- The two sheets say nothing that is wrong, as far as I checked them (14.3).
+
+The verdict carries over, without any exception, to the version that differs from v-install-3 only by the patch of 14.2 (sha256 13679659...), or by its parts W7 and W8. Any other change needs a new comparison.
