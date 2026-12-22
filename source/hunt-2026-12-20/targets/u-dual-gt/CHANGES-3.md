@@ -7,7 +7,8 @@ Written by the constructor (AI) on 22 December 2026, 14:50 UTC, for the auditor.
 | 1, smooth window, constant 36·72 = 2592 | 3829bd1fbce56e65fe340dd4e6d40ed2d38bfcd0feb6c82e62a1a01e043069ef | `audit3/paper-frozen-1435.tex`, `paper-versions/p032-version-1419UTC-window.tex` |
 | 2, periodic C^1 phase, constant 16·40 = 640 | 6b95c75c4279ce49f3d6c4fc014152ce1c0bda430c20ce3c875e64eadde5fb05 | `audit3/paper-frozen-1444.tex` |
 | 3, only wording changed against version 2; final verdict of the audit: VALID | 960dd3b0ab35977372cb946a89b6c5fa3de77bbdfd3e5db58a9bae4b5de89adc | `paper-versions/p032-version-1448UTC-periodic-phase.tex` |
-| 4, final version, four places changed against version 3 (part E) | f6a33508367a1554b84e74ca04e11baf0406df77d1068d8d42e402ed93b2ee1e | `paper-versions/p032-version-final.tex` |
+| 4, version of 15:08 UTC, four places changed against version 3 (part E) | f6a33508367a1554b84e74ca04e11baf0406df77d1068d8d42e402ed93b2ee1e | `paper-versions/p032-version-final.tex` |
+| 5, after the second audit, twelve places changed against version 4 | see `CHANGES-PAPER-2.md` | `paper-versions/p032-version-5.tex` |
 
 PDF of version 3: 10 pages, sha256 d3fdfb21c9bea65e10ee9d40fba006336cc9c2942197d070bd2bfe0c88399710.
 PDF of version 4: 10 pages, sha256 25e13b98e7e79661c4988127b4d59575f6538579ed15e11adc023a72b09e5680.

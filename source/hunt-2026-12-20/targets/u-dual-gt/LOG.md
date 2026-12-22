@@ -77,3 +77,9 @@ All times UTC.
 - Paper: P11 and P12 entered with the auditor's wording, definition of the gate mark removed. 10 pages, no warnings, changed pages (2, 3, 10) looked at. sha256 tex f6a33508367a..., pdf 25e13b98e7e7...
 - SHEET-TEXT-3.md: S3 and S4 entered, no gate marks left, compiled again in a scratch copy (4 pages), ready to enter.
 - Notes at the top of CONSTRUCTOR.md, CONSTRUCTOR-2.md, NOTE.md; status lines of CONSTRUCTOR-3.md and of the addendum. No mathematical text was changed there.
+
+## 22 December 2026, 16:30 to 16:44 UTC by the system clock (version 5 of the paper, after the second audit)
+- Order (dated 16:46 UTC): enter F1, F2, O1 (as Corollary 2(iv)), O2, O3, O4 of AUDIT-SECOND.md; text for the sheet; nothing on P119.
+- Paper: twelve places changed, 11 pages, sha256 tex 45a40b3de5a7..., pdf 094d35453a03... List with old and new text: CHANGES-PAPER-2.md. Test: scripts/check_changes_paper_2.py.
+- Two texts of the order were corrected. (1) [Bo84], Theorem 5.1, has the distance lambda(M), not 2 (OCR error; page image of p. 40 read). (2) (iv) was not found first by the second auditor: it is Corollary 3(b),(c) of CONSTRUCTOR-3-ADDENDUM.md, checked in AUDIT-3.md, Section 11, and left out by the order of 13:56 UTC. The Provenance says this.
+- SHEET-TEXT-4.md: nine items (five needed, one recommended, three optional), tested on a copy of the sheet, 4 pages.

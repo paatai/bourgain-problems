@@ -94,3 +94,17 @@ No statement or proof of Sections 1 to 5 was changed. One example is new.
 6. N6, N7: done at 14:46 (Section 5 above).
 7. Only for the length: shorter wording in Remark 12 and in five items of the bibliography.
 8. Proposition 9 (proposed by the audit): derived again step by step at 14:55 UTC by the constructor. No gap.
+
+## 7. Changes of 16:31 UTC: `AUDIT-3.md`, Section 7 (three places, only wording)
+
+New sums: tex `4f9c12ce8cb1d097458c7b7724c727b9bcf42adfb03bd69249d4315e089c80e1`, pdf `0ebee5d458e295fdfd0212e411238ee10d8903875f021f07d45f45df3d900718`. Before: tex `3f228b40...`, pdf `272f5fc4...`.
+9 pages as before, no LaTeX warnings. No theorem, lemma, formula or proof was changed. All other lines of the tex file are identical (line-by-line comparison with the version `3f228b40...`).
+
+1. Line 99 (introduction, "For 1 < p < 2"): Fix 1, word for word: "a set of positive integers that is Lambda(s) but not Lambda(q)".
+2. Line 107 (introduction, "How close known results come"): Fix 2, word for word: "consists of Section 4 and the part of Section 2 up to Lemma 4(a)".
+3. Line 306 (Provenance): Fix 3(a), word for word, and the second audit.
+   - Old: "This audit covered the first version of the proof and the present text, and it found no error. The two passages that it had proposed were also checked by other AI agents."
+   - New: "This audit covered the first version of the proof and the final one. A second AI auditor checked the whole paper line by line and gave its verdict before it had opened the first audit. Both found no error."
+   - The sentence on the two passages is left out for the length: with it the paper has 10 pages. The second audit contains the check of both passages (`AUDIT-3.md`, Section 10).
+
+Not entered (no other change was wanted): Fix 3(b), 3(c), Fix 4 and Fix 5. Fix 3(d) is replaced by the wording above.

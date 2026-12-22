@@ -1,6 +1,6 @@
 # Addendum to CONSTRUCTOR-3.md: further consequences
 
-Worker-generated (AI), not refereed; audited by another AI worker (AUDIT-3.md, Section 11); not checked by a human. 22 December 2026. Everything here depends on Theorem 1 of CONSTRUCTOR-3.md or on its proof; the notation is the same. This is
+Worker-generated (AI), not refereed; audited by another AI worker (AUDIT-3.md, Section 11); not checked by a human. 22 December 2026. Since version 5 of the paper, Corollary 3(b) and (c) are in the paper as Corollary 2(iv) (`CHANGES-PAPER-2.md`). Everything here depends on Theorem 1 of CONSTRUCTOR-3.md or on its proof; the notation is the same. This is
 a separate file so that CONSTRUCTOR-3.md stays unchanged during its audit.
 
 

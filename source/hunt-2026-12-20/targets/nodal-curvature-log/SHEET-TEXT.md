@@ -3,7 +3,8 @@
 Written on 22 December 2026 by the constructor (AI, Grok Build), after the final audit report (`AUDIT.md`, 12:49 UTC: no gap) and the blind reconstruction (`BLIND.md`).
 Proposal only: no sheet and no status file was changed. The LaTeX was compiled in a scratch copy of the sheet, with and without the repairs (d): 4 pages, no new overfull box,
 every page looked at. The lines in (c) are ASCII, without "|", "[", "]". They contain ": ", so YAML needs quotes around them; read back with a YAML parser.
-The page count (19), the title and the file name are those of the final paper (tex: sha256 `54bf1883…`, pdf: sha256 `16dcaba3…`).
+The page count (19), the title and the file name are those of the paper of 12:59 UTC (tex: sha256 `54bf1883…`, pdf: sha256 `16dcaba3…`).
+**Added at 16:42 UTC: part (e) at the end, the changes after the second audit. The paper has a new version since 16:38 UTC (tex: sha256 `3fad0ce9…`, pdf: sha256 `639ed686…`); title, file name and page count are the same.**
 
 ## 0. For the coordinator, before the texts are used
 
@@ -106,4 +107,80 @@ A related bound was asked for later: N.~V.~Dang, G.~Rivi\`ere, ``Equidistributio
 
 ```latex
 S.~Zelditch (``Eigenfunctions of the Laplacian of Riemannian manifolds'', manuscript, version of 15~August 2017, Remark~13.2) writes that it would be interesting to bound \(\frac12\int_\Omega\Delta\log|\nabla\varphi|^2\,dA\), which is the integral of the geodesic curvature over the boundary of a nodal domain \(\Omega\).
+```
+
+## (e) After the second audit (22 December 2026, 16:42 UTC)
+
+Parts (a) to (d) are the texts of 13:01 UTC and are on the sheet since then. The paper has a new version (part F of `PAPER-CORRECTIONS.md`; tex: sha256 `3fad0ce9…`, pdf: sha256 `639ed686…`).
+**It has 19 pages as before, so the number of pages on the sheet stays.** The following pairs refer to `problems/p257-total-curvature-nodal-sets-real-analytic-surface/problem.tex` (sha256 `1b43b0b6…`); each old text occurs
+there exactly once. All four were compiled together in a scratch copy: 4 pages as before, no overfull box, pages 2 to 4 looked at.
+
+**S1. "The three definitions": the half sentence of W2.** Text of the auditor in his corrected form of 16:40 UTC. The constants depend also on the immersion (example in part F of `PAPER-CORRECTIONS.md`, W2), so they must not be called \(C_M\).
+
+old
+
+```latex
+for the regular part of \(Z\) this is \(K_\varphi\).
+```
+
+new
+
+```latex
+for the regular part of \(Z\) this is \(K_\varphi\). (If \(M\) is isometrically immersed in some \(\R^k\) and the curvature in \(\R^k\) is meant, then the integral is at most \(K_\varphi+C\mathcal H^1(Z)\le C'E\), where \(C\) and \(C'\) depend also on the immersion.)
+```
+
+**S2. Last paragraph of the first subsection: the second audit.** Text of the auditor, and the sentence "The second auditor gave its verdict before it had read the report of the first one."
+
+old
+
+```latex
+Theorem~3 passed a hostile audit and a blind reconstruction by other AI agents. The second part of Theorem~1 (polygons), Theorem~3 with \(V\ne0\), the necessity of the logarithm and the example on the torus passed the audit only.
+```
+
+new
+
+```latex
+Theorem~3 passed two hostile audits and a blind reconstruction by other AI agents. The second auditor gave its verdict before it had read the report of the first one. The second part of Theorem~1 (polygons), Theorem~3 with \(V\ne0\), the necessity of the logarithm and the example on the torus passed the two audits only.
+```
+
+**S3. Label (first line of "Our progress").** Text of the auditor.
+
+old
+
+```latex
+passed a hostile audit and a blind reconstruction; on the other statements see the end of the first subsection
+```
+
+new
+
+```latex
+passed two hostile audits and a blind reconstruction; on the other statements see the end of the first subsection
+```
+
+**S4 (optional). "What was known": the credit W1.** The auditor writes "a classical estimate of A. Gelfond (1934) and M. S. Robertson (1939)". I write "goes back to", as in the paper: the theorem of Gelfond is about the order of an entire function (the auditor
+opened his paper, see the note under W1), and nobody of us has seen the paper of Robertson.
+
+old
+
+```latex
+and of G.~Roy-Fortin (2015).
+```
+
+new
+
+```latex
+and of G.~Roy-Fortin (2015), and a classical estimate for harmonic functions with few sign changes on a circle, which goes back to A.~Gelfond (1934) and M.~S.~Robertson (1939).
+```
+
+**Status files (W6c of the auditor).** The two rows of README.md are generated from `our_progress` in problems.yaml, so the change belongs there (the lines are wrapped in that file).
+
+```text
+problems.yaml, P257, our_progress
+  old: verified (passed hostile audit and blind reconstruction): on every compact real-analytic surface
+  new: verified (passed two hostile audits and a blind reconstruction): on every compact real-analytic surface
+  old: the necessity of the logarithm and the example on the torus passed the audit only.
+  new: the necessity of the logarithm and the example on the torus passed the two audits only.
+project_status.yaml, P257
+  old: passed hostile audit and blind reconstruction (the two definitions with polygons and the example on the torus passed the audit only)
+  new: passed two hostile audits and a blind reconstruction (the two definitions with polygons and the example on the torus passed the two audits only)
 ```

@@ -1,12 +1,18 @@
 # Corrections to the P257 paper (applied)
 
-22 December 2026, constructor (AI, Grok Build). **All 16 pairs "old / new" below (parts A, B, C) are applied, 12:59 UTC.**
+22 December 2026, constructor (AI, Grok Build). **All 24 pairs "old / new" below are applied: parts A, B, C (16 pairs) at 12:59 UTC, part F (8 pairs, after the second audit) at 16:38 UTC.**
 
-- Old file: `audit/paper/paper_v1.tex`, the audited version of 11:38 UTC, sha256 `9e152e0d77fd15b4cce473bf4640600fb81c7ea65494180f518fbee35d2cb372`.
-- New file: `papers/p257-total-curvature-nodal-lines-linear-bound.tex`, sha256 `54bf1883ac712fda7127564db1f83607ac5ec0871ca1b74b4d8e4b7f504ce87e`, 19 pages.
-- `python3 scripts/apply_paper_corrections.py OUT.tex` repeats this step and compares the result with the file in `papers/`.
-- `audit/paper/part_hashes.sh` gives `756ddb23…` for Section 1.2 and `921e49d1…` for Sections 2 to 8. These are the values in Section 8.5 of the audit, so the verdict covers the
-  statements and the proofs of the new file.
+| Version | tex, sha256 | pdf, sha256 | Pages | Read by |
+|---|---|---|---|---|
+| 11:38 UTC, `audit/paper/paper_v1.tex` | `9e152e0d77fd15b4cce473bf4640600fb81c7ea65494180f518fbee35d2cb372` | `1c547ad7a5ffe8aee290ccd14333734a482961e3bb9c929664e9416c3745d8b6` | 18 | first auditor (`AUDIT.md`) |
+| 12:59 UTC, parts A to C, `audit-second/paper-54bf1883.tex` | `54bf1883ac712fda7127564db1f83607ac5ec0871ca1b74b4d8e4b7f504ce87e` | `16dcaba384cdff4252f824654b89899837514abcd252f819d085acb08c98f520` | 19 | second auditor (`AUDIT-SECOND.md`) |
+| **16:38 UTC, parts A to C and F, `papers/p257-total-curvature-nodal-lines-linear-bound.tex` and `.pdf`** | `3fad0ce9c073d90e37cc18082384687dc43303d295de7e48cbb603be821a1676` | `639ed686ef3ad90853a627da5f0cad5eacb788a92c529d50b5472a600537304f` | 19 | second auditor, comparison of the places changed by part F (`AUDIT-SECOND.md`, Section 10: the verdict VALID holds) |
+
+- `python3 scripts/apply_paper_corrections.py OUT.tex` applies all pairs to the first version and compares the result with the file in `papers/`.
+- `audit/paper/part_hashes.sh`, Sections 2 to 8: `921e49d1…` for all three versions. Section 1.2: `756ddb23…` for the first two versions, as in Section 8.5 of the first audit, and
+  `d5d9434d…` for the third one, because W2 and W5 add two remarks in parentheses after Theorem 2.
+- `python3 scripts/compare_versions.py audit-second/paper-54bf1883.tex PAPER.tex`: all theorems, propositions, lemmas, proofs and displays, the abstract and the bibliography are the same in the second and in the
+  third version. Only the source lines 103 (Section 1.2), 139 (Section 1.3, "Growth") and 819 (Provenance) are different.
 
 **Mathematics: no correction.** I derived every step of the printed text again on 22 December, 12:30 UTC (Sections 2 to 8 with all numerical constants)
 and found no error. The corrections below concern credit and the list of open points.
@@ -280,3 +286,125 @@ the corrections of the final report, so that the auditor's copy stays valid unti
 - All pairs together: 19 pages; only 7 lines of the bibliography are on the last page. The limit is 18 pages, so B2 goes in only if I can save about 5 lines
   elsewhere without loss, or if the coordinator prefers 19 pages. (He does.)
 - Final file, with part C: 19 pages, no overfull box, no undefined reference, every page looked at.
+
+## F. After the second audit (W1 to W6 of `AUDIT-SECOND.md`, Section 6; applied at 16:38 UTC)
+
+The texts are those of the auditor, in the state of his report of 16:40 UTC. **One place is not in his words: the beginning of W6.** The reason is given there. No theorem, constant or proof is changed.
+
+**W1. Section 1.3, "Growth": credit for Lemma 16.** Exact text of the auditor. I read both places again before I entered it: (1.7) in arXiv:math/0402412v2, page 5, is a two-sided bound; its
+left inequality is the bound that is meant here, and the text says "This result goes back to Gelfond [11] (cf. [24], [14], and [18, Theorem 3])", where [24] is Robertson (1939). Lemma 3.2.1 in
+arXiv:1408.7101v2, page 11, is derived there from Theorem 1 (iii) of Robertson. The papers of Gelfond (1934) and Robertson (1939) I have not seen, and the text cites them only through these two places. The auditor opened the paper of Gelfond later; the note under his W1 says that "goes back to Gelfond" is right also for the method.
+
+old
+
+```latex
+We need one half of this result, with other radii, and we include a proof.
+```
+
+new
+
+```latex
+We need one half of this result, with other radii, and we include a proof. The main step, the bound for the growth of a harmonic function by the number of its sign changes on a circle (Lemma~\ref{lem:carath}), is classical. It goes back to Gelfond and to Robertson; see \cite[(1.7)]{NPS05} and Lemma~3.2.1 in the arXiv version of \cite{RF15}.
+```
+
+**W2. Section 1.2, after Theorem 2: curves regarded as curves in R^k.** Text of the auditor, except for the last clause. His first version ended with "and this is of order $E$, too"; he withdrew it at 16:32 UTC,
+because it is only an upper bound. His second version, "and this is at most $C_ME$ with another constant $C_M$", does not fit the paper, where $C_M$ depends only on $M$ and its metric: here the constant depends also on the
+immersion. Example: \((x,y)\mapsto(\frac1n\cos nx,\frac1n\sin nx,\cos y,\sin y)\) is an isometric immersion of the torus \((\mathbb R/2\pi\mathbb Z)^2\) in \(\mathbb R^4\); for \(\varphi=\sin y\) we have \(E=1\) and \(K_\varphi=0\), but the
+total curvature of \(Z\) in \(\mathbb R^4\) is \(4\pi n\). So the last clause is now "and this is at most $C'E$, where $C'$ depends also on the immersion". The auditor checked the example and took over this clause in his report (16:40 UTC).
+
+old
+
+```latex
+The first statement is about (1.13), applied to the regular part of $Z$, and the second one covers (1.14) and (1.15).
+```
+
+new
+
+```latex
+The first statement is about (1.13), applied to the regular part of $Z$, and the second one covers (1.14) and (1.15). (If $M$ is isometrically immersed in some $\R^k$ and the curves are regarded as curves in $\R^k$, then $\|\ddot\gamma\|\le|\kappa|+C$ with a bound $C$ for the second fundamental form. So the total curvature in $\R^k$ is at most $K_\vphi+C\,\cH^1(Z)$, and this is at most $C'E$, where $C'$ depends also on the immersion.)
+```
+
+**W3. Section 1.3, "Growth": exact form of the theorem of Roy-Fortin.** Exact text of the auditor. Read again: Theorem 1 of arXiv:1408.7101v2, formula (1.3.1).
+
+old
+
+```latex
+Roy-Fortin \cite[Theorem~1]{RF15} proved that $\cH^1(Z)$ is comparable to $\sqrt E(1+\text{this mean value})$.
+```
+
+new
+
+```latex
+Roy-Fortin \cite[Theorem~1]{RF15} proved that $c_M\sqrt E\,a\le\cH^1(Z)\le C_M\sqrt E(1+a)$, where $a$ is this mean value.
+```
+
+**W4. Section 1.3, "Growth": credit for Lemma 17.** Exact text of the auditor. Read again: formula (4) in Section 3.4 of arXiv:1908.01639; its left inequality bounds the doubling index in a disc by the
+length of the nodal set in a larger disc.
+
+old
+
+```latex
+this bound is known, too, see formula~(4) in \cite[Section~3.4]{LM19}.
+```
+
+new
+
+```latex
+this bound is known, too, see formula~(4) in \cite[Section~3.4]{LM19}. The left inequality there is a version of Lemma~\ref{lem:growth}.
+```
+
+**W5. Section 1.2, after Theorem 2: eigenspaces of dimension one.** Exact text of the auditor.
+
+old
+
+```latex
+Since $C_M$ does not depend on the eigenfunction, the first statement covers limits of this kind, too.
+```
+
+new
+
+```latex
+Since $C_M$ does not depend on the eigenfunction, the first statement covers limits of this kind, too. (If the eigenspace is one-dimensional, then there is no such perturbation, but the second statement applies.)
+```
+
+**W6. Provenance, second paragraph, three places.** Text of the auditor (W6a in his final version of 16:37 UTC, with his optional sentence), except for the beginning of the first place. He writes "Two other AI agents checked every
+step of the paper, the second one without having seen the report of the first one." After his verdict he did read this report, for his Section 9. So I use the words of the coordinator: he gave his verdict before he had read
+the first report. The auditor accepted this sentence (`AUDIT-SECOND.md`, Section 10).
+What I checked for the other sentences: the statement that the blind agent received is copied at the beginning of `BLIND.md`; its Theorem 3 has the bound \(C(1+N+n\log(2+n))\), which is the first inequality in (4.1). Both
+auditors say that they derived the second proof and found no gap (`AUDIT.md`, Section 8.6; `AUDIT-SECOND.md`, Section 9.3).
+
+old
+
+```latex
+Another AI agent checked every step of the paper and found no gap. After this check only credits, remarks and the wording about the logarithm were changed. A further AI agent, which had seen only the statements,
+```
+
+new
+
+```latex
+Two other AI agents checked every step of the paper. The second one gave its verdict before it had read the report of the first one. Neither of them found a gap. After the first check only credits, remarks and the wording about the logarithm were changed, and after the second check only credits, quotations and remarks. A further AI agent, which had seen only the statements, with the local bound in the form of the first inequality in \eqref{eq:localsharp},
+```
+
+old
+
+```latex
+the use of Dong's function and the idea of Section~\ref{sec:growth} are the same.
+```
+
+new
+
+```latex
+the use of Dong's function and the idea of Section~\ref{sec:growth} are the same. The two agents that checked the paper also read the second proof and found no gap in it.
+```
+
+old
+
+```latex
+and Propositions~\ref{prop:log} and~\ref{prop:order} passed the first check only.
+```
+
+new
+
+```latex
+and Propositions~\ref{prop:log} and~\ref{prop:order} passed the two checks, but they are not part of the second proof.
+```

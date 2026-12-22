@@ -10,6 +10,6 @@
 
 **Result.** See `CONSTRUCTOR.md`: the local bound is true, its logarithm is necessary, and the logarithm disappears after summation, so \(K_\varphi\le C_M\,E\).
 
-**State after the checks (22 December 2026, 13:05 UTC).** `AUDIT.md`: no gap. `BLIND.md`: a different proof of the bound, of the theorem for smooth metrics and of the local theorem for harmonic functions. The polygons, the local theorem with \(V\ne0\), the necessity of the logarithm and the example on the torus passed the audit only. No human has checked the proof. Paper: `papers/p257-total-curvature-nodal-lines-linear-bound.pdf`.
+**State after the checks (22 December 2026, 16:42 UTC).** `AUDIT.md` and `AUDIT-SECOND.md`: no gap; the second auditor gave his verdict before he had read the first report, and he compared the changed places of the present version (Section 10). `BLIND.md`: a different proof of the bound, of the theorem for smooth metrics and of the local theorem for harmonic functions. The polygons, the local theorem with \(V\ne0\), the necessity of the logarithm and the example on the torus passed the two audits only. No human has checked the proof. Paper: `papers/p257-total-curvature-nodal-lines-linear-bound.pdf`.
 
 **Obstacles that were known at the start.** (1) Critical points can cluster at many scales, and then a count scale by scale loses a second logarithm. (2) Outside the region where \(|f''/f'|\) is large there was no control of U-turns. (3) For a single disc the logarithm is really there, so it can be removed only by a global argument.
