@@ -3920,10 +3920,11 @@ problems:
     lambda f(K^j x) with any integer K >= 2 and any non-constant real trigonometric polynomial f the
     Lyapunov exponent is positive at every real energy for every lambda != 0, uniformly in E and in
     abs(lambda) >= lambda_1 > 0 (no explicit constant); this covers the cosine over the doubling map
-    at every coupling. For real-analytic f the statement is false (Bjerklov), and for hyperbolic toral
-    automorphisms it is false already for trigonometric polynomials (explicit example over every such
-    map). Earlier: explicit constants for the cosine for abs(lambda) >= 0.1125 (computer-assisted),
-    inf_E L >= 0.02066 for abs(lambda) >= 1 and >= 0.00199 for 0.4 <= abs(lambda) <= 1'
+    at every coupling. For general real-analytic f the statement is false (Bjerklov), and for
+    hyperbolic toral automorphisms it is false already for trigonometric polynomials (explicit example
+    over every such map). Earlier: explicit constants for the cosine for abs(lambda) >= 0.1125
+    (computer-assisted), inf_E L >= 0.02066 for abs(lambda) >= 1 and >= 0.00199 for 0.4 <= abs(lambda)
+    <= 1'
   slug: positive-lyapunov-exponents-intermediate-couplin
   pdf: problems/p334-positive-lyapunov-exponents-intermediate-couplin/problem.pdf
   solution: ''
