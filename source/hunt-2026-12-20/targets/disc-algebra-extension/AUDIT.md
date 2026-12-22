@@ -270,6 +270,9 @@ together with the possible confusion with Pisier 1997, and the fact that no comp
 
 Added on 22 December 2026. Hostile reading of the finished paper `papers/p027-disc-algebra-operators-into-b-l2` ("An operator from the disc algebra into B(l^2) that does not extend to C(T)") and of `SHEET-TEXT.md`.
 
+**Status, 13:09 UTC.** Verdict of 13:02 UTC: valid with minor fixes of the text (9.2). The writer has made all required and all optional changes. I compared the new version with the version that I had read (9.11): **nothing is left to do, and the sentence on this
+reading may be used as it now stands in the paper and in the sheet text.** Compared with the text of 13:02 UTC I corrected 9.6 (the first two items had bounds in the wrong direction; the conclusion is the same) and made 9.7 and 9.8 (d) more precise.
+
 ### 9.1 Version read
 
 | File | sha256 | Copy |
@@ -304,7 +307,7 @@ The second agent then read the whole paper in this form, including these additio
 For cotype $2$ a shorter proof is in \cite{Pi92} (the theorem is stated on p.~2).
 ```
 
-**R3. Paper, "Credit" (l. 88).** "the space with the larger one of the two norms" is wrong if read literally: neither norm is the larger one on the whole space. Replace "the observation that the space with the larger one of the two norms sits" by:
+**R3. Paper, "Credit" (l. 88).** "the space with the larger one of the two norms" can be misread: at each point the larger of the two numbers is meant, but neither norm is the larger one on the whole space. Replace "the observation that the space with the larger one of the two norms sits" by:
 
 ```latex
 the observation that the space $X_n$, whose norm is the maximum of the two corresponding norms, sits
@@ -331,7 +334,7 @@ I compiled R1-R3 in a scratch copy: 11 pages, no warning.
 
 **Yes, with the addition "in the proofs":** "The auditing agent then read the paper in this form and found no error in the proofs." R1 and R4 contain it in a form that fits the text. Without the addition it is not quite true, because I ask for corrections of the text.
 
-Conditions: R1-R5 are made, and no statement, formula or proof is changed after version `f1f1e1cf...`. If one is changed, that part has to be read again.
+Conditions: R1-R5 are made, and no statement, formula or proof is changed after version `f1f1e1cf...`. If one is changed, that part has to be read again. Both conditions hold for the version in 9.11.
 
 ### 9.5 The proofs
 
@@ -371,10 +374,15 @@ extension. The number 14 in `SHEET-TEXT.md` is right. The paper says clearly tha
 
 ### 9.6 Does the exponent 1/2 contradict a known result?
 
-I repeated the tests of Section 3.3 for the new kernel. No contradiction.
+I repeated the tests of Section 3.3 for the new kernel. No contradiction. For the first two items a contradiction would need a *small* rank or a *small* 2-summing norm, so one needs lower bounds for both.
 
-- **Rank bound** (Acta paper, Corollary 2.6). `w_n` has rank at most `3^n`, so the known upper bound is of order n. The lower bound is of order `n^{1/2}/log n`.
-- **2-summing bound** (Acta paper, Theorem 2.5). `pi_2(w_n)` is at most `S_n = (sum_{k>=0} |rhohat(k)|^2)^{1/2}` or 2. `S_n^2 <= 4(3/2)^n`, and in fact `log S_n` is about 0.2 n (`out_paper_known_bounds.txt`). So this known upper bound is of order n too.
+- **Rank bound** (Acta paper, Corollary 2.6): extension with norm at most `C ||T|| log rank(T)`. The rank of `w_n` is the number of `k >= 0` with `rhohat(k) != 0`, because the degree of rho is less than N/3. Exact count: `log rank(w_n)` = 435.0 for n = 400,
+  874.1 for n = 800. In general it is `n log 3 + O(log n)`.
+- **2-summing bound** (Acta paper, Theorem 2.5): `C ||T|| log(pi_2(T)/||T||)`. Here `pi_2(w_n) >= S_n = (sum_{k>=0} |rhohat(k)|^2)^{1/2}`: average a Pietsch measure over G_n and test it with `f = sum_{k>=0} conj(rhohat(k)) z^k`. Exact values: `log S_n` = 75.4 for
+  n = 400, 156.0 for n = 800. In general it is `(n/2) log(3/2) + O(log n)`.
+- Both general statements use that `I_m != 0` for every odd `m > nu`, with a lower bound that is polynomial in 1/m. This follows from a closed formula for `I_m` with binomial coefficients (`check_paper_known_bounds_lower.py`, derived by hand, checked exactly for nu <= 12, m <= 201).
+- By (3.5) and Remark 7 (1), `||w_n|| >= 1/(6(1+log n)) - 4/(3n^{1/2})`, and this is at least `1/(12(1+log n))` for `n >= n_0`. So both known bounds are at least of order `n/(1+log n)`. The new lower bound `n^{1/2}/(6(1+log n)) - 4/3` is far below. The same holds for
+  `J_n w_n`: it has the same rank, and its norm and its 2-summing norm are not smaller, because `||E_n|| <= 1`.
 - **Trivial upper bound:** `2 n^{1/2}` (Remark 7 (1)). The lower bound `n^{1/2}/(6(1+log n)) - 4/3` is below it for every n.
 - **Simultaneous extension** (Pisier, Interpolation II, Theorem 1). The theorem is for the pair L^1, L^∞. It says nothing about the pair of bounds used here.
 - **Targets l^∞, Hilbert space, finite cotype.** The proof stops where it should: without the second term of (2.2), (3.2) fails; without the first term, `|Phi(f)| <= K ||f||_∞` fails; in a space of finite cotype Lemma 3 fails.
@@ -383,7 +391,8 @@ I repeated the tests of Section 3.3 for the new kernel. No contradiction.
 
 - **Scope. OK.** Title, abstract, l. 63 and l. 91 speak only of X = B(l^2). The general problem is called open. Nothing is called "first" or "optimal". (ii) is called not optimized.
 - **Novelty. OK.** "As far as we know", "We found no earlier answer, but our search was incomplete". The unread sources are named: CBMS 60, Lecture Notes in Math. 1618, Israel J. Math. 77 and 54. The paper in Trans. Amer. Math. Soc. 286, which I had listed as
-  unread, is no longer named, because the writer has read it meanwhile. I searched the same text by keywords: B(l^2) is not mentioned as a target.
+  unread, is no longer named, because the writer has read it meanwhile. This is justified. I read its introduction, Sections 1-3 and the problems in Section 6 in the same machine-read text and searched the rest by keywords. The extension results are for operators from reflexive
+  subspaces of L^1 and of L^1/H^1_0 into H^∞ and for operators from H^∞ into spaces of finite cotype (Corollary 3.9). The remark on an operator without extension is about H^1 as a subspace of L^1. B(l^2) is not mentioned as a target.
 - **The idea (l. 85). OK.** The argument with the measure sigma is correct.
 - **Provenance (l. 439-441). True in every sentence** (compared with Sections 0-8, `BLIND.md` and `LOG.md`), but incomplete after this reading: R1.
 - **References.** I opened every cited place: [Bo84] pp. 5, 20, 30, 45, 46 on page images, with the quotation on p. 30 verbatim; [Pi92] p. 2 and Final Remarks 1); [Ki91] Theorem 1.5.7, p. 27; [GK01] Section 3, p. 10, and Theorem 6.1; [Kou90] Proposition 2.3,
@@ -403,7 +412,8 @@ I inserted (a), (b), (c) into a scratch copy of the present sheet: 3 pages, no w
 With constants: let \(i_n\colon A\mathbin{\widehat\otimes_\pi}S_1^n\to C(\T)\mathbin{\widehat\otimes_\pi}S_1^n\) be the canonical map and \(K\ge1\). Then \(\|i_n(t)\|\ge K^{-1}\|t\|\) for all \(t\) if and only if every operator \(v\colon A\to M_n\) has an extension of norm at most \(K\|v\|\). If the inequality holds, then \(i_n(t)\mapsto v(t)\) is a functional of norm at most \(K\|v\|\) on the range of \(i_n\), and a Hahn--Banach extension of it is the operator we need. Conversely, \(\|t\|=\sup_{\|v\|\le1}|v(t)|\le K\|i_n(t)\|\), because \(v(t)=V(i_n(t))\) for an extension \(V\) of \(v\) with \(\|V\|\le K\).
 ```
 
-- **(d)** The content is correct; update by R5. The YAML lines are valid, and there is no entry P027 yet in `project_status.yaml` and `recorded_results.yaml`. 11:36 UTC is 03:36 Pacific time. This is the later gate for the first version.
+- **(d)** The content is correct; update by R5. The YAML lines are valid. 11:36 UTC is 03:36 Pacific time. This is the later gate for the first version.
+  By the rule in the header of `recorded_results.yaml` the date belongs to "the result shown in the sheet". The sheet and the README text show the exponent 1/2, and this form was audited at 13:02 UTC. So I recommend `'2026-12-22 05:02'`.
 - **What may be stated in public:** the table and the sentences of Section 7 stay valid. In the row on the growth, read now `c (log d)^{1/2} (log log d)^{-3/2}` for `d x d` matrices, again only with "not optimised".
 
 ### 9.9 Computations
@@ -413,7 +423,7 @@ The paper uses no computation. My own scripts, one core. The two scripts that na
 - **`check_paper_kernel.py`** (exact arithmetic). All coefficients of rho for n = 1..9, `I_p` for nu = 1..8 and p <= 40, both functions of Remark 7 (2) for n = 1..8: all assertions hold. `||rho||_1`, numerically for n <= 7, is at most 0.82. The smallest `n_0` in Section 4 is 33358.
 - **`check_paper_maps.py`** (floating point). Lemma 2, random unit vectors, n = 1..4, N up to 1024: the largest value found is 5.9, against proved bounds of 48 to 115. Lemma 3, Proposition 5 (random V that does not commute with rotations, n = 2, 3), Corollary 11 (c)
   (six pairs n, N, random labels), Theorem 13 and Corollary 14 (truncated shifts, random Hankel matrices, d = 4, 9, 16): all identities hold up to rounding, all inequalities hold.
-- **`check_paper_known_bounds.py`**: the numbers for 9.6.
+- **`check_paper_known_bounds.py`, `check_paper_known_bounds_lower.py`** (the second one in exact arithmetic): the numbers for 9.6 and the two thresholds in the next paragraph.
 
 **What the numbers do not show.** (3.5) is positive only from n = 6027 on. (4.2) gives a bound above 1, the bound for `||u_d||`, only from n = 48 111 170 on, that is for `log d` above about 6.7·10^7. So no computation can confirm the growth. It rests on the written proof.
 
@@ -423,5 +433,23 @@ The paper uses no computation. My own scripts, one core. The two scripts that na
 2. Provenance: Proposition 5 for a general function rho also comes from the third agent (`LOG.md`, Part 3, item 4). Replace "and the estimate \eqref{eq:small} are taken from" by
    ", the estimate \eqref{eq:small} and the form of Proposition~\ref{prop:lower} for a general function $\rho$ are taken from".
 3. l. 320: `\cite[Section~6, Remark~(2), p.~45]{Bo84}`, because Section 2 also has a Remark (2) (p. 30), which the paper cites too.
-4. l. 88: the well known proof of Bernstein's inequality with this measure gives the constant `2nu` in place of `nu`. Add "with the constant $2\nu$ in place of $\nu$" after "Bernstein's inequality".
+4. l. 88: the well known proof of Bernstein's inequality with this measure gives the constant `2nu` in place of `nu`. Add "with the constant $2\nu$ in place of $\nu$, where $\nu$ is the degree" after "Bernstein's inequality" (the last five words are the writer's; they are needed, because nu is defined only in Lemma 6).
 5. l. 91, for honesty about the size of the constants: "With the constants of our proof the bound exceeds $1$ only for $\log d>6\cdot10^7$."
+
+### 9.11 The version after the fixes
+
+| File | sha256 | Copy |
+|---|---|---|
+| Paper, TeX (13:06:02 UTC) | `d1d2793fed479ab340395694297c323972574b08b925194f10cf3f478a05673b` | `audit/p027_paper_final_d1d2793f.tex` |
+| Paper, PDF (11 pages) | `4c08bb30dc188f01e62800ed0b60f97ab4fc2ec187bd6f75d8956770ca60c082` | `audit/p027_paper_final_4c08bb30.pdf` |
+| `SHEET-TEXT.md` | `6924a525a9b45f81b991daa559c3f459ed3ba63a46063dad411ce1932548f2ca` | `audit/SHEET-TEXT_final_6924a525.md` |
+
+- **Paper.** A comparison line by line shows changes in five lines only: 78 (R2), 88 (R3 and optional change 4), 91 (optional change 5), 320 (optional change 3), 441 (R1 and optional change 2). No statement, formula or proof is changed. The new sentences are true. In particular the
+  number in l. 91 is right: (4.2) gives more than 1 from n = 48 111 170 on, and then `log d >= 6.669·10^7`.
+- I compiled this TeX file: 11 pages, no warning, and the text is equal to the text of the PDF.
+- **Sheet text.** R4, R5 and optional change 1 are made; note 1 is true. (a), (b), (c) in a scratch copy of the sheet: 3 pages, no warning. The YAML lines are valid. The text with constants for (c) 3 is in `CHANGES-SINCE-AUDIT.md`, Section 5, and agrees with 9.8.
+- **Entries in the repository** (read at 13:10 UTC, only read). `problems/p027-operators-b-l2-extend-c-t/problem.tex` (sha256 `40bcfc1f...`) contains (a), (b), (c) letter by letter and gives 3 pages without a warning. The entries P027 in `project_status.yaml`,
+  `recorded_results.yaml` (date `2026-12-22 05:02`) and `scripts/target_pages.py` agree with (d).
+- **The sentence.** It stands in the paper (Provenance: "The second agent then read the whole paper in this form, including these additions. It found no error in the proofs and asked for small changes of the text, which have been made.") and in SHEET-TEXT (a) ("the auditing
+  agent read it and found no error in the proofs"). Both are accurate.
+- **Final verdict for this version: VALID.** It is still a check by AI agents. The paper is not refereed, no human has checked it, and the literature check is incomplete. These three points are stated in the paper and in the sheet text and must stay there.

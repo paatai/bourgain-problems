@@ -1,8 +1,8 @@
 # P032: does U* have the Grothendieck property? Working note
 
 22 December 2026. Working note of one constructor worker. "Proved" below means proved in this
-note, with the external inputs named. Everything in sections 6 and 7 is heuristic unless a proof is given.
-AI-generated, not refereed.
+note, with the external inputs named. Text marked "heuristic" or "sketch" is not proved.
+AI-generated, not refereed. The theorems are in CONSTRUCTOR.md and CONSTRUCTOR-2.md; this note keeps the reasons, corrections and open points.
 
 ## 0. The question
 
@@ -55,11 +55,12 @@ operators into l^2, but a positive proof has to treat operators into L^1.
 with equivalence of norms (Maurey; read in Kislyakov's survey, Algebra i Analiz 3:4 (1991), Cor. 1.2.4). So
 "every operator U -> l^2 is p-summing for every p > 2" is equivalent to "every operator U -> l^2 is 2-summing".
 
-*Remark 3 (cotype 2).* The statement "U* is GT and has cotype 2" is formally stronger than P032. Kislyakov
-(1995, 1.2) quotes from Pisier's book: X is GT* and X* has cotype 2 if and only if every finite rank operator from the span
-Rad of the Rademacher functions in L^1 to X extends to L^1 with a uniform norm bound; and X* has cotype 2 as soon as
-X is GT* and contains uniformly complemented copies of (X+...+X)_infinity. I did not decide whether U contains
-uniformly complemented copies of (U+...+U)_infinity, so I do not claim that P032 implies cotype 2 of U*.
+*Remark 3 (cotype 2; corrected 22 Dec, 12:20 UTC).* P032 is EQUIVALENT to the statement "U* is GT and has cotype 2". Reason: U
+contains uniformly complemented copies of (U+...+U)_infinity (lemma of the literature helper, lit/refs/X2/notes/c2.md, entry P032;
+checked and written out in CONSTRUCTOR-2.md), and then the argument of Figiel and Pisier (Bourgain, Acta Math. 152, Prop. 2.9) gives
+cotype 2 of U* from the Grothendieck property. An earlier version of this remark left this open. So a proof that U* fails cotype 2 would
+answer P032 negatively. Kislyakov (1995, 1.2) quotes from Pisier's book: X is GT* and X* has cotype 2 if and only if every finite rank
+operator from the span Rad of the Rademacher functions in L^1 to X extends to L^1 with a uniform norm bound. (Not used in the proofs.)
 
 **Lemma 2 (logarithmic losses are harmless).** Let Y have cotype 2, q > 2, 0 <= theta < 1, beta >= 0. If for all
 finite rank T: X -> Y
@@ -160,12 +161,25 @@ So for given f the bound ||T(f_eta)|| <= C ||T|| ||f||_2 holds for most eta. P03
 
 ## 3. What Theorem 1 leaves open
 
-By Theorem 1, a sequence of operators T_i: U -> Y_i (cotype 2 constants bounded) with pi_2(T_i)/||T_i|| -> infinity must have, for every p > 1,
-Pietsch measures whose circle marginals have L^p norms tending to infinity (or are singular). So the open core of P032 is the case of Pietsch measures
-that concentrate, in the extreme case at one point of the circle. Kislyakov's weighted method (majorize the density by an A_1-type weight, then use
-weighted K-closedness) does not apply directly: a weight with density about 1/eps on an arc of length eps and total mass 1 has no
-A_p majorant of bounded mass and bounded A_p constant, uniformly in eps, for any fixed p; and Bourgain's device for the disc algebra, conjugating the
-projection with an outer function, does not commute with the partial sum operators S_n.
+(Corrected 22 Dec, 12:20 UTC: an earlier version of this section described Kislyakov's method wrongly.)
+
+By Theorem 1, a sequence of operators T_i: U -> Y (Y fixed, of cotype 2) with rho_i = pi_2(T_i)/||T_i|| -> infinity must have Pietsch
+measures whose circle marginals w_i are singular or have ||w_i||_p -> infinity for every p > 1; by the stronger form in Section 5 even
+||w_i||_p >= exp(c_p rho_i). So the open core of P032 is the case of Pietsch measures that concentrate, in the extreme case at one point
+of the circle.
+
+For the disc algebra A, Kislyakov (survey 1991, Section 1.4) treats every Pietsch density a >= 0 as follows. By Lemma 1.4.1 there is a
+majorant B >= a with int B <= 8 int a and |H(B^{1/2})| <= 2 B^{1/2} (H = Hilbert transform; B = b^2, b = sum 2^{-n} b_n, b_0 = (a + int a)^{1/2},
+b_{n+1} = |H b_n|). An element f is truncated by multiplication, f -> fG, with an analytic function G built from B^{1/2} and f. This stays in
+A because A is an algebra. For U the second point fails: for analytic G, S_n(xG) = G S_n x - R_{n+1}(G S_n x), and the last term is not
+controlled by sup_n |S_n x|. A weighted version of our argument with A_p weights gives nothing new: a majorant W that is an A_infinity
+weight with a fixed constant and mass M satisfies ||W||_{1+delta} <= C M by the reverse Hoelder inequality, so Theorem 1 covers it already.
+
+Heuristic remark on coordinate dependent weights: after smoothing, T sigma_N is dominated by densities a_n = K_N * mu_n on N* x T of total
+mass 1. It would suffice to find B_n >= a_n with sum_n int B_n <= C and, for all x, a decomposition x = y + z with sup_n |S_n y| <= Ct and
+sum_n int |S_n z|^2 B_n <= C t^{2-q} sum_n int |S_n x|^q B_n. A direct Calderon-Zygmund argument needs to compensate the mass m_n of the bad
+part of coordinate n on an arc I inside the same coordinate, at the cost |m_n|^2 / B_n(I); this forces B_n(I) >= c B_0(I) for all n, which
+is impossible with finite total mass. So a new idea is needed.
 
 ## 4. General unitary constraints: a negative model (proved)
 
@@ -206,3 +220,25 @@ Problem A to U, in either direction. In particular the norm of U also controls t
 *Remark (no bounded-complexity counterexample).* As |Omega| -> infinity with tau -> infinity, functions |Y| <= 1 with sup|Y^| <= 1/tau -> 0 converge
 (in an ultraproduct) to functions whose conditional expectation on the Kronecker factor vanishes; this kernel is complemented in L^infty and is
 GT*. So a counterexample to Problem A must use configurations whose number of significant Fourier coefficients grows with |Omega|.
+
+## 5. Comparison with the blind reconstruction (BLIND.md)
+
+I read BLIND.md line by line (22 Dec, before 12:20 UTC). All steps are correct, including Section 9.
+
+(a) Its main step, Proposition 3, is stronger than Theorem A of CONSTRUCTOR.md. For every Banach space Y and 1 < s < q < infinity: if ||Sf|| <=
+beta ||f||_s for polynomials, then ||Sf|| <= C(s,q) ||S||^{1-s/q} beta^{s/q} ||f||_{L^q} for all f in U. In particular S is q-summing with the same
+bound, because the inclusion U -> L^q(T) is q-summing with constant 1. The proof uses duality: y*(Sf) = int f conj(Phi) dm, Phi = sum_n P_n nu_n
+with sum ||nu_n|| <= ||S||, Vinogradov's weak type (1,1) bound for Phi (proved there from the L^2 case of Carleson's theorem by a
+Calderon-Zygmund decomposition), the bound ||Phi||_{s'} <= C beta, and Marcinkiewicz interpolation. No K-closedness is needed.
+(b) Section 9, Remark 1 is correct: under the hypotheses of Theorem 1, pi_2(S) <= C(p,Y) (1 + log ||w||_p)^{3/2} ||S||. I checked the
+constants: D <= 2 C_2(Y) B A_s q^{3/2} for q >= 2s, and q = 2s(1 + log ||w||_p) gives the factor.
+(c) Section 9, Remark 2 is correct and gives the first power: pi_2(S) <= C(p,Y) (1 + log ||w||_p) ||S||. It estimates ||Phi||_1 <= s B ||S||
+(1 + log^+(A_s beta/(B||S||))) and then uses Bourgain's theorem for the disc algebra (Kislyakov 1991, Theorem 1.4.5: every operator from A to a
+cotype 2 space is 2-summing; the constant is uniform for fixed Y by the closed graph theorem).
+(d) Stronger corollary. For a sequence S_i with rho_i = pi_2(S_i)/||S_i|| -> infinity and marginal densities w_i:
+||w_i||_p >= exp(c(p,Y) rho_i) for every p > 1, instead of "faster than every power of rho_i". For operators on polynomials of degree at most N, where
+rho <= C(Y)(log(N+2))^{1/2}, this says: if log ||w||_p = o((log N)^{1/2}), then rho = o((log N)^{1/2}).
+(e) Suggestion for version 2 of CONSTRUCTOR.md: prove Theorem A in the form of (a) with the blind proof, credit it, state Theorem 1 with
+(1 + log ||w||_p)^{3/2} (self-contained) and mention the first power with the reference for the disc algebra; keep Lemmas A and B at most as a
+remark on Kislyakov-Xu.
+
