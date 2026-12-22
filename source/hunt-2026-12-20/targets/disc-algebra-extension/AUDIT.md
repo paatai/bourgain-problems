@@ -4,6 +4,7 @@
 - **Audited version:** `CONSTRUCTOR.md`, final version of 10:20 UTC (file time 10:23, 385 lines), sha256
   `45c361fa114a164e0f42f2505709eb3020a9b8d4751ce11c8f1ee277ff5da313`. Copy: `audit/CONSTRUCTOR_reviewed_45c361fa.md`. "L. 117" means line 117 of this version.
 - My scripts are `audit/check_*.py` and `audit/verify_small_analogue.py`, their outputs `audit/out_*.txt`. Downloads are in `audit/refs/`.
+- Sections 0-8 concern `CONSTRUCTOR.md`. **Section 9, "Paper", is the audit of the finished paper** (exponent 1/2, `d x d` matrices for all `d >= 3`) and of `SHEET-TEXT.md`.
 
 ## 0. Summary
 
@@ -264,3 +265,163 @@ If only one line fits:
 
 **VALID WITH MINOR FIXES** (fixes 1-4 of Section 6). Theorem 1 is proved, and it answers the question on the sheet in the negative. The three most serious issues are those of Section 0: the incomplete literature check, the limited scope
 together with the possible confusion with Pisier 1997, and the fact that no computation can confirm the growth, so that everything rests on the written proof.
+
+## 9. Paper
+
+Added on 22 December 2026. Hostile reading of the finished paper `papers/p027-disc-algebra-operators-into-b-l2` ("An operator from the disc algebra into B(l^2) that does not extend to C(T)") and of `SHEET-TEXT.md`.
+
+### 9.1 Version read
+
+| File | sha256 | Copy |
+|---|---|---|
+| Paper, TeX (12:45:51 UTC) | `f1f1e1cf235e76586c2dd4bca11ce37d11bee51d64d265f15c1df26dd3fb856a` | `audit/p027_paper_reviewed_f1f1e1cf.tex` |
+| Paper, PDF (12:45:56 UTC, 11 pages) | `1dc7699c718ed48c57a61f7395f7c4f04a3c2af6b9b0759a37d412e5a473045b` | `audit/p027_paper_reviewed_1dc7699c.pdf` |
+| `SHEET-TEXT.md` (12:48 UTC) | `109e75fa1f506e39d279b594821b4fdfc39b49dc4acc354c124eb5b9531539a7` | `audit/SHEET-TEXT_reviewed_109e75fa.md` |
+
+- I first read the version of 12:36 UTC (`6de5c0cf...`, `9bbb1c66...`, sheet `be56e8c3...`; copies also in `audit/`) and then the final one completely again. In the paper the two differ in one phrase of the Provenance: the
+  earlier text said that the functional Phi came from the third agent. I had found this error too. It is corrected.
+- I compiled the TeX file: 11 pages, no warning, no overfull box, and the text agrees with the PDF. No email address and no affiliation. "l." below means a line of the TeX file.
+
+### 9.2 Verdict
+
+**VALID WITH MINOR FIXES. The fixes concern the text only.** I found no error and no gap in any statement or proof of the paper. In particular Theorem 1 (ii) is proved as stated: for every `d >= 3`, for `d x d` matrices, with the
+lower bound `c (log d)^{1/2} (log log d)^{-3/2}`. All 17 items of `CHANGES-SINCE-AUDIT.md`, Section 1, are checked.
+
+The label "verified (passed hostile audit and blind reconstruction)" may be used for this form. The audit covers it by this section. `BLIND.md` proves part (i) and, in Remark C, the bound `n^{1/2} (1 + log n)^{-3/2}/160 - 2/15`. I derived
+Remark C again. Its matrices can be taken with at most `C 3^n` rows, so it gives (ii) by the argument of Section 4 of the paper.
+
+### 9.3 Required changes, with replacement texts
+
+**R1. Paper, Provenance (l. 441), before "The paper is unrefereed, and it has not been checked by a human."** At present the reader learns that parts were added after the check, but not that they were checked later. Insert:
+
+```latex
+The second agent then read the whole paper in this form, including these additions. It found no error in the proofs and asked for small changes of the text, which have been made.
+```
+
+**R2. Paper, "What was known" (l. 78).** `\cite[p.~2]{Pi92}` is given as the place of the shorter proof. Page 2 contains only the statement; the proof ends on pp. 9-10. Replace "For cotype $2$ a shorter proof is in \cite[p.~2]{Pi92}." by:
+
+```latex
+For cotype $2$ a shorter proof is in \cite{Pi92} (the theorem is stated on p.~2).
+```
+
+**R3. Paper, "Credit" (l. 88).** "the space with the larger one of the two norms" is wrong if read literally: neither norm is the larger one on the whole space. Replace "the observation that the space with the larger one of the two norms sits" by:
+
+```latex
+the observation that the space $X_n$, whose norm is the maximum of the two corresponding norms, sits
+```
+
+**R4. SHEET-TEXT (a), last paragraph.** "was found by the author of the proof" can be read as the person named on the paper. Also the planned additional sentence needs one more line, and then the sheet has a fourth page with one line on it.
+Replace everything from "A first version, with the exponent" to "no human has checked it." by the following text. It contains the sentence on this reading, and the sheet keeps 3 pages (compiled in a scratch copy).
+
+```latex
+A first version, with the exponent \(1/4\), passed a hostile audit and a blind reconstruction by other AI agents. The present form (exponent \(1/2\)) combines the two arguments; the auditing agent read it and found no error in the proofs. The paper is not refereed, and no human has checked it.
+```
+
+**R5. SHEET-TEXT, note 1 for the coordinator and (d).** These texts say that only the first version passed. After this reading that is out of date.
+
+- project_status.yaml: replace "passed hostile audit and blind reconstruction (first version, with the exponent 1/4 in place of 1/2)" by
+  "passed hostile audit (also in the final form) and blind reconstruction (started from the exponent 1/4, found 1/2 as well)".
+- README text: replace "the known upper bound is C log d; the first version, which passed both gates, had the exponent 1/4" by "the known upper bound is C log d".
+
+I compiled R1-R3 in a scratch copy: 11 pages, no warning.
+
+### 9.4 May the sentence be used?
+
+> The auditing agent then read the paper in this form and found no error.
+
+**Yes, with the addition "in the proofs":** "The auditing agent then read the paper in this form and found no error in the proofs." R1 and R4 contain it in a form that fits the text. Without the addition it is not quite true, because I ask for corrections of the text.
+
+Conditions: R1-R5 are made, and no statement, formula or proof is changed after version `f1f1e1cf...`. If one is changed, that part has to be read again.
+
+### 9.5 The proofs
+
+Every step below was derived again by hand. "OK" means: correct and complete as written.
+
+1. **(2.1)-(2.3) (l. 94-107). OK.** For `deg g < nN/2` the function `|g|^2` has degree less than `nN`, so its mean over G_n is its integral. `(1/N) sum |g(s)|^2 = n ||g||_2^2`.
+2. **Lemma 2 (l. 111-133). OK.** `E|<h,gamma>|^{2p} = p!`; Jensen gives `E|gamma|^{2p} >= N^p`; independence gives `E|<h,omega>|^{2p} <= p! N^{-p}`, so (2.5) is `sum 2^{-p} = 2`. Markov: `2^N e^{-N tau/2} = (2e^{-6}/n)^N`. The net has at most
+   `5^{2N}` points, and there are at most `(en)^N` sets. The product is `(50e^{-5})^N`, and `50e^{-5} = 0.337`. `||T_S||^2 <= 4 tau = 48 + 8 log n`. The comparison with the N largest `t_s` has the right signs; it uses `|S| = N` and `1 - b_s >= 0`.
+3. **Lemma 3 (l. 135-149). OK.** `sqrt(48) = 6.93 <= 7`. `E_n(b)_s = <a_s, b^* e_s>`. `sum |b^* e_s|^2` is the squared Hilbert-Schmidt norm of b, at most `N ||b||^2` because b has N columns.
+4. **Lemma 4 (l. 155-165). OK.** `4^j < 4^{j+1}/2`, so the sets D_j are disjoint. The constant is 2.
+5. **Proposition 5 (l. 167-199). OK.** V is arbitrary; the average is a finite sum. For f in A, `V(f_s)_s = (rho*f_s)(s) = (rho*f)(1)`. For `z^k`, `f_s = conj(s)^k z^k`, and (3.2) is Cauchy-Schwarz with the second term of (2.2) for the single vector
+   `V(z^k)`. The functional `Phi(f) - (rho*f)(1)` vanishes on A, so it is `int f h dm` with `h in H^1_0`, `||h||_1 <= K + M`. At `z^{-4^j}` it is `hhat(4^j)`, and `(rho*z^{-4^j})(1) = rhohat(-4^j)`. So `n^{1/2} kappa <= K + 2(K + M)`.
+6. **Lemma 6 (l. 203-234). OK.**
+   - *The measure mu.* `int e^{iky} dmu = (1/2i)((1-|k+nu|/nu)_+ - (1-|k-nu|/nu)_+)`. For `0 <= k <= nu` this is `-(k/nu)/(2i) = ik/(2nu)`, for `-nu <= k < 0` it is `(|k|/nu)/(2i) = ik/(2nu)`. So `int q dmu = q'(0)/(2nu)` for degree at most nu,
+     and `q = (sin y)^p` gives (3.3). For `p > nu` only `|I_p| <= 1` is used, and this holds because the total variation is at most 1.
+   - *The function rho.* The integral over zeta keeps exactly `sigma(eps) = -1`. The coefficient is `2 (1/2)^{|eps|} I_{|eps|}`. `|eps| = 1` gives the frequencies `-4^j` and only these. The frequencies are pairwise different, because `2(4 + ... + 4^{l-1}) < 4^l`.
+     The degree is at most `(4^{n+1} - 4)/3 < N/3`. `||rho||_1 <= 2` because each `R_{zeta,y}` is non-negative with integral 1. For `|eps| > nu` the modulus is at most `2^{1-|eps|} <= 2^{-nu} <= n^{-1/2}`.
+7. **(3.5) (l. 235-238). OK.** `nu <= 1 + (log n)/(2 log 2) <= 1 + log n`. Proposition 5 with `M = 2`, `kappa = 1/(2nu)`.
+8. **Section 4, (ii) (l. 242-261). OK.** `7 * 2 = 14`, `3 * 14 = 42`, `4 * 42 = 168`. `n^{1/2} >= 16(1 + log n)` turns the right side of (4.2) into at least one half of its first term. `n_0^{1/2} >= 16` gives `n_0 >= 256`.
+   For the largest n with `n 4^{n+1} <= d`: `n <= log d <= log(n+1) + (n+2) log 4 <= 2n` (true from n = 9 on). For `3 <= d < d_0` there are finitely many d, `log log 3 > 0`, and `f -> fhat(0) e_11` has norm 1. The constant c does not depend on d.
+9. **Section 4, (i) (l. 263-269). OK.** Compression to a block is a contraction. The choice `d_k >= d_0` guarantees that every block has the form (4.1), so `u(1) = 0`. Corollary 12 needs the same choice.
+10. **Remark 7 (l. 271-279). OK.** (1): `||x|| <= n^{1/2} max|x_s|`. So for `J_n w` the ratio is at most `7(1+log n)^{1/2} n^{1/2}`. This also proves the sentence in "What stays open" that these spaces cannot give an exponent above 1/2.
+    (2), first function: only odd `|eps|`, coefficients `a` and at most `a^3/4`, bound `n^{1/3} - 4`. Second function: `1 - i(-i) = 0` at `4^j`, `1 - i(i) = 2` at `-4^j`, else at most `a^2/2`, `||rho||_1 <= 2 + sqrt 2`, bound `n^{1/4} - 8`.
+11. **(5.1) and Proposition 8 (l. 283-314). OK.** (1) <=> (2): adjoint map. (1) <=> (3) for every Y: `A^* = M(T)/H^1_0`, direct sum with the singular measures; a lifting of an element of `L^1/H^1_0` is automatically in L^1. (4) for `Y = S_1`: both directions, with
+    [Pi12, Theorem 13.3]. That MAX is defined with maps into B(l^2) only is enough, because matrices are finite.
+12. **Corollary 9 (l. 316-320). OK.** The two sentences of contrast agree with [Bo84, pp. 45 and 5].
+13. **Proposition 10 (l. 325-331). OK.** `lambda/2 - 4 <= 3 * 2K ||j|| ||e||`, and `1 <= ||j|| ||e|| <= delta lambda` absorbs the 4. Result: `1/2 <= (4 + 6K) delta`.
+14. **Corollary 11 (l. 339-374). OK.** (a) trivial. (b) `||U|| >= 2^{-k} c_{d_k} >= 2^k`. (c) `nN = 2^q` for n a power of 2; `||j(x)||^2 <= max|x_s|^2 + N^{-1} sum|x_s|^2`; the weights `N|J|` have sum `n * N/(nN) = 1`; `e(j(x)) = x`; `||e|| <= 1`. The step to
+    the dyadic Hardy space uses Proposition 8 for general Y and only an equivalent norm.
+15. **Corollary 12 (l. 379-387). OK.** The contrast sentence agrees with [Bo84, p. 46].
+16. **Theorem 13 (l. 393-416). OK.** `delta(1) = 0`; induction for `delta(g^k)`; `delta(g) = delta(e^g) pi_2(e^{-g})`; `Re g = b` for `g = 2P_+ b - bhat(0)`; factor 2 for complex b.
+17. **Corollary 14 (l. 420-434). OK, also for general contractions.** The corner entry of `T^k` is `k Gamma T_2^{k-1}`. (6.2) and (6.1) hold for polynomials and then on A, because delta is bounded by the polynomial boundedness of T. The diagonal is extended by the
+    unitary dilation. The four entries together give a bounded linear map on C(T).
+
+**Comparison with Pisier 1997 (l. 80 and 436). Correct.** The operators of [Pi97, Corollary 1.2] have the form of Corollary 14 with `T_1 = tS`, `T_2 = S`, `tS Gamma = Gamma S`. Their functional calculus is not completely bounded [Pi97, Theorem 0.1] and has a bounded
+extension. The number 14 in `SHEET-TEXT.md` is right. The paper says clearly that Theorem 1 gives nothing on polynomially bounded operators or on the similarity problem.
+
+### 9.6 Does the exponent 1/2 contradict a known result?
+
+I repeated the tests of Section 3.3 for the new kernel. No contradiction.
+
+- **Rank bound** (Acta paper, Corollary 2.6). `w_n` has rank at most `3^n`, so the known upper bound is of order n. The lower bound is of order `n^{1/2}/log n`.
+- **2-summing bound** (Acta paper, Theorem 2.5). `pi_2(w_n)` is at most `S_n = (sum_{k>=0} |rhohat(k)|^2)^{1/2}` or 2. `S_n^2 <= 4(3/2)^n`, and in fact `log S_n` is about 0.2 n (`out_paper_known_bounds.txt`). So this known upper bound is of order n too.
+- **Trivial upper bound:** `2 n^{1/2}` (Remark 7 (1)). The lower bound `n^{1/2}/(6(1+log n)) - 4/3` is below it for every n.
+- **Simultaneous extension** (Pisier, Interpolation II, Theorem 1). The theorem is for the pair L^1, L^∞. It says nothing about the pair of bounds used here.
+- **Targets l^∞, Hilbert space, finite cotype.** The proof stops where it should: without the second term of (2.2), (3.2) fails; without the first term, `|Phi(f)| <= K ||f||_∞` fails; in a space of finite cotype Lemma 3 fails.
+
+### 9.7 Introduction, Provenance, references
+
+- **Scope. OK.** Title, abstract, l. 63 and l. 91 speak only of X = B(l^2). The general problem is called open. Nothing is called "first" or "optimal". (ii) is called not optimized.
+- **Novelty. OK.** "As far as we know", "We found no earlier answer, but our search was incomplete". The unread sources are named: CBMS 60, Lecture Notes in Math. 1618, Israel J. Math. 77 and 54. The paper in Trans. Amer. Math. Soc. 286, which I had listed as
+  unread, is no longer named, because the writer has read it meanwhile. I searched the same text by keywords: B(l^2) is not mentioned as a target.
+- **The idea (l. 85). OK.** The argument with the measure sigma is correct.
+- **Provenance (l. 439-441). True in every sentence** (compared with Sections 0-8, `BLIND.md` and `LOG.md`), but incomplete after this reading: R1.
+- **References.** I opened every cited place: [Bo84] pp. 5, 20, 30, 45, 46 on page images, with the quotation on p. 30 verbatim; [Pi92] p. 2 and Final Remarks 1); [Ki91] Theorem 1.5.7, p. 27; [GK01] Section 3, p. 10, and Theorem 6.1; [Kou90] Proposition 2.3,
+  Section 6.a, Proposition 6.2; [Pi97] Theorem 0.1, Section 1, Corollary 1.2, remarks after Theorem 2.2, Remark 3.1; [Pi12] Theorem 13.3; [DP97] Section 1.2. All support the text, except for the place in R2. The bibliographic data agree with Crossref, for [Ki91] with Math-Net.Ru.
+
+### 9.8 SHEET-TEXT.md
+
+I inserted (a), (b), (c) into a scratch copy of the present sheet: 3 pages, no warning. The page is full; one more line gives a fourth page.
+
+- **(a)** Theorem, "What it answers", Pisier 1997, consequences, "What was known", "What stays open": correct and in agreement with the paper. "Idea of the proof": correct (one unclear phrase, 9.10). Last paragraph: R4.
+- **(b)** Correct, and in the style of P014 and P026.
+- **(c) 1, 2, 4.** Correct. The quotation from [Pi92] is verbatim (p. 13).
+- **(c) 3, the equivalence: the proof is correct.** For f in A, `U_n(f) = P_n u(f) P_n` converges weak* to `u(f)`, so every weak* cluster point U of `(U_n)` extends u, and `||U|| <= K ||u||`. The converse by compression is correct. So is the public text of both items.
+  One step is only indicated: Proposition 8 is qualitative, and for "uniformly in n" one needs it with constants. Text to add to the proof (it is not part of the sheet):
+
+```latex
+With constants: let \(i_n\colon A\mathbin{\widehat\otimes_\pi}S_1^n\to C(\T)\mathbin{\widehat\otimes_\pi}S_1^n\) be the canonical map and \(K\ge1\). Then \(\|i_n(t)\|\ge K^{-1}\|t\|\) for all \(t\) if and only if every operator \(v\colon A\to M_n\) has an extension of norm at most \(K\|v\|\). If the inequality holds, then \(i_n(t)\mapsto v(t)\) is a functional of norm at most \(K\|v\|\) on the range of \(i_n\), and a Hahn--Banach extension of it is the operator we need. Conversely, \(\|t\|=\sup_{\|v\|\le1}|v(t)|\le K\|i_n(t)\|\), because \(v(t)=V(i_n(t))\) for an extension \(V\) of \(v\) with \(\|V\|\le K\).
+```
+
+- **(d)** The content is correct; update by R5. The YAML lines are valid, and there is no entry P027 yet in `project_status.yaml` and `recorded_results.yaml`. 11:36 UTC is 03:36 Pacific time. This is the later gate for the first version.
+- **What may be stated in public:** the table and the sentences of Section 7 stay valid. In the row on the growth, read now `c (log d)^{1/2} (log log d)^{-3/2}` for `d x d` matrices, again only with "not optimised".
+
+### 9.9 Computations
+
+The paper uses no computation. My own scripts, one core. The two scripts that name version `6de5c0cf` in the header apply to the final version too, because the mathematics is the same.
+
+- **`check_paper_kernel.py`** (exact arithmetic). All coefficients of rho for n = 1..9, `I_p` for nu = 1..8 and p <= 40, both functions of Remark 7 (2) for n = 1..8: all assertions hold. `||rho||_1`, numerically for n <= 7, is at most 0.82. The smallest `n_0` in Section 4 is 33358.
+- **`check_paper_maps.py`** (floating point). Lemma 2, random unit vectors, n = 1..4, N up to 1024: the largest value found is 5.9, against proved bounds of 48 to 115. Lemma 3, Proposition 5 (random V that does not commute with rotations, n = 2, 3), Corollary 11 (c)
+  (six pairs n, N, random labels), Theorem 13 and Corollary 14 (truncated shifts, random Hankel matrices, d = 4, 9, 16): all identities hold up to rounding, all inequalities hold.
+- **`check_paper_known_bounds.py`**: the numbers for 9.6.
+
+**What the numbers do not show.** (3.5) is positive only from n = 6027 on. (4.2) gives a bound above 1, the bound for `||u_d||`, only from n = 48 111 170 on, that is for `log d` above about 6.7·10^7. So no computation can confirm the growth. It rests on the written proof.
+
+### 9.10 Optional changes
+
+1. SHEET-TEXT (a), idea: "it would have to cancel most of the coefficients of \(\rho\) at \(-4^j\)" -> "it would have to nearly cancel the coefficients of \(\rho\) at \(-4^j\)".
+2. Provenance: Proposition 5 for a general function rho also comes from the third agent (`LOG.md`, Part 3, item 4). Replace "and the estimate \eqref{eq:small} are taken from" by
+   ", the estimate \eqref{eq:small} and the form of Proposition~\ref{prop:lower} for a general function $\rho$ are taken from".
+3. l. 320: `\cite[Section~6, Remark~(2), p.~45]{Bo84}`, because Section 2 also has a Remark (2) (p. 30), which the paper cites too.
+4. l. 88: the well known proof of Bernstein's inequality with this measure gives the constant `2nu` in place of `nu`. Add "with the constant $2\nu$ in place of $\nu$" after "Bernstein's inequality".
+5. l. 91, for honesty about the size of the constants: "With the constants of our proof the bound exceeds $1$ only for $\log d>6\cdot10^7$."

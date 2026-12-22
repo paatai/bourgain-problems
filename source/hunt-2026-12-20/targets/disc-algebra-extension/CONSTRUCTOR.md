@@ -2,8 +2,14 @@
 
 Constructor file. The status line is the current one.
 
-**STATUS: SOLVED CLAIM (negative answer). There is a bounded operator `u : A(D) -> B(l^2)` which has no extension to a bounded
-operator `C(T) -> B(l^2)`. Full proof in Section 2 (one page, elementary). Not yet audited.**
+**STATUS: SOLVED CLAIM (negative answer for the target `X = B(l^2, l^2)` only). There is a bounded operator `u : A(D) -> B(l^2)` which has
+no extension to a bounded operator `C(T) -> B(l^2)`. Full proof in Section 2 (one page, elementary). Hostile audit of 22 December 2026
+(`AUDIT.md`): VALID WITH MINOR FIXES, no error in the proof of Theorem 1. Blind reconstruction (`BLIND.md`): RECONSTRUCTED. We found no
+earlier answer, but the literature check is incomplete (Section 8). Not refereed, not checked by a human.**
+
+This is the audited text (copy of the audited version: `audit/CONSTRUCTOR_reviewed_45c361fa.md`) with fixes 1 to 4 of `AUDIT.md`, Section 6. The proof of
+Theorem 1 is unchanged. The paper `papers/p027-disc-algebra-operators-into-b-l2.tex` has a revised proof with a better bound: for every `d >= 3` an operator `A(D) -> M_d` of
+norm at most 1 whose extensions have norm at least `c (log d)^{1/2} (log log d)^{-3/2}`. The changes are listed in `CHANGES-SINCE-AUDIT.md`.
 
 Contents: 1 statement; 2 the counterexample; 3 comments on the proof; 4 equivalent forms and consequences; 5 a positive result
 (Foguel--Hankel operators do extend); 6 what failed; 7 what this does and does not settle; 8 literature check; 9 reasons to doubt.
@@ -21,6 +27,10 @@ Remark (4): "It should be mostly interesting to determine for what spaces X it i
 extended to C(Pi). This property is obviously true for X = l^infinity and, by our results, if X has a finite cotype (the extreme
 case in the other sense). The case X = B(l^2, l^2) is unsettled and a positive solution will have applications in operator theory."
 This is the question of the sheet `problems/p027-operators-b-l2-extend-c-t/problem.tex`, with "extend" in the bounded sense.
+
+Scope. Only the case `X = B(l^2, l^2)` is treated. The general problem of the remark, to determine all `X` for which every operator from `A` into `X` extends,
+stays open. Nothing follows for the similarity problem or for the functional calculus of polynomially bounded operators. Theorem 1 is different from Pisier's theorem of 1997:
+his homomorphism from `A(D)` into `B(H)` is bounded and not completely bounded, but it does have a bounded linear extension to `C(T)` (Section 5).
 
 ## 2. The counterexample
 
@@ -183,8 +193,9 @@ isomorphic embedding. (ii) There is an operator `v : S_1 -> L^1/H^1_0` which has
 `MAX(A) -> MAX(C(T))` of maximal operator spaces is not a complete isomorphism onto its image. (iv) The dual Banach lattice
 `X = ((+)_n X_{m_n,N_n})_infinity` has the property that some operator `A -> X` has no bounded extension `C(T) -> X`.
 
-(v) There is an operator from `A` into dyadic `BMO([0,1])` which has no bounded extension `C(T) -> BMO`. Equivalently (dyadic `BMO` is the
-dual of dyadic `H^1`), there is an operator from dyadic `H^1` to `L^1/H^1_0` which does not lift to `L^1`.
+(v) There is an operator from `A` into dyadic `BMO([0,1])` (functions modulo constants) which has no bounded extension `C(T) -> BMO`. Equivalently, there is an operator
+from dyadic `H^1` to `L^1/H^1_0` which does not lift to `L^1`. (Dyadic `BMO` modulo constants is the dual of dyadic `H^1` up to an equivalent norm, not isometrically. Both
+statements do not change if a norm is replaced by an equivalent one.)
 
 (vi) There is an operator `u : A -> K(l^2)` into the compact operators, which is a norm limit of finite rank operators and has no bounded extension
 `C(T) -> B(l^2)`. (vii) There is an operator `H^infinity -> B(l^2)` which has no bounded extension `L^infinity(T) -> B(l^2)`.
@@ -293,7 +304,8 @@ subspace of `A`, hence on `A`. []
 `C(T)`, then so does the functional calculus `f -> f(T)`. In particular this holds for every polynomially bounded
 operator-valued Foguel--Hankel operator `T = [[S^*, Gamma],[0, S]]` (`S` a unilateral shift of any multiplicity, `Gamma` a Hankel
 operator with operator-valued symbol, that is, `S^* Gamma = Gamma S`), hence for Pisier's polynomially bounded operators which are
-not similar to contractions.
+not similar to contractions. (Pisier's operator is `[[tS, Gamma],[0, S]]` on `H^2(H)^* (+) H^2(H)`, where `tS` is the transpose of the shift `S` on `H^2(H)`. Under the linear
+isometric identification of `H^2(H)^*` with `H^2(H)` by the bilinear pairing, `tS` becomes `S^*`. So the corollary applies.)
 
 *Proof.* `X` and `Z` are polynomially bounded, being a restriction and a compression of `T` to a semi-invariant subspace. Let
 `pi_1(f) = f(X)`, `pi_2(f) = f(Z)`; these are bounded unital homomorphisms of `A`. Since `f -> f(T)` is a bounded homomorphism,
@@ -332,19 +344,21 @@ Remark. For Pisier's own symbols this is implicit in his paper: he proves (arXiv
 
 ## 7. What this does and does not settle
 
-Settled (if the proof is correct): the question of the sheet, in the negative. The equivalent dual form in the kickoff (projective tensor products with
+Settled: the question of the sheet, that is, the case `X = B(l^2, l^2)` of Bourgain's remark, in the negative. The equivalent dual form in the kickoff (projective tensor products with
 `S_1`) and the coordinator's test question for dyadic `BMO` and for dual Banach lattices are also answered in the negative (Corollary 2).
 
 Not settled:
 - Whether the functional calculus of every polynomially bounded operator on Hilbert space extends to a bounded linear map on `C(T)`. The operator of
-  Theorem 1 is not a homomorphism, and Section 5 only covers a special class. This is a different question from P027.
+  Theorem 1 is not a homomorphism, and Section 5 only covers a special class. This is a different question from P027. Nothing follows for the similarity problem.
 - The right order of growth of the extension constant for operators of rank `r` from `A` to `B(l^2)`. Theorem 1 gives at least
-  `c (log r)^{1/4} (log log r)^{-1/2}` along a sequence of `r`, Bourgain's Corollary 2.6 gives at most `C log r`. No attempt was made to optimise.
+  `c (log r)^{1/4} (log log r)^{-1/2}` along a sequence of `r`, Bourgain's Corollary 2.6 gives at most `C log r`. No attempt was made to optimise. (The paper has the
+  exponent 1/2 up to powers of `log log`, for operators into `M_d` in terms of `d`. This is not optimised either.)
 - A characterisation of the spaces `X` for which all operators `A -> X` extend.
 
 ## 8. Literature check
 
-Is P027 already answered? I found no answer, in either direction. Sources read at the relevant places (copies or extracts in `refs/`):
+Is P027 already answered? We found no earlier answer, in either direction. The check is incomplete; the sources that could not be read are named at the end of this section. Sources
+read at the relevant places (copies or extracts in `refs/`):
 - Bourgain, Acta Math. 152 (1984), Section 2: the question, the positive result for finite cotype, and Corollary 2.6 (rank `n`, constant `C log n`).
 - Kislyakov, *Absolutely summing operators on the disc algebra* (survey, in Russian), Algebra i Analiz 3:4 (1991), 1--77 (Math-Net.Ru full text). Section 1.5
   (statements 1.5.5--1.5.7) proves extension of `s`-summing operators, the transfer of "all operators are `s`-summing" from `C(T)` to `C_A`, and extension of rank `n`
@@ -368,10 +382,21 @@ Is P027 already answered? I found no answer, in either direction. Sources read a
   refereed versions): subspaces of maximal operator spaces; the pair `A`, `C(T)` is not discussed.
 - arXiv abstract searches ("disc algebra"/"disk algebra" with extend, operators from, Bourgain, projective tensor; lifting with `L^1/H^1`): nothing relevant.
 
-Not read, and therefore a gap: Pisier's Lecture Notes in Math. 1618 (second edition), of which I only saw the publisher's description, and Bourgain's *On the similarity
-problem for polynomially bounded operators on Hilbert space* (Israel J. Math. 54 (1986)), of which I only saw the abstract and the first two sections in a search
-extract (its results concern similarity to a contraction, with constant `M^4 log(dim H)`). MathSciNet and citation indexes were not available to me, so papers citing Bourgain's remark
-may have been missed. The local list used in the hunt (`lit/L14.md`) also reports nothing on P027.
+Not read, or read only in part or in a damaged copy, and therefore a gap. In each of the following sources a remark on the question is conceivable.
+- G. Pisier, *Similarity Problems and Completely Bounded Maps*, Lecture Notes in Math. 1618, second edition (2001). Seen: the publisher's description, and summary and first two pages
+  of Chapters 7, 8 and 9 (`refs/lnm1618-ed2-ch*-preview.pdf`). No mention of bounded extensions to `C(T)` there.
+- G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*, CBMS Regional Conf. Ser. in Math. 60 (1986). Nothing seen.
+- J. Bourgain, *Some consequences of Pisier's approach to interpolation*, Israel J. Math. 77 (1992), 165--185. Seen: abstract and first two pages (`refs/ijm77-preview.pdf`). They concern
+  `H^p` on the ball and the space `L^1(S)/H^1(B)`; the target `B(l^2)` is not mentioned there.
+- J. Bourgain, *On the similarity problem for polynomially bounded operators on Hilbert space*, Israel J. Math. 54 (1986), 227--241. Seen: abstract and first pages
+  (`refs/ijm54-preview.pdf`). Its results concern similarity to a contraction, with constant `M^4 log(dim H)`.
+- J. Bourgain, *Bilinear forms on H^infinity and bounded bianalytic functions*, Trans. Amer. Math. Soc. 286 (1984), 313--337. Read from the first to the last section, but only in a machine-read text with
+  damaged formulas (in another folder of this hunt). Corollary 3.9 there concerns operators from `H^infinity` into spaces of cotype `p`. I found no mention of `B(l^2)` as a target.
+- Named by the auditor (`AUDIT.md`, Section 5) as not read or seen only in part: P. Wojtaszczyk, *Banach Spaces for Analysts* (1991); M. Zippin, *Extension of bounded linear operators* (Handbook of the
+  Geometry of Banach Spaces 2, 2003); G. Pisier, *Introduction to Operator Space Theory* (2003).
+
+MathSciNet was not available. The lists of papers citing Bourgain's paper in OpenAlex and zbMATH Open were searched, but of most of these papers only the title or a review was seen. So a paper
+that answers the question may have been missed. The local list used in the hunt (`lit/L14.md`) also reports nothing on P027.
 
 ## 9. The strongest reasons to doubt the claim
 

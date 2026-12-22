@@ -1,0 +1,38 @@
+Lemma 6, exact. n, nu, all assertions, max_{k not -4^j} |coef| * sqrt(n), degree < N/3, ||rho||_1 (numerical)
+1 1 ok 0.0000 ok 0.5000
+2 1 ok 0.0000 ok 0.6366
+3 1 ok 0.1624 ok 0.7399
+4 1 ok 0.1875 ok 0.8126
+5 2 ok 0.0699 ok 0.4545
+6 2 ok 0.0765 ok 0.4832
+7 2 ok 0.0827 ok 0.5076
+8 2 ok 0.0884 ok -
+9 2 ok 0.0938 ok -
+
+nu <= 1 + log n for all n < 5000 and at the critical points n = 4^l + 1, l <= 200:
+True
+
+The integrals I_p for nu = 1..8, p <= 40: I_1 = 1/(2nu), I_p = 0 for p = 0 and 2 <= p <= nu, |I_p| <= 1
+1 ok; max_{p>nu} |I_p| = 0.37500, total variation of mu = 0.63662
+2 ok; max_{p>nu} |I_p| = 0.12500, total variation of mu = 0.63662
+3 ok; max_{p>nu} |I_p| = 0.05908, total variation of mu = 0.63662
+4 ok; max_{p>nu} |I_p| = 0.01562, total variation of mu = 0.63662
+5 ok; max_{p>nu} |I_p| = 0.01862, total variation of mu = 0.63662
+6 ok; max_{p>nu} |I_p| = 0.00450, total variation of mu = 0.63662
+7 ok; max_{p>nu} |I_p| = 0.00999, total variation of mu = 0.63662
+8 ok; max_{p>nu} |I_p| = 0.00184, total variation of mu = 0.63662
+
+Remark 7(2), first function (sin y replaced by a, no integral over y), and second function (two Riesz products)
+ok for n = 1..8, a = 1, 1/2, 1/3
+conditions (3.1): a^3/4 <= 2 n^{-1/2} for a = n^{-1/6}: 1/4 <= 2; a^2/2 <= 4 n^{-1/2} for a = n^{-1/4}: 1/2 <= 4
+
+Section 4. Smallest n0 with sqrt(n) >= 16(1+log n) for all n >= n0:
+n0 = 33358  f(n0-1) = -0.0013786  f(n0) = 0.00087935
+log d >= (n+1) log 4 >= n and log(n+1) + (n+2) log 4 <= 2n: first n from which the second holds: 9
+chain at n = n0, 10^5, 10^8, 10^20: (4.2)/(42 sqrt(1+log n)), n^{1/2}/(168 (1+log n)^{3/2}), bound with log d at both ends
+n = 33358.0: 0.0281888 >= 0.0281886 >= ['0.0224983', '0.0224985']
+n = 100000.0: 0.0581281 >= 0.0425258 >= ['0.0340639', '0.034064']
+n = 1.0e+8: 1.36938 >= 0.695495 >= ['0.564731', '0.564731']
+n = 1.0e+20: 368857.0 >= 184428.0 >= ['151962.0', '151962.0']
+constants: sqrt(48) = 6.9282 <= 7;  50 e^{-5} = 0.336897 < 1;  4 tau = 48 + 8 log n <= 48(1+log n)
+first n at which (3.5) says ||V|| > 0: 6027 ; first power of 10 at which the bound for ||U|| in Section 4 exceeds 1 = ||u_d||: 10^9

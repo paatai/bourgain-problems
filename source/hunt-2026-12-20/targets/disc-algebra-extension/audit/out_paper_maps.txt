@@ -1,0 +1,29 @@
+Lemma 2: local search for sup over h, b of the left side of (2.4), random unit vectors, N = 4^{n+1}
+n = 1, N =   16: found 3.229, proved bound 48(1+log n) = 48.0
+n = 2, N =   64: found 4.763, proved bound 48(1+log n) = 81.3
+n = 3, N =  256: found 5.505, proved bound 48(1+log n) = 100.7
+n = 4, N = 1024: found 5.914, proved bound 48(1+log n) = 114.5
+
+Lemma 3 and (4.1), n = 1, 2, 3: E J = id, ||J(x)|| <= 7 sqrt(1+log n) ||x||, ||E(b)|| <= ||b||
+n = 1: error of E J = id 7.0e-16, max ||J(x)||/||x|| = 1.797 (bound 7.00), max ||E(b)||/||b|| = 0.557 (bound 1)
+n = 2: error of E J = id 1.8e-15, max ||J(x)||/||x|| = 1.947 (bound 9.11), max ||E(b)||/||b|| = 0.612 (bound 1)
+n = 3: error of E J = id 3.1e-15, max ||J(x)||/||x|| = 1.969 (bound 10.14), max ||E(b)||/||b|| = 0.644 (bound 1)
+
+Proposition 5, rho of Lemma 6, random extensions V that do not commute with rotations
+n = 2, scale 0.02: |Phi(z^k) - rhohat(k)| <= 0.0e+00 (k >= 0); max ratio in (3.2) 1.000 <= 1; duality error 7.4e-17; Paley 0.0015 <= 0.0104; kappa - triangle -6.6e-04 <= 0
+n = 2, scale 0.20: |Phi(z^k) - rhohat(k)| <= 0.0e+00 (k >= 0); max ratio in (3.2) 0.970 <= 1; duality error 1.4e-15; Paley 0.5112 <= 1.0261; kappa - triangle -1.1e-03 <= 0
+n = 3, scale 0.02: |Phi(z^k) - rhohat(k)| <= 1.4e-17 (k >= 0); max ratio in (3.2) 1.000 <= 1; duality error 5.6e-15; Paley 0.7075 <= 1.2740; kappa - triangle -1.3e-05 <= 0
+n = 3, scale 0.20: |Phi(z^k) - rhohat(k)| <= 1.4e-17 (k >= 0); max ratio in (3.2) 1.000 <= 1; duality error 3.9e-15; Paley 0.0020 <= 0.0794; kappa - triangle -7.1e-04 <= 0
+
+Corollary 11(c): maps j, e between X (nN = 2^q coordinates) and dyadic BMO, random labels
+n = 2, N = 64, q = 7: ||j(x)||^2/(max^2 + mean) = 0.8842 <= 1, error e(j(x)) = x: 1.4e-14, ||e(b)||/||b||: sup part 0.932, l2 part 0.816 (<= 1)
+n = 2, N =  4, q = 3: ||j(x)||^2/(max^2 + mean) = 0.8165 <= 1, error e(j(x)) = x: 4.6e-16, ||e(b)||/||b||: sup part 0.881, l2 part 0.832 (<= 1)
+n = 4, N =  4, q = 4: ||j(x)||^2/(max^2 + mean) = 0.8852 <= 1, error e(j(x)) = x: 4.1e-13, ||e(b)||/||b||: sup part 0.782, l2 part 0.844 (<= 1)
+n = 4, N =  1, q = 2: ||j(x)||^2/(max^2 + mean) = 0.8750 <= 1, error e(j(x)) = x: 4.0e-15, ||e(b)||/||b||: sup part 0.756, l2 part 0.955 (<= 1)
+n = 8, N =  1, q = 3: ||j(x)||^2/(max^2 + mean) = 0.9375 <= 1, error e(j(x)) = x: 2.3e-10, ||e(b)||/||b||: sup part 0.730, l2 part 0.946 (<= 1)
+n = 4, N =  8, q = 5: ||j(x)||^2/(max^2 + mean) = 0.8830 <= 1, error e(j(x)) = x: 3.6e-12, ||e(b)||/||b||: sup part 0.776, l2 part 0.839 (<= 1)
+
+Theorem 13 and Corollary 14: T_1 = S^T, T_2 = S (truncated shifts), Gamma a random Hankel matrix
+d =  4: errors: Hankel 0.0e+00, f(T)_12 8.9e-16, (6.1) 2.5e-15, (6.2) 0.0e+00, Re g = b 9.4e-16, (6.3) 3.3e-16; sup|e^g| = 1.3307, sup|e^-g| = 1.6487, e^{1/2} = 1.6487
+d =  9: errors: Hankel 0.0e+00, f(T)_12 4.4e-15, (6.1) 1.1e-14, (6.2) 0.0e+00, Re g = b 1.2e-15, (6.3) 3.6e-15; sup|e^g| = 1.6027, sup|e^-g| = 1.6487, e^{1/2} = 1.6487
+d = 16: errors: Hankel 0.0e+00, f(T)_12 7.9e-15, (6.1) 8.9e-15, (6.2) 0.0e+00, Re g = b 7.8e-16, (6.3) 1.4e-15; sup|e^g| = 1.3787, sup|e^-g| = 1.6487, e^{1/2} = 1.6487
