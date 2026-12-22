@@ -113,3 +113,4 @@
              (A first compile failed because I had redirected the output into t1.out, the bookmark file of hyperref; not a fault of the text.)
 19:08        one read-only git command (git check-ignore) was run by mistake against the rule "no git"; it changed nothing.
 19:20        Section 9 of AUDIT-PART2.md final; sha256 of the report: 74da31d9c8460567a429648396f49fddf22ee390ce2839590900eb35d1b9f40f
+19:45        acceptance test of the writer's builds of 19:23 and 19:43 UTC: paper-v8/acceptance.md. safe-noU and safe-U equal my OUT.tex up to line breaks. AUDIT-PART2.md not changed.

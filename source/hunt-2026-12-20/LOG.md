@@ -1091,3 +1091,12 @@
   coordinator runs the check again, and another worker compares the formal statements with the paper. P185: first
   complete version of the second paper (energies inside (-2,2), 20 pages); a new reader checks it, above all Corollary
   16.
+- 2026-12-22 11:54 PT: P128: new version of the paper installed (46 pages): characterization of the class S_3
+  (audited, not reconstructed) and Theorem 7 with Corollary 8 on symmetric Cantor sets in U (audited; Theorem 7(a)
+  with a second proof by an agent that had three facts and one sentence of hint). Sheet, status lines and README text
+  changed accordingly; the disk stays half ("class S_3 characterized, class U open"). The section on sparse sequences
+  (Theorems F, G, H and the exact criterion) will be added when its audit is finished. P181/P178: paper version 3 (31
+  pages) with corrected references and exact words about the two reconstructions of each main estimate. P185: the
+  uniform version of the theorem inside (-2,2) is written (`CONSTRUCTOR-5-uniform.md`, Theorem U and Corollary V: for
+  almost every frequency there are intervals of couplings tending to 0 on which the exponent is close to the predicted
+  value for most energies); it is NOT audited yet.

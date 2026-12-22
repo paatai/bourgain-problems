@@ -1,5 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage{amssymb}
+\usepackage{etoolbox}
 \usepackage[hmargin=1in,vmargin=0.9in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Null sets of uniqueness and free interpolation for harmonic functions in the disc},pdfauthor={Curated by Paata Ivanisvili}}
@@ -34,6 +35,10 @@
 \newcommand{\cl}[1]{\overline{#1}}
 
 \raggedbottom
+\makeatletter
+\AtBeginEnvironment{enumerate}{\@beginparpenalty=10000 }
+\AtBeginEnvironment{itemize}{\@beginparpenalty=10000 }
+\makeatother
 
 \begin{document}
 
@@ -41,10 +46,12 @@
 \author{Curated by Paata Ivanisvili}
 \date{22 December 2026}
 \subjclass[2020]{Primary 31A20; Secondary 30E05, 30H50, 31A25}
-\keywords{Uniqueness set, free interpolation, Cauchy problem for the Laplace equation, disc algebra, Marcinkiewicz integral, porosity, Cantor set, Blaschke condition}
+\keywords{Uniqueness set, free interpolation, Cauchy problem for the Laplace equation, disc algebra, Marcinkiewicz integral, porosity, bi-Lipschitz map, Cantor set}
 
 \begin{abstract}
-Let $\Har$ be the space of real functions that are harmonic in the unit disc and $C^1$ up to the unit circle $\T$. A closed set $E\subset\T$ is in the class $U$ if every $u\in\Har$ with $u=D_nu=0$ on $E$ vanishes, and in the class $S_3$ if $u\mapsto D_nu|_E$ maps $\{u\in\Har:u|_E=0\}$ onto $C(E)$. Aleksandrov, Bourgain, Giesecke, Havin and Vymenets introduced these classes and wrote in 1995 that their structure ``remains rather unclear''. The question to describe $U$ and $S_3$ is open, and it stays open after this paper: we prove partial results on closed sets of length zero. Let $E_*$ be the set of all $x\in E$ for which the Marcinkiewicz integral $\int_\T\dist(\theta,E)\sin^{-2}((x-\theta)/2)\,d\theta$ is finite. (1)~If $E_*$ is finite, then $E\in S_3$, and hence $E\notin U$. (2)~Let the second derived set $E''$ be finite and consist of one-sided limit points. Then a Blaschke condition on $E_*$ implies $E\notin U$, and if $E''$ is a single point, geometric convergence of $E_*$ to this point implies $E\in S_3$. Both conditions are best possible for the family of all sets with given limit points, but they do not decide each single set. (3)~$E$ has only finitely many two-sided limit points if and only if every image of $E$ under a homeomorphism of $\T$ is in $S_3$, and if and only if no such image is in $U$. (4)~A symmetric Cantor set of length zero, for which step $j$ removes the middle parts of relative length $\eps_j$, is in $S_3$ if and only if $\sum_j\eps_j^2=\infty$; we also give a condition which implies that it is in $U$, but for $U$ some cases stay open. (5)~With an idea of Vymenets we get from a known criterion an explicit metric condition that is necessary for $E\in S_3$, and we deduce that $E\notin S_3$ if $E_*$ is uncountable. So for $S_3$ only the sets of length zero for which $E_*$ is countably infinite stay open. We also correct a proposition and two examples in the literature and say what remains true. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+Let $\Har$ be the space of real functions that are harmonic in the unit disc and $C^1$ up to the unit circle $\T$. A closed set $E\subset\T$ is in the class $U$ if every $u\in\Har$ with $u=D_nu=0$ on $E$ vanishes, and in the class $S_3$ if $u\mapsto D_nu|_E$ maps $\{u\in\Har:u|_E=0\}$ onto $C(E)$. Aleksandrov, Bourgain, Giesecke, Havin and Vymenets introduced these classes and wrote in 1995 that their structure ``remains rather unclear''. We characterize $S_3$ by a metric condition. The question to describe $U$ stays open; for $U$ we prove partial results on closed sets of length zero. For $x\in E$ let $f_x(\theta)=\dist(\theta,E)\sin^{-2}((x-\theta)/2)$. (1)~$E\in S_3$ if and only if $E$ has length zero and the numbers $\|f_x-f_y\|_{L^1(\T)}\in[0,\infty]$, $x\ne y$, are bounded below by a positive constant. The necessity of this condition is a special case of a known criterion. Equivalently, $E$ has length zero, and of any two points of $E$ at least one sees a fixed amount of gaps of $E$ within a distance comparable to the distance between the two points. So $S_3$ is invariant under bi-Lipschitz homeomorphisms of $\T$. (2)~Let $E$ have length zero, and let $E_*$ be the set of all $x\in E$ with $f_x\in L^1(\T)$. If $E_*$ is finite, then $E\in S_3$, and hence $E\notin U$. If $E_*$ is uncountable, then $E\notin S_3$. (3)~Let the second derived set $E''$ be finite and consist of one-sided limit points. Then a Blaschke condition on $E_*$ implies $E\notin U$, and if $E''$ is a single point, geometric convergence of $E_*$ to this point implies $E\in S_3$. Both conditions are best possible for the family of all sets with given limit points, but they do not decide each single set. (4)~$E$ has only finitely many two-sided limit points if and only if every image of $E$ under a homeomorphism of $\T$ is in $S_3$, and if and only if no such image is in $U$. (5)~Let $E$ be a symmetric Cantor set of length zero whose $j$-th step removes the middle part of relative length $\eps_j$. Then $E\in S_3$ if and only if $\sum_j\eps_j^2=\infty$.
+If $\eps_j=\beta/(j+1)$ for all large $j$, we prove that $E\in U$ if $\beta<1$. If $\beta>1$, then $E\notin U$ by a theorem of Carleson. We do not decide the case $\beta=1$.
+We also correct a proposition and two examples in the literature. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
 \end{abstract}
 
 \maketitle
@@ -64,7 +71,7 @@ Sets of positive length are in $U$, and no set is in both classes (Lemmas~\ref{l
 \end{quote}
 Here $m$ is the normalized length and $E'$ the set of limit points of $E$. In the same year Vymenets \cite[p.~124]{Vy95b} repeats that no description of $U$ is known. We found no later result on this question.
 
-\emph{The question is open, and this paper does not answer it.} We do not characterize $U$ or $S_3$. We prove partial results about \emph{null sets}, that is, closed sets of length zero.
+\emph{In this paper we characterize $S_3$ by a metric condition \textup{(}Theorem~\ref{thm:necessary} and Corollary~\ref{cor:geom}\textup{)}. We do not characterize $U$; for $U$ the question stays open.} In particular, the gap that is named in the quotation, between $m(E)=0$ and ``$E'$ is finite'', concerns $U$, and it is not closed here. For $U$ we prove partial results about \emph{null sets}, that is, closed sets of length zero.
 
 \subsection{Results}\label{ss:results}
 
@@ -113,7 +120,7 @@ For a closed set $E\subset\T$, $E\ne\emptyset$, the following are equivalent:
 \end{enumerate}
 \end{theorem}
 
-It was known that ``$E'_b$ is finite'' implies $E\in S_3$ and $E\notin U$. By Theorem~\ref{thm:top} no weaker topological condition does this; what remains is a question about metric properties of $E$. (In the other direction, every closed set $E$ without interior points has an image $h(E)\in S_3$: it is contained in a Cantor set, some homeomorphism of $\T$ maps this Cantor set onto a middle-thirds Cantor set, and each subset of the latter has positive porosity at all its points, so Theorem~\ref{thm:finite} applies.)
+It was known that ``$E'_b$ is finite'' implies $E\in S_3$ and $E\notin U$. By Theorem~\ref{thm:top} no weaker topological condition does this; what remains is a question about metric properties of $E$, which Theorem~\ref{thm:necessary} answers for $S_3$. (In the other direction, every closed set $E$ without interior points has an image $h(E)\in S_3$: it is contained in a Cantor set, some homeomorphism of $\T$ maps this Cantor set onto a middle-thirds Cantor set, and each subset of the latter has positive porosity at all its points, so Theorem~\ref{thm:finite} applies.)
 
 \begin{theorem}\label{thm:cantor}
 Let $\eps_j\in(0,1)$ for $j\ge1$, let $P_k=\prod_{j\le k}(1-\eps_j)$, and suppose that $P_k\to0$. Let $E$ be the symmetric Cantor set that is obtained from a closed arc of length $L_0<2\pi$ if in step $j=1,2,\dots$ one removes from each of the $2^{j-1}$ remaining arcs the open middle arc of relative length $\eps_j$. (So $|E|=0$.)
@@ -123,44 +130,93 @@ Let $\eps_j\in(0,1)$ for $j\ge1$, let $P_k=\prod_{j\le k}(1-\eps_j)$, and suppos
 \end{enumerate}
 \end{theorem}
 
-For example, (b) holds for $\eps_j=1/(2(j+1)\log(j+1))$, see Example~\ref{ex:U}; this is an explicit perfect null set in $U$. (Explicit countable sets in $U$ can be obtained from \cite{Vy95a}, see Section~\ref{sec:corr}.) The set $E$ is a Beurling--Carleson set if and only if $\sum_kP_k<\infty$ (Section~\ref{ss:BC}), and then $E\notin U$. If $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$, then $E\notin S_3$, but Theorem~\ref{thm:cantor} does not decide whether $E\in U$. An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$ and $\eta_k$ is comparable to $1/k$.
+For example, (b) holds for $\eps_j=1/(2(j+1)\log(j+1))$, see Example~\ref{ex:U}; this is an explicit perfect null set in $U$. (Explicit countable sets in $U$ can be obtained from \cite{Vy95a}, see Section~\ref{sec:corr}.) The set $E$ is a Beurling--Carleson set if and only if $\sum_kP_k<\infty$ (Section~\ref{ss:BC}), and then $E\notin U$ by Carleson's theorem (Section~\ref{ss:known}).
+Theorem~\ref{thm:cantorU} below contains (b) and is much stronger.
 
-The last theorem is about $S_3$. For a null set $E$ and $x,y\in E_*$ let
+The next theorem characterizes $S_3$. For $x,y\in E$ with $x\ne y$ let
 \begin{equation}\label{eq:DE}
-D_E(x,y)=\int_\T\dist(\theta,E)\,\Big|\frac1{\sin^2((x-\theta)/2)}-\frac1{\sin^2((y-\theta)/2)}\Big|\,d\theta .
+D_E(x,y)=\int_\T\dist(\theta,E)\,\Big|\frac1{\sin^2((x-\theta)/2)}-\frac1{\sin^2((y-\theta)/2)}\Big|\,d\theta\in[0,\infty].
 \end{equation}
-This is the distance in $L^1(\T)$ of the integrands of $M_E(x)$ and $M_E(y)$. So $D_E(x,y)\le M_E(x)+M_E(y)<\infty$.
+If $E$ is a null set and $x,y\in E_*$, then this is the distance in $L^1(\T)$ of the integrands of $M_E(x)$ and $M_E(y)$, so $D_E(x,y)\le M_E(x)+M_E(y)<\infty$. If one of the two points is not in $E_*$, then $D_E(x,y)=\infty$ (see the beginning of Section~\ref{sec:necessary}).
 
 \begin{theorem}\label{thm:necessary}
-Let $E$ be a null set.
+Let $E\subset\T$ be closed and not empty.
 \begin{enumerate}
-\item[(a)] If $E\in S_3$, then there is $c>0$ such that $D_E(x,y)\ge c$ for all $x,y\in E_*$ with $x\ne y$.
-\item[(b)] If $E_*$ is uncountable, then $E\notin S_3$.
+\item[(a)] $E\in S_3$ if and only if $|E|=0$ and there is $c>0$ such that $D_E(x,y)\ge c$ for all $x,y\in E$ with $x\ne y$.
+\item[(b)] If $|E|=0$ and $E_*$ is uncountable, then $E\notin S_3$.
 \end{enumerate}
 \end{theorem}
 
-Theorems~\ref{thm:finite} and~\ref{thm:necessary} decide whether a null set $E$ is in $S_3$, except if $E_*$ is countably infinite. Then both cases occur: the sets in Examples~\ref{ex:lac} and~\ref{ex:neither} have a countably infinite $E_*$; the former is in $S_3$, and the latter is not. The condition in (a) is a special case of a known criterion, see Section~\ref{ss:new}; we do not know whether it is also sufficient for $E\in S_3$. For the Cantor sets in Theorem~\ref{thm:cantor}, $E_*$ is empty if $\sum_j\eps_j^2=\infty$ and uncountable if $\sum_j\eps_j^2<\infty$ (Section~\ref{ss:cantora} and Proposition~\ref{prop:cantorstar}).
+The necessity of the condition in (a) is a special case of a known criterion, see Section~\ref{ss:new}. If $E_*$ is finite, then only finitely many pairs matter in (a), and we get Theorem~\ref{thm:finite} again; but its proof in Section~\ref{sec:finite} is much shorter. If $E_*$ is countably infinite, then both cases occur: the sets in Examples~\ref{ex:lac} and~\ref{ex:neither} have a countably infinite $E_*$; the former is in $S_3$, and the latter is not. For the Cantor sets in Theorem~\ref{thm:cantor}, $E_*$ is empty if $\sum_j\eps_j^2=\infty$ and uncountable if $\sum_j\eps_j^2<\infty$ (Section~\ref{ss:cantora} and Proposition~\ref{prop:cantorstar}). Since no set is in both classes, (a) also gives a necessary condition for $U$: \emph{if a null set $E$ is in $U$, then the infimum of $D_E(x,y)$ over all $x,y\in E$ with $x\ne y$ is $0$.}
+
+The condition in (a) can be expressed by the gaps near the two points. For $x\in E$ and $R>0$ let
+\begin{equation}\label{eq:NE}
+N_E(x,R)=\int_{\{\theta\in\T:|\theta-x|<R\}}\frac{\dist(\theta,E)}{|\theta-x|^2}\,d\theta\in[0,\infty].
+\end{equation}
+This number measures the gaps of $E$ that are seen from $x$ at distances less than $R$.
+
+\begin{corollary}\label{cor:geom}
+Let $E\ne\emptyset$ be a null set.
+\begin{enumerate}
+\item[(a)] $E\in S_3$ if and only if there are $A<\infty$ and $c>0$ such that
+\begin{equation}\label{eq:geom}
+N_E(x,A|x-y|)+N_E(y,A|x-y|)\ge c\qquad\text{for all }x,y\in E\text{ with }x\ne y.
+\end{equation}
+\item[(b)] If $E\in S_3$ and $\varphi$ is a bi-Lipschitz homeomorphism of $\T$ onto $\T$, then $\varphi(E)\in S_3$.
+\end{enumerate}
+\end{corollary}
+
+So a null set is in $S_3$ if and only if of any two of its points at least one sees a fixed amount of gaps within a distance comparable to the distance between the two points. In (a) one may replace $N_E(x,R)$ by the sum of $\min(1,|\ell|/\dist(x,\ell))^2$ over all gaps $\ell$ of $E$ with $\dist(x,\ell)<R$, see Remark~\ref{rem:gaps}. By Theorem~\ref{thm:top}, part (b) is not true for all homeomorphisms $\varphi$. We do not know whether $U$ is invariant under bi-Lipschitz homeomorphisms.
+
+The last theorem is about symmetric Cantor sets in $U$.
+
+\begin{theorem}\label{thm:cantorU}
+Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}, and let $\sum_j\eps_j^2<\infty$.
+\begin{enumerate}
+\item[(a)] Let $(a_j)$ be a non-increasing sequence of positive numbers with $a_{j+1}/a_j\to1$, $\sum_ja_j^2<\infty$ and $\eps_j\le a_j$ for all large $j$, and let $h_k=a_k+\sum_{j>k}a_j^2$. If $\limsup_{k\to\infty}P_k/h_k=\infty$, then $E\in U$.
+\item[(b)] Let $\eta_k=\sum_{j>k}\eps_j^2$ and $\bar\eps_k=\sup_{j>k}\eps_j$. If $\limsup_{k\to\infty}P_k(\eta_k+\bar\eps_k)^{-1/2}=\infty$, then $E\in U$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:threshold}
+Let $E$ be a symmetric Cantor set as in Theorem~\ref{thm:cantor}.
+\begin{enumerate}
+\item[(a)] If $\eps_j=O(1/j)$ and $\limsup_{k\to\infty}kP_k=\infty$, then $E\in U$.
+\item[(b)] If $\limsup_{j\to\infty}j\eps_j<1$, then $E\in U$. If $\liminf_{j\to\infty}j\eps_j>1$, then $E\notin U$ by Carleson's theorem.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Take $a_j=a/j$ with a large constant $a$ in Theorem~\ref{thm:cantorU}(a). Then $h_k\le(a+a^2)/k$. (b) If $j\eps_j\le\beta<1$ for all large $j$, then $kP_k\ge ck^{1-\beta}$ with some $c>0$, and (a) applies. If $j\eps_j\ge\beta>1$ for all large $j$, then $P_k=O(k^{-\beta})$, so $\sum_kP_k<\infty$. Hence $E$ is a Beurling--Carleson set (Section~\ref{ss:BC}), and $E\notin U$ by Carleson's theorem with $u=\Ree G$ (Section~\ref{ss:known}).
+\end{proof}
+
+So let $\eps_j=\beta/(j+1)$ for all large $j$ (the finitely many other $\eps_j\in(0,1)$ are arbitrary). If $\beta<1$, then $E\in U$. If $\beta>1$, then $E\notin U$ by the theorem of Carleson. We do not decide the case $\beta=1$. More generally, if $\eps_j=O(1/j)$, then Corollary~\ref{cor:threshold}(a) and Carleson's theorem leave open exactly one case: \emph{the sequence $kP_k$ is bounded, but $\sum_kP_k=\infty$.} An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$. Theorem~\ref{thm:cantorU} gives nothing in this case, for any choice of $(a_j)$, see Remark~\ref{rem:Ucarl}. Part (b) of the theorem contains Theorem~\ref{thm:cantor}(b), because $\bar\eps_k\le\eta_k^{1/2}$. There are also irregular sequences to which part (b) applies, but neither Theorem~\ref{thm:cantor}(b) nor part (a). For example, let $0<\beta<\frac12$, $\eps_j=\beta/i$ for $j=2^i$, $i\ge1$, and $\eps_j=2^{-j}$ for all other $j$. For $2^i\le k<2^{i+1}$ the numbers $P_k$, $\eta_k$ and $\bar\eps_k$ are comparable to $i^{-\beta}$, $1/i$ and $1/i$. So $P_k(\eta_k+\bar\eps_k)^{-1/2}\ge ci^{1/2-\beta}$, and $E\in U$ by (b). But $P_k\log(1/\eta_k)\to0$. If $(a_j)$ is non-increasing and $\eps_j\le a_j$ for all large $j$, then $a_j\ge\beta/i$ for $2^{i-1}<j\le2^i$ and all large $i$, so $\sum_ja_j^2=\infty$.
 
 \subsection{What was known}\label{ss:known}
 
 The following results on null sets were known. A set $E$ is called \emph{porous} if there is $c>0$ such that every arc $I$ contains an arc $J$ with $J\cap E=\emptyset$ and $|J|\ge c|I|$. In \cite{ABGHV95} it is proved that porous sets are in $S_3$ (this is a part of Theorem~1 there), that $S_3\cap U=\emptyset$ (p.~560), that $E\in S_3$ if $E'_b$ is finite (4.7), and that there are countable sets in $U$: for every infinite closed set $E_0$ there is a countable set $e$ with $e'\subset E_0$ and $E_0\cup e\in U$ (Theorem~3 and 5.1; this theorem is due to Bourgain). Vymenets proved that a countable closed set $E$ is in $S_3$ if $\por(E,x)=0$ for only finitely many $x\in E$ \cite[Theorem~2, p.~115]{Vy95a}; see also \cite[4.9]{ABGHV95}. By \eqref{eq:Estar} Theorem~\ref{thm:finite} contains these sufficient conditions for $E\in S_3$, and it does not need countability. A general criterion for $E\in S_3$ in terms of measures is given in \cite[4.5 and 4.5.2]{ABGHV95}, see also \cite[Lemma~17, p.~116]{Vy95a}. From it Vymenets deduced a condition for $E\notin S_3$ \cite[Lemma~18, p.~119]{Vy95a}; the sets of Theorem~\ref{thm:cantor} with $\sum_j\eps_j^2<\infty$ satisfy it, see Remark~\ref{rem:L18} and Section~\ref{ss:cantornotS}. Spectral synthesis theorems for related function spaces are proved in \cite[Theorem~4]{ABGHV95} and in \cite{Vy95b}; they are not used here.
 
+If $u$ is prescribed on $E$, too, then the answer was known: the closed sets $E$ for which $u\mapsto(u|_E,D_nu|_E)$ maps $\Har$ onto $C^1(E)\times C(E)$ are exactly the porous sets \cite[Theorem~1]{ABGHV95}. Here $C^1(E)$ is the space of the restrictions to $E$ of all real functions in $C^1(\T)$. The property that defines $S_3$ is called ``much more delicate'' in \cite[p.~532]{ABGHV95}.
+
 Vymenets also introduced, for $x\in E$, the function $F^E_x$ on $\T\setminus E$ which on a gap with end points $c,d$ is equal to $|c-d|/(|c-x||d-x|)$ (chordal distances; $+\infty$ if $x$ is an end point). He calls the property $F_x^E\in L^1(\T)$ ``especially interesting'', because all null sets in $U$ constructed so far have infinitely many points $x$ with this property \cite[p.~118; our translation]{Vy95a}. In fact $E_*=\{x\in E:F_x^E\in L^1(\T)\}$, see Remark~\ref{rem:Vy}. So Theorem~\ref{thm:finite} shows that the property which he observed in all examples known to him is necessary for a null set to be in $U$.
 
-Carleson \cite{Ca52} proved that for a null set $E$ there is a function $G\ne0$ which is analytic in $\D$ and has a derivative $G'$ that is continuous on $\D\cup\T$, with $G=G'=0$ on $E$, if and only if $E$ is a Beurling--Carleson set. Then $u=\Ree G$ shows that $E\notin U$; this is noted in \cite[pp.~119--120]{Vy95a}. If in the definition of $U$ the class $C^1$ is replaced by $C^s$ with $1<s\le\infty$, then the uniqueness sets are exactly the closed sets that are not Beurling--Carleson sets \cite[p.~126]{Vy95b} (a set of positive length is not a Beurling--Carleson set). So the question is special for $s=1$.
+Carleson \cite{Ca52} proved that for a null set $E$ there is a function $G\ne0$ which is analytic in $\D$ and has a derivative $G'$ that is continuous on $\D\cup\T$, with $G=G'=0$ on $E$, if and only if $E$ is a Beurling--Carleson set. Then $u=\Ree G$ shows that a Beurling--Carleson set is not in $U$; this is noted in \cite[1.5.2, p.~540]{ABGHV95} and in \cite[pp.~119--120]{Vy95a}. If in the definition of $U$ the class $C^1$ is replaced by $C^s$ with $1<s\le\infty$, then the uniqueness sets are exactly the closed sets that are not Beurling--Carleson sets \cite[p.~126]{Vy95b} (a set of positive length is not a Beurling--Carleson set). So the question is special for $s=1$.
 
 In dimension $n\ge3$ the situation is different: by a theorem of Bourgain and Wolff \cite{BW90}, see \cite[p.~124]{Vy95b}, there is a nonzero harmonic function in a half-space, $C^1$ up to the boundary, that vanishes together with its gradient on a boundary set of positive measure. For related questions see \cite{BBL16} (inverse Robin problems) and \cite{Mo26} (discrete sets and the fractional Laplacian).
 
 \subsection{What is new and what stays open}\label{ss:new}
 
-As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor} and part (b) of Theorem~\ref{thm:necessary} are new. (We have not seen the thesis \cite{Vy94} of Vymenets, which is on the same subject.) Part (a) of Theorem~\ref{thm:necessary} is the case of two point masses of the known criterion for $S_3$ in terms of measures \cite[4.5 and 4.5.2]{ABGHV95}, \cite[Lemma~17]{Vy95a}; only its explicit form is new. The idea to compare two points of $E$ is taken from the proof of \cite[Lemma~18]{Vy95a}; there the two points are very close to each other, and the small gaps contribute uniformly little to both. Theorem~\ref{thm:necessary}(b), and the implication from $\sum_j\eps_j^2<\infty$ to $E\notin S_3$ in Theorem~\ref{thm:cantor}(a), can also be deduced from this lemma. See Remark~\ref{rem:L18} and Section~\ref{ss:cantornotS}. The scheme that leads from information on annihilating measures to $E\in S_3$ is that of \cite[4.5--4.7]{ABGHV95}, and the scheme of the construction in Theorem~\ref{thm:onesided}(c) is Bourgain's \cite[Section~5]{ABGHV95}. The completeness statement in Lemma~\ref{lem:akh} is an $L^1$ version of a theorem of Akhieser. Two consequences concern earlier work. First, the converse of the theorem of Vymenets quoted above is false: Example~\ref{ex:lac} is a countable closed set in $S_3$ with infinitely many points of porosity zero. (He writes: ``We do not know whether the converse is true'' \cite[p.~115; our translation]{Vy95a}.) Second, by Theorem~\ref{thm:onesided}(b) a proposition and two examples in \cite{Vy95a} are not correct as printed; Section~\ref{sec:corr} explains this and says what remains true. Bourgain's theorem is not affected.
+As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor}, the sufficiency of the condition in Theorem~\ref{thm:necessary}(a), Theorem~\ref{thm:necessary}(b),
+Corollary~\ref{cor:geom} and Theorem~\ref{thm:cantorU} are new.
+(We have not seen the thesis \cite{Vy94} of Vymenets, which is on the same subject.) The necessity of the condition in Theorem~\ref{thm:necessary}(a) is the case of two point masses of the known criterion for $S_3$ in terms of measures \cite[4.5 and 4.5.2]{ABGHV95}, \cite[Lemma~17]{Vy95a}; only its explicit form is new. The sufficiency says that in this criterion it is enough to consider two point masses, see Remark~\ref{rem:pairs}. The idea to compare two points of $E$ is taken from the proof of \cite[Lemma~18]{Vy95a}; there the two points are very close to each other, and the small gaps contribute uniformly little to both. Theorem~\ref{thm:necessary}(b), and the implication from $\sum_j\eps_j^2<\infty$ to $E\notin S_3$ in Theorem~\ref{thm:cantor}(a), can also be deduced from this lemma. See Remark~\ref{rem:L18} and Section~\ref{ss:cantornotS}. The scheme that leads from information on annihilating measures to $E\in S_3$ is that of \cite[4.5--4.7]{ABGHV95}, and the scheme of the construction in Theorem~\ref{thm:onesided}(c) is Bourgain's \cite[Section~5]{ABGHV95}. The completeness statement in Lemma~\ref{lem:akh} is an $L^1$ version of a theorem of Akhieser. Two consequences concern earlier work. First, the converse of the theorem of Vymenets quoted above is false: Example~\ref{ex:lac} is a countable closed set in $S_3$ with infinitely many points of porosity zero. (He writes: ``We do not know whether the converse is true'' \cite[p.~115; our translation]{Vy95a}.) Second, by Theorem~\ref{thm:onesided}(b) a proposition and two examples in \cite{Vy95a} are not correct as printed; Section~\ref{sec:corr} explains this and says what remains true. Bourgain's theorem is not affected.
 
-The main question stays open: \emph{no characterization of $U$ or of $S_3$ is known.} For $S_3$ only the null sets with a countably infinite $E_*$ are left: sets of positive length are not in $S_3$ (Lemma~\ref{lem:positive}), and Theorems~\ref{thm:finite} and~\ref{thm:necessary}(b) decide the other null sets. For $U$ we have no such reduction. In particular we cannot decide in general whether $E\in U$ for
+For $U$ the question stays open: \emph{no characterization of $U$ is known.} A null set in $U$ is not in $S_3$, and it is not a Beurling--Carleson set. These are two explicit metric conditions (for $S_3$ by Theorem~\ref{thm:necessary}(a)), but together they are not sufficient for $E\in U$, see Example~\ref{ex:neither}. In particular we cannot decide in general whether $E\in U$ for
 \begin{itemize}
 \item a given one-sided set as in Theorem~\ref{thm:onesided} for which the condition in (a) is not satisfied (the sizes of the gaps matter);
 \item sets for which $E''$ is infinite or contains bilateral limit points;
-\item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$ (they are not in $S_3$ by Theorem~\ref{thm:cantor}(a)).
+\item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$ and $\sum_kP_k=\infty$ that satisfy neither condition of Theorem~\ref{thm:cantorU} (they are not in $S_3$ by Theorem~\ref{thm:cantor}(a)). If $\eps_j=O(1/j)$, these are exactly the sets for which $kP_k$ is bounded and $\sum_kP_k=\infty$, for example $\eps_j=1/(j+1)$.
 \end{itemize}
+For $S_3$ the proof of Theorem~\ref{thm:necessary}(a) gives no explicit bound for the norms of the interpolating functions, see Remark~\ref{rem:pairs}.
 
 \subsection{Idea of the proofs}
 
@@ -169,8 +225,11 @@ For $u\in\Har$ let $\Phi=z(u_x-iu_y)$. This is a function in the disc algebra wi
 The number $M_E(x)$ measures how strongly $\Imm\Phi$ controls $\Ree\Phi(x)$: for $\Phi\in\J_E$ and $x\in E$ we have $|\Ree\Phi(x)|\le M_E(x)\sup|\Imm\Phi|/4\pi$. Where $M_E=\infty$ there is no such control. Near a compact set of such points we construct functions $\Phi\in\J_E$ with $|\Phi|\le C$ and $\Ree\Phi\ge1$ on this set that are small away from it. Here it is important to select a subfamily of the available arcs, so that $\Ree\Phi$ stays bounded (Lemma~\ref{lem:sel}). As a result, $\|r^*\lambda\|\ge c\,|\lambda|(E\setminus E_*)$ for all measures $\lambda$ on $E$ (Proposition~\ref{prop:lower}). So only the points of $E_*$ matter for the surjectivity of $r$, and Theorem~\ref{thm:finite} follows.
 
 If $E$ lies on one side of its only second order limit point $a$, then functions that are analytic in the complement of a small arc on the other side of $a$ and real on the rest of $\T$ have $\Imm\Phi=0$ in a neighbourhood of $E\setminus\{a\}$. Blaschke products of this kind lead to parts (a) and (b) of Theorem~\ref{thm:onesided}. For the sets in $U$ (Theorem~\ref{thm:onesided}(c) and Theorem~\ref{thm:cantor}(b)) we use the opposite effect: if the gaps near $b\in E$ are very small, then the integral over a neighbourhood of $b$ contributes almost nothing to $\Ree\Phi(b)$, and $\Ree\Phi(b)=0$ becomes a condition on $\Imm\Phi$ away from $b$. For Theorem~\ref{thm:onesided}(c) these conditions are combined by a completeness theorem for the functions $\cot((b_k-\theta)/2)$. For the Cantor sets they show that the part of $\Phi$ that comes from the gaps of the first $k$ steps is very small on most of the set that remains after $k$ steps, and then Jensen's inequality gives $\Phi=0$.
+For Theorem~\ref{thm:cantorU} we use this estimate a second time: the field of a small gap is a contour integral of the part of $\Phi$ that comes from the gaps of the same and of earlier steps, over a circle on which this part is already known to be small. So the fields of the small gaps are much smaller than their size alone would give, and this improves the estimate on the remaining set. It closes with an exponentially small bound.
 
 For Theorem~\ref{thm:necessary} we compare two points $x,y\in E_*$: for $\Phi\in\J_E$ we have $|\Ree\Phi(x)-\Ree\Phi(y)|\le D_E(x,y)\sup|\Imm\Phi|/4\pi$. If $r$ is onto, then for all $x\ne y$ the left side is $2$ for some $\Phi\in\J_E$ with $|\Phi|\le C$, where $C$ does not depend on $x$ and $y$. So the integrands of $M_E(x)$, $x\in E_*$, are uniformly separated in $L^1(\T)$, and since this space is separable, there are only countably many of them.
+
+For the converse in Theorem~\ref{thm:necessary}(a) we have to bound $\|\lambda\|$ by $C\|r^*\lambda\|$ for all measures $\lambda$ on $E_*$. If $\|r^*\lambda\|$ is small, then by duality $\lambda$ can be changed by a small measure such that the new measure $\sigma$ is almost invisible in the gaps: the field $\int\sin^{-2}((x-\theta)/2)\,d\sigma(x)$ is nearly $0$ there, in a weak sense. Since the integrands of $M_E(x)$ are uniformly separated, this field would be large if there were no cancellation. So we have to exclude that the contributions of different parts of $\sigma$ cancel each other in most of the gaps. Masses far from an arc $W$ in a gap can only cancel each other there if $\sigma$ changes its sign in the chain of the dyadic arcs that contain $W$, and the total effect of this is bounded by a small multiple of the variation of $\sigma$. Masses near $W$ cannot cancel each other on the whole arc $W$, by compactness and unique continuation. A more precise outline is given at the beginning of Section~\ref{sec:suff}. Corollary~\ref{cor:geom} follows by an elementary comparison of $D_E(x,y)$ with $N_E$.
 
 \section{Reformulation in the disc algebra}\label{sec:disc}
 
@@ -386,7 +445,7 @@ Let $E$ be a null set. Then $E\in S_3$ if and only if there is $\gamma<\infty$ s
 The operator $r$ is onto if and only if there is $\gamma'$ with $\|\lambda\|\le\gamma'\|r^*\lambda\|$ for \emph{all} real measures $\lambda$ on $E$ \cite[Theorem~4.13]{Ru91}. So we only have to deduce this from the condition in the corollary. Let $\lambda=\lambda_*+\lambda_1$, where $\lambda_*$ is the restriction of $\lambda$ to $E_*$. Then $\|\lambda_1\|\le c_0^{-1}\|r^*\lambda\|$ by Proposition~\ref{prop:lower}, and $\|\lambda_*\|\le\gamma\|r^*\lambda_*\|\le\gamma(\|r^*\lambda\|+\|\lambda_1\|)$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:finite}}
+\section{Proof of Theorem~\ref{thm:finite}}\label{sec:finite}
 
 Let $E_*=\{x_1,\dots,x_n\}$. If $n=0$, then $E\in S_3$ by Corollary~\ref{cor:only}. Let $n\ge1$. The measures $\lambda=\sum_jc_j\delta_{x_j}$ form a space of finite dimension, so by Corollary~\ref{cor:only} it is enough to show that $r^*\lambda=0$ implies $\lambda=0$. Let $r^*\lambda=0$ and let $\ell$ be a gap of $E$. For all real $v\in C^\infty(\T)$ with compact support in $\ell$ we have, by Lemma~\ref{lem:reform}(c),
 \[
@@ -637,6 +696,8 @@ Let $b_k=2^{-k}$, $k\ge1$, and $\zeta_j=1$ for all $j$. Then $E$ is a countable 
 
 \begin{example}\label{ex:neither}
 Let $\{b_k:k\ge1\}$ consist of the numbers $2^{-i}$ and $2^{-i}(1-\frac1{8i})$, $i\ge1$, and let $\zeta_j=1/(j+1)$. Then $\sum_kb_k^{1/2}<\infty$, so $E\notin U$ by Theorem~\ref{thm:onesided}(a). As $\sup_kb_{k+1}/b_k=1$ and $\zeta_j\to0$, Section~\ref{ss:notS} shows that $E\notin S_3$. By \eqref{eq:BCsum} $E$ is a Beurling--Carleson set. So there are countable Beurling--Carleson sets outside $U\cup S_3$.
+
+Now let $\zeta_j=\exp(-1/d_j)$ for $j\ge1$ instead. As before, $E\notin U\cup S_3$. Every gap $\ell\subset(b_{j+1},b_j)$ has length at most $\zeta_j$, so these gaps contribute at least $d_j\log(1/\zeta_j)=1$ to the sum $\sum_\ell|\ell|\log(1/|\ell|)$, and $E$ is not a Beurling--Carleson set. So a null set that is neither in $S_3$ nor a Beurling--Carleson set need not be in $U$.
 \end{example}
 
 \begin{remark}\label{rem:twosided}
@@ -750,11 +811,13 @@ Let $\eps_j=1/(2(j+1)\log(j+1))$. Then $\sum_j\eps_j=\infty$, so $P_k\to0$; more
 Let $\eps_j=1/(2\sqrt i)$ if $j=4^i$ with $i\ge1$, and $\eps_j=2^{-j}$ for all other $j$. Then $\sum_j\eps_j^2=\infty$, so $E\in S_3$ by Theorem~\ref{thm:cantor}(a). This does not follow from the earlier results in Section~\ref{ss:known}, and also $E\notin U$ does not follow from them: $E$ is uncountable; there is $c>0$ with $P_k\ge c\exp(-c^{-1}(\log(k+1))^{1/2})$, so $\sum_kP_k=\infty$, and $E$ is not a Beurling--Carleson set; and $E$ is not porous, because it has porosity $0$ at some points. To see the last claim, let $x\in E$ be a point with an alternating address as the point $b$ in Step 1 above. By \eqref{eq:twelve} there is $j_0$ such that $\dist(x,\partial I_j(x))\ge L_j/12$ for $j\ge j_0$. Let $L_{j+1}/12\le s<L_j/12$, $j\ge j_0$. Then $\{\theta:|\theta-x|<s\}\subset I_j(x)$, and an arc in $I_j(x)\setminus E$ has length at most $L_j\max_{i>j}\eps_i$, which is at most $Cs\max_{i>j}\eps_i$.
 \end{example}
 
-\section{A necessary condition for \texorpdfstring{$S_3$}{S3}}\label{sec:necessary}
+\section{Proof of Theorem~\ref{thm:necessary}: necessity}\label{sec:necessary}
 
-\subsection{Proof of Theorem~\ref{thm:necessary}}
+\subsection{Pairs of points}
 
-For a null set $E$ and $x\in E$ let $f_x(\theta)=\dist(\theta,E)\sin^{-2}((x-\theta)/2)$. Then $x\in E_*$ if and only if $f_x\in L^1(\T)$, and $D_E(x,y)=\|f_x-f_y\|_{L^1(\T)}$ for $x,y\in E_*$.
+For $x\in E$ let $f_x(\theta)=\dist(\theta,E)\sin^{-2}((x-\theta)/2)$. Let $E$ be a null set. Then $x\in E_*$ if and only if $f_x\in L^1(\T)$, and $D_E(x,y)=\|f_x-f_y\|_{L^1(\T)}$ for $x,y\in E_*$ with $x\ne y$. We have $D_E(x,y)>0$ for all $x\ne y$ in $E$, because the kernels $\sin^{-2}((x-\theta)/2)$ and $\sin^{-2}((y-\theta)/2)$ are equal for only two values of $\theta$, the midpoints of the two arcs between $x$ and $y$.
+
+\emph{If $x\in E\setminus E_*$, then $D_E(x,y)=\infty$ for all $y\in E$ with $y\ne x$.} Indeed, let $r=|x-y|/2$. The function $f_x$ is bounded on $\{|\theta-x|\ge r\}$, so its integral over $\{|\theta-x|<r\}$ is infinite. On this set $|\theta-y|\ge r$, so $f_y$ is bounded there. Hence the condition in Theorem~\ref{thm:necessary}(a) is a condition on the pairs of points of $E_*$.
 
 \begin{lemma}\label{lem:two}
 Let $E$ be a null set, $\Phi\in\J_E$, $g=\Imm\Phi|_\T$ and $x,y\in E_*$. Then
@@ -775,20 +838,24 @@ where $\ell$ runs through all gaps of $E$ and $c_\ell$ is the midpoint of $\ell$
 Let $r\to1$. We have $q_r'(s)\to-\frac12\sin^{-2}(s/2)$ for $0<|s|\le\pi$, so $\dist(t,E)\,|k_r'(t)|\to\frac12|f_x(t)-f_y(t)|$ for $t\ne x,y$. By \eqref{eq:qr} $\dist(t,E)\,|k_r'(t)|\le\frac12(f_x(t)+f_y(t))$, and the right side is integrable because $x,y\in E_*$. By dominated convergence $2\pi|\Ree\Phi(x)-\Ree\Phi(y)|\le\frac12\max|g|\,\|f_x-f_y\|_{L^1(\T)}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:necessary}]
-(a) Let $E\in S_3$. By the open mapping theorem there is $C$ such that every $h\in C(E)$ with $|h|\le1$ is $\Ree\Phi|_E$ for some $\Phi\in\J_E$ with $\|\Phi\|\le C$. For $x,y\in E_*$ with $x\ne y$ take $h$ with $h(x)=1$ and $h(y)=-1$. Then $2\le CD_E(x,y)/4\pi$ by Lemma~\ref{lem:two}. So (a) holds with $c=8\pi/C$.
+\begin{proof}[Proof of the necessity in Theorem~\ref{thm:necessary}(a), and of \textup{(b)}]
+(a) Let $E\in S_3$. Then $|E|=0$ by Lemma~\ref{lem:positive}. By the open mapping theorem there is $C$ such that every $h\in C(E)$ with $|h|\le1$ is $\Ree\Phi|_E$ for some $\Phi\in\J_E$ with $\|\Phi\|\le C$. For $x,y\in E_*$ with $x\ne y$ take $h$ with $h(x)=1$ and $h(y)=-1$. Then $2\le CD_E(x,y)/4\pi$ by Lemma~\ref{lem:two}. So the condition in (a) holds with $c=8\pi/C$. That it is sufficient is proved in Section~\ref{sec:suff}.
 
-(b) Let $E\in S_3$, and let $c$ be the constant in (a). The open balls in $L^1(\T)$ with radius $c/2$ and centres $f_x$, $x\in E_*$, are pairwise disjoint. Since $L^1(\T)$ is separable, there are at most countably many of them. So $E_*$ is countable.
+(b) Let $|E|=0$ and $E\in S_3$, and let $c$ be the constant in (a). The open balls in $L^1(\T)$ with radius $c/2$ and centres $f_x$, $x\in E_*$, are pairwise disjoint. Since $L^1(\T)$ is separable, there are at most countably many of them. So $E_*$ is countable.
 \end{proof}
 
+\begin{remark}\label{rem:length}
+In Theorem~\ref{thm:necessary}(a) the condition $|E|=0$ could be omitted, because it follows from the condition on $D_E$. Indeed, let $|E|>0$. By \eqref{eq:elem} we have $\int_E\sin^{-2}((x-\theta)/2)\,dx\le2\pi^2/\dist(\theta,E)$ for $\theta\in\T\setminus E$, so $\int_E\int_\T f_x\,d\theta\,dx\le4\pi^3$. Hence $f_x\in L^1(\T)$ for almost all $x\in E$, and, as in the proof of (b), the distances $D_E(x,y)$ of these uncountably many functions are not bounded below by a positive constant.
+\end{remark}
+
 \begin{remark}\label{rem:L18}
-Theorem~\ref{thm:necessary}(a) is a special case of a known condition. Let $\mu$, $\nu$ be real measures on $\T$ with $\int_\T\Ree\Phi\,d\mu+\int_\T\Imm\Phi\,d\nu=0$ for all $\Phi\in\J_E$, let $\mu_s$ be the singular part of $\mu$, and let $\mu_a$, $\nu_a$ be the absolutely continuous parts. If $E\in S_3$, then $\|\mu_s\|\le\gamma(\|\mu_a\|+\|\nu_a\|)$ with a constant $\gamma$ that depends only on $E$ \cite[4.5.2]{ABGHV95}, \cite[Lemma~17, p.~116]{Vy95a}. By the proof of Lemma~\ref{lem:two} we can take $\mu=\delta_x-\delta_y$ and $d\nu=(k-p)\,d\theta/2\pi$, where $k=\kappa_x-\kappa_y$ and $p$ is constant on each gap, with the value of $k$ at the midpoint (compare \cite[Lemma~19, p.~122]{Vy95a}). As $\|\nu\|\le D_E(x,y)/4\pi$, this gives (a).
+The necessity in Theorem~\ref{thm:necessary}(a) is a special case of a known criterion. Let $E$ be a null set. Let $\mu$, $\nu$ be real measures on $\T$ with $\int_\T\Ree\Phi\,d\mu+\int_\T\Imm\Phi\,d\nu=0$ for all $\Phi\in\J_E$, let $\mu_s$ be the singular part of $\mu$, and let $\mu_a$, $\nu_a$ be the absolutely continuous parts. Then $E\in S_3$ if and only if $\|\mu_s\|\le\gamma(\|\mu_a\|+\|\nu_a\|)$ for all such $\mu$ and $\nu$, with a constant $\gamma$ that depends only on $E$ \cite[4.5 and 4.5.2]{ABGHV95}; for the necessity see also \cite[Lemma~17, p.~116]{Vy95a}. By the proof of Lemma~\ref{lem:two} we can take $\mu=\delta_x-\delta_y$ and $d\nu=(k-p)\,d\theta/2\pi$, where $k=\kappa_x-\kappa_y$ and $p$ is constant on each gap, with the value of $k$ at the midpoint (compare \cite[Lemma~19, p.~122]{Vy95a}). As $\|\nu\|\le D_E(x,y)/4\pi$, this gives the necessity in (a).
 
 Vymenets proved in this way that $E\notin S_3$ if there are pairwise different points $x_n\in E$, $n\ge1$, for which the functions $F_{x_n}^E$ are in $L^1(\T)$ and uniformly integrable \cite[Lemma~18, p.~119]{Vy95a}: he compares two points $x_n$ that are very close to each other and to which the small gaps contribute uniformly little. Theorem~\ref{thm:necessary}(b) can also be deduced from this lemma. Let $E_*$ be uncountable. By Remark~\ref{rem:Vy} $F_x^E\in L^1(\T)$ for all $x\in E_*$. Since $L^1(\T)$ is separable, there are pairwise different points $x_n\in E_*$ for which the functions $F_{x_n}^E$ converge in $L^1(\T)$, and then these functions are uniformly integrable.
 
 Conversely, the lemma of Vymenets follows from Theorem~\ref{thm:necessary}(a). We may assume that $x_n\to x_0$. For $x\in E$ the function $\sin^{-2}((x-\theta)/2)$ is convex on each gap $\ell$ of $E$, so $f_x\le\frac12\int_\ell\sin^{-2}((x-t)/2)\,dt=2F_x^E$ on $\ell$. Hence the functions $f_{x_n}$ are uniformly integrable, too. By Vitali's theorem $f_{x_n}\to f_{x_0}$ in $L^1(\T)$, that is, $D_E(x_n,x_0)\to0$.
 
-There are sets to which Theorem~\ref{thm:necessary}(a) applies, but not the lemma. Let $E$ be a set as in Section~\ref{ss:notS}. Then $E_*=\{b_k:k\ge1\}$, and $F_{b_k}^E\to\infty$ as $k\to\infty$ on the gap $(c,2\pi)$, because $0$ is an end point of this gap. But $D_E(b,b^*)\to0$ for the pairs $b,b^*$ in Section~\ref{ss:notS}. Indeed, the integrals of $f_b$ and $f_{b^*}$ over $G_1$ tend to $0$ by \eqref{eq:zeta2}, and on $G_2$ we have $\dist(\theta,E)\le\tau(\theta)$, so $|f_b-f_{b^*}|\le\pi^3d/\tau^2$ and $\int_{G_2}|f_b-f_{b^*}|\,d\theta\le2\pi^3/i$.
+There are sets for which Theorem~\ref{thm:necessary}(a) gives $E\notin S_3$, but the lemma does not. Let $E$ be a set as in Section~\ref{ss:notS}. Then $E_*=\{b_k:k\ge1\}$, and $F_{b_k}^E\to\infty$ as $k\to\infty$ on the gap $(c,2\pi)$, because $0$ is an end point of this gap. But $D_E(b,b^*)\to0$ for the pairs $b,b^*$ in Section~\ref{ss:notS}. Indeed, the integrals of $f_b$ and $f_{b^*}$ over $G_1$ tend to $0$ by \eqref{eq:zeta2}, and on $G_2$ we have $\dist(\theta,E)\le\tau(\theta)$, so $|f_b-f_{b^*}|\le\pi^3d/\tau^2$ and $\int_{G_2}|f_b-f_{b^*}|\,d\theta\le2\pi^3/i$.
 \end{remark}
 
 \subsection{Symmetric Cantor sets: the second half of Theorem~\ref{thm:cantor}(a)}\label{ss:cantornotS}
@@ -817,6 +884,908 @@ This completes the proof of Theorem~\ref{thm:cantor}. The estimates in the last 
 \begin{example}\label{ex:perfect}
 Let $\eps_j=2/(j+2)$. Then $P_k=2/((k+1)(k+2))$, so $\sum_kP_k<\infty$ and $E$ is a Beurling--Carleson set by Section~\ref{ss:BC}. Hence $E\notin U$. As $\sum_j\eps_j^2<\infty$, we also have $E\notin S_3$. So there are also perfect Beurling--Carleson sets outside $U\cup S_3$.
 \end{example}
+
+
+\section{Proof of Theorem~\ref{thm:necessary}(a): sufficiency}\label{sec:suff}
+
+In this section we complete the proof of Theorem~\ref{thm:necessary}. Let $E$ be a null set with
+\[
+\Delta:=\inf\{D_E(x,y):x,y\in E,\ x\ne y\}>0\qquad(\inf\emptyset=\infty).
+\]
+We show that $E\in S_3$. If $E_*=\emptyset$, this is a case of Theorem~\ref{thm:finite}. So from now on let $E_*\ne\emptyset$.
+
+\emph{Conventions.} $C$ and $c$ are positive absolute constants that may change from line to line, and $C(A,\dots)$ depends only on the parameters shown. We write $s\asymp t$ if $cs\le t\le Cs$. For a measure $\tau$ let $|\tau|$ be its variation and $\|\tau\|=|\tau|(\T)$. For real $t$ let $t^\pm=\max(\pm t,0)$.
+
+\emph{Outline.} If $\|r^*\lambda\|$ is small for a measure $\lambda$ on $E_*$, then by duality there are small measures $\mu,\nu$ such that $\sigma=\lambda-\mu$ is almost invisible on every Whitney arc $W$: the integral $\int\Ree\Phi_v\,d\sigma$ is equal to $\int v'\,d\nu$ if $\supp v\subset W$. Let $V(W)$ be the size that the ``field'' of $\sigma$ would have on $W$ without any cancellation. On the one hand, $\Delta>0$ implies that $\sum_W|W|^2V(W)$ is at least a constant times $\|\lambda\|-\|\mu\|$ (Lemma~\ref{lem:lowerX}). On the other hand, $\sum_W|W|^2V(W)\le t\|\sigma\|+C(t)(\|\mu\|+\|\nu\|)$ for every $t>0$. For this we have to exclude that the contributions of different parts of $\sigma$ to the field cancel each other on many arcs. If only masses take part that are far from $W$, then $\sigma$ changes its sign in the chain of dyadic arcs that contain $W$, and this is paid by the variation of $\sigma$ (Lemma~\ref{lem:light}). If near masses take part, then the field cannot be small on the whole arc $W$, by compactness and unique continuation (Lemma~\ref{lem:compact}).
+
+\subsection{Reduction and duality}\label{ss:dual}
+
+Let $f_x$ be as in Section~\ref{sec:necessary}. The functions $f_x$, $x\in E_*$, have mutual distances at least $\Delta$ in the separable space $L^1(\T)$, so $E_*$ is countable. By Corollary~\ref{cor:only} and approximation in norm it is enough to find $\gamma<\infty$ such that
+\begin{equation}\label{eq:goal}
+\|\lambda\|\le\gamma\,\|r^*\lambda\|
+\end{equation}
+for all real measures $\lambda\ne0$ with a finite support $B\subset E_*$. Fix such a $\lambda$. For $\Phi\in\J_E$ we have $|\int_E\Ree\Phi\,d\lambda|\le\|r^*\lambda\|\,\|\Phi\|\le\sqrt2\,\|r^*\lambda\|\max(\max_\T|\Ree\Phi|,\max_\T|\Imm\Phi|)$. By the Hahn--Banach theorem there are real measures $\mu,\nu$ on $\T$ with
+\begin{equation}\label{eq:hb}
+\int_E\Ree\Phi\,d\lambda=\int_\T\Ree\Phi\,d\mu+\int_\T\Imm\Phi\,d\nu\quad(\Phi\in\J_E),\qquad\|\mu\|+\|\nu\|\le\sqrt2\,\|r^*\lambda\|.
+\end{equation}
+If $\|\mu\|>\|\lambda\|$, then \eqref{eq:goal} holds with $\gamma=\sqrt2$. So let $\|\mu\|\le\|\lambda\|$, and let
+\[
+\sigma=\lambda-\mu,\qquad\|\sigma\|\le2\|\lambda\|.
+\]
+For real $v\in C^\infty(\T)$ let $R_v=-\widetilde{(v')}$. If $\supp v\cap E=\emptyset$, then $\Phi_v\in\J_E$, $\Ree\Phi_v=R_v$ and $\Imm\Phi_v=v'$ on $\T$ by Lemma~\ref{lem:reform}(c), so
+\begin{equation}\label{eq:inv}
+\int_\T R_v\,d\sigma=\int_\T v'\,d\nu .
+\end{equation}
+
+\subsection{Whitney arcs and kernels}\label{ss:kernels}
+
+Let $\kappa_x'=\partial_\theta\kappa_x$, so $f_x=2\dist(\cdot,E)\kappa_x'$. For $x\in\T$ let
+\[
+h(x)=\int_\T\dist(\theta,E)\big(\kappa_x'(\theta)-\tfrac12\big)\,d\theta=\frac12\int_\T\dist(\theta,E)\cot^2((x-\theta)/2)\,d\theta\in(0,\infty].
+\]
+By Fatou's lemma $h$ is lower semicontinuous, and $h<\infty$ on $E_*$. So $m_E:=\min_\T h\in(0,\infty)$. Let
+\[
+\delta=\min(\Delta/8,\,m_E/4).
+\]
+As $B$ is finite and $f_b\in L^1(\T)$ for $b\in B$, there is a finite family $\mathcal F\subset\Wh(E)$ such that with $G=\bigcup_{W\in\mathcal F}W$
+\begin{equation}\label{eq:G}
+\frac12\int_G|f_b-f_{b'}|\,d\theta\ge2\delta\quad(b,b'\in B,\ b\ne b'),\qquad\int_G\dist(\theta,E)\big(\kappa_b'(\theta)-\tfrac12\big)\,d\theta\ge2\delta\quad(b\in B).
+\end{equation}
+The constants below do not depend on $\mathcal F$ and $B$. For $\theta\in W\in\Wh(E)$ we have $|W|\le\dist(\theta,E)\le2|W|$. Let $\theta_W$ be the centre of $W$ and $c_Q$ the centre of an arc $Q$ (we regard $\T$ as an arc of length $2\pi$; its centre $c_\T$ is chosen below). Let
+\[
+d_W(x)=|W|+|x-\theta_W|,\qquad d(Q,W)=|W|+|Q|+|c_Q-\theta_W|,\qquad m(Q)=|Q|\sum_{W\in\mathcal F}|W|^2d(Q,W)^{-3}.
+\]
+For $\theta\in W$ we have $d(Q,W)\ge|Q|+|\theta-c_Q|$. As $|W|\le d(Q,W)$, it follows that
+\begin{equation}\label{eq:mQ}
+m(Q)\le|Q|\sum_{W\in\mathcal F}|W|\,d(Q,W)^{-2}\le|Q|\int_\T(|Q|+|\theta-c_Q|)^{-2}\,d\theta\le2 .
+\end{equation}
+
+\begin{lemma}\label{lem:kW}
+For each $W\in\mathcal F$ there is a continuous function $k_W:\T\to(0,\infty)$ such that
+\begin{enumerate}
+\item[(a)] $k_W(x)\asymp d_W(x)^{-2}$ for $x\in\T$;
+\item[(b)] if $I$ is an arc, $|I|\le\pi$, and $d_W\ge t>0$ on $I$, then $|k_W(x)-k_W(y)|\le Ct^{-3}|I|$ for $x,y\in I$;
+\item[(c)] $|W|^2\,|\int_\T k_W\,d\sigma|\le C(|\nu|(W)+|\mu|(W))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $\rho(x,W)\le d_W(x)\le\frac32\rho(x,W)$. Let $v_W$ and $R_W=R_{v_W}$ be as in Lemma~\ref{lem:test}. By this lemma, its proof and \eqref{eq:parts}, $R_W\asymp|W|^2d_W^{-2}$ and $|R_W'|\le C|W|^2d_W^{-3}$ on $\T\setminus W$. Let $k_W=|W|^{-2}R_W$ on $\T\setminus W$, and let $k_W$ be affine on $\cl W$. As $|W|\le d_W\le\frac32|W|$ on $\cl W$, we get (a) and $|k_W'|\le Cd_W^{-3}$ except at the end points of $W$, and hence (b). By \eqref{eq:inv} $|\int R_W\,d\sigma|=|\int v_W'\,d\nu|\le A_1|\nu|(W)$. The measure $\lambda$ is carried by $E$, so $|\sigma|(W)=|\mu|(W)$. On $W$ we have $|R_W|\le A_1$ and $|W|^2k_W\le C$. So
+\[
+\Big||W|^2\int_\T k_W\,d\sigma-\int_\T R_W\,d\sigma\Big|=\Big|\int_W(|W|^2k_W-R_W)\,d\sigma\Big|\le C|\mu|(W),
+\]
+and (c) follows.
+\end{proof}
+
+\subsection{Dyadic arcs}\label{ss:dyadic}
+
+For $\omega\in[0,2\pi)$ and $j\ge0$ let $\mathcal Q_j=\mathcal Q_j(\omega)$ be the set of the $2^j$ arcs $[\omega+2\pi k2^{-j},\omega+2\pi(k+1)2^{-j})$, $0\le k<2^j$, and $\mathcal Q=\bigcup_j\mathcal Q_j$. So $\mathcal Q_0=\{\T\}$, and we take $c_\T=\omega+\pi$. The letters $Q,Q',Q^*,R,R'$ denote elements of $\mathcal Q$. For $Q\in\mathcal Q_j$ let $\operatorname{gen}(Q)=j$. For $i\le\operatorname{gen}(Q)$ let $Q^{(i)}\supset Q$ be the arc of generation $\operatorname{gen}(Q)-i$ that contains $Q$, and let $Q^{(i)}=\T$ for $i>\operatorname{gen}(Q)$. Let
+\[
+X=\sum_{Q\in\mathcal Q}m(Q)\,|\sigma(Q)| .
+\]
+This is finite, because $m(Q)\le|Q|\sum_{W\in\mathcal F}|W|^{-1}$. For $i\ge1$ let
+\[
+\operatorname{Ca}_i(Q^*)=\sum_{Q\subset Q^*,\ \operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i}|\sigma(Q)|\;-\;|\sigma(Q^*)|\ \ge0 .
+\]
+
+\begin{lemma}\label{lem:tele}
+For $i\ge1$ we have $\sum_{Q^*}\operatorname{Ca}_i(Q^*)\le i\|\sigma\|$ and $\sum_{\operatorname{gen}(Q)\ge i}m(Q^{(i)})|\sigma(Q)|\le X+2i\|\sigma\|$.
+\end{lemma}
+
+\begin{proof}
+Let $S_j=\sum_{Q\in\mathcal Q_j}|\sigma(Q)|\le\|\sigma\|$. The sum of $\operatorname{Ca}_i(Q^*)$ over $\operatorname{gen}(Q^*)\le n$ is $\sum_{j\le n}(S_{j+i}-S_j)\le\sum_{n<j\le n+i}S_j\le i\|\sigma\|$. The second sum is $\sum_{Q^*}m(Q^*)(|\sigma(Q^*)|+\operatorname{Ca}_i(Q^*))$. Use \eqref{eq:mQ}.
+\end{proof}
+
+\begin{lemma}\label{lem:rep}
+For every $\omega$ and $W\in\mathcal F$ there are numbers $a_Q(W)\asymp|Q|\,d(Q,W)^{-3}$, $Q\in\mathcal Q$, with $k_W(x)=\sum_{Q\ni x}a_Q(W)$ for all $x\in\T$. Hence $\int_\T k_W\,d\sigma=\sum_Qa_Q(W)\sigma(Q)$.
+\end{lemma}
+
+\begin{proof}
+Let $q_Q=|Q|\,d(Q,W)^{-3}$. If $x\in Q$, then $|x-c_Q|\le|Q|/2$, so $d(Q,W)\ge\max(|Q|,d_W(x))$ and $q_Q\le\min(|Q|\,d_W(x)^{-3},|Q|^{-2})$. Therefore $\sum_{Q\ni x}q_Q\le Cd_W(x)^{-2}$, and there is an absolute constant $c_1>0$ such that
+\[
+f(x):=k_W(x)-c_1\sum_{Q\ni x}q_Q\ge\tfrac12k_W(x)>0 .
+\]
+Let $\iota_Q=\inf_Qf$, $a_\T=c_1q_\T+\iota_\T$ and $a_Q=c_1q_Q+(\iota_Q-\iota_{Q^{(1)}})$ for $Q\ne\T$. Since $\iota_Q\ge\iota_{Q^{(1)}}\ge0$, we have $a_Q\ge c_1q_Q$. For the upper bound suppose first that $d(Q,W)\le8|Q|$. As $Q$ contains a point $x$ with $|x-\theta_W|\ge|Q|/4$, we have $\iota_Q\le k_W(x)\le C|Q|^{-2}\le Cq_Q$. Now let $d:=d(Q,W)>8|Q|$. Since $d(\T,W)<4\pi$, we have $Q\ne\T$, and $|Q|<d/8<\pi/2$. For $x\in Q^{(1)}$ we have $|x-c_Q|\le\frac32|Q|$, so $d\le d_W(x)+\frac52|Q|$ and $d_W(x)\ge d/2$. By Lemma~\ref{lem:kW}(b) the oscillation of $k_W$ on $Q^{(1)}$ is at most $Cq_Q$. The arcs $Q'\supset Q^{(1)}$ contribute the same number to $\sum_{Q'\ni x}q_{Q'}$ for all $x\in Q^{(1)}$, and the smaller arcs contribute at most $\sum_{l\ge0}2^{-l}|Q|(d/2)^{-3}=16q_Q$. So the oscillation of $f$ on $Q^{(1)}$ is at most $Cq_Q$, and $\iota_Q-\iota_{Q^{(1)}}\le Cq_Q$.
+
+Let $x\in Q_n\in\mathcal Q_n$ for $n\ge0$. Then $\sum_{j\le n}a_{Q_j}=c_1\sum_{j\le n}q_{Q_j}+\iota_{Q_n}$. For large $n$ the second case applies to $Q_n$, so $|\iota_{Q_n}-f(x)|\le Cq_{Q_n}\to0$. In the limit $\sum_{Q\ni x}a_Q=k_W(x)$. The last statement follows by Fubini's theorem, since $\sum_Qa_Q|\sigma|(Q)=\int k_W\,d|\sigma|<\infty$.
+\end{proof}
+
+For $W\in\mathcal F$ let $V(W)=\sum_Qa_Q(W)|\sigma(Q)|$. By Lemma~\ref{lem:rep}
+\begin{equation}\label{eq:VX}
+cX\le\sum_{W\in\mathcal F}|W|^2V(W)\le CX .
+\end{equation}
+
+\begin{lemma}\label{lem:lowerX}
+For every $\omega$ we have $\|\lambda\|\le\|\mu\|+C\delta^{-1}X$.
+\end{lemma}
+
+\begin{proof}
+Let $\varkappa(t)=\frac12\sin^{-2}(t/2)$ for $0<t\le\pi$. This function is decreasing, $\varkappa(\pi)=\frac12$, and $|\varkappa'(t)|\le Ct^{-3}$. For $\theta\in G$ let $t_Q(\theta)=\max(|c_Q-\theta|,\dist(\theta,E),\min(|Q|,\pi))$ and
+\[
+K_Q(\theta)=\dist(\theta,E)\,\varkappa(t_Q(\theta)),\qquad K_x(\theta)=\dist(\theta,E)\,\varkappa\big(\max(|x-\theta|,\dist(\theta,E))\big)\quad(x\in\T).
+\]
+These functions are in $L^1(G)$, whose norm is denoted by $\|\cdot\|$. For $b\in B$ we have $|b-\theta|\ge\dist(\theta,E)$, so $K_b=\frac12f_b$ on $G$. Moreover $t_\T=\pi$ and $K_\T=\frac12\dist(\cdot,E)$. By \eqref{eq:G} the distance between two different points $K_b,K_{b'}$, and between $K_b$ and $K_\T$, is at least $2\delta$. For $u\in L^1(G)$ let
+\[
+\mathcal U(u)=\sum_{b\in B}\sgn(\lambda(\{b\}))\,\big(1-\|u-K_b\|/\delta\big)^+ .
+\]
+At most one term is not $0$. So $|\mathcal U|\le1$, $\mathcal U(K_b)=\sgn\lambda(\{b\})$, $\mathcal U(K_\T)=0$. Also $\mathcal U$ is Lipschitz with constant $1/\delta$. This is clear for two points in the same ball $\{\|u-K_b\|<\delta\}$, or if one of them is in no such ball. For $u,u'$ in the balls around $K_b$ and $K_{b'}$, $b\ne b'$, we have $|\mathcal U(u)-\mathcal U(u')|\le2-(\|u-K_b\|+\|u'-K_{b'}\|)/\delta\le2-(2\delta-\|u-u'\|)/\delta=\|u-u'\|/\delta$.
+
+Since $\dist(G,E)>0$, we have $\mathcal U(K_Q)-\mathcal U(K_x)\to0$ for $x\in Q$, $|Q|\to0$, uniformly in $x$. So summation by parts over the generations gives
+\[
+\int_\T\mathcal U(K_x)\,d\sigma(x)=\mathcal U(K_\T)\sigma(\T)+\sum_{Q\ne\T}\big(\mathcal U(K_Q)-\mathcal U(K_{Q^{(1)}})\big)\sigma(Q),\qquad\mathcal U(K_\T)=0 .
+\]
+Let $Q\ne\T$. Then $|t_Q-t_{Q^{(1)}}|\le|Q|$ and $t_{Q^{(1)}}\ge\frac12t_Q$; the latter is clear if $t_Q$ is equal to $\dist(\theta,E)$ or $|Q|$, and if $t_Q=|c_Q-\theta|\ge|Q|$, then $t_{Q^{(1)}}\ge|c_{Q^{(1)}}-\theta|\ge t_Q-\frac12|Q|$. For $\theta\in W$ we have $t_Q\ge\frac13(|c_Q-\theta|+\dist(\theta,E)+|Q|)\ge\frac16d(Q,W)$. So $|K_Q-K_{Q^{(1)}}|\le C|W|\,|Q|\,d(Q,W)^{-3}$ on $W$, and hence $|\mathcal U(K_Q)-\mathcal U(K_{Q^{(1)}})|\le\delta^{-1}\|K_Q-K_{Q^{(1)}}\|\le C\delta^{-1}m(Q)$. Therefore $|\int\mathcal U(K_x)\,d\sigma(x)|\le C\delta^{-1}X$. On the other hand this integral is at least $\int\mathcal U(K_x)\,d\lambda(x)-\|\mu\|=\|\lambda\|-\|\mu\|$.
+\end{proof}
+
+\subsection{Choice of \texorpdfstring{$\omega$}{omega}}\label{ss:grid}
+
+Let $a,i_0\ge1$ and $i_1\ge2$ be integers, $A=2^a$ and $\eta=2^{-i_1}$. Let $\mathcal B$ be the set of all $Q$ with $Q^{(i_0)}\ne\T$ and $\dist(c_Q,\partial Q^{(i_0)})\le A|Q|$, and let
+\[
+Y=\sum_{Q\in\mathcal B}m(Q)|\sigma(Q)|,\qquad Z=\sum_{Q\ne\T}m(Q)\,e(Q),\qquad e(Q)=\sum_{Q'}\frac{|Q'|}{\eta|Q|}\,|\sigma(Q')|,
+\]
+where the last sum is over all $Q'\subset Q$ with $|Q'|\le2\eta|Q|$ and $\dist(c_{Q'},\partial Q)\le2\eta|Q|$.
+
+\begin{lemma}\label{lem:omega}
+There is $\omega\in[0,2\pi)$ such that $Y\le CA2^{-i_0}(X+\|\sigma\|)$ and $Z\le Ci_1\eta(X+\|\sigma\|)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbf E$ denote the mean value over $\omega\in[0,2\pi)$. The sums $X,Y,Z$ are bounded Borel functions of $\omega$. Fix $j$ and write $\omega=\omega_0+2\pi l2^{-j}$ with $0\le\omega_0<2\pi2^{-j}$ and $0\le l<2^j$. The set $\mathcal Q_j$ depends only on $\omega_0$. For $i\le j$ and $Q\in\mathcal Q_j$ let the \emph{position} of $Q$ in $Q^{(i)}$ be the number $k\in\{0,\dots,2^i-1\}$ of arcs of $\mathcal Q_j$ in $Q^{(i)}$ that lie before $Q$. For fixed $\omega_0$ and $Q\in\mathcal Q_j$ each position occurs for the same number of values $l$. So for each function $F\ge0$ of arcs and each set $\mathcal K$ of positions
+\begin{equation}\label{eq:pos}
+\mathbf E\sum F(Q)=2^{-i}\,\#\mathcal K\;\mathbf E\sum_{Q\in\mathcal Q_j}F(Q),
+\end{equation}
+where the sum on the left is over all $Q\in\mathcal Q_j$ whose position in $Q^{(i)}$ is in $\mathcal K$. If $Q$ has the position $k$ in $Q^{(i)}\ne\T$, then $\dist(c_Q,\partial Q^{(i)})=\min(k+\frac12,2^i-k-\frac12)|Q|$.
+
+At most $2A$ positions in $Q^{(i_0)}$ give $\dist(c_Q,\partial Q^{(i_0)})\le A|Q|$. By \eqref{eq:pos}, summed over $j$, $\mathbf EY\le2A2^{-i_0}\,\mathbf EX$. Next, $Z=\sum_{Q'}|\sigma(Q')|\sum_i(2^{-i}/\eta)\,m(Q'^{(i)})$, where the inner sum is over those $i$ with $Q'^{(i)}\ne\T$, $2^{-i}\le2\eta$ and $\dist(c_{Q'},\partial Q'^{(i)})\le2\eta2^i|Q'|$. For given $i$ with $2\eta2^i\ge1$ the last condition holds for at most $8\eta2^i$ positions. As $|c_{Q'}-c_{Q'^{(i)}}|\le2^i|Q'|/2$, the number $m(Q'^{(i)})$ is comparable to $2^i|Q'|\sum_W|W|^2(|W|+2^i|Q'|+|c_{Q'}-\theta_W|)^{-3}$, which depends only on $i$ and the arc $Q'$. So \eqref{eq:pos} and Lemma~\ref{lem:tele} give
+\[
+\mathbf EZ\le C\sum_{i\ge i_1-1}\frac{2^{-i}}\eta\,8\eta\,\mathbf E\sum_{\operatorname{gen}(Q')\ge i}m(Q'^{(i)})|\sigma(Q')|\le C\sum_{i\ge i_1-1}2^{-i}\,\mathbf E(X+2i\|\sigma\|)\le Ci_1\eta\,\mathbf E(X+\|\sigma\|).
+\]
+Hence $\mathbf E[Y/(A2^{-i_0})+Z/(i_1\eta)]\le C\,\mathbf E(X+\|\sigma\|)$, and there is $\omega$ for which this inequality holds without $\mathbf E$.
+\end{proof}
+
+From now on $\omega$ is as in Lemma~\ref{lem:omega}, for parameters $a,i_0,i_1$ that will be chosen at the end.
+
+\subsection{Four classes of arcs}\label{ss:classes}
+
+Let $L_1\ge2$ be another parameter and $L=AL_1$. We divide $\mathcal F$ into four classes and estimate the sum of $|W|^2V(W)$ over each of them.
+
+\emph{Class I: $|\int k_W\,d\sigma|\ge\frac12V(W)$.} By Lemma~\ref{lem:kW}(c), and since the arcs are pairwise disjoint,
+\begin{equation}\label{eq:I}
+\sum_{W\in\mathrm I}|W|^2V(W)\le C(\|\mu\|+\|\nu\|).
+\end{equation}
+If $W\notin\mathrm I$, then $V(W)>0$. The numbers $\sum_Qa_Q(W)\sigma(Q)^+$ and $\sum_Qa_Q(W)\sigma(Q)^-$ have the sum $V(W)$ and a difference of absolute value less than $\frac12V(W)$. So
+\begin{equation}\label{eq:quarter}
+\sum_Qa_Q(W)\sigma(Q)^\pm>\tfrac14V(W)\qquad\text{for both signs.}
+\end{equation}
+For $W\in\mathcal F$ we consider the following sets of arcs:
+\begin{itemize}
+\item $\mathcal Q_{\mathrm{far}}(W)$: all $Q$ with $A|Q|<d(Q,W)$;
+\item $\mathcal Q_{\mathrm{bad}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$ and $W\not\subset Q^{(i_0)}$;
+\item $\mathcal Q_{\mathrm{near}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$ and $d(Q,W)\le L|W|$;
+\item $\mathcal Q_{\mathrm{good}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$, $d(Q,W)>L|W|$ and $W\subset Q^{(i_0)}$.
+\end{itemize}
+Each $Q\in\mathcal Q$ belongs to at least one of them. Let $V_{\mathrm{far}}(W)$ be the sum of $a_Q(W)|\sigma(Q)|$ over $\mathcal Q_{\mathrm{far}}(W)$, and define $V_{\mathrm{bad}}(W)$ and $V_{\mathrm{near}}(W)$ in the same way.
+
+\emph{Class II: $W\notin\mathrm I$ and $V_{\mathrm{far}}(W)+V_{\mathrm{bad}}(W)\ge V(W)/32$.}
+
+\begin{lemma}\label{lem:II}
+$\sum_{W\in\mathrm{II}}|W|^2V(W)\le C(a/A+A2^{-i_0})(X+\|\sigma\|)$.
+\end{lemma}
+
+\begin{proof}
+Let $Q\in\mathcal Q_{\mathrm{far}}(W)$. Then $\operatorname{gen}(Q)\ge a$, because otherwise $A|Q|\ge4\pi$, while $d(Q,W)\le\frac72\pi$. So $|Q^{(a)}|=A|Q|<d(Q,W)$, and $d(Q^{(a)},W)\le d(Q,W)+\frac32A|Q|\le\frac52d(Q,W)$. Hence $a_Q(W)\le(C/A)\,|Q^{(a)}|\,d(Q^{(a)},W)^{-3}$, and by Lemma~\ref{lem:tele}
+\[
+\sum_{W\in\mathcal F}|W|^2V_{\mathrm{far}}(W)\le\frac CA\sum_{\operatorname{gen}(Q)\ge a}m(Q^{(a)})|\sigma(Q)|\le\frac CA(X+2a\|\sigma\|).
+\]
+Let $Q\in\mathcal Q_{\mathrm{bad}}(W)$. Then $Q^{(i_0)}\ne\T$, and there is $p\in W\setminus Q^{(i_0)}$. As $|p-c_Q|\le|c_Q-\theta_W|+\frac12|W|\le d(Q,W)\le A|Q|$, and the shorter arc between $c_Q$ and $p$ meets $\partial Q^{(i_0)}$, we have $Q\in\mathcal B$. So $\sum_{W\in\mathcal F}|W|^2V_{\mathrm{bad}}(W)\le CY$. Now use Lemma~\ref{lem:omega}.
+\end{proof}
+
+\emph{Class III: $W\notin\mathrm I\cup\mathrm{II}$ and $V_{\mathrm{near}}(W)\ge V(W)/32$. Class IV: all other arcs.} By \eqref{eq:quarter} we have for $W\in\mathrm{IV}$
+\begin{equation}\label{eq:goodarcs}
+\sum_{Q\in\mathcal Q_{\mathrm{good}}(W)}a_Q(W)\sigma(Q)^\pm\ge\tfrac14V(W)-\tfrac1{32}V(W)-\tfrac1{32}V(W)\ge\tfrac18V(W)\qquad\text{for both signs.}
+\end{equation}
+
+\subsection{Class IV: only masses far from \texorpdfstring{$W$}{W}}\label{ss:light}
+
+\begin{lemma}\label{lem:light}
+$\sum_{W\in\mathrm{IV}}|W|^2V(W)\le C(i_0)L_1^{-1}\|\sigma\|$.
+\end{lemma}
+
+\begin{proof}
+For $W\in\mathcal F$ let $\mathcal C(W)=\{R\in\mathcal Q:W\subset R,\ |R|>L_1|W|\}$. If $R\in\mathcal C(W)$ and $R\ne\T$, then $R^{(1)}\in\mathcal C(W)$. So, if $\mathcal C(W)\ne\emptyset$, then $\mathcal C(W)=\{Q_0\subsetneq Q_1\subsetneq\dots\subsetneq Q_n=\T\}$ with $|Q_l|=2^l|Q_0|$, and
+\begin{equation}\label{eq:Wl}
+|W|<2^{-l}|Q_l|/L_1 .
+\end{equation}
+
+\emph{Step 1: from $\mathcal Q_{\mathrm{good}}(W)$ to $\mathcal C(W)$.} Let $W\in\mathrm{IV}$, $Q\in\mathcal Q_{\mathrm{good}}(W)$ and $Q^*=Q^{(i_0)}$. Then $|Q^*|\ge|Q|\ge d(Q,W)/A>L_1|W|$ and $W\subset Q^*$, so $Q^*\in\mathcal C(W)$. Moreover $a_Q(W)\le C|Q|^{-2}\le C4^{i_0}|Q^*|^{-2}$. For $i\ge1$ the sum of $\sigma(Q)^\pm$ over all $Q\subset Q^*$ with $\operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i$ is
+\[
+\tfrac12\big(|\sigma(Q^*)|+\operatorname{Ca}_i(Q^*)\pm\sigma(Q^*)\big)=\sigma(Q^*)^\pm+\tfrac12\operatorname{Ca}_i(Q^*).
+\]
+If $Q^*\ne\T$, then $Q^{(i_0)}=Q^*$ means that $Q\subset Q^*$ and $\operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i_0$; if $Q^*=\T$, it means that $\operatorname{gen}(Q)\le i_0$. As $\operatorname{Ca}_i(\T)$ does not decrease when $i$ increases, in both cases the sum of $\sigma(Q)^\pm$ over all $Q$ with $Q^{(i_0)}=Q^*$ is at most $(i_0+1)(\sigma(Q^*)^\pm+\operatorname{Ca}_{i_0}(Q^*))$. So \eqref{eq:goodarcs} gives, with a constant $C_1=C_1(i_0)$,
+\begin{equation}\label{eq:chain}
+V(W)\le C_1\sum_{R\in\mathcal C(W)}|R|^{-2}\big(\sigma(R)^\pm+\operatorname{Ca}_{i_0}(R)\big)\qquad\text{for both signs.}
+\end{equation}
+For fixed $R$ the arcs $W$ with $R\in\mathcal C(W)$ are pairwise disjoint subsets of $R$ of length less than $|R|/L_1$, so the sum of $|W|^2$ over them is at most $|R|^2/L_1$. Let $\mathrm{IV}'$ be the set of those $W\in\mathrm{IV}$ for which $C_1\sum_{R\in\mathcal C(W)}|R|^{-2}\operatorname{Ca}_{i_0}(R)\ge\frac12V(W)$. Then
+\[
+\sum_{W\in\mathrm{IV}'}|W|^2V(W)\le\frac{2C_1}{L_1}\sum_R\operatorname{Ca}_{i_0}(R)\le\frac{2C_1i_0}{L_1}\|\sigma\| .
+\]
+
+\emph{Step 2: the scale of the positive and of the negative part.} Let $W\in\mathrm{IV}\setminus\mathrm{IV}'$ and $S^\pm(W)=\sum_{R\in\mathcal C(W)}|R|^{-2}\sigma(R)^\pm$. By \eqref{eq:chain}
+\begin{equation}\label{eq:Spm}
+V(W)\le2C_1S^\pm(W)\qquad\text{for both signs.}
+\end{equation}
+For $R\in\mathcal C(W)$ we have $d(R,W)\le3|R|$, so $|R|^{-2}\le C_2a_R(W)$ with an absolute constant $C_2$. Hence, for every $W\in\mathcal F$,
+\begin{equation}\label{eq:SV}
+\sum_{R\in\mathcal C(W)}|R|^{-2}|\sigma(R)|\le C_2V(W).
+\end{equation}
+Let $\mathcal C(W)=\{Q_0\subsetneq\dots\subsetneq Q_n=\T\}$, and let $i_\pm$ be the least index $i$ with $\sum_{l\le i}|Q_l|^{-2}\sigma(Q_l)^\pm\ge\frac12S^\pm(W)$. As $S^\pm(W)>0$, we have $\sigma(Q_{i_+})>0>\sigma(Q_{i_-})$, so $i_+\ne i_-$. We only consider the arcs $W$ with $i_+<i_-$ and call them arcs of type $+$. The others are treated in the same way with $-\sigma$ in place of $\sigma$.
+
+Let $W$ be of type $+$ and $c_0=\frac12(1-2^{-1/4})$, so $\sum_{l\ge0}c_02^{-l/4}=\frac12$. There is $l\le i_+$ with $|Q_l|^{-2}\sigma(Q_l)^+\ge c_02^{-l/4}S^+(W)$. Let $s(W)$ be the least such $l$, and $R(W)=Q_{s(W)}$. By \eqref{eq:Spm}, for $s=s(W)$ and $R=R(W)$,
+\begin{equation}\label{eq:VR}
+V(W)\le C_32^{s/4}|R|^{-2}\sigma(R),\qquad C_3=2C_1/c_0 .
+\end{equation}
+Let $\mathcal R_s$ be the finite set of all $R(W)$, where $W$ is of type $+$ and $s(W)=s$. Then $\sigma(R)>0$ for $R\in\mathcal R_s$. By \eqref{eq:Wl} the sum of $|W|^2$ over all $W$ of type $+$ with $s(W)=s$ and $R(W)=R$ is at most $2^{-s}|R|^2/L_1$. So
+\begin{equation}\label{eq:typeplus}
+\sum_{W\text{ of type }+}|W|^2V(W)\le\frac{C_3}{L_1}\sum_{s\ge0}2^{-3s/4}\sum_{R\in\mathcal R_s}\sigma(R).
+\end{equation}
+
+\emph{Step 3: growth.} Let $R\subsetneq R'$ be in $\mathcal R_s$, and let $\sigma(Q)>0$ for all $Q\in\mathcal Q$ with $R\subset Q\subset R'$. We claim that
+\begin{equation}\label{eq:growth}
+\sigma(R)\le C_42^{s/4}(|R|/|R'|)^2\sigma(R'),\qquad C_4=C_4(i_0).
+\end{equation}
+Let $W,W'$ be of type $+$ with $R(W)=R$, $R(W')=R'$ and $s(W)=s(W')=s$, and let $\mathcal C(W)=\{Q_0\subsetneq\dots\subsetneq Q_n\}$. So $R=Q_s$ and $s\le i_+<i_-$, where $i_\pm$ belong to $W$. The arc $Q_{i_-}$ contains $R$, and $\sigma(Q_{i_-})<0$. So $Q_{i_-}$ is not contained in $R'$, and hence $Q_{i_-}\supsetneq R'$. All $Q_l$ with $l\ge i_-$ contain $R'\in\mathcal C(W')$, so they belong to $\mathcal C(W')$. The indices $l<i_-$ contribute less than $\frac12S^-(W)$ to $S^-(W)$. By \eqref{eq:Spm}, by \eqref{eq:SV} for $W'$ and by \eqref{eq:VR} for $W'$
+\[
+V(W)\le2C_1S^-(W)\le4C_1\sum_{l\ge i_-}|Q_l|^{-2}\sigma(Q_l)^-\le4C_1C_2V(W')\le4C_1C_2C_32^{s/4}|R'|^{-2}\sigma(R').
+\]
+On the other hand $|R|^{-2}\sigma(R)\le C_2V(W)$ by \eqref{eq:SV}. This proves \eqref{eq:growth}.
+
+\emph{Step 4: the largest arcs.} For $R\in\mathcal R_s$ let $t(R)$ be the largest $R'\in\mathcal R_s$ such that $R\subset R'$ and $\sigma(Q)>0$ for all $Q\in\mathcal Q$ with $R\subset Q\subset R'$. Let $\mathcal M=\{t(R):R\in\mathcal R_s\}$. For $R_0\in\mathcal M$ there are at most $2^n$ arcs $R\subset R_0$ of generation $\operatorname{gen}(R_0)+n$, so by \eqref{eq:growth}
+\[
+\sum_{R:\,t(R)=R_0}\sigma(R)\le\sigma(R_0)+\sum_{n\ge1}2^nC_42^{s/4}4^{-n}\sigma(R_0)=(1+C_42^{s/4})\,\sigma(R_0).
+\]
+We claim that $\sum_{R\in\mathcal M}\sigma(R)\le\|\sigma\|$. Let $R_1\subsetneq R_2$ be in $\mathcal M$, $R_1=t(R)$. There is $Q\in\mathcal Q$ with $R_1\subsetneq Q\subsetneq R_2$ and $\sigma(Q)\le0$, since otherwise $\sigma>0$ on all dyadic arcs between $R$ and $R_2$, and $t(R)$ would contain $R_2$. For $R\in\mathcal M$ let $Q_1(R),Q_2(R),\dots$ be the maximal elements of the set of all $Q\subsetneq R$ with $\sigma(Q)\le0$ that contain an element of $\mathcal M$. They are pairwise disjoint, and there are finitely many of them. Let $H(R)=R\setminus\bigcup_kQ_k(R)$. Then
+\[
+\sigma(R)=\sigma(H(R))+\sum_k\sigma(Q_k(R))\le\sigma(H(R))\le|\sigma|(H(R)).
+\]
+The sets $H(R)$, $R\in\mathcal M$, are pairwise disjoint. This is clear for disjoint arcs, and if $R_1\subsetneq R_2$ are in $\mathcal M$, then $R_1$ is contained in some $Q_k(R_2)$, as we have just seen. So $\sum_{R\in\mathcal M}\sigma(R)\le\|\sigma\|$, and
+\[
+\sum_{R\in\mathcal R_s}\sigma(R)\le(1+C_42^{s/4})\|\sigma\| .
+\]
+As $\sum_s2^{-3s/4}(1+C_42^{s/4})<\infty$, the lemma follows from \eqref{eq:typeplus}.
+\end{proof}
+
+\subsection{Class III: near masses}\label{ss:heavy}
+
+For each $\eta$ we fix once and for all a function $\Lambda=\Lambda_\eta\in C^\infty(\R)$ with $0\le\Lambda\le1$, $\Lambda=0$ outside $[0,1]$, $\Lambda=1$ on $[\eta,1-\eta]$ and $|\Lambda'|\le2/\eta$. For $Q\ne\T$, $Q=[x_Q,x_Q+|Q|)$, let $\varphi_Q(x_Q+t)=\Lambda(t/|Q|)$ for $0\le t\le|Q|$ and $\varphi_Q=0$ on $\T\setminus Q$. Let $\varphi_\T=1$. Then $\varphi_Q\in C^\infty(\T)$.
+
+\begin{lemma}\label{lem:cut}
+$|\sigma(Q)-\int\varphi_Q\,d\sigma|\le e(Q)$ for $Q\ne\T$, with $e(Q)$ as in Section~\ref{ss:grid}.
+\end{lemma}
+
+\begin{proof}
+Let $\chi=1-\varphi_Q$ on $Q$. As $\chi(c_Q)=0$, summation by parts gives
+\[
+\sigma(Q)-\int_\T\varphi_Q\,d\sigma=\int_Q\chi\,d\sigma=\sum_{Q'\subsetneq Q}\big(\chi(c_{Q'})-\chi(c_{Q'^{(1)}})\big)\sigma(Q').
+\]
+Since $|c_{Q'}-c_{Q'^{(1)}}|=\frac12|Q'|$, each difference is at most $|Q'|/(\eta|Q|)$ in absolute value. If it is not $0$, then one of the two points has distance less than $\eta|Q|$ to $\partial Q$. If this is $c_{Q'}$, then $\frac12|Q'|\le\dist(c_{Q'},\partial Q)<\eta|Q|$. If it is $c_{Q'^{(1)}}$, then $|Q'|\le\dist(c_{Q'^{(1)}},\partial Q)<\eta|Q|$ and $\dist(c_{Q'},\partial Q)<2\eta|Q|$. So $Q'$ occurs in the sum $e(Q)$.
+\end{proof}
+
+For an arc $W$ let $\mathcal V(W)$ be the set of all real $v\in C^\infty(\T)$ whose support is a compact subset of $W$, with $|v'|\le1$ and $|v''|\le|W|^{-1}$.
+
+\begin{lemma}\label{lem:compact}
+Let $c_*>0$. There is $\eps_1>0$, depending only on $A,L,\eta,c_*$, with the following property. Let $\omega\in[0,2\pi)$ and $\mathcal Q=\mathcal Q(\omega)$, let $W\subset\T$ be an open arc with $|W|\le\pi/2$ (we use the notation $d(Q,W)$ and $\mathcal Q_{\mathrm{near}}(W)$ for all such arcs), let $\sigma$ be a real measure on $\T$, and let $V_0=\sum_{Q\in\mathcal Q}|Q|\,d(Q,W)^{-3}|\sigma(Q)|>0$. If
+\[
+\sum_{Q\in\mathcal Q_{\mathrm{near}}(W)}|Q|\,d(Q,W)^{-3}\Big|\int_\T\varphi_Q\,d\sigma\Big|\ge c_*V_0,
+\]
+then $|\sigma|(W)+\sup_{v\in\mathcal V(W)}|\int_\T R_v\,d\sigma|\ge\eps_1|W|^2V_0$.
+\end{lemma}
+
+We first draw the conclusion.
+
+\begin{lemma}\label{lem:III}
+$\sum_{W\in\mathrm{III}}|W|^2V(W)\le Ci_1\eta(X+\|\sigma\|)+C(A,L,\eta)(\|\mu\|+\|\nu\|)$.
+\end{lemma}
+
+\begin{proof}
+Let $V_{\mathrm{err}}(W)$ be the sum of $a_Q(W)e(Q)$ over all $Q\in\mathcal Q_{\mathrm{near}}(W)$ with $Q\ne\T$. By Lemma~\ref{lem:omega} $\sum_{W\in\mathcal F}|W|^2V_{\mathrm{err}}(W)\le CZ\le Ci_1\eta(X+\|\sigma\|)$. So the arcs $W\in\mathrm{III}$ with $V_{\mathrm{err}}(W)\ge V(W)/64$ contribute at most $Ci_1\eta(X+\|\sigma\|)$. Let $W\in\mathrm{III}$ and $V_{\mathrm{err}}(W)<V(W)/64$. By Lemma~\ref{lem:cut} the sum of $a_Q(W)|\int\varphi_Q\,d\sigma|$ over $\mathcal Q_{\mathrm{near}}(W)$ is at least $V_{\mathrm{near}}(W)-V_{\mathrm{err}}(W)\ge V(W)/64$. By Lemma~\ref{lem:rep} the assumption of Lemma~\ref{lem:compact} holds with an absolute constant $c_*$, and $V(W)\le CV_0$. For $v\in\mathcal V(W)$ we have $|\int R_v\,d\sigma|=|\int v'\,d\nu|\le|\nu|(W)$ by \eqref{eq:inv}, and $|\sigma|(W)=|\mu|(W)$. So $|W|^2V(W)\le C\eps_1^{-1}(|\mu|(W)+|\nu|(W))$. Sum over these arcs, which are pairwise disjoint.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:compact}]
+Suppose that the lemma is false for some $A,L,\eta,c_*$. Then there are $\omega_n,W_n,\sigma_n$ that satisfy the assumptions, such that with $w_n=|W_n|$ and $V_0=V_0(n)$
+\begin{equation}\label{eq:contra}
+w_n^2V_0(n)=1,\qquad|\sigma_n|(W_n)+\sup_{v\in\mathcal V(W_n)}\Big|\int_\T R_v\,d\sigma_n\Big|\to0 .
+\end{equation}
+By a rotation we may assume that $0$ is the centre of $W_n$. We identify $\T$ with $(-\pi,\pi]$, so $W_n=(-w_n/2,w_n/2)$ and $d_{W_n}(x)=w_n+|x|$. We may assume that $w_n\to w\in[0,\pi/2]$.
+
+\emph{Step 1.} There is an absolute constant $C$ such that $|\int f\,d\sigma_n|\le C$ for each $n$ and each Lipschitz function $f$ on $\T$ with $|f|\le w_n^2d_{W_n}^{-2}$ and $|f'|\le w_n^2d_{W_n}^{-3}$ almost everywhere. To see this we omit the index $n$. For $Q\in\mathcal Q$ let $y_Q\in\cl Q$ be a point with maximal distance from $0$. This distance is at least $|Q|/4$ and at least $|c_Q|$. So $d_W(y_Q)\ge\frac18d(Q,W)$ and $|f(y_Q)|\le64w^2d(Q,W)^{-2}$. We have
+\[
+\int_\T f\,d\sigma=f(y_\T)\sigma(\T)+\sum_{Q\ne\T}\big(f(y_Q)-f(y_{Q^{(1)}})\big)\sigma(Q).
+\]
+Since $d(\T,W)\le2|\T|$, we have $|f(y_\T)|\le Cw^2|\T|\,d(\T,W)^{-3}$. Let $Q\ne\T$. If $d(Q,W)\le8|Q|$, then $d(Q^{(1)},W)\ge d(Q,W)$, and $|f(y_Q)-f(y_{Q^{(1)}})|\le128w^2d(Q,W)^{-2}\le Cw^2|Q|\,d(Q,W)^{-3}$. If $d(Q,W)>8|Q|$, then $d_W\ge\frac12d(Q,W)$ on $Q^{(1)}$, as in the proof of Lemma~\ref{lem:rep}, and the bound for $f'$ gives the same estimate. So $|\int f\,d\sigma|\le Cw^2V_0=C$.
+
+\emph{Step 2.} If $Q\in\mathcal Q_{\mathrm{near}}(W_n)$, then $w_n/A\le|Q|\le Lw_n$ and $|c_Q|\le Lw_n$. So $\mathcal Q_{\mathrm{near}}(W_n)$ has at most $N=N(A,L)$ elements. As $|Q|\,d(Q,W_n)^{-3}\le w_n^{-2}$, the assumption of the lemma and \eqref{eq:contra} give an arc $P_n\in\mathcal Q_{\mathrm{near}}(W_n)$ with
+\begin{equation}\label{eq:Pn}
+\Big|\int_\T\varphi_{P_n}\,d\sigma_n\Big|\ge c_*/N .
+\end{equation}
+
+\emph{Step 3: the case $w=0$.} Let $\mathcal X$ be the space of all $h\in C^1(\R)$ for which $(1+|t|)^2|h(t)|$ and $(1+|t|)^3|h'(t)|$ tend to $0$ as $|t|\to\infty$, with the norm $\|h\|_{\mathcal X}=\sup_t\max((1+|t|)^2|h(t)|,(1+|t|)^3|h'(t)|)$. The functions with compact support are dense in $\mathcal X$: if $\Theta\in C^\infty(\R)$ has compact support, $\Theta=1$ on $[-1,1]$ and $\Theta_M(t)=\Theta(t/M)$, then $(1-\Theta_M)h\to0$ in $\mathcal X$ as $M\to\infty$. For $h\in C^1(\R)$ with compact support and large $n$ let $\langle\tau_n,h\rangle=\int h(x/w_n)\,d\sigma_n(x)$. By Step~1 $|\langle\tau_n,h\rangle|\le C\|h\|_{\mathcal X}$. For each $M$ the space of all $h\in C^1(\R)$ with support in $[-M,M]$ is separable. So after passing to a subsequence $\langle\tau_n,h\rangle\to\langle\tau,h\rangle$ for all $h\in C^1(\R)$ with compact support, and $\tau$ extends to a continuous linear functional on $\mathcal X$. Moreover we have:
+\begin{quote}
+(*) Let $h_n\in C^1(\T)$ and $g_n(t)=h_n(w_nt)$ for $|t|\le\pi/w_n$. Suppose that $|g_n(t)|\le K(1+|t|)^{-3}$ and $|g_n'(t)|\le K(1+|t|)^{-4}$ with $K$ independent of $n$, and $g_n\to g$ in $C^1([-M,M])$ for all $M$. Then $g\in\mathcal X$ and $\int h_n\,d\sigma_n\to\langle\tau,g\rangle$.
+\end{quote}
+Indeed $\int h_n(x)\Theta_M(x/w_n)\,d\sigma_n(x)\to\langle\tau,g\Theta_M\rangle$ for fixed $M$. By Step~1 the integral of $h_n(x)(1-\Theta_M(x/w_n))$ is at most $CK/M$ in absolute value, and $\langle\tau,g\Theta_M\rangle\to\langle\tau,g\rangle$ as $M\to\infty$.
+
+(i) Let $W_0=(-\frac12,\frac12)$. If $h\in C^1(\R)$ has compact support in $W_0$, then $\langle\tau,h\rangle=0$, because $|\langle\tau_n,h\rangle|\le\max|h|\cdot|\sigma_n|(W_n)\to0$.
+
+(ii) Let $u\in C^\infty(\R)$ be real with compact support in $W_0$, $u_n(x)=w_n^2u(x/w_n)$ and $v_n=u_n'$. Then $v_n'(x)=u''(x/w_n)$ and $v_n''(x)=w_n^{-1}u'''(x/w_n)$, so $c_uv_n\in\mathcal V(W_n)$ with a constant $c_u>0$, and $\int R_{v_n}\,d\sigma_n\to0$ by \eqref{eq:contra}. For $w_n\le|x|\le\pi$ we get from \eqref{eq:parts}
+\[
+R_{v_n}(x)=\frac1{4\pi}\int_\T\frac{u_n'(\theta)\,d\theta}{\sin^2((x-\theta)/2)}=-\frac1{4\pi}\int_\T u_n(\theta)\,\frac{\cos((x-\theta)/2)}{\sin^3((x-\theta)/2)}\,d\theta,
+\]
+so $|R_{v_n}(x)|\le C_uw_n^3|x|^{-3}$ and $|R_{v_n}'(x)|\le C_uw_n^3|x|^{-4}$. We have $R_{v_n}=-\widetilde{(u_n'')}$ and $\cot(y/2)=2/y+k(y)$, where $k$ is real analytic on $(-2\pi,2\pi)$. So for $|t|\le M$ and large $n$
+\[
+R_{v_n}(w_nt)=-\frac1\pi\,\mathrm{p.v.}\!\int_\R\frac{u''(s)}{t-s}\,ds-\frac1{2\pi}\int_\T u_n(\theta)\,k''(w_nt-\theta)\,d\theta .
+\]
+The first term does not depend on $n$; we call it $g(t)$. The second term tends to $0$ in $C^1([-M,M])$. So (*) gives $\langle\tau,g\rangle=0$. For $t\notin\supp u$ we have $g(t)=-\frac2\pi\int_\R u(s)(t-s)^{-3}\,ds$.
+
+(iii) We show that $\langle\tau,h\rangle=0$ for every $h\in C^\infty(\R)$ with compact support. Let $0<\alpha<\frac12$, and let $\chi_0\in C^\infty(\R)$ be $0$ on $[-\alpha,\alpha]$ and $1$ outside a compact subset of $W_0$. By (i) $\langle\tau,h\rangle=\langle\tau,\chi_0h\rangle$ for all $h\in\mathcal X$. Let $\rho\in C^\infty(\R)$ be real with compact support and $\int\rho=1$, and let $k\ge0$ be an integer. For large $j$ the support of $u(s)=j^{k+1}\rho^{(k)}(js)$ is contained in $(-\alpha,\alpha)$, and by $k$ integrations by parts the function $g$ in (ii) is
+\[
+g(t)=-\frac2\pi\int_\R\frac{u(s)\,ds}{(t-s)^3}=(-1)^{k+1}\frac{(k+2)!}\pi\int_\R\frac{j\rho(js)\,ds}{(t-s)^{k+3}}\qquad(|t|\ge\alpha).
+\]
+As $j\to\infty$, the functions $\chi_0g$ converge in $\mathcal X$ to $\chi_0(t)t^{-k-3}$ times a constant that is not $0$. So (ii) gives
+\begin{equation}\label{eq:powers}
+\langle\tau,\chi_0(t)\,t^{-k-3}\rangle=0\qquad(k=0,1,2,\dots).
+\end{equation}
+Now let $h\in C^\infty(\R)$ have compact support. The function $h_1(y)=y^{-3}h(1/y)$, $h_1(0)=0$, is $0$ near $y=0$, so it is in $C^\infty(\R)$, and there are polynomials $p_m$ that converge to $h_1$ in $C^1([-1/\alpha,1/\alpha])$. Then $\chi_0(t)t^{-3}p_m(1/t)\to\chi_0(t)h(t)$ in $\mathcal X$, and \eqref{eq:powers} gives $\langle\tau,h\rangle=\langle\tau,\chi_0h\rangle=0$.
+
+(iv) For large $n$ we have $P_n\ne\T$, because $|P_n|\le Lw_n$. Let $P_n=[w_nx_n,w_nx_n+w_nq_n)$. Then $q_n\in[1/A,L]$ and $|x_n|\le2L$. We may assume that $q_n\to q$ and $x_n\to x_0$. The functions $t\mapsto\varphi_{P_n}(w_nt)=\Lambda((t-x_n)/q_n)$ converge in $C^1(\R)$ to $\Lambda((t-x_0)/q)$, and their supports are in a fixed compact set. So $\int\varphi_{P_n}\,d\sigma_n\to\langle\tau,\Lambda((\cdot-x_0)/q)\rangle$, and this is $0$ by (iii), in contradiction to \eqref{eq:Pn}.
+
+\emph{Step 4: the case $w>0$.} For large $n$ we have $w_n\ge w/2$, and $d_{W_n}\le2\pi$. So Step~1 gives $|\int f\,d\sigma_n|\le C(w)\|f\|_{C^1(\T)}$ for $f\in C^1(\T)$. After passing to a subsequence $\int f\,d\sigma_n\to\langle\tau,f\rangle$ for all $f\in C^1(\T)$, where $\tau$ is a continuous linear functional. Let $W_\infty=(-w/2,w/2)$. As in (i), $\langle\tau,f\rangle=0$ if $\supp f\subset W_\infty$. If $v\in C^\infty(\T)$ is real with $\supp v\subset W_\infty$, then for some $c_v>0$ we have $c_vv\in\mathcal V(W_n)$ for all large $n$, so $\langle\tau,R_v\rangle=0$. Let $0<\alpha<w/2$, and let $\chi_0\in C^\infty(\T)$ be $0$ on $[-\alpha,\alpha]$ and $1$ outside a compact subset of $W_\infty$, so $\langle\tau,f\rangle=\langle\tau,\chi_0f\rangle$ for $f\in C^1(\T)$. Let $q(x)=\sin^{-2}(x/2)$ and, with $\rho$ as in (iii), $v(\theta)=j^{k+1}\rho^{(k)}(j\theta)$. By \eqref{eq:parts} and $k$ integrations by parts we have $4\pi R_v(x)=\int_\R j\rho(j\theta)\,q^{(k)}(x-\theta)\,d\theta$ for $|x|\ge\alpha$ and large $j$, and as $j\to\infty$ we get $\langle\tau,\chi_0q^{(k)}\rangle=0$ for all $k\ge0$. Let $s=\cot(x/2)$. Then $q=1+s^2$ and $\frac d{dx}=-\frac12(1+s^2)\frac d{ds}$. By induction $q^{(k)}=(1+s^2)q_k(s)$ with $q_0=1$ and $q_{k+1}=-\frac12((1+s^2)q_k)'$, so $q_k$ is a polynomial of degree exactly $k$. Hence $\langle\tau,\chi_0\,(1+s^2)p(s)\rangle=0$ for all real polynomials $p$. Let $f\in C^\infty(\T)$. On $\{\alpha\le|x|\le\pi\}$ the function $f/(1+s^2)$ is a $C^\infty$ function of $s\in[-\cot(\alpha/2),\cot(\alpha/2)]$, and we can approximate it by polynomials in $C^1$. So $\langle\tau,f\rangle=\langle\tau,\chi_0f\rangle=0$ for all $f\in C^\infty(\T)$.
+
+The arcs $P_n$ satisfy $|P_n|\ge w/(2A)$, and $\varphi_{P_n}$ is $1$ or a translate of $\Lambda(\cdot/|P_n|)$. So a subsequence of $\varphi_{P_n}$ converges in $C^1(\T)$ to a function in $C^\infty(\T)$, and $\int\varphi_{P_n}\,d\sigma_n\to0$ along it, in contradiction to \eqref{eq:Pn}.
+\end{proof}
+
+\subsection{End of the proof}
+
+By \eqref{eq:VX}, \eqref{eq:I} and Lemmas~\ref{lem:II}, \ref{lem:light} and~\ref{lem:III}
+\begin{equation}\label{eq:sum}
+X\le C_5\Big\{\Big(\frac aA+A2^{-i_0}+i_1\eta\Big)(X+\|\sigma\|)+\frac{C(i_0)}{L_1}\|\sigma\|+C(A,L,\eta)(\|\mu\|+\|\nu\|)\Big\},
+\end{equation}
+where $A=2^a$, $\eta=2^{-i_1}$, $L=AL_1$ and $C_5$ is an absolute constant. Let $C_6$ be the constant in Lemma~\ref{lem:lowerX} and $t=\min(\frac14,\delta/(8C_6))$. We choose first $a$ with $C_5a/A\le t/8$, then $i_0$ with $C_5A2^{-i_0}\le t/8$, then $L_1$ with $C_5C(i_0)/L_1\le t/8$, then $i_1$ with $C_5i_1\eta\le t/8$. So all parameters depend only on $\delta$, and \eqref{eq:sum} becomes $X\le\frac t2(X+\|\sigma\|)+C(\delta)(\|\mu\|+\|\nu\|)$. As $X<\infty$ and $\|\sigma\|\le2\|\lambda\|$, we get $X\le2t\|\lambda\|+2C(\delta)(\|\mu\|+\|\nu\|)$. By Lemma~\ref{lem:lowerX} and the choice of $t$
+\[
+\|\lambda\|\le\|\mu\|+C_6\delta^{-1}X\le\tfrac14\|\lambda\|+C'(\delta)(\|\mu\|+\|\nu\|).
+\]
+With \eqref{eq:hb} this gives \eqref{eq:goal} with a constant $\gamma$ that depends only on $\delta$. So $E\in S_3$. This completes the proof of Theorem~\ref{thm:necessary}. \qed
+
+\begin{remark}\label{rem:pairs}
+The known criterion for $S_3$ (Remark~\ref{rem:L18}) is a condition on all pairs of measures. Theorem~\ref{thm:necessary}(a) says that it is enough to consider two point masses at points of $E_*$. For other interpolation problems the corresponding statement can be false. For instance, a sequence of points in $\D$ whose mutual pseudohyperbolic distances are at least $\frac12$ need not be interpolating for bounded analytic functions: a maximal sequence of this kind does not even satisfy the Blaschke condition. In the proof above pairs are enough because of Lemma~\ref{lem:lowerX}: its hypothesis concerns only the mutual distances of the functions $f_x$ in $L^1(\T)$, and a function on a subset of $L^1(G)$ that is defined by signs at the points $K_b$ extends to all of $L^1(G)$ with the Lipschitz constant that it has on pairs of points. If $u$ is prescribed on $E$, too, then the answer is different: the porous sets (Section~\ref{ss:known}).
+
+The constant $\gamma$ in \eqref{eq:goal} depends only on $\delta$, but it is not explicit, because Lemma~\ref{lem:compact} is proved by a compactness argument.
+\end{remark}
+
+\section{The geometric form of the condition: proof of Corollary~\ref{cor:geom}}\label{sec:geom}
+
+(a) Let $f_x$ be as in Section~\ref{sec:necessary}. By \eqref{eq:elem} we have for $x\in E$ and $R>0$
+\begin{equation}\label{eq:Nf}
+4N_E(x,R)\le\int_{\{|\theta-x|<R\}}f_x\,d\theta\le\pi^2N_E(x,R).
+\end{equation}
+If $x\in E\setminus E_*$, then $N_E(x,R)=\infty$ for all $R>0$, because $f_x$ is bounded on $\{|\theta-x|\ge R\}$. So in \eqref{eq:geom} we may restrict ourselves to points $x,y\in E_*$, and by Theorem~\ref{thm:necessary}(a) we have to show: \emph{\eqref{eq:geom} holds for some $A<\infty$ and $c>0$ if and only if the infimum of $D_E(x,y)$ over all $x,y\in E_*$ with $x\ne y$ is positive.} Let $x\ne y$ be points of $E_*$ and $d=|x-y|$. We will use that $\dist(\theta,E)\le\min(|\theta-x|,|\theta-y|)$.
+
+\emph{Gaps far from $x$ and $y$.} Let $A\ge2$. If $|\theta-x|\ge Ad$, then $|\theta-y|\ge\frac12|\theta-x|$. For $0<t\le\pi$ the derivative of $\sin^{-2}(t/2)$ is at most $\sin^{-3}(t/2)\le\pi^3t^{-3}$ in absolute value. So $|f_x(\theta)-f_y(\theta)|\le|\theta-x|\cdot d\cdot8\pi^3|\theta-x|^{-3}$, and the integral of this function over $\{|\theta-x|\ge Ad\}$ is at most $16\pi^3/A$. If $|\theta-x|<Ad$, then $|\theta-y|<(A+1)d$, and we use $|f_x-f_y|\le f_x+f_y$. With \eqref{eq:Nf} we get
+\[
+D_E(x,y)\le\pi^2N_E(x,(A+1)d)+\pi^2N_E(y,(A+1)d)+16\pi^3/A .
+\]
+Suppose that $D_E(x,y)\ge\delta>0$ for all $x\ne y$ in $E_*$. We take $A=2+32\pi^3/\delta$ and get \eqref{eq:geom} with $A+1$ and $\delta/(2\pi^2)$ in place of $A$ and $c$.
+
+\emph{Gaps near $x$ and $y$.} Now let \eqref{eq:geom} hold for some $A$ and $c$. Let $m$ be the midpoint of the shorter arc between $x$ and $y$ (of one of the two arcs if $d=\pi$). By the identity $\sin^2a-\sin^2b=\sin(a-b)\sin(a+b)$
+\[
+|f_x(\theta)-f_y(\theta)|=f_x(\theta)\,\frac{\sin(d/2)\,|\sin(\theta-m)|}{\sin^2((y-\theta)/2)} .
+\]
+Let $0<\zeta\le\frac14$ and $|\theta-x|<Ad$, so $|\theta-y|\le(A+1)d$. If $\theta$ has distance at least $\zeta d$ from $m$ and from $m+\pi$, then the quotient is at least $\frac d\pi\cdot\frac{2\zeta d}\pi\cdot\frac4{(A+1)^2d^2}\ge\frac\zeta{2(A+1)^2}$, so $f_x(\theta)\le2(A+1)^2\zeta^{-1}|f_x(\theta)-f_y(\theta)|$. The other $\theta$ form a set of length at most $4\zeta d$. The points $m$ and $m+\pi$ have distance at least $d/2$ from $x$, so for these $\theta$ we have $|\theta-x|\ge d/4$ and $f_x(\theta)\le\pi^2/|\theta-x|\le4\pi^2/d$. With \eqref{eq:Nf} we get
+\[
+4N_E(x,Ad)\le2(A+1)^2\zeta^{-1}D_E(x,y)+16\pi^2\zeta .
+\]
+The same is true with $x$ and $y$ interchanged. We take $\zeta=\min(\frac14,c/(16\pi^2))$ and add the two inequalities. Then \eqref{eq:geom} gives $4c\le4(A+1)^2\zeta^{-1}D_E(x,y)+2c$, so $D_E(x,y)\ge c\zeta/(2(A+1)^2)$. This proves (a).
+
+(b) Let $K\ge1$ be a Lipschitz constant for $\varphi$ and for $\varphi^{-1}$, and let $F=\varphi(E)$. Then $|F|=0$. For $\omega=\varphi(\theta)$ and $x\in E$ we have $\dist(\omega,F)\ge K^{-1}\dist(\theta,E)$ and $|\omega-\varphi(x)|\le K|\theta-x|$, and $|\varphi(B)|\ge K^{-1}|B|$ for all Borel sets $B\subset\T$. If $|\theta-x|<R/K$, then $|\omega-\varphi(x)|<R$. So
+\[
+N_F(\varphi(x),R)\ge K^{-4}N_E(x,R/K)\qquad(x\in E,\ R>0).
+\]
+As $|\varphi(x)-\varphi(y)|\ge K^{-1}|x-y|$, it follows from \eqref{eq:geom} for $E$ that \eqref{eq:geom} holds for $F$ with $K^2A$ and $K^{-4}c$ in place of $A$ and $c$. Now use (a) for $E$ and for $F$. \qed
+
+\begin{remark}\label{rem:gaps}
+For $x\in E$ and $R>0$ let $S_E(x,R)$ be the sum of $\min(1,|\ell|/\dist(x,\ell))^2$ over all gaps $\ell$ of $E$ with $\dist(x,\ell)<R$; if $x$ is an end point of $\ell$, then the term is $1$. We show that
+\begin{equation}\label{eq:SN}
+N_E(x,2R)\ge\tfrac1{16}S_E(x,R),\qquad\text{and}\quad N_E(x,R)\le\tfrac14S_E(x,R)\ \text{ if }S_E(x,R)<1 .
+\end{equation}
+Hence \eqref{eq:geom} is equivalent to the same condition with $S_E$ in place of $N_E$ (and with other constants $A$ and $c$).
+
+Let $\ell$ be a gap and $\rho=\dist(x,\ell)<R$. If $|\ell|\le\rho$, then $\rho\le|\theta-x|\le2\rho$ for $\theta\in\ell$, and since $\int_\ell\dist(\theta,E)\,d\theta=|\ell|^2/4$, the integral of $\dist(\theta,E)|\theta-x|^{-2}$ over $\ell$ is between $\frac1{16}(|\ell|/\rho)^2$ and $\frac14(|\ell|/\rho)^2$. If $|\ell|>\rho>0$, then the integral over those $\theta\in\ell$ with $|\theta-x|<2\rho$ is at least $(2\rho)^{-2}\int_0^\rho\min(s,\rho-s)\,ds=\frac1{16}$. If $\rho=0$, then the integral over the points of $\ell$ near $x$ is infinite. This gives the first inequality in \eqref{eq:SN}. If $S_E(x,R)<1$, then $|\ell|<\dist(x,\ell)$ for all gaps that occur in this sum, and these are the only gaps that contribute to $N_E(x,R)$. This gives the second one.
+\end{remark}
+
+\begin{remark}\label{rem:onesided}
+Theorem~\ref{thm:onesided}(b) also follows from Corollary~\ref{cor:geom}. Let $E_*$ be infinite. We may assume that $a=0$, that $(-g,0)$ is contained in a gap of $E$, where $g>0$, and that $b_k\in(0,g/2)$ and $b_{k+1}\le qb_k$ for $k\ge k_0$ with some $q<1$. Let $k_0\le k<j$ and $d=b_k-b_j$. Then $b_j\le b_k\le d/(1-q)$. With $A=2/(1-q)$ we get
+\[
+N_E(b_j,Ad)\ge\int_{-b_j}^0\frac{|\theta|}{(b_j-\theta)^2}\,d\theta\ge\frac18 .
+\]
+Every other pair contains one of the points $b_k$ with $k<k_0$. The distance from $b_k$ to the other points of $E_*$ is bounded below by some $d_k>0$, so for these pairs the left side of \eqref{eq:geom} is at least $\min_{k<k_0}N_E(b_k,Ad_k)>0$. For points of $E\setminus E_*$ it is $\infty$.
+\end{remark}
+
+\section{Symmetric Cantor sets in \texorpdfstring{$U$}{U}: proof of Theorem~\ref{thm:cantorU}}\label{sec:cantorU}
+
+\subsection{Conventions}\label{ss:convU}
+
+Let $E$ be as in Theorem~\ref{thm:cantorU}. We use the notation of Section~\ref{ss:cantora}. The arc $\T\setminus E_0$ is called the gap of generation $0$. The letters $C,C_0,C_1,\dots\ge1$ and $c,c_0,c_1,\dots\in(0,1)$ denote absolute constants; $C$ and $c$ may change from line to line. Let $\Phi\in\J_E$, $\Ree\Phi=0$ on $E$, $|\Phi|\le1$ and $g=\Imm\Phi|_\T$. By Lemma~\ref{lem:reform}(b) we have to show that $\Phi=0$.
+
+We write $z=e^{iw}$ and consider functions of $z$ as functions of $w$. So $\D\setminus\{0\}$ becomes the half-plane $\mathbb H=\{\Imm w>0\}$ modulo $2\pi$, and $\T$ becomes the real line modulo $2\pi$. For $w=x+iy$ and $\theta\in\T$ let $|w-\theta|=(|x-\theta|^2+y^2)^{1/2}$, where $|x-\theta|$ is the distance on $\T$, and $\kappa_w(\theta)=\cot((w-\theta)/2)$. For $|\Ree u|\le\pi/2$ we have $|\sin u|^2=\sin^2(\Ree u)+\sinh^2(\Imm u)\ge\frac4{\pi^2}|u|^2$. Hence
+\begin{equation}\label{eq:Ukap}
+|\partial_\theta\kappa_w(\theta)|=|\partial_w\kappa_w(\theta)|=\tfrac12|\sin((w-\theta)/2)|^{-2}\le C|w-\theta|^{-2}.
+\end{equation}
+In the same way we see that the Poisson integral $\omega$ of the indicator function of a set $G\subset\T$ satisfies
+\begin{equation}\label{eq:Upoi}
+\omega(w)\le C\,\Imm w\int_G|w-\theta|^{-2}\,d\theta\qquad(0<\Imm w\le1).
+\end{equation}
+
+\emph{The field of a gap.} For a gap $\ell$ with midpoint $\theta_\ell$ let
+\[
+F_\ell(w)=-\frac1{2\pi}\int_\ell g\,\kappa_w\,d\theta\qquad(w\notin\cl\ell).
+\]
+This function is analytic, real on $\T\setminus\cl\ell$, and $F_\ell(\bar w)=\overline{F_\ell(w)}$. As $(e^{i\theta}+e^{iw})/(e^{i\theta}-e^{iw})=i\kappa_w(\theta)$, the function $iH[h]$ is equal to $-\frac1{2\pi}\int_\T h\kappa_w\,d\theta$. We have $\Phi=iH[g]$ (see the proof of Lemma~\ref{lem:balanced}) and $|E|=0$. So $\Phi=\sum_\ell F_\ell$ in $\mathbb H$. As $\int_\ell g\,d\theta=0$, we may replace $\kappa_w(\theta)$ by $\kappa_w(\theta)-\kappa_w(\theta_\ell)$ in $F_\ell$, and \eqref{eq:Ukap} gives
+\begin{equation}\label{eq:Udip}
+|F_\ell(y)|\le C|\ell|^2|y-\theta_\ell|^{-2}\qquad(y\in\T,\ |y-\theta_\ell|\ge|\ell|).
+\end{equation}
+Let $b\in E$ be not an end point of a gap, and let $\sum_\ell|\ell|^2|b-\theta_\ell|^{-2}<\infty$. Then
+\begin{equation}\label{eq:Ubal}
+\sum_\ell F_\ell(b)=\Ree\Phi(b)=0 .
+\end{equation}
+To see this, apply Lemma~\ref{lem:balanced} with the gaps of generation larger than $p$ as the first family. For large $p$ these gaps satisfy $|b-\theta_\ell|\ge|\ell|$, so $\dist(b,\ell)\ge\frac12|b-\theta_\ell|$, and the right side in the lemma is at most $C\sum|\ell|^2|b-\theta_\ell|^{-2}$, where the sum is over these gaps. It tends to $0$ as $p\to\infty$.
+
+\emph{Distances.} A gap of generation $j\ge1$ lies in the middle of an arc of generation $j-1$. So the midpoints of two gaps of the same generation $j\ge1$ have distance at least $L_{j-1}$, the distance of these gaps is at least $2L_j$, and the distance of a gap of generation $j\ge1$ from each gap of smaller generation is at least $L_j$.
+
+\emph{Numbering.} When we number the arcs of a generation to the left and to the right of a point, an arc or a gap, we go around the whole circle, also through $\T\setminus E_0$. So each arc gets one number in each direction, and the lower bounds for its distance hold in the direction of the shorter way. Hence a sum over all arcs is at most the sum over both directions. In particular, let $x$ be a point, an arc or a gap, and number the arcs of generation $j-1$ that are disjoint from $x$, beginning at $x$. If $\ell$ is the gap of generation $j$ in the $m$-th of these arcs in the direction of the shorter way from $x$ to $\ell$, then
+\begin{equation}\label{eq:Unum}
+\dist(x,\ell)\ge(m-1)L_{j-1}+L_j .
+\end{equation}
+
+\subsection{Three lemmas}
+
+For a finite set $\mathcal G$ of gaps with union $G$ let $\Phi_{\mathcal G}=\sum_{\ell\in\mathcal G}F_\ell=iH[g1_G]$. This function is analytic outside $\cl G$, real on $\T\setminus\cl G$, and $\Phi_{\mathcal G}(\bar w)=\overline{\Phi_{\mathcal G}(w)}$. The first lemma is the main tool of this section: the field of a small gap, or of a group of gaps, is a contour integral of $\Phi_{\mathcal G}$ over a circle on which $\Phi_{\mathcal G}$ is already small.
+
+\begin{lemma}\label{lem:contour}
+Let $\mathcal G$ be a finite set of gaps with union $G$, let $C_0\ge1$, and suppose that $|\Phi_{\mathcal G}|\le C_0$ on $\T\setminus\cl G$ and almost everywhere on $G$. Let $\omega$ be the Poisson integral of $1_G$, let $M\ge0$ and $B=\max(\sup_{\T\setminus\cl G}|\Phi_{\mathcal G}|,\,e^{-M})$.
+\begin{enumerate}
+\item[(a)] $|\Phi_{\mathcal G}(w)|\le C_0Be^{M\omega(w)}$ for $w\in\mathbb H$.
+\item[(b)] Let $\theta_0\in\T$, $0<\rho\le\frac1{10}$ and $\mathcal Q\subset\mathcal G$. Suppose that the gaps in $\mathcal Q$ are contained in $\{|\theta-\theta_0|<3.1\rho\}$ and those in $\mathcal G\setminus\mathcal Q$ in $\{|\theta-\theta_0|>5\rho\}$, and that $M\omega(\zeta)\le K$ if $|\zeta-\theta_0|=4\rho$, $\zeta\in\mathbb H$. Then
+\[
+\Big|\sum_{\mu\in\mathcal Q}F_\mu(y)\Big|\le C\,C_0e^K\,\frac{B\rho^2}{|y-\theta_0|^2}\qquad(y\in\T,\ |y-\theta_0|\ge8\rho).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $\Phi_{\mathcal G}=iH[g1_G]$ is in the Hardy space $H^2(\D)$ and its boundary values are bounded by $C_0$ almost everywhere, we have $|\Phi_{\mathcal G}|\le C_0$ in $\D$. We may assume that $\Phi_{\mathcal G}\ne0$. The function $\log|\Phi_{\mathcal G}|-M\omega$ is subharmonic in $\D$ and bounded above. The set $G$ is a finite union of open arcs. At the points of $\T\setminus\cl G$ the upper limit of this function is at most $\log B$, and at the points of $G$ it is at most $\log C_0-M\le\log(C_0B)$. Only finitely many points of $\T$ remain. So (a) follows from the maximum principle.
+
+(b) Let $\mathcal C$ be the circle $|\zeta-\theta_0|=4\rho$ and $F=\sum_{\mu\in\mathcal Q}F_\mu$. By (a), by symmetry and by continuity $|\Phi_{\mathcal G}|\le C_0e^KB$ on $\mathcal C$. Let $y\in\T$, $|y-\theta_0|\ge8\rho$, and let $\theta\in\mu\in\mathcal Q$. The function $\zeta\mapsto\kappa_y(\zeta)=\cot((y-\zeta)/2)$ is analytic on and inside $\mathcal C$, and $\frac12\cot((\zeta-\theta)/2)$ has there only the pole $\zeta=\theta$, with residue $1$. So $\kappa_y(\theta)=\frac1{2\pi i}\oint_{\mathcal C}\kappa_y(\zeta)\,\frac12\cot((\zeta-\theta)/2)\,d\zeta$. We multiply by $-g(\theta)/2\pi$, integrate over $\mu$ and sum over $\mu\in\mathcal Q$:
+\[
+F(y)=\frac1{4\pi i}\oint_{\mathcal C}\kappa_y(\zeta)F(\zeta)\,d\zeta,\qquad\text{and similarly}\qquad\oint_{\mathcal C}F(\zeta)\,d\zeta=-2i\sum_{\mu\in\mathcal Q}\int_\mu g\,d\theta=0 .
+\]
+The function $\Phi_{\mathcal G}-F$ is analytic on and inside $\mathcal C$. So we may replace $F(\zeta)$ by $\Phi_{\mathcal G}(\zeta)$ in both integrals, and
+\[
+F(y)=\frac1{4\pi i}\oint_{\mathcal C}\big(\kappa_y(\zeta)-\kappa_y(\theta_0)\big)\Phi_{\mathcal G}(\zeta)\,d\zeta .
+\]
+By \eqref{eq:Ukap} $|\kappa_y(\zeta)-\kappa_y(\theta_0)|\le C\rho|y-\theta_0|^{-2}$ on $\mathcal C$, and the length of $\mathcal C$ is $8\pi\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ujensen}
+Let $k\ge1$, let $\mathcal G$ be a finite set of gaps that contains all gaps of generation at most $k$, and let $G$ be its union. Let $M\ge0$ and $K\ge1$. Suppose that $|\Phi_{\mathcal G}|\le K$ almost everywhere on $\T$, $|\Phi_{\mathcal G}|\le Ke^{-M}$ on $\T\setminus\cl G$, and $|\T\setminus G|\ge\frac12|E_k|$. Then for each $\alpha\in\D$
+\[
+|\Phi(\alpha)|\le Ke^{-c(\alpha)P_kM}+C(\alpha)P_k,
+\]
+where $c(\alpha),C(\alpha)>0$ depend only on $\alpha$ and $L_0$.
+\end{lemma}
+
+\begin{proof}
+Let $p=(1-|\alpha|)/(1+|\alpha|)$, so $P_\alpha\ge p$ on $\T$. By Jensen's inequality
+\[
+\log|\Phi_{\mathcal G}(\alpha)|\le\frac1{2\pi}\int_\T P_\alpha\log|\Phi_{\mathcal G}|\,d\theta\le\log K-\frac p{2\pi}\cdot\frac{L_0P_k}2\,M .
+\]
+Moreover $\Phi-\Phi_{\mathcal G}=iH[g1_{\T\setminus G}]$, and $\T\setminus G\subset E_k$. So $|\Phi(\alpha)-\Phi_{\mathcal G}(\alpha)|\le|E_k|/(\pi(1-|\alpha|))$.
+\end{proof}
+
+\begin{lemma}\label{lem:Utwo}
+There is an absolute constant $c_*\in(0,1)$ with the following property. Let $x\in\R$, $r>0$, and let $Z\subset[x-r/2,x+r/2]$ be closed, $|Z|\ge r/2$. Let $u$ be subharmonic in the disc $|w-x|<r$, $u\le m_2$ in this disc and $u\le m_1$ on $Z$, where $m_1\le m_2$. Then $u(x)\le c_*m_1+(1-c_*)m_2$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $x=0$, $r=1$ and $0\notin Z$. The function $v(w)=\int_Z\log|(1-tw)/(w-t)|\,dt$ is continuous and nonnegative in $|w|\le1$, harmonic in $\{|w|<1\}\setminus Z$, and $0$ for $|w|=1$. As $|1-tw|\le\frac32$ and $\int_{-1/2}^{1/2}\log^+(1/|w-t|)\,dt$ is bounded, $v\le C_*$. The function $u-m_2+(m_2-m_1)v/C_*$ is subharmonic in $\{|w|<1\}\setminus Z$, and its upper limits at the boundary are at most $0$: for $|w|\to1$ because $v\to0$, and at $Z$ because $u$ is upper semicontinuous, $u\le m_1$ on $Z$ and $v\le C_*$. So it is at most $0$ at the point $0$. There $v(0)=\int_Z\log(1/|t|)\,dt\ge\frac12\log2$. So $c_*=(\log2)/(2C_*)$ has the property.
+\end{proof}
+
+\subsection{Proof of part (b)}\label{ss:Upartb}
+
+We begin with part (b), because its proof is shorter and shows the idea. Let $c_0\in(0,1)$ be a small absolute constant, which is chosen at the end. For given $k$ let
+\begin{equation}\label{eq:UbM}
+M=c_0(\eta_k+\bar\eps_k)^{-1/2},\qquad\text{so}\qquad M^2\eta_k\le c_0^2,\quad M^2\bar\eps_k\le c_0^2 .
+\end{equation}
+Let $k$ be so large that $M\ge100/c_0$ and $L_k\le1$. Then $\bar\eps_k\le c_0^2/M^2\le10^{-4}$. In particular $\bar\eps_k\le\frac1{400}$ and $\bar\eps_k\le c_1/4$, where $c_1=\frac1{1080}$ is the constant in Lemma~\ref{lem:Ugood}. Moreover $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ for $j>k$. For $i\ge k$ let $\Phi_i=\sum F_\ell$, where the sum is over all gaps of generation at most $i$. The complement of the closure of their union is the interior $E_i^\circ$ of $E_i$. Let $\omega_i$ be the Poisson integral of $1_{\T\setminus E_i}$ and
+\[
+B_i=\max\Big(\sup_{E_i^\circ}|\Phi_i|,\,e^{-M}\Big).
+\]
+
+\begin{lemma}\label{lem:Ugood}
+Let $i\ge k$, let $x$ be an interior point of an arc $I$ of generation $i$, $d=\dist(x,\partial I)$, and let $100\bar\eps_k\le\tau\le\frac14$. There is a point $b\in E\cap I$, not an end point of a gap, with $|b-x|\le\tau d$ such that
+\begin{equation}\label{eq:Ugood}
+\begin{gathered}
+\dist(b,\ell)\ge c_1\tau L_{j-1}\ \text{ for each gap }\ell\subset E_i\text{ of generation }j,\\
+\sum_{\ell\subset E_i}\frac{|\ell|^2}{\dist(b,\ell)^2}\le C\Big(\eta_k+\frac{\bar\eps_k^2}{\tau^2}\Big).
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Choice of $b$.} If $x\in E$, let $x'=x$. Otherwise $x$ lies in a gap $\ell'\subset I$ of some generation $j>i$. The arc of generation $j-1$ that contains $\ell'$ is contained in $I$, so $d\ge L_j$ and $|\ell'|=\eps_jL_{j-1}\le2.1\,\bar\eps_kd$. Let $x'$ be an end point of $\ell'$. In both cases $x'\in E\cap I$ and $|x-x'|\le\tau d/40$. Let $n\ge i$ be the smallest integer with $L_n\le\tau d/4$. As $L_i\ge2d$, we have $n>i$, $L_{n-1}>\tau d/4$ and $L_n\ge\tau d/9$. Let $Q_0=I_n(x')$, let $Q_1$ be the left one of the two arcs of generation $n+1$ in $Q_0$, $Q_2$ the right one of the two arcs of generation $n+2$ in $Q_1$, $Q_3$ the left one in $Q_2$, and so on, alternately, and $\{b\}=\bigcap_mQ_m$. Then $|b-x|\le\tau d/40+\tau d/4\le\tau d$. As in \eqref{eq:twelve},
+\begin{equation}\label{eq:Utw}
+\dist(b,\ell_{n+m+1}(b))\ge\tfrac1{12}|Q_m|,\qquad\dist(b,\partial Q_m)\ge\tfrac1{12}|Q_m|\qquad(m\ge0).
+\end{equation}
+So $b$ is not an end point of a gap.
+
+\emph{The gaps $\ell_j(b)$, $j>i$.} (1) If $j>n$, then $\ell_j(b)$ is the gap of generation $j$ in $Q_{j-1-n}$, so $\dist(b,\ell_j(b))\ge L_{j-1}/12$. (2) Let $i<j\le n$. The gap $\ell_j(b)$ does not meet $Q_0$, so $\dist(b,\ell_j(b))\ge\dist(b,\partial Q_0)\ge L_n/12\ge\tau d/108$. If $L_{j-1}<10d$, this is at least $\tau L_{j-1}/1080$. (3) Let $i<j\le n$ and $L_{j-1}\ge10d$. Let $e$ be the end point of $I$ with $|x-e|=d$. So $|b-e|\le1.25\,d$. The arc of generation $j-1$ in $I$ with the end point $e$ contains all points of $I$ whose distance from $e$ is at most $L_{j-1}$, so it is $I_{j-1}(b)$. Its gap $\ell_j(b)$ has the distance $L_j$ from $e$. So $\dist(b,\ell_j(b))\ge L_j-1.25\,d\ge0.49L_{j-1}-0.125L_{j-1}\ge L_{j-1}/3$.
+
+\emph{The other gaps.} By \eqref{eq:Unum} the gap of generation $j>i$ in the $m$-th of the other arcs of generation $j-1$ to the left (or to the right) of $b$ has distance at least $(m-0.51)L_{j-1}$ from $b$. This proves the first part of \eqref{eq:Ugood}. In the sum, the gaps in (1) and (3) and the other gaps contribute at most $C\sum_{j>i}\eps_j^2\le C\eta_k$, and the gaps in (2) with $L_{j-1}<10d$ contribute at most $(108\,\bar\eps_k/\tau d)^2\sum L_{j-1}^2$, where the sum is over all $j$ with $L_{j-1}<10d$. It is at most $\frac43(10d)^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ubdd}
+There is an absolute constant $C_2$ such that $|\Phi_i|\le C_2$ on $E_i^\circ$ and almost everywhere on $\T\setminus E_i$, for all $i\ge k$.
+\end{lemma}
+
+\begin{proof}
+Almost everywhere on $\T\setminus E_i$ we have $\Phi_i=\Phi-\sum_{\ell\subset E_i}F_\ell$. Let $x\in\T\setminus E_i$. By \eqref{eq:Unum} and \eqref{eq:Udip} the gaps of generation $j>i$ contribute at most $C\eps_j^2$ to this sum at $x$. So $|\Phi_i(x)|\le1+C\eta_k\le C$.
+
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}, and take the point $b$ of this lemma for $\tau=\frac14$. For a gap $\ell\subset E_i$ of generation $j$ we have $\dist(b,\ell)\ge c_1L_{j-1}/4\ge\bar\eps_kL_{j-1}\ge|\ell|$. (As $\bar\eps_k\le\frac1{400}$, the choice $\tau=\frac14$ is allowed.) So \eqref{eq:Ubal}, \eqref{eq:Udip} and \eqref{eq:Ugood} give
+\begin{equation}\label{eq:Ubalb}
+|\Phi_i(b)|=\Big|\sum_{\ell\subset E_i}F_\ell(b)\Big|\le C(\eta_k+\bar\eps_k^2)\le C .
+\end{equation}
+The points $y$ between $x$ and $b$ have distance at least $\frac34d$ from $\T\setminus E_i$. So $|\Phi_i'(y)|\le C\int_{|\theta-y|\ge3d/4}|\theta-y|^{-2}\,d\theta\le C/d$ by \eqref{eq:Ukap}, and $|\Phi_i(x)|\le C$.
+\end{proof}
+
+So Lemma~\ref{lem:contour} can be applied to $\Phi_i$ with $C_0=C_2$. Let $K$ be the smallest number such that for all gaps $\ell$ of generation larger than $k$
+\begin{equation}\label{eq:UK}
+|F_\ell(y)|\le K\,\frac{M^2|\ell|^2}{|y-\theta_\ell|^2}\qquad(y\in\T,\ |y-\theta_\ell|\ge2M|\ell|).
+\end{equation}
+By \eqref{eq:Udip} $K$ is finite.
+
+\begin{lemma}\label{lem:Ub1}
+If $c_0$ is small enough, then $B_i\le\max\big(e^{-M},\,C_3K(M^2\eta_k+M^4\bar\eps_k^2)\big)$ for all $i\ge k$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}. By \eqref{eq:Upoi} $\omega_i(w)\le C\,\Imm w\int_{|\theta-x|\ge d}|w-\theta|^{-2}\,d\theta\le C\,\Imm w/d$ for $w\in\mathbb H$, $|w-x|\le d/2$. So there is $c_2$ such that $M\omega_i(w)\le1$ for $w\in\mathbb H$, $|w-x|\le r:=c_2d/M$. By Lemma~\ref{lem:contour}(a), symmetry and continuity $|\Phi_i|\le3C_2B_i$ in the whole disc $|w-x|\le r$, and by Cauchy's estimate $|\Phi_i'|\le6C_2B_i/r$ for $|w-x|\le r/2$. Let $c_3=c_2/(12C_2)$ and $\tau=c_3/M$, so $\tau d=r/(12C_2)$. By \eqref{eq:UbM} $100\bar\eps_k\le100c_0^2/M\le\tau$ if $100c_0^2\le c_3$. For the point $b$ of Lemma~\ref{lem:Ugood} we get
+\[
+|\Phi_i(x)-\Phi_i(b)|\le\frac r{12C_2}\cdot\frac{6C_2B_i}r=\tfrac12B_i .
+\]
+Let $\ell\subset E_i$ be a gap of generation $j$. Then $|b-\theta_\ell|\ge c_1c_3L_{j-1}/M\ge2M\bar\eps_kL_{j-1}\ge2M|\ell|$ if $2c_0^2\le c_1c_3$. So \eqref{eq:Ubal}, \eqref{eq:UK} and \eqref{eq:Ugood} give
+\[
+|\Phi_i(b)|\le KM^2\sum_{\ell\subset E_i}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le CK\Big(M^2\eta_k+\frac{M^4\bar\eps_k^2}{c_3^2}\Big).
+\]
+We take the supremum over $x$ and get $\sup_{E_i^\circ}|\Phi_i|\le\frac12B_i+\frac12C_3K(M^2\eta_k+M^4\bar\eps_k^2)$ with an absolute constant $C_3$. If $B_i$ is equal to the left side, then $B_i\le C_3K(M^2\eta_k+M^4\bar\eps_k^2)$. Otherwise $B_i=e^{-M}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ub2}
+We have $K\le C_4\sup_{i>k}B_i$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell$ be a gap of generation $i>k$ and $\rho=M|\ell|/4$. By \eqref{eq:UbM} $\rho\le M\bar\eps_kL_{i-1}/4\le c_0^2L_{i-1}/M\le L_i/100$. The other gaps of generation at most $i$ have distance at least $L_i$ from $\ell$. We apply Lemma~\ref{lem:contour}(b) to the set $\mathcal G$ of all gaps of generation at most $i$, with $\mathcal Q=\{\ell\}$ and $\theta_0=\theta_\ell$. Let $\zeta\in\mathbb H$, $|\zeta-\theta_\ell|=4\rho$. Then $|\zeta-\theta|\ge2\rho$ for $\theta\in\ell$, and $|\zeta-\theta|\ge\frac12|\theta-\theta_\ell|$ for $\theta$ in the other gaps. So by \eqref{eq:Upoi}
+\[
+M\omega_i(\zeta)\le CM\rho\Big(\frac{|\ell|}{\rho^2}+\frac1{L_i}\Big)\le C(1+M^2\bar\eps_k)\le C .
+\]
+Hence $|F_\ell(y)|\le CB_i\rho^2|y-\theta_\ell|^{-2}$ if $|y-\theta_\ell|\ge8\rho=2M|\ell|$. This proves the lemma.
+\end{proof}
+
+By Lemmas~\ref{lem:Ub1} and~\ref{lem:Ub2} and \eqref{eq:UbM} $K\le C_4\max\big(e^{-M},\,C_3(c_0^2+c_0^4)K\big)$. The constants $C_2$, $C_3$ and $C_4$ do not depend on $c_0$. So we can choose $c_0$ so small that also $C_4C_3(c_0^2+c_0^4)\le\frac12$. As $K<\infty$, we get $K\le C_4e^{-M}$, and Lemma~\ref{lem:Ub1} for $i=k$ gives $|\Phi_k|\le B_k\le C_5e^{-M}$ on $E_k^\circ$. By Lemma~\ref{lem:Ujensen}
+\[
+|\Phi(\alpha)|\le C_2C_5\exp\big(-c_0c(\alpha)P_k(\eta_k+\bar\eps_k)^{-1/2}\big)+C(\alpha)P_k
+\]
+for all $\alpha\in\D$ and all large $k$. Along a suitable sequence of indices $k$ the right side tends to $0$. So $\Phi=0$, and $E\in U$. \qed
+
+\subsection{Proof of part (a): parameters}\label{ss:Uparam}
+
+The estimate in part (b) can be improved in two ways. First, a small gap can be close to a much larger gap; then the harmonic measure of the large gap is not small on the circle in Lemma~\ref{lem:contour}(b). Therefore we put such a small gap into a group together with the large one. Second, we now use weights $e^{-M_j}$ that depend on the generation $j$. The number $M_j$ will be comparable to $1/h_j$. (It has nothing to do with $M_E(x)$.)
+
+In this part $(a_j)$ and $h_k$ are as in Theorem~\ref{thm:cantorU}(a), $\delta=1/32$, and $c_0$ is a new constant. We choose absolute constants in the order $\gamma$ (small), $A$ (large), $c_0$ (small), then $k$ and then $N$ (large). All conditions are collected in Section~\ref{ss:Uorder}, where those on $k$ are called (K1)--(K8); in particular $A\ge1352$, $c_0\le A^{-4}$ and $Ac_0\le\gamma_1/1000$. The number $\gamma_1\in(0,\frac1{200})$ depends only on $\gamma$, and so do constants that are denoted by $C_\gamma\ge1$ and $c_\gamma\in(0,1)$. The number $k$ is chosen large, depending on $E$, $(a_j)$ and these constants. So $a_k$ and $h_k$ are as small as we like. Let $\eps_0=1$ and $L_{-1}=4\pi$; then every gap of generation $j\ge0$ has length at most $\eps_jL_{j-1}$, and $L_{j-1}\le2^{-(j-i)}L_{i-1}$ for $0\le i\le j$. If $k$ is large, then for all $j\ge k$
+\begin{align}
+&\eps_i\le2^{\delta(j-i)}a_j\ \ (0\le i\le j),\qquad a_j\le2^\delta a_{j+1},\label{eq:Ureg}\\
+&L_i\ge0.45\cdot2^{-\delta(j-i)}L_{i-1}\ \ (1\le i\le j),\qquad P_i\le2^{2\delta(j-i)}P_j\ \ (0\le i\le j).\label{eq:UregL}
+\end{align}
+Indeed, let $k_1$ be so large that $\eps_i\le a_i\le0.02$ and $a_i\le2^{\delta/2}a_{i+1}$ for $i\ge k_1$. Then these estimates hold for $i\ge k_1$, even with the factor $2^{(\delta/2)(j-i)}$ in the first and $2^{\delta(j-i)}$ in the last one, because $1-\eps_i\ge2^{-\delta}$. For $i<k_1$ a constant appears that depends on $E$ and $k_1$. It is absorbed by the remaining part of the exponential factor if $k$ is large. In particular $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ and $\eps_j\le a_j$ for $j>k$.
+
+Let $N>k$ and $0<s\le h_k$ be numbers that are chosen below. For $k\le j\le N$ let
+\[
+M_j=\frac{c_0}{h_j+s},\qquad\rho_j=AM_ja_jL_{j-1},\qquad r_{ij}=AM_ja_j2^{-(j-i)/4}L_{i-1}\quad(0\le i<j,\ j>k).
+\]
+We need the following properties.
+
+(P1) As $h_j\ge a_j$, we have $M_ja_j\le c_0$ and $\rho_j\le Ac_0L_{j-1}$.
+
+(P2) As $h_{j-1}-h_j=a_{j-1}-a_j+a_j^2\ge a_j^2$, the sequence $M_j$ is non-decreasing. By \eqref{eq:Ureg} $h_j\le(2^\delta+a_{j+1})h_{j+1}\le2^{2\delta}h_{j+1}$ for $j\ge k$, since $a_{j+1}\le0.02$ by (K2). So $M_p\le2^{(p-j)/16}M_j$ for $k\le j\le p$.
+
+(P3) It follows for $k<j\le p$ and $i<j$ that
+\[
+\rho_p\le2^{-\frac{15}{16}(p-j)}\rho_j,\quad r_{ip}\le2^{-\frac3{16}(p-j)}r_{ij},\quad r_{jp}\le2^{-\frac3{16}(p-j)}\rho_j\ (p>j),\quad r_{ij}\ge2^{\frac34(j-i)}\rho_j .
+\]
+
+(P4) Let $\Delta_j=M_j-M_{j-1}$ for $k<j\le N$. Then $\Delta_j=(h_{j-1}-h_j)M_jM_{j-1}/c_0\ge a_j^2M_j^2/(2c_0)$, and $e^{-M_{j-1}}-e^{-M_j}=e^{-M_j}(e^{\Delta_j}-1)\ge\Delta_je^{-M_j}$. Hence
+\begin{equation}\label{eq:Ukey}
+\sum_{i<j\le N}(M_ja_j)^2e^{-M_j}\le2c_0e^{-M_i}\qquad(k\le i\le N).
+\end{equation}
+
+(P5) Let $s=2c_0/\log(1/\eta_N)$. As $\eta_N\to0$, this number is at most $h_k$ if $N$ is large, and it tends to $0$ as $N\to\infty$. Then $M_N\le c_0/s=\frac12\log(1/\eta_N)$, and
+\begin{equation}\label{eq:Ulate}
+M_N^2\eta_N\le M_N^2e^{-2M_N}\le e^{-M_N}.
+\end{equation}
+
+(P6) $M_k\ge c_0/(2h_k)$ is as large as we like if $k$ is large.
+
+The estimate \eqref{eq:Ukey} is the reason for the choice of $M_j$: the far field of a gap $\ell$ of generation $j$ will turn out to be at most $CA^2e^{-M_j}(M_ja_jL_{j-1}/|y-\theta_\ell|)^2$, and at a good point $b\in E$ all these fields together are small in comparison with $e^{-M_i}$.
+
+From now on $k$, $N$ and $s$ are fixed. In the rest of the proof of part (a), ``gap'' means ``gap of generation at most $N$'', and the other gaps are called \emph{late gaps}.
+
+\subsection{Groups of gaps}\label{ss:Ugroups}
+
+A gap $\ell$ of generation $j>k$ is \emph{attached} to a gap $\ell'$ of generation $i<j$ if $\dist(\ell,\ell')\le r_{ij}$. We say that $\ell$ is \emph{connected} with $\ell'$ if $\ell=\ell'$ or if there is a chain $\ell=\mu_0,\mu_1,\dots,\mu_\nu=\ell'$ in which each $\mu_{q-1}$ is attached to $\mu_q$. (So the generations decrease along the chain, and all $\mu_q$ with $q<\nu$ have generation larger than $k$.) For $k\le j\le N$ let $\mathcal G_j$ be the set of all gaps that are connected with some gap of generation at most $j$, and $G_j$ the union of the gaps in $\mathcal G_j$. A gap of generation $j>k$ that is not in $\mathcal G_{j-1}$ is called a \emph{root}. A root of generation $j$ is not attached to any gap of generation $i<j$, so its distance from such a gap is larger than $r_{ij}$. For a root $\ell$ of generation $j$ let $\mathcal Q(\ell)$ be the set of all gaps in $\mathcal G_j\setminus\mathcal G_{j-1}$ that are connected with $\ell$.
+
+\begin{lemma}\label{lem:Ugroups}
+Let $\ell'$ be a gap of generation $j$.
+\begin{enumerate}
+\item[(a)] If $p>\max(j,k)$, then at most $6r_{jp}/L_{p-1}$ gaps of generation $p$ are attached to $\ell'$.
+\item[(b)] If $j>k$, then all gaps that are connected with $\ell'$ lie in the $3\rho_j$-neighbourhood of $\ell'$, and their total length, $\ell'$ included, is at most $2a_jL_{j-1}$.
+\item[(c)] For $k\le i\le N$ the set of all gaps that are not in $\mathcal G_i$ is the disjoint union of the sets $\mathcal Q(\ell)$, where $\ell$ runs through all roots of the generations $j\in(i,N]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:Unum} the gap of generation $p$ in the $m$-th arc of generation $p-1$ on one side of $\ell'$ has distance at least $(m-1)L_{p-1}+L_p\ge(m-0.51)L_{p-1}$ from $\ell'$. If it is attached to $\ell'$, then $m\le r_{jp}/L_{p-1}+0.51$, and $r_{jp}/L_{p-1}\ge0.49$ because $m\ge1$. So $m\le3r_{jp}/L_{p-1}$.
+
+(b) Let $\mu_0,\dots,\mu_\nu=\ell'$ be a chain and $j_q$ the generation of $\mu_q$. For each point of $\cl{\mu_{q-1}}$ there is a point of $\cl{\mu_q}$ whose distance is at most $|\mu_{q-1}|+r_{j_qj_{q-1}}$. By (P3) $r_{j_qj_{q-1}}\le\rho_{j_q}$, and $|\mu_{q-1}|\le a_{j_{q-1}}L_{j_{q-1}-1}=\rho_{j_{q-1}}/(AM_{j_{q-1}})\le\rho_{j_q}/100$. The numbers $j_q$ are different and at least $j$. So each point of $\mu_0$ has distance at most $1.01\sum_{n\ge0}2^{-15n/16}\rho_j\le3\rho_j$ from $\ell'$.
+
+Let $X_j$ be the maximum, over all gaps $\ell'$ of generation $j$, of the total length of the gaps that are connected with $\ell'$, divided by $a_jL_{j-1}$. By (a), (P3) and $a_p\le a_j$
+\[
+X_j\le1+\sum_{p>j}\frac{6r_{jp}}{L_{p-1}}\cdot\frac{X_pa_pL_{p-1}}{a_jL_{j-1}}\le1+6\max_{p>j}X_p\sum_{p>j}2^{-\frac3{16}(p-j)}\frac{\rho_j}{L_{j-1}}\le1+50Ac_0\max_{p>j}X_p .
+\]
+As $X_N\le1$ and $50Ac_0\le\frac12$, we get $X_j\le2$ by downward induction.
+
+(c) Let $\mu\notin\mathcal G_i$. As $\mathcal G_N$ contains all gaps, there is exactly one $j\in(i,N]$ with $\mu\in\mathcal G_j\setminus\mathcal G_{j-1}$. So $\mu$ is connected with a gap $\ell$ of generation at most $j$. As $\mu\notin\mathcal G_{j-1}$, $\ell$ has generation $j$ and is not in $\mathcal G_{j-1}$. So $\ell$ is a root and $\mu\in\mathcal Q(\ell)$. If $\mu\in\mathcal Q(\ell_1)\cap\mathcal Q(\ell_2)$ with roots $\ell_1\ne\ell_2$ of generation $j$, then $\dist(\ell_1,\ell_2)\le6\rho_j+|\mu|<\frac12L_{j-1}$ by (b). But $\dist(\ell_1,\ell_2)\ge2L_j\ge0.98L_{j-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Usep}
+Let $\ell$ be a root of generation $j\in(k,N]$ and $\mathcal L=\mathcal G_j\setminus\mathcal Q(\ell)$. (So $\mathcal G_i\subset\mathcal L$ for all $i<j$.) Then
+\begin{enumerate}
+\item[(a)] $\dist(\ell,\mu)\ge0.04L_{j-1}$ for all $\mu\in\mathcal L$;
+\item[(b)] $\sum_{\mu\in\mathcal L}|\mu|\dist(\ell,\mu)^{-2}\le C_6/(AM_j\rho_j)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each $\mu\in\mathcal L$ has at least one of the following types.
+\begin{enumerate}
+\item[(T0)] $\mu$ has generation $i<j$.
+\item[(T1)] $\mu$ is connected with a gap $\mu'\ne\ell$ of generation $j$.
+\item[(T2)] $\mu$ is connected with a gap $\mu'$ of generation $p>j$ that is attached to a gap $\mu''$ of generation $i<j$.
+\end{enumerate}
+Indeed, let $\mu\in\mathcal G_{j-1}$. Take a chain from $\mu$ to a gap of generation less than $j$, and let $\mu''$ be the first gap of generation less than $j$ in it. If $\mu''=\mu$, this is (T0). Otherwise let $\mu'$ be the gap before $\mu''$. It is in $\mathcal G_{j-1}$, so $\mu'\ne\ell$, and this is (T1) or (T2). If $\mu\notin\mathcal G_{j-1}$, then $\mu$ is connected with a gap of generation $j$, and this is not $\ell$, because $\mu\notin\mathcal Q(\ell)$. This is (T1).
+
+We note that by (P1)
+\begin{equation}\label{eq:Uaux}
+\frac{a_j}{L_{j-1}}=\frac{A(M_ja_j)^2}{M_j\rho_j}\le\frac1{AM_j\rho_j},\qquad\frac{a_j}{\rho_j}=\frac{M_ja_j}{M_j\rho_j}\le\frac1{AM_j\rho_j}.
+\end{equation}
+For $1\le i<j$ let $I$ be the arc of generation $i-1$ that contains $\ell$. We call the gap of generation $i$ in $I$ \emph{central}; for $i=0$ the only gap is called central. By \eqref{eq:Unum} and \eqref{eq:UregL} the gap of generation $i$ in the $m$-th arc of generation $i-1$ to the left (or right) of $I$ has distance at least $0.45\,m\,2^{-\delta(j-i)}L_{i-1}$ from $\ell$.
+
+\emph{Type (T0).} The distance is at least $L_j\ge0.49L_{j-1}$. The distance of the central gap of generation $i$ from $\ell$ is larger than $r_{ij}=(\rho_j/L_{j-1})2^{-(j-i)/4}L_{i-1}$. So this gap contributes to (b) at most
+\[
+\frac{\eps_iL_{i-1}}{r_{ij}^2}=\frac{\eps_iL_{j-1}}{\rho_j^2}\cdot\frac{L_{j-1}}{L_{i-1}}\,2^{(j-i)/2}\le\frac{2^{-(\frac12-\delta)(j-i)}}{AM_j\rho_j},
+\]
+because $\eps_i\le2^{\delta(j-i)}a_j$, $L_{j-1}/L_{i-1}\le2^{-(j-i)}$ and $a_jL_{j-1}/\rho_j=1/(AM_j)$. The sum over $i<j$ is at most $3/(AM_j\rho_j)$. The other gaps of generation $i\ge1$ contribute at most
+\[
+2\sum_{m\ge1}\frac{\eps_iL_{i-1}}{(0.45\,m\,2^{-\delta(j-i)}L_{i-1})^2}\le17\cdot2^{2\delta(j-i)}\frac{\eps_i}{L_{i-1}}\le17\cdot2^{-(1-3\delta)(j-i)}\frac{a_j}{L_{j-1}},
+\]
+and the sum over $i<j$ is at most $20a_j/L_{j-1}$.
+
+\emph{Type (T1).} The $m$-th gap $\mu'$ of generation $j$ to the left (or right) of $\ell$ has distance at least $(m-1)L_{j-1}+2L_j\ge0.98\,mL_{j-1}$ from $\ell$. By Lemma~\ref{lem:Ugroups}(b) the gaps that are connected with $\mu'$ have distance at least $0.9\,mL_{j-1}$ from $\ell$, and their total length is at most $2a_jL_{j-1}$. So all gaps of this type contribute at most $2\sum_m2a_jL_{j-1}(0.9\,mL_{j-1})^{-2}\le9a_j/L_{j-1}$.
+
+\emph{Type (T2).} Let $D=\dist(\ell,\mu'')$. Then $D>r_{ij}$ and $D\ge L_j$. By Lemma~\ref{lem:Ugroups}(b) each point of $\mu$ has distance at most $r_{ip}+|\mu'|+3\rho_p$ from $\mu''$. Here $r_{ip}\le2^{-3/16}r_{ij}\le0.88D$ and $|\mu'|+3\rho_p\le4\rho_j\le4Ac_0L_{j-1}\le0.01D$. So $\dist(\ell,\mu)\ge0.1D\ge0.04L_{j-1}$. For fixed $\mu''$ the total length of all these $\mu$ is, by Lemma~\ref{lem:Ugroups}(a) and~(b), at most
+\[
+\sum_{p>j}\frac{6r_{ip}}{L_{p-1}}\cdot2a_pL_{p-1}\le12a_jr_{ij}\sum_{n\ge1}2^{-3n/16}\le90a_jr_{ij} .
+\]
+So they contribute at most $9000a_jr_{ij}D^{-2}$. If $\mu''$ is the central gap of generation $i$, this is at most $9000a_j/r_{ij}\le9000\cdot2^{-\frac34(j-i)}a_j/\rho_j$ by (P3), and the sum over $i<j$ is at most $Ca_j/\rho_j$. As $r_{ij}\le Ac_02^{-(j-i)/4}L_{i-1}$, the other $\mu''$ of generation $i$ give at most
+\[
+2\sum_{m\ge1}\frac{9000\,a_jAc_02^{-(j-i)/4}L_{i-1}}{(0.45\,m\,2^{-\delta(j-i)}L_{i-1})^2}\le CAc_02^{-(\frac14-2\delta)(j-i)}\frac{a_j}{L_{i-1}},
+\]
+and the sum over $i<j$ is at most $CAc_0a_j/L_{j-1}$. By \eqref{eq:Uaux} all contributions together are at most $C/(AM_j\rho_j)$.
+\end{proof}
+
+\subsection{Good points}\label{ss:Ugoodpoints}
+
+For $k\le i\le N$ and $x\in\T\setminus\cl{G_i}$ let
+\[
+d=\dist(x,G_i),\qquad V=\int_{G_i}|\theta-x|^{-2}\,d\theta,\qquad r=\min\Big(\frac d4,\frac1{M_iV}\Big).
+\]
+All gaps of generation at most $i$ are in $\mathcal G_i$. So $x\in E_i$ and $d\le L_i$. As $V\le2/d$ and $M_i\ge2$, we have $r\ge d/(2M_i)$.
+
+\begin{lemma}\label{lem:Upoints}
+There is a closed set $Z\subset[x-r/2,x+r/2]$ with $|Z|\ge r/2$ such that for each $x'\in Z$ there is a point $b\in E$, not an end point of a gap, with $|b-x'|\le\gamma r$ and
+\begin{align}
+&|b-\theta_\ell|\ge8\rho_j\ \text{ for each root }\ell\text{ of generation }j\in(i,N];\label{eq:U31}\\
+&\sum_{j=i+1}^Ne^{-M_j}\sum_\ell\frac{\rho_j^2}{|b-\theta_\ell|^2}\le(700A^{-1}+C_\gamma A^2c_0)\,e^{-M_i};\label{eq:U32}\\
+&\sum_{j=i+1}^N\sum_\ell\frac{(a_jL_{j-1})^2}{|b-\theta_\ell|^2}\le1;\label{eq:U33}\\
+&|b-\theta_\ell|\ge|\ell|\ \text{ for all late gaps }\ell,\quad\text{and}\quad\sum_{\ell\text{ late}}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le C_\gamma M_N^2\eta_N\le C_\gamma e^{-M_N}.\label{eq:U34}
+\end{align}
+In \eqref{eq:U32} and \eqref{eq:U33} the inner sums are over all roots $\ell$ of generation $j$.
+\end{lemma}
+
+\begin{proof}
+Let $I=[x-r/2,x+r/2]$. This interval does not meet $G_i$. Let $n\ge i$ be the smallest integer with $L_n\le\gamma r$. As $\gamma r<d/4<L_i$, we have $n>i$, $L_{n-1}>\gamma r$ and $L_n\ge0.49\gamma r$. For $i<j\le n$ we have $L_{j-1}>\gamma r$; we call $j$ \emph{medium} if $L_{j-1}<400r$ and \emph{large} if $L_{j-1}\ge400r$. There are at most $N_\gamma=\log_2(400/\gamma)+1$ medium generations. A root $\ell$ of a large generation $j\le N$ is called \emph{near} if $|x-\theta_\ell|\le0.01L_{j-1}$. For each $j$ there is at most one near root.
+
+\emph{If $\ell$ is a near root of generation $j$, then}
+\begin{equation}\label{eq:Unear}
+r\ge c_6A\rho_j,\qquad c_6=1/(2C_6).
+\end{equation}
+To prove this let $\mu\in\mathcal G_i$ and $\theta\in\mu$. By Lemma~\ref{lem:Usep}(a) $|\theta-x|\ge\dist(\ell,\mu)-0.01L_{j-1}\ge\frac34\dist(\ell,\mu)\ge0.03L_{j-1}$. So $d\ge0.03L_{j-1}$, and by Lemma~\ref{lem:Usep}(b) $V\le\frac{16}9C_6/(AM_j\rho_j)\le2C_6/(AM_i\rho_j)$. If $r=d/4$, then $r\ge0.0075L_{j-1}$, which contradicts $L_{j-1}\ge400r$. So $r=1/(M_iV)\ge A\rho_j/(2C_6)$.
+
+\emph{The exceptional set.} Let $X$ be the union of the following sets.
+\begin{enumerate}
+\item[(X1)] $\{|x'-\theta_\ell|\le\gamma_1L_{j-1}\}$ for all roots $\ell$ of the medium generations $j\le N$.
+\item[(X2)] $\{|x'-\theta_\ell|\le A^{1/2}\rho_j\}$ for all near roots $\ell$, where $j$ is the generation of $\ell$.
+\item[(X3)] All late gaps of the generations $j$ with $N<j\le n$.
+\item[(X4)] The set of all $x'\in I$ outside the set (X2) with $R(x')>A^{-1}$, where $R(x')=\sum\rho_j^2|x'-\theta_\ell|^{-2}$ and the sum is over all near roots $\ell$.
+\end{enumerate}
+We show that $|X\cap I|\le r/5$.
+
+(X1) For fixed $j$ the midpoints have mutual distances at least $L_{j-1}$. So at most $r/L_{j-1}+2$ of these intervals meet $I$, and their total length is at most $2\gamma_1(r+2L_{j-1})\le1700\gamma_1r$. We choose $\gamma_1=1/(34000N_\gamma)$. Then the set (X1) contributes at most $r/20$.
+
+(X2) If there is a near root, let $j_1$ be the smallest generation of a near root. By (P3) and \eqref{eq:Unear} the total length is at most $\sum_{j\ge j_1}2A^{1/2}\rho_j\le4.4A^{1/2}\rho_{j_1}\le4.4c_6^{-1}A^{-1/2}r\le r/20$, if $A$ is large.
+
+(X4) The integral of $R$ over the complement of the set (X2) is at most $\sum_{j\ge j_1}2\rho_j^2/(A^{1/2}\rho_j)\le4.4A^{-1/2}\rho_{j_1}\le4.4c_6^{-1}A^{-3/2}r$. So the length of the set (X4) is at most $4.4c_6^{-1}A^{-1/2}r\le r/20$.
+
+(X3) For a medium $j$ at most $r/L_{j-1}+2$ gaps of generation $j$ meet $I$, and their total length is at most $(r+2L_{j-1})a_j\le801a_kr$. All medium generations together give at most $r/40$ by (K4). For a large $j$ at most one gap of generation $j$ meets $I$. Let $j_1>N$ be the smallest large generation for which there is such a gap $\ell$. The gaps in $\mathcal G_i$ have generation at most $N$, so their distance from $\ell$ is at least $L_{j_1}\ge0.49L_{j_1-1}$. As $\ell$ contains a point $y$ with $|y-x|\le r/2$, we get $d\ge0.49L_{j_1-1}-r/2\ge0.4L_{j_1-1}$ and $r\ge d/(2M_i)\ge0.2L_{j_1-1}/M_N$. So the late gaps of large generations that meet $I$ have total length at most $\sum_{j\ge j_1}a_jL_{j-1}\le2a_NL_{j_1-1}\le10a_NM_Nr\le10c_0r\le r/40$.
+
+Together we get $|X\cap I|\le r/5$. So there is a closed set $Z\subset I\setminus X$ with $|Z|\ge r/2$.
+
+\emph{Choice of $b$.} Let $x'\in Z$. First let $\ell$ be a root of a generation $j$ with $i<j\le\min(n,N)$. We claim that
+\begin{equation}\label{eq:Uxprime}
+|x'-\theta_\ell|>4\rho_j,\qquad\text{and}\quad|x'-\theta_\ell|\ge\gamma_1L_{j-1}\ \text{ if }\ell\text{ is not near.}
+\end{equation}
+If $j$ is medium, this follows from (X1), since $4\rho_j\le4Ac_0L_{j-1}<\gamma_1L_{j-1}$. If $\ell$ is near, it follows from (X2). If $j$ is large and $\ell$ is not near, then $|x'-\theta_\ell|>0.01L_{j-1}-r/2\ge0.008L_{j-1}$, and this is larger than $\gamma_1L_{j-1}$ and $4\rho_j$.
+
+Next we show that $x'\in E_n$. Suppose that $x'$ is in a gap $\mu$ (late or not) of generation at most $n$. As $I\cap G_i=\emptyset$, $\mu\notin\mathcal G_i$, and by (X3) $\mu$ is not late. By Lemma~\ref{lem:Ugroups} there are $j$ with $i<j\le\min(n,N)$ and a root $\ell$ of generation $j$ with $\mu\in\mathcal Q(\ell)$, and $|x'-\theta_\ell|\le3\rho_j+|\ell|\le4\rho_j$. This contradicts \eqref{eq:Uxprime}.
+
+Let $Q_0=I_n(x')$, let $Q_1$ be the left one of the two arcs of generation $n+1$ in $Q_0$, $Q_2$ the right one of the two arcs of generation $n+2$ in $Q_1$, and so on, alternately, and $\{b\}=\bigcap_mQ_m$. Then $b$ satisfies \eqref{eq:Utw}. So $b$ is not an end point of a gap, and $|b-x'|\le L_n\le\gamma r$.
+
+\emph{Proof of \eqref{eq:U31}--\eqref{eq:U33}.} Let $\ell$ be a root of generation $j\in(i,N]$. First let $j\le n$. Then $\ell\cap Q_0=\emptyset$, so $\dist(b,\ell)\ge L_n/12$, and also $\dist(b,\ell)\ge\dist(x',\ell)-L_n$. Hence $\dist(b,\ell)\ge\dist(x',\ell)/13$. By \eqref{eq:Uxprime} $|x'-\theta_\ell|>4\rho_j\ge4|\ell|$, so $\dist(x',\ell)\ge\frac12|x'-\theta_\ell|$ and $|b-\theta_\ell|\ge|x'-\theta_\ell|/26$. If $\ell$ is near, then $|b-\theta_\ell|\ge A^{1/2}\rho_j/26\ge8\rho_j$ for large $A$, and by (X4)
+\begin{equation}\label{eq:Unearsum}
+\sum_{\ell\text{ near}}\frac{\rho_j^2}{|b-\theta_\ell|^2}\le676R(x')\le676A^{-1}.
+\end{equation}
+If $\ell$ is not near, then $|b-\theta_\ell|\ge(\gamma_1/26)L_{j-1}\ge8\rho_j$, since $Ac_0$ is small. As the midpoints of the gaps of generation $j$ have mutual distances at least $L_{j-1}$, we get
+\begin{equation}\label{eq:Unotnear}
+\sum_{\substack{\ell\text{ root of generation }j\\ \text{not near}}}|b-\theta_\ell|^{-2}\le C_\gamma L_{j-1}^{-2}.
+\end{equation}
+Now let $j>n$. By \eqref{eq:Utw} $|b-\theta_\ell|\ge L_{j-1}/12$ for $\ell=\ell_j(b)$, and by \eqref{eq:Unum} the $m$-th of the other gaps of generation $j$ to the left (or right) of $b$ has distance at least $(m-0.51)L_{j-1}$ from $b$. So \eqref{eq:Unotnear} holds in this case, too, and \eqref{eq:U31} is clear.
+
+As $M_j\ge M_i$, the near roots contribute at most $676A^{-1}e^{-M_i}$ to \eqref{eq:U32}. By \eqref{eq:Unotnear} and \eqref{eq:Ukey} the other roots contribute at most
+\[
+\sum_{j>i}C_\gamma\frac{\rho_j^2}{L_{j-1}^2}\,e^{-M_j}=C_\gamma A^2\sum_{j>i}(M_ja_j)^2e^{-M_j}\le2C_\gamma A^2c_0e^{-M_i}.
+\]
+This proves \eqref{eq:U32}. As $a_jL_{j-1}=\rho_j/(AM_j)\le\rho_j$, the near roots contribute at most $676A^{-1}\le\frac12$ to \eqref{eq:U33}, and the others at most $C_\gamma\sum_{j>k}a_j^2\le C_\gamma h_k\le\frac12$ by (K5).
+
+\emph{Proof of \eqref{eq:U34}.} Let $j>N$. The gaps of generation $j$ other than $\ell_j(b)$ have distance at least $(m-0.51)L_{j-1}$ from $b$, as before. We show that
+\begin{equation}\label{eq:U37}
+\dist(b,\ell_j(b))\ge c_\gamma L_{j-1}/M_N,\qquad c_\gamma=\gamma/500 .
+\end{equation}
+If $j>n$, this follows from \eqref{eq:Utw}. Let $j\le n$. Then $\ell_j(b)\cap Q_0=\emptyset$, and $\dist(b,\ell_j(b))\ge L_n/12\ge\gamma r/25\ge\gamma d/(50M_i)$. If $L_{j-1}\le10d$, this gives \eqref{eq:U37}. Let $L_{j-1}>10d$. Let $e$ be a point of $\cl{G_i}$ with $|x-e|=d$. It is an end point of a gap $\mu\in\mathcal G_i$. As $\mu$ has generation at most $N\le j-1$, $e$ is an end point of an arc $I'$ of generation $j-1$. Both $x$ and $I'$ lie on the side of $e$ that is opposite to $\mu$, and so does $b$, because $|b-x|\le r/2+\gamma r<0.3d$. As $|b-e|\le1.3d<L_{j-1}$, we have $b\in I'$. The gap $\ell_j(b)$ in $I'$ has distance $L_j$ from $e$. So $\dist(b,\ell_j(b))\ge L_j-1.3d\ge0.49L_{j-1}-0.13L_{j-1}$, and \eqref{eq:U37} holds.
+
+By \eqref{eq:U37} $|b-\theta_\ell|\ge|\ell|$ for $\ell=\ell_j(b)$, because $|\ell|\le a_NL_{j-1}$ and $a_NM_N\le c_0\le c_\gamma$; for the other gaps of generation $j$ this is clear. The sum of $|\ell|^2|b-\theta_\ell|^{-2}$ over all gaps of generation $j$ is at most $C_\gamma M_N^2\eps_j^2$. We sum over $j>N$ and use \eqref{eq:Ulate}.
+\end{proof}
+
+\subsection{Bounds for \texorpdfstring{$\Phi_i$}{Phi i}}\label{ss:Ubounds}
+
+For $k\le i\le N$ let $\Phi_i=\Phi_{\mathcal G_i}=\sum_{\ell\in\mathcal G_i}F_\ell$, let $\omega_i$ be the Poisson integral of $1_{G_i}$, and
+\[
+S_i=\sup_{\T\setminus\cl{G_i}}|\Phi_i|,\qquad B_i=\max(S_i,e^{-M_i}).
+\]
+For a root $\ell$ let $F_{\mathcal Q(\ell)}=\sum_{\mu\in\mathcal Q(\ell)}F_\mu$. Let $j$ be the generation of $\ell$, and let $y\in\T$, $|y-\theta_\ell|\ge8\rho_j$. By Lemma~\ref{lem:Ugroups}(b) $|\theta_\mu-\theta_\ell|\le4\rho_j$ and $|\mu|\le\rho_j$ for $\mu\in\mathcal Q(\ell)$, so $|y-\theta_\mu|\ge\frac12|y-\theta_\ell|\ge|\mu|$. By \eqref{eq:Udip} and Lemma~\ref{lem:Ugroups}(b)
+\begin{equation}\label{eq:U41}
+\sum_{\mu\in\mathcal Q(\ell)}|F_\mu(y)|\le\frac C{|y-\theta_\ell|^2}\sum_{\mu\in\mathcal Q(\ell)}|\mu|^2\le\frac{C(a_jL_{j-1})^2}{|y-\theta_\ell|^2}.
+\end{equation}
+Let $x$ and $b$ be as in Lemma~\ref{lem:Upoints}. By \eqref{eq:U33}, \eqref{eq:U34} and \eqref{eq:U41} the condition for \eqref{eq:Ubal} is satisfied. So Lemma~\ref{lem:Ugroups}(c) gives
+\begin{equation}\label{eq:U42}
+\Phi_i(b)=-\sum_{j=i+1}^N\ \sum_{\ell\text{ root of generation }j}F_{\mathcal Q(\ell)}(b)-\sum_{\ell\text{ late}}F_\ell(b).
+\end{equation}
+
+\begin{lemma}\label{lem:U4}
+There is an absolute constant $C_7$ such that $|\Phi_i|\le C_7$ on $\T\setminus\cl{G_i}$ and almost everywhere on $G_i$, for $k\le i\le N$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\T\setminus\cl{G_i}$. We take $x'\in Z$ and $b$ from Lemma~\ref{lem:Upoints}. By \eqref{eq:U42}, \eqref{eq:U41}, \eqref{eq:U33}, \eqref{eq:Udip} and \eqref{eq:U34} $|\Phi_i(b)|\le C+C\,C_\gamma e^{-M_N}\le C$ by (K6), because $M_N\ge M_k$. We have $|b-x|\le r/2+\gamma r\le d/4$, and for the points $y$ between $b$ and $x$ \eqref{eq:Ukap} gives $|\Phi_i'(y)|\le C\int_{|\theta-y|\ge3d/4}|\theta-y|^{-2}\,d\theta\le C/d$. So $|\Phi_i(x)|\le C$.
+
+Almost everywhere on $G_i$ we have $\Phi_i=\Phi-\sum_{\ell\notin\mathcal G_i}F_\ell$, where the sum is over all gaps that are not in $\mathcal G_i$, late or not. Let $x\in\mu\in\mathcal G_i$. If $\ell$ is a root of generation $j\in(i,N]$, then $|x-\theta_\ell|\ge0.04L_{j-1}\ge8\rho_j$ by Lemma~\ref{lem:Usep}(a). So by \eqref{eq:U41} the sum of $|F_{\mathcal Q(\ell)}(x)|$ over the roots of generation $j$ is at most $Ca_j^2$. By \eqref{eq:Unum} and \eqref{eq:Udip} the late gaps contribute at most $C\sum_{j>N}\eps_j^2$. So $|\Phi_i(x)|\le1+C$.
+\end{proof}
+
+So Lemma~\ref{lem:contour} can be applied to $\Phi_i$ with $C_0=C_7$ and $M=M_i$.
+
+\begin{lemma}\label{lem:U5}
+There are absolute constants $C_8$ and $C_9$ with the following properties.
+\begin{enumerate}
+\item[(a)] Let $k\le i\le N$, and let $x$ and $r$ be as in Section~\ref{ss:Ugoodpoints}. Then $|\Phi_i(w)|\le C_8B_i$ for $|w-x|<r$.
+\item[(b)] Let $\ell$ be a root of generation $j\in(k,N]$ and $y\in\T$, $|y-\theta_\ell|\ge8\rho_j$. Then $|F_{\mathcal Q(\ell)}(y)|\le C_9B_j\rho_j^2|y-\theta_\ell|^{-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $|w-x|<r\le d/4$, then $|w-\theta|\ge\frac34|x-\theta|$ for $\theta\in G_i$. So by \eqref{eq:Upoi} $M_i\omega_i(w)\le CM_irV\le C$ for $w\in\mathbb H$, $|w-x|<r$. Now (a) follows from Lemma~\ref{lem:contour}(a), by symmetry and continuity.
+
+(b) We apply Lemma~\ref{lem:contour}(b) to $\mathcal G=\mathcal G_j$, $\mathcal Q=\mathcal Q(\ell)$, $\theta_0=\theta_\ell$, $\rho=\rho_j$ and $M=M_j$. By Lemma~\ref{lem:Ugroups}(b) and $|\ell|\le\rho_j/100$ the gaps in $\mathcal Q(\ell)$ are contained in $\{|\theta-\theta_\ell|<3.1\rho_j\}$. By Lemma~\ref{lem:Usep}(a) the other gaps in $\mathcal G_j$ have distance at least $0.04L_{j-1}\ge100\rho_j$ from $\ell$. Let $\zeta\in\mathbb H$, $|\zeta-\theta_\ell|=4\rho_j$. Then $|\zeta-\theta|\ge0.9\rho_j$ for $\theta$ in the gaps of $\mathcal Q(\ell)$, and $|\zeta-\theta|\ge\frac12\dist(\ell,\mu)$ for $\theta\in\mu\in\mathcal G_j\setminus\mathcal Q(\ell)$. By \eqref{eq:Upoi}, Lemma~\ref{lem:Ugroups}(b) and Lemma~\ref{lem:Usep}(b)
+\[
+\omega_j(\zeta)\le C\rho_j\Big(\frac{2a_jL_{j-1}}{(0.9\rho_j)^2}+\frac{4C_6}{AM_j\rho_j}\Big)\le\frac C{AM_j},
+\]
+since $a_jL_{j-1}=\rho_j/(AM_j)$. So $M_j\omega_j(\zeta)\le C$.
+\end{proof}
+
+\subsection{The main estimate}\label{ss:Umain}
+
+\begin{proposition}\label{prop:Umain}
+Let $\gamma,A,c_0,k$ and $N$ be chosen as in Section~\ref{ss:Uorder}. There is a constant $K_0$ that depends only on $\gamma$ such that
+\[
+|\Phi_i|\le K_0e^{-M_i}\ \text{ on }\T\setminus\cl{G_i}\qquad(k\le i\le N).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $K\ge1$ be the smallest number with $B_i\le Ke^{-M_i}$ for $k\le i\le N$. It is finite. Let $k\le i\le N$ and $x\in\T\setminus\cl{G_i}$, and take $r$ and $Z$ as in Section~\ref{ss:Ugoodpoints}.
+
+Let $x'\in Z$, and let $b$ be the point of Lemma~\ref{lem:Upoints}. By \eqref{eq:U42}, \eqref{eq:U31}, Lemma~\ref{lem:U5}(b), $B_j\le Ke^{-M_j}$, \eqref{eq:U32}, \eqref{eq:Udip} and \eqref{eq:U34}
+\[
+|\Phi_i(b)|\le C_9K\sum_{j=i+1}^Ne^{-M_j}\sum_\ell\frac{\rho_j^2}{|b-\theta_\ell|^2}+C\,C_\gamma e^{-M_N}\le\big(C_9(700A^{-1}+C_\gamma A^2c_0)K+C_\gamma'\big)e^{-M_i},
+\]
+where $C'_\gamma\ge1$ depends only on $\gamma$. By Lemma~\ref{lem:U5}(a) and Cauchy's estimate $|\Phi_i'|\le2.5\,C_8B_i/r$ for $|w-x|\le0.6r$. Both $x'$ and $b$ are in this disc if $\gamma\le0.1$, and $|b-x'|\le\gamma r$. So
+\[
+|\Phi_i(x')|\le(\varkappa K+C'_\gamma)e^{-M_i}\quad(x'\in Z),\qquad\varkappa=2.5\,\gamma C_8+C_9(700A^{-1}+C_\gamma A^2c_0).
+\]
+We apply Lemma~\ref{lem:Utwo} to $u=\log|\Phi_i|$ in $|w-x|<r$ with $e^{m_2}=C_8Ke^{-M_i}$ and $e^{m_1}=(\varkappa K+C'_\gamma)e^{-M_i}$ (if $\Phi_i=0$ or $m_1>m_2$, the following estimate is clear). We get
+\[
+S_i\le\max\Big(\varkappa K+C'_\gamma,\ (\varkappa K+C'_\gamma)^{c_*}(C_8K)^{1-c_*}\Big)e^{-M_i}\qquad(k\le i\le N).
+\]
+If $K>1$, then $B_i=Ke^{-M_i}$ for some $i$, and then $B_i=S_i$. So $K$ is at most the maximum on the right side. In all cases $K\le C_{10}(\varkappa K+C'_\gamma)$ with $C_{10}=C_8^{1/c_*}$.
+
+So $\varkappa C_{10}\le\frac12$ by the choice of the constants in Section~\ref{ss:Uorder}, and $K\le2C_{10}C'_\gamma=:K_0$.
+\end{proof}
+
+\subsection{The order of the constants}\label{ss:Uorder}
+
+The constants are chosen in the following order. Each condition contains only numbers that were chosen before.
+\begin{enumerate}
+\item[1.] The numbers $C_6$ (Lemma~\ref{lem:Usep}), $c_6=1/(2C_6)$, $C_7$ (Lemma~\ref{lem:U4}), $C_8,C_9$ (Lemma~\ref{lem:U5}), $c_*$ (Lemma~\ref{lem:Utwo}) and $C_{10}=C_8^{1/c_*}$ are absolute. They do not depend on $\gamma,A,c_0,k,N$. In particular $C_7$ and $C_8$ do not depend on $\gamma$ and $A$, because in the proof of Lemma~\ref{lem:U4} we have used \eqref{eq:U33}, whose right side is $1$, and not \eqref{eq:U32}, because of (K6) below, and because $M_irV\le1$ by the definition of $r$.
+\item[2.] $\gamma$ is chosen with $\gamma\le0.1$ and $2.5\,\gamma C_8C_{10}\le\frac18$. The numbers $N_\gamma$, $\gamma_1=1/(34000N_\gamma)$, $c_\gamma=\gamma/500$, $C_\gamma$ and $C'_\gamma$ depend only on $\gamma$.
+\item[3.] $A$ is chosen with $A^{1/2}\ge208$, $A^{1/2}\ge88/c_6$ and $700A^{-1}C_9C_{10}\le\frac18$.
+\item[4.] $c_0$ is chosen with $c_0\le A^{-4}$, $Ac_0\le\gamma_1/1000$, $c_0\le c_\gamma$ and $C_\gamma A^2c_0C_9C_{10}\le\frac18$. (By 3 we also have $Ac_0\le A^{-3}\le10^{-13}$.)
+\item[5.] $k$ is chosen so large that the following eight conditions hold: (K1)~\eqref{eq:Ureg} and \eqref{eq:UregL} for all $j\ge k$, and $\eps_j\le a_j$ for $j>k$; (K2)~$a_k\le0.02$; (K3)~$M_k\ge2$ and $AM_k\ge100$ (as $s\le h_k$, this follows from $c_0/(2h_k)\ge2$); (K4)~$801N_\gamma a_k\le\frac1{40}$; (K5)~$C_\gamma h_k\le\frac12$; (K6)~$C_\gamma e^{-c_0/(2h_k)}\le1$, so that $C_\gamma e^{-M_k}\le1$; (K7)~$700Ac_0a_k\le\frac12$ and $2^{-k/4}L_{-1}\le L_0P_k$; (K8)~$L_k\le1$. All large $k$ have these properties, because $a_k\le h_k\to0$ and, by \eqref{eq:UregL}, $P_k\ge2^{-2\delta k}$.
+\item[6.] $N>k$ is chosen so large that $s=2c_0/\log(1/\eta_N)\le h_k$.
+\end{enumerate}
+By 2, 3 and 4 $\varkappa C_{10}\le\frac38$. The number $K_0=2C_{10}C'_\gamma$ depends only on $\gamma$. It does not depend on $A$, $c_0$, $k$, $N$ and $s$, so there is no circle.
+
+\subsection{End of the proof of part (a)}\label{ss:Uend}
+
+\emph{The length of $\T\setminus G_k$.} The set $\T\setminus G_k$ is $E_k$ without the gaps in $\mathcal G_k$ of generation larger than $k$. Each of these gaps is connected with a gap of a generation $p>k$ that is attached to a gap of a generation $i\le k$. By Lemma~\ref{lem:Ugroups}, for a fixed gap of generation $i\le k$ the total length of the gaps that arise in this way is at most
+\[
+\sum_{p>k}\frac{6r_{ip}}{L_{p-1}}\cdot2a_pL_{p-1}\le12a_kAc_0\sum_{p>k}2^{-(p-i)/4}L_{i-1}\le72Ac_0a_k2^{-(k-i)/4}L_{i-1}.
+\]
+For $i\ge1$ there are $2^{i-1}$ gaps of generation $i$, and by \eqref{eq:UregL} $2^{i-1}L_{i-1}=L_0P_{i-1}\le2^{2\delta(k-i+1)}L_0P_k$. For $i=0$ there is one gap, and $2^{-k/4}L_{-1}\le L_0P_k$ by (K7). So the total length of all these gaps is at most $700Ac_0a_kL_0P_k\le\frac12|E_k|$, and $|\T\setminus G_k|\ge\frac12|E_k|$.
+
+\emph{Conclusion.} By Proposition~\ref{prop:Umain}, Lemma~\ref{lem:U4} and Lemma~\ref{lem:Ujensen} with $\mathcal G=\mathcal G_k$, $M=M_k$ and $K=C_7K_0$ we have for all $\alpha\in\D$
+\[
+|\Phi(\alpha)|\le C_7K_0\exp\Big(-\frac{c_0c(\alpha)P_k}{h_k+s}\Big)+C(\alpha)P_k .
+\]
+The function $\Phi_k$ depends on $N$, but $\Phi$ does not. We let $N\to\infty$. Then $s\to0$, and we get this estimate with $s=0$ for all large $k$. Along a sequence of indices $k$ we have $P_k/h_k\to\infty$, and $P_k\to0$. So $\Phi=0$, and $E\in U$. This completes the proof of Theorem~\ref{thm:cantorU}. \qed
+
+\begin{remark}\label{rem:Ucarl}
+Theorem~\ref{thm:cantorU} agrees with Carleson's theorem, and it gives nothing if the sequence $kP_k$ is bounded. To see this, let $(a_j)$ and $h_k$ be as in (a), $\tau_k=\sum_{j>k}a_j^2$ and $m_k=\min(a_k,\tau_k)\le h_k$. For large $k$ and $k<n\le k+1/m_k$ we have $\sum_{k<j\le n}\eps_j\le\sum_{k<j\le n}a_j\le1$; if $m_k=\tau_k$, this follows from the Cauchy--Schwarz inequality. As $1-t\ge e^{-2t}$ for $0\le t\le\frac12$, we get $P_k\le e^2P_n$ for $k\le n\le k+1/m_k$. If $\sum_nP_n<\infty$, we sum over $n$ and see that $P_k/m_k$ is bounded. If $nP_n\le C$ for all $n\ge1$, we take $n=k+\lfloor1/m_k\rfloor\ge1/m_k$ and get $P_k\le e^2Cm_k$. In both cases $P_k/h_k$ is bounded, and (a) does not apply. In the same way, with $\bar\eps_k$ and $\eta_k$ in place of $a_k$ and $\tau_k$, we see that $P_k\le C'\min(\bar\eps_k,\eta_k)$ for all large $k$. So $P_k(\eta_k+\bar\eps_k)^{-1/2}\le C'\eta_k^{1/2}\to0$, and (b) does not apply.
+\end{remark}
 
 \section{A correction to the literature}\label{sec:corr}
 
@@ -848,13 +1817,21 @@ The theorem of Bourgain \cite[Theorem~3]{ABGHV95} is not affected: in its proof 
 
 \section*{Provenance}
 
-The results of this paper were found by an AI system (Grok Bot using Grok Build). Four AI agents worked on it.
+The results of this paper were found by an AI system (Grok Bot using Grok Build). Several AI agents worked on it.
 
-\emph{The earlier version.} One agent found Theorems~\ref{thm:finite}--\ref{thm:cantor}, examples for them and the correction in Section~\ref{sec:corr}, and wrote an earlier version with complete proofs. Theorem~\ref{thm:cantor}(a) contained only the implication from $\sum_j\eps_j^2=\infty$ to $E\in S_3$. A second agent, which had no part in finding these results, saw this version, but not the work of the third agent. It checked the complete proofs line by line and found no error in them. This check covered Theorems~\ref{thm:finite}--\ref{thm:cantor}, the examples of that version and the correction in Section~\ref{sec:corr}. The statements (2) and (3) in Section~\ref{sec:corr} are due to the second agent and were checked by the agent that found the other results. After the check, the condition in Theorem~\ref{thm:onesided}(b) was stated in a slightly more general form, which the proof already covered, and the description of the scope, the credits and the wording were changed. A third agent, which saw only the statements of the earlier version, proved Theorems~\ref{thm:finite}--\ref{thm:cantor} in that form on its own. It was also asked whether a set as in Section~\ref{sec:corr} with $\beta_n=\pi/2^n$ is in $U$ for some choice of the two-sided sequences, and it proved that this is never the case.
+\emph{Theorems~\ref{thm:finite}--\ref{thm:cantor}, earlier version.} One agent found Theorems~\ref{thm:finite}--\ref{thm:cantor}, examples for them and the correction in Section~\ref{sec:corr}, and wrote an earlier version with complete proofs. Theorem~\ref{thm:cantor}(a) contained only the implication from $\sum_j\eps_j^2=\infty$ to $E\in S_3$. A second agent, which had no part in finding these results, saw this version, but not the work of the third agent. It checked the complete proofs line by line and found no error in them. This check covered Theorems~\ref{thm:finite}--\ref{thm:cantor}, the examples of that version and the correction in Section~\ref{sec:corr}. The statements (2) and (3) in Section~\ref{sec:corr} are due to the second agent and were checked by the agent that found the other results. After the check, the condition in Theorem~\ref{thm:onesided}(b) was stated in a slightly more general form, which the proof already covered, and the description of the scope, the credits and the wording were changed. A third agent, which saw only the statements of the earlier version, proved Theorems~\ref{thm:finite}--\ref{thm:cantor} in that form on its own. It was also asked whether a set as in Section~\ref{sec:corr} with $\beta_n=\pi/2^n$ is in $U$ for some choice of the two-sided sequences, and it proved that this is never the case.
 
-\emph{The present paper.} A fourth agent, which saw the work of the other three, wrote the present paper. It replaced some proofs by simpler ones, which are in part taken from the work of the third agent: formula~\eqref{eq:conj} and Lemma~\ref{lem:balanced}, which replace the principal value integrals of the earlier version; Lemmas~\ref{lem:whit} and~\ref{lem:sel}, Proposition~\ref{prop:lower} and Corollary~\ref{cor:only}; the sets in Section~\ref{sec:c} and the arguments in Sections~\ref{ss:setU} and~\ref{ss:notS}, with Examples~\ref{ex:lac} and~\ref{ex:neither}; the uncountable case in the proof of Theorem~\ref{thm:top}; Step~2 in the proof of Theorem~\ref{thm:cantor}(b); and Section~\ref{ss:BC} with Example~\ref{ex:U}. The short arguments in Section~\ref{ss:results} (on porosity and on the set $\{0\}\cup\{1/\log(n+2)\}$) and Remark~\ref{rem:twosided} were also rewritten. In other places only signs, constants and the wording were changed. The second agent, which now also saw the work of the third agent, then read the complete new paper, at that time without Theorem~\ref{thm:necessary} and Section~\ref{sec:necessary}, line by line and found no error in the proofs. The small changes that it asked for, mostly in Section~\ref{sec:corr}, are included here. During this reading it also found, independently of the first agent, that the converse of the implication in Theorem~\ref{thm:cantor}(a) is true, and gave two proofs, one by \cite[Lemma~18]{Vy95a} and a direct one; both are different from the proof in Section~\ref{ss:cantornotS}.
+\emph{Theorems~\ref{thm:finite}--\ref{thm:cantor}, present version.} A fourth agent, which saw the work of the other three, wrote the present paper. It replaced some proofs by simpler ones, which are in part taken from the work of the third agent: formula~\eqref{eq:conj} and Lemma~\ref{lem:balanced}, which replace the principal value integrals of the earlier version; Lemmas~\ref{lem:whit} and~\ref{lem:sel}, Proposition~\ref{prop:lower} and Corollary~\ref{cor:only}; the sets in Section~\ref{sec:c} and the arguments in Sections~\ref{ss:setU} and~\ref{ss:notS}, with Examples~\ref{ex:lac} and~\ref{ex:neither}; the uncountable case in the proof of Theorem~\ref{thm:top}; Step~2 in the proof of Theorem~\ref{thm:cantor}(b); and Section~\ref{ss:BC} with Example~\ref{ex:U}. The short arguments in Section~\ref{ss:results} (on porosity and on the set $\{0\}\cup\{1/\log(n+2)\}$) and Remark~\ref{rem:twosided} were also rewritten. In other places only signs, constants and the wording were changed. The second agent, which now also saw the work of the third agent, then read the complete new paper, which at that time ended with these results, line by line and found no error in the proofs. The small changes that it asked for, mostly in Section~\ref{sec:corr}, are included here. During this reading it also found, independently of the first agent, that the converse of the implication in Theorem~\ref{thm:cantor}(a) is true, and gave two proofs, one by \cite[Lemma~18]{Vy95a} and a direct one; both are different from the proof in Section~\ref{ss:cantornotS}.
 
-\emph{The last part.} Theorem~\ref{thm:necessary} and Section~\ref{sec:necessary} were added after this reading. Theorem~\ref{thm:necessary}, Proposition~\ref{prop:cantorstar} and Example~\ref{ex:perfect} are due to the agent that found the other results. The second agent checked the proofs of this agent line by line and found no error. It noticed that Theorem~\ref{thm:necessary}(a) is a special case of a known condition and that (b) can be deduced from \cite[Lemma~18]{Vy95a}; the credits were changed accordingly. The fourth agent checked the proofs, too. It replaced the proof of Theorem~\ref{thm:necessary}(b) by the short one given here, which the second agent has also checked, and added Remark~\ref{rem:L18}. The second agent has then read the rest of Section~\ref{sec:necessary} and all other new passages line by line in their present wording and found no error. After this reading only the wording of a few credits and references in the abstract and in Sections~\ref{ss:results}, \ref{ss:known}, \ref{ss:new} and~\ref{sec:corr} was changed. The third agent has not seen this part.
+\emph{Theorem~\ref{thm:necessary}, necessity.} The necessity in Theorem~\ref{thm:necessary}(a), part (b) and Section~\ref{sec:necessary} were added after this reading. These results, Proposition~\ref{prop:cantorstar} and Example~\ref{ex:perfect} are due to the first agent. The second agent checked its proofs line by line and found no error. It noticed that the necessity in (a) is a special case of a known condition and that (b) can be deduced from \cite[Lemma~18]{Vy95a}; the credits were changed accordingly. The fourth agent checked the proofs, too. It replaced the proof of (b) by the short one given here, which the second agent has also checked, and added Remark~\ref{rem:L18}. The second agent then read Section~\ref{sec:necessary} and all other passages that were new at that time line by line and found no error.
+
+\emph{Theorem~\ref{thm:necessary}, sufficiency.} The sufficiency in Theorem~\ref{thm:necessary}(a) and its proof in Section~\ref{sec:suff} were found after this, again by the first agent. The second agent checked this proof line by line and found no error and no gap; the changes that it asked for concern the presentation and one remark, which is left out here, and they are made. It noticed that the condition can be stated for all pairs of points of $E$ instead of those of $E_*$. It also found Corollary~\ref{cor:geom} with its proof, and a second proof of the uniqueness statement in the proof of Lemma~\ref{lem:compact} (part (iii) of Step~3, and Step~4), which is shorter than the first one and is used here. The fourth agent checked the proof in Section~\ref{sec:suff}, Corollary~\ref{cor:geom} and the second proof line by line and found no error; the first agent also checked Corollary~\ref{cor:geom}. Remarks~\ref{rem:length}, \ref{rem:gaps} and~\ref{rem:onesided} and the second half of Example~\ref{ex:neither} were added by the fourth agent.
+Theorem~\ref{thm:necessary}(a) was not reconstructed by another agent from its statement.
+The second agent also read Sections~\ref{sec:suff} and~\ref{sec:geom}, the new parts of Section~\ref{sec:necessary}, the second half of Example~\ref{ex:neither} and the new passages on $S_3$ in the abstract and in the introduction in their present wording, line by line, and found no error.
+
+\emph{Symmetric Cantor sets in $U$.} Theorem~\ref{thm:cantorU}, Corollary~\ref{cor:threshold} and their proofs were found last. They are also due to the first agent. A fifth agent, which had no part in finding them, checked the proofs line by line and found no gap and no error. It read an earlier text, which the first agent then rewrote as Section~\ref{sec:cantorU}. The changes that the fifth agent asked for concern the presentation, and they are made here: the numbering of the arcs in Section~\ref{ss:convU} goes around the whole circle, and the order in which the constants are chosen is stated in Section~\ref{ss:Uorder}. The example of an irregular sequence after Corollary~\ref{cor:threshold} is due to the fifth agent. The second half of Remark~\ref{rem:Ucarl} (for bounded $kP_k$) was not in that text. The fourth agent checked Section~\ref{sec:cantorU} in its present form line by line and found no error. The fifth agent then compared Section~\ref{sec:cantorU} in its present wording, with Remark~\ref{rem:Ucarl}, line by line with the text that it had checked, and found no error.
+
+A sixth agent reconstructed Theorem~\ref{thm:cantorU}(a), with the case $\eps_j=\beta/(j+1)$, $0<\beta<1$. It saw only the statement, three facts that it was allowed to use (Lemma~\ref{lem:balanced}, Theorem~\ref{thm:cantor}(b) with a sketch of its proof, and Carleson's theorem) and one sentence of hint. The hint names the main ideas: the contour integral, a bootstrap argument with weights $e^{-M_j}$, $M_j=c/h_j$, and small gaps that are treated together with a much larger gap close to them. From this it wrote a complete proof, which the fourth and the fifth agent read line by line without finding an error. The proof differs from ours in its details: it does not cut off the generations at a number~$N$, and near small gaps it uses, instead of Lemma~\ref{lem:Upoints}, a Cantor subset of $E$ of positive capacity that stays away from all small gaps. Theorem~\ref{thm:cantorU}(b) was not reconstructed.
 
 The paper is unrefereed, and no human has checked it.
 
