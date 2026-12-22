@@ -77,12 +77,34 @@ the deterministic results are on T$^{2}$ or are not eigenfunctions of a compact 
 \item For the arithmetic hyperbolic case, which Bourgain mentions, one Gaussian moment is known for an explicit thin sequence: P. Humphries, R. Khan, "On the random wave conjecture for dihedral Maa{\ss} forms", Geom. Funct. Anal. 30 (2020) 34--125, arXiv:1904.05235, Theorem 1.9: the fourth moment of dihedral Maa{\ss} newforms on \(\Gamma_0(D)\backslash\mathbb H\) tends to the Gaussian value \(3/\mathrm{vol}\).
 \end{itemize}
 \paragraph{What remains}
-an explicit sequence of eigenfunctions with Gaussian local limits on a closed manifold that is not a flat torus.
+In the literature: an explicit sequence of eigenfunctions with Gaussian local limits on a closed manifold that is not flat. (For flat quotients of tori, such as the flat Klein bottle, Bourgain's construction applies at once.) Round spheres are settled in the section ``Our progress''; the arithmetic hyperbolic case, natural bases of eigenfunctions, and manifolds without large multiplicities stay open.
 \paragraph{Most recent source confirming openness}
 Abert-Bergeron-Le Masson (v2 2022): "We prove some weak versions of these conjectures."
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+In the literal reading of the question (some closed manifold that is not flat) the answer is yes, on every round sphere: sums of slowly growing numbers of zonal harmonics with equidistributed poles satisfy the random wave model.
+
+\emph{Notation.} Let \(d\ge2\), let \(\sigma\) be the normalized measure on \(S^d\), let \(H_l\) be the space of spherical harmonics of degree \(l\), and \(M_l=\dim H_l\). Let \(p_l(\langle x,y\rangle)\) be the zonal harmonic with pole \(y\) and value \(1\) at \(y\); for \(d=2\) this is the Legendre polynomial \(P_l\). Let \(F\) be the stationary Gaussian field on \(\R^d\) whose spectral measure is the uniform measure on the unit sphere. A sequence \(f_l\in H_l\) \emph{satisfies the random wave model} if, for \(x\) uniformly distributed in any fixed set of positive measure, the rescaled functions \(z\mapsto f_l(\exp_x(z/l))\) converge in law to \(F\), in \(C^k\) on every ball and for every \(k\). This implies the requirement that Bourgain puts on the vectors \(J_x\).
+
+\emph{Theorem 1.} For every \(l\) let \(y_1,\dots,y_N\in S^d\) be points with \(N=l^{o(1)}\) such that the points \(\pm y_1,\dots,\pm y_N\) have mutual distances at least \(l^{-o(1)}\). Let \(c_1,\dots,c_N\) be real with \(\sum c_j^2=1\) and \(\max|c_j|\to0\). Then the functions
+\[\psi_l(x)=M_l^{1/2}\sum_{j=1}^Nc_j\,p_l(\langle x,y_j\rangle)\in H_l\]
+satisfy the random wave model if and only if the measures \(\frac12\sum_jc_j^2(\delta_{y_j}+\delta_{-y_j})\) converge weakly to \(\sigma\).
+
+\emph{Theorem 2.} If a sequence \(f_l\in H_l\) satisfies the random wave model, then its number of nodal domains is \((|S^d|\,\nu_d+o(1))\,l^d\), where \(\nu_d>0\) is the constant of Nazarov and Sodin for \(F\). So this holds for the functions \(\psi_l\).
+
+\emph{An explicit sequence on \(S^2\).} Let \(t_j=2\{j\sqrt3\}-1\) and let \(y_j\) be the point with third coordinate \(t_j\) and longitude \(2\pi j\sqrt2\). If \(N=N(l)\to\infty\) and \(\log N=o(\log l)\), for example \(N=[(\log l)^2]\), then \(\psi_l(x)=((2l+1)/N)^{1/2}\sum_{j\le N}P_l(\langle x,y_j\rangle)\) satisfies the random wave model, and its number of nodal domains is \((4\pi\nu_2+o(1))\,l^2\).
+
+\emph{Idea of the proof.} Near a typical point \(x\) each zonal harmonic is a plane wave in the direction of its pole, with a phase that depends on the distance to the pole. For different poles these phases are asymptotically independent, so a central limit theorem applies. The independence follows from a transversality estimate for the directions from \(x\) to the poles.
+
+\emph{Scope.} The examples use the large multiplicity of the eigenvalues of the sphere. They are Gaussian at typical points only: they are large at the poles \(y_j\), and their moments of order \(p>2d/(d-1)\) tend to infinity, in particular the fourth moment for every \(d\ge3\). Nothing is proved about most spherical harmonics or about a basis of them.
+
+\emph{Credit and what was known.} The proof combines Bourgain's derandomization, Szeg\H{o}'s asymptotics for Jacobi polynomials, the theorem of F.~Nazarov and M.~Sodin (2016) and, for large nodal domains, the method of Y.~Rozenshein (arXiv:1604.00638). The lower bound for the number of nodal domains under the random wave model is M.~Ingremeau's. Before, deterministic examples were known only on flat tori and on domains that reduce to them (Bourgain 2014; J.~Buckley and I.~Wigman 2016; Ingremeau 2021; A.~Enciso, A.~Garc\'{\i}a-Ruiz and D.~Peralta-Salas 2025). Ingremeau had remarked, without proof, that randomly chosen spherical harmonics on \(S^2\) have the property with high probability.
+
+\emph{What stays open.} The arithmetic hyperbolic case, which Bourgain mentions; Hecke eigenfunctions on \(S^2\) and other natural bases; every closed manifold without large multiplicities.
+
+The proof was generated by an AI system (Grok Bot using Grok Build), passed a hostile audit and a blind reconstruction by other AI workers, and has not been checked by a human. It is recorded in the project's files.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

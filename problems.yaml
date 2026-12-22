@@ -3497,7 +3497,14 @@ problems:
   paper: Bourgain, arXiv:1303.2881 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the random wave model can
+    be implemented deterministically on every round sphere S^d, d >= 2 (the literal reading of the
+    question): sums of N zonal harmonics of degree l with separated poles, log N = o(log l), have the
+    Gaussian local limit at a random point if and only if the pairs of poles, weighted by the squared
+    coefficients, become equidistributed; every sequence with this property has (area(S^d) nu_d +
+    o(1)) l^d nodal domains (nu_d the Nazarov-Sodin constant); an explicit example on S^2. Gaussian at
+    typical points only (high moments diverge). Open: the arithmetic hyperbolic case that Bourgain
+    mentions, Hecke eigenfunctions and other natural bases, manifolds without large multiplicities'
   slug: deterministic-random-wave-model-beyond-tori
   pdf: problems/p306-deterministic-random-wave-model-beyond-tori/problem.pdf
   solution: ''
@@ -3808,7 +3815,14 @@ problems:
   paper: Bourgain–Bourgain-Chang, arXiv:1312.6164 (2013)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): for the cosine potential lambda cos(2 pi x) over the doubling map the Lyapunov exponent is uniformly positive, at every real energy, for every abs(lambda) >= 0.1125, with explicit constants: inf_E L >= 0.02066 for abs(lambda) >= 1, >= 0.00199 for 0.4 <= abs(lambda) <= 1, and positive constants on strips of 0.1125 <= abs(lambda) <= 0.4 (0.0015 at 0.35, 0.0002 at 0.20, 0.000005 near 0.1125); a computer-assisted proof of the finite-scale scheme of Bourgain and Bourgain-Chang (scale-N criteria with a bounded weight or a frame, certified dynamic programmes and interval arithmetic, exact coverage verifiers), each range also certified by an independent implementation with its own criterion; so, for this potential, positivity holds at every energy throughout the range abs(lambda) >= 2/5 in which the source observed positivity numerically on abs(E) <= sqrt 2 (for a sampling function not specified there), and the exceptional energies of Avila-Damanik-Zhang do not occur for abs(lambda) >= 0.1125; uniform positivity for 0 < abs(lambda) < 0.1125, and for other sampling functions, remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): for the model V(j) =
+    lambda f(K^j x) with any integer K >= 2 and any non-constant real trigonometric polynomial f the
+    Lyapunov exponent is positive at every real energy for every lambda != 0, uniformly in E and in
+    abs(lambda) >= lambda_1 > 0 (no explicit constant); this covers the cosine over the doubling map
+    at every coupling. For real-analytic f the statement is false (Bjerklov), and for hyperbolic toral
+    automorphisms it is false already for trigonometric polynomials (explicit example over every such
+    map). Earlier: explicit constants for the cosine for abs(lambda) >= 0.1125 (computer-assisted),
+    inf_E L >= 0.02066 for abs(lambda) >= 1 and >= 0.00199 for 0.4 <= abs(lambda) <= 1'
   slug: positive-lyapunov-exponents-intermediate-couplin
   pdf: problems/p334-positive-lyapunov-exponents-intermediate-couplin/problem.pdf
   solution: ''
