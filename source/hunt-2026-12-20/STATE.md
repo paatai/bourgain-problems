@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-22 01:20 PT (extension running).
+Last updated: 2026-12-22 01:13 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -51,10 +51,10 @@ The coordinator writes the gate results of P334, P306 and P412 on their sheets h
 (this was his task from the start); he gives these texts to nobody. The owner has not confirmed this reading: say so in the
 final report.
 
-Added 22 Dec 09:15 UTC: the hostile audit of the P293 text (bc-02e11dcc) was stopped under the usage policy at 09:08 UTC. The scope is
+Added 22 Dec 09:13 UTC: the hostile audit of the P293 text (bc-02e11dcc) was stopped under the usage policy at 09:08 UTC. The scope is
 closed: no audit, no half disk, nothing from this text on the sheet; what the auditor left in p293-kloosterman-kernel/audit/ is not used.
 
-### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:15 UTC)
+### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:13 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
 - P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
   passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).

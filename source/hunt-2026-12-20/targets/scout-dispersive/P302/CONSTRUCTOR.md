@@ -1,6 +1,6 @@
 # P302 on tori: L^p continuity of V -> exp(it(Delta - V)) is equivalent to Bourgain's eigenfunction conjecture, and fails at the critical exponent p = d/2
 
-scout-dispersive, 22 December 2026. Status (added 22 December, 09:15 UTC): hostile audit VALID WITH MINOR FIXES (AUDIT.md), blind reconstruction of Theorems 1 to 3
+scout-dispersive, 22 December 2026. Status (added 22 December, 09:12 UTC): hostile audit VALID WITH MINOR FIXES (AUDIT.md), blind reconstruction of Theorems 1 to 3
 RECONSTRUCTED (BLIND.md). The corrections required by the audit are listed at the end of this file ("Corrections after the audit") and take precedence over the text.
 
 ## 0. The question and the answer
