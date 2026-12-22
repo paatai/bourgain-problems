@@ -3439,8 +3439,10 @@ problems:
   paper: Bourgain–Burq–Zworski, JEMS 15 (2013)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): sharp constant and surfaces
-    of revolution (the sphere case is Kerdelhue 2013); tori T^d, d >= 3, open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): on the standard torus T^d
+    the map is Lipschitz on bounded subsets of L^p for all p > d/2 if and only if Bourgain''s conjecture
+    on eigenfunctions (P112) holds, and at p = d/2 it is discontinuous for d = 3 and all even d; before:
+    sharp constant on spheres and surfaces of revolution (the sphere case is Kerdelhue 2013)'
   slug: lipschitz-dependence-propagator-rough-potentials
   pdf: problems/p302-lipschitz-dependence-propagator-rough-potentials/problem.pdf
   solution: ''

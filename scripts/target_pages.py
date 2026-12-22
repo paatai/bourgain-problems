@@ -9,6 +9,10 @@ from __future__ import annotations
 
 # short strings for the README column. They use the four allowed labels.
 OUR = {
+    "P302": "verified (passed hostile audit and blind reconstruction): on the standard torus T^d the map is Lipschitz on bounded subsets of L^p for all p > d/2 if and only if Bourgain's conjecture on eigenfunctions (P112) holds, and at p = d/2 it is discontinuous for d = 3 and all even d; before: sharp constant on spheres and surfaces of revolution (the sphere case is Kerdelhue 2013)",
+    "P026": "verified (passed hostile audit and blind reconstruction): the answer is yes, up to an absolute constant; the analogue with the maximum over signs in place of the average is open",
+    "P210": "verified (passed hostile audit and blind reconstruction): the answer is yes for all 0 < s < n; our part is the case of non-integer s with 2 < p <= n - l, the other cases were known, in part only from unrefereed preprints of 2026",
+    "P022": "verified (passed hostile audit and blind reconstruction): the answer is no, since alpha(n) >= c delta_1 log n for all large n (short argument); the exact order of growth of alpha(n) is open",
     "P250": "verified (passed hostile audit and blind reconstruction): every odd n >= 3 is a norm-square for K = Q(i) and Q(sqrt -2) only; exact descriptions for D = 1, 2, 3, 7; local-global failures for Q(sqrt -11) and infinite exceptional families for p >= 19",
     "P228": "verified (passed hostile audit and blind reconstruction): Proposition 8 for every q and Theorem 11 for arbitrary D hold for every finite A in C, with no degree dependence; a routine consequence of the weak polynomial Freiman-Ruzsa theorem (the case q = 2 is due to Mudgal); first complete write-up",
     "P238": "verified (passed hostile audit and blind reconstruction): the case n = 2 (two forms, sides at most sqrt p, H_1 H_2 >= p^(1/2+eps)), new when the shorter side is at most p^(1/4); for n = 3, every A and every box with H_(2) H_(3) >= p^(3/4+eps) (no condition on the shortest side), and the full statement when some form depends on one variable or some variable occurs in one form only; the literal statement with sides up to p fails; n = 3 in general and n >= 4 open",
@@ -31,7 +35,6 @@ OUR = {
     "P296": "verified (passed hostile audit and blind reconstruction): for every quadratic sigma and nu = 3 the exponent of h lies between 1 and 5/3 (so 2 is never sharp); exact exponent open",
     "P297": "verified (passed hostile audit and blind reconstruction): partial results for shifted cubics",
     "P299": "verified (passed hostile audit and blind reconstruction): error O(n^(-1/2) (log n)^3), with the optimal exponent 1/2 (Bourgain's Proposition 2 is proved as well); new draft bound, not yet checked by the hostile audit or the blind reconstruction: error O(n^(-1/2)), and the discrepancy over monotone sets is at least (sqrt(2/pi) - o(1))/sqrt(n)",
-    "P302": "verified (passed hostile audit and blind reconstruction): sharp constant and surfaces of revolution (the sphere case is Kerdelhue 2013); tori T^d, d >= 3, open",
     "P328": "verified (passed hostile audit and blind reconstruction): the full conjecture E(S_N) << N^{4+eps}",
     "P369": "verified (passed hostile audit and blind reconstruction): negative answer to Problem 10.3 as stated; the intended weaker forms are open",
     "P410": "verified (passed hostile audit and blind reconstruction): r-variational and jump bounds for every p in (1, infinity), using the unrefereed 2026 bound of Mirek, Szarek and Wrobel, whose proof our audit checked",

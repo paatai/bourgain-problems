@@ -4486,6 +4486,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p302"></a>
 
 ### P302 Lipschitz dependence of the Schrödinger propagator on rough potentials, other manifolds (AX2-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: on the standard torus T^d the map V -> e^{it(Delta-V)} is Lipschitz on bounded subsets
+  of L^p for every p > d/2 if and only if Bourgain's conjecture on eigenfunctions (P112) holds; at p = d/2 it is
+  discontinuous at V = 0 for d = 3 and every even d (this project; hostile audit and blind reconstruction; see the
+  sheet). Open: p > d/2 for d >= 3 (now the same question as P112), p = d/2 for odd d >= 5, other flat tori, other
+  manifolds. The label stays PARTIALLY SOLVED.
 - Evidence:
   - Source (Bourgain-Burq-Zworski): Lipschitz on compact sets of L^2(T^2) and on bounded sets of L^p, p > 2. "It would be interesting to investigate such properties on other manifolds". The S^2 counterexample is claimed only as "likely" (via Burq-Gerard-Tzvetkov concentration).
   - Corrected 22 December 2026 (the entry said that no paper studies this): Kerdelhué, arXiv:1312.4480 (2013, unrefereed), proves the sphere statement (Theorem 2.1, Section 3), and shows that on every manifold of dimension d >= 3, tori included, continuity fails for p < d/2 (Theorem 4.1). What remains: p >= d/2 on tori of dimension d >= 3. Other hits are observability and propagation papers.
