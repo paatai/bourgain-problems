@@ -31,3 +31,8 @@ quadrature error). Proof found at once: the radius of the section of ΠK at a fi
 `p069-projection-bodies/CONSTRUCTOR-2-revolution.md`: (1) for bodies of revolution in R^n, n ≥ 3, Π²K = cK only for ellipsoids and cylinders; (2) Π^kK → ball for all other
 bodies of revolution; (3) question 2 answered for this class in terms of complete orbits from the cylinder to the ball. Openness check repeated for this class (NOTE.md). Checks:
 `check_revolution.py/.out` (illustration only). `CONSTRUCTOR.md` (first part, in audit) was not changed. Reported to the coordinator.
+
+**08:55–10:02 — P128 (uniqueness sets U, interpolation sets S_3).** Read ABGHV sections 0, 1.5, 4.4–5.4 (page images), Vymenets POMI 222 (text; page images of pp. 87, 88, 94, 95, 101–104, 115, 120), Vymenets Algebra i Analiz 7:4
+(Math-Net.Ru, survey part). Proofs written in `p128-uniqueness-sets/CONSTRUCTOR.md`: (1) null sets in U have infinitely many points of finite Marcinkiewicz integral; (2) for E'' finite and unilateral, Blaschke and Carleson conditions on E_*, both sharp;
+(3) "E'_b finite" is the exact topological condition; (4) symmetric Cantor sets. By-product: two printed examples of Vymenets (p. 102, p. 120) are wrong, and his question (p. 115) about the converse of his Theorem 2 has the answer no. `sanity_checks.py/.out`: end-to-end
+test of the construction for a truncated set, Lemma 3 on random families. Reported to the coordinator.
