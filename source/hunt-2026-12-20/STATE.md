@@ -54,6 +54,11 @@ RUNNING
 - P371 general case         bc-0484b80f-e22c-53af-a9f0-b3b46166f8ef -> targets/strong-elton/CONSTRUCTOR2.md
   (claims: every gamma < 1 fails; negative answer to BL 10.5; needs audit + blind; credit Eriksson)
 - Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
+- P372 paper                bc-028f6eb7-294d-5332-92ce-7f4def06b66d -> papers/p372-tensor-powers-rademacher-sidon.tex/.pdf
+  (fixes F1-F4; leaves the line "% ERIKSSON: to be completed by the coordinator" in the credit section)
+- Sheet text updates        bc-ecd440fa-0d59-5ca6-93c1-509610b38a88 -> problems/*/problem.tex, problems.yaml (texts and
+  OPEN -> PARTIALLY SOLVED labels only, no disk change), change table SHEET_UPDATES.md. Not in its list (coordinator
+  does them): P246, P256, P286, P287, P363, P370, P371, P372, P368, P369, P024, P161, P210, P022.
 
 ### Queue
 - P372 GREEN at assembly (both gates passed): paper PDF with F1-F4 applied, project_status `solved`, recorded_results,
