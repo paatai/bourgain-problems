@@ -584,3 +584,9 @@
   (bc-b4920ece). The worker X4 (sources of the unclear problems) shows an error status since about 07:18 UTC; nobody
   continues its scope until the reason is known. Second round of sheet texts started (bc-ecd440fa list A, bc-842f5ea0
   list B).
+- 2026-12-21 23:26 PT: P210: hostile audit finished, all theorems VALID, no gap. It adds that the case left open on
+  the sheet (non-integer s, 2 < p <= n-l) also follows from arXiv:2608.07845 by applying it in dimension n+1 and
+  restricting to a hyperplane; credit texts corrected. Paper started (bc-600cca34). Batch audit of seven short
+  deductions of X2 started (bc-fd73a109). Three new scouts started: dispersive PDE (bc-a040bc91), Schroedinger
+  operators (bc-6629abf8), dynamics and decoupling (bc-9b5a5122). The analysis scout reports that the resolvent region
+  of P291 fails on the square tori of dimension 3 and of every even dimension at least 4; write-up in progress.

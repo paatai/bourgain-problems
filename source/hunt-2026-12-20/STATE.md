@@ -40,8 +40,11 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   audit bc-c4e16545 running.
 - P371 (Bourgain-Lewko Problem 10.5, every gamma < 1): constructor (CONSTRUCTOR2.md) + coordinator check + blind
   RECONSTRUCTED (BLIND.md); audit bc-64eaeadc running (AUDIT2.md). L_1 case: AUDIT.md.
-- P210 (Bourgain-Brezis Open Problem 2): claim complete, coordinator check done; audit bc-cb58da79 and blinds bc-a99e7468
-  (non-integer s), bc-3816e8cc (integer s) running.
+- P210 (Bourgain-Brezis Open Problem 2): coordinator check done; audit VALID (07:25 UTC, targets/bb-bounded-primitives/AUDIT.md;
+  eight fixes on credit; the new case also follows from arXiv:2608.07845 by traces from dimension n+1); blinds bc-a99e7468
+  (non-integer s), bc-3816e8cc (integer s) running; paper being written by bc-600cca34 (papers/p210-*; then P371).
+- Short deductions of X2 (P291 square tori, P280 rate, P041 unconditional, P163 growth, P190 KP-II, P069, P213): one batch audit
+  bc-fd73a109 -> targets/short-deductions/AUDIT.md (18:00 UTC). Valid and relevant ones: half disks at assembly.
 - P110 (equal segments, n = 3, 4): own claim, targets/ball-equal-segments/CONSTRUCTOR.md (from lit/X2.md); coordinator checked
   Steps 0-3; audit bc-32995e25 (AUDIT.md) and blind bc-443574ec (cloud) running since 07:21 UTC.
 - P217 ((tau) for Gamma < SL(2,C)): blind RECONSTRUCTED for (A), and for (B) conditional on arXiv:2608.00755
@@ -57,6 +60,9 @@ RUNNING, OTHERS
 - Constructors until 19:00 UTC: P047 bc-c3c86e7b (bidisc-cotype), P003 bc-9d9157ef (basis-rnp), P035 bc-f5708174 (dpp-biduals),
   P046 bc-3eb38af1 (tridisc-multipliers), P014 bc-20a67136 (dpp-duals). Until 20:00: P027 bc-ac320e5b (disc-algebra-extension),
   P032 bc-538e1b06 (u-dual-gt), analysis scout bc-33dbd3cc (scout-analysis; now on P291).
+- New scouts since 07:50 UTC (until 19:30 UTC; common text /home/ubuntu/work/coord/scout_common.md): dispersive PDE bc-a040bc91
+  (targets/scout-dispersive), Schroedinger operators bc-6629abf8 (scout-schroedinger), dynamics and decoupling bc-9b5a5122
+  (scout-dynamics). The analysis scout has P291 (region fails on square T^n for n = 3 and even n >= 4), then P128, P089, P303 ...
 - Second reader P162, P423: bc-346fe84e. X2 forward citations A: bc-57d933c0 (lit/X2.md, nearly complete).
 - Sheet texts, second round: list A bc-ecd440fa -> SHEET_UPDATES_2A.md; list B bc-842f5ea0 -> SHEET_UPDATES_2B.md. Rules in
   /home/ubuntu/work/coord/sheet_round2_common.md. Both until 18:00 UTC.
