@@ -353,7 +353,7 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
 - Evidence: interior bound: Bethuel-Orlandi-Smets, "Improved estimates for the Ginzburg-Landau equation: the elliptic
   case", Ann. SNS Pisa (5) 4 (2005) 319-355, Prop. 1.3 with Thm 1.1 (bound on int_{B_{1/2}} |grad|u_eps||^2 when
   E_eps <= M_0|log eps|, which holds for minimizers with H^{1/2} data). Their global Corollary 1.4 only controls
-  int (|grad|u_eps||^2 + V_eps) |1 + log dist(x, boundary)|^{-1} <= C Phi(E_eps/|log eps|).
+  int (|grad|u_eps||^2 + V_eps) (1 + |log dist(x, boundary)|)^{-1} <= C Phi(E_eps/|log eps|).
 - What remains: the bound up to the boundary, int_G |grad|u_eps||^2 <= C, for general g in H^{1/2}(boundary; S^1).
 - Searches done: arXiv ti:"Improved estimates for the Ginzburg-Landau equation" (none); arXiv abs:Ginzburg-Landau AND
   H^{1/2} AND (modulus OR Mironescu); Semantic Scholar citations of doi:10.1007/s10240-004-0019-5 (127, filtered;
