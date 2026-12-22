@@ -1,0 +1,30 @@
+sha256 v02 677d9fdd7243fed3  v05 23b14213a75a19ef
+sections v05: [(113, '\\section{Introduction}\\label{sec:intro}'), (290, '\\section{The linear operator}\\label{sec:linear}'), (581, '\\section{Hamiltonian formalism}\\label{sec:ham}'), (777, '\\section{The induction hypothesis}\\label{sec:induction}'), (833, '\\section{Normal form around the torus of stage $m$}\\label{se'), (984, '\\section{Stage $m+1$: opening of the new modes and KAM steps'), (1179, '\\section{Twist and measure}\\label{sec:twist}'), (1263, '\\section{The limit}\\label{sec:limit}'), (1373, '\\section{The eigenfunctions of $H$ and the end of the proof}'), (1464, '\\section{Other nonlinearities}\\label{sec:powers}'), (1931, '\\section{Other rates of decay}\\label{sec:rates}'), (2051, '\\section{Remarks}\\label{sec:remarks}'), (2064, '\\section*{Provenance}'), (2091, '\\section{Localization in dimension one}\\label{sec:dimone}')]
+changed blocks: 56  by section number of v02 (0 = head and abstract): {0: 3, 1: 18, 2: 7, 3: 2, 6: 2, 8: 8, 9: 3, 10: 1, 11: 3, 12: 7, 13: 2}
+R1    old text left: 0   new text: 1
+R2    old text left: 0   new text: 1
+R3    old text left: 0   new text: 1
+R4    old text left: 0   new text: 1
+R5ii  old text left: 0   new text: 1
+R6a   old text left: 0   new text: 3
+R6b   old text left: 0   new text: 1
+R6c   old text left: 0   new text: 1
+R7    old text left: 0   new text: 1
+R8    old text left: 0   new text: 1
+R9a   old text left: 0   new text: 1
+R9b   old text left: 0   new text: 1
+R10   old text left: 0   new text: 1
+R11   old text left: -   new text: 1
+R12   old text left: 0   new text: 1
+lines with S': [588, 590, 597, 599, 601, 604, 626, 628, 642, 722, 726, 728, 737, 1124]
+lines with S^\flat: [184, 188, 205, 209, 1453, 1461, 1966, 2043]
+eps_0 left: []  A_q left: []
+references without label: []
+citations without entry: []  entries without citation: []
+d=1, uniform on [-1,1], eps=1: eta_0 < 1.381e-04, rate mu_0 = 1.73e-07
+p=1: J=3000, A^alpha >= 6.000e+08, c <= 4.6e-20 (Theorem I (ii))
+p=2: J=24000, A^alpha >= 1.536e+10, c <= 7.1e-23 (Theorem I (ii))
+p=3: J=90000, A^alpha >= 1.296e+11, c <= 9.9e-25 (Theorem I (ii))
+Theorem 1, bound for h_n: True
+Theorem 2, the same bound: true for p = 1..12, 50, 1000
+example alpha=1/2: log10 of exp(-R_1^alpha/2) = -1.54e+20

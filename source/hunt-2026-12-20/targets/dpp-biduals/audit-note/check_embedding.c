@@ -16,7 +16,8 @@
  *             element of M(T,W) that is not bounded by C; (b) the sum S truncated
  *             to [-2,2] at the leaves violates W_Q = {0}.
  *
- * gcc -O2 -o check_embedding check_embedding.c -lm && ./check_embedding
+ * gcc -O2 -o check_embedding check_embedding.c -lm && ./check_embedding 1000000 12
+ * Other generator and seed: gcc -O2 -DSEED=101ULL ...
  */
 #include <math.h>
 #include <stdint.h>
@@ -30,6 +31,15 @@
 #define GRID 40
 #define EPS 0.125
 
+#ifdef SEED                               /* second generator: splitmix64 */
+static uint64_t sm64 = SEED;
+static inline uint64_t rnd(void) {
+    uint64_t z = (sm64 += 0x9E3779B97F4A7C15ULL);
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+    return z ^ (z >> 31);
+}
+#else
 static uint64_t s0 = 88172645463325252ULL, s1 = 1181783497276652981ULL;
 static inline uint64_t rnd(void) {
     uint64_t x = s0, y = s1;
@@ -38,6 +48,7 @@ static inline uint64_t rnd(void) {
     s1 = x ^ y ^ (x >> 17) ^ (y >> 26);
     return s1 + y;
 }
+#endif
 static double U(void) { return (rnd() >> 11) * (1.0 / 9007199254740992.0); }
 
 static int q, nl;                        /* labels 0..q-1 are J, q..nl-1 are not chosen */

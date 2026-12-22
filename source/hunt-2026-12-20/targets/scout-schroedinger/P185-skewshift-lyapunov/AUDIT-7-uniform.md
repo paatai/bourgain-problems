@@ -111,7 +111,7 @@ I derived every formula again by hand. "OK" means: right as written, with the re
 
 ## 4. Computations
 
-One core. Floating point, except the exact and high precision parts of tests 3, 7 and 10. In tests 5, 6, 8 and 9 the phases are exact multiples of \(2^{-64}\). These are cross-checks, not parts of the proof. Programs and outputs: `audit-uniform/num/`.
+One core. Floating point, except the exact and high precision parts of tests 3, 7 and 10. In tests 5, 6, 8 and 9 the phases are computed exactly, as multiples of \(2^{-64}\). These are cross-checks, not parts of the proof. Programs and outputs: `audit-uniform/num/`.
 
 | No. | Program | Test | Result |
 |---|---|---|---|
@@ -122,7 +122,7 @@ One core. Floating point, except the exact and high precision parts of tests 3, 
 | 5 | `partC_cell.py` | exact cell product against \(\mathcal T_K\), \(q\) up to 1597, \(\eta=2^{-10}\) to \(2^{-16}\), \(\tau=0,1\), 4 samples each | the relative error decreases on the whole with \(\eta\) and \(1/T\) and does not depend visibly on \(q\) (for \(\eta=2^{-16}\), \(T=16\), \(\tau=0\): 0.04 to 0.19) |
 | 6 | `partC_fixed.py`, `partC_fixed2.py` | the same with \(s=2\), \(\varrho=0.27\), \(\tau=\frac12\) and \(T\) fixed; maximum over \(\Gamma_K\) of \(\lVert T^{\rm ex}-\mathcal T_K\rVert\), where \(\lVert\mathcal T_K\rVert\) is up to 26 | \(\eta=2^{-12}\), \(T=5\), 48 values of \(\Gamma_K\), 11 fractions with \(q=1\) to 10946: 3.2 to 4.0, mean 1.7 to 2.0. \(\eta=2^{-14}\), \(T=10\), \(q\le1597\): 2.5 to 3.2. \(\eta=2^{-16}\), \(T=20\), \(q\le611\): 0.88 to 1.11. No trend in \(q\); \(p=1\) and \(305/611\) behave in the same way |
 | 7 | `partC_identity.py` | (C.6), 60 random cases, 60 digits; Lemma C.5 for true blocks from the definition | deviation \(10^{-58}\); the constant in Lemma C.5 is at most 0.13 for \(\frac1\eta=10^2,10^4,10^6\), \(q\) up to 1597 |
-| 8 | `partD_lyap.py`, `partD_match2.py`, `partD_match3.py` | \(L/L_*\) for true sequences | see below |
+| 8 | `partD_lyap.py`, `partD_match2.py` to `partD_match5.py` | \(L/L_*\) for true sequences | see below |
 | 9 | `partD_rot.py`, `rot.c` | \((N_\lambda-N_0)\frac q\eta\) from sign changes | see below |
 | 10 | `partD_conv.py` | Lemma 5.1, exact integers, 47105 convergents, condition \(q_k^2\lvert\alpha-p_k/q_k\rvert<1/K_0\) tested directly | share of good \(k\): 0.126, 0.0130, 0.0016 for \(K_0=10,100,1000\) (\(\frac1{K_0\log2}=0.144,0.0144,0.0014\)). \(\mathcal C_M\to\mathcal C_{M+1}\) under \(\alpha\to-\alpha\): 121631 cases, no violation |
 
@@ -139,7 +139,7 @@ One core. Floating point, except the exact and high precision parts of tests 3, 
 | 83/1337 | 0.401, 1.033, 1.509 | 0.867, 1.025, 1.298 | – | 0.502, 1.000, 1.565 | 0.579, 0.967, 1.186 | – |
 | 1/610 | 0.409, 0.973, 1.300 | 0.912, 1.047, 1.192 | – | 0.593, 0.963, 1.716 | 0.957, 1.107, 1.381 | – |
 
-The mean is near 1 and the spread shrinks when \(\eta\) decreases. There is no trend in \(q\). The value 0.372 looks like an outlier, so I examined it (test 8b).
+The mean is near 1 and the spread shrinks when \(\eta\) decreases. There is no trend in \(q\). The value 0.372 looks like an outlier, so I examined it (tests 8b and 8c).
 
 *Test 8b: the same parameters, different fractions* (`partD_match2.py`). I took the same \(s,\varrho,\eta\) for seven fractions (0/1, 34/55, 89/144, 377/610, 987/1597, 83/1337, 1/610) and chose \(h\) such that \(\chi'\) is the same up to \(2\pi\cdot0.02\). The table gives the range of \(L/L_*\) over the fractions (for \(\frac1\eta=8192.6\) only over the first three).
 
@@ -151,9 +151,9 @@ The mean is near 1 and the spread shrinks when \(\eta\) decreases. There is no t
 | 4.08 | 0.361 | 1.012 to 1.037 | 0.949 to 0.973 | 1.011 to 1.023 |
 | 7.04 | 0.255 | 1.059 to 1.125 | 0.978 to 1.010 | 1.008 to 1.014 |
 
-So \(L/L_*\) depends on \(s,\varrho,\eta,\chi'\), and only weakly on \(p/q\). The differences between the fractions are at most 0.07, 0.04 and 0.015 for the three values of \(\eta\). This is what Lemma C.6 says. The cases \(q=1\) and \(1/610\) are not different from the others.
+So \(L/L_*\) depends on \(s,\varrho,\eta,\chi'\), and only weakly on \(p/q\). The differences between the fractions are at most 0.07, 0.04 and 0.015 for the three values of \(\eta\). This agrees with Lemma C.6: when \(\eta\to0\), two fractions can only differ through the numbers mod 1 that are listed in test 8c. The cases \(q=1\) and \(1/610\) are not different from the others.
 
-*Test 8c: the outlier 0.372* (`partD_match.py`, `partD_match3.py`, `partD_match4.py`, `partD_match5.py`). It has \(s=7.87\), \(\varrho=0.074\), \(\frac1\eta=512.6\), so \(\varrho/\sqrt\eta=1.7\). The three resonances overlap, and Lemma C.6 says nothing for such an \(\eta\). By Lemma C.3 the phases of the limit object depend on \(p/q\) and \(h\) only through three numbers mod 1: \(\frac1\eta+\frac{\bar p}q\), \(\frac{\bar ph}q-\frac\varrho\eta\) (with \(p\bar p\equiv1\) mod \(q\)) and \(\frac{\chi'}{2\pi}\). I took six other fractions of the class \(\mathcal C_3\) with \(q=89\) to 2003, the same \(s,\varrho\), the same three numbers and nearly the same \(\eta\). They give 0.38 to 0.41. So the small value has nothing to do with the size of \(q\). @MATCH5@
+*Test 8c: the outlier 0.372* (`partD_match3.py`, `partD_match4.py`, `partD_match5.py`). It has \(s=7.87\), \(\varrho=0.074\), \(\frac1\eta=512.6\), so \(\varrho/\sqrt\eta=1.7\). The three resonances overlap, and Lemma C.6 says nothing for such an \(\eta\). By Lemma C.3 the product of the limit matrices \(\mathcal T_K\), after the mean over \(x\) and \(y\), depends on \(p/q\) and \(h\) only through three numbers mod 1: \(\frac1\eta+\frac{\bar p}q\), \(\frac{\bar ph}q-\frac\varrho\eta\) (with \(p\bar p\equiv1\) mod \(q\)) and \(\frac{\chi'}{2\pi}\). I took six other fractions of the class \(\mathcal C_3\) with \(q=89\) to 2003, the same \(s,\varrho\), the same three numbers and nearly the same \(\eta\). They give 0.38 to 0.41. So the small value has nothing to do with the size of \(q\). @MATCH5@
 
 *Test 9.* \((N_\lambda-N_0)\frac q\eta\) for 10 random energies and one with \(\|2q\kappa/\pi\|=\rho=0.1\); \(q=1,8,34,144,610,1337\):
 
@@ -183,7 +183,7 @@ What I looked for: positivity of the exponent for the skew-shift with cosine pot
 - C. Wang, Commun. Math. Res. (2026), doi:10.4208/cmr.2026-0041 (P): every \(\lambda>0\), a set of small frequencies of positive measure, energies near the upper end of the spectrum outside a small set; localization in a part of this region.
 - R. Han, M. Lemm, W. Schlag, J. Spectr. Theory 10 (2020), 1139–1172 (arXiv:1807.00233): second order of perturbation theory at \(E=0\), no positivity. The same authors, Ergodic Theory Dynam. Systems 40 (2020), 2788–2853 (arXiv:1803.02034): a conditional theorem for the golden mean and \(\lambda\in[\frac12,1]\).
 
-In all of these the frequency is small or is chosen after \(\lambda\), or no positivity is proved. Other models or other regimes: H. Krüger, J. Anal. Math. 115 (2011), 343–387 (arXiv:0905.1791), Theorem 3.14, skew-shift on a torus of large dimension with a different potential; arXiv:2606.23316 (several frequencies, large coupling); arXiv:2611.18320 (potential \(\tan\pi(\theta+n^2\alpha)\), localization for all couplings and almost every \((\alpha,\theta)\)). The introduction of arXiv:2611.18320 says that localization at all couplings for the cosine skew-shift is a conjecture of Bourgain. This agrees with the sheet.
+In all of these the frequency is small or is chosen after \(\lambda\), or positivity is not proved or only proved under a condition. Other models or other regimes: H. Krüger, J. Anal. Math. 115 (2011), 343–387 (arXiv:0905.1791), Theorem 3.14, skew-shift on a torus of large dimension with a different potential; arXiv:2606.23316 (several frequencies, large coupling); arXiv:2611.18320 (potential \(\tan\pi(\theta+n^2\alpha)\), localization for all couplings and almost every \((\alpha,\theta)\)). The introduction of arXiv:2611.18320 says that localization at all couplings for the cosine skew-shift is a conjecture of Bourgain. This agrees with the sheet.
 
 **Tools that are known and should be cited (F4):**
 
@@ -195,7 +195,7 @@ In all of these the frequency is small or is chosen after \(\lambda\), or no pos
 
 All are small. None changes a statement.
 
-- **F1 (Lemma 1.2).** The line "\(|h\varepsilon|\le\frac1{16q}\le\frac\Delta2\)" is false for \(L=8q+1\), and it does not follow from \(\Delta\ge\frac1{9q}\). Fix: take \(\eta\le\frac1{72}\), or count \(\|hp/q+\gamma\|\le2\Delta\).
+- **F1 (Lemma 1.2).** The line "\(|h\varepsilon|\le\frac1{16q}\le\frac\Delta2\)" is false for \(L=8q+1\) and \(\Delta=\frac1L\), and it does not follow from \(\Delta\ge\frac1{9q}\). Fix: take \(\eta\le\frac1{72}\), or count \(\|hp/q+\gamma\|\le2\Delta\).
 - **F2 (start of Section 1).** Replace \(\alpha\) by \(\alpha-\lfloor p/q\rfloor\), not by \(\alpha-\lfloor\alpha\rfloor\). (For \(p/q=1\) and \(\alpha\) slightly smaller than 1 the two are different.) Also: \(\mathsf a(L)\) is defined for integers; for real \(2D\) read \(\lceil2D\rceil\), and \(\lceil D\rceil\) for \(D\).
 - **F3 (Lemma 5.3).** If \(c_0\) is so close to 1 that \(\{\sin\kappa\ge c_0\}\) lies in the excluded interval around \(\kappa=\frac\pi2\), then \(\sin\kappa_1<c_0\) and Lemma 5.2 cannot be used at \(\kappa_1\). In this case \(4\rho+c_0\ge1\) and the claim is trivial. Say so, or assume \(c_0\le\frac12\).
 - **F4 (references).** Add the references of Section 5: Fiedler, Jurkat and Körner; Cellarosi and Selk; Young, Lyons, Gubinelli; and for the comparison Krüger (DCDS Suppl. 2011).

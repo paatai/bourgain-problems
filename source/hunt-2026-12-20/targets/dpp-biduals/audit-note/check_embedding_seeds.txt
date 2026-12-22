@@ -1,0 +1,50 @@
+Repetitions of check_embedding.c, 1e6 paths for each of 12 trees, real scalars.
+seed2 = first generator (xorshift128+) with the states 1234567890123457, 987654321987654321;
+101, 202, 303, 404 = second generator (splitmix64), -DSEED=...
+
+--- seed2
+12 trees of depth 4, p between 1/40 and 39/40, 14, 20 or 30 chosen labels, 1.2e+07 paths
+|S| > 2 at the leaf on 84% of the paths; per path 1.24 stops, 17.5 opened bets; returns to b=1 per path: 0.000 (A), 0.624 (B)
+(1) max |Phi| over all times and paths = 2.689 in the runs A (bound C = 11), 6.891 in the runs B
+(2) 42 nodes with W_Q = {0}: max |E[Phi|Q']-E[Phi|Q'']| = 0.1178, max z-score = 2.51, mean z^2 = 1.44
+(3a) rules on the tree without embedding: max |Phi| = 27.52, violation of W_Q = {0}: 1.8e-15
+(3b) S truncated to [-2,2] at the leaves: violation of W_Q = {0}: 1.800, max z-score in the same samples 920
+ALL CHECKS PASSED
+
+--- 101
+12 trees of depth 4, p between 1/40 and 39/40, 14, 20 or 30 chosen labels, 1.2e+07 paths
+|S| > 2 at the leaf on 64% of the paths; per path 0.93 stops, 17.1 opened bets; returns to b=1 per path: 0.000 (A), 0.340 (B)
+(1) max |Phi| over all times and paths = 2.961 in the runs A (bound C = 11), 7.198 in the runs B
+(2) 47 nodes with W_Q = {0}: max |E[Phi|Q']-E[Phi|Q'']| = 0.0732, max z-score = 1.74, mean z^2 = 0.87
+(3a) rules on the tree without embedding: max |Phi| = 22.13, violation of W_Q = {0}: 3.6e-15
+(3b) S truncated to [-2,2] at the leaves: violation of W_Q = {0}: 2.000, max z-score in the same samples 80
+ALL CHECKS PASSED
+
+--- 202
+12 trees of depth 4, p between 1/40 and 39/40, 14, 20 or 30 chosen labels, 1.2e+07 paths
+|S| > 2 at the leaf on 70% of the paths; per path 1.08 stops, 16.5 opened bets; returns to b=1 per path: 0.000 (A), 0.422 (B)
+(1) max |Phi| over all times and paths = 3.010 in the runs A (bound C = 11), 6.678 in the runs B
+(2) 44 nodes with W_Q = {0}: max |E[Phi|Q']-E[Phi|Q'']| = 0.0462, max z-score = 1.89, mean z^2 = 0.74
+(3a) rules on the tree without embedding: max |Phi| = 30.19, violation of W_Q = {0}: 7.1e-15
+(3b) S truncated to [-2,2] at the leaves: violation of W_Q = {0}: 1.600, max z-score in the same samples 772
+ALL CHECKS PASSED
+
+--- 303
+12 trees of depth 4, p between 1/40 and 39/40, 14, 20 or 30 chosen labels, 1.2e+07 paths
+|S| > 2 at the leaf on 73% of the paths; per path 1.09 stops, 16.4 opened bets; returns to b=1 per path: 0.000 (A), 0.471 (B)
+(1) max |Phi| over all times and paths = 2.883 in the runs A (bound C = 11), 6.706 in the runs B
+(2) 52 nodes with W_Q = {0}: max |E[Phi|Q']-E[Phi|Q'']| = 0.1068, max z-score = 2.82, mean z^2 = 1.22
+(3a) rules on the tree without embedding: max |Phi| = 27.86, violation of W_Q = {0}: 3.6e-15
+(3b) S truncated to [-2,2] at the leaves: violation of W_Q = {0}: 1.762, max z-score in the same samples 1127
+ALL CHECKS PASSED
+
+--- 404
+12 trees of depth 4, p between 1/40 and 39/40, 14, 20 or 30 chosen labels, 1.2e+07 paths
+|S| > 2 at the leaf on 57% of the paths; per path 0.90 stops, 11.5 opened bets; returns to b=1 per path: 0.000 (A), 0.367 (B)
+(1) max |Phi| over all times and paths = 2.940 in the runs A (bound C = 11), 6.941 in the runs B
+(2) 45 nodes with W_Q = {0}: max |E[Phi|Q']-E[Phi|Q'']| = 0.1080, max z-score = 2.92, mean z^2 = 1.53
+(3a) rules on the tree without embedding: max |Phi| = 27.15, violation of W_Q = {0}: 3.6e-15
+(3b) S truncated to [-2,2] at the leaves: violation of W_Q = {0}: 2.398, max z-score in the same samples 1225
+ALL CHECKS PASSED
+
+All six runs (with check_embedding.txt): 274 nodes with W_Q = {0}, largest z-score 2.92, mean z^2 1.19, largest |Phi| in the runs A 3.010 (bound 11).

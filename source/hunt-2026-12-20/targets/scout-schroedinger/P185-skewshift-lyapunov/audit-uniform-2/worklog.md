@@ -15,3 +15,8 @@ All times are true `date -u` times of the machine, 22 December 2026.
 - 20:24-20:28 u8_matched.py: comparison of p/q with a partner for q = 1. At eta = 1e-3 no correlation; a self test with q = 1 against q = 1 shows that eta = 1e-3 is too large for this comparison; repeated with eta = 1e-5.
 - 20:27 Second reading of [D], Sections 2 to 5, for hidden dependence on q.
 - 20:28 u1c_single.py: single sums for q up to 669297. Report started (Section 1, Parts A and B).
+- 20:28 First verdict on Parts A and B sent to the coordinator.
+- 20:27-20:29 u8_matched.py at eta = 1e-5: correlation 0.98 between p/q and the partner with q = 1.
+- 20:29-20:31 Literature search (web), short: nothing found on almost every frequency at small coupling. Read: Han-Schlag arXiv:2309.03423, Theorem 1.7 and the remarks after it; introduction of arXiv:2611.18320.
+- 20:29-20:30 u2_run.py for q = 4181 to 98924.
+- 20:30-20:31 u9_random_alpha.py: random alpha with a_{k+1} >= 1000.

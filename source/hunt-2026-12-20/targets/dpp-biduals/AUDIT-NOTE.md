@@ -9,15 +9,17 @@ Frozen texts (folder `audit-note/`):
 |---|---|---|
 | version 1 | `NOTE-frozen-1911.tex`, sha256 601baee32261229392f36c49cd4ad83590e6cd273acbe5cd79ecef2c526a989a | 43ea61ae... |
 | version 2 | `NOTE-frozen-v2.tex`, sha256 0b3873be44f8fcab6f88c5a4bbd0ea0a1547d6ce378763e7596d33dc9b3dc9d5 | 120376a1... (19 pages) |
+| **version 3** | `NOTE-frozen-v3.tex`, sha256 a841ebe5cd28bcc5fc1d614bb369a67a9c2408f3efbde9d180651863a188e6a0 | 498c1694... (19 pages) |
 
-List of changes: `CHANGES-v1-v2.frozen.md`, 82d42f7c... I compared the two tex files word by word: the 18 changes in the list are all changes.
-Numbers of theorems and equations are the same in both versions. "l. a/b" means line a of version 1 and line b of version 2.
+Lists of changes: `CHANGES-v1-v2.frozen.md`, 82d42f7c..., and `CHANGES-v2-v3.frozen.md`, 808e3bc7... I compared the tex files word by word: the 18 changes and the 16 changes in the lists are all changes.
+Numbers of theorems and equations are the same in all versions. "l. a/b" means line a of version 1 and line b of version 2. Lines of version 3: the same as in version 2 up to l. 113, then +2 (in the references +4 after [Bo81]).
 
-**VERDICT (first verdict, 20:15 UTC): version 1 and version 2 are both VALID WITH MINOR FIXES.**
-No main theorem has a gap. One definition (Section 7.2, before Proposition 24) is too wide and makes the proof of
-Proposition 24 false as written; one added condition repairs it (N1). One conclusion in Remark 17 is not what the quoted
-proposition gives (N2). Everything else in Section 6 below is fairness or clarity. The two mathematical additions of
-version 2 (changes 7 and 14) are correct.
+**FINAL VERDICT ON THE NOTE (20:33 UTC, machine clock): version 3 is VALID.** All statements and proofs are right as far as I can see; I found no gap.
+All required corrections of the first verdict are entered. One sentence on the use of AI systems in other papers should be made fairer (N19, Section 6); this is not mathematics.
+Versions 1 and 2 were VALID WITH MINOR FIXES: one definition (before Proposition 24) was too wide and made the proof of Proposition 24 false as written (N1), and one conclusion in Remark 17 was not what the quoted proposition gives (N2).
+
+I read the note completely four times (version 1, version 2, and version 2 again before this final verdict), and all changed passages of version 3.
+An AI audit is not a referee report. No human has checked the proofs.
 
 ---
 
@@ -117,6 +119,13 @@ With E int |a|^2 ds < inf the stochastic integral is an L^2-martingale that is c
 ## 6. Fixes (line numbers of version 2)
 
 All old texts occur exactly once in version 2. `audit-note/fixes_v2.py` makes all replacements; the result compiles without warnings (19 pages).
+**Status: all fixes N1-N18 of this section are entered in version 3** (N3, N5, N18 with small additions of the author, see Section 7b). Open: only N19.
+
+### Open for version 3 (fairness, not mathematics)
+
+**N19. Line 115 of version 3.** The new sentence says that the authors of [DKOS26] have checked the proofs, but it does not say the corresponding thing for the other two papers. A reader can think that these authors did not check their proofs. But [DJKOS26] says: "All proofs of the current version were written and verified by the authors", and [Ph26] says: "The author has carefully read the entire final manuscript".
+Old: `write that they have checked them), and AI systems were also used for \cite{DJKOS26} and \cite{Ph26}.`
+New: `write that they have checked them); AI systems were also used for \cite{DJKOS26}, where all proofs were written and verified by the authors, and for \cite{Ph26}, whose author has carefully read the entire manuscript.`
 
 ### Required
 
@@ -206,12 +215,25 @@ Own check: linear programming gives 1.5 and 2.125 for D_1 and D_2; the formula i
 **Change 14.** Every vertex of V lies on a geodesic of length L^{-K} between the end points of its copy of generation K. So V is totally bounded. The map v -> (point of e with the distance d(e^-,v) from e^-) is 1-Lipschitz. Only e^- and e^+ are mapped to the end points. The preimage of an open star of a vertex u lies in the ball of radius L^{-K} about u, so its diameter is at most 2L^{-K}. These preimages form a finite open cover of order 2. So the dimension is at most 1. A sequence of directed paths gives the isometric copy of [0,1]. For L >= 2 the dimension is 1; for L = 1 V has two points.
 The Hausdorff dimensions 2 and log 6/log 4 are right (proof in N18). For the diamond graph the natural measure is not Ahlfors regular: balls about vertices have a measure of order r, not r^2. So an argument for almost every point is needed for the lower bound. [CK15, Corollary 2.16] is about inverse systems of graphs with bounded degree; it is quoted correctly ("see also").
 
+## 7b. The 16 changes from version 2 to version 3
+
+My own word diff gives exactly the 16 changes of the list. The file compiles without warnings; the text of my PDF is identical with the text of the author's PDF. No label is undefined.
+Word for word as in Section 6: N1, N2, N8, N9, N11, N12, N13, N14, N15, N16, N17. The other places:
+
+- **N5, l. 111, citation [Bo81, Theorem 1]: right.** Theorem 1 there says that the l_inf-sum of countably many copies of L^1 has the DPP. The spaces l_1^n are ranges of projections of norm 1 on L^1, so the l_inf-sum of the l_1^n is complemented in it. Section 4, Remark 1 there even says that the two statements are equivalent. The text says correctly "by a theorem of Bourgain".
+- **N3, l. 113: both additions are right.** Up to end points the dyadic interval of length 2^{-k} is the cylinder of the first k binary digits, so h_I is a continuous function on Delta with values in {-1,0,1}, and the measures agree. For g = 1_Q the kernel of f -> gf + C_A contains all f in C_A with int_Q f = 0, so the rank is at most 1; the functions 1_Q span a dense subspace of C(Delta), and g -> (f -> gf + C_A) is linear and continuous, so the operator is a norm limit of operators of finite rank. Theorem 2.9 of [Sa98] is stated for strongly tight subspaces of C(K), and "strongly tight" means just this compactness.
+- **Sentence on AI systems, l. 115: true, but not balanced.** I compared it with the statements in the four papers. [Ha26]: "GPT-Astra 6.3 generated the entire manuscript, including the mathematical arguments, proofs and LaTeX source". [DKOS26]: "The proofs in this paper were generated by OpenAI's ChatGPT 6.0 Astra ... The authors have checked the mathematical correctness of results and proofs". [DJKOS26]: use of AI in exploratory work and for preliminary drafts; "All proofs of the current version were written and verified by the authors". [Ph26]: "developed in collaboration with several different AI models"; "The author has carefully read the entire final manuscript". See N19. ([Ma26] contains no statement on AI.)
+- **N18, l. 461: right.** The added estimate: for the diamond graph the distance of a mu-random point from s is uniformly distributed on [0,1], so the measure is 2r for r <= 1/2. For the Laakso graph the base-4 digits of the distance are independent with the probabilities 1/6, 1/3, 1/3, 1/6, so {d(s,x) < 4^{-m}} has measure 6^{-m}, which is O(r). With r = K^{-2} the sum over K is finite, because the relative position in a part of generation K has again the law mu. So the vertices have measure 0, and mu is well defined although the parts have common end points. The mass distribution principle is used in its local form (mu(B(x,r)) <= c(x) r^s for almost every x and every s < log n/log L); this is standard.
+- **[Sa98], l. 716-718:** the entry is right (editors, volume 33, 1998, pp. 135-154).
+- The sentence of N8 on the audit (l. 680) is now true.
+
 ## 8. Computations (1 core)
 
 | Script | What | Result |
 |---|---|---|
 | `check_structure.py` (1.4 s) | exact rational arithmetic: annihilator of the g_Q is M(T,W) for 300 random binary trees with p/(1-p) up to 1e6; forest to tree; E_K for 60 random sets A; Lip_0 of 200 random equal-path graphs with length ratios up to 1e33; Remark 18; countable branching; the operators of N3 have rank <= 1 | all passed |
 | `check_embedding.c` (109 s) | Theorem 21 with random walks in place of Brownian motion, 12 trees, 1.2e7 paths, strategy of Section 3.3: max abs(Phi) = 2.5 (bound 11); the 44 conditions for W_Q = {0} hold within the statistical error (largest z-score 2.55). Controls: without the embedding the same rules give abs(Phi) = 26.6; truncation of S violates the conditions (z-score 913) | all passed |
+| the same with a second generator and five more seeds (`check_embedding_seeds.txt`, 10 min) | together 274 conditions for W_Q = {0} | largest z-score 2.92, mean of z^2 1.19 (six runs between 0.74 and 1.53, so no sign of a bias); max abs(Phi) = 3.0 |
 | `check_changes.py` (3 s) | change 7: extension keeps the Lipschitz constant (exact, 4 graphs), projection constants by linear programming; change 14: 1-Lipschitz map, diameters of the stars, summability for Borel-Cantelli | all passed |
 | `fixes_v2.py` | makes the replacements of Section 6 | every old text occurs once |
 
@@ -230,8 +252,9 @@ These are tests, not proofs.
 
 ## 10. If something is deleted
 
-Nothing has to be deleted. If the author does not want to enter N1, Proposition 24 must go; no other statement depends on it. The last sentence of line 459 (Hausdorff dimensions) can be deleted without loss.
+Nothing has to be deleted.
 
 ## 11. Verdict
 
-**Version 1: VALID WITH MINOR FIXES. Version 2: VALID WITH MINOR FIXES (required: N1, N2; for fairness: N3, N5, N12, N16).**
+**Version 3 (a841ebe5...): VALID.** Recommended change of wording: N19.
+**Versions 1 and 2: VALID WITH MINOR FIXES** (required: N1, N2; for fairness: N3, N5, N12, N16; all entered in version 3).
