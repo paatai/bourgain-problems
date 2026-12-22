@@ -862,3 +862,8 @@
   and no error was found in it. Changes of the paper (17 pages): the entry [Vi85], credit for the Gibbs measure of the
   NLS (Lebowitz, Rose and Speer 1988; Bourgain 1994), the five numerical choices, a paragraph on the second audit.
   Theorem 2, part (d) and the case of low temperature rest on audits only.
+- 2026-12-22 08:32 PT: P035: the constructor proves a reduction (`dpp-biduals/CONSTRUCTOR.md`): the bidual of A(D^d)
+  is an l_inf-sum of spaces of bounded analytic functions with values in L^inf-spaces, and the bidual of A(D^d),
+  A(B_d), C^k(T^d) has the Dunford-Pettis property if and only if H^inf(D^d), H^inf(B_d), W^{k,inf}(T^d) has it. No
+  case with d >= 2 is decided. A hostile audit with a literature check is running; the result can become a remark on
+  the sheet, no disk.
