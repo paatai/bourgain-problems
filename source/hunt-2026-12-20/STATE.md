@@ -56,10 +56,10 @@ closed: no audit, no half disk, nothing from this text on the sheet; what the au
 
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
-scripts/render_readme.py. Done: P022, P026, P210, P371 (green), P302, P412, P413 (half), P411 (recorded, no disk). The README already links
-papers/p026-* and papers/p371-*: commit these files when they are final. Yellow changes only at assembly (coord/assembly_yellow.py).
+scripts/render_readme.py. Done: P014, P022, P026, P210, P371 (green), P302, P049, P412, P413 (half), P411 (recorded, no disk). Papers P022, P210,
+P026 (12 pages), P371 (9 pages) are committed. Yellow changes only at assembly (coord/assembly_yellow.py).
 
-### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:21 UTC)
+### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:34 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
 - P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
   passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).
@@ -75,18 +75,20 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   for SL(2,C)). Audits: bc-098b8315 (AUDIT-AB.md, A, B, literature, 16:30), bc-38a065be (AUDIT-C.md, 18:00); blind of the general
   theorem bc-2fa9219a (cloud, 21:00; A and B-conditional were reconstructed before). Paper by the constructor bc-97e14527
   (papers/p217-*, first version 15:00). Both gates => GREEN (credit: Avni-Gelander Theorem 1.5(3) for the main step of C).
-- P014 (Dunford-Pettis property of l_infinity-sums and duals): SOLVED-CLAIM, answer NO (targets/dpp-duals/CONSTRUCTOR.md). Audit
-  bc-48e1edd8 (AUDIT.md, 16:30), blind bc-bae0a448 (cloud, 19:30); the constructor bc-20a67136 formalizes in Lean (dpp-duals/lean,
-  interim 14:00, end 19:30). Paper bc-e1c3e041 (papers/p014-*, draft 14:00). Both gates => GREEN.
+- P014 (Dunford-Pettis property of l_infinity-sums and duals): answer NO. Audit VALID, no change of the proof; blind RECONSTRUCTED
+  (09:20 UTC) => GREEN, recorded, sheet written (quotation corrected: (X_n)). Open: paper bc-e1c3e041 (papers/p014-*, draft 14:00;
+  then link and last line of the sheet), Lean bc-20a67136 (first half compiled 09:05; 19:30). For the owner: Talagrand 1983 and
+  Cembranos-Mendoza (LNM 1676, pp. 107-109) could not be read.
 - P306 (random wave model realized by explicit eigenfunctions beyond flat tori): SOLVED-CLAIM of the dispersive scout for all round
-  spheres (scout-dispersive/P306/: sums of N(l) zonal harmonics; nodal count). Audit bc-b4001605 (P306/AUDIT.md, 16:30), blind bc-c78f1c3f
-  (cloud, 19:30). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet text: coordinator, at assembly.
+  spheres (scout-dispersive/P306/: sums of N(l) zonal harmonics; nodal count). Audit bc-b4001605 (P306/AUDIT.md, 16:30); blind bc-c78f1c3f
+  RECONSTRUCTED A, B, C for all d >= 2 (09:20 UTC; it is still editing its text, save BLIND.md after its last message). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet text: coordinator, at assembly.
 - P334 (Lyapunov exponent over x -> Kx): SOLVED-CLAIM of X2 for every non-constant real trigonometric polynomial (targets/
   lyapunov-trig-poly/CONSTRUCTOR.md; coordinator read it, no error) and the coordinator's example L(E) = 0 for every hyperbolic A in
   SL_2(Z), model (1.2) (TORAL_EXAMPLE.md, second version 08:49 UTC). Audit bc-9c8773e8 (both, 17:30), blind bc-b0406a95 (cloud, both, 20:00), paper by X2
   (papers/p334-*, 15:00). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet text: coordinator, at assembly.
 - P069 (projection bodies): PARTIAL-CLAIM of the analysis scout (scout-analysis/p069-projection-bodies/): Weil's equivalence fails
-  for general bodies, n >= 3. Audit bc-7e8ecc47 (17:00) => half disk. Not the same as X2's stopped deduction D6.
+  for general bodies, n >= 3. Audit VALID WITH MINOR FIXES (text only; added to the file); blind bc-0120f71e (cloud, started 09:26,
+  due 22:00). Both => half disk, label OPEN; accepted text in AUDIT.md, Section 6. Not the same as X2's stopped deduction D6.
   Second claim (CONSTRUCTOR-2-revolution.md, 6ed8ff5): both questions answered for bodies of revolution, iterates converge to the
   ball. Audit bc-a86d81ab (AUDIT-2.md, 19:00), blind bc-eb103d28 (cloud, 22:00).
 - P185 (skew shift): new claim of the Schroedinger scout (scout-schroedinger/P185-skewshift-lyapunov/, 1287f73): no lower bound for
@@ -111,23 +113,28 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   read it, no error. Audit bc-afd77de0 (AUDIT.md, 15:00). The blind was stopped by the platform; there is no other blind. Then: half
   disk with the label "passed hostile audit" only; remark on P112, P113.
 - P049 (covering estimate (2.13) of Bourgain's convex-body paper): new claim of the analysis scout (targets/scout-analysis/
-  p049-covering-estimate/): (2.13) with C C_{1,infty}(B) instead of C n log n, and conversely. Audit bc-fd01192a (15:00; its file
-  says VALID WITH MINOR FIXES, scope and credit), blind RECONSTRUCTED (9d1eb14, BLIND.md, C_0 = 5, C_1 = 131). Then: half disk.
+  p049-covering-estimate/): (2.13) with C C_{1,infty}(B) instead of C n log n, and conversely. Audit VALID WITH MINOR FIXES (scope and
+  credit), blind RECONSTRUCTED (9d1eb14, C_0 = 5, C_1 = 131) => half disk, label OPEN; recorded, sheet by helper A.
 - P302 (Lipschitz dependence of the propagator on L^p potentials, tori; targets/scout-dispersive/P302/): Lipschitz for all p > d/2
   iff Bourgain's eigenfunction conjecture; fails at p = d/2 for d = 3 and even d. Audit VALID WITH MINOR FIXES, blind RECONSTRUCTED
   for Theorems 1-3 (c099f49). => half disk; the public sentence is in AUDIT.md, Section 7. Theorem 3(b) is the same fact as P291.
 - Papers started 09:24 UTC: P302 bc-46bc7427 (papers/p302-propagator-rough-potentials-tori, 13:30), P412 bc-2752e8b6
-  (papers/p412-two-interacting-quasiperiodic-particles, 15:30; part 2 can be removed if its gates fail). When they are final: replace
+  (papers/p412-two-interacting-quasiperiodic-particles, 15:30; part 2 stays, its gates passed). When they are final: replace
   "No paper was written" on the sheets P302, P412 (and P413) by title and page count, render the README, commit.
 - P284 (continuity of the integrated density of states, every d >= 2, for alloy-type potentials with any single-site law and for
   Poisson potentials): new claim of the Schroedinger scout (targets/scout-schroedinger/P284-ids-high-dimension/). Coordinator read it
   completely, no error. Audit bc-e10be2d9 (AUDIT.md, 19:00), blind bc-715337b6 (cloud, 22:00), paper bc-0d8956dc (papers/p284-*,
-  15:00). Then: half disk (general ergodic potentials in d >= 4 stay open). A second result (sampling functions) is being written.
+  15:00). Then: half disk (general ergodic potentials in d >= 4 stay open). Second result (CONSTRUCTOR-2-sampling.md: for every ergodic
+  R^d-system the IDS is continuous for almost every and for generic sampling function; coordinator read it, no error): audit
+  bc-84aa6dd5 (AUDIT-2-sampling.md, 19:30), blind bc-41d9b587 (cloud, 22:00).
+- P408: NO RESULT for the problem itself; the dynamics scout answers Question 1.9 of J. Niksinski, arXiv:2608.17302 (permutation-invariant
+  bodies with unbounded discrete maximal functions; scout-dynamics/p408-.../). Audit bc-2801b2a1 (18:30). At most a remark on the sheet, no disk.
 - P412 (FIKS), P413, P411 (targets/scout-schroedinger/P412-fiks/): (1) dynamical part (CONSTRUCTOR.md): audit VALID WITH MINOR FIXES
   (F1-F10 added to the file), blind RECONSTRUCTED (Theorems 1, 2, Corollaries 3, 4) => P412 and P413 half disks, P411 recorded without
   a disk (negative result for special phases only); sheets written, 09:21 UTC. (2) CONSTRUCTOR-2-ac.md (|u| > D(a): absolutely
-  continuous spectrum and ballistic pairs for every theta_1 and phase differences near 1/2, what [BJK] announced): audit bc-28dbc69e
-  (AUDIT-2-ac.md, 17:00), blind bc-c06625f1 (cloud, 19:30). If it passes: add it to the P412 sheet; the disk stays half.
+  continuous spectrum and ballistic pairs for every theta_1 and phase differences near 1/2, what [BJK] announced): audit VALID WITH MINOR
+  FIXES, blind RECONSTRUCTED (09:20 UTC, a self-contained proof) => added to the P412 sheet, disk half. The manuscript of BJK is listed as
+  "available upon request" (CV of S. Jitomirskaya, item 106): contacting the authors is the owner's choice.
 - P293 (Bourgain-Demeter kernel): closed (audit stopped by the platform, see above). Text of the scout is committed (fc2983f) and unused.
 - P244: closed (write-up stopped by the platform, see above).
 - P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.

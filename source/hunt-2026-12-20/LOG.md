@@ -659,3 +659,10 @@
   non-degenerate single-site law of bounded support, and for repulsive Poisson potentials (Schroedinger scout; read by
   the coordinator); audit, blind and paper started. The hostile audit of the P293 text was stopped by the platform
   under the usage policy at 09:08 UTC; this scope is closed and nothing from it goes on the sheet.
+- 2026-12-22 01:32 PT: - 09:34 UTC. P014: audit VALID, blind RECONSTRUCTED => solved (negative), sheet, records,
+  README. P412, second part (absolutely continuous spectrum): audit VALID WITH MINOR FIXES, blind RECONSTRUCTED =>
+  added to the sheet, disk stays half. P049: both gates passed => half disk (sheet by helper A). P069, part 1: audit
+  VALID WITH MINOR FIXES, corrections added, blind started (bc-0120f71e). P284, second result: read by the coordinator
+  (no error found), audit bc-84aa6dd5, blind bc-41d9b587 started. P408: audit bc-2801b2a1 of the answer to Niksinski's
+  Question 1.9 started. Papers P026 and P371 committed. The P306 blind reconstructed A, B, C; its author is still
+  editing the text.
