@@ -1234,3 +1234,9 @@
   p218-almost-periodic-solutions-positive-density, -random-nls, -small-hopping (read earlier) and
   p218-eigenvalues-anderson-model-nonresonance; page numbers unchanged (34, 31, 27, 36). This is a further audit by
   the coordinator and does not change the gates: the eigenvalue bound is still not reconstructed.
+- 2026-12-22 14:32 PT: The coordinating agent read the printed form of the green papers of the extension completely
+  and derived every step again, except for the theorems that are quoted: P003 (both papers), P010 (both), P014, P022,
+  P026 (also the parts that had not been audited), P027, P032, P141, P210, P257, P306, P334 (35 pages, with the
+  appendix) and P371. P128 (part on S_3), P181/P178 and the five P218 papers had been read before. No error was found,
+  and no statement or proof was changed. One sentence in the Provenance of each of these fifteen papers says so; the
+  numbers of pages are unchanged. This is a further check by the coordinator and does not change the gates.
