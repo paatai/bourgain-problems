@@ -1,6 +1,7 @@
 # P302 on tori: L^p continuity of V -> exp(it(Delta - V)) is equivalent to Bourgain's eigenfunction conjecture, and fails at the critical exponent p = d/2
 
-scout-dispersive, 22 December 2026. Status: complete proofs below, NOT yet audited.
+scout-dispersive, 22 December 2026. Status (added 22 December, 09:15 UTC): hostile audit VALID WITH MINOR FIXES (AUDIT.md), blind reconstruction of Theorems 1 to 3
+RECONSTRUCTED (BLIND.md). The corrections required by the audit are listed at the end of this file ("Corrections after the audit") and take precedence over the text.
 
 ## 0. The question and the answer
 
@@ -200,3 +201,19 @@ Open: P112 itself, hence p > d/2, d >= 3; the endpoint p = d/2 for odd d >= 5; t
 
 code/checks.py, output code/checks.out: exact counts of cones and character sums (p = 5, 13, d = 4; p = 5, d = 6), the counts p^4+p^3-p^2 and p^3+p^2-p (p = 3,5,7,11), the O(m^{-2}) error in Step 2 of Section 1 for an explicit example on T^1.
 Consistency: on T^2 Theorem 2 with p_0 = 2 (Zygmund, Cooke) reproduces the BBZ statement for p > 2; for d = 1, K_1(1) = 2^{1/2}, Theorem 2 gives all p > 1. Theorem 1 cannot contradict BBZ because K_2(2) < infty.
+
+## Corrections after the audit (22 December 2026)
+
+These points come from Section 7 of AUDIT.md. No proof changes.
+
+1. Title and summary: the failure at the critical exponent p = d/2 is proved for d = 3 and for every even d >= 4 only, on the standard torus. Odd d >= 5 is open.
+2. Corollary 5 (iii) and Sections 0, 6, 7: "no exponent > 4 was known" on T^2 is out of date. Since then: q < 6 (Xie, Zhang, arXiv:2610.37423) and all q < infinity (Zhang, Zhang,
+   arXiv:2612.21341), both unrefereed. With the second result Theorem 2 gives Lipschitz continuity on bounded subsets of L^p(T^2) for every p > 1, conditional on that preprint; this
+   is sharp, because p = 1 fails (Theorem 3(c)).
+3. For d >= 3 no finite p_0 with K_{p_0}(d) < infinity is known. So Theorem 2 is conditional for every finite p when d >= 3. Unconditional for d >= 3 are only the failure at
+   p = d/2 (d = 3 and even d) and Theorem 4, besides Kerdelhue's result for p < d/2.
+4. Theorem 2 needs the integer spectrum of the standard torus; it is false on generic irrational tori of dimension d >= 3.
+5. Burq, Germain, Sorella and Zhu is published: Forum Math. Sigma 14 (2026), e47 (arXiv:2507.16599). For d = 3, 4 the arithmetic of Theorem 3(b) is their Theorem 3.3 and
+   Proposition 5.3 (see also Remark 5.4). Their Theorem 8.1 is stronger than the "Consequence (M = 1)" of Theorem 4, which is withdrawn.
+6. Theorem 3(b) is the same fact as in P291 of this project (targets/scout-analysis/p291-uniform-resolvent), with the same arithmetic and a different analysis. If novelty is claimed,
+   quote the sentence of Bourgain after (3.10) in arXiv:1107.1129, which includes this endpoint for n >= 4 without proof.
