@@ -608,3 +608,14 @@
   This would give E log E for all compact real-analytic surfaces. Plan written
   (targets/nodal-curvature-log/COORDINATOR_NOTES.md), constructor and an independent attempt from the statement alone
   started.
+- 2026-12-22 00:25 PT: 08:30 UTC. New claims by the scouts, all read by the coordinator before the gates: P291 (region
+  fails on square tori T^n, n = 3 and even n), P049 (covering estimate with the weak (1,1) constant), P302 (Lipschitz
+  dependence on L^p potentials on tori is equivalent to Bourgain's eigenfunction conjecture; failure at p = d/2 for d
+  = 3 and even d), P412/P413/P411 (contact interaction destroys dynamical localization on the lines theta_2 = theta_1
+  + 1/2 + j omega; absolutely continuous spectrum and ballistic pairs for |u| > D(a)). Hostile audits and blind
+  reconstructions started for each (five audits on this VM, five blinds on cloud VMs). P293: rigorous part small,
+  numerical evidence against the conjecture for n = 1 mod 4 and square lambda; no audit yet. P292 sheet corrected:
+  best known regions now n = 3: |mu| >= lambda^{-1/2+kappa} (arXiv:2508.05573) and n >= 4: |mu| >=
+  lambda^{-(3n-4)/(5n-4)+kappa} (arXiv:2104.13274 with the loss removal of 2508.05573); the title of 2104.13274 is
+  "Bounds for spectral projectors on tori". P291: best-known lines corrected in the same way. P257, second step:
+  constructor (this VM) and an independent attempt from the statement only (cloud) started at 08:20 UTC.

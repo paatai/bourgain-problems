@@ -59,19 +59,20 @@ Further improvement of the uniform resolvent region on the flat torus (the expon
 The catalog's one-line summary of the same question is: Further improvement of the uniform resolvent region on the flat torus (the exponent eps$_{n}$).
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence corrected on 22~December 2026.
 
-Pointer in the status table: Hickman arXiv:1907.08131; Germain-Myerson arXiv:2104.13274.
+Pointer in the status table: Germain--Rydin Myerson--Pezzi arXiv:2508.05573 (n = 3); Germain--Rydin Myerson arXiv:2104.13274 (n $\ge{}$ 4).
 
 \paragraph{Evidence}
 \begin{itemize}
-\item Bourgain-Shao-Sogge-Yao, arXiv:1204.3927: exponent eps$_{n}$ -> 0.
+\item Bourgain-Shao-Sogge-Yao, arXiv:1204.3927: exponent eps$_{n}$ -> 0. Their criterion (the theorem in Section 1 that gives a necessary and sufficient condition) says for every compact manifold and every \(\varepsilon(\lambda)\) that decreases to 0 with \(\varepsilon(2\lambda)\ge\varepsilon(\lambda)/2\): the uniform resolvent bound holds for \(|\mu|\ge\varepsilon(\lambda)\) if and only if the spectral projector onto \([\lambda-\varepsilon(\lambda),\lambda+\varepsilon(\lambda)]\) has norm at most \(C\varepsilon(\lambda)\lambda\) from \(L^{2n/(n+2)}\) to \(L^{2n/(n-2)}\).
 \item Hickman, arXiv:1907.08131: uniform resolvent bound on T$^{n}$ for every n >= 3 in the region |mu| >= lambda$^{-1/3+eps}$, and lambda$^{-beta_n+eps}$ with beta$_{n}$ = 1/3 + (n/3)/(21n$^{2}$-n-24) (checked in the TeX source). So the exponent no longer tends to 0.
-\item Germain-Myerson, arXiv:2104.13274: "We formulate a conjecture, and partially prove it." This is the spectral projector conjecture behind the resolvent problem.
-\item Pezzi, arXiv:2405.02746 (J. Geom. Anal. 2025) and arXiv:2603.10927 (2026); Germain-Myerson-Pezzi, arXiv:2508.05573 (Ars Inveniendi Analytica 2026): further sharp cases.
+\item Best known region for n = 3: \(|\mu|\ge\lambda^{-1/2+\kappa}\) for every \(\kappa>0\), on every flat \(\mathbb T^3\). P. Germain, S. L. Rydin Myerson, D. Pezzi, "Bounds for spectral projectors on the three-dimensional torus", Ars Inveniendi Analytica 2026, Paper No. 6, arXiv:2508.05573: the first two theorems of the introduction (square torus, general torus) give for \(5\le p\le49\) and \(\delta>\lambda^{-1/2+\kappa}\), without loss, \(\|P_{\lambda,\delta}\|_{2\to p}\le C_\kappa\bigl((\lambda\delta)^{1/2-1/p}+\lambda^{1-3/p}\delta^{1/2}\bigr)\). For \(p=6\) this is the condition of the criterion above (this last step is one line and is ours; the paper does not spell it out). Hickman's exponent for n = 3 was 55/162.
+\item Best known region for n $\ge{}$ 4: \(|\mu|\ge\lambda^{-(3n-4)/(5n-4)+\kappa}\). P. Germain, S. L. Rydin Myerson, "Bounds for spectral projectors on tori", Forum Math. Sigma 10 (2022), arXiv:2104.13274, Section 1, state the projector bound for \(\delta\ge\lambda^{-1+2n/(5n-4)}\) with a loss \(\lambda^\epsilon\), "improving over Hickman's" result; the last theorem in the introduction of arXiv:2508.05573 removes such a loss inside the range of exponents (the proof there is short). The exponent is 1/2 for n = 4 and tends to 3/5; Hickman's tends to 1/3.
+\item D. Pezzi, arXiv:2405.02746 (J. Geom. Anal. 2025) and arXiv:2603.10927 (2026, unrefereed): further sharp cases.
 \end{itemize}
 \paragraph{What remains}
-the optimal exponent (the largest alpha with eps(lambda) = lambda$^{-alpha}$), which is tied to the Germain-Myerson conjecture.
+the optimal exponent (the largest alpha with eps(lambda) = lambda$^{-alpha}$), which is tied to the conjecture of Germain and Rydin Myerson on spectral projectors.
 \paragraph{Most recent source confirming openness}
 Germain-Myerson-Pezzi 2026 abstract: "For the three-dimensional torus we prove new cases of a previous conjecture of the first two authors concerning the size of these norms".
 

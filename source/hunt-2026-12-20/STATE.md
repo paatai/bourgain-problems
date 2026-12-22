@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-21 23:35 PT (extension running).
+Last updated: 2026-12-22 00:35 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -56,6 +56,23 @@ RESULTS SO FAR (see Queue for what is still missing for each)
 - P257, second step (started 08:20 UTC): K(disc) <= C N log N would give K_phi <= C E log E. Coordinator's plan in
   targets/nodal-curvature-log/COORDINATOR_NOTES.md; constructor bc-4deca9f5 (this VM, claim due 18:30 UTC), independent attempt from the
   statement only: bc-e57598cd (cloud, until 22:00 UTC; serves as the blind if both succeed).
+- P291 (uniform resolvent region, square torus): new claim of the analysis scout (targets/scout-analysis/p291-uniform-resolvent/):
+  the bound on {|Im zeta| >= delta} fails on T^n for n = 3 and all even n >= 4 (rational tori of these dimensions too). Coordinator
+  read it, no error. Audit bc-afd77de0 (AUDIT.md, 15:00), blind bc-d63b8732 (cloud, 18:00). Then: half disk; remark on P112, P113.
+- P049 (covering estimate (2.13) of Bourgain's convex-body paper): new claim of the analysis scout (targets/scout-analysis/
+  p049-covering-estimate/): (2.13) with C C_{1,infty}(B) instead of C n log n, and conversely. Audit bc-fd01192a (15:00), blind
+  bc-f253f3a9 (cloud, 18:00). Then: half disk.
+- P302 (Lipschitz dependence of the propagator on L^p potentials, tori): new claim of the dispersive scout (targets/scout-dispersive/
+  P302/): Lipschitz for all p > d/2 iff Bourgain's eigenfunction conjecture; fails at p = d/2 for d = 3 and even d. Theorem 3(b) is the
+  same fact as P291 (independent proof). Audit bc-f6445bf1 (AUDIT.md, 15:30), blind bc-a3013060 (cloud, 18:00). Then: half disk.
+- P412 (FIKS), P413, P411: new claims of the Schroedinger scout (targets/scout-schroedinger/P412-fiks/): (1) CONSTRUCTOR.md: on the
+  lines theta_2 = theta_1 + 1/2 + j omega any contact interaction (outside a countable set of u) destroys dynamical localization
+  (conserved quantity); (2) CONSTRUCTOR-2-ac.md: |u| > D(a): absolutely continuous spectrum and ballistic pairs for every theta_1
+  and phase differences near 1/2 (this is what [BJK] announced and never published). Audits: bc-ccdb5d9e (AUDIT.md, 15:30) and
+  bc-28dbc69e (AUDIT-2-ac.md, 17:00); blinds bc-680a4a41 (dynamics, 17:00) and bc-c06625f1 (ac, 19:30), both cloud. Disk of P412
+  after the gates: at least half (equal phases theta_1 = theta_2 stay open). P413, P411: half at most, depends on the audit's wording.
+- P293 (Bourgain-Demeter kernel): dynamics scout, targets/scout-dynamics/p293-kloosterman-kernel/: rigorous only for n = 1, 2 and
+  an exact formula; strong numerical evidence that the conjecture fails for n = 1 mod 4, lambda a square. No audit yet (scout goes on).
 - P244 (sector counts with the Lax-Phillips remainder): found by X2's helper and by X4 independently; write-up bc-b4920ece ->
   targets/sector-remainder/CONSTRUCTOR.md (14:00 UTC), then audit. Disk: half.
 - P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
