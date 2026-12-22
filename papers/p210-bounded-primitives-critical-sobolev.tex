@@ -1,0 +1,654 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Bounded primitives in critical Sobolev spaces: on Open Problem 2 of Bourgain and Brezis},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Sph}{\mathbb{S}^{n-1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\dst}{d^{*}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+
+\title[Bounded primitives in critical Sobolev spaces]{Bounded primitives in critical Sobolev spaces:\\ on Open Problem 2 of Bourgain and Brezis}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46E35, 58A10; Secondary 35F35, 42B20}
+\keywords{differential forms, critical Sobolev spaces, Besov spaces, Bessel potential spaces, Hodge systems, Bourgain--Brezis estimates, duality}
+
+\begin{abstract}
+Let $n\ge2$, $0<s<n$, $p=n/s$ and $1\le l\le n-1$. We prove that for every $l$-form $X$ with coefficients in the critical Sobolev space $W^{s,p}$ there is a bounded $l$-form $Y$ with coefficients in $W^{s,p}$ and $dY=dX$, with a bound for the norms. The domain can be $\R^n$, the torus or a bounded Lipschitz domain. This gives a positive answer to Open Problem~2 of Bourgain and Brezis (2007). Many cases were known: some from refereed papers of Bourgain and Brezis, of Maz'ya, and of Bousquet, Russ, Wang and Yung, and all integers $s$ and all $p\le2$ from preprints of 2026 by Dai, Deng, Shi, Wu and Yang and by Ars\'enio. For non-integer $s$ with $2<p\le n-l$ we found no statement in the literature. On $\R^n$ this case also follows from the theorem of Dai et al.\ in dimension $n+1$, by restriction to a hyperplane; we give this argument as a second proof. We prove the result, more generally, in the Besov spaces $B^{n/p}_{p,q}$ with $1<q\le p$ and in the Bessel potential spaces $H^{n/p,p}$. The proof is by duality and combines ingredients from the papers of several authors. It was generated using Grok Bot using Grok Build, audited by a second AI agent and reconstructed blind. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $\Lambda^l=\Lambda^l\R^n$ be the space of alternating $l$-forms on $\R^n$ with its Euclidean norm. A differential $l$-form on a domain $\Omega$ is a function with values in $\Lambda^l$, and we write $W^{s,p}(\Omega;\Lambda^l)$, $L^\infty(\Omega;\Lambda^l)$ and so on for the $l$-forms with coefficients in the respective space. The exterior derivative $d$ is taken in the sense of distributions.
+
+If $sp=n$ and $p>1$, then functions in $W^{s,p}$ need not be bounded. Bourgain and Brezis proved for $s=1$ that boundedness can be restored if $X$ may be changed by a closed form: for $1\le l\le n-1$ and every $X\in W^{1,n}(\T^n;\Lambda^l)$ there is $Y\in(W^{1,n}\cap L^\infty)(\T^n;\Lambda^l)$ with $dY=dX$ \cite[Theorem~5]{BB07}. For $sp=n$ and $1$-forms they note that there is a bounded $Y$ with $dY=dX$, and that they do not claim $Y\in W^{s,p}$ \cite[Remark~11]{BB07}. Then they ask (p.~297):
+
+\begin{quote}\small
+\textbf{Open Problem 2.} Let $0<s<n$, $s\ne1$, $p=n/s$ and $1\le\ell\le n-1$. Is it true that given $X\in W^{s,p}(\Lambda^\ell)$, there is $Y\in(W^{s,p}\cap L^\infty)(\Lambda^\ell)$ such that $dX=dY$? The question can be asked in particular when $s$ is an integer, for example $s=2$, and $p=n/2$.
+\end{quote}
+
+\noindent We write $l$ for their $\ell$, because $\ell^q$ will denote sequence spaces. The paper \cite{BB07} does not define $W^{s,p}$ for non-integer $s$, and it does not name the domain in the question; its Theorem~5 is on the torus and its Theorem~$5'$ on $\R^n$ and on the cube $(0,1)^n$. We use the usual convention \cite[Section~2]{BM18}. For an integer $s\ge0$, $W^{s,p}(\Omega)$ is the space of all $f\in L^p(\Omega)$ whose derivatives up to order $s$ belong to $L^p(\Omega)$. For $s=i+\sigma$ with an integer $i\ge0$ and $0<\sigma<1$, it is the space of all $f\in W^{i,p}(\Omega)$ with
+\[
+\sum_{|\alpha|=i}\iint_{\Omega\times\Omega}\frac{|\partial^\alpha f(x)-\partial^\alpha f(y)|^p}{|x-y|^{n+\sigma p}}\,dx\,dy<\infty ,
+\]
+with the obvious norm. On the torus $|x-y|$ is the distance in $\T^n$.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$, $0<s<n$, $p=n/s$ and $1\le l\le n-1$, and let $\Omega$ be $\R^n$, the torus $\T^n=\R^n/\Z^n$, or a bounded Lipschitz domain in $\R^n$. There is a constant $C$, depending only on $n$, $l$, $s$ and $\Omega$, such that for every $X\in W^{s,p}(\Omega;\Lambda^l)$ there is $Y\in(W^{s,p}\cap L^\infty)(\Omega;\Lambda^l)$ with
+\[
+dY=dX\qquad\text{and}\qquad\|Y\|_{L^\infty}+\|Y\|_{W^{s,p}}\le C\,\|X\|_{W^{s,p}} .
+\]
+\end{theorem}
+
+So the answer to the question is yes: the exact form $dX$ has a primitive $Y$ that is bounded and as regular as $X$. For $l=0$ the statement is false, because $Y-X$ would have to be constant. For $l=n$ it is trivial, with $Y=0$.
+
+Theorem~\ref{thm:main} follows from results in two scales of spaces. Let $B^\sigma_{p,q}$ be the (inhomogeneous) Besov spaces and $H^{\sigma,p}$ the Bessel potential spaces; the definitions are recalled in Section~\ref{sec:notation}.
+
+\begin{theorem}[Besov spaces]\label{thm:besov}
+Let $n\ge2$, $1\le l\le n-1$ and $1<q\le p<\infty$, and let $G$ be $\R^n$ or $\T^n$. There is a constant $C=C(n,l,p,q)$ such that for every $X\in B^{n/p}_{p,q}(G;\Lambda^l)$ there is $Y\in(B^{n/p}_{p,q}\cap L^\infty)(G;\Lambda^l)$ with
+\[
+dY=dX\qquad\text{and}\qquad\|Y\|_{L^\infty}+\|Y\|_{B^{n/p}_{p,q}}\le C\,\|X\|_{B^{n/p}_{p,q}} .
+\]
+\end{theorem}
+
+For $q=1$ one can take $Y=X$, because $B^{n/p}_{p,1}\subset L^\infty$.
+
+\begin{theorem}[Bessel potential spaces]\label{thm:bessel}
+Let $n\ge2$, $1\le l\le n-1$ and $1<p<\infty$, and let $G$ be $\R^n$ or $\T^n$. There is a constant $C=C(n,l,p)$ such that for every $X\in H^{n/p,p}(G;\Lambda^l)$ there is $Y\in(H^{n/p,p}\cap L^\infty)(G;\Lambda^l)$ with
+\[
+dY=dX\qquad\text{and}\qquad\|Y\|_{L^\infty}+\|Y\|_{H^{n/p,p}}\le C\,\|X\|_{H^{n/p,p}} .
+\]
+\end{theorem}
+
+On $\R^n$ and $\T^n$ we have $W^{s,p}=B^s_{p,p}$ if $s$ is not an integer and $W^{s,p}=H^{s,p}$ if $s$ is an integer (Lemma~\ref{lem:spaces}). So on these domains Theorem~\ref{thm:main} is Theorem~\ref{thm:besov} with $q=p$ for non-integer $s$, and Theorem~\ref{thm:bessel} for integer $s$. If one prefers to read $W^{s,p}$ as $H^{s,p}$ for every $s$, then Theorem~\ref{thm:bessel} answers the question in that reading.
+
+\subsection{What was known, and what is new}\label{subsec:known}
+The following table compares Theorem~\ref{thm:main} with the literature. An asterisk marks preprints that have not been refereed.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\hline
+Case & Proved here by & Earlier results\\
+\hline
+$s=1$ & Theorem~\ref{thm:bessel} & \cite[Theorems 5 and $5'$]{BB07}\\
+$l>n-p$ & Theorems~\ref{thm:besov}, \ref{thm:bessel} & \cite[Theorem 1.2]{BRWY19}\\
+$p=2$, $l=1$ & Theorem~\ref{thm:besov} & \cite[Proposition 3]{Ma10}\\
+$p=2$ & Theorem~\ref{thm:besov} & \cite[Theorem 1.3]{Ar26a}$^*$; remark without proof in \cite[Section 1.4]{Cu25}\\
+$p<2$, $s\notin\Z$ & Theorem~\ref{thm:besov} & \cite[Theorem 1.1]{Ar26b}$^*$; for even $p'$ also \cite[Theorem 1.5]{Ar26a}$^*$\\
+$p<2$, $s\in\Z$ & Theorem~\ref{thm:bessel} & \cite[Theorem 1.1]{DDSWY26}$^*$, \cite[Theorem 1.2]{Ar26b}$^*$\\
+$2<p\le n-l$, $s\in\Z$ & Theorem~\ref{thm:bessel} & \cite[Theorem 1.1]{DDSWY26}$^*$\\
+$2<p\le n-l$, $s\notin\Z$ & Theorem~\ref{thm:besov} & no statement found; on $\R^n$ a corollary of \cite{DDSWY26}$^*$\\
+\hline
+\end{tabular}
+\end{center}
+\smallskip
+
+\noindent Except for \cite{BB07}, the results in the last column are stated for homogeneous spaces on $\R^n$. The passage between homogeneous and inhomogeneous norms is explained in Remark~\ref{rem:hom} and in Section~\ref{sec:trace}.
+
+\emph{Refereed results.} The case $s=1$ is due to Bourgain and Brezis \cite{BB07}, for $l=n-1$ already in \cite{BB03}. Bousquet, Russ, Wang and Yung \cite{BRWY19} proved the result in the Triebel--Lizorkin spaces $\dot F^{n/p}_{p,q}(\R^n)$, $1<p,q<\infty$, for all $l>n-p$. Here $q=p$ corresponds to $W^{s,p}$ for non-integer $s$, and $q=2$ to $W^{s,p}$ for integer $s$. The condition $l>n-p$ allows all $l$ if $s\le1$, and all $p$, also $p\le2$, if $l=n-1$. Earlier partial results for $l=n-1$ are described in the introduction of \cite{BRWY19}. The authors ask whether the restriction on $l$ is necessary \cite[Open problem~1.3]{BRWY19}. Maz'ya proved the case $p=2$, $l=1$, $s=n/2$ \cite[Proposition~3]{Ma10}, and he notes there that this answers Open Problem~2 in this case. Curc\u{a} \cite{Cu25} considers the divergence equation, that is $l=n-1$, in Besov spaces. His Theorem~3 states the result in $\dot B^{n/p}_{p,q}(\R^n)$ for all $1<p,q<\infty$, with the remark that the proof is technically the same as in \cite{BRWY19}. His Theorem~10, which is obtained by complex interpolation, is weaker: for $2\le p<\infty$ and $1<q<2$ it takes $X$ in $\dot B^{n/p}_{p,q}$ and gives $Y$ in the larger space $L^\infty\cap\dot B^{n/p}_{p,2}$. At the end of his Section~1.4 he remarks, without giving a proof, that Maz'ya's technique gives the case $p=q=2$ also for general Hodge systems, and that an analogue of Theorem~10 for Hodge systems follows. This analogue concerns all $l$, but only forms $X$ in a space that is smaller than $\dot B^{n/p}_{p,p}$.
+
+\emph{Preprints.} Ars\'enio proved the case $p=2$ for all $l$ \cite[Theorem~1.3]{Ar26a}, the spaces $\dot B^{n/p}_{p,q}(\R^n)$ with $1\le q\le p\le2$ \cite[Theorem~1.1]{Ar26b}, and the spaces $\dot F^{n/p}_{p,q}(\R^n)$ with $1<p\le q\le2$ \cite[Theorem~1.2]{Ar26b}. The Besov spaces with $1\le q\le p\le2$ and even $p'=p/(p-1)$ are already in \cite[Theorem~1.5]{Ar26a}. Dai, Deng, Shi, Wu and Yang \cite[Theorem~1.1]{DDSWY26} proved the result in $\dot H^{n/p,p}(\R^n)=\dot F^{n/p}_{p,2}(\R^n)$ for all $1<p<\infty$ and all $1\le l\le n-1$. In particular, their theorem answers the question on $\R^n$ for every integer $s$.
+
+\emph{The remaining case.} For non-integer $s$ and $p>2$ the space $H^{s,p}$ is strictly smaller than $W^{s,p}$. So in dimension $n$ the theorem of \cite{DDSWY26} does not cover all $X\in W^{s,p}$. For non-integer $s$ with $2<p\le n-l$ we found no statement in the literature (December 2026). These conditions force $n\ge4$, $l\le n-3$ and $1<s<n/2$; an example is $n=4$, $l=1$, $s=3/2$, $p=8/3$. On $\R^n$, however, this case does follow from \cite[Theorem~1.1]{DDSWY26}, applied in $\R^{n+1}$ and restricted to a hyperplane: by the trace theorem the traces of $H^{(n+1)/p,p}(\R^{n+1})$ on $\R^n$ form exactly the space $W^{s,p}(\R^n)$. The argument takes half a page; we give it in Section~\ref{sec:trace} as a second proof. Theorem~\ref{thm:besov} gives a direct proof.
+
+In summary, we did not find the following in the literature: the statement for non-integer $s$ with $2<p\le n-l$, and a direct proof of it; the Besov spaces $B^{n/p}_{p,q}$ with $1<q<p$ for the same $p$ and $l$, which the restriction argument does not give; and the versions on $\T^n$ and on bounded Lipschitz domains of those cases that were stated only on $\R^n$. The last item is routine.
+
+\subsection{Outline of the proof}\label{subsec:outline}
+Let $s=n/p$ and $r=p'$, and let $\dst$ be the formal adjoint of $d$. By duality (Lemma~\ref{lem:duality}) Theorem~\ref{thm:besov} follows from the estimate
+\begin{equation}\label{eq:introdual}
+\|g\|_{\cB}\le C\bigl(\|g\|_{L^1}+\|h\|_{\cB}\bigr)\qquad\text{whenever }\ \dst(g+h)=0,\qquad\cB=B^{-s}_{r,q'} .
+\end{equation}
+This scheme is due to Bourgain and Brezis \cite[Section~4]{BB03} and was used by Maz'ya \cite{Ma10} for $p=2$. To prove \eqref{eq:introdual} we fix a bump function $\psi$ and compare, at every scale $2^{-j}$, the form $\vphi_j*g$ with $\vphi=-\Delta\psi$, which controls the frequencies of size $2^j$, with its exact part $\Theta_j*g=2^{-2j}d\dst(\psi_j*g)$, which depends only on $h$ because $\dst(g+h)=0$. For the comparison we use a functional
+\[
+\int\bigl(\cA(u)-|w|^r\bigr)\,dx
+\]
+in which $\cA$ is chosen such that the integral vanishes if $g$ is a point mass. This profile is taken from \cite[Section~5]{DDSWY26}. For general $g$ the integrals, summed over all scales, are bounded by $C\|g\|_{L^1}^r$ (Lemma~\ref{lem:key}). This is a variant of a lemma of Long and Zou \cite{LZ26}; such inequalities go back to the work of Stolyarov \cite{St24} on Maz'ya's $\Phi$-inequalities. In Besov norms the scales are decoupled, so that one scale at a time is enough. This was used before by Ars\'enio \cite{Ar26a,Ar26b} for $p\le2$. Lemma~\ref{lem:key} holds for every $r>1$, and therefore no restriction on $p$ is needed.
+
+In the norm of $H^{n/p,p}$ all scales are added before the norm is taken, and their interaction has to be estimated as well. We do this in Section~\ref{sec:bessel}, following \cite[Section~3]{LZ26}. A more detailed account of who contributed what is given in Section~\ref{sec:credit}.
+
+\subsection{What is not covered}\label{subsec:notcovered}
+\emph{Other spaces.} Theorem~\ref{thm:besov} says nothing about $B^{n/p}_{p,q}$ with $q>p$. For $l=n-1$ this case is contained in \cite[Theorem~3]{Cu25}, as explained above. In his thesis Curc\u{a} states the approximation theorem of \cite{BRWY19} for Besov spaces with $1<q\le\infty$ on a class of groups that includes $\R^n$ \cite[Theorem~5.42]{Cu20}, with the remark that the proof follows the same lines. This should give the case $l>n-p$; we did not check it. We do not know the answer for $q>p$ and $l\le n-p$. The same holds for the spaces $F^{n/p}_{p,q}$ with $l\le n-p$ and $q\notin\{2,p\}$ outside the range $1<p\le q\le2$ of \cite{Ar26b}.
+
+\emph{Boundary values.} On bounded domains we do not consider zero boundary values. For $s=1$ on the cube see \cite[Theorem~$5''$]{BB07}.
+
+\emph{Construction of $Y$.} We obtain $Y$ from the Hahn--Banach theorem. We do not construct it, and we do not obtain an approximation theorem as in \cite{BB07} and \cite{BRWY19}. By our theorems, however, $Y$ can be chosen to depend continuously on $X$. Let $\cX$ be one of the spaces of Theorems~\ref{thm:besov} and~\ref{thm:bessel}. Then the map $Y\mapsto[Y]$ from $\cX\cap L^\infty$ to $\cX/\ker d$ is linear, continuous and onto, and by the Bartle--Graves theorem (see \cite[Theorem~5.1]{Me19}) it has a continuous right inverse. A choice that is linear and bounded does not exist in general. This is proved in \cite[Propositions~7 and~9]{BB07} for $s=1$ on the torus, for $l=n-1$ and $l=1$, and in \cite[Corollary~8.2]{Ar26a} (preprint) for all $l$ and for the homogeneous versions on $\R^n$ of the spaces of Theorems~\ref{thm:besov} and~\ref{thm:bessel}.
+
+\emph{Constants.} We do not keep track of the constants.
+
+\section{Notation and standard facts}\label{sec:notation}
+
+Throughout, $n\ge2$, $1\le l\le n-1$, $1<p<\infty$ and
+\begin{equation}\label{eq:params}
+s=\frac np\in(0,n),\qquad r=\frac p{p-1}\in(1,\infty),\qquad\text{so that}\qquad\frac nr=n-s .
+\end{equation}
+We write $\Lambda=\Lambda^l\R^n$, and $q'$ is the exponent conjugate to $q$. The letter $G$ stands for $\R^n$ or $\T^n$, and functions on $\T^n$ are regarded as periodic functions on $\R^n$. Forms are real valued; for complex valued forms one treats the real and the imaginary part separately. The letter $C$ denotes constants that depend only on $n,l,p,q$ and on auxiliary functions that are fixed once and for all.
+
+\subsection*{Forms}
+Let $e_1,\dots,e_n$ be the standard basis of $\R^n$, and let $\iota_i$ be the contraction by $e_i$, that is, the adjoint of the map $a\mapsto e_i\wedge a$. Then
+\[
+d=\sum_ie_i\wedge\partial_i,\qquad\dst=-\sum_i\iota_i\partial_i,\qquad d\dst+\dst d=-\Delta .
+\]
+\emph{Test forms} are forms with coefficients in $C_c^\infty(\R^n)$ or in $C^\infty(\T^n)$, respectively. For a scalar function $f$ and a constant form $a\in\Lambda$,
+\begin{equation}\label{eq:ddstar}
+d\dst(fa)=-\sum_{i,j}(\partial_i\partial_jf)\,e_i\wedge\iota_ja,\qquad\sum_ie_i\wedge\iota_ia=l\,a .
+\end{equation}
+The second identity is checked on the basis forms $e_{i_1}\wedge\dots\wedge e_{i_l}$. If $f$ is radial, then $\partial_i\partial_jf=\alpha(|x|)\,x_ix_j|x|^{-2}+\beta(|x|)\,\delta_{ij}$ with functions $\alpha$ and $\beta$. Since the mean value of $x_ix_j|x|^{-2}$ over a sphere $|x|=\rho$ is $\delta_{ij}/n$, the mean value of $\partial_i\partial_jf$ is $\delta_{ij}\Delta f(\rho)/n$. By \eqref{eq:ddstar} we obtain, for radial $f$ and $a\in\Lambda$:
+\begin{equation}\label{eq:mean}
+\text{the mean value of }d\dst(fa)\text{ over the sphere }|x|=\rho\text{ is }\ \frac ln\,(-\Delta f)(\rho)\,a .
+\end{equation}
+
+\subsection*{Convolutions and multipliers}
+For $K\in L^1(\R^n)$ and a function $f$ on $G$ let $K*f(x)=\int_{\R^n}K(z)f(x-z)\,dz$. Then $\|K*f\|_{L^t(G)}\le\|K\|_{L^1(\R^n)}\|f\|_{L^t(G)}$ for $1\le t\le\infty$. If $K$ is a Schwartz function, then also $\|K*f\|_{L^t(G)}\le C_K\|f\|_{L^1(G)}$. We use the same notation if $K$ takes values in a space $L(E,F)$ of linear maps and $f$ takes values in $E$, and also if $f$ is a finite $E$-valued measure on $G$. In the case of measures on $\T^n$ the kernel $K$ will always vanish outside a ball $|x|\le\rho$ with $\rho<1/2$; then $K*\omega(x)=\int_{\T^n}K(x-z)\,d\omega(z)$, where $x-z$ is represented by the vector of smallest length. Convolution with a scalar kernel commutes with $d$ and $\dst$.
+
+Let $\hat f(\xi)=\int f(x)e^{-ix\cdot\xi}\,dx$, and let $\lambda(D)$ be the operator with the Fourier multiplier $\lambda$. On $\T^n$ the frequencies are $\xi\in2\pi\Z^n$, and only the values of $\lambda$ at these points matter. If $\lambda=\hat K$ with $K\in L^1(\R^n)$, then $\lambda(D)f=K*f$ on $\R^n$ and on $\T^n$. We say that $\lambda\in C^\infty(\R^n)$ is a \emph{symbol of order zero} if $|\partial^\alpha\lambda(\xi)|\le C_\alpha(1+|\xi|)^{-|\alpha|}$ for all multi-indices $\alpha$. For such $\lambda$
+\begin{equation}\label{eq:mult}
+\|\lambda(D)f\|_{L^t(G)}\le C\|f\|_{L^t(G)},\qquad1<t<\infty .
+\end{equation}
+For $G=\R^n$ this is a case of the Mikhlin--H\"ormander theorem. The case $G=\T^n$ follows from it. Indeed, let $k$ be the inverse Fourier transform of $\lambda$, a distribution on $\R^n$. For all $\beta$ and all large $N$ the function $(-\Delta)^N(\xi^\beta\lambda)$ is integrable, so $|x|^{2N}\partial^\beta k$ is a bounded function. Hence $k$ is smooth for $x\ne0$ and decays rapidly with all its derivatives. Let $\zeta\in C_c^\infty(\R^n)$ be supported in $|x|<1/2$ with $\zeta=1$ near $0$. Then $(1-\zeta)k$ is a Schwartz function, and convolution with it is bounded on $L^t(\R^n)$ and on $L^t(\T^n)$. So convolution with $\zeta k$ is bounded on $L^t(\R^n)$. If $f$ is periodic, then the values of $(\zeta k)*f$ on $[0,1]^n$ depend only on the restriction of $f$ to $[-1,2]^n$, and therefore $\|(\zeta k)*f\|_{L^t([0,1]^n)}\le C\|f\|_{L^t([-1,2]^n)}=3^{n/t}C\|f\|_{L^t(\T^n)}$.
+
+\subsection*{Function spaces}
+Fix a real and radial function $\chi\in C_c^\infty(\R^n\setminus\{0\})$ that is supported in $1/2\le|\xi|\le2$ and satisfies $\sum_{k\in\Z}\chi(2^{-k}\xi)=1$ for $\xi\ne0$. Put $\chi_k=\chi(2^{-k}\,\cdot\,)$ for $k\ge1$ and $\chi_0=1-\sum_{k\ge1}\chi_k$, and
+\[
+P_k=\chi_k(D),\qquad\tilde\chi_k=\chi_{k-1}+\chi_k+\chi_{k+1},\qquad\tilde P_k=\tilde\chi_k(D)\qquad(k\ge0,\ \chi_{-1}=0).
+\]
+Then $\tilde\chi_k=1$ on the support of $\chi_k$, so $\tilde P_kP_k=P_k$. The inverse Fourier transforms $\chi_k^\vee$ and $\tilde\chi_k^\vee$ are real Schwartz functions whose $L^1$ norms are bounded uniformly in $k$. For $\sigma\in\R$, $1<p,q<\infty$ and tempered distributions $f$ on $\R^n$, or distributions $f$ on $\T^n$, let
+\[
+\|f\|_{B^\sigma_{p,q}}=\Bigl(\sum_{k\ge0}2^{k\sigma q}\|P_kf\|_{L^p}^q\Bigr)^{1/q},\qquad\|f\|_{H^{\sigma,p}}=\|\langle D\rangle^\sigma f\|_{L^p},\qquad\langle\xi\rangle=(1+|\xi|^2)^{1/2} .
+\]
+If $\sigma>0$, then both spaces are contained in $L^p$, and $f=\sum_kP_kf$ converges in $L^p$ for $f\in B^\sigma_{p,q}$.
+
+\section{Reduction to a dual estimate}\label{sec:duality}
+
+\begin{lemma}\label{lem:duality}
+Let $(\cB,\cX)=(B^{-s}_{r,q'},B^s_{p,q})$ with $1<q<\infty$, or $(\cB,\cX)=(H^{-s,r},H^{s,p})$. Suppose that
+\begin{equation}\label{eq:dual}
+\|g\|_{\cB}\le C\bigl(\|g\|_{L^1}+\|h\|_{\cB}\bigr)
+\end{equation}
+for all $g\in L^1(G;\Lambda)$ and $h\in\cB(G;\Lambda)$ with $\dst(g+h)=0$. Then for every $X\in\cX(G;\Lambda)$ there is $Y\in(\cX\cap L^\infty)(G;\Lambda)$ with $dY=dX$ and $\|Y\|_{L^\infty}+\|Y\|_{\cX}\le C\|X\|_{\cX}$.
+\end{lemma}
+
+\begin{proof}
+We use two standard facts.
+\begin{enumerate}
+\item[(D1)] $\bigl|\int_G\langle X,\zeta\rangle\bigr|\le C\|X\|_{\cX}\|\zeta\|_{\cB}$ for all $X\in\cX(G;\Lambda)$ and all test forms $\zeta$.
+\item[(D2)] For every bounded linear functional $L$ on $\cB(G;\Lambda)$ there is $Y\in\cX(G;\Lambda)$ with $\|Y\|_{\cX}\le C\|L\|$ and $L(\zeta)=\int_G\langle Y,\zeta\rangle$ for all test forms $\zeta$.
+\end{enumerate}
+For the Bessel potential spaces both facts follow from the duality of $L^p$ and $L^r$, because $\langle D\rangle^s$ maps $H^{s,p}$ isometrically onto $L^p$ and $\langle D\rangle^{-s}$ maps $H^{-s,r}$ isometrically onto $L^r$. Consider the Besov spaces. For (D1) we write $\int\langle X,\zeta\rangle=\sum_k\int\langle P_kX,\tilde P_k\zeta\rangle$ and use H\"older's inequality for the integrals and for the sum. For (D2) we note that $\zeta\mapsto(P_k\zeta)_{k\ge0}$ is an isometry of $\cB$ into the space of all sequences $(f_k)$ in $L^r(G;\Lambda)$ with the norm $(\sum_k2^{-ksq'}\|f_k\|_{L^r}^{q'})^{1/q'}<\infty$. By the Hahn--Banach theorem $L$ extends to this space. Since $1<r,q'<\infty$, the extension has the form $(f_k)\mapsto\sum_k\int\langle y_k,f_k\rangle$ with $(\sum_k2^{ksq}\|y_k\|_{L^p}^q)^{1/q}\le\|L\|$. Put $Y=\sum_kP_ky_k$; the series converges in $L^p$, because $s>0$. Then $L(\zeta)=\int\langle Y,\zeta\rangle$. Since $P_mP_k=0$ for $|m-k|\ge2$, we have $\|P_mY\|_{L^p}\le C\sum_{|k-m|\le1}\|y_k\|_{L^p}$, and hence $\|Y\|_{B^s_{p,q}}\le C\|L\|$.
+
+Now let $X\in\cX(G;\Lambda)$. Let $\cZ$ be the set of all $\dst\eta$, where $\eta$ is a test form of degree $l+1\le n$, and let $W$ be the linear space of all pairs $(g,h)\in L^1(G;\Lambda)\times\cB(G;\Lambda)$ with $g+h\in\cZ$. For $(g,h)\in W$ put $L(g,h)=\int_G\langle X,g+h\rangle$. Since $\dst\dst=0$, we have $\dst(g+h)=0$, and by (D1) and \eqref{eq:dual}
+\[
+|L(g,h)|\le C\|X\|_{\cX}\|g+h\|_{\cB}\le C\|X\|_{\cX}\bigl(\|g\|_{L^1}+\|h\|_{\cB}\bigr).
+\]
+By the Hahn--Banach theorem $L$ extends to a functional on $L^1\times\cB$ with the same bound. So by (D2) there are $Y_1\in L^\infty(G;\Lambda)$ and $Y_2\in\cX(G;\Lambda)$, both with norm at most $C\|X\|_{\cX}$, such that
+\[
+\int_G\langle X,g+h\rangle=\int_G\langle Y_1,g\rangle+\int_G\langle Y_2,h\rangle\qquad\text{for all test forms }g,h\text{ with }g+h\in\cZ .
+\]
+We use this for two kinds of pairs. For a test form $\zeta$ of degree $l$ we take $(g,h)=(\zeta,-\zeta)$. This gives $\int\langle Y_1-Y_2,\zeta\rangle=0$ for all $\zeta$, so $Y_1=Y_2$ almost everywhere. We call this form $Y$. For a test form $\eta$ of degree $l+1$ we take $(g,h)=(\dst\eta,0)$. This gives $\int\langle X-Y,\dst\eta\rangle=0$ for all $\eta$, that is, $dY=dX$.
+\end{proof}
+
+\section{The key lemma: kernels of one scale}\label{sec:key}
+
+If $\omega$ is a point mass, then all integrals in \eqref{eq:key} below vanish by \eqref{eq:canc}. The lemma says that for a general measure the sum of these integrals over all scales is still bounded. For a single scale the bound is trivial. The lemma and its proof are a variant of \cite[Lemmas~2.1 and~2.2]{LZ26}.
+
+\begin{lemma}\label{lem:key}
+Let $r>1$, let $E$ and $F$ be finite-dimensional normed spaces, and let $H\colon\R^n\to L(E,F)$ be a bounded Borel function that vanishes outside the closed unit ball and satisfies
+\begin{equation}\label{eq:Hreg}
+\int_{\R^n}|H(x-h)-H(x)|\,dx\le C_H|h|\qquad\text{for all }h\in\R^n .
+\end{equation}
+Let $\Psi\colon F\to\R$ be Lipschitz on the unit ball and positively homogeneous of degree $r$, that is, $\Psi(tu)=t^r\Psi(u)$ for $t\ge0$. Assume that
+\begin{equation}\label{eq:canc}
+\int_{\R^n}\Psi(H(x)v)\,dx=0\qquad\text{for all }v\in E .
+\end{equation}
+Put $H_j(x)=2^{jn/r}H(2^jx)$. Then for every finite $E$-valued Borel measure $\omega$ on $G$ with total variation $\|\omega\|$
+\begin{equation}\label{eq:key}
+\sum_j\Bigl|\int_G\Psi(H_j*\omega)\,dx\Bigr|\le C\|\omega\|^r ,
+\end{equation}
+where $j$ runs through all integers if $G=\R^n$ and through all $j\ge3$ if $G=\T^n$. The constant depends only on $n$, $r$, $H$ and $\Psi$.
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ depends only on $n$, $r$, $H$ and $\Psi$. Let $\mu=|\omega|$ be the variation measure and $M=\mu(G)=\|\omega\|$. By $B(x,\rho)$ we denote closed balls. On $\T^n$ all points that occur together below have distance at most $3\cdot2^{-j}\le3/8$, so all differences are differences in $\R^n$.
+
+\emph{Step 0: a Lipschitz bound.} Let $L$ be the Lipschitz constant of $\Psi$ on the unit ball. For $u,w\in F$, not both $0$, let $m=\max(|u|,|w|)$. Since $\Psi(u)-\Psi(w)=m^r\bigl(\Psi(u/m)-\Psi(w/m)\bigr)$ and $\Psi(0)=0$,
+\begin{equation}\label{eq:lip}
+|\Psi(u)-\Psi(w)|\le L\,|u-w|\max(|u|,|w|)^{r-1},\qquad|\Psi(u)|\le L|u|^r .
+\end{equation}
+
+\emph{Step 1: transfer to the sources.} Fix $j$ and put $\delta=2^{-j}$ and $U=H_j*\omega$. For $x,y\in G$ let
+\[
+b(x)=\mu(B(x,\delta)),\qquad a(y)=\mu(B(y,2\delta)),\qquad T(y)=\int_{B(y,2\delta)}\min\Bigl(1,\frac{|z-y|}\delta\Bigr)\,d\mu(z) .
+\]
+Then $|U(x)|\le C\delta^{-n/r}b(x)$. In particular $U=0$ where $b=0$, and
+\[
+\int_G|\Psi(U)|\,dx\le C\delta^{-n}\int_Gb^r\,dx\le C\delta^{-n}M^{r-1}\int_Gb\,dx=CM^r<\infty .
+\]
+Where $b(x)>0$ we write $1=b(x)^{-1}\int\one_{|x-y|\le\delta}\,d\mu(y)$. By Fubini's theorem
+\begin{equation}\label{eq:transfer}
+\int_G\Psi(U)\,dx=\int_Gd\mu(y)\int_{B(y,\delta)}\frac{\Psi(U(x))}{b(x)}\,dx .
+\end{equation}
+It is enough to integrate over $y\in\supp\mu$ and $|x-y|<\delta$. For such $x$ and $y$ the ball $B(x,\delta)$ is a neighbourhood of $y$ and is contained in $B(y,2\delta)$, so $0<b(x)\le a(y)$.
+
+\emph{Step 2: comparison with a point mass.} Fix $y\in\supp\mu$ and write $a=a(y)$, $T=T(y)$. Let $V=\omega(B(y,2\delta))$ and $U_0(x)=H_j(x-y)V$. By \eqref{eq:canc} and scaling, $\int_{B(y,\delta)}\Psi(U_0)\,dx=\int_{\R^n}\Psi(H(x)V)\,dx=0$. Therefore
+\[
+\int_{B(y,\delta)}\frac{\Psi(U)}b\,dx=\frac1a\int_{B(y,\delta)}\bigl(\Psi(U)-\Psi(U_0)\bigr)\,dx+\int_{B(y,\delta)}\Psi(U)\Bigl(\frac1b-\frac1a\Bigr)\,dx .
+\]
+We show that both terms on the right are bounded by $Ca^{r-2}T$.
+
+For $x\in B(y,\delta)$ only points $z\in B(y,2\delta)$ contribute to $U(x)$. So $|U(x)|,|U_0(x)|\le C\delta^{-n/r}a$ and
+\[
+U(x)-U_0(x)=\int_{B(y,2\delta)}\bigl(H_j(x-z)-H_j(x-y)\bigr)\,d\omega(z) .
+\]
+By \eqref{eq:Hreg} and scaling, $\int|H_j(x-z)-H_j(x-y)|\,dx\le C\delta^{n-n/r}\min(1,|z-y|/\delta)$. Together with \eqref{eq:lip} we see that the first term is at most
+\[
+\frac Ca\bigl(\delta^{-n/r}a\bigr)^{r-1}\delta^{n-n/r}\,T=C\,a^{r-2}\,T ,
+\]
+because $-\frac nr(r-1)+n-\frac nr=0$. In the second term $|\Psi(U)|\le C\delta^{-n}b^r$ and $0\le\frac1b-\frac1a=\frac{a-b}{ab}$, so the integrand is at most $C\delta^{-n}b^{r-1}(a-b)/a\le C\delta^{-n}a^{r-2}(a-b(x))$. Moreover
+\[
+\int_{B(y,\delta)}\bigl(a-b(x)\bigr)\,dx=\int_{B(y,2\delta)}|B(y,\delta)\setminus B(z,\delta)|\,d\mu(z)\le C\delta^nT .
+\]
+So the second term is at most $Ca^{r-2}T$, too. We write $a_j$ and $T_j$ for the functions $a$ and $T$ that belong to $\delta=2^{-j}$. By \eqref{eq:transfer} we have shown that
+\begin{equation}\label{eq:onescale}
+\Bigl|\int_G\Psi(H_j*\omega)\,dx\Bigr|\le C\int_Ga_j(y)^{r-2}\,T_j(y)\,d\mu(y) .
+\end{equation}
+
+\emph{Step 3: the sum over the scales.} We claim that for every $y\in\supp\mu$
+\begin{equation}\label{eq:scales}
+\sum_ja_j(y)^{r-2}\,T_j(y)\le C\,M^{r-1} .
+\end{equation}
+The numbers $a_k=\mu(B(y,2^{1-k}))>0$ are non-increasing in $k$. For $k\ge j$ the set $B(y,2^{1-k})\setminus B(y,2^{-k})$ has measure $a_k-a_{k+1}$, and on it $2^j|z-y|\le2^{1+j-k}$. The point $z=y$ contributes $0$ to $T_j$. Hence $T_j\le\sum_{k\ge j}2^{1+j-k}(a_k-a_{k+1})$. Let $g(t)=t^{r-2}$ if $r<2$ and $g(t)=M^{r-2}$ if $r\ge2$. For $k\ge j$ we have $a_j^{r-2}\le g(a_k)$: if $r<2$ because $a_j\ge a_k$, and if $r\ge2$ because $a_j\le M$. Therefore
+\[
+\sum_ja_j^{r-2}T_j\le\sum_kg(a_k)(a_k-a_{k+1})\sum_{j\le k}2^{1+j-k}\le4\sum_kg(a_k)(a_k-a_{k+1})\le4\int_0^Mg(t)\,dt ,
+\]
+where the last inequality holds because $g$ is non-increasing. The last integral is $M^{r-1}/(r-1)$ or $M^{r-1}$. This proves \eqref{eq:scales}. We sum \eqref{eq:onescale} over $j$, use \eqref{eq:scales}, and obtain \eqref{eq:key}.
+\end{proof}
+
+\section{\texorpdfstring{Besov spaces: proof of Theorem~\ref{thm:besov}}{Besov spaces: proof of Theorem 2}}\label{sec:besov}
+
+\subsection{The profile}\label{subsec:profile}
+Fix a real and radial function $\psi\in C_c^\infty(\R^n)$, supported in the open unit ball, with $\int\psi=1$. For $a\in\Lambda$ let
+\[
+\vphi=-\Delta\psi,\qquad\Theta(x)a=d\dst(\psi a)(x),\qquad H(x)a=\bigl(\vphi(x)a,\Theta(x)a\bigr)\in\Lambda\oplus\Lambda ,
+\]
+and, for $u,w\in\Lambda$,
+\[
+\cA(u)=\|\vphi\|_{L^r}^{-r}\int_{\R^n}|\Theta(x)u|^r\,dx,\qquad\Psi(u,w)=\cA(u)-|w|^r .
+\]
+Here $\vphi\ne0$, because $\psi$ has compact support and is not zero.
+
+The hypotheses of Lemma~\ref{lem:key} are satisfied. The function $H$ is smooth and vanishes outside the unit ball. Since $\cA^{1/r}$ is a seminorm on $\Lambda$, the function $\Psi$ is homogeneous of degree $r$ and Lipschitz on the unit ball. For $a\in\Lambda$
+\[
+\int_{\R^n}\Psi(H(x)a)\,dx=\cA(a)\,\|\vphi\|_{L^r}^r-\int_{\R^n}|\Theta(x)a|^r\,dx=0 ,
+\]
+which is \eqref{eq:canc}.
+
+Moreover, $\cA$ is coercive. By \eqref{eq:mean} with $f=\psi$ the mean value of $\Theta(x)a$ over the sphere $|x|=\rho$ is $\frac ln\vphi(\rho)a$. By Jensen's inequality on each sphere $\int|\Theta(x)a|^r\,dx\ge(l/n)^r\|\vphi\|_{L^r}^r|a|^r$, that is
+\begin{equation}\label{eq:coercive}
+\cA(a)\ge c_0|a|^r\quad(a\in\Lambda),\qquad c_0=(l/n)^r>0 .
+\end{equation}
+This is the only place in the proof of Theorem~\ref{thm:besov} where $l\ge1$ is used.
+
+For a function $f$ on $\R^n$ let $f_j=2^{jn}f(2^j\,\cdot\,)$; we use this for $\psi$, $\vphi$ and $\Theta$. Since $\frac nr-n=-s$, the kernels of Lemma~\ref{lem:key} satisfy $H_j*g=2^{-js}(\vphi_j*g,\Theta_j*g)$. For $g\in L^1(G;\Lambda)$ and $j\ge3$ put
+\[
+x_j=2^{-js}\|\vphi_j*g\|_{L^r},\qquad y_j=2^{-js}\|\Theta_j*g\|_{L^r},\qquad\eps_j=\Bigl|\int_G\Psi(H_j*g)\,dx\Bigr| .
+\]
+All these numbers are finite. By \eqref{eq:coercive} and by Lemma~\ref{lem:key} for the measure $g\,dx$,
+\begin{equation}\label{eq:xy}
+c_0\,x_j^r\le y_j^r+\eps_j\quad(j\ge3),\qquad\sum_{j\ge3}\eps_j\le C\|g\|_{L^1}^r .
+\end{equation}
+
+\subsection{The dual estimate}\label{subsec:besovdual}
+
+\begin{proposition}\label{prop:besov}
+Let $1<q\le p$. If $g\in L^1(G;\Lambda)$, $h\in B^{-s}_{r,q'}(G;\Lambda)$ and $\dst(g+h)=0$, then
+\[
+\|g\|_{B^{-s}_{r,q'}}\le C\bigl(\|g\|_{L^1}+\|h\|_{B^{-s}_{r,q'}}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the exact part of $g$ depends only on $h$.} We have $\Theta_ja=2^{-2j}d\dst(\psi_ja)$, and therefore $\Theta_j*f=2^{-2j}d(\psi_j*\dst f)$ for every form $f$. So $\Theta_j*(g+h)=0$ and $y_j=2^{-js}\|\Theta_j*h\|_{L^r}$.
+
+\emph{Step 2:} $\bigl(\sum_{j\ge3}y_j^{q'}\bigr)^{1/q'}\le C\|h\|_{B^{-s}_{r,q'}}$. We have $\Theta_j*h=\sum_{k\ge0}(\Theta_j*\tilde\chi_k^\vee)*P_kh$. Fix an integer $N$ with $2N>s$. If $k\le j$, we let the two derivatives in $\Theta_j=2^{-2j}d\dst(\psi_j\,\cdot\,)$ act on $\tilde\chi_k^\vee$ and get
+\[
+\|\Theta_j*\tilde\chi_k^\vee\|_{L^1}\le C2^{-2j}\|\nabla^2\tilde\chi_k^\vee\|_{L^1}\le C2^{-2(j-k)} .
+\]
+If $k>j$, then $k\ge4$, and $\tilde\chi_k$ is supported in $2^{k-2}\le|\xi|\le2^{k+2}$. In this case $\Theta_j*\tilde\chi_k^\vee=\bigl((-\Delta)^N\Theta_j\bigr)*\bigl(|\xi|^{-2N}\tilde\chi_k\bigr)^\vee$ and
+\[
+\|\Theta_j*\tilde\chi_k^\vee\|_{L^1}\le C2^{2Nj}2^{-2Nk} .
+\]
+Consequently
+\[
+y_j\le C\sum_{k\le j}2^{-(2+s)(j-k)}\,2^{-ks}\|P_kh\|_{L^r}+C\sum_{k>j}2^{-(2N-s)(k-j)}\,2^{-ks}\|P_kh\|_{L^r} ,
+\]
+and the claim follows from Young's inequality for sequences.
+
+\emph{Step 3:} $\|g\|_{B^{-s}_{r,q'}}\le C\bigl(\|g\|_{L^1}+(\sum_{j\ge3}x_j^{q'})^{1/q'}\bigr)$. We have $\hat\vphi(\xi)=|\xi|^2\hat\psi(\xi)$ and $\hat\psi(0)=1$. So there is an integer $m\ge0$ with $\hat\vphi(\xi)\ne0$ for $0<|\xi|\le2^{1-m}$, and the function $\kappa(\xi)=\chi(\xi)/\hat\vphi(2^{-m}\xi)$ belongs to $C_c^\infty(\R^n\setminus\{0\})$. For $k\ge1$ we have $\chi_k(\xi)=\kappa(2^{-k}\xi)\,\hat\vphi(2^{-k-m}\xi)$, hence $\|P_kg\|_{L^r}\le\|\kappa^\vee\|_{L^1}\|\vphi_{k+m}*g\|_{L^r}$. This gives $2^{-ks}\|P_kg\|_{L^r}\le C\,x_{k+m}$ for $k\ge3$. For $k=0,1,2$ we use $\|P_kg\|_{L^r}\le C\|g\|_{L^1}$.
+
+\emph{Step 4: conclusion.} Since $q\le p$, we have $q'\ge p'=r$. So $\ell^{q'/r}$ is a normed space and $\|\cdot\|_{\ell^{q'/r}}\le\|\cdot\|_{\ell^1}$. By \eqref{eq:xy}, with all sequences indexed by $j\ge3$,
+\[
+c_0\Bigl(\sum_jx_j^{q'}\Bigr)^{r/q'}=c_0\bigl\|(x_j^r)\bigr\|_{\ell^{q'/r}}\le\bigl\|(y_j^r)\bigr\|_{\ell^{q'/r}}+\bigl\|(\eps_j)\bigr\|_{\ell^1}\le\Bigl(\sum_jy_j^{q'}\Bigr)^{r/q'}+C\|g\|_{L^1}^r .
+\]
+We insert Step~2 on the right-hand side and then use Step~3.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:besov}]
+Proposition~\ref{prop:besov} says that \eqref{eq:dual} holds for $\cB=B^{-s}_{r,q'}$. So the theorem follows from Lemma~\ref{lem:duality}.
+\end{proof}
+
+The condition $q\le p$ was used only in Step~4. For integer $s$ and $p\ne2$ Theorem~\ref{thm:besov} does not give what is asked in the open problem. If $p>2$, then $W^{s,p}=H^{s,p}$ is a proper subspace of $B^s_{p,p}$, and Theorem~\ref{thm:besov} gives only $Y\in B^s_{p,p}$. If $p<2$, then $W^{s,p}$ is not contained in $B^s_{p,p}$. So Theorem~\ref{thm:bessel} is needed.
+
+\section{\texorpdfstring{Bessel potential spaces: proof of Theorem~\ref{thm:bessel}}{Bessel potential spaces: proof of Theorem 3}}\label{sec:bessel}
+
+On $\R^n$, and with homogeneous norms, Theorem~\ref{thm:bessel} is \cite[Theorem~1.1]{DDSWY26}, and for $p\le2$ it is also contained in \cite[Theorem~1.2]{Ar26b}. We give a complete proof, because these papers are not refereed and because we also need the torus. The kernel and the profile are those of \cite[Section~5]{DDSWY26}, up to a cut-off. The estimates in Section~\ref{subsec:nonlinear} are a version of \cite[Section~3]{LZ26}.
+
+\subsection{The kernel}\label{subsec:kernel}
+Let $\gamma=s+2-n$ and, for $x\ne0$,
+\[
+\Gamma(x)=-\frac{|x|^\gamma}{\gamma s}\ \text{ if }\gamma\ne0,\qquad\Gamma(x)=-\frac{\log|x|}s\ \text{ if }\gamma=0 .
+\]
+In both cases $\nabla\Gamma(x)=-\frac1s|x|^{s-n}x$. With $\theta=x/|x|$ we get
+\begin{equation}\label{eq:hessian}
+\partial_i\partial_j\Gamma(x)=-\frac1s\,|x|^{s-n}\bigl(\delta_{ij}-(n-s)\theta_i\theta_j\bigr),\qquad-\Delta\Gamma(x)=|x|^{s-n} .
+\end{equation}
+These formulas also hold in the sense of distributions on $\R^n$. There is no term at the origin, because $|x|^{n-1}|\Gamma(x)|$ and $|x|^{n-1}|\nabla\Gamma(x)|=|x|^s/s$ tend to $0$ as $x\to0$. Let $\eta\in C_c^\infty(\R^n)$ be radial, supported in $|x|<1/8$, with $\eta=1$ for $|x|\le1/16$. Put $\Gamma_0=\eta\Gamma$ and
+\[
+K(x)a=\bigl(-\Delta\Gamma_0(x)\,a,\ d\dst(\Gamma_0a)(x)\bigr)\in\Lambda\oplus\Lambda\qquad(a\in\Lambda).
+\]
+The kernel $K$ is integrable, smooth for $x\ne0$, and vanishes for $|x|\ge1/8$. By \eqref{eq:ddstar} and \eqref{eq:hessian}, for $0<|x|\le1/16$,
+\begin{equation}\label{eq:kernel}
+K(x)a=|x|^{s-n}\bigl(a,Q(\theta)a\bigr),\qquad Q(\theta)a=\frac1s\bigl(l\,a-(n-s)\,\theta\wedge\iota_\theta a\bigr),
+\end{equation}
+where $\iota_\theta=\sum_i\theta_i\iota_i$. By \eqref{eq:mean} with $f=\Gamma$ the mean value of $Q$ over the unit sphere is $\frac ln\Id$. Let $\bar\sigma$ be the normalized surface measure on $\Sph$. In this section we put, for $u,w\in\Lambda$,
+\[
+\cA(u)=\int_{\Sph}|Q(\theta)u|^r\,d\bar\sigma(\theta),\qquad\Psi(u,w)=\cA(u)-|w|^r .
+\]
+By Jensen's inequality $\cA$ again satisfies \eqref{eq:coercive}, with the same $c_0=(l/n)^r$. As before, $\Psi$ is homogeneous of degree $r$ and Lipschitz on the unit ball, so \eqref{eq:lip} holds. Since $(n-s)r=n$, we have for $0<\rho_1<\rho_2$
+\begin{equation}\label{eq:annulus}
+\int_{\rho_1<|x|\le\rho_2}\Psi\bigl(|x|^{s-n}(a,Q(\theta)a)\bigr)\,dx=|\Sph|\int_{\rho_1}^{\rho_2}\frac{d\rho}\rho\int_{\Sph}\bigl(\cA(a)-|Q(\theta)a|^r\bigr)\,d\bar\sigma(\theta)=0 .
+\end{equation}
+
+\subsection{The nonlinear estimate}\label{subsec:nonlinear}
+
+\begin{lemma}\label{lem:nonlinear}
+For all $g\in(L^1\cap L^\infty)(G;\Lambda)$ we have $\bigl|\int_G\Psi(K*g)\,dx\bigr|\le C\|g\|_{L^1}^r$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu=|g|\,dx$ and $M=\|g\|_{L^1}$. Since $K*g\in L^1\cap L^\infty$, the integral converges.
+
+\emph{Step 1: decomposition.} For $i\ge4$ let $S_i=\{2^{-i-1}<|x|\le2^{-i}\}$ and $K_i=K\one_{S_i}$, and let $K_0=K\one_{\{|x|>1/16\}}$. Put $u_i=K_i*g$ for $i=0$ and $i\ge4$. Since $\sum_{i>N}\|K_i\|_{L^1}\to0$ as $N\to\infty$, the sums $u_0+u_4+\dots+u_N$ converge to $K*g$ in $L^r$. By \eqref{eq:lip} and H\"older's inequality $\int\Psi(u_0+u_4+\dots+u_N)\,dx\to\int\Psi(K*g)\,dx$. So it is enough to bound the integrals on the left-hand side by $CM^r$, with $C$ independent of $N$.
+
+\emph{Step 2: one shell.} For $i\ge4$ we have $K_i(x)=2^{in/r}H(2^ix)$ with
+\[
+H(x)a=\one_{\{1/2<|x|\le1\}}\,|x|^{s-n}\bigl(a,Q(\theta)a\bigr),
+\]
+because $n-s=n/r$. This $H$ is bounded and vanishes outside the unit ball. It satisfies \eqref{eq:Hreg}, because it is the product of a function that is smooth near the closed shell with the indicator function of the shell. By \eqref{eq:annulus} it satisfies \eqref{eq:canc}. So Lemma~\ref{lem:key} gives
+\begin{equation}\label{eq:shells}
+\sum_{i\ge4}\Bigl|\int_G\Psi(u_i)\,dx\Bigr|\le CM^r .
+\end{equation}
+
+\emph{Step 3: adding the shells.} For $\alpha,\beta\ge0$ let $\mathcal D(\alpha,\beta)=\min(\alpha,\beta)\max(\alpha,\beta)^{r-1}$. This function is non-decreasing in each variable and homogeneous of degree $r$. By \eqref{eq:lip}, for $u,w\in\Lambda\oplus\Lambda$,
+\begin{equation}\label{eq:increment}
+|\Psi(u+w)-\Psi(u)-\Psi(w)|\le C\,\mathcal D(|u|,|w|) .
+\end{equation}
+Indeed, if $|w|\le|u|$, then $|\Psi(u+w)-\Psi(u)|\le L|w|(2|u|)^{r-1}$ and $|\Psi(w)|\le L|w|^r\le L|w||u|^{r-1}$. For $3\le i\le N$ let $w_i=\sum_{i<k\le N}u_k$. We apply \eqref{eq:increment} to the sums $u_0+w_3$ and $w_{i-1}=u_i+w_i$, $4\le i\le N$, and obtain
+\begin{multline}\label{eq:sum}
+\Bigl|\int_G\Psi(u_0+u_4+\dots+u_N)\,dx\Bigr|\le\int_G|\Psi(u_0)|\,dx+\sum_{i=4}^N\Bigl|\int_G\Psi(u_i)\,dx\Bigr|\\
++C\int_G\mathcal D(|u_0|,|w_3|)\,dx+C\sum_{i=4}^N\int_G\mathcal D(|u_i|,|w_i|)\,dx .
+\end{multline}
+
+\emph{Step 4: majorants.} On $S_i$ we have $|x|^{s-n}=|x|^{-n/r}\le C2^{in/r}$. Hence $|u_i|\le CU_i$ and $|w_i|\le CW_i$ with
+\[
+U_i=2^{in/r}b_i,\qquad b_i(x)=\mu(x-S_i),\qquad W_i=\sum_{k>i}U_k=J_i*\mu,\qquad J_i=\sum_{k>i}2^{kn/r}\one_{S_k} .
+\]
+Since $2^k\le|x|^{-1}$ on $S_k$,
+\begin{equation}\label{eq:J}
+0\le J_i(x)\le|x|^{-n/r}\,\one_{\{|x|\le2^{-i-1}\}} .
+\end{equation}
+
+\emph{Step 5: the interaction of the shells.} We claim that
+\begin{equation}\label{eq:interaction}
+\sum_{i\ge4}\int_G\mathcal D(U_i,W_i)\,dx\le CM^r .
+\end{equation}
+Fix $i\ge4$ and put $\delta=2^{-i}$ and $Z=\delta^{n/r}W_i$. Then $U_i=\delta^{-n/r}b_i$, so $\mathcal D(U_i,W_i)=\delta^{-n}\mathcal D(b_i,Z)$, and this is zero where $b_i=0$. As in \eqref{eq:transfer} we write $1=b_i(x)^{-1}\int\one_{x-y\in S_i}\,d\mu(y)$ where $b_i(x)>0$ and get
+\begin{equation}\label{eq:transfer2}
+\int_G\mathcal D(U_i,W_i)\,dx=\int_Gd\mu(y)\;\delta^{-n}\int_{y+S_i}\frac{\mathcal D(b_i(x),Z(x))}{b_i(x)}\,dx ,
+\end{equation}
+where the points $x$ with $b_i(x)=0$ are left out. For $y\in\supp\mu$ let
+\[
+B=B(y,2\delta),\qquad a=\mu(B),\qquad T=\int_B\min\Bigl(1,\frac{|z-y|}\delta\Bigr)\,d\mu(z) .
+\]
+These are the numbers $a_i(y)$ and $T_i(y)$ of the proof of Lemma~\ref{lem:key}. If $x\in y+S_i$, then $x-S_i\subset B$, and so $b_i(x)\le a$. We need three estimates:
+\begin{align}
+\int_{y+S_i}(a-b_i(x))\,dx&\le C\delta^nT,\label{eq:est1}\\
+\int_{y+S_i}Z\,dx&\le C\delta^nT,\label{eq:est2}\\
+\int_{y+S_i}Z^{r-1}\,dx&\le C\delta^na^{r-2}T\qquad\text{if }r>2.\label{eq:est3}
+\end{align}
+
+\emph{Proof of \eqref{eq:est1}.} The left-hand side equals $\int_B|(y+S_i)\setminus(z+S_i)|\,d\mu(z)$, and the integrand is at most $C\delta^n\min(1,|z-y|/\delta)$.
+
+\emph{Proof of \eqref{eq:est2}.} Let $x\in y+S_i$ and $J_i(x-z)\ne0$. Then $|x-z|\le\delta/2<|x-y|\le\delta$. It follows that $z\in B$ and $|x-z|\ge|x-y|-|z-y|>\delta/2-|z-y|$. So $x-z$ lies in the shell $(\delta/2-|z-y|)_+\le|v|\le\delta/2$. By \eqref{eq:J} and since $n-\frac nr=s$,
+\[
+\int_{y+S_i}J_i(x-z)\,dx\le C\int_{(\delta/2-|z-y|)_+}^{\delta/2}\rho^{s-1}\,d\rho\le C\delta^s\min\Bigl(1,\frac{|z-y|}\delta\Bigr) .
+\]
+Here we used that $1-(1-t)^\sigma\le\max(1,\sigma)\,t$ for $\sigma>0$ and $0\le t\le1$. We integrate over $z\in B$ with respect to $\mu$ and use $\delta^{n/r}\delta^s=\delta^n$.
+
+\emph{Proof of \eqref{eq:est3}.} We have $r-1>1$, and by Minkowski's inequality
+\[
+\|Z\|_{L^{r-1}(y+S_i)}\le\delta^{n/r}\int_B\|J_i(\,\cdot\,-z)\|_{L^{r-1}(y+S_i)}\,d\mu(z) .
+\]
+Since $\frac nr(r-1)=s$, the same shell gives
+\[
+\|J_i(\,\cdot\,-z)\|_{L^{r-1}(y+S_i)}^{r-1}\le C\int_{(\delta/2-|z-y|)_+}^{\delta/2}\rho^{n-1-s}\,d\rho\le C\delta^{n-s}\min\Bigl(1,\frac{|z-y|}\delta\Bigr) .
+\]
+As $\delta^{n-s}=\delta^{n/r}$, the left-hand side of \eqref{eq:est3} is at most
+\[
+C\,\delta^{\frac nr(r-1)}\,\delta^{\frac nr}\biggl(\int_B\min\Bigl(1,\frac{|z-y|}\delta\Bigr)^{\frac1{r-1}}d\mu(z)\biggr)^{r-1}\le C\delta^n\,a^{r-2}\,T
+\]
+by H\"older's inequality on $(B,\mu)$ with the exponents $r-1$ and $\frac{r-1}{r-2}$.
+
+\emph{Proof of \eqref{eq:interaction}.} Let $x\in y+S_i$ and write $b=b_i(x)$, where $0<b\le a$. Suppose first that $r\le2$. Then $\mathcal D(b,Z)/b\le\min(Z^{r-1},b^{r-2}Z)$. If $b\ge a/2$, this is at most $2a^{r-2}Z$. If $b<a/2$, then $a\le2(a-b)$ and
+\[
+Z^{r-1}\le(a+Z)^{r-1}\le a^{r-2}(a+Z)\le a^{r-2}\bigl(2(a-b)+Z\bigr) .
+\]
+So by \eqref{eq:est1} and \eqref{eq:est2} the inner integral in \eqref{eq:transfer2}, with the factor $\delta^{-n}$, is at most $Ca^{r-2}T$. If $r>2$, then $\mathcal D(b,Z)/b\le b^{r-2}Z+Z^{r-1}\le a^{r-2}Z+Z^{r-1}$, and \eqref{eq:est2} and \eqref{eq:est3} give the same bound. In both cases $\int_G\mathcal D(U_i,W_i)\,dx\le C\int_Ga_i(y)^{r-2}T_i(y)\,d\mu(y)$. We sum over $i$ and use \eqref{eq:scales}. This proves \eqref{eq:interaction}.
+
+\emph{Step 6: the coarse part.} The kernel $K_0$ is bounded and has bounded support. So $\|u_0\|_{L^1}+\|u_0\|_{L^\infty}\le CM$ and $\int|\Psi(u_0)|\,dx\le CM^r$. By \eqref{eq:J} the kernel $J_3$ belongs to $L^1$, since $\frac nr<n$, and to $L^{r-1}$ if $r>2$, since $\frac nr(r-1)=s<n$. Hence $\|W_3\|_{L^1}\le CM$ and, if $r\ge2$, $\|W_3\|_{L^{r-1}}\le CM$. Because $\mathcal D(\alpha,\beta)\le\alpha^{r-1}\beta+\alpha\beta^{r-1}$,
+\[
+\int_G\mathcal D(|u_0|,W_3)\,dx\le\|u_0\|_{L^\infty}^{r-1}\|W_3\|_{L^1}+\int_G|u_0|\,W_3^{r-1}\,dx .
+\]
+The last integral is at most $\|u_0\|_{L^\infty}\|W_3\|_{L^{r-1}}^{r-1}$ if $r\ge2$. If $r<2$, it is at most $\|u_0\|_{L^{1/(2-r)}}\|W_3\|_{L^1}^{r-1}$ by H\"older's inequality. So $\int\mathcal D(|u_0|,W_3)\,dx\le CM^r$.
+
+By \eqref{eq:shells}, Step~4, \eqref{eq:interaction} and Step~6, all terms on the right-hand side of \eqref{eq:sum} are bounded by $CM^r$, uniformly in $N$.
+\end{proof}
+
+\subsection{Two multiplier estimates}\label{subsec:multipliers}
+The proof of Proposition~\ref{prop:bessel} below uses two linear estimates.
+\begin{enumerate}
+\item[(M1)] $\|d\dst(\Gamma_0*h)\|_{L^r}\le C\|h\|_{H^{-s,r}}$ for all $h\in H^{-s,r}(G;\Lambda)$.
+\item[(M2)] $\|g\|_{H^{-s,r}}\le C\bigl(\|(-\Delta\Gamma_0)*g\|_{L^r}+\|g\|_{L^1}\bigr)$ for all $g\in(L^1\cap L^\infty)(G;\Lambda)$.
+\end{enumerate}
+
+\emph{Proof of} (M1). By \eqref{eq:ddstar} it is enough to consider the scalar kernels $k=\partial_i\partial_j\Gamma_0$. Such a $k$ is integrable, has compact support, is smooth for $x\ne0$, and for $0<|x|\le1/16$ it is $|x|^{s-n}$ times a smooth function of $\theta$. With a smooth dyadic partition of unity we can write
+\[
+k(x)=k_0(x)+\sum_{i\ge5}2^{i(n-s)}k_1(2^ix),\qquad k_0\in C_c^\infty(\R^n),\quad k_1\in C_c^\infty(\R^n\setminus\{0\}) .
+\]
+The Fourier transform of the $i$-th term is $2^{-is}\hat k_1(2^{-i}\xi)$, and $\hat k_0$ and $\hat k_1$ are Schwartz functions. Summation over $i$ gives $|\partial^\alpha\hat k(\xi)|\le C_\alpha|\xi|^{-s-|\alpha|}$ for $|\xi|\ge1$, and $\hat k$ is smooth because $k$ has compact support. So $\langle\xi\rangle^s\hat k(\xi)$ is a symbol of order zero, and (M1) follows from \eqref{eq:mult}.
+
+\emph{Proof of} (M2). We have $-\Delta\Gamma_0(x)=|x|^{s-n}-R(x)$ with $R\in C^\infty(\R^n)$, $R=0$ for $|x|\le1/16$ and $R(x)=|x|^{s-n}$ for $|x|\ge1/8$. The Fourier transform of $|x|^{s-n}$ is $c|\xi|^{-s}$ with $c>0$. For every $\alpha$ the function $(-\Delta)^N(x^\alpha R)$ is integrable if $N$ is large. Hence $\hat R$ is smooth for $\xi\ne0$, and $\hat R$ and all its derivatives decay faster than every power of $|\xi|$ as $|\xi|\to\infty$. So there is $R_0\ge1$ such that the Fourier transform $\lambda_0$ of $-\Delta\Gamma_0$ satisfies $\lambda_0(\xi)\ge\frac c2|\xi|^{-s}$ and $|\partial^\alpha\lambda_0(\xi)|\le C_\alpha|\xi|^{-s-|\alpha|}$ for $|\xi|\ge R_0$. Let $\chi_*\in C_c^\infty(\R^n)$ with $\chi_*=1$ for $|\xi|\le R_0$. Then
+\[
+\langle\xi\rangle^{-s}=\lambda(\xi)\lambda_0(\xi)+\langle\xi\rangle^{-s}\chi_*(\xi),\qquad\lambda=\frac{\langle\xi\rangle^{-s}(1-\chi_*)}{\lambda_0} ,
+\]
+and $\lambda$ is a symbol of order zero. The operator $\langle D\rangle^{-s}\chi_*(D)$ is the convolution with a Schwartz function and maps $L^1$ to $L^r$. So (M2) follows from \eqref{eq:mult}.
+
+\subsection{The dual estimate}\label{subsec:besseldual}
+
+\begin{proposition}\label{prop:bessel}
+If $g\in L^1(G;\Lambda)$, $h\in H^{-s,r}(G;\Lambda)$ and $\dst(g+h)=0$, then
+\[
+\|g\|_{H^{-s,r}}\le C\bigl(\|g\|_{L^1}+\|h\|_{H^{-s,r}}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+First let $g\in L^1\cap L^\infty$. We have $K*g=\bigl((-\Delta\Gamma_0)*g,\,d\dst(\Gamma_0*g)\bigr)$. By \eqref{eq:coercive} and Lemma~\ref{lem:nonlinear}
+\begin{align*}
+c_0\|(-\Delta\Gamma_0)*g\|_{L^r}^r&\le\int_G\cA\bigl((-\Delta\Gamma_0)*g\bigr)\,dx=\|d\dst(\Gamma_0*g)\|_{L^r}^r+\int_G\Psi(K*g)\,dx\\
+&\le\|d\dst(\Gamma_0*g)\|_{L^r}^r+C\|g\|_{L^1}^r .
+\end{align*}
+Now $d\dst(\Gamma_0*(g+h))=d(\Gamma_0*\dst(g+h))=0$. So $\|d\dst(\Gamma_0*g)\|_{L^r}=\|d\dst(\Gamma_0*h)\|_{L^r}\le C\|h\|_{H^{-s,r}}$ by (M1), and the assertion follows from (M2).
+
+For general $g\in L^1$ let $\rho_\eps$ be a standard mollifier, $g_\eps=\rho_\eps*g$ and $h_\eps=\rho_\eps*h$. Then $\dst(g_\eps+h_\eps)=0$ and $g_\eps\in L^1\cap L^\infty$, and the norms of $g_\eps$ in $L^1$ and of $h_\eps$ in $H^{-s,r}$ are not larger than those of $g$ and $h$. So $(g_\eps)$ is bounded in the reflexive space $H^{-s,r}$. A weak limit point of $(g_\eps)$ for $\eps\to0$ must be $g$, because $g_\eps\to g$ in $L^1$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bessel}]
+Proposition~\ref{prop:bessel} says that \eqref{eq:dual} holds for $\cB=H^{-s,r}$. So the theorem follows from Lemma~\ref{lem:duality}.
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}, and homogeneous norms}{Proof of Theorem 1, and homogeneous norms}}\label{sec:main}
+
+\begin{lemma}\label{lem:spaces}
+Let $1<p<\infty$ and $s>0$. On $\R^n$ and on $\T^n$ we have $W^{s,p}=B^s_{p,p}$ if $s$ is not an integer, and $W^{s,p}=H^{s,p}$ if $s$ is an integer, with equivalent norms.
+\end{lemma}
+
+\begin{proof}
+This is well known; for $\R^n$ see \cite[Proposition~5.3]{BM18}. Here is a short proof for both domains. We write $\tau_hf=f(\,\cdot+h)$.
+
+\emph{The case $0<s<1$.} Let $I(f)^p=\int_{|h|\le1/2}\|\tau_hf-f\|_{L^p}^p\,|h|^{-n-sp}\,dh$. The remaining part of the double integral in Section~\ref{subsec:question} is at most $C\|f\|_{L^p}^p$, so $\|f\|_{L^p}+I(f)$ is an equivalent norm on $W^{s,p}(G)$. If $2^{-i-1}<|h|\le2^{-i}$ with $i\ge1$, then
+\[
+2^{is}\|\tau_hf-f\|_{L^p}\le C\sum_{k\ge0}2^{(i-k)s}\min(1,2^{k-i})\cdot2^{ks}\|P_kf\|_{L^p} .
+\]
+Since $0<s<1$, the numbers $2^{js}\min(1,2^{-j})$, $j\in\Z$, are summable, and Young's inequality for sequences gives $I(f)\le C\|f\|_{B^s_{p,p}}$. Conversely, $\int\chi_k^\vee=0$ for $k\ge1$. Hence, for every $N$,
+\[
+\|P_kf\|_{L^p}^p\le C_N\int_{\R^n}2^{kn}(1+2^k|h|)^{-N}\,\|\tau_hf-f\|_{L^p}^p\,dh .
+\]
+We multiply by $2^{ksp}$ and sum over $k\ge1$. For $N>n+sp$ we have $\sum_{k\ge1}2^{k(n+sp)}(1+2^k|h|)^{-N}\le C|h|^{-n-sp}$, and so $\|f\|_{B^s_{p,p}}\le C(\|f\|_{L^p}+I(f))$.
+
+\emph{Non-integer $s>1$.} Let $s=i+\sigma$ with an integer $i\ge1$ and $0<\sigma<1$. For $k\ge1$ the numbers $2^{ki}\|P_kf\|_{L^p}$ and $\sum_{|\alpha|=i}\|P_k\partial^\alpha f\|_{L^p}$ are comparable, because $\chi_k$ is supported away from the origin and $|\xi|^{2i}=\sum_{|\alpha|=i}c_\alpha\xi^{2\alpha}$ with constants $c_\alpha$. So $f\in B^s_{p,p}$ if and only if $f\in W^{i,p}$ and $\partial^\alpha f\in B^\sigma_{p,p}$ for $|\alpha|=i$, and we can apply the first case to $\partial^\alpha f$.
+
+\emph{Integer $s$.} The functions $\xi^\alpha\langle\xi\rangle^{-s}$ with $|\alpha|\le s$ are symbols of order zero. Moreover, $(1+|\xi|^2)^s$ is a linear combination of the monomials $\xi^{2\alpha}$ with $|\alpha|\le s$, and therefore $\langle\xi\rangle^s$ is a linear combination of the products $\xi^\alpha\langle\xi\rangle^{-s}\cdot\xi^\alpha$. So the claim follows from \eqref{eq:mult}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\Omega$ is $\R^n$ or $\T^n$, the theorem follows from Lemma~\ref{lem:spaces} and from Theorem~\ref{thm:besov} with $q=p$ if $s$ is not an integer, or Theorem~\ref{thm:bessel} if $s$ is an integer. Let $\Omega$ be a bounded Lipschitz domain. There is a linear extension operator that is bounded from $W^{s,p}(\Omega)$ to $W^{s,p}(\R^n)$ (Stein; see \cite[Proposition~2.3]{BM18}). We apply it to the coefficients of $X$, use the theorem on $\R^n$, and restrict the resulting form to $\Omega$. (The same argument works for a half-space.)
+\end{proof}
+
+\begin{remark}[Homogeneous norms on $\R^n$]\label{rem:hom}
+Let $\|\cdot\|_*$ be the homogeneous norm of $\dot B^s_{p,q}(\R^n)$ with $1<q\le p$, that is, $\|X\|_*=(\sum_{k\in\Z}2^{ksq}\|\chi(2^{-k}D)X\|_{L^p}^q)^{1/q}$, or let $\|X\|_*=\||D|^sX\|_{L^p}$. \emph{For every $X\in C_c^\infty(\R^n;\Lambda)$ there is $Y$ with $dY=dX$ and $\|Y\|_{L^\infty}+\|Y\|_*\le C\|X\|_*$.} To see this let $X\ne0$, let $\nu$ be a large integer, and put $X^\nu(x)=X(2^\nu x)$. Since $s=n/p$, we have $\|X^\nu\|_*=\|X\|_*$, and $\|X^\nu\|_{L^p}=2^{-\nu n/p}\|X\|_{L^p}\le\|X\|_*$ if $\nu$ is large. The norm of $B^s_{p,q}$ or $H^{s,p}$, respectively, is at most $C(\|\cdot\|_{L^p}+\|\cdot\|_*)$, and $\|\cdot\|_*$ is at most $C$ times this norm, because $s>0$. So Theorem~\ref{thm:besov} or~\ref{thm:bessel}, applied to $X^\nu$, gives $Y^\nu$ with $dY^\nu=dX^\nu$ and $\|Y^\nu\|_{L^\infty}+\|Y^\nu\|_*\le C\|X\|_*$. The form $Y(x)=Y^\nu(2^{-\nu}x)$ has the required properties. The result extends to the completion of $C_c^\infty(\R^n;\Lambda)$ with respect to $\|\cdot\|_*$, whose elements are defined modulo constants. Indeed, if $X_m\to X$, then $dX_m\to dX$ in the sense of distributions, a subsequence of the corresponding forms $Y_m$ has a weak-$*$ limit $Y$ in $L^\infty$, and $\|Y\|_*\le C\liminf\|Y_m\|_*$ by weak compactness.
+
+In \cite{BB07} and \cite{BRWY19} the right-hand side of the estimate is the norm of $dX$. For homogeneous norms on $\R^n$ this is not a stronger statement, because one can first replace $X$ by $\dst(-\Delta)^{-1}dX$, which has the same exterior derivative.
+\end{remark}
+
+\section{\texorpdfstring{A second proof on $\R^n$ for non-integer $s$: restriction from $\R^{n+1}$}{A second proof on R\textasciicircum n for non-integer s: restriction from R\textasciicircum(n+1)}}\label{sec:trace}
+
+In this section we derive the case $q=p$ of Theorem~\ref{thm:besov} on $\R^n$, and so Theorem~\ref{thm:main} for $\Omega=\R^n$ and non-integer $s$, from the case of Bessel potential spaces in $\R^{n+1}$.
+
+\begin{proposition}\label{prop:trace}
+Let $1<p<\infty$ and $1\le l\le n-1$. Suppose that the assertion of Theorem~\ref{thm:bessel} holds for $l$-forms on $\R^{n+1}$ and this $p$. Then the assertion of Theorem~\ref{thm:besov} holds for $l$-forms on $\R^n$ and $q=p$.
+\end{proposition}
+
+\begin{proof}
+Let $s=n/p$ and $\sigma=(n+1)/p=s+1/p$. The restriction of Schwartz functions to the hyperplane $x_{n+1}=0$ extends to a bounded linear map $\tr$ from $H^{\sigma,p}(\R^{n+1})$ onto $B^s_{p,p}(\R^n)$, and $\tr$ has a bounded linear right inverse $\cE$ (see \cite[Theorem~2.5 with (2.7) and Theorem~2.6 with (2.10)]{JS08}). For a form $\omega$ on $\R^{n+1}$ let $\iota^*\omega$ be its pull-back to $\R^n$: the coefficients of $dx_I$ with $I\subset\{1,\dots,n\}$ are restricted, and the terms that contain $dx_{n+1}$ are dropped. Let $X=\sum_IX_I\,dx_I$ belong to $B^s_{p,p}(\R^n;\Lambda^l\R^n)$.
+
+\emph{Extension.} Let $\tilde X=\sum_I(\cE X_I)\,dx_I$, without terms that contain $dx_{n+1}$. The coefficients of $\tilde X$ belong to $H^{\sigma,p}(\R^{n+1})$, and $\iota^*\tilde X=X$.
+
+\emph{Solution in $\R^{n+1}$.} We have $\sigma p=n+1$ and $1\le l\le n$. By assumption there is a bounded form $\tilde Y\in H^{\sigma,p}(\R^{n+1};\Lambda^l\R^{n+1})$ with $d\tilde Y=d\tilde X$ and $\|\tilde Y\|_{L^\infty}+\|\tilde Y\|_{H^{\sigma,p}}\le C\|\tilde X\|_{H^{\sigma,p}}\le C\|X\|_{B^s_{p,p}}$.
+
+\emph{Restriction.} Let $Y=\iota^*\tilde Y$. Then $\|Y\|_{B^s_{p,p}}\le C\|\tilde Y\|_{H^{\sigma,p}}$. Let $\tilde Y_\eps$ be mollifications of $\tilde Y$. They are smooth and bounded by $\|\tilde Y\|_{L^\infty}$, and $\iota^*\tilde Y_\eps\to Y$ in $B^s_{p,p}$ as $\eps\to0$. The traces of the coefficients of $\tilde Y_\eps$ are their pointwise restrictions, because these coefficients are limits of Schwartz functions both in $H^{\sigma,p}$ and uniformly. Hence $\|\iota^*\tilde Y_\eps\|_{L^\infty}\le\|\tilde Y\|_{L^\infty}$, and so $\|Y\|_{L^\infty}\le\|\tilde Y\|_{L^\infty}$.
+
+\emph{The equation.} The form $F=\tilde Y-\tilde X$ is closed, and so are its mollifications $F_\eps$. For smooth forms the pull-back commutes with $d$, so $d(\iota^*F_\eps)=\iota^*(dF_\eps)=0$. As $\eps\to0$, $\iota^*F_\eps\to Y-X$ in $B^s_{p,p}(\R^n)$. Hence $dY=dX$.
+\end{proof}
+
+By Theorem~\ref{thm:bessel} in $\R^{n+1}$, the assumption of Proposition~\ref{prop:trace} is satisfied. So Section~\ref{sec:bessel} alone already answers the question on $\R^n$, without Section~\ref{sec:besov}. The assumption is also provided by \cite[Theorem~1.1]{DDSWY26} in $\R^{n+1}$. That theorem is for the homogeneous space $\dot H^{\sigma,p}(\R^{n+1})$, whose elements are defined modulo polynomials, but this can be repaired as follows. Let $\vartheta\in C_c^\infty(\R^{n+1})$ be radial, supported in $|\xi|\le2$, with $\vartheta=1$ for $|\xi|\le1$, and let $\tilde X\in H^{\sigma,p}$. The form $\vartheta(D)\tilde X$ belongs to $H^{\sigma,p}\cap L^\infty$. The form $(1-\vartheta(D))\tilde X$ belongs to $\dot H^{\sigma,p}$. By \cite[Theorem~1.1]{DDSWY26} there is a bounded form $u\in\dot H^{\sigma,p}$ such that $du$ and $d(1-\vartheta(D))\tilde X$ are equal modulo polynomials, with a norm bound. Put
+\[
+\tilde Y=\vartheta(D)\tilde X+(1-\vartheta(4D))u .
+\]
+The function $1-\vartheta(4\xi)$ vanishes near the origin and is equal to $1$ on the support of $1-\vartheta(\xi)$. So the operator $1-\vartheta(4D)$ annihilates polynomials and does not change $(1-\vartheta(D))\tilde X$, and it follows that $d\tilde Y=d\tilde X$. It is bounded on $L^\infty$, and it maps $\dot H^{\sigma,p}$ to $H^{\sigma,p}$, because $\langle\xi\rangle^\sigma(1-\vartheta(4\xi))|\xi|^{-\sigma}$ is a symbol of order zero. So $\tilde Y$ has all the properties that are required.
+
+Thus on $\R^n$ the case of non-integer $s$ with $2<p\le n-l$ is a corollary of \cite[Theorem~1.1]{DDSWY26}. For example, the case $n=4$, $l=1$, $s=3/2$, $p=8/3$ follows from the case $s=15/8$, $p=8/3$ in $\R^5$. By the extension operator the same is true for bounded Lipschitz domains. The argument has two limits. It gives nothing for $q<p$, because the traces of all spaces $F^\sigma_{p,t}(\R^{n+1})$, $1<t<\infty$, form the same space $B^s_{p,p}(\R^n)$ \cite[(2.7)]{JS08}. And it does not give the new case from the refereed theorem of \cite{BRWY19}, because in $\R^{n+1}$ that theorem requires $l>n+1-p$.
+
+\section{Credit and earlier work}\label{sec:credit}
+
+\emph{The problem and the duality.} The question and the result for $s=1$ are due to Bourgain and Brezis \cite{BB07}. The scheme of Section~\ref{sec:duality}, a dual estimate combined with the Hahn--Banach theorem, is theirs \cite[Section~4]{BB03}. Maz'ya used it for $p=2$ \cite{Ma10}, and it is also the starting point of \cite{Ar26a}, \cite{Ar26b} and \cite{DDSWY26}.
+
+\emph{The profile.} The function $\cA(u)-|w|^r$, in which $\cA$ is defined by the exact part of the kernel, its cancellation on point masses, and its coercivity by means of the spherical mean $\frac ln\Id$ are taken from Dai, Deng, Shi, Wu and Yang \cite[Section~5]{DDSWY26}. They use the kernel of $|D|^{-s}$. In Section~\ref{sec:bessel} we use the same kernel with a cut-off, and in Section~\ref{sec:besov} a smooth kernel with compact support. The constant $\frac ln$ also appears in the trace-free operator $P-\frac ln\Id$, where $P$ is the projection onto exact forms, on which the proofs in \cite{Ar26a} and \cite{Ar26b} are based.
+
+\emph{The summation.} Lemma~\ref{lem:key} is a variant of \cite[Lemmas~2.1 and~2.2]{LZ26} of Long and Zou, which also hold for every exponent $r>1$. In particular \eqref{eq:scales} is in the proof of their Lemma~2.1. If $\psi$ is constant for $|x|\le1/2$, then the kernels $H_j$ of Section~\ref{sec:besov} live on disjoint shells, and for $G=\R^n$ the bound for $\sum\eps_j$ in \eqref{eq:xy} is a consequence of their Lemma~2.2. The estimate \eqref{eq:interaction} of the interaction of the scales is a version of \cite[Proposition~3.1]{LZ26}, both for $r\le2$ and for $r>2$. Long and Zou build on Stolyarov \cite{St24}, who proved Maz'ya's conjecture on $\Phi$-inequalities. A version for operator-valued kernels, which follows Stolyarov's proof more closely, is \cite[Theorem~4.1]{DDSWY26}.
+
+\emph{The decoupling.} That it is enough to consider one scale at a time in Besov spaces, and that the errors can be summed by means of $\ell^1\subset\ell^{q'/r}$, is due to Ars\'enio \cite[Section~5.2 and Theorem~6.2]{Ar26a}, \cite[p.~3]{Ar26b}. His results in Besov spaces are for $p\le2$. What we add is the combination with Lemma~\ref{lem:key}, which allows $p>2$.
+
+\emph{Theorem~\ref{thm:bessel}.} The proof in Section~\ref{sec:bessel} is not independent of the preprints, because it uses the profile of \cite{DDSWY26} and the estimates of \cite{LZ26}. For $p<2$ it is a second proof next to that of \cite[Theorem~1.2]{Ar26b}. For $p>2$ and $l\le n-p$ we know only the proof in \cite{DDSWY26} and the present one, and they share the profile.
+
+\emph{The restriction argument.} The argument of Section~\ref{sec:trace} was found by the AI agent that audited the proof. We did not find it in the literature.
+
+\emph{Status of the sources.} The papers \cite{Ar26a}, \cite{Ar26b}, \cite{DDSWY26} and \cite{LZ26} are preprints and have not been refereed, as far as we know. According to the authors, the derivations in \cite{DDSWY26} were assisted by an AI system, and ChatGPT was used in the preparation of \cite{LZ26}. The proofs of Theorems~\ref{thm:main}, \ref{thm:besov} and~\ref{thm:bessel} use ideas from these papers, but they do not use any statement from them. For papers that are also on arXiv we use the numbering of the arXiv version.
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. It passed a hostile audit by a second AI agent and was reconstructed blind by separate AI agents (December 2026). The audit changed the statements about novelty and credit, but not the proof. As a sanity check, the algebraic identities were verified symbolically for small $n$, and Lemma~\ref{lem:key} and the estimate \eqref{eq:interaction} were tested numerically on sums of point masses at many scales. The proof does not depend on these computations. The paper is unrefereed, and no human has checked the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Ar26a]{Ar26a} D.~Ars\'enio, \emph{The trace-free Beurling--Ahlfors transform and the Bourgain--Brezis problem for Hodge systems}, arXiv:2608.04237v1, 4 August 2026. Preprint, not refereed.
+
+\bibitem[Ar26b]{Ar26b} D.~Ars\'enio, \emph{Bourgain--Brezis selection maps for Hodge systems in Besov and Triebel--Lizorkin spaces}, arXiv:2609.33876v2, 27 November 2026. Preprint, not refereed.
+
+\bibitem[BB03]{BB03} J.~Bourgain and H.~Brezis, \emph{On the equation $\operatorname{div}Y=f$ and application to control of phases}, J. Amer. Math. Soc. \textbf{16} (2003), no.~2, 393--426.
+
+\bibitem[BB07]{BB07} J.~Bourgain and H.~Brezis, \emph{New estimates for elliptic equations and Hodge type systems}, J. Eur. Math. Soc. (JEMS) \textbf{9} (2007), no.~2, 277--315.
+
+\bibitem[BM18]{BM18} H.~Brezis and P.~Mironescu, \emph{Gagliardo--Nirenberg inequalities and non-inequalities: the full story}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{35} (2018), no.~5, 1355--1376.
+
+\bibitem[BRWY19]{BRWY19} P.~Bousquet, E.~Russ, Y.~Wang and P.-L.~Yung, \emph{Approximation in higher-order Sobolev spaces and Hodge systems}, J. Funct. Anal. \textbf{276} (2019), no.~5, 1430--1478; arXiv:1709.01762.
+
+\bibitem[Cu20]{Cu20} E.~Curc\u{a}, \emph{Inversion of the divergence and Hodge systems}, PhD thesis, Universit\'e Claude Bernard Lyon~1, 2020; HAL tel-04798064.
+
+\bibitem[Cu25]{Cu25} E.~Curc\u{a}, \emph{Some Bourgain--Brezis type solutions via complex interpolation}, Ann. Sc. Norm. Super. Pisa Cl. Sci., published online 7 March 2025, doi:10.2422/2036-2145.202304\_002. We use the numbering of the version HAL hal-04097900v4.
+
+\bibitem[DDSWY26]{DDSWY26} X.~Dai, W.~Deng, Y.~Shi, T.~Wu and Y.~Yang, \emph{Bounded representatives in critical Sobolev--Hodge spaces}, arXiv:2608.07845v1, 8 August 2026. Preprint, not refereed, AI-assisted.
+
+\bibitem[JS08]{JS08} J.~Johnsen and W.~Sickel, \emph{On the trace problem for Lizorkin--Triebel spaces with mixed norms}, Math. Nachr. \textbf{281} (2008), no.~5, 669--696; arXiv:1702.00712.
+
+\bibitem[LZ26]{LZ26} Z.~Long and W.~Zou, \emph{Critical nonlinear potential inequalities: path testing and anisotropic cancellation}, arXiv:2611.41381v1, 30 November 2026. Preprint, not refereed, AI use declared.
+
+\bibitem[Ma10]{Ma10} V.~Maz'ya, \emph{Estimates for differential operators of vector analysis involving $L^1$-norm}, J. Eur. Math. Soc. (JEMS) \textbf{12} (2010), no.~1, 221--240; arXiv:0808.0414.
+
+\bibitem[Me19]{Me19} M.~Messerschmidt, \emph{A pointwise Lipschitz selection theorem}, Set-Valued Var. Anal. \textbf{27} (2019), no.~1, 223--240; arXiv:1611.08435v2.
+
+\bibitem[St24]{St24} D.~Stolyarov, \emph{Fractional integration of summable functions: Maz'ya's $\Phi$-inequalities}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{25} (2024), no.~3, 1727--1752; arXiv:2109.08014.
+
+\end{thebibliography}
+
+\end{document}
