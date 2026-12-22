@@ -762,3 +762,6 @@
   reconstructions finished, all positive: P168 (four parts), P318, P218 part 3 (long-time localization). P218 part 2:
   audit positive; the auditor's Lemma R replaces the chain and gives exponents of order m^3; second check ordered.
   P168: paper ordered.
+- 2026-12-22 05:13 PT: 13:20 UTC. P311 and P263: draft of the window theorem read by the coordinator, audit and blind
+  started. P003: the first of two audits of the full answer (AUDIT-C.md) finds no error and no gap in the frozen text
+  and in the paper, also for complex scalars; it corrects the origin of the question (Diestel and Uhl 1976).
