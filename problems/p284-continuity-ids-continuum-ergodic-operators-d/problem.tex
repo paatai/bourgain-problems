@@ -62,17 +62,26 @@ Continuity of the integrated density of states for multidimensional continuum er
 The catalog's one-line summary of the same question is: Continuity of the integrated density of states for multidimensional continuum ergodic Schr\"odinger operators (Simon's Problem 14), remaining case d >= 4.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
-Pointer in the status table: Bourgain-Klein, Invent. Math. 194 (2013).
+{\sloppy Pointer in the status table: Bourgain-Klein, Invent. Math. 194 (2013); Frank-Ivanisvili arXiv:2608.00802.\par}
 
 \paragraph{Evidence}
 \begin{itemize}
 \item Bourgain-Klein, Invent. Math. 194 (2013) solve Simon's Problem 14 for d = 1, 2, 3. "The restriction to $d=1,2,3$ ... is due to the present form of the quantitative unique continuation principle".
-\item No extension to d >= 4 was found. Hits are Wegner estimates for random operators, quasi-periodic IDS, and unique continuation on graphs.
+\item\sloppy No extension to d >= 4 was found. Hits are Wegner estimates for random operators, quasi-periodic IDS, and unique continuation on graphs.
+\item\sloppy Added on 22~December 2026: the route proposed in the source cannot reach any \(d\ge4\).
+\begin{itemize}
+\item\sloppy The proposal. The unique continuation estimate of Bourgain and Klein (Theorem~3.4) contains the term \(Q^{4/3}\) in the exponent. Here \(Q\) is the distance between a reference set \(\Theta\) and the point \(x_0\) near which the solution is bounded from below. They write in the Introduction: "If we had \(Q^\beta\)" in this estimate, "we would be able to prove" the theorem "for dimensions \(d<\frac\beta{\beta-1}\)", and: "It is reasonable to expect that something like Theorem~3.4 holds with \(\beta=1+\) (there are no counterexamples for real potentials)". Then all \(d\) would follow.
+\item\sloppy The counterexample. R.~L.~Frank, P.~Ivanisvili, "Counterexamples to the Landis conjecture in dimensions three and higher", arXiv:2608.00802 (1~August 2026, unrefereed; the authors acknowledge the use of AI tools), Theorem~1. For every \(n\ge3\) there are a non-zero real function \(u\) and a bounded real potential \(V\), both smooth, with \(-\Delta u+Vu=0\) in \(\mathbb R^n\) and \(|u(x)|\le C\exp(-c|x|^{4/3})\).
+\item\sloppy The conclusion (ours, a short deduction, checked by a second reader). Apply the estimate with \(Q^\beta\) in place of \(Q^{4/3}\) to this \(u\), with a fixed ball \(\Theta\), a fixed radius \(\delta\), and \(|x_0|\to\infty\). The estimate bounds \(\int_{B(x_0,\delta)}u^2\) from below by \(\exp(-C'Q^\beta\log Q)\), but this integral is at most \(\exp(-c'Q^{4/3})\). So \(\beta<\frac43\) is impossible for \(n\ge3\). Dimension \(d\ge4\) needs \(\beta<\frac d{d-1}\le\frac43\).
+\end{itemize}
+This does not decide whether the integrated density of states is continuous for \(d\ge4\). It shows that an estimate of this form, for all bounded real potentials, is not enough.
 \end{itemize}
 \paragraph{Most recent source confirming openness}
 none newer found. The restriction quoted from Bourgain-Klein 2013 still applies (no sharp quantitative unique continuation for d >= 4 is known for this purpose).
+
+{\sloppy Added on 22~December 2026: N.~Peyerimhoff, M.~T\"aufer, I.~Veseli\'c, "Unique continuation principles and their absence for Schr\"odinger eigenfunctions on combinatorial and quantum graphs and in continuum space", arXiv:1702.05299 (2017), Section~2, write after the theorem of Bourgain and Klein that "new approaches to unique continuation will be required in order to lift the proof" to higher dimensions.\par}
 
 \section{Our progress}
 No progress yet.

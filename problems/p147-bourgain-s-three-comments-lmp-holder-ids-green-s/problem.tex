@@ -67,19 +67,24 @@ Bourgain's problem on quantitative Green's function estimates for lattice quasi-
 The catalog's one-line summary of the same question is: Bourgain's problem on quantitative Green's function estimates for lattice quasi-periodic operators.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence corrected on 22~December 2026.
 
-Pointer in the status table: Cao-Shi-Zhang arXiv:2209.03808; Goldstein-Schlag GAFA 18 (2008); Ge-You-Zhao arXiv:2009.08004.
+Pointer in the status table: Cao-Shi-Zhang arXiv:2209.03808; Goldstein-Schlag GAFA 18 (2008); Hadj Amor, C. R. Math. 343 (2006); Ge-You-Zhao, Comm. Math. Phys. 392 (2022).
 
 \paragraph{Evidence}
 per Cao-Shi-Zhang arXiv:2209.03808, Bourgain made three comments in LMP 51 (2000), p. 89. The original was not read.
 \begin{itemize}
 \item (1) Recovering localization in the perturbative case, extended to Z$^{d}$. Cao-Shi-Zhang 2209.03808 (Sci. China Math. 2023): "This gives an affirmative answer to Bourgain's problem in [Bou00]". Also arXiv:2303.01071 (C$^{2}$-cosine-like) and 2603.07180 (any non-constant analytic potential, perturbative).
-\item (2) (1/2-)-Holder under positive Lyapunov exponent only: Goldstein-Schlag, GAFA 18 (2008).
+\item\sloppy (2) Positive Lyapunov exponent only: Goldstein-Schlag, GAFA 18 (2008), get every exponent below \(1/(2k)\) for potentials close to a trigonometric polynomial of degree \(k\); this is \(\frac12-\) for potentials close to the cosine. For \(k\ge2\) the exponent \(\frac12\) is false in general: J.~Ye, J.~You, "Sharpness of the acceleration-dependent H\"older exponent for the integrated density of states", arXiv:2611.15014 (November 2026, unrefereed; ChatGPT was used for the language and to look for errors), Theorem 1.1. For every \(k\ge1\) and Diophantine \(\alpha\) they find a trigonometric polynomial of degree \(k\) and an edge \(E_0\) of the spectrum with positive Lyapunov exponent where the exponent is exactly \(1/(2k)\).
 \item (3) Multi-frequency: Ge-You-Zhao arXiv:2009.08004 prove Holder IDS for multi-frequency operators (via Aubry duality with long-range operators on Z$^{d}$) with large trigonometric-polynomial potentials, "which improves, in the perturbative regime, the result obtained by Goldstein and Schlag". Powell arXiv:2310.10472 gives pointwise moduli of continuity.
+\item\sloppy (3), corrected on 22~December 2026: in the perturbative multi-frequency case sharp exponents are known.
+
+Small potentials on \(\T^d\): S.~Hadj Amor, "Sur la densit\'e d'\'etat de l'op\'erateur de Schr\"odinger quasi-p\'eriodique unidimensionnel", C. R. Math. Acad. Sci. Paris 343 (2006), 423--426, Th\'eor\`eme 1.2(i): if \(V\) is analytic on \(\T^d\), \(\omega\) is Diophantine and \(|V|\) is small depending on \(\omega\), then \(|k(E)-k(E_0)|\le c\sqrt{|E-E_0|}\) for all \(E,E_0\). Her paper in Comm. Math. Phys. 287 (2009), 565--588 (abstract read) proves the same behaviour for the rotation number of quasi-periodic cocycles.
+
+Large potentials of one angle, with \(d\) frequencies in the hopping: L.~Ge, J.~You, X.~Zhao, "H\"older regularity of the integrated density of states for quasi-periodic long-range operators on \(\ell^2(\mathbb Z^d)\)", Comm. Math. Phys. 392 (2022), 347--376 (= arXiv:2009.08004), Theorem 1.1: exponent \(\frac1{2m_0}-\varepsilon\), if the trigonometric polynomial \(W\) takes no value more than \(2m_0\) times. For the cosine this is \(\frac12-\varepsilon\). For all non-constant analytic potentials of one angle: X.~Li, Z.~Wang, J.~You, Q.~Zhou, arXiv:2606.29154 (June 2026, unrefereed), Theorem 1.5: exponent \(\frac1{2\nu(E)}-\varepsilon\) at each \(E\), where \(2\nu(E)\) is the number of vanishing Lyapunov exponents of the dual centre dynamics.
 \end{itemize}
 \paragraph{What remains}
-the sharp (1/2-) exponent in the multi-frequency case, perturbative or nonperturbative.
+(revised on 22~December 2026) sharp exponents with several frequencies: at large coupling for potentials that depend on several angles, and in every non-perturbative setting. For general large potentials the exponent to expect is not \(\frac12\) but \(1/(2k)\) as in (2).
 
 \section{Our progress}
 No progress yet.

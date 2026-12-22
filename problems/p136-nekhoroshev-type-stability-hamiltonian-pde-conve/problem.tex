@@ -59,9 +59,9 @@ The quotation above is the statement. Notation not expanded in this safe transcr
 
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence corrected on 22~December 2026.
 
-Pointer in the status table: Faou-Grebert, Anal. PDE 6 (2013); Bernier-Camps-Grebert-Wang arXiv:2310.16476.
+Pointer in the status table: Bambusi, Math. Z. 230 (1999); P\"oschel, Nonlinearity 12 (1999); Bambusi-G\'erard, Math. Z. 307 (2024); Faou-Grebert, Anal. PDE 6 (2013); Bernier-Camps-Grebert-Wang arXiv:2310.16476.
 
 \begin{quote}
 - Evidence:
@@ -72,13 +72,22 @@ Pointer in the status table: Faou-Grebert, Anal. PDE 6 (2013); Bernier-Camps-Gre
     - Bernier-Faou-Grebert (rational normal forms, 2020).
     - Bernier-Camps-Grebert-Wang arXiv:2310.16476 (Schrodinger-Poisson, Gevrey, time exp([greek-small-letter-alpha]\textbackslash{}|log [greek-small-letter-epsilon]\textbackslash{}|\^{}2/log\textbackslash{}|log [greek-small-letter-epsilon]\textbackslash{}|)).
     - Yu-Li arXiv:2512.16299, 2512.16332.
-  - These use non-resonance/normal forms, not Nekhoroshev convexity (steepness).
-- What remains: a genuine convexity-based (steep) Nekhoroshev theorem for PDE, in a weak or strong topology.
+  - The papers in this list use non-resonance/normal forms, not Nekhoroshev convexity (steepness).
+
+{\sloppy
+  - Corrected on 22~December 2026 (the sheet said that no convexity-based theorem exists). Theorems that use the convexity of the integrable part are known since 1999, for data close to finitely many modes:
+
+    - D.~Bambusi, "Nekhoroshev theorem for small amplitude solutions in nonlinear Schr\"odinger equations", Math. Z. 230 (1999), 345--387, \url{https://doi.org/10.1007/PL00004696}, Theorem 1.1 (read in the preprint mp\_arc 98-153). Equation: \(iu_t=u_{xx}-mu-u\varphi(|u|^2)\) on \([0,\pi]\), Dirichlet conditions, \(\varphi\) analytic, \(\varphi(0)=0\), \(\varphi'(0)\ne0\). Let \(\varepsilon\) be the \(H^1\) norm of the datum. If \(\varepsilon\) is small and the modes outside a set of \(n\) modes carry only \(O(\varepsilon^3)\) of the \(H^1\) energy, then all actions stay constant up to \(O(\varepsilon^{2+1/n})\) for \(|t|\le C\exp(c\,\varepsilon^{-1/n})\). The method needs a Birkhoff normal form that is "integrable and quasi convex as a function of the action variables".
+
+    - J.~P\"oschel, "On Nekhoroshev estimates for a nonlinear Schr\"odinger equation and a theorem by Bambusi", Nonlinearity 12 (1999), 1587--1600: a simpler proof of the same theorem. Remark 3: "It is an open question, however, whether the result extends to general analytic initial data".
+
+    - D.~Bambusi, P.~G\'erard, "A Nekhoroshev theorem for some perturbations of the Benjamin-Ono equation with initial data close to finite gap tori", Math. Z. 307 (2024), article 54, arXiv:2312.02833, Theorem 2.2: solutions of large amplitude. For a bounded analytic Hamiltonian perturbation of size \(\epsilon\) and data close to an \(N\)-gap state, all actions of the Benjamin-Ono equation move by at most \(O(\epsilon^{1/(2(N+1))})\) for times exponentially long in \(\epsilon^{-1/(2(N+1))}\). The proof uses the convexity of the nonlinear part of the Hamiltonian, which holds only in a topology weaker than that of the phase space.\par}
+
+- What remains (revised on 22~December 2026): data that are not concentrated on finitely many modes (general analytic or Sobolev data), and dimension \(d\ge2\).
+
+{\sloppy A precise form for large data is Problem 7.5 of S.~B. Kuksin, "Fifteen years of KAM for PDE", Amer. Math. Soc. Transl. (2) 212 (2004), 237--258 (read in the ETH preprint of 2002, \url{https://doi.org/10.3929/ethz-a-004447062}): prove or disprove that for the perturbed KdV equation and data with \(H_1(u_0),\dots,H_m(u_0)\le K\) one has \(|H_j(u(t))-H_j(u_0)|\le\varepsilon^a\) for \(0\le t\le\exp(\varepsilon^{-b})\) and \(j\le\tilde m\), where \(H_j\) are the Hamiltonians of the KdV hierarchy and \(\tilde m\to\infty\) with \(m\). Kuksin counts Bambusi's theorem among the "ad hoc quasi-Nekhoroshev theorems" and writes: "No analogy of the Nekhoroshev theorem for PDEs is known yet". No proof or disproof of Problem 7.5 was found.\par}
 - Searches done: arXiv `abs:"Nekhoroshev" AND ((abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) OR abs:"PDE" OR abs:"partial d...")` (4); `abs:"Nekhoroshev" AND (abs:"Schrodinger" OR abs:"PDE" OR abs:"partial differential")` (1).
 - Attackability: 2.
-
-
-<a id="p137"></a>
 \end{quote}
 
 

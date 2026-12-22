@@ -59,21 +59,28 @@ The quotation above is the statement. Notation not expanded in this safe transcr
 
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence corrected on 22~December 2026.
 
-Pointer in the status table: Li-Naud-Pan, Duke Math. J. 170 (2021); Cohen arXiv:2305.05022; Jin-Zhang-Zhang arXiv:2601.19663.
+{\sloppy Pointer in the status table: Backus-Leng-Tao, Anal. PDE 18 (2025); Baker-Khalil-Sahlsten arXiv:2407.16699; Li-Naud-Pan, Duke Math. J. 170 (2021); Cohen, Ann. of Math. 202 (2025), arXiv:2305.05022; Jin-Zhang-Zhang arXiv:2601.19663.\par}
 
 \begin{quote}
 - Evidence:
   - Li-Naud-Pan, Duke Math. J. 170 (2021): Fourier decay of Patterson-Sullivan measures and spectral gaps for Zariski-dense Kleinian Schottky groups. This is the [greek-capital-letter-gamma]\textbackslash{}H\^{}3 case the source discusses.
   - Cohen arXiv:2305.05022: "if a fractal set in \$\textbackslash{}mathbb\{R\}\^{}d\$ avoids lines in a certain quantitative sense ... then it has a fractal uncertainty principle".
   - Jin-Zhang-Zhang arXiv:2601.19663: "explicit essential spectral gap for convex co-compact hyperbolic 3-manifolds arising from quasi-Fuchsian groups".
-- What remains: all convex co-compact Kleinian groups (non-Schottky, non-line-porous); dimensions >= 4 in general.
+
+{\sloppy
+  - Added on 22~December 2026: both statements are now known for every Zariski-dense convex cocompact group of isometries of \(\mathbb H^{d+1}\), for every \(d\ge1\). Here \(\delta_\Gamma\) is the dimension of the limit set.
+
+    - Spectral gap (refereed): A.~Backus, J.~Leng, Z.~Tao, "The fractal uncertainty principle via Dolgopyat's method in higher dimensions", Anal. PDE 18 (2025), 1769--1804, arXiv:2302.11708, Theorem 1.6. If \(M=\Gamma\backslash\mathbb H^{d+1}\) is noncompact and \(0<\delta_\Gamma<d\), there is \(\varepsilon_0>0\) such that for every \(\varepsilon>0\) the resolvent has only finitely many poles with \(\operatorname{Im}\lambda>\delta_\Gamma-\frac d2-\varepsilon_0+\varepsilon\). The authors note that such a gap, with an implicit constant, is due to F.~Naud (\(d=1\)) and L.~Stoyanov (2011, higher dimensions).
+
+    - Fourier decay (unrefereed): S.~Baker, O.~Khalil, T.~Sahlsten, "Fourier decay from \(L^2\)-flattening", arXiv:2407.16699v3, Theorem 1.9: \(\bigl|\int e^{2\pi i\lambda\varphi}\psi\,d\mu\bigr|\le C|\lambda|^{-\kappa}\) for the Patterson-Sullivan measure \(\mu\), if \(\varphi\in C^2\), \(\psi\in C^1\) and \(\nabla\varphi\ne0\) on the limit set. Corollary 1.22 gives an essential spectral gap of size \(\frac d2-\delta_\Gamma+\varepsilon\) for \(\delta_\Gamma\le\frac d2\).
+
+    - Gap for all \(\delta_\Gamma<d\) (unrefereed): Z.~Tao, "Spectral gap for surfaces of infinite volume with negative curvature", arXiv:2403.19550v2, appendix: if the limit set contains no round circle, there are only finitely many poles in \(\operatorname{Im}\lambda>-\beta\) for some \(\beta>0\).\par}
+
+- What remains (revised on 22~December 2026): (1) a gain \(\varepsilon_0\) and an exponent \(\kappa\) that depend only on \(\delta_\Gamma\), as in the theorem of Bourgain and Dyatlov; Baker, Khalil and Sahlsten write that this "remains open in higher dimensions". (2) A gap \(\operatorname{Im}\lambda>-\beta\) for \(\delta_\Gamma\ge\frac d2\) when the limit set contains a round circle; Tao calls this "an open problem".
 - Searches done: arXiv `abs:"fractal uncertainty" AND (abs:"higher dimension" OR abs:"higher dimensions" OR abs:"K...")` (4); `au:Cohen AND abs:"fractal uncertainty"` (3).
 - Attackability: 1.
-
-
-<a id="p403"></a>
 \end{quote}
 
 
