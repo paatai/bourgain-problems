@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-20 21:52 PT (P231 both gates passed).
+Last updated: 2026-12-21 20:20 PT (window closed 19:05 PT; post-window wrap-up done).
 
 Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
 Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
@@ -8,6 +8,24 @@ Log helper: `/home/ubuntu/work/logentry.sh <<'TXT' ... TXT` (stamps the real Pac
 <ivanishvili.paata@gmail.com>, no trailers, secret scan kept). Reference copy of the Dec 5-11 private record:
 `/home/ubuntu/work/bourgain72` (restored from `/cursor/stores/bot/bourgain72`, read-only).
 Heartbeat: timer subscription every 45 minutes (sub_299200da-80cf-44ee-9720-7e8d4b7cd797); unsubscribe after the deadline.
+
+## RESUME HERE (window closed Mon 21 Dec 19:05 PT)
+- The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
+- Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d
+  (d,2)-Besicovitch), all yellow, SOLVED (claimed). Total this hunt: 22 yellow literature resolutions, 0 green.
+- WAITING ON THE OWNER: the P231 disk (Theorem A passed the hostile audit and the blind reconstruction; conditional on
+  Radomskii Cor 1.2). Options put to the owner: green, half, yellow, red. Precedent (P252, P410 green with the same
+  profile) favours green. If green: add P231 to project_status.yaml `solved`, write our_progress + recorded_results
+  entries, and a paper PDF stating that the proof was generated using Grok Bot using Grok Build.
+- Unaudited hunt claims that need audit + blind reconstruction before any disk change (offered as follow-up):
+  P372 SOLVED-CLAIM (RS => tensor^3-Sidon; RS does not imply tensor^2-Sidon) -- highest value;
+  P028 Theorem K (the sheet's KL is false); P371 L1 case; P246 Theorems A and E; P010; P358.
+- Assembly items not done (sheet text only, no disk change): see "Assembly notes" and "Sheet updates to make at
+  assembly" below, plus the confirmed partials P224, P319, P070, P020, P056, P112, P415, P382, P337 (status labels /
+  "what remains"), and sheet errors P373, P375, P040, P370, P382, P056, P112, P348.
+- Half-disk policy: literature partial progress keeps a red disk (status PARTIALLY SOLVED), as for the 64 existing
+  ones; half disks stay reserved for this project's audited partial results (project_status.yaml `partial`).
+- P277-rebuild.md: written on the fresh VM of bc-43a17406; pulled into lit-checks/ if it arrived (check git log).
 
 ## Plan and schedule (PT)
 - 19:05-24:00 literature sweep of all 255 problems that are not green (15 batches, protocol `LIT_PROTOCOL.md`).
@@ -120,6 +138,8 @@ P101/P102/P105/P225 partial). L03 interim (P231 CONSTRUCTOR done -> audit). L07b
 claimed with Lean). L03, L07b, M1 and M3 still running; M2 DONE (all 98 mapped) and now running the P277 joint build.
 
 ## Status changes so far
+- P277, P281 (Sarnak; rank-one, as its corollary) and P092 (all-d (d,2)-Besicovitch): APPLIED 21 Dec 20:15 PT (post-window
+  wrap-up), red/half -> yellow, SOLVED (claimed). P092's project d=5 proof credited in the Solution text.
 - P030 (FAMOUS): APPLIED 20:38 PT, red -> yellow, SOLVED (negative; claimed; unrefereed; audited by this project):
   Liu-Shen arXiv:2612.20622 v1 -- H^inf(D) fails the AP, A(D) fails the UAP. Project audit via a Calkin-free route,
   no gap; Lean rebuilds modulo 15 axioms (1 unrefereed). Precedent P079. Second reader bc-e32dbe81 still corroborating;
