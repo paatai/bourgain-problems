@@ -99,7 +99,7 @@ HALF, recorded: P301 (11:22 UTC, gates_i.py, 8b587d3), P302, P049, P412, P413, P
   P411 recorded without a disk. P003 (Theorem A: no finite cotype; audit and blind of 11:00 UTC; gates_k.py p003a). Theorem B of the same file
   (spaces that fail the CPCP; read by the coordinator, no gap) has its own gates: audit bc-414f103e (basis-rnp/AUDIT-B.md, 17:30), blind bc-e1fe9dc3
   (21:30; save as basis-rnp/BLIND-B.md); when both pass: gates_k.py p003b, still a half disk.
-GATES PASSED, NOT RECORDED YET: P141 (green; paper read by bc-b1e3401c, 15:00), P128, P168, P218, P191, P192 (half; papers in work). P257 and P027 are recorded (green);
+GATES PASSED, NOT RECORDED YET: P128, P168, P218, P191, P192 (half; papers in work). P257, P027 and P141 are recorded (green);
   P185 (DONE 11:05 UTC: blind passed; sheet has the remark and
   the corrected evidence list, Krueger arXiv:1206.1362 is no longer evidence; recorded without a disk, status OPEN); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
 P217 (Long-Lubotzky-Reid): RECORDED 12:57 UTC as a half disk (gates_p217.py, 75df8d4); paper p217 (28 pages) final and committed; AUDIT-PAPER.md Section 13:
@@ -114,7 +114,7 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 |---|---|---|---|
 | P027 (extension from the disc algebra; answer NO for B(l^2)) | disc-algebra-extension/ | DONE: valid, minor fixes | DONE: reconstructed, exponent 1/2 up to logs. **GREEN, RECORDED** (3402cbb, gates_p027.py; paper p027) |
 | P257 (K <= C E) | nodal-curvature-log/ | DONE: valid, minor fixes, claim and paper (AUDIT.md) | DONE: RECONSTRUCTED (not part of the task: polygons, necessity of the logarithm). **GREEN, RECORDED** (a06b5a4, gates_p257.py; paper p257); the independent attempt at E log E ended with an error and was left as it is |
-| P141 (invariant tori of positive Gibbs measure) | scout-dispersive/P141/ | DONE 11:36: valid, minor fixes ("suggestion", not "question"; Vittot-Bellissard 1985) | DONE 11:25: reconstructed. **GREEN**; to record with SHEET-TEXT.md of the paper writer bc-d3fbfe4e (15:30) |
+| P141 (invariant tori of positive Gibbs measure) | scout-dispersive/P141/ | DONE 11:36: valid, minor fixes ("suggestion", not "question"; Vittot-Bellissard 1985) | DONE 11:25: reconstructed. **GREEN**, RECORDED 13:46 (commit b812444): final paper read by the auditor (AUDIT.md Section 11: VALID), sheet P141, remark on P164 |
 | P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | DONE 12:05: valid, minor fixes; question stays open | DONE: reconstructed, all parts. **HALF**; paper and SHEET-TEXT.md by bc-97d0c454 (first 17:00, final 19:00) |
 | P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
 | P003 B (failure of the CPCP) | basis-rnp/ | DONE 12:03: valid, minor fixes (AUDIT-B.md) | bc-e1fe9dc3 (21:30) |
