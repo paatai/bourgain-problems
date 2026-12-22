@@ -198,8 +198,7 @@ sign-converse/audit-eriksson/, short-deductions/audit/d2_check.py, the audit fol
 - Own unaudited deductions in lit/X2.md (P280(c), P041, P069, P163(e), P213, P178/P181) and X4.md (P121(b), P140): leads only.
 - P213: our hardness remark is dropped (helper knew ARR-2026-4JN44STQF39R69XA, 16 Dec 2026).
 - X2's table with ready sentences for 92 problems: lit/X2.md, "Table for the sheets"; plain LaTeX in lit/refs/X2/sheet_sentences.tex.
-- N108 of paatai/nazarov-problems: its open Lemma S is proved by our P069 result for bodies of revolution (all n >= 3). Tell the owner; that
-  repository is not touched.
+- N108 of paatai/nazarov-problems: its Lemma S had been proved some hours before our P069 result in the same collection (public unmerged branch, commit d4ac785413, paper busemann-petty-revolution, Theorem 3). The P069 paper and sheet give the credit.
 - Papers of the 5-day hunt cited on P028 (16 pages) and P181 (22 pages) are not in papers/; the sheets carry the corrections.
 - Final report: all stopped scopes (above, with X4, the dynamics scout and the blind of P217's general theorem); Eriksson's claim on P028 is unchecked by us; P210 credit
   wording; P371 yellow alternative; P110 yellow with green as the alternative; P231 disk; P217 choice; the manuscript of
@@ -217,6 +216,12 @@ P301: paper final (15 pages), sheet names it (99ddc96). P334: the combined versi
 paper only if audit (bc-7a6f73d1) and blind (bc-7913b03b) pass. P069: paper VALID WITH MINOR FIXES, fixes entered by 16:00 (bc-97e46b03).
 Commit rule: only /home/ubuntu/work/commit.sh, never plain `git commit` and never `--amend` (a hook adds a trailer and another committer).
 14:55 UTC: P032 second blind (no hint) RECONSTRUCTED; first audit verdicts of P010 and P032 positive; P311/P263 audit complete; P047 blind in ERROR (scope treated as closed until the notice is read).
+
+### Interim report 15:10 UTC (22 Dec)
+- P010 recorded as solved (green, commit 05afb42). P032: final audit VALID; the writer enters the last wording fixes. P003: Theorem 2 reconstructed with a hint of one line (BLIND-B2.md), Theorem 1 without a hint (BLIND-C.md), both audits passed -> green when the paper is final (17:00).
+- P218: AUDIT5.md VALID (Theorems A, B). New Theorems C and D of the same author (CONSTRUCTOR5-section9-given-modes.md, CONSTRUCTOR5-section10-positive-density.md): tori with a density >= 1-C|eps|^{1/8} of excited modes. Audits bc-b1e3401c (AUDIT5D.md), bc-987df316 (AUDIT5D-KAM.md), bc-ad943327 (AUDIT5C.md), blind bc-a3679af5 (cloud, hint), paper by bc-e496505e. d = 1, every eps: CONSTRUCTOR6.md, audit bc-8d2d86cb (AUDIT6.md).
+- P047: audit final (valid, credits to add). P128: new S_3 theorem valid, paper almost final. P069: paper final, committed; earlier proof of the classification credited.
+- ERROR, reasons not known yet, treated as closed: P047 blind bc-3c928dae (14:30), P089 second blind bc-92c64339 (14:52), P046 constructor bc-3eb38af1 (14:38).
 
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
