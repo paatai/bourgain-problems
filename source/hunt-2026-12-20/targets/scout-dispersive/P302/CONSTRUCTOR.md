@@ -182,7 +182,10 @@ Consequence (M = 1): the densities |f|^2 of all L^2-normalized eigenfunctions of
 - Bourgain, arXiv:1107.1129 (Israel J. Math. 193 (2013) 441-458), refereed; (0.5)-(0.8) and the remark with (3.8) read.
 - Bourgain-Demeter, Ann. of Math. 182 (2015) 351-389, refereed; Theorem 2.4 read in arXiv:1403.5335 (it is stated for irrational tori with 1/2 < theta_i < 2, which contains theta_i = 1).
 - arXiv:2603.10927 (preprint, 2026): Conjecture 1.1 read in the HTML version. Only used in a remark.
-- Burq-Zhu, arXiv:2509.23965 (preprint): Theorem 1.11-type equivalences (L^infty potentials <-> uniform square integrability of eigenfunctions), read; not used.
+- Burq-Zhu, arXiv:2509.23965 (preprint): Theorem 1.11 (L^infty in Y_0 <-> uniform square integrability of eigenfunctions), read; not used.
+- N. Burq, P. Germain, M. Sorella, H. Zhu, arXiv:2507.16599 (preprint, July 2025), read (found after the first version of this file): Theorem 8.1 proves the trace inequality int |f|^2 dmu <= C||f||^2 for toral eigenfunctions f and densities in W^{eps,(d+1)/2} by decoupling. The idea "a little smoothness pays for the N^eps loss"
+  in Lemma 4.1 is therefore known for eigenfunctions; Lemma 4.1 is the version for spectral windows. Their Proposition 5.3 uses the same irregularity of r_3 and r_4 as our Theorem 3(b), d = 3, 4, to exclude critical measures. They ask (Question (5) of Section 2.2) whether the trace inequality holds for f in L^p, p > d/2; they do not discuss
+  the propagator with potential, p = d/2 for d >= 5, or the equivalence with P302.
 - Textbook facts: Riesz-Thorin, Gauss sums, Dirichlet's theorem (divergence of sum 1/p over p = 1 mod 4), Reed-Simon I, VIII.21 and VIII.25.
 
 ## 7. What was known, what is new, what stays open
