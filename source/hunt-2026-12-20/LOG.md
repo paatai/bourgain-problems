@@ -1145,3 +1145,14 @@
   2 and Corollary 3 in the stronger form were reconstructed without a hint (`P306/BLIND-STRONG.md`); an independent
   audit of the printed paper is running. P185: second paper with the sharper theorem and the paper on almost every
   frequency are being read.
+- 2026-12-22 12:50 PT: P003: the second attempt to reconstruct Theorem 1 for spaces with the CPCP (with a hint) ended
+  without a complete proof (`basis-rnp/BLIND-C2.md`: only special cases, for example X** without a copy of l_1). The
+  first reconstruction (`BLIND-C.md`) and the formal proof are complete, so nothing changes for the result; one
+  sentence in the paper and on the sheet is adapted. P181/P178, second paper: both auditors compared version 3 with
+  version 2, valid; the author builds the final version with two changes of credits and wording. P218,
+  full-dimensional tori: all three referees of the printed text are final (no error, no gap); the coordinator read
+  Sections 1 to 9 (the complete proof of Theorem F, relative to the quoted eigenvalue estimate) and found no error.
+  Version 8 with the text on the referees is being made. P128, Section 14: both auditors found the five new places
+  valid; one false remark (sets with k_i = i^3 and beta > 3 are Beurling-Carleson sets) is corrected. P185, almost
+  every frequency: first auditor final (valid with minor fixes); first complete version of the paper (19 pages) is
+  with both auditors.
