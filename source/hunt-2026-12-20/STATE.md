@@ -47,6 +47,7 @@ FINISHED
 - P022 blind bc-b504fc0a -> targets/h-infinity-alpha/BLIND.md: RECONSTRUCTED (two proofs; also: log n is the right order
   for this example). Audit bc-40a630ae still running.
 - P371 general case bc-0484b80f -> targets/strong-elton/CONSTRUCTOR2.md: SOLVED CLAIM (negative for every gamma < 1).
+  The coordinator checked Sections 4 and 5 (Theorems 1 and 1C) line by line (07:00 UTC): correct.
 - P010 audit bc-ceff18eb -> targets/ti-l1-complemented/AUDIT.md (06:30 UTC): VALID WITH MINOR FIXES, but Theorems 1 and 8 are
   known and the rest are short corollaries of known results. Decision: NO half disk, P010 stays red; sheet text only
   (AUDIT.md 6.3 lists what the literature record misses).
@@ -68,6 +69,8 @@ RUNNING
 - P014 constructor          bc-20a67136-e7d2-54db-8bd9-8cd8196860c9 -> targets/dpp-duals/ (until 19:00 UTC)
 - P046 constructor          bc-3eb38af1-f9df-5493-987f-9f089ef147b1 -> targets/tridisc-multipliers/ (until 19:00 UTC)
 - P035 constructor          bc-f5708174-847c-5a96-8712-d4f8ce90cd18 -> targets/dpp-biduals/ (until 19:00 UTC)
+- P003 constructor          bc-9d9157ef-d827-5775-88f2-e99d01d0b2b7 -> targets/basis-rnp/ (until 19:00 UTC; PCP case first)
+- P047 constructor          bc-c3c86e7b-5f13-5c94-a114-2d4d9519659b -> targets/bidisc-cotype/ (until 19:00 UTC)
 - P032 constructor          bc-538e1b06-446b-5883-a4b5-48a6a21bd372 -> targets/u-dual-gt/
 - Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
 - P371 blind (cloud)        bc-6970bde5-ecf4-5415-a3cc-6edc20769c4f -> BLIND.md in its final message (statement: every

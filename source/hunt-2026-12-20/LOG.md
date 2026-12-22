@@ -568,3 +568,6 @@
   (bc-f5708174); all stop at 19:00 UTC.
 - 2026-12-21 22:49 PT: P010: literature corrections from the audit (Dor 1975, Orsay 1981, Host-Mela-Parreau 1986,
   Lefevre-Li 2001, Speckhofer 2026) handed to the sheet helper; disk stays red.
+- 2026-12-21 23:09 PT: P371: coordinator read CONSTRUCTOR2.md, Sections 4-5 (tree construction, Rademacher-Sidon
+  bound, colour-following path): correct. Two more constructors started: P003 (bc-9d9157ef) and P047 (bc-c3c86e7b),
+  both until 19:00 UTC.
