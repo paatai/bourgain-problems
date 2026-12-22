@@ -107,7 +107,9 @@ m\Bigl(\bigcup_\alpha B_\alpha\Bigr)\le5\,m\Bigl(\bigcup_{j=1}^NB_j\Bigr)
 \]
 Conversely, if every finite collection of balls has a subcollection that satisfies (2.12) with a constant \(A\) and (2.13) with a bound \(K\) on the right side, then \(C_{1,\infty}(B)\le AK\).
 
-So, if the constant in (2.12) is a fixed number \(A\ge5\), the best bound in (2.13) lies between \(C_{1,\infty}(B)/A\) and \(131\,C_{1,\infty}(B)\).
+\emph{The constants.} The audited proof gives the constants \(13\) and \(38e^3\). The constants \(5\) and \(131\) are those of the blind reconstruction (a second proof, see below), which was not audited separately.
+
+By the theorem, if the constant in (2.12) is a fixed number \(A\ge5\), the best bound in (2.13) lies between \(C_{1,\infty}(B)/A\) and \(131\,C_{1,\infty}(B)\).
 
 \emph{Consequences.} (a) Euclidean balls: (2.13) holds with \(C\,n\), because \(C_{1,\infty}(B)\le c\,n\) by Theorem 3 of Stein and Str{\"{o}}mberg. (Their last estimate is written for large \(n\); for each of the remaining \(n\) the constant is finite.) With the dimension-free bound claimed in arXiv:2612.15441 (unrefereed) the right side of (2.13) would be an absolute constant. (b) Let \(\varphi(n)\ge1\). For all convex symmetric bodies together, or for a smaller class such as the cubes, the covering lemma holds with \(C\varphi(n)\) in (2.13) if and only if \(C_{1,\infty}(B)\le C'\varphi(n)\) for all bodies of the class.
 
@@ -115,11 +117,9 @@ So, if the constant in (2.12) is a fixed number \(A\ge5\), the best bound in (2.
 
 {\sloppy\emph{Credit.} The converse is the argument of Stein and Str{\"{o}}mberg (p.~261). The rule to discard a ball if the sum over the larger balls is already large at its centre is also theirs. The way to join the scales is known from A. Criado and F. Soria (J. Funct. Anal. 265 (2013) 2553--2583, proof of Theorem 2.1), who give a new proof of the localization theorem of A. Naor and T. Tao (J. Funct. Anal. 259 (2010) 731--779, Theorem 1.1).\par}
 
-{\sloppy There are two proofs of the direct part. The first one starts from the dual form of a weak type inequality. This dual form is due to N. X. Uy (Ark. Mat. 17 (1979) 19--27) and to A. M. Davie and B. {\O}ksendal (Acta Math. 149 (1982) 127--152, Lemma 2); see J. Verdera, arXiv:2109.06690, Section 4. The second proof gives the constants above. It applies the weak type inequality to an exponential of the sum in (2.13).\par}
+{\sloppy The direct part has two proofs. The audited proof starts from the dual form of a weak type inequality, which is due to N. X. Uy (Ark. Mat. 17 (1979) 19--27) and to A. M. Davie and B. {\O}ksendal (Acta Math. 149 (1982) 127--152, Lemma 2); see J. Verdera, arXiv:2109.06690, Section 4. The blind reconstruction applies the weak type inequality to an exponential of the sum in (2.13).\par}
 
-{\sloppy Related work: linear programming duality is used to select subfamilies in arXiv:2610.30327, and for weighted coverings and Gaussian measures in arXiv:2612.15441, Lemma 3.56. For \(p>1\) the equivalence of weak type inequalities and covering properties is due to A. C{\'{o}}rdoba and R. Fefferman (Ann. of Math. 102 (1975) 95--100; quoted in arXiv:2610.30327 as Theorem 1).\par}
-
-We did not find in the literature the step to a true subcollection with its own sets \(I_j\), nor the equivalence for (2.12) and (2.13).
+{\sloppy Related work: linear programming duality is used to select subfamilies in arXiv:2610.30327, and for weighted coverings and Gaussian measures in arXiv:2612.15441, Lemma 3.56. For \(p>1\) the equivalence of weak type inequalities and covering properties is due to A. C{\'{o}}rdoba and R. Fefferman (Ann. of Math. 102 (1975) 95--100; quoted in arXiv:2610.30327 as Theorem 1). We did not find in the literature the step to a subcollection with its own sets \(I_j\), nor the equivalence for (2.13).\par}
 
 \emph{What stays open.} Any bound \(o(n\log n)\) in (2.13) for all convex symmetric bodies, or for cubes.
 

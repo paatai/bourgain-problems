@@ -73,10 +73,10 @@ Pointer in the status table: Bourgain--Lewko 2017; Eriksson 2026 (construction, 
 \item Bourgain--Lewko (2017), Problem 10.5. We found no published answer, in either direction (search up to 22~December 2026).
 \item Remark (ours, unaudited; elementary): a positive answer to 10.5 implies a positive answer to 10.4, so any counterexample to 10.4 refutes 10.5. (Problem 10.4: is a uniformly bounded \(\psi_2(C)\) orthonormal system a finite union of Sidon systems?)
 \item G. Pisier, "A note on Sidon sets in bounded orthonormal systems", J. Fourier Anal. Appl. 25 (2019) 995--1007, arXiv:1704.02969, the problem after Remark 6, about 10.4: he believes that a more involved example "with values in $\{-1,0,1\}$ as in (4) but with a more subtle choice of the predictable sets $A_{n-1}$, should yield a counterexample."
-\item L. Eriksson, "A uniformly bounded subgaussian orthonormal system with no finite Sidon cover (Bourgain--Lewko Problem 10.4)", AIRR working paper ARR-2026-2BW50K12FP9PRBJT, 15 December 2026 (AI-assisted, unrefereed), gives such a construction for 10.4: a tree whose vertices record the colours of the earlier vertices, with predictable gates. For real scalars the same systems give a negative answer to 10.5; the short argument is not in his paper, see the next section. He mentions there his manuscript "The Bourgain--Lewko partition problem for unit vectors has threshold one", on Problem 10.5. We have not seen this manuscript and found no public version of it.
+\item L. Eriksson, "A uniformly bounded subgaussian orthonormal system with no finite Sidon cover (Bourgain--Lewko Problem 10.4)", AIRR working paper ARR-2026-2BW50K12FP9PRBJT, 15 December 2026 (AI-assisted, unrefereed), gives such a construction for 10.4: a tree whose vertices record the colours of the earlier vertices, with predictable gates. For real scalars the same systems also give a negative answer to 10.5; see the next section. His paper mentions his manuscript "The Bourgain--Lewko partition problem for unit vectors has threshold one", on Problem 10.5. The title indicates the same result as the theorem in the next section. We have not seen this manuscript, and on 22~December 2026 we found no public version of it.
 \end{itemize}
 \paragraph{What remains}
-in the literature: a public proof of the answer to 10.5. The answer is in the next section.
+in the literature: a public proof of the answer. The answer is in the next section.
 \paragraph{Most recent source confirming openness}
 Bourgain--Lewko (2017).
 
@@ -93,11 +93,13 @@ The answer is no for every \(\gamma<1\), for real and for complex scalars. For \
 \end{itemize}
 So no \(M(\gamma)\) and \(\beta(\gamma)\) as in the question exist. The answer stays negative if \(M\) and \(\beta\) may also depend on the space \(X\): it is no in every real or complex Banach space without finite cotype, for example in \(c_0\). In K\"{o}the function spaces of finite cotype, for example in \(L^1(\mu)\), it is yes, with \(M\) and \(\beta\) that depend on \(\gamma\) and on the space.
 
-\emph{Credit.} The construction, a tree of colour histories with predictable gates, is due to L.~Eriksson, who introduced it for Problem 10.4 (see above). For real scalars his published systems already give the negative answer for every \(\gamma<1\), by an argument of a few lines. So the negative answer should be credited to him. G.~Pisier had suggested this type of construction. We add a complete proof for all \(\gamma<1\) and for both scalar fields, and the statements on spaces with and without finite cotype. The positive result for function spaces uses known arguments of Dor, Rosenthal, Bourgain and K.~Ball.
+\emph{Credit.} The construction, a tree of colour histories with predictable gates, is not ours. It is due to L.~Eriksson, who introduced it for Problem 10.4 (see above). For real scalars his published systems already give the negative answer for every \(\gamma<1\). The argument takes two lines; it is not in his paper, but it may be in his manuscript on Problem 10.5. So the negative answer should be credited to him. G.~Pisier had suggested this type of construction, and Eriksson refers to this suggestion. We add a complete written proof for all \(\gamma<1\) and for both scalar fields, the statements on spaces with and without finite cotype, the lower bound for the number of classes given below, and the check in Lean. The positive result for function spaces uses known arguments of Dor, Rosenthal, Bourgain and K.~Ball.
 
 \emph{Verification.} The theorem is also checked in Lean~4, for both scalar fields. The blind reconstruction treated only real scalars.
 
-\emph{What stays open.} Nothing of the question as printed. If \(M\) and \(\beta\) may depend on \(X\), the question is open for general Banach spaces of finite cotype. For fixed \(\gamma<1\) and small \(\beta\), the number of classes that \(n\) vectors may need lies between \(c(\log n/\log\log n)^{1/2}\) and \(C\log n\); the true order is not known.
+\emph{What stays open.} Nothing of the question as printed. If \(M\) and \(\beta\) may depend on \(X\), the question is open for general Banach spaces of finite cotype. For fixed \(\gamma<1\) and small \(\beta\), the number of classes that \(n\) vectors may need lies between \(c(\log n/\log\log n)^{1/2}\) and \(C\log n\); the order is unknown.
+
+The proofs are written up in the paper ``A negative answer to the partition problem of Bourgain and Lewko for unit vectors'' (9 pages, 2026).
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

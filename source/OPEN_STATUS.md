@@ -865,10 +865,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 - Update of 22 December 2026: answered by this project: yes, up to an absolute constant (verified: passed hostile
   audit and blind reconstruction; no human referee). More precisely, up to a constant the minimal lifts have the
   smallest square function among all lifts. The question stands in Remark (2) after Corollary 4.4, at the end of §4
-  (p. 40), not at the end of §3. The analogue with the maximum over signs stays open. See the sheet.
+  (p. 40), not at the end of §3. The analogue with the maximum over signs stays open. See the sheet
+  and papers/p026-minimum-norm-lifting-rademacher.pdf.
 - Evidence:
   - Acta Math. 152 (1984): "Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means."
-  - The goal behind the question (cotype 2 of L¹/H¹₀, liftings with Rademacher control) was reached by other routes: Acta 152, and Pisier, Michigan Math. J. 39 (1992) 475–484 (math/9201228, Zbl 0787.47021).
+  - The goal behind the question (cotype 2 of L¹/H¹₀, liftings with Rademacher control) was reached by other routes: Acta 152, and Bourgain–Davis, Trans. Amer. Math. Soc. 294 (1986) 501–515 (shorter proof). Pisier, Michigan Math. J. 39 (1992) 475–484 (math/9201228, Zbl 0787.47021), gives a simple proof of Bourgain's theorem on operators on the disc algebra, which implies cotype 2; the theorem on liftings is not stated there, but it can also be derived from the interpolation inequality (4) of that paper.
   - No later work on the minimum-norm question itself was found.
 - What remains: in the literature, the literal question about the (nonlinear) minimum-norm lifting; answered by this project, see the note above.
 - Searches done: Acta 152 full text; Pisier math/9201228 full text; zbMATH/OpenAlex search for "minimum norm lifting" (nothing).
@@ -5507,7 +5508,7 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
   scalars (verified: passed hostile audit and blind reconstruction; the statement is also checked in Lean 4; no human
   referee). The construction is due to L. Eriksson, who introduced it for Problem 10.4. For real scalars his published
   systems already give the negative answer by a short argument, so this answer should be credited to him. For γ = 1
-  the answer is trivially yes. See the sheet.
+  the answer is trivially yes. See the sheet and papers/p371-bourgain-lewko-unit-vectors-partition.pdf.
 - Copied from the deep status `targets/sidon-union/STATUS.md` (row E2-StrongElton and §3).
 - Evidence:
   - Bourgain–Lewko (2017), Problem 10.5. No literature beyond BL.
