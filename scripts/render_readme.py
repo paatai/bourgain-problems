@@ -109,18 +109,19 @@ def recorded_entry(pid: str, recorded: dict[str, dict]) -> dict:
     return {"date": date, "title": title, "keywords": keywords}
 
 
-def paper_path(rec: dict) -> str | None:
+def paper_paths(rec: dict) -> list[str]:
     rel = f"papers/{rec['id'].lower()}-{rec['slug']}.pdf"
     if (ROOT / rel).is_file():
-        return rel
-    # otherwise accept a single papers/<id>-<other-slug>.pdf (a paper may carry its own title slug)
-    hits = sorted((ROOT / "papers").glob(f"{rec['id'].lower()}-*.pdf"))
-    return f"papers/{hits[0].name}" if len(hits) == 1 else None
+        return [rel]
+    # otherwise papers/<id>-<other-slug>.pdf (a paper may carry its own title slug; a problem may have several papers)
+    return [f"papers/{p.name}" for p in sorted((ROOT / "papers").glob(f"{rec['id'].lower()}-*.pdf"))]
 
 
 def paper_link(rec: dict) -> str:
-    rel = paper_path(rec)
-    return f"[paper (PDF)]({link_url(rel)})" if rel else ""
+    paths = paper_paths(rec)
+    if len(paths) == 1:
+        return f"[paper (PDF)]({link_url(paths[0])})"
+    return " ".join(f"[paper {i} (PDF)]({link_url(rel)})" for i, rel in enumerate(paths, 1))
 
 
 def external_links(rec: dict) -> str:
@@ -366,8 +367,8 @@ def main() -> None:
     )
     lines.append("")
     lines.append(
-        "A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, normally the same slug as the sheet; a single file `papers/<id>-*.pdf` is also accepted); "
-        "the problem's rows then link it as “paper (PDF)”."
+        "A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, normally the same slug as the sheet; files `papers/<id>-*.pdf` with another slug are also accepted); "
+        "the problem's rows then link it as “paper (PDF)”, or as “paper 1 (PDF)”, “paper 2 (PDF)” if there are several."
     )
     lines.append("")
     lines.append("Then run:")

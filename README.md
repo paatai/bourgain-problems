@@ -711,7 +711,7 @@ Copy `problems/template.tex` to `problems/<id>-<slug>/problem.tex`. Keep the aut
 
 Add one entry to `problems.yaml` with `id`, `title`, `area`, `year`, `paper`, `status` (`OPEN`, `PARTIALLY SOLVED`, or `UNCLEAR`), `status_label`, `our_progress`, `slug`, and `pdf` (the path `problems/<id>-<slug>/problem.pdf`). Use an area already listed in the `areas` sequence so the new sheet joins that section.
 
-A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, normally the same slug as the sheet; a single file `papers/<id>-*.pdf` is also accepted); the problem's rows then link it as “paper (PDF)”.
+A standalone paper for a problem goes in `papers/<id>-<slug>.pdf` (lower-case id, normally the same slug as the sheet; files `papers/<id>-*.pdf` with another slug are also accepted); the problem's rows then link it as “paper (PDF)”, or as “paper 1 (PDF)”, “paper 2 (PDF)” if there are several.
 
 Then run:
 

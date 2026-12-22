@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Approximating the ball by segments of equal length: an independent proof that no logarithm is needed},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cN}{\mathcal{N}}
+\DeclareMathOperator{\diam}{diam}
+
+\begin{document}
+
+\title[Segments of equal length without the logarithm]{Approximating the ball by segments of equal length:\\ an independent proof that no logarithm is needed}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 52A27; Secondary 11J13, 11K38, 52A21}
+\keywords{Zonotopes, zonoids, segments of equal length, Hausdorff distance, discrepancy, partial colouring}
+
+\begin{abstract}
+We prove that for every $n\ge3$ and $0<\eps<1/2$ the Euclidean ball $B_n$ is within Hausdorff distance $\eps$ of a sum of at most $c(n)\,\eps^{-2(n-1)/(n+2)}$ segments of equal length. So the logarithmic factor in a theorem of Bourgain and Lindenstrauss (1993) is not needed. The bound is optimal up to the constant, even for segments of unequal lengths. For $n\ge5$ the result is due to J.~Matou\v{s}ek (1996). For $n=3$ and $n=4$ the same theorem is claimed in a record of L.~Eriksson of 17 December 2026, which is AI-developed and has not been refereed. That record is five days older than the proof given here, so the priority of the claim is Eriksson's. Our proof was found without knowledge of the record, which nobody in this project has evaluated. It combines the cells of Bourgain and Lindenstrauss with the partial colouring lemma of Lovett and Meka. We also show that segments of equal length do not give the optimal rate for all zonoids in $\R^3$: there is a sum $Z$ of six segments such that every sum of $N$ segments of equal length has distance at least $c\,N^{-6/5}$ from $Z$, whereas segments of unequal lengths give the rate $N^{-5/4}$ by a theorem of J.~W.~Siegel.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+A \emph{zonotope} in $\R^n$ is a Minkowski sum of segments $I_1,\dots,I_N$,
+\begin{equation}\label{eq:zonotope}
+Z=\sum_{j=1}^NI_j=\Bigl\{\sum_{j=1}^Nx_j:\ x_j\in I_j,\ 1\le j\le N\Bigr\},
+\end{equation}
+and a \emph{zonoid} is a limit of zonotopes in the Hausdorff metric. Let $B_n$ be the Euclidean unit ball of $\R^n$. If the zonotope \eqref{eq:zonotope} has Hausdorff distance at most $\eps$ from $B_n$, then
+\begin{equation}\label{eq:lower}
+N\ge c_1(n)\,\eps^{-2(n-1)/(n+2)} .
+\end{equation}
+This was proved by Bourgain, Lindenstrauss and Milman \cite[Theorem~6.5]{BLM89}. On the other hand, Bourgain and Lindenstrauss proved, in an earlier paper quoted in \cite[pp.~131--132]{BL93}, that one can take
+\begin{equation}\label{eq:upper}
+N=\bigl[c_2(n)\bigl(\eps^{-2}|\log\eps|\bigr)^{(n-1)/(n+2)}\bigr] .
+\end{equation}
+The paper \cite{BL93} begins with these formulas, with the same numbers, and continues (p.~132):
+
+\begin{quote}\small
+Thus up to a possible logarithmic factor (1.2) gives the best result.
+\end{quote}
+
+\noindent Then the authors prove that \eqref{eq:upper} remains true for segments of equal length (p.~132):
+
+\begin{quote}\small
+\textsc{Theorem.} For every $n$, there is a constant $c_2(n)$ so that the Euclidean ball can be approximated up to $\eps>0$ in the Hausdorff metric by a zonotope having $N$ summands, all of the same length with $N$ satisfying (1.3).
+\end{quote}
+
+\noindent The question is whether the logarithmic factor in this theorem is needed. The answer is no.
+
+\subsection{The result and its priority}\label{subsec:result}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge3$ there is $c(n)$ such that for $0<\eps<1/2$ the Euclidean ball $B_n$ is within Hausdorff distance $\eps$ of a zonotope which is the sum of $N\le c(n)\,\eps^{-2(n-1)/(n+2)}$ segments of equal length.
+\end{theorem}
+
+By \eqref{eq:lower} this order of $N$ is optimal, even for segments of unequal lengths. For $n=2$ the regular polygons with $2N$ sides give the same result.
+
+\emph{Priority.} For $n\ge5$ Theorem~\ref{thm:main} is due to Matou\v{s}ek \cite[Theorem~1]{Ma96}, who proved it for all zonoids. For $n=3$ and $n=4$ the same theorem is claimed by L.~Eriksson \cite{Er26} in the AIRR record \mbox{ARR-2026-6KNZRVKT3Z8TM96W}, version~1, of 17 December 2026. That record is AI-developed and has not been refereed. It is five days older than the proof given here, so the priority of the claim is Eriksson's. Our proof was found without knowledge of the record and written without using it. Nobody in this project has evaluated the record, and we say nothing more about its content. What we offer for $n=3$ and $n=4$ is an independent proof. It treats all $n\ge3$ in the same way.
+
+\subsection{General zonoids}\label{subsec:general}
+Siegel \cite[Theorem~1]{Si25} proved that for every zonoid $Z\subset B_n$ and every $N\ge1$ there is a sum of $N$ segments whose Hausdorff distance from $Z$ is at most $C(n)N^{-1/2-3/(2d)}$, where $d=n-1$. This is the order in \eqref{eq:lower}, and for $n=3$ it is $N^{-5/4}$. Siegel states the theorem in the dual form: a probability measure $\tau$ on the sphere $S^d$ is replaced by a probability measure $\tau'$ which is supported on $N$ points. He adds:
+
+\begin{quote}\small
+We remark that our method produces summands of unequal length (i.e.\ a non-uniform distribution $\tau'$) and we do not know whether this approximation can be achieved using summands of equal length (even for the ball $B^{d+1}$) when $d<4$.
+\end{quote}
+
+\noindent This is the latest refereed paper known to us that calls the question open. For the ball the answer is yes, by Theorem~\ref{thm:main}. For all zonoids in $\R^3$ it is no:
+
+\begin{proposition}\label{prop:zonoids}
+There are a zonotope $Z\subset\R^3$, which is the sum of six segments, and a constant $c>0$ such that for every $N\ge1$ every sum of $N$ segments of equal length has Hausdorff distance at least $c\,N^{-6/5}$ from $Z$.
+\end{proposition}
+
+Since $6/5<5/4$, segments of equal length do not give the rate $N^{-5/4}$ for this $Z$, although $Z$ itself is a sum of six segments. The proof is in Section~\ref{sec:general}. We do not know what happens for general zonoids in $\R^4$: there Siegel's rate is $N^{-1}$, and our argument gives nothing. For $n\ge5$ segments of equal length are sufficient for all zonoids \cite[Theorem~1]{Ma96}.
+
+\subsection{What was known}\label{subsec:known}
+For segments of equal length and $3\le n\le6$ the bound \eqref{eq:upper} is due to Wagner \cite[Theorem~C]{Wa93} (see \cite[p.~132]{BL93}). Matou\v{s}ek \cite{Ma96} removed the logarithm for $n\ge5$. For $n=3$ and $n=4$, he writes, ``the method currently doesn't seem to yield improvements over known results'' (p.~56). He halves arbitrary finite point sets $P$, and he shows by an example that for $n=4$ this is not possible with the required error. For a similar approach ``one would need to assume at least some uniform distribution condition for $P$'' (p.~68). The proof below has such a condition: at each step all cells of a partition of the sphere carry the same number of points.
+
+Two recent preprints, both not refereed, are close to Theorem~\ref{thm:main} but do not contain it. Li \cite[Theorem~1.2]{Li26} has unequal weights. Dai and Kosov \cite[Theorem~1.1]{DK26} have equal weights, but in a fixed dimension their number of points is of order $\eps^{-2}(\log(2/\eps))^3$, which is larger than \eqref{eq:upper}.
+
+\subsection{The idea of the proof}\label{subsec:idea}
+As in \cite{BL93}, we divide the sphere $S^d$ into $M$ cells of measure $1/M$ and of diameter about $D=M^{-1/d}$, and we use \emph{clusters}: groups of a fixed number of points in one cell that have the same barycentre as the cell. If a cluster is replaced by another one in the same cell, then the sum $\sum_j|\langle x,z_j\rangle|$ over all points $z_j$ changes only if the hyperplane $x^\perp$ passes near the cell, and then by $O(D)$. In \cite{BL93} the clusters are chosen at random, and a union bound over the points $x$ of a net costs the logarithm. We start with many clusters in each cell and halve their number again and again, with signs that come from repeated partial colouring. When only a proportion $K$ of the signs is still to be chosen, their cells can accumulate near $x^\perp$ only for few points $x$ of the net, far fewer than there are signs to be chosen (Lemma~\ref{lem:over}). For these $x$ one can keep the sum exactly constant. For all other $x$ the next step costs only $K^\gamma$ times the final error, with some $\gamma>0$, and the sum over $K=1,\frac12,\frac14,\dots$ converges.
+
+\section{Reduction, and two tools}\label{sec:tools}
+
+From now on $n\ge3$ is fixed and $d=n-1\ge2$. Let $\mu$ be the normalised rotation invariant measure on $S^d\subset\R^n$, let $|\cdot|$ be the Euclidean norm, and put
+\[
+f_x(y)=|\langle x,y\rangle|\quad(x,y\in S^d),\qquad\beta=\int_{S^d}f_x\,d\mu .
+\]
+The number $\beta>0$ does not depend on $x$, and $f_x(y)$ is $1$-Lipschitz in $x$ and in $y$. We write $\#A$ for the number of elements of a finite set $A$. The letter $C$ denotes constants $\ge1$ that depend only on $n$; its value may change from line to line. $C_0,C_1,\dots$ are fixed constants of the same kind.
+
+\begin{theorem}\label{thm:dual}
+There are an integer $L=L(n)$ and a constant $C_*=C_*(n)$ such that for every even integer $M\ge2$ there are $N=LM$ points $z_1,\dots,z_N\in S^d$, repetitions allowed, with
+\[
+\sup_{x\in S^d}\Bigl|\frac1N\sum_{j=1}^Nf_x(z_j)-\beta\Bigr|\le C_*N^{-\kappa},\qquad\kappa=\frac12+\frac3{2d}=\frac{n+2}{2(n-1)} .
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:dual}]
+Let $Z$ be the sum of the $N$ segments $(N\beta)^{-1}[-z_j,z_j]$. All of them have length $2/(N\beta)$. The support function of $Z$ is $x\mapsto(N\beta)^{-1}\sum_jf_x(z_j)$, and that of $B_n$ is $1$ on $S^d$. The Hausdorff distance of two convex bodies is the maximum on $S^d$ of the modulus of the difference of their support functions. So the distance of $Z$ and $B_n$ is at most $BN^{-\kappa}$ with $B=C_*/\beta$. Given $0<\eps<1/2$, let $M$ be the smallest even integer $\ge2$ with $B(LM)^{-\kappa}\le\eps$. If $M=2$, then $N=2L\le2L\,\eps^{-1/\kappa}$. If $M\ge4$, then $M-2\ge M/2$, and since $M$ is minimal, $\eps<B(L(M-2))^{-\kappa}\le B(N/2)^{-\kappa}$, that is, $N<2(B/\eps)^{1/\kappa}$. Since $1/\kappa=2(n-1)/(n+2)$, this proves Theorem~\ref{thm:main}.
+\end{proof}
+
+For segments with different directions one can move the points $z_j$ by arbitrarily small distances and replace $C_*$ by $2C_*$. We do not claim the bound of Theorem~\ref{thm:dual} for every $N$, only for $N=LM$ with $M$ even. The proof of this theorem uses two tools from the literature.
+
+\subsection{Cells and clusters}\label{subsec:toolBL}
+The first tool is due to Bourgain and Lindenstrauss. They use the spherical coordinates $-\pi\le\theta_1<\pi$, $-\frac\pi2\le\theta_j\le\frac\pi2$ $(2\le j\le n-1)$ on $S^{n-1}$. A \emph{good spherical parallelopiped} (GSP) is a set given by $\theta_j\in[\alpha_j,\beta_j]$, $1\le j\le n-1$, where $\alpha_j<\beta_j$ for all $j$, and where for every $j\ge2$
+\[
+0\le\alpha_j<\beta_j<\frac\pi2,\quad\frac{\pi/2-\alpha_j}{\pi/2-\beta_j}\le1+\rho_j,\qquad\text{or}\qquad-\frac\pi2<\alpha_j<\beta_j\le0,\quad\frac{\beta_j+\pi/2}{\alpha_j+\pi/2}\le1+\rho_j .
+\]
+The $\rho_j$ are certain positive numbers that are fixed in the proof of the second of the following lemmas. We quote both lemmas word for word, without the numbers of the formulas. We use no other property of GSPs, and we apply the second lemma only to sets that the first one provides.
+
+\begin{lemma}[{\cite[Lemma~1, p.~134]{BL93}}]\label{lem:cells}
+Let $N$ be an even integer, and put $\eta=N^{-1/(n-1)}$. It is possible to find $N$ compact subsets $\{Q_j\}_{j=1}^N$ of $S^{n-1}$ so that:
+\[
+\mu(Q_j)=N^{-1}\ \text{ for every $j$},\qquad\mu(Q_{j_1}\cap Q_{j_2})=0\ \text{ for }j_1\ne j_2.
+\]
+The diameter of each $Q_j$ is at most $c_3(n)\eta$. The $Q_j$ are GSPs except at most $c_4(n)N\eta^2$ of them.
+\end{lemma}
+
+\noindent Here $c_3(n)$ and $c_4(n)$ depend only on $n$.
+
+\begin{lemma}[{\cite[Lemma~2, pp.~134--135]{BL93}}]\label{lem:bary}
+There is an integer $L(n)$ so that if $Q$ is a GSP on $S^{n-1}$, then the probability measure $\mu(Q)^{-1}\mu_{|Q}$ is in the $w^*$ closed convex hull of the set $\Sigma$ of all probability measures $\sigma$ satisfying
+\begin{gather*}
+\sigma=L(n)^{-1}\sum_{i=1}^{L(n)}\delta_{y_i(\sigma)},\qquad y_i(\sigma)\in Q,\quad1\le i\le L(n),\\
+\int_Qf\,d\sigma=\mu(Q)^{-1}\int_Qf\,d\mu\qquad\text{for all linear functions $f$ on $\R^n$.}
+\end{gather*}
+\end{lemma}
+
+\subsection{Partial colouring}\label{subsec:toolLM}
+The second tool is the ``Main Partial Coloring Lemma'' of Lovett and Meka. It is Theorem~4 in version~2 of arXiv:1203.5747. In the original the number of variables is called $n$; we write $\nu$ instead. We omit the last sentence, which is about the running time.
+
+\begin{lemma}[{\cite{LM15}}]\label{lem:LM}
+Let $v_1,\dots,v_m\in\R^\nu$ be vectors, and $x_0\in[-1,1]^\nu$ be a ``starting'' point. Let $c_1,\dots,c_m\ge0$ be thresholds such that $\sum_{j=1}^m\exp(-c_j^2/16)\le\nu/16$. Let $\delta>0$ be a small approximation parameter. Then there exists an efficient randomized algorithm which with probability at least $0.1$ finds a point $x\in[-1,1]^\nu$ such that
+\begin{enumerate}
+\item[(i)] $|\langle x-x_0,v_j\rangle|\le c_j\|v_j\|_2$.
+\item[(ii)] $|x_i|\ge1-\delta$ for at least $\nu/2$ indices $i\in[\nu]$.
+\end{enumerate}
+\end{lemma}
+
+The threshold $c_j=0$ is allowed. It means that $\langle x,v_j\rangle=\langle x_0,v_j\rangle$. We only use that the point $x$ exists, in the following form.
+
+\begin{corollary}\label{cor:LM}
+Let $v_1,\dots,v_m$, $x_0$ and $c_1,\dots,c_m$ be as in Lemma~\ref{lem:LM}. There is $x\in[-1,1]^\nu$ which satisfies \textup{(i)} and has $|x_i|=1$ for at least $\nu/2$ indices $i$.
+\end{corollary}
+
+\begin{proof}
+For $\delta=\frac1r$ and large $r$ let $x^{(r)}$ be the point of Lemma~\ref{lem:LM}. There are finitely many sets of indices, and the cube is compact. So along a subsequence the set of all $i$ with $|x^{(r)}_i|\ge1-\frac1r$ is constant and $x^{(r)}$ converges. The limit has both properties, since (i) is preserved in the limit.
+\end{proof}
+
+\section{Clusters and halving}\label{sec:clusters}
+
+Let $M\ge2$ be an even integer and $D=M^{-1/d}$. Let $Q_1,\dots,Q_M$ be the sets of Lemma~\ref{lem:cells}, with $M$ in place of $N$. We call them \emph{cells}. The intersection of two of them has measure $0$, and
+\begin{equation}\label{eq:cells}
+\mu(Q_p)=\frac1M=D^d,\qquad\diam Q_p\le C_0D,\qquad\#\{p:Q_p\text{ is not a GSP}\}\le C_1MD^2 .
+\end{equation}
+We fix a point $y_p\in Q_p$ for every $p$ and put $\mu_p=M\mu_{|Q_p}$, which is a probability measure. We call $p$ \emph{good} if $Q_p$ is a GSP, and \emph{bad} otherwise.
+
+Let $L=L(n)$ be the integer of Lemma~\ref{lem:bary}. A \emph{cluster} of $p$ is a probability measure $s=L^{-1}\sum_{i=1}^L\delta_{y_i}$ with $y_1,\dots,y_L\in Q_p$ that satisfies one more condition: if $p$ is good, then $s$ has the same barycentre as $\mu_p$; if $p$ is bad, then $y_1=\dots=y_L$. In both cases $\mu_p$ lies in the $w^*$-closed convex hull of the set of all clusters of $p$. For good $p$ this is Lemma~\ref{lem:bary}. For bad $p$ it is clear, because then the clusters are the Dirac measures $\delta_y$, $y\in Q_p$. For two clusters $s,s'$ of the same $p$ the function $h(x)=\int f_x\,ds-\int f_x\,ds'$ on $S^d$ is called the \emph{difference function} of the pair $(s,s')$.
+
+\begin{lemma}\label{lem:h}
+Let $h$ be the difference function of a pair of clusters of $p$, and let $x,x'\in S^d$. Then
+\begin{enumerate}
+\item[(a)] $|h(x)|\le C_0D$;
+\item[(b)] $|h(x)-h(x')|\le2|x-x'|$;
+\item[(c)] if $p$ is good and $|\langle x,y_p\rangle|>C_0D$, then $h(x)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All points of $s$ and $s'$ lie in $Q_p$, and $f_x(y)$ is $1$-Lipschitz in $y$ and in $x$. This gives (a) and (b). In (c) we have $|\langle x,y\rangle-\langle x,y_p\rangle|\le|y-y_p|\le C_0D$ for $y\in Q_p$. So $\langle x,\cdot\rangle$ has constant sign on $Q_p$, and there $f_x$ is equal to one of the linear functions $\pm\langle x,\cdot\rangle$. Since $s$ and $s'$ have the same barycentre, $h(x)=0$.
+\end{proof}
+
+\begin{lemma}[Sign Lemma]\label{lem:sign}
+Let $S\ge1$ be an integer, and for $1\le p\le M$ and $1\le i\le S$ let $h_{p,i}$ be the difference function of a pair of clusters of $p$. There are signs $\chi_{p,i}\in\{-1,1\}$ with
+\[
+\sup_{x\in S^d}\Bigl|\sum_{p=1}^M\sum_{i=1}^S\chi_{p,i}h_{p,i}(x)\Bigr|\le C\,D\,(SMD)^{1/2} .
+\]
+\end{lemma}
+
+At a fixed point $x$ only $O(SMD)$ of the functions are different from $0$, and all of them are $O(D)$. So for random signs the sum at \emph{one} point $x$ is of order $D(SMD)^{1/2}$. The lemma says that suitable signs give this for all $x$ at the same time, without a logarithm. We prove it in Section~\ref{sec:sign}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual} from the Sign Lemma]
+\emph{Start.} The set $\{f_x:x\in S^d\}$ is compact in $C(S^d)$. So for every $p$ there is a convex combination of clusters of $p$ whose integral of $f_x$ differs from $\int f_x\,d\mu_p$ by at most $\frac12M^{-2}$, for all $x$ simultaneously. If $T$ is large, the convex combination can be replaced by an average of $2^T$ clusters, with repetitions, at the cost of another $\frac12M^{-2}$, and we can take the same $T$ for all $p$. Since $M^{-1}\sum_p\mu_p=\mu$, there are clusters $s_{p,1},\dots,s_{p,2^T}$ of each $p$ such that
+\[
+A_T(x)=\frac1{M2^T}\sum_{p=1}^M\sum_{i=1}^{2^T}\int f_x\,ds_{p,i}\qquad\text{satisfies}\qquad\sup_{x\in S^d}|A_T(x)-\beta|\le M^{-2}.
+\]
+
+\emph{Halving.} Let $1\le t\le T$ and suppose that we have $2^t$ clusters of every $p$. Let $A_t(x)$ be the average of $\int f_x\,ds$ over all these $M2^t$ clusters $s$. We divide the clusters of every $p$ into $S=2^{t-1}$ pairs. Let $h_{p,i}$ be the difference function of the $i$-th pair $(s,s')$ of $p$, and let $\chi_{p,i}$ be the signs of the Sign Lemma. We keep $s$ if $\chi_{p,i}=1$, and $s'$ if $\chi_{p,i}=-1$. In both cases we keep the measure $\frac12(s+s')+\frac12\chi_{p,i}(s-s')$. So the average over the remaining $M2^{t-1}$ clusters is $A_{t-1}=A_t+(M2^t)^{-1}\sum_{p,i}\chi_{p,i}h_{p,i}$, and
+\[
+\sup_{x\in S^d}|A_{t-1}(x)-A_t(x)|\le\frac{C\,D\,(2^{t-1}MD)^{1/2}}{M2^t}\le C\,2^{-t/2}M^{-1/2}D^{3/2}=C\,2^{-t/2}M^{-\kappa} .
+\]
+
+\emph{End.} We do this for $t=T,T-1,\dots,1$. Then one cluster is left for every $p$, and $A_0(x)=N^{-1}\sum_{j\le N}f_x(z_j)$, where $z_1,\dots,z_N$ are the $N=LM$ points of these clusters. Since $\kappa\le\frac54$,
+\[
+\sup_{x\in S^d}|A_0(x)-\beta|\le M^{-2}+\sum_{t\ge1}C\,2^{-t/2}M^{-\kappa}\le C\,M^{-\kappa}=C\,L^\kappa N^{-\kappa} .\qedhere
+\]
+\end{proof}
+
+\section{A second moment estimate}\label{sec:second}
+
+We keep $M$, $D$, the cells $Q_p$ and the points $y_p$, and we fix an integer $S\ge1$. Let
+\[
+\cA=\{1,\dots,M\}\times\{1,\dots,S\},\qquad m=\#\cA=MS,\qquad q=mD=S\,M^{1-1/d}=S\,D^{1-d}\ge1 .
+\]
+For $j=(p,i)\in\cA$ we write $y_j=y_p$, and we call $j$ bad if $p$ is bad. For $J\subset\cA$, $b\ge1$ and $x\in S^d$ let $c_{J,b}(x)$ be the number of all $j\in J$ with $|\langle x,y_j\rangle|\le bD$. We write $C_b$ for constants that depend only on $n$ and $b$. For $y,y'\in S^d$ let $|y\wedge y'|=(1-\langle y,y'\rangle^2)^{1/2}$ be the sine of the angle between $y$ and $y'$. We first note two bounds:
+\begin{gather}
+c_{J,b}(x)\le C_b\,q\qquad(J\subset\cA,\ x\in S^d),\label{eq:band}\\
+\#\{j'\in\cA:|y_j\wedge y_{j'}|\le r\}\le C\,S\,\bigl(1+(r/D)^d\bigr)\qquad(j\in\cA,\ r>0).\label{eq:cap}
+\end{gather}
+Each cell belongs to $S$ elements of $\cA$, so it is enough to count cells. For \eqref{eq:band}, let $|\langle x,y_p\rangle|\le bD$. Then $Q_p$ lies in the band $\{y:|\langle x,y\rangle|\le(b+C_0)D\}$. The density of $\langle x,\cdot\rangle$ with respect to $\mu$ is a multiple of $(1-u^2)^{(d-2)/2}$ and is bounded, because $d\ge2$. So the band has measure at most $C_bD$ and contains at most $C_bMD$ cells. For \eqref{eq:cap}, let $|y_j\wedge y_{j'}|\le r$. Then the distance of $y_{j'}$ to $y_j$ or to $-y_j$ is at most $\sqrt2\,r$, because $2\sin\frac\theta2\le\sqrt2\sin\theta$ for $0\le\theta\le\frac\pi2$. So the cell of $j'$ lies in one of two caps of radius $\sqrt2\,r+C_0D$. Their measure is at most $C(r+D)^d$, and a cell has measure $D^d$.
+
+\begin{lemma}[Two bands]\label{lem:bands}
+For $y,y'\in S^d$ and $w>0$, with $w/0=\infty$,
+\[
+\mu\{x:|\langle x,y\rangle|\le w,\ |\langle x,y'\rangle|\le w\}\le C\,w\,\min\Bigl(1,\frac w{|y\wedge y'|}\Bigr) .
+\]
+\end{lemma}
+
+\begin{proof}
+The bound $Cw$ holds because the density of $\langle\cdot,y\rangle$ is bounded. This is sufficient if $w\ge\frac18|y\wedge y'|$. Let $w<\frac18|y\wedge y'|$. Write $y'=\cos\theta\,y+\sin\theta\,e$ with a unit vector $e\perp y$ and $\sin\theta=|y\wedge y'|$, and put $u=\langle x,y\rangle$ and $v=\langle x,e\rangle$. On the set in question $|u|\le w<\frac18$ and $|v|\sin\theta\le|\langle x,y'\rangle|+|u|\le2w$, so $|v|\le2w/|y\wedge y'|<\frac14$. With respect to $\mu$ the pair $(u,v)$ has the density $\frac{d-1}{2\pi}(1-u^2-v^2)^{(d-3)/2}$ on the open unit disc. This is bounded for $|u|\le\frac18$, $|v|\le\frac14$, also for $d=2$. So the set has measure at most $C\,w\cdot w/|y\wedge y'|$.
+\end{proof}
+
+\begin{lemma}[Second moment]\label{lem:second}
+Let $J\subset\cA$ be non-empty, $K=\#J/m\in(0,1]$ and $b\ge1$. Then
+\[
+\int_{S^d}c_{J,b}(x)^2\,d\mu(x)\le C_b\,q^2K^{2-\frac1d} .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:bands} with $w=bD$ the integral is at most
+\[
+\sum_{j\in J}\sum_{j'\in J}\mu\bigl\{x:|\langle x,y_j\rangle|\le bD,\ |\langle x,y_{j'}\rangle|\le bD\bigr\}\le C_b\,D\sum_{j\in J}\Sigma_j,\qquad\Sigma_j=\sum_{j'\in J}\min\Bigl(1,\frac D{|y_j\wedge y_{j'}|}\Bigr).
+\]
+We claim that $\Sigma_j\le C\,q\,K^{1-1/d}$ for all $j\in J$. As $\#J=Km$ and $mD=q$, this proves the lemma.
+
+If $K^{1/d}\le D$, then $\Sigma_j\le\#J=Km=Kq/D\le q\,K^{1-1/d}$. Let $K^{1/d}>D$, and let $a\ge1$ be the integer with $2^{a-1}D<K^{1/d}\le2^aD$. By \eqref{eq:cap} the $j'$ with $|y_j\wedge y_{j'}|\le D$ contribute at most $CS$ to $\Sigma_j$, and for $1\le l\le a$ those with $2^{l-1}D<|y_j\wedge y_{j'}|\le2^lD$ contribute at most $CS\,2^{ld}\,2^{1-l}$. Since $d\ge2$, the sum of these bounds is at most a constant times the last one, that is, at most
+\[
+CS\,2^{a(d-1)}\le CS\,(K^{1/d}/D)^{d-1}=C\,q\,K^{1-1/d} .
+\]
+The remaining $j'$ satisfy $|y_j\wedge y_{j'}|>2^aD\ge K^{1/d}$, and there are at most $Km$ of them. They contribute at most $Km\,D\,K^{-1/d}=q\,K^{1-1/d}$.
+\end{proof}
+
+For $\ell=0,1,2,\dots$ let $\cN_\ell$ be a maximal subset of $S^d$ whose points have mutual distances at least $2^{-\ell}D$. Then every point of $S^d$ has distance less than $2^{-\ell}D$ from $\cN_\ell$. The open caps of radius $2^{-\ell-1}D$ about the points of $\cN_\ell$ are disjoint and have measure at least $C^{-1}2^{-\ell d}M^{-1}$. Hence
+\begin{equation}\label{eq:nets}
+\#\cN_\ell\le C\,2^{\ell d}M .
+\end{equation}
+
+\begin{lemma}\label{lem:over}
+Let $J$, $K$ and $b$ be as in Lemma~\textup{\ref{lem:second}}, let $\tau>0$ and $\ell\ge0$. Then
+\[
+\#\{x\in\cN_\ell:c_{J,b}(x)>\tau q\}\le C_b\,2^{\ell d}M\,K^{3/2}\tau^{-2} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x$ be such a point and $|x'-x|<2^{-\ell-1}D$. Then $|\langle x',y_j\rangle|\le|\langle x,y_j\rangle|+D$ for all $j$, so $c_{J,b+1}(x')\ge c_{J,b}(x)>\tau q$. The caps of radius $2^{-\ell-1}D$ about the points $x$ are disjoint. Therefore the number in question is at most $C\,2^{\ell d}M\,\mu\{c_{J,b+1}>\tau q\}$. By Lemma~\ref{lem:second} and Chebyshev's inequality this measure is at most $C_bK^{2-1/d}\tau^{-2}$, and $K^{2-1/d}\le K^{3/2}$.
+\end{proof}
+
+\section{Proof of the Sign Lemma}\label{sec:sign}
+
+Let $h_j$, $j\in\cA$, be the difference functions in the Sign Lemma. We fix $b=C_0+1$ and write $c_J=c_{J,b}$. For $J\subset\cA$ let $e_J$ be the number of bad $j\in J$. If $\#J=Km$, then by \eqref{eq:cells}
+\begin{equation}\label{eq:bad}
+e_J\le\min(Km,\,C_1mD^2)\le C\,K^{1/2}mD=C\,K^{1/2}q .
+\end{equation}
+For $\ell\ge1$ and $x\in\cN_\ell$ choose a point $\pi_\ell(x)\in\cN_{\ell-1}$ with $|x-\pi_\ell(x)|\le2^{1-\ell}D$. We define vectors $v_{\ell,x}\in\R^\cA$ for $x\in\cN_\ell$ by $v_{0,x}(j)=h_j(x)$ and $v_{\ell,x}(j)=h_j(x)-h_j(\pi_\ell(x))$ for $\ell\ge1$. For every $J\subset\cA$ the restriction of $v_{\ell,x}$ to $J$ satisfies
+\begin{equation}\label{eq:rows}
+\Bigl(\sum_{j\in J}v_{\ell,x}(j)^2\Bigr)^{1/2}\le C\,2^{-\ell}D\,\bigl(c_J(x)+e_J\bigr)^{1/2} .
+\end{equation}
+Indeed, all coordinates are at most $C\,2^{-\ell}D$ in modulus, by Lemma~\ref{lem:h}(a) for $\ell=0$ and by Lemma~\ref{lem:h}(b) for $\ell\ge1$. If $j$ is good and $|\langle x,y_j\rangle|>(C_0+1)D$, then for $\ell\ge1$ also $|\langle\pi_\ell(x),y_j\rangle|>C_0D$, and Lemma~\ref{lem:h}(c) gives $v_{\ell,x}(j)=0$.
+
+\begin{lemma}[One stage]\label{lem:stage}
+Let $\gamma=\frac1{8(d+1)}$, let $J\subset\cA$ be non-empty, $K=\#J/m$, $\xi\in[-1,1]^J$, and let $\Lambda\ge0$ be an integer. There is $\xi'\in[-1,1]^J$ with $|\xi'_j|=1$ for at least $\#J/2$ of the $j\in J$ and
+\[
+\Bigl|\sum_{j\in J}(\xi'_j-\xi_j)h_j(x)\Bigr|\le C\,K^\gamma D\,q^{1/2}\qquad\text{for all }x\in\cN_\Lambda .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Thresholds.} We apply Corollary~\ref{cor:LM} in $\R^J$, with the starting point $\xi$, to the restrictions to $J$ of all vectors $v_{\ell,x}$ with $0\le\ell\le\Lambda$ and $x\in\cN_\ell$. Put $\tau_\ell=C_2K^{1/4}2^{\ell(d+1)/2}$. If $c_J(x)>\tau_\ell q$, then $v_{\ell,x}$ gets the threshold $0$ and contributes $1$ to the sum in Lemma~\ref{lem:LM}. By Lemma~\ref{lem:over} the number of these vectors is at most
+\[
+\sum_{\ell\ge0}C\,2^{\ell d}M\,K^{3/2}\tau_\ell^{-2}=\frac C{C_2^2}\,KM\sum_{\ell\ge0}2^{-\ell}\le\frac{KM}{32}\le\frac{\#J}{32},
+\]
+if $C_2$ is large enough. If $c_J(x)\le\tau_\ell q$, then $v_{\ell,x}$ gets the threshold
+\[
+t_\ell=4\Bigl(\log\frac{C_3}K+\ell(d+1)\log2\Bigr)^{1/2},\qquad\text{so that}\qquad\exp(-t_\ell^2/16)=\frac K{C_3}\,2^{-\ell(d+1)} .
+\]
+By \eqref{eq:nets} the sum of these exponentials is at most $\sum_\ell C\,2^{\ell d}M\,(K/C_3)\,2^{-\ell(d+1)}\le KM/32\le\#J/32$, if $C_3$ is large enough. So the hypothesis of Corollary~\ref{cor:LM} is satisfied, and we obtain a vector $\xi'\in[-1,1]^J$ with $|\xi'_j|=1$ for at least $\#J/2$ elements $j\in J$.
+
+\emph{Error for one vector.} If $v_{\ell,x}$ has the threshold $0$, then $\sum_{j\in J}(\xi'_j-\xi_j)v_{\ell,x}(j)=0$. Suppose that $c_J(x)\le\tau_\ell q$. By \eqref{eq:band} we have $c_J(x)\le C\min(1,\tau_\ell)\,q$. Since $\min(1,\tau)^{1/2}\le\tau^{1/(d+1)}$ for $\tau>0$, this gives $c_J(x)^{1/2}\le C\,K^{2\gamma}2^{\ell/2}q^{1/2}$. By \eqref{eq:bad} also $e_J^{1/2}\le C\,K^{1/4}q^{1/2}\le C\,K^{2\gamma}q^{1/2}$. By \eqref{eq:rows},
+\[
+\Bigl|\sum_{j\in J}(\xi'_j-\xi_j)v_{\ell,x}(j)\Bigr|\le t_\ell\cdot C\,2^{-\ell}D\,\bigl(c_J(x)+e_J\bigr)^{1/2}\le C\Bigl(1+\log\frac1K\Bigr)^{1/2}(1+\ell)^{1/2}\,2^{-\ell/2}K^{2\gamma}D\,q^{1/2} .
+\]
+
+\emph{Sum over the levels.} For $x\in\cN_\Lambda$ put $x_\Lambda=x$ and $x_{\ell-1}=\pi_\ell(x_\ell)$ for $\ell=\Lambda,\dots,1$. Then $h_j(x)=\sum_{\ell=0}^\Lambda v_{\ell,x_\ell}(j)$ for all $j$. We add up the bounds for the vectors $v_{\ell,x_\ell}$. The series $\sum(1+\ell)^{1/2}2^{-\ell/2}$ converges, and $(1+\log\frac1K)^{1/2}K^\gamma\le C$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the Sign Lemma]
+Choose an integer $\Lambda\ge0$ with $2^\Lambda\ge m$. Let $\xi^{(0)}=0\in[-1,1]^\cA$. Given $\xi^{(k)}\in[-1,1]^\cA$, let $J_k=\{j:|\xi^{(k)}_j|<1\}$ and $K_k=\#J_k/m$. If $J_k\ne\emptyset$, we apply Lemma~\ref{lem:stage} to $J_k$ and to the restriction of $\xi^{(k)}$ to $J_k$. This changes only the coordinates in $J_k$ and gives $\xi^{(k+1)}$. Then $\#J_{k+1}\le\frac12\#J_k$, so $K_k\le2^{-k}$, and after finitely many stages $J_k$ is empty. All coordinates of the last vector $\chi$ are $\pm1$. For $x\in\cN_\Lambda$,
+\[
+\Bigl|\sum_{j\in\cA}\chi_jh_j(x)\Bigr|\le\sum_{k\ge0}C\,2^{-\gamma k}D\,q^{1/2}\le C\,D\,q^{1/2} .
+\]
+For any $x\in S^d$ there is $x'\in\cN_\Lambda$ with $|x-x'|\le2^{-\Lambda}D\le D/m$. By Lemma~\ref{lem:h}(b) the sum changes by at most $2D\le2D\,q^{1/2}$ if $x$ is replaced by $x'$. Since $q=SMD$, this proves the Sign Lemma, and with it Theorems~\ref{thm:dual} and~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}[A variant without Lemmas~\ref{lem:cells} and~\ref{lem:bary}]\label{rem:variant}
+The blind reconstruction mentioned at the end of this paper uses other cells and clusters. Project the $2(d+1)$ facets of the cube $[-1,1]^{d+1}$ radially to $S^d$. Each image is also the image of $[0,1]^d$ under a $C^\infty$ map that carries the Lebesgue measure to a multiple of $\mu$. Divide $[0,1]^d$ into $R^d$ equal cubes, and put $D=1/R$. The cells are the images of these small cubes, and a cluster consists of the images of two points that are symmetric about the centre of a small cube. The barycentre of a cluster is not exact now, but its error is at most $CD^2$ by Taylor's formula. In \eqref{eq:rows} this replaces $e_J$ by $D^2\,\#J=KDq\le Kq$. The rest of the proof does not change. It gives $N=4(d+1)R^d$ points for every $R\ge1$, without the use of \cite{BL93}.
+\end{remark}
+
+\section{\texorpdfstring{General zonoids in $\R^3$: proof of Proposition~\ref{prop:zonoids}}{General zonoids in R3: proof of Proposition 2}}\label{sec:general}
+
+Let $\theta=2^{1/6}$, let $y_1,\dots,y_6\in S^2$ be pairwise non-parallel, and let
+\[
+Z=\sum_{i=1}^6a_i[-y_i,y_i],\qquad a_i=\theta^i\quad(1\le i\le5),\qquad a_6=1 .
+\]
+We first prove two standard facts, on simultaneous approximation and on the cosine transform.
+
+\begin{lemma}\label{lem:dio}
+For all integers $m_1,\dots,m_5$ and $m_6\ge1$ we have $\displaystyle\max_{1\le i\le5}|m_6\theta^i-m_i|\ge\tfrac1{10}(17m_6)^{-1/5}$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta$ be the maximum. We may assume that $\delta\le\frac12$, since otherwise the claim is clear. Put $\omega=2m_6+\sum_{i=1}^5m_i\theta^{6-i}$. By Eisenstein's criterion $X^6-2$ is irreducible over $\Q$. So $1,\theta,\dots,\theta^5$ are linearly independent over $\Q$, and $\omega\ne0$. Hence the norm of the algebraic integer $\omega$ is a non-zero integer. It is the product of the six numbers $\omega_\zeta=2m_6+\sum_{i=1}^5m_i(\zeta\theta)^{6-i}$, where $\zeta^6=1$. Write $m_i=m_6\theta^i-\delta_i$ with $|\delta_i|\le\delta$. Since $\theta^6=2$ and $\zeta^6=1$,
+\[
+\omega_\zeta=2m_6\sum_{i=0}^5\zeta^{-i}-\sum_{i=1}^5\delta_i(\zeta\theta)^{6-i} .
+\]
+The modulus of the second sum is at most $10\delta$, because $\theta^k<2$ for $k\le5$. For $\zeta\ne1$ the first sum is $0$, so $|\omega_\zeta|\le10\delta$. For $\zeta=1$ we get $|\omega_1|\le12m_6+10\delta\le17m_6$. Therefore $1\le17m_6(10\delta)^5$.
+\end{proof}
+
+\begin{lemma}\label{lem:cosine}
+For every even $C^\infty$ function $g$ on $S^2$ there is a continuous function $G$ on $S^2$ such that $g(y)=\int_{S^2}|\langle x,y\rangle|\,G(x)\,d\mu(x)$ for all $y\in S^2$.
+\end{lemma}
+
+\begin{proof}
+Let $P_k$ be the Legendre polynomials. If $Y$ is a spherical harmonic of even degree $k$, then by the Funk--Hecke formula $\int|\langle x,y\rangle|\,Y(x)\,d\mu(x)=\lambda_kY(y)$ with $\lambda_k=\int_0^1tP_k(t)\,dt$. Here $\lambda_0=\frac12$. For $k\ge2$ we multiply Legendre's equation $((1-t^2)P_k')'=-k(k+1)P_k$ by $t$, integrate over $[0,1]$ and integrate by parts twice. This gives
+\[
+\lambda_k=\frac{-P_k(0)}{(k-1)(k+2)},\qquad|P_k(0)|=2^{-k}\binom k{k/2}\ge(2k)^{-1/2},
+\]
+so $|\lambda_k|^{-1}\le Ck^{5/2}$. Let $g=\sum_kg_k$ be the expansion of $g$ into spherical harmonics $g_k$ of degree $k$. Only even $k$ occur, and $\max|g_k|$ decreases faster than every power of $k$, because $g$ is smooth. So the series $G=\sum_k\lambda_k^{-1}g_k$ converges uniformly, and $G$ has the required property.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:zonoids}]
+In this proof $B$ and $c$ are positive constants that depend only on $y_1,\dots,y_6$. Let $P=\sum_{j=1}^N(w_j+[-\lambda z_j,\lambda z_j])$ be a sum of $N$ segments of equal length $2\lambda$, with $z_j\in S^2$ and $w_j\in\R^3$, and let $E$ be the Hausdorff distance of $P$ and $Z$. Then the support functions of $P$ and $Z$ differ by at most $E$ on $S^2$. The support function of $Z$ is $\sum_ia_i|\langle x,y_i\rangle|$, and the mean of the values of the support function of $P$ at $x$ and $-x$ is $\lambda\sum_j|\langle x,z_j\rangle|$. So the function $F(x)=\sum_ia_i|\langle x,y_i\rangle|-\lambda\sum_j|\langle x,z_j\rangle|$ satisfies $|F|\le E$ on $S^2$. Let $g$ be an even $C^\infty$ function on $S^2$, and let $G$ be the function of Lemma~\ref{lem:cosine}. We integrate $FG$ with respect to $\mu$ and get
+\begin{equation}\label{eq:test}
+\Bigl|\sum_{i=1}^6a_ig(y_i)-\lambda\sum_{j=1}^Ng(z_j)\Bigr|\le C_g\,E,\qquad C_g=\int_{S^2}|G|\,d\mu .
+\end{equation}
+
+\emph{Test functions.} Choose disjoint open sets $U_1,\dots,U_6\subset S^2$ with $U_i=-U_i$ and $y_i\in U_i$, and open sets $V_i=-V_i$ with $y_i\in V_i$ and $\overline{V_i}\subset U_i$. For $1\le i\le6$ let $g_i$ be an even $C^\infty$ function with values in $[0,1]$ that is $1$ on $V_i$ and $0$ outside $U_i$. Let $g_0$ be an even $C^\infty$ function with values in $[0,1]$ that is $0$ at the points $\pm y_1,\dots,\pm y_6$ and $1$ outside $V_1\cup\dots\cup V_6$. Let $B$ be the largest of the constants $C_g$ for $g=1,g_0,g_1,\dots,g_6$, and put $a=\sum_ia_i$. By \eqref{eq:test},
+\[
+|a-\lambda N|\le BE,\qquad\lambda\sum_{j=1}^Ng_0(z_j)\le BE,\qquad\Bigl|a_i-\lambda\sum_{j=1}^Ng_i(z_j)\Bigr|\le BE\quad(1\le i\le6).
+\]
+
+\emph{Counting.} If $E\ge a/(2BN)$, then $E\ge cN^{-1}\ge cN^{-6/5}$, and we are done. Suppose that $E<a/(2BN)$. Then $BE<\frac a2$, so the first inequality gives $\lambda N>\frac a2$, that is, $\lambda>a/(2N)>BE$. Now the second inequality shows that no $z_j$ lies outside $V_1\cup\dots\cup V_6$. Let $m_i$ be the number of $j$ with $z_j\in V_i$. Then $\sum_jg_i(z_j)=m_i$, and the third inequality becomes
+\[
+|a_i-\lambda m_i|\le BE\qquad(1\le i\le6).
+\]
+If $m_6=0$, then $E\ge1/B$, and we are done. Let $m_6\ge1$. Since $a_6=1$, we have for $1\le i\le5$
+\[
+|m_6\theta^i-m_i|\le m_6\,|a_i-\lambda m_i|+m_i\,|\lambda m_6-a_6|\le(m_6+m_i)\,BE\le NBE .
+\]
+By Lemma~\ref{lem:dio} the left-hand side is at least $\frac1{10}(17m_6)^{-1/5}\ge\frac1{10}(17N)^{-1/5}$ for some $i\le5$. Hence $E\ge cN^{-6/5}$.
+\end{proof}
+
+\begin{remark}\label{rem:k}
+With $k\ge2$ segments, $\theta=2^{1/k}$, $a_i=\theta^i$ for $i<k$ and $a_k=1$, the same proof gives the lower bound $c\,N^{-k/(k-1)}$; six is the smallest $k$ with $k/(k-1)<\frac54$. So for no $\delta>0$ do segments of equal length give the rate $N^{-1-\delta}$ for all zonoids in $\R^3$.
+\end{remark}
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. It passed a hostile audit and a blind reconstruction by separate AI agents (December 2026). It has not been refereed by a human. The audit covers Theorem~\ref{thm:main} and Proposition~\ref{prop:zonoids}, the blind reconstruction covers Theorem~\ref{thm:main}. The explicit lengths in Section~\ref{sec:general}, Remarks~\ref{rem:variant} and~\ref{rem:k} and a few simplifications were added after the audit. They were checked by the AI agent that wrote this paper and by one more AI reader, not by the auditor.
+
+\begin{thebibliography}{99}
+
+\bibitem[BL93]{BL93} J.~Bourgain and J.~Lindenstrauss, \emph{Approximating the ball by a Minkowski sum of segments with equal length}, Discrete Comput. Geom. \textbf{9} (1993), 131--144.
+
+\bibitem[BLM89]{BLM89} J.~Bourgain, J.~Lindenstrauss and V.~Milman, \emph{Approximation of zonoids by zonotopes}, Acta Math. \textbf{162} (1989), 73--141.
+
+\bibitem[DK26]{DK26} F.~Dai and E.~Kosov, \emph{Linear-size simultaneous equal-weight sampling discretization in $L_p$ for $0<p\le2$}, arXiv:2612.13781v1, December 2026, preprint, not refereed.
+
+\bibitem[Er26]{Er26} L.~Eriksson, \emph{Sharp approximation of Euclidean balls by equal-length segments in dimensions three and four}, AIRR record ARR-2026-6KNZRVKT3Z8TM96W, version~1, 17 December 2026, AI-developed, not refereed.
+
+\bibitem[Li26]{Li26} Y.~Li, \emph{Optimal embeddings of constant-dimensional subspaces of $L^p$ into $\ell_p^N$}, arXiv:2607.11747v5, August 2026, preprint, not refereed.
+
+\bibitem[LM15]{LM15} S.~Lovett and R.~Meka, \emph{Constructive discrepancy minimization by walking on the edges}, SIAM J. Comput. \textbf{44} (2015), no.~5, 1573--1582; arXiv:1203.5747.
+
+\bibitem[Ma96]{Ma96} J.~Matou\v{s}ek, \emph{Improved upper bounds for approximation by zonotopes}, Acta Math. \textbf{177} (1996), 55--73.
+
+\bibitem[Si25]{Si25} J.~W.~Siegel, \emph{Optimal approximation of zonoids and uniform approximation by shallow neural networks}, Constr. Approx. \textbf{62} (2025), no.~2, 441--469; arXiv:2307.15285.
+
+\bibitem[Wa93]{Wa93} G.~Wagner, \emph{On a new method for constructing good point sets on spheres}, Discrete Comput. Geom. \textbf{9} (1993), 111--129.
+
+\end{thebibliography}
+
+\end{document}
