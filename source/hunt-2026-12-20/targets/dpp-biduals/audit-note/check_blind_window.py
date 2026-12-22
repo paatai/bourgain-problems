@@ -158,6 +158,7 @@ def part2(cycles, K, amp):
                 elif stage == 2: z0 = 3 + 3 * min(1, 2 - 2 * r0); z1 = 3 + 3 * min(1, 2 - 2 * r1); M = 3 * (1 - def_r) - 3
                 else:            z0 = 3 * min(1, 2 - 2 * r0); z1 = 3 * min(1, 2 - 2 * r1); M = -3 * (1 - def_r)
                 Z = (z0 + z1) / 2
+                unew = u
                 for it in range(2):
                     um1 = u if it == 0 else (u + unew) / 2
                     kap = 1 + amp + dchi(um1) * phi(Z) * M

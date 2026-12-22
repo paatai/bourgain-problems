@@ -1,0 +1,8 @@
+Part 1: random J'; error of (q2) at the end for k in the last block (x_k = 1), the block before (x_k = 0), an old block (x_k = 0)
+eta = 0.3      300 turnovers, R(S) =    75: bad turnovers per J' =  4.14; P(|u(S)| > 0.05) = 0.0656; errors 0.0179 0.0090 0.0000 (+- 0.0008); max|u| = 4.87, max|G| = 7.34; control without clock: P(|u(S)| > 0.5) = 0.380
+eta = 0.1     3000 turnovers, R(S) =   750: bad turnovers per J' =  1.87; P(|u(S)| > 0.05) = 0.0024; errors 0.0015 0.0011 0.0000 (+- 0.0002); max|u| = 3.78, max|G| = 6.45; control without clock: P(|u(S)| > 0.5) = 0.142
+eta = 0.05   20000 turnovers, R(S) =  5000: bad turnovers per J' =  1.65; P(|u(S)| > 0.05) = 0.0004; errors 0.0003 0.0006 0.0000 (+- 0.0002); max|u| = 4.35, max|G| = 6.53; control without clock: P(|u(S)| > 0.5) = 0.107
+Part 2: adversarial J (every crossing of [2,3] pushes the offset in the same direction, R = 0)
+Psi = 0.0: after 400 cycles max|u| = 25.970 (bound 26), max|G| = 25.970 (bound 55), min kap = 0.915
+Psi = 0.9: after 400 cycles max|u| = 25.942 (bound 26), max|G| = 49.289 (bound 55), min kap = 1.815
+ALL CHECKS PASSED (96 s)
