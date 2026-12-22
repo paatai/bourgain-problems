@@ -1,0 +1,18 @@
+(1) Lemma 36 on random finite sets Pi in [1,2] with 7 points, random functions (also very rough ones)
+  p = 1: (a) ratio <= 0.888, (b) ratio <= 0.824, (c) ratio <= 0.999, (d) ratio <= 0.333   (claims: all <= 1)
+  p = 2: (a) ratio <= 0.645, (b) ratio <= 0.153, (c) ratio <= 0.999, (d) ratio <= 0.327   (claims: all <= 1)
+  p = 3: (a) ratio <= 0.575, (b) ratio <= 0.064, (c) ratio <= 1.000, (d) ratio <= 0.286   (claims: all <= 1)
+  p = 4: (a) ratio <= 0.507, (b) ratio <= 0.021, (c) ratio <= 0.997, (d) ratio <= 0.250   (claims: all <= 1)
+(2) Lemma 23': B = B0 + diag(D(tau)), n = 6, D_a = del * random polynomial/sine functions of tau; remainders divided by del^2 (should stay bounded)
+   smallest gap of B0: 0.031
+   p = 2, del = |D|^* = 3.2e-01: |mu-mu0-sum eta0^2 D|^*/del^2 = 3.53, |eta-eta0|^*/del = 19.63
+   p = 2, del = |D|^* = 9.5e-02: |mu-mu0-sum eta0^2 D|^*/del^2 = 1.93, |eta-eta0|^*/del = 9.55
+   p = 2, del = |D|^* = 3.2e-02: |mu-mu0-sum eta0^2 D|^*/del^2 = 2.53, |eta-eta0|^*/del = 9.85
+   p = 2, del = |D|^* = 9.5e-03: |mu-mu0-sum eta0^2 D|^*/del^2 = 2.73, |eta-eta0|^*/del = 10.39
+   p = 3, del = |D|^* = 4.1e-01: |mu-mu0-sum eta0^2 D|^*/del^2 = 2.77, |eta-eta0|^*/del = 30.16
+   p = 3, del = |D|^* = 1.2e-01: |mu-mu0-sum eta0^2 D|^*/del^2 = 2.86, |eta-eta0|^*/del = 17.75
+   p = 3, del = |D|^* = 4.1e-02: |mu-mu0-sum eta0^2 D|^*/del^2 = 2.87, |eta-eta0|^*/del = 10.22
+   p = 3, del = |D|^* = 1.2e-02: |mu-mu0-sum eta0^2 D|^*/del^2 = 3.17, |eta-eta0|^*/del = 10.88
+(4) (13.6): random monomials of K_new at a site x in a ring with ell = 40, R = 400: maximal value of (sp + g - 4 Sig) and of sp + g - 2 Sig
+   without shell modes, or with h(x) = 0: max(sp+g-4Sig) = -2.37e-03, max(sp+g-2Sig) = -4.40e-03 (claim: <= 0); with inner shell modes and h(x) > 0: max(sp+g-4Sig) = 119.9 <= 3 ell = 120 << R/2 = 200
+(5) Lemma 37: random pairs of monomials with a common value of h: max of sp(union) - sp(M) - sp(M'): 7.1e-15 (claim: <= 0)

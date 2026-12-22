@@ -286,3 +286,7 @@ Old: `The idea to excite more and more modes with rapidly decreasing amplitudes 
 New: `The idea to excite more and more modes with rapidly decreasing amplitudes was used before by Bourgain himself (Geom. Funct. Anal. 6 (1996) 201--230, second part: almost-periodic solutions of a nonlinear wave equation on an interval, for a typical potential and with a full set of frequencies) and by P\"oschel (2002).`
 
 *Companion papers* (Theorem D, and amplitudes as parameters): exact places and texts in `audit5b/NOTES-PAPER-D.md`, B1.
+
+## 10. Addendum (18:48 UTC): version of 17:36 UTC (sha256 6aed3b766d1cb784..., 27 pages)
+
+Word-by-word comparison with 8cf1a131: only the credit to Bourgain 1996 is new (two paragraphs of Section 1.3 and the entry [Bo96]; F27 with small changes of the wording by the writer). The new sentences agree with the summary and Section 6 of the preprint and with [BW08, p. 7]. No other change. It compiles without a warning, and the PDF in `papers/` has the same text. No new remarks; the verdict of Section 8 stands.

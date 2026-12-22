@@ -1,0 +1,58 @@
+% MESSAGE 29. LaTeX of Section 13, Part 4 (of 5): proof of Lemma lem:gopening; the KAM steps; end of (E_m) => (E_{m+1}). It starts directly after \end{lem} of Part 3. (Part 5 follows in a few minutes.)
+
+\begin{proof}
+\emph{Monomials.} Let $M=\mathrm{coef}\cdot e^{ik\cdot\theta}y^lq^\alpha\bar q^\beta$ $(l\in\mathbb N^{S_m})$ be a non-constant monomial of a function of $\theta_i,y_i$ $(i\in S_m)$ and $q_n^\pm$ $(n\in\mathcal W_{m+1})$, let $\mathsf n$ be the number of its factors $q_c^\pm$ with $c\in S^{(m+1)}$, $j$ the number of its factors $q_a^\pm$ with $a\in\mathrm{out}_{m+1}$, and $D=2|l|+\mathsf n+j$ its degree. As in the proof of Lemma~\ref{lem:opening} let $b(M):=|\mathrm{coef}|^*\exp(\sum_is_i'|k_i|)\,r_f^{D-2}$, and let $\mathrm{om}_w(M)$ be the maximum of all quotients of the product of the weights of at most two of the factors $q_a^\pm$ and the product of the weights of the remaining factors $q_a^\pm$. By the definition of the norms we have for the monomials $M$ of $K^f$
+\[
+\sum_Mb(M)\,e^{\nu\operatorname{sp}(M)}\,\mathrm{om}_w(M)\le R_{m+2}^C|K^f|^{\mathrm{sp}}_{s',r_f,w}\le R_{m+2}^C .
+\]
+As $|(\rho\tau_c)^{1/2-i}|^*\le C(1+i)^p\rho^{1/2-i}$, the norms $\|\cdot\|_{s^{(m+1)},r,w}$, $r\le\rho$, of $q_c^\pm$, $\partial q_c^\pm/\partial\theta_c$ and $\rho\,\partial q_c^\pm/\partial y_c$ (after $\mathrm{Op}$) are at most $q_*:=C\rho^{0.4}$, and $q_*/r_f\le\rho^{0.39}$. So, as in \eqref{eq:Mhat}, for $\hat M:=M\circ\mathrm{Op}$ and $r\le\rho$
+\begin{equation}\label{eq:gMhat}
+|\hat M|_{r,w}\le R_{m+2}^CD^2(q_*/r_f)^{\mathsf n}(r/r_f)^{2|l|+j-2}\,b(M)\,\mathrm{om}_w(M).
+\end{equation}
+We divide the monomials $M$ of $K^f$ into the classes
+\begin{itemize}
+\item[(A)] $|l|\ge2$; \quad (B) $|l|\le1$, $j\ge2p+2$;
+\item[(C)] $|l|\le1$, $j\le2p+1$, an inactive variable occurs;
+\item[(D)] $|l|\le1$, $j\le2p+1$, only active variables, $k=0$ and $\alpha=\beta$;
+\item[(E)] $|l|\le1$, $j\le2p+1$, only active variables, $(k,\alpha-\beta)\ne(0,0)$.
+\end{itemize}
+
+(A), (B): Here $2|l|+j\ge4$. So the $\hat M$ have only terms of degree $\ge4$, and the norm of their sum is $\le R_{m+2}^C(r/r_f)^2$ for $r\le\rho$.
+
+(C): By Proposition~\ref{prop:gnf}(b) $D\ge2p+2$; so $|l|=1$ or $\mathsf n\ge1$, and $M$ contains some $y_l$ or some $q_c^\pm$ with $c\in S^{(m+1)}$. For these variables $h=0$, while $h\ge\ell_{m+1}/2$ for the inactive variable. So $\operatorname{sp}(M)\ge\ell_{m+1}/2$, and for $r_{m+1}\le r\le\rho$ the norm of the sum of the $\hat M$ is $\le R_{m+2}^C(r_f/r)^2e^{-\nu\ell_{m+1}/2}\le e^{-\nu\ell_{m+1}/4}$.
+
+(E): By Proposition~\ref{prop:gnf}(b) $D\ge2J+3$; so $\mathsf n\ge2J-2p=10M-2p$, and the norm of the sum of the $\hat M$ is $\le(r_f/r)^2\rho^{0.38(10M-2p)}\le(r_f/r)^2\rho^{3.7M}$. This is $\le\rho^{M+60}$ for $r=r_{m+1}$ and $\le\rho^{3M}$ for $r=\rho$. The same two bounds hold for $P^{\mathrm{sm},1}\circ\mathrm{Op}$, whose norm is $\le R_{m+2}^C(r_f/r)^2\rho^{4M-1}$ by \eqref{eq:gMhat}. Similarly $P^{\mathrm e,2}:=P^{\mathrm e,1}\circ\mathrm{Op}$ satisfies $|P^{\mathrm e,2}|_{\rho,1}\le R_{m+2}^C\rho^{-2}e^{-1.5\nu\ell_{m+1}}\le e^{-\nu\ell_{m+1}}$.
+
+(D): The sum of these monomials is a function $Z(y,I)$ of $y_l$ $(l\in S_m)$, $I_c$ $(c\in S^{(m+1)})$ and $I_a$ (active $a\in\mathrm{out}_{m+1}$), of degree $\le1$ in $y$. We insert $I_c=\rho\tau_c+y_c$, $I_a=|z_a|^2$ and expand at $y=0$, $I=I^0:=((\rho\tau_c)_c,0)$. The terms of order $\ge2$ in $(y_l,y_c,|z_a|^2)$ have degree $\ge4$, and the norm of their sum is $\le R_{m+2}^C(r/r_f)^2$ for $r\le\rho$. The terms of order $\le1$ are $\mathrm{const}+\sum_nd_ny_n+\sum_ad_a|z_a|^2$, where $d_n$ is the value of $\partial Z/\partial y_n$ or $\partial Z/\partial I_n$ at $(0,I^0)$.
+
+\emph{(a)} $P^\circ$ is the sum of the functions which belong to (A), (B), (C), (E), of the terms of order $\ge2$ in (D), and of $P^{\mathrm{sm},1}\circ\mathrm{Op}$. The contributions of (A), (B), (D) have only terms of degree $\ge4$ and are $\le\rho^{1.95}$ for $r=\rho$. The other ones are $\le3\rho^{M+60}$ for $r=r_{m+1}$ and $\le3\rho^{3M}$ for $r=\rho$.
+
+\emph{(c)} $d_n$ is a sum of terms $\mathrm{coef}\cdot(\rho\tau)^\gamma$, $\gamma\in\mathbb N^{S^{(m+1)}}$, whose coefficients do not depend on the $\tau_c$, $c\in S^{(m+1)}$. By Lemma~\ref{lem:dd}(c) the terms with $|\gamma|=i$ contribute at most $R_{m+2}^C(3\rho/r_f^2)^i$ to $|d_n|^*$. Here $i\ge1$, since $K^f$ has only terms of degree $\ge3$, and $i\ge p$ if $n\in\mathrm{out}_{m+1}$, by Proposition~\ref{prop:gnf}(b). This gives the bounds for $|d_n|^*$, because $r_f^{-2p}\le\rho^{-0.001}$. The terms with $|\gamma|\le p$, $\gamma\ne pe_{n_0}$, are polynomials of degree $<p$ in $\tau_{n_0}$; so $\Delta^p$ annihilates them. The term with $\gamma=pe_{n_0}$ is $C_{nn_0}(\rho\tau_{n_0})^p$ and contributes $\rho^pC_{nn_0}$. The terms with $|\gamma|\ge p+1$ contribute at most $R_{m+2}^C(3\rho/r_f^2)^{p+1}\le\rho^{p+0.9}$.
+
+\emph{(b)} (c1): The monomials of $P^\circ$ of a degree in $[3,2p+1]$ with $|l|\le1$, $l\in\mathbb N^{S_{m+1}}$, come from (D), and then they have the form required for $Z_D$, or from (C), (E) and $P^{\mathrm{sm},1}\circ\mathrm{Op}$; the norm of the latter is $\le3\rho^{3M}\le\rho^{2M}$ for $r=\rho$.
+
+(c2): Let $k=0$, $|l|=1$ and let the degree be $2p+2$. From (A), (B) there is no contribution; (C), (E) and $P^{\mathrm{sm},1}\circ\mathrm{Op}$ contribute coefficients $\le\rho^{2M-2p}$. From (D) we get the terms $y_n\prod_a|z_a|^{2\gamma_a}$, $|\gamma|=p$, with active $a$. If $n\in S_m$, the coefficient is the one of $y_nI^\gamma$ in $K^f$, which is $0$ by the last statement of Proposition~\ref{prop:gnf}(e), up to $O(R_{m+2}^C\rho r_f^{-2p-2})=O(\rho^{0.9})$; and $\psi_n=0$ on $B_{m+1}$. If $n\in S^{(m+1)}$, it is the coefficient of $I_nI^\gamma$ in $K^f$ up to $O(\rho^{0.9})$. By the same statement the former is the coefficient of $\prod_a|z_a|^{2\gamma_a}$ in $\lambda(p+1)\sum_{x\in B_{m+1}}\psi^D_n(x)^2|v_x|^{2p}$, where now $v_x=\sum_{a\in\mathrm{out}_{m+1}}\psi_a(x)z_a$. Here we may replace $\psi_n^D$ by $\psi_n$. For $n\in\mathcal N_{m+1}$ they are equal. For $n\in\mathcal Y^*_{m+1}$ and $a\in\mathrm{out}_{m+1}$ the products $\psi_n^D\psi_a$ and $\psi_n\psi_a$ are $\le e^{-\nu\ell_{m+1}}$ on $B_{m+1}$: the first factor is small if $\operatorname{dist}(x,\Lambda_m)\ge2\ell_{m+1}$, the second one otherwise. The remaining monomials of $\lambda(p+1)y_n\sum_x\psi_n(x)^2|v_x|^{2p}$ belong to $\mathcal A_1$, or they contain an inactive variable and have coefficients $\le e^{-\nu\ell_{m+1}/2}$ by \eqref{eq:Tp} for the stage $m+1$.
+
+(c3): Let $k=0$, $l=0$ and let the degree be $2p+2$. Now (A), (C), (D), (E) do not contribute, and $P^{\mathrm{sm},1}\circ\mathrm{Op}$ contributes coefficients $\le\rho^{2M-2p}$. The monomials of (B) with $j=2p+2$, $\mathsf n=0$ give, by the last statement of Proposition~\ref{prop:gnf}(e), exactly $\frac\lambda{p+1}\sum_{x\in B_{m+1}}|v_x|^{2p+2}-\mathcal A_2$. If $\mathsf n\ge1$, then $\mathsf n\ge2$, because the result does not depend on the angles $\theta_c$; these monomials contribute coefficients $\le R_{m+2}^Cr_f^{-2p}(q_*/r_f)^2\le\rho^{0.76}$.
+\end{proof}
+
+\subsection{The KAM steps of the stage $m+1$}\label{sec:gkam}
+Let $e_{m+1,0}:=e_{m+1}=\rho^M$, $r_{m+1,0}:=r_{m+1}=\rho^{M+10}$, and for $0\le i<N$
+\begin{gather*}
+\hat e_i:=2e_{m+1,i},\qquad e_{m+1,i+1}:=\hat e_i^{5/4},\\
+r_{m+1,i+1}:=\hat e_i^{0.3}r_{m+1,i},\qquad\bar\rho_i:=(1-\varsigma_{m+1})^i\rho\ge7\rho/8;
+\end{gather*}
+so $\hat e_{i+1}\le\hat e_i^{6/5}$. As for $p=1$ we apply Proposition~\ref{prop:tworadii} successively for $i=0,\dots,N-1$ to $\omega^\circ\cdot y+\sum_a\Omega^\circ_a|z_a|^2+P^\circ$, with $e=e_{m+1,i}$, $r=r_{m+1,i}$, $\bar\rho=\bar\rho_i$, the strips $s^{(m+1)}-2i\sigma^{(m+1)}$, the weights $1$, $w_{m+1}$, and $\gamma=\hat e_i^{1/(50(p+1))}$. The assumptions hold for $L\ge L_0$: $\hat e_0$ is smaller than every fixed power of $\varsigma_{m+1}/(R_{m+2}\mathcal L_{m+1})$; $|P^{\circ\,\mathrm{low}}|_{r_{m+1},w}\le e_{m+1}$; $r_{m+1}\le e_{m+1}\bar\rho_0$, and then $r_{m+1,i}\le e_{m+1,i}\bar\rho_i$ for all $i$; and the part of degree $\ge3$ is in all steps $\le\rho^{1.9}+\sum_i\hat e_i^{0.85}\le1$. The conditions \eqref{eq:smalldiv} with $k=0$ are always true, because for $a\ne b$ in $\mathrm{out}_{m+1}$ we have $|\Omega_a-\Omega_b|\ge g_{m+1}/2-3\rho^{0.9}\ge\hat e_0^{1/(50(p+1))}$ in all steps, by Lemma~\ref{lem:modes}(a) and Lemma~\ref{lem:gopening}(c). The conditions \eqref{eq:smalldiv} with $k\ne0$ define, together with \eqref{eq:gdiv}, the set $\Pi_{m+1}^{\mathrm{fin}}$. We obtain generating functions $F_0,\dots,F_{N-1}$ with $|F_i|\le\hat e_i^{0.9}$, and put
+\[
+\Phi^{(m+1)}:=X^1_{F_0}\circ\dots\circ X^1_{F_{N-1}},\qquad\Psi_{m+1}:=\Psi_m\circ\mathrm{Rot}\circ\Phi^{\mathrm{nf}}\circ\mathrm{Op}\circ\Phi^{(m+1)} .
+\]
+
+\emph{Proof of $(\mathrm E_{m+1})$.} (a) $\hat e_N\le(2\rho^M)^{(6/5)^N}\le\rho_{m+2}^{9M}$, since $(6/5)^N\ge10A^\beta$, and $r_{m+1,N}\le e_{m+1,N}$. The norm of a function which has only terms of degree $\le2$ does not increase in $r$. So $|P^{\mathrm{low}}|_{s,r,1}\le\rho_{m+2}^{4M}$ for $r\in[\rho_{m+2}^{4M},1]$ after the last step.
+
+(b) As in Lemma~\ref{lem:bdry}, $(\Gamma_{m+1}+P^{\mathrm e,2})\circ\Phi^{(m+1)}=\Gamma_{m+1}+P^{\mathrm{bd}}$ with $|P^{\mathrm{bd}}|_{s,\rho/2,1}\le e^{-\nu\ell_{m+1}/2}$.
+
+(c1)--(c3) The part of degree $\ge3$ changes in all steps together by at most $\sum_i\hat e_i^{0.85}\le\rho^{0.84M}$ in the norm with the radius $7\rho/8$. So (c1) follows from Lemma~\ref{lem:gopening}(b) and $\rho^{2M}+\rho^{0.84M}\le\rho^{M/2}$, and the coefficients in (c2), (c3) change by at most $\rho^{0.84M-2p-1}\le\rho$.
+
+(d) For $n\in S_{m+1}\cup\mathrm{out}_{m+1}$ let $\delta_{m+1}(n)$ be the sum of $d_n$ and of the changes of the frequency of $n$ in the KAM steps. The latter are together $\le2\rho^M$ in $|\cdot|^*$; so the bounds for $|\delta_{m+1}(n)|^*$ follow from Lemma~\ref{lem:gopening}(c). Let $n_0\in S^{(m+1)}$. If $n$ is not an inactive element of $\mathrm{out}_{m+1}$, then by Lemma~\ref{lem:gopening}(c) and Proposition~\ref{prop:gnf}(e) the left side of \eqref{eq:gtwist} for $q=m+1$ is at most $\rho^{p+0.9}+\rho^p\rho_m^{0.6}+2\rho^M\le\rho^p\rho_m^{0.55}$. For an inactive $n$ we have $|\Delta^p\delta_{m+1}(n)|\le2\rho^M$, and $T^{(p)}_{nn_0}\le e^{-\nu\ell_{m+1}}$ by \eqref{eq:Tp} for the stage $m+1$. For the shell modes $n\in\mathcal Y^*_{m+1}$ the number $\delta_m(n)$ was treated in Subsection~\ref{sec:gnf}. For $n\in\mathcal N_{m+1}\setminus\mathrm{in}_{m+1}$ and $n_0\in S^{(m)}$ we have $\delta_m(n)=0=T^{(p)}_{nn_0}$. The other $\delta_q(n)$ are those of $(\mathrm E_m)$. The frequencies in the course of the KAM steps have the same form, with partial sums instead of $\delta_{m+1}(n)$, and satisfy the same estimates. This proves $(\mathrm E_m)\Rightarrow(\mathrm E_{m+1})$.
+
+(End of Part 4.)

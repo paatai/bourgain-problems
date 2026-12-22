@@ -99,3 +99,12 @@ Five web searches on 22 December 2026, two during the reading and three at 17:27
 | Hu, Sun (arXiv:2603.09243); Geng, Sun, Wang (Potential Anal. 2026) | finitely many frequencies |
 
 The reservations of the paper about [FSW86] (Section 4.2) and [CLZZ26] remain: I could not read the full texts either. In favour of the paper: Johansson, Kopidakis and Aubry ([JKA10], p. 2) write that Froehlich, Spencer and Wayne proved the existence of such tori 'only in a special family of modified random DNLS-type systems not including eq. (1)', where (1) is the cubic equation with hopping for d = 1.
+
+## 6. Addendum (18:48 UTC): version of 18:22 UTC (sha256 ef6844b0670e5776..., 34 pages)
+
+Word-by-word comparison with cd97b694. All changes are in the abstract, the introduction (Sections 1.2 and 1.3), the Provenance and the list of references; no statement and no proof has changed.
+- B1 (Bourgain 1996) is included; the new sentences agree with the source.
+- 'L > 10^20 for d = 1, alpha = 1/2' agrees with `d3_scales`; Wang 2026 is described as in the small-hopping paper; 'is not answered here' instead of 'stays open' is right, since companion texts treat the question.
+- New: Dong-Jian-Yuan, arXiv:2609.22808. The description (one event of probability one for all finite sets of modes; relative measure of the amplitudes tends to 1) agrees with the abstract on arXiv; I did not read the paper.
+- The sentence on the two referees is right as far as it concerns me.
+It compiles without a warning, and the PDF in `papers/` has the same text. No new remarks.

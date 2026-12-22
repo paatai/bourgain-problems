@@ -1,0 +1,101 @@
+% MESSAGE 27. LaTeX PART 2 of "General nonlinearities" (spread norm, induction hypothesis, normal form: statement). Source below the line.
+-----
+\subsection{The norm with the spread}\label{sec:spread}
+Fix the stage $m+1$. We call $\theta_l,y_l$ $(l\in S_m)$ and $q_n,\bar q_n$ $(n\in\mathcal Y^*_{m+1})$ the \emph{old variables} and put $h:=0$ for them. For $n\in\mathcal N_{m+1}\setminus\mathrm{in}_{m+1}$ let $h(n)=\max(\ell_{m+1}-d^+(n),0)$ as in Subsection~\ref{sec:scales}; so $h(n)=0$ for $n\in S^{(m+1)}$, $h(n)\ge\ell_{m+1}/2$ if and only if $n$ is inactive, and $w_{m+1}(n)=e^{\nu h(n)}$. For a monomial $M=e^{ik\cdot\theta}y^lq^\alpha\bar q^\beta$ let $\operatorname{sp}(M)$ be the maximum minus the minimum of $h$ over the variables which occur in $M$ ($\theta_l$ occurs if $k_l\ne0$). For $f=\sum_Mf_MM$ put
+\[
+|f|^{\mathrm{sp}}_{s,r,w}:=|f^{\mathrm{sp}}|_{s,r,w}\ge|f|_{s,r,w},\qquad f^{\mathrm{sp}}:=\sum_M|f_M|^*e^{\nu\operatorname{sp}(M)}M .
+\]
+
+\begin{lem}\label{lem:spread}
+Lemma~\ref{lem:flow} is true with $|\cdot|^{\mathrm{sp}}_{s,r,w}$ instead of $|\cdot|_{s,r,w}$.
+\end{lem}
+\begin{proof}
+A term of $\{F,G\}$ comes from a monomial $M$ of $F$ and a monomial $M'$ of $G$ which have a variable $q_n^\pm$ with the same $n$, or one of which contains $\theta_l$ and the other one $y_l$. In both cases the sets of the values of $h$ on the variables of $M$ and of $M'$ have a common element, and all variables of the result occur in $M$ or in $M'$. So the spread of the result is $\le\operatorname{sp}(M)+\operatorname{sp}(M')$, and $\{F,G\}^{\mathrm{sp}}$ is majorized by the bracket of $F^{\mathrm{sp}}$ and $G^{\mathrm{sp}}$ in which all terms are taken with positive signs. The proof of Lemma~\ref{lem:flow} is a proof for such majorants.
+\end{proof}
+
+\subsection{The induction hypothesis}\label{sec:gind}
+For $m\ge0$ let $(\mathrm E_m)$ be the following statement. For every admissible cell $\mathcal C$ of $\Lambda_m$ there are a set $\Pi_m^{\mathrm{fin}}\subset\mathcal C\times[1,2]^{S_m}$ and, for the parameters in $\Pi_m^{\mathrm{fin}}$, an analytic canonical gauge equivariant map $\Psi_m$, real for real arguments, which does not change the variables $u_x$, $x\notin\Lambda_m$, with
+\begin{equation}\label{eq:gEm}
+\mathcal H\circ\Psi_m=\mathrm{const}+\omega\cdot y+\sum_{a\in\mathrm{out}_m}\Omega_a|z_a|^2+P^{\mathrm{low}}+P^{\mathrm{high}}+P^{\mathrm{bd}}+\Gamma_m+\mathcal H_{\Lambda_m^c}.
+\end{equation}
+The variables are $\theta_l,y_l$ $(l\in S_m)$, $z_a$ $(a\in\mathrm{out}_m)$ and $u_x$ $(x\notin\Lambda_m)$, and
+\[
+\Gamma_m:=2\varepsilon\operatorname{Re}\sum_{x\in B_m,\,x'\in B_{m+1},\,|x-x'|=1}\ \sum_{a\in\mathrm{out}_m}\psi_a(x)\bar z_au_{x'} .
+\]
+All functions are real, gauge invariant, and have real coefficients. With $s:=s^{(m)}-2N\sigma^{(m)}$ and $v_x:=\sum_{a\in\mathrm{out}_m}\psi_a(x)z_a$ $(x\in B_m)$ we have:
+
+(a) $P^{\mathrm{low}}$ and $P^{\mathrm{high}}$ depend only on $\theta,y,z$ and have only terms of degree $\le2$ and $\ge3$, respectively; $|P^{\mathrm{low}}|_{s,r,1}\le\rho_{m+1}^{4M}$ for all $r\in[\rho_{m+1}^{4M},1]$, and $|P^{\mathrm{high}}|_{s,\rho_m/2,1}\le1$.
+
+(b) $P^{\mathrm{bd}}$ is linear in the variables $u_{x'},\bar u_{x'}$, $x'\in B_{m+1}$ next to $\Lambda_m$ (with weight $1$), and $|P^{\mathrm{bd}}|_{s,\rho_m/2,1}\le e^{-\nu\ell_m/2}$.
+
+(c1) For $3\le D\le2p+1$ the sum of all monomials of $P^{\mathrm{high}}$ of degree $D$ with $|l|\le1$ ($k$ arbitrary) is $Z_D+\mathrm{Err}_D$, where $Z_D$ is a linear combination of monomials $y^l\prod_a|z_a|^{2\gamma_a}$ with active $a$ only, and $|\mathrm{Err}_D|_{s,\rho_m/2,1}\le\rho_m^{M/2}$.
+
+(c2) The sum of the monomials of $P^{\mathrm{high}}$ of degree $2p+2$ with $k=0$, $|l|=1$ is $\lambda(p+1)\sum_{l\in S_m}y_l\sum_x\psi_l(x)^2|v_x|^{2p}-\mathcal A_1+\mathrm{Err}$.
+
+(c3) The sum of the monomials of $P^{\mathrm{high}}$ of degree $2p+2$ with $k=0$, $l=0$ is $\frac{\lambda}{p+1}\sum_x|v_x|^{2p+2}-\mathcal A_2+\mathrm{Err}'$.
+
+Here $\mathcal A_1$, $\mathcal A_2$ consist of all those monomials of the respective preceding expression which contain only active variables $z_a,\bar z_a$ and have $\alpha\ne\beta$, and all coefficients of $\mathrm{Err}$, $\mathrm{Err}'$ are $\le\rho_m^{0.7}$.
+
+(d) For $n\in S_m\cup\mathrm{out}_m$ let $f_n$ be the frequency $\omega_n$ or $\Omega_n$. Then $f_n=E_n+\sum_{q=q(n)-1}^m\delta_q(n)$, where $\delta_q(n)$ depends only on the $V_x$, $x\in\Lambda_{q+1}$, and on the $\tau_c$, $c\in S_q$; $\delta_0(n)=0$, and $\delta_{q(n)-1}(n)=0$ if $n\notin\mathcal Y^*_{q(n)}$. Moreover $|\delta_q(n)|^*\le\rho_q^{0.9}$; if $q\ge q(n)$, then $|\delta_q(n)|^*\le\rho_q^{0.95}$; and $|\delta_q(a)|^*\le\rho_q^{p-0.05}$ for $a\in\mathrm{out}_q$. Finally, let $n_0\in S^{(q)}$ and $q(n)\le q+1$, let $p+1$ points of $\Pi_m^{\mathrm{fin}}$ differ only in $\tau_{n_0}$, and let $\Delta^p$ be the $p$-th divided difference with respect to $\tau_{n_0}$ at these points. Then
+\begin{equation}\label{eq:gtwist}
+\bigl|\Delta^p\delta_q(n)-\lambda\rho_q^p(p+1-p\,\delta_{nn_0})T^{(p)}_{nn_0}\bigr|\le\rho_q^p\rho_{q-1}^{1/2},
+\end{equation}
+and if $q\ge q(n)$, the right side can be replaced by $\rho_q^p\rho_{q-1}^{0.55}$.
+
+$(\mathrm E_0)$ is true with $\Psi_0=\mathrm{id}$, $S_0=\mathrm{out}_0=\emptyset$ and $\mathcal H_{\Lambda_0^c}=\mathcal H$. In Subsections~\ref{sec:gnf} and \ref{sec:gopen} we show $(\mathrm E_m)\Rightarrow(\mathrm E_{m+1})$, with new restrictions for the parameters whose measure is estimated in Subsection~\ref{sec:gmeasure}.
+
+\subsection{Normal form around the old torus}\label{sec:gnf}
+Let $(\mathrm E_m)$ hold, let $V$ be in an admissible cell of $\Lambda_{m+1}$, and let the restriction of $(V,\tau)$ to $\Lambda_m$, $S_m$ be in $\Pi_m^{\mathrm{fin}}$. As for $p=1$ we write $u|_{B_{m+1}}=\sum_{n\in\mathcal N_{m+1}}z_n\psi_n$, put $D_a:=\Omega_a-E_a$ for $a\in\mathrm{out}_m$ and $D_a:=0$ for $a\in\mathrm{in}_{m+1}$, and let $\mathrm{Rot}$ be the rotation which diagonalizes the shell block $\mathfrak B=\mathfrak B^0_{m+1}+\operatorname{diag}(D)$:
+\[
+z_a=\sum_c\eta_c(a)q_{(m+1,c)^*}\quad(a\in\mathcal Y_{m+1}),\qquad z_n=q_n\quad(n\in\mathcal N_{m+1}\setminus\mathrm{in}_{m+1}).
+\]
+Then $u_x=\sum_{n\in\mathcal W_{m+1}}\psi^D_n(x)q_n$ for $x\in B_{m+1}$, and as in \eqref{eq:HK}
+\begin{gather}\label{eq:gHK}
+\mathcal H\circ\Psi_m\circ\mathrm{Rot}=\mathrm{const}+\mathcal N_0+K+P^{\mathrm{sm}}+G_{m+1}+\mathcal H_{\Lambda_{m+1}^c},\\
+\mathcal N_0:=\omega\cdot y+\sum_{n\in\mathcal W_{m+1}}\Omega_n|q_n|^2,\qquad K:=K_{\mathrm{old}}+K_{\mathrm{new}},\notag\\
+K_{\mathrm{old}}:=P^{\mathrm{high}}\circ\mathrm{Rot},\qquad K_{\mathrm{new}}:=\sum_{x\in B_{m+1}}g\Bigl(\Bigl|\sum_{n\in\mathcal W_{m+1}}\psi_n^D(x)q_n\Bigr|^2\Bigr).\notag
+\end{gather}
+Here $P^{\mathrm{sm}}$ is the sum of $P^{\mathrm{low}}$, $P^{\mathrm{bd}}$ and of the terms of $\Gamma_m$ which couple $\mathrm{out}_m$ with $\mathcal N_{m+1}\setminus\mathrm{in}_{m+1}$, everything expressed by $q$, and $G_{m+1}$ is the sum of the hopping terms $2\varepsilon\operatorname{Re}\bar u_xu_{x'}$ with $x\in B_{m+1}$, $x'\in B_{m+2}$, $|x-x'|=1$. $K_{\mathrm{old}}$ depends only on the old variables (Subsection~\ref{sec:spread}). $K_{\mathrm{new}}$ contains neither $\theta$ nor $y$, and has only terms of degree $\ge2p+2$.
+
+\emph{The frequencies of the shell modes.} Let $n=(m+1,c)^*$. Then $\Omega_n=\mu_c=E_n+\delta_m(n)$ with $\delta_m(n):=\mu_c-\mu_c^0$. By (d), $D_a=\delta_m(a)$ for $a\in\mathrm{out}_m$, so $\delta:=\max_a|D_a|^*\le\rho_m^{p-0.05}$. Lemma~\ref{lem:gshell} gives $|\delta_m(n)|^*\le R_{m+1}^C\delta\le\rho_m^{0.9}$ and, for $n_0\in S^{(m)}$,
+\[
+\Delta^p\delta_m(n)=\sum_{a\in\mathrm{out}_m}\eta_c^0(a)^2\,\Delta^p\delta_m(a)+O(R_{m+1}^C\delta^2),
+\]
+because $\eta_c^0$ does not depend on $\tau$. Here $R_{m+1}^C\delta^2\le\rho_m^{p+0.8}$. So \eqref{eq:gtwist} for the $a\in\mathrm{out}_m$ (with the exponent $0.55$) and \eqref{eq:Tp} give \eqref{eq:gtwist} for $n$ and $q=m$.
+
+\emph{Sizes.} Let $r_0:=\rho_m^{1.1}$. For $w\in\{1,w_{m+1}\}$ we have
+\begin{equation}\label{eq:gsizes}
+|K|^{\mathrm{sp}}_{s,r_0,w}\le1,\qquad|P^{\mathrm{sm}}|_{s,r_0,w}\le\rho_{m+1}^{4M-1/2}.
+\end{equation}
+For the old variables $h=0$ and $w=1$, and $|F\circ\mathrm{Rot}|_{s,r,1}\le R_{m+1}^C|F|_{s,R_{m+1}^Cr,1}$; so $|K_{\mathrm{old}}|^{\mathrm{sp}}_{s,r_0,w}\le R_{m+1}^C\rho_m^{0.1}$ by (a). The bound for $P^{\mathrm{sm}}$ is proved as for $p=1$. Consider now a monomial of $K_{\mathrm{new}}$ of degree $2i\ge2p+2$ which comes from the site $x$ and has the factors $q^\pm_{n_1},\dots,q^\pm_{n_{2i}}$; its coefficient is $\le C^i\prod_j|\psi^D_{n_j}(x)|^*$. Let $h(x):=\max(\ell_{m+1}-\operatorname{dist}(x,\mathbb Z^d\setminus\Lambda_{m+1}),0)$. For $n\in\mathcal N_{m+1}\setminus\mathrm{in}_{m+1}$ put $\delta_n:=|x-x_n|$; then $|\psi_n(x)|^*\le R_{m+1}^Ce^{-4\nu\delta_n}$ and $|h(n)-h(x)|\le\delta_n$. For $n\in\mathcal Y^*_{m+1}$ put $\delta_n:=0$; then $h(n)=0$, $|\psi^D_n(x)|^*\le R_{m+1}^C$, and $|\psi_n^D(x)|^*\le e^{-\nu R_{m+1}/2}$ if $h(x)>0$. Let $\Sigma:=\sum_j\delta_{n_j}$, and let $\mathsf s$ be the spread of the monomial. The weights in $|\cdot|_{s,r,w}$ contribute at most a factor $e^{\nu\mathsf g}$, where $\mathsf g$ is the maximum of the numbers $h(n_j)+h(n_{j'})-\sum_{i'\ne j,j'}h(n_{i'})$ and $h(n_j)-\sum_{i'\ne j}h(n_{i'})$.
+\begin{itemize}
+\item If $h(x)=0$, then $h(n_j)\le\delta_{n_j}$; so $\mathsf s\le\Sigma$ and $\mathsf g\le\Sigma$.
+\item If $h(x)>0$ and no $n_j$ is in $\mathcal Y^*_{m+1}$, then $\mathsf s\le\Sigma$, and $\mathsf g\le\Sigma$ because there are at least four factors.
+\item If $h(x)>0$ and some $n_j$ is in $\mathcal Y^*_{m+1}$, then $e^{\nu(\mathsf s+\mathsf g)}\le e^{3\nu\ell_{m+1}}$ is compensated by the factor $e^{-\nu R_{m+1}/2}$ of the coefficient.
+\end{itemize}
+In the first two cases $e^{\nu(\mathsf s+\mathsf g)-4\nu\Sigma}\le1$. Hence $|K_{\mathrm{new}}|^{\mathrm{sp}}_{s,r_0,w}\le\sum_{i\ge p+1}(R_{m+1}^C)^{2i}r_0^{2i-2}\le R_{m+1}^Cr_0^{2p}$, and \eqref{eq:gsizes} follows.
+
+\begin{prop}\label{prop:gnf}
+Assume in addition that
+\begin{equation}\label{eq:gdiv}
+|k\cdot\omega+j\cdot\Omega|\ge\rho_m^{p+2}/W_k\qquad(k\in\mathbb Z^{S_m}\setminus\{0\},\ j\in\mathbb Z^{\mathcal W_{m+1}},\ |j|_1\le2J+2).
+\end{equation}
+Let $s':=s-4J\sigma^{(m)}$ and $r_f:=\rho_m^{2Jb_0+2}$; note that $r_f\ge\rho_{m+1}^{1/(10^4p)}$. There are real gauge invariant functions $\chi_3,\dots,\chi_{2J+2}$, $\chi_D$ homogeneous of degree $D$, which depend only on $\theta$, $y$ and the variables $q_n,\bar q_n$ with active $n$, such that the map
+\[
+\Phi^{\mathrm{nf}}:=X^1_{\chi_3}\circ\dots\circ X^1_{\chi_{2J+2}}
+\]
+has the following properties for $w\in\{1,w_{m+1}\}$.
+\begin{enumerate}
+\item[(a)] $(\mathcal N_0+K)\circ\Phi^{\mathrm{nf}}=\mathcal N_0+K^f$, where $K^f$ has only terms of degree $\ge3$ and real coefficients, and $|K^f|^{\mathrm{sp}}_{s',r_f,w}\le2$.
+\item[(b)] If a monomial $e^{ik\cdot\theta}y^lq^\alpha\bar q^\beta$ with $|l|\le1$ and degree $\le2J+2$ occurs in $K^f$ and contains only active variables $q_n^\pm$, then $k=0$ and $\alpha=\beta$. All monomials of $K^f$ of degree $\le2p+1$ contain only old variables.
+\item[(c)] $|\chi_D|_{s',r,1}\le(r/r_f)^{D-2}$ for $r\le r_f$; and $|\chi_D|_{s',r,1}\le\rho_m^{M/4}r$ for $3\le D\le2p+1$, $r\le r_f$.
+\item[(d)] $(P^{\mathrm{sm}}+G_{m+1})\circ\Phi^{\mathrm{nf}}=\Gamma_{m+1}+P^{\mathrm{sm},1}+P^{\mathrm e,1}$ with $|P^{\mathrm{sm},1}|_{s',r_f,w}\le\rho_{m+1}^{4M-1}$; $P^{\mathrm e,1}$ is linear in the variables $u_{x'}^\pm$, $x'\in B_{m+2}$ next to $\Lambda_{m+1}$, and $|P^{\mathrm e,1}|_{s',r_f,1}\le e^{-1.5\nu\ell_{m+1}}$.
+\item[(e)] Let $n_0\in\mathcal W_{m+1}$ be active. For $n\in S_m$ let $C_{nn_0}$ be the coefficient of $y_nI_{n_0}^p$ in $K^f$, $I_n:=|q_n|^2$; for active $n\in\mathcal W_{m+1}$ let $C_{nn_0}$ be the coefficient of $I_{n_0}^p$ in $\partial Z^f/\partial I_n$, where $Z^f$ is the sum of the terms $\mathrm{const}\cdot I^\gamma$, $|\gamma|=p+1$, of $K^f$. Then
+\[
+\bigl|C_{nn_0}-\lambda(p+1-p\,\delta_{nn_0})T^{(p)}_{nn_0}\bigr|\le\rho_m^{0.6}.
+\]
+The monomials of degree $2p+2$ of $K^f$ which contain a variable $q_n^\pm$ with $n\in\mathcal N_{m+1}\setminus\mathrm{in}_{m+1}$ are exactly the monomials with this property of $\frac{\lambda}{p+1}\sum_{x\in B_{m+1}}|\sum_n\psi_n^D(x)q_n|^{2p+2}$, without those which contain only active variables and have $\alpha\ne\beta$.
+\end{enumerate}
+\end{prop}
+-----
+(End of part 2.)

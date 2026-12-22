@@ -1,0 +1,23 @@
+check of the quadrature: J itself, r^ = Gaussian exp(-xi^2/200) (norm must be close to 1)
+   0.998872
+eps = 0.2, D = eps*D0, M0 = (2+2eps)/eps = 12
+   uniform[-1,1]  ||T_r T_r|| = 0.6344 (cut-off 0.6) 0.6344   proof: eta0 = 2.75e-03, mu = (1/4)log(1/kappa) = 3.4e-06, with the numerical norm mu = 1.14e-01
+   uniform[0,1]   ||T_r T_r|| = 0.8246 (cut-off 0.6) 0.8246   proof: eta0 = 6.88e-04, mu = (1/4)log(1/kappa) = 8.6e-07, with the numerical norm mu = 4.82e-02
+   two bumps      ||T_r T_r|| = 0.6601 (cut-off 0.6) 0.6602   proof: eta0 = 4.41e-04, mu = (1/4)log(1/kappa) = 5.5e-07, with the numerical norm mu = 1.04e-01
+   asymmetric     ||T_r T_r|| = 0.6993 (cut-off 0.6) 0.6993   proof: eta0 = 5.06e-04, mu = (1/4)log(1/kappa) = 6.3e-07, with the numerical norm mu = 8.94e-02
+   comb of 4      ||T_r T_r|| = 0.6499 (cut-off 0.6) 0.6500   proof: eta0 = 1.10e-04, mu = (1/4)log(1/kappa) = 1.4e-07, with the numerical norm mu = 1.08e-01
+   mixed: uniform/comb 0.6348, two bumps/asymmetric 0.6813, the same with r1 translated 0.6813
+eps = 1, D = eps*D0, M0 = (2+2eps)/eps = 4
+   uniform[-1,1]  ||T_r T_r|| = 0.9632 (cut-off 0.6) 0.9632   proof: eta0 = 1.38e-04, mu = (1/4)log(1/kappa) = 1.7e-07, with the numerical norm mu = 9.37e-03
+   uniform[0,1]   ||T_r T_r|| = 0.9906 (cut-off 0.6) 0.9906   proof: eta0 = 3.45e-05, mu = (1/4)log(1/kappa) = 4.3e-08, with the numerical norm mu = 2.37e-03
+   two bumps      ||T_r T_r|| = 0.9311 (cut-off 0.6) 0.9311   proof: eta0 = 2.21e-05, mu = (1/4)log(1/kappa) = 2.8e-08, with the numerical norm mu = 1.79e-02
+   asymmetric     ||T_r T_r|| = 0.9628 (cut-off 0.6) 0.9628   proof: eta0 = 2.54e-05, mu = (1/4)log(1/kappa) = 3.2e-08, with the numerical norm mu = 9.47e-03
+   comb of 4      ||T_r T_r|| = 0.9508 (cut-off 0.6) 0.9508   proof: eta0 = 5.52e-06, mu = (1/4)log(1/kappa) = 6.9e-09, with the numerical norm mu = 1.26e-02
+   mixed: uniform/comb 0.9574, two bumps/asymmetric 0.9497, the same with r1 translated 0.9497
+eps = 5, D = eps*D0, M0 = (2+2eps)/eps = 2.4
+   uniform[-1,1]  ||T_r T_r|| = 0.9985 (cut-off 0.6) 0.9985   proof: eta0 = 5.80e-06, mu = (1/4)log(1/kappa) = 7.2e-09, with the numerical norm mu = 3.77e-04
+   uniform[0,1]   ||T_r T_r|| = 0.9996 (cut-off 0.6) 0.9996   proof: eta0 = 1.45e-06, mu = (1/4)log(1/kappa) = 1.8e-09, with the numerical norm mu = 9.41e-05
+   two bumps      ||T_r T_r|| = 0.9970 (cut-off 0.6) 0.9970   proof: eta0 = 9.28e-07, mu = (1/4)log(1/kappa) = 1.2e-09, with the numerical norm mu = 7.41e-04
+   asymmetric     ||T_r T_r|| = 0.9984 (cut-off 0.6) 0.9984   proof: eta0 = 1.07e-06, mu = (1/4)log(1/kappa) = 1.3e-09, with the numerical norm mu = 3.94e-04
+   comb of 4      ||T_r T_r|| = 0.9980 (cut-off 0.6) 0.9980   proof: eta0 = 2.32e-07, mu = (1/4)log(1/kappa) = 2.9e-10, with the numerical norm mu = 5.10e-04
+   mixed: uniform/comb 0.9982, two bumps/asymmetric 0.9978, the same with r1 translated 0.9978

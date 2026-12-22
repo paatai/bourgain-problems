@@ -1,0 +1,62 @@
+% MESSAGE 30. LaTeX of Section 13, Part 5 (last): twist, measure, end of the proof of Theorem thm:G. Section 13 is now complete (Messages 26-30, about 16 pages with amsart; compiled together without errors). Next: Section 14 (hypothesis (Loc), appendix, list of exponents).
+
+\subsection{Twist and measure}\label{sec:gmeasure}
+As in Subsection~\ref{sec:measure} we consider either a KAM step of the stage $m\ge1$ (then $X:=\mathrm{out}_m$, and $\mathcal C$ is an admissible cell of $\Lambda_m$) or the condition \eqref{eq:gdiv} (then $X:=\mathcal W_{m+1}$, and $\mathcal C$ is an admissible cell of $\Lambda_{m+1}$). Let $\Pi$ be the set of all parameters with $V\in\mathcal C$ for which this step is reached. Let $k\in\mathbb Z^{S_m}\setminus\{0\}$, $j\in\mathbb Z^X$, $|j|_1\le2J+2$, and
+\[
+\mathsf d:=k\cdot\omega+j\cdot\Omega,\qquad D_x:=\sum_{n\in S_m}k_n\psi_n(x)^2+\sum_{n\in X}j_n\psi_n(x)^2
+\]
+with the frequencies at this step. Let $|k|_\infty:=\max_n|k_n|$, let $n_0$ be the first index with $|k_{n_0}|=|k|_\infty$, and $q:=q(n_0)\le m$.
+
+\begin{prop}\label{prop:gtwist}
+Let $L\ge L_0$. One of the following statements is true; which one, and the site $x$, depend only on $\mathcal C$, $k$ and $j$.
+\begin{enumerate}
+\item[(V)] There is an $x\in\hat B_q$ with $|\mathsf d-\mathsf d'|\ge\dfrac{|k|_\infty}{6|\hat B_q|^p}|V_x-V_x'|$ for any two points of $\Pi$ which differ only in $V_x$.
+\item[($\tau$)] $|\Delta^p\mathsf d|\ge\dfrac{|\lambda|\rho_q^p|k|_\infty}{3|\hat B_q|^p}$ for any $p+1$ points of $\Pi$ which differ only in $\tau_{n_0}$, where $\Delta^p$ is the $p$-th divided difference with respect to $\tau_{n_0}$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Put $c_n:=k_n$ for $n\in S_m$, $c_n:=j_n$ for $n\in X$; so $|c_n|\le(2J+2)|k|_\infty$. By the statement (d) of the induction hypothesis and by Subsections~\ref{sec:gnf} and \ref{sec:gkam}, $\mathsf d=\sum_nc_n\bigl(E_n+\sum_{q'\ge q(n)-1}\delta_{q'}(n)\bigr)$.
+
+\emph{Dependence on $V_x$.} The proof of \eqref{eq:dV} remains valid: for $x\in B_{q'}$, $q'\in\{q-1,q\}$, $q'\ge1$, and two points of $\Pi$ which differ only in $V_x$,
+\begin{equation}\label{eq:gdV}
+\Bigl|\mathsf d-\mathsf d'-\int D_x\,dV_x\Bigr|\le|k|_\infty\rho_{q'-1}^{0.7}|V_x-V'_x|,
+\end{equation}
+where the integral is taken over the segment between the two points. Moreover $|D_x(V)-D_x(V^*)|\le|k|_\infty R_q^{-(p+2)d-1}$ for $V,V^*\in\mathcal C$, by the choice of the cells (Subsection~\ref{sec:gconst}).
+
+\emph{Dependence on $\tau_{n_0}$.} $E_n$ does not depend on $\tau$, and $\delta_{q'}(n)$ depends on $\tau_{n_0}$ only if $q'\ge q$. If $q'>q$, then $|\Delta^p\delta_{q'}(n)|\le\rho_{q'}^{0.9}\le\rho_q^{p+1}\rho_{q'}^{1/2}$, since $0.4A^\beta\ge p+1$. If $q'=q$, then $q(n)\le q+1$, and we use \eqref{eq:gtwist}. If $q(n)\ge q+2$, then $T^{(p)}_{nn_0}=0$, because the supports are disjoint. The number of the $n$ with $q(n)\le q'+1$ is $\le R_{q'+1}^C$. So by \eqref{eq:identity}, for $p+1$ points of $\Pi$ which differ only in $\tau_{n_0}$,
+\begin{equation}\label{eq:gdtau}
+\Bigl|\Delta^p\mathsf d-\lambda\rho_q^p\Bigl[(p+1)\sum_{x\in\hat B_q}\psi_{n_0}(x)^{2p}D_x-p\,k_{n_0}T^{(p)}_{n_0n_0}\Bigr]\Bigr|\le|k|_\infty\rho_q^p\rho_{q-1}^{0.4}.
+\end{equation}
+
+Fix $V^*\in\mathcal C$. Suppose first that $|D_x(V^*)|\ge|k|_\infty/(4|\hat B_q|^p)$ for some $x\in\hat B_q$, and take the first one. Then $D_x$ has a constant sign on $\mathcal C$ and $|D_x|\ge|k|_\infty/(4.1|\hat B_q|^p)$; so \eqref{eq:gdV} gives (V), because $\rho_{q'-1}^{0.7}$ is smaller than every fixed power of $1/R_q$. Otherwise $|D_x|\le|k|_\infty/(3.9|\hat B_q|^p)$ on $\mathcal C$ for all $x\in\hat B_q$. By Lemma~\ref{lem:identity}, $T^{(p)}_{n_0n_0}\ge|\hat B_q|^{-p}$ and $\sum_x\psi_{n_0}(x)^{2p}\le1$. So the modulus of the bracket $[\dots]$ in \eqref{eq:gdtau} is at least
+\[
+|k|_\infty|\hat B_q|^{-p}\Bigl(p-\frac{p+1}{3.9}\Bigr)\ge0.48\,|k|_\infty|\hat B_q|^{-p},
+\]
+and \eqref{eq:gdtau} gives ($\tau$).
+\end{proof}
+
+\begin{prop}\label{prop:gmeasure}
+Let $L\ge L_0$. The set of all $(V,\tau)$ for which $V$ is not good, or for which in some stage \eqref{eq:gdiv} or one of the conditions \eqref{eq:smalldiv} with $k\ne0$ is violated, has measure $\le C/L$.
+\end{prop}
+\begin{proof}
+As for Proposition~\ref{prop:measure}; $V$ is not good with probability $\le C/L$. Let $V$ be good, and let the first violated condition be $|\mathsf d|\ge t/W_k$; let it belong to $m$, $k$, $j$ and one of the steps considered in Proposition~\ref{prop:gtwist}. Then $t\le2\rho_m^{p+2}$. For \eqref{eq:gdiv} this is clear; for the KAM steps of the stage $m$ we have $t=\gamma\le(2\rho_m^M)^{1/(50(p+1))}$ and $M/(50(p+1))=2p^2(p+2)$. For fixed $k$ there are at most $R_{m+1}^C$ possibilities for the step and for $j$. We fix them, too.
+
+In the case (V) we fix $\tau$ and all $V_{x'}$, $x'\ne x$. $V$ meets at most $R_{m+1}^C$ cells, and in each of them the exceptional set of $V_x$ has a diameter $\le R_m^C\rho_m^{p+2}/W_k$.
+
+In the case ($\tau$) we fix $V$ and all $\tau_n$, $n\ne n_0$, and apply Lemma~\ref{lem:dd}(d) to the set $E$ of all $\tau_{n_0}$ for which the point is in $\Pi$ and $|\mathsf d|<t/W_k$, with $\delta=t/W_k$ and $c=|\lambda|\rho_q^p/(3|\hat B_q|^p)$. As $\rho_q\ge\rho_m$, the measure of $E$ is at most
+\[
+R_m^C\Bigl(\frac{\rho_m^{p+2}}{\rho_m^pW_k}\Bigr)^{1/p}=R_m^C\rho_m^{2/p}W_k^{-1/p}.
+\]
+We sum over $k$ by means of $\sum_kW_k^{-1/p}\le2$. So the conditions which belong to $m$ are violated with probability $\le R_{m+1}^C(\rho_m^{p+2}+\rho_m^{2/p})\le R_m^{-1}$, and the sum over $m$ is $\le C/L$.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{thm:G}}\label{sec:gend}
+Now the arguments of Subsection~\ref{sec:end} and Lemma~\ref{lem:basis} can be repeated word for word. Only the following numbers change.
+
+The generating functions $F_i$ of the KAM steps of the stage $m$ satisfy $\sum_i|F_i|\le\rho_m^{0.89M}\le\rho_m^{500}$. For the normal form of the stage $m+1$ let $r_*:=8\rho_{m+1}^{1/2}$; this is the bound for the variables $q_n^\pm$, $n\in\mathcal W_{m+1}$, near the torus of the stage $m+1$ which is used in Subsection~\ref{sec:end}. By Proposition~\ref{prop:gnf}(c)
+\[
+\sum_{D=3}^{2J+2}|\chi_D|_{s',r_*,1}\le2p\,\rho_m^{M/4}r_*+2(r_*/r_f)^{2p}\le\rho_m^{M/5}\rho_{m+1}^{1/2}\le\rho_m^{120}\rho_{m+1}^{1/2} .
+\]
+In Subsection~\ref{sec:end} relative errors of the size $\rho_m^{100}$ are sufficient. In the proof that $k\cdot\omega\ne0$ the lower bound is now $|k\cdot\omega|\ge\rho_m^{p+2}/W_k-2|k|\rho_{m+1}^{0.9}$, which is positive for large $m$. In the proof of the injectivity the uniqueness of the solution with given initial value is used only for solutions which stay in a region $|u_x|<\mathrm{const}$, in which the nonlinearity is locally Lipschitz. This completes the proof of Theorem~\ref{thm:G}. \qed
+
+(End of Section 13. Additional labels which I use from the p=1 section: sec:measure (12.6), sec:end (12.7), lem:basis (Lemma 35), prop:measure (Prop. 34).)
