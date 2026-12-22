@@ -1,6 +1,7 @@
 # Hostile audit of P217 (llr-tau), part AB
 
-22 December 2026. Auditor: an AI worker with no part in finding the proof. I did not open BLIND.md or AUDIT-C.md.
+22 December 2026. Auditor: an AI worker with no part in finding the proof. I did not open BLIND.md or AUDIT-C.md. The constructor's NOTE.md,
+which I read at the end, reports the verdict of AUDIT-C.md in one line.
 
 This part covers Theorem A (subgroups of SL(2,C)), its two corollaries, Theorem B (all n, conditional on a preprint), the reading of the
 question, and the literature and credit for the whole file. Theorem C is audited by someone else, and this verdict does not cover it.
@@ -49,7 +50,7 @@ respect to {N_j}.
 |---|---|
 | "any finitely generated subgroup Γ of GL(n, C) with semi-simple Zariski closure has a co-final (nested) L = {N_i} of finite index normal subgroups for which Γ has property τ with respect to L" | Theorems B and C: the same statement for all n, nested and co-final. Theorem A and Corollary A1: the case n = 2. |
 | "It seems reasonable to believe that moduli q = p^n and the proof of our theorem may provide an approach." Question: "... via moduli p^n". | Not used. The quotients are products of groups over F_p for different primes p. |
-| "What remains: Γ ≤ GL_n(C) with transcendental entries." | Covered. |
+| "What remains": "Γ ≤ GL_n(C) with transcendental entries." | Covered. |
 
 **Yes, for the conjecture. No, for the route through p^n.** That route is a proposal for a method, not a part of the conjecture. The paper now
 says this in its introduction.
@@ -69,9 +70,10 @@ Bourgain-Gamburd, C. R. Acad. Sci. Paris 346 (2008), p. 621; Bourgain-Gamburd, J
 - LLR also call it "quite possible" that their Theorem 1.2 and Proposition 3.1 hold for every f.g. subgroup of SL(2,C) that is not virtually
   soluble (p. 157). This is Theorem A, with nestedness in addition.
 
-*What stays open, and is not claimed.* Property τ for all congruence quotients (Question 4 in Salehi Golsefidy-Varjú, due to Lubotzky). A uniform
-gap modulo all powers p^n of one prime when Γ has transcendental entries. Products over primes that are not very sparse, again for transcendental
-entries.
+*What stays open in general, and is not claimed.* Property τ for all congruence quotients (Question 4 in Salehi Golsefidy-Varjú, due to
+Lubotzky). For groups with transcendental entries: a uniform gap modulo all powers p^n of one prime, and products over primes that are not very
+sparse. For special groups this can follow from known results. Example: Γ_t of step 24. Map t to a unit of Z_p that is transcendental over Q.
+Then Γ_t embeds in SL(2,Z_p), its subgroup SL(2,Z) maps onto SL(2,Z/p^n), and Selberg's theorem gives property τ for the kernels modulo p^n.
 
 *The sheet needs a correction.* It says that the remaining case "seems to reduce to p-adic spectral gap for non-algebraic dense subgroups, which
 is open". The conjecture lets us choose the family. The choice of a very sparse sequence of different primes avoids that question.
@@ -135,7 +137,7 @@ Every step was read at least three times. "OK" means that I checked the argument
 
 17. **5.1 and 5.2 (reduction to G^0, split model over Z, the maps η_α). OK.**
 18. **Lemma 6, (F1)-(F5). OK.** (F2) and (F3) hold for every isogeny type. The degree bound in (F4) does not depend on p.
-19. **Lemma 6, new item (F6) in 13.3. OK.** It is used only for Theorem C. I checked the cited pages of Steinberg's lectures (17, 44, 45, 47) and
+19. **Lemma 6, new item (F6) in 13.3. OK.** It is used only for Theorem C. I checked the cited pages of Steinberg's lectures (17, 21, 44, 45, 47) and
     the definitions in Breuillard-Green-Guralnick-Tao (pp. 11, 25, 48).
 20. **Lemma 7 (a proper subgroup lies on a hypersurface of bounded degree). OK.** The three cases are exhaustive. In Case 3, p does not divide
     |ρ_{i_0}(H)|: an element of order p would lift to an element x ∈ H of p-power order, hence x^p = 1, and such x act trivially on 𝔤_{i_0,p}.
@@ -214,16 +216,16 @@ The constructor's program works with all functions on the product, so the two me
 ### 4.3 Search for relations in K_β (example_relations.py; see step 26)
 
 Write u(x) = (1 x; 0 1) and v(z) = (1 0; z 1). The question is whether an alternating product of matrices u(x) and v(βy), with all x, y ∈
-Z[s,1/s] different from 0, can be 1. The length is the number of factors. The ranges of coefficients and exponents are in example_relations.out.
+Z[s,1/s] different from 0, can be 1. The length is the number of factors. The ranges of coefficients and exponents are in example_relations.py.
 Every relation found was verified in exact arithmetic.
 
 | Search | β = 1 | β = 2 | β = 3 | β = 4 | β = 5 | β = 6 |
 |---|---|---|---|---|---|---|
 | u(p)·v(βy)u(q)v(βy′)·u(−p) = v(βy′)u(q)v(βy), of length 8; y, y′, q small, p arbitrary | 3548 | 1016 | none | none | none | none |
 | the same with larger y, y′, q | - | - | none | none | stopped by the time limit | - |
-| all products of length 8 in which six of the entries x, y have at most two terms and the other two are arbitrary | 360820 | 4972 | none | none | none | - |
-| all products up to length 14 (up to length 16 for β = 4, 5) with 8 possible values of x and of y | - | from length 6 on | from length 6 on | none | none | - |
-| the same with 24 or 26 possible values, up to length 8 (up to length 10 for β = 4, 5) | - | from length 6 on | from length 6 on | none | none | - |
+| u(x_1)v(βy_1)⋯u(x_4)v(βy_4) with x_1, x_3 arbitrary and the other six entries with at most two terms | 360820 | 4972 | none | none | none | - |
+| all products up to length 14 (up to length 16 for β = 4, 5) with 8 possible values of x and of y | - | shortest: length 6 | shortest: length 6 | none | none | - |
+| the same with 24 or 26 possible values, up to length 8 (up to length 10 for β = 4, 5) | - | shortest: length 6 | shortest: length 6 | none | none | - |
 
 The first relation for β = 3 comes from an element of finite order: (u(−1)v(3))³ = 1. So it is possible that Γ_{a,b} → Γ_{a,4} is injective. A
 search cannot prove this.
@@ -332,8 +334,8 @@ the sheet.
    for the given matrices, not for the abstract group (step 26). LLR's own remark on products of primes, the known question about intersections,
    and the nearest results to Lemma 2 are not cited (5.3-5.5).
 2. **Theorem B depends on work that nobody has refereed:** the preprint [BB26], a second preprint, and a paper "in preparation".
-3. **The route in the title of the sheet, moduli p^n, is not used,** and nothing is proved about it for transcendental entries. The sheet must
-   say this, and its remark on the p-adic spectral gap must be corrected (Section 2).
+3. **The route in the title of the sheet, moduli p^n, is not used.** The proof does not settle whether that route works for every Γ. The sheet
+   must say this, and its remark on the p-adic spectral gap must be corrected (Section 2).
 
 ### 6.2 Fixes
 
@@ -345,7 +347,9 @@ Needed before publication:
 4. After Lemma 2, name the nearest results (5.4).
 5. Conjecture 2.25 (8.2, 8.4, paper): say that it is false as written, or cite only Question 4 of Salehi Golsefidy-Varjú.
 6. Cite Lubotzky-Meiri, Proposition 3.7, for the device in 5.5.
-7. The sheet: correct the remark on the p-adic spectral gap.
+7. The sheet: correct the remark on the p-adic spectral gap. The paper (introduction and "What is not covered"): write that a gap modulo all
+   powers of one prime is open in general. For some groups with transcendental entries known results settle it: for Γ_t (Section 2), and for all
+   groups with property (T).
 
 Optional:
 8. For property (T) cite Ershov-Jaikin-Zapirain directly. Lubotzky's Theorem 2.6 is stated for free rings; the general case follows by passing to
@@ -364,6 +368,7 @@ for SL_d; the status of Avni-Gelander; the meaning of table 10(a); the remark on
 > with semisimple Zariski closure has normal subgroups N_1 ⊃ N_2 ⊃ ... of finite index with trivial intersection such that Γ has property (τ)
 > with respect to {N_j}, as Long, Lubotzky and Reid conjectured. Each N_j is the intersection of the kernels of j reductions of Γ modulo
 > different primes p_1, ..., p_j from a very sparse sequence. The route through the moduli p^n suggested by Bourgain and Gamburd is not used, and
-> nothing is proved about it for groups with transcendental entries. The conjecture was known for groups over number fields (Bourgain-Gamburd for
-> Zariski dense subgroups of SL_d(Z); Salehi Golsefidy-Varjú; Salehi Golsefidy), and the main step of the general case, a uniform spectral gap
-> for most reductions modulo p, is due to Avni and Gelander (arXiv:2510.03492) when the closure is connected and simply connected.
+> this proof does not settle whether it works for every Γ. The conjecture was known for groups over number fields (Bourgain-Gamburd for Zariski
+> dense subgroups of SL_d(Z); Salehi Golsefidy-Varjú; Salehi Golsefidy) and in some special cases with transcendental entries. The main step of
+> the general case, a uniform spectral gap for most reductions modulo p, is due to Avni and Gelander (arXiv:2510.03492) when the closure is
+> connected and simply connected.

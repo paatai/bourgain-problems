@@ -708,3 +708,8 @@
   second P284 paper has a new proof; its auditor checks it (AUDIT-PAPER-2.md, 14:30 UTC). P284 sheet corrected:
   periodic with integer periods, known cases near edges of spectral gaps and for Poisson potentials. P257: writer
   started on a new paper with the linear bound; P141: writer started.
+- 2026-12-22 03:13 PT: P046: blind reconstruction complete (Statements A, B, C); recorded as a remark without a disk,
+  evidence completed (Kislyakov 1981: bound with a logarithm for every n). P306: the referee of the paper is finished
+  (valid with minor fixes, no gap); the stronger theorems replace the audited weaker ones when the writer is done.
+  P217: the writer prepares the changes that the audit of Theorems A and B asks for; the referee of the whole paper
+  still reads.

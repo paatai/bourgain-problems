@@ -61,7 +61,7 @@ it had finished and what passed an audit (P408, remark only) may be used; (2) th
 
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
-scripts/render_readme.py. Examples: coord/gates_a.py to gates_k.py (safe to run again). Yellow changes only at assembly
+scripts/render_readme.py. Examples: coord/gates_a.py to gates_l.py (safe to run again). Yellow changes only at assembly
 (coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 39 partial.
 
 ### Results (updated 22 Dec 11:10 UTC)
@@ -96,14 +96,14 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 | P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
 | P003 B (failure of the CPCP) | basis-rnp/ | bc-414f103e (AUDIT-B.md, 17:30) | bc-e1fe9dc3 (21:30) |
 | P218 (eigenvalues of random operators) | scout-dispersive/P218/ | bc-1a622f39 (17:00) | bc-66dfa9b4 (21:30) |
-| P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b); REMARK ONLY, no disk (sentence in AUDIT.md, Section 8; the sheet should also name Kislyakov 1981 Thm 6 and Fournier 1979 Thm 6) | bc-bee74c8a (17:00) |
+| P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b) | DONE, reconstructed; recorded as a REMARK without a disk (gates_l.py, 11:20 UTC) |
 | P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | done; recorded without a disk |
 Save finished cloud blinds with `python3 /home/ubuntu/work/coord/save_blinds.py RUNDIR [ids]` (add new ids to its dictionary W); messages of
 workers: `python3 /home/ubuntu/work/coord/sent.py RUNDIR HH:MM MAXCHARS [ids]`; RUNDIR comes from the cursor-cloud tool batch-fetch-details.
 
 ### Papers and referees
-P014 (final); P334 bc-57d933c0 (final, 13:00; then model (1.2) until 18:30); P306 bc-4c17a8f8 (waits for bc-b4001605,
-P306/AUDIT-PAPER.md, 14:30); P412 bc-2752e8b6, 16 pages (referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md, 15:30); P302 bc-46bc7427, 10 pages
+P014 (final); P334 bc-57d933c0 (final, 13:00; then model (1.2) until 18:30); P306 bc-4c17a8f8 (report P306/AUDIT-PAPER.md: valid with minor fixes, the stronger
+theorems stay; the writer makes the final version, 12:45, and proposes the new sheet text); P412 bc-2752e8b6, 16 pages (referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md, 15:30); P302 bc-46bc7427, 10 pages
 (referee's report applied by the writer since 11:06, final 12:30); P284 bc-0d8956dc: random potentials, 13 pages (report AUDIT-PAPER.md, 8 fixes,
 applied by the writer since 11:06, final 13:00) and a second paper on almost every sampling function, 11 pages, with a new combination of the two
 proofs (checked by bc-84aa6dd5, AUDIT-PAPER-2.md, 14:30); P217 bc-97e14527 (AUDIT-AB.md done: both theorems valid, required fixes in its Section 6.2;

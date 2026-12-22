@@ -1,6 +1,6 @@
 # P306, paper "Explicit sums of zonal harmonics and the random wave model on round spheres": hostile audit, round 2
 
-This report was written by an AI agent, the same one that wrote `AUDIT.md`. No human has checked it. 22 December 2026.
+This report was written by an AI agent, the same one that wrote `AUDIT.md`. No human has checked it. 22 December 2026, 11:25 UTC.
 
 **Verdict: VALID WITH MINOR FIXES.** I found no gap and no error in the proofs. The eight required fixes concern the text: two sentences of the abstract, credit, one
 example that is promised as explicit but is not, one ambiguous sentence in a proof, two entries of the bibliography, and the Provenance section. The fallback to the
@@ -72,7 +72,7 @@ For domains in $\R^d$ the lower bound is due to Ingremeau, who also has
 
 **F3. Comment (c) after Corollary 4, l. 141.** The abstract and l. 68 promise explicit examples for every d >= 2. For d >= 3 the only support is comment (c), and it
 ends with "if N(l) -> infinity slowly enough" without saying how slowly. The comment is true, but as it stands the sequence is not explicit. The addition makes it
-explicit; I checked it (item 23 below).
+explicit; I checked it (item 23 and Section 7 below).
 
 OLD
 
@@ -233,8 +233,8 @@ Exact texts are in `audit/paper/apply_fixes.py` (option `--optional`); the resul
 22. *Comment (c), special care, as it stands.* True. Under the antipodal map the polar coordinates change by u_i -> 1 - u_i. If P_i = P_j or P_i = -P_j, then (i - j)
     alpha_1 or (i + j) alpha_1 would be an integer.
 23. *The addition in F3.* 1 and the square roots of the primes are linearly independent over Q. u_1 = c_d int_0^t sin^{d-1} with t = distance from the pole is
-    Lipschitz with constant c_d. |2m^2 - p^2| >= 1 gives the bound c/m for m sqrt2. Then dist(P_i,P_j) >= c/|i-j| and dist(P_i,-P_j) >= c/(i+j), so rho_l >= c/N, and (S2) follows
-    from (S1).
+    Lipschitz with constant c_d. |2m^2 - p^2| >= 1 gives the bound c/m for m sqrt2. Then dist(P_i,P_j) >= c/|i-j| and dist(P_i,-P_j) >= c/(i+j), so rho_l >= c/N, and
+    (S2) follows from (S1).
 
 **Section 6 (completely new)**
 
@@ -287,12 +287,13 @@ small points O1, O2.
 I found no source for the upper bound on general closed manifolds, for d >= 3, or for d = 2 without a bound for the nodal length. The wording "we did not find" in l.
 174 is the right strength. It should not become "new" without a check in MathSciNet and by an expert.
 
-*What was searched:* nine web searches; about eleven queries on arXiv (nodal domains, nodal count, nodal components, together with random wave, Berry,
+*What was searched:* twelve web searches; about eleven queries on arXiv (nodal domains, nodal count, nodal components, together with random wave, Berry,
 Benjamini-Schramm, local weak limit); the titles of the works that cite Bourgain (37), Ingremeau (18), Buckley-Wigman (31) and Romaniega-Sartori (4) in OpenAlex.
 
 *Nearest results:* the lower bound (Ingremeau; remark in Abert et al., Section 9); d = 2 with bounded nodal length, hence real analytic surfaces (Ingremeau's
 argument and Donnelly-Fefferman); sums of plane waves (Romaniega-Sartori, Proposition 1.5); trigonometric polynomials (Rozenshein); random functions on manifolds
-(Nazarov-Sodin 2016, Theorem 3); random spherical harmonics with general coefficients (Sartori 2024).
+(Nazarov-Sodin 2016, Theorem 3); random spherical harmonics with general coefficients (Sartori 2024). Garcia-Ruiz (2026) has consequences of the random wave model
+for nodal sets on closed manifolds, but only the existence of prescribed local configurations, not a count.
 
 *What a referee will say:* the proof is one page and uses standard tools (mean value inequality, the sandwich estimate of Nazarov and Sodin). It is the analogue of a
 known fact for graphs: under Benjamini-Schramm convergence the number of components per vertex converges. The paper does not oversell it.
@@ -301,8 +302,12 @@ known fact for graphs: under Benjamini-Schramm convergence the number of compone
 
 `audit/h_section6_check.py` (output in the `.txt` file; one core, 70 seconds) tests Section 6 for the functions of Corollary 3 on S^2 with l = 40, N = 13 and l =
 100, N = 21. There are 105 and 583 nodal domains. The smallest value of lambda^2 |Omega cap B(p,1/lambda)| is 3.09 and 3.06 (the full ball has area about pi). (6.4)
-holds for all 300 random points x at each of the radii R = 5, 10, 20, 30. This tests the inequalities; it proves nothing, and it says nothing about the limit. Lemma
-8, the moments and the local laws were tested in round 1 (`AUDIT.md`, Section 4).
+holds for all 300 random points x at each of the radii R = 5, 10, 20, 30. This tests the inequalities; it proves nothing, and it says nothing about the limit.
+
+`audit/i_comment_c_check.py` (0.5 seconds) tests the points of F3 for d = 2, 3, 4 at six values of N between 10 and 3000: N sep(y_1,...,y_N) is at least 1.6, and the
+second and fourth moments of the coordinates tend to those of sigma.
+
+Lemma 8, the moments and the local laws were tested in round 1 (`AUDIT.md`, Section 4).
 
 ## 8. Limits of this audit
 
