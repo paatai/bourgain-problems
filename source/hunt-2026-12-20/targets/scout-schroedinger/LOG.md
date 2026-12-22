@@ -15,3 +15,8 @@
 - 08:23 UTC: R2 written (P412-fiks/CONSTRUCTOR-2-ac.md): absolutely continuous spectrum near E = u for |u| > 4 + 4 lambda and an open set of phase differences around 1/2. Lemmas 1-3 checked numerically (cocycle_check.py).
   Corrections made while rereading the first draft: (i) Section 10 (ballistic lower bound) rewritten, the first version compared quantities of different homogeneity; (ii) a remark claimed that the leading-order criterion
   lambda|u||sin pi s| = 1 agrees with the numbers at u = 12: it does not (the bands survive up to about 1.4); it becomes accurate only for large u (band_measure_u.py); (iii) the band sums are lower bounds, not total lengths.
+- 08:24-08:37 UTC: P185. Read Avila, Acta 2015 (Theorems 5, 6), Han-Lemm-Schlag, Damanik-Fillman-Zhang Cor. 1.4, Kielstra-Lemm.
+  The literature search produced an apparent contradiction: Krueger, arXiv:1206.1362, claims a lower bound that is uniform in omega for a potential with my symmetry. Resolved: that proof replaces the non-selfadjoint matrix -L* - M by its
+  real part (its (2.4) has complex diagonal entries), and the statement is false for r = 2, g <= 1, small omega (rigorous argument, plus multiprecision numbers at the golden mean).
+  My own double precision test did not decay at omega = p/q. Cause: rounding errors near y = 1/2 (one sample); 16000-bit arithmetic gives decay. Recorded in the file.
+- 08:38 UTC: R3 written and reported (P185-skewshift-lyapunov/CONSTRUCTOR.md). The sheet of P185 cites 1206.1362 as evidence: told the coordinator.
