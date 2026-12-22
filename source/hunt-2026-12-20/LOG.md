@@ -1037,3 +1037,15 @@
   coordinator without finding an error; audit and two blind reconstructions started. Sheet texts for P181 and P178
   written; the recording script was tested in a copy of the repository. The coordinator read the paper on P181/P178
   completely (no error found).
+- 2026-12-22 11:23 PT: **P181 and P178 recorded as verified (green): Open Problems 4 and 1 of Bourgain, Brezis and
+  Mironescu (2004) have positive answers for all g in H^{1/2}(dG;S^1).** The paper
+  `papers/p181-ginzburg-landau-minimizers-modulus-jacobian` (30 pages, tex sha256 cf3c200d…) is installed; both
+  sheets, the project files and the status notes are updated. Gates: P181 two hostile audits (AUDIT-A, AUDIT-B) and
+  two blind reconstructions of each of Theorems B and C; P178 hostile audit (AUDIT-C) and blind reconstruction
+  (BLIND-D-1.md); every place of the printed paper that the author of the text had marked was checked by the auditors.
+  Known before: interior case of Open Problem 4 (Bethuel–Orlandi–Smets 2005), dimension two (Monteil–Rodiac–Van
+  Schaftingen 2021; Comte–Mironescu 1995). No human has checked the proofs. New blind reconstructions, all complete:
+  P178-P181-EXT/BLIND-N.md (interior estimates in every dimension, all weights, p > 2; one sentence of hint),
+  P178-P181-EXT/BLIND-B2.md (Theorem B in every dimension and the limit eps -> 0 for fixed data; no hint),
+  P218/BLIND12-LOC2.md (localization with the explicit condition 32 d^2 D_0 |eps| < 1; no hint). The LaTeX text of
+  Sections 12.8–16 of the P218 paper is complete (messages 26–35).

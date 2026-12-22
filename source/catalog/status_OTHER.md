@@ -345,6 +345,11 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
 - Searches done: arXiv au:Mudgal (2303.15910, 2308.04191); au:Gowers AND au:Green AND au:Manners AND au:Tao; BSSZ TeX.
 
 ### P181 H^1 bound on |u_eps| for GL minimizers with H^{1/2} data (IHES OP 4) (ZC-011) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: Open Problem 4 of Bourgain, Brezis and Mironescu (2004) has a positive answer for all g
+  in H^(1/2)(dG;S^1) and all minimizers: int |grad|u_eps||^2 + int V_eps(u_eps) <= C_G (1+||g||^2). Paper:
+  papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf (AI-generated; two hostile audits and two blind
+  reconstructions of each of the two main theorems; not checked by a human). Known before: the interior case (Bethuel,
+  Orlandi and Smets, 2005) and dimension two (Monteil, Rodiac and Van Schaftingen, ARMA 242 (2021), Theorem 7.3).
 - Evidence: interior bound: Bethuel-Orlandi-Smets, "Improved estimates for the Ginzburg-Landau equation: the elliptic
   case", Ann. SNS Pisa (5) 4 (2005) 319-355, Prop. 1.3 with Thm 1.1 (bound on int_{B_{1/2}} |grad|u_eps||^2 when
   E_eps <= M_0|log eps|, which holds for minimizers with H^{1/2} data). Their global Corollary 1.4 only controls

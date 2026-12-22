@@ -2908,6 +2908,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p178"></a>
 
 ### P178 L^1 bound on Jacobians of GL minimizers with H^{1/2} boundary data, BBM IHES Open Problem 1 (ZC-008) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Open Problem 1 of Bourgain, Brezis and Mironescu (2004) has a positive answer for all g
+  in H^(1/2)(dG;S^1) and all minimizers: int |Ju_eps| <= C_G (1+||g||^2). The paper is the one listed at P181:
+  papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf (AI-generated; hostile audit and blind reconstruction;
+  not checked by a human). Known before: dimension two for smooth data (Comte and Mironescu, 1995/1996; Mironescu,
+  1994). For general maps with energy O(log(1/eps)) the bound is false (Alberti, Baldo and Orlandi, 2005).
 - Evidence:
   - Source (Bourgain-Brezis-Mironescu, Publ. Math. IHES 99 (2004); full text read): "Is it true that ∫_G \|u_{εxi} ∧ u_{εxj}\| ≤ C ∀ i,j as ε → 0?"
   - BBM's "added in proof" reports only that Bethuel-Orlandi-Smets "have solved our Open Problem 3 (and thereby also the first part of Open Problem 2)".
@@ -2943,6 +2948,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p181"></a>
 
 ### P181 H^1 bound on |u_eps| for GL minimizers with H^{1/2} data (IHES OP 4) (ZC-011) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: Open Problem 4 of Bourgain, Brezis and Mironescu (2004) has a positive answer for all g
+  in H^(1/2)(dG;S^1) and all minimizers: int |grad|u_eps||^2 + int V_eps(u_eps) <= C_G (1+||g||^2). Paper:
+  papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf (AI-generated; two hostile audits and two blind
+  reconstructions of each of the two main theorems; not checked by a human). Known before: the interior case (Bethuel,
+  Orlandi and Smets, 2005) and dimension two (Monteil, Rodiac and Van Schaftingen, ARMA 242 (2021), Theorem 7.3).
 - Evidence: interior bound: Bethuel-Orlandi-Smets, "Improved estimates for the Ginzburg-Landau equation: the elliptic
   case", Ann. SNS Pisa (5) 4 (2005) 319-355, Prop. 1.3 with Thm 1.1 (bound on int_{B_{1/2}} |grad|u_eps||^2 when
   E_eps <= M_0|log eps|, which holds for minimizers with H^{1/2} data). Their global Corollary 1.4 only controls

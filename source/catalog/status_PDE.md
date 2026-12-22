@@ -397,6 +397,11 @@ Conventions.
 - Attackability: 2.
 
 ### P178 L^1 bound on Jacobians of GL minimizers with H^{1/2} boundary data, BBM IHES Open Problem 1 (ZC-008) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Open Problem 1 of Bourgain, Brezis and Mironescu (2004) has a positive answer for all g
+  in H^(1/2)(dG;S^1) and all minimizers: int |Ju_eps| <= C_G (1+||g||^2). The paper is the one listed at P181:
+  papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf (AI-generated; hostile audit and blind reconstruction;
+  not checked by a human). Known before: dimension two for smooth data (Comte and Mironescu, 1995/1996; Mironescu,
+  1994). For general maps with energy O(log(1/eps)) the bound is false (Alberti, Baldo and Orlandi, 2005).
 - Evidence:
   - Source (Bourgain-Brezis-Mironescu, Publ. Math. IHES 99 (2004); full text read): "Is it true that ∫_G \|u_{εxi} ∧ u_{εxj}\| ≤ C ∀ i,j as ε → 0?"
   - BBM's "added in proof" reports only that Bethuel-Orlandi-Smets "have solved our Open Problem 3 (and thereby also the first part of Open Problem 2)".
