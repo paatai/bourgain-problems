@@ -940,3 +940,11 @@
   constant 6/pi^2 + 3/8 < 1), and the interior bound of the potential for minimizers without the logarithm of Bethuel,
   Orlandi and Smets. Read completely by the coordinator, no error found. Started at 17:57 UTC: two hostile audits, a
   literature check, a paper writer and four blind reconstructions (each of the two theorems with and without a hint).
+- 2026-12-22 10:05 PT: P178 (Open Problem 1 of Bourgain, Brezis and Mironescu 2004): the same constructor claims a
+  complete positive answer for ALL boundary data in H^{1/2} (`scout-dispersive/P178/CONSTRUCTOR.md`): the Jacobians of
+  the minimizers are bounded in L^1(G) by C_G(1+||g||^2). It uses the two new theorems of P181 and a lemma that says
+  that the vorticity set of a minimizer is not isolated at any scale. Read completely by the coordinator, no error
+  found; a hostile audit and two blind reconstructions (with and without a hint) started at 18:12 UTC. For the
+  interior theorem of P181 the constructor found a much shorter second proof (`P181/ADDENDA.md`, A1), which does not
+  use the L^p estimate of Bethuel, Orlandi and Smets; also read completely, no error found. One paper with both
+  answers is being written outside of the repository.
