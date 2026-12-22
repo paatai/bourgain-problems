@@ -17,7 +17,6 @@ OUR = {
     "P024": "verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d); exact exponent open",
     "P057": "verified (passed hostile audit and blind reconstruction): three differences suffice for 2 <= p < 6, so Bourgain's count is not sharp for any p >= 3; 4 suffice on [6, 48/5), 5 on [48/5, 15), floor(p/3)+1 for every p >= 12",
     "P083": "verified (passed hostile audit and blind reconstruction): the constant is of exact order log K",
-    "P092": "verified (passed hostile audit and blind reconstruction): (5,2)-Besicovitch sets have positive measure; d >= 6 open",
     "P127": "verified (passed hostile audit and blind reconstruction): the conjecture is false",
     "P129": "verified (passed hostile audit and blind reconstruction): quasi-invariant, locally in time, for every p >= 6, with an explicit density",
     "P179": "verified (passed hostile audit and blind reconstruction): the minimizers are relatively compact in W^{1,3/2} as eps -> 0, up to the boundary",
@@ -92,7 +91,6 @@ LINKS: dict[str, list[tuple[str, str]]] = {
 }
 
 SLUGS = {
-    "P092": "besicovitch-52",
     "P127": "abghv-interp",
     "P212": "bb-singular",
     "P213": "bb-singular-op4",
@@ -104,7 +102,6 @@ SLUGS = {
 }
 
 AREAS = {
-    "P092": "Geometric measure theory",
     "P127": "Complex analysis",
     "P212": "Partial differential equations and mathematical physics",
     "P213": "Partial differential equations and mathematical physics",
@@ -118,36 +115,6 @@ AREAS = {
 
 def _pages() -> dict[str, dict[str, str]]:
     pages: dict[str, dict[str, str]] = {}
-
-    pages["P092"] = {
-        "restatement": r"""
-An \((n,k)\)-Besicovitch set in \(\R^n\) is a set that contains a translate of every \(k\)-dimensional affine subspace. The question on p.~161 of the paper is whether every such set has positive Lebesgue measure. The case \(k>n/2\) is due to Falconer. Bourgain writes that the statement is most likely true, and that the case \(d\ge 5\) was open. The smallest open case in that list is \((n,k)=(5,2)\): a subset of \(\R^5\) containing a translate of every \(2\)-plane.
-
-The quantitative form used in the attack is a bound for the \(2\)-plane maximal operator on \(\R^5\). Write \(G(5,2)\) for the Grassmannian of \(2\)-planes, with Haar measure. For a nonnegative function \(f\) on \(\R^5\) and a scale \(\delta\), the operator takes the supremum, over rigid motions, of the average of \(f\) on a \(\delta\)-neighborhood of a unit \(2\)-disc, and is then viewed as a function of the direction. Positive measure of every \((5,2)\)-set follows from an \(L^p\) bound for this operator for some finite \(p\), by the usual covering argument.
-""",
-        "previous": r"""
-The literature verdict recorded on 5~December 2026 is still open.
-
-\begin{itemize}
-\item Positive measure is known when \((1+\sqrt{2})^{k-1}+k>n\), by R.~Oberlin, Math.\ Z.\ (2010), arXiv:math/0610942. This range does not contain \((5,2)\).
-\item Li, arXiv:2610.33734v2 (1~December 2026), records the same range as the best positive-measure result.
-\item Full Hausdorff dimension of \((5,2)\)-sets is known: R.~Oberlin, Math.\ Res.\ Lett.\ 14 (2007).
-\item The reduction from a Kakeya maximal estimate in \(\R^4\) to positive measure in \(\R^5\) is classical (Bourgain's lift; Wolff's survey; Oberlin's Proposition~3.1 in the 2007 paper; Li's formulation). No published source found in the search applies a post-2017 \(\R^4\) maximal bound to close \((5,2)\).
-\end{itemize}
-""",
-        "progress": r"""
-\textbf{Label: verified (passed hostile audit and blind reconstruction).}
-
-Let \(E\subset\R^5\) be any set, and let \(\mathcal V\subset G(5,2)\) have positive outer measure. If for every \(L\in\mathcal V\) some translate of \(L\) meets \(E\) in a set of positive outer two-dimensional Hausdorff measure, then \(E\) has positive outer Lebesgue measure. In particular every \((5,2)\)-Besicovitch set has positive Lebesgue measure, which settles the case \(d=5\) of the question. Moreover, the \(2\)-plane maximal operator on \(\R^5\) is bounded from \(L^p(B(0,1))\) to \(L^p(G(5,2))\) for every \(p>3\). The case \(d\ge6\) remains open.
-
-Both statements follow, by the lifting argument of Bourgain and Oberlin, from a Kakeya maximal estimate in \(\R^4\) at every dimension below \(D_*=(229+\sqrt{11673})/112\approx3.0093\). That estimate is proved in the induction-on-scales framework of Katz and Zahl, with a single-planebrush estimate based on an idea of Kulkarni (no statement of his unrefereed paper is used) and a new interpolation. The proof is complete modulo cited, refereed inputs whose statements and interfaces the audit checked: Theorem~15 of Katz--Zahl (their Lemma~33 is replaced by a repaired version proved in the paper), the trilinear estimate of Guth--Zahl and Katz--Rogers, Wolff's hairbrush bound, and Oberlin's lift. A companion paper repairs the published Katz--Zahl argument and proves their estimate at every dimension below \(4-\alpha_*\approx3.0305\), \(\alpha_*=(257-\sqrt{17665})/128\), including a complete proof of their Lemma~30; it is not needed for the \((5,2)\) theorem.
-
-The proofs are written up in the papers ``Besicovitch sets of \(2\)-planes in \(\R^5\) have positive measure'' (30 pages, 2026) and ``The planebrush argument of Katz and Zahl: repairs and a complete proof'' (39 pages, 2026).
-
-Claimed, not independently reconstructed: part of one of the repairs of the Katz--Zahl argument, the decomposition into flat pieces and the assembly in their Proposition~32 (used for the planebrush estimate, not for the \((5,2)\) theorem), which were written after the blind reconstruction and passed hostile audits only.
-
-""",
-    }
 
     pages["P127"] = {
         "restatement": r"""

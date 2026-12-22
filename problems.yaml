@@ -1068,13 +1068,12 @@ problems:
   area: Geometric measure theory
   year: 1991
   paper: Bourgain, GAFA 1 (1991)
-  status: OPEN
-  status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): (5,2)-Besicovitch sets have
-    positive measure; d >= 6 open'
-  slug: besicovitch-52
-  pdf: problems/p092-besicovitch-52/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): every (d,2)-Besicovitch set has positive Lebesgue measure, for every d >= 3. R. Oberlin, Math. Res. Lett. 14 (2007), Proposition 3.1 with k = 2 and p = d - 1, together with his limiting and rescaling remark, reduces this to the Kakeya maximal bound in R^(d-1), which has a machine-checked but AI-generated and unrefereed Lean proof: M. Lewko, github.com/mrklwk/kakeya-sharp (KakeyaPalomar.sharpMaximalBound, Palomar PALOMAR-2026-11-15-000001; rebuilt from source by this project, standard axioms only), and openai/math family 079 (kakeya_maximal). The implication is also stated by Bell, Fleissner-Kates and Keleti, arXiv:2610.37419 v2. The case d = 5 had been proved by this project without these inputs, through a new Kakeya maximal estimate in R^4 (hostile audit and blind reconstruction; see the project record and the former project sheet).'
 - id: P093
   title: Nikodym sets and the radial multiplier fact
   area: Geometric measure theory
@@ -3155,12 +3154,12 @@ problems:
   area: Ergodic theory
   year: 2011
   paper: Bourgain–Sarnak–Ziegler, Dev. Math. 28 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: sarnak-s-moebius-disjointness-conjecture
-  pdf: problems/p277-sarnak-s-moebius-disjointness-conjecture/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): Sarnak''s conjecture holds, that is, every zero-entropy continuous map of a compact metric space is Mobius disjoint. Chowla''s conjecture for mu and lambda has an unconditional Lean proof: Vojdanovski''s Dirichlet-GRH argument (hexagon:2612.02033 v2) composed with the Alpoge-Claude Lean proof of GRH for Dirichlet L-functions, in Lean Pool at commit 9504d6a (OrdinaryChowla.affineRealCutoff; rebuilt from source by this project on a fresh machine, standard axioms only, every module re-checked by the Lean kernel) and in Palomar PALOMAR-2026-12-19-000126; Chowla''s conjecture implies Sarnak''s by El Abdalaoui, Kulaga-Przymus, Lemanczyk and de la Rue, DCDS 37 (2017), Theorem 4.10 (arXiv:1410.1673), with the standard reduction from continuous maps to homeomorphisms. AI-produced and unrefereed; no human has verified the Chowla proof.'
 - id: P278
   title: Do all mildly mixing rank-one transformations have minimal self-joinings?
   area: Ergodic theory
@@ -3199,12 +3198,12 @@ problems:
   area: Ergodic theory
   year: 2011
   paper: Bourgain, J. Anal. Math. 120 (2013)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
-  slug: moebius-orthogonality-general-rank-one-maps
-  pdf: problems/p281-moebius-orthogonality-general-rank-one-maps/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed), as a corollary of P277: every rank-one transformation has a zero-entropy topological model (Bourgain''s one-sided symbolic model has at most (h_m + 1)^2 words of length h_m, and every uniquely ergodic model has zero entropy), so Sarnak''s conjecture, claimed through the Lean proofs of Chowla''s conjecture in Lean Pool at commit 9504d6a and Palomar PALOMAR-2026-12-19-000126 together with El Abdalaoui, Kulaga-Przymus, Lemanczyk and de la Rue, DCDS 37 (2017), Theorem 4.10 (arXiv:1410.1673), gives Mobius orthogonality for every rank-one map, the mixing ones of Ornstein type included. AI-produced and unrefereed; no rank-one-specific proof is known.'
 - id: P282
   title: Raise the Walsh-level cutoff n^{2/3}
   area: Combinatorics, Boolean analysis, and theoretical computer science
