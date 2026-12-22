@@ -1,0 +1,21 @@
+Note "Many spectral gaps of the skew-shift Schroedinger operator at small coupling"
+papers/p192-many-gaps-skew-shift.tex / .pdf, ancillary files papers/ancillary/p192-many-gaps/
+
+Version 1, 22 December 2026, 15:21 UTC, 16 pages
+  tex sha256 5c9a9685bf3e8fed75f131930969b842bf8f6a8a43526ed88312aaa6588d2c0b
+  pdf sha256 78691a66b8e04b6cd91cc014420ca1789e27c79132aa5ae0f9222feeacafb9d1
+  Source: CONSTRUCTOR-2-many-gaps.md (frozen, sha256 7c2624db...). The numbering of the statements 1 to 9 is the same.
+  Differences from the frozen file:
+  - Section 7 has new floating point data (96 instead of 36 phases for mu = 4; lattice test with x = 1/sqrt2, y = 1/5: 2.00 and 4.00
+    in the two gaps, 2.57 and 3.52 outside). Not used in the proof.
+  - Figure 1 (free arc for mu = 2, eigenvalues for mu = 4), floating point.
+  - verify_free_arc.py in the ancillary directory differs from many-gaps/verify_free_arc.py only in the first lines of the docstring.
+  - Provenance says "It has not been audited yet"; this sentence has to be replaced after the audit.
+
+Version 2, 22 December 2026, 15:49 UTC, 16 pages
+  tex sha256 d1036e601f2340ee9e26085b9c002d397ee9e123c4aa613accceedfac0f72db9
+  pdf sha256 8af83195ca90f36dc410470186c4bc75bad9a34acb5193276a387aa6359c6c0e
+  Fixes of AUDIT-2-many-gaps.md, Section 7: M1 (credit to Willett, Wong, Sasaki, Raikov; "common to all phases" is the new point), M3
+  (Provenance: one hostile audit, Proposition 5 proved a second time), M4 (size of the constant c), S3 (Corollary 2(d): irrational points of an
+  open set). M2, S1, S2 concern sentences of the constructor file that are not in the note. Also: "half-length" of the free arc in Section 1.2,
+  and a sentence that it is not known whether G tends to infinity.

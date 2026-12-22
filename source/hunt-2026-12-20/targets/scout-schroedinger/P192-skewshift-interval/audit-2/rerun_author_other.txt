@@ -1,0 +1,117 @@
+Audit 2 of P192: the floating point programs of the author, run again on one core (sha256 of the programs: see below).
+=== arcs.py
+2.0 0.5 [(6.0, 0.177, 0.1366, 0.0871), (8.0, 0.177, 0.137, 0.0485), (10.0, 0.177, 0.137, 0.0309), (20.0, 0.177, 0.137, 0.0077)]
+2.1 0.5489 [(6.0, 0.1809, 0.1482, 0.0866), (8.0, 0.1808, 0.1486, 0.0482), (10.0, 0.1808, 0.1486, 0.0307), (20.0, 0.1808, 0.1486, 0.0076)]
+2.2 0.5958 [(6.0, 0.1827, 0.1591, 0.0867), (8.0, 0.1826, 0.1595, 0.0483), (10.0, 0.1826, 0.1595, 0.0307), (20.0, 0.1826, 0.1594, 0.0076)]
+2.25 0.6187 [(6.0, 0.183, 0.1643, 0.087), (8.0, 0.1828, 0.1647, 0.0484), (10.0, 0.1829, 0.1647, 0.0308), (20.0, 0.1829, 0.1646, 0.0077)]
+2.3 0.6413 [(6.0, 0.1829, 0.1693, 0.0874), (8.0, 0.1827, 0.1697, 0.0486), (10.0, 0.1828, 0.1697, 0.031), (20.0, 0.1828, 0.1697, 0.0077)]
+2.4 0.6856 [(6.0, 0.1818, 0.179, 0.0886), (8.0, 0.1816, 0.1794, 0.0492), (10.0, 0.1817, 0.1794, 0.0313), (20.0, 0.1816, 0.1794, 0.0078)]
+2.5 0.7289 [(6.0, 0.1795, 0.1883, 0.09), (8.0, 0.1793, 0.1886, 0.05), (10.0, 0.1794, 0.1887, 0.0318), (20.0, 0.1794, 0.1886, 0.0079)]
+2.6 0.7714 [(6.0, 0.1763, 0.1972, 0.0917), (8.0, 0.176, 0.1974, 0.0509), (10.0, 0.1761, 0.1975, 0.0324), (20.0, 0.1761, 0.1974, 0.008)]
+2.75 0.8339 [(6.0, 0.1699, 0.2098, 0.0947), (8.0, 0.1696, 0.2099, 0.0526), (10.0, 0.1697, 0.21, 0.0334), (20.0, 0.1697, 0.21, 0.0083)]
+3.0 0.9354 [(6.0, 0.1559, 0.2292, 0.1006), (8.0, 0.1557, 0.229, 0.0558), (10.0, 0.1557, 0.2293, 0.0355), (20.0, 0.1557, 0.2293, 0.0088)]
+3.5 1.1319 [(6.0, 0.1202, 0.262, 0.1149), (8.0, 0.12, 0.2612, 0.0635), (10.0, 0.1201, 0.2616, 0.0404), (20.0, 0.1201, 0.2616, 0.01)]
+4.0 1.3229 [(6.0, 0.0802, 0.2852, 0.1318), (8.0, 0.0801, 0.2839, 0.0728), (10.0, 0.0801, 0.2843, 0.0462), (20.0, 0.0801, 0.2844, 0.0114)]
+=== arcs2.py
+4.0 1.32288 [(10.0, 0.08012, 0.28433, 0.0462, 'beta', 0.18877), (12.0, 0.08011, 0.28436, 0.0319, 'beta', 0.42999), (16.0, 0.0801, 0.28435, 0.0179, 'beta', 0.81055), (20.0, 0.0801, 0.28436, 0.0114, 'beta', 1.10575)]
+4.25 1.41697 [(10.0, 0.0602, 0.29158, 0.0494, 'beta', 0.41269), (12.0, 0.06019, 0.29161, 0.0341, 'beta', 0.67107), (16.0, 0.06019, 0.29159, 0.0191, 'beta', 1.07868), (20.0, 0.06019, 0.2916, 0.0122, 'beta', 1.39488)]
+4.5 1.51038 [(10.0, 0.04095, 0.29583, 0.0528, 'beta', 0.63202), (12.0, 0.04095, 0.29586, 0.0365, 'beta', 0.90742), (16.0, 0.04095, 0.29582, 0.0204, 'beta', 1.34189), (20.0, 0.04095, 0.29583, 0.013, 'beta', 1.67893)]
+4.75 1.60322 [(10.0, 0.02267, 0.29696, 0.0564, 'beta', 0.84692), (12.0, 0.02268, 0.29697, 0.039, 'beta', 1.13923), (16.0, 0.02269, 0.29692, 0.0218, 'beta', 1.60039), (20.0, 0.02269, 0.29693, 0.0139, 'beta', 1.95815)]
+5.0 1.69558 [(10.0, 0.00557, 0.29493, 0.0601, 'beta', 1.05756), (12.0, 0.00559, 0.29492, 0.0415, 'beta', 1.36669), (16.0, 0.00561, 0.29486, 0.0232, 'beta', 1.85442), (20.0, 0.00561, 0.29487, 0.0148, 'beta', 2.23279)]
+=== check_gaps.py
+mu 2.0 nu 0.5
+0.3 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.5106654211427877
+0.1 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.20081001907755347
+0.03 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.04311393739487901
+0.01 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.006125837502731102
+0.003 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.00048291174825187966
+0.001 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.00010108134136910252
+mu 4.0 nu 1.3228756555322954
+0.3 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.9470879800024337
+0.1 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.20159397229264986
+0.03 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.004539578603386829
+0.01 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.0022396045184081004
+0.003 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.00020190504696593337
+0.001 max |psi_dec - nu log(kS/2) + arg Gamma(1+i nu)| = 0.0004433799853345022
+=== h_eigs2.py 4 36 0.012 500
+e_1 min -2.91107 max -0.0778605 parity {0}
+e_2 min -1.02302 max -0.0427046 parity {1}
+e_3 min -0.0329692 max -0.000666249 parity {0}
+e_4 min -0.0108818 max -0.000367507 parity {1}
+=== ode_check.py
+2.0 smallest distance of an angle to BETA mod pi: 0.1769  GAMMA = 0.0625
+3.0 smallest distance of an angle to BETA mod pi: 0.1562  GAMMA = 0.07
+4.0 smallest distance of an angle to BETA mod pi: 0.0799  GAMMA = 0.05
+4.5 smallest distance of an angle to BETA mod pi: 0.0408  GAMMA = 0.025
+
+=== ancillary free_arcs.py
+mu 2.0  S  6  half of the largest free arc 0.1770  its centre at S (mod pi) 1.0325  E_S 0.0886
+mu 2.0  S  8  half of the largest free arc 0.1770  its centre at S (mod pi) 1.1767  E_S 0.0490
+mu 2.0  S 10  half of the largest free arc 0.1770  its centre at S (mod pi) 1.2883  E_S 0.0311
+mu 2.0  S 16  half of the largest free arc 0.1770  its centre at S (mod pi) 1.5233  E_S 0.0120
+mu 2.0  S 20  half of the largest free arc 0.1770  its centre at S (mod pi) 1.6348  E_S 0.0077
+mu 2.5  S  6  half of the largest free arc 0.1795  its centre at S (mod pi) 1.4943  E_S 0.0920
+mu 2.5  S  8  half of the largest free arc 0.1793  its centre at S (mod pi) 1.7042  E_S 0.0506
+mu 2.5  S 10  half of the largest free arc 0.1794  its centre at S (mod pi) 1.8669  E_S 0.0321
+mu 2.5  S 16  half of the largest free arc 0.1794  its centre at S (mod pi) 2.2095  E_S 0.0124
+mu 2.5  S 20  half of the largest free arc 0.1794  its centre at S (mod pi) 2.3721  E_S 0.0079
+mu 3.0  S  6  half of the largest free arc 0.1559  its centre at S (mod pi) 1.9053  E_S 0.1032
+mu 3.0  S  8  half of the largest free arc 0.1557  its centre at S (mod pi) 2.1742  E_S 0.0565
+mu 3.0  S 10  half of the largest free arc 0.1557  its centre at S (mod pi) 2.3832  E_S 0.0358
+mu 3.0  S 16  half of the largest free arc 0.1557  its centre at S (mod pi) 2.8228  E_S 0.0138
+mu 3.0  S 20  half of the largest free arc 0.1557  its centre at S (mod pi) 3.0315  E_S 0.0088
+mu 3.5  S  6  half of the largest free arc 0.1202  its centre at S (mod pi) 2.2902  E_S 0.1185
+mu 3.5  S  8  half of the largest free arc 0.1200  its centre at S (mod pi) 2.6149  E_S 0.0646
+mu 3.5  S 10  half of the largest free arc 0.1201  its centre at S (mod pi) 2.8679  E_S 0.0408
+mu 3.5  S 16  half of the largest free arc 0.1201  its centre at S (mod pi) 0.2583  E_S 0.0157
+mu 3.5  S 20  half of the largest free arc 0.1201  its centre at S (mod pi) 0.5109  E_S 0.0100
+mu 4.0  S  6  half of the largest free arc 0.0802  its centre at S (mod pi) 2.6555  E_S 0.1367
+mu 4.0  S  8  half of the largest free arc 0.0801  its centre at S (mod pi) 3.0348  E_S 0.0742
+mu 4.0  S 10  half of the largest free arc 0.0801  its centre at S (mod pi) 0.1888  E_S 0.0467
+mu 4.0  S 16  half of the largest free arc 0.0801  its centre at S (mod pi) 0.8106  E_S 0.0180
+mu 4.0  S 20  half of the largest free arc 0.0801  its centre at S (mod pi) 1.1057  E_S 0.0115
+mu 4.5  S  6  half of the largest free arc 0.0410  its centre at S (mod pi) 3.0030  E_S 0.1575
+mu 4.5  S  8  half of the largest free arc 0.0410  its centre at S (mod pi) 0.2947  E_S 0.0851
+mu 4.5  S 10  half of the largest free arc 0.0410  its centre at S (mod pi) 0.6320  E_S 0.0535
+mu 4.5  S 16  half of the largest free arc 0.0410  its centre at S (mod pi) 1.3419  E_S 0.0205
+mu 4.5  S 20  half of the largest free arc 0.0410  its centre at S (mod pi) 1.6789  E_S 0.0131
+mu 5.0  S  6  half of the largest free arc 0.0057  its centre at S (mod pi) 0.1920  E_S 0.1808
+mu 5.0  S  8  half of the largest free arc 0.0056  its centre at S (mod pi) 0.6792  E_S 0.0973
+mu 5.0  S 10  half of the largest free arc 0.0056  its centre at S (mod pi) 1.0576  E_S 0.0611
+mu 5.0  S 16  half of the largest free arc 0.0056  its centre at S (mod pi) 1.8544  E_S 0.0234
+mu 5.0  S 20  half of the largest free arc 0.0056  its centre at S (mod pi) 2.2328  E_S 0.0149
+=== ancillary lattice_second_gap 4 1000000 60 0.7071067811865 0.2 ...
+e=-0.042  count/(M/N)=2.0000
+e=-0.0375  count/(M/N)=2.0000
+e=-0.034  count/(M/N)=2.0000
+e=-0.01  count/(M/N)=2.5667
+e=-0.0012  count/(M/N)=3.5167
+e=-0.00036  count/(M/N)=4.0000
+e=-0.00032  count/(M/N)=4.0000
+e=-0.00029  count/(M/N)=4.0000
+=== ancillary lattice_second_gap 4 1000000 60 0.6180339887499 0.35 ...
+e=-0.042  count/(M/N)=2.0000
+e=-0.0375  count/(M/N)=2.0000
+e=-0.034  count/(M/N)=2.0000
+e=-0.01  count/(M/N)=2.5167
+e=-0.0012  count/(M/N)=3.4833
+e=-0.00036  count/(M/N)=4.0000
+e=-0.00032  count/(M/N)=4.0000
+e=-0.00029  count/(M/N)=4.0000
+=== ancillary model_eigenvalues.py 4 96 0.0008
+mu = 4, 96 phases; range of the eigenvalues e_r over the phases
+e_1: min -2.9277  max -0.077173  eigenfunctions even
+e_2: min -1.0309  max -0.0425  eigenfunctions odd
+e_3: min -0.033157  max -0.00066353  eigenfunctions even
+e_4: min -0.010872  max -0.00036621  eigenfunctions odd
+e_5: min -0.00028734  max -5.7422e-06  eigenfunctions even
+e_6: min -9.4214e-05  max -3.1693e-06  eigenfunctions odd
+
+57ba266908755c5f1330a8215d262ca4dbbf110bcb34b657cf0bd0f85687819d  arcs.py
+ae41cd50680703e7042a42d71d53967a6d0f6ed563c38ed9c49b1a4d259215d5  arcs2.py
+b2b0c28b05571861e2bb2a5ebadccdba0f18f0bb8f2560d2c1be24fdff2fc415  check_gaps.py
+137b1ce65fa9efe08adcc0f400a95ebca4d842830bbaa609c44a43a09e13f7dd  h_eigs2.py
+02198dcc41fabd3a86e7e9dfedc929d9c74a62abb05ae4a576bfc209e1805d74  ode_check.py
+86288d9a0b24e4d00af1bc53ab52d29c255a18ae1b8ffb076633936633509cb7  anc/free_arcs.py
+54f84f4fc7862cd3e233cec1b65af50c1ee2d275137e352b3d6638e4ada62b10  anc/lattice_second_gap.c
+9d18f7d5a78ba8afd3e6151617ceea8108cc62f9c9eff61c4a8c953abe4f6217  anc/model_eigenvalues.py

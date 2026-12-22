@@ -1,0 +1,49 @@
+--- a/CONSTRUCTOR-2-many-gaps.md
++++ b/CONSTRUCTOR-2-many-gaps.md
+@@ -1,6 +1,6 @@
+ # P192, second result: many gaps at small coupling
+ 
+-22 December 2026, second version (the first one, saved at 14:27 UTC, had the statement "at least \(N\) gaps for every \(N\)" without a rate, and used the compactness argument of [P, Lemma 11]). Written by an AI agent; not audited yet; no human has checked it. One step (Proposition 5) uses a computer (ball arithmetic).
++22 December 2026, second version (the first one, saved at 14:27 UTC, had the statement "at least \(N\) gaps for every \(N\)" without a rate, and used the compactness argument of [P, Lemma 11]). Written by an AI agent. Audited once by another AI agent (`AUDIT-2-many-gaps.md`); there is no reconstruction from the statement, and no human has checked it. One step (Proposition 5) uses a computer (ball arithmetic).
+ 
+ **[P]** is the paper `papers/p192-skew-shift-spectral-gaps.tex` (sha256 8f99dddb…, 16 pages; audited, unrefereed, AI-generated). Its theorem gives one gap for the couplings \(\lambda=\pi\mu\sqrt q\,|\alpha-p/q|\), \(\mu\approx\frac92\). Here we get at least \(c\log\frac1\eta-C\) gaps, \(\eta=q^2|\alpha-\frac pq|\), for \(\mu\) near each of the values \(2,3,4,\frac92\). Section 9 lists all places of [P] that are used.
+ 
+@@ -34,7 +34,7 @@
+ 
+ (c) There is an absolute constant \(c''>0\) such that \(\limsup_{\lambda\to0}\frac{G(\alpha,\lambda)}{\log(1/\lambda)}\ge c''\) for all \(\alpha\) in a dense \(G_\delta\) set, namely for all \(\alpha\) with \(q_{n+1}\ge q_n^2\) for infinitely many denominators \(q_n\) of convergents.
+ 
+-(d) For every \(N\) there are \(c_N',\lambda_N>0\) such that for every fixed \(\lambda\in(0,\lambda_N]\) the set of all irrational \(\alpha\in(0,1)\) with \(G(\alpha,\lambda)\ge N\) has measure at least \(c_N'\).
++(d) For every \(N\) there are \(c_N',\lambda_N>0\) such that for every fixed \(\lambda\in(0,\lambda_N]\) the set of all irrational \(\alpha\in(0,1)\) with \(G(\alpha,\lambda)\ge N\) contains all irrational points of an open set of measure at least \(c_N'\).
+ 
+ *Idea.* As in [P], near the band edge \(-2\) the operator is glued from copies of \(\pi\varepsilon h_{\mu,\varphi}\), \(\varepsilon=|\alpha-\frac pq|\), where
+ \[
+@@ -411,22 +411,24 @@
+ Folder `many-gaps/`:
+ 
+ - `verify_free_arc.py`: the rigorous program for Proposition 5 (`python3 verify_free_arc.py 2`, and so on); outputs `verify_free_arc_mu2.txt`, `_mu3.txt`, `_mu4.txt`, `_mu9_2.txt`. The last line of each output starts with VERIFIED.
+-- `ode_check.py` (floating point, not a proof): the angles at \(S\) for 210 phases with another integrator (DOP853). The smallest distance of an angle to \(\beta\) modulo \(\pi\) is 0.177, 0.156, 0.080, 0.041 for \(\mu=2,3,4,\frac92\), larger than \(\gamma\) in each case.
++- `ode_check.py` (floating point, not a proof): the angles at \(S\) for 210 phases with another integrator (DOP853). The smallest distance of an angle to \(\beta\) modulo \(\pi\) is 0.176, 0.156, 0.080, 0.041 for \(\mu=2,3,4,\frac92\), larger than \(\gamma\) in each case.
+ - `arcs.py`, `arcs2.py` (floating point, not a proof): the largest arc that is free of the numbers \(\psi_\pm^{(0)}(S)-\nu\log S\) for all \(\varphi\). Half of its length is 0.177 for \(\mu=2\), 0.179 for \(\mu=2.5\), 0.156 for \(\mu=3\), 0.120 for \(\mu=3.5\), 0.080 for \(\mu=4\), 0.041 for \(\mu=4.5\), 0.006 for \(\mu=5\). The results for \(S=6,8,10,20\) agree up to 0.001, so the true error is much smaller than the bound \(E_S\).
+ - `check_gaps.py` (floating point): for \(\mu=2\) and \(\mu=4\) the angle of the decaying solution minus \(\nu\log\frac{kS}2+\arg\Gamma(1+i\nu)\) is below 0.0005 modulo \(\pi\) for \(k\le0.003\) and all 48 phases. This agrees with Lemma 6; the limit equation in Step 1 is solved by \(\sqrt z\,K_{i\nu}(z)\).
+-- `h_eigs2.py` (floating point, 36 phases): for \(\mu=4\) the eigenvalues satisfy \(e_2\le-0.0427\), \(e_3\ge-0.0330\), \(e_4\le-3.67\cdot10^{-4}\), \(e_5\ge-2.85\cdot10^{-4}\) for all these phases. So the first two common gaps are near \(-0.037\) and \(-3.2\cdot10^{-4}\), with 2 and 4 eigenvalues below. The predicted ratio is \(e^{2\pi/\nu}=115.6\).
++- `h_eigs2.py` (floating point, 36 phases): for \(\mu=4\) the eigenvalues satisfy \(e_2\le-0.0427\), \(e_3\ge-0.0330\), \(e_4\le-3.67\cdot10^{-4}\), \(e_5\ge-2.85\cdot10^{-4}\) for all these phases. So the first two common gaps are near \(-0.037\) and \(-3.2\cdot10^{-4}\), with 2 and 4 eigenvalues below. The predicted ratio is \(e^{2\pi/\nu}=115.5\).
+ - `lattice_second_gap.c` (floating point): the operator \(H\) itself with \(\alpha=\frac1{N_1}\), \(\lambda=\frac{4\pi}{N_1}\), \(N_1=10^6\), restricted to \(60N_1\) points. The number of eigenvalues below \(-2+\frac\pi{N_1}e\), divided by \(60\), is \(2.000\) for \(e=-0.042,-0.0375,-0.034\) and \(3.983\) for \(e=-0.00036,-0.00032,-0.00029\) (the error of the count is \(O(1/60)\)), and \(2.40\) and \(3.78\) for \(e=-0.01\) and \(-0.0012\), which are not in a gap.
+ 
+ ## 11. What is known, what is new
+ 
+ Sources: only [P] is used, at the places in the table; it is unrefereed and AI-generated, and was audited. Everything else is standard (Prüfer angles, comparison theorem, contraction principle, min-max principle, the theorem of Borel and Bernstein, Birkhoff's theorem for the Gauss map).
+ 
++The logarithmic law for one model operator is not new. L. Read (Ann. Henri Poincaré 26 (2025), 81–97, arXiv:2309.06434) proved in his Theorem 1, for the potential \(\mu\sin(s^2)\) (that is \(d=1\), \(\alpha=2\) there, and \(\varphi=\pm\frac\pi2\) here), that the number of eigenvalues below \(-E\) is \(\frac\nu\pi\log\frac1E+O(1)\) for \(E\to0\) if \(\mu>\sqrt2\), and that it is bounded if \(\mu\le\sqrt2\). In his Corollary 2 he gets that the eigenvalues are comparable to a geometric sequence with the ratio \(e^{-\pi/\nu}\). His proof uses a similar transformation, and it works for every phase. Earlier results on such oscillating potentials are due to Willett (1969), Wong (1969), Sasaki (2007) and Raikov (2016); see the references in Read's paper. The new point in Sections 1 to 4 is that for some \(\mu\) the gaps between these eigenvalues are common to all phases \(\varphi\) (Propositions 5 and 7).
++
+ As far as we know, no gap at all was known for the cosine skew-shift operator with irrational frequency before [P]; see [P, Section 1.5] for the literature. The new points here are the number of gaps and the rate. They use that the model operator has infinitely many negative eigenvalues with a geometric law, that the phases leave a free arc, and that the comparison of the lattice operator with the model operator loses only a power of \(\eta\).
+ 
+ ## 12. What this does and does not settle
+ 
+-- It strengthens the negative answer to the question of P192 ("no gaps for every \(\lambda\ne0\)"): for almost every \(\alpha\) the number of gaps is not even bounded for small \(\lambda\), and for generic \(\alpha\) it is at least \(c''\log\frac1\lambda\) along a sequence.
++- It strengthens the negative answer to the question of P192 ("no gaps for every \(\lambda\ne0\)"): for almost every \(\alpha\) the number of gaps is not even bounded for small \(\lambda\), and for generic \(\alpha\) it is at least \(\frac12c''\log\frac1\lambda\) along a sequence \(\lambda\to0\).
+ - It gives no gap for a frequency with small partial quotients, no gap for a given pair \((\alpha,\lambda)\), and it does not say that most small couplings have gaps.
+ - For a fixed pair \((\alpha,\lambda)\) the number of gaps from this construction is finite. Whether the spectrum can have infinitely many gaps, or can be a Cantor set, is open.
+-- The constants \(\kappa,c,C,c_N\) are not explicit. The power \(\eta^{1/5}\) is not optimal.
+-- The computer-assisted step is Proposition 5. It has not been repeated with an independent program.
++- The constants \(\kappa,C,c_N\) are not explicit. The proof gives \(c=\min_{\mathcal M}\frac\nu{10\pi}\). So one more gap costs a factor \(e^{10\pi/\nu}\) in \(\frac1\eta\); this is about \(2\cdot10^{27}\) for \(\mu=2\) and about \(10^9\) for \(\mu=\frac92\). The theorem is a statement about the limit \(\eta\to0\). The power \(\eta^{1/5}\) is not optimal.
++- The computer-assisted step is Proposition 5. The audit proved it a second time, for all four rows, with its own program and a different method (`audit-2/free_arc_bracket.c`: piecewise constant comparison potentials and directed rounding, no Taylor expansion of the solutions, no ball arithmetic).

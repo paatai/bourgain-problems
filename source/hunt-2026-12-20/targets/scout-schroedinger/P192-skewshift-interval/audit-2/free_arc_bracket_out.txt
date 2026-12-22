@@ -1,0 +1,49 @@
+mu=4/2 S=8 beta=1177000 gamma=62500 (1e-6)  H=2^-8 b=2^3 d=2^-10: phases i=0..3216 of 3217, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 0;  largest tau_up-tau_low seen in psi: 0.24067;  smallest distance of a bound to beta: 0.11318;  max|z|=3.06e-05;  2 s
+CERTIFIED for every real phi and both solutions: dist(psi(S)-beta, pi Z) > gamma
+mu=6/2 S=8 beta=2174000 gamma=70000 (1e-6)  H=2^-8 b=2^3 d=2^-11: phases i=0..6433 of 6434, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 0;  largest tau_up-tau_low seen in psi: 0.09048;  smallest distance of a bound to beta: 0.11196;  max|z|=4.58e-05;  3 s
+CERTIFIED for every real phi and both solutions: dist(psi(S)-beta, pi Z) > gamma
+mu=8/2 S=10 beta=189000 gamma=50000 (1e-6)  H=2^-8 b=2^3 d=2^-12: phases i=0..12867 of 12868, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 0;  largest tau_up-tau_low seen in psi: 0.07666;  smallest distance of a bound to beta: 0.06907;  max|z|=6.11e-05;  8 s
+CERTIFIED for every real phi and both solutions: dist(psi(S)-beta, pi Z) > gamma
+--- larger gamma
+mu=4/2 S=8 beta=1177000 gamma=150000 (1e-6)  H=2^-9 b=2^3 d=2^-12: phases i=0..12867 of 12868, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 0;  largest tau_up-tau_low seen in psi: 0.06042;  smallest distance of a bound to beta: 0.16177;  max|z|=7.63e-06;  13 s
+CERTIFIED for every real phi and both solutions: dist(psi(S)-beta, pi Z) > gamma
+  NOT certified: phi=3.522706 odd  angles minus beta: -3.00115 -2.96258
+  NOT certified: phi=3.523194 odd  angles minus beta: -3.00120 -2.96263
+  NOT certified: phi=3.523682 odd  angles minus beta: -3.00125 -2.96267
+  NOT certified: phi=3.524170 odd  angles minus beta: -3.00130 -2.96272
+  NOT certified: phi=3.524659 odd  angles minus beta: -3.00134 -2.96277
+mu=6/2 S=8 beta=2174000 gamma=140000 (1e-6)  H=2^-9 b=2^3 d=2^-12: phases i=0..12867 of 12868, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 846;  largest tau_up-tau_low seen in psi: 0.04461;  smallest distance of a bound to beta: 0.13381;  max|z|=1.14e-05;  13 s
+mu=8/2 S=10 beta=189000 gamma=70000 (1e-6)  H=2^-9 b=2^3 d=2^-13: phases i=0..25735 of 25736, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 0;  largest tau_up-tau_low seen in psi: 0.03700;  smallest distance of a bound to beta: 0.07503;  max|z|=1.53e-05;  33 s
+CERTIFIED for every real phi and both solutions: dist(psi(S)-beta, pi Z) > gamma
+mu=9/2 S=16 beta=1342000 gamma=25000 (1e-6)  H=2^-9 b=2^3 d=2^-14: phases i=0..51471 of 51472, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 0;  largest tau_up-tau_low seen in psi: 0.04001;  smallest distance of a bound to beta: 0.02808;  max|z|=1.72e-05;  105 s
+CERTIFIED for every real phi and both solutions: dist(psi(S)-beta, pi Z) > gamma
+mu=6/2 S=8 beta=2174000 gamma=130000 (1e-6)  H=2^-9 b=2^3 d=2^-12: phases i=0..12867 of 12868, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 0;  largest tau_up-tau_low seen in psi: 0.04461;  smallest distance of a bound to beta: 0.13381;  max|z|=1.14e-05;  13 s
+CERTIFIED for every real phi and both solutions: dist(psi(S)-beta, pi Z) > gamma
+  NOT certified: phi=3.579743 odd  angles minus beta: -3.10749 -3.09201
+  NOT certified: phi=3.579804 odd  angles minus beta: -3.10749 -3.09202
+  NOT certified: phi=3.579865 odd  angles minus beta: -3.10750 -3.09202
+  NOT certified: phi=3.579926 odd  angles minus beta: -3.10750 -3.09203
+  NOT certified: phi=3.579987 odd  angles minus beta: -3.10751 -3.09203
+mu=9/2 S=16 beta=1342000 gamma=34000 (1e-6)  H=2^-9 b=2^3 d=2^-15: phases i=0..102943 of 102944, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 1224;  largest tau_up-tau_low seen in psi: 0.02136;  smallest distance of a bound to beta: 0.03410;  max|z|=1.72e-05;  212 s
+--- must fail (gamma larger than the free arc, all phases)
+  NOT certified: phi=3.494568 odd  angles minus beta: -3.09664 -3.06772
+mu=9/2 S=16 beta=1342000 gamma=45000 (1e-6)  H=2^-9 b=2^3 d=2^-14: phases i=0..51471 of 51472, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 3858;  largest tau_up-tau_low seen in psi: 0.04001;  smallest distance of a bound to beta: 0.02808;  max|z|=1.72e-05;  104 s
+  NOT certified: phi=2.639405 even  angles minus beta: -0.22946 -0.20101
+mu=4/2 S=8 beta=1177000 gamma=200000 (1e-6)  H=2^-9 b=2^3 d=2^-12: phases i=0..12867 of 12868, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 3988;  largest tau_up-tau_low seen in psi: 0.06042;  smallest distance of a bound to beta: 0.16177;  max|z|=7.63e-06;  13 s
+  NOT certified: phi=3.051514 odd  angles minus beta: -3.07603 -3.04767
+mu=6/2 S=8 beta=2600000 gamma=70000 (1e-6)  H=2^-9 b=2^3 d=2^-12: phases i=0..12867 of 12868, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 1001;  largest tau_up-tau_low seen in psi: 0.04461;  smallest distance of a bound to beta: 0.00006;  max|z|=1.14e-05;  13 s
+  NOT certified: phi=3.487671 odd  angles minus beta: -3.05170 -3.04292
+mu=8/2 S=10 beta=189000 gamma=90000 (1e-6)  H=2^-9 b=2^3 d=2^-13: phases i=0..25735 of 25736, cover [0,6.283203125], 2pi=6.283185307
+  not certified: 2010;  largest tau_up-tau_low seen in psi: 0.03700;  smallest distance of a bound to beta: 0.07503;  max|z|=1.53e-05;  33 s

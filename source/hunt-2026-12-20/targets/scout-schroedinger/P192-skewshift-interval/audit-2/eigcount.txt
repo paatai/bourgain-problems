@@ -1,0 +1,24 @@
+Floating point, no proof. eigcount.c: numbers of even and of odd eigenvalues of h_{mu,phi} below E, smallest and largest value over the phases.
+E = -k_j^2 = centres of the common gaps from the Bessel formula (lemma6.txt). Proposition 7 predicts even = odd = n_j/2 for all phases, n_{j+1} = n_j + 2.
+Command: eigcount mu phases k k 1 12
+mu=2.000 k=3.016621e-03 E=-9.100000e-06: even 1..1 odd 1..1  GAP for all phases
+mu=3.000 k=6.406247e-02 E=-4.104000e-03: even 1..1 odd 1..1  GAP for all phases
+mu=3.000 k=2.228452e-03 E=-4.966000e-06: even 2..2 odd 2..2  GAP for all phases
+mu=4.000 k=1.936233e-01 E=-3.749000e-02: even 1..1 odd 1..1  GAP for all phases
+mu=4.000 k=1.801388e-02 E=-3.245000e-04: even 2..2 odd 2..2  GAP for all phases
+mu=4.000 k=1.675709e-03 E=-2.808000e-06: even 3..3 odd 3..3  GAP for all phases
+mu=4.500 k=2.736969e-01 E=-7.491000e-02: even 1..1 odd 1..1  GAP for all phases
+mu=4.500 k=3.419064e-02 E=-1.169000e-03: even 2..2 odd 2..2  GAP for all phases
+mu=4.500 k=4.272002e-03 E=-1.825000e-05: even 3..3 odd 3..3  GAP for all phases
+
+The four inequalities of Section 7 of the paper (mu = 4): even = odd = 1 for E = -0.042 and -0.034, even = odd = 2 for E = -3.6e-4 and -2.9e-4; 192 phases.
+mu=4.000 k=2.049390e-01 E=-4.200000e-02: even 1..1 odd 1..1  GAP for all phases
+mu=4.000 k=1.843909e-01 E=-3.400000e-02: even 1..1 odd 1..1  GAP for all phases
+mu=4.000 k=1.897367e-02 E=-3.600000e-04: even 2..2 odd 2..2  GAP for all phases
+mu=4.000 k=1.702939e-02 E=-2.900000e-04: even 2..2 odd 2..2  GAP for all phases
+
+Between the gaps the number depends on the phase (mu = 4, 24 phases):
+mu=4.000 k=4.472136e-01 E=-2.000000e-01: even 0..1 odd 0..1  
+mu=4.000 k=1.000000e-01 E=-1.000000e-02: even 1..2 odd 1..2  
+mu=4.000 k=3.464102e-02 E=-1.200000e-03: even 1..2 odd 1..2  
+mu=4.000 k=1.000000e-02 E=-1.000000e-04: even 2..3 odd 2..2  

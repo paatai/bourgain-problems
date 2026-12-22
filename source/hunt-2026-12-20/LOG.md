@@ -852,3 +852,8 @@
   implies the inequality for n elementary tensors with an additional factor C_kappa n^kappa (`NOTE-BOURGAIN-P9.md`;
   the argument was checked by the coordinator); what is new is the constant that does not depend on n. The section on
   strips is still being audited and is not in the paper.
+- 2026-12-22 08:29 PT: P192, many gaps: the hostile audit is final (`AUDIT-2-many-gaps.md`: the paper in version 2 is
+  VALID, the computer part was proved again with an independent program). Recorded as an addition to the half disk of
+  P192, audit only: for almost every frequency and every N there are arbitrarily small couplings for which the
+  spectrum has at least N gaps. The number of gaps is not shown to tend to infinity. Paper
+  `papers/p192-many-gaps-skew-shift.pdf` with programs in `papers/ancillary/p192-many-gaps/`.
