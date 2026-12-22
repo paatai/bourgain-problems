@@ -1,0 +1,13 @@
+free semigroup bound (l+1) 2^(-l/2): [1.5, 1.25, 0.562]
+norm of Q^l on N<=n<=4N, l = 2, 4, 8
+lam fixed, N growing, l = 4, 8 (tolerance 1e-3)
+E=1.0 lam=0.1 N=50: 0.7430 0.3004  leak 1e-16 [1s]
+E=1.0 lam=0.1 N=200: 0.6862 0.2871  leak 1e-16 [9s]
+E=1.0 lam=0.1 N=800: 0.6746 0.2594  leak 1e-16 [196s]
+E=0.0 lam=0.1 N=50: 0.8384 0.7015  leak 0e+00 [197s]
+E=0.0 lam=0.1 N=200: 0.6651 0.4221  leak 0e+00 [201s]
+E=0.0 lam=0.1 N=800: 0.6645 0.4657  leak 1e-16 [293s]
+E=0.5 lam=0.1 N=50: 0.6041 0.2251  leak 0e+00 [294s]
+E=0.5 lam=0.1 N=200: 0.6118 0.2185  leak 1e-16 [298s]
+E=0.5 lam=0.1 N=800: 0.6237 0.2214  leak 2e-16 [394s]
+exit 0

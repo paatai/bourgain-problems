@@ -3148,10 +3148,21 @@ problems:
   paper: Bourgain, J. Anal. Math. 117 (2012)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'partial (AI-generated, not refereed, not checked by a human; passed one hostile
+    audit; the statement on the density of states also reconstructed independently, with the gap as a
+    hypothesis; the others audit only): for every small lambda and abs(E) <= 2 - delta the averages
+    P_l with l = lambda^(-tau) contract functions with frequencies between lambda^(-m) and
+    exp(lambda^(-tau/12)) by the factor lambda^k; for a fixed lambda these are finitely many
+    frequencies, so the question stays open; with l independent of lambda the cut-off K(lambda) would
+    have to grow faster than every power of 1/lambda; the integrated density of states and the
+    Lyapunov exponent are, up to exp(-lambda^(-1/12)), functions with C^k norm at most lambda^(-C).
+    Smaller scales (even a Lipschitz bound) and higher frequencies stay open'
   slug: uniform-high-frequency-contraction-b-cocycle-mea
   pdf: problems/p263-uniform-high-frequency-contraction-b-cocycle-mea/problem.pdf
   solution: ''
+  links:
+  - - paper (PDF)
+    - papers/p311-gap-window-anderson-bernoulli.pdf
 - id: P264
   title: Zaremba's conjecture with A = 5
   area: Number theory
@@ -3710,7 +3721,12 @@ problems:
   paper: Bourgain, arXiv:1307.6867 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'partial (AI-generated, not refereed, not checked by a human; passed one hostile
+    audit; audit only, not reconstructed independently): for every small lambda, without arithmetic
+    conditions, the gap inequality (0.12) holds for functions with frequencies between lambda^(-m), m
+    = 16/tau + O(1), and exp(lambda^(-tau/10)); at E = 0 the cut-off must be at least lambda^(2 -
+    1/(100 tau)). For a fixed lambda the window has finitely many frequencies; the inequality for all
+    high frequencies stays open'
   slug: restricted-spectral-gap-b-transfer-matrices-with
   pdf: problems/p311-restricted-spectral-gap-b-transfer-matrices-with/problem.pdf
   solution: ''

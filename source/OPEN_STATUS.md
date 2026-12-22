@@ -4000,6 +4000,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p263"></a>
 
 ### P263 Uniform contraction on high frequencies for the A-B cocycle measure, ℓ independent of λ or ℓ = o(λ^{-2}) (AX1-043) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project (AI-generated proofs, one hostile audit; the statement
+  on the density of states was also reconstructed independently, with the gap theorem as a hypothesis): for every
+  small coupling lambda and energies |E| <= 2 - delta the averages over lambda^(-tau) steps contract functions with
+  frequencies between a power of 1/lambda and exp(lambda^(-a)), and the integrated density of states is within
+  exp(-lambda^(-1/12)) of a C^k function with norm at most a power of 1/lambda. The question stays open. See
+  papers/p311-gap-window-anderson-bernoulli.pdf.
 - Evidence:
   - Source: "available technology to establish spectral gaps (as developed in [BG1]) so far requires algebraic matrix elements of bounded height and hence does not apply".
   - Non-arithmetic spectral gaps in SL_2(R) remain unavailable. Kittle's a.c. criterion (P262) bypasses spectral gaps and gives no contraction estimate (5.6).
@@ -4712,6 +4718,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p311"></a>
 
 ### P311 Restricted spectral gap for A-B transfer matrices without arithmetic assumptions (AX2-012) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project (AI-generated proofs, one hostile audit, no independent
+  reconstruction): the restricted spectral gap (0.12) holds for every small coupling without arithmetic conditions,
+  for functions with frequencies in a long but finite window. The inequality for all high frequencies stays open. See
+  papers/p311-gap-window-anderson-bernoulli.pdf.
 - Evidence: the conjectured restricted gap (0.12) of arXiv:1307.6867 needs a non-commutative Diophantine property for non-algebraic generators. No technique beyond arithmetic heights was found (see P263).
 - Searches done: arXiv `abs:"spectral gap" AND abs:"SL_2" AND abs:"non-algebraic"` (0); P183, P262 queries; full text arXiv:1307.6867 (lines 53, 96-110, 682-708).
 - Most recent source confirming openness: none newer than the source (2013). Kittle 2023 (P262) avoids spectral gaps.

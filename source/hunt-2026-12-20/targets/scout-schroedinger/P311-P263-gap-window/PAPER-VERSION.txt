@@ -1,0 +1,57 @@
+Paper: papers/p311-gap-window-anderson-bernoulli.tex / .pdf
+Title (since version 3): The Anderson--Bernoulli model at small coupling: a spectral gap in a window of frequencies and
+the density of states at finite scales
+(versions 1 and 2: "... a restricted spectral gap without arithmetic conditions and the density of states at finite scales")
+
+Version 3, 22 December 2026, 14:50 UTC, 18 pages, after the final audit (AUDIT.md, 14:33 UTC)
+  tex sha256 b771a68800dc097469d6a70ce37d5426ceeae225a8446bc0276e99dc0091862e
+  pdf sha256 03221d068a5ffd9a5fbd4fd503aa18f4088ae53627a1bf19c884e11d15888bfc
+No statement, no proof and no number of a theorem, lemma or equation was changed.
+Changes from version 2: P0 to P12 of AUDIT.md, Section 18, in the words of the auditor (P13, optional, is not entered).
+  P0 title; P5 the sentence on the audit in "Provenance", word for word; the others are descriptions and credits.
+  One sentence was added that is not in the list: at the end of the proof of Theorem 3(b), the reason for the remark P9
+  after the theorem ("Moreover Phi_N >= cN on [-1/N,1/N], so nu_E(I) <= (C/N) ||p||_infty for all arcs I of length 2/N.
+  We cover longer arcs by such arcs and get the bound that is stated after the theorem.").
+  New reference: J. Li, Ann. Sci. Ec. Norm. Super. 55 (2022), 1613-1686 (read: the statement on the Fourier decay in the
+  arXiv source 1811.06484; volume and pages from Crossref).
+
+Version 2, 22 December 2026, 14:00 UTC, 18 pages
+  tex sha256 3cc944c6e64eed0fbba72b3d767585c31cbeb5ebe3e15849548be4be4ebf97c9
+  pdf sha256 a52680171932537dd6bea10d3564e1f17659cc8eb4a5361086429824ebc81f3b
+Open: the gate text for the audit in "Provenance".
+No statement and no proof was changed. Numbers of theorems, lemmas and equations are the same as in version 1.
+Changes from version 1 (kept as paper-version1-1346.tex, so "diff paper-version1-1346.tex <paper>" shows them):
+  a. Remark 21: a second part that describes the independent proof of Theorem 4 (BLIND-E.md) and what it gives in addition
+     (every exponent c < 1/10, and c < 1/5 with its Remark A; Theorem 3(b) with a density that is smooth in E but may be negative).
+     I read BLIND-E.md line by line and found no error.
+  b. Section 1.2, after Theorem 4: one sentence that points to Remark 21.
+  c. Section 1.4: three sentences on absolute continuity of the Furstenberg measure (Bourgain 2014, Section 4; Kittle,
+     Proc. LMS 131 (2025), Theorem 1.6, read in the arXiv source 2305.05757v4), and the reference [Ki25].
+  d. Provenance: the sentence on the reconstruction of Theorem 4, and that there is none for the other theorems.
+
+Version 1, 22 December 2026, 13:46 UTC, 17 pages
+  tex sha256 2617fe84471f441cdcef7e774f3d69964a14597431673563321291070bab0d2f
+  pdf sha256 9d0d8d197e91edbbb6740b31f839deff5142a3ed3b1e81c7f0cef308e5ad6666
+
+Theorems of the paper and the texts of this folder
+  Theorem 1 (gap)            = Corollary A' of CHANGES.md; with (1.6) it contains Theorem A.
+  Theorem 2 (contraction)    = Theorem B, with the explicit window lambda^{-m} <= |n| <= exp(lambda^{-tau/12})
+                               (Proposition 6' of CONSTRUCTOR-3).
+  Theorem 3(a) (Furstenberg) = Theorem C, with the explicit window up to exp(lambda^{-1/12}).
+  Theorem 3(b)               = Theorem F of CONSTRUCTOR-3.
+  Theorem 4 (IDS, Lyapunov)  = Theorem E of CONSTRUCTOR-2.
+  Theorem 5(a), (b)          = Theorem D(a), (b).
+
+Places where the paper differs from the frozen texts (please read them with care)
+  1. Section 5: the contraction is proved in the conjugated (Figotin--Pastur) coordinates. The new Lemma 12
+     (gap for D(rho_q F), ||q|| <= B) replaces the change of the cut-off that was done by hand.
+     Proposition 14 uses the linear recursion ||F_{j+2}|| <= (1 - c lambda^theta) ||F_j|| + error, theta = 7 tau/8 < 1,
+     with tau' = tau/48, and holds for all C_0 lambda^{-7 tau/8} log N_1 <= j <= 1/lambda.
+  2. Section 4: Proposition 9 has the factor 2 and the power (log N)^{-5}; every dyadic block has its own words.
+  3. Lemma 16 (D(f) >= (lambda/18) ||f|| for all f) has a short proof (ping-pong); [Bo14, (0.13)] is only cited for history.
+  4. Section 6: Sobolev index sigma, parameters tau = 1/44, N_2 = exp(lambda^{-1/11}), J = ceil(lambda^{-3}).
+  5. Section 7: the proof of (b) uses R = floor(lambda^{-1/(48k)}/15), L = 5R, and J_0 for the rotation by pi/2.
+     Remark 23: the same lower bound for the pair u = 1 + sX, v = 1 + sY.
+  6. Section 1.4 (what was known) also cites Dolgopyat, Theorems A.2 and A.3 (polynomial loss, compact groups),
+     Varju, Theorem 6 and the discussion after it, and Sadel--Schulz-Baldes, Ann. Probab. 38 (2010),
+     Theorems 1, 2 and (8) (smooth approximations of the stationary measure with errors that are powers of lambda).
