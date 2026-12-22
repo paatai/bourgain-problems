@@ -75,4 +75,75 @@ Theorem C: (7.1): dist(x,V_0) >= rho_a/2 on B_{1/2} minus S: [BOS, Prop 2.3] wit
 | maximal theorem L^{4/3}(R^3), Besicovitch, Steklov, Hoelder | standard | OK |
 | Theorem B of [B] | int_G e/log(2+d/eps) <= C_G(1+||g||^2), eps in (0,1), all minimizers | (6.1), used exactly in this form. OK |
 
-## 4. to 8. (attempts to break, computations, literature, verdict): in preparation
+## 4. Second hostile pass (18:22 - 18:31 UTC): constants, order of choice, places named in the kickoff
+
+- Lemma 8 at every scale: its proof uses only |u|<=1, the interior gradient bound, minimality in balls, eps<=eps_0. No bound of the trace, no bound of the energy. The restriction eps<=eps_0 becomes t>=C_6 eps. Nothing else enters. OK
+- "The set where one of two alternatives holds": both alternatives are used on measurable sets of measure >= 1/32 of an interval of length 1/16; F is locally absolutely continuous and nondecreasing, so int F'/F, int F'/F^2 over a subset are bounded by the increments. OK
+- Order of the constants: s0, a0, eta_0 ([BOS]) -> s1 -> c_4 -> eps_0 of Lemma 8 -> C_6 -> C_5 (>=75) -> i_0 (dep. on C_5, C_6, c_4, C of (1.1)), i_1 (dep. on a0, C_6) -> i_2 -> final eps_0 (2^{i_2}eps<=1/64, k>=110, [BOS] smallness). No circle. OK
+- Open/closed balls, sup over B_{r/2} against the value at y, "infinity if V_1 is empty": no problem.
+- In (4.1) int_{B_5/8}V is used once for EACH i with the factor i^3 2^{-i/4}; the family {x_l} changes with i. No hidden multiple counting: for fixed i the balls are disjoint. OK
+- Theorem B: read for its statement as asked; in addition I recomputed Part I of [B] completely, twice (stress tensor, Lemma 2.1, (2.2)-(2.5), density rho and I_1, I_2, Lemma 3.2, competitor and layer, (3.2), Hardy with gaps [I<=4P+2a_0], 4 al^2 + al^2 pi^2/4 = 6/pi^2+3/8 = 0.98293, (5.1), X(s_*)<=CK, conclusion). No error found. AUDIT-A and AUDIT-B were not read before this verdict.
+- Remarks without influence: (i) all smallness conditions on eps could be collected in one place in the paper; (ii) |u|<=1 is a hypothesis of Theorem D (automatic if the trace has modulus <=1); (iii) (4.3) for V_1 empty is covered.
+
+## 5. Attempts to break the statements by examples
+
+1. One line through the centre: int_{B_{R/2}}zeta^{1/2}|grad u|^2 = 6.73 R, E(B_R) = 2 pi R log(R/eps)+O(R): quotient in Theorem D -> 1.07, in Theorem C -> 1/4. Right order, both sharp up to the constant.
+2. N parallel lines in a tube of radius L_c with spacing l (N = (L_c/l)^2): outside of the tube the field is N/s, the integrand eps N^3/s^3, total eps N^3/L_c per length; the energy/k is >= c(N + N^2 log(R/L_c)/k). With N <= Ck (forced by (L8)) no violation; tight bundles have large energy. Lines at distances 2^i eps: the mutual
+   influence at distance 2^i eps is what (1.1), (3.1) count: i^3 2^{-i/4} is summable.
+3. Small rings of radius a = C eps: energy C a, int zeta^{1/2}|grad u|^2 = C a, so MANY such rings would violate Theorem D by the factor k. They are not possible for minimizers: a ring of radius a in an outer field lam is in equilibrium only if a = c log(a/eps)/lam; at distance s from the vorticity set lam <= C log(s/eps)/s by (1.1),
+   so a >= c s log(a/eps)/log(s/eps). This is the mechanism of Lemma 1, and it confirms that a loss 2^{-ci} instead of 2^{-i} is harmless.
+4. Plane waves e^{i lam x_1}: eps lam^3 against lam^2/k needs lam <= 1/(eps k); (L8) gives lam <= Ck. Numerics (n=0, lam=6): eps=0.04 rings appear, eps=0.02 they do not; threshold lam = c log(1/(lam eps)): the order k^2 in Lemma 8 is sharp.
+5. The wall u = tanh(x_1/(sqrt2 eps)) (a solution): violates Theorem D by the factor k, but also (L8); not a minimizer. So the theorem is false for general solutions with |u|<=1 without an energy hypothesis; the text says so.
+6. Near dG: dipoles of size l_j on dG: int|Ju| = pi sum_{l_j>eps} l_j <= C||g||^2. Kink of 2 pi of width delta along a curve of dG: energy per length 2 pi log(1/delta) without, pi log(delta/eps) with a line at distance about delta; for eps^{1/3}<=delta the weighted energy is 2 pi log(k/(k-log(1/delta))) <= 2 pi log(3/2) per length,
+   for smaller delta there is a line and int|Ju| = pi per length; ||g||^2 is about 1 per length in both cases. Theorem B and the Main Theorem hold with room, and Theorem B would fail here without minimality (phase kept for delta -> eps).
+7. Dense grids of singular points of dG at spacing l >= eps: L(g) = c/l = c||g||^2: the bound C(1+||g||^2) is attained in order. l < eps: everything <= C||g||^2 trivially.
+8. G not simply connected or dG not connected (solid torus with g of degree 1 on the meridians: one closed line, int|Ju| = pi length): covered; no step uses topology of G. Lifting is used only on spheres and balls inside G.
+9. General maps with E <= M log(1/eps) (Bethuel-Orlandi-Smets 2003: no uniform L^1 bound of Ju): no conflict, minimality is used in Lemma 6, Lemma 1 (a), Theorem B.
+
+## 6. Numerics and computations rerun (P178/audit/C/; 1 core)
+
+What is tested: QD = log(R/eps) int_{B_{R/2}}zeta^{1/2}|grad u|^2 / E(B_R) (Theorem D), QC = the same with V (Theorem C), Q8 = E(B_{7R/8})/(R log(R/eps)^2) (Lemma 8 at scale R), L1 = int_{B_2r(x)}V/((r/eps)^{1/4}eps) for |u(x)|<=0.9 (Lemma 1), S = sup zeta^{1/2}(D/eps)/log(D/eps) ((3.1)),
+F/tF' on spheres that do not meet {|u|<=0.9} (Lemma 1 (a)); globally TB = int e/log(2+d/eps), Z = int zeta^{1/2}|grad u|^2, J = int|Ju|, each divided by 1+||g||^2, and J/Z (claimed <= 1). Suprema over all runs, all centres (random centres, centres in the vorticity set, on the axis), all radii R = 4eps, 8eps, ... :
+
+| run | configurations | max QD | max QC | max Q8 | min L1 | max S | max F/tF' | max TB | max Z | max J | max J/Z |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| num2d_balls (72 runs) | minimizers in the square times R (true 3D minimizers), 3D balls; eps=.04,.02,.01; degree 1-32, compensated lines, dipoles, plane waves lam=3-48, g=0, tanh, random | 1.002 | .243 | 3.87 | .33 | - | - | - | - | - | - |
+| numaxi (67) | axially symmetric u(r,z)e^{in theta}, n=0 (vortex rings), n=1 (axis line and rings); eps=.04,.02,.01; up to 16 rings | 1.000 | .243 | 4.35 | .51 | .75 | .361 | .954 | 1.025 | .507 | .512 |
+| numaxi2 (39) | the same, data dangerous for Theorem B: 1-16 kinks of 2 pi of width eps, eps^{2/3}, .3; dipoles at distance 2eps, 8eps, .5; exp(4i cos(z/l)), l = eps ... 16eps | .211 | .067 | 3.05 | .69 | .35 | .360 | .889 | .933 | .509 | .608 |
+| num3d_a (10) | no symmetry, cube, eps=.08 (79^3): 2, 6, 16 random lines of alternating sign, twisted bundles of 2, 4 equal lines, oblique plane waves, rough random phases | .486 | .161 | 3.89 | .52 | .60 | .322 | .778 | .873 | .432 | .522 |
+| num3d_b | the same, eps=.04 (159^3) | (running) | | | | | | | | | |
+
+(TB, Z, J without the data g=0, tanh, for which |g|=1 fails.) Conclusion: no quotient grows when eps decreases; the largest QD and QC belong to ONE straight line (limits 1.07 and 1/4); rings in equilibrium are never small; plane waves with lam above about 3 log(1/(lam eps)) create rings; F/tF' is about 1/3, far below 2/3; J <= 0.61 Z.
+The symmetric minimizers are minimal in the symmetric class only, the 3D ones may be local minimizers: a violation would not have been a proof of an error; there is none.
+own_checks.py: radial vortex by an own solver: int zeta^{1/2}|grad u|^2 = 6.7220 up to r=500 (limit 6.734), int|Ju| = 3.14158, int V = 1.57079, identity of (6.3) up to 1e-6; competitor of Lemma 1 (a) on 1500 random traces: max E(v;B_t)/(tF') = 0.623 < 2/3.
+rerun_author_checks.txt: P178/code/checks.py and P181/code/checks.py run from copies: all numbers of the .out files reproduced.
+
+## 7. Literature (own short search: 12 arXiv queries, 5 web searches; the full search is in P181/LIT.md, not read by me before the verdict)
+
+- No paper found that states or implies an L^1 bound of Ju_eps for minimizers with H^{1/2} data, nor Theorem D, nor Lemma 1.
+- Bethuel-Orlandi-Smets, C. R. Acad. Sci. Paris 337 (2003) 381-385: TITLE "On an open problem for Jacobians raised by Bourgain, Brezis and Mironescu". It answers OP 3 (dual of W^{1,3}), for general maps with E <= M_0 log(1/eps), |u|<=M_1. It says twice that Ju_eps is in general NOT bounded in L^1 and constructs v_eps close to u_eps with |Jv_eps|_{L^1}<=CM_0 (Thm 2.1;
+  full proof in Commun. Contemp. Math. 6 (2004) 803-832). Search engines report "the open problem was solved" from the title. The paper must say explicitly that OP 1 is a different question. BBM themselves (added in proof) credit them with OP 3 and the first part of OP 2 only.
+- Lin-Riviere, CPAM 54 (2001) 206-228 (eta-compactness for critical points, bounded mass of approximate vortices), Jerrard-Soner, Alberti-Baldo-Orlandi, Sandier-Serfaty, Montero-Sternberg-Ziemer: weak norms or approximate vorticity, not Ju_eps in L^1. [BOS] 2005, p. 323 ("it is tempting to believe") confirms that the endpoint without the logarithm was not known.
+- Roman (arXiv:1712.07604), Roman-Sandier-Serfaty (arXiv:2110.06858): vorticity estimates at the eps-level with polyhedral approximation, weak norms. Pigati-Stern: U(1)-Higgs model. Canevari-Fu-Wang: finite fundamental group. None overlaps.
+- What is close in spirit: Lemma 6 is the averaged projection of Hardt-Kinderlehrer-Lin with a logarithm; A1 is Wolff/Muckenhoupt-Wheeden; Lemma 1 is a decay argument of the type "small vorticity implies decay". These are tools, not the result.
+
+## 8. Verdict
+
+| statement | verdict |
+|---|---|
+| Lemma 6, Lemma 7, Lemma 8 ([B]) | VALID (Lemma 8 at every scale, without hypothesis on trace or energy: confirmed) |
+| Proposition 9 and Theorem C by A1 ([A]) | VALID |
+| (1.1), (1.2), Lemma 1, (3.1), (4.1)-(4.4), Theorem D ([D]) | VALID |
+| (6.1)-(6.3), Main Theorem of P178 (OP 1: yes, for all g, all eps, all minimizers) | VALID, given Theorem B |
+| Theorem B ([B], Part I; not my object) | read and recomputed twice, no error found; the formal verdict is that of AUDIT-A, AUDIT-B |
+
+Errors: none. Gaps: none. Minor remarks (no fix needed for validity): collect the smallness conditions on eps and the order of the constants in one line; cite Commun. Contemp. Math. 2004 next to the C. R. note; say in the introduction that the C. R. note solves OP 3, not OP 1; say that Theorem D fails for general solutions (tanh wall).
+Most delicate places, in this order: (1) (4e) of Theorem B: 0.98293 < 1 (small margin, but exact: 6/pi^2+3/8); (2) Lemma 1 (b): needs Theta(x,2^i eps) <= C i^2 with an ABSOLUTE C, i.e. Lemma 8 without energy hypothesis; (3) [BOS, Prop 2.3] is used at all scales 2^i eps, i>=i_1, as published.
+Confidence: 97 % for the step from [B], [A] to OP 1; 94 % in total.
+Novelty: new as far as my search goes (Theorem D, Lemma 1, Main Theorem). Moderate risk only of folklore for special data (finitely many singularities, smooth away from them).
+Label: "verified (passed hostile audit)" if AUDIT-A and AUDIT-B are positive too; a blind reconstruction of Lemma 8, A1, Lemma 1 before publication is advisable (all three are short). Not refereed.
+
+Public sentence that I accept:
+"Open Problem 1 of Bourgain, Brezis and Mironescu (Publ. Math. IHES 99 (2004), p. 100) has a positive answer: for every bounded domain G in R^3 with smooth boundary there is a constant C_G such that int_G |Ju_eps| <= C_G (1+||g||^2_{H^{1/2}}) for every g in H^{1/2}(dG;S^1), every 0<eps<1 and every minimizer u_eps of the Ginzburg-Landau energy with trace g. The proof passed internal audits; it has not been refereed. As far as we know the result is new."
+Sentences that must not be used: "the Jacobians of all solutions (critical points) are bounded in L^1"; "for all maps with energy <= M log(1/eps)" (false); anything for N>=4 or for other target manifolds; "int|Ju_eps| converges to pi L_G(g)" (not proved); "Bethuel, Orlandi and Smets left this problem open / conjectured it" or "solved it" (they treat OP 3);
+"all four open problems of the paper are solved" as long as P181 and P179 do not have the same status; "the optimal constant".

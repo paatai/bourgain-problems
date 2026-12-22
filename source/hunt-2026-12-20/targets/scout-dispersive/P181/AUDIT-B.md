@@ -179,7 +179,7 @@ Searches on 22 December 2026: web searches for the open problem, for Theorem B a
 
 - No later answer to OP 4 was found, and no statement like Theorem B or Theorem C.
 - What was known about OP 4 itself. For fixed g one has E <= C_g log(1/eps), so [BOS, Theorem 1.1 and Proposition 1.3; (3.13) in Remark 3.3] already bound |u_eps| in H^1(K) for every compact K in G. [BOS, Corollary 1.4] is a global bound with the weight |1+log dist(x,dG)|^{-1}. [BBM, (6.11), p. 63] give int_G |grad|u_eps||^p -> 0 for p < 2. So the open part was the layer at the boundary. The paper has to say this. (I read these places in both papers; the literature worker reports the same.)
-- For general g the ratio E(B_r)/(r log(r/eps)) is not bounded in balls close to dG. Theorem B together with [BOS, Theorem 1.1] would therefore leave a factor log(2+E/k) in the sum over the Whitney balls; Theorem C removes it. [BOS, p. 323] call this removal "tempting to believe" in suitable energy ranges.
+- For general g the ratio E(B_r)/(r log(r/eps)) is not bounded in balls close to dG. Theorem B together with [BOS, Theorem 1.1] would therefore leave a factor log(2+E/k) in the sum over the Whitney balls; Theorem C removes it. [BOS, p. 323] call this removal "tempting to believe" in suitable energy ranges. On the same page they say that "it would be interesting to extend our estimates to boundary value problems"; the Main Theorem does this for minimizers with data of modulus 1. Both remarks belong in the introduction of the paper.
 - Dimension 2: for smooth data and minimizers the bound of int |grad|u_eps||^2 is due to Bethuel, Brezis and Helein (book of 1994, Section IX.3; quoted from the literature worker, I did not open the book).
 - Canevari, Fu and Wang, arXiv:2606.27691 (preprint, June 2026): bound of the potential up to the boundary for minimizers, but for vacuum manifolds with finite fundamental group (S^1 is excluded), data with finitely many singular points and strongly convex domains. For S^1 they cite [BOS] (interior). Same hypothesis on the fundamental group in arXiv:2605.04442.
 - Ignat, Nguyen, Slastikov and Zarnescu, arXiv:2606.04615: maximum principle |u| <= 1 and gradient estimates for S^{N-1}-valued limits. It is not an H^1 bound of the modulus for data with singularities.
@@ -202,6 +202,8 @@ The full search belongs to the literature worker. As far as my search goes, Theo
 9. First proof, Step 8: C_3 depends on c_d, c_d on A_3; J+1 >= k/8 holds for k > 700 even if C_3 = 10^6.
 10. If the first proof is kept in the paper, mention the misprint in [BOS, p. 342] (exponent of k_0).
 11. The confidence line and the "Meaning" remarks should not go into the paper.
+12. C_G is finite but not explicit in any useful way (C_* has to be about exp(C/0.01), with C depending on eta, th, dl). Do not advertise the constant. In Step 5 (a) assume C_1 >= 1.
+13. The paper has to say that the interior version of OP 4 was known since 2005 for fixed g (section 7). "Smooth boundary" can stay; d of class C^2 near dG and a C^2 boundary for the H^2 estimate are what is used.
 
 ## 9. Verdict
 
@@ -229,3 +231,7 @@ Sentences that must not be used:
 - "e_eps = pi L_G(g) log(1/eps) + O(1) for all g" (does not follow; A3 bounds only the differences e_eps - e_{2 eps});
 - "answers the open problems of the paper of 2004" (only OP 4);
 - "verified by experts", "published", or the word "verified" before the blind reconstruction.
+
+## 10. Comparison with audit A
+
+AUDIT-A.md was opened at 18:33 UTC, after my first verdict had been sent (18:30 UTC). A has the same verdict on every statement and the same constants (pi/6, 64, 66, k >= 109, 0.98293). From A I took only the hint C_1 >= 1 and the remark on the regularity of dG (items 12, 13 of section 8). Nothing in A contradicts this report. From LIT.md I took the reference to the book of 1994 for dimension 2; the statement on the interior version of OP 4 I checked myself in [BOS].

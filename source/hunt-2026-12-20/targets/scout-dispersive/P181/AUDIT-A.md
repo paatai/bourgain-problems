@@ -3,7 +3,7 @@
 Curated by Paata Ivanisvili
 
 Auditor A, 22 December 2026. Objects: `audit/CONSTRUCTOR-frozen-1751.md` (sha256 930e71ab..., checked) and `audit/ADDENDA-frozen-1800.md` (sha256 6c8f22be..., checked).
-FINAL VERDICT, written 18:33 UTC. (First verdict 18:23 UTC, written before the report of auditor B was opened. B's report was read at 18:28 UTC; what I took from it is marked "B".)
+FINAL VERDICT, written 18:33 UTC; closed 18:49 UTC (numbers of a5/a6 corrected in Section 6, remark R8 and one credit for dimension 2 added; no change of any verdict). (First verdict 18:23 UTC, written before the report of auditor B was opened. B's report was read at 18:28 UTC; what I took from it is marked "B".)
 Marks: OK / REMARK (wording, no effect on the proof) / GAP / ERROR.
 
 ## 0. Verdict
@@ -123,8 +123,8 @@ The sheet `problems/p181-.../problem.tex` still says PARTIALLY SOLVED and ends w
   T(h) is constant in h up to discretization, as Step 1 says for a flat wall. With K_0 = int abs(grad w)^2: max int V/K_0 = 0.197, max int e/log(2+d/eps)/K_0 = 0.92.
 - a3_constants.py/.txt. The constant of (4e) with all corrections, and the discrete test of Proposition 9(b).
 - a4_rerun_author_scripts.txt. checks.py, optF.py, profile.py rerun: identical output. (The author's later code/strip_test.py was read, not rerun.)
-- a5_eps_scaling.py/.txt, a6_eps_continuation.py/.txt. The same strip with eps = 0.08, 0.04, 0.02 and, by continuation, down to 0.005. The energy grows like log(1/eps). int V/K_0 grows from 0.09-0.17 to 0.20-0.24 and saturates: int V tends to pi/2 for each vortex
-  (0.97 of it at eps = 0.01 for one winding of scale 0.1). int e/log(2+d/eps)/K_0 stays below 1 in all runs. No sign of growth.
+- a5_eps_scaling.py/.txt, a6_eps_continuation.py/.txt. The same strip with eps = 0.08, 0.04, 0.02 and, by continuation, down to 0.005 (one winding, a dipole, e^{4 pi i x}) and 0.01 (three windings). The energy grows like log(1/eps). int V/K_0 grows and then saturates:
+  the largest value in all runs is 0.281 (dipole, eps = 0.005), and int V is 0.994-0.999 of pi/2 times the number of vortices at eps = 0.005. int e/log(2+d/eps)/K_0 has its largest value 0.965 at eps = 0.01 (dipole) and is smaller again at eps = 0.005 (0.940). No sign of growth.
 
 ## 7. Remarks for the paper (none of them is a gap)
 
@@ -133,13 +133,16 @@ R2. C_* must satisfy 1/C_* < dist(supp rho, S^1)/2 (needed for kap = eps/h in 3.
 R3. In the proof of Lemma 3.2 the integral runs from kap to 2, so log(2/kap); the difference goes into C abs(grad W)^2.
 R4. State the regularity of dG that is used: d in C^2 near dG (so nu in C^1) is enough for Part I, C^2 for the H^2 estimate in [OP4]. "Smooth", as in BBM, is fine.
 R5. C_G is not explicit in a useful way: s_1 = s_* exp(2 C_1) with s_* = log C_* and q = 0.99. Do not advertise the constant.
-R6. Dimension. The proof of Theorem B does not use dimension 3. In Lemmas 6-8 and A1 the powers change (inner ball r^{N-2}, A_j = t_j^{1-N} mu(B_{t_j})), and I see no obstruction for N >= 2. This is now a claim of the author (P178-P181-EXT) and has its own audit; the P181 paper must not claim it before that audit is closed.
+R6. Dimension. The proof of Theorem B does not use dimension 3. In Lemmas 6-8 and A1 the powers change (inner ball r^{N-2}, A_j = t_j^{1-N} mu(B_{t_j})), and I see no obstruction for N >= 2 (rho_b = eps^{1/8} works for every N). This is now a claim of the author (P178-P181-EXT) and has its own audit (`P178-P181-EXT/AUDIT-EXT-A.md`); the P181 paper must not claim it before that audit is closed.
+R8. [BOS, Thm 1.1] is not needed for Theorem C. If E < eps^{1/2} k, then Theta(x,1/2) < eta_0 log(1/(2 eps)) for x in B_{1/2}, so by clearing-out {abs(u) <= 1-s0} does not meet B_{1/4}(x), and [BOS, Prop. A.4] gives int_{B_{1/2}} V <= C eps^beta E <= C E/k. So the paper needs from [BOS] only monotonicity, clearing-out and the estimates
+off the vorticity set. Clearing-out ([BOS, Thm 2.7]) is only stated there; the proof is in Bethuel-Brezis-Orlandi, J. Funct. Anal. 186 (2001), Theorem 2, p. 444 (all N >= 2; the erratum concerns another proposition). Cite that theorem.
 R7. C_1 >= 1 should be assumed in Step 5(a).
 
 ## 8. Literature check (auditor A; 22 December 2026, two short rounds; the full search is in LIT.md)
 
 Result: no later answer to OP 4, no statement of Theorem B or of Theorem C found. Near relatives that should be credited:
 - dimension 2: Bethuel-Brezis-Helein (book, IX.3: int abs(grad abs(u_eps))^2 <= C for smooth data), Struwe 1994, Mironescu 1994, Comte-Mironescu 1995/96, Sandier-Serfaty (book, Ch. 5), Laurain-Petrides (arXiv:2111.14717, bound of the potential for H^{1/2} data);
+  added 18:50 UTC from LIT.md: Monteil-Rodiac-Van Schaftingen, ARMA 242 (2021), Theorem 7.3 (iii), have the two-dimensional analogue of OP 4 for ALL data in H^{1/2}. The paper must cite it;
 - dimension >= 3: Bethuel-Orlandi-Smets 2005 (interior, all solutions, with a logarithm; global with a weight, Cor. 1.4), Bethuel-Brezis-Orlandi 2001, Chiron 2005 (boundary), Bourgain-Brezis-Mironescu 2004.
 - Canevari-Fu-Wang, arXiv:2606.27691 (preprint, June 2026) bound the potential up to the boundary for minimizers, but hypothesis (H 1) there is that the fundamental group of the vacuum manifold is FINITE; S^1 is excluded; the domain is strongly convex and the data are smooth
   away from finitely many points. For S^1 they quote [BOS] (interior). A summary made by a search engine says that they "resolve" the question; this is false.

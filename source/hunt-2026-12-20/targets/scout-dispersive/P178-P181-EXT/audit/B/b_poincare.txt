@@ -1,0 +1,6 @@
+N = 2  d_k phi_y = j_k - (b_y)_k exactly: True
+N = 3  d_k phi_y = j_k - (b_y)_k exactly: True
+N = 4  d_k phi_y = j_k - (b_y)_k exactly: True
+N = 2: max of (mean over y of |b_y|)/(C int |om||x-z|^(1-N)) over 40 random (x,z0): 0.545 (must be <= 1)
+N = 3: max of (mean over y of |b_y|)/(C int |om||x-z|^(1-N)) over 40 random (x,z0): 0.332 (must be <= 1)
+N = 4: max of (mean over y of |b_y|)/(C int |om||x-z|^(1-N)) over 40 random (x,z0): 0.664 (must be <= 1)
