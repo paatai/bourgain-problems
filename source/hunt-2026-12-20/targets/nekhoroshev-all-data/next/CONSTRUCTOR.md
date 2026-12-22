@@ -2,7 +2,7 @@
 
 Curated by Paata Ivanisvili
 
-**Status: CLAIM (continuation of P191, the case \(\varphi''(0)=0\)); not audited, not reconstructed.** Written by an AI worker (Grok Build), 22 December 2026. The proof uses one published theorem as a black box (Maspero, Nonlinearity 31 (2018), Theorems 1.1 and 1.2: Birkhoff coordinates of the cubic equation near 0 in \(\ell^1\)). Everything else is proved here. The computations in section 10 are sanity checks and are not used.
+**Status: continuation of P191, the case \(\varphi''(0)=0\). Audited by a second AI agent (`AUDIT.md`: valid with minor fixes, no gap, all fixes in the text around the theorems) and proved a second time by a third AI agent that saw the statement and a hint of one sentence (`BLIND-B.md`). No human has checked it.** Written by an AI worker (Grok Build), 22 December 2026. The audited version is `frozen/CONSTRUCTOR-frozen-1528.md` (sha256 1ccd5ebe…). Sections 1 to 7 are identical to it; all changes are listed in section 11. The public text is the shorter note `papers/p191-stability-small-data-affine-nonlinearity.tex`. The proof uses one published theorem as a black box (Maspero, Nonlinearity 31 (2018), Theorems 1.1 and 1.2: Birkhoff coordinates of the cubic equation near 0 in \(\ell^1\)). Everything else is proved here. The computations in section 10 are sanity checks and are not used.
 
 ## 0. Results
 
@@ -39,9 +39,9 @@ q=q(\varphi)=\min\{j\ge2:\varphi^{(j)}(0)\ne0\}.
 
 *So all small data are stable beyond every power of \(1/\varepsilon\) if and only if \(\varphi\) is affine near 0; and \(\log T_\varphi(\varepsilon)/\log(1/\varepsilon)\to2q(\varphi)\) if \(\varphi\) is not affine.*
 
-So for no \(\varphi\) except the affine ones can a theorem with a stability time longer than every power of \(1/\varepsilon\) (for example the time \(\exp(c|\log\varepsilon|^2/\log|\log\varepsilon|)\) of Bourgain's conjecture) hold for *all* small data in these norms. For \(q=2\), that is \(\varphi''(0)\ne0\), the statements (B1) to (B3) are contained in the note P191 (there also for odd and even data, with a proof that does not use Birkhoff coordinates); the case \(q\ge3\) and the equivalence are the new part.
+So for no \(\varphi\) except the affine ones can a theorem with a stability time longer than every power of \(1/\varepsilon\) (for example the time \(\exp(c|\log\varepsilon|^2/\log|\log\varepsilon|)\) of Bourgain's conjecture) hold for *all* small data in these norms. For \(q=2\), that is \(\varphi''(0)\ne0\), (B1) is contained in the first paper on P191, and (B2) also, after a small change of \(\vartheta\) and \(B\) (there also for odd and even data, with a proof that does not use Birkhoff coordinates); (B3) is stated there only for \(\vartheta=1\). Section 8 says which parts are new.
 
-**Idea.** For \(q=2\) the frequency shifts of order \(\rho^2\) of the cubic term cancel if the low modes have equal amplitudes \(\rho\), and the next corrections, of order \(\rho^4\), are as large as the coupling. For \(q\ge3\) these corrections are larger than the coupling \(\rho^{2q}\), and also the normal form of the cubic term contains resonant couplings which are larger than \(\rho^{2q}\). Both difficulties disappear in the Birkhoff coordinates of the cubic equation: there the cubic part is a function of the actions, so (i) the only couplings come from \(\mu y^q\), and (ii) the frequencies are functions of the actions, and the amplitudes of the low modes can be tuned such that the combinations of frequencies which belong to the resonances of the chain vanish exactly at time 0. They stay small as long as the high modes have an amplitude \(\eta\ll\rho^q\). This is allowed, because the weight of the high modes is much larger than the weight of the low modes.
+**Idea.** For \(q=2\) the frequency shifts of order \(\rho^2\) of the cubic term cancel if the low modes have equal amplitudes \(\rho\), and the next corrections, of order \(\rho^4\), are as large as the coupling. For \(q\ge3\) these corrections are larger than the coupling \(\rho^{2q}\). For \(q\ge5\) the usual normal form of the cubic term also contains resonant couplings which are formally larger than \(\rho^{2q}\); the first ones have degree 10 (computer calculation in `AUDIT.md`, section 4, item 6). Both difficulties disappear in the Birkhoff coordinates of the cubic equation: there the cubic part is a function of the actions, so (i) the only couplings come from \(\mu y^q\), and (ii) the frequencies are functions of the actions, and the amplitudes of the low modes can be tuned such that the combinations of frequencies which belong to the resonances of the chain vanish exactly at time 0. They stay small as long as the high modes have an amplitude \(\eta\ll\rho^q\). This is allowed, because the weight of the high modes is much larger than the weight of the low modes.
 
 ## 1. Conventions
 
@@ -529,17 +529,19 @@ Since \(\Psi=\mathrm{id}\) for \(\lambda=0\), \(U(0)=Z^0\) has finite support, s
 
 **Known.**
 
-- (A) for \(\lambda>0\) is Maspero's Corollary 1.3 (stated for the weights \(\langle n\rangle^\sigma e^{a|n|}\) and all \(\ell^p\) norms with \(1\le p\le2\); by his Proposition 3.2(i) the weights \(\langle n\rangle^\sigma e^{a|n|^s}\), \(0<s\le1\), are also allowed in his method). For \(\lambda<0\) we deduce (A) from his map by the sign change \(S\) in Proposition 2; the existence of Birkhoff coordinates near 0 for the focusing equation is well known.
+- (A) for \(\lambda>0\) is Maspero's Corollary 1.3 (stated for the weights \(\langle n\rangle^\sigma e^{a|n|}\) and all \(\ell^p\) norms with \(1\le p\le2\); by his Proposition 3.2(i) the weights \(\langle n\rangle^\sigma e^{a|n|^s}\), \(0<s\le1\), are also allowed in his method). For \(\lambda<0\) we deduce (A) from his map by the sign change \(S\) in Proposition 2; Birkhoff coordinates near 0 for the focusing equation were constructed by Kappeler, Lohrmann, Topalov and Zung (Comm. Math. Phys. 285 (2009), 1087–1107, Theorem 1.1 and Remark 1.1), also in Hilbert spaces with subexponential weights. Bernier and Procesi (arXiv:2610.26044, October 2026, not refereed, Section 1) write that "for algebraic reasons, in the completely integrable case" the actions "are almost preserved for all times and all sufficiently small initial data".
 - (B1) is an easy consequence of his theorem; I have not seen it stated.
 - Birkhoff coordinates of the cubic equation: Grébert and Kappeler (book, 2014), Kuksin and Perelman, Maspero.
 - For \(\varphi'(0)\ne0\) Liu and Xiang (Nonlinearity 37 (2024) 075020, Theorem 2.1) prove \(\|u(t)\|_{a,s,2}\le2\varepsilon\) up to the time \(\varepsilon^{-|\ln\varepsilon|^\beta}\), for every \(\beta<1\) and \(0<s<1\), for data in an open set of almost full measure. There is no condition on the higher derivatives of \(\varphi\). By (B2) the exceptional set is not empty for small \(\varepsilon\) as soon as \(\varphi\) is not affine; if \(\varphi\) is affine, there are no exceptional data by (A), up to the norm (\(\ell^1\) instead of \(\ell^2\)).
-- For the quintic equation, resonances of degree six and exchange of energy between four modes: Grébert and Thomann (2012), Haus and Thomann (2013), Haus and Procesi (2017). For one fixed non-local equation Yu and Li (arXiv:2610.29307, unrefereed) construct unstable solutions on a logarithmic scale of times.
+- For the quintic equation, resonances of degree six and exchange of energy between four modes: Grébert and Thomann (2012), Haus and Thomann (2013), Haus and Procesi (2017). (B3) is an easy variant of the mechanism of Grébert and Thomann and is not counted as new. For two fixed non-local equations, one for each class of weights, Yu and Li (arXiv:2610.29307, unrefereed) construct unstable solutions on a logarithmic scale of times.
+- That such a stability does not hold for *all* small data was expected: for Sobolev norms on tori Bernier and Camps (J. Éc. polytech. Math. 12 (2025), 713–800, Section 1) expect the corresponding statements for all data "to be false after some polynomial time scales".
+- The answer depends on the norm. For Dirichlet conditions and \(\varphi'(0)\ne0\) Bambusi (Math. Z. 230 (1999), 345–387, Corollary 1.4) proves for *all* small data in certain spaces of entire functions that the actions, measured in a norm of \(H^1\) type, are almost constant for longer than every power of \(1/\varepsilon\).
 
-**New, as far as I know:** (B2) and (B3) for \(q\ge3\), and the equivalence in the Corollary. Seven searches on 22 December 2026 gave no statement of this kind. The case \(q=2\) is in the note P191.
+**New, as far as I know:** (B2) for \(q\ge3\), above all for \(\varphi'(0)\ne0\), and with it the "only if" part of the equivalence in the Corollary if \(\varphi''(0)=0\) and \(\varphi'(0)\ne0\). (If \(\varphi'(0)=0\), then (B3) is enough for this part.) Seven searches on 22 December 2026 and the longer search of the auditor (`AUDIT.md`, section 5) gave no statement of this kind. The case \(q=2\) is in the first paper on P191.
 
 **Not proved here, open:**
 
-- odd and even data (Dirichlet and Neumann conditions) for \(q\ge3\) (one needs Birkhoff coordinates that commute with the reflection \(n\mapsto-n\), and the arithmetic of section 5 with a shift);
+- odd and even data (Dirichlet and Neumann conditions) for \(q\ge3\) (one needs Birkhoff coordinates that commute with the reflection \(n\mapsto-n\), and the arithmetic of section 5 with a shift). `SYMMETRIC.md` contains a proof, but nobody except its author has checked it;
 - Sobolev norms; and for \(\varphi'(0)\ne0\) weights between Sobolev and Gevrey (for \(\varphi'(0)=0\) see the remark in 7.5). For \(\varphi'(0)\ne0\) the proof needs \(\eta\le\varrho\rho^q\), so the weight at \(\mathsf Dk\) must be larger than the power \(q\) of the weight at the low modes; this is false for weights like \(\exp((\log n)^\sigma)\);
 - \(\varphi'(0)\ne0\): whether the time in (B2) can be \(C\varepsilon^{-2q}\) for a growth by a fixed factor \(A\);
 - nonlinearities that are smooth but not analytic.
@@ -557,13 +559,15 @@ Since \(\Psi=\mathrm{id}\) for \(\lambda=0\), \(U(0)=Z^0\) has finite support, s
 
 **Lemma 9.** `scripts/check_relations.py` (exact integer arithmetic, all multisets) tests (R0), (R1), (R2), the numbers of spectators and the matrix \(\mathcal A\) at random rational points with (5.3): \(q=2\), \(J=1,2,3\); \(q=3\), \(J=1,2\); \(q=4\), \(J=1,2\); 130 points without a violation, one exceptional point (two low modes coincide, so it is a zero of a polynomial of Lemma 9). The matrix does not depend on the point; for \(q=3\), \(J=1\) it is \(\begin{pmatrix}372&96\\96&372\end{pmatrix}\), and for \(q=4\), \(J=2\) also \(a_{20}=120>0\) (two steps at once).
 
-**Transfer for \(q=3\), \(J=1\).** \(\xi_1=4\), \(\mathsf D=12\), low modes \(0,4,-3\), chain \(12\to13\), \(k=1\). Prediction of section 6 for tuned data: \(|u_{13}(t)|\approx\eta|\sin(96\mu\rho^6t)|\). `scripts/nls_q.c` (splitting of order 4, floating point), output `scripts/sim_q3.out`:
+**Transfer for \(q=3\), \(J=1\).** \(\xi_1=4\), \(\mathsf D=12\), low modes \(0,4,-3\), chain \(12\to13\), \(k=1\). This point satisfies (5.3), (R1) and (R2), but it violates (R0): \(13=4-3\cdot(-3)+3\cdot0\), with \(\sum e_\ell=1\) and \(\sum|e_\ell|=7=2q+1\). (R0) is needed only for the last step 6.8, and only if \(\lambda\ne0\). Prediction of section 6 for tuned data: \(|u_{13}(t)|\approx\eta|\sin(96\mu\rho^6t)|\). `scripts/nls_q.c` (splitting of order 4, floating point), output `scripts/sim_q3.out`:
 
 | \(\varphi(y)\) | \(\rho\) | \(\eta\) | predicted time of the maximum \(\pi/(192\mu\rho^6)\) | observed time | observed \(\max|u_{13}|/\eta\) (predicted 1) |
 |---|---|---|---|---|---|
 | \(y^3\) | 0.30 | \(10^{-4}\) | 22.4 | 22.5 | 1.42 |
 | \(y^3\) | 0.20 | \(10^{-4}\) | 255.7 | 255.0 | 1.028 |
 | \(y^3\) | 0.15 | \(10^{-4}\) | 1436.5 | 1436.5 | 1.004 |
+
+The first row gives 1.42 instead of 1, because \(\rho=0.3\) violates the condition \(\rho^{2q+1}\ll\eta\) in (6.1): \(\rho^7=2.2\cdot10^{-4}\) and \(\eta=10^{-4}\). The low modes alone then force the mode 12 with an amplitude of order \(\rho^7\), and this part is transferred together with \(\eta\) (`AUDIT.md`, section 4, item 9).
 
 *The tuning.* \(\varphi(y)=2y+0.05y^3\), \(\rho=0.25\), \(\eta=10^{-3}\), amplitude \(\rho(1+\nu')\) of the mode 4. In second order the resonance function is \(F=\lambda(I_4+I_{-3}-2I_0)-0.19677\,\lambda^2\rho^4\) (exact rational computation of the normal form, `scripts/check_cubic_nf.py`), so the tuned value is \(\nu'\approx0.0122\), and the detuned two-mode system predicts \(\max|u_{13}|/\eta=2g/\sqrt{4g^2+F^2}\) with \(g=96\mu\rho^6\) (`scripts/sim_q3_prediction.out`):
 
@@ -573,3 +577,14 @@ Since \(\Psi=\mathrm{id}\) for \(\lambda=0\), \(U(0)=Z^0\) has finite support, s
 | predicted | 0.219 | 0.326 | 0.428 | 0.606 | 0.891 | 0.958 | 0.668 | 0.459 | 0.268 |
 
 So the untuned data \(\nu'=0\) transfer less, and the maximum is at the tuned value. This agrees with 6.5.
+
+## 11. Changes after the audit
+
+Entered on 22 December 2026, 19:48 UTC, from `AUDIT.md`, section 6 and section 8.6. No statement and no proof was changed.
+
+1. Head: status.
+2. Section 0: the sentence on \(q=2\) and (B3); in "Idea" the sentence on the normal form of the cubic term. The old sentence claimed resonant couplings larger than \(\rho^{2q}\) for all \(q\ge3\). This is wrong for \(q=3\) and \(q=4\): the couplings of degree 6 and 8 vanish. The proof does not use it.
+3. Section 8: (B3) is no longer called new, and the claim of novelty is restricted; credits to Kappeler, Lohrmann, Topalov and Zung, to Bernier and Procesi, to Bernier and Camps, and to Bambusi; Yu and Li treat two equations; pointer to `SYMMETRIC.md`.
+4. Section 10: the example violates (R0), and the reason for the value 1.42.
+
+*A smaller black box* (`AUDIT.md`, section 6, item 7; it is Remark 5 of the note): Theorem 1.2 of [M] is not needed. It is enough that near 0 there are Birkhoff coordinates which are real analytic in \(\ell^2\) and in \(\ell^{2,1}\), canonical, with derivative 1 at 0, such that the Hamiltonian, the mass and the momentum are functions of the actions; this is [M, Theorem 1.1] with \(p=2\). Lemma 1 stays true for equivariant maps that are analytic and bounded on a ball of \(\ell^2\times\ell^2\).

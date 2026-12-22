@@ -299,7 +299,7 @@ The sections of `GROWTH-3.md` that contain the proof did not change after that a
 - I checked every sentence that is new since version A, and all numbers in the text: 2.8 (see B5), 0.6, 0.25 in Section 7; 4.0, 5.3, 6.0, 6.4 in the Provenance; \(10^{29000}\) after Theorem 2, with the constants of Section 6 as printed.
 - I compared the new citations with the papers: [GG10] Corollary 5 and Remark 3; [GG17] Theorem 1; [Xu14] Theorem 1.3; [Thi19] Theorem 1; [Giu21] Theorem 2.3 with the bound for the time; [MM26] Lemma 6.8; [LMMT26] Section 1.1; [Che26], abstract; [GK15] Section 1 and Theorem 1; [BPTV25] Theorem 1.2; [Bou02] Section 9; the quotation from [GHP16]. All are right.
 - 41 entries, all cited; no undefined label. Both files compile without warnings, and the text of my PDFs is the text of the PDFs in `next/paper/`.
-- The facts in the new text of the Provenance agree with the files of the audits and of the reconstructions. `AUDIT-GROWTH-3.md` does not name its author, so **the coordinator should confirm that this was a third agent**.
+- The facts in the new text of the Provenance agree with the files of the audits and of the reconstructions. `AUDIT-GROWTH-3.md` does not name its author, but it was a third agent: I did not write it, and the author of the two audits of `AUDIT-GROWTH-2.md` and `AUDIT-GROWTH-2-TIME.md` says there (section B9) that it did not read `GROWTH-3*`.
 
 ## 15. Corrections for version B
 
@@ -315,6 +315,17 @@ The sections of `GROWTH-3.md` that contain the proof did not change after that a
 - Old: `A third AI agent audited in the same way the proof for all $q$, which is the proof that is printed here.`
 - New: `A third AI agent audited in the same way the proof for all $q$. This is the proof that is printed here, except that Lemmas~\ref{lem:independent} and~\ref{lem:squares} have new proofs. The agent that had made the first of these audits then read Sections~\ref{sec:intro} to~\ref{sec:proof} and~\ref{sec:remarks} of the present text line by line and found no error in the mathematics.`
 - The place "[To be completed: …]" in line 1163 has to be filled after the check of Section 6.
+
+**B3 and the corrections of the other reader together (19:50 UTC).** Section 6 has been checked (`AUDIT-GROWTH-2-TIME.md`, second audit, B1 to B9: no error, no gap). The correction 2 there says that only Section 6 was checked in its printed form. With B3 this is not true any more. So the whole paragraph "Audits" (lines 1162 to 1164) should be replaced by this text, which contains B3 and the corrections 1 and 2 of the other reader (compiled in a copy, still 31 pages):
+
+```latex
+\emph{Audits.} The proof of Theorem~\ref{thm:main} for $q=2$ was found first, in a version with explicit constants and with other proofs in Sections~\ref{sec:chains} and~\ref{sec:system}. Two AI agents, which had no part in finding it, audited it independently of each other, with the task to refute it. A third AI agent audited in the same way the proof for all $q$. This is the proof that is printed here, except that Lemmas~\ref{lem:independent} and~\ref{lem:squares} have new proofs.
+One of the first two agents audited the proof of Theorem~\ref{thm:poly}. This proof was adapted afterwards to the present form of Sections~\ref{sec:chains} and~\ref{sec:system}, which concerns mainly Lemma~\ref{lem:perturbed}.
+The four verdicts are ``valid with minor fixes''. The fixes concern credits and sentences outside the proofs, and they are made here. These audits concern texts from which this paper was written by another AI agent, which checked every step again.
+Then the first two agents checked the text of this paper line by line: the one that had audited Theorem~\ref{thm:poly} read Section~\ref{sec:poly}, and the other one read the rest. No error or gap was found in the proofs.
+```
+
+I agree with the corrections 3, 5 and 6 of the other reader, which concern Section 7 and the Provenance.
 
 **B4 (recommended).** A recent preprint on the half-wave equation belongs to "Other equations on the circle": X. Chen, arXiv:2609.24930v2 (20 October 2026, not refereed), global solutions whose \(H^s\) norms grow exponentially for \(\frac12<s<\frac32\).
 - Line 171, after `where $\Pi$ is the projection to the frequencies $n\ge0$.` add: `For the same half-wave equation, solutions whose $H^s$ norms with $\frac12<s<\frac32$ grow exponentially are announced in the preprint \cite{Che26b}, which is not refereed and which we did not check.`
