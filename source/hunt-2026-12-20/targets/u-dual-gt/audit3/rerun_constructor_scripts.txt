@@ -1,0 +1,61 @@
+=== rerun of scripts/check_c3_identities.py by the auditor, Tue Dec 22 02:25:15 PM UTC 2026
+Lemma 5(iii) ok
+q 41502 deg 124476 fft size 262144
+X_L 1.642188435252187 max|chi| 0.4385467482161651 int chi H (0.33333333333333337+1.4473810026032484e-18j)
+Lambda_i(f_j) =
+ [[ 0.02712188+0.j -0.        +0.j]
+ [-0.        -0.j  0.01995343+0.j]]
+expected diagonal [np.float64(0.027121883712576844), np.float64(0.019953433234762685)]
+kind 0 identity (6.5), (6.6) ok; |Lambda| [0.06663664 0.06885823]
+kind 1 identity (6.5), (6.6) ok; |Lambda| [0.47901415 0.50059488]
+Step 1 formula ok
+exit 0
+=== rerun of scripts/check_chirp.py by the auditor, Tue Dec 22 02:25:18 PM UTC 2026
+eps 0.05 N   100 s  1: max|c|*sqrt(N) 1.153  A-norm/sqrt(N) 0.908  sup partial sums 1.199
+eps 0.05 N   100 s -2: max|c|*sqrt(N) 0.804  A-norm/sqrt(N) 1.248  sup partial sums 1.191
+eps 0.05 N   100 s  3: max|c|*sqrt(N) 0.648  A-norm/sqrt(N) 1.512  sup partial sums 1.185
+eps 0.05 N   400 s  1: max|c|*sqrt(N) 1.108  A-norm/sqrt(N) 0.867  sup partial sums 1.181
+eps 0.05 N   400 s -2: max|c|*sqrt(N) 0.752  A-norm/sqrt(N) 1.214  sup partial sums 1.176
+eps 0.05 N   400 s  3: max|c|*sqrt(N) 0.598  A-norm/sqrt(N) 1.481  sup partial sums 1.174
+eps 0.05 N  1600 s  1: max|c|*sqrt(N) 1.031  A-norm/sqrt(N) 0.854  sup partial sums 1.174
+eps 0.05 N  1600 s -2: max|c|*sqrt(N) 0.719  A-norm/sqrt(N) 1.204  sup partial sums nan
+eps 0.05 N  1600 s  3: max|c|*sqrt(N) 0.584  A-norm/sqrt(N) 1.474  sup partial sums nan
+eps 0.05: A-norm of a^2: 2.416,  int a^2 = 0.8406
+eps 0.05: A-norm of a^3: 2.483,  int a^2 = 0.8406
+eps 0.01 N   100 s  1: max|c|*sqrt(N) 1.173  A-norm/sqrt(N) 1.080  sup partial sums 1.210
+eps 0.01 N   100 s -2: max|c|*sqrt(N) 0.826  A-norm/sqrt(N) 1.471  sup partial sums 1.207
+eps 0.01 N   100 s  3: max|c|*sqrt(N) 0.673  A-norm/sqrt(N) 1.772  sup partial sums 1.206
+eps 0.01 N   400 s  1: max|c|*sqrt(N) 1.168  A-norm/sqrt(N) 1.014  sup partial sums 1.206
+eps 0.01 N   400 s -2: max|c|*sqrt(N) 0.824  A-norm/sqrt(N) 1.410  sup partial sums 1.204
+eps 0.01 N   400 s  3: max|c|*sqrt(N) 0.671  A-norm/sqrt(N) 1.715  sup partial sums 1.202
+eps 0.01 N  1600 s  1: max|c|*sqrt(N) 1.159  A-norm/sqrt(N) 0.986  sup partial sums 1.201
+eps 0.01 N  1600 s -2: max|c|*sqrt(N) 0.812  A-norm/sqrt(N) 1.385  sup partial sums nan
+eps 0.01 N  1600 s  3: max|c|*sqrt(N) 0.657  A-norm/sqrt(N) 1.692  sup partial sums nan
+eps 0.01: A-norm of a^2: 2.670,  int a^2 = 0.9681
+eps 0.01: A-norm of a^3: 2.751,  int a^2 = 0.9681
+exit 0
+=== rerun of scripts/check_core_finite_group.py by the auditor, Tue Dec 22 02:25:23 PM UTC 2026
+p=31, s = -3 : A-norm 5.567764   sqrt(p) = 5.567764
+p=31, s = -2 : A-norm 5.567764   sqrt(p) = 5.567764
+p=31, s = -1 : A-norm 5.567764   sqrt(p) = 5.567764
+p=31, s = 0 : A-norm 1.0   sqrt(p) = 5.567764
+p=31, s = 1 : A-norm 5.567764   sqrt(p) = 5.567764
+p=31, s = 2 : A-norm 5.567764   sqrt(p) = 5.567764
+p=31, s = 3 : A-norm 5.567764   sqrt(p) = 5.567764
+n 2 B 2 max|c| 1 p ~ 1000 : sum = 0.03262
+n 2 B 2 max|c| 1 p ~ 10000 : sum = 0.0101
+n 2 B 2 max|c| 1 p ~ 1000000 : sum = 0.001
+n 2 B 2 max|c| 1 p ~ 100000000 : sum = 0.0001
+n 3 B 10 max|c| 2 p ~ 1000 : sum = 0.04748
+n 3 B 10 max|c| 2 p ~ 10000 : sum = 0.015
+n 3 B 10 max|c| 2 p ~ 1000000 : sum = 0.0015
+n 3 B 10 max|c| 2 p ~ 100000000 : sum = 0.00015
+n 4 B 36 max|c| 3 p ~ 1000 : sum = 0.04381
+n 4 B 36 max|c| 3 p ~ 10000 : sum = 0.01378
+n 4 B 36 max|c| 3 p ~ 1000000 : sum = 0.00138
+n 4 B 36 max|c| 3 p ~ 100000000 : sum = 0.00014
+n 5 B 116 max|c| 4 p ~ 1000 : sum = 0.0539
+n 5 B 116 max|c| 4 p ~ 10000 : sum = 0.01693
+n 5 B 116 max|c| 4 p ~ 1000000 : sum = 0.00169
+n 5 B 116 max|c| 4 p ~ 100000000 : sum = 0.00017
+exit 0

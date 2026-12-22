@@ -1,0 +1,493 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The dual of the space of uniformly convergent Taylor series does not have the Grothendieck property},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\makeatletter
+\@secpenalty=0 \@beginparpenalty=0 \@endparpenalty=0 \@itempenalty=0
+\makeatother
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tU}{\widetilde{U}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\gate}[1]{\textup{\textbf{[#1]}}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\pv}{p.v.}
+
+\begin{document}
+
+\title[The dual of the space of uniformly convergent Taylor series]{The dual of the space of uniformly convergent\\ Taylor series does not have the Grothendieck property}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46B20; Secondary 46B07, 46E15, 42A20, 47B10}
+\keywords{Uniformly convergent Taylor series, Grothendieck property, cotype, absolutely summing operators, complemented subspaces, Riesz products, disc algebra}
+
+\begin{abstract}
+Let $U$ be the space of all functions in the disc algebra whose Taylor series converges uniformly on the unit circle, with the norm $\sup_n\|S_nf\|_\infty$, where $S_nf$ are the partial sums of the series. J.~Bourgain (Proc.\ ICM 1983, p.~948) wrote that it is not known whether the dual space $U^*$ has the Grothendieck property, that is, whether every bounded operator from $U^*$ to $\ell^2$ is absolutely summing. We show that it does not. The reason is that $U$ contains uniformly complemented copies of the spaces $\ell^1_n$: there is a constant $C$ such that for every $n$ the identity of $\ell^1_n$ is a product $QJ$ of operators $J\colon\ell^1_n\to U$ and $Q\colon U\to\ell^1_n$ with $\|J\|\,\|Q\|\le C$. It follows that $U^*$ contains the spaces $\ell^\infty_n$ uniformly and so has no finite cotype, that $U^*$ does not have the Grothendieck property, and that some bounded operator from $U$ to $L^1$ is not $2$-summing. By theorems of Bourgain all this is different for the disc algebra. The proof uses Riesz products, Dirichlet kernels, and products of quadratic exponentials. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $A$ be the disc algebra, that is, the closed linear span of the functions $1,z,z^2,\dots$ in the space of continuous functions on the unit circle with the supremum norm $\norm\cdot_\infty$. For $f\in A$ let $S_nf=\sum_{k=0}^n\hat f(k)z^k$ be the partial sums of its Taylor series, and put $S_nf=0$ for $n<0$. We consider the Banach space
+\[
+U=\{f\in A:\ S_nf\to f\text{ uniformly on the circle}\},\qquad\norm f_U=\sup_{n\ge0}\norm{S_nf}_\infty .
+\]
+In this paper \emph{operator} means bounded linear operator between Banach spaces. An operator $v\colon X\to Y$ is \emph{$p$-summing}, $1\le p<\infty$, if there is a constant $K$ such that
+\begin{equation}\label{eq:summing}
+\Bigl(\sum_i\norm{v(x_i)}^p\Bigr)^{1/p}\le K\sup\Bigl\{\Bigl(\sum_i\abs{x^*(x_i)}^p\Bigr)^{1/p}:\ x^*\in X^*,\ \norm{x^*}\le1\Bigr\}
+\end{equation}
+for all finite sequences $(x_i)$ in $X$. The smallest such $K$ is denoted by $\pi_p(v)$. The $1$-summing operators are also called absolutely summing. Bourgain says that $X$ has the \emph{Grothendieck property} (GP) if every operator $X\to\ell^2$ is $1$-summing \cite[p.~945]{Bo83}. By Grothendieck's theorem $\ell^1$ has this property. (Another property with the same name, that weak$^*$ null sequences in $X^*$ are weakly null, does not occur in this paper.)
+
+Bourgain proved that the dual space $A^*$ of the disc algebra has (GP) and cotype~$2$ \cite[Corollaries~2.7 and~2.11]{Bo84}. In his report at the congress in Warsaw he wrote, after some results on $U$ \cite[p.~948]{Bo83}:
+
+\begin{quote}\small
+It is not known whether or not $U^*$ has the Grothendieck property. The results stated above indicate a restriction in extending the methods of disc algebra to the space $U$.
+\end{quote}
+
+\noindent We show that $U^*$ does not have the Grothendieck property.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that for every $n\ge1$ there are linear operators $J\colon\ell^1_n\to U$ and $Q\colon U\to\ell^1_n$ for which $QJ$ is the identity of $\ell^1_n$ and $\norm J\,\norm Q\le C$.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+\begin{enumerate}
+\item[(i)] For every $n$ the space $U^*$ has a subspace that is $C$-isomorphic to $\ell^\infty_n$. So $U^*$ does not have cotype $q$ for any $q<\infty$.
+\item[(ii)] $U^*$ does not have the Grothendieck property: there is an operator $U^*\to\ell^2$ that is not $1$-summing.
+\item[(iii)] There is an operator $U\to L^1(0,1)$ that is not $2$-summing.
+\end{enumerate}
+\end{corollary}
+
+Our proof gives $\norm J\le16$ and $\norm Q\le40$, with explicit formulas for $J$ and $Q$. Part (i) also answers a question that Bourgain asked in \cite{Bo84b}, namely whether $U^*$ has some finite cotype, or even cotype~$2$. Statements (ii) and (iii) are equivalent by a duality theorem \cite[Theorem~3.2.1, p.~57]{Ki91}, but we give direct proofs.
+
+\medskip
+\noindent\emph{What was known.} Vinogradov \cite[Theorem~II]{Vi76} proved with the Carleson--Hunt theorem that the Cauchy transform of every functional in $U^*$ belongs to weak $L^1$, with a bound by the norm of the functional. From this inequality Oberlin derived that the closed sets of measure zero are the peak sets for $U$, and by related ideas Bourgain showed that $U^*$ is weakly sequentially complete and that every reflexive subspace of $U^*$ embeds in some $L^p$ with $1<p<\infty$. He also proved that $U$ is not isomorphic to $A$ \cite[pp.~947--948]{Bo83}. Kislyakov \cite[Theorem~2]{Ki81} used Vinogradov's inequality to show that for every sequence $(a_k)$ in $\ell^2$ there is an $f\in U$ with $\abs{\hat f(k)}\ge\abs{a_k}$ for all $k\ge0$. Saccone \cite{Sa97,Sa00} proved many of Bourgain's results again with little harmonic analysis, and extended them to the space of all uniformly convergent Fourier series. Lef\`evre and Rodr\'{\i}guez-Piazza \cite{LR07} showed that $U$ does not have the Gordon--Lewis property.
+
+So $U^*$ shares several properties with $A^*$ and with $L^1$. This does not contradict Theorem~\ref{thm:main}. For comparison, the $\ell^1$-sum of the spaces $\ell^\infty_n$, $n\ge1$, is weakly sequentially complete and all its reflexive subspaces have finite dimension, but it has no finite cotype.
+
+As far as we know, the question was open and Theorem~\ref{thm:main} is new. In a survey of 1999 Kislyakov speaks of ``the still mysterious space $U$'' \cite[p.~20]{Ki99}. We searched for an earlier answer and found none. The full text of \cite{LR07} was not accessible to us. Its abstract and its summary in Lef\`evre's habilitation thesis do not mention the question, and its list of references contains neither \cite{Bo83} nor \cite{Bo84b}.
+
+\medskip
+\noindent\emph{The idea.} We write functions on the circle as functions of $t\in\T=\R/\Z$. Let $D_L$ be the Dirichlet kernel of order $L$, let $X=\norm{D_L}_1$, which is of order $\log L$, and let $H=D_L/X$. For $f\in U$ and a trigonometric polynomial $g$ we consider $\int fHg$. There are two bounds for this number. If $g(t)=e^{-2\pi irt}$, then $\int fD_Lg$ is the sum of the coefficients $\hat f(k)$ with $\abs{k-r}\le L$. This is a difference of two partial sums of $f$ at the point $1$. Hence $\abs{\int fHg}\le2X^{-1}\norm f_U$, and by linearity
+\begin{equation}\label{eq:F1}
+\Bigl|\int fHg\Bigr|\le\frac2X\,\norm g_{\mathcal A}\,\norm f_U,\qquad\norm g_{\mathcal A}=\sum_k\abs{\hat g(k)},
+\end{equation}
+for all trigonometric polynomials $g$. On the other hand,
+\begin{equation}\label{eq:F2}
+\Bigl|\int fHg\Bigr|\le\norm f_\infty\int\abs H\abs g .
+\end{equation}
+The integral of $\abs H\abs g$ is close to $\norm g_1$ if $g$ is a fixed function of $Mt$ with a large integer $M$.
+
+Now let $\Phi_1,\dots,\Phi_n$ be functions with $\abs{\Phi_j}\le1$. For $\theta\in\{-1,1\}^n$ the Riesz product $P_\theta=\prod_j(1+\theta_j\re\Phi_j)$ is nonnegative. If its integral is $1$, then by \eqref{eq:F2} the functionals $f\mapsto\int fHP_\theta$ are bounded uniformly in $\theta$. We expand $P_\theta$. Suppose that every product of two or more of the functions $\Phi_j,\overline{\Phi_j}$ with different indices $j$ has an $\mathcal A$-norm that is much smaller than $X$. Then by \eqref{eq:F1} these products and the constant term can be omitted, and we are left with $\sum_j\theta_j\int fH\re\Phi_j$. This is bounded by $C\norm f_U$ for all signs $\theta_j$, and so $\sum_j\abs{\int fH\re\Phi_j}\le2C\norm f_U$. This gives an operator from $U$ to $\ell^1_n$. The functions $f_j=\chi\Phi_j$, where $\chi$ is a smooth version of the sign of $D_L$, are biorthogonal to these functionals up to a constant factor. The partial sums of $\chi$ are of size $X$. Therefore $f_j$ is bounded in $U$ if the Fourier coefficients of $\Phi_j$ are at most $1/X$ and its partial sums are bounded. But then $\norm{\Phi_j}_{\mathcal A}\ge X\int\abs{\Phi_j}^2$.
+
+So we need functions with large $\mathcal A$-norms such that all products of two or more different ones, with or without complex conjugation, have much smaller $\mathcal A$-norms. Products of quadratic exponentials have this property if their integer parameters are chosen so that some of the quadratic phases cancel in these products.
+
+Section~\ref{sec:model} carries this out in a finite model, where no partial sums occur and the Fourier coefficients are Gauss sums. The rest of the paper transfers it to $U$. There we need quadratic exponentials with a periodic phase of class $C^1$, because their partial sums have to be bounded. Section~\ref{sec:remarks} explains which step fails for the disc algebra.
+
+\smallskip
+\noindent\emph{Credit.} Riesz products, van der Corput's estimate, and the fact that quadratic exponentials have small Fourier coefficients are standard. As far as we know, their combination with \eqref{eq:F1} and \eqref{eq:F2} is new, and so is the choice of functions for which every product of two or more different ones has a smaller $\mathcal A$-norm than the functions themselves.
+
+\section{A finite model}\label{sec:model}
+
+We write $e(t)=e^{2\pi it}$. For $b\in\{-1,0,1\}^n$ let $\abs b$ be the number of nonzero coordinates of $b$. If $g_1,\dots,g_n$ are complex functions on some set, then we put
+\[
+g^b=\prod_{j:\,b_j=1}g_j\prod_{j:\,b_j=-1}\overline{g_j}\qquad(b\in\{-1,0,1\}^n).
+\]
+Let $\abs{g_j}\le1$ for all $j$ and let $\theta\in\{-1,1\}^n$. Put $\theta^b=\prod_{b_j\ne0}\theta_j$. Then
+\begin{equation}\label{eq:riesz}
+P_\theta:=\prod_{j=1}^n(1+\theta_j\re g_j)=\sum_{b\in\{-1,0,1\}^n}\theta^b2^{-\abs b}g^b,\qquad P_\theta\ge0,
+\end{equation}
+because $1+\theta_j\re g_j=1+\frac12\theta_jg_j+\frac12\theta_j\overline{g_j}\ge0$. The terms with $\abs b=1$ have the sum $\sum_j\theta_j\re g_j$. So
+\begin{equation}\label{eq:linear}
+\sum_{j=1}^n\theta_j\re g_j=P_\theta-\sum_{\abs b\ne1}\theta^b2^{-\abs b}g^b .
+\end{equation}
+
+\begin{lemma}\label{lem:vectors}
+Let $n\ge2$ and $V=\{-2,-1,1,2\}^n$. For every $b\in\{-1,0,1\}^n$ with $\abs b\ge2$ there is a $v\in V$ with $\ip vb=0$.
+\end{lemma}
+
+\begin{proof}
+For the indices $j$ with $b_j\ne0$ we choose numbers $u_j\in\{-2,-1,1,2\}$ with sum $0$: if $\abs b$ is even, we take $1$ and $-1$ equally often; if $\abs b$ is odd, we take $1,1,-2$ for three of the indices, and $1$ and $-1$ equally often for the others. Let $v_j=b_ju_j$ if $b_j\ne0$, and $v_j=1$ if $b_j=0$. Then $\ip vb=\sum_{b_j\ne0}b_j^2u_j=0$.
+\end{proof}
+
+From now on $n\ge2$, and $B=4^n$ is the number of elements of $V$.
+
+Let $G$ be a finite abelian group with the normalized counting measure, and let $\hat f(\gamma)=\int f\overline\gamma$ be the Fourier coefficients of a function $f$ on $G$, where $\gamma$ runs over the characters of $G$. Put $\norm f_{\mathcal A}=\sum_\gamma\abs{\hat f(\gamma)}$. For $X\ge1$ let $Z_X(G)$ be the space of all complex functions on $G$ with the norm
+\[
+\norm f_{Z_X(G)}=\max\bigl\{\norm f_\infty,\ X\max_\gamma\abs{\hat f(\gamma)}\bigr\}.
+\]
+For functions $f,g$ on $G$ we have
+\begin{equation}\label{eq:modelbounds}
+\Bigl|\int fg\Bigr|\le\norm g_1\norm f_{Z_X(G)}\qquad\text{and}\qquad\Bigl|\int fg\Bigr|=\Bigl|\sum_\gamma\hat f(\gamma)\hat g(\overline\gamma)\Bigr|\le X^{-1}\norm g_{\mathcal A}\norm f_{Z_X(G)} .
+\end{equation}
+
+\begin{proposition}\label{prop:model}
+For every $n\ge2$ there are a finite abelian group $G$, a number $X\ge1$, and linear maps $J\colon\ell^1_n\to Z_X(G)$ and $Q\colon Z_X(G)\to\ell^1_n$ such that $QJ$ is the identity of $\ell^1_n$, $\norm J\le1$ and $\norm Q\le8$.
+\end{proposition}
+
+\begin{proof}
+Let $p>2$ be a prime number, let $\F_p=\Z/p\Z$, and let $G=(\Z/3\Z)^n\times\F_p^V$. For $(x,y)\in G$ put
+\[
+\Phi_j(x,y)=e\Bigl(\frac{x_j}3\Bigr)\prod_{v\in V}e\Bigl(\frac{v_jy_v^2}p\Bigr)\qquad(1\le j\le n).
+\]
+For an integer $s$ let $\psi_s(y)=e(sy^2/p)$, $y\in\F_p$. If $p$ divides $s$, then $\psi_s=1$ and $\norm{\psi_s}_{\mathcal A}=1$. Otherwise all $p$ Fourier coefficients of $\psi_s$ are normalized Gauss sums, their modulus is $p^{-1/2}$, and $\norm{\psi_s}_{\mathcal A}=p^{1/2}$.
+
+Since $p$ does not divide any of the numbers $v_j$, the Fourier coefficients of $\Phi_j$ have modulus at most $p^{-B/2}$. We take $X=p^{B/2}$. Then $\norm{\Phi_j}_{Z_X(G)}=1$, because $\abs{\Phi_j}=1$. Let $J(\xi)=\sum_j\xi_j\Phi_j$ for $\xi\in\ell^1_n$. So $\norm J\le1$.
+
+Let $b\in\{-1,0,1\}^n$. Then $\Phi^b(x,y)=e(\ip bx/3)\prod_{v\in V}\psi_{\ip vb}(y_v)$. If $b\ne0$, then $\int\Phi^b=0$, because of the variables $x_j$. Also $\int\Phi_j^2=0$. If $\abs b\ge2$, then by Lemma~\ref{lem:vectors} there is a $v\in V$ with $\ip vb=0$. The corresponding factor of $\Phi^b$ is $1$, and the other factors have $\mathcal A$-norms at most $p^{1/2}$. Since the $\mathcal A$-norm of a product of functions of different variables is the product of the $\mathcal A$-norms,
+\begin{equation}\label{eq:modelgain}
+\norm{\Phi^b}_{\mathcal A}\le p^{(B-1)/2}=p^{-1/2}X\qquad(\abs b\ge2).
+\end{equation}
+
+Let $f\in Z_X(G)$ have norm at most $1$, and let $\theta\in\{-1,1\}^n$. We use \eqref{eq:linear} with $g_j=\Phi_j$. The function $P_\theta$ is nonnegative and $\int P_\theta=1$, so $\norm{P_\theta}_1=1$. By \eqref{eq:modelbounds} and \eqref{eq:modelgain}
+\[
+\Bigl|\sum_{j=1}^n\theta_j\int f\re\Phi_j\Bigr|\le\norm{P_\theta}_1+X^{-1}\sum_{\abs b\ne1}2^{-\abs b}\norm{\Phi^b}_{\mathcal A}\le1+X^{-1}+3^np^{-1/2}.
+\]
+We choose $p$ so large that the right side is at most $2$. Since $\theta$ is arbitrary, the real parts of the numbers $\int f\re\Phi_j$ have absolute values with sum at most $2$. The same holds for the imaginary parts, because we can replace $f$ by $-if$. So $\sum_j\abs{\int f\re\Phi_j}\le4$. Let $Q(f)=(2\int f\re\Phi_j)_{1\le j\le n}$. Then $\norm Q\le8$. Finally, $2\int\Phi_i\re\Phi_j=\int\Phi_i\overline{\Phi_j}+\int\Phi_i\Phi_j$. This is $1$ for $i=j$, and it is $0$ for $i\ne j$.
+\end{proof}
+
+So already the maximum of two supremum norms, that of $f$ and a multiple of that of $\hat f$, gives spaces with uniformly complemented copies of $\ell^1_n$. In the proof for $U$ the bounds \eqref{eq:F1} and \eqref{eq:F2} replace \eqref{eq:modelbounds}.
+
+\section{Quadratic exponentials with a periodic phase}\label{sec:chirps}
+
+We use the Lebesgue measure on $\T=\R/\Z$. For an integrable function $g$ on $\T^d$ let $\hat g(k)=\int g(t)e(-k\cdot t)\,dt$, $k\in\Z^d$, and $\norm g_{\mathcal A}=\sum_k\abs{\hat g(k)}$. We have $\norm{g_1g_2}_{\mathcal A}\le\norm{g_1}_{\mathcal A}\norm{g_2}_{\mathcal A}$ and $\norm{\overline g}_{\mathcal A}=\norm g_{\mathcal A}$. If $g(t)=\prod_ig_i(t_i)$, then $\norm g_{\mathcal A}=\prod_i\norm{g_i}_{\mathcal A}$. If $g$ is a trigonometric polynomial on $\T^d$ and $w\in\Z^d$, then the function $t\mapsto g(w_1t,\dots,w_dt)$ on $\T$ has $\mathcal A$-norm at most $\norm g_{\mathcal A}$. For functions on $\T$ and $K\in\Z$ let
+\[
+P_{\le K}g=\sum_{k\le K}\hat g(k)e(k\,\cdot\,),\qquad P_{<K}g=\sum_{k<K}\hat g(k)e(k\,\cdot\,).
+\]
+
+\begin{lemma}[van der Corput]\label{lem:vdc}
+Let $\psi$ be a real quadratic polynomial with $\psi''=\lambda\ne0$, and let $g$ be an absolutely continuous function on $[\alpha,\beta]$. Then
+\[
+\Bigl|\int_\alpha^\beta g(t)e(\psi(t))\,dt\Bigr|\le3\abs\lambda^{-1/2}\Bigl(\abs{g(\beta)}+\int_\alpha^\beta\abs{g'(t)}\,dt\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+First let $g=1$. We complete the square, substitute $u=\abs\lambda^{1/2}(t-t_0)$, and take complex conjugates if $\lambda<0$. So we have to show that $\abs{\int_Ie^{i\pi u^2}du}\le3$ for every bounded interval $I$. The part of $I$ in $[-1,1]$ contributes at most $2$. For $1\le a<b$ an integration by parts gives
+\[
+\int_a^be^{i\pi u^2}du=\Bigl[\frac{e^{i\pi u^2}}{2\pi iu}\Bigr]_a^b+\int_a^b\frac{e^{i\pi u^2}}{2\pi iu^2}\,du,
+\]
+and this is at most $\frac1{2\pi}(\frac1a+\frac1b)+\frac1{2\pi}(\frac1a-\frac1b)\le\frac1\pi$. The same holds for intervals in $(-\infty,-1]$. Since $2+\frac2\pi<3$, the case $g=1$ is proved. In general put $E(t)=\int_\alpha^te(\psi)$. Then $\int_\alpha^\beta ge(\psi)=g(\beta)E(\beta)-\int_\alpha^\beta g'E$ and $\abs E\le3\abs\lambda^{-1/2}$.
+\end{proof}
+
+Let $\sigma$ be the $1$-periodic function on $\R$ with
+\begin{equation}\label{eq:sigma}
+\sigma(y)=\tfrac12y^2\quad\bigl(\abs y\le\tfrac14\bigr),\qquad\sigma(y)=\tfrac1{16}-\tfrac12\bigl(y-\tfrac12\bigr)^2\quad\bigl(\tfrac14\le y\le\tfrac34\bigr).
+\end{equation}
+At the points of $\frac14+\frac12\Z$, where the two formulas meet, the values and the first derivatives agree. So $\sigma$ is of class $C^1$, $\abs{\sigma'}\le\frac14$, and $\sigma'$ is Lipschitz with constant $1$. For $\lambda\in\R$ let $h_\lambda=e(\lambda\sigma)$. This is a function on $\T$ with $\abs{h_\lambda}=1$, and, as in the finite model,
+\begin{equation}\label{eq:group}
+h_\lambda h_\mu=h_{\lambda+\mu},\qquad\overline{h_\lambda}=h_{-\lambda},\qquad h_0=1 .
+\end{equation}
+
+\begin{lemma}\label{lem:chirp}
+Let $\lambda\in\R$ and $\abs\lambda\ge4$.
+\begin{enumerate}
+\item[(i)] $\abs{\hat h_\lambda(k)}\le6\abs\lambda^{-1/2}$ for all $k\in\Z$.
+\item[(ii)] $\norm{h_\lambda}_{\mathcal A}\le2\abs\lambda^{1/2}$.
+\item[(iii)] $\norm{P_{\le K}h_\lambda}_\infty\le5$ for all $K\in\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) On each of the intervals $[-\frac14,\frac14]$ and $[\frac14,\frac34]$ the function $\lambda\sigma(y)-ky$ is a quadratic polynomial with second derivative $\lambda$ or $-\lambda$. We apply Lemma~\ref{lem:vdc} with $g=1$ to both intervals.
+
+(ii) We have $\norm{h_\lambda}_2=1$ and $\abs{h_\lambda'}=2\pi\abs{\lambda\sigma'}\le\frac\pi2\abs\lambda$. By the Cauchy--Schwarz inequality and Parseval's identity
+\[
+\sum_k\abs{\hat h_\lambda(k)}\le\Bigl(\sum_k\Bigl(1+\frac{\abs k}{\abs\lambda}\Bigr)^{-2}\Bigr)^{1/2}\Bigl(\norm{h_\lambda}_2+\frac{\norm{h_\lambda'}_2}{2\pi\abs\lambda}\Bigr)\le(1+2\abs\lambda)^{1/2}\cdot\tfrac54\le2\abs\lambda^{1/2}.
+\]
+
+(iii) Let $h=h_\lambda$. With $\sgn0=0$ the indicator function of $\{k\le K\}$ is $\frac12(1+\sgn(K-k)+1_{\{k=K\}})$, and $\sum_k\sgn(k)e(kt)=i\cot(\pi t)$ in the sense of principal values. So for all $y$
+\[
+P_{\le K}h(y)=\frac12h(y)+\frac12\hat h(K)e(Ky)-\frac i2\pv\!\int_{-1/2}^{1/2}h(y-t)e(Kt)\cot(\pi t)\,dt .
+\]
+We have $\abs{\cot(\pi t)-\frac1{\pi t}}\le\frac2\pi$ for $0<\abs t\le\frac12$, and $\abs h=1$. Hence
+\begin{equation}\label{eq:pv}
+\abs{P_{\le K}h(y)}\le1+\frac1\pi+\frac{\abs I}{2\pi},\qquad I=\pv\!\int_{-1/2}^{1/2}e(\psi(t))\,\frac{dt}t,\qquad\psi(t)=\lambda\sigma(y-t)+Kt .
+\end{equation}
+Let $\delta=\abs\lambda^{-1/2}$, so $\delta\le\frac12$. Since $\psi'$ is Lipschitz with constant $\abs\lambda$, we have $\abs{e(\psi(t))-e(\psi(0)+\psi'(0)t)}\le\pi\abs\lambda t^2$. So the part of $I$ with $\abs t\le\delta$ differs from $e(\psi(0))\,\pv\!\int_{-\delta}^\delta e(\psi'(0)t)\frac{dt}t$ by at most $\pi\abs\lambda\delta^2=\pi$. For real $c$ we have
+\[
+\Bigl|\pv\!\int_{-\delta}^\delta e(ct)\,\frac{dt}t\Bigr|=2\,\Bigl|\int_0^\delta\sin(2\pi ct)\,\frac{dt}t\Bigr|\le2\int_0^\pi\frac{\sin u}u\,du<3.8 .
+\]
+So the part of $I$ with $\abs t\le\delta$ is at most $7$.
+
+The points $t$ with $\delta<\abs t<\frac12$ form two intervals. At most two points of $y-\frac14+\frac12\Z$ are in $(-\frac12,\frac12)$, and they divide these two intervals into at most four intervals, on each of which $\psi$ is a quadratic polynomial with second derivative $\lambda$ or $-\lambda$. Let $[\alpha,\beta]\subset[\delta,\frac12]$ be one of them. By Lemma~\ref{lem:vdc} with $g(t)=1/t$
+\[
+\Bigl|\int_\alpha^\beta e(\psi(t))\,\frac{dt}t\Bigr|\le3\abs\lambda^{-1/2}\Bigl(\frac1\beta+\int_\alpha^\beta\frac{dt}{t^2}\Bigr)=\frac{3\delta}\alpha\le3 ,
+\]
+and by the substitution $t\mapsto-t$ the same bound holds for intervals in $[-\frac12,-\delta]$. Hence $\abs I\le7+4\cdot3=19$, and \eqref{eq:pv} gives $\abs{P_{\le K}h(y)}\le1+\frac1\pi+\frac{19}{2\pi}<5$.
+\end{proof}
+
+In (iii) it is important that $\sigma$ is of class $C^1$. For the $1$-periodic function with the values $e(\frac12\lambda y^2)$, $\abs y\le\frac12$, the frequency jumps at $y=\frac12$, and we get only the bound $O(\log\abs\lambda)$.
+
+\section{The construction}\label{sec:construction}
+
+\subsection{The parameters}\label{ssec:par}
+Table~\ref{tab:par} lists all parameters in the order in which they are chosen. Each of them depends only on those above it. Here $X_L=\norm{D_L}_1$ is the norm of the Dirichlet kernel $D_L(t)=\sum_{\abs k\le L}e(kt)$.
+
+\begin{table}[ht]
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\hline
+Parameter & Choice\\
+\hline
+$n\ge2$ & given; \ $V=\{-2,-1,1,2\}^n$ and $B=4^n$\\
+$N$ & $N=(10^4n)^B$\\
+$R$ & a large integer that satisfies \eqref{eq:R}\\
+$W,w_i,S,m_j$ & $W=2nR$, \ $w_i=W^{B-i}$ $(1\le i\le B)$, \ $S=nRW^B$, \ $m_j=3^{j-1}S$ $(1\le j\le n)$\\
+$L$ & the largest integer with $X_L\le6^{-B}N^{B/2}$\\
+$M$ & an integer with $M\ge4L$ that satisfies \eqref{eq:M}\\
+$q$ & an integer so large that the functions $f_j$ in \eqref{eq:fj} have no negative frequencies\\
+\hline
+\end{tabular}
+\medskip
+\caption{The parameters in the order of their choice.}\label{tab:par}
+\end{table}
+
+\noindent About $N$ we use only the inequalities
+\begin{equation}\label{eq:N}
+6N^{-1/2}\le\tfrac12,\qquad6^{-B}N^{B/2}\ge4,\qquad2^{n+2}(1152\,n)^{B/2}\le N^{1/2} .
+\end{equation}
+The first one means that $N\ge144$. The last one follows from $2^{n+2}\le2^{B/2}$.
+
+\subsection{Functions of several variables}
+The functions $h_\lambda$, $\lambda\ne0$, are not trigonometric polynomials. Let $F_R(t)=\sum_{\abs k<R}(1-\frac{\abs k}R)e(kt)$ be the Fej\'er kernel, so $F_R\ge0$ and $\int F_R=1$. For $s\in\{-2,-1,1,2\}$ let $\eta_s=h_{sN}*F_R$. By Lemma~\ref{lem:chirp}
+\begin{equation}\label{eq:eta}
+\abs{\eta_s}\le1,\qquad\abs{\hat\eta_s(k)}\le6N^{-1/2},\qquad\norm{P_{\le K}\eta_s}_\infty\le5,\qquad\hat\eta_s(k)=0\ \text{ for }\abs k\ge R .
+\end{equation}
+As $R\to\infty$, the functions $\eta_s$ converge to $h_{sN}$ in the norm $\norm\cdot_{\mathcal A}$, because $\norm{h_{sN}}_{\mathcal A}$ is finite. Products are continuous in this norm. For $v\in V$ and $b\in\{-1,0,1\}^n$ the product of the functions $h_{v_jN}$ with $b_j=1$ and $\overline{h_{v_jN}}$ with $b_j=-1$ is $h_{\ip vbN}$ by \eqref{eq:group}. So we can choose $R$ such that for all $s\in\{-2,-1,1,2\}$, $v\in V$ and $b\in\{-1,0,1\}^n$
+\begin{equation}\label{eq:R}
+\int\abs{\eta_s}^2\ge\bigl(\tfrac9{10}\bigr)^{1/B},\qquad\Bigl\lVert\,\prod_{j:\,b_j=1}\eta_{v_j}\prod_{j:\,b_j=-1}\overline{\eta_{v_j}}\,\Bigr\rVert_{\mathcal A}\le2\,\norm{h_{\ip vbN}}_{\mathcal A}.
+\end{equation}
+On the torus $\T^V$ with the coordinates $y_v$, $v\in V$, we define
+\begin{equation}\label{eq:phi}
+\varphi_j(y)=\prod_{v\in V}\eta_{v_j}(y_v)\qquad(1\le j\le n).
+\end{equation}
+
+\begin{lemma}\label{lem:several}
+\begin{enumerate}
+\item[(i)] $\abs{\varphi_j}\le1$ and $\int\abs{\varphi_j}^2\ge\frac9{10}$.
+\item[(ii)] All Fourier coefficients of $\varphi_j$ have modulus at most $(6N^{-1/2})^B$.
+\item[(iii)] $\norm{\varphi^b}_{\mathcal A}\le(32\,n)^{B/2}N^{(B-1)/2}$ for all $b\in\{-1,0,1\}^n$ with $\abs b\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (ii) follow from \eqref{eq:eta} and \eqref{eq:R}. For (iii) note that $\varphi^b(y)$ is the product over $v\in V$ of the products in \eqref{eq:R}, taken at $y_v$. So $\norm{\varphi^b}_{\mathcal A}\le2^B\prod_{v\in V}\norm{h_{\ip vbN}}_{\mathcal A}$. Since $\abs{\ip vb}\le2n$, every factor is at most $2(2nN)^{1/2}$ by Lemma~\ref{lem:chirp}(ii). By Lemma~\ref{lem:vectors} at least one factor is $\norm{h_0}_{\mathcal A}=1$. Hence $\norm{\varphi^b}_{\mathcal A}\le2^B(8nN)^{(B-1)/2}\le(32\,n)^{B/2}N^{(B-1)/2}$.
+\end{proof}
+
+\subsection{Functions of one variable}
+We number the elements of $V$ as $v^{(1)},\dots,v^{(B)}$ and write $y_i$ for $y_v$ with $v=v^{(i)}$. With the parameters in Table~\ref{tab:par} let
+\begin{equation}\label{eq:Phi}
+\Phi_j(t)=e(m_jt)\,\varphi_j(w_1t,\dots,w_Bt)\qquad(t\in\T,\ 1\le j\le n).
+\end{equation}
+The spectrum of $\varphi_j$ is contained in the box $\{k\in\Z^B:\abs{k_i}<R\}$. Let $k,k'$ be in this box, $k_i=k'_i$ for $i<l$ and $k_l<k'_l$. Then $\sum_ik_iw_i<\sum_ik'_iw_i$, because
+\[
+\sum_{i>l}\abs{k_i-k'_i}w_i\le(2R-2)\sum_{i>l}W^{B-i}<W^{B-l}=w_l .
+\]
+So on the box the map $k\mapsto\sum_ik_iw_i$ is injective, and it is increasing with respect to the lexicographic order.
+
+\begin{lemma}\label{lem:one}
+\begin{enumerate}
+\item[(i)] $\abs{\Phi_j}\le1$, $\int_\T\abs{\Phi_j}^2\ge\frac9{10}$, and $\abs{\hat\Phi_j(k)}\le(6N^{-1/2})^B$ for all $k\in\Z$.
+\item[(ii)] $\norm{P_{\le K}\Phi_j}_\infty\le11$ for all $K\in\Z$.
+\item[(iii)] $\int_\T\Phi^b=0$ for all $b\in\{-1,0,1\}^n$ with $b\ne0$, and $\int_\T\Phi_j^2=0$.
+\item[(iv)] $\norm{\Phi^b}_{\mathcal A}\le(32\,n)^{B/2}N^{(B-1)/2}$ for all $b\in\{-1,0,1\}^n$ with $\abs b\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since the map $k\mapsto\sum_ik_iw_i$ is injective on the box, every Fourier coefficient of $\Phi_j$ is $0$ or a Fourier coefficient of $\varphi_j$, and $\int_\T\abs{\Phi_j}^2=\int\abs{\varphi_j}^2$. The claim follows from Lemma~\ref{lem:several}.
+
+(ii) The factor $e(m_jt)$ only shifts the spectrum. So we consider the partial sums of the function $\varphi_j(w_1t,\dots,w_Bt)$. By the remark on the order such a partial sum is $0$, or it is the sum over all $k$ in the box with $k\le\kappa$ in the lexicographic order, for some $\kappa$ in the box. The set of these $k$ is the disjoint union of $\{\kappa\}$ and the sets $\{k:k_i=\kappa_i\text{ for }i<l,\ k_l<\kappa_l\}$, $1\le l\le B$. Let $g_i=\eta_s$ with $s=v^{(i)}_j$, so that $\varphi_j(y)=\prod_ig_i(y_i)$. Then the partial sum is the value at $y=(w_1t,\dots,w_Bt)$ of
+\[
+\sum_{l=1}^B\Bigl(\prod_{i<l}\hat g_i(\kappa_i)e(\kappa_iy_i)\Bigr)\,(P_{<\kappa_l}g_l)(y_l)\,\prod_{i>l}g_i(y_i)+\prod_{i=1}^B\hat g_i(\kappa_i)e(\kappa_iy_i).
+\]
+By \eqref{eq:eta} and \eqref{eq:N} this is at most $5\sum_{l\ge1}2^{-(l-1)}+1=11$.
+
+(iii) We have $\Phi^b(t)=e(\ip mbt)\,\varphi^b(w_1t,\dots,w_Bt)$ with $\ip mb=S\sum_jb_j3^{j-1}$. The spectrum of $\varphi^b$ is contained in $\{k:\abs{k_i}<nR\}$, and there $\abs{\sum_ik_iw_i}<nR\sum_iW^{B-i}<nRW^B=S$. If $b\ne0$, then $\sum_jb_j3^{j-1}$ is a nonzero integer, so $\abs{\ip mb}\ge S$. Hence $0$ is not in the spectrum of $\Phi^b$. For $\Phi_j^2$ the same argument works, with $2m_j\ge2S$ and $\abs{k_i}<2R\le nR$.
+
+(iv) follows from Lemma~\ref{lem:several}(iii).
+\end{proof}
+
+\subsection{The kernel}
+Let $H=D_L/X_L$. Let $V_L=2F_{2L}-F_L$ be the de la Vall\'ee Poussin kernel. So $\hat V_L(k)=1$ for $\abs k\le L$, $\hat V_L(k)=0$ for $\abs k\ge2L$, and $\norm{V_L}_1\le3$. We put $\chi=\frac13V_L*\sgn(D_L)$. Then
+\begin{equation}\label{eq:chi}
+\abs\chi\le1,\qquad\hat\chi(k)=0\ \text{ for }\abs k\ge2L,\qquad\int_\T\chi H=\frac13,\qquad\norm{P_{\le K}\chi}_\infty\le5X_L\ \text{ for all }K .
+\end{equation}
+The integral is $\frac1{3X_L}\int\sgn(D_L)\,(V_L*D_L)=\frac1{3X_L}\int\abs{D_L}$. For the last bound note that $P_{\le K}\chi$ is the convolution of $\chi$ with a sum of $m\le4L$ consecutive exponentials. The $L^1$ norm of such a sum is
+\[
+\int_{-1/2}^{1/2}\Bigl|\frac{\sin(\pi mt)}{\sin(\pi t)}\Bigr|dt\le1+\log m .
+\]
+Here we use the bound $m$ for $\abs t\le\frac1{2m}$ and the bound $\frac1{2\abs t}$ for the other $t$. Since $X_L\ge1$, and since $X_L\ge\frac4{\pi^2}\log(L+1)$ by a standard estimate, we have $1+\log(4L)\le5X_L$ for all $L\ge1$.
+
+We have $X_0=1$, $X_L\to\infty$ and $X_{L+1}-X_L\le\norm{2\cos(2\pi(L+1)\,\cdot\,)}_1<2$. So by the second condition in \eqref{eq:N} the largest integer $L$ with $X_L\le6^{-B}N^{B/2}$ satisfies $L\ge1$ and
+\begin{equation}\label{eq:L}
+\tfrac12\,6^{-B}N^{B/2}\le X_L\le6^{-B}N^{B/2} .
+\end{equation}
+
+\subsection{The functions \texorpdfstring{$f_j$}{fj} and the functionals \texorpdfstring{$\Lambda_j$}{Lambda j}}
+For $\theta\in\{-1,1\}^n$ let $P_\theta=\prod_j(1+\theta_j\re\Phi_j)$. By \eqref{eq:riesz} and Lemma~\ref{lem:one}(iii) $P_\theta\ge0$ and $\int_\T P_\theta=1$. Since $\abs H$ is continuous, $\int\abs{H(t)}P_\theta(Mt)\,dt$ converges to $\int\abs H\int P_\theta=1$ as $M\to\infty$. So we can choose $M\ge4L$ such that
+\begin{equation}\label{eq:M}
+\int_\T\abs{H(t)}\,P_\theta(Mt)\,dt\le2\qquad\text{for all }\theta\in\{-1,1\}^n .
+\end{equation}
+Finally we choose $q$ so large that the trigonometric polynomials
+\begin{equation}\label{eq:fj}
+f_j(t)=e(qt)\,\chi(t)\,\Phi_j(Mt)\qquad(1\le j\le n)
+\end{equation}
+have no negative frequencies. So they belong to $U$. We define functionals on $U$ by
+\begin{equation}\label{eq:Lambda}
+\Lambda_j(f)=\int_\T f(t)\,e(-qt)\,H(t)\,\re\Phi_j(Mt)\,dt\qquad(f\in U,\ 1\le j\le n).
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+For $n=1$ take $J(x)=x\cdot1$ and $Q(f)=\hat f(0)$. Let $n\ge2$.
+
+\medskip
+\noindent\textbf{Step 1: $\norm{f_j}_U\le16$.} The spectrum of $\chi$ is contained in $(-2L,2L)$ and $M\ge4L$. So the sets $q+Mk+(-2L,2L)$, $k\in\Z$, are pairwise disjoint and ordered as the integers $k$. Therefore every partial sum of $f_j$ has the form
+\[
+e(qt)\Bigl(\chi(t)\,(P_{<k}\Phi_j)(Mt)+\hat\Phi_j(k)\,e(kMt)\,(P_{\le K}\chi)(t)\Bigr)
+\]
+with $k,K\in\Z$. By \eqref{eq:chi}, Lemma~\ref{lem:one} and \eqref{eq:L} its modulus is at most $11+(6N^{-1/2})^B\cdot5X_L\le16$.
+
+\medskip
+\noindent\textbf{Step 2: $\Lambda_i(f_j)=0$ for $i\ne j$, and $\Lambda_j(f_j)\ge\frac3{20}$.} We have
+\[
+\Lambda_i(f_j)=\frac12\int_\T\chi(t)H(t)\,\bigl(\Phi_j\overline{\Phi_i}+\Phi_j\Phi_i\bigr)(Mt)\,dt .
+\]
+The spectrum of $\chi H$ is contained in $(-3L,3L)$, and the frequencies of the other factor are multiples of $M\ge4L$. So the integral is the product of $\int\chi H=\frac13$ and $\int_\T(\Phi_j\overline{\Phi_i}+\Phi_j\Phi_i)$. By Lemma~\ref{lem:one}(iii) the last integral is $0$ for $i\ne j$, and for $i=j$ it is equal to $\int_\T\abs{\Phi_j}^2\ge\frac9{10}$.
+
+\medskip
+\noindent\textbf{Step 3: $\sum_j\abs{\Lambda_j(f)}\le6\norm f_U$ for all $f\in U$.} Let $\theta\in\{-1,1\}^n$. By \eqref{eq:linear}
+\begin{equation}\label{eq:split}
+\sum_{j=1}^n\theta_j\Lambda_j(f)=\int_\T f(t)e(-qt)H(t)P_\theta(Mt)\,dt-\sum_{\abs b\ne1}\theta^b2^{-\abs b}\int_\T f(t)e(-qt)H(t)\Phi^b(Mt)\,dt .
+\end{equation}
+By \eqref{eq:M} the first integral has modulus at most $2\norm f_\infty\le2\norm f_U$. For the other integrals we use that for every $r\in\Z$
+\begin{equation}\label{eq:partial}
+\int_\T f(t)e(-rt)D_L(t)\,dt=\sum_{\abs k\le L}\hat f(r+k)=S_{r+L}f(1)-S_{r-L-1}f(1),
+\end{equation}
+where $S_kf(1)$ is the value of $S_kf$ at the point $1$ of the circle, that is, at $t=0$. So the modulus of \eqref{eq:partial} is at most $2\norm f_U$. We insert $\Phi^b(Mt)=\sum_k\widehat{\Phi^b}(k)e(kMt)$ and use \eqref{eq:partial} with $r=q-kM$. This gives
+\begin{equation}\label{eq:small}
+\Bigl|\int_\T f(t)e(-qt)H(t)\Phi^b(Mt)\,dt\Bigr|\le\frac2{X_L}\,\norm{\Phi^b}_{\mathcal A}\,\norm f_U .
+\end{equation}
+The indices $b$ with $\abs b\ne1$ are $b=0$, for which $\Phi^b=1$, and those with $\abs b\ge2$. By Lemma~\ref{lem:one}(iv) all these functions $\Phi^b$ have $\mathcal A$-norms at most $(32\,n)^{B/2}N^{(B-1)/2}$. Since $\sum_b2^{-\abs b}=2^n$, by \eqref{eq:L} and \eqref{eq:N} the sum over $b$ in \eqref{eq:split} has modulus at most
+\[
+2^n\,\frac2{X_L}\,(32\,n)^{B/2}N^{(B-1)/2}\norm f_U\le2^{n+2}(1152\,n)^{B/2}N^{-1/2}\norm f_U\le\norm f_U .
+\]
+So $\abs{\sum_j\theta_j\Lambda_j(f)}\le3\norm f_U$ for all $\theta\in\{-1,1\}^n$. We take real parts and choose the signs $\theta_j$. This gives $\sum_j\abs{\re\Lambda_j(f)}\le3\norm f_U$. The same holds for $-if$ in place of $f$, so $\sum_j\abs{\im\Lambda_j(f)}\le3\norm f_U$.
+
+\medskip
+\noindent\textbf{Conclusion.} Let $J(x)=\sum_jx_jf_j$ for $x\in\ell^1_n$ and $Q(f)=\bigl(\Lambda_j(f)/\Lambda_j(f_j)\bigr)_{1\le j\le n}$ for $f\in U$. By Step~1 $\norm J\le16$. By Steps~2 and~3 $\norm Q\le6\cdot\frac{20}3=40$, and $QJ$ is the identity of $\ell^1_n$.\qed
+
+\section{Proof of Corollary~\ref{cor:main}, and the two-sided space}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+Let $J$ and $Q$ be the operators of Theorem~\ref{thm:main}, and let $e_1,\dots,e_n$ be the unit vectors of $\ell^\infty_n$. Since $J^*Q^*$ is the identity of $\ell^\infty_n$, the operator $Q^*\colon\ell^\infty_n\to U^*$ is an isomorphism onto its range, and $\norm x_\infty\le\norm J\norm{Q^*x}\le\norm J\norm Q\norm x_\infty$ for all $x$.
+
+(i) It remains to consider the cotype. If $U^*$ had cotype $q<\infty$ with constant $K$, then
+\[
+\frac{n^{1/q}}{\norm J}\le\Bigl(\sum_{i=1}^n\norm{Q^*e_i}^q\Bigr)^{1/q}\le K\Bigl(\E\,\Bigl\lVert\sum_{i=1}^n\eps_iQ^*e_i\Bigr\rVert^q\Bigr)^{1/q}\le K\norm Q,
+\]
+where $\eps_i$ are independent random signs. So $n^{1/q}\le KC$ for all $n$, a contradiction.
+
+(ii) Suppose that every operator $U^*\to\ell^2$ is $1$-summing. By the open mapping theorem there is a constant $K$ such that $\pi_1(v)\le K\norm v$ for all operators $v\colon U^*\to\ell^2$. Let $F\colon\ell^\infty_n\to\ell^2_n$ be the operator $(Fx)_k=\frac1n\sum_{l=1}^nx_le(-kl/n)$. Then $\norm{Fx}_2=n^{-1/2}\norm x_2\le\norm x_\infty$, and $\norm{Fe_l}_2=n^{-1/2}$. The operator $v=FJ^*\colon U^*\to\ell^2_n$ satisfies $\norm v\le\norm J$ and $v(Q^*e_l)=Fe_l$. For a functional $x^{**}$ of norm at most $1$ on $U^*$ we have $\sum_l\abs{x^{**}(Q^*e_l)}=x^{**}(Q^*x)$ for some $x$ with $\norm x_\infty\le1$, so this sum is at most $\norm Q$. By \eqref{eq:summing} with $p=1$
+\[
+n^{1/2}=\sum_{l=1}^n\norm{v(Q^*e_l)}\le\pi_1(v)\norm Q\le K\norm J\norm Q\le KC\qquad\text{for all }n,
+\]
+a contradiction.
+
+(iii) Suppose that every operator $U\to L^1(0,1)$ is $2$-summing. Again there is a constant $K$ with $\pi_2(T)\le K\norm T$ for all $T\colon U\to L^1(0,1)$. Let $T=\iota Q$, where $\iota\colon\ell^1_n\to L^1(0,1)$ is an isometric embedding. For $1\le i\le n$ let $x_i=\frac1n(e(il/n))_{1\le l\le n}\in\ell^1_n$. Then $\norm{x_i}=1$. If $\xi\in\ell^\infty_n$ and $\norm\xi_\infty\le1$, then $\sum_i\abs{\sum_l\xi_l\frac1ne(il/n)}^2=\frac1n\sum_l\abs{\xi_l}^2\le1$. So $\sum_i\abs{x^*(Jx_i)}^2\le\norm J^2$ for all $x^*\in U^*$ with $\norm{x^*}\le1$. Since $TJx_i=\iota x_i$, \eqref{eq:summing} with $p=2$ gives $n^{1/2}\le K\norm Q\norm J\le KC$ for all $n$, a contradiction.
+\end{proof}
+
+Let $\tU$ be the space of all continuous functions $f$ on the circle for which the symmetric partial sums $S_nf=\sum_{\abs k\le n}\hat f(k)z^k$ converge to $f$ uniformly, with the norm $\sup_{n\ge0}\norm{S_nf}_\infty$.
+
+\begin{corollary}\label{cor:two}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:main} hold for $\tU$ in place of $U$, with another absolute constant.
+\end{corollary}
+
+\begin{proof}
+Only the theorem needs a proof. We take the same polynomials $f_j$. Since they have no negative frequencies, their norms in $\tU$ and in $U$ are equal. In the choice of $q$ we require in addition that $q-kM>L$ for all frequencies $k$ of the functions $\Phi^b$, $b\in\{-1,0,1\}^n$. For $f\in\tU$ let $\tilde f(t)=f(t)+f(-t)$ and
+\[
+\Lambda'_j(f)=\int_\T\tilde f(t)\,e(-qt)\,H(t)\,\re\Phi_j(Mt)\,dt .
+\]
+We have $\norm{\tilde f}_\infty\le2\norm f_{\tU}$, and for integers $r>L$
+\[
+\int_\T\tilde f(t)e(-rt)D_L(t)\,dt=\sum_{\abs{k-r}\le L}\bigl(\hat f(k)+\hat f(-k)\bigr)=S_{r+L}f(1)-S_{r-L-1}f(1).
+\]
+This has modulus at most $2\norm f_{\tU}$. So the argument in Step~3 gives $\abs{\sum_j\theta_j\Lambda'_j(f)}\le(4+1)\norm f_{\tU}$ for all $\theta$, and hence $\sum_j\abs{\Lambda'_j(f)}\le10\norm f_{\tU}$. Moreover $\Lambda'_i(f_j)=\Lambda_i(f_j)$. Indeed, $f_j(-t)$ has no positive frequencies and $e(-qt)H(t)\re\Phi_i(Mt)$ has only negative frequencies, so the integral of their product is $0$. The conclusion is the same as in Section~\ref{sec:proof}.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[The disc algebra]\label{rem:disc}
+For the disc algebra $A$ in place of $U$ the theorem is false. In fact, $A^*$ has cotype~$2$ \cite[Corollary~2.11]{Bo84}, and as in the proof of Corollary~\ref{cor:main}(i) it follows that $\norm J\norm Q\ge cn^{1/2}$ for all operators $J\colon\ell^1_n\to A$ and $Q\colon A\to\ell^1_n$ such that $QJ$ is the identity. The proof above breaks down at one place. The functions $f_j$ belong to $A$ and have supremum norms at most $1$, Step~2 does not change, and the first integral in \eqref{eq:split} is at most $2\norm f_\infty$. But the bound $2\norm f_U$ for \eqref{eq:partial} cannot be replaced by an absolute constant times $\norm f_\infty$. To see this, let $r\ge2L$ and $f(t)=e(rt)\chi(t)$. Then $f\in A$, $\norm f_\infty\le1$, and by \eqref{eq:chi}
+\[
+\int_\T f(t)e(-rt)H(t)\,dt=\int_\T\chi H=\frac13 .
+\]
+So on $A$ the functional $f\mapsto\int fe(-r\,\cdot\,)H$ has norm at least $\frac13$, while on $U$ its norm is at most $2/X_L$ by \eqref{eq:partial}. Since the theorem is false for $A$ and the term with $b=0$ in \eqref{eq:split} is at most $\norm f_\infty$, the sum of the terms with $\abs b\ge2$ is not bounded by an absolute constant times $\norm f_\infty$ for all $n$, $\theta$.
+\end{remark}
+
+\begin{remark}[One point suffices]
+In the bound for $Q$ we used only the supremum norm of $f$ and the partial sums of $f$ at the point $1$. So Theorem~\ref{thm:main} and Corollary~\ref{cor:main} hold, with the same proof, for the space of all $f\in A$ whose Taylor series converges at the point $1$, with the norm $\max\{\norm f_\infty,\sup_n\abs{S_nf(1)}\}$.
+\end{remark}
+
+\begin{remark}[Operators into $\ell^2$]
+We do not know whether every operator $U\to\ell^2$ is $2$-summing. Theorem~\ref{thm:main} does not answer this, because by Grothendieck's theorem every operator $u\colon\ell^1_n\to\ell^2$ satisfies $\pi_2(u)\le\pi_1(u)\le K\norm u$ with an absolute constant $K$.
+\end{remark}
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. An AI agent found the first version, with a smooth window in the quadratic exponentials, other vectors in place of $V$, and the constant $2592$. \gate{GATE: audit}
+
+Two other AI agents were given the statements of Theorem~\ref{thm:main} and of Corollary~\ref{cor:main}(i), (ii), without being told whether they are true. Both found complete proofs by the same method, with the constants $5376$ and $6560$. The first of these agents had a hint of one line: to combine \eqref{eq:F1}, which holds because the partial sums of $f$ at the point $1$ are bounded, with Riesz products of functions with very small Fourier coefficients whose products have a much smaller $\mathcal A$-norm (``quadratic phases that cancel''). The set $V$ in Lemma~\ref{lem:vectors} and the function $\sigma$ in Section~\ref{sec:chirps} are taken from its proof. The other agent had no hint. It was told that the statements are false for the disc algebra, so that a proof has to use the partial sums.
+
+The paper is unrefereed, and it has not been checked by a human.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bo83]{Bo83} J.~Bourgain, \emph{New Banach space properties of certain spaces of analytic functions}, Proceedings of the International Congress of Mathematicians (Warszawa, 1983), Vol.~2, PWN, Warszawa, 1984, 945--951.
+
+\bibitem[Bo84]{Bo84} J.~Bourgain, \emph{New Banach space properties of the disc algebra and $H^\infty$}, Acta Math. \textbf{152} (1984), 1--48.
+
+\bibitem[Bo84b]{Bo84b} J.~Bourgain, \emph{Some questions on the structure of the space of uniformly convergent Fourier series}, in: Linear and Complex Analysis Problem Book, Lecture Notes in Math. \textbf{1043}, Springer, 1984, 5--7.
+
+\bibitem[Ki81]{Ki81} S.~V.~Kislyakov, \emph{Fourier coefficients of boundary values of functions that are analytic in the disc and in the bidisc}, Trudy Mat. Inst. Steklov. \textbf{155} (1981), 77--94 (Russian).
+
+\bibitem[Ki91]{Ki91} S.~V.~Kislyakov, \emph{Absolutely summing operators on the disc algebra}, Algebra i Analiz \textbf{3} (1991), no.~4, 1--77 (Russian); English transl., St. Petersburg Math. J. \textbf{3} (1992), no.~4, 705--774. Pages of the Russian original.
+
+\bibitem[Ki99]{Ki99} S.~V.~Kislyakov, \emph{Banach spaces and classical harmonic analysis}, in: Handbook of the Geometry of Banach Spaces, Vol.~1, Elsevier, Amsterdam, 2001, 871--898. Quoted from the preprint ESI~711 (Vienna, 1999).
+
+\bibitem[LR07]{LR07} P.~Lef\`evre and L.~Rodr\'{\i}guez-Piazza, \emph{On the structure of spaces of uniformly convergent Fourier series}, Math. Ann. \textbf{338} (2007), 11--31. Quoted from the abstract.
+
+\bibitem[Sa97]{Sa97} S.~F.~Saccone, \emph{The Pe{\l}czy\'nski property for tight subspaces}, J. Funct. Anal. \textbf{148} (1997), 86--116; arXiv:math/9612210.
+
+\bibitem[Sa00]{Sa00} S.~F.~Saccone, \emph{Function theory in spaces of uniformly convergent Fourier series}, Proc. Amer. Math. Soc. \textbf{128} (2000), 1813--1823.
+
+\bibitem[Vi76]{Vi76} S.~A.~Vinogradov, \emph{Convergence almost everywhere of Fourier series of functions in $L^2$ and the behavior of the coefficients of uniformly convergent Fourier series}, Dokl. Akad. Nauk SSSR \textbf{230} (1976), 508--511; English transl., Soviet Math. Dokl. \textbf{17} (1976), 1323--1327.
+
+\end{thebibliography}
+
+\end{document}

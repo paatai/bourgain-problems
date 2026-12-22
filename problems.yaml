@@ -410,10 +410,15 @@ problems:
   paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
   status: OPEN
   status_label: OPEN
-  our_progress: 'a remark, not progress towards an answer: if U* has the Grothendieck property, then
-    U* has cotype 2 (which is a further question of Bourgain), and all rotation-invariant bounded
-    operators from U to a space of cotype 2 are 2-summing, with the bound that a positive answer would
-    give for all operators; the question stays open'
+  our_progress: 'Answered negatively (AI-generated proof, audited by AI, not checked by a human;
+    passed hostile audit and two blind reconstructions, one of them without a hint): the dual of U
+    does not have the Grothendieck property. There is an absolute constant C such that for every n the
+    identity of l^1_n factors through U with norms at most C; so U* contains the spaces l^infinity_n
+    uniformly and has no finite cotype (which answers a further question of Bourgain), some bounded
+    operator from U* to l^2 is not absolutely summing, and some bounded operator from U to L^1 is not
+    2-summing. The same holds for the space of uniformly convergent Fourier series. The dual of the
+    disc algebra is different: it has the Grothendieck property and cotype 2 (Bourgain). No earlier
+    answer found, but the literature check is incomplete'
   slug: grothendieck-property-u
   pdf: problems/p032-grothendieck-property-u/problem.pdf
   solution: ''

@@ -1,0 +1,23 @@
+window: int a^2 = 0.8771 > 2^(-1/2) = 0.7071
+N=16 R=200 S=256000000 m_2=768000000 L=5 X_L=1.961 M=20 q=15363187995 deg f_2 = 30726375984; sup|chi|=0.402, int chi H=0.333333, sup|P chi|=0.528 <= 5X=9.81
+   j=1: int|Phi|^2=0.6532 (>1/2)  max coeff*N^(B/2)=1.208  A-norm/N^(B/2)=1.033  sup|Phi|=0.967 (<=1)  sup partial sums of Phi=1.194 (<=31)  of f_j=0.466 (<=36), sup|f_j|=0.377
+   j=2: int|Phi|^2=0.6532 (>1/2)  max coeff*N^(B/2)=1.208  A-norm/N^(B/2)=1.033  sup|Phi|=0.979 (<=1)  sup partial sums of Phi=1.198 (<=31)  of f_j=0.473 (<=36), sup|f_j|=0.386
+   b=(1, 1): A-norms of the two factors 1.950, 5.134 (N^(1/2) = 4.00); ||Phi^b||_A <= 10.010 = 2.502 N^(1/2);  /X_L = 5.104
+   b=(1, -1): A-norms of the two factors 5.134, 1.950 (N^(1/2) = 4.00); ||Phi^b||_A <= 10.010 = 2.502 N^(1/2);  /X_L = 5.104
+   0 is outside the frequency range of every Phi^b, b != 0, and of Phi_j^2
+N=64 R=500 S=4000000000 m_2=12000000000 L=8 X_L=2.138 M=32 q=384031951989 deg f_2 = 768063903972; sup|chi|=0.403, int chi H=0.333333, sup|P chi|=0.551 <= 5X=10.69
+   j=1: int|Phi|^2=0.5918 (>1/2)  max coeff*N^(B/2)=1.229  A-norm/N^(B/2)=0.789  sup|Phi|=0.965 (<=1)  sup partial sums of Phi=1.136 (<=31)  of f_j=0.190 (<=36), sup|f_j|=0.182
+   j=2: int|Phi|^2=0.5918 (>1/2)  max coeff*N^(B/2)=1.229  A-norm/N^(B/2)=0.789  sup|Phi|=0.938 (<=1)  sup partial sums of Phi=1.124 (<=31)  of f_j=0.450 (<=36), sup|f_j|=0.375
+   b=(1, 1): A-norms of the two factors 1.880, 9.039 (N^(1/2) = 8.00); ||Phi^b||_A <= 16.996 = 2.124 N^(1/2);  /X_L = 7.950
+   b=(1, -1): A-norms of the two factors 9.039, 1.880 (N^(1/2) = 8.00); ||Phi^b||_A <= 16.996 = 2.124 N^(1/2);  /X_L = 7.950
+   0 is outside the frequency range of every Phi^b, b != 0, and of Phi_j^2
+N=196 R=1000 S=32000000000 m_2=96000000000 L=12 X_L=2.294 M=48 q=4608191855981 deg f_2 = 9216383711956; sup|chi|=0.410, int chi H=0.333333, sup|P chi|=0.573 <= 5X=11.47
+   j=1: int|Phi|^2=0.5123 (>1/2)  max coeff*N^(B/2)=1.097  A-norm/N^(B/2)=0.679  sup|Phi|=0.889 (<=1)  sup partial sums of Phi=1.059 (<=31)  of f_j=0.327 (<=36), sup|f_j|=0.274
+   j=2: int|Phi|^2=0.5123 (>1/2)  max coeff*N^(B/2)=1.097  A-norm/N^(B/2)=0.679  sup|Phi|=0.947 (<=1)  sup partial sums of Phi=1.122 (<=31)  of f_j=0.105 (<=36), sup|f_j|=0.075
+   b=(1, 1): A-norms of the two factors 1.781, 14.326 (N^(1/2) = 14.00); ||Phi^b||_A <= 25.510 = 1.822 N^(1/2);  /X_L = 11.120
+   b=(1, -1): A-norms of the two factors 14.326, 1.781 (N^(1/2) = 14.00); ||Phi^b||_A <= 25.510 = 1.822 N^(1/2);  /X_L = 11.120
+   0 is outside the frequency range of every Phi^b, b != 0, and of Phi_j^2
+
+real	2m15.696s
+user	0m38.294s
+sys	0m28.066s

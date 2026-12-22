@@ -1,0 +1,33 @@
+(a) Proposition 4, group (Z/3)^n x F_p^B, n = 2, direct FFT on the whole group
+   B = 2 beta: [(-1, -1), (-1, 1)] c: [[-1, 1], [1, 1]]
+   p=31 j=1: X*max|coeff| = 1.000000000000 (claim: norm 1)
+   p=31 j=2: X*max|coeff| = 1.000000000000 (claim: norm 1)
+   QJ - I: 1.394185464526696e-17
+   b=(1, -1): A-norm 5.567764, A-norm/X = 0.179605, |integral| 6.6e-18
+   b=(1, 0): A-norm 31.000000, A-norm/X = 1.000000, |integral| 5.9e-18
+   b=(1, 1): A-norm 5.567764, A-norm/X = 0.179605, |integral| 3.3e-18
+   Phi_1^2 (equal indices): A-norm/X = 1.000000, |integral| = 1.4e-17
+   p=101 j=1: X*max|coeff| = 1.000000000000 (claim: norm 1)
+   p=101 j=2: X*max|coeff| = 1.000000000000 (claim: norm 1)
+   QJ - I: 8.929488889992055e-18
+   b=(1, -1): A-norm 10.049876, A-norm/X = 0.099504, |integral| 5.5e-18
+   b=(1, 0): A-norm 101.000000, A-norm/X = 1.000000, |integral| 2.2e-18
+   b=(1, 1): A-norm 10.049876, A-norm/X = 0.099504, |integral| 1.4e-18
+   Phi_1^2 (equal indices): A-norm/X = 1.000000, |integral| = 7.4e-18
+(a') n = 3, 4 by the product structure: largest A-norm/X over |b|>=2, and max |c|
+   n=3 B=10 p=101: 0.099504, p^(-1/2)=0.099504, max|c|=2;  Phi_1^2: 1.000
+   n=3 B=10 p=10007: 0.009997, p^(-1/2)=0.009997, max|c|=2;  Phi_1^2: 1.000
+   n=4 B=36 p=101: 0.099504, p^(-1/2)=0.099504, max|c|=3;  Phi_1^2: 1.000
+   n=4 B=36 p=10007: 0.009997, p^(-1/2)=0.009997, max|c|=3;  Phi_1^2: 1.000
+(b) Lemma 5: sup over intervals of |int_I e^{i pi u^2} du| (claim <= 3)
+   1.2935
+    int_1^b, b>1: sup 0.264770467576633  (claim <= 1/pi = 0.3183098861837907 )
+(c) (5.3) for U with r = -8..40, and the two-sided identity of Corollary 9 for r > L
+   error (5.3): 3.015885647235032e-14
+   error two-sided, r>L: 3.6793677126765625e-14
+   r in 0..L for which it fails (so r > L is needed): [0, 1, 2, 3, 4, 5]
+(d) Remark 10: f = e(r.)chi in A, |f| <= 1, int f e(-r.) H = 1/3, while sup_k |S_k f(1)| grows with L
+   L=   4: X_L=1.880 max|chi|=0.4092 int chi H=0.333333  2/X_L=1.064  sup_k|S_k f(1)|=0.518
+   L=  16: X_L=2.406 max|chi|=0.4134 int chi H=0.333333  2/X_L=0.831  sup_k|S_k f(1)|=0.587
+   L=  64: X_L=2.959 max|chi|=0.4240 int chi H=0.333333  2/X_L=0.676  sup_k|S_k f(1)|=0.677
+   L= 256: X_L=3.518 max|chi|=0.4245 int chi H=0.333333  2/X_L=0.568  sup_k|S_k f(1)|=0.769

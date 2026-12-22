@@ -192,6 +192,12 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: 3. It is precise and little explored. A counterexample (a non-Sidon set whose sign sequence is still an ℓ¹ basis) could come from random or lacunary-type constructions, which can be tested numerically on finite sets.
 
 ### P032 Grothendieck property of U* (PL-004, ZA-024) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Project result of 22 December 2026 (AI-generated proof, audited by AI, reconstructed
+  twice by other AI agents, not refereed, not checked by a human): the answer is no. U contains uniformly complemented
+  copies of the spaces l^1_n, so U* contains the spaces l^infinity_n uniformly, has no finite cotype and does not have
+  the Grothendieck property; see the sheet and papers/p032-uniformly-convergent-taylor-series-dual.pdf. We found no
+  earlier answer, but the full text of Lefèvre and Rodríguez-Piazza, Math. Ann. 338 (2007), 11–31, was not accessible.
+  The status line above is the literature verdict.
 - Update of 22 December 2026: the question means the property (GP) defined at the beginning of the same paper (p.
   945): every bounded operator from the space to ℓ² is absolutely summing. So the question asks whether U* is a GT
   space in the sense of Pisier. For the other property of the same name (weak* null sequences in the dual are weakly

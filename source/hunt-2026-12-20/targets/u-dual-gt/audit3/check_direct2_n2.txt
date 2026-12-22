@@ -1,0 +1,13 @@
+N=36 R=300 S=864000000 m_2=2592000000 L=5 X_L=1.961 M=20 q=51847181995 deg f_2 = 103694363984; sup|chi|=0.402, int chi H=0.333333, sup|P chi|=0.528 <= 5X=9.81
+   j=1: int|Phi|^2=0.9419 (>=9/10 needs large R)  max coeff*N^(B/2)=3.888  A-norm/N^(B/2)=0.481  sup|Phi|=0.992 (<=1)  sup partial sums of Phi=1.304 (<=11)  of f_j=0.533 (<=16), sup|f_j|=0.398
+   j=2: int|Phi|^2=0.9419 (>=9/10 needs large R)  max coeff*N^(B/2)=3.888  A-norm/N^(B/2)=0.481  sup|Phi|=0.992 (<=1)  sup partial sums of Phi=1.377 (<=11)  of f_j=0.547 (<=16), sup|f_j|=0.398
+   b=(1, 1): A-norms of the two factors 0.998, 5.784 (N^(1/2) = 6.00); ||Phi^b||_A <= 5.772 = 0.962 N^(1/2);  /X_L = 2.943
+   b=(1, -1): A-norms of the two factors 5.784, 0.998 (N^(1/2) = 6.00); ||Phi^b||_A <= 5.772 = 0.962 N^(1/2);  /X_L = 2.943
+   0 is outside the frequency range of every Phi^b, b != 0, and of Phi_j^2
+N=144 R=900 S=23328000000 m_2=69984000000 L=12 X_L=2.294 M=48 q=3359387390381 deg f_2 = 6718774780756; sup|chi|=0.410, int chi H=0.333333, sup|P chi|=0.573 <= 5X=11.47
+   j=1: int|Phi|^2=0.9226 (>=9/10 needs large R)  max coeff*N^(B/2)=3.930  A-norm/N^(B/2)=0.448  sup|Phi|=0.992 (<=1)  sup partial sums of Phi=1.230 (<=11)  of f_j=0.460 (<=16), sup|f_j|=0.369
+   j=2: int|Phi|^2=0.9226 (>=9/10 needs large R)  max coeff*N^(B/2)=3.930  A-norm/N^(B/2)=0.448  sup|Phi|=0.994 (<=1)  sup partial sums of Phi=1.241 (<=11)  of f_j=0.486 (<=16), sup|f_j|=0.385
+   b=(1, 1): A-norms of the two factors 0.999, 10.868 (N^(1/2) = 12.00); ||Phi^b||_A <= 10.860 = 0.905 N^(1/2);  /X_L = 4.734
+   b=(1, -1): A-norms of the two factors 10.868, 0.999 (N^(1/2) = 12.00); ||Phi^b||_A <= 10.860 = 0.905 N^(1/2);  /X_L = 4.734
+   0 is outside the frequency range of every Phi^b, b != 0, and of Phi_j^2
+EXIT 0

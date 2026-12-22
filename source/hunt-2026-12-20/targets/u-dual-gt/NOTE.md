@@ -1,5 +1,7 @@
 # P032: does U* have the Grothendieck property? Working note
 
+> **Note added later.** The question was answered later, in the negative: see CONSTRUCTOR-3.md and papers/p032-uniformly-convergent-taylor-series-dual.pdf. Sections 0 to 5 and 6.1 to 6.5 were written before that and treat the question as open.
+
 22 December 2026. Working note of one constructor worker. "Proved" below means proved in this
 note, with the external inputs named. Text marked "heuristic" or "sketch" is not proved.
 AI-generated, not refereed. The theorems are in CONSTRUCTOR.md and CONSTRUCTOR-2.md; this note keeps the reasons, corrections and open points.
@@ -242,3 +244,96 @@ rho <= C(Y)(log(N+2))^{1/2}, this says: if log ||w||_p = o((log N)^{1/2}), then 
 (1 + log ||w||_p)^{3/2} (self-contained) and mention the first power with the reference for the disc algebra; keep Lemmas A and B at most as a
 remark on Kislyakov-Xu.
 
+
+
+## 6. Working file for the open point (cotype 2 of U*), from 13:40 UTC on
+
+Written in short steps. "PROVED" = checked by hand, not audited. "HEURISTIC" = no proof.
+
+### 6.1 PROVED: the family suggested at 12:40 cannot fail
+For φ_i = a_iδ_{(n_i,ζ_i)}: |D_{n_i}(ζ̄_iz)| ≥ c outside a set of measure δ, so (Σ|a_iD_{n_i}|²)^{1/2} ≥ c|a|_2 on a set of large measure. With
+Vinogradov and Khintchine E‖Σε_iφ_i‖ ≥ c|a|_2. More generally the cotype 2 inequality holds for all families with ‖φ_i‖_{U*} ≤ K‖G_i‖_{L^r},
+r < 1, where G_i is the analytic function of φ_i. So a counterexample needs functionals that are small in measure but large in U*.
+
+### 6.2 PROVED: transfer lemma (E_{N,τ} is complemented in U)
+For N, τ ≥ 1 let E_{N,τ} = C^N with ‖a‖ = max( max_b|a_b|, τ^{-1} sup_{b,|w|=1}|Σ_{b'≤b}a_{b'}w^{b'}| ). Then E_{N,τ} is C-complemented in U, C absolute.
+Proof. L = 2^τ, M = 16L, V_L = 2F_{2L} − F_L, κ_k = −i sgn(k)V_L^(k), χ = V_L∗1_{half circle}, c_χ = Σκ_kχ^(k), |c_χ| ≥ cτ.
+- (Ja)(ζ) = τ^{-1}χ(ζ)Σ_{b=1}^N a_bζ^{bM}. Bounded, because the partial sums of χ are ≤ C log L.
+- (Pg)_b = (τ/c_χ)Σ_kκ_kg^(bM+k). |(Pg)_b| ≤ C‖g‖_U by Abel summation (κ has bounded variation). The partial sums of (Pg) are averages over ζ^M = w of
+  (S_{bM+M/2}g)(ζ)k(ζ̄), k(ζ) = Σκ_kζ^k, ‖k‖_1 ≤ Cτ (the term b' = 0 is separate and bounded).
+Consequence: a positive answer to P032 requires that E_{N,τ} is GT* and that its dual has cotype 2, uniformly in N, τ.
+
+### 6.3 PROVED: Pietsch measures on {∞}×T or {∞}×E, |E| = 0
+On {∞}×E, E closed of measure 0: T factors through the restriction U → C(E), which is onto with a uniform constant (Oberlin 1980, not yet read), so
+π_2(T) ≤ C(Y)‖T‖. On {∞}×T: T extends to the disc algebra, and π_2(T) ≤ C‖T‖_{A→Y}; missing is a bound of ‖T‖_{A→Y} by ‖T‖_{U→Y}.
+
+### 6.4 HEURISTIC: what a counterexample could look like
+Spaces cut out by L random orthonormal bases of C^N, N ≥ N_0(L), should have GT* constant ≥ c(log L)^{1/2}. P032 would be NO if U contained such spaces
+uniformly complemented for L → ∞. Only L = 2 is realized so far (6.2 and variants).
+
+### 6.5 STARTED: chirps (numerical check in out/check_chirp.txt)
+h_s(y) = a(y)e(sNy²/2), a = smooth window on (0,1), s integer. Numerics: |h_s^(k)| ≤ CN^{-1/2}, all partial sums ≤ C uniformly in N, Wiener norm of
+a^m e(sNy²/2) is about N^{1/2} for s ≠ 0 and bounded for s = 0. Argument to be written down below in steps.
+
+
+### 6.6 CANDIDATE FOR A NEGATIVE ANSWER (13:40 UTC; skeleton, every step still to be checked and written out in CONSTRUCTOR-3.md)
+Claim: ℓ^1_n is uniformly complemented in U. Then U* contains ℓ^∞_n uniformly, so U* has no finite cotype and does not have (GP): P032 would be NO.
+
+Two facts about U. Let D_L be the Dirichlet kernel, X = ‖D_L‖_1 ~ log L, H = D_L/X.
+ (F1) |∫ f·H·ζ^{-k}| ≤ 2‖f‖_U/X (a difference of two partial sums of f at the point 1). So |∫ f·H·g| ≤ 2‖f‖_U‖g‖_A/X, ‖g‖_A = Wiener norm.
+ (F2) |∫ f·H·P| ≤ ‖f‖_∞∫|H|P ≤ 2‖f‖_∞ if P ≥ 0, ∫P = 1, P a polynomial in ζ^M with M large.
+Riesz product: P_θ = Π_j(1 + θ_j Re Φ_j), θ ∈ {±1}^n, |Φ_j| ≤ 1. Expand: 1 + Σθ_j Re Φ_j + terms Φ^b with b ∈ {−1,0,1}^n, |b| ≥ 2. If
+ (iv) ‖Φ^b‖_A ≤ c_nX for all |b| ≥ 2 (and b = 0),
+then |∫ f·H·Σθ_jReΦ_j| ≤ C‖f‖_U for all θ, i.e. Σ_j|Λ_j(f)| ≤ C‖f‖_U with Λ_j(f) = ∫ f·H·ReΦ_j.
+Dual side: f_j = χ·Φ_j, χ ≈ sgn D_L smoothed. ‖f_j‖_U ≤ C if (ii) max_k|Φ_j^(k)| ≤ C/X, and (iii) the partial sums of Φ_j are bounded. Λ_i(f_j) ≈ δ_{ij}c.
+Point: single Φ_j must be flat (then ‖Φ_j‖_A ≥ cX), but all products of two or more must be much less flat. Realization: Φ_j = (monomial in x_j) ×
+Π_β h_{c_β(j)}(y_β), h_s(y) = a(y)e(sNy²/2), one variable y_β for each β ∈ {−1,0,1}^n, |β| ≥ 2 (up to sign), c_β an integer vector with ⟨c_β,β⟩ = 0 and all
+coordinates ≠ 0. B = number of blocks. Coefficients of Φ_j ≤ (CN^{-1/2})^B; ‖Φ^b‖_A ≤ C_nN^{(B−1)/2} for |b| ≥ 2 because one block has no phase.
+Choose X ~ C^{-B}N^{B/2} and N large. Pass to one variable by rapidly growing exponents (lexicographic order).
+
+
+### 6.7 STATUS 13:48 UTC: 6.6 is written out with full proof in CONSTRUCTOR-3.md (sha256 4aa4ee93...), reported, waiting for the audit. Do not change that file now.
+Additions for a later version (both checked by hand):
+
+(A) Core statement without U. For a compact abelian group G and X ≥ 1 let Z_X(G) = {f ∈ L^∞(G): ‖f‖ = max(‖f‖_∞, X‖f^‖_∞)}. The norm of a functional g is
+inf{‖g_1‖_1 + X^{-1}‖g_2‖_A : g = g_1+g_2}. For every n there are G and X such that ℓ^1_n is C-complemented in Z_X(G): Φ_j with |Φ_j| ≤ 1, |Φ_j^| ≤ 1/X, orthogonal, and
+‖Σθ_jReΦ_j‖_* ≤ 1 + X^{-1}Σ_{|b|≠1}2^{-|b|}‖Φ^b‖_A ≤ 2. With G = T^n × F_p^B and quadratic characters there is no window and no error: |φ_j^| = p^{-B/2}, X = p^{B/2},
+‖φ^b‖_A ≤ p^{(B−1)/2}. So already the maximum of TWO sup norms (f and its Fourier transform) has uniformly complemented ℓ^1_n. The space E_{N,τ} of 6.2 is of this type,
+and 6.2 transfers this to U, if the partial sums are controlled (this is what the windows are for).
+
+(B) Two-sided space U(T) (continuous f with S_nf = Σ_{|k|≤n} uniformly convergent). The same f_j, and Q'(f) = Q(f(t)+f(−t)). (F1): ∫(f(t)+f(−t))e(−rt)D_L(t)dt =
+Σ_{|j−r|≤L}(f^(j)+f^(−j)) = S_{r+L}f(1) − S_{r−L−1}f(1) for r > L (choose q so large that all r = q−κM > L). (F2) with factor 2. Q'(f_j) = Q(f_j), because
+f_j(−t)e(−qt)H(t)ReΦ_i(Mt) has only negative frequencies. So U(T)* has no finite cotype and no (GP) either.
+
+
+### 6.8 LITERATURE SEARCH for Theorem 1 of CONSTRUCTOR-3.md (13:50 UTC): nothing found
+- Web search (three queries), OpenAlex (titles, citations), arXiv ("uniformly convergent Fourier series"): no statement on the cotype of U*, on complemented ℓ^1_n in U, or on (GP) for U*.
+- One automatic search summary says that Saccone (Proc. AMS 128) proves that U contains uniformly complemented ℓ^1_n. That is WRONG: the theorem quoted there says that a bounded subset E of
+  the dual is not relatively weakly compact iff it contains ℓ^1_n-bases uniformly. It is about ℓ^1_n in U*, not about complemented ℓ^1_n in U.
+- Lefèvre, Rodríguez-Piazza, Math. Ann. 338 (2007), 11-31: abstract (Dialnet) and review (MaRDI/zbMATH) read. Topics: subspaces without local unconditional structure; U and U^+ do not have the
+  Gordon-Lewis property; absolutely summing operators from U to a K-convex space are compact, so U and U^+ are not isomorphic; no Daugavet property. Nothing on the cotype of U*. Full text not
+  accessible (closed; no repository copy). It remains the most likely place for a related remark. Cited by two papers (Lefèvre 2009; Lefèvre-Matheron-Ramaré 2014), both on thin sets.
+- Bourgain's problem is also in the second edition: V. P. Havin, N. K. Nikolski (eds.), Linear and Complex Analysis Problem Book 3, Part I, LNM 1573 (1994), Problem 1.2, p. 6, "Structure of the space
+  of uniformly convergent Fourier series" (seen: table of contents, d-nb.info/940690519/04). So it was considered open in 1994. Text of the 1994 commentary not seen.
+- Consistency: Lefèvre-Rodríguez-Piazza's theorem (1-summing operators from the two-sided U(T) to K-convex spaces are compact) does not contradict 6.7(B): sums of the finite rank 1-summing
+  quotient maps ℓ^1_n → ℓ²_m with summable π_1-norms are compact.
+
+
+### 6.9 SECOND LITERATURE SEARCH (order 4 of 13:56 UTC; done 14:05-14:14 UTC): again no earlier answer found
+Sources that answered: zbMATH (field "reference text", which finds papers by the text of their bibliographies), arXiv API, Crossref, web search. Not available: OpenAlex and Semantic Scholar
+(rate limit), Math-Net.Ru (403; not circumvented). Raw output: refs/lit4/zb1.txt-zb4.txt, ax1.txt.
+- ALL papers in zbMATH whose bibliography contains Bourgain's exposé on U (1982/83) [7 papers]: Lefèvre-Rodríguez-Piazza 2007, Lefèvre 2004, Saccone 1997, Vinogradov-Petrov 1996, Révész 1990, Kislyakov 1985,
+  Bourgain 1984 (Trans. AMS). With "uniformly convergent Fourier series" + Bourgain [3]: the same. With the ICM report [3]: Jiménez-Vargas 2023, Basallote et al. 2014, Shvedenko 1987; none is about U.
+  Citing Saccone 1997 [5]: Obermaier 2021, Lefèvre-Rodríguez-Piazza 2007, Lefèvre 2004, Hoffmann-Kalton-Kucherenko 2004, Bombal-Villanueva 2001. Citing Saccone 2000: Lefèvre 2004. Citing Lefèvre-Rodríguez-Piazza 2007: one paper (2014).
+  "uniformly convergent" + "cotype" in zbMATH: only Lefèvre-Li-Queffélec-Rodríguez-Piazza 2002 (cotype of the subspaces U_Lambda, not of the dual).
+- Lefèvre-Rodríguez-Piazza 2007 (closed). NEW evidence that it does not treat the question: (a) its public reference list (Crossref, 27 items) contains neither the ICM report, nor the Problem Book, nor Bourgain's Acta paper on
+  (GP) and cotype; (b) Lefèvre's own summary of the paper in his habilitation thesis (audit/refs/lefevre_hdr.txt, section 2.1-2.2) lists: 1-summing operators from U to K-convex spaces are compact; gl(U_[0,N]) and
+  gl(U_[-N,N]) >= C (log N)^{1/2}; no Daugavet property; "De nombreuses questions naturelles restent ouvertes". No word on U*.
+- Kislyakov, Banach spaces and classical harmonic analysis (Handbook chapter; read as preprint ESI 711, 4 June 1999, p. 20): "the still mysterious space U of uniformly convergent Fourier series on the unit circle"; mentions only
+  that U* is weakly sequentially complete. Gamelin-Kislyakov (ESI 710), section on tight subspaces: U_A, U_C are tight; nothing on (GP) or cotype.
+- Kislyakov's papers 1977-1999 (64 titles in zbMATH): no title on (GP) or cotype for U. Kislyakov 1995 ("Some more spaces satisfying Grothendieck's theorem") does not mention U.
+- Bourbaki 623 (Déchamps-Gondim, 1984): cites the exposé on U in the bibliography; the text says only that A(D) has no Besselian basis and so is not isomorphic to U.
+- arXiv: nothing.
+- WARNING. One automatic search summary attributes to Lefèvre-Rodríguez-Piazza 2007 that "U contains uniformly complemented l^1_n and its dual l^infty_n". The query contained these words; the two sources given for the
+  sentence (abstract at Dialnet, review at zbMATH) do not contain it. Another summary says that U* contains no l^infty_n uniformly "since its reflexive subspaces have cotype 2": a wrong inference, in no source.
+Remaining gaps: full text of Lefèvre-Rodríguez-Piazza 2007; Bourgain's exposé 1982/83 and C. R. note 1982; books of Wojtaszczyk (1991) and Pisier (CBMS 60, 1986); the commentary in the 1994 edition of the Problem Book.

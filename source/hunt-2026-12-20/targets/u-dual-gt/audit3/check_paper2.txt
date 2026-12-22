@@ -1,0 +1,55 @@
+(a) Lemma 3: for every b with |b|>=2 there is v in V = {-2,-1,1,2}^n with <v,b> = 0; number of such v
+   n=2: B=16, smallest number of v with <v,b>=0: 4
+   n=3: B=64, smallest number of v with <v,b>=0: 6
+   n=4: B=256, smallest number of v with <v,b>=0: 24
+   n=5: B=1024, smallest number of v with <v,b>=0: 96
+   n=6: B=4096, smallest number of v with <v,b>=0: 384
+(b) sigma is C^1: values and derivatives at 1/4 and 3/4
+   0.25 0.031249750000499992 0.03125024999949998 slopes 0.24999849999179924 0.2499985000403715
+   0.75 0.031250249999500004 0.031249750000499964 slopes -0.24999849998486035 -0.2499984999224103
+(c) Lemma 6: sup_k |coeff| |lam|^{1/2} <= 6, ||h||_A |lam|^{-1/2} <= 2, sup_{K,y} |P_{<=K} h(y)| <= 5
+   lam=      4: 1.6837  0.9045  1.3254
+   lam=    4.5: 1.7011  0.8945  1.3497
+   lam=      5: 1.6956  0.8863  1.3700
+   lam=      7: 1.4646  0.8578  1.4115
+   lam=     10: 1.8549  0.7996  1.3633
+   lam=     16: 1.8277  0.7949  1.4029
+   lam=     20: 2.0620  0.7444  1.3565
+   lam=   33.3: 2.0178  0.7419  1.3798
+   lam=     50: 1.9598  0.7120  1.3787
+   lam=    100: 2.0174  0.6904  1.3743
+   lam=    144: 1.9956  0.6843  1.3725
+   lam=    200: 2.0214  0.6815  1.3698
+   lam=    288: 2.0306  0.6681  1.3718
+   lam=    500: 2.0310  0.6576  1.3655
+   lam=   1000: 2.0256  0.6580  1.3620
+   lam=   2000: 2.0310  0.6501  1.3306
+   lam=     -4: 1.6837  0.9045  1.3254
+   lam=    -16: 1.8277  0.7949  1.4029
+   lam=   -100: 2.0174  0.6904  1.3743
+   lam=  -1000: 2.0256  0.6580  1.3620
+   maxima: [np.float64(2.062), np.float64(0.9045), np.float64(1.4115)]
+(d) formula for P_{<=K}h with the principal value (sign check), lam=10
+   K=3, y=0.3: |lhs-rhs| = 1.00e-14
+   K=-2, y=0.71: |lhs-rhs| = 1.18e-14
+   K=0, y=0.05: |lhs-rhs| = 2.11e-15
+   2 Si(pi) = 3.7038741039649317 (claim < 3.8);  1+1/pi+19/(2 pi) = 4.342253804929802 (claim < 5)
+   (1+2x)^{1/2} 5/4 <= 2 x^{1/2} at x=4: 3.75 4
+(e) conditions (4.1) with N=(10^4 n)^B, logarithms to the base 10
+   n=2: log10 N=68.8; 6N^(-1/2)<=1/2: True; 2nd: True; 3rd: 28.1 <= 34.4
+   n=3: log10 N=286.5; 6N^(-1/2)<=1/2: True; 2nd: True; 3rd: 114.7 <= 143.3
+   n=4: log10 N=1178.1; 6N^(-1/2)<=1/2: True; 2nd: True; 3rd: 470.7 <= 589.1
+   n=5: log10 N=4811.7; 6N^(-1/2)<=1/2: True; 2nd: True; 3rd: 1927.4 <= 2405.9
+   n=6: log10 N=19571.3; 6N^(-1/2)<=1/2: True; 2nd: True; 3rd: 7865.9 <= 9785.7
+(f) kernel: X_L >= (4/pi^2)log(L+1), 1+log(4L) <= 5 X_L, |X_{L+1}-X_L| < 2, ||P_{<=K} chi|| <= 5 X_L
+   min X_L/log(L+1) = 0.5844132971526528   4/pi^2 = 0.4052847345693511
+   max (1+log 4L)/(5 X_L) = 0.4573513954415048   max increment = 0.435991124176917
+   L=1: sup_K ||P_(<=K) chi|| = 0.479, 5 X_L = 7.180
+   L=2: sup_K ||P_(<=K) chi|| = 0.493, 5 X_L = 8.211
+   L=5: sup_K ||P_(<=K) chi|| = 0.528, 5 X_L = 9.807
+   L=20: sup_K ||P_(<=K) chi|| = 0.603, 5 X_L = 12.472
+   L=100: sup_K ||P_(<=K) chi|| = 0.704, 5 X_L = 15.694
+(g) (4.3)/(4.4): finite R, n = 2, N = 400: ratio ||prod eta||_A / ||h_{<v,b>N}||_A (claim <= 2 for large R), and int |eta_s|^2
+   R=200: largest ratio 1.0000, smallest int|eta|^2 0.33333, max sup|eta| 0.97787
+   R=1000: largest ratio 1.0000, smallest int|eta|^2 0.81333, max sup|eta| 0.99553
+   R=4000: largest ratio 1.0000, smallest int|eta|^2 0.95083, max sup|eta| 0.99888
