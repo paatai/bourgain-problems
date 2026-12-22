@@ -953,3 +953,12 @@
   constructed by Fournier, Ark. Mat. 17 (1979), Theorem 3; the sentence and the reference are entered word for word.
   Sheet and status line now speak of two hostile audits. Status notes of 22 December added to OPEN_STATUS.md for P027,
   P257, P141, P192, P191, P217, P301 and P089.
+- 2026-12-22 10:14 PT: Five audits finished between 17:54 and 18:12 UTC. P128, class U (Theorems D and E on symmetric
+  Cantor sets): both valid with minor fixes; one sentence on the numbering of the arcs around the circle has to be
+  added; the case beta = 1 stays open, the part beta > 1 is Carleson's theorem. P185, Theorem C (mean of the exponent
+  over short energy windows): valid with minor fixes; the value of the constant was predicted by Griniasty and Fishman
+  (Phys. Rev. Lett. 60 (1988)) and has to be credited to them; no statement on points of the spectrum. PCP version of
+  P003 (PCP-PARTIAL-3): valid with minor fixes; Corollary 5 and Theorem 4 (i) are known (Lopez Perez and Soler Arias
+  2012, Theorem 2.4); the question stays open. Note on the complete continuity property: complete text valid, four
+  changes in the Provenance and one remark. Paper on the growth of Sobolev norms (P151): no error, five recommended
+  changes. The fixes went to the writers.

@@ -1,0 +1,26 @@
+matrices in SL2(Z), entries <= 4, 3 <= |tr| <= 8: 72
+T1: Theorem 2 potentials: 360 pairs (A,w), 180 with negative trace; (b) violated: 0  0s
+T1b: (c) finds E = 0 for 60 of 60  1s
+T2: exact against floating point: 3000 potentials, 94 with zeros, mismatches: 0  48s
+T3: potentials violating (b): 1437 {'ineq': 1247, 'latt': 18, 'pos': 22, 'mod': 150}  solutions found: 0  629s
+T4: enlarged box, all cosets, Theorem 2 potentials: 35 different: 0  825s
+   T5 sample (-4, -3, -1, -1) alpha (Fraction(-2, 7), Fraction(1, 7)) c_ku = -0.9010-0.4339i, c_ks = -0.9010+0.4339i [(-1, -2.0954117794933126e-31)]
+   T5 sample (-4, -3, -1, -1) alpha (Fraction(3, 7), Fraction(-5, 7)) c_ku = 0.6235+0.7818i, c_ks = 0.6235-0.7818i [(-1, -6.162975822039155e-33)]
+   T5 sample (-4, -3, -1, -1) alpha (Fraction(1, 7), Fraction(-4, 7)) c_ku = -0.2225-0.9749i, c_ks = -0.2225+0.9749i [(-1, -2.367334615446359e-33)]
+   T5 sample (-4, -1, -3, -1) alpha (Fraction(-2, 7), Fraction(3, 7)) c_ku = -0.9010-0.4339i, c_ks = -0.9010+0.4339i [(-1, -2.4387300746632318e-17)]
+   T5 sample (-4, -1, -3, -1) alpha (Fraction(1, 7), Fraction(-5, 7)) c_ku = -0.2225-0.9749i, c_ks = -0.2225+0.9749i [(-1, 7.674754985977138e-19)]
+   T5 sample (-4, -1, -3, -1) alpha (Fraction(-1, 7), Fraction(-2, 7)) c_ku = -0.2225+0.9749i, c_ks = -0.2225-0.9749i [(-1, 3.467388496450166e-17)]
+T5: translates, trace < 0: 96 without the zero: 0  826s
+T3: potentials violating (b): 341 {'ineq': 318, 'latt': 6, 'pos': 9, 'mod': 42}  solutions found: 0  913s
+T4: enlarged box, all cosets, Theorem 2 potentials: 27 different: 0  945s
+   T5 sample (-4, -3, -1, -1) alpha (Fraction(-2, 7), Fraction(1, 7)) c_ku = -0.9010-0.4339i, c_ks = -0.9010+0.4339i [(-1, -2.0954117794933126e-31)]
+   T5 sample (-4, -3, -1, -1) alpha (Fraction(3, 7), Fraction(-5, 7)) c_ku = 0.6235+0.7818i, c_ks = 0.6235-0.7818i [(-1, -6.162975822039155e-33)]
+   T5 sample (-4, -3, -1, -1) alpha (Fraction(1, 7), Fraction(-4, 7)) c_ku = -0.2225-0.9749i, c_ks = -0.2225+0.9749i [(-1, -2.367334615446359e-33)]
+   T5 sample (-4, -1, -3, -1) alpha (Fraction(-2, 7), Fraction(3, 7)) c_ku = -0.9010-0.4339i, c_ks = -0.9010+0.4339i [(-1, -2.4387300746632318e-17)]
+   T5 sample (-4, -1, -3, -1) alpha (Fraction(1, 7), Fraction(-5, 7)) c_ku = -0.2225-0.9749i, c_ks = -0.2225+0.9749i [(-1, 7.674754985977138e-19)]
+   T5 sample (-4, -1, -3, -1) alpha (Fraction(-1, 7), Fraction(-2, 7)) c_ku = -0.2225+0.9749i, c_ks = -0.2225-0.9749i [(-1, 3.467388496450166e-17)]
+T5: translates, trace < 0: 96 without the zero: 0  945s
+
+real	15m45.531s
+user	14m23.972s
+sys	0m43.600s
