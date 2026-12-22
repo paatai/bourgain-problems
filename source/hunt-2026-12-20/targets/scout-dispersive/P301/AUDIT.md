@@ -1,0 +1,332 @@
+# AUDIT of CONSTRUCTOR.md (P301: observability of e^{-it(-Δ+V)} on T^d for rough bounded V)
+
+Hostile audit by an AI worker, 22 December 2026 (UTC times). The audited text is AI-generated too. No human has checked either of them.
+
+*Version.* CONSTRUCTOR.md of 08:41:59, SHA-256 `0bcf37731f227ab528aa75660116b72215d7433c3d4fd24529fab2e2c402f1cb`. I also read NOTE.md and LOG.md. The
+claim comes without scripts. My own scripts and their output are in `audit/`, downloaded sources in `audit/refs/`.
+
+**Verdicts**
+
+| Part | Verdict |
+|---|---|
+| Main case, Section 3': V real, bounded, in W^{s,1}(T^d) for some s > 0; ω open | **VALID WITH MINOR FIXES.** Fix 1 is mandatory: the induction uses a false sentence (step 9). The correct argument takes a few lines; I checked it |
+| Theorem 1 in general, Section 3 | **VALID WITH MINOR FIXES** as a deduction, but **conditional** on [BZ, Theorem 2.1], an unrefereed preprint |
+| Theorem 2: 1_E is not in the algebra A of [BZ] | **VALID.** What is said about its novelty needs other words (steps 29, 30) |
+
+The question on the sheet is not settled. For n ≥ 4 and a general V ∈ L^∞(T^n) it stays open. Suggested status: PARTIALLY SOLVED, as now, with
+this result as partial progress.
+
+**Two conditions and one torus.** (R) is the condition of Anantharaman and Macià: V is bounded and continuous almost everywhere. (P) is what the claim
+puts in its place: there are smooth V_n(x) with `‖V_n‖_∞ ≤ ‖V‖_∞`, V_n → V in L¹ and `δ_n := sup_{‖u‖=1} ‖(V−V_n)U_V(t)u‖_{L²([0,T]×T^d)} → 0` for every T,
+where U_V(t) = e^{-it(−Δ+V)}. For a primitive sublattice Λ ⊂ Z^d, T_Λ = ⟨Λ⟩/2πΛ is the smaller torus used in the induction on the dimension, and
+⟨V⟩_Λ is the average of V in the directions orthogonal to Λ.
+
+**The three most serious issues**
+
+1. **A false identification in the induction on the dimension (step 9).** The claim treats L²(T_Λ) as the space of functions on T^d with frequencies
+   in Λ. In general L²(T_Λ) is larger, and the proof uses the missing part. So property (P) is not shown where the induction needs it. The repair is short.
+2. **Three points of the proof of Anantharaman and Macià are passed over (steps 6, 7, 10).** The reduction to high frequencies and the unique
+   continuation are needed for V ∈ L^∞ on T^d and on every T_Λ, but the paper referred to treats smooth V on T² only. The estimate is also
+   needed for the iterated measures. "Proposition 30" is a wrong number. All three can be closed; for the first there is a published theorem.
+3. **Credit and novelty (steps 2, 29, 30; Section 6).** For bounded V ∈ W^{s,1}(T^d), d ≥ 3, property (P) follows in two lines from a published estimate,
+   [BGSZ, (8.1)]. With [BZ, Theorem 1.8] this gives the main case without any new estimate, although neither paper states it. And the function 1_E of
+   Theorem 2 satisfies the hypothesis of [BZ, Theorem 1.8] for an elementary reason, so it is a weak witness for the use of Theorem 1.
+
+*Sources.*
+[AM] Anantharaman, Macià, J. Eur. Math. Soc. 16 (2014) 1253-1288, doi 10.4171/JEMS/460. I read the published version (open access) completely, and the
+arXiv version 1005.0296v2 that the constructor used. Pages are those of the journal; the numbers of the statements agree in both versions.
+[BD] Bourgain, Demeter, Ann. of Math. 182 (2015) 351-389, read in arXiv:1403.5335.
+[BZ] Burq, Zhu, arXiv:2509.23965v2 (22 October 2025), unrefereed.
+[BGSZ] Burq, Germain, Sorella, Zhu, Forum Math. Sigma 14 (2026), e47, doi 10.1017/fms.2026.10199 (arXiv:2507.16599).
+[BBZ] Bourgain, Burq, Zworski, J. Eur. Math. Soc. 15 (2013) 1597-1628, arXiv:1301.1282.
+[BqZ] Burq, Zworski, Math. Res. Lett. 19 (2012) 309-324, arXiv:1106.1412.
+[BDL] Burq, Dehman, Le Rousseau, ESAIM Control Optim. Calc. Var. 30 (2024), 10, doi 10.1051/cocv/2023069, read in arXiv:2306.00536.
+[AFM] Anantharaman, Fermanian-Kammerer, Macià, Amer. J. Math. 137 (2015) 577-638, read in arXiv:1403.6088.
+[LY] Le Balc'h, Yu, arXiv:2605.02480, versions 1 and 3.
+
+---
+
+## 1. Claim as stated
+
+Notation: T^d = (R/2πZ)^d, U_V(t) = e^{-it(-Δ+V)}. "Observable from Ω" means ‖u_0‖ ≤ C‖U_V u_0‖_{L²(Ω)} for all u_0 ∈ L²(T^d).
+
+> "THEOREM 1. Let d >= 1, 0 < s < 1, r > (d+2)/2, and let V be a real function in W^{s,r}(T^d). In particular V may be any bounded real function in
+> W^{s,1}(T^d), with s > 0 as small as we like (for example any bounded function of bounded variation). Let Omega in R x T^d be measurable and suppose
+> that Omega contains, up to a null set, a set Omega' of positive measure of one of the following types: (i) Omega' is bounded in time and 1_{Omega'} in
+> W^{s',1}(R x T^d) for some s' > 0 [...]; (ii) Omega' = J x omega', J in R measurable, |J| > 0, omega' in T^d measurable, |omega'| > 0, 1_{omega'} in
+> W^{s',1}(T^d) for some s' > 0. Then U_V is observable from Omega (equivalently, exactly controllable from Omega)."
+
+> "THEOREM 2 (the class is new). Let d >= 3. There is a closed set E in T^d of positive measure such that 1_E in W^{s,1}(T^d) for all 0 < s < 1 (for
+> d >= 4, E even has finite perimeter), but the bounded potential V = 1_E does not belong to the Burq-Zhu algebra A (in particular V is not a.e. equal to a
+> Riemann integrable function). By Theorem 1, U_V is observable from every non-empty open set (0,T) x omega. For d >= 4 no earlier theorem that I know covers
+> this V."
+
+> Section 3': "Claim. Let V in L^infty cap W^{s,1}(T^d) be real, s > 0, omega in T^d open and non-empty, T > 0. Then
+> ||u_0||^2 <= C int_0^T ||U_V(t)u_0||^2_{L^2(omega)} dt."
+
+## 2. Does it answer the sheet's question
+
+| Sheet P301 | Claim |
+|---|---|
+| "Observability for Schrodinger on T^n, n>=3, with L^infty potential"; [BBZ]: "The higher dimensional generalization remains open for V ∈ L^∞(T^n)." | "Let V in L^infty cap W^{s,1}(T^d) be real, s > 0": every d, but only bounded potentials with some fractional smoothness |
+| "When V ∈ L^∞(T^d) and Ω is nonempty and open, the observability is conjectured to hold" (sheet, from [BZ]) | (0,T) × ω for every open ω ≠ ∅ and every T > 0; through [BZ] also some sets without interior |
+| "What remains: n ≥ 4 for a general potential V ∈ L^∞(T^n)." | not reached: "The method needs a power gain, so it cannot reach L^infty" (Section 5 of the claim) |
+| [BBZ]: "T² is a (rational or irrational) torus" | the standard torus only |
+
+**No for the question itself, yes for a subclass.** The subclass is proper: a function in L^∞ need not lie in any W^{s,1}, s > 0. For open sets and
+bounded V the result is new at most for d ≥ 4, because d ≤ 2 is in [BBZ] and d = 3 is Bourgain's theorem of 2014.
+
+## 3. Step-by-step check
+
+### 3.1 Section 3', the main case
+
+1. **(P) for the free flow, by the claim's own Lemma 2. OK.** V bounded and in W^{s,1} gives V ∈ W^{s/r,r} for all r < ∞. With V_n = V*ρ_n and
+   D_n = V − V_n: `‖D_nU_0(t)u‖² ≤ 2‖V‖_∞ ∫∫|D_n||U_0(t)u|² ≤ C‖|D_n|‖_{W^{σ,r}}‖u‖²` (Lemma 2 with θ_1 = θ_2 = 1, r ≥ (d+2)/2), and
+   `‖|D_n|‖_{W^{σ,r}} ≤ ‖D_n‖_{W^{σ,r}} → 0`. For T > 2π add up the periods.
+2. **(P) for the free flow, from the literature. OK; the credit is missing in the claim.** [BGSZ, Theorem 8.1], for d ≥ 3 and all eigenfunctions u of Δ:
+   `∫g|u|² ≤ C(d,ε)‖g‖_{W^{ε,(d+1)/2}}‖u‖²`. Parseval in time (written out in [BZ] after Conjecture 1.4) gives
+   `∫_0^{2π}∫g|U_0(t)u|² dxdt = 2π Σ_m ∫g|Π_m u|²`, where Π_m is the projection on |k|² = m. Take g = |V−V_n|². Then
+   `‖g‖_{W^{ε,p}} ≤ 4‖V‖_∞‖V−V_n‖_{W^{ε,p}} → 0` with p = (d+1)/2. So Lemmas 1 and 2 are not needed for Section 3' if d ≥ 3; they give a
+   second proof, with the weaker exponent (d+2)/2. (For d = 2, [BGSZ, Theorem 1.5] has a similar statement.)
+   *Remark.* For bounded V(x), (P) for the free flow says exactly that V lies in the space Y_0 of [BZ] (average over t, then mollify in x). Section 3' uses
+   only this and that V is real, bounded and independent of t; the averages ⟨V⟩_Λ keep these properties. So, once repaired, Section 3' is a second proof
+   of [BZ, Theorem 1.8] for bounded real V(x) and open ω, and the smoothness of V serves only to check the hypothesis V ∈ Y_0.
+3. **Passage from U_0 to U_V. OK.** Duhamel and Minkowski in t' give δ_n ≤ η_n(1+T‖V‖_∞). δ_n is a supremum over the whole unit ball of L².
+4. **Propagation law, h → 0 with n fixed ([AM], Lemma 26, pp. 1274-1279). OK.** The error is at most 2 sup‖K(σ)‖ ‖θ‖_{L²} δ_n. It is **uniform in h**,
+   because δ_n is a supremum over all data of norm 1. The main term converges since V_n is smooth. So (P) replaces the estimates of [AM], Section 5.3.
+5. **Propagation law, n → ∞ in the limit equation. OK, one sentence to be added.** The claim uses absolute continuity of
+   a ↦ ∫θ Tr∫m_a K ρ̃_Λ dt. Is it proved without (R)? Theorem 1(i) and Corollary 2 are (p. 1273; V enters only through `‖V‖_∞`). For the measure with
+   K inside, [AM] only assert it (p. 1279). It follows from the trace class property alone: on T_{Λ^⊥} × R_Λ one has ρ̃_Λ(t,·) = ds ⊗ ρ'(t,dσ)
+   ([AM], Lemma 8), the operator A_K = ∫∫θ(t)K(σ)ρ'(t,dσ)dt is trace class on L²(T_Λ), so a ↦ Tr(m_{⟨a⟩_Λ}A_K) has an L¹ density. Dominated
+   convergence along a subsequence with V_n → V a.e. then works. To be added: first restrict to σ ∈ R_Λ (replace K by b(σ)K; the error depends only
+   on sup‖bK‖), because the invariance in s is available only there. The order of limits is right: h → 0 for fixed n, then n → ∞.
+6. **From the propagation law to Theorem 3 of [AM]. GAP (small, fixable).** The operators σ_Λ are sums over chains Λ_1 ⊃ ... ⊃ Λ_k ⊃ Λ (pp. 1279-1280),
+   so the propagation law is also needed for the iterated measures ([AM], Remark 28: "The same argument applies"). The claim does not mention them. The
+   same bound works: the cut-offs 1−χ(P_{Λ_j}D/R_j) have norm ≤ 1, and their commutators with the smooth V_n are O_n(1/R_j).
+7. **Conservation of the ξ-marginal. OK, but it is Proposition 29, not 30** (in the journal and in arXiv v2, which I compiled). The error is at most
+   2‖a(hD)‖T^{1/2}δ_n and the first term is O_n(h). [AM], Section 7, needs exactly this: no mass is lost and none reaches ξ = 0.
+8. **⟨V⟩_Λ is in the class. OK.** It is an average of translates of V, so its sup norm and its W^{s,1} seminorm do not grow, and ⟨V⟩_Λ*ρ_n = ⟨V_n⟩_Λ.
+9. **Property (P) on T_Λ. ERROR (fixable).** The claim says:
+   "`U_{<V>_Lambda} on L^2(T_Lambda) is the restriction of U_{<V>_Lambda} on L^2(T^d) to the functions with frequencies in Lambda; so (P) holds for it with the norms of T^d.`"
+   This is false. By definition T_Λ = ⟨Λ⟩/2πΛ ([AM], p. 1258), so its frequencies form
+   the dual lattice Λ* = P_Λ(Z^d). This lattice contains Λ with index det(Λ)² (compare [BZ, Lemma 3.2]), and the index is 1 only in special
+   cases. Example: d = 2, Λ = Z(1,1); then P_Λ(1,0) = (1/2,1/2) ∉ Λ.
+   - *The missing part is used.* Take V = 0, u_N = 2^{-1/2}(e^{ix_1}+e^{-ix_2})e^{iN(x_1−x_2)}, h = 1/N. Both frequencies have the same length, so
+     |U_0(t)u_N|² = 1+cos(x_1+x_2) for all t and N, and the sequence concentrates at ξ = (1,−1) ∈ R_Λ. If σ_Λ acted on functions with frequencies j(1,1),
+     j ∈ Z, the Fourier coefficient of its density at (1,1) would be a combination of the oscillating factors e^{-2it(2j+1)}. But the coefficient is
+     constant and not 0. So σ_Λ lives on the frequencies (j+1/2)(1,1), which the claim leaves out. [AM] apply the induction hypothesis to all
+     eigenfunctions of σ_Λ in L²(T_Λ) (pp. 1283-1284 with footnote 8).
+   - *Where the slip may come from.* [AM] make the same identification in the statement of Theorem 3 (p. 1256) and on pp. 1267 and 1269, but they work on
+     L²(T_Λ) where it matters (pp. 1274, 1283). [AFM] treat the other classes with a Floquet parameter.
+   - *How it can be closed (checked, also numerically).* For each class κ ∈ Λ*/Λ choose k_κ ∈ Z^d with P_Λk_κ ∈ κ and put q_κ = k_κ − P_Λk_κ. For w ∈ L²(T_Λ) with
+     frequencies in κ let W(x) = e^{iq_κ·x}w(P_Λx). This is a function on T^d with frequencies in k_κ+Λ, and
+     `U_{⟨V⟩_Λ}(t)W = e^{-it|q_κ|²}e^{iq_κ·x}(U^Λ_{⟨V⟩_Λ}(t)w)(P_Λx)`. Norms agree up to one constant, different classes are orthogonal, and multiplication
+     by ⟨V−V_n⟩_Λ preserves them. Hence δ_n for ⟨V⟩_Λ on T_Λ is at most δ_n for ⟨V⟩_Λ on T^d. The class of pairs (T_Λ, ⟨V⟩_Λ), Λ ⊂ Z^d primitive, is closed
+     under the induction. Another way is the remark after Theorem 2.4 of [BD] on arbitrary definite quadratic forms.
+10. **Reduction to high frequencies and unique continuation. GAP (small, closed by a reference).** The claim: "The reduction to high frequencies (compactness
+    and unique continuation, Burq-Zworski) needs only V in L^infty(T^d) independent of t." True, but not shown. [AM] (p. 1282) only refer to [BqZ], and [BqZ] assume
+    V ∈ C^∞(T²). The statement is needed on T^d and, because of footnote 8 on p. 1284, on every T_Λ. A published theorem covers it: [BDL, Theorem 3.7] with
+    A = −Δ+V+C, C > ‖V‖_∞, and the observation operator 1_ω (m_0 = p_1 = 0). Its hypotheses are (a) observation of spectral blocks of A for large
+    frequencies, which is [AM, Proposition 31] for V, and (b) that no eigenfunction of −Δ+V vanishes on ω, which is classical for bounded V. It
+    gives the estimate on (0,T') for every T' > T; use it with T/2 and T. (Their right side is L¹ in time. This is equivalent here, since
+    ‖1_ωu(t)‖ ≤ ‖u_0‖.)
+11. **Rest of [AM], Section 7. OK for V ∈ L^∞.** χ(h²(−Δ/2+V)) − χ(−h²Δ/2) = O(h²‖V‖_∞). The set ⟨ω⟩_Λ = {⟨1_ω⟩_Λ > 0} is open and not empty. For
+    Λ = {0} the density is constant; for Λ = Z^d there is no mass at ξ = 0; d = 1 is direct.
+12. **Normalisation. OK.** −Δ/2+V becomes −Δ+V by V → V/2 and t → 2t. V must be real and independent of t; both are assumed.
+
+### 3.2 Lemmas 1 and 2, Corollary 3
+
+13. **[BD, Theorem 2.4]. OK.** For φ with frequencies in [−N,N]^{n−1}, "for each ε > 0, p ≥ 2(n+1)/(n−1) and each interval I ⊂ R with |I| ≳ 1":
+    ‖e^{itΔ}φ‖_{L^p(T^{n−1}×I)} ≲_ε N^{(n−1)/2−(n+1)/p+ε}|I|^{1/p}‖φ‖_2. With n = d+1 and p_d = 2(d+2)/d the power of N at the endpoint is N^ε, for every
+    ε > 0. Tori: ∏R/θ_iZ with 1/2 < θ_i < 2, constant independent of θ; this includes the standard torus.
+14. **Lemma 1. OK.** U_0(t)(e^{iν·x}g)(x) = e^{iν·x−i|ν|²t}(U_0(t)g)(x−2tν) is exact on T^d for ν ∈ Z^d, and for each t the shift preserves the measure. So all
+    cubes ν+[0,N)^d have the same constant. (Known; for d = 3 see Herr-Tataru-Tzvetkov, Duke Math. J. 159 (2011), Proposition 3.1.) The transfer to X^b
+    needs 2b > 1. Interpolation with change of weights: û ↦ u is bounded from ℓ² with weight 1 to L² and from ℓ² with weight ⟨n+|k|²⟩^{2b} to L^{p_d};
+    Stein-Weiss gives the weight ⟨n+|k|²⟩^{2θb}, that is X^{θb} → L^p.
+15. **Lemma 2. OK.** `‖Φ_j‖_{L^r} ≤ C2^{−js}‖Φ‖_{W^{s,r}}` in 1+d variables, recomputed. Only the spatial frequencies are cut into cubes, and this suffices, because
+    the weights of X^{b_i} are diagonal. The products vanish unless |ν−ν'|_∞ < 3. With ε = s/4 the sum over j has the factor 2^{−js/2}.
+16. **Corollary 3. OK.** 1/r < 2/(d+2) gives 1−1/r−1/p_d > 1/p_d, hence p_2 < p_d and θ_2 < 1. Then b = 1/2+η with (1+θ_2)b < 1 and ε = 1−b−θ_2b > 0. For
+    r = 1.1·(d+2)/2: θ_2 = 9/11, b = 21/40, ε = 1/22, in every dimension. At r = (d+2)/2 one gets θ_2 = 1, so the strict inequality is needed. The dual
+    space of X^{b_2} is X^{−b_2} = X^{b−1+ε}. Mollification converges in W^{s,r} because r < ∞.
+17. **d = 1, 2. OK.** For d = 1: p_d = 6 and r > 3/2; for d = 2: p_d = 4 and r > 2. If d = 1 and r < 2, V need not be in L², so −Δ+V is a form sum, as in [BZ].
+
+### 3.3 Section 3: Theorem 1 from the criterion of Burq and Zhu
+
+18. **Quotation. OK.** [BZ, Theorem 2.1], word for word: "The Schrödinger propagator U_V is χ-observable if, for some q ∈ I_d, b ∈ (1/2,1), and ε > 0, there holds
+    `V ∈ L^q_x ∩ Y^{b,b−1+ε}_0, |χ|² ∈ Y^{b,−b}_{0,+} ∖ {0}`." The definitions there:
+    - `‖f‖_{X^b} = ‖⟨n+|k|²⟩^b f̂(n,k)‖_{ℓ²}`, and `Y^{b,b'} = L(X^b, X^{b'})`;
+    - `Y^{b,b'}_0` and `Y^{b,b'}_{0,+}` are the "closures of `C^0_{t,x}` and `C^0_{t,x,+}` in `Y^{b,b'}`";
+    - I_1 = [1,∞], I_2 = (1,∞], I_d = [d/2,∞] for d ≥ 3; χ has its support in (−π,π) × T^d.
+
+    Also, for b > 1/2: Y^{b,0} = Y, and "`χ ∈ Y_0 ⟺ χ ∈ Y^{b,0}_0 ⟹ |χ|² ∈ Y^{b,−b}_{0,+}`". The claim reproduces all this correctly.
+19. **Potential. OK.** V(x), read as a function of (t,x), is in W^{s,r}(T^{1+d}). r > (d+2)/2 lies in I_d. The number b of Corollary 3 can be used for V and
+    for χ, because the statement on Y^{b,−b}_{0,+} holds for every b > 1/2.
+20. **Shift in time and cutting to a slab. OK.** U_V(t+t_0) = U_V(t)U_V(t_0). The product of two bounded functions in W^{s',1} is again in W^{s',1}.
+21. **(i). OK.** |χ|² = 1_{Ω'} ≥ 0 and its mollifications are continuous and non-negative, so it lies in Y^{b,−b}_{0,+}.
+22. **(ii). OK.** 1_J(t)1_{ω'}(x) ∈ Y_0 by the two estimates in the text. The function 1_J needs no smoothness, since ‖u(t)‖ is constant in t.
+23. **Status of the criterion: NOT REFEREED on 22 December 2026.** arXiv shows version 2 of 22 October 2025 and no journal reference; Crossref and OpenAlex show no
+    published version. I read the proof once and found misprints and small imprecisions, but no fatal gap. This is not a referee report on [BZ].
+
+### 3.4 Theorem 2
+
+24. **The algebra. OK.** [BZ, Theorem 1.2]: "Let A be the closed subalgebra of L^∞(R×T^d) (i.e., a closed subspace stable under multiplication) generated by all
+    elements that are either (i) locally Riemann integrable (in particular, continuous), or (ii) dependent on at most two of the space-time variables
+    t,x_1,…,x_d." Functions of x count as functions of (t,x). The claim uses this definition.
+25. **Codes. OK.** The determinants 1, m, −1, m'−m are at most max(1,d−2) in absolute value and not 0, so they are invertible modulo a prime M > d. Each coordinate
+    takes each value M times. Verified by computer for d = 3,…,9 and all primes d < M < 48.
+26. **E is closed, has positive measure, and 1_E ∈ W^{s,1}. OK.** The holes are open balls. |H| ≤ CΣM_i^{2−d}; already with P_1 = 3 this is at most 0.014 of the torus
+    for d = 3. ‖1_H‖_{W^{s,1}} ≤ CΣP_i^sM_i^{2−d+s} < ∞ for s < 1 ≤ d−2. The perimeter is at most CΣP_iM_i^{3−d} < ∞ for d ≥ 4.
+27. **General element. OK.** A is the L^∞ closure of the finite sums of products of generators. Factors that depend on the same pair α can be multiplied together, and
+    products of locally Riemann integrable functions are again of this kind. So a finite sum g with |1_E−g| < 1/8 a.e. has the form used.
+28. **Density argument (*) and counting. OK.** Off the bad sets 1_E > 1−1/8−1/4 > 1/2. If α = {j,k}: the projections of different holes are disjoint, and G_α
+    gets measure ≥ (M²/K)cr² = c'ρ². If α = {0,j}: at least M/K disjoint intervals, total ≥ c'ρ². In both cases this is a fixed proportion of the square of
+    side ~ρ_i, for infinitely many i, against density 0. (For d = 4 I get at least 4.8·10⁻⁵ and 1.9·10⁻⁴, independent of i.)
+29. **The example is elementary. REMARK; no error in Theorem 2.** The code has c_3 ≡ c_1+c_2 mod M_i, so c_1+c_2−c_3 ∈ {0, M_i}. Let l(x) = x_1+x_2−x_3. Then every
+    hole of stage i lies in {l(x) ∈ S_i}, where S_i consists of P_i intervals of length √3ρ_i/(2M_i), so |S_i| = √3π/M_i. The one-variable estimate of
+    [BZ, Lemma 2.5] holds, with the same proof, for functions of l: a line k+Z(1,1,−1,0,…,0) meets a sphere |k|² = m in at most two points, so
+    ‖f(l(x))U_0(t)u‖²_{L²([0,2π]×T^d)} ≤ 2‖f‖²_{L²(T)}‖u‖². Let V_n be the indicator of the complement of the holes of the stages 1,…,n (Riemann
+    integrable). Then ‖(1_E−V_n)U_0(t)u‖² ≤ 2Σ_{i>n}|S_i|‖u‖² → 0. So 1_E ∈ Y_0 for every d ≥ 3, and for V = 1_E and open sets the observability follows from
+    [BZ, Theorem 1.8] (or from Section 3') without smoothness, without Strichartz estimates and without Theorem 1. The example shows that the class of Theorem 1
+    is not contained in A. It does not show that the estimates behind Theorem 1 are needed. A non-linear code (say c_3 = ab mod M) might give a better
+    witness; I did not work this out.
+30. **"For d >= 4 no earlier theorem that I know covers this V." To be reworded.** This is right for [AM, Theorem 4] and [BZ, Theorem 1.2]. But V satisfies the
+    hypothesis of the criterion [BZ, Theorem 1.8], by step 29 and by step 2. Better: "1_E is neither in the class of Anantharaman-Macià nor in the
+    algebra A of Burq-Zhu".
+
+### 3.5 Consistency and wording
+
+31. **Known cases. No conflict.** d = 1: [BBZ] have V ∈ L^p(T^1), p > 1, ω open. d = 2: [BBZ] have V ∈ L²(T²), ω open. For d = 2, bounded V and all measurable ω
+    with |ω| > 0, Theorem 1(ii) is weaker than Le Balc'h-Martin (arXiv:2304.08050; J an interval) and than [BZ, Theorem 1.2]. d = 3: Bourgain 2014,
+    V ∈ L^∞(T³), ω open. There Theorem 1 adds only some observation sets without interior and unbounded V, as the claim says.
+32. **"Partial progress on Bourgain-Burq-Zworski": accurate**, if the text says that the case of all V ∈ L^∞(T^n), n ≥ 4, stays open. The conjecture itself was made
+    in [BqZ] for T², for complex bounded V, and for observability also with V depending on t. The claim does not touch complex or time-dependent potentials,
+    so "it settles the conjecture for a large natural class" (Section 5) should be restricted to real, time-independent V.
+33. **Final remark of Section 3'** (Theorems 1 to 3 of [AM] for time-dependent V ∈ L^∞ ∩ W^{s,1}): not used and not checked in detail. σ_Λ must act on L²(T_Λ) there.
+
+## 4. Every place where Anantharaman and Macià use the potential
+
+"‖V‖_∞" means: valid for every V ∈ L^∞, nothing to replace. Pages of the journal version.
+
+| # | Place in [AM] | What is used | Does (P) suffice? |
+|---|---|---|---|
+| 1 | p. 1254, existence of U_V | V ∈ L^∞, real | ‖V‖_∞ |
+| 2 | p. 1255, μ̄ and the total mass do not depend on t | Proposition 29 (unitarity alone is not enough, mass can escape to infinity) | yes, see row 14 |
+| 3 | Lemma 11, p. 1263: invariance of μ̃^Λ, μ̃_Λ under the geodesic flow | [V, Op_h(a)] "is bounded in h" | ‖V‖_∞ |
+| 4 | Theorem 12, positivity | nothing | not needed |
+| 5 | Theorem 13(i), p. 1264, proof on p. 1267: absolute continuity | trace class property of ρ̃_Λ | not needed |
+| 6 | Proposition 18, pp. 1266-1267: invariance of ρ̃_Λ under (s,σ) → (s+τσ,σ); proof only by reference to Macià 2009 | bounded commutator with V, multiplied by h | ‖V‖_∞ |
+| 7 | (16), pp. 1268-1269: invariance in the direction η | error ≤ (C/R)‖V‖_∞ | ‖V‖_∞ |
+| 8 | Section 4, pp. 1269-1273, iteration ("detailed proofs will be omitted"); end of proof of Theorem 1(i) and Corollary 2 | the same arguments as rows 3-7 | ‖V‖_∞. So Theorem 1(i) and Corollary 2 hold **without (R)** |
+| 9 | Lemma 26 ⟹ Proposition 24, p. 1275 | Fubini, translation invariance on R_Λ | ‖V‖_∞ |
+| 10 | Lemma 27, p. 1275 | identity for fixed h | ‖V‖_∞ |
+| 11 | Sections 5.1-5.3, pp. 1275-1279: smooth V, then continuous V, then **(R)** | convergence of the commutator term as h → 0 | **yes**, uniformly in h (steps 4, 5) |
+| 12 | Remark 28, p. 1279: iterated measures, **(R)** through row 11 | the same | **yes** (step 6; not mentioned in the claim) |
+| 13 | Section 5.4, pp. 1279-1280: ρ̃_Λ(t) is determined by ρ̃_Λ(0) | uniqueness for a linear equation with bounded ⟨V⟩_Λ | ‖V‖_∞ |
+| 14 | Proposition 29, pp. 1280-1281, smooth / continuous / **(R)** | [a(hD),V] → 0 along solutions | **yes**, uniformly in h (step 7) |
+| 15 | Section 6.1, Theorem 1(ii) | Theorem 1(i) | not needed for observability |
+| 16 | Section 7, p. 1282: reduction to high frequencies, unique continuation, cited from [BqZ] | V independent of t; V smooth on T² in [BqZ] | true for V ∈ L^∞, but has to be said (step 10) |
+| 17 | p. 1282: Π_h = χ(h²(−Δ/2+V)) | functional calculus | ‖V‖_∞ |
+| 18 | p. 1283: induction hypothesis on T_Λ for ⟨V⟩_Λ | the class is stable under averaging, (P) on **all of** L²(T_Λ) | **yes after repair** (steps 8, 9) |
+| 19 | p. 1284, footnote 8: full inequality for each eigenfunction of σ_Λ | row 16 on T_Λ | as row 16 |
+
+Summary: (R) is used in rows 11, 12 and 14 only, and the claim's statement that Sections 2 to 4 use only ‖V‖_∞ is right. The claim names rows 11 and 14 and omits
+row 12. It deals with rows 16, 18 and 19 in two sentences; the one on row 18 is false. In the journal version (R) reads: "The set of (t,x) at which V is not
+continuous is of zero Lebesgue measure in R×T^d" (p. 1254). The claim quotes the form of arXiv v2; for bounded V the two are equivalent, up to null sets.
+
+## 5. Computations rerun
+
+The claim has no scripts. I wrote five (output in `audit/output.txt`; one core, about four minutes):
+
+- `check_exponents.py`: all relations of Corollary 3 in exact fractions, d = 1,…,12.
+- `check_codes.py`: codes, determinants, sums and densities of Theorem 2.
+- `check_linear_form.py`: step 29. l(centre of a hole) = ρ/(2M) mod ρ for all holes, exactly, for d = 3,…,8 and primes d < M < 60. The constant 2 in the
+  one-variable estimate is confirmed on finite frequency sets (largest value found 1.997).
+- `check_dual_lattice.py`: step 9. For 276 of 300 random primitive lattices Λ* is larger than Λ. For Λ = Z(1,1) and a trigonometric potential the blocks "frequencies
+  in Λ" and "frequencies in Λ* ∖ Λ" have different spectra (lowest eigenvalues −3.6376 and −3.6308, fourth 8.1950 and 7.1829). The second block equals the
+  block (1,0)+Λ on T² minus |q|² = 1/2, as the repair predicts.
+- `check_property_P.py`: illustration of (P) on T⁴, V = indicator of six balls, V_n = mollification at scale 1/n. The largest value of ‖Π_m|V−V_n|²Π_m‖ for m ≤ 100
+  is 0.146, 0.059, 0.026, 0.012, 0.0045 for n = 1, 2, 4, 8, 16, without growth in m. This is not a proof.
+
+## 6. Literature check (state of 22 December 2026)
+
+**Is the main case already published or posted? Not as a stated theorem, as far as I could find. But it is a short corollary of two papers that share two authors.**
+
+- [BGSZ, Theorem 8.1]: "For d ≥ 3, the trace and observability inequality holds true if dμ = g dx where g ∈ W^{ε,(d+1)/2}(T^d) for some ε > 0", with the uniform
+  bound (8.1). It concerns eigenfunctions of the free Laplacian. By step 2 it gives V ∈ Y_0 for all bounded V ∈ W^{s,1}(T^d), d ≥ 3. They
+  even name W^{ε,(d+1)/2} as an explicit example of a space with a uniform trace inequality and refer to [BZ] "for further developments of this idea".
+- [BZ, Theorem 1.8]: "The Schrödinger propagator U_V is χ-observable if, for some q ∈ I_d, V ∈ L^q(T^d_x) ∩ Y_0, χ ∈ Y_0 ∖ {0}." Together with the item above this
+  is the main case for d ≥ 3, and also Theorem 1(ii) for bounded V. [BZ] contains no statement on Sobolev or BV potentials. It says: "functions depending on
+  three or more variables remain unaccounted for, due to the absence of a similar estimate when the number of variables is at least three."
+- So the claim must do more than credit [BGSZ] with "the idea that a little smoothness pays for the N^eps loss". It also calls [BGSZ] unrefereed. The paper
+  appeared on 6 April 2026.
+
+What remains new in the claim, as far as I can see: the statement itself for d ≥ 4; a proof for bounded V and open ω that does not use [BZ] (Section 3'); unbounded
+V ∈ W^{s,r} and time-dependent sets Ω through Lemma 2; 1_E ∉ A.
+
+| Candidate | What it proves | Covers the main case for d ≥ 4? |
+|---|---|---|
+| [AM], Theorem 4 | every d, V bounded with discontinuities of measure zero, ω open | no, smaller class |
+| [AFM] | completely integrable systems and tori with general quadratic forms; V continuous outside a null set | no, same class as (R) |
+| [BqZ]; [BBZ] | T², V smooth; T², V ∈ L², and the circle, V ∈ L^p, p > 1 | no, d ≤ 2 |
+| Bourgain, LNM 2116 (2014) 97-105 | T³, V bounded (I could open only the abstract) | no, d = 3 |
+| [BZ], Theorem 1.2 | every d, V and 1_Ω in the algebra A, Ω measurable | no (Theorem 2) |
+| [LY], version 1 (4 May 2026), Theorem 1.2 | claimed **all V ∈ L^∞(T^d), every d** | **withdrawn** on 7 May 2026 |
+| [LY], version 3 (16 September 2026) | free equation, explicit constants; comment: "we have lost the one about the potential unfortunately" | no |
+| Le Balc'h-Martin 2304.08050 | d = 2, periodic bounded V, measurable sets | no, d = 2 |
+| Wang-Wang 2608.04357; Haak-Jaming-Wang-Wang 2603.15193 | the first: continuous V, by [AM]; the second lists only [AM] for d ≥ 4 with a potential | no |
+| Tao 2001.00690; Niu-Zhao 2502.09312; Burq-Zhu 2510.24517 | T² and free; free; measurable sets of times | no |
+| Zhang-Li 2610.27658; Filippas-Laurent-Léautaud 2612.30996; Niu-Xiang 2612.33071 | domains; planar domains; nonlinear equation on T | no |
+
+The claim cites only version 3 of [LY], as "free equation only". It should say that a proof for all bounded V was posted and withdrawn. My own reading of
+version 1 (the authors only speak of "a gap"): the proposition on the part U' with |n| > N and |m−|n|²| ≤ A is false for large A as a statement about all functions
+with these frequencies. For d = 2 and ω = ω_1×ω_2 take U' = e^{iqx_2+iq²t}f(x_1), |q| > N, with a trigonometric polynomial f of degree ≤ √A that is very small on
+ω_1. The claim does not use this route.
+
+Search: arXiv by topic and by author, web search, Crossref, and the OpenAlex lists of works citing [AM] (134), [BqZ] (94), [BBZ] (82), [AFM] (50), [BZ] (13), [BGSZ] (10) and
+Bourgain 2014 (8). No paper on T^d, d ≥ 4, with potentials of Sobolev, fractional or BV regularity was found.
+
+## 7. Verdict
+
+**Main case (Section 3'): VALID WITH MINOR FIXES.** What is proved after the fixes: for every d ≥ 1, every real V ∈ L^∞(T^d) ∩ W^{s,1}(T^d), s > 0, every open ω ≠ ∅ and every
+T > 0, the inequality holds with some C = C(d,V,ω,T). The proof is by contradiction and gives no control of C. Fixes:
+
+1. (Mandatory.) Replace the false sentence on L²(T_Λ) by a correct proof of (P) on all of L²(T_Λ), and say in which class of pairs (T_Λ, ⟨V⟩_Λ) the induction runs (step 9).
+2. Say that the estimate is also applied to the iterated measures (step 6).
+3. Give a proof or a reference for the high-frequency reduction with V ∈ L^∞ on T^d and T_Λ, for example [BDL, Theorem 3.7] (step 10).
+4. Proposition 29 instead of 30 (step 7); restrict to R_Λ before n → ∞ (step 5).
+5. Credit: (P) follows from [BGSZ, (8.1)], now published; with [BZ, Theorem 1.8] there is a second proof. Mention the withdrawn version 1 of [LY]. Cite a source for Lemma 1.
+
+Fixes 1 to 3 should be written into the proof before the result goes on the sheet.
+
+**Theorem 1 in general (Section 3): VALID WITH MINOR FIXES (fix 5), conditional on [BZ, Theorem 2.1], which is unrefereed.** The deduction from that theorem is correct.
+
+**Theorem 2: VALID.** Replace "no earlier theorem covers this V" by "V is neither in the class of [AM] nor in the algebra A", and say that 1_E ∈ Y_0 also has an
+elementary proof (steps 29, 30).
+
+**Suggested status of P301:** PARTIALLY SOLVED (unchanged heading). Under "Our progress": partial progress, n ≥ 4, real bounded V with some positive fractional
+smoothness. The case of all V ∈ L^∞(T^n), n ≥ 4, is open.
+
+## 8. Suggested sheet text
+
+For the section "Our progress", once fixes 1 to 3 are in the proof:
+
+> **Partial progress (December 2026; AI-generated, checked by an AI referee, not by a human).** Let V be a real, bounded, time-independent potential in W^{s,1}(T^d)
+> for some s > 0, for example a bounded function of bounded variation; then for every d ≥ 1, every non-empty open ω ⊂ T^d and every T > 0 there is a constant C
+> such that `‖u_0‖² ≤ C∫_0^T‖e^{-it(−Δ+V)}u_0‖²_{L²(ω)}dt` for all u_0 ∈ L²(T^d). The proof follows Anantharaman and Macià (J. Eur. Math. Soc. 16 (2014), Theorem 4),
+> who assume that V is continuous almost everywhere; they need this only to replace V by smooth functions V_n, and for that it is enough that (V−V_n)e^{itΔ} tends
+> to 0 in the norm of operators from L²(T^d) to L²([0,T]×T^d). For the potentials above this follows from the Strichartz estimate of Bourgain and Demeter
+> (Ann. of Math. 182 (2015), 351-389), and for d ≥ 3 also from the trace inequality (8.1) of Burq, Germain, Sorella and Zhu (Forum Math. Sigma 14 (2026), e47).
+> With this input the result also follows from a criterion of Burq and Zhu (arXiv:2509.23965v2, Theorem 1.8, unrefereed), but neither of these two papers states it.
+> For d ≤ 3 it is contained in earlier work (Bourgain-Burq-Zworski 2013 for d ≤ 2, Bourgain 2014 for d = 3); for d ≥ 4 it covers potentials, for example the
+> indicator function of a suitable closed set, that are neither in the class of Anantharaman and Macià nor in the algebra of Burq and Zhu (their Theorem 1.2).
+> With Theorem 2.1 of Burq and Zhu one also gets real V ∈ W^{s,r}(T^d), r > (d+2)/2, which may be unbounded, and some observation sets without interior.
+> The question for general V ∈ L^∞(T^n), n ≥ 4, remains open: the method needs some smoothness, however little, and a proof for all bounded V posted in May 2026
+> (Le Balc'h-Yu, arXiv:2605.02480v1) was withdrawn by its authors. Complex or time-dependent potentials and irrational tori are not treated.
+
+## 9. Limits of this audit
+
+- The referee is an AI. No human has checked this report.
+- Bourgain's paper of 2014 is behind a paywall; I read only its abstract and what [BZ] and [LY] say about it.
+- [AM] omit the detailed proofs of Section 4 (iteration) and refer to Macià 2009 for Proposition 18. I checked how V enters there, but did not write these proofs out.
+- I did not re-prove the decoupling theorem of [BD]. I read the proof of [BZ, Theorem 2.1] once and the proof of [BGSZ, (8.1)] once; neither reading is a referee report.
+- The literature search can miss papers that are not on arXiv or not indexed.
