@@ -51,7 +51,8 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   Steps 0-3; audit bc-32995e25 (AUDIT.md) and blind bc-443574ec (cloud) running since 07:21 UTC.
 - P217 ((tau) for Gamma < SL(2,C)): blind RECONSTRUCTED for (A), and for (B) conditional on arXiv:2608.00755
   (targets/llr-tau/BLIND.md); write-up bc-97e14527 running (14:00 UTC), then audit.
-- P257 (E^{3/2} for curvature of nodal lines): write-up bc-4c17a8f8 (14:00 UTC) and blind bc-989c760a running, then audit.
+- P257 (E^{3/2} for curvature of nodal lines): blind RECONSTRUCTED (07:29 UTC, targets/nodal-curvature/BLIND.md); write-up bc-4c17a8f8
+  running (14:00 UTC), then audit.
 - P244 (sector counts with the Lax-Phillips remainder): found by X2's helper and by X4 independently; write-up bc-b4920ece ->
   targets/sector-remainder/CONSTRUCTOR.md (14:00 UTC), then audit. Disk: half.
 - P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
@@ -93,7 +94,11 @@ STOPPED BY THE PLATFORM (usage policy), closed for everybody
 - P035 sheet: the "Grothendieck property" item should read E_n^{**}, answer negative for n >= 2 (X2.md); wait for the constructor.
 - P337 our_progress text and recorded_results entry: given to bc-ecd440fa.
 - Own unaudited deductions in lit/X2.md (P280(c), P041, P069, P163(e), P213, P178/P181) and X4.md (P121(b), P140): leads only.
-- AIRR record with the claim of P110: mention it in the final report ("not evaluated"), nothing else.
+- P110, credit: AIRR ARR-2026-6KNZRVKT3Z8TM96W (L. Eriksson, v1, 17 Dec 2026) claims the same theorem for n = 3, 4, five days before our
+  proof. Nobody evaluates it (closed scope). If our proof passes both gates: YELLOW by the convention used for P372 (credit to the
+  earlier claim, "not evaluated by us", our proof and paper recorded as an independent proof). The final report must say so and name the
+  alternative (green). P213: our hardness remark is dropped (helper knew ARR-2026-4JN44STQF39R69XA, 16 Dec 2026).
+- X2's table with ready sentences for 92 problems: lit/X2.md, "Table for the sheets"; plain LaTeX in lit/refs/X2/sheet_sentences.tex.
 - Papers of the 5-day hunt cited on P028 (16 pages) and P181 (22 pages) are not in papers/; the sheets carry the corrections.
 - Final report: stopped scopes, including X4 if its notice says so; Eriksson's claim on P028 is unchecked by us; earlier
   Eriksson results (P008, P009, P017, P025, P077, P088, P159, P367) are green in project_status.yaml, hunt literature is yellow.

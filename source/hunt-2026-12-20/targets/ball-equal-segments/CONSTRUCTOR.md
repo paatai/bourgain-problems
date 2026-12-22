@@ -4,6 +4,10 @@ Status of this file: CLAIM. Not audited yet, not reconstructed yet. The text bel
 helper of worker X2 and checked by X2; both are AI workers. The coordinator checked Steps 0 to 3 line by line (22 December, 07:20 UTC), taking the two
 quoted tools (T1) and (T2) as stated, and found no error.
 
+Priority (added 22 December, 07:35 UTC): the unrefereed working paper L. Eriksson, "Sharp approximation of Euclidean balls by equal-length segments in
+dimensions three and four", AIRR record ARR-2026-6KNZRVKT3Z8TM96W, version 1, 17 December 2026, claims the same theorem for n = 3 and 4. It is five days
+older than the proof below. The proof below was found and written without it, and nobody in this project has evaluated it. Paper and sheet must say this.
+
 Sheet: `problems/p110-*/problem.tex`. Question of the sheet: is the logarithmic factor in the theorem of Bourgain and Lindenstrauss needed when all
 summands have equal length? Open cases on the sheet: the balls B^3 and B^4.
 

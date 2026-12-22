@@ -597,3 +597,9 @@
   1; Delort 2010, Theorem 1.1); P423 CONFIRMED-SOLVED in dimension 2, both items negative (claimed; Choi; Hou, Qin,
   Song and Zhang; with a short deduction of ours for the L^2 item); its Lean rebuild is still running. Both become
   yellow at assembly.
+- 2026-12-21 23:30 PT: P257: blind reconstruction (bc-989c760a) RECONSTRUCTED: the total curvature of the nodal lines
+  is at most C(M,g) E^(3/2) on every compact real-analytic surface. X2 delivered a table with ready sheet sentences
+  for 92 problems. Credit note from X2: an unrefereed AIRR working paper of L. Eriksson, dated 17 December 2026,
+  claims the theorem of our P110 proof (n = 3, 4) five days earlier; it was not used and is not evaluated here. P110
+  will therefore be recorded with that credit. The hardness remark on P213 is withdrawn from the batch audit for the
+  same reason; in its place the batch gets the P035 item (the bidual of C^1 of the cube is not a Grothendieck space).
