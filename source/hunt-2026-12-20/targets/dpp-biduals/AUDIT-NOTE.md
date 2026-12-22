@@ -10,6 +10,9 @@ Frozen texts (folder `audit-note/`):
 | version 1 | `NOTE-frozen-1911.tex`, sha256 601baee32261229392f36c49cd4ad83590e6cd273acbe5cd79ecef2c526a989a | 43ea61ae... |
 | version 2 | `NOTE-frozen-v2.tex`, sha256 0b3873be44f8fcab6f88c5a4bbd0ea0a1547d6ce378763e7596d33dc9b3dc9d5 | 120376a1... (19 pages) |
 | **version 3** | `NOTE-frozen-v3.tex`, sha256 a841ebe5cd28bcc5fc1d614bb369a67a9c2408f3efbde9d180651863a188e6a0 | 498c1694... (19 pages) |
+| final variant `other-read` (version 3 + N19 + Provenance) | `NOTE-v4-other-read.frozen.tex`, sha256 bf7f38078d503433134202c162386214dd685258c6115469ae517ee88d58f613 | f429f1b6... (19 pages) |
+| second proof of Theorems 1 and 2 | `BLIND-NOTE.frozen.md`, sha256 7cf8ce8387624e2a5c2695ffe4865265f371f5d589e61aa7640571b748d2a402 | - |
+| first reconstruction (Corollaries 13, 16) | `BLIND-BETTING.frozen.md`, sha256 13cd0b10da26fb23c9e02f505e3d4c48d6d8a39e486e284eb3b3eee69f056b60 | - |
 
 Lists of changes: `CHANGES-v1-v2.frozen.md`, 82d42f7c..., and `CHANGES-v2-v3.frozen.md`, 808e3bc7... I compared the tex files word by word: the 18 changes and the 16 changes in the lists are all changes.
 Numbers of theorems and equations are the same in all versions. "l. a/b" means line a of version 1 and line b of version 2. Lines of version 3: the same as in version 2 up to l. 113, then +2 (in the references +4 after [Bo81]).
@@ -18,7 +21,10 @@ Numbers of theorems and equations are the same in all versions. "l. a/b" means l
 All required corrections of the first verdict are entered. One sentence on the use of AI systems in other papers should be made fairer (N19, Section 6); this is not mathematics.
 Versions 1 and 2 were VALID WITH MINOR FIXES: one definition (before Proposition 24) was too wide and made the proof of Proposition 24 false as written (N1), and one conclusion in Remark 17 was not what the quoted proposition gives (N2).
 
-I read the note completely four times (version 1, version 2, and version 2 again before this final verdict), and all changed passages of version 3.
+**SECOND PROOF, `BLIND-NOTE.md` (20:50 UTC, machine clock): VALID. It is a complete and right proof of Theorems 1 and 2** (Section 12). The first reconstruction, `BLIND-BETTING.md`, is also complete and right (Section 12.7).
+**FINAL TEXT:** the variant `other-read` fits the facts; I recommend one more change of wording in the Provenance (N20, Section 12.6).
+
+I read the note completely four times (version 1, version 2, and version 2 again before this final verdict), and all changed passages of version 3 and of the final variant.
 An AI audit is not a referee report. No human has checked the proofs.
 
 ---
@@ -236,6 +242,8 @@ Word for word as in Section 6: N1, N2, N8, N9, N11, N12, N13, N14, N15, N16, N17
 | the same with a second generator and five more seeds (`check_embedding_seeds.txt`, 10 min) | together 274 conditions for W_Q = {0} | largest z-score 2.92, mean of z^2 1.19 (six runs between 0.74 and 1.53, so no sign of a bias); max abs(Phi) = 3.0 |
 | `check_changes.py` (3 s) | change 7: extension keeps the Lipschitz constant (exact, 4 graphs), projection constants by linear programming; change 14: 1-Lipschitz map, diameters of the stars, summability for Borel-Cantelli | all passed |
 | `fixes_v2.py` | makes the replacements of Section 6 | every old text occurs once |
+| `check_blind.c` (157 s), `check_blind_window.py` (96 s) | the second proof (`BLIND-NOTE.md`), see Section 12.5 | all passed |
+| `check_blind_constants.py` (1 s) | all inequalities between the constants in both reconstructions | all passed |
 
 These are tests, not proofs.
 
@@ -258,3 +266,93 @@ Nothing has to be deleted.
 
 **Version 3 (a841ebe5...): VALID.** Recommended change of wording: N19.
 **Versions 1 and 2: VALID WITH MINOR FIXES** (required: N1, N2; for fairness: N3, N5, N12, N16; all entered in version 3).
+**Final variant `other-read` (bf7f3807...): VALID**; recommended change of wording: N20 (Section 12.6).
+**Second proof of Theorems 1 and 2 (`BLIND-NOTE.md`): VALID, complete and right** (Section 12).
+
+## 12. The second proof of Theorems 1 and 2 (`BLIND-NOTE.md`)
+
+Frozen copy: `audit-note/BLIND-NOTE.frozen.md`, sha256 7cf8ce8387624e2a5c2695ffe4865265f371f5d589e61aa7640571b748d2a402 (the file in the folder is still the same). Numbers in this section are those of that text.
+
+**VERDICT: VALID. The proof is complete and right.** It proves Theorems 1 and 2 of the note in full generality: L_1/Y_A, F(V), Lip_0(V) and all further duals, arbitrary lengths of the edges, real and complex scalars.
+I read it completely twice and derived every step myself. I found no gap and no error; no fix is needed.
+
+### 12.1 Step by step
+
+| Place | Result |
+|---|---|
+| 2.1, 2.2 (no uniformly complemented l_2^n) | right. 2.3 and 2.4 are comments; the proof does not use them |
+| 3.1, (3.1) | right |
+| 3.2, Theorem 1, real scalars | right. E[. given Sig_n] maps Y into Y_n, so E_n -> E is isometric, and E_n* is the annihilator of Y_n. The function 1: Lemma 4 |
+| 3.3, Theorem 2, real scalars | right. Induction over the construction of the graph; the edges are the leaves. Series: root not in A, p = D_1/(D_1+D_2). Parallel: root in A, p = 1/2, c_root(f') = (f_1(t)-f_2(t))/D. In both cases the metric restricts to the metrics of the parts, Lip(f) is the maximum of the two constants, and the map is onto. Then McShane and change of the base point |
+| 3.4, complex scalars | right. (E*)_r = (E_r)* by y -> Re y, and E_r is isomorphic to the sum of two copies of the real space |
+| Lemma 1, (Q) implies the DPP | right, see 12.2 |
+| Lemma 2 (unions), Lemma 3 (biduals), Lemma 4 (mean value 0) | right. (q2) is a finite system of norm inequalities for finite linear combinations with fixed coefficients, so it passes to the limits along ultrafilters |
+| 5.1, (5.1)-(5.3) | right. b_I(lam) is the integral of 1_{I(t)=I} dB; the Ito isometry with E S < infinity and bounded sigma gives E[g b_I] = 0 for I in A |
+| 5.2, (5.4), (5.5) | right. The floor al makes the number of phases of each envelope finite |
+| Lemma 5, (5.6) | right. dR_i = (1/2) v_i dv_i^- where v_i > 2al; -al <= Psi_i <= abs(x_i), hence -1/8 <= Psi <= 1 |
+| 5.4, (5.7)-(5.9) | right, see 12.2; C = 3 + 26*2 = 55 for every set J |
+| Lemma 6 (last window) | right, see 12.2 |
+| 5.6, (q2) | right. 26 exp(-8L/17) <= 26 exp(-2L/5) = eps/8; error eps/2 for good J'; bad J' cost at most 111 e' = eps/2 |
+| 6, conclusion | right. Odd duals have (Q), hence the DPP; E and the even duals have the DPP because their duals have it |
+| 7, comments | right as far as they are mathematics; numbers of (H1) confirmed: eps = 1/2 gives L = 15.08, n_0 = 8, eta = 1.8e-8 |
+
+### 12.2 The delicate places
+
+*Lemma 1.* The blocks come from Mazur's theorem in C(B_{X*}); t = y_k gives q_k <= 1/8. For each w in the countable set Z the functions J -> <g_J, w> have a weak* limit gamma_w in L_infinity(Pi). For almost every J the map w -> gamma_w(J) is linear over the rationals and bounded, so it is given by an element of X**, and gamma_{y_k}(J) -> 0. The lower bound uses only (q2) and the independence of J' and {k in J}: q_k(1-q_k)(a-b) >= (7/16) delta q_k. The upper bound is E[(#(J in F_l)+1) rho_l] <= 5^{1/2} (E rho_l^2)^{1/2} -> 0. No pointwise limit of the g_J is used.
+
+*The offset u_J, (5.7).* kap lies in [3/4, 17/8]. The right side is Lipschitz in u_J, because chi is smooth with compact support and kap >= 3/4. So the pathwise equation has one solution, and it is adapted. For abs(u_J) >= 26 only the term -u_J dR/(1+Psi) is left, so abs(u_J) <= 26 for every J and every path. In the product rule there is no bracket, because all factors except M_J and Psi have finite variation; the terms of finite variation cancel exactly by (5.7). sigma_J vanishes at the nodes of A, because all a_i vanish there.
+
+*Lemma 6.* The path is fixed, only J' is random. (a) z dz^- <= 2 dR. (b) Layer n costs the factor 2^n, but its summands are at most 2^-n. Low layers: Markov's inequality, probability at most 8 eta + 2^{n_0+4} eta L. High layers: W is divided into at most r_n = 1 + (2^{n+2}L+2)2^{n/2} intervals, and on each interval the exponential inequality gives exp(-2^{n/2}). The sum of the bounds is eta/4 + 1/4 + (4/112 + 3/16) < 1. n_0 depends only on L and e', and eta is chosen after n_0. So nothing depends on the depth, on N or on the p_I.
+
+*Order of the limits.* Lemma 6 holds for every path, so the conditional expectation given the leaf may be taken afterwards. t_0 and W use the future of the path, but only in the estimate, not in the definition of G_J.
+
+### 12.3 Differences from the note
+
+The main ideas are the same (they were in the hint): finite form of the DPP, random set J, small stakes on active labels, Brownian motion for unbalanced splittings. The details are different:
+- finite form (Q) with functions g_J for ALL subsets J and a condition on mean values of differences, in place of (L) with two moduli; so Lemmas 5, 7, 8 and Proposition 9 of the note are not needed;
+- (Q) passes directly from the spaces E_n* to E*; the note goes through l_inf-sums and projections of norm 1;
+- one fixed portfolio of bets on all active labels (also those in J), a continuous clock R, smooth cut-offs and an integral equation for the offset, in place of single bets that are opened and closed at stopping times; constant 55 in place of 11;
+- the return to the space uses only the functions b_I, no space H_X.
+
+### 12.4 What it confirms
+
+- Completely: Theorem 1 and Theorem 2. On the way it proves again that Lip_0 of an equal-path graph is isometric to a space of a simple binary tree (first part of Proposition 22).
+- With one more line (my remark): a finite l_inf-sum of spaces X(Tr,P,A) is again such a space (join the trees by free nodes), and the proof of Lemma 2, applied to l_1-sums of the preduals, shows that every l_inf-sum has (Q). So the text also gives the DPP of the l_inf-sums in Theorem 21, but not property (L) itself.
+- Not touched: Theorems 3, 4, 12, 19, Remark 14, Corollary 16 for graphs that are not equal-path graphs, Propositions 23 and 24.
+- It is a second proof, but not an independent discovery of the method, because the hint names the main ideas.
+
+### 12.5 Tests (own scripts, 1 core)
+
+- `check_blind.c`: random trees of depth 4 with p between 1/20 and 19/20, 14 labels, 6 sets J. The formula G_J = chi phi M_J + u_J(1+Psi) and the stochastic integral of sigma_J agree better and better for small steps: the largest difference along a path is 0.099, 0.028, 0.007 for the steps 1/100, 1/400, 1/1600 (mean over 40 paths). All bounds hold. The 185 conditions E[G given I+] = E[G given I-], I in A, hold within the statistical error (largest z-score 2.58, mean of z^2 1.01); without the correction they fail (z-score 505).
+- `check_blind_window.py`: the same construction along paths with up to 20000 turnovers of the active labels. On average each J' has 1.7 to 4.1 turnovers with Z > 2 before the end. The error in (q2) is 0.018, 0.0015, 0.0006 for eta = 0.3, 0.1, 0.05. Without the clock a fraction 0.38, 0.14, 0.11 of the sets J' keeps an offset above 0.5. An adversarial J pushes the offset to 25.97 and abs(G_J) to 49.3; the bounds are 26 and 55. So the cut-off chi is really needed, and it works.
+
+These are tests, not proofs.
+
+### 12.6 The final text of the note (author's folder `final/`, 20:38 machine clock)
+
+The six variants differ from version 3 only in lines 115, 674, 678 and 680 (own word diff). N19 is entered word for word. No statement, proof or number is changed.
+
+**Which variant is right: `other-read`.** The two reconstructions carry different agent numbers in their first lines: `BLIND-BETTING.md` bc-ec1c17d9..., `BLIND-NOTE.md` bc-f57dac88.... The second text calls itself "third task"; the first two tasks of that agent were on other problems (`scout-dispersive/P181/BLIND-C-2.md`, `scout-dispersive/P178-P181-EXT/BLIND-N.md`, "second task"). And I have read the second proof.
+Frozen: `audit-note/NOTE-v4-other-read.frozen.tex`, sha256 bf7f38078d503433134202c162386214dd685258c6115469ae517ee88d58f613; pdf f429f1b604e6331a741160e71ada47aa405b5dd67d435a40385deef6267e23fa (19 pages; my own compilation gives the same text and no warnings).
+**Verdict: VALID.** All sentences of the Provenance are true, with one small exception:
+
+**N20. Line 678 (exactness, not mathematics).** (a) The task that the second agent received also contained a list of points to be checked. This list gives more information than the paragraph with the ideas: the l_inf-sum of the spaces l_2^n as a test, the question which property of scalar martingales with at most two children per node is used, and the demand of one constant for ALL random sets J. So "only" is not quite exact. (b) The text says that the first agent "found complete proofs". This rested on the report of that agent; I know of no other check. I have now read these proofs, too, and they are complete (Section 12.7).
+Old: `the two statements and one paragraph that names the main ideas of the proof; it did not see the text. This second proof was read by the auditor (see below), who found it complete.`
+New: `the two statements, one paragraph that names the main ideas of the proof, and a list of points to be checked; it did not see the text. The auditor (see below) read both reconstructions line by line and found them complete and correct.`
+The old text occurs once in the variant `other-read`; with N20 the file compiles without warnings (19 pages; sha256 of the tex file: 5e85d03be8fafec6e91243866e262eec4c84b1e05d4f6b887adae55ffb726c36). This file is ready as `audit-note/NOTE-v4-other-read-N20.proposed.tex` (and pdf).
+The same in `SHEET-TEXT.md`, last sentence of the second remark (the rest of this remark is true):
+Old: `another AI agent that saw only the statements and a paragraph with the main ideas proved the two theorems again.`
+New: `another AI agent that was given the statements and the main ideas, but not the proof, proved the two theorems again.`
+
+### 12.7 The first reconstruction (`BLIND-BETTING.md`)
+
+It was not part of my task, but the note mentions it. Frozen copy: `audit-note/BLIND-BETTING.frozen.md`, sha256 13cd0b10da26fb23c9e02f505e3d4c48d6d8a39e486e284eb3b3eee69f056b60.
+**VERDICT: VALID. Both proofs are complete and right**: (A) the l_inf-sum of spaces M(T_a,W_a) with a common overshoot constant has the DPP; (B) Lip_0(V) has the DPP for the recursive graphs of Corollary 16. Real and complex scalars. I read the text completely once and derived every step.
+
+- 3.1: (3.1), (3.2) and all other inequalities between the constants hold (exact fractions, C_0 = 1, 3/2, 7, 1000 and eta = 1, 1/3, 1/1000).
+- 3.2: (3.3)-(3.7) and Lemma 1 are right. The gain of a finished period has real part at least d_l/2, for any number of steps. The mixture Y of the bets does not depend on J.
+- 3.3, 3.4: Lemma 2 is right. At a follow-node abs(F) <= 4 + 8 xi <= 4.5, at an exit abs(F) <= 4.5 + C_0(4+xi) <= 9 C_0, at a return-node abs(F) <= 10 C_0. At each node one element of W_Q is used for all children, so F_J is in M(T,W).
+- 3.5, 3.6: Lemmas 3 and 4 are right. The last part of a branch and the sets R_l do not depend on J, so the bad event has probability at most kap. The final bound is 4 xi + (C+2) kap < eta.
+- 4: Propositions 2 and 3 are right. Mazur's theorem is used twice, for the abs(x_n) on B_{X*} and for the functions (J,Psi) -> Psi(y_{i_l}) on the product of the groups with B_{X**}; 3b/4 - b/4 > b/4 is the contradiction.
+- 5: (B) is right: h(v_j) = j/L, W = {Sg : g(s) = g(t) = 0}, Lip_0(V_k) = M(T_k,W) isometrically, Lip_0(V) is norm-one complemented in the l_inf-sum.
+- 7(a), a by-product: the finite form passes to ultraproducts and to norm-one complemented subspaces, so all duals of these spaces and F(V) have the DPP. This is right, too.

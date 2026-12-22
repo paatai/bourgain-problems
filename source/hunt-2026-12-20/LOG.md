@@ -1165,3 +1165,12 @@
   the abstract) and Provenance are entered, also three optional ones; the two new citations were compared with the
   sources by the coordinator. The sheet now says that the stronger form was reconstructed without a hint. README
   generator: optional key `papers` for the order of several papers of one problem.
+- 2026-12-22 13:05 PT: P035 (remark, no disk): the note "A betting argument for the Dunford-Pettis property" (19
+  pages) is in `papers/`, and the sheet has a remark. The auditor of the note checked the second proof of Theorems 1
+  and 2 (`dpp-biduals/BLIND-NOTE.md`) line by line and found it complete and right (`dpp-biduals/AUDIT-NOTE.md`,
+  Section 12); the note says that this agent knew the statements, a paragraph with the main ideas and a list of points
+  to be checked. P218, paper on full-dimensional tori: version 8 compared with the audited version (valid, one word to
+  be changed); the addition of the second reconstruction on slower decay (every kappa > 1) was audited and found valid
+  (`P218/AUDIT-PAPER-FULL-TORI-3.md`, Section 6); it will be mentioned in a remark only. The second auditor of the
+  theorem on full-dimensional tori had also read the complete proof of the eigenvalue bound twice
+  (`P218/AUDIT5E-KAM.md`), so this bound now has two audits and two further complete readings, but no reconstruction.

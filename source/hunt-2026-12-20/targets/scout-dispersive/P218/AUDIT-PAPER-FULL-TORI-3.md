@@ -242,3 +242,80 @@ The three most serious points:
 
 Limits: one AI referee; no human has checked this. v05 differs from v03 in my passages only at l. 2046 (three added sentences on the limit kappa > 2; they are right). The rest of the
 paper was read for the list of the places, not audited again.
+
+*State of the texts (20:45 VM time):* v06 and v07 contain (c-1) word for word (l. 1976) and an equivalent and correct form of (c-2) (l. 2043). (c-3) is not entered; it is optional.
+
+---------------------------------------------------------------------------------------------------
+
+## 6. Separate item: Theorem I⁺ (BLIND13-RATES.md, Section 6: slow decay for every kappa > 1)
+
+Audited text: my frozen copies `audit-paper-full-tori-3/iplus/BLIND13-frozen.md` (sha256 `fd6b940c...6408855`) and `BLIND11-G-frozen.md`
+(sha256 `a521b201...76b017fa`, the text "G"). Because Section 6 changes G only in some places, I read G (Sections 2 to 7) and G\* (BLIND13, Sections 2 to 5)
+line by line, too, and then Section 6 twice.
+
+### 6.1 Claim as stated
+Theorem I(1) (actions rho_n^0 = exp(-(log R'_m)^kappa), R'_m = L^{a^m}, tori of full dimension with (i)-(v)) holds for every kappa > 1, every p >= 1 and every natural
+a >= 2. Addendum: the same for rho_n^0 = exp(-C_* log R_m log log R_m) with a large constant C_*. Polynomial decay is not claimed.
+
+### 6.2 Does it answer the question?
+It is a sharper form of Theorem 3(i) of the paper (there kappa > 2). For the problem of the sheet it changes nothing. Compared with the paper:
+- the literal statement gives (a)-(e) of the paper (with other numbers), not (f) and (g);
+- my own remark: if the law is taken constant on the *thin* rings, rho_n^0 = exp(-(log R_{[n]})^kappa), then (2.2) holds with Lambda' = Lambda, D = 2, and G(7.2) gives
+  |<psi_n,U> - rho_n^{1/2} e^{-i theta_n}| <= 2 X_{[n]}^{-1.45} <= 2 rho_n^{1.45} for **every** n and all times (||phi_n-psi_n|| is much smaller). So (f) and (g) hold also, (g) even with S^flat = S.
+  And rho_n >= exp(-(1+delta)(log|x_n|)^kappa) with a small delta, so (i) of Theorem 3 would hold for every kappa > 1. (Not in the file; two lines.)
+
+### 6.3 Step-by-step check
+
+| step | what I checked | result |
+|---|---|---|
+| scales | (S1)-(S4) with log R_m = A^{m/q} log L, l_m = R_m^{1/2}, Lambda_m = (log R_m)^kappa need only kappa > 1; (S5) is used in G\* only in 4.4(a); the other uses of (log R)^2 <= Lambda_m (2.4, 3.4) need only log R_m << Lambda_m; X_1 >= L^{21} | OK |
+| (a), interior modes | G(3.3): rate mu/8 > nu = mu/20 | OK |
+| (a), boundary modes at V | psi_n is close to one eigenfunction of H on two neighbouring rings (gaps from (P5)); (G1) for these sets is covered by (Loc), because the union of two neighbouring rings is a ring or a cube; error R^C e^{-(mu/9) l_{m-1}} | OK |
+| (a), boundary modes on the complex cell | change of T(V') <= eta R^C e^{-(mu/9)\|x_i-x_j\|}; in the eigenbasis of T(V) the decay is in the truncated distance min(\|.\|, l_{m-1}), which is a metric; so the contraction with the weight mu/20 closes, with exactly the rate nu | OK |
+| (a), x_n against x'_n; (6.3) | \|x_n-x'_n\| <= C log R_m, since l_{m-1} >> log R_m; (6.3) by the mass in balls and sum_n psi_n(y)^2 = 1 | OK |
+| (b), (6.4) | union of two trees with a common vertex, spanning tree; the minimum is attained | OK, 156167 random tests |
+| (b), (6.5) | last saturated edge has l_{i-1} <= t, so R_{i-1} <= t^2, R_{i+1} <= t^4; number of rings <= C log(log R+log(2+t)); C_9 = 4d+1 depends only on d | OK |
+| (c) 1 | star around the mode nearest to x: e^{gamma_* w} prod\|psi_{n_i}(x)\| <= prod(C R^C), as gamma_* = nu/2 and l is monotone; the contracted mode lies in both monomials, so Lemma 2 keeps the weight; division by k.E too | OK, 3153 tests |
+| (c) 2 | w({n,l}) <= 2 l_{max-1} also for \|[n]-[l]\| = 2 (path over the ring between them); \|W\| e^{gamma_* w} <= e^{-nu l_{max-1}} <= X^{-(M+D)+1/1000}, still better than X^{-M-1} | OK |
+| (c) 3 | rooted majorant of ad_F^k(u_n) is dominated by the k-th derivative of the scalar flow zeta' = grad[F](zeta); zeta is analytic for \|t\| <= 1 with Taylor coefficients >= 0 | OK, 4896 + 792 coefficients |
+| (c) 4, (6.6) | telescoping of products with rooted weights; the term for [n] <= N+B has the same Gronwall form as G(4.4); W and the truncated brackets as in G | OK |
+| (d), norms | sum gamma'_N = (pi^2/24) gamma_* < gamma_*/2; the norm dominates the sup norm on D_N; (5.2) has w = 0 | OK |
+| (d) Step 3 | bracket estimate with C = 2/e+8/e^2 < 2; only n in both supports contribute; no number of modes | OK, 4000 tests |
+| (d) Step 4 | tail: sup instead of a sum, <= X_N^{-2} eps_N; P^high <= X_N^{-4a(s-1)} eps_N; brackets X_N^{-(a-b)+1/5} eps_N; needed: X_N^{-3a(s-1)} eps_N with 3a(s-1) < 1/10 | OK |
+| (d) Step 5 | Z-terms: at least one J_n of the new ring and one more small quantity; R-terms by (6.6) with z_n <= X_{[n]}^{-1/5} | OK |
+| (e), k in old rings | <= C Lambda_N^{1/2} modes with \|k_n\| <= 2N^2 Lambda_N: exp(C Lambda_N^{1/2} log Lambda_N) | OK |
+| (e), k in recent rings | N <= C log R_{[n]} for every recent mode; the list of first visits of a closed walk plus signs determines k'; each further mode costs <= (log R)^{4(C_9+1)} and is paid by (log R)^{-(4C_9+5)} | OK, 4851 + 23 tests |
+| (f) | <= 1+2d log R_m/log s recent steps; loss C log R_m log log R_m + 2 <= Lambda_m/8 for kappa > 1; Section 6 of G needs only the number of k and that Z_N is constant on a cell; every finitely supported k is in Z_N for large N | OK |
+| Addendum | ratios of Lambda_m between A^{1/q} and 2^{1/(40MB)}; D = 2A; the constant of the loss does not depend on C_* | OK |
+
+### 6.4 Where I expected an error and found none
+1. *Number of steps times price.* The old proof pays C log R at about log R levels. Here the price is C log log R at the same number of levels. The price is right only if the
+   connected clusters are counted with the *weakest* rate that occurs, gamma'_N ~ N^{-2}: a mode then has about (N^2 log R)^{C} partners. As N <= C log R for a recent ring, this is a power of log R. OK.
+2. *Does the small rate gamma'_N forget the locality?* No: the terms with a long tree are not divided at all; they are in the tail, because gamma'_N w is a part of |k|_N.
+3. *Truncated distance.* It is not a metric on all of S (l depends on the ring), but only w, the length of a shortest path or tree, is used as a distance. A saturated edge makes the whole ring reachable, at the price l_{m-1} = R_{m-1}^{1/2}; the
+   exponent 4d in (6.5) contains this case.
+4. *Circularity.* C_9 and the number of recent steps do not depend on C_6. OK.
+5. *Dependence on V.* A shortest tree can pass through rings above N+2B; then Z_N depends on the cell intervals of these sites (the file says it in 7.4). Harmless: in the measure estimate the cell is fixed, and only finitely many sites matter.
+6. *Sup over complex V' in each coefficient.* All steps are linear or multilinear in the coefficients, and the divisions use lower bounds on the whole complex domain. OK.
+
+### 6.5 Computations (`audit-paper-full-tori-3/iplus/`)
+- `i1_clusters.py`: brute force with 7 random modes for (6.4), the list inequality, the generating function, the star estimate: 0 violations; worst quotients 0.933, 0.974, 0.421.
+- `i2_majorants.py`: majorants of the Lie series and of Q o Gamma, bracket estimate: 0 violations.
+- `i3_scales.py`: all inequalities between the exponents (p = 1..12, D = 2..64): 0 violations. All conditions on the scales for kappa = 2, 1.5, 1.2, 1.05 and for the law of the addendum: they are true from some L on, with rough constants (C = 10^6, nu = 0.01) for
+  log L >= 10^{29.5}, 10^{31}, 10^{79}, 10^{327.5}, and log L >= 10^{30} with C_* = 1.3*10^{14} for the addendum (p = d = 1). So the result is far from any realistic size, as everything in this problem.
+
+### 6.6 Literature check
+For diagonal linear parts with free frequencies: the introduction of Cong (arXiv:2103.14777, source read today, `iplus/refs/`) says that Poeschel 1990 has exp(-(log|n|)^sigma) with every sigma > 2 for short range couplings on connected sets, and with every sigma > 1 for
+nearest neighbours. So kappa > 1 is a known threshold there, and the sentence in l. 2046 of the paper is correct. With hopping and a random potential I know of no such result, but I did not search again; no claim of novelty is made in the text for the paper.
+
+### 6.7 Verdict on Theorem I⁺
+**VALID**, together with the addendum, relative to (Loc), (P2)-(P5) and to the texts G and G\*, in which I found no error either.
+No gap found. No contradiction with item 50 of AUDIT8-RATES (faster radii alone cannot give kappa < 2 with a separate payment for each mode): here only one mode of a cluster pays for its position in the ring (the factor C R_N^d in (6.8)); every further one pays only for its position relative to a neighbour.
+Limits: one AI referee, same model as the author; no human has checked it. The device belongs to the proof with thin rings; as far as I see it cannot be put into the proof of the paper by a small change (other norms in all lemmas). So a remark is right, not a theorem.
+
+### 6.8 Text for the writer (l. 2046 of v07; the old text is the same in v05, v06, v07)
+(I-1) OLD: `We do not claim that $\kappa>2$ is a limit of the method. If the linear part is diagonal and its frequencies are independent parameters, then smaller exponents are possible: according to`
+NEW: `The condition $\kappa>2$ is not a limit of the method: the agent that proved Theorem~\ref{thm:I} again reached all $\kappa>1$ in its own proof, and even actions of the size $\exp(-C_*\log|x_n|_\infty\,\log\log|x_n|_\infty)$ with a large constant $C_*$ (file \texttt{BLIND13-RATES.md}, Section~6). It measures all functions in norms with an additional factor $e^{\gamma w}$, where $w$ is the length of a shortest tree that connects the modes of a term; then in each step a unit of $|k|$ on the ring $q$ costs only $C\log\log R_q$ instead of $C\log R_q$. One further agent audited this and found no gap. We do not state it as a theorem here. If the linear part is diagonal and its frequencies are independent parameters, then smaller exponents were known before: according to`
+(The rest of the sentence, with \cite{Co24} and \cite{Po90}, stays.)
+
+No other place has to be changed: l. 243 ("Numbers kappa <= 2 in (i) ... are not reached by our proof") stays true, because it speaks of the proof in the paper.

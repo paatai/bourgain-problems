@@ -1,6 +1,6 @@
-# P218: hostile referee report on the printed text of the paper on Theorem F, versions v02 and v05
+# P218: hostile referee report on the printed text of the paper on Theorem F, versions v02, v05 and v08
 
-Part 1 (Sections 0-6 of this report): Sections 1-9 and Appendix A of the paper, v02. Part 2 (Sections 7-12): Section 10 of the paper, Theorem 2 (every power, every analytic f). Part 3 (Sections 13-19): comparison v02 -> v05 and Section 11 of v05 (other rates).
+Part 1 (Sections 0-6 of this report): Sections 1-9 and Appendix A of the paper, v02. Part 2 (Sections 7-12): Section 10 of the paper, Theorem 2 (every power, every analytic f). Part 3 (Sections 13-19): comparison v02 -> v05 and Section 11 of v05 (other rates). Part 4 (Sections 20-23): comparison v05 -> v08, the text on the referees in the Provenance.
 
 22 December 2026, 19:26 UTC to the time in the last line. Referee: an AI agent. No person has checked this report or the paper.
 
@@ -12,7 +12,7 @@ What I read: abstract, Sections 1-9 (l. 101-1455), Remarks and Provenance (l. 19
 
 What I knew before: I audited the proof of (Loc) for d = 1 (AUDIT8-LOC.md), Theorems A-C, and the papers on small hopping and on Theorem D. I have not read the report of the other referee of this paper.
 
-STATUS: all three parts are FINAL (Part 1 for v02; Parts 2 and 3 for v05).
+STATUS: all four parts are FINAL (Part 1 for v02; Parts 2 and 3 for v05; Part 4 for v08).
 
 ## 0. Verdict
 
@@ -446,3 +446,64 @@ This is exact for the text of v05 with R13-R18. The words in parentheses are nec
 ## 19. What I did not check in Part 3
 
 The proof of \eqref{eq:P5} in [CP1]. The sources that Section 1.5 cites, except those named in 14.2 and the quotations from Bourgain's survey of 2006. Changes after v05. I have not seen the reports of the other referees of this paper.
+
+---
+
+# PART 4. Comparison v05 -> v08
+
+Order of 21:04 UTC (coordinator's clock). Text: `v08.tex`, sha256 `0787bb5b964cfaab90ff99777ca46ac5710c2ec8cc8d0e2d6c7fc2c8f7885a6f` (2275 lines); `v08.pdf`, sha256 `ad6f090baba4b115676e1559de92732a636c9bb37eea7cbd81ef8d29269278d9`. Frozen copies in `audit-paper-full-torus-1/`. Numbers of lines are those of `v08.tex`.
+
+STATUS of Part 4: FINAL for v08.
+
+## 20. Verdict
+
+**All changes are right; v08 is VALID as v05 was.** 21 blocks of lines differ (own comparison word by word, `s13_compare_v08.py`). No theorem, lemma or formula of a proof is changed; the changes in Sections 2-11 are added reasons and more exact remarks. R13-R18 are entered. No placeholder is left. All references and all 37 citations are resolved. My own run of pdflatex gives no warning, 56 pages, and the same text as `v08.pdf`.
+
+**The text on the first referee is true for me, except for one word** ("further"; R19, small). Nothing else has to be changed before publication. R20 is optional.
+
+## 21. The changed lines
+
+| Lines | Change | Check |
+|---|---|---|
+| 205 | R16, case q = 1 | right |
+| 215, 2085 | (P5): the second audit was made by the agent that had found the proof; the coordinating agent read the proof | the first half agrees with the Provenance of [CP1]; the second half only the coordinator can confirm |
+| 248, 260, 2183, 2220 | new citation [CWW21] | read at the source (arXiv:2106.13160v1, abstract, introduction, Theorem 1.1): cubic equation on T^d, d >= 1, multiplier as parameter, actions exp(-r log^sigma), sigma > 2. "A law of this kind" is right for both papers. I found no journal version |
+| 273 | set of values of I_{n_0} | right |
+| 337 | the passage to the eigenfunctions is well known | right |
+| 1470 | R15, letters f_n and g | right: f_n in (E_m)(d) and Lemmas 13(c), 26(c); g in the class (D) of Sections 6 and 10 |
+| 1472 | R13 | right: the p-th divided difference is at least R_q^{-C}\vr_q^p, so the measure is at most R_q^C delta^{1/p}/\vr_q |
+| 1631 | R14 | right |
+| 1976 | R18 and three more uses of (S1) | right: 2R >= 40 l > 3 l; the ring B_m is \ell_*-regular because 0.99R_m >= \ell_*; h(x') = 0 needs R_{m+1}-R_m >= l_{m+1}; the supports in Step 2 need R_m-R_{m-1} >= ¾ l_m; R_{m+1}-3l_{m+1} >= 0.85 R_{m+1} > R_m |
+| 2043 | density in case (ii) | right: \cI_m has the width l_m = eta A_0R_{m-1}; a cube with a radius a little larger than R_{m-1}+l_m can contain mostly shell modes |
+| 2045 | title "Limits of this proof" | right |
+| 2065-2074 | who audited, who proved again (R17) | agrees with the heads of the files: the audits of Theorems 1 and 2 are by the same two agents (AUDIT7/AUDIT8, AUDIT7-KAM/AUDIT8-KAM; first versions independent); BLIND11-LOC and BLIND12-LOC2 are by the same agent |
+| 2081-2087 | placeholder replaced by the paragraph "Checks of this text" | see Section 22 |
+
+In addition: the last sentence of Section 11.3 ([Co24] on [Pö90]: all kappa > 1 for nearest neighbours, all kappa > 2 for short range couplings on connected sets) is right; I read it now in the introduction of arXiv:2103.14777 (open in Section 16).
+
+## 22. The paragraph "Checks of this text" (l. 2083), sentence by sentence, for me
+
+- "whose task was to find errors", "independently of each other": true. I opened the reports of the other two referees only after my final verdict on v05, and only to compare the Provenance.
+- "The first one read Sections 1-11 and Appendix A completely, derived every estimate in them again and tested the main formulas with its own scripts; the part on (Loc) it had audited before": true.
+- "They found no error and no gap in the proofs": true. "Their corrections ... are entered here": true for R1-R18.
+- "None of the three referees checked the proof of (P5) in [CP1]": true. "The statements about the literature were checked only in part": true.
+- "All agents use the same AI model": true as far as the heads of the files and my own data show it; I cannot check it for all agents.
+- **Not exact:** "Three *further* AI agents". I am the agent that audited (Loc) and that found the explicit condition in Prop. 1(a), so I occur already in an earlier paragraph. The end of the second sentence says it, but the word is wrong. And the paper says that it is unrefereed (abstract, l. 215) and that [CP1] is "not refereed, either" (l. 2085, the next paragraph); so it is better not to call AI agents referees here.
+
+**R19 (l. 2083, small).**
+Old 1: `Three further AI agents, whose task was to find errors, read this text as referees, independently of each other.`
+New 1: `Three AI agents, whose task was to find errors, read this text independently of each other.`
+Old 2: `None of the three referees checked the proof of \eqref{eq:P5} in \cite{CP1}.`
+New 2: `None of the three agents checked the proof of \eqref{eq:P5} in \cite{CP1}.`
+
+**R20 (l. 2085, optional; one more check of (P5) that the text does not mention).** The second auditor of Theorem 1 read the complete proof of Theorem 3(iv) of [CP1] twice and found no error (head of `AUDIT5E-KAM.md`, for the present version bf9d1e51 of [CP1]; repeated in the head of `AUDIT7-KAM.md`).
+Old: `Moreover the AI agent that coordinated the work read the complete proof of the estimate`
+New: `Moreover one of the two agents that audited Theorem~\ref{thm:F} and the AI agent that coordinated the work read the complete proof of the estimate`
+
+(The old texts of R19 and R20 occur exactly once in v08.)
+
+## 23. What I did not check in Part 4
+
+What the other agents read (I compared only the heads of their files). The proof of \eqref{eq:P5}. Changes after v08.
+
+End of Part 4: 22 December 2026, 21:00 UTC by the clock of this machine.
