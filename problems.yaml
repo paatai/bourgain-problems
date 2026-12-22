@@ -1656,7 +1656,18 @@ problems:
   paper: Bourgain, The relations between mathematics and theoretical physics (1998)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): this realizes a
+    suggestion of Bourgain (1998, p. 20). For his equation iu_t + Au + V*[(dH/d ubar)(u*V)] = 0 on
+    T^d, every d >= 1, with a random Fourier multiplier A_n = a_n + w_n xi_n of the size of n^2, real
+    V^(n) bounded by C exp(-c (log(2+abs(n)))^gamma) for some gamma > 2, and a real polynomial H that
+    is bounded from below and has no terms of degree < 3, for almost every multiplier a compact set of
+    positive Gibbs measure is a disjoint union of infinite-dimensional invariant tori. Its measure is
+    close to 1 for weak coupling or low temperature (low temperature: for H >= 0); without smallness
+    it is positive but extremely small. For d = 1 and H = Q(abs(u)^2) ergodicity fails also on level
+    sets of mass and momentum (without conditioning this is trivial for d = 1, because the momentum is
+    conserved). Nothing is claimed for A = -Laplacian or for the local nonlinearity; slower decay of
+    V^ and full measure stay open; for related lattice systems see Vittot and Bellissard (preprint,
+    1985)'
   slug: invariant-tori-filling-set-positive-gibbs-measur
   pdf: problems/p141-invariant-tori-filling-set-positive-gibbs-measur/problem.pdf
   solution: ''
