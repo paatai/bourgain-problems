@@ -643,3 +643,12 @@
   for 208 matrices, exponent checked numerically. Avila, Damanik and Zhang prove that the zero set is discrete for
   every non-constant Hoelder f; their example of a non-empty zero set is the random dimer model. Auditor, blind and
   paper writer informed.
+- 2026-12-22 01:07 PT: Results and new claims (batch of 08:51 UTC). Blind reconstructions received: P110 RECONSTRUCTED
+  for every n >= 3 and P049 RECONSTRUCTED (C_0 = 5, C_1 = 131), both committed (9d1eb14). P110 has passed both gates;
+  it becomes YELLOW because of the earlier AIRR record of L. Eriksson (17 December). New claims committed, none
+  audited yet: P185 (zero-energy exponent of the skew shift near rational frequencies), P301 (observability for
+  bounded potentials with fractional smoothness), P069 second part (bodies of revolution), P293 (final text). Audits
+  started: P185 bc-cef911ff, P301 bc-d8bf68b0, P069 second part bc-a86d81ab, P293 bc-02e11dcc. Blinds started on cloud
+  machines: P185 bc-1225c44e, P301 bc-e49c679b, P069 second part bc-eb103d28. Paper on P110: bc-edbb4e74. Stopped by
+  the platform under the usage policy: the P291 blind (about 08:39 UTC) and the second batch of sheet helper B (08:49
+  UTC). Both scopes are closed. There will be no blind for P291.

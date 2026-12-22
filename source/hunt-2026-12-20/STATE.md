@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-22 00:35 PT (extension running).
+Last updated: 2026-12-22 01:08 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -42,6 +42,15 @@ disk. Two sub-helpers of X2 also ended with an error of unknown cause (c8 = bc-a
 P376, P382, P385, P399, P400, P402, P406, P407, P408, P411, P412, P413, P423, P426, P429; b04 = bc-fe159a4b: recent citations of 13
 problems); treated as stopped: these searches stay undone (say so in the final report). b09's finished note may be used.
 
+Added 22 Dec 09:07 UTC: two more workers were stopped under the usage policy. (1) The blind reconstruction of P291
+(bc-d63b8732), stopped about 08:39 UTC: there will be no blind for P291; its label can only say "passed hostile audit";
+the P302 blind is not extended to it. (2) The second batch of sheet helper B (bc-842f5ea0), stopped 08:49 UTC; list B itself
+was finished and committed before (0633d52). Closed with it and left undone: label questions of P165 and P399, the note on
+Chen's claimed disproof for P152, catalog corrections of P156, P258, P302, and helper B's sheet drafts for P334, P306, P412.
+The coordinator writes the gate results of P334, P306 and P412 on their sheets himself at assembly, from the audit reports
+(this was his task from the start); he gives these texts to nobody. The owner has not confirmed this reading: say so in the
+final report.
+
 ### Workers (model claude-opus-5-6, max effort; updated 22 Dec 08:34 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
 - P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
@@ -63,16 +72,27 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   interim 14:00, end 19:30). Paper bc-e1c3e041 (papers/p014-*, draft 14:00). Both gates => GREEN.
 - P306 (random wave model realized by explicit eigenfunctions beyond flat tori): SOLVED-CLAIM of the dispersive scout for all round
   spheres (scout-dispersive/P306/: sums of N(l) zonal harmonics; nodal count). Audit bc-b4001605 (P306/AUDIT.md, 16:30), blind bc-c78f1c3f
-  (cloud, 19:30). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet draft: helper B.
+  (cloud, 19:30). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet text: coordinator, at assembly.
 - P334 (Lyapunov exponent over x -> Kx): SOLVED-CLAIM of X2 for every non-constant real trigonometric polynomial (targets/
   lyapunov-trig-poly/CONSTRUCTOR.md; coordinator read it, no error) and the coordinator's example L(E) = 0 for every hyperbolic A in
   SL_2(Z), model (1.2) (TORAL_EXAMPLE.md, second version 08:49 UTC). Audit bc-9c8773e8 (both, 17:30), blind bc-b0406a95 (cloud, both, 20:00), paper by X2
-  (papers/p334-*, 15:00). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet draft: helper B.
+  (papers/p334-*, 15:00). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet text: coordinator, at assembly.
 - P069 (projection bodies): PARTIAL-CLAIM of the analysis scout (scout-analysis/p069-projection-bodies/): Weil's equivalence fails
   for general bodies, n >= 3. Audit bc-7e8ecc47 (17:00) => half disk. Not the same as X2's stopped deduction D6.
-- P110 (equal segments, n = 3, 4): audit VALID, no required fixes (7383524; also the Remark on general zonoids in R^3). Blind bc-443574ec
-  (cloud, 20:00) running. If it passes: YELLOW, because the AIRR record ARR-2026-6KNZRVKT3Z8TM96W (L. Eriksson, 17 Dec 2026, same claim,
-  not evaluated by us) is earlier; the sheet names both. Sentence for the sheet: AUDIT.md, Section 7. Add to assembly_yellow.py.
+  Second claim (CONSTRUCTOR-2-revolution.md, 6ed8ff5): both questions answered for bodies of revolution, iterates converge to the
+  ball. Audit bc-a86d81ab (AUDIT-2.md, 19:00), blind bc-eb103d28 (cloud, 22:00).
+- P185 (skew shift): new claim of the Schroedinger scout (scout-schroedinger/P185-skewshift-lyapunov/, 1287f73): no lower bound for
+  the zero-energy exponent that is uniform in the frequency; Figotin-Pastur asymptotics fail for generic frequencies; 0 is in the
+  spectrum. The conjecture stays open. It also says that Theorem 1.1 of arXiv:1206.1362 (Krueger, unpublished) is false for r = 2:
+  change the sheet only after the audit has compared the texts word for word, in neutral words. Audit bc-cef911ff (18:30), blind
+  bc-1225c44e (cloud, 21:00). Then: half disk.
+- P301 (observability on tori): new claim of the dispersive scout (scout-dispersive/P301/, 0a9395d): bounded potentials in
+  W^{s,1}, s > 0, every dimension; a class that is new for d >= 4. The conjecture for all bounded potentials stays open for d >= 4.
+  Audit bc-d8bf68b0 (19:00), blind bc-e49c679b (cloud, 21:30). Then: half disk.
+- P110 (equal segments, n = 3, 4): audit VALID, no required fixes (7383524; also the Remark on general zonoids in R^3); blind
+  RECONSTRUCTED for all n >= 3 (9d1eb14, ball-equal-segments/BLIND.md) => both gates passed => YELLOW, because the AIRR record
+  ARR-2026-6KNZRVKT3Z8TM96W (L. Eriksson, 17 Dec 2026, same claim, not evaluated by us) is earlier; the sheet names both. The text is in
+  assembly_yellow.py. Paper on our independent proof: bc-edbb4e74 (papers/p110-*, first version 14:00, final 16:00).
 - P257 (E^{3/2} for curvature of nodal lines): blind RECONSTRUCTED (07:29 UTC, targets/nodal-curvature/BLIND.md); write-up done (158be38,
   coordinator read Sections 2 to 6.1, no error found); audit bc-0fab74b5 (nodal-curvature/AUDIT.md, 16:30).
 - P257, second step (started 08:20 UTC): K(disc) <= C N log N would give K_phi <= C E log E. Coordinator's plan in
@@ -80,10 +100,11 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   statement only: bc-e57598cd (cloud, until 22:00 UTC; serves as the blind if both succeed).
 - P291 (uniform resolvent region, square torus): new claim of the analysis scout (targets/scout-analysis/p291-uniform-resolvent/):
   the bound on {|Im zeta| >= delta} fails on T^n for n = 3 and all even n >= 4 (rational tori of these dimensions too). Coordinator
-  read it, no error. Audit bc-afd77de0 (AUDIT.md, 15:00), blind bc-d63b8732 (cloud, 18:00). Then: half disk; remark on P112, P113.
+  read it, no error. Audit bc-afd77de0 (AUDIT.md, 15:00). The blind was stopped by the platform; there is no other blind. Then: half
+  disk with the label "passed hostile audit" only; remark on P112, P113.
 - P049 (covering estimate (2.13) of Bourgain's convex-body paper): new claim of the analysis scout (targets/scout-analysis/
-  p049-covering-estimate/): (2.13) with C C_{1,infty}(B) instead of C n log n, and conversely. Audit bc-fd01192a (15:00), blind
-  bc-f253f3a9 (cloud, 18:00). Then: half disk.
+  p049-covering-estimate/): (2.13) with C C_{1,infty}(B) instead of C n log n, and conversely. Audit bc-fd01192a (15:00; its file
+  says VALID WITH MINOR FIXES, scope and credit), blind RECONSTRUCTED (9d1eb14, BLIND.md, C_0 = 5, C_1 = 131). Then: half disk.
 - P302 (Lipschitz dependence of the propagator on L^p potentials, tori): new claim of the dispersive scout (targets/scout-dispersive/
   P302/): Lipschitz for all p > d/2 iff Bourgain's eigenfunction conjecture; fails at p = d/2 for d = 3 and even d. Theorem 3(b) is the
   same fact as P291 (independent proof). Audit bc-f6445bf1 (AUDIT.md, 15:30), blind bc-a3013060 (cloud, 18:00). Then: half disk.
@@ -94,7 +115,8 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   bc-28dbc69e (AUDIT-2-ac.md, 17:00); blinds: dynamics RECONSTRUCTED (08:40 UTC, P412-fiks/BLIND-dynamics.md), ac bc-c06625f1 (cloud, 19:30). Disk of P412
   after the gates: at least half (equal phases theta_1 = theta_2 stay open). P413, P411: half at most, depends on the audit's wording.
 - P293 (Bourgain-Demeter kernel): dynamics scout, targets/scout-dynamics/p293-kloosterman-kernel/: rigorous only for n = 1, 2 and
-  an exact formula; strong numerical evidence that the conjecture fails for n = 1 mod 4, lambda a square. No audit yet (scout goes on).
+  an exact formula and main term; numerical evidence that the conjecture fails for n = 1 mod 4, lambda a square. Final claim
+  fc2983f. Audit bc-02e11dcc (AUDIT.md, 17:30) decides what the sheet may say. No half disk planned.
 - P244: closed (write-up stopped by the platform, see above).
 - P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
 - P370: audit of Eriksson's preprint VALID WITH MINOR FIXES, blind RECONSTRUCTED (targets/ons-p370/) => YELLOW.
@@ -109,8 +131,7 @@ RUNNING, OTHERS
   (scout-dynamics). The analysis scout has P291 (region fails on square T^n for n = 3 and even n >= 4), then P128, P089, P303 ...
 - Second reader P162, P423: bc-346fe84e. X2 forward citations A: bc-57d933c0 (lit/X2.md, nearly complete).
 - Sheet texts, second round: list A bc-ecd440fa -> SHEET_UPDATES_2A.md (committed; second batch running: P022, P210, P371, P026, P035,
-  P128, 17 anchors); list B bc-842f5ea0 -> SHEET_UPDATES_2B.md (committed 0633d52; second batch: P165, P399, P152, catalog, drafts for
-  P334, P306, P412). Rules in
+  P128, 17 anchors); list B bc-842f5ea0 -> SHEET_UPDATES_2B.md (committed 0633d52; its second batch was stopped, see above). Rules in
   /home/ubuntu/work/coord/sheet_round2_common.md. Both until 18:00 UTC.
 STOPPED BY THE PLATFORM (usage policy), closed for everybody
 - X4 (bc-274ded1c, sources and precise formulations of the UNCLEAR problems), stopped 22 Dec about 07:18 UTC; notice read 07:27 UTC. Its
