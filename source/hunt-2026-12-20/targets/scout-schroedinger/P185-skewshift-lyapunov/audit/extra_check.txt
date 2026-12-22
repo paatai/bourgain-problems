@@ -1,0 +1,29 @@
+1. formula (2.4) on the diagonal: max error 0.0e+00;  off-diagonal entries + rho: 0.0e+00;  max |Im A_jj| = 0.854 (z=-1, |alpha|=0.6): A is not real
+2. r=2, E=0, z=-1: growth rate of solutions, n=200000, 40 starting points, mean+-s.e. (double precision; estimates)
+   g=0.3 golden           complex matrix: 0.04309+-0.00000   real part: 0.00952+-0.00003  | 1/2 log(1+g^2)=0.04309  1/4 log(1+g^2)=0.02154
+   g=0.3 1/(50+golden)    complex matrix: 0.04309+-0.00000   real part: 0.00977+-0.00003  | 1/2 log(1+g^2)=0.04309  1/4 log(1+g^2)=0.02154
+   g=0.3 1/(1000+golden)  complex matrix: 0.04309+-0.00001   real part: 0.00511+-0.00003  | 1/2 log(1+g^2)=0.04309  1/4 log(1+g^2)=0.02154
+   g=0.5 golden           complex matrix: 0.11157+-0.00000   real part: 0.02673+-0.00006  | 1/2 log(1+g^2)=0.11157  1/4 log(1+g^2)=0.05579
+   g=0.5 1/(50+golden)    complex matrix: 0.11157+-0.00000   real part: 0.02634+-0.00006  | 1/2 log(1+g^2)=0.11157  1/4 log(1+g^2)=0.05579
+   g=0.5 1/(1000+golden)  complex matrix: 0.11157+-0.00002   real part: 0.00924+-0.00005  | 1/2 log(1+g^2)=0.11157  1/4 log(1+g^2)=0.05579
+   g=1.0 golden           complex matrix: 0.34658+-0.00000   real part: 0.11779+-0.00010  | 1/2 log(1+g^2)=0.34657  1/4 log(1+g^2)=0.17329
+   g=1.0 1/(50+golden)    complex matrix: 0.34657+-0.00000   real part: 0.08715+-0.00010  | 1/2 log(1+g^2)=0.34657  1/4 log(1+g^2)=0.17329
+   g=1.0 1/(1000+golden)  complex matrix: 0.34658+-0.00004   real part: 0.03061+-0.00009  | 1/2 log(1+g^2)=0.34657  1/4 log(1+g^2)=0.17329
+   g=2.0 golden           complex matrix: 0.80472+-0.00000   real part: 0.32047+-0.00018  | 1/2 log(1+g^2)=0.80472  1/4 log(1+g^2)=0.40236
+   g=2.0 1/(50+golden)    complex matrix: 0.80472+-0.00000   real part: 0.37076+-0.00019  | 1/2 log(1+g^2)=0.80472  1/4 log(1+g^2)=0.40236
+   g=2.0 1/(1000+golden)  complex matrix: 0.80474+-0.00006   real part: 0.34013+-0.00019  | 1/2 log(1+g^2)=0.80472  1/4 log(1+g^2)=0.40236
+3. a=4/pi^2.  arcsinh(a g) = 1/2 log(1+g^2) at g=1.3841 (closed form 2a/sqrt(1-4a^2) = 1.3841)
+   I(g)=E log||A|| = double integral of arcsinh(g|sin sin|):  I = 1/2 log(1+g^2) at g=1.2128
+   J(g)=int log^+(g sin pi y) dy (omega -> 0, r=2):  J = 1/4 log(1+g^2) at g*=2.6244
+   g    I(g)     arcsinh(4g/pi^2)  J(g)     log((1+sqrt(1+g^2))/2)  log(g/2)   1/4log(1+g^2)  1/2log(1+g^2)
+   0.3  0.12080  0.12129           0.00000  0.02178                 -1.89712   0.02154        0.04309
+   0.5  0.19913  0.20128           0.00000  0.05734                 -1.38629   0.05579        0.11157
+   1.0  0.38141  0.39494           0.00000  0.18823                 -0.69315   0.17329        0.34657
+   1.4  0.51137  0.54067           0.11326  0.30766                 -0.35667   0.27130        0.54259
+   2.0  0.68205  0.74090           0.32307  0.48121                  0.00000   0.40236        0.80472
+   3.0  0.91612  1.02608           0.61902  0.73292                  0.40547   0.57565        1.15129
+   4.0  1.10570  1.26013           0.85286  0.94061                  0.69315   0.70830        1.41661
+   4.2  1.13961  1.30193           0.89400  0.97784                  0.74194   0.73133        1.46265
+   8.0  1.62795  1.89240           1.46594  1.51097                  1.38629   1.04360        2.08719
+   log(g/2) >= 1/4 log(1+g^2) iff g >= sqrt(8+sqrt(80)) = 4.1163
+4. benchmark f=2cos(2 pi x), lambda=1/2, golden mean, n=30000, 400 starting points: 0.08071+-0.00007 (Kielstra-Lemm: 0.08071)

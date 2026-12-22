@@ -1,0 +1,8 @@
+g=2 n=30 NX=300 NY=60000 delta=1e-07 w0=0.618033988750 stride=1 cells=18000000 | centre average 0.349195 | UPPER BOUND for L: 0.382254 | 1/4 log(1+g^2)=0.402359, 1/2 log(1+g^2)=0.804719 | max norm 2.97e+07, trivial cells 0
+   (g n NX NY delta = 2.0 30 300 60000 1e-7, 124 s)
+g=1 n=40 NX=200 NY=80000 delta=1e-07 w0=0.618033988750 stride=1 cells=16000000 | centre average 0.138497 | UPPER BOUND for L: 0.157470 | 1/4 log(1+g^2)=0.173287, 1/2 log(1+g^2)=0.346574 | max norm 3.63e+04, trivial cells 0
+   (g n NX NY delta = 1.0 40 200 80000 1e-7, 451 s)
+g=0.8 n=50 NX=200 NY=60000 delta=1e-07 w0=0.618033988750 stride=1 cells=12000000 | centre average 0.093787 | UPPER BOUND for L: 0.110733 | 1/4 log(1+g^2)=0.123674, 1/2 log(1+g^2)=0.247348 | max norm 9.00e+03, trivial cells 0
+   (g n NX NY delta = 0.8 50 200 60000 1e-7, 224 s)
+g=0.5 n=80 NX=200 NY=40000 delta=1e-08 w0=0.618033988750 stride=1 cells=8000000 | centre average 0.039539 | UPPER BOUND for L: 0.052389 | 1/4 log(1+g^2)=0.055786, 1/2 log(1+g^2)=0.111572 | max norm 2.07e+03, trivial cells 0
+   (g n NX NY delta = 0.5 80 200 40000 1e-8, 604 s)
