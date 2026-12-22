@@ -1,0 +1,25 @@
+1. overshoot constants and isometry
+  diamond          edges 4  dim W_H 2  p = [0.25 0.25 0.25 0.25]  |p.W| 5.6e-17  real overshoot constant (LP) 1.000  pinv right inverses 1.000
+     K=1: 4 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 0.0e+00, |Lip(f) - max|x(e)||/Lip 0.0e+00
+     K=2: 12 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 8.9e-16, |Lip(f) - max|x(e)||/Lip 0.0e+00
+     K=3: 44 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 1.8e-15, |Lip(f) - max|x(e)||/Lip 0.0e+00
+  laakso           edges 6  dim W_H 4  p = [0.25  0.125 0.125 0.125 0.125 0.25 ]  |p.W| 1.4e-17  real overshoot constant (LP) 3.000  pinv right inverses 3.000
+     K=1: 6 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 0.0e+00, |Lip(f) - max|x(e)||/Lip 0.0e+00
+     K=2: 30 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 5.3e-15, |Lip(f) - max|x(e)||/Lip 0.0e+00
+     K=3: 174 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 3.6e-14, |Lip(f) - max|x(e)||/Lip 0.0e+00
+  wheatstone-like  edges 10  dim W_H 6  p = [0.125 0.125 0.062 0.062 0.062 0.062 0.062 0.125 0.062 0.25 ]  |p.W| 3.1e-17  real overshoot constant (LP) 5.000  pinv right inverses 5.000
+     K=1: 8 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 1.8e-15, |Lip(f) - max|x(e)||/Lip 0.0e+00
+     K=2: 68 vertices, |d_K - d_(K-1)| on H_(K-1) 0.0e+00, increments not in W_H 7.1e-15, |Lip(f) - max|x(e)||/Lip 0.0e+00
+2. the construction on full trees (C_0 = norm of the linear right inverses used)
+  diamond          K=5 real    C0=1.0 (used 1.000) C=11.0: nodes 32760, nodes with |S|>2: 19873, bad children 4, openings 1411, closings 280, mode changes 191
+       max|F| 4.030  max|G| 4.000  max|P| 0.0937  max stake 0.0938  increments of F not in W_H 1.1e-15   OK
+  diamond          K=5 complex C0=1.0 (used 1.000) C=11.0: nodes 32760, nodes with |S|>2: 18836, bad children 2, openings 1115, closings 90, mode changes 272
+       max|F| 3.052  max|G| 3.052  max|P| 0.0898  max stake 0.0898  increments of F not in W_H 1.0e-15   OK
+  laakso           K=4 real    C0=3.5 (used 3.000) C=18.5: nodes 31100, nodes with |S|>2: 17435, bad children 1, openings 2588, closings 249, mode changes 536
+       max|F| 3.256  max|G| 3.256  max|P| 0.0894  max stake 0.0977  increments of F not in W_H 6.7e-16   OK
+  laakso           K=4 complex C0=3.5 (used 3.000) C=18.5: nodes 31100, nodes with |S|>2: 16442, bad children 1, openings 1929, closings 80, mode changes 411
+       max|F| 3.042  max|G| 3.042  max|P| 0.0898  max stake 0.0938  increments of F not in W_H 8.9e-16   OK
+  wheatstone-like  K=3 real    C0=5.0 (used 1.000) C=23.0: nodes 22220, nodes with |S|>2: 11540, bad children 0, openings 1306, closings 30, mode changes 292
+       max|F| 3.835  max|G| 3.835  max|P| 0.0894  max stake 0.0898  increments of F not in W_H 1.1e-15   OK
+  wheatstone-like  K=3 complex C0=5.0 (used 3.667) C=23.0: nodes 22220, nodes with |S|>2: 11757, bad children 4, openings 1821, closings 29, mode changes 431
+       max|F| 3.253  max|G| 3.253  max|P| 0.0714  max stake 0.0898  increments of F not in W_H 1.0e-15   OK
