@@ -4,7 +4,9 @@
 # non-ASCII symbols and at the characters ^ _ { } | < > = / *, and only runs of at least MINRUN words are searched.
 # Result: OK (all runs found in one text), PART (some runs), MISS (none). PART and MISS have to be checked by eye.
 # Known: Theorem C of Nori is PART because the OCR of the 1987 scan garbles symbols (compared with the page images by eye, 22 Dec 2026);
-# "except for some zero-density set ..." is MISS because a page header of arXiv:2608.00755 falls into the sentence.
+# "except for some zero-density set ..." is MISS because a page header of arXiv:2608.00755 falls into the sentence; Theorem 8.1 of
+# arXiv:1309.1975 (Section 13) is PART because of the inserted word [is]. Two passages in Section 13 are MISS because they are not
+# quotations from a source: a sentence of our own paper (13.1, item 4) and the replacement text for a paragraph (end of 13.6).
 # usage: python3 quotecheck.py > quotecheck.out     (run inside scripts/)
 import glob, os, re, unicodedata
 

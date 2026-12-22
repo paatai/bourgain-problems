@@ -1,6 +1,7 @@
 # NOTE: P217, Long-Lubotzky-Reid conjecture (llr-tau)
 
-22 December 2026, constructor worker (AI). The full write-up is CONSTRUCTOR.md. Status there: SOLVED-CLAIM, not audited.
+22 December 2026, constructor worker (AI). The full write-up is CONSTRUCTOR.md (Section 13 replaces a part of Section 7). Status:
+SOLVED-CLAIM. AUDIT-C.md (Theorem C): valid with minor fixes; the fixes are made. The other audits are open.
 
 ## Statement attacked
 
@@ -36,4 +37,7 @@ The question is whether a family exists at all. No numerical constant is improve
 
 ## What to check first
 
-Lemma 7, and the two uses of Salehi Golsefidy-Varjú (Corollary 6 and Proposition 8), in Section 7.
+Lemma 7 (Lemma 11 of the paper), and the two parts that are new since 22 December, 10:04 UTC: the criterion (CONSTRUCTOR.md, 13.4;
+Proposition 15 of the paper) with (F6), and the gap over the number field (13.6; Claim 2 in Step 1 of the paper). They replace Corollary 6
+and Proposition 8 of Salehi Golsefidy-Varjú. The published proofs of these two results use a theorem of Varjú whose proof has an
+acknowledged error.

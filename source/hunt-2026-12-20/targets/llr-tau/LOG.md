@@ -40,17 +40,46 @@ All times UTC, 22 December 2026. Constructor worker (AI).
   read again. New download: EGA IV_3 (Corollaire 9.5.6, p. 69; Théorème 9.7.7, p. 79; both read on the page images).
 - Differences from CONSTRUCTOR.md: a self-contained proof of the subgroup lemma for SL(2,F_p) (Lemma 7 of the paper); Noether
   normalization over Q; EGA as source for the fibre statements; Proposition 14 counts all exceptional φ (at most p^{r-1/2});
-  Theorem B only as Remark 15; new Remarks 16-19 (covering group, arbitrary linear groups, algebraic subgroups, an example).
+  Theorem B only as Remark 15; new Remarks 16-19 (covering group, arbitrary linear groups, algebraic subgroups, an example). These
+  are the numbers of the first version; since the revision below they are Remarks 16 and 17-20.
 - 09:19 Quotations of the .tex checked mechanically: scripts/quotecheck_tex.py, output scripts/quotecheck_tex.out (20 of 20 OK; the
   Bezout inequality of Cafure-Matera is too short for the script and was compared by eye).
 - 09:20 First complete version compiled: 21 pages, no overfull boxes, no undefined references.
 - 09:21 Corrections in CONSTRUCTOR.md, all about credit and what was known: Section 12. NOTE.md adapted.
 
-**Concordance CONSTRUCTOR.md -> paper** (for the auditors' corrections). Theorem A -> Theorem 1; B -> Remark 15; C -> Theorem 2.
+**Concordance CONSTRUCTOR.md -> paper** (numbers of the revised version). Theorem A -> Theorem 1; B -> Remark 16; C -> Theorem 2.
 Lemmas 1, 2, 3, 4 -> Lemmas 3, 4, 5, 6. Lemma 5 -> Lemma 7 (new proof). Lemma 6 -> Lemma 10. Lemma 7 -> Lemma 11. Lemma 8 -> Lemma 12.
 Proposition 9 -> Proposition 13. Proposition 10 -> Proposition 14 (stronger statement). Section 7, Step 0 -> Step 1; Step 1 -> Step 2;
-Step 2 -> Step 3, its part "What goodness gives" -> Step 4; Step 3 -> Step 5. Section 4.3 -> Remark 8; Section 4.4 -> Remark 9.
+Step 2 -> Step 3, its part "What goodness gives" -> Step 4; Step 3 -> Section 7.1 (Proposition 15) and Step 5. Section 13.3 -> Lemma
+10(F6); 13.4 -> Proposition 15; 13.6 -> Step 1; 13.7 -> Step 5; 13.8 -> Remark 21. Section 4.3 -> Remark 8; Section 4.4 -> Remark 9.
 Symbols: N -> m (size of the matrices of the group scheme), m -> M (denominators), M_0 -> delta_0, f_i -> xi_i.
+
+## Revision after AUDIT-C.md (22 December, 09:34-10:20 UTC)
+
+- 09:34 Request of the coordinator: four issues of AUDIT-C.md. AUDIT-C.md opened for the first time. BLIND.md and audit-ab/ not opened.
+- *Issue 1 confirmed at the sources.* Salehi Golsefidy-Varjú, pp. 32-33 (their Proposition 26, hence Proposition 8 and Corollary 6, uses
+  Varjú's Proposition 14); Longo-Salehi Golsefidy, arXiv:1908.07014v2, pp. 32-33 (acknowledged error; variant in Proposition 33);
+  Varjú, arXiv:1001.3664v1, pp. 18-27 (my reading: the error is in the proof of Corollary 19, p. 24).
+- *R1 works.* Proposition 15 of the paper: the criterion for symmetric probability measures on H_p, from arXiv:1309.1975v2, Proposition
+  A.1 and Theorem 8.1. Simpler than in Breuillard's survey, because (G2) is uniform over all proper subgroups. The missing link, that H_p
+  is an almost direct product of quasi-simple groups of Lie type of bounded rank and number, is the new item (F6) of Lemma 10. Source:
+  Steinberg's lectures of 1967, downloaded from www.math.utah.edu/~ptrapa/math-library/steinberg/ and read on the page images (notes
+  pp. 17, 21, 44-47).
+- *R2 works.* Claim 2 in Step 1 of the paper: restriction of scalars, semisimplicity of the closure, Salehi Golsefidy-Varjú, Proposition 7,
+  then Proposition 15, then comparison of the two generating sets.
+- *Issues 2-4*: comparison with Breuillard's three hypotheses after Proposition 15; citation corrected; introduction and Section 1.5 on the
+  approach through p^n. That approach is due to Bourgain and Gamburd, not to Long, Lubotzky and Reid.
+- The old route is Remark 21, with the reservation. No proof uses it.
+- Bibliography data of the three new entries compared with Crossref.
+- 10:04 Compiled: 25 pages, no overfull boxes, no undefined references; 26 of 26 quotations OK (scripts/quotecheck_tex.out). New pages read as
+  images.
+- 10:10 CONSTRUCTOR.md: Section 13 (the same text). Pointers added in lines 29, 33, 132, 481, 696, 788, 820, 905; no line number changed.
+- 10:08-10:12 All new proofs read again line by line, and the statements about the four sources compared with the texts once more. No error
+  found. Section 3 of Salehi Golsefidy-Varjú (proof of Proposition 7) does not use the product theorem. One change in the abstract of the
+  paper, not about credit: "besides elementary arguments" is now "besides standard facts", because Lemma 6 uses Chebotarev's theorem.
+  Compiled again at 10:12: 25 pages, no warnings, 26 of 26 quotations OK.
+- *New numbers in the paper:* Proposition 15 is new; Remarks 15-19 became 16-20; Remark 21 is new. Lemmas 1-12, Propositions 13 and 14, and
+  formula (6.1) keep their numbers. Formulas in Section 7: (7.2)-(7.8) are new.
 
 ## Literature check: what was searched
 
