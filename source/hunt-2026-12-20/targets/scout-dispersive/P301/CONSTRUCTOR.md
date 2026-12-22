@@ -1,9 +1,10 @@
 # P301: in every dimension, bounded potentials with some positive fractional smoothness satisfy the observability estimate
 
-scout-dispersive, 22 December 2026. VERSION 2, written after AUDIT.md (10:04 UTC) and BLIND.md (10:24 UTC). The audited version 1 is kept as
-CONSTRUCTOR_v1_audited.md (SHA-256 0bcf3773...). All changes are listed in Section 6, "Corrections after the audit"; the marks [C1] to [C6] in
-the text point to that list. AI-generated. Version 1 was checked by an AI referee and both theorems were reconstructed by a blind AI worker; the corrections
-in this version have not been re-checked by the referee; no human has checked anything here.
+scout-dispersive, 22 December 2026. VERSION 2.1. Version 2 was written after AUDIT.md (10:04 UTC) and BLIND.md (10:24 UTC); version 2.1 (11:24 UTC) contains
+in addition the points (a) to (f) of AUDIT.md, Section 10 [C7]. The audited texts are kept: CONSTRUCTOR_v1_audited.md (SHA-256 0bcf3773...) and
+CONSTRUCTOR_v2_audited.md (SHA-256 cfddd970...). All changes are listed in Section 6, "Corrections after the audit"; the marks [C1] to [C7] in the text point to
+that list. AI-generated. Version 1 was checked by an AI referee, both theorems were reconstructed by a blind AI worker, and the same AI referee has re-checked
+version 2 (AUDIT.md, Section 10, 11:20 UTC: all five points closed, proof of Theorem 1A valid). No human has checked anything here.
 
 ## 0. Question and results
 
@@ -19,9 +20,10 @@ int int |f(z)-f(z')|^r |z-z'|^{-D-sr}, D = dimension). All potentials are real a
 THEOREM 1A (unconditional: the proof uses refereed sources only) [C5]. Let d >= 1, let V be a real function in L^infty(T^d) cap W^{s,1}(T^d) for some
 s > 0, for example any bounded real function of bounded variation. Let omega in T^d be open and not empty and let T > 0. Then there is C with
         ||u_0||^2_{L^2(T^d)} <= C int_0^T ||U_V(t)u_0||^2_{L^2(omega)} dt      for all u_0 in L^2(T^d).
-So the conjecture holds on T^n, for every n, for this class of potentials. For d <= 3 this is contained in earlier work (all bounded real V). It is new
-for d >= 4. Proof: Section 3'. A second, independent proof is in BLIND.md, Part I; its only input is the Strichartz estimate of Bourgain-Demeter, and it
-gives more: C depends only on d, s, omega, T and on upper bounds for ||V||_infty and for the W^{s,1} seminorm of V.
+So the conjecture holds on T^n, for every n, for this class of potentials. For d <= 3 this is contained in earlier work (all bounded real V). For
+d >= 4 it is new as far as we know; it also follows from [BGSZ, (8.1)] together with the unrefereed criterion [BZ, Theorem 1.8], see Section 5 [C7]. Proof: Section 3'. A second, independent proof is in BLIND.md, Part I; its only input is the Strichartz estimate of Bourgain-Demeter, and it
+gives more: C depends only on d, s, omega, T and on upper bounds for ||V||_infty and for the W^{s,1} seminorm of V. (This uniformity also follows from Theorem 1A
+by compactness, AUDIT.md, Section 10; no explicit bound for C is given.)
 
 THEOREM 1 (general form; CONDITIONAL on [BZ, Theorem 2.1], arXiv:2509.23965v2, an unrefereed preprint) [C5]. Let d >= 1, 0 < s < 1, r > (d+2)/2, and
 let V be a real function in W^{s,r}(T^d) (V may be unbounded; every bounded real function in W^{s_1,1}(T^d), s_1 > 0, is in such a space). Let Omega in
@@ -160,8 +162,8 @@ int_0^T Tr rho~(t,ds,.)dt; since sup||b_jK|| <= sup||K||, (3.1) holds with all i
 we get Proposition 24 of [AM] for V. (Version 1 used the absolute continuity of the limit measures here; the trace class property is enough.)
  3b. Iterated measures [C3]. The operators sigma_Gamma in Theorem 3 of [AM] are sums over chains Lambda_1 > ... > Lambda_k > Gamma of operator-valued measures obtained by iteration
 (Section 4, (26), Section 5.4). So the law is needed for these too (Remark 28: "The same argument applies"). They are limits, h -> 0 and then R_1,...,R_k -> infty, of
-<T_Gamma u_h, Q T_Gamma u_h>, where Q is K(sigma,eta_1,...,eta_k) taken at sigma = hD_s and eta_j = direction of P_{Lambda_j}D, multiplied by cut-offs 1-chi(|P_{Lambda_j}D|/R_j) of norm
-<= 1. The remainder with V-V_n is at most 2 sup||Q|| ||theta||_{L^2}delta_n(T), uniformly in h and in R_1,...,R_k. For the smooth V_n the commutators with the cut-offs and with the
+<T_Gamma u_h, Q T_Gamma u_h>, where Q is K(sigma,eta_1,...,eta_k) taken at sigma = hD_s and eta_j = direction of P_{Lambda_j}D_s, multiplied by cut-offs 1-chi(|P_{Lambda_j}D|/R_j) of norm
+<= 1. (D_s and not D [C7]: then Q is a multiplier in s whose values are operators in y, and ||Q|| <= sup||K|| is clear. For K with bounded frequencies in y the two choices differ by O(1/R_j).) The remainder with V-V_n is at most 2 sup||Q|| ||theta||_{L^2}delta_n(T), uniformly in h and in R_1,...,R_k. For the smooth V_n the commutators with the cut-offs and with the
 direction functions (on the support of the cut-offs) are O_n(1/R_j) and vanish in the limit. The restriction of the limit measure to sigma in R_{Lambda_1}, eta_j in
 R_{Lambda_{j+1}}(Lambda_j) (Lambda_{k+1} = Gamma) is invariant under the translations of s along sigma, eta_1, ..., eta_k. These generate a dense subgroup of the torus of s: a character of this torus
 is e^{ip.s} with p orthogonal to Gamma and Np in Z^d for some integer N >= 1 (again a dual lattice); if p is orthogonal to sigma, eta_1, ..., eta_k, then successively Np in Lambda_1, ..., Np in Lambda_k,
@@ -169,6 +171,8 @@ Np in Gamma, so p = 0. So n -> infty is done as in 3a, and the law of Remark 28 
  3c. Conclusion: Theorem 3 of [AM] (their Section 5.4) holds for V: for a.e. t, int mu(t,.,dxi) = sum_Gamma nu_Gamma(t), Gamma primitive,
      int b dnu_Gamma(t) = Tr( m_{<b>_Gamma} U^Gamma(t) sigma_Gamma U^Gamma(t)* )  for bounded b,  sigma_Gamma >= 0 of trace class on L^2(T_Gamma) (on all of it, see Step 2),          (3.2)
 where nu_Gamma(t) is the x-projection of a part of mu(t,.) that lives on xi orthogonal to Gamma; <b>_Gamma = average of b in the directions orthogonal to Gamma.
+   [C7] In the printed Theorem 3 of [AM] (p. 1256), and in (26) (p. 1270), sigma_Gamma acts on the functions with frequencies in Gamma. We use the form of p. 1283, with sigma_Gamma on
+L^2(T_Gamma); it follows from (22), Proposition 24, Remark 28 and Section 5.4 there. The difference between the two spaces is exactly the point of Step 2.
    (Proposition 29 of [AM], the conservation of the xi-marginal - version 1 called it Proposition 30 by mistake - is not needed below, because our data are localized by a function of
 the Hamiltonian, which commutes with the flow. It holds under (P): int_0^T <u_h,[a(hD),V]u_h>dt = int_0^T <u_h,[a(hD),V_n]u_h>dt + O(||a(hD)||T^{1/2}delta_n), first term O_n(h).)
 
@@ -185,7 +189,7 @@ By (3.2), sum over primitive Gamma in Lambda, all terms are non-negative, so int
   sum lambda_i|phi_i><phi_i|. If lambda_i > 0, then U^Gamma(t)phi_i = 0 a.e. on (0,T) x omega'_Gamma, phi_i in L^2(T_Gamma), and (O_Gamma) gives phi_i = 0. So sigma_Gamma = 0.
 Hence mu(t,.) = 0 for a.e. t in (0,T), a contradiction. So (3.3) holds.
 
-STEP 5. All frequencies [C2]. We use N. Burq, B. Dehman, J. Le Rousseau, ESAIM COCV 30 (2024), article 10, Theorem 3.7 (abstract Schroedinger equation u' = iAu). Setting (their Section 2):
+STEP 5. All frequencies [C2]. We use N. Burq, B. Dehman, J. Le Rousseau, ESAIM COCV 30 (2024), article 10, Theorem 3.8 (this is Theorem 3.7 in arXiv:2306.00536) [C7] (abstract Schroedinger equation u' = iAu). Setting (their Section 2):
 E a Hilbert space, A positive self-adjoint with a real Hilbert basis of eigenvectors and eigenvalues -> infty; an observation operator B: E -> K with ||Bu||_K <= C||u||_{D(A^{m_0})}.
 Statement: let p_1 <= m_0; suppose (S) ||u||_{D(A^{p_1})} <= C int_0^T ||B e^{itA}u||_K dt for all u in E_k, k >= k_0, and (U) Bu != 0 for every eigenvector u of A. Then for every T' > T there is C'
 with ||u||_{D(A^{p_1})} <= C' int_0^{T'} ||B e^{itA}u||_K dt for all u in D(A^{m_0}).
@@ -193,7 +197,7 @@ We take E = K = L^2(T_Lambda), A as in Step 4, B = multiplication by 1_{omega'},
  - A is self-adjoint with compact resolvent (V_Lambda is real and bounded), positive since c_0 > ||V||_infty, and commutes with complex conjugation, so there is a real eigenbasis. B is bounded on E.
  - (S): by Step 4 for the time T. (For u in E_k put v = e^{iTA}u in E_k; then |e^{itA}u| = |U^Lambda(T-t)v|, so (3.3) gives ||u||^2 <= C int_0^T||B e^{itA}u||^2dt <= C||u|| int_0^T||B e^{itA}u||dt.)
  - (U): let Au = lambda u, u = 0 a.e. on omega'. Then u in H^2 and |Delta u| <= C|u| on the connected flat torus T_Lambda, and u vanishes on a non-empty open set, so u = 0. This is the
-   classical unique continuation theorem for bounded potentials (Carleman, Aronszajn 1957, as quoted in [BZ, last section]); a complete proof by a Carleman estimate is in BLIND.md, Lemma 6.1. I
+   classical unique continuation theorem for bounded potentials (Carleman, Aronszajn 1957, as quoted in [BZ, Appendix A] [C7]); a complete proof by a Carleman estimate is in BLIND.md, Lemma 6.1. I
    recomputed that proof; it works on R^r with any lattice of periods.
 Use the theorem with the times T/2 < T. By Cauchy-Schwarz and the same time reversal we get (O_Lambda) for the time T.
 (An elementary alternative to the quoted theorem is BLIND.md, Lemma 5 and Lemma 6.2: with b in C_c^infty(omega') instead of 1_{omega'} the dyadic pieces are glued by the functional calculus of A,
@@ -241,13 +245,14 @@ Strichartz estimate is needed for it.
 ## 5. Sources, novelty, what stays open
 
 - [BD] J. Bourgain, C. Demeter, Ann. of Math. 182 (2015) 351-389 (REFEREED), read in arXiv:1403.5335, Theorem 2.4.
-- [AM] N. Anantharaman, F. Macia, J. Eur. Math. Soc. 16 (2014) 1253-1288 (REFEREED), read in the arXiv version 1005.0296 and now in the journal version (Sections 1 to 7). They write about (R): "We believe that
-  this assumption should not be necessary." The details of the iteration in Section 4 are omitted in the paper ("detailed proofs will be omitted"); Section 3' relies on the published statements there. BLIND.md does not.
-- [BDL] N. Burq, B. Dehman, J. Le Rousseau, ESAIM: COCV 30 (2024), article 10, doi 10.1051/cocv/2023069 (REFEREED), read in arXiv:2306.00536, Section 2 and Theorem 3.7 with its proof [C2].
+- [AM] N. Anantharaman, F. Macia, J. Eur. Math. Soc. 16 (2014) 1253-1288 (REFEREED), read in the arXiv version 1005.0296 and now in the journal version (Sections 1 to 7). They write about (R), p. 1254: "We believe that
+  this assumption is not necessary." (The arXiv version has "should not be necessary" [C7].) The details of the iteration in Section 4 are omitted in the paper ("detailed proofs will be omitted"); Section 3' relies on the published statements there. BLIND.md does not.
+- [BDL] N. Burq, B. Dehman, J. Le Rousseau, ESAIM: COCV 30 (2024), article 10, doi 10.1051/cocv/2023069 (REFEREED): Theorem 3.8 (Theorem 3.7 in arXiv:2306.00536) and Section 2. The proof was read
+  in the arXiv version; the statement was compared with the journal version (open access, HAL hal-04489225), where Corollary 3.7 is about the wave equation [C2] [C7].
 - [BGSZ] N. Burq, P. Germain, M. Sorella, H. Zhu, Forum Math. Sigma 14 (2026), e47, doi 10.1017/fms.2026.10199 (REFEREED; arXiv:2507.16599), read: Theorem 8.1 and its proof [C4]. For all eigenfunctions of the FREE
   Laplacian on T^d, d >= 3, they prove int g|u|^2 <= C||g||_{W^{eps,(d+1)/2}}||u||^2, by l^2 decoupling. This estimate gives property (P) for bounded V in W^{s,1}(T^d), d >= 3, in two lines (Step 1, second
   proof); so Lemmas 1 and 2 are not needed for Theorem 1A if d >= 3. They refer to Burq-Zhu for potentials.
-- [BZ] N. Burq, H. Zhu, arXiv:2509.23965v2 (October 2025, UNREFEREED), read: introduction, Theorems 1.2, 1.8, 1.10, 1.11, 2.1, Section 2, last section. Theorem 1.8 (V in L^q cap Y_0 and chi in Y_0 \ {0} imply
+- [BZ] N. Burq, H. Zhu, arXiv:2509.23965v2 (October 2025, UNREFEREED), read: introduction, Theorems 1.2, 1.8, 1.10, 1.11, 2.1, Section 2, Appendix A. Theorem 1.8 (V in L^q cap Y_0 and chi in Y_0 \ {0} imply
   observability) together with [BGSZ, (8.1)] also gives Theorem 1A for d >= 3. Neither paper states this; [BZ] write that "functions depending on three or more variables remain unaccounted for, due to the
   absence of a similar estimate when the number of variables is at least three", and do not mention Sobolev or BV potentials (searched).
 - S. Herr, D. Tataru, N. Tzvetkov, Duke Math. J. 159 (2011), read in arXiv:1005.2832, Proposition 3.1 (Galilean invariance, frequency cubes, d = 3).
@@ -264,7 +269,7 @@ Open: general V in L^infty(T^n), n >= 4. The method needs a power gain, however 
 Audited text: version 1 of 08:41:59 UTC (CONSTRUCTOR_v1_audited.md). Numbers of steps refer to AUDIT.md, Section 3.
  [C1] (step 9; mandatory) Section 3', Step 2. Version 1 said that U_{V_Lambda} on L^2(T_Lambda) is the restriction of U_{V_Lambda} to the functions on T^d with frequencies in Lambda. FALSE: L^2(T_Lambda) has the frequencies of the
       dual lattice Lambda* = P_Lambda(Z^d). Repaired by the twist e^{iq.x} (Lemma 4, Corollary 5); the class of pairs (T_Lambda,V_Lambda) in which the induction runs is stated; sigma_Gamma acts on L^2(T_Gamma) everywhere.
- [C2] (step 10) Section 3', Step 5. Reduction to high frequencies: Theorem 3.7 of Burq-Dehman-Le Rousseau with all hypotheses checked on T^d and on every T_Lambda; reference and proof for the unique continuation of eigenfunctions.
+ [C2] (step 10) Section 3', Step 5. Reduction to high frequencies: Theorem 3.8 (3.7 in the arXiv version) of Burq-Dehman-Le Rousseau with all hypotheses checked on T^d and on every T_Lambda; reference and proof for the unique continuation of eigenfunctions.
  [C3] (steps 5, 6, 7) Section 3', Step 3. The estimate is also applied to the iterated measures; restriction to R_Gamma before n -> infty; the limit n -> infty now uses only the trace class property. The conservation of the
       xi-marginal is Proposition 29 (not 30) of [AM]; it is no longer needed.
  [C4] (steps 2, 14; Section 6 of the audit) Credit: (P) follows from [BGSZ, (8.1)], which is published; with [BZ, Theorem 1.8] this is a second (conditional) proof. Lemma 1 is known (Herr-Tataru-Tzvetkov for d = 3). The withdrawn
@@ -272,6 +277,14 @@ Audited text: version 1 of 08:41:59 UTC (CONSTRUCTOR_v1_audited.md). Numbers of 
  [C5] (Sections 2, 7 of the audit; steps 23, 32) The statements are separated: Theorem 1A (unconditional) and Theorem 1 (conditional on [BZ, Theorem 2.1]). The class is described as real, bounded, time-independent potentials.
  [C6] (steps 29, 30) Theorem 2: "no earlier theorem that I know covers this V" is replaced by "V is neither in the class of [AM] nor in A"; the elementary reason why this V satisfies (P) is given.
 No change in the exponents, in Lemma 2, Corollary 3, Section 3 and in the proof of Theorem 2.
+
+Second list, after the re-check of version 2 (AUDIT.md, Section 10, 22 December 2026, 11:20 UTC; inserted 11:24 UTC). Wording and references only; no step of a proof has changed.
+ [C7] (a) Step 5, Sections 5 and 6: the theorem of Burq-Dehman-Le Rousseau is Theorem 3.8 in the journal, Theorem 3.7 in arXiv:2306.00536.
+      (b) Section 0 (and NOTE.md): "It is new for d >= 4" is replaced by "new as far as we know", with the remark that it also follows from [BGSZ, (8.1)] and the unrefereed [BZ, Theorem 1.8].
+      (c) Section 3', after (3.2): the printed Theorem 3 of [AM] has sigma_Gamma on the functions with frequencies in Gamma; we use the form of their p. 1283.
+      (d) Step 3b: eta_j is the direction of P_{Lambda_j}D_s.
+      (e) Section 5: the sentence of [AM] about (R) is quoted in the wording of the journal.
+      (f) "[BZ, last section]" is Appendix A of [BZ]; the header is up to date. The uniformity of C also follows by compactness (remark of the referee, Section 0).
 
 ## 7. Comparison with BLIND.md
 

@@ -1,0 +1,599 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Observability of the Schroedinger equation on tori for rough bounded potentials},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\raggedbottom
+\makeatletter\@secpenalty=0 \makeatother
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\La}{\Lambda}
+\newcommand{\Om}{\Omega}
+\newcommand{\om}{\omega}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\bnorm}[1]{\bigl\lVert#1\bigr\rVert}
+\newcommand{\ang}[1]{\langle#1\rangle}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Observability for rough bounded potentials]{Observability of the Schr\"odinger equation on tori\\ for rough bounded potentials}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 35Q41, 93B07; Secondary 35B45, 42B37}
+
+\keywords{Schr\"odinger equation, observability, control, torus, rough potential, Strichartz estimate}
+
+\begin{abstract}
+Let $V$ be a real bounded function on the torus $\T^d=\R^d/(2\pi\Z)^d$ that belongs to $W^{s,1}(\T^d)$ for some $s>0$, for example a bounded function of bounded variation. We prove for every $d\ge1$, every non-empty open set $\om\subset\T^d$ and every $T>0$ that all solutions of $i\partial_tu=(-\Delta+V)u$ satisfy $\norm{u(0)}^2\le C\int_0^T\norm{u(t)}_{L^2(\om)}^2\,dt$. The constant $C$ depends only on $d$, $s$, $\om$, $T$ and on bounds for $V$ in $L^\infty$ and in $W^{s,1}$. For $d\le3$ the estimate is contained in theorems of Bourgain, Burq and Zworski (2013) and of Bourgain (2014), which cover all bounded potentials. For $d\ge4$ it is new as far as we know, although it can also be deduced from a trace inequality of Burq, Germain, Sorella and Zhu (2026) and an unrefereed criterion of Burq and Zhu (2025). The case of all bounded potentials stays open. For $d\ge3$ our class of potentials contains indicator functions of closed sets that belong neither to the class of Anantharaman and Maci\`a (2014) nor to the algebra of Burq and Zhu (2025). The scheme of the proof, an induction on the rank of sublattices of $\Z^d$, is known; the smoothness of $V$ enters through the Strichartz estimate of Bourgain and Demeter. A version for unbounded potentials and more general observation sets is conditional on an unrefereed theorem of Burq and Zhu. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $\T^d=\R^d/(2\pi\Z)^d$ with Lebesgue measure. For a real function $V\in L^\infty(\T^d)$ let $U_V(t)=e^{-it(-\Delta+V)}$ be the unitary group on $L^2(\T^d)$ that solves $i\partial_tu=(-\Delta+V)u$. Let $\om\subset\T^d$ be open and not empty, and let $T>0$. Is there a constant $C$ such that
+\begin{equation}\label{eq:obs}
+\norm{u_0}_{L^2(\T^d)}^2\le C\int_0^T\norm{U_V(t)u_0}_{L^2(\om)}^2\,dt\qquad\text{for all }u_0\in L^2(\T^d)\,?
+\end{equation}
+This is called observability from $\om$ in time $T$. By the Hilbert uniqueness method it implies exact controllability of the equation by controls supported in $(0,T)\times\om$, see \cite[Theorem~3]{BBZ13}. For an eigenfunction $u$ of $-\Delta+V$ it says that $\norm{u}^2\le CT\norm{u}_{L^2(\om)}^2$.
+
+Burq and Zworski \cite{BZ12} proved \eqref{eq:obs} for $d=2$ and $V\in C^\infty(\T^2)$, remarked that the method extends to continuous $V$, and conjectured the estimate for bounded $V$. Bourgain, Burq and Zworski \cite{BBZ13} proved it for all $V\in L^2(\T^2)$. Their abstract ends with the sentence: ``The higher dimensional generalization remains open for $V\in L^\infty(\T^n)$.'' Bourgain \cite{Bo14} settled the case $n=3$. For $n\ge4$ the question is open, as far as we know. We answer it for bounded potentials that have some smoothness, however little.
+
+\subsection{Results}\label{subsec:results}
+For $0<s<1$ let $W^{s,1}(\T^d)$ be the space of all $f\in L^1(\T^d)$ with
+\[
+[f]_s=\iint|f(x)-f(y)|\,|x-y|^{-d-s}\,dx\,dy<\infty,
+\]
+where $|x-y|$ is the distance on $\T^d$. Functions of bounded variation belong to $W^{s,1}(\T^d)$ for all $s<1$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge1$, and let $V\in L^\infty(\T^d)$ be real with $V\in W^{s,1}(\T^d)$ for some $s\in(0,1)$. Then for every non-empty open set $\om\subset\T^d$ and every $T>0$ there is a constant $C$ such that the estimate in \eqref{eq:obs} holds. The constant can be chosen to depend only on $d$, $s$, $T$, on the radius of a ball that is contained in $\om$, and on upper bounds for $\norm{V}_{L^\infty}$ and $[V]_s$.
+\end{theorem}
+
+The proof is by contradiction, and it gives no explicit bound for $C$. The next theorem shows that the class of potentials in Theorem~\ref{thm:main} is not contained in the classes that were known for $d\ge4$. Let $\cA$ be the smallest closed subalgebra of $L^\infty(\R\times\T^d)$ that contains all bounded locally Riemann integrable functions of $(t,x)$ and all bounded measurable functions of $(t,x)$ that depend on at most two of the variables $t,x_1,\dots,x_d$. Burq and Zhu \cite[Theorem~1.2]{BZ25} prove observability for all real potentials $V=V(x)$ that belong to $\cA$ as functions of $(t,x)$.
+
+\begin{theorem}\label{thm:example}
+Let $d\ge3$. There is a closed set $E\subset\T^d$ of positive measure such that $1_E\in W^{s,1}(\T^d)$ for all $s\in(0,1)$, but the function $(t,x)\mapsto1_E(x)$ is not almost everywhere equal to an element of $\cA$. In particular, $1_E$ is not almost everywhere equal to a function that is continuous at almost every point. For $d\ge4$ our set $E$ has finite perimeter.
+\end{theorem}
+
+For $V=1_E$ itself the estimate \eqref{eq:obs} also follows from the more general criterion \cite[Theorem~1.8]{BZ25} alone, see the remark at the end of Section~\ref{sec:example}.
+
+The last theorem is conditional. For $0<s<1$ and $1\le r<\infty$ let $W^{s,r}$ be the space of all $f\in L^r$ with $\iint|f(z)-f(z')|^r|z-z'|^{-D-sr}\,dz\,dz'<\infty$, where $D$ is the dimension of the underlying space. If $V$ is not bounded, then $-\Delta+V$ is defined as a form sum. (For $d\ge2$ or $r\ge2$ this is the closure of $-\Delta+V$ on $C^\infty(\T^d)$, the operator in \cite{BZ25}.)
+
+\begin{theorem}[conditional on {\cite[Theorem~2.1]{BZ25}}, which is not refereed]\label{thm:cond}
+Let $d\ge1$, $0<s<1$ and $r>\frac{d+2}2$, and let $V\in W^{s,r}(\T^d)$ be real. Suppose that a measurable set $\Om\subset\R\times\T^d$ contains, up to a null set, a set $\Om'$ of positive measure of one of the following types:
+\begin{enumerate}
+\item[(i)] $\Om'$ is bounded in $t$, and $1_{\Om'}\in W^{\sigma,1}(\R\times\T^d)$ for some $\sigma\in(0,1)$;
+\item[(ii)] $\Om'=J\times\om'$ with measurable sets $J\subset\R$ and $\om'\subset\T^d$, and $1_{\om'}\in W^{\sigma,1}(\T^d)$ for some $\sigma\in(0,1)$.
+\end{enumerate}
+Then there is a constant $C$ with $\norm{u_0}^2\le C\iint_\Om|U_V(t)u_0|^2\,dx\,dt$ for all $u_0\in L^2(\T^d)$.
+\end{theorem}
+
+Here $\Om'$ need not have interior points; for example, every set of finite perimeter that is bounded in $t$ is allowed in (i). If $f$ is bounded, then $|f(z)-f(z')|^r\le(2\norm{f}_\infty)^{r-1}|f(z)-f(z')|$, and so
+\begin{equation}\label{eq:sr}
+L^\infty\cap W^{s,1}\subset W^{s/r,r}\qquad(1\le r<\infty).
+\end{equation}
+Hence every potential in Theorem~\ref{thm:main} is allowed in Theorem~\ref{thm:cond}.
+
+\subsection{What was known}\label{subsec:known}
+For $V=0$ the estimate is due to Haraux and to Jaffard \cite{Ja90} for $d=2$, and to Komornik and to Maci\`a for every $d$; we quote this from \cite[Section~1.5]{BZ25}, compare \cite[p.~1258]{AM14}. For potentials there are the following results.
+\begin{itemize}
+\item $d=1$, $V\in L^p(\T)$ with $p>1$: \cite[Proposition~3.1]{BBZ13}; $d=2$, $V\in L^2(\T^2)$: \cite[Theorem~2]{BBZ13}; $d=3$, $V$ bounded: \cite{Bo14}.
+\item Every $d$, $V$ bounded and continuous at almost every point: Anantharaman and Maci\`a \cite[Theorem~4]{AM14}. They write about the condition on $V$: ``We believe that this assumption is not necessary'' \cite[p.~1254]{AM14}.
+\item Every $d$, $V\in\cA$, and observation sets $\Om\subset\R\times\T^d$ of positive measure with $1_\Om\in\cA$: Burq and Zhu \cite[Theorem~1.2]{BZ25}, a preprint. It is a corollary of more general criteria \cite[Theorems~1.8 and~2.1]{BZ25}.
+\item The first version of the preprint \cite{LY26} claimed \eqref{eq:obs} for all bounded $V$ and every $d$. The authors withdrew it after three days because of a gap. The present version treats only $V=0$.
+\end{itemize}
+So for $d\le3$ the estimate in Theorem~\ref{thm:main} is contained in \cite{BBZ13} and \cite{Bo14}. For $d\ge4$ it is new as far as we know.
+
+\emph{A shorter way.} For $d\ge3$ Burq, Germain, Sorella and Zhu \cite[Theorem~8.1]{BGSZ26} proved a trace inequality for eigenfunctions of $\Delta$ with densities in $W^{\eps,(d+1)/2}(\T^d)$. It gives the hypothesis of \cite[Theorem~1.8]{BZ25} for every $V$ as in Theorem~\ref{thm:main}, see Section~\ref{sec:second}. So for $d\ge3$ the estimate \eqref{eq:obs} for these $V$ also follows from the two papers together. Neither of them states it, and \cite{BZ25} is not refereed. Our proof of Theorem~\ref{thm:main} uses neither.
+
+\emph{The method.} The scheme of our proof is not new: clusters of lattice points, an induction on the rank of sublattices of $\Z^d$, the Galilean invariance, and a uniqueness--compactness argument. Burq and Zhu combine these tools in \cite[Sections~3 and~4]{BZ25}; their induction is uniform for all cosets of primitive sublattices, for a fixed potential and its averages. According to \cite[Section~1.4]{BZ25} the cluster structure is due to Granville and Spencer, the last tool is due to Bardos, Lebeau and Rauch, and the approach is inspired by Connes and by Bourgain \cite{Bo14}. The way in which we use the smoothness of $V$ is close to the proof of \cite[Theorem~8.1]{BGSZ26}. There the frequencies of an eigenfunction lie on a sphere of radius $\rho$, and a density is truncated at a small power of $\rho$; the smooth part is treated by clusters and an induction on the dimension, and the rest by the decoupling theorem of \cite{BD15}, whose loss $\rho^\eps$ is compensated by the smoothness of the density. As far as we know, this argument has not been used before for a rough potential in an observability estimate. It needs an induction hypothesis that is uniform also in the potential. (For $d=2$ compare the remark on continuous potentials in the introduction of \cite{BZ12}, and \cite[Proposition~5.1]{BBZ13}.)
+
+\subsection{What stays open}\label{subsec:open}
+The estimate \eqref{eq:obs} stays open for general real $V\in L^\infty(\T^d)$, $d\ge4$. Our proof needs a rate: the loss of $N^\eps$ in \eqref{eq:VM} has to be compensated by a negative power of $N$, and for a general bounded $V$ there is no such power. By \cite[Theorems~1.8 and~1.11]{BZ25} the estimate for all bounded $V$ would follow if the functions $|f|^2$ were uniformly integrable, where $f$ runs through all eigenfunctions of $\Delta$ on $\T^d$ with $\norm f=1$. For $d\ge3$ this is also open, as far as we know. We do not treat complex or time-dependent potentials and other tori, and we do not give explicit constants.
+
+\subsection{Idea of the proof}\label{subsec:idea}
+(1)~Let $V_M$ be a smooth truncation of $V$ to frequencies below $M$. The smoothness of $V$ gives $\norm{V-V_M}_{L^{d+2}}\le CM^{-s/(d+2)}$. At its endpoint $p=2(d+2)/d$ the Strichartz estimate of Bourgain and Demeter loses only a factor $N^\eps$ for data of frequency $N$. So for such data $V$ may be replaced by $V_M$ with $M=N^\delta$, where $\delta>0$ is as small as we like, and the error tends to $0$ in operator norm as $N\to\infty$.
+
+(2)~For the potential $V_M$ the frequencies $n\in\Z^d$, $|n|\sim N$, split into clusters. If $n$ and $n'$ are in different clusters and $|n-n'|\le M$, then $|n|^2$ and $|n'|^2$ differ by more than $M^d$. So $V_M$ does not couple different clusters, up to a small error. If $\delta$ is small, then every cluster lies in a coset of a sublattice of rank less than $d$, and we can use induction on the rank.
+
+(3)~The sublattices depend on $N$. Therefore the induction hypothesis must be uniform for all sublattices and for all potentials in a bounded set. This follows by compactness; here the smoothness of $V$ gives compactness in $L^1$.
+
+\section{Preparations}\label{sec:prep}
+
+\subsection{Notation}\label{subsec:notation}
+We fix $d\ge1$ and $s\in(0,1)$. We write $\norm\cdot$ and $\ang{\cdot,\cdot}$ for the norm and the inner product of $L^2(\T^d)$ (linear in the first entry), and also $\norm\cdot$ for the norm of operators on $L^2(\T^d)$. Let $e_n(x)=e^{in\cdot x}$ and $\wh f(n)=(2\pi)^{-d}\int f\,\overline{e_n}\,dx$. For $f\in C^\infty(\T^d)$ let $\norm f_*=\sum_k(1+|k|)|\wh f(k)|$. If $Qe_{n'}=\sum_nQ_{nn'}e_n$ and $|Q_{nn'}|\le q(n-n')$, then by Young's inequality
+\begin{equation}\label{eq:schur}
+\norm Q\le\sum_kq(k).
+\end{equation}
+
+A subgroup $\La\subset\Z^d$ is called \emph{primitive} if $\La=\Z^d\cap\spn_\R\La$. Let $\rk\La=\dim\spn\La$, and let $P_\La$ be the orthogonal projection of $\R^d$ onto $\spn\La$. If $\La'\subset\La$ are primitive and have the same rank, then $\La'=\La$. For $Z\subset\Z^d$ let $L^2_Z$ be the closed span of $\{e_n:n\in Z\}$, and let $\Pi_Z$ be the orthogonal projection onto $L^2_Z$. Let $H_0^\La$ be the Fourier multiplier $e_n\mapsto|P_\La n|^2e_n$, and $H_V^\La=H_0^\La+V$ for real bounded $V$. So $H_V^{\Z^d}=-\Delta+V$.
+
+Let $\La'\subset\La$ be primitive and $n_0\in\Z^d$. For $n\in n_0+\La'$ we have $(P_\La-P_{\La'})n=(P_\La-P_{\La'})n_0$, and so $|P_\La n|^2=|P_{\La'}n|^2+|(P_\La-P_{\La'})n_0|^2$. Hence $H_0^\La-H_0^{\La'}$ is a constant on $L^2_{n_0+\La'}$. If moreover $\wh V(k)=0$ for all $k\notin\La'$, then $V$ maps $L^2_{n_0+\La'}$ into itself, and therefore
+\begin{equation}\label{eq:phase}
+\bigl|e^{-itH_V^\La}f\bigr|=\bigl|e^{-itH_V^{\La'}}f\bigr|\qquad\text{for }f\in L^2_{n_0+\La'}.
+\end{equation}
+With $\La$ and $\Z^d$ in place of $\La'$ and $\La$ we also get
+\begin{equation}\label{eq:squares}
+|n|^2-|n'|^2=|P_\La n|^2-|P_\La n'|^2,\quad|n-n'|=|P_\La n-P_\La n'|\qquad(n,n'\in n_0+\La).
+\end{equation}
+
+\subsection{The class of potentials}\label{subsec:class}
+For $B>0$ let $\cV_B$ be the set of all real $V\in L^\infty(\T^d)$ with $\norm V_{L^\infty}\le B$ and $\norm{V(\cdot-y)-V}_{L^1}\le B|y|^s$ for all $y\in\R^d$. For primitive $\La$ let $\cV_B(\La)$ be the set of all $V\in\cV_B$ with $\wh V(k)=0$ for all $k\notin\La$.
+
+\begin{lemma}\label{lem:class}
+\textup{(a)} If $V\in L^\infty\cap W^{s,1}(\T^d)$ is real, then $V\in\cV_B$ with $B=C_{d,s}(\norm V_{L^\infty}+[V]_s)$.
+
+\textup{(b)} If $V\in\cV_B$ and $\La$ is primitive, then $\ang V_\La:=\sum_{k\in\La}\wh V(k)e_k$ is in $\cV_B(\La)$.
+
+\textup{(c)} For $V\in\cV_B(\La)$ and $M\ge1$ there is a trigonometric polynomial $V_M\in\cV_B(\La)$ with $\wh V_M(k)=0$ for $|k|\ge M$ and
+\begin{equation}\label{eq:rate}
+\norm{V-V_M}_{L^q}\le C_{d,s}\,B\,M^{-s/q}\qquad(1\le q<\infty).
+\end{equation}
+
+\textup{(d)} Every sequence in $\cV_B(\La)$ has a subsequence that converges in $L^1$ and almost everywhere to an element of $\cV_B(\La)$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $g(y)=\norm{V(\cdot-y)-V}_{L^1}$. Then $g(y)\le g(y-z)+g(z)$. For $0<|y|\le1$ we average over $|z|\le|y|$ and get
+\[
+g(y)\le\frac{C}{|y|^d}\int_{|z|\le2|y|}g(z)\,dz\le C|y|^s\int_{|z|\le2}\frac{g(z)}{|z|^{d+s}}\,dz\le C|y|^s[V]_s .
+\]
+In the last step we used that $|z|$ is the distance of $x$ and $x-z$ on $\T^d$ if $|z|\le2$. For $|y|>1$ we have $g(y)\le2\norm V_{L^1}|y|^s$.
+
+(b) If $\mu$ is a probability measure on $\T^d$, then $V*\mu$ is an average of translates of $V$, and so $V*\mu\in\cV_B$. Let $\mu$ be the Haar measure of the closed subgroup $\{x\in\T^d:k\cdot x\in2\pi\Z\text{ for all }k\in\La\}$. By duality, $\int e^{-ik\cdot x}\,d\mu(x)$ is $1$ for $k\in\La$ and $0$ for $k\notin\La$. So $V*\mu=\ang V_\La$.
+
+(c) Take a real even function $\beta\in C_c^\infty(\{|\xi|<\frac12\})$ with $\int\beta^2=1$. Let $\gamma=\beta*\beta$ and
+\[
+J(y)=(2\pi)^{-d}\int\gamma(\xi)e^{i\xi\cdot y}\,d\xi=(2\pi)^{-d}\Bigl(\int\beta(\xi)e^{i\xi\cdot y}\,d\xi\Bigr)^2\ge0 .
+\]
+Then $\gamma(\xi)=0$ for $|\xi|\ge1$, and $\int J=\gamma(0)=1$. Let $V_M(x)=\int_{\R^d}V(x-y)M^dJ(My)\,dy$. Then $\wh V_M(k)=\gamma(k/M)\wh V(k)$, and $V_M\in\cV_B(\La)$ since it is an average of translates of $V$. We have $\norm{V-V_M}_{L^1}\le\int M^dJ(My)B|y|^s\,dy=CBM^{-s}$ and $\norm{V-V_M}_{L^\infty}\le2B$. These bounds give \eqref{eq:rate}.
+
+(d) By the theorem of Kolmogorov and Riesz a subsequence converges in $L^1$, and a further one almost everywhere. The bounds and the zeros of the Fourier coefficients pass to the limit.
+\end{proof}
+
+\subsection{A uniform theorem}\label{subsec:uniform}
+
+\begin{theorem}\label{thm:uniform}
+Let $b\in C^\infty(\T^d)$ be real, $b\not\equiv0$, and let $T,B>0$. There is $C=C(d,s,b,T,B)$ such that
+\[
+\norm{u_0}^2\le C\int_0^T\bnorm{b\,e^{-itH_V^\La}u_0}^2\,dt
+\]
+for all primitive $\La\subset\Z^d$, all $n_0\in\Z^d$, all $V\in\cV_B(\La)$ and all $u_0\in L^2_{n_0+\La}$.
+\end{theorem}
+
+\emph{Theorem~\ref{thm:uniform} implies Theorem~\ref{thm:main}.} Let $V$ be as in Theorem~\ref{thm:main}, and suppose that $\om$ contains the ball with centre $x_0$ and radius $\rho<\pi$. Fix $b_\rho\in C_c^\infty(\{|x|<\rho\})$ with $0\le b_\rho\le1$ and $b_\rho\not\equiv0$. Translations commute with $\Delta$, and $V(\cdot+x_0)$ belongs to the same class $\cV_B$ as $V$. So Theorem~\ref{thm:uniform} with $\La=\Z^d$, $n_0=0$ and $b=b_\rho$ gives $\norm{u_0}^2\le C\int_0^T\norm{b_\rho(\cdot-x_0)U_V(t)u_0}^2dt$, where $C$ does not depend on $x_0$. The right side is at most $C\int_0^T\norm{U_V(t)u_0}_{L^2(\om)}^2dt$.
+
+From now on $b$ is fixed. For $0\le r\le d$ let $\cO_r(T,B)$ be the assertion of Theorem~\ref{thm:uniform} for all $\La$ of rank $r$, with one constant for all these $\La$. The assertion $\cO_0(T,B)$ is true: if $\La=\{0\}$, then $V$ is a real constant and $u_0=ce_{n_0}$, and so $\int_0^T\norm{be^{-itH_V^\La}u_0}^2dt=T(2\pi)^{-d}\norm b^2\norm{u_0}^2$. Hence Theorem~\ref{thm:uniform} follows by induction from the following statement, which we prove in Section~\ref{sec:proof}.
+\begin{quote}
+\textup{(IND)} Let $1\le r\le d$. If $\cO_{r'}(T,B)$ is true for all $r'<r$ and all $T,B>0$, then $\cO_r(T,B)$ is true for all $T,B>0$.
+\end{quote}
+
+\subsection{The Strichartz estimate}\label{subsec:strichartz}
+Let $p_d=2(d+2)/d$. Bourgain and Demeter \cite[Theorem~2.4]{BD15} proved that for every $\eps>0$
+\begin{equation}\label{eq:BD}
+\norm{e^{it\Delta}\psi}_{L^{p_d}([0,2\pi]\times\T^d)}\le C_\eps N^\eps\norm\psi\qquad\text{if }\wh\psi(k)=0\text{ for all }k\notin[-N,N]^d,\ N\ge1.
+\end{equation}
+(This is their estimate for $n=d+1$, $\theta_i=1$, $|I|=1$ and the endpoint $p=\frac{2(n+1)}{n-1}=p_d$, in our normalization.) It is the only theorem on dispersive equations that we use in the proof of Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:str}
+Let $\eps,T>0$. There is $C$ such that for every $N\ge1$ and every $\vphi\in L^2(\T^d)$ for which $\{n:\wh\vphi(n)\ne0\}$ has diameter at most $N$
+\[
+\norm{e^{it\Delta}\vphi}_{L^{p_d}([0,T]\times\T^d)}\le CN^\eps\norm\vphi .
+\]
+If $\vphi\in L^2_{n_0+\La}$ with $\La$ primitive, then the same bound holds for $e^{-itH_0^\La}\vphi$.
+\end{lemma}
+
+\begin{proof}
+This is the usual argument with the Galilean invariance. Let $\wh\vphi(n_1)\ne0$ and $\psi=\sum_k\wh\vphi(n_1+k)e_k$. Since $|n_1+k|^2=|n_1|^2+2n_1\cdot k+|k|^2$, we have
+\[
+(e^{it\Delta}\vphi)(x)=e^{in_1\cdot x-it|n_1|^2}(e^{it\Delta}\psi)(x-2tn_1).
+\]
+So $e^{it\Delta}\vphi$ and $e^{it\Delta}\psi$ have the same norm in $L^{p_d}(\T^d)$ for every $t$. We apply \eqref{eq:BD} to $\psi$; note that $e^{it\Delta}\psi$ is $2\pi$-periodic in $t$. The last statement follows from \eqref{eq:phase} with $V=0$.
+\end{proof}
+
+\subsection{\texorpdfstring{Functions of $H$}{Functions of H}}\label{subsec:functions}
+
+\begin{lemma}\label{lem:func}
+Let $\vphi\in C_c^\infty(\R)$. There is $C=C(\vphi,B,b,d)$ such that for all primitive $\La$, all real $V$ with $\norm V_{L^\infty}\le B$ and all $h\in(0,1]$
+\begin{equation}\label{eq:func}
+\bnorm{\vphi(h^2H_V^\La)-\vphi(h^2H_0^\La)}\le Ch^2,\qquad\bnorm{[\vphi(h^2H_V^\La),b]}\le Ch .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\vphi(\lambda)=\int\check\vphi(\tau)e^{i\tau\lambda}\,d\tau$. By Duhamel's formula $\norm{e^{i\tau h^2H_V^\La}-e^{i\tau h^2H_0^\La}}\le|\tau|h^2B$. This gives the first bound, because $\tau\check\vphi(\tau)$ is integrable. So it is enough to prove the second bound for $V=0$, that is, for the multiplier $m(n)=\vphi(h^2|P_\La n|^2)$. The commutator of this multiplier with $e_k$ maps $e_n$ to $(m(n+k)-m(n))e_{n+k}$. Its norm is at most $|k|\sup_\xi|\nabla_\xi\vphi(h^2|P_\La\xi|^2)|\le C|k|h$. Multiply by $|\wh b(k)|$ and sum over $k$.
+\end{proof}
+
+\emph{Cut-offs.} Fix a smooth nondecreasing function $\theta:\R\to[0,\frac\pi2]$ with $\theta=0$ on $(-\infty,\frac54]$ and $\theta=\frac\pi2$ on $[4,\infty)$. Let $\chi_0(\lambda)=\cos\theta(\lambda)$ and $\chi(\lambda)=\cos\theta(\lambda)\sin\theta(4\lambda)$. Then $\chi$ is supported in $[\frac5{16},4]$, and $\chi(\lambda)^2=\chi_0(\lambda)^2-\chi_0(4\lambda)^2$; to see this, consider $\lambda\le1$ and $\lambda\ge1$ separately. The sum telescopes, and we get
+\begin{equation}\label{eq:partition}
+\chi_0(4^{-K}\lambda)^2+\sum_{k>K}\chi(4^{-k}\lambda)^2=1\qquad(\lambda\in\R,\ K=0,1,2,\dots).
+\end{equation}
+Fix $\wt\chi,\wt\chi_0\in C_c^\infty(\R)$ with $\wt\chi=1$ on $[\frac5{16},4]$, $\supp\wt\chi\subset[\frac14,9]$, $\wt\chi_0=1$ on $[-1,4]$ and $\supp\wt\chi_0\subset[-2,9]$. If $4^K\ge B\ge\norm V_{L^\infty}$, then the spectrum of $4^{-K}H_V^\La$ is contained in $[-1,\infty)$. So $\chi_0(4^{-K}H_V^\La)=(\chi_0\wt\chi_0)(4^{-K}H_V^\La)$, and Lemma~\ref{lem:func} applies to this operator with $h=2^{-K}$.
+
+\subsection{\texorpdfstring{Replacing $V$ by $V_M$}{Replacing V by VM}}\label{subsec:VM}
+
+\begin{lemma}\label{lem:VM}
+Let $\eps,B,T>0$. There is $C$, depending only on $d,s,\eps,B,T$ and the fixed cut-offs, such that the following holds. Let $\La$ be primitive, $n_0\in\Z^d$, $V\in\cV_B(\La)$, $N,M\ge1$, $\zeta\in\{\wt\chi,\wt\chi_0\}$, and let $u_0\in L^2_{n_0+\La}$ satisfy $u_0=\zeta(N^{-2}H_V^\La)u_0$. Let $Z=\{n\in n_0+\La:N^{-2}|P_\La n|^2\in\supp\zeta\}$. Then for $0\le t\le T$
+\begin{gather}
+\bnorm{(1-\Pi_Z)e^{-itH_V^\La}u_0}\le CN^{-2}\norm{u_0},\label{eq:shell}\\
+\bnorm{e^{-itH_V^\La}u_0-e^{-itH_{V_M}^\La}u_0}\le C\bigl(N^\eps M^{-\frac s{d+2}}+N^{-2}\bigr)\norm{u_0}.\label{eq:VM}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let $H=H_V^\La$, $H_0=H_0^\La$, $u(t)=e^{-itH}u_0$ and $v=\Pi_Zu$. Then $u(t)=\zeta(N^{-2}H)u(t)$, while $(1-\Pi_Z)\zeta(N^{-2}H_0)=0$ on $L^2_{n_0+\La}$. So \eqref{eq:shell} follows from \eqref{eq:func} with $h=1/N$.
+
+By Duhamel's formula $v(t)=e^{-itH_0}\Pi_Zu_0-i\int_0^te^{-i(t-\tau)H_0}\Pi_Z(Vu(\tau))\,d\tau$. For $n\in Z$ we have $|P_\La n|\le3N$, so by \eqref{eq:squares} the diameter of $Z$ is at most $6N$. Lemma~\ref{lem:str} and Minkowski's inequality give
+\[
+\norm v_{L^{p_d}([0,T]\times\T^d)}\le CN^\eps\Bigl(\norm{u_0}+\int_0^T\norm{\Pi_Z(Vu(\tau))}\,d\tau\Bigr)\le CN^\eps(1+TB)\norm{u_0}.
+\]
+Since $H=H_{V_M}^\La+(V-V_M)$, Duhamel's formula also gives
+\[
+\bnorm{u(t)-e^{-itH_{V_M}^\La}u_0}\le\int_0^T\norm{(V-V_M)v(\tau)}\,d\tau+2B\int_0^T\norm{u(\tau)-v(\tau)}\,d\tau .
+\]
+By \eqref{eq:shell} the second term is at most $CN^{-2}\norm{u_0}$. Since $\frac12=\frac1{d+2}+\frac1{p_d}$, the first term is by H\"older's inequality at most $C\norm{V-V_M}_{L^{d+2}}\norm v_{L^{p_d}([0,T]\times\T^d)}$. Now use \eqref{eq:rate} with $q=d+2$.
+\end{proof}
+
+\section{Clusters of lattice points}\label{sec:clusters}
+
+For primitive $\La$, $n_0\in\Z^d$ and $M\ge1$ let $\cG(n_0+\La,M)$ be the graph with vertex set $n_0+\La$ in which two points $n\ne n'$ are joined if and only if $|n-n'|\le M$ and $\bigl||n|^2-|n'|^2\bigr|\le M^d$. Its connected components are called \emph{clusters}. The following lemma is of a well-known type; compare \cite[Lemmas~3.3 and~3.4]{BZ25}, \cite[Proposition~2.5]{BM19} and the work of Bourgain that is cited there. We include a proof.
+
+\begin{lemma}\label{lem:cluster}
+There are $a_d\ge1$ and $m_d\ge2$, depending only on $d$, such that for all primitive $\La$, all $n_0$, all $M\ge m_d$ and every cluster $\Om$ of $\cG(n_0+\La,M)$ the following holds. Let $E_\Om$ be the real span of $\{n-n':n,n'\in\Om\}$ and $\La_\Om=E_\Om\cap\Z^d$. Then $\La_\Om$ is primitive, $\La_\Om\subset\La$, and for every $n\in\Om$ we have $\Om\subset n+\La_\Om$ and $|P_{\La_\Om}n|\le M^{a_d}$. In particular, if $|P_\La n|>M^{a_d}$ for some $n\in\Om$, then $\rk\La_\Om<\rk\La$.
+\end{lemma}
+
+\begin{proof}
+\emph{Linear algebra.} Let $w_1,\dots,w_e\in\Z^d$ be linearly independent with span $F$ and $|w_i|\le R$, $R\ge1$. Let $n\in\R^d$ with $|n\cdot w_i|\le R'$ for all $i$. Then
+\begin{equation}\label{eq:gram}
+|P_Fn|\le C_dR^{d-1}R',\qquad C_d\ge1,
+\end{equation}
+where $P_F$ is the orthogonal projection onto $F$. Indeed, let $G=(w_i\cdot w_j)$ and $y=(n\cdot w_i)_i$. Then $|P_Fn|^2=y^TG^{-1}y$. Since $\det G$ is a positive integer, the entries of $G^{-1}$ have modulus at most $(e-1)!\,R^{2(e-1)}$.
+
+\emph{Paths.} Let $q_0,\dots,q_L$ be a path in the graph with distinct vertices. For $i\ne j$ we have $|q_i-q_j|\le|i-j|M$ and $\bigl||q_i|^2-|q_j|^2\bigr|\le|i-j|M^d$, and so
+\begin{equation}\label{eq:inner}
+2|q_j\cdot(q_i-q_j)|=\bigl||q_i|^2-|q_j|^2-|q_i-q_j|^2\bigr|\le2|i-j|^2M^{d+2}.
+\end{equation}
+Let $\kappa=d(2d+1)+1$, $J_0=1$ and $J_k=\lceil(J_{k-1}M)^\kappa\rceil$ for $1\le k\le d$. Let $m_d=(3C_d)^d$ and $M\ge m_d$. We claim that $L<J_d$. Suppose that $L\ge J_d$. For a set $I$ of consecutive indices let $F(I)=\spn\{q_i-q_j:i,j\in I\}$. We construct sets $I_d\supset I_{d-1}\supset\dots\supset I_0$ of consecutive indices with $\#I_k=J_k+1$ and $\dim F(I_k)\le k$. For $k=0$ this is absurd, since $I_0$ has two elements and the vertices are distinct.
+
+We start with any $I_d$. Let $I_k$ be given, $k\ge1$, and suppose that $\dim F(I')\ge k$ for every set $I'\subset I_k$ of $J_{k-1}+1$ consecutive indices. Then $F(I')=F(I_k)=:F$ and $\dim F=k$ for all these $I'$. Let $j\in I_k$, and choose such a set $I'$ that contains $j$. The vectors $q_i-q_j$, $i\in I'$, span $F$. Their length is at most $J_{k-1}M$, and by \eqref{eq:inner} their inner products with $q_j$ are at most $J_{k-1}^2M^{d+2}$. By \eqref{eq:gram}
+\[
+|P_Fq_j|\le C_d(J_{k-1}M)^{d-1}J_{k-1}^2M^{d+2}\le\rho:=C_d(J_{k-1}M)^{2d+1}\qquad\text{for every }j\in I_k .
+\]
+For $i\ne j$ in $I_k$ we have $|P_Fq_i-P_Fq_j|=|q_i-q_j|\ge1$, since $q_i-q_j\in F$. So a ball of radius $\rho$ in the $k$-dimensional space $F$ contains $J_k+1$ points with mutual distances at least $1$. Hence
+\[
+J_k+1\le(1+2\rho)^k\le(3\rho)^d=(3C_d)^d(J_{k-1}M)^{\kappa-1}\le(J_{k-1}M)^\kappa\le J_k ,
+\]
+a contradiction. So some $I'$ has $\dim F(I')\le k-1$, and we take it as $I_{k-1}$. This proves the claim. Since $M\ge2$, we have $J_k\le(J_{k-1}M)^{\kappa+1}$, and so $J_d\le M^{c}$ with $c=c(d)$.
+
+\emph{End of the proof.} Let $n\ne n'$ be in $\Om$. A shortest path from $n$ to $n'$ has distinct vertices, so its length is less than $M^c$. Hence $|n'-n|\le M^{c+1}$, and $|n\cdot(n'-n)|\le M^{2c+d+2}$ by \eqref{eq:inner}. For fixed $n$ the vectors $n'-n$, $n'\in\Om$, span $E_\Om$. By \eqref{eq:gram} $|P_{E_\Om}n|\le C_dM^{(c+1)(d-1)+2c+d+2}\le M^{a_d}$ with $a_d=(c+1)(d-1)+2c+d+3$. Since $E_\Om$ is spanned by integer vectors, $\spn\La_\Om=E_\Om$ and $\La_\Om$ is primitive. Since $E_\Om\subset\spn\La$ and $\La$ is primitive, $\La_\Om\subset\La$. If the ranks are equal, then $\La_\Om=\La$, and $|P_\La n|\le M^{a_d}$ for all $n\in\Om$.
+\end{proof}
+
+A trigonometric polynomial of degree at most $M$ does not couple different clusters, up to an error that is small for large $M$. This is a normal form argument.
+
+\begin{lemma}\label{lem:nf}
+Let $\La$ be primitive, $n_0\in\Z^d$, $M\ge1$ and $T,B>0$. Let $W$ be a real trigonometric polynomial with $\norm W_{L^\infty}\le B$ and $\wh W(k)=0$ unless $k\in\La$ and $|k|\le M$. Let $\Om$ run through the clusters of $\cG(n_0+\La,M)$, and let $D=\sum_\Om\Pi_\Om W\Pi_\Om$ on $L^2_{n_0+\La}$. Let $f\in L^2_{n_0+\La}$, $F(t)=e^{-it(H_0^\La+D)}f$ and $F_\Om=\Pi_\Om F$. Then
+\begin{gather}
+\bnorm{e^{-it(H_0^\La+W)}f-F(t)}\le(2+2TB)\,3^{d/2}B\,M^{-d/2}\norm f\qquad(0\le t\le T),\label{eq:nf1}\\
+\Bigl|\int_0^T\norm{bF}^2dt-\sum_\Om\int_0^T\norm{bF_\Om}^2dt\Bigr|\le(2+2TB+T)\,\norm{b^2}_*\,M^{-1}\norm f^2.\label{eq:nf2}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let $H_0=H_0^\La$. We have $\norm D\le B$, since $D$ is a compression of $W$ to orthogonal blocks. If $n$ and $n'$ are in different clusters and $|n-n'|\le M$, then $\bigl||n|^2-|n'|^2\bigr|>M^d$. For these pairs let
+\[
+S_{nn'}=\frac{\wh W(n-n')}{|n|^2-|n'|^2},
+\]
+and let $S_{nn'}=0$ for all other pairs. By \eqref{eq:schur} and the inequality of Cauchy and Schwarz $\norm S\le M^{-d}\sum_{|k|\le M}|\wh W(k)|\le M^{-d}(3M)^{d/2}B$. By \eqref{eq:squares} we have $[H_0,S]=W-D$. (Since $1+|P_\La n|^2\le2(1+|n-n'|^2)(1+|P_\La n'|^2)$, the operator $(1+H_0)S(1+H_0)^{-1}$ is bounded by \eqref{eq:schur}, and so $S$ preserves the domain of $H_0$.)
+
+Let $f$ be in the domain of $H_0$ and $w(t)=e^{-it(H_0+W)}f$. Then
+\begin{align*}
+\tfrac{d}{dt}\bigl(e^{it(H_0+D)}w\bigr)&=-ie^{it(H_0+D)}(W-D)w,\\
+\tfrac{d}{dt}\bigl(e^{it(H_0+D)}Sw\bigr)&=ie^{it(H_0+D)}\bigl([H_0,S]+DS-SW\bigr)w .
+\end{align*}
+The sum is $\frac d{dt}\bigl(e^{it(H_0+D)}(1+S)w\bigr)=ie^{it(H_0+D)}(DS-SW)w$. By integration we get the bound $\norm{e^{it(H_0+D)}w(t)-f}\le(2+2tB)\norm S\norm f$. This is \eqref{eq:nf1}, and by density it holds for all $f$.
+
+Since $b$ is real, $\norm{bF}^2-\sum_\Om\norm{bF_\Om}^2=\ang{OF,F}$, where the operator $O$ on $L^2_{n_0+\La}$ has the matrix entries $\wh{b^2}(n-n')$ if $n$ and $n'$ are in different clusters, and $0$ otherwise. Let $O=O'+O''$, where $O''$ contains the entries with $|n-n'|>M$. By \eqref{eq:schur} $\norm{O''}\le M^{-1}\norm{b^2}_*$. As before, $O'=[H_0,S']$ with $\norm{S'}\le M^{-d}\norm{b^2}_*\le M^{-1}\norm{b^2}_*$. For $f$ in the domain of $H_0$ we have
+\[
+\tfrac d{dt}\ang{S'F,F}=i\ang{[H_0+D,S']F,F}=i\ang{O'F,F}+i\ang{[D,S']F,F},
+\]
+and so $\bigl|\int_0^T\ang{O'F,F}\,dt\bigr|\le(2+2TB)\norm{S'}\norm f^2$. This proves \eqref{eq:nf2} for these $f$, and by density for all $f$.
+\end{proof}
+
+\section{High frequencies}\label{sec:high}
+
+\begin{proposition}\label{prop:high}
+Let $1\le r\le d$ and $T,B>0$, and suppose that $\cO_{r'}(T,B)$ is true for all $r'<r$. Then there are $N_0\ge1$ and $C_1$ such that
+\[
+\norm{u_0}^2\le C_1\int_0^T\bnorm{b\,e^{-itH_V^\La}u_0}^2\,dt
+\]
+for all primitive $\La$ of rank $r$, all $n_0\in\Z^d$, $V\in\cV_B(\La)$, $N\ge N_0$ and all $u_0\in L^2_{n_0+\La}$ with $u_0=\wt\chi(N^{-2}H_V^\La)u_0$.
+\end{proposition}
+
+\begin{proof}
+Let $C_0$ be the largest of the constants in $\cO_{r'}(T,B)$, $r'<r$. In this proof $C$ denotes constants that depend only on $d,s,b,T,B,C_0$. Let
+\[
+\delta=\frac1{2a_d},\qquad M=N^\delta,\qquad\eps=\frac{\delta s}{2(d+2)},
+\]
+and let $N>4$ be so large that $M\ge m_d$. Let $W=V_M$. Let $\Om$ run through the clusters of $\cG(n_0+\La,M)$, let $D$ be as in Lemma~\ref{lem:nf}, $F(t)=e^{-it(H_0^\La+D)}u_0$ and $F_\Om=\Pi_\Om F=e^{-it(H_0^\La+D)}\Pi_\Om u_0$. By \eqref{eq:VM} and \eqref{eq:nf1}
+\begin{equation}\label{eq:eta}
+\sup_{0\le t\le T}\bnorm{e^{-itH_V^\La}u_0-F(t)}\le\eta\norm{u_0},\qquad\eta:=C\bigl(N^{-\eps}+N^{-2}+N^{-\delta d/2}\bigr).
+\end{equation}
+Let $Z$ be the set in Lemma~\ref{lem:VM} for $\zeta=\wt\chi$. So $N/2\le|P_\La n|\le3N$ for $n\in Z$.
+
+\emph{One cluster.} Let $\Om$ be a cluster that contains a point $n_\Om\in Z$. Since $|P_\La n_\Om|\ge N/2>N^{1/2}=M^{a_d}$, Lemma~\ref{lem:cluster} gives $\rk\La_\Om\le r-1$. Let $W^\Om=\ang W_{\La_\Om}$. By Lemma~\ref{lem:class}(b) $W^\Om\in\cV_B(\La_\Om)$. Since $\Pi_\Om u_0\in L^2_{n_\Om+\La_\Om}$, the induction hypothesis for $\La_\Om$ and \eqref{eq:phase} give
+\begin{equation}\label{eq:one}
+\norm{\Pi_\Om u_0}^2\le C_0\int_0^T\bnorm{b\,e^{-it(H_0^\La+W^\Om)}\Pi_\Om u_0}^2\,dt .
+\end{equation}
+Now we apply \eqref{eq:nf1} to the lattice $\La_\Om$, the coset $n_\Om+\La_\Om$ and the potential $W^\Om$. The graph $\cG(n_\Om+\La_\Om,M)$ is the restriction of $\cG(n_0+\La,M)$ to a set of vertices that contains $\Om$. So $\Om$ is one of its clusters. Moreover $\Pi_\Om W^\Om\Pi_\Om=\Pi_\Om W\Pi_\Om$, because $n-n'\in\La_\Om$ for $n,n'\in\Om$. On $L^2_{n_\Om+\La_\Om}$ the operators $H_0^\La$ and $H_0^{\La_\Om}$ differ by a constant, which changes both evolutions in \eqref{eq:nf1} by the same phase. Hence, with a larger $C$ in \eqref{eq:eta},
+\[
+\bnorm{e^{-it(H_0^\La+W^\Om)}\Pi_\Om u_0-F_\Om(t)}\le\eta\norm{\Pi_\Om u_0}\qquad(0\le t\le T).
+\]
+With \eqref{eq:one} we get $\norm{\Pi_\Om u_0}^2\le2C_0\int_0^T\norm{bF_\Om}^2dt+C\eta^2\norm{\Pi_\Om u_0}^2$.
+
+\emph{Sum over the clusters.} We have $\norm{u_0}^2=\sum_\Om\norm{\Pi_\Om u_0}^2$. By \eqref{eq:shell} with $t=0$, the clusters that do not meet $Z$ contribute at most $CN^{-4}\norm{u_0}^2$. With \eqref{eq:nf2} and \eqref{eq:eta} we get
+\begin{align*}
+\norm{u_0}^2&\le2C_0\sum_\Om\int_0^T\norm{bF_\Om}^2dt+C(\eta^2+N^{-4})\norm{u_0}^2\\
+&\le4C_0\int_0^T\bnorm{b\,e^{-itH_V^\La}u_0}^2dt+C(\eta^2+N^{-4}+M^{-1})\norm{u_0}^2 .
+\end{align*}
+The last bracket tends to $0$ as $N\to\infty$, uniformly in $\La,n_0,V,u_0$. For $N\ge N_0$ the last term is at most $\frac12\norm{u_0}^2$, and the proposition holds with $C_1=8C_0$.
+\end{proof}
+
+\section{Gluing the frequencies, and invisible solutions}\label{sec:glue}
+
+\begin{lemma}\label{lem:glue}
+There is $C_2=C_2(d,b,T,B)$ such that the following holds. Let $\La$ be primitive, let $V$ be real with $\norm V_{L^\infty}\le B$, and let $H=H_V^\La$. Let $K\ge0$ be an integer with $4^K\ge B$, and put $\Theta_K=\chi_0(4^{-K}H)$ and $\Theta_k=\chi(4^{-k}H)$ for $k>K$. Then for all $u_0\in L^2(\T^d)$
+\begin{gather}
+\norm{u_0}^2=\sum_{k\ge K}\norm{\Theta_ku_0}^2,\label{eq:glue1}\\
+\sum_{k\ge K}\int_0^T\bnorm{b\,e^{-itH}\Theta_ku_0}^2dt\le2\int_0^T\bnorm{b\,e^{-itH}u_0}^2dt+C_24^{-K}\norm{u_0}^2.\label{eq:glue2}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+The first formula follows from \eqref{eq:partition}. Let $u(t)=e^{-itH}u_0$. Then $b\,e^{-itH}\Theta_ku_0=\Theta_k(bu)+[b,\Theta_k]u$, and $\norm{[b,\Theta_k]}\le C2^{-k}$ by \eqref{eq:func}. So the left side of \eqref{eq:glue2} is at most $2\int_0^T\sum_k\norm{\Theta_k(bu)}^2dt+2TC^2\sum_{k\ge K}4^{-k}\norm{u_0}^2$. Apply \eqref{eq:glue1} to $bu(t)$.
+\end{proof}
+
+The next lemma is classical, see \cite[Appendix~A]{BZ25} for its history. We include a proof.
+
+\begin{lemma}\label{lem:ucp}
+Let $\phi\in H^2(\T^d)$, $|\Delta\phi|\le c_0|\phi|$ almost everywhere, and $\phi=0$ almost everywhere on a non-empty open set. Then $\phi=0$.
+\end{lemma}
+
+\begin{proof}
+\emph{A Carleman estimate.} Let $\rho>0$ and $R=\{x\in\R^d:\rho/2<|x|<4\rho\}$. There are $c,\tau_0>0$ such that
+\begin{equation}\label{eq:carleman}
+c\,\tau^3\int e^{2\tau/|x|}|w|^2\,dx\le\int e^{2\tau/|x|}|\Delta w|^2\,dx
+\end{equation}
+for all $\tau\ge\tau_0$ and all $w\in H^2(\R^d)$ with compact support in $R$. By density we may assume that $w\in C_c^\infty(R)$. Let $\psi=|x|^{-1}$, $g=|x|^{-3}$ and $v=e^{\tau\psi}w$; indices denote derivatives, and we sum over repeated indices. Then $\psi_{ij}=3x_ix_j|x|^{-5}-\delta_{ij}|x|^{-3}$, so $\psi_{ij}\xi_j\bar\xi_i\ge-g|\xi|^2$. Moreover $\psi_{ij}\psi_i\psi_j=2|x|^{-7}$ and $|\nabla\psi|^2=|x|^{-4}$. We have $e^{\tau\psi}\Delta w=Sv+Av$ with the symmetric operator $S=\Delta+\tau^2|\nabla\psi|^2$ and the antisymmetric operator $A=-2\tau\nabla\psi\cdot\nabla-\tau\Delta\psi$. So $\norm{e^{\tau\psi}\Delta w}^2=\norm{Sv}^2+\norm{Av}^2+\ang{[S,A]v,v}$, and
+\begin{align*}
+\ang{[S,A]v,v}&=4\tau\int\psi_{ij}v_j\bar v_i-\tau\int(\Delta^2\psi)|v|^2+4\tau^3\int\psi_{ij}\psi_i\psi_j|v|^2\\
+&\ge-4\tau\int g|\nabla v|^2+8\tau^3\int|x|^{-7}|v|^2-C\tau\norm v^2 .
+\end{align*}
+Integration by parts gives $\int g|\nabla v|^2=-\re\ang{Sv,gv}+\frac12\int(\Delta g)|v|^2+\tau^2\int|x|^{-7}|v|^2$. Hence
+\[
+-4\tau\int g|\nabla v|^2\ge-\norm{Sv}^2-4\tau^2\norm{gv}^2-C\tau\norm v^2-4\tau^3\int|x|^{-7}|v|^2 .
+\]
+Altogether $\norm{e^{\tau\psi}\Delta w}^2\ge4\tau^3\int|x|^{-7}|v|^2-C\tau^2\norm v^2$ for $\tau\ge1$, with $C=C(d,\rho)$. This proves \eqref{eq:carleman}.
+
+\emph{Conclusion.} We regard $\phi$ as a periodic function on $\R^d$. Let $X$ be the largest open set on which $\phi=0$ almost everywhere. Suppose that $X\ne\R^d$. Choose $x_0\in X$, and let $\rho\in(0,\infty)$ be its distance to $\R^d\setminus X$; we may assume that $x_0=0$. Let $\zeta\in C_c^\infty(\{|x|<3\rho\})$ with $\zeta=1$ for $|x|\le2\rho$, and $w=\zeta\phi$. The support of $w$ is contained in $\{\rho\le|x|\le3\rho\}$, and $|\Delta w|\le c_0|w|+f$, where $f=|2\nabla\zeta\cdot\nabla\phi+\phi\Delta\zeta|$ is in $L^2$ and vanishes for $|x|<2\rho$. If $c\tau^3\ge4c_0^2$, then \eqref{eq:carleman} gives
+\[
+\frac c2\,\tau^3\int e^{2\tau/|x|}|w|^2\,dx\le2\int e^{2\tau/|x|}f^2\,dx\le2e^{\tau/\rho}\norm f_{L^2}^2 .
+\]
+For $|x|\le\frac32\rho$ we have $e^{2\tau/|x|}\ge e^{4\tau/(3\rho)}$. We let $\tau\to\infty$ and obtain $\phi=0$ almost everywhere on $\{|x|<\frac32\rho\}$. This contradicts the choice of $\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:invisible}
+Let $1\le r\le d$ and $B>0$, and suppose that $\cO_{r'}(T',B)$ is true for all $r'<r$ and all $T'>0$. Let $\La$ be primitive of rank $r$, $n_0\in\Z^d$, $V\in\cV_B(\La)$, $H=H_V^\La$ and $T>0$. If $u\in L^2_{n_0+\La}$ and $b\,e^{-itH}u=0$ for almost all $t\in(0,T)$, then $u=0$.
+\end{lemma}
+
+\begin{proof}
+For $T'>0$ let $\cN_{T'}$ be the space of all $u\in L^2_{n_0+\La}$ with $b\,e^{-itH}u=0$ for all $t\in[0,T']$. By continuity we have to show that $\cN_T=0$. The spaces $\cN_{T'}$ decrease when $T'$ increases.
+
+\emph{$\cN_{T'}$ has finite dimension.} Take $N_0$, $C_1$ and $C_2$ from Proposition~\ref{prop:high} and Lemma~\ref{lem:glue} for the time $T'$, and $K$ with $4^K\ge B$, $2^K\ge N_0$ and $C_1C_24^{-K}\le\frac12$. For $k>K$ we have $\Theta_ku=\wt\chi(4^{-k}H)\Theta_ku$, so Proposition~\ref{prop:high} applies to $\Theta_ku$ with $N=2^k$. For $u\in\cN_{T'}$ we get from \eqref{eq:glue1}, Proposition~\ref{prop:high} and \eqref{eq:glue2} that $\norm u^2\le\norm{\Theta_Ku}^2+C_1C_24^{-K}\norm u^2$. So $\Theta_K=\chi_0(4^{-K}H)$ is injective on $\cN_{T'}$. By \eqref{eq:squares} only finitely many $n\in n_0+\La$ satisfy $|P_\La n|\le R$, for every $R$. So $H_0^\La$ has compact resolvent on $L^2_{n_0+\La}$, and so has its bounded perturbation $H$. Hence $\Theta_K$ has finite rank on $L^2_{n_0+\La}$.
+
+\emph{Invariance.} The function $T'\mapsto\dim\cN_{T'}$ is nonincreasing, and its values are nonnegative integers. So there are $0<T_1<T_2<T$ with $\cN_{T_1}=\cN_{T_2}=:\cN$. For $u\in\cN$ and $0\le\sigma\le T_2-T_1$ we have $e^{-i\sigma H}u\in\cN_{T_2-\sigma}\subset\cN_{T_1}=\cN$. By iteration $e^{-i\sigma H}\cN\subset\cN$ for all $\sigma\ge0$. A continuous semigroup on a finite dimensional space is differentiable. So $\cN$ is contained in the domain of $H$, and $H\cN\subset\cN$.
+
+\emph{End of the proof.} If $\cN\ne0$, then $H$ has an eigenvector $\phi\in\cN$, $H\phi=\lambda\phi$. We have $b\phi=0$, so $\phi=0$ almost everywhere on the non-empty open set $\{b\ne0\}$. On $L^2_{n_0+\La}$ the operators $-\Delta$ and $H_0^\La$ differ by a constant $c$. So $-\Delta\phi=(\lambda+c-V)\phi$, hence $\phi\in H^2(\T^d)$ and $|\Delta\phi|\le c_0|\phi|$. Lemma~\ref{lem:ucp} gives $\phi=0$, a contradiction. So $\cN=0$, and $\cN_T\subset\cN_{T_1}=0$.
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of Theorem 1}}\label{sec:proof}
+
+It remains to prove (IND). Let $1\le r\le d$, let $\cO_{r'}(T',B')$ be true for all $r'<r$ and all $T',B'>0$, and suppose that $\cO_r(T,B)$ is false for some $T,B>0$. Then there are primitive $\La_j$ of rank $r$, $n_j\in\Z^d$, $V_j\in\cV_B(\La_j)$ and $u_j\in L^2_{n_j+\La_j}$ with
+\begin{equation}\label{eq:contra}
+\norm{u_j}=1,\qquad\int_0^T\bnorm{b\,e^{-itH_j}u_j}^2\,dt\to0,\qquad H_j:=H_{V_j}^{\La_j}.
+\end{equation}
+Let $N_0$, $C_1$ and $C_2$ be the constants of Proposition~\ref{prop:high} and Lemma~\ref{lem:glue} for $T$ and $B$.
+
+\subsection{A subsequence}\label{subsec:subsequence}
+For $\ell\in\mathbb N$ let $\La_j^{(\ell)}$ be the intersection of $\Z^d$ with the span of $\{k\in\La_j:|k|\le\ell\}$. It is a primitive subgroup of $\La_j$, and for fixed $\ell$ there are only finitely many possibilities for it. By a diagonal argument we can pass to a subsequence such that for every $\ell$ the group $\La_j^{(\ell)}=:\La^{(\ell)}$ does not depend on $j$ for $j\ge j(\ell)$. The groups $\La^{(1)}\subset\La^{(2)}\subset\dots$ are primitive of rank at most $r$. So there are $\ell_0$ and $\La'$ with $\La^{(\ell)}=\La'$ for all $\ell\ge\ell_0$, and $\La'\subset\La_j$ for large $j$. There are two cases.
+
+\emph{Case~1: $\rk\La'<r$.} Then $\ell_j:=\min\{|k|:k\in\La_j\setminus\La'\}\to\infty$, because $\ell_j>\ell$ if $\ell\ge\ell_0$ and $j\ge j(\ell)$.
+
+\emph{Case~2: $\rk\La'=r$.} Then $\La_j=\La'$ for all large $j$.
+
+\subsection{Case 1 is impossible}\label{subsec:case1}
+Let $K_j$ be the largest integer with $N_j:=2^{K_j}\le\ell_j$. For large $j$ we have $4^{K_j}\ge B$ and $N_j\ge N_0$. Let $\Theta_k$, $k\ge K_j$, be as in Lemma~\ref{lem:glue} for $H=H_j$ and $K=K_j$.
+
+\emph{Low frequencies.} Let $f_j=\Theta_{K_j}u_j$. Then $f_j=\wt\chi_0(N_j^{-2}H_j)f_j$. Let $W_j$ be the function $V_M$ for $V=V_j$ and $M=\ell_j$, and let $F_j(t)=e^{-it(H_0^{\La_j}+W_j)}f_j$. By \eqref{eq:VM} with $\eps=\frac s{2(d+2)}$, $N=N_j\le\ell_j$ and $M=\ell_j$
+\[
+\sup_{0\le t\le T}\norm{e^{-itH_j}f_j-F_j(t)}\le\eta_j\norm{f_j},\qquad\eta_j=C\bigl(\ell_j^{-\frac s{2(d+2)}}+N_j^{-2}\bigr)\to0 .
+\]
+If $\wh W_j(k)\ne0$, then $k\in\La_j$ and $|k|<\ell_j$, and so $k\in\La'$. Hence $W_j\in\cV_B(\La')$. We decompose $n_j+\La_j$ into cosets $m+\La'$ and put $F_{j,m}=\Pi_{m+\La'}F_j=e^{-it(H_0^{\La_j}+W_j)}\Pi_{m+\La'}f_j$. By the induction hypothesis for $\La'$, with a constant $C'$, and by \eqref{eq:phase} we have $\norm{\Pi_{m+\La'}f_j}^2\le C'\int_0^T\norm{bF_{j,m}}^2dt$. The difference $\norm{bF_j}^2-\sum_m\norm{bF_{j,m}}^2$ is the quadratic form at $F_j$ of an operator with matrix entries $\wh{b^2}(n-n')$, where $n-n'\in\La_j\setminus\La'$ and hence $|n-n'|\ge\ell_j$. By \eqref{eq:schur} its norm is at most $\ell_j^{-1}\norm{b^2}_*$. Therefore
+\begin{align*}
+\norm{f_j}^2&\le C'\int_0^T\norm{bF_j}^2dt+\frac{C'T\norm{b^2}_*}{\ell_j}\norm{f_j}^2\\
+&\le2C'\int_0^T\norm{b\,e^{-itH_j}f_j}^2dt+C'T\Bigl(2\norm b_{L^\infty}^2\eta_j^2+\frac{\norm{b^2}_*}{\ell_j}\Bigr)\norm{f_j}^2 ,
+\end{align*}
+and for large $j$ this gives $\norm{f_j}^2\le4C'\int_0^T\norm{b\,e^{-itH_j}f_j}^2dt$.
+
+\emph{All frequencies.} For $k>K_j$ we have $\norm{\Theta_ku_j}^2\le C_1\int_0^T\norm{b\,e^{-itH_j}\Theta_ku_j}^2dt$ by Proposition~\ref{prop:high} with $N=2^k$. By \eqref{eq:glue1}, \eqref{eq:glue2} and \eqref{eq:contra} we get the contradiction
+\[
+1=\sum_{k\ge K_j}\norm{\Theta_ku_j}^2\le\max(4C',C_1)\Bigl(2\int_0^T\norm{b\,e^{-itH_j}u_j}^2dt+C_24^{-K_j}\Bigr)\to0 .
+\]
+
+\subsection{Case 2 is impossible}\label{subsec:case2}
+We omit finitely many $j$ and write $\La=\La'$. So $\La_j=\La$ for all $j$. \emph{Reduction to one coset} (compare \cite[Lemmas~3.1 and~3.2]{BZ25}). The elements of $P_\La\Z^d$ have integer inner products with all elements of $\La$. So $P_\La\Z^d$ is a discrete subgroup of $\spn\La$. It contains $\La$, and therefore $P_\La\Z^d/\La$ is finite. We pass to a subsequence and change the representatives $n_j$ of the cosets $n_j+\La$ such that $P_\La n_j=P_\La n_1$ for all $j$. Let $m_j=n_1-n_j$, so $P_\La m_j=0$. Multiplication by $e_{m_j}$ is unitary, maps $L^2_{n_j+\La}$ onto $L^2_{n_1+\La}$, and commutes with $H_0^\La$, $V_j$ and $b$. So we may replace $u_j$ by $e_{m_j}u_j$ and assume that $u_j\in L^2_{n_1+\La}$ for all $j$.
+
+\emph{Limits.} We pass to a subsequence such that $u_j\rightharpoonup u$ weakly in $L^2_{n_1+\La}$ and, by Lemma~\ref{lem:class}(d), $V_j\to V\in\cV_B(\La)$ almost everywhere. Let $H=H_V^\La$. For $\phi\in L^2(\T^d)$ and $t\in[0,T]$ Duhamel's formula and dominated convergence give
+\[
+\norm{e^{itH_j}\phi-e^{itH}\phi}\le\int_0^T\norm{(V_j-V)e^{i\sigma H}\phi}\,d\sigma\to0 .
+\]
+So $\ang{e^{-itH_j}u_j,\phi}=\ang{u_j,e^{itH_j}\phi}\to\ang{u,e^{itH}\phi}$, that is, $e^{-itH_j}u_j\rightharpoonup e^{-itH}u$ weakly for every $t\in[0,T]$. By weak lower semicontinuity and Fatou's lemma $\int_0^T\norm{b\,e^{-itH}u}^2dt\le\liminf_j\int_0^T\norm{b\,e^{-itH_j}u_j}^2dt=0$. Lemma~\ref{lem:invisible} gives $u=0$.
+
+\emph{Contradiction.} Let $K$ be an integer with $4^K\ge B$ and $2^K\ge N_0$. As in Case~1, \eqref{eq:glue1}, Proposition~\ref{prop:high} for $k>K$ and \eqref{eq:glue2} give
+\[
+1=\norm{u_j}^2\le\norm{\chi_0(4^{-K}H_j)u_j}^2+C_1\Bigl(2\int_0^T\norm{b\,e^{-itH_j}u_j}^2dt+C_24^{-K}\Bigr).
+\]
+By \eqref{eq:func} $\norm{\chi_0(4^{-K}H_j)u_j}\le\norm{\chi_0(4^{-K}H_0^\La)u_j}+C4^{-K}$ with $C$ independent of $j$ and $K$. For fixed $K$ the operator $\chi_0(4^{-K}H_0^\La)$ has finite rank on $L^2_{n_1+\La}$, and $u_j\rightharpoonup0$. So $\norm{\chi_0(4^{-K}H_0^\La)u_j}\to0$ as $j\to\infty$. Hence $1\le C^24^{-2K}+C_1C_24^{-K}$ for every such $K$. This is false for large $K$.
+
+Both cases are impossible. This proves (IND), Theorem~\ref{thm:uniform} and Theorem~\ref{thm:main}.\qed
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:example}}{Proof of Theorem 2}}\label{sec:example}
+
+\emph{Construction.} Let $P_1<P_2<\dots$ be positive integers and $\rho_i=2\pi/P_i$. Let $M_i$ be a prime with $2^{P_i}<M_i<2^{P_i+1}$, and suppose that $M_1>d$. In stage $i$ we divide $\T^d$ into the $P_i^d$ cubes of side $\rho_i$, and each of these cubes into $M_i^d$ cells of side $\rho_i/M_i$ with indices $c\in\{0,\dots,M_i-1\}^d$. For $(a,b)\in\{0,\dots,M_i-1\}^2$ we remove from each cube the open ball (the \emph{hole}) of radius $r_i=\rho_i/(4M_i)$ whose centre is the centre of the cell with index
+\[
+c(a,b)=\bigl(a,\,b,\,a+b,\,a+2b,\,\dots,\,a+(d-2)b\bigr)\bmod M_i .
+\]
+Let $H$ be the union of all holes of all stages, and $E=\T^d\setminus H$. We use two facts.
+
+(F1) \emph{For $j<k$ the map $(a,b)\mapsto(c_j,c_k)$ is a bijection of $(\Z/M_i)^2$.} The determinants of the pairs of linear forms among $a$, $b$, $a+mb$ $(1\le m\le d-2)$ are $1$, $m$, $-1$ and $m'-m$. They are not $0$ modulo the prime $M_i>d$.
+
+(F2) \emph{For every $j$ the map $(a,b)\mapsto c_j$ takes every value exactly $M_i$ times.}
+
+\emph{Size and smoothness.} The measure of $H$ is at most $C\sum_iP_i^dM_i^2r_i^d\le C\sum_iM_i^{2-d}$, which is less than $|\T^d|$ if $P_1$ is large. So $E$ is closed and $|E|>0$. For a ball $Q$ of radius $r\le1$ we have $[1_Q]_s\le C_sr^{d-s}$, and $|1_H(x)-1_H(y)|\le\sum_Q|1_Q(x)-1_Q(y)|$ with the sum over all holes. Hence for $0<s<1$
+\[
+[1_E]_s=[1_H]_s\le C_s\sum_iP_i^dM_i^2r_i^{d-s}\le C_s\sum_iP_i^sM_i^{2-d+s}<\infty ,
+\]
+because $d\ge3$ and $M_i>2^{P_i}$. In the same way the perimeter of $E$ is at most $C\sum_iP_iM_i^{3-d}$, which is finite for $d\ge4$.
+
+\emph{$1_E$ is not in $\cA$.} Let $z=(z_0,\dots,z_d)=(t,x_1,\dots,x_d)$, and let $\alpha$ run through the subsets of $\{0,\dots,d\}$ with two elements. Suppose that $1_E$ is almost everywhere equal to an element of $\cA$. Then there is a finite sum
+\[
+g(z)=\sum_{i\le m}R_i(z)\prod_\alpha f_{i,\alpha}(z_\alpha)
+\]
+with locally Riemann integrable $R_i$ and bounded measurable $f_{i,\alpha}$ such that $|1_E-g|<\frac18$ almost everywhere. Choose $z^0=(t^0,x^0)$ such that $x^0\in E$, $|1-g(z^0)|<\frac18$, all $R_i$ are continuous at $z^0$, and every $f_{i,\alpha}$ is approximately continuous at $z^0_\alpha$. Almost every point of $\R\times E$ has these properties. Let $\eta>0$ be so small that $|g(z)-g(z^0)|<\frac18$ whenever $|R_i(z)-R_i(z^0)|\le\eta$ and $|f_{i,\alpha}(z_\alpha)-f_{i,\alpha}(z^0_\alpha)|\le\eta$ for all $i$ and $\alpha$. Let $G_\alpha$ be the set of all $z_\alpha$ with $|f_{i,\alpha}(z_\alpha)-f_{i,\alpha}(z^0_\alpha)|>\eta$ for some $i$. It has density $0$ at $z^0_\alpha$. Let $\rho>0$ be small. For almost all $z$ with $|z-z^0|_\infty<2\rho$ and $z_\alpha\notin G_\alpha$ for all $\alpha$ we have $|1_E(x)-1|<\frac38$, that is, $x\in E$. So, up to null sets,
+\begin{equation}\label{eq:cover}
+\{z=(t,x):|z-z^0|_\infty<2\rho,\ x\in H\}\subset\bigcup_\alpha\{z:z_\alpha\in G_\alpha\}.
+\end{equation}
+
+Take $\rho=\rho_i$ with large $i$, and let $M=M_i$ and $r=r_i$. Let $Q_0$ be a closed cube of stage $i$ that contains $x^0$, and $I=(t^0-\rho,t^0+\rho)$. For each of the $M^2$ holes $Q$ in $Q_0$ the set $I\times Q$ is covered as in \eqref{eq:cover}. So there is $\alpha=\alpha(Q)$ such that $\{z\in I\times Q:z_\alpha\in G_\alpha\}$ has measure at least $|I\times Q|/A$, where $A=d(d+1)/2$ is the number of the sets $\alpha$. Some $\alpha$ occurs for at least $M^2/A$ holes. Let $\pi_\alpha(z)=z_\alpha$, and let $c>0$ denote constants that depend only on $d$.
+
+\emph{Case $\alpha=\{j,k\}\subset\{1,\dots,d\}$.} The fibres of $\pi_\alpha$ in $I\times Q$ have measure at most $2\rho(2r)^{d-2}$. So $|G_\alpha\cap\pi_\alpha(I\times Q)|\ge cr^2$. By (F1) the projections of different holes lie in different cells of the plane, so they are disjoint. Hence the part of $G_\alpha$ in $\{|z_\alpha-z^0_\alpha|_\infty<2\rho\}$ has measure at least $cM^2r^2=c\rho^2$.
+
+\emph{Case $\alpha=\{0,j\}$.} The fibres have measure at most $(2r)^{d-1}$. So $|G_\alpha\cap(I\times\pi_j(Q))|\ge c\rho r$, where $\pi_j(x)=x_j$. By (F2) the holes in question have at least $M/A$ different values of $c_j$, which gives disjoint intervals $\pi_j(Q)$. Again the part of $G_\alpha$ in $\{|z_\alpha-z^0_\alpha|_\infty<2\rho\}$ has measure at least $cM\rho r=c\rho^2$.
+
+As $i\to\infty$, some $\alpha$ occurs infinitely often. This contradicts the fact that $G_\alpha$ has density $0$ at $z^0_\alpha$. So $1_E$ is not in $\cA$. If $1_E=g$ almost everywhere and $g$ is continuous at almost every point, then also $1_E=\min(|g|,1)$ almost everywhere. But $\min(|g|,1)$ is locally Riemann integrable and so belongs to $\cA$, a contradiction. This proves Theorem~\ref{thm:example}.\qed
+
+\emph{Remark.} The example does not show that the Strichartz estimate is needed. Since $c_1+c_2-c_3\in\{0,M_i\}$, the holes of stage $i$ are contained in a set $\{x:x_1+x_2-x_3\in S_i\}$ with $|S_i|=\sqrt3\pi/M_i$. A line $k+\Z(1,1,-1,0,\dots,0)$ meets a sphere $\{|k|^2=m\}$ in at most two points, and this gives $\norm{f(x_1+x_2-x_3)e^{it\Delta}u_0}_{L^2([0,2\pi]\times\T^d)}^2\le2\norm f_{L^2(\T)}^2\norm{u_0}^2$. With \cite[Theorem~1.10]{BZ25} it follows that $1_E$ satisfies the hypothesis of the more general criterion \cite[Theorem~1.8]{BZ25}.
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:cond} (conditional)}{Proof of Theorem 3 (conditional)}}\label{sec:cond}
+
+In this section $\T^{1+d}=\T_t\times\T^d$ with $\T_t=\R/2\pi\Z$. From here on $b$ is an exponent and $\theta,\theta_1,\theta_2$ are numbers in $[0,1]$; the functions $b$ and $\theta$ of Section~\ref{sec:prep} do not occur any more. For $\beta\in\R$ let $X^\beta$ be the space of all distributions $u$ on $\T^{1+d}$ with
+\[
+\norm u_{X^\beta}^2=\sum_{m\in\Z,\,k\in\Z^d}\ang{m+|k|^2}^{2\beta}|\wh u(m,k)|^2<\infty,\qquad\ang a=(1+a^2)^{1/2}.
+\]
+The dual space of $X^\beta$ is $X^{-\beta}$. We identify functions with multiplication operators. The following is a special case of \cite[Theorem~2.1]{BZ25}.
+\begin{quote}
+Let $V\in L^q(\T^d)$ be real, $q>1$, $q\ge d/2$, and let $\Om'\subset(-3,3)\times\T^d$ be measurable, $|\Om'|>0$. Extend $1_{\Om'}$ periodically in $t$. Suppose that there are $b\in(\frac12,1)$ and $\eps>0$ such that \textup{(a)}~$V$ is a limit of continuous functions on $\T^{1+d}$ in the norm of operators from $X^b$ to $X^{b-1+\eps}$, and \textup{(b)}~$1_{\Om'}$ is a limit of continuous nonnegative functions on $\T^{1+d}$ in the norm of operators from $X^b$ to $X^{-b}$. Then $\norm{u_0}^2\le C\iint_{\Om'}|U_V(t)u_0|^2\,dx\,dt$ for all $u_0\in L^2(\T^d)$.
+\end{quote}
+
+\begin{lemma}\label{lem:Xb}
+Let $b>\frac12$, $0\le\theta\le1$, $\frac1p=\frac{1-\theta}2+\frac\theta{p_d}$ and $\eps>0$. There is $C$ such that $\norm u_{L^p(\T^{1+d})}\le CN^\eps\norm u_{X^{\theta b}}$ for all $N\ge1$ and all $u\in X^{\theta b}$ with $\wh u(m,k)=0$ unless $k$ is in a fixed cube of side $N$.
+\end{lemma}
+
+\begin{proof}
+For $\theta=0$ this is Plancherel's theorem. Let $\theta=1$. We can write $u=\sum_{m\in\Z}e^{imt}e^{it\Delta}g_m$ with $\sum_m\ang m^{2b}\norm{g_m}^2=(2\pi)^d\norm u_{X^b}^2$. By Lemma~\ref{lem:str} $\norm u_{L^{p_d}}\le\sum_mCN^\eps\norm{g_m}\le CN^\eps\norm u_{X^b}$, since $2b>1$. The general case follows by interpolation between weighted $\ell^2$ spaces.
+\end{proof}
+
+\begin{lemma}\label{lem:tri}
+Let $0<s<1$, $1\le r<\infty$, $b>\frac12$ and $\theta_1,\theta_2\in[0,1]$. Let $\frac1{p_i}=\frac{1-\theta_i}2+\frac{\theta_i}{p_d}$ and suppose that $\frac1{p_1}+\frac1{p_2}+\frac1r\le1$. Then for all $\Phi\in W^{s,r}(\T^{1+d})$ and all trigonometric polynomials $u$ and $w$
+\[
+\Bigl|\iint\Phi\,u\,\overline w\,dx\,dt\Bigr|\le C\norm\Phi_{W^{s,r}}\norm u_{X^{\theta_1b}}\norm w_{X^{\theta_2b}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Phi=\sum_{j\ge0}\Phi_j$ be a smooth dyadic decomposition, where the frequencies of $\Phi_j$ have modulus at most $2^{j+1}$. Then $\norm{\Phi_j}_{L^r}\le C2^{-js}\norm\Phi_{W^{s,r}}$. For fixed $j$ we decompose $u=\sum_\nu u_\nu$ and $w=\sum_\nu w_\nu$ according to the cubes $2^j\nu+[0,2^j)^d$, $\nu\in\Z^d$, of the frequencies $k$. The integral of $\Phi_ju_\nu\overline{w_{\nu'}}$ is $0$ unless $|\nu-\nu'|_\infty\le3$. By H\"older's inequality and Lemma~\ref{lem:Xb} with $\eps=s/4$
+\[
+\Bigl|\iint\Phi_j\,u\,\overline w\Bigr|\le C2^{-js}\norm\Phi_{W^{s,r}}\sum_{|\nu-\nu'|_\infty\le3}2^{js/2}\norm{u_\nu}_{X^{\theta_1b}}\norm{w_{\nu'}}_{X^{\theta_2b}}\le C2^{-js/2}\norm\Phi_{W^{s,r}}\norm u_{X^{\theta_1b}}\norm w_{X^{\theta_2b}}
+\]
+by the inequality of Cauchy and Schwarz. Sum over $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cond}]
+\emph{The potential.} Let $r>\frac{d+2}2$ and $\theta_1=1$. Since $\frac1r<\frac2{d+2}$, we have $1-\frac1r-\frac1{p_d}>\frac1{p_d}$. So the condition in Lemma~\ref{lem:tri} also holds for some $\theta_2<1$. We choose $b>\frac12$ so close to $\frac12$ that $\theta_2b<1-b$, and put $\eps=1-b-\theta_2b>0$. By Lemma~\ref{lem:tri} and duality, multiplication by $\Phi\in W^{s,r}(\T^{1+d})$ is bounded from $X^b$ to $X^{-\theta_2b}=X^{b-1+\eps}$, and its norm is at most $C\norm\Phi_{W^{s,r}}$. We regard $V$ as a function of $(t,x)$ and take $\Phi=V-V*\rho_n$ with smooth mollifiers $\rho_n$. Then $\norm\Phi_{W^{s,r}}\to0$, and we have (a). Moreover $V\in L^q$ with $q=r>\max(1,\frac d2)$.
+
+\emph{The observation set.} It suffices to observe from $\Om'$. We may intersect $\Om'$ with a set $\{t_0<t<t_0+6\}$, because products of bounded functions in $W^{\sigma,1}$ are in $W^{\sigma,1}$, and we may shift it in time, because $U_V(t+t_1)=U_V(t)U_V(t_1)$. So we may assume that $\Om'\subset(-3,3)\times\T^d$ and $|\Om'|>0$. We use Lemma~\ref{lem:tri} with $\theta_1=\theta_2=1$; its condition is true since $\frac2{p_d}+\frac1r<1$. In case (i) $1_{\Om'}\in W^{\sigma/r,r}(\T^{1+d})$ by \eqref{eq:sr}. The mollifications of $1_{\Om'}$ are smooth and nonnegative and converge to it in this space. So (b) follows from Lemma~\ref{lem:tri}.
+
+In case (ii) let $g_n\ge0$ be mollifications of $1_{\om'}$, and let $c_n$ be continuous functions on $\T_t$ with $0\le c_n\le1$ and $c_n\to1_J$ in $L^1$. Let $h_n(t,x)=1_J(t)1_{\om'}(x)-c_n(t)g_n(x)$ and $D_n=|1_{\om'}-g_n|$. Then $|h_n|\le|1_J-c_n|+D_n$. For $u\in X^b$ we have
+\[
+\iint|h_n||u|^2\,dx\,dt\le\norm{1_J-c_n}_{L^1}\sup_t\norm{u(t)}^2+\iint D_n|u|^2\,dx\,dt\le\kappa_n\norm u_{X^b}^2,\qquad\kappa_n\to0,
+\]
+because $b>\frac12$ implies $\sup_t\norm{u(t)}\le C\norm u_{X^b}$, and because Lemma~\ref{lem:tri} bounds the last integral by $C\norm{D_n}_{W^{\sigma/r,r}}\norm u_{X^b}^2\le C\norm{1_{\om'}-g_n}_{W^{\sigma/r,r}}\norm u_{X^b}^2$. By the inequality of Cauchy and Schwarz $\bigl|\iint h_nu\overline w\bigr|\le\kappa_n\norm u_{X^b}\norm w_{X^b}$. This proves (b), and \cite[Theorem~2.1]{BZ25} applies.
+\end{proof}
+
+\section{A second proof of the estimate (outline)}\label{sec:second}
+
+We outline how one can also obtain \eqref{eq:obs} for the potentials of Theorem~\ref{thm:main} from the proof of Anantharaman and Maci\`a. We do not use this in the paper. Let $V$ be real and bounded, let $\rho_n$ be smooth mollifiers, and consider the condition
+\begin{equation}\label{eq:P}
+\sup_{\norm{u_0}=1}\bnorm{(V-V*\rho_n)e^{it\Delta}u_0}_{L^2([0,2\pi]\times\T^d)}\to0\qquad(n\to\infty).
+\end{equation}
+In the terminology of \cite{BZ25} it says that $V\in Y_0$, and this is the hypothesis on $V$ in \cite[Theorem~1.8]{BZ25}.
+
+\emph{The condition holds if $V\in L^\infty\cap W^{s,1}(\T^d)$.} The function $u=e^{it\Delta}u_0$ satisfies $\norm u_{X^b}\le C\norm{u_0}$, and $|V-V*\rho_n|^2\le2\norm V_\infty|V-V*\rho_n|$. So \eqref{eq:P} follows from \eqref{eq:sr} and Lemma~\ref{lem:tri} with $\theta_1=\theta_2=1$ and $r>\frac{d+2}2$. For $d\ge3$ there is another way. Let $p=\frac{d+1}2$. By \cite[formula~(8.1)]{BGSZ26} $\int g|f|^2\,dx\le C\norm g_{W^{\eps,p}}\norm f^2$ for all eigenfunctions $f$ of $\Delta$ and all $g\ge0$. With Plancherel's theorem in $t$ we get $\int_0^{2\pi}\!\int g|e^{it\Delta}u_0|^2\,dx\,dt\le C\norm g_{W^{\eps,p}}\norm{u_0}^2$. Apply this with $\eps<s/p$ to $g=|V-V*\rho_n|^2$; the norm of $g$ in $W^{s/p,p}$ is at most $4\norm V_\infty\norm{V-V*\rho_n}_{W^{s/p,p}}\to0$.
+
+\emph{The condition \eqref{eq:P} implies \eqref{eq:obs}.} By Duhamel's formula \eqref{eq:P} also holds with $U_V(t)$ in place of $e^{it\Delta}$ and with $[0,T]$ in place of $[0,2\pi]$. Anantharaman and Maci\`a need the continuity of $V$ only in order to replace $V$ by smooth functions in the propagation laws for their measures \cite[Lemma~26, Remark~28 and Proposition~29]{AM14}. Under \eqref{eq:P} the error of this replacement tends to $0$ uniformly in the semiclassical parameter, also on the tori $\spn\La/2\pi\La$ of lower dimension. (Functions on these tori have their frequencies in $P_\La\Z^d$, not only in $\La$. So one first multiplies them by $e^{iq\cdot x}$ with suitable $q\perp\La$, as in Section~\ref{subsec:case2}.) Hence their Theorem~3 and the induction in their Section~7 give \eqref{eq:obs} for data in a high frequency band. The passage to all data follows from \cite[Theorem~3.8]{BDL24} and Lemma~\ref{lem:ucp}. This argument relies on Section~4 of \cite{AM14}, where ``detailed proofs will be omitted''. This is one reason why we chose the other proof.
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. An AI agent first proved the estimate of Theorem~\ref{thm:main} by the argument of Section~\ref{sec:second}, written out in detail, and Theorems~\ref{thm:example} and~\ref{thm:cond}. A second AI agent made a hostile audit. It found gaps in the first version of the argument of Section~\ref{sec:second}, among them the difference between $\La$ and $P_\La\Z^d$, and accepted the repaired version. It accepted the proofs of Theorem~\ref{thm:example} and, as conditional, of Theorem~\ref{thm:cond}; the proof of case~(ii) there was shortened later, and the second agent accepted the shorter proof too. A third AI agent was given only the statements of the estimate and of Theorem~\ref{thm:example} and found its own proofs. Its proof of the estimate, with the uniform constant, is the proof in Sections~\ref{sec:prep} to~\ref{sec:proof}. We chose it because it is self-contained up to \eqref{eq:BD}. The first agent read the whole proof and found no gap, and an AI agent checked every step again when this paper was written. Then the second agent checked the first complete version of the paper line by line, including this proof. It found no error in the proofs and asked for corrections of wording and credit, which are made here. Earlier it had confirmed the uniformity of the constant by a different compactness argument. For Theorem~\ref{thm:example} the third agent used a different set $E$, which is not described here. We had no access to \cite{Ja90}, and of \cite{Bo14} we have seen only the abstract; we quote these papers from \cite{AM14,BBZ13,BZ25}. The paper is unrefereed, and no human has checked the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem[AM14]{AM14} N.~Anantharaman and F.~Maci\`a, \emph{Semiclassical measures for the Schr\"odinger equation on the torus}, J. Eur. Math. Soc. (JEMS) \textbf{16} (2014), no.~6, 1253--1288; arXiv:1005.0296. We use the numbering of the journal.
+
+\bibitem[BBZ13]{BBZ13} J.~Bourgain, N.~Burq and M.~Zworski, \emph{Control for Schr\"odinger operators on $2$-tori: rough potentials}, J. Eur. Math. Soc. (JEMS) \textbf{15} (2013), no.~5, 1597--1628; arXiv:1301.1282. We use the numbering of the arXiv version.
+
+\bibitem[BD15]{BD15} J.~Bourgain and C.~Demeter, \emph{The proof of the $l^2$ decoupling conjecture}, Ann. of Math. (2) \textbf{182} (2015), no.~1, 351--389; arXiv:1403.5335v3. We use the numbering of the arXiv version.
+
+\bibitem[BDL24]{BDL24} N.~Burq, B.~Dehman and J.~Le Rousseau, \emph{Semi-classical observation suffices for observability: wave and Schr\"odinger equations}, ESAIM Control Optim. Calc. Var. \textbf{30} (2024), Paper No.~10; arXiv:2306.00536 (where Theorem~3.8 is Theorem~3.7).
+
+\bibitem[BGSZ26]{BGSZ26} N.~Burq, P.~Germain, M.~Sorella and H.~Zhu, \emph{Trace and observability inequalities for Laplace eigenfunctions on the torus}, Forum Math. Sigma \textbf{14} (2026), e47, 1--26; arXiv:2507.16599.
+
+\bibitem[BM19]{BM19} M.~Berti and A.~Maspero, \emph{Long time dynamics of Schr\"odinger and wave equations on flat tori}, J. Differential Equations \textbf{267} (2019), no.~2, 1167--1200; arXiv:1811.06714v2. We use the numbering of the arXiv version.
+
+\bibitem[Bo14]{Bo14} J.~Bourgain, \emph{On the control problem for Schr\"odinger operators on tori}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2116}, Springer, 2014, 97--105.
+
+\bibitem[BZ12]{BZ12} N.~Burq and M.~Zworski, \emph{Control for Schr\"odinger operators on tori}, Math. Res. Lett. \textbf{19} (2012), no.~2, 309--324; arXiv:1106.1412.
+
+\bibitem[BZ25]{BZ25} N.~Burq and H.~Zhu, \emph{Observability of Schr\"odinger propagators on tori in rough settings}, arXiv:2509.23965v2, 22 October 2025. Preprint, not refereed.
+
+\bibitem[Ja90]{Ja90} S.~Jaffard, \emph{Contr\^ole interne exact des vibrations d'une plaque rectangulaire}, Portugal. Math. \textbf{47} (1990), no.~4, 423--429.
+
+\bibitem[LY26]{LY26} K.~Le Balc'h and J.~Yu, \emph{On the observability of the Schr\"odinger equation in the torus from open sets}, arXiv:2605.02480v1, 4 May 2026, withdrawn on 7 May 2026. Version~3 (16 September 2026) has a new title. Preprint, not refereed.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,37 @@
+== A. Lemma 10: (3.3), (3.4) for compressions to a finite set of frequencies
+ d=1 box 241^1 centre (50,) M=2 T=1.0 B=2.0: clusters 239, largest 3, [H0,S]-(W-D) 4.6e-15, ||S||/bound 0.119, (3.3) 0.035, (3.4) 0.011
+ d=1 box 241^1 centre (0,) M=5 T=3.0 B=1.0: clusters 235, largest 7, [H0,S]-(W-D) 7.4e-16, ||S||/bound 0.046, (3.3) 0.010, (3.4) 0.010
+ d=1 box 301^1 centre (200,) M=9 T=1.0 B=4.0: clusters 301, largest 1, [H0,S]-(W-D) 8.8e-15, ||S||/bound 0.005, (3.3) 0.001, (3.4) 0.001
+ d=2 box 25^2 centre (9, 4) M=2 T=1.0 B=2.0: clusters 340, largest 64, [H0,S]-(W-D) 2.7e-15, ||S||/bound 0.050, (3.3) 0.014, (3.4) 0.003
+ d=2 box 27^2 centre (40, 17) M=3 T=2.0 B=1.0: clusters 544, largest 5, [H0,S]-(W-D) 1.3e-15, ||S||/bound 0.018, (3.3) 0.004, (3.4) 0.004
+ d=2 box 27^2 centre (120, -77) M=4 T=1.0 B=3.0: clusters 562, largest 4, [H0,S]-(W-D) 6.0e-15, ||S||/bound 0.007, (3.3) 0.001, (3.4) 0.001
+ d=2 box 27^2 centre (300, 211) M=5 T=1.0 B=1.0: clusters 552, largest 3, [H0,S]-(W-D) 8.5e-16, ||S||/bound 0.002, (3.3) 0.001, (3.4) 0.000
+ d=3 box 9^3 centre (30, 11, -7) M=2 T=1.0 B=2.0: clusters 317, largest 5, [H0,S]-(W-D) 1.3e-15, ||S||/bound 0.019, (3.3) 0.005, (3.4) 0.001
+ d=3 box 9^3 centre (90, 41, -37) M=3 T=1.0 B=1.0: clusters 36, largest 42, [H0,S]-(W-D) 2.4e-16, ||S||/bound 0.005, (3.3) 0.002, (3.4) 0.000
+ time 35s
+== B. Lemma 9: clusters of full rank lie near the origin (d=2, box |n_i|<=L; clusters that touch the edge of the box are ignored)
+ M=2: largest |n| in a cluster of rank 2: 5.4 (log_M = 2.43); largest such cluster 69 points; largest distance inside a cluster 10.8
+ M=3: largest |n| in a cluster of rank 2: 20.8 (log_M = 2.76); largest such cluster 793 points; largest distance inside a cluster 33.5
+ M=4: largest |n| in a cluster of rank 2: 67.2 (log_M = 3.04); largest such cluster 4353 points; largest distance inside a cluster 77.2
+ time 46s
+== C. Cut-offs (2.7)
+ K=0: max |sum-1| = 2.2e-16
+ K=1: max |sum-1| = 2.2e-16
+ K=3: max |sum-1| = 2.2e-16
+ support of chi in [0.3361,3.9055], (5/16 = 0.3125)
+== D. Exponents (exact)
+ d=1: kappa=4, c=5, a_d=14
+ d=2: kappa=11, c=156, a_d=474
+ d=3: kappa=22, c=12719, a_d=50884
+ d=4: kappa=37, c=2141490, a_d=10707460
+ Hoelder, delta*a_d=1/2, eps-delta*s/(d+2)=-eps, borderline r=(d+2)/2: all exact
+== E. Theorem 5 for rank 1 (d=2): smallest eigenvalue of the observability form, over lattices Z(p,q), cosets and random V in the class
+ (p,q)=(1,0): 1 classes of cosets, smallest eigenvalue / (T*mean b^2) = 0.0016
+ (p,q)=(1,1): 2 classes of cosets, smallest eigenvalue / (T*mean b^2) = 0.0468
+ (p,q)=(2,1): 5 classes of cosets, smallest eigenvalue / (T*mean b^2) = 0.2428
+ (p,q)=(3,1): 10 classes of cosets, smallest eigenvalue / (T*mean b^2) = 0.3432
+ (p,q)=(3,2): 13 classes of cosets, smallest eigenvalue / (T*mean b^2) = 0.5198
+ (p,q)=(5,2): 29 classes of cosets, smallest eigenvalue / (T*mean b^2) = 0.8310
+ (p,q)=(7,3): 58 classes of cosets, smallest eigenvalue / (T*mean b^2) = 0.9710
+ for long (p,q) the quotient tends to 1, as in Case 1 of the proof (b^2 is close to its mean on these lattices)
+total 48s

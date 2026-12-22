@@ -1,0 +1,886 @@
+       OBSERVABILITY OF THE SCHRÖDINGER EQUATION ON TORI
+                 FOR ROUGH BOUNDED POTENTIALS
+
+                                      CURATED BY PAATA IVANISVILI
+
+
+        Abstract. Let V be a real bounded function on the torus Td = Rd /(2πZ)d that belongs to
+        W s,1 (Td ) for some s > 0, for example a bounded function of bounded variation. We prove for every
+        d ≥ 1, every non-empty open set ω ⊂ Td and every T > 0 that all solutions of i∂t u = (−∆ + V )u
+                              RT
+        satisfy ∥u(0)∥2 ≤ C 0 ∥u(t)∥2L2 (ω) dt. The constant C depends only on d, s, ω, T and on bounds
+        for V in L∞ and in W s,1 . For d ≤ 3 the estimate is contained in theorems of Bourgain, Burq and
+        Zworski (2013) and of Bourgain (2014), which cover all bounded potentials. For d ≥ 4 it is new
+        as far as we know, and the case of all bounded potentials stays open. The class contains indicator
+        functions of closed sets that belong neither to the class of potentials of Anantharaman and Macià
+        (2014) nor to the algebra of Burq and Zhu (2025). The scheme of the proof, an induction on the
+        rank of sublattices of Zd , is known; the smoothness of V enters through the Strichartz estimate of
+        Bourgain and Demeter. A version for unbounded potentials and more general observation sets is
+        conditional on an unrefereed theorem of Burq and Zhu. The proofs were generated using Grok Bot
+        using Grok Build. They are unrefereed and have not been checked by a human.
+
+
+
+
+                                              1. Introduction
+1.1. The question. Let Td = Rd /(2πZ)d with Lebesgue measure. For a real function V ∈ L∞ (Td )
+let UV (t) = e−it(−∆+V ) be the unitary group on L2 (Td ) that solves i∂t u = (−∆ + V )u. Let ω ⊂ Td
+be open and not empty, and let T > 0. Is there a constant C such that
+                                     Z T
+                        2
+(1.1)              ∥u0 ∥L2 (Td ) ≤ C     ∥UV (t)u0 ∥2L2 (ω) dt for all u0 ∈ L2 (Td ) ?
+                                         0
+This is called observability from ω in time T . By the Hilbert uniqueness method it implies exact
+controllability of the equation by controls supported in (0, T ) × ω, see [BBZ13, Theorem 3]. For an
+eigenfunction u of −∆ + V it says that ∥u∥2 ≤ CT ∥u∥2L2 (ω) .
+   Burq and Zworski [BZ12] proved (1.1) for d = 2 and V ∈ C ∞ (T2 ) and conjectured it for bounded
+V . Bourgain, Burq and Zworski [BBZ13] proved it for all V ∈ L2 (T2 ). Their abstract ends with
+the sentence: “The higher dimensional generalization remains open for V ∈ L∞ (Tn ).” Bourgain
+[Bo14] settled the case n = 3. For n ≥ 4 the question is open, as far as we know. We answer it for
+bounded potentials that have some smoothness, however little.
+1.2. Results. For 0 < s < 1 let W s,1 (Td ) be the space of all f ∈ L1 (Td ) with
+                                ZZ
+                        [f ]s =     |f (x) − f (y)| |x − y|−d−s dx dy < ∞,
+
+where |x − y| is the distance on Td . Functions of bounded variation belong to W s,1 (Td ) for all
+s < 1.
+Theorem 1. Let d ≥ 1, and let V ∈ L∞ (Td ) be real with V ∈ W s,1 (Td ) for some s ∈ (0, 1). Then
+for every non-empty open set ω ⊂ Td and every T > 0 there is a constant C such that the estimate
+in (1.1) holds. The constant can be chosen to depend only on d, s, T , on the radius of a ball that
+is contained in ω, and on upper bounds for ∥V ∥L∞ and [V ]s .
+  Date: 22 December 2026.
+  2020 Mathematics Subject Classification. Primary 35Q41, 93B07; Secondary 35B45, 42B37.
+  Key words and phrases. Schrödinger equation, observability, control, torus, rough potential, Strichartz estimate.
+                                                         1
+2                                    CURATED BY PAATA IVANISVILI
+
+  The proof is by contradiction, and it gives no explicit bound for C. The next theorem shows
+that the class of potentials in Theorem 1 is not contained in the classes that were known for d ≥ 4.
+Let A be the smallest closed subalgebra of L∞ (R × Td ) that contains all locally Riemann integrable
+functions of (t, x) and all bounded measurable functions of (t, x) that depend on at most two of
+the variables t, x1 , . . . , xd . Burq and Zhu [BZ25, Theorem 1.2] prove observability for real V ∈ A.
+Theorem 2. Let d ≥ 3. There is a closed set E ⊂ Td of positive measure such that 1E ∈ W s,1 (Td )
+for all s ∈ (0, 1), but the function (t, x) 7→ 1E (x) is not almost everywhere equal to an element of A.
+In particular, 1E is not almost everywhere equal to a function that is continuous at almost every
+point. For d ≥ 4 our set E has finite perimeter.
+   The
+     RRlast theorem′ isrconditional.   For 0 < s < 1 and 1 ≤ r < ∞ let W s,r be the space of all f ∈ Lr
+with                            ′
+         |f (z) − f (z )| |z − z |−D−sr dz dz ′ < ∞, where D is the dimension of the underlying space.
+If V is not bounded, then −∆ + V is defined as a form sum.
+Theorem 3 (conditional on [BZ25, Theorem 2.1], which is not refereed). Let d ≥ 1, 0 < s < 1 and
+r > d+2
+      2 , and let V ∈ W
+                          s,r (Td ) be real. Suppose that a measurable set Ω ⊂ R × Td contains, up to
+
+a null set, a set Ω′ of positive measure of one of the following types:
+    (i) Ω′ is bounded in t, and 1Ω′ ∈ W σ,1 (R × Td ) for some σ ∈ (0, 1);
+   (ii) Ω′ = J × ω ′ with measurable sets J ⊂ R and ω ′ ⊂ Td , and 1ω′ ∈ W σ,1 (Td ) for some
+        σ ∈ (0, 1).
+Then there is a constant C with ∥u0 ∥2 ≤ C Ω |UV (t)u0 |2 dx dt for all u0 ∈ L2 (Td ).
+                                                RR
+
+   Here Ω′ need not have interior points; for example, every set of finite perimeter that is bounded
+in t is allowed in (i). If f is bounded, then |f (z) − f (z ′ )|r ≤ (2∥f ∥∞ )r−1 |f (z) − f (z ′ )|, and so
+(1.2)                           L∞ ∩ W s,1 ⊂ W s/r,r       (1 ≤ r < ∞).
+Hence every potential in Theorem 1 is allowed in Theorem 3.
+1.3. What was known. For V = 0 the estimate is due to Haraux and to Jaffard [Ja90] for d = 2,
+and to Komornik and to Macià for every d; we quote this from [BZ25, Section 1.5], compare [AM14,
+p. 1258]. For potentials there are the following results.
+      • d = 1, V ∈ Lp (T) with p > 1: [BBZ13, Proposition 3.1]; d = 2, V ∈ L2 (T2 ): [BBZ13,
+        Theorem 2]; d = 3, V bounded: [Bo14].
+      • Every d, V bounded and continuous at almost every point: Anantharaman and Macià
+        [AM14, Theorem 4]. They write about the condition on V : “We believe that this assumption
+        is not necessary” [AM14, p. 1254].
+      • Every d, V ∈ A, and observation sets Ω ⊂ R × Td of positive measure with 1Ω ∈ A: Burq
+        and Zhu [BZ25, Theorem 1.2], a preprint. It is a corollary of more general criteria [BZ25,
+        Theorems 1.8 and 2.1].
+      • The first version of the preprint [LY26] claimed (1.1) for all bounded V and every d. The
+        authors withdrew it after three days because of a gap. The present version treats only
+        V = 0.
+So for d ≤ 3 the estimate in Theorem 1 is contained in [BBZ13] and [Bo14]. For d ≥ 4 it is new as
+far as we know.
+   A shorter way. For d ≥ 3 Burq, Germain, Sorella and Zhu [BGSZ26, Theorem 8.1] proved a
+trace inequality for eigenfunctions of ∆ with densities in W ε,(d+1)/2 (Td ). It gives the hypothesis of
+[BZ25, Theorem 1.8] for every V as in Theorem 1, see Section 9. So for d ≥ 3 the estimate (1.1)
+for these V also follows from the two papers together. Neither of them states it, and [BZ25] is not
+refereed. Our proof of Theorem 1 uses neither.
+   The method. The scheme of our proof is not new: clusters of lattice points, an induction on the
+rank of sublattices of Zd , the Galilean invariance, and a uniqueness–compactness argument. Burq
+and Zhu combine these tools in [BZ25, Sections 3 and 4]; their induction is uniform for all cosets
+                           OBSERVABILITY FOR ROUGH BOUNDED POTENTIALS                                   3
+
+of primitive sublattices, for a fixed potential and its averages. According to [BZ25, Section 1.4]
+the cluster structure is due to Granville and Spencer, the last tool is due to Bardos, Lebeau and
+Rauch, and the approach is inspired by Connes and by Bourgain [Bo14]. New, as far as we know,
+is the way in which the smoothness of V is used: we truncate V at a small power of the frequency
+of the data. For this we need an induction hypothesis that is uniform also in the potential. (For
+d = 2 compare [BBZ13, Proposition 5.1].)
+1.4. What stays open. The estimate (1.1) stays open for general real V ∈ L∞ (Td ), d ≥ 4. Our
+proof needs a rate: the loss of N ε in (2.9) has to be compensated by a negative power of N , and for
+a general bounded V there is no such power. By [BZ25, Theorems 1.8 and 1.11] the estimate for all
+bounded V would follow if the functions |f |2 were uniformly integrable, where f runs through all
+eigenfunctions of ∆ on Td with ∥f ∥ = 1. For d ≥ 3 this is also open, as far as we know. We do not
+treat complex or time-dependent potentials and other tori, and we do not give explicit constants.
+1.5. Idea of the proof. (1) Let VM be a smooth truncation of V to frequencies below M . The
+smoothness of V gives ∥V − VM ∥Ld+2 ≤ CM −s/(d+2) . At its endpoint p = 2(d + 2)/d the Strichartz
+estimate of Bourgain and Demeter loses only a factor N ε for data of frequency N . So for such data
+V may be replaced by VM with M = N δ , where δ > 0 is as small as we like, and the error tends to
+0 in operator norm as N → ∞.
+   (2) For the potential VM the frequencies n ∈ Zd , |n| ∼ N , split into clusters. If n and n′ are in
+different clusters and |n − n′ | ≤ M , then |n|2 and |n′ |2 differ by more than M d . So VM does not
+couple different clusters, up to a small error. If δ is small, then every cluster lies in a coset of a
+sublattice of rank less than d, and we can use induction on the rank.
+   (3) The sublattices depend on N . Therefore the induction hypothesis must be uniform for all
+sublattices and for all potentials in a bounded set. This follows by compactness; here the smoothness
+of V gives compactness in L1 .
+
+                                             2. Preparations
+2.1. Notation. We fix d ≥ 1 and s ∈ (0, 1). We write ∥·∥ and ⟨·, ·⟩ for the norm and the inner
+product of L2 (Td ) (linear in the first entry), and also ∥·∥ for the norm of operators on L2 (Td ).
+               in·x and fb(n) = (2π)−d f e dx. For f ∈ C ∞ (Td ) let ∥f ∥ =
+                                        R                                     P
+Let en (x) = e                               n                            ∗     k (1 + |k|)|f (k)|. If
+                                                                                            b
+                                          ′
+        P
+Qen′ = n Qnn′ en and |Qnn′ | ≤ q(n − n ), then by Young’s inequality
+                                                  X
+(2.1)                                       ∥Q∥ ≤     q(k).
+                                                          k
+
+  A subgroup Λ ⊂ Zd is called primitive if Λ = Zd ∩ spanR Λ. Let rk Λ = dim span Λ, and let PΛ
+be the orthogonal projection of Rd onto span Λ. If Λ′ ⊂ Λ are primitive and have the same rank,
+then Λ′ = Λ. For Z ⊂ Zd let L2Z be the closed span of {en : n ∈ Z}, and let ΠZ be the orthogonal
+projection onto L2Z . Let H0Λ be the Fourier multiplier en 7→ |PΛ n|2 en , and HVΛ = H0Λ + V for real
+                      d
+bounded V . So HVZ = −∆ + V .
+    Let Λ′ ⊂ Λ be primitive and n0 ∈ Zd . For n ∈ n0 + Λ′ we have (PΛ − PΛ′ )n = (PΛ − PΛ′ )n0 ,
+                                                                 ′
+and so |PΛ n|2 = |PΛ′ n|2 + |(PΛ − PΛ′ )n0 |2 . Hence H0Λ − H0Λ is a constant on L2n0 +Λ′ . If moreover
+                     / Λ′ , then V maps L2n0 +Λ′ into itself, and therefore
+Vb (k) = 0 for all k ∈
+                                      Λ              Λ′
+(2.2)                           e−itHV f = e−itHV f            for f ∈ L2n0 +Λ′ .
+With Λ and Zd in place of Λ′ and Λ we also get
+(2.3)     |n|2 − |n′ |2 = |PΛ n|2 − |PΛ n′ |2 ,   |n − n′ | = |PΛ n − PΛ n′ |       (n, n′ ∈ n0 + Λ).
+2.2. The class of potentials. For B > 0 let VB be the set of all real V ∈ L∞ (Td ) with ∥V ∥L∞ ≤ B
+and ∥V (· − y) − V ∥L1 ≤ B|y|s for all y ∈ Rd . For primitive Λ let VB (Λ) be the set of all V ∈ VB
+with Vb (k) = 0 for all k ∈
+                          / Λ.
+4                                    CURATED BY PAATA IVANISVILI
+
+Lemma 4. (a) If V ∈ L∞ ∩ W s,1 (Td ) is real, then V ∈ VB with B = Cd,s (∥V ∥L∞ + [V ]s ).
+                                                  P
+   (b) If V ∈ VB and Λ is primitive, then ⟨V ⟩Λ := k∈Λ Vb (k)ek is in VB (Λ).
+   (c) For V ∈ VB (Λ) and M ≥ 1 there is a trigonometric polynomial VM ∈ VB (Λ) with VbM (k) = 0
+for |k| ≥ M and
+(2.4)                       ∥V − VM ∥Lq ≤ Cd,s B M −s/q              (1 ≤ q < ∞).
+  (d) Every sequence in VB (Λ) has a subsequence that converges in L1 and almost everywhere to
+an element of VB (Λ).
+Proof. (a) Let g(y) = ∥V (· − y) − V ∥L1 . Then g(y) ≤ g(y − z) + g(z). For 0 < |y| ≤ 1 we average
+over |z| ≤ |y| and get
+                              Z                       Z
+                          C                                   g(z)
+                   g(y) ≤ d           g(z) dz ≤ C|y|s           d+s
+                                                                    dz ≤ C|y|s [V ]s .
+                         |y| |z|≤2|y|                  |z|≤2 |z|
+In the last step we used that |z| is the distance of x and x − z on Td if |z| ≤ 2. For |y| > 1 we have
+g(y) ≤ 2∥V ∥L1 |y|s .
+   (b) If µ is a probability measure on Td , then V ∗ µ is an average of translates of V , and so
+V ∗ µ ∈ VB . RLet µ be the Haar measure of the closed subgroup {x ∈ Td : k · x ∈ 2πZ for all k ∈ Λ}.
+By duality, e−ik·x dµ(x) is 1 for k ∈ Λ and 0 for k ∈   / Λ. RSo V ∗ µ = ⟨V ⟩Λ .
+                                         ∞        1
+   (c) Take a real even function β ∈ Cc ({|ξ| < 2 }) with β 2 = 1. Let γ = β ∗ β and
+                                    Z                         Z             2
+                                 −d         iξ·y           −d
+                      J(y) = (2π)      γ(ξ)e dξ = (2π)           β(ξ)eiξ·y dξ ≥ 0.
+
+Then γ(ξ) = 0 for |ξ| ≥ 1, and J = γ(0) = 1. Let VM (x) = Rd V (x − y)M d J(M y) dy. Then
+                                   R                                 R
+
+VbM (k) = γ(k/M  R )V d(k), and VMs ∈ VB (Λ) since    it is an average of translates of V . We have
+                      b
+∥V − VM ∥L1 ≤ M J(M y)B|y| dy = CBM −s and ∥V − VM ∥L∞ ≤ 2B. These bounds give (2.4).
+   (d) By the theorem of Kolmogorov and Riesz a subsequence converges in L1 , and a further one
+almost everywhere. The bounds and the zeros of the Fourier coefficients pass to the limit.          □
+2.3. A uniform theorem.
+Theorem 5. Let b ∈ C ∞ (Td ) be real, b ̸≡ 0, and let T, B > 0. There is C = C(d, s, b, T, B) such
+that                                        Z         T
+                                                                 Λ      2
+                                     ∥u0 ∥2 ≤ C           b e−itHV u0       dt
+                                                  0
+for all primitive Λ ⊂ Zd , all n0 ∈ Zd , all V ∈ VB (Λ) and all u0 ∈ L2n0 +Λ .
+   Theorem 5 implies Theorem 1. Let V be as in Theorem 1, and suppose that ω contains the ball
+with centre x0 and radius ρ < π. Fix bρ ∈ Cc∞ ({|x| < ρ}) with 0 ≤ bρ ≤ 1 and bρ ̸≡ 0. Translations
+commute with ∆, and V (· + x0 ) belongs to the same class VB as V . So Theorem 5 with Λ = Zd ,
+                                      RT
+n0 = 0 and b = bρ gives ∥u0 ∥2 ≤ C 0 ∥bρ (· − x0 )UV (t)u0 ∥2 dt, where C does not depend on x0 . The
+                        RT
+right side is at most C 0 ∥UV (t)u0 ∥2L2 (ω) dt.
+   From now on b is fixed. For 0 ≤ r ≤ d let Or (T, B) be the assertion of Theorem 5 for all Λ of
+rank r, with one constant for all these Λ. The assertion O0 (T, B) is true: if Λ = {0}, then V is
+                                          RT       Λ
+a real constant and u0 = cen0 , and so 0 ∥be−itHV u0 ∥2 dt = T (2π)−d ∥b∥2 ∥u0 ∥2 . Hence Theorem 5
+follows by induction from the following statement, which we prove in Section 6.
+        (IND) Let 1 ≤ r ≤ d. If Or′ (T, B) is true for all r′ < r and all T, B > 0, then
+        Or (T, B) is true for all T, B > 0.
+2.4. The Strichartz estimate. Let pd = 2(d + 2)/d. Bourgain and Demeter [BD15, Theorem 2.4]
+proved that for every ε > 0
+(2.5)     ∥eit∆ ψ∥ pd
+                   L   ([0,2π]×T )
+                                    ε
+                            d ≤ Cε N ∥ψ∥    if ψ(k)
+                                               b                  / [−N, N ]d , N ≥ 1.
+                                                    = 0 for all k ∈
+                          OBSERVABILITY FOR ROUGH BOUNDED POTENTIALS                                     5
+
+
+(This is their estimate for n = d + 1, θi = 1, |I| = 1 and the endpoint p = 2(n+1)
+                                                                                n−1  = pd , in
+our normalization.) It is the only theorem on dispersive equations that we use in the proof of
+Theorem 1.
+Lemma 6. Let ε, T > 0. There is C such that for every N ≥ 1 and every φ ∈ L2 (Td ) for which
+{n : φ(n)
+     b    ̸= 0} has diameter at most N
+                                   ∥eit∆ φ∥Lpd ([0,T ]×Td ) ≤ CN ε ∥φ∥.
+                                                                           Λ
+If φ ∈ L2n0 +Λ with Λ primitive, then the same bound holds for e−itH0 φ.
+                                                                                              P
+                                                                    b 1 ) ̸= 0 and ψ =
+Proof. This is the usual argument with the Galilean invariance. Let φ(n                          k φ(n
+                                                                                                   b 1+
+k)ek . Since |n1 + k|2 = |n1 |2 + 2n1 · k + |k|2 , we have
+                                                        2
+                             (eit∆ φ)(x) = ein1 ·x−it|n1 | (eit∆ ψ)(x − 2tn1 ).
+So eit∆ φ and eit∆ ψ have the same norm in Lpd (Td ) for every t. We apply (2.5) to ψ; note that
+eit∆ ψ is 2π-periodic in t. The last statement follows from (2.2) with V = 0.                 □
+2.5. Functions of H.
+Lemma 7. Let φ ∈ Cc∞ (R). There is C = C(φ, B, b, d) such that for all primitive Λ, all real V
+with ∥V ∥L∞ ≤ B and all h ∈ (0, 1]
+(2.6)                 φ(h2 HVΛ ) − φ(h2 H0Λ ) ≤ Ch2 ,         [φ(h2 HVΛ ), b] ≤ Ch.
+                                                                       2 Λ       2 Λ
+Proof. Write φ(λ) = φ̌(τ )eiτ λ dτ . By Duhamel’s formula ∥eiτ h HV − eiτ h H0 ∥ ≤ |τ |h2 B. This
+                       R
+gives the first bound, because τ φ̌(τ ) is integrable. So it is enough to prove the second bound for
+V = 0, that is, for the multiplier m(n) = φ(h2 |PΛ n|2 ). The commutator of this multiplier with ek
+maps en to (m(n + k) − m(n))en+k . Its norm is at most |k| supξ |∇ξ φ(h2 |PΛ ξ|2 )| ≤ C|k|h. Multiply
+by |bb(k)| and sum over k.                                                                         □
+   Cut-offs. Fix a smooth nondecreasing function θ : R → [0, π2 ] with θ = 0 on (−∞, 54 ] and θ = π2
+                                                                                           5
+on [4, ∞). Let χ0 (λ) = cos θ(λ) and χ(λ) = cos θ(λ) sin θ(4λ). Then χ is supported in [ 16  , 4], and
+     2         2          2
+χ(λ) = χ0 (λ) − χ0 (4λ) ; to see this, consider λ ≤ 1 and λ ≥ 1 separately. The sum telescopes,
+and we get
+                                  X
+(2.7)               χ0 (4−K λ)2 +    χ(4−k λ)2 = 1     (λ ∈ R, K = 0, 1, 2, . . . ).
+                                  k>K
+
+Fix χ   e0 ∈ Cc∞ (R) with χ
+     e, χ                            5
+                          e = 1 on [ 16            e ⊂ [ 41 , 9], χ
+                                        , 4], supp χ                                         e0 ⊂ [−2, 9].
+                                                                  e0 = 1 on [−1, 4] and supp χ
+If 4 ≥ B ≥ ∥V ∥L , then the spectrum of 4 HV is contained in [−1, ∞). So χ0 (4−K HVΛ ) =
+    K                 ∞
+                                                  −K   Λ
+
+    e0 )(4−K HVΛ ), and Lemma 7 applies to this operator with h = 2−K .
+(χ0 χ
+2.6. Replacing V by VM .
+Lemma 8. Let ε, B, T > 0. There is C, depending only on d, s, ε, B, T and the fixed cut-offs, such
+that the following holds. Let Λ be primitive, n0 ∈ Zd , V ∈ VB (Λ), N, M ≥ 1, ζ ∈ {e  e0 }, and let
+                                                                                   χ, χ
+u0 ∈ L2n0 +Λ satisfy u0 = ζ(N −2 HVΛ )u0 . Let Z = {n ∈ n0 + Λ : N −2 |PΛ n|2 ∈ supp ζ}. Then for
+0≤t≤T
+                                                   Λ
+(2.8)                              (1 − ΠZ )e−itHV u0 ≤ CN −2 ∥u0 ∥,
+                              Λ       −itHVΛ                    s
+                         e−itHV u0 − e          u0 ≤ C N ε M − d+2 + N −2 ∥u0 ∥.
+                                                                         
+(2.9)                                       M
+
+
+Proof. Let H = HVΛ , H0 = H0Λ , u(t) = e−itH u0 and v = ΠZ u. Then u(t) = ζ(N −2 H)u(t), while
+(1 − ΠZ )ζ(N −2 H0 ) = 0 on L2n0 +Λ . So (2.8) follows from (2.6) with h = 1/N .
+6                                     CURATED BY PAATA IVANISVILI
+                                                  Rt
+   By Duhamel’s formula v(t) = e−itH0 ΠZ u0 − i 0 e−i(t−τ )H0 ΠZ (V u(τ )) dτ . For n ∈ Z we have
+|PΛ n| ≤ 3N , so by (2.3) the diameter of Z is at most 6N . Lemma 6 and Minkowski’s inequality
+give                                        Z T
+                                                                
+                                   ε
+           ∥v∥Lpd ([0,T ]×Td ) ≤ CN ∥u0 ∥ +     ∥ΠZ (V u(τ ))∥ dτ ≤ CN ε (1 + T B)∥u0 ∥.
+                                        0
+           Λ
+Since H = HVM + (V − VM ), Duhamel’s formula also gives
+                                          Z T                              Z T
+                          −itHVΛ
+               u(t) − e        M   u0 ≤         ∥(V − VM )v(τ )∥ dτ + 2B         ∥u(τ ) − v(τ )∥ dτ.
+                                           0                                0
+By (2.8) the second term is at most CN −2 ∥u0 ∥. Since 21 = d+2 1
+                                                                   + p1d , the first term is by Hölder’s
+inequality at most C∥V − VM ∥Ld+2 ∥v∥Lpd ([0,T ]×Td ) . Now use (2.4) with q = d + 2.                  □
+
+                                    3. Clusters of lattice points
+   For primitive Λ, n0 ∈ Zd and M ≥ 1 let G(n0 + Λ, M ) be the graph with vertex set n0 + Λ
+in which two points n ̸= n′ are joined if and only if |n − n′ | ≤ M and |n|2 − |n′ |2 ≤ M d . Its
+connected components are called clusters. The following lemma is of a well-known type; compare
+[BZ25, Lemmas 3.3 and 3.4], [BM19, Proposition 2.5] and the work of Bourgain that is cited there.
+We include a proof.
+Lemma 9. There are ad ≥ 1 and md ≥ 2, depending only on d, such that for all primitive Λ, all
+n0 , all M ≥ md and every cluster Ω of G(n0 + Λ, M ) the following holds. Let EΩ be the real span
+of {n − n′ : n, n′ ∈ Ω} and ΛΩ = EΩ ∩ Zd . Then ΛΩ is primitive, ΛΩ ⊂ Λ, and for every n ∈ Ω
+we have Ω ⊂ n + ΛΩ and |PΛΩ n| ≤ M ad . In particular, if |PΛ n| > M ad for some n ∈ Ω, then
+rk ΛΩ < rk Λ.
+Proof. Linear algebra. Let w1 , . . . , we ∈ Zd be linearly independent with span F and |wi | ≤ R,
+R ≥ 1. Let n ∈ Rd with |n · wi | ≤ R′ for all i. Then
+(3.1)                                |PF n| ≤ Cd Rd−1 R′ ,       Cd ≥ 1,
+where PF is the orthogonal projection onto F . Indeed, let G = (wi · wj ) and y = (n · wi )i . Then
+|PF n|2 = y T G−1 y. Since det G is a positive integer, the entries of G−1 have modulus at most
+(e − 1)! R2(e−1) .
+   Paths. Let q0 , . . . , qL be a path in the graph with distinct vertices. For i ̸= j we have |qi − qj | ≤
+|i − j|M and |qi |2 − |qj |2 ≤ |i − j|M d , and so
+(3.2)                2|qj · (qi − qj )| = |qi |2 − |qj |2 − |qi − qj |2 ≤ 2|i − j|2 M d+2 .
+Let κ = d(2d + 1) + 1, J0 = 1 and Jk = ⌈(Jk−1 M )κ ⌉ for 1 ≤ k ≤ d. Let md = (3Cd )d and
+M ≥ md . We claim that L < Jd . Suppose that L ≥ Jd . For a set I of consecutive indices let
+F (I) = span{qi − qj : i, j ∈ I}. We construct sets Id ⊃ Id−1 ⊃ · · · ⊃ I0 of consecutive indices with
+#Ik = Jk + 1 and dim F (Ik ) ≤ k. For k = 0 this is absurd, since I0 has two elements and the
+vertices are distinct.
+    We start with any Id . Let Ik be given, k ≥ 1, and suppose that dim F (I ′ ) ≥ k for every set
+I ⊂ Ik of Jk−1 + 1 consecutive indices. Then F (I ′ ) = F (Ik ) =: F and dim F = k for all these I ′ .
+  ′
+
+Let j ∈ Ik , and choose such a set I ′ that contains j. The vectors qi − qj , i ∈ I ′ , span F . Their
+length is at most Jk−1 M , and by (3.2) their inner products with qj are at most Jk−1         2 M d+2 . By
+
+(3.1)
+           |PF qj | ≤ Cd (Jk−1 M )d−1 Jk−1
+                                       2
+                                           M d+2 ≤ ρ := Cd (Jk−1 M )2d+1         for every j ∈ Ik .
+For i ̸= j in Ik we have |PF qi − PF qj | = |qi − qj | ≥ 1, since qi − qj ∈ F . So a ball of radius ρ in the
+k-dimensional space F contains Jk + 1 points with mutual distances at least 1. Hence
+                Jk + 1 ≤ (1 + 2ρ)k ≤ (3ρ)d = (3Cd )d (Jk−1 M )κ−1 ≤ (Jk−1 M )κ ≤ Jk ,
+                            OBSERVABILITY FOR ROUGH BOUNDED POTENTIALS                                   7
+
+a contradiction. So some I ′ has dim F (I ′ ) ≤ k − 1, and we take it as Ik−1 . This proves the claim.
+Since M ≥ 2, we have Jk ≤ (Jk−1 M )κ+1 , and so Jd ≤ M c with c = c(d).
+   End of the proof. Let n ̸= n′ be in Ω. A shortest path from n to n′ has distinct vertices, so
+its length is less than M c . Hence |n′ − n| ≤ M c+1 , and |n · (n′ − n)| ≤ M 2c+d+2 by (3.2). For
+fixed n the vectors n′ − n, n′ ∈ Ω, span EΩ . By (3.1) |PEΩ n| ≤ Cd M (c+1)(d−1)+2c+d+2 ≤ M ad with
+ad = (c + 1)(d − 1) + 2c + d + 3. Since EΩ is spanned by integer vectors, span ΛΩ = EΩ and ΛΩ
+is primitive. Since EΩ ⊂ span Λ and Λ is primitive, ΛΩ ⊂ Λ. If the ranks are equal, then ΛΩ = Λ,
+and |PΛ n| ≤ M ad for all n ∈ Ω.                                                                    □
+   A trigonometric polynomial of degree at most M does not couple different clusters, up to an
+error that is small for large M . This is a normal form argument.
+Lemma 10. Let Λ be primitive, n0 ∈ Zd , M ≥ 1 and T, B > 0. Let W be a real trigonometric
+polynomial with ∥W ∥L∞ ≤ B and W     c (k) = 0 unless k ∈ Λ and |k| ≤ M . Let Ω run through the
+                                                                                              Λ
+clusters of G(n0 + Λ, M ), and let D = Ω ΠΩ W ΠΩ on L2n0 +Λ . Let f ∈ L2n0 +Λ , F (t) = e−it(H0 +D) f
+                                       P
+and FΩ = ΠΩ F . Then
+                       Λ
+(3.3)           e−it(H0 +W ) f − F (t) ≤ (2 + 2T B) 3d/2 B M −d/2 ∥f ∥      (0 ≤ t ≤ T ),
+                 Z T             X   Z T
+(3.4)                ∥bF ∥2 dt −         ∥bFΩ ∥2 dt ≤ (2 + 2T B + T ) ∥b2 ∥∗ M −1 ∥f ∥2 .
+                   0                Ω   0
+
+Proof. Let H0 = H0Λ . We have ∥D∥ ≤ B, since D is a compression of W to orthogonal blocks. If
+n and n′ are in different clusters and |n − n′ | ≤ M , then |n|2 − |n′ |2 > M d . For these pairs let
+                                                       c (n − n′ )
+                                                       W
+                                             Snn′ =                  ,
+                                                       |n|2 − |n′ |2
+and let Snn′ = 0 for all other pairs. By (2.1) and the inequality of Cauchy and Schwarz ∥S∥ ≤
+M −d |k|≤M |W     c (k)| ≤ M −d (3M )d/2 B. By (2.3) we have [H0 , S] = W − D. (By (2.1) the operator
+      P
+
+(1 + H0 )S(1 + H0 )−1 is bounded, so S preserves the domain of H0 .)
+   Let f be in the domain of H0 and w(t) = e−it(H0 +W ) f . Then
+                                   it(H0 +D)
+                              d
+                                                 = −ieit(H0 +D) (W − D)w,
+                                               
+                              dt  e          w
+                                 it(H0 +D)
+                            d
+                                           Sw = ieit(H0 +D) [H0 , S] + DS − SW w.
+                                                                               
+                            dt e
+                d
+                   eit(H0 +D) (1 + S)w = ieit(H0 +D) (DS − SW )w. By integration we get the bound
+                                          
+The sum is dt
+∥eit(H0 +D) w(t) − f ∥ ≤ (2 +P     2tB)∥S∥∥f ∥. This is (3.3), and by density it holds for all f .
+   Since b is real, ∥bF ∥2 − Ω ∥bFΩ ∥2 = ⟨OF, F ⟩, where the operator O on L2n0 +Λ has the matrix
+entries bb2 (n − n′ ) if n and n′ are in different clusters, and 0 otherwise. Let O = O′ + O′′ , where O′′
+contains the entries with |n − n′ | > M . By (2.1) ∥O′′ ∥ ≤ M −1 ∥b2 ∥∗ . As before, O′ = [H0 , S ′ ] with
+∥S ′ ∥ ≤ M −d ∥b2 ∥∗ ≤ M −1 ∥b2 ∥∗ . For f in the domain of H0 we have
+                    d    ′                     ′             ′                ′
+                    dt ⟨S F, F ⟩ = i⟨[H0 + D, S ]F, F ⟩ = i⟨O F, F ⟩ + i⟨[D, S ]F, F ⟩,
+         RT  ′
+and so   0 ⟨O F, F ⟩ dt    ≤ (2 + 2T B)∥S ′ ∥∥f ∥2 . This proves (3.4).                                 □
+
+                                            4. High frequencies
+Proposition 11. Let 1 ≤ r ≤ d and T, B > 0, and suppose that Or′ (T, B) is true for all r′ < r.
+Then there are N0 ≥ 1 and C1 such that
+                                           Z T
+                                                      Λ    2
+                               ∥u0 ∥2 ≤ C1     b e−itHV u0 dt
+                                                       0
+for all primitive Λ of rank r, all n0       ∈ Zd , V   ∈ VB (Λ), N ≥ N0 and all u0 ∈ L2n0 +Λ with u0 =
+e(N −2 HVΛ )u0 .
+χ
+8                                          CURATED BY PAATA IVANISVILI
+
+Proof. Let C0 be the largest of the constants in Or′ (T, B), r′ < r. In this proof C denotes constants
+that depend only on d, s, b, T, B, C0 . Let
+                                    1                              δs
+                              δ=       ,    M = N δ,        ε=           ,
+                                   2ad                          2(d + 2)
+and let N > 4 be so large that M ≥ md . Let W = VM . Let Ω run through the clusters of
+                                                          Λ                                Λ
+G(n0 + Λ, M ), let D be as in Lemma 10, F (t) = e−it(H0 +D) u0 and FΩ = ΠΩ F = e−it(H0 +D) ΠΩ u0 .
+By (2.9) and (3.3)
+                           Λ
+                sup e−itHV u0 − F (t) ≤ η∥u0 ∥,        η := C N −ε + N −2 + N −δd/2 .
+                                                                                      
+(4.1)
+               0≤t≤T
+
+Let Z be the set in Lemma 8 for ζ = χ  e. So N/2 ≤ |PΛ n| ≤ 3N for n ∈ Z.
+   One cluster. Let Ω be a cluster that contains a point nΩ ∈ Z. Since |PΛ nΩ | ≥ N/2 > N 1/2 =
+M ad , Lemma 9 gives rk ΛΩ ≤ r − 1. Let W Ω = ⟨W ⟩ΛΩ . By Lemma 4(b) W Ω ∈ VB (ΛΩ ). Since
+ΠΩ u0 ∈ L2nΩ +ΛΩ , the induction hypothesis for ΛΩ and (2.2) give
+                                           Z T
+                                                        Λ   Ω        2
+(4.2)                               2
+                            ∥ΠΩ u0 ∥ ≤ C0       b e−it(H0 +W ) ΠΩ u0 dt.
+                                                      0
+Now we apply (3.3) to the lattice ΛΩ , the coset nΩ + ΛΩ and the potential W Ω . The graph
+G(nΩ + ΛΩ , M ) is the restriction of G(n0 + Λ, M ) to a set of vertices that contains Ω. So Ω is one
+of its clusters. Moreover ΠΩ W Ω ΠΩ = ΠΩ W ΠΩ , because n − n′ ∈ ΛΩ for n, n′ ∈ Ω. On L2nΩ +ΛΩ the
+operators H0Λ and H0ΛΩ differ by a constant, which changes both evolutions in (3.3) by the same
+phase. Hence, with a larger C in (4.1),
+                               Λ      Ω
+                     e−it(H0 +W ) ΠΩ u0 − FΩ (t) ≤ η∥ΠΩ u0 ∥       (0 ≤ t ≤ T ).
+                                    T
+With (4.2) we get ∥ΠΩ u0 ∥2 ≤ 2C0 0 ∥bFΩ ∥2 dt + Cη 2 ∥ΠΩ u0 ∥2 .
+                                  R
+
+  Sum over the clusters. We have ∥u0 ∥2 = Ω ∥ΠΩ u0 ∥2 . By (2.8) with t = 0, the clusters that do
+                                           P
+not meet Z contribute at most CN −4 ∥u0 ∥2 . With (3.4) and (4.1) we get
+                               XZ T
+                      2
+                 ∥u0 ∥ ≤ 2C0          ∥bFΩ ∥2 dt + C(η 2 + N −4 )∥u0 ∥2
+                                     Ω      0
+                                     Z T
+                                                     Λ       2
+                             ≤ 4C0          b e−itHV u0          dt + C(η 2 + N −4 + M −1 )∥u0 ∥2 .
+                                      0
+The last bracket tends to 0 as N → ∞, uniformly in Λ, n0 , V, u0 . For N ≥ N0 the last term is at
+most 12 ∥u0 ∥2 , and the proposition holds with C1 = 8C0 .                                     □
+
+                       5. Gluing the frequencies, and invisible solutions
+Lemma 12. There is C2 = C2 (d, b, T, B) such that the following holds. Let Λ be primitive, let
+V be real with ∥V ∥L∞ ≤ B, and let H = HVΛ . Let K ≥ 0 be an integer with 4K ≥ B, and put
+ΘK = χ0 (4−K H) and Θk = χ(4−k H) for k > K. Then for all u0 ∈ L2 (Td )
+                                            X
+(5.1)                              ∥u0 ∥2 =    ∥Θk u0 ∥2 ,
+                                                             k≥K
+                  XZ T                          2
+                                                             Z T
+                                                                                  2
+                                −itH
+(5.2)                         be       Θk u0        dt ≤ 2           b e−itH u0       dt + C2 4−K ∥u0 ∥2 .
+                  k≥K    0                                       0
+
+Proof. The first formula follows from (2.7). Let u(t) = e−itH u0 . Then b e−itH Θk u0 = Θk (bu) +
+                                                                                 RT P
+[b, Θk ]u, and ∥[b, Θk ]∥ ≤ C2−k by (2.6). So the left side of (5.2) is at most 2 0             2
+                                                                                     k ∥Θk (bu)∥ dt +
+2T C 2 k≥K 4−k ∥u0 ∥2 . Apply (5.1) to bu(t).
+        P
+                                                                                                    □
+    The next lemma is classical, see [BZ25, Appendix A] for its history. We include a proof.
+                          OBSERVABILITY FOR ROUGH BOUNDED POTENTIALS                                       9
+
+Lemma 13. Let ϕ ∈ H 2 (Td ), |∆ϕ| ≤ c0 |ϕ| almost everywhere, and ϕ = 0 almost everywhere on a
+non-empty open set. Then ϕ = 0.
+Proof. A Carleman estimate. Let ρ > 0 and R = {x ∈ Rd : ρ/2 < |x| < 4ρ}. There are c, τ0 > 0
+such that
+                                Z                   Z
+                              3     2τ /|x|
+(5.3)                      cτ     e         |w| dx ≤ e2τ /|x| |∆w|2 dx
+                                               2
+
+
+for all τ ≥ τ0 and all w ∈ H 2 (Rd ) with compact support in R. By density we may assume that
+w ∈ Cc∞ (R). Let ψ = |x|−1 , g = |x|−3 and v = eτ ψ w; indices denote derivatives, and we sum over
+repeated indices. Then ψij = 3xi xj |x|−5 − δij |x|−3 , so ψij ξj ξ¯i ≥ −g|ξ|2 . Moreover ψij ψi ψj = 2|x|−7
+and |∇ψ|2 = |x|−4 . We have eτ ψ ∆w = Sv + Av with the symmetric operator S = ∆ + τ 2 |∇ψ|2 and
+the antisymmetric operator A = −2τ ∇ψ · ∇ − τ ∆ψ. So ∥eτ ψ ∆w∥2 = ∥Sv∥2 + ∥Av∥2 + ⟨[S, A]v, v⟩,
+and
+                                        Z              Z                   Z
+                  ⟨[S, A]v, v⟩ = 4τ ψij vj v̄i − τ (∆2 ψ)|v|2 + 4τ 3 ψij ψi ψj |v|2
+                                           Z             Z
+                               ≥ −4τ g|∇v|2 + 8τ 3 |x|−7 |v|2 − Cτ ∥v∥2 .
+
+Integration by parts gives g|∇v|2 = − Re⟨Sv, gv⟩ + 12 (∆g)|v|2 + τ 2 |x|−7 |v|2 . Hence
+                            R                                R                   R
+                      Z                                                         Z
+                                2               2    2   2
+                 −4τ g|∇v| ≥ −∥Sv∥ − 4τ ∥gv∥ − Cτ ∥v∥ − 4τ             2     3
+                                                                                   |x|−7 |v|2 .
+
+Altogether ∥eτ ψ ∆w∥2 ≥ 4τ 3 |x|−7 |v|2 − Cτ 2 ∥v∥2 for τ ≥ 1, with C = C(d, ρ). This proves (5.3).
+                               R
+
+   Conclusion. We regard ϕ as a periodic function on Rd . Let X be the largest open set on which
+ϕ = 0 almost everywhere. Suppose that X ̸= Rd . Choose x0 ∈ X, and let ρ ∈ (0, ∞) be its
+distance to Rd \ X; we may assume that x0 = 0. Let ζ ∈ Cc∞ ({|x| < 3ρ}) with ζ = 1 for |x| ≤ 2ρ,
+and w = ζϕ. The support of w is contained in {ρ ≤ |x| ≤ 3ρ}, and |∆w| ≤ c0 |w| + f , where
+f = |2∇ζ · ∇ϕ + ϕ∆ζ| is in L2 and vanishes for |x| < 2ρ. If cτ 3 ≥ 4c20 , then (5.3) gives
+                             Z                        Z
+                        c 3        2τ /|x|
+                          τ      e         |w| dx ≤ 2 e2τ /|x| f 2 dx ≤ 2eτ /ρ ∥f ∥2L2 .
+                                              2
+                        2
+For |x| ≤ 32 ρ we have e2τ /|x| ≥ e4τ /(3ρ) . We let τ → ∞ and obtain ϕ = 0 almost everywhere on
+{|x| < 23 ρ}. This contradicts the choice of ρ.                                                □
+Lemma 14. Let 1 ≤ r ≤ d and B > 0, and suppose that Or′ (T ′ , B) is true for all r′ < r and all
+T ′ > 0. Let Λ be primitive of rank r, n0 ∈ Zd , V ∈ VB (Λ), H = HVΛ and T > 0. If u ∈ L2n0 +Λ and
+b e−itH u = 0 for almost all t ∈ (0, T ), then u = 0.
+Proof. For T ′ > 0 let NT ′ be the space of all u ∈ L2n0 +Λ with b e−itH u = 0 for all t ∈ [0, T ′ ]. By
+continuity we have to show that NT = 0. The spaces NT ′ decrease when T ′ increases.
+    NT ′ has finite dimension. Take N0 , C1 and C2 from Proposition 11 and Lemma 12 for the time
+T ′ , and K with 4K ≥ B, 2K ≥ N0 and C1 C2 4−K ≤ 12 . For k > K we have Θk u = χ        e(4−k H)Θk u,
+so Proposition 11 applies to Θk u with N = 2k . For u ∈ NT ′ we get from (5.1), Proposition 11 and
+(5.2) that ∥u∥2 ≤ ∥ΘK u∥2 + C1 C2 4−K ∥u∥2 . So ΘK = χ0 (4−K H) is injective on NT ′ . By (2.3) only
+finitely many n ∈ n0 + Λ satisfy |PΛ n| ≤ R, for every R. So H0Λ has compact resolvent on L2n0 +Λ ,
+and so has its bounded perturbation H. Hence ΘK has finite rank on L2n0 +Λ .
+    Invariance. The function T ′ 7→ dim NT ′ is nonincreasing, and its values are nonnegative integers.
+So there are 0 < T1 < T2 < T with NT1 = NT2 =: N . For u ∈ N and 0 ≤ σ ≤ T2 − T1 we have
+e−iσH u ∈ NT2 −σ ⊂ NT1 = N . By iteration e−iσH N ⊂ N for all σ ≥ 0. A continuous semigroup on
+a finite dimensional space is differentiable. So N is contained in the domain of H, and HN ⊂ N .
+    End of the proof. If N ≠ 0, then H has an eigenvector ϕ ∈ N , Hϕ = λϕ. We have bϕ = 0, so
+ϕ = 0 almost everywhere on the non-empty open set {b ̸= 0}. On L2n0 +Λ the operators −∆ and H0Λ
+10                                     CURATED BY PAATA IVANISVILI
+
+differ by a constant c. So −∆ϕ = (λ + c − V )ϕ, hence ϕ ∈ H 2 (Td ) and |∆ϕ| ≤ c0 |ϕ|. Lemma 13
+gives ϕ = 0, a contradiction. So N = 0, and NT ⊂ NT1 = 0.                                    □
+
+                                         6. Proof of Theorem 1
+   It remains to prove (IND). Let 1 ≤ r ≤ d, let Or′ (T ′ , B ′ ) be true for all r′ < r and all T ′ , B ′ > 0,
+and suppose that Or (T, B) is false for some T, B > 0. Then there are primitive Λj of rank r,
+nj ∈ Zd , Vj ∈ VB (Λj ) and uj ∈ L2nj +Λj with
+                                       Z T
+                                                       2                          Λ
+(6.1)                  ∥uj ∥ = 1,          b e−itHj uj dt → 0,          Hj := HVjj .
+                                          0
+Let N0 , C1 and C2 be the constants of Proposition 11 and Lemma 12 for T and B.
+                                              (ℓ)
+6.1. A subsequence. For ℓ ∈ N let Λj be the intersection of Zd with the span of {k ∈ Λj : |k| ≤
+ℓ}. It is a primitive subgroup of Λj , and for fixed ℓ there are only finitely many possibilities for it.
+                                                                                             (ℓ)
+By a diagonal argument we can pass to a subsequence such that for every ℓ the group Λj =: Λ(ℓ)
+does not depend on j for j ≥ j(ℓ). The groups Λ(1) ⊂ Λ(2) ⊂ . . . are primitive of rank at most r.
+So there are ℓ0 and Λ′ with Λ(ℓ) = Λ′ for all ℓ ≥ ℓ0 , and Λ′ ⊂ Λj for large j. There are two cases.
+   Case 1: rk Λ′ < r. Then ℓj := min{|k| : k ∈ Λj \ Λ′ } → ∞, because ℓj > ℓ if ℓ ≥ ℓ0 and j ≥ j(ℓ).
+   Case 2: rk Λ′ = r. Then Λj = Λ′ for all large j.
+6.2. Case 1 is impossible. Let Kj be the largest integer with Nj := 2Kj ≤ ℓj . For large j we
+have 4Kj ≥ B and Nj ≥ N0 . Let Θk , k ≥ Kj , be as in Lemma 12 for H = Hj and K = Kj .
+   Low frequencies. Let fj = ΘKj uj . Then fj = χ e0 (Nj−2 Hj )fj . Let Wj be the function VM for
+                                                    Λj
+V = Vj and M = ℓj , and let Fj (t) = e−it(H0 +Wj ) fj . By (2.9) with ε = 2(d+2)
+                                                                              s
+                                                                                  , N = Nj ≤ ℓj and
+M = ℓj
+                                                                − s
+             sup ∥e−itHj fj − Fj (t)∥ ≤ ηj ∥fj ∥,       ηj = C ℓj 2(d+2) + Nj−2 → 0.
+                                                                                
+                 0≤t≤T
+   cj (k) ̸= 0, then k ∈ Λj and |k| < ℓj , and so k ∈ Λ′ . Hence Wj ∈ VB (Λ′ ). We decompose nj + Λj
+If W
+                                                              Λj
+into cosets m + Λ′ and put Fj,m = Πm+Λ′ Fj = e−it(H0 +Wj ) Πm+Λ′ fj . By the induction hypothesis
+                                                                                   RT
+for Λ′ , with a constant C ′ , and by (2.2) we have ∥Πm+Λ′ fj ∥2 ≤ C ′ 0 ∥bFj,m ∥2 dt. The difference
+∥bFj ∥2 − m ∥bFj,m ∥2 is the quadratic form at Fj of an operator with matrix entries bb2 (n − n′ ),
+           P
+
+where n − n′ ∈ Λj \ Λ′ and hence |n − n′ | ≥ ℓj . By (2.1) its norm is at most ℓ−1                   2
+                                                                                              j ∥b ∥∗ . Therefore
+
+                                                   C ′ T ∥b2 ∥∗
+                                Z T
+                       2      ′
+                  ∥fj ∥ ≤ C          ∥bFj ∥2 dt +               ∥fj ∥2
+                                 0                      ℓ j
+                                 Z T                                              ∥b2 ∥∗ 
+                         ≤ 2C ′       ∥b e−itHj fj ∥2 dt + C ′ T 2∥b∥2L∞ ηj2 +              ∥fj ∥2 ,
+                                   0                                                 ℓ j
+                                           RT
+and for large j this gives ∥fj ∥ ≤ 4C ′ 0 ∥b e−itHj fj ∥2 dt.
+                                  2
+                                                                 RT
+   All frequencies. For k > Kj we have ∥Θk uj ∥2 ≤ C1 0 ∥b e−itHj Θk uj ∥2 dt by Proposition 11 with
+N = 2k . By (5.1), (5.2) and (6.1) we get the contradiction
+                   X                                     Z T                                   
+                                                ′
+              1=                 2
+                        ∥Θk uj ∥ ≤ max(4C , C1 ) 2              ∥b e−itHj uj ∥2 dt + C2 4−Kj → 0.
+                   k≥Kj                                   0
+
+6.3. Case 2 is impossible. We omit finitely many j and write Λ = Λ′ . So Λj = Λ for all j.
+Reduction to one coset (compare [BZ25, Lemmas 3.1 and 3.2]). The elements of PΛ Zd have integer
+inner products with all elements of Λ. So PΛ Zd is a discrete subgroup of span Λ. It contains Λ,
+and therefore PΛ Zd /Λ is finite. We pass to a subsequence and change the representatives nj of the
+                           OBSERVABILITY FOR ROUGH BOUNDED POTENTIALS                                      11
+
+cosets nj + Λ such that PΛ nj = PΛ n1 for all j. Let mj = n1 − nj , so PΛ mj = 0. Multiplication by
+emj is unitary, maps L2nj +Λ onto L2n1 +Λ , and commutes with H0Λ , Vj and b. So we may replace uj
+by emj uj and assume that uj ∈ L2n1 +Λ for all j.
+   Limits. We pass to a subsequence such that uj ⇀ u weakly in L2n1 +Λ and, by Lemma 4(d),
+Vj → V ∈ VB (Λ) almost everywhere. Let H = HVΛ . For ϕ ∈ L2 (Td ) and t ∈ [0, T ] Duhamel’s
+formula and dominated convergence give
+                                               Z T
+                          ∥eitHj ϕ − eitH ϕ∥ ≤     ∥(Vj − V )eiσH ϕ∥ dσ → 0.
+                                                  0
+So ⟨e−itHj uj , ϕ⟩ = ⟨uj , eitHj ϕ⟩ → ⟨u, eitH ϕ⟩, that is, e−itHj uj ⇀ e−itH u weakly for every t ∈ [0, T ].
+                                                          RT                             RT
+By weak lower semicontinuity and Fatou’s lemma 0 ∥b e−itH u∥2 dt ≤ lim inf j 0 ∥b e−itHj uj ∥2 dt =
+0. Lemma 14 gives u = 0.
+   Contradiction. Let K be an integer with 4K ≥ B and 2K ≥ N0 . As in Case 1, (5.1), Proposi-
+tion 11 for k > K and (5.2) give
+                                                          Z T                              
+                 1 = ∥uj ∥2 ≤ ∥χ0 (4−K Hj )uj ∥2 + C1 2         ∥b e−itHj uj ∥2 dt + C2 4−K .
+                                                       0
+               −K                 −K    Λ
+By (2.6) ∥χ0 (4 Hj )uj ∥ ≤ ∥χ0 (4 H0 )uj ∥ + C4    −K   with C independent of j and K. For fixed
+K the operator χ0 (4−K H0Λ ) has finite rank on L2n1 +Λ , and uj ⇀ 0. So ∥χ0 (4−K H0Λ )uj ∥ → 0 as
+j → ∞. Hence 1 ≤ C 2 4−2K + C1 C2 4−K for every such K. This is false for large K.
+  Both cases are impossible. This proves (IND), Theorem 5 and Theorem 1.                                   □
+
+                                       7. Proof of Theorem 2
+    Construction. Let P1 < P2 < . . . be positive integers and ρi = 2π/Pi . Let Mi be a prime with
+2Pi < M   i < 2
+                   Pi +1 , and suppose that M > d. In stage i we divide Td into the P d cubes of side
+                                                1                                        i
+ρi , and each of these cubes into Mid cells of side ρi /Mi with indices c ∈ {0, . . . , Mi − 1}d . For
+(a, b) ∈ {0, . . . , Mi − 1}2 we remove from each cube the open ball (the hole) of radius ri = ρi /(4Mi )
+whose centre is the centre of the cell with index
+                                                                               
+                            c(a, b) = a, b, a + b, a + 2b, . . . , a + (d − 2)b mod Mi .
+Let H be the union of all holes of all stages, and E = Td \ H. We use two facts.
+   (F1) For j < k the map (a, b) 7→ (cj , ck ) is a bijection of (Z/Mi )2 . The determinants of the pairs
+of linear forms among a, b, a + mb (1 ≤ m ≤ d − 2) are 1, m, −1 and m′ − m. They are not 0
+modulo the prime Mi > d.
+   (F2) For every j the map (a, b) 7→ cj takes every value exactly Mi times.
+   Size and smoothness. The measure of H is at most C i Pid Mi2 rid ≤ C i Mi2−d , which is less
+                                                               P                 P
+
+than |Td | if P1 is large. So E is closed  P and |E| > 0. For a ball Q of radius r ≤ 1 we have
+             d−s
+[1Q ]s ≤ Cs r , and |1H (x) − 1H (y)| ≤ Q |1Q (x) − 1Q (y)| with the sum over all holes. Hence for
+0<s<1                                    X                       X
+                    [1E ]s = [1H ]s ≤ Cs      Pid Mi2 rid−s ≤ Cs    Pis Mi2−d+s < ∞,
+                                           i                      i
+because d ≥ 3 and Mi > 2Pi . In the same way the perimeter of E is at most C i Pi Mi3−d , which
+                                                                                         P
+is finite for d ≥ 4.
+   1E is not in A. Let z = (z0 , . . . , zd ) = (t, x1 , . . . , xd ), and let α run through the subsets of
+{0, . . . , d} with two elements. Suppose that 1E is almost everywhere equal to an element of A.
+Then there is a finite sum                    X            Y
+                                     g(z) =       Ri (z)         fi,α (zα )
+                                               i≤m        α
+with locally Riemann integrable Ri and bounded measurable fi,α such that |1E − g| < 81 almost
+everywhere. Choose z 0 = (t0 , x0 ) such that x0 ∈ E, |1 − g(z 0 )| < 81 , all Ri are continuous at z 0 , and
+12                                     CURATED BY PAATA IVANISVILI
+
+every fi,α is approximately continuous at zα0 . Almost every point of R × E has these properties. Let
+η > 0 be so small that |g(z) − g(z 0 )| < 18 whenever |Ri (z) − Ri (z 0 )| ≤ η and |fi,α (zα ) − fi,α (zα0 )| ≤ η
+for all i and α. Let Gα be the set of all zα with |fi,α (zα ) − fi,α (zα0 )| > η for some i. It has density
+0 at zα0 . Let ρ > 0 be small. For almost all z with |z − z 0 |∞ < 2ρ and zα ∈      / Gα for all α we have
+                3
+|1E (x) − 1| < 8 , that is, x ∈ E. So, up to null sets,
+                                                                 [
+(7.1)                  {z = (t, x) : |z − z 0 |∞ < 2ρ, x ∈ H} ⊂ {z : zα ∈ Gα }.
+                                                                      α
+    Take ρ = ρi with large i, and let M = Mi and r = ri . Let Q0 be a closed cube of stage i that
+contains x0 , and I = (t0 − ρ, t0 + ρ). For each of the M 2 holes Q in Q0 the set I × Q is covered as
+in (7.1). So there is α = α(Q) such that {z ∈ I × Q : zα ∈ Gα } has measure at least |I × Q|/A,
+where A = d(d + 1)/2 is the number of the sets α. Some α occurs for at least M 2 /A holes. Let
+πα (z) = zα , and let c > 0 denote constants that depend only on d.
+    Case α = {j, k} ⊂ {1, . . . , d}. The fibres of πα in I × Q have measure at most 2ρ(2r)d−2 . So
+|Gα ∩ πα (I × Q)| ≥ cr2 . By (F1) the projections of different holes lie in different cells of the plane,
+so they are disjoint. Hence the part of Gα in {|zα − zα0 |∞ < 2ρ} has measure at least cM 2 r2 = cρ2 .
+    Case α = {0, j}. The fibres have measure at most (2r)d−1 . So |Gα ∩ (I × πj (Q))| ≥ cρr,
+where πj (x) = xj . By (F2) the holes in question have at least M/A different values of cj , which
+gives disjoint intervals πj (Q). Again the part of Gα in {|zα − zα0 |∞ < 2ρ} has measure at least
+cM ρr = cρ2 .
+    As i → ∞, some α occurs infinitely often. This contradicts the fact that Gα has density 0 at
+zα0 . So 1E is not in A. If 1E = g almost everywhere and g is continuous at almost every point,
+then also 1E = min(|g|, 1) almost everywhere. But min(|g|, 1) is locally Riemann integrable and so
+belongs to A, a contradiction. This proves Theorem 2.                                                        □
+    Remark. The example does not show that the Strichartz estimate is needed. Since c1 +√            c2 − c3 ∈
+{0, Mi }, the holes of stage i are contained in a set {x : x1 + x2 − x3 ∈ Si } with |Si | = 3π/Mi .
+A line k + Z(1, 1, −1, 0, . . . , 0) meets a sphere {|k|2 = m} in at most two points, and this gives
+∥f (x1 + x2 − x3 )eit∆ u0 ∥2L2 ([0,2π]×Td ) ≤ 2∥f ∥2L2 (T) ∥u0 ∥2 . With [BZ25, Theorem 1.10] it follows that
+1E satisfies the hypothesis of the more general criterion [BZ25, Theorem 1.8].
+
+                               8. Proof of Theorem 3 (conditional)
+   In this section T1+d = Tt × Td with Tt = R/2πZ. For β ∈ R let X β be the space of all
+distributions u on T1+d with
+                           X
+                ∥u∥2X β =      ⟨m + |k|2 ⟩2β |b
+                                              u(m, k)|2 < ∞, ⟨a⟩ = (1 + a2 )1/2 .
+                           m∈Z, k∈Zd
+
+The dual space of X β is X −β . We identify functions with multiplication operators. The following
+is a special case of [BZ25, Theorem 2.1].
+        Let V ∈ Lq (Td ) be real, q > 1, q ≥ d/2, and let Ω′ ⊂ (−π, π) × Td be measur-
+        able, |Ω′ | > 0. Extend 1Ω′ periodically in t. Suppose that there are b ∈ ( 21 , 1)
+        and ε > 0 such that (a) V is a limit of continuous functions on T1+d in the
+        norm of operators from X b to X b−1+ε , and (b) 1Ω′ is a limit of continuous non-
+        negative functions   on T1+d in the norm of operators from X b to X −b . Then
+        ∥u0 ∥ ≤ C Ω′ |UV (t)u0 |2 dx dt for all u0 ∈ L2 (Td ).
+              2
+                    RR
+
+Lemma 15. Let b > 21 , 0 ≤ θ ≤ 1, p1 = 1−θ       θ
+                                            2 + pd and ε > 0. There is C such that ∥u∥Lp (T1+d ) ≤
+CN ε ∥u∥X θb for all N ≥ 1 and all u ∈ X θb with u
+                                                 b(m, k) = 0 unless k is in a fixed cube of side N .
+Proof. For θ = 0 this is Plancherel’s theorem. Let θ = 1. We can write u = m∈Z eimt eit∆ gm with
+                                                                             P
+        2b     2        d   2                                    ε             ε
+P                                                       P
+  m ⟨m⟩ ∥gm ∥ = (2π) ∥u∥X b . By Lemma 6 ∥u∥L d ≤         m CN ∥gm ∥ ≤ CN ∥u∥X b , since 2b > 1.
+                                                   p
+                                                              2
+The general case follows by interpolation between weighted ℓ spaces.                               □
+                            OBSERVABILITY FOR ROUGH BOUNDED POTENTIALS                                         13
+
+
+Lemma 16. Let 0 < s < 1, 1 ≤ r < ∞, b > 21 and θ1 , θ2 ∈ [0, 1]. Let p1i = 1−θ         θi
+                                                                                  2 + pd and suppose
+                                                                                   i
+
+
+that p11 + p12 + 1r ≤ 1. Then for all Φ ∈ W s,r (T1+d ) and all trigonometric polynomials u and w
+                             ZZ
+                                 Φ u w dx dt ≤ C∥Φ∥W s,r ∥u∥X θ1 b ∥w∥X θ2 b .
+                    P
+Proof. Let Φ =         j≥0 Φj be a smooth dyadic decomposition, where the frequencies of                  Φ have
+                      j+1                       −js
+                                                                                                     P j
+modulus at most 2 . Then ∥Φj ∥L ≤ C2 ∥Φ∥W . For fixed j we decompose u = ν uν and
+                                         r                  s,r
+
+w = ν wν according to the cubes 2j ν + [0, 2j )d , ν ∈ Zd , of the frequencies k. The integral of
+      P
+Φj uν wν ′ is 0 unless |ν − ν ′ |∞ ≤ 3. By Hölder’s inequality and Lemma 15 with ε = s/4
+ ZZ                                   X
+      Φj u w ≤ C2−js ∥Φ∥W s,r               2js/2 ∥uν ∥X θ1 b ∥wν ′ ∥X θ2 b ≤ C2−js/2 ∥Φ∥W s,r ∥u∥X θ1 b ∥w∥X θ2 b
+                                    |ν−ν ′ |∞ ≤3
+
+by the inequality of Cauchy and Schwarz. Sum over j.                                                           □
+Proof of Theorem 3. The potential. Let r > d+2                   1    2               1    1    1
+                                             2 and θ1 = 1. Since r < d+2 , we have 1− r − pd > pd .
+So the condition in Lemma 16 also holds for some θ2 < 1. We choose b > 21 so close to 12 that
+θ2 b < 1−b, and put ε = 1−b−θ2 b > 0. By Lemma 16 and duality, multiplication by Φ ∈ W s,r (T1+d )
+is bounded from X b to X −θ2 b = X b−1+ε , and its norm is at most C∥Φ∥W s,r . We regard V as a
+function of (t, x) and take Φ = V − V ∗ ρn with smooth mollifiers ρn . Then ∥Φ∥W s,r → 0, and we
+have (a). Moreover V ∈ Lq with q = r > max(1, d2 ).
+   The observation set. It suffices to observe from Ω′ . We may intersect Ω′ with a set {t0 < t <
+t0 + 6}, because products of bounded functions in W σ,1 are in W σ,1 , and we may shift it in time,
+because UV (t + t1 ) = UV (t)UV (t1 ). So we may assume that Ω′ ⊂ (−3, 3) × Td and |Ω′ | > 0. We use
+Lemma 16 with θ1 = θ2 = 1; its condition is true since p2d + 1r < 1. In case (i) 1Ω′ ∈ W σ/r,r (T1+d )
+by (1.2). The mollifications of 1Ω′ are smooth and nonnegative and converge to it in this space. So
+(b) follows from Lemma 16.
+   In case (ii) let gn ≥ 0 be mollifications of 1ω′ , and let cn be continuous functions on Tt with
+0 ≤ cn ≤ 1 and cn → 1J in L1 . Let hn (t, x) = 1J (t)1ω′ (x) − cn (t)gn (x) and Dn = |1ω′ − gn |. Then
+|hn | ≤ |1J − cn | + Dn . For u ∈ X b we have
+       ZZ                                              ZZ
+           |hn ||u|2 dx dt ≤ ∥1J − cn ∥L1 sup∥u(t)∥2 +    Dn |u|2 dx dt ≤ κn ∥u∥2X b ,  κn → 0,
+                                                   t
+                1
+because b >     implies supt ∥u(t)∥ ≤ C∥u∥X b , and because Lemma 16 bounds the last integral
+                2
+by C∥Dn ∥W σ/r,r ∥u∥2X b ≤ C∥1ω′ − gn ∥W σ/r,r ∥u∥2X b . By the inequality of Cauchy and Schwarz
+ RR
+    hn uw ≤ κn ∥u∥X b ∥w∥X b . This proves (b), and [BZ25, Theorem 2.1] applies.              □
+
+                          9. A second proof of the estimate (outline)
+  We outline how one can also obtain (1.1) for the potentials of Theorem 1 from the proof of
+Anantharaman and Macià. We do not use this in the paper. Let V be real and bounded, let ρn be
+smooth mollifiers, and consider the condition
+(9.1)                   sup      (V − V ∗ ρn )eit∆ u0 L2 ([0,2π]×Td ) → 0      (n → ∞).
+                       ∥u0 ∥=1
+
+In the terminology of [BZ25] it says that V ∈ Y0 , and this is the hypothesis on V in [BZ25,
+Theorem 1.8].
+    The condition holds if V ∈ L∞ ∩ W s,1 (Td ). The function u = eit∆ u0 satisfies ∥u∥X b ≤ C∥u0 ∥,
+ and |V − V ∗ ρn |2 ≤ 2∥V ∥∞ |V − V ∗ ρn |. So (9.1) follows from (1.2) and Lemma 16 with θ1 = θ2 = 1
+            d+2                                                     d+1
+Rand r2 > 2 . For d ≥ 23 there is another way. Let p = 2 . By [BGSZ26, formula (8.1)]
+   g|f | dx ≤ C∥g∥W ε,p ∥f ∥ for all eigenfunctions f of ∆ and all g ≥ 0. With Plancherel’s theorem
+14                                       CURATED BY PAATA IVANISVILI
+            R 2π R
+in t we get 0      g|eit∆ u0 |2 dx dt ≤ C∥g∥W ε,p ∥u0 ∥2 . Apply this with ε < s/p to g = |V − V ∗ ρn |2 ;
+the norm of g in W s/p,p is at most 4∥V ∥∞ ∥V − V ∗ ρn ∥W s/p,p → 0.
+   The condition (9.1) implies (1.1). By Duhamel’s formula (9.1) also holds with UV (t) in place
+of eit∆ and with [0, T ] in place of [0, 2π]. Anantharaman and Macià need the continuity of V
+only in order to replace V by smooth functions in the propagation laws for their measures [AM14,
+Lemma 26, Remark 28 and Proposition 29]. Under (9.1) the error of this replacement tends
+to 0 uniformly in the semiclassical parameter, also on the tori span Λ/2πΛ of lower dimension.
+(Functions on these tori have their frequencies in PΛ Zd , not only in Λ. So one first multiplies them
+by eiq·x with suitable q ⊥ Λ, as in Section 6.3.) Hence their Theorem 3 and the induction in their
+Section 7 give (1.1) for data in a high frequency band. The passage to all data follows from [BDL24,
+Theorem 3.8] and Lemma 13. This argument relies on Section 4 of [AM14], where “detailed proofs
+will be omitted”. This is one reason why we chose the other proof.
+
+                                                   Provenance
+   The proofs were generated using Grok Bot using Grok Build. An AI agent first proved the
+estimate of Theorem 1 by the argument of Section 9, written out in detail, and Theorems 2 and 3.
+A second AI agent made a hostile audit. It found gaps in the first version of the argument of
+Section 9, among them the difference between Λ and PΛ Zd , and accepted the repaired version. It
+accepted the proofs of Theorem 2 and, as conditional, of Theorem 3; the proof of case (ii) there was
+shortened later. A third AI agent was given only the statements of the estimate and of Theorem 2
+and found its own proofs. Its proof of the estimate, with the uniform constant, is the proof in
+Sections 2 to 6. We chose it because it is self-contained up to (2.5). Of this proof the second
+agent checked only Lemmas 12, 13 and 14; it also confirmed the uniformity of the constant by a
+different compactness argument. The first agent read the whole proof and found no gap, and an AI
+agent checked every step again when this paper was written. For Theorem 2 the third agent used a
+different set E, which is not described here. We had no access to [Ja90], and of [Bo14] we have seen
+only the abstract; we quote these papers from [AM14, BBZ13, BZ25]. The paper is unrefereed, and
+no human has checked the proofs.
+
+                                                   References
+[AM14] N. Anantharaman and F. Macià, Semiclassical measures for the Schrödinger equation on the torus, J. Eur.
+     Math. Soc. (JEMS) 16 (2014), no. 6, 1253–1288; arXiv:1005.0296. We use the numbering of the journal.
+[BBZ13] J. Bourgain, N. Burq and M. Zworski, Control for Schrödinger operators on 2-tori: rough potentials, J. Eur.
+     Math. Soc. (JEMS) 15 (2013), no. 5, 1597–1628; arXiv:1301.1282. We use the numbering of the arXiv version.
+[BD15] J. Bourgain and C. Demeter, The proof of the l2 decoupling conjecture, Ann. of Math. (2) 182 (2015), no. 1,
+     351–389; arXiv:1403.5335v3. We use the numbering of the arXiv version.
+[BDL24] N. Burq, B. Dehman and J. Le Rousseau, Semi-classical observation suffices for observability: wave and
+     Schrödinger equations, ESAIM Control Optim. Calc. Var. 30 (2024), Paper No. 10; arXiv:2306.00536 (where
+     Theorem 3.8 is Theorem 3.7).
+[BGSZ26] N. Burq, P. Germain, M. Sorella and H. Zhu, Trace and observability inequalities for Laplace eigenfunctions
+     on the torus, Forum Math. Sigma 14 (2026), e47, 1–26; arXiv:2507.16599.
+[BM19] M. Berti and A. Maspero, Long time dynamics of Schrödinger and wave equations on flat tori, J. Differential
+     Equations 267 (2019), no. 2, 1167–1200; arXiv:1811.06714v2. We use the numbering of the arXiv version.
+[Bo14] J. Bourgain, On the control problem for Schrödinger operators on tori, in: Geometric Aspects of Functional
+     Analysis, Lecture Notes in Math. 2116, Springer, 2014, 97–105.
+[BZ12] N. Burq and M. Zworski, Control for Schrödinger operators on tori, Math. Res. Lett. 19 (2012), no. 2,
+     309–324; arXiv:1106.1412.
+[BZ25] N. Burq and H. Zhu, Observability of Schrödinger propagators on tori in rough settings, arXiv:2509.23965v2,
+     22 October 2025. Preprint, not refereed.
+[Ja90] S. Jaffard, Contrôle interne exact des vibrations d’une plaque rectangulaire, Portugal. Math. 47 (1990), no. 4,
+     423–429.
+[LY26] K. Le Balc’h and J. Yu, On the observability of the Schrödinger equation in the torus from open sets,
+     arXiv:2605.02480v1, 4 May 2026, withdrawn on 7 May 2026. Version 3 (16 September 2026) has a new title.
+     Preprint, not refereed.
+
