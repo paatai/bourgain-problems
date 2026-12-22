@@ -973,3 +973,9 @@
   coefficient of the polynomial. Gates: audit and blind reconstruction for Theorems 1, 2 and 3; Corollary 4 and the
   computation of the exceptional energies passed the audit only. P032: one clause of the abstract corrected as the
   auditor asked (finite-dimensional complemented subspaces).
+- 2026-12-22 10:26 PT: P047: final version of the paper installed (27 pages; with the section on functionals carried
+  by a strip and with the statement on the limits of the first step of the method), compared by the auditor (valid, no
+  correction needed). Sheet, status files and target_pages.py changed at the same time. The inequality with the factor
+  n^kappa is now credited to its first source, Bourgain, Trans. Amer. Math. Soc. 286 (1984), Proposition 4.4, and the
+  false explanation in the earlier version is gone. Label unchanged: partial progress, audited, not independently
+  reconstructed. Both questions of Bourgain stay open.
