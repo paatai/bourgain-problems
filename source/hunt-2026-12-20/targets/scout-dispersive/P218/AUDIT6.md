@@ -1,6 +1,6 @@
 # AUDIT6: hostile audit of CONSTRUCTOR6.md (Theorem F, Corollary G: d = 1, every eps != 0)
 
-Auditor: referee agent, 22 December 2026. AI-generated. First version 15:50 UTC.
+Auditor: referee agent, 22 December 2026. AI-generated. First version 15:50 UTC. **FINAL version, 15:54 UTC** (second reading; verdicts unchanged; new: Section 10 on the blind reconstruction `BLIND8.md`).
 Text: `audit6/CONSTRUCTOR6-frozen-1515.md`, sha256 `b599d03f58b0bd4a53ace54ea811814b0b07d89c88a680ba353cf409b1201958` (identical to `CONSTRUCTOR6.md` at 15:21 UTC).
 Used and not audited again: Theorem D of `CONSTRUCTOR4.md` (my report `AUDIT4.md`: valid with minor fixes) and (P4) = Theorem B (iii) of `CONSTRUCTOR2.md` (two audits, no independent reconstruction).
 
@@ -17,8 +17,8 @@ I found no error and no gap. I derived every step again by hand (two passes) and
 
 **The three most serious points**
 
-1. **Everything in Corollary G hangs on (P4).** For small |eps| the bare existence of almost-periodic solutions has a second proof in this project that does not use (P4) (`CONSTRUCTOR5-independent.md`). For arbitrary eps there is no second proof. If (P4) fell, nothing would be left of Corollary G (Section 7). The label must say so.
-2. **The comparison with Liu and Wang is not fair as it stands, and the same mistake is in all texts of the project (my AUDIT4.md included).** We all read the arXiv version of 2022. The published paper (Comm. Math. Phys. 405 (2024) 272) is different: its Theorem 7.1 holds in **every dimension d >= 1** under three conditions on H (localization, Wegner, Minami), "satisfied in arbitrary dimensions at high disorder" (Remark 16 there). So "Liu and Wang, d = 1" is wrong as a description of what is known. Moreover they excite **any** b eigenfunctions with centres near b given separated sites; there is no condition like dominance. (Section 6.)
+1. **All solutions in Corollary G hang on (P4).** For small |eps| the bare existence of almost-periodic solutions has a second proof in this project that does not use (P4) (`CONSTRUCTOR5-independent.md`). For arbitrary eps there is no such second proof: the blind reconstruction (Section 10) confirms Theorem F and the existence of dominant modes, but it takes (P4) as given, too. If (P4) fell, only the statement on dominant modes would be left of Corollary G (Section 7). The label must say so.
+2. **The comparison with Liu and Wang is not fair as it stands, and the same mistake is in all texts of the project (my AUDIT4.md included).** We all read the arXiv version of 2022. The published paper (Comm. Math. Phys. 405 (2024) 272) is different: its Theorem 7.1 holds in **every dimension d >= 1** under three conditions on H (localization, Wegner, Minami), "satisfied in arbitrary dimensions at high disorder" (Remark 16 there). So "Liu and Wang, d = 1" is wrong as a description of what is known. Moreover they excite **any** b eigenfunctions with centres near b given separated sites; there is no condition like dominance. (Section 5.)
 3. **Dominant modes are very rare for large |eps|.** In a test with V uniform on [0,1] the share of 1-dominant modes is 0.9 % for eps = 0.25, 0.014 % for eps = 0.5 and 0.022 % for eps = 1 (Section 4). Corollary G is an existence theorem for special, very sparse initial data. It must not be described as "localization for the nonlinear equation at arbitrary disorder".
 
 ## 1. Claim as stated
@@ -117,7 +117,7 @@ Consequence of no. 35: Theorem F gives nothing for finite sets of dominant modes
 - *Energies that depend on V.* The statements "almost surely for fixed E" are never used at an eigenvalue: they are first integrated over E (Step 5), and spectral averaging transfers "small Lebesgue measure" to "small spectral measure" (Step 6). This is the critical point of the lemma, and it is right.
 - *Dependence of c_N on the same randomness as m_+.* c_N depends on V_1..V_N, m_+ on V_{N+1}, ...; independent.
 - *Split eigenfunctions.* If a second well with the same energy sits outside, psi_s(0)^2 = t/2 and T_{ns} = T_{ss}; dominance is lost. I reproduced this (Section 4). The proof excludes it by |1-c_Nm_+| >= r^{N/4} and M_+ <= r^{-N/4}, not by a statement about distances of eigenvalues, and this is enough.
-- *Many modes near the same place, each with a small T_{nj}.* The sum over all n of T_{nj} is about sum_x psi_j^{2p}, which can be larger than tau_j. In (2.2) only the modes of S' and two further modes occur, so this sum is never needed, except for i >= 2, where (Z4) contains it.
+- *Many modes near the same place, each with a small T_{nj}.* The sum over all n of T_{nj} is sum_x psi_j^{2p}, which is larger than tau_j. In (2.2) only the modes of S' and two further modes occur, so this sum is never needed, except for i >= 2, where (Z4) contains it.
 - *tau_j small.* It enters as 1/tau_j <= C(1+2L_nu)^{p+1}, a slow factor. Even a loss e^{o(L_nu)} would be harmless.
 
 ## 4. Computations rerun
@@ -128,7 +128,7 @@ All in floating point, for illustration and as a test of formulas; no step of th
 2. `lemma1_steps.py` (own): (A) phi, E_*, no second bound state, for eps = 0.5, 1, 2, 5. (B) identity (1.3), the bounds for a_N, c_N and the tail identity, 120 random samples, error <= 10^{-11}. (C) mean share of bad energies in J for one side: eps = 0.5: 0.65, 0.42, 0.17, 0.027, 0.0005, 0 for N = 20, 40, 80, 160, 320, 640; eps = 1: 1.0, 0.98, 0.91, 0.67, 0.24, 0.021, 0.0002 for N = 20, ..., 1280. So Step 5 is right, but N has to be large. (D) Probability, given A_{N,eta}, that no mode has psi(0)^2 >= 0.9t: eps = 0.5: 0.84, 0.22, 0.013, 0, 0; eps = 1: 1, 0.93, 0.25, 0.005, 0 for N = 2, 4, 8, 16, 32. Symmetric double well: psi_s(0)^2 = t/2, ratio T_{ns}/T_{ss} = 1.
 3. `twist_dominant.py` (own; exact second derivatives of Z_1 from the generating function ((p+1)!)^2[t^{p+1}] prod_n sum_k (X_nt)^k/(k!)^2): the smallest value of the left side of (2.2), over k, n, m, s_1, s_2, random finite S' and random y, divided by p abs(lam) tau_j abs(k_j) eta_j^{p-1}, is 0.51 to 0.63 for modes found in random samples (eps = 0.1, 0.25; p = 1, 2, 3; max psi^2 between 0.71 and 0.97; none is good) and 0.88 to 1.05 for the planted configurations of Lemma 1 (eps = 1 and 2, psi(0)^2 = 0.447 and 0.243). The text claims at least 1/4 and proves 0.40 for this part.
 4. The same script, p = 1, V uniform on [0,1]: the sign in (2.2) is lost for some n, m for 71 %, 93 %, 98 %, 98 % of all modes for eps = 0.1, 0.25, 0.5, 1. So a condition of this kind is needed for the argument, and the result says nothing about most modes.
-5. `torus_dominant.py` (own): 9 sites, eps = 0.2, three dominant modes with max psi_s^2 <= 0.93 (theta_1-good would be 0.9992). The quasi-periodic solution exists numerically (residual <= 10^{-16}); omega_s-E_s = d_sZ_1+O(delta^{4p}) (0.47 delta^4 for p = 1, 1.04 delta^8 for p = 2, three values of delta each); the other modes are O(delta^{2p+1}); direct integration of (NLS) up to t = 400 agrees to 10^{-11}.
+5. `torus_dominant.py` (own): 9 sites, eps = 0.2, three dominant modes with max psi_s^2 <= 0.93 (theta_1-good would be 0.9992). The quasi-periodic solution exists numerically (residual of the harmonic balance at most 3 10^{-17} for p = 1, and 2 10^{-11}, 4 10^{-14}, 10^{-16} for p = 2 and delta = 0.3, 0.2, 0.14); omega_s-E_s = d_sZ_1+O(delta^{4p}) (0.47 delta^4 for p = 1, 1.04 delta^8 for p = 2, three values of delta each); the other modes are O(delta^{2p+1}); direct integration of (NLS) up to t = 400 agrees to 10^{-11}.
 6. `rarity.py` (own): V uniform on [0,1], modes far from the ends of boxes of length 1000. 1-dominant: 293 of 32002 modes for eps = 0.25 (0.9 %), 29 of 200028 for eps = 0.5 (0.014 %), 43 of 199229 for eps = 1 (0.022 %). Modes with 4T_{nj} < T_{jj} for all n (the sign of (2.2) is kept): 6.5 %, 2.5 %, 2.0 %. So with any constant larger than 2(p+1) in the place of 4(p+1) in (0.1), which the proof allows if the other constants are adapted, the class of admissible modes would be about 100 times larger in these samples.
 
 ## 5. Literature check (place 6)
@@ -155,8 +155,8 @@ Fixes:
 ## 7. Which part would remain if (P4) had an error? (place 7)
 
 - **Unchanged:** Lemma 1, Corollary 2 (they use (L) and (P3) only), Lemma 3 for the leading part Z_1, Remarks (1) and (5).
-- **Theorem F as a deterministic statement:** for every V with (P1)-(P4) the conclusion holds. Needed from (P4): only tuples of r = jp+1 pairs of modes with 1 <= j <= 999. The exponent tau(r) and the constant are irrelevant; even a lower bound e^{-o(max|x|)} would do, because all losses are compared with e^{-c|x|}. So an error in the exponents of (P4) would be harmless. An error in the qualitative statement (some k.E could be zero or exponentially small in the size of the centres for a set of V of positive probability) would not.
-- **Corollary G would be lost completely.** For d = 1 and |eps| not small there is no other proof of any almost-periodic solution in this project. What would remain for these eps are the quasi-periodic solutions of Liu and Wang. For small |eps| the independent proof in `CONSTRUCTOR5-independent.md` would remain.
+- **Theorem F as a deterministic statement:** for every V with (P1)-(P4) the conclusion holds. Needed from (P4): only tuples of r = jp+1 pairs of modes with 1 <= j <= 999. The exponent tau(r) and the constant are irrelevant; as far as I can see even a lower bound e^{-o(max|x|)} would do, because all losses are compared with e^{-c|x|}. So an error in the exponents of (P4) would be harmless. An error in the qualitative statement (some k.E could be zero or exponentially small in the size of the centres for a set of V of positive probability) would not.
+- **The solutions of Corollary G would be lost completely.** For d = 1 and |eps| not small there is no other proof of any almost-periodic solution in this project. What would remain for these eps are the quasi-periodic solutions of Liu and Wang. For small |eps| the independent proof in `CONSTRUCTOR5-independent.md` would remain.
 
 ## 8. Label, public sentence, and the paper
 
@@ -174,3 +174,23 @@ Not acceptable: "localization for the nonlinear equation at arbitrary disorder";
 - Section 4.2 of Froehlich-Spencer-Wayne (1986).
 - The original paper of Kunz and Souillard (1980); I used Damanik's lecture notes.
 - The final published pages of Liu-Wang; I read the accepted manuscript on the NSF server.
+
+## 10. The blind reconstruction `BLIND8.md` (read after my first verdict)
+
+`BLIND8.md`, sha256 `44e4119a5c2627c8a8dc0f5c48e164e52736e9c26b28f290f71f302bc29729de`, by an agent that saw only the statements. I read it completely.
+
+**Part F** finds the same three places at which goodness was used, and the same twist inequality with the same constant (p/4)|lam| tau_j eta_j^{p-1}, by the same argument (dominance for the two normal frequencies, distances for the sum over S). "BLIND.md" in that text is `BLIND4-B.md` in this folder. I checked Lemma F1 and F.2 against Sections 2 to 6 of `BLIND4-B.md`: goodness occurs there only in the change of centres (2.2), in Lemma 4.1 and, through it, in Lemma 6.1; the new factor N^{p+1} in the measure is harmless against e^{-0.032 rho N}. (I read those sections for this purpose only, not as an audit of `BLIND4-B.md`.)
+
+**Part G** (dominant modes exist for d = 1 and every eps != 0) is a different proof. I checked every line and found no error:
+
+| step | result |
+|---|---|
+| G.1, G.2: scaling to eps = 1; two density points v_0 < v_1 of {pi > 0}; the ideal operator has exactly one l^2 solution | OK |
+| Lemma G2: a normalized eigenfunction psi close to phi_0 is p-dominant, whatever V does far away | OK. Compactness: a sequence of other eigenfunctions u^k converges weakly to c phi_0, and orthogonality to psi^k gives c = 0. Replaces Steps 2 and 8 of Lemma 1 |
+| Lemma G3: law of M_L independent of L; P(abs(e_1z-e_2) < beta) <= 6D beta | OK. abs(t) <= (1+beta)/(z-beta) < 2, abs(t-1/z) < 3beta, V_{L+1} is independent of b and of z |
+| Lemma G4: distance of psi^+ from e^{-kappa(E)x} | OK. Wronskian u(0) = s(L)(e_1z-e_2); 2cosh kappa-Delta_L >= g; all three terms of the bound recomputed |
+| Lemma G5 (b): v(E)-v(E') = (E-E')<psi_E,psi_{E'}> | OK. This exact identity replaces spectral averaging; the scalar product is >= 1-4bC_1^{1/2}-4b^2 >= 1/2, where b <= 1/(16C_1) is the bound of Lemma G4 |
+| Prop. G6: order of the choices tau_p, r, T, beta, eta, L; positive probability | OK. T and beta do not depend on L; abs(v(G)) >= r/2 and abs(J minus {pi > 0}) <= r/4 |
+| G.8: ergodic theorem | OK. It is applied to a compact set, so the measurability problem of no. 20 does not occur |
+
+It needs less than Lemma 1 and Corollary 2 of `CONSTRUCTOR6.md`: no localization bound with a polynomial factor, no passage from sites to centres (the centre is the site itself), no measurability remark. So this is the better proof for the paper. With it, Theorem F and the existence of dominant modes have now been audited and reconstructed; only (P4) has been audited but not reconstructed. The public sentence of Section 8 stays correct.

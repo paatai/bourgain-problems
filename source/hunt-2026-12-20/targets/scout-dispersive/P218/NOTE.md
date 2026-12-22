@@ -71,3 +71,73 @@ paper-draft/ holds four LaTeX pieces, in this order: s0_head.tex (preamble, titl
 Not written: the proofs of Theorems A and B (Sections 4 to 6 of CONSTRUCTOR2.md), Theorem C (CONSTRUCTOR3.md), Provenance, bibliography. Not compiled.
 Changes against the frozen files: (1) Theorem 1(c) uses the Lipschitz argument of BLIND.md in the place of measurable selection and Lusin's theorem; (2) Theorem 1(b) uses algebraic independence of the numbers V_x/eps over Q as in BLIND.md, with the two-site formula (3.8) of CONSTRUCTOR2.md, which is stated once (lem:two, lem:alg) and used in both proofs;
 (3) joint averaging in finite volume is cited from Aizenman-Warzel, Lemma 3.2 (constant m!), and extended to signed measures and to Z^d. Labels: thm:as, cor:dioph, thm:finite, thm:infinite, thm:nls, lem:null, lem:two, lem:alg, prop:indep, lem:avg, lem:nb, lem:cube.
+
+## Comparison of CONSTRUCTOR4.md with the two reconstructions BLIND4.md (A) and BLIND4-B.md (B). Written 14:47 UTC, 22 December 2026
+
+I read A and B completely (first between 14:35 and 14:41 UTC, the places below a second time at 14:46 UTC). "D" is CONSTRUCTOR4.md. Result: no contradiction, and no point at which A or B needs something that D uses without saying it. A and B prove a slightly weaker statement (theta and a not explicit, no rates in the statement; B has the measure bound C delta^{2p} too). I did not audit A and B; I compared.
+
+Structure. All three: one Birkhoff normal form of a fixed high order for all modes at once (the only place where (P4) is used), then a KAM iteration with the amplitudes as parameters, normal modes with a Hermitian matrix that is not diagonalized, no condition for k = 0.
+ D: finitely many modes in every step, sup norms, y itself is the action variable (Arnold's scheme, tori y = const). A: finitely many modes, parameters zeta and separate small actions J, Euclidean norms. B: all modes in every step, a norm with the weight e^{rho_2(reach-N_nu)_+}, parameters y and small actions I.
+ Orders: D uses r <= 999p+1, A r <= 50p+15, B r <= 1250p. Rates: a = mu/(32(10^6p+1)), mu/(128(M^2+p)) with M = 50p+15, mu/(20000p).
+
+1. Rates under brackets. Same argument in D (Lemma 1 (ii) of CONSTRUCTOR3.md, Proposition 4), A (Lemma 1 (b)), B (Lemma 3.1 (b)): both kernels contain the contracted mode, so diam(product) <= sum of the diameters; the sum over the contracted mode costs an arbitrarily small part of the rate and a power of the reach; finitely many brackets. D keeps b >= mu/2, B > mu/2, A > mu/4.
+ B sums the Lie series to infinity and controls the factorials (Prop. 3.3 (beta)); A and D stop with Taylor's formula with integral remainder, so no growing constants occur.
+2. Locality of the remainder ((2.7) of D). D: |d_kR(v)| <= C||v||^{2M-1}e^{-kap|x_k|}, stable under the flows because D Phi is in the matrix algebra with weight e^{mu|x-y|/4}; then R(Pi'v)-R(Pi v) is an integral over far components. A (Prop. 1 (ii)): compares the flow from q with the flow from Pi_Lq in a norm with the weight e^{-(beta/4)(L-|x|)_+} and Gronwall. B (Lemma 3.2 (c)): the weight e^{rho_2 reach} is carried through every bracket.
+ Same conclusion, e^{-(const)aML} with M large. In D and A the remainder at distance L_nu is always compared with the ORIGINAL normal form, so no locality has to be followed through the iteration. The transposed matrix in D (derivatives transform with D Phi^T) is needed and is stated.
+3. Twist. Same: diagonal term p|lam|(1-theta)^{p+1}eta_j^{p-1}, the sum over ALL other modes by completeness sum_n psi_n(x)^2 = 1 at most p(p+1)!3^p theta eta_j^{p-1}, the higher orders O(delta^{2p}) relative. In case (I) the same split |x-x_j| <= |x_j|/4 or not, and R_0(V,p) is used only here. D and A have the constants 3^p and (p+1)!.
+ A needs the lemma with different base sets S^{(n)} for different n (Hessian rows at different base points), because of its frozen actions; D and B evaluate everything at the same finite set S_nu, so the Hessian is symmetric and one base point is enough.
+4. Products of old frequencies with newly opened modes (Step 6 (b) of D). All three need that an excited mode that is new in a step is far from the old modes. D and B: S_nu = {|x_s| <= 2L_nu} against L_nu for the normal modes (B: Lemma 5.4, kind (2)). A: the actions with L_nu < |x_s| <= 2L_nu are frozen at y_s in Z (3.3), and (2.5) (alpha) gives e^{-(beta/2)(2L_nu-L_{nu+1})}. A calls the version without this "dead end (i)"; AUDIT4-KAM.md has the negative control.
+ The other half of the claim in D (old modes n near the origin moved by more than beta_{nu+1}, but then far from the new normal modes; exponent 5/12(1-14 iota)+3/4 > 1.1) is A's X_j^{-2B}(X_j/X_nu)^{16J} <= X_nu^{-2B}. In B the point does not occur in this form: all normal modes are variables from the beginning, h(J) is transformed in every step, and the error of this is Lemma 5.4.
+5. Measure. D: for two points of O_nu that differ in one coordinate, monotonicity of the ordered eigenvalues (Weyl); the exceptional set in this coordinate has small diameter; no extension of functions. A: Lipschitz extension from the closed set of admissible parameters on a line. B: cut-off functions on the whole product. The Lipschitz bound for points in different components is needed in all three (D: (4.2), for a distance >= rho/4 with the sup bound; A: the same case distinction, |t-t'| < h/2 or not; B: contained in the Lipschitz constant of the cut-off).
+ Largest component |k_j| = max|k| in all three; eta_j^{-p} is beaten because j is excited only when eta_j^p >= (error)^{small power}.
+6. Limit in infinitely many modes. D: convergence in the norm of X_a (Lipschitz constants of the maps), continuity in theta and the equation in X_{a/2}. A: coordinatewise convergence inside a ball of l_{2a}, which is compact in l_a; no estimate of D Psi_nu (its (4.5) bounds f o Psi-f for every bounded f). B: Schwarz lemma for the components, continuity in l^infinity_{a/2}. All three avoid the claim that theta -> V(theta) is continuous in the stronger norm (it could be false).
+ Injectivity: D by the Lipschitz constant 1/2 of the angle component; A and B by uniqueness for (NLS) in l^2, density of the orbit and the closeness to the linear torus. The second way is shorter; both are right.
+7. (P1) = |psi_n(x_n)|^2 >= c(1+|x_n|)^{-d-1} is not used in D after Section 1 either. In the paper it is no longer among the properties; the lower bound (2.2) occurs only in the proof of (P2) and (P3).
+8. Case (F): C in |U_y(th)(x)| <= C delta e^{-a|x|} must depend on S (one mode s: C >= e^{a|x_s|}/2). Case (I): delta_0 and C do not depend on S (A: "C depends only on H, p, lam"; AUDIT4-KAM.md, Section 8, remark 6). See CHANGES4.md, note 9.
+
+## Paper on the eigenvalues, version after the referee report. Written 15:46 UTC, 22 December 2026
+
+Files. papers/p218-eigenvalues-anderson-model-nonresonance.tex, sha256 e76615bc22f1a0fbe57cf360640ec03d351cb680755d7289c55ad28b2cda7742;
+papers/p218-eigenvalues-anderson-model-nonresonance.pdf, sha256 b364bbfc48417474d9ffe557bd305fba1174327d3a8c822d2bd366f8ed18666b, 35 pages;
+P218/SHEET-TEXT.md, sha256 8ad766926b924a6d3c8208ef9877d7d01858546b7cbcacbc14dda781505b6e8e.
+They replace the audited versions 841bbe76 (tex), eddb3726 (pdf) and bca374ab (sheet text).
+
+Fixes. F1 to F12 of AUDIT-PAPER-EIGENVALUES.md are in the paper and S1 to S4 in the sheet text, all word for word (compared by script). No statement, proof, formula or number was changed otherwise; Theorem 5(iii) and Proposition 6 keep their numbers.
+Source: all comments and the unused macros \diam, \tr, \ad are deleted; the text macros \ExactSolutions and \Companions are written out.
+Compiled outside the repository: no overfull lines, no undefined references. All 35 pages and the sheet pages with new text were looked at.
+
+Own changes of the writer after the audit; the referee has NOT seen them (all are wording, no mathematics):
+ (1) Section 1.1, the three sentences on the companion papers before F10; (2) Section 1.7, new paragraph "Checks."; (3) Section 1.8, item (1); (4) Section 1.8, item (4), the sentence on the companion papers;
+ (5) Provenance, Theorem 1: how the two proofs are combined, and that this was checked only in the last audit; (6) Provenance, Theorems 3 to 5: the form of Lemma 15 for all distances is named as a remark of the auditing agent;
+ (7) Provenance, Theorem 7: the printed proof was checked by a second agent only in the last audit; (8) Provenance: a paragraph of its own on Proposition 6.
+ In SHEET-TEXT.md only the notes for the coordinator (title line, Section 0) were changed beyond S1 to S4.
+
+
+## Paper on the eigenvalues, credit to Liu and Wang corrected (after AUDIT6.md, Section 5). Written 15:58 UTC
+
+- papers/p218-eigenvalues-anderson-model-nonresonance.tex  sha256 424d00b21ce1b92391212bec9bc6c1b6a0a929e656d021b9d97a46d73fdc3e7d
+- papers/p218-eigenvalues-anderson-model-nonresonance.pdf  sha256 efb81470b5016df8fc369d30426e4567dda802b006d73764331b130774c26e30  (35 pages)
+- P218/SHEET-TEXT.md  sha256 09812a38ad3c56966de0de25f68dd07b0c7e187323eeec37fdbd5344ded0f830
+
+They replace e76615bc / b364bbfc / 8ad76692 of 15:45 UTC. Theorems, proofs, Provenance and all numbers are unchanged: the source is identical before Section 1.7, in Sections 1.8 and 1.9, and from Section 2 to the bibliography.
+
+Read at the source: the accepted manuscript of Comm. Math. Phys. 405 (2024), 272 (par.nsf.gov, 10580475) and arXiv:2201.00173v1.
+- Theorems 1.1, 2.5, 2.6 and 3.5 have the same numbers and in substance the same statements in both versions. All four are stated for d = 1.
+- Section 7 (Theorem 7.1, Remark 16) is only in the published version. Theorem 7.1 is the existence theorem for every d, under A1 (localization, polynomial factor in the centre), A2 (Wegner), A3 (Minami). It does not state the lower bounds for |n.omega| and |n.omega+E| again. The authors write that the proof of Theorem 1.1 only uses A1-3, and they do not repeat it.
+- Theorem 3.5(4) holds for all small delta at once: |n.omega+mu_j| >= 2 delta^(1/8) for |n|, |j| <= exp(|log delta|^(3/4)), apart from the trivial zeros. By (60) there the centre of the eigenfunction j is close to j.
+
+Changed in the paper (Section 1.7 and bibliography only):
+1. First paragraph: for [LW24] the published version is used.
+2. "Small divisors": exact form of Theorem 3.5; new last sentences on d = 1 and on Section 7.
+3. "Solutions for all times": Liu and Wang now with every d (Theorem 7.1, Remark 16). The old text said "for d = 1", which was wrong for the published version.
+4. "New": one parenthesis, bounds for these combinations were known for special tuples ([LW24], [CS08]).
+5. Bibliography: note on the arXiv version at [LW24]; new entry [GSW23] (only the abstract was read, and the text says so).
+
+Changed in SHEET-TEXT.md: item (1) in (b), line 1, and note 6 in Section 0. Item (1) was compiled in a copy of the live sheet of 15:47 UTC.
+
+Not seen by the referee yet: all of these changes. Only [LW24] was compared with its published version; the other papers are quoted by their arXiv numbering where it exists, as the paper says.
+
+
+## Amplitude paper: small edits collected for the final round (not yet made). Written 16:06 UTC
+
+- Section 1.3, "which was found independently and is simpler": AUDIT-PAPER-SMALL-HOPPING.md asks the other paper to say exactly what "independently" means (the agent had not seen our proof, but had received a short sketch of another strategy, which its proof does not follow). Use the same words here, as soon as the coordinator has confirmed them.
