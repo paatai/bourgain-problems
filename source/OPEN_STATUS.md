@@ -99,7 +99,7 @@ Sorted by problem number. Short name, key citation and attackability are the bat
 | [P007](#p007) | L∞-space failing RNP without c0 | Bourgain, LNM 889 (1981) | **SOLVED** | Bourgain–Pisier, Bol. Soc. Brasil. Mat. 14 (1983) | n/a |  |
 | [P008](#p008) | Dor's complementation constant for L^1-isomorphs | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Dor, Ann. of Math. 102 (1975); Godefroy-Kalton-Li (2000) | 2 |  |
 | [P009](#p009) | Projection constants of near-l^1_n subspaces of L^1 | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Kadec-Snobar bound; Bourgain, Compositio Math. 43 (1981) | 2 |  |
-| [P010](#p010) | Translation-invariant L¹-isomorphs: complemented? | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement; no later progress) | 2 |  |
+| [P010](#p010) | Translation-invariant L¹-isomorphs: complemented? | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Dor, Ann. of Math. 102 (1975) (nearly isometric case); Lefèvre–Li, Colloq. Math. 89 (2001) (necessary condition); Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement); Speckhofer, arXiv:2609.16735 (Haar levels, unrefereed) | 2 |  |
 | [P011](#p011) | Walsh chaos (order ≥ 2) in L¹: L¹-space? ≅ L¹? | Bourgain, Compos. Math. 43 (1981) | **SOLVED** (negative) | Kalton–Pełczyński, Math. Ann. 309 (1997) | n/a |  |
 | [P012](#p012) | cotype of L¹/H¹₀ | Bourgain, Sém. Anal. Fonct. (1981) | **SOLVED** (cotype 2) | Bourgain, Acta Math. 152 (1984) | n/a |  |
 | [P013](#p013) | DPP of C(K,X), L¹(X) for X with DPP | Bourgain, Proc. Am. Math. Soc. 81 (1981) | **SOLVED** (negative) | Talagrand, Israel J. Math. 44 (1983) | n/a |  |
@@ -635,10 +635,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 - Evidence:
   - N. J. Kalton, A. Pełczyński, "Kernels of surjections from L1-spaces with an application to Sidon sets", Math. Ann. 309 (1997) 135–158 (arXiv:math/9610211). They restate the question: [pdf] "In that paper, he raises the question of whether it is possible to find an uncomplemented translation invariant subspace of L 1(G), where G is a compact abelian group, which is isomorphic to L 1."
   - They answer only Pisier's test case (Bourgain's Problem 6), and negatively: [pdf] "Answering in negative questions (a) and (b), we shall show that if S ⊂ Γ is an infinite Sidon set, then the canonical image of L 1 S˜ (G) is uncomplemented in its second dual and it is not an L1-space (Corollary 5.1)."
-  - So the natural candidate (the span of the complement of a Sidon set) is not isomorphic to L¹. It gives no counterexample, and Problem 5 is untouched.
+  - So the natural candidate (the span of the complement of a Sidon set) is not isomorphic to L¹. It gives no counterexample, and it does not settle Problem 5.
+  - Partial results (added 22 December 2026): E is complemented if its Banach–Mazur distance to L¹(G) is less than √2 (L. E. Dor, Ann. of Math. 102 (1975) 463–474, as quoted by Bourgain on p. 133), and if E is isomorphic to L¹(G), then its spectrum Λ is quasi-Cohen, that is, some measure μ with spectrum in Λ has |μ̂| ≥ 1 on Λ (F. Lust-Piquard, Publ. Math. Orsay 81-08 (1981), exposé 6, Théorème IV.1; P. Lefèvre, D. Li, Colloq. Math. 89 (2001) 169–178, Theorem 2.1; for consequences see B. Host, J.-F. Méla, F. Parreau, Astérisque 135–136 (1986)). Spans of Haar levels give no counterexample (T. Speckhofer, arXiv:2609.16735, 2026, unrefereed, AI-assisted), and the problem was also stated as open in Publ. Math. Orsay 81-08 (1981), p. II.6, and 89-02 (1989), p. IV.44.
 - Searches done: arXiv API `abs:"translation invariant" AND abs:complemented AND abs:L1` (0 hits); arXiv API `abs:Sidon AND abs:uncomplemented AND abs:L1` (0 hits); WebSearch "translation invariant subspace of L^1(G) isomorphic to L^1 uncomplemented Bourgain problem compact abelian group" (finds only Bourgain 1981, Kalton–Pełczyński 1997 and a 1981 Orsay seminar).
 - Most recent source confirming openness: Kalton–Pełczyński 1997 (quoted above) is the latest explicit discussion found. No later paper settling Problem 5 was found.
-- Attackability: 2. The question is precise, but it needs a new idea in L¹ isomorphic theory, and no partial results exist to build on.
+- Attackability: 2. The question is precise, but it needs a new idea in L¹ isomorphic theory; the partial results above do not reach the general case.
 
 *Source: `catalog/status_HA.md`.*
 

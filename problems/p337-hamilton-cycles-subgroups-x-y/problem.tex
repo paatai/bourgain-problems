@@ -59,19 +59,33 @@ Hamilton cycles in subgroups versus a single relation x + y = 1
 The catalog's one-line summary of the same question is: Hamilton cycles in subgroups versus a single relation x + y = 1.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence updated on 22~December 2026.
 
 Pointer in the status table: Glock-Munha Correia-Sudakov arXiv:2303.05356.
 
 \paragraph{Evidence}
 Glock-Munha Correia-Sudakov, arXiv:2303.05356 (2023), TeX source: "We improve on this result by showing that the additional polylog-factor can be avoided." Every subgroup with |A| >= c q$^{3/4}$ has a cyclic ordering with consecutive sums in A. This matches, up to a constant, the classical q$^{3/4}$ threshold for x + y $\in{}$ A.
+
+For the squares of a finite field: Alon-Bourgain, Theorem 2.1 (primes p > 13); Z.-W. Sun, "Some new problems in additive combinatorics", Nanjing Univ. J. Math. Biquarterly 36 (2019) 134-155 (arXiv:1309.1679), Theorem 1.5(ii) (odd prime powers q > 13, q $\neq$ 25; the consecutive sums run through all the squares).
 \paragraph{What remains}
-the true thresholds. The heuristic is q$^{1/2}$ for x + y = 1, and the question is whether Hamiltonicity needs comparable size.
+the true thresholds. Compare the size beyond which the set \(S_A\) of "Our progress" below must generate \(A\) (equivalently, a Hamilton cycle must exist) with the size beyond which \(A\) must contain a relation \(x+y=1\). Both lie between the heuristic \(q^{1/2}\) (prime \(q\)) and the proved \(q^{3/4}\). For \(q=2^{4^{k+1}}\), Proposition 1.3 of Alon and Bourgain gives relation-free subgroups of order \(\Omega(q^{2/3})\).
 \paragraph{Most recent source confirming openness}
 no source claims the true threshold. Wu-Ni 2026 give "lower and upper bounds for the optimal threshold" in their variant.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: observation (21~December 2026), AI-produced, checked by a second reader and by computer, not refereed; partial progress.}
+
+For every prime power \(q\) and every subgroup \(A\) of \(\F_q^*\), the graph on \(A\) with \(x\sim y\) if and only if \(x\ne y\) and \(x+y\in A\) is the Cayley graph of the cyclic group \(A\) with connection set
+\[
+S_A=\{s\in A:\ s\ne 1,\ 1+s\in A\},
+\]
+because \(x+y=x(1+y/x)\). Connected Cayley graphs on abelian groups with at least 3 vertices are Hamiltonian (Chen--Quimpo, 1981). So, for \(|A|\ge3\), the numbering of Theorem 1.2 of Alon and Bourgain exists if and only if \(S_A\) generates \(A\), that is, if and only if for every prime \(\ell\) dividing \(|A|\) some \(s\in A\) that is not an \(\ell\)-th power in \(A\) has \(1+s\in A\). The Hamilton-cycle threshold therefore equals the threshold for generation by \(S_A\), and the question becomes arithmetic: must \(S_A\) generate \(A\) at sizes where \(A\) must contain a relation (\(S_A\ne\emptyset\) or \(2\in A\))?
+\begin{itemize}
+\item Jacobi sums give generation whenever \(|A|\ge 2q^{3/4}\), for every \(q\); this is an explicit form of the Glock--Munh\'a Correia--Sudakov bound.
+\item For the squares of \(\F_q\) (\(q\) odd), a numbering exists if and only if \(q\notin\{3,5,7,9,13\}\). The special case in which \(S_A\) contains a generator of \(A\) is Sun's argument for the squares (Theorem 1.5(ii) cited above).
+\item A relation alone does not suffice: for \(p=13\) the squares contain \(1+3=4\), but the graph is two triangles.
+\end{itemize}
+The reduction does not determine either threshold and gives no bound below \(q^{3/4}\). We could not find it in the literature.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

@@ -70,9 +70,9 @@ Chowla's cosine problem: lower bounds for $-$min$_{\theta{}}$ $\Sigma{}$ cos(a$_
 The catalog's one-line summary of the same question is: Chowla's cosine problem: lower bounds for $-$min$_{\theta{}}$ $\Sigma{}$ cos(a$_{j}$ $\theta{}$) over n distinct integers (Bourgain 1986: 2$^{(log N)^\varepsilon{}}$; Chowla: $\sim$ n$^{1/2}$).
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (claimed)}; evidence updated on 22~December 2026 (Chowla's conjecture is false, claimed; the order of \(M_2(n)\) is open).
 
-Pointer in the status table: Bedert arXiv:2509.05260 (n$^{1/5}$); Yip arXiv:2610.01657.
+Pointer in the status table: Bedert arXiv:2509.05260 (n$^{1/5}$); Shankar arXiv:2611.11144 (n$^{1/4-o(1)}$, claimed); Zhang, Lean theorem \texttt{cosine\_counterexample} (Chowla's conjecture is false, claimed).
 
 \paragraph{Catalog}
 J. Bourgain, "Sur le minimum d'une somme de cosinus", Acta Arith. 45 (1986) 381--389 (lower bound 2$^{(log N)^\varepsilon{}}$); Chowla conjectured $\gg{}$ n$^{1/2}$.
@@ -81,11 +81,14 @@ J. Bourgain, "Sur le minimum d'une somme de cosinus", Acta Arith. 45 (1986) 381-
 \item Polynomial bounds are now known. B. Bedert, arXiv:2509.05260v3 (2025, updated July 2026): [abs] "We prove that $$\min_x f_A(x)\leqslant -n^{ 1/5-o(1)},$$ thereby establishing polynomial bounds for the Chowla cosine problem."
 \item Z. Jin, A. Milojevi{\'{c}}, I. Tomon, S. Zhang, arXiv:2509.03490 (2025) prove an independent polynomial bound.
 \item F. Yip, arXiv:2610.01657 (Oct 2026), Theorem: [TeX] "$\mathfrak{m}(n)\geq \Omega(n^{1/6.43})$" (graph-spectral route; weaker than Bedert's 1/5).
+\item Below, \(M_2(n)\) is the infimum of \(-\min_\theta\sum_{a\in A}\cos a\theta\) over the sets \(A\) of \(n\) positive integers. A. Shankar, "A Log-Free \(n^{1/5}\) Bound for Chowla's Cosine Problem", arXiv:2609.05338 (4 Sep 2026, unrefereed): \(M_2(n)\ge c\,n^{1/5}\). A. Shankar, "A Quarter-Power Bound for Chowla's Cosine Problem", arXiv:2611.11144 (8 Nov 2026, unrefereed), Theorem 1.1: \(M_2(n)\gg(n/\log(2n))^{1/4}\) (claimed).
+\item Upper bound: \(M_2(n)=O(n^{1/2})\); B. Bu, F. Khan, H. Yi, J. Barreto, A. Jha, I. Chandupatla, M. Nagpal, "A Half-Constant Upper Bound for Chowla's Cosine Problem", arXiv:2610.17160v4 (2 Dec 2026, unrefereed): \(M_2(n)\le\frac12 n^{1/2}+O(n^{1/4}(\log n)^{1/2})\).
+\item\sloppy Chowla's conjecture \(M_2(n)\gg n^{1/2}\) is false (claimed). S. Zhang, "A counterexample to Chowla's cosine conjecture", Lean 4 formalization, \url{https://github.com/shengtongz/chowla-cosine-counterexample}, commit 23b05e1 (Palomar PALOMAR-2026-11-26-000032 v1, 26 Nov 2026), theorem \texttt{cosine\_counterexample}: for every \(\varepsilon>0\) there are arbitrarily large finite sets \(A\) of positive integers with \(\sum_{a\in A}\cos(2\pi at)>-\varepsilon|A|^{1/2}\) for every real \(t\), so \(M_2(n)=o(n^{1/2})\) along a sequence. The formal proof was kernel-checked by Palomar and rebuilt and replayed by this project; the mathematics was produced by the AI model Astra 6.2 prompted by Zhang and the Lean code by Claude Opus 5.5 agents, and no human has reviewed the proof.
 \end{itemize}
 \paragraph{What remains}
-the exponent 1/2 (Chowla's conjecture), now with the gap [1/5, 1/2].
+the order of magnitude of \(M_2(n)\). Its exponent lies between 1/4 (claimed) and 1/2; it is open whether the exponent is 1/2, and whether \(M_2(n)=o(n^{1/2})\) holds for all \(n\) and not only along a sequence.
 \paragraph{Most recent source confirming openness}
-Yip, arXiv:2610.01657 (Oct 2026): [TeX] "This problem, stated as Problem$\sim$\texttt{chowla problem} below, has come to be known as Chowla's cosine problem and culminates in Conjecture$\sim$\texttt{chowla}, which remains open." (Conjecture: $\mathfrak{m}(n)\gg \sqrt{n}$.)
+{\sloppy for the order of \(M_2(n)\): X. Hu, arXiv:2612.02554v2 (14 Dec 2026): "the question about the optimal power of the cosine minimum remains open." For Chowla's conjecture itself the following statement is superseded by the counterexample above (claimed). Yip, arXiv:2610.01657 (Oct 2026): [TeX] "This problem, stated as Problem$\sim$\texttt{chowla problem} below, has come to be known as Chowla's cosine problem and culminates in Conjecture$\sim$\texttt{chowla}, which remains open." (Conjecture: $\mathfrak{m}(n)\gg \sqrt{n}$.)\par}
 
 \section{Our progress}
 No progress yet.

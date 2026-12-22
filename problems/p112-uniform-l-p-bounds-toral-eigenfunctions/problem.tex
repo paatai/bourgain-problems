@@ -75,16 +75,18 @@ Uniform L$^{p}$ bounds for toral eigenfunctions: ||phi||$_{p}$ <= C$_{p}$ ||phi|
 The catalog's one-line summary of the same question is: Uniform L$^{p}$ bounds for toral eigenfunctions: ||phi||$_{p}$ <= C$_{p}$ ||phi||$_{2}$ for p < 2n/(n-2) (on T$^{2}$: all p < infinity).
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED (part claimed)}; evidence updated on 22~December 2026 (the case n = 2 in full, claimed).
 
-Pointer in the status table: Xie-Zhang arXiv:2610.37423 (T$^{2}$, p < 6; unrefereed).
+Pointer in the status table: Zhang-Zhang arXiv:2612.21341 (T$^{2}$, all p < infinity; claimed); Xie-Zhang arXiv:2610.37423 (T$^{2}$, p < 6; unrefereed).
 
 \paragraph{Evidence}
 T$^{2}$: G. Xie, C. Zhang, arXiv:2610.37423 (v2, Nov 2026; unrefereed), Thm (lp:weak): ||F||$_{6,inf}$ <= C||F||$_{2}$ and ||F||$_{p}$ <= C$_{p}$||F||$_{2}$ for 1 <= p < 6, for every eigenfunction on T$^{2}$ (extends Cooke-Zygmund p = 4); their text: "Theorem ... confirms (T2uniform) for 1 <= p < 6 and reaches p = 6 in weak form"; for J$_{k}$(P$_{n}$) <= C$_{k}$|P$_{n}$|$^{k}$ "For k >= 4, the conjecture remains open." n >= 3: subcritical uniform bounds (0.7) are known only with N$^{e}$ps losses (l$^{2}$ decoupling, Bourgain-Demeter, Ann. Math. 2015, for p <= 2(n+1)/(n-1)); see Germain-Myerson-Pezzi arXiv:2508.05573 (Ars Inveniendi Analytica 2026), which notes that on T$^{3}$ the p = 4 bound "incurs an eps-loss".
+
+T$^{2}$, all finite p (claimed): L. Zhang, W. Zhang, "Bourgain's conjecture for the two-torus via Vojta's height inequality", arXiv:2612.21341v1 (14 Dec 2026), Theorem A: \(\|F\|_p\le C_p\|F\|_2\) for every \(1\le p<\infty\) and every Laplace eigenfunction \(F\) on the flat torus \(\R^2/\Z^2\), with \(C_p\) independent of the eigenvalue. This is the case n = 2 in full. The preprint is unrefereed, was developed with AI tools and uses the empty-boundary case of OpenAI's AI-generated Vojta height inequality; its repository says that its argument "has not been independently verified". The statement has a Lean proof, which this project rebuilt and kernel-checked on 21~December 2026.
 \paragraph{What remains}
-T$^{2}$: strong L$^{6}$ and all p > 6 (equivalently J$_{k}$(P$_{n}$) << |P$_{n}$|$^{k}$ for k >= 4 for p = 2k); n >= 3: uniform (loss-free) bounds for p < 2n/(n-2).
+n >= 3: uniform (loss-free) bounds for p < 2n/(n-2). For n = 2 nothing remains if Theorem A of Zhang-Zhang is correct (claimed). Remark: for p = 2k the counting bound J$_{k}$(P$_{n}$) << |P$_{n}$|$^{k}$ on T$^{2}$ is only the special case of equal coefficients of the L$^{2k}$ bound, not an equivalent statement; the conjecture is for arbitrary coefficients.
 \paragraph{Most recent source confirming openness}
-Xie-Zhang arXiv:2610.37423v2 (2026): "For k >= 4, the conjecture remains open ... Proving (eq:higher:conjecture) may require new ideas."
+for n >= 3, Germain-Myerson-Pezzi (Ars Inveniendi Analytica 2026, arXiv:2508.05573), quoted above. For T$^{2}$, the statement of Xie-Zhang (2026, arXiv:2610.37423v2), "For k >= 4, the conjecture remains open ... Proving (eq:higher:conjecture) may require new ideas", is superseded by Zhang-Zhang (claimed).
 
 \section{Our progress}
 No progress yet.

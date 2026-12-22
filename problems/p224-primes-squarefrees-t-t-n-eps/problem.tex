@@ -59,14 +59,20 @@ Primes or squarefree numbers in the short interval used in the explicit construc
 The catalog's one-line summary of the same question is: Primes or squarefree numbers in the short interval used in the explicit construction.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; revised on 22~December 2026: \textbf{PARTIALLY SOLVED (claimed)} (squarefree numbers: yes, by an AI-produced, independently checked formal proof; primes: open).
 
-Pointer in the status table: Pandey arXiv:2608.06682; Baker-Harman-Pintz.
+Pointer in the status table: Lean theorem \texttt{SquarefreeInShortIntervals} (Alp\"oge--Anonymous--Claude); Pandey arXiv:2608.06682; Baker-Harman-Pintz.
 
 \paragraph{Evidence}
 Famous (not Bourgain's own problem). Squarefree numbers in [X, X+H]: Filaseta-Trifonov H = X$^{1/5+eps}$; improved by M. Pandey to H = X$^{1/5-2/90935+eps}$ (explicit/formalized version arXiv:2608.06682, Aug 2026). Primes: H = X$^{0.525}$ (Baker-Harman-Pintz). Both are far from X$^{e}$ps.
+
+In the construction \(t_0\) has order \(N^{2/9+\varepsilon}\), so an interval of length \(cN^{\varepsilon}\) at \(t_0\) has length about \(t_0^{\theta}\) with \(\theta=9\varepsilon/(2+9\varepsilon)\). The bounds above therefore cover it only for \(\varepsilon>1/18\) (squarefree numbers; Pandey's exponent changes this very little) and for \(\varepsilon\) above about 0.246 (primes), while the construction needs small \(\varepsilon\).
+
+{\sloppy The squarefree half is answered (claimed). The Lean development of L.~Alp\"oge, an anonymous colleague and Claude (AI-produced, released on 12~December 2026, no paper) proves the statement \texttt{SquarefreeInShortIntervals.Statement} (standalone statement in A.~Sutherland's edition, {\def\UrlBreaks{\do\/\do\-}\url{https://github.com/AndrewVSutherland/alpoge-anon-claude}}, file \nolinkurl{further/statements/SquarefreeInShortIntervals.lean}; all eight independent checks pass, \url{https://math.mit.edu/~drew/alpoge-anon-claude/further/}, 16~December 2026): for every \(a\) and every \(N\ge N_0(a)\), with \(N_0(a)\) explicit of tower type, every interval \((N,N+L]\) with \(N\le L^{a+1}\) and \(L\le N\) contains a squarefree number. Applied at \(t_0\), this gives a squarefree \(t\in(t_0,t_0+cN^{\varepsilon}]\) for every \(\varepsilon>0\), every \(c>0\) and all large \(N\) (our short deduction, not formalized). A.~Granville, "ABC allows us to count squarefrees", Internat. Math. Res. Notices 1998, no.~19, 991--1009, Theorem~3, had derived squarefree numbers in \((x,x+x^{\varepsilon})\), for large \(x\), from the abc conjecture.\par}
+\paragraph{What remains}
+whether the interval always contains a prime. For small \(\varepsilon\) even the Riemann hypothesis would not give this: it gives primes in the interval only for \(\varepsilon>2/9\).
 \paragraph{Most recent source confirming openness}
-Pandey arXiv:2608.06682 (2026) (best exponent $\sim$1/5).
+for squarefree numbers Pandey arXiv:2608.06682 (2026) (best exponent $\sim$1/5), superseded by the Lean theorem above (claimed). For primes no newer source was found; the lists of theorems of the December 2026 formal releases contain none on primes in short intervals (checked on 21~December 2026).
 
 \section{Our progress}
 No progress yet.

@@ -64,22 +64,22 @@ Improving the n log n covering estimate behind the weak (1,1) bound
 The catalog's one-line summary of the same question is: Improving the n log n covering estimate behind the weak (1,1) bound.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
-Pointer in the status table: BMSW arXiv:1812.00153; Spector--Stockdale arXiv:2609.05377.
+Pointer in the status table: BMSW arXiv:1812.00153; Spector--Stockdale arXiv:2609.05377 and Wang--Yu--Zhang--Zhang--Zhao arXiv:2612.15441 (Euclidean balls only; claimed).
 
 \paragraph{Catalog}
 Bourgain, survey IHES/M/86/17 \S{}8 (also ICM 1986 p. 874): "(2) $\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*}\le C\,n\log n$ ... One could hope to improve the second inequality."
 \paragraph{Evidence}
 \begin{itemize}
 \item J. Bourgain, M. Mirek, E. M. Stein, B. Wr{\'{o}}bel, arXiv:1812.00153 (survey, 2018), \S{}3: [TeX] "In [\texttt{SteinStro}] the third author and Str\"omberg proved that for general symmetric convex bodies $G\subset\textbackslash RR ^d$ one has ... $C_1(d,G)\le Cd\log d$ ... This is the best known result to date".
-\item For Euclidean balls, Stein--Str{\"{o}}mberg's O(d) has now been improved (claimed) to O($\sqrt{}$d log d) by Spector--Stockdale, arXiv:2609.05377 (Sept 2026; see P418). That proof goes through the heat semigroup, not through the covering estimate.
-\item For cubes the weak (1,1) constant is $\gtrsim{}$ d$^{1/4}$ (Iakovlev--Str{\"{o}}mberg, per 1812.00153), so no dimension-free covering bound can hold for all bodies.
+\item For Euclidean balls, Stein--Str{\"{o}}mberg's O(d) has now been improved (claimed) to O($\sqrt{}$d log d) by Spector--Stockdale, arXiv:2609.05377 (Sept 2026; see P418). That proof goes through the heat semigroup, not through the covering estimate. A bound independent of the dimension is claimed by Z. Wang, J. Yu, F. Zhang, X. Zhang, S. Zhao, "The Lebesgue differentiation theorem in infinite dimensions", arXiv:2612.15441v3 (16 Dec 2026, unrefereed; AI-assisted, the authors take responsibility), Theorem B (see P418). Its proof uses Gaussian measures and heat maximal operators, not inequality (2), and the result does not concern general convex bodies.
+\item\sloppy For cubes the weak (1,1) constant is $\gtrsim{}$ d$^{1/4}$ (Iakovlev--Str{\"{o}}mberg, per 1812.00153), so no dimension-free covering bound can hold for all bodies. A larger lower bound, \(\liminf_d C_d/\sqrt d>0.28838\) for the weak (1,1) constant \(C_d\) of cubes, is claimed by Y. Peng, H. Tang, Z. Zheng, "A Square-Root Lower Bound for Centered Cubes from Finite Product Grids", hexagon:2612.03476v1 (17 Dec 2026, unrefereed; authorship mode "mixed"; only the abstract was read).
 \end{itemize}
 \paragraph{What remains}
 any o(n log n) bound for general symmetric convex bodies, or an improved covering inequality (2).
 \paragraph{Most recent source confirming openness}
-Spector--Stockdale, arXiv:2609.05377 (2026): [TeX] "to our knowledge, the order of growth in the general $O(n)$ Euclidean ball weak-type $(1,1)$ upper bound has not previously improved, and no lower bound diverging with the dimension is known." This concerns balls; for general bodies, 1812.00153 (2018) says d log d is "the best known result to date".
+for general bodies, 1812.00153 (2018) says d log d is "the best known result to date"; a search on 21~December 2026 found no later improvement. The statement for balls in Spector--Stockdale, arXiv:2609.05377 (2026), "to our knowledge, the order of growth in the general $O(n)$ Euclidean ball weak-type $(1,1)$ upper bound has not previously improved, and no lower bound diverging with the dimension is known", is superseded by arXiv:2612.15441 (claimed).
 
 \section{Our progress}
 No progress yet.
