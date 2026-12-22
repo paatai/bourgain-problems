@@ -1,6 +1,6 @@
 # P412 (FIKS): absolutely continuous spectrum and ballistic pairs created by the interaction
 
-Author: scout-schroedinger (Cursor agent). 22 December 2026. Status: complete proof modulo one cited refereed theorem (Avila-Fayad-Krikorian), not yet audited.
+Author: scout-schroedinger (Cursor agent). 22 December 2026. Status: complete proof modulo one cited refereed theorem (Avila-Fayad-Krikorian). Audit (`AUDIT-2-ac.md`): valid with minor fixes, see Section 15. Blind reconstruction (`BLIND-ac.md`): reconstructed, by a self-contained proof that does not use the cited theorem.
 Companion of `CONSTRUCTOR.md` (same folder; conservation law, dynamical delocalization). Section 3.1 of that file (commutator form) is used here.
 
 ## 1. Question and what was announced
@@ -276,3 +276,17 @@ These numbers are consistent with the theorem (bands of positive total length fo
 2. arXiv:1811.09692 (Bourgain-Kachkovskiy), Sections 1, 2. Refereed (GAFA 2019).
 3. S. Jitomirskaya, H. Krueger, CMP 322 (2013) 877-882, arXiv:1208.2674 (read). Refereed. It quotes S. Jitomirskaya, *Metal-insulator transition for the almost Mathieu operator*, Ann. of Math. 150 (1999), for pure point spectrum (not read separately).
 4. AMS abstract 1137-47-103 (January 2018), "Preliminary report" (not refereed).
+
+## 15. Corrections after the audit (22 December 2026)
+
+None of them changes the proof. The letters are those of `AUDIT-2-ac.md`, Section 6.
+
+(a) Corollary 5, general v: r_0 is taken smaller than the width of the strip of v; this is needed for ||w||_{r_0} <= C|s|.
+(b) Corollary 5, last sentence, now reads: the statements about absolutely continuous spectrum and ballistic pairs hold for every real analytic v with v(theta+1/2) = -v(theta), if 4 + 4 lambda is replaced by D(lambda v). Localization at u = 0 is not claimed for general v.
+(c) Theorem 3(b): k, c and T_0 may depend on theta and w. (In the blind reconstruction (b) holds for every k, and K and E do not depend on theta.) Corollary 5: "near u" means within a prescribed distance zeta_*, on which s_0 depends too.
+(d) Section 4: d_1 <= d/2 is assumed as well.
+(e) Section 7: eps < r/6 (= h/2) is assumed as well, because the proof of the cited theorem assumes eps < h/2.
+(f), (g) Sections 1 and 13: the public announcements can be compared. The lecture of I. Kachkovskiy at the IAS (15 March 2019) already states absolutely continuous spectrum for large interaction and for an open set of phase differences around 1/2, with a sketch of a proof by reduction to the diagonal. So these points are not new. New, as far as is public: a complete written proof, the explicit threshold, every theta_1, every Diophantine omega, general real analytic v with v(theta+1/2) = -v(theta), and the ballistic bound.
+(h) Section 11.2: the criterion x = 1 at equal phases is due to G. Dufour and G. Orso, arXiv:1206.0121.
+(i) Sections 1 and 14: the effect was found by S. Flach, M. Ivanchenko and R. Khomeriki, EPL 98 (2012) 66002, arXiv:1112.3847. K. Frahm and D. Shepelyansky, Eur. Phys. J. B 88 (2015) 337, arXiv:1509.02788, gave it the name FIKS. The two-phase model is in D. Shepelyansky, Phys. Rev. B 54 (1996) 14896.
+(j) The statement about u = 0 also holds for almost every theta_1 on each line theta_2 = theta_1 + 1/2 + s, |s| < s_0. So the comparison is possible for each fixed phase difference.

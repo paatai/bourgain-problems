@@ -4687,9 +4687,12 @@ problems:
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
   our_progress: 'verified (passed hostile audit and blind reconstruction): for two particles in
-    opposite potentials (theta_2 = theta_1 + 1/2) a contact interaction destroys dynamical
-    localization for every coupling u outside a countable set, so for arbitrarily small u; two
-    particles in the same potential (theta_1 = theta_2) remain open'
+    almost opposite potentials (theta_2 close to theta_1 + 1/2) a strong contact interaction (|u| > 4
+    + 2 lambda for v = cos) creates absolutely continuous spectrum and ballistic pairs (announced in
+    2018-2019 by Bourgain, Jitomirskaya and Kachkovskiy; no published proof is known to us); for
+    exactly opposite potentials dynamical localization is destroyed for every coupling u outside a
+    countable set, so for arbitrarily small u; two particles in the same potential (theta_1 = theta_2)
+    remain open'
   slug: fiks-conjecture-interaction-induced-delocalizati
   pdf: problems/p412-fiks-conjecture-interaction-induced-delocalizati/problem.pdf
   solution: ''

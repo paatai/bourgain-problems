@@ -6089,6 +6089,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p412"></a>
 
 ### P412 FIKS conjecture: interaction-induced delocalization in the almost Mathieu two-particle model (AX3-057) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: second partial result of this project, verified (hostile audit and blind
+  reconstruction): for v = cos(2 pi theta), Diophantine omega and |u| > 4 + 2 lambda there is s_0 > 0 such that for
+  every theta_1 and every theta_2 with ||theta_2 - theta_1 - 1/2|| < s_0 the operator has absolutely continuous
+  spectrum near u and ballistic pairs. A result of this type was announced by Bourgain, Jitomirskaya and Kachkovskiy
+  (2018-2019; AMS abstract 1137-47-103, lecture at the IAS on 15 March 2019, item 106 of the CV of S. Jitomirskaya);
+  no published proof was found. Equal phases stay open.
 - Update of 22 December 2026: partial result of this project (hostile audit and blind reconstruction): for two
   particles in opposite potentials, theta_2 = theta_1 + 1/2, a contact interaction u destroys dynamical localization
   for every u outside a countable set (moments of order p > 1 are unbounded in time), for lambda > 2, Diophantine
