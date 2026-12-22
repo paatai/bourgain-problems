@@ -630,3 +630,10 @@
   cause; treated as stopped. D8 (P035, bidual of C^1 is not a Grothendieck space): valid but not new (Hamad's note of
   15 December and a Lean-checked public record of 19 to 21 December); goes to the literature part of the sheet. Sheet
   helper A finished list A (32 sheets).
+- 2026-12-22 00:46 PT: 08:50 UTC. P412 dynamical part: blind RECONSTRUCTED (it adds an example showing that the
+  exceptional set and the finite multiplicity cannot be dropped). New full claim P334: positive Lyapunov exponent at
+  every energy for every non-constant real trigonometric polynomial over x -> Kx (X2's own proof, read by the
+  coordinator); audit and blind started. For the second model of the source (toral automorphisms) the coordinator
+  found a counterexample with L(0) = 0: A = [[2,1],[3,2]], V = 4 cos(2 pi x_1) cos(2 pi x_2), bounded solution sin(2
+  pi (A^n x)_1); same audit, same blind. Literature round, list B: 36 sheets changed and committed, labels of P301 and
+  P426 now PARTIALLY SOLVED. Papers on P306 and P014 assigned.

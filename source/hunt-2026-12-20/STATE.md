@@ -60,16 +60,21 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   (papers/p217-*, first version 15:00). Both gates => GREEN (credit: Avni-Gelander Theorem 1.5(3) for the main step of C).
 - P014 (Dunford-Pettis property of l_infinity-sums and duals): SOLVED-CLAIM, answer NO (targets/dpp-duals/CONSTRUCTOR.md). Audit
   bc-48e1edd8 (AUDIT.md, 16:30), blind bc-bae0a448 (cloud, 19:30); the constructor bc-20a67136 formalizes in Lean (dpp-duals/lean,
-  interim 14:00, end 19:30). Both gates => GREEN; paper then.
+  interim 14:00, end 19:30). Paper bc-e1c3e041 (papers/p014-*, draft 14:00). Both gates => GREEN.
 - P306 (random wave model realized by explicit eigenfunctions beyond flat tori): SOLVED-CLAIM of the dispersive scout for all round
   spheres (scout-dispersive/P306/: sums of N(l) zonal harmonics; nodal count). Audit bc-b4001605 (P306/AUDIT.md, 16:30), blind bc-c78f1c3f
-  (cloud, 19:30). Both gates => GREEN.
+  (cloud, 19:30). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet draft: helper B.
+- P334 (Lyapunov exponent over x -> Kx): SOLVED-CLAIM of X2 for every non-constant real trigonometric polynomial (targets/
+  lyapunov-trig-poly/CONSTRUCTOR.md; coordinator read it, no error) and the coordinator's example L(0) = 0 for toral automorphisms with
+  even trace, model (1.2) (TORAL_EXAMPLE.md). Audit bc-9c8773e8 (both, 17:30), blind bc-b0406a95 (cloud, both, 20:00), paper by X2
+  (papers/p334-*, 15:00). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet draft: helper B.
 - P069 (projection bodies): PARTIAL-CLAIM of the analysis scout (scout-analysis/p069-projection-bodies/): Weil's equivalence fails
   for general bodies, n >= 3. Audit bc-7e8ecc47 (17:00) => half disk. Not the same as X2's stopped deduction D6.
-- P110 (equal segments, n = 3, 4): own claim, targets/ball-equal-segments/CONSTRUCTOR.md (from lit/X2.md); coordinator checked
-  Steps 0-3; audit bc-32995e25 (AUDIT.md) and blind bc-443574ec (cloud) running since 07:21 UTC.
-- P257 (E^{3/2} for curvature of nodal lines): blind RECONSTRUCTED (07:29 UTC, targets/nodal-curvature/BLIND.md); write-up bc-4c17a8f8
-  running (14:00 UTC), then audit.
+- P110 (equal segments, n = 3, 4): audit VALID, no required fixes (7383524; also the Remark on general zonoids in R^3). Blind bc-443574ec
+  (cloud, 20:00) running. If it passes: YELLOW, because the AIRR record ARR-2026-6KNZRVKT3Z8TM96W (L. Eriksson, 17 Dec 2026, same claim,
+  not evaluated by us) is earlier; the sheet names both. Sentence for the sheet: AUDIT.md, Section 7. Add to assembly_yellow.py.
+- P257 (E^{3/2} for curvature of nodal lines): blind RECONSTRUCTED (07:29 UTC, targets/nodal-curvature/BLIND.md); write-up done (158be38,
+  coordinator read Sections 2 to 6.1, no error found); audit bc-0fab74b5 (nodal-curvature/AUDIT.md, 16:30).
 - P257, second step (started 08:20 UTC): K(disc) <= C N log N would give K_phi <= C E log E. Coordinator's plan in
   targets/nodal-curvature-log/COORDINATOR_NOTES.md; constructor bc-4deca9f5 (this VM, claim due 18:30 UTC), independent attempt from the
   statement only: bc-e57598cd (cloud, until 22:00 UTC; serves as the blind if both succeed).
@@ -86,7 +91,7 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   lines theta_2 = theta_1 + 1/2 + j omega any contact interaction (outside a countable set of u) destroys dynamical localization
   (conserved quantity); (2) CONSTRUCTOR-2-ac.md: |u| > D(a): absolutely continuous spectrum and ballistic pairs for every theta_1
   and phase differences near 1/2 (this is what [BJK] announced and never published). Audits: bc-ccdb5d9e (AUDIT.md, 15:30) and
-  bc-28dbc69e (AUDIT-2-ac.md, 17:00); blinds bc-680a4a41 (dynamics, 17:00) and bc-c06625f1 (ac, 19:30), both cloud. Disk of P412
+  bc-28dbc69e (AUDIT-2-ac.md, 17:00); blinds: dynamics RECONSTRUCTED (08:40 UTC, P412-fiks/BLIND-dynamics.md), ac bc-c06625f1 (cloud, 19:30). Disk of P412
   after the gates: at least half (equal phases theta_1 = theta_2 stay open). P413, P411: half at most, depends on the audit's wording.
 - P293 (Bourgain-Demeter kernel): dynamics scout, targets/scout-dynamics/p293-kloosterman-kernel/: rigorous only for n = 1, 2 and
   an exact formula; strong numerical evidence that the conjecture fails for n = 1 mod 4, lambda a square. No audit yet (scout goes on).
@@ -103,7 +108,9 @@ RUNNING, OTHERS
   (targets/scout-dispersive), Schroedinger operators bc-6629abf8 (scout-schroedinger), dynamics and decoupling bc-9b5a5122
   (scout-dynamics). The analysis scout has P291 (region fails on square T^n for n = 3 and even n >= 4), then P128, P089, P303 ...
 - Second reader P162, P423: bc-346fe84e. X2 forward citations A: bc-57d933c0 (lit/X2.md, nearly complete).
-- Sheet texts, second round: list A bc-ecd440fa -> SHEET_UPDATES_2A.md; list B bc-842f5ea0 -> SHEET_UPDATES_2B.md. Rules in
+- Sheet texts, second round: list A bc-ecd440fa -> SHEET_UPDATES_2A.md (committed; second batch running: P022, P210, P371, P026, P035,
+  P128, 17 anchors); list B bc-842f5ea0 -> SHEET_UPDATES_2B.md (committed 0633d52; second batch: P165, P399, P152, catalog, drafts for
+  P334, P306, P412). Rules in
   /home/ubuntu/work/coord/sheet_round2_common.md. Both until 18:00 UTC.
 STOPPED BY THE PLATFORM (usage policy), closed for everybody
 - X4 (bc-274ded1c, sources and precise formulations of the UNCLEAR problems), stopped 22 Dec about 07:18 UTC; notice read 07:27 UTC. Its
