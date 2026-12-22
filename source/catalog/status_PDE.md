@@ -621,6 +621,11 @@ Conventions.
 - Searches done: known reference (web: spectral gap compact simple Lie groups Benoist de Saxce).
 
 ### P284 Continuity of the IDS for multidimensional continuum ergodic operators, d >= 4 (AX1-066) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project (both gates passed, not checked by a human): in every
+  dimension the integrated density of states is continuous for alloy-type potentials with any non-degenerate
+  single-site law of bounded support, also with atoms, and for repulsive Poisson potentials; and for every ergodic
+  action of R^d it is continuous for all sampling functions outside a meagre and Haar null set. General ergodic
+  potentials in d >= 4 stay open. See the problem sheet.
 - Evidence:
   - Bourgain-Klein, Invent. Math. 194 (2013) solve Simon's Problem 14 for d = 1, 2, 3. "The restriction to $d=1,2,3$ ... is due to the present form of the quantitative unique continuation principle".
   - No extension to d >= 4 was found. Hits are Wegner estimates for random operators, quasi-periodic IDS, and unique continuation on graphs.
@@ -724,6 +729,11 @@ Conventions.
 - Searches done: arXiv `abs:"Gibbs measure" AND abs:"focusing" AND (abs:"disc" OR abs:"disk" OR abs:"unit ball") A...` (3); ids2 batch.
 
 ### P334 Positive Lyapunov exponents at intermediate coupling for weakly expanding deterministic potentials (AX2-040) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: solved by this project for the model x -> Kx (both gates passed, not checked by a
+  human): for every integer K >= 2, every non-constant real trigonometric polynomial f and every coupling other than 0
+  the Lyapunov exponent is positive at every energy, with a uniform lower bound for large coupling away from 0. For
+  hyperbolic toral automorphisms the corresponding statement is false: for every hyperbolic matrix in SL_2(Z) there is
+  a trigonometric polynomial with a zero of the exponent. See the problem sheet.
 - Evidence:
   - Avila-Damanik-Zhang arXiv:2011.10146: for non-constant Hölder f over a subshift of finite type with a local-product ergodic measure and a fixed point (this includes the doubling map), "the Lyapunov exponent is positive away from a discrete set of energies", for every coupling. It is positive everywhere for a residual set of f, and uniformly positive for an open dense set in the locally constant / fiber-bunched classes.
   - Z. Zhang arXiv:1610.02137: uniform positivity for monotone doubling-map potentials at large coupling.

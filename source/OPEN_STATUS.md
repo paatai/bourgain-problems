@@ -1457,6 +1457,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p069"></a>
 
 ### P069 Isometric characterization of the zonotope/projection map (ZB-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project (both gates passed, not checked by a human): the two
+  questions have different answers in every dimension n >= 3, so Weil's equivalence for polytopes does not extend to
+  general convex bodies; for bodies of revolution the first question is answered (only the ellipsoid and the
+  cylinder). The general classification stays open. See the problem sheet.
 - Evidence:
   - The question asks for which X the space with ball Z(B_X) is isometric to X, i.e. fixed points of the projection-body map modulo GL(n).
   - Polytopes: Weil (1971). Local uniqueness near the ball for Π²K = cK: Ivaki, Mathematika 64 (2018). Related: Ortega-Moreno–Schuster, arXiv:2104.11552; arXiv:2605.25666 (2026, L_p versions).
@@ -4182,6 +4186,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p284"></a>
 
 ### P284 Continuity of the IDS for multidimensional continuum ergodic operators, d >= 4 (AX1-066) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project (both gates passed, not checked by a human): in every
+  dimension the integrated density of states is continuous for alloy-type potentials with any non-degenerate
+  single-site law of bounded support, also with atoms, and for repulsive Poisson potentials; and for every ergodic
+  action of R^d it is continuous for all sampling functions outside a meagre and Haar null set. General ergodic
+  potentials in d >= 4 stay open. See the problem sheet.
 - Evidence:
   - Bourgain-Klein, Invent. Math. 194 (2013) solve Simon's Problem 14 for d = 1, 2, 3. "The restriction to $d=1,2,3$ ... is due to the present form of the quantitative unique continuation principle".
   - No extension to d >= 4 was found. Hits are Wegner estimates for random operators, quasi-periodic IDS, and unique continuation on graphs.
@@ -4289,6 +4298,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p291"></a>
 
 ### P291 Dos Santos Ferreira-Kenig-Salo question: uniform L^{2n/(n+2)} -> L^{2n/(n-2)} resolvent bounds on |Im zeta| >= delta (AX1-073) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (hostile audit passed, no blind reconstruction, not
+  checked by a human): a negative answer on the flat torus T^n and on all rational tori for n = 3 and every even n >=
+  4. For n = 3, 4 this follows from published results. Odd n >= 5 and almost every irrational torus stay open. See the
+  problem sheet.
 - Update of 22 December 2026: the best known region for flat tori is now the one on the sheet of P292: abs(mu) >=
   lambda^{-1/2+kappa} for n = 3 (arXiv:2508.05573) and abs(mu) >= lambda^{-(3n-4)/(5n-4)+kappa} for n >= 4
   (arXiv:2104.13274).
@@ -4572,6 +4585,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p306"></a>
 
 ### P306 Deterministic implementation of the random wave model beyond flat tori (AX2-006) -- STATUS: STILL OPEN
+- Update of 22 December 2026: solved by this project in the literal reading (both gates passed, not checked by a
+  human): on every round sphere of dimension d >= 2 there are deterministic sequences of eigenfunctions, sums of
+  slowly growing numbers of zonal harmonics with equidistributed poles, that satisfy the random wave model. Arithmetic
+  hyperbolic surfaces, natural bases and manifolds without large multiplicities stay open. See the problem sheet.
 - Evidence: the deterministic results are on T^2 or are not eigenfunctions of a compact manifold:
   - Ingremeau, arXiv:1712.03431: deterministic families on T^2.
   - Romaniega-Sartori, arXiv:2011.03467: deterministic Helmholtz solutions on R^m.
@@ -4981,6 +4998,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p334"></a>
 
 ### P334 Positive Lyapunov exponents at intermediate coupling for weakly expanding deterministic potentials (AX2-040) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: solved by this project for the model x -> Kx (both gates passed, not checked by a
+  human): for every integer K >= 2, every non-constant real trigonometric polynomial f and every coupling other than 0
+  the Lyapunov exponent is positive at every energy, with a uniform lower bound for large coupling away from 0. For
+  hyperbolic toral automorphisms the corresponding statement is false: for every hyperbolic matrix in SL_2(Z) there is
+  a trigonometric polynomial with a zero of the exponent. See the problem sheet.
 - Evidence:
   - Avila-Damanik-Zhang arXiv:2011.10146: for non-constant Hölder f over a subshift of finite type with a local-product ergodic measure and a fixed point (this includes the doubling map), "the Lyapunov exponent is positive away from a discrete set of energies", for every coupling. It is positive everywhere for a residual set of f, and uniformly positive for an open dense set in the locally constant / fiber-bunched classes.
   - Z. Zhang arXiv:1610.02137: uniform positivity for monotone doubling-map potentials at large coupling.

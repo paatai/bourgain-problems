@@ -812,7 +812,14 @@ problems:
   paper: Bourgain–Lindenstrauss, LNM 1317 (1988)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), partial: (1) the two
+    questions have different answers: for every n >= 3 there is a space X whose ball is a k-fold
+    projection body for every k although no iterate Z^i(B_X) is a linear image of B_X, so Weil''s
+    equivalence for polytopes fails for general convex bodies; (2) for unit balls that are linear
+    images of bodies of revolution, n >= 3: X is isometric to the space with ball Z(B_X) if and only
+    if X = l_2^n or X = l_2^(n-1) + R (l_infinity-sum), the iterates of the projection body operator
+    converge to the ball except for cylinders, and the second class is described through the
+    iteration. The general classification stays open'
   slug: isometric-fixed-points-projection-body-map
   pdf: problems/p069-isometric-fixed-points-projection-body-map/problem.pdf
   solution: ''
@@ -3244,7 +3251,13 @@ problems:
   paper: Bourgain–Klein, Invent. Math. 194 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), partial: (1) in every
+    dimension d >= 2 the integrated density of states is continuous at every energy, with a modulus of
+    log type, for alloy-type potentials with any non-degenerate single-site law of bounded support
+    (atoms and Bernoulli allowed) and for repulsive Poisson potentials; for d >= 4 this settles a
+    point named as unknown by Germinet and Klein; (2) for every ergodic action of R^d it is continuous
+    for all sampling functions f in C(Omega) outside a meagre and Haar null set. General ergodic
+    potentials stay open for d >= 4'
   slug: continuity-ids-continuum-ergodic-operators-d
   pdf: problems/p284-continuity-ids-continuum-ergodic-operators-d/problem.pdf
   solution: ''
@@ -3322,7 +3335,12 @@ problems:
   paper: Bourgain et al., Comm. Math. Phys. 333 (2015)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'passed hostile audit (no blind reconstruction), partial: on the flat torus T^n with
+    n = 3 or n >= 4 even, and on every rational flat torus of these dimensions, the uniform resolvent
+    estimate fails on the region abs(Im zeta) >= delta for every delta > 0, because the L^2 ->
+    L^(2n/(n-2)) norms of the projections onto single eigenspaces are unbounded (n = 3, 4 follow from
+    published results; for even n >= 6 we found no earlier proof). Odd n >= 5 and almost every
+    irrational torus stay open'
   slug: dks-uniform-resolvent-bounds-abs-im-zeta-delta
   pdf: problems/p291-dks-uniform-resolvent-bounds-abs-im-zeta-delta/problem.pdf
   solution: ''

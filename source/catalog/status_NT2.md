@@ -290,6 +290,10 @@ Counts: SOLVED 6, PARTIALLY SOLVED 12, STILL OPEN 48, UNCLEAR 1, EXCLUDED-OWNER 
 - Attackability: 1 (famous; even l = 2 is open).
 
 ### P306 Deterministic implementation of the random wave model beyond flat tori (AX2-006) -- STATUS: STILL OPEN
+- Update of 22 December 2026: solved by this project in the literal reading (both gates passed, not checked by a
+  human): on every round sphere of dimension d >= 2 there are deterministic sequences of eigenfunctions, sums of
+  slowly growing numbers of zonal harmonics with equidistributed poles, that satisfy the random wave model. Arithmetic
+  hyperbolic surfaces, natural bases and manifolds without large multiplicities stay open. See the problem sheet.
 - Evidence: the deterministic results are on T^2 or are not eigenfunctions of a compact manifold:
   - Ingremeau, arXiv:1712.03431: deterministic families on T^2.
   - Romaniega-Sartori, arXiv:2011.03467: deterministic Helmholtz solutions on R^m.

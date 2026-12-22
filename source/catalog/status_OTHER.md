@@ -628,6 +628,10 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
   natural random models fail).
 
 ### P291 Dos Santos Ferreira-Kenig-Salo question: uniform L^{2n/(n+2)} -> L^{2n/(n-2)} resolvent bounds on |Im zeta| >= delta (AX1-073) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (hostile audit passed, no blind reconstruction, not
+  checked by a human): a negative answer on the flat torus T^n and on all rational tori for n = 3 and every even n >=
+  4. For n = 3, 4 this follows from published results. Odd n >= 5 and almost every irrational torus stay open. See the
+  problem sheet.
 - Update of 22 December 2026: the best known region for flat tori is now the one on the sheet of P292: abs(mu) >=
   lambda^{-1/2+kappa} for n = 3 (arXiv:2508.05573) and abs(mu) >= lambda^{-(3n-4)/(5n-4)+kappa} for n >= 4
   (arXiv:2104.13274).

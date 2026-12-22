@@ -414,6 +414,10 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 3. Precise and checkable, especially n = 3 via spherical harmonics. Improving 1/6 in ℝ³ in 30 h is plausible but not easy.
 
 ### P069 Isometric characterization of the zonotope/projection map (ZB-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project (both gates passed, not checked by a human): the two
+  questions have different answers in every dimension n >= 3, so Weil's equivalence for polytopes does not extend to
+  general convex bodies; for bodies of revolution the first question is answered (only the ellipsoid and the
+  cylinder). The general classification stays open. See the problem sheet.
 - Evidence:
   - The question asks for which X the space with ball Z(B_X) is isometric to X, i.e. fixed points of the projection-body map modulo GL(n).
   - Polytopes: Weil (1971). Local uniqueness near the ball for Π²K = cK: Ivaki, Mathematika 64 (2018). Related: Ortega-Moreno–Schuster, arXiv:2104.11552; arXiv:2605.25666 (2026, L_p versions).
