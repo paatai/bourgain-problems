@@ -147,3 +147,70 @@ Public sentence that I accept:
 "Open Problem 1 of Bourgain, Brezis and Mironescu (Publ. Math. IHES 99 (2004), p. 100) has a positive answer: for every bounded domain G in R^3 with smooth boundary there is a constant C_G such that int_G |Ju_eps| <= C_G (1+||g||^2_{H^{1/2}}) for every g in H^{1/2}(dG;S^1), every 0<eps<1 and every minimizer u_eps of the Ginzburg-Landau energy with trace g. The proof passed internal audits; it has not been refereed. As far as we know the result is new."
 Sentences that must not be used: "the Jacobians of all solutions (critical points) are bounded in L^1"; "for all maps with energy <= M log(1/eps)" (false); anything for N>=4 or for other target manifolds; "int|Ju_eps| converges to pi L_G(g)" (not proved); "Bethuel, Orlandi and Smets left this problem open / conjectured it" or "solved it" (they treat OP 3);
 "all four open problems of the paper are solved" as long as P181 and P179 do not have the same status; "the optimal constant".
+
+## 9. Paper, Sections 6 and 8.1
+
+Object: common paper on OP 4 and OP 1, frozen state versions/v1857.tex (sha256 064c09a2..., recomputed) and .pdf (62e2a4c7...). Read line by line as a hostile referee, 18:58-19:16 UTC, with the texts of [BBM] (pp. 1-9, 47-49) and of [D] beside it. Numbers as in the PDF.
+Own numerical checks of every new formula: P178/audit/C/paper_checks.py, .txt.
+
+| place | verdict |
+|---|---|
+| Lemma 6.1 (a), (6.1) (the tau version of (6.2) of [D]) | VALID |
+| Lemma 6.1 (b), (6.2), (6.3) | VALID |
+| Lemma 6.1 (c), (6.4), (6.5) | VALID, all signs and constants |
+| use of (6.4) in the proof of Theorem D, p. 26 | VALID |
+| the covering (7.1), p. 26 | VALID |
+| Section 8.1, (8.1), (8.2), the data g_N, p. 27 | VALID WITH MINOR FIXES (one half sentence is missing before (8.1); one reference) |
+| the rest of Section 6 against [D] | VALID, no mathematical deviation |
+
+### 9.1 Lemma 6.1 (pp. 22-23)
+- (a) a=|grad rho|, b=rho|grad phi|: right side of (6.1) = (1/2)(zeta+tau)^{1/2}b^2 + (1/2)[(zeta+tau)+(1-zeta)](zeta+tau)^{-1/2}a^2 = (1/2)(zeta+tau)^{1/2}b^2 + (1/2)(1+tau)(zeta+tau)^{-1/2}a^2 >= (1+tau)^{1/2}ab >= |Ju|. On {u=0}: grad u=0 a.e. OK.
+  tau -> 0 gives (6.2) of [D]; the case zeta=0 needs no separate treatment. Random test (2*10^6 values, half of them in the equality case of AM-GM): minimum of (right side - (1+tau)^{1/2}ab)/(ab) = -5e-15. OK
+- Test function chi h u: h is a Lipschitz function of zeta in H^1 cap L^infty with h=0 for zeta=0, so chi h u in H^1_0(A) (compact support in (c), zeta in H^1_0 in (b)). grad u : grad(chi h u) = chi h|grad u|^2 - (1/2) grad zeta.grad(chi h). OK
+- (6.5): (1/2)int grad zeta.grad(chi h) = (1/4)int chi(zeta+tau)^{-1/2}|grad zeta|^2 + (1/2)int grad H.grad chi, and the last term is -(1/2)int H Lap chi. So the sign +(1/2)int H Lap chi on the right side of (6.5) is correct.
+- (6.2) = (6.5) with chi=1, tau -> 0 (monotone; int zeta^{1/2}|grad u|^2 is finite). It is an identity; [D] (6.3) stated the inequality only. (6.3) follows: 1/2+1/2=1. OK
+- (6.4): 0 <= H <= int_0^zeta s/(2 tau^{1/2}) ds = zeta^2/(4 tau^{1/2}) = eps^2 V/tau^{1/2}. chi times (6.1) and (6.5): (1/8) = (1/2)(1/4), so the cut-off term is (1/2)(1/2)int H|Lap chi| <= (eps^2/(4 tau^{1/2})) sup|Lap chi| int_{supp chi}V. The term with |u|^2 has the good sign.
+  (zeta+tau)^{1/2} <= zeta^{1/2}+tau^{1/2} costs (tau^{1/2}/2)int chi|grad u|^2. With tau=eps^2: exactly eps/2 and eps/4. OK
+- Numerically: (6.5) for the vortex line with four cut-off functions (centred, off-centre, not containing the core), eps=.2,.05,.02 and tau=eps^2, 1e-6, .1: both sides agree up to 1e-9; for the wall tanh up to 1e-8. (6.4) holds in all cases, left side <= 0.4 right side.
+- Remark: (6.4) is used only for the second integral in Theorem D. The answer to OP 1 needs only (6.3) with A=G, which has no cut-off function (Remark 7.1 of the paper). So even an error in (6.4) would not touch OP 1.
+### 9.2 Use in Theorem D (p. 26)
+- eps_0<eps<=1/2: zeta^{1/2}|grad u|^2 <= 2e, |Ju| <= (1/2)|grad u|^2 <= e, k <= log(1/eps_0). OK
+- Balls: B_{5/8} covered by n balls B_{3/16}(x_l), x_l in B_{5/8}, closed balls B_{3/8}(x_l) in B_1. The first half of (1.6) for R=3/8: here eps/R = 8eps/3; if this is > eps_0, the trivial case applies. log(3/(8eps)) >= ck. So int_{B_5/8} zeta^{1/2}|grad u|^2 <= CE/k. No circle: only the first half is used. OK
+- Cut-off: chi in C_c^infty(B_{5/8}), chi=1 on B_{1/2}, fixed, so sup|Lap chi| is absolute; the last two terms of (6.4) are <= C eps E <= CE/k because eps k <= 1. OK
+### 9.3 The covering (7.1) (p. 26)
+- No cut-off function and no use of (6.4): Theorem D already contains int|Ju|. Constant absolute (better than C_G in [D]).
+- Layer d<4eps: V <= e, zeta^{1/2}|grad u|^2 <= 2e, |Ju| <= e, weight >= 1/log 6. OK
+- d>=4eps: r_i=d(x_i)/2>=2eps, disjoint B_{r_i/10}(x_i), maximal. r <= r_i+|x-x_i|/2 gives |x-x_i| <= (2r_i+|x-x_i|/2)/10, so |x-x_i| <= (4/19)r_i < r_i/2. OK. On B_{r_i}(x_i): r_i<d<3r_i. OK. Overlap: balls of radius >= d(y)/30 in a ball of radius (11/10)d(y): at most 33^3. OK
+- eps <= r_i/2: hypothesis of Theorems C and D. log(2+3t) <= 3 log t for t>=2 because t^3-3t-2=(t-2)(t+1)^2 (equality at t=2, so 3 is the best factor). OK
+- Test with a random cloud (7602 balls): max |x-x_i|/r_i = 0.2098 (4/19 = 0.2105), overlap 306.
+### 9.4 Section 8.1 (p. 27)
+- Source: [BBM] p. 2: H=2(U_y^U_z,U_z^U_x,U_x^U_y), (1.3) int_G H.grad Phi, U in H^1(G;R^2), Phi in Lip(G), U=g, Phi=phi on Omega=dG; <T(g),phi> := (1.3), depends only on g and phi (Lemma 3, p. 8). p. 3: L(g)=(1/2pi) sup{<T(g),phi> : phi in Lip(Omega), |phi|_Lip<=1} for a given metric on Omega;
+  L_G belongs to d_G = geodesic distance in the closure of G ((1.4)). p. 6, Theorem 6, (1.11): e_eps = pi L_G(g) log(1/eps) + o(log(1/eps)) for EVERY g in H^{1/2}(Omega;S^1), the energy (1.10) is the same as in the paper. p. 1: G smooth bounded, Omega simply connected.
+  The paper assumes exactly this ("Let dG be simply connected"), uses d_G, and quotes the formula with L_G. OK
+- Normalization: |H|=2|JU|, so 2 pi L_G <= 2 int|JU|, i.e. pi L_G <= int|JU|. Test: g_N on the ball, Phi=x_3: int H.e_3 = 2 int U_{x_1}^U_{x_2} = 2 int dx_3 (pi N) = 4 pi N = 2 pi L_G with L_G=2N. A vortex line has int|Ju|=pi per length. OK
+- MINOR FIX 1 (gap of one half sentence). In [BBM] the supremum is over functions phi on dG with constant 1 for d_G; for |grad Phi|<=1 one needs an extension to G with the same constant. Replace "By the definition of $L_G(g)$ in \cite[pp.~2--3]{BBM04}, $2\pi L_G(g)$ is the supremum ... in $\overline G$. Hence" by:
+  "By definition \cite[pp.~2--3]{BBM04}, $2\pi L_G(g)$ is the supremum of $\int_GH\cdot\nabla\Phi$ over all Lipschitz functions $\Phi$ on $\overline G$ whose restriction to $\partial G$ has the Lipschitz constant at most $1$ for the geodesic distance $d_G$ of $\overline G$, and the integral depends only on $g$ and on $\Phi|_{\partial G}$ \cite[Lemma~3]{BBM04}. So we may replace $\Phi$ by the function $x\mapsto\min_{y\in\partial G}(\Phi(y)+d_G(x,y))$. It has the same values on $\partial G$ and the constant $1$ for $d_G$ in $\overline G$, so that $|\nabla\Phi|\le1$ almost everywhere in $G$. Hence"
+- Two-sided inequality: e_{eps'} <= E_{eps'}(u_eps) = e_eps - (1-(eps/eps')^2) int V_eps(u_eps), and (7.3). OK. Derivative: d/dt E_{e^{-t}}(u) = 2 int V. At a point of differentiability the left inequality (eps fixed, eps' -> eps) gives f' >= 2 int V, the right one f' <= 2 int V, for EVERY minimizer. OK. f is Lipschitz, f(0+) finite, int V = f'/2 a.e. (measurable), so the mean value is
+  (f(T)-f(0+))/(2T) -> (pi/2)L_G(g). OK. Check: radial minimizer in the disc, eps=.2 ... .01: f'(t)=2 int V up to 1e-5, int V -> pi/2, two-sided inequality satisfied.
+- MINOR FIX 2 (reference). Replace "By Theorem~\ref{thm:A} $f$ is a Lipschitz function, and $f'(t)=2\int_GV_\eps(u_\eps)$ at every point $t$ where $f$ is differentiable." by "By Corollary~\ref{cor:increment} $f$ is a Lipschitz function. If $f$ is differentiable at $t$ and $\eps=e^{-t}$, then the left inequality for $\eps'\downarrow\eps$ and the right one, with $\eps$ as the larger number, give $f'(t)=2\int_GV_\eps(u_\eps)$ for every minimizer $u_\eps$."
+- g_N: degrees +-N with respect to the outer normal, L_G=2N, |grad W| <= C/delta (1/delta radial, |cos|/(s sin) from delta, N/(s sin) = 1/(2 delta s), s>=1/2), int|grad W|^2 <= C int sin/delta = CN. OK. Numerically ||g_N||^2/N = 16.2 (N=1) ... 19.4 (N=64), pi L_G/||g_N||^2 between .32 and .39: the order in ||g||^2 is right. OK
+- Section 8.5, question 1, uses (8.2) correctly ("could only be").
+### 9.5 The rest of Section 6 against [D]
+| paper | [D] | comparison |
+|---|---|---|
+| (6.6) | (1.1) | identical (t_1=8t/7, centre in B_{3/4}, C_6 eps<=t<=1/5) |
+| (6.7) | (1.2) | V >= sigma_1^2/(16 eps^2) made explicit: 1-|u|^2 >= 1-|u| >= sigma_1/2. OK |
+| Lemma 6.2 | Lemma 1 | identical, same radii (11/16, 1/32), same exponents. (1/2)(100/81)=0.6173<=0.618; 0.618+0.04<2/3. In (c) z_l in B_{23/32} subset B_{7/8}, needed for (6.7), is not said; true |
+| (6.8) | (3.1) | identical; [BOS, Prop 2.3] with r=2^i eps, dist(y,dB_1)>=1/2 |
+| i_2 | i_2 | 2^{i_2}>=C_6 instead of log_2 C_6+1<=i_2: enough, because (6.6) is used at radii 2^i eps and 6*2^i eps |
+| (6.9)-(6.12) | (4.1)-(4.4) | identical: 2^{i+1}eps<=1/32, B_{17/32} subset B_{9/16}, radius 6*2^i eps<=6/64<1/5, B_{19/32} subset B_{5/8}, 2^{-I}<128 eps, k^2 eps<=1 |
+| order of the constants | not in [D] | sigma_1,c_4,C_6,C_5,i_0,c_5,i_1,i_2,eps_0: no circle (i_0 contains 2^{i_0}>=C_5,C_6) |
+| Theorem D | Theorem D | the paper adds int_{B_{R/2}}|Ju| (by (6.4)): 9.1, 9.2 |
+| (6.2), (6.3) | (6.3), (6.2) | identity instead of inequality; tau in the pointwise bound |
+| (7.1) | (6.1) | V, zeta^{1/2}|grad u|^2 and |Ju| together, constant absolute |
+### 9.6 Read in addition (not requested)
+- Section 5 of v1857 (deviations from A1): small energy without [BOS, Thm 1.1] (clearing-out, part (b), test of the equation of zeta with chi^2 zeta: 2 int_{B_1/2}V <= C eps^2 E); Lemma 5.2 with p=3/2 by Jensen instead of the maximal theorem; Lemma 5.3 by Cauchy-Schwarz in harmonics; radii r_j=4^{-j}rho_b (J'>=k/12 for k>=147);
+  int_{B_2r}V <= 2r(Theta(4r)-Theta(2r)) from (2.5); Vitali (2.12) instead of Besicovitch; constants pi/6, 32, 64, 66 in Prop. 5.4. All recomputed: VALID.
+- Later state (working copy 19:04 UTC, sha 8876cc70...; differences to v1857 read). Remark 4.x (the number 1 can be omitted in Theorems A, B and Cor. 1.1): VALID; I went through Section 4 once more: every estimate is homogeneous in (X,Y,E,K), the only additive constant is in the set {d>=h_0} of Lemma 4.2, and Poincare for 1-|w| in H^1_0(G) removes it.
+  Remark 6.x (int V >= c i^{-4} 2^i eps; second derivation from Bethuel-Brezis-Orlandi, J. Funct. Anal. 186 (2001), Thm 3, p. 447): VALID; the theorem was compared with the text ((III.12), delta<1/8 on p. 455); P>=c i^{-9/2} recomputed. This is a second, independent proof of what Lemma 6.2 is used for; say there "a solution with |u|<=1".
+  Table of the constants and list of conditions on eps_0 (k>=150; 8 eps^{1/2}k<=min(1,eta_0); Ck^2<=(eps^{-3/4}/2)^{gamma_0}; C eps^{1/2}k^4<=1): complete and correct (k>=109 for J+1>=k/8, k>=147 for J'>=k/12).

@@ -1,0 +1,30 @@
+(6.1): min of (right side - (1+tau)^(1/2) ab)/(ab) over 2e6 random values: -5.2340819142278634e-15 (claimed >= 0)
+(6.5), (6.4) for the vortex line u=f(|x'|/eps)e^{i th} (per unit length), cut-off (1-|x'-c|^2/rad^2)^4
+ eps=0.2 c=0 rad=1: relative defect of (6.5) for tau=eps^2,1e-6,.1: 4.1e-10 3.0e-10 4.7e-10;  (6.4): 1.8449 <= 3.2477+0.4275+1.2281 : True
+ eps=0.2 c=0.5 rad=0.8: relative defect of (6.5) for tau=eps^2,1e-6,.1: 6.5e-10 8.1e-10 5.8e-10;  (6.4): 0.5505 <= 0.9712+0.1569+1.6806 : True
+ eps=0.2 c=0.3 rad=0.29: relative defect of (6.5) for tau=eps^2,1e-6,.1: 2.8e-10 3.4e-10 2.5e-10;  (6.4): 0.1710 <= 0.2873+0.0387+4.5494 : True
+ eps=0.2 c=0.9 rad=0.5: relative defect of (6.5) for tau=eps^2,1e-6,.1: 9.0e-10 7.7e-10 9.4e-10;  (6.4): 0.0183 <= 0.0510+0.0192+0.1512 : True
+ eps=0.05 c=0 rad=1: relative defect of (6.5) for tau=eps^2,1e-6,.1: 4.2e-10 4.5e-10 2.5e-10;  (6.4): 2.9585 <= 5.6527+0.2927+0.3138 : True
+ eps=0.05 c=0.5 rad=0.8: relative defect of (6.5) for tau=eps^2,1e-6,.1: 4.9e-10 4.9e-10 3.7e-10;  (6.4): 0.4749 <= 1.0039+0.0739+0.4882 : True
+ eps=0.05 c=0.3 rad=0.29: relative defect of (6.5) for tau=eps^2,1e-6,.1: 1.0e-09 9.5e-10 1.4e-09;  (6.4): 0.0581 <= 0.1630+0.0168+1.4286 : True
+ eps=0.05 c=0.9 rad=0.5: relative defect of (6.5) for tau=eps^2,1e-6,.1: 6.8e-12 6.1e-12 7.2e-12;  (6.4): 0.0008 <= 0.0122+0.0051+0.0013 : True
+ eps=0.02 c=0 rad=1: relative defect of (6.5) for tau=eps^2,1e-6,.1: 4.4e-10 4.5e-10 2.9e-10;  (6.4): 3.1027 <= 6.2856+0.1732+0.1256 : True
+ eps=0.02 c=0.5 rad=0.8: relative defect of (6.5) for tau=eps^2,1e-6,.1: 4.2e-10 4.2e-10 2.9e-10;  (6.4): 0.4432 <= 0.9641+0.0378+0.1962 : True
+ eps=0.02 c=0.3 rad=0.29: relative defect of (6.5) for tau=eps^2,1e-6,.1: 8.2e-13 7.5e-12 1.3e-10;  (6.4): 0.0084 <= 0.0653+0.0071+0.4536 : True
+ eps=0.02 c=0.9 rad=0.5: relative defect of (6.5) for tau=eps^2,1e-6,.1: 1.3e-13 1.2e-13 1.3e-13;  (6.4): 0.0001 <= 0.0049+0.0020+0.0001 : True
+ tanh wall, tau=2.5e-03: left side of (6.5) 5.02738129, right side 5.02738129
+ tanh wall, tau=1.0e-04: left side of (6.5) 5.04832360, right side 5.04832360
+8.1: radial minimizer in the disc:  eps, e_eps, int V, central difference of f, 2 int V, two-sided inequality for (eps,2eps)
+ eps=0.2: e=6.30126 V=1.50412  f'=3.00823  2V=3.00823  1.1281 <= 1.8409 <= 3.1101
+ eps=0.1: e=8.43959 V=1.56069  f'=3.12138  2V=3.12138  1.1705 <= 2.1383 <= 4.5123
+ eps=0.05: e=10.61006 V=1.56860  f'=3.13719  2V=3.13719  1.1764 <= 2.1705 <= 4.6821
+ eps=0.02: e=13.48688 V=1.57047  f'=3.14094  2V=3.14094  1.1779 <= 2.1766 <= 4.7083
+ eps=0.01: e=15.66422 V=1.57072  f'=3.14143  2V=3.14143  1.1780 <= 2.1773 <= 4.7114
+ (limit of int V: pi/2 = 1.5707963267948966 )
+8.1: g_N on the unit ball: N, ||g_N||^2/N (partial sum l<3000), part of the L^2 mass seen (4 pi = 1), pi L/||g_N||^2
+ N=  1   16.1712  1.000000  0.3885
+ N=  2   17.4123  1.000000  0.3608
+ N=  4   18.3748  0.999999  0.3419
+ N=  8   18.9776  0.999996  0.3311
+ N= 16   19.2939  0.999986  0.3257
+ N= 32   19.4124  0.999943  0.3237

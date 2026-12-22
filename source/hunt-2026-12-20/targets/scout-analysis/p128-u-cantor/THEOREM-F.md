@@ -135,6 +135,6 @@ By Section ss:BC of the paper E is not a Beurling–Carleson set, and by thm:can
 
 - It settles, in the negative, the guess "|E| = 0, Σε_j² < ∞ and ΣP_k = ∞ imply E ∈ U" for symmetric Cantor sets without a regularity condition. So for these sets "E ∉ U" is not equivalent to "E ∈ S_3 or E is a Beurling–Carleson set".
 - It does not say anything about regular sequences. The case ε_j = 1/(j+1), and more generally ε_j = 1/j+γ/(j log j) with 0 ≤ γ ≤ 1, stays open.
-- The integers j_i are not explicit. The proof does not decide the example ε_{2^i} = β/i, ε_j = 2^{−j} for the other j (AUDIT.md, T7), for β ≥ ½. (For j_i that grow fast enough and small enough other ε_j Theorem F gives E ∉ U for β > 1, and Theorem D gives E ∈ U for β < ½.)
+- The integers j_i are not explicit. The proof does not decide the example ε_{2^i} = β/i, ε_j = 2^{−j} for the other j (AUDIT.md, Section 6.4, "Irregular sequences"), for β ≥ ½. (For j_i that grow fast enough and small enough other ε_j Theorem F gives E ∉ U for β > 1, and Theorem D gives E ∈ U for β < ½.)
 - The proof is the usual idea of correcting a function by rapidly oscillating factors; Lemma 1 is the extremal function of the two-constants theorem for functions that are real on one part of the boundary. I do not know a source where this is used for the class U, but I did not make a separate search for Theorem F.
 - Checks: `sparse/cell_check.py` tests the formulas of Lemma 1 numerically for five pairs (e,M). Nobody except me has read the proof.

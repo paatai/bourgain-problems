@@ -115,3 +115,14 @@ Reported to the coordinator at 15:42 with a list of attack points. Consistency t
   if k P_k is bounded, neither condition can hold, for any choice of (a_j).
 - 18:12 audit of D and E final (`p128-u-cantor/AUDIT.md`): VALID WITH MINOR FIXES, no gap, no error. 18:16 F1-F3, order of the constants (K1-K8),
   credit to Carleson for beta > 1 entered in `p128-u-cantor/paper-draft/`; sentences of Section 6.3 in `PAPER-CHANGES.md`. Frozen files unchanged.
+
+## 22 December 2026, 18:20 - 19:15 UTC (P128, class U)
+- 18:39 numerics for the regular critical case (`p128-u-cantor/critical/lu_test.py`, `.txt`): no claim. Notes: `critical/NOTES.md` (19:14).
+- 18:51 `p128-u-cantor/sparse/cell_check.py`: test of the cell function of Theorem F.
+- 19:00 **Theorem F** (`p128-u-cantor/THEOREM-F.md`, sha256 a55d2c1d...6bdd): symmetric Cantor sets with sum eps_j^2 < infinity,
+  sum P_k = infinity and E not in U. Reported 19:00.
+- 19:09 **Theorem G** (`p128-u-cantor/THEOREM-G.md`, sha256 ccafdefa...f62a): converse for sparse large steps e_i = O(1/i):
+  E in U if sum R_i = infinity. Reported 19:09.
+- 19:12 **Theorem H** (`p128-u-cantor/THEOREM-H.md`, sha256 ffa1ebda...4d28): eps_{2^i} = beta/i, other eps_j = 2^{-j}: E in U for
+  0 < beta <= 1 (example of AUDIT.md, Section 6.4). Reported 19:12.
+- Wrong reference in F and G ("AUDIT.md, T7"; correct: Section 6.4) is corrected at the top of THEOREM-H.md; F and G stay as reported.

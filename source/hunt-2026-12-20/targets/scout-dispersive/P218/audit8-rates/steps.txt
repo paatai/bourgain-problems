@@ -1,0 +1,6 @@
+smallest lam_q / (log R_q)^2 for one ring (number of steps with a loss in brackets);
+asymptotic value 120 d (d+1)/log(factor per step)
+d = 1, factor 1.2, asymptotic 1316:  log R = 50: 942.7 (203);  log R = 100: 1118.1 (472);  log R = 300: 1245.4 (1562);  log R = 1000: 1293.8 (5394)
+d = 1, factor 2.0, asymptotic 346:  log R = 50: 258.6 (56);  log R = 100: 299.6 (126);  log R = 300: 329.3 (413);  log R = 1000: 340.8 (1421)
+d = 2, factor 1.2, asymptotic 3949:  log R = 50: 3354.4 (472);  log R = 100: 3636.9 (1016);  log R = 300: 3837.4 (3203);  log R = 1000: 3913.2 (10875)
+d = 2, factor 2.0, asymptotic 1039:  log R = 50: 898.9 (127);  log R = 100: 964.7 (270);  log R = 300: 1012.4 (845);  log R = 1000: 1030.4 (2863)

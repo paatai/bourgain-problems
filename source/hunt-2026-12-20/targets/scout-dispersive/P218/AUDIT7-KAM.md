@@ -1,13 +1,13 @@
 # AUDIT7-KAM: independent hostile audit of Theorem F (tori of full dimension, all modes excited, p = 1)
 
-Independent sub-agent, 22 December 2026. AI audit of an AI-generated proof; no person has checked this text. FIRST VERSION.
+Independent sub-agent, 22 December 2026. AI audit of an AI-generated proof; no person has checked this text. FINAL VERSION (the first version, sha256 89bca78b..., is `audit7-kam/AUDIT7-KAM.first-version.md`; the changes are listed in Section 11).
 
 Audited text: `audit7/CONSTRUCTOR5-section12-frozen-1732.md` (sha256 5f43fcbcccf08677440954eac184a5f64e34b07c95f1eae664ad9a9986d7d765), Section 12, read three times completely; every estimate was derived again by hand.
 Also used:
 - `audit5/CONSTRUCTOR5-frozen-1410.md` (Sections 1, 2, 5), `audit5/CONSTRUCTOR5-section10-frozen-1500.md`, `audit5/CONSTRUCTOR5-section11-frozen-1623.md`: Lemmas 1, 2, 5, 5', 20, 21, 23, (2.1)-(2.3), Prop. 24, 26, 27, (10.5). I audited them for AUDIT5D-KAM.md and AUDIT5E-KAM.md and read the parts used here again.
 - the source of (P5), `papers/p218-eigenvalues-anderson-model-nonresonance.tex` (sha256 bf9d1e51...), Theorem 3(iv). I read its proof twice for AUDIT5E-KAM.md; here I checked only that its hypotheses hold for tuples of length 2602.
 
-I have not read `AUDIT7.md`, the folder `audit7b/` or any paper draft of Theorem F. My scripts and outputs are in `audit7-kam/scripts/`, the literature notes in `audit7-kam/refs/LITERATURE-F.md`. No file of the author was changed.
+Before the first version I had not read `AUDIT7.md`, the folder `audit7b/` or any paper draft of Theorem F. Afterwards I read `AUDIT7.md` (Section 11). My scripts and outputs are in `audit7-kam/scripts/`, the literature notes in `audit7-kam/refs/LITERATURE-F.md`. No file of the author was changed.
 
 ## 0. Verdict in short
 
@@ -16,7 +16,7 @@ I have not read `AUDIT7.md`, the folder `audit7b/` or any paper draft of Theorem
 The three most serious points (none is an error):
 1. **Everything rests on (P5)** for linear forms in up to 2602 eigenvalues, and on the lemmas of Sections 1, 2, 10, 11. All of this is AI-generated, audited by AI agents, not refereed.
 2. **The scope is narrow, and the solutions are extremely small.** Only p = 1, only |eps| <= eps_0, no statement about typical initial data or about positive measure in phase space. With the constants of the text and beta = 1/2 the first box has side at least 10^{42}, and sup|u| is at most about 10^{-10^{20}} (script h).
-3. **Priority needs a person.** Froehlich, Spencer and Wayne (1986) seem to conjecture exactly this kind of result for operators with complete localization. Their Section 4, and pages 3 ff. of Cong-Liu-Zhang-Zhao (2026), have not been read by anyone in this project, as far as I know.
+3. **Priority needs a person.** Froehlich, Spencer and Wayne (1986) treat the random nonlinear Schroedinger equation in their Section 4.2, and the secondary sources contradict each other about what is proved there: Yuan (2012) writes that their theorem "can also be applied" to this equation with the operator -Delta+v; Aubry (2022) writes that they "conjecture" it; Bourgain (2006) states the theorem for eps = 0 and asks for eps != 0 (Section 8). Nobody in this project has read Section 4.2, nor pages 3 ff. of Cong-Liu-Zhang-Zhao (2026), as far as I know.
 
 What the theorem answers: for small hopping, the last item of problem (b) of Bourgain's paper of 2006 for his equation (1.1). Exact sentences are in Section 2.
 
@@ -40,7 +40,7 @@ There is eps_0(d,D_0,V_*) > 0 such that for 0 < |eps| <= eps_0, lam != 0, beta i
 | Bourgain-Wang 2008, almost-periodic solutions with "infinite number of frequencies" | yes (already by Theorems A, D, E) |
 | Johansson-Kopidakis-Aubry 2010: tori with positive probability in the space of initial data | not answered |
 
-**The public sentence that I accept** (with a positive final verdict of both auditors):
+**The public sentence that I accept** (both auditors have now given a positive verdict; until a person has read Section 4.2 of Froehlich-Spencer-Wayne 1986, see Section 8, nothing may be added that claims priority):
 
 > For the cubic equation on Z^d with independent bounded V_x that have bounded densities, small hopping 0 < |eps| <= eps_0 and lambda != 0, almost every V has the following property. There are exact solutions, very small and almost periodic in time, on invariant tori of full dimension: every eigenfunction of H = eps Delta+V has a positive action and its own frequency, the frequencies are rationally independent, and the actions decay like exp(-c|x|^beta), where beta < 1 can be chosen. For small hopping this answers the last item of problem (b) in Bourgain's paper of 2006, almost-periodic solutions "on a full set of frequencies", for his equation (1.1). The proof was found and checked by AI systems; no mathematician has checked it. It uses another result of this project, a quantitative non-resonance theorem for the eigenvalues of the Anderson model.
 
@@ -194,12 +194,13 @@ Table with what I read: `audit7-kam/refs/LITERATURE-F.md`. Summary:
 - *Full dimension on the circle:* Bourgain 2005 (random Fourier multiplier, exp(-|n|^{1/2})) and his Theorem 4.1 of 2006 (exp(-|n|^alpha), 0 < alpha <= 1); Bernier-Procesi 2026. No localization problem.
 - *Full dimension with decaying couplings:* Tong-Li, arXiv:2508.13501: chain of oscillators with couplings eps_n that must decay fast in n.
 - *Hopping, but finitely many frequencies:* Bourgain-Wang 2008, Geng-Zhao (random V, hopping eps e^{-c|n|}), Shi-Wang 2024, Liu-Wang. A search summary attributes full-dimensional tori to Geng-Zhao; I opened the paper, and its Theorem 1 has b frequencies, b finite.
-- *The conjecture of Froehlich-Spencer-Wayne.* Aubry (arXiv:2212.05771, Section 3.1) reports: "They also conjecture that their theorem remains still valid in general for lattice Hamiltonian where the linear spectrum exhibits complete Anderson localization". If FSW write this, Theorem F proves the conjecture for the cubic equation with small hopping, and the paper must say so and cite it. A person should read FSW, Section 4.
+- *What Froehlich, Spencer and Wayne say about hopping.* This is the most important open point. Their abstract: tori "for some models of classical, disordered anharmonic crystal lattices"; "our general concepts and techniques extend to other systems, such as disordered, nonlinear Schroedinger equations". Yuan (arXiv:1212.4559, pages 1-3; I read them): their theorem needs frequencies that are "weakly correlated, e.g., to be i.i.d. random variables", and actions about exp(-|j|^{d+alpha}); it "can also be applied to the discrete nonlinear Schroedinger equation with a random potential", written with (-Delta+v) and a convolution type cubic term; "See Section 4.2 in [9] for details". Aubry (arXiv:2212.05771, Section 3.1): "They also conjecture that their theorem remains still valid in general for lattice Hamiltonian where the linear spectrum exhibits complete Anderson localization". Bourgain (2006) states the theorem for eps = 0 and lists eps != 0 as open.
+  If Section 4.2 is a conjecture, or a theorem under an assumption on the eigenvalues, then Theorem F proves it for the cubic equation with small hopping, and the paper must say so and cite it. If it is a complete proof, Theorem F is not the first torus of full dimension with hopping; then new are the slow decay exp(-|x|^beta), beta < 1, almost every V, and the proof from (P5). A person must read Section 4.2 before anything is said about "first" or "open since 2006".
 - I found no theorem with full-dimensional tori at fixed hopping. This is a statement about my search only.
 
 ## 9. What I could not check
 
-- FSW 1986 Section 4; pages 3 ff. of Cong-Liu-Zhang-Zhao 2026.
+- FSW 1986 Section 4.2 (I found no legal open copy; I know only the abstract, the first pages and quotations in later papers); pages 3 ff. of Cong-Liu-Zhang-Zhao 2026.
 - (P5) beyond the reading of its proof for AUDIT5E-KAM.md.
 - (P2)-(P4) in the form in which the author received them (standard facts for small hopping; (P4) for pairs is Minami's estimate with Borel-Cantelli).
 - The regime L >= L_0 by computation.
@@ -208,6 +209,16 @@ Table with what I read: `audit7-kam/refs/LITERATURE-F.md`. Summary:
 
 **VALID WITH MINOR FIXES** (fixes 1-7 of Section 7; all of presentation). The result is conditional only on (P5), which is a theorem of this project, and on standard facts about localization for the identification with the eigenfunctions of H.
 
-Three most serious issues: (1) dependence on (P5) for 2602 eigenvalues and on the earlier AI-audited sections; (2) narrow scope (p = 1, small hopping, extremely small solutions, no phase-space measure), so the public sentence must contain "small hopping" and "his equation (1.1)"; (3) priority: FSW 1986 Section 4 and Cong-Liu-Zhang-Zhao 2026 must be read by a person before anything is said about novelty.
+Three most serious issues: (1) dependence on (P5) for 2602 eigenvalues and on the earlier AI-audited sections; (2) narrow scope (p = 1, small hopping, extremely small solutions, no phase-space measure), so the public sentence must contain "small hopping" and "his equation (1.1)"; (3) priority: FSW 1986 Section 4.2 and Cong-Liu-Zhang-Zhao 2026 must be read by a person before anything is said about novelty.
 
 *Theorem E is closed:* `AUDIT5E-KAM.md`, final version, sha256 b6793011d00191f42be714ba29995aa4756f2152b25388fe4496b26ad7d384cb, verdict unchanged (VALID WITH MINOR FIXES).
+
+## 11. After the first version: the other audit
+
+I read `AUDIT7.md` (other auditor, final version) after my first verdict was sent. **The verdicts agree** (VALID WITH MINOR FIXES), and so do the main required change (simple spectrum before (P5) is used), the accepted public sentence in its content, and the tightest constants (A^beta >= 5.2*10^6; exponent 367.2 for class (E); 1.99 for the second order in Lemma 31(c)). We found the same formula lam(2T-diag T) by different numerical methods: he solves for complete tori by a fixed point iteration in Fourier space, I carry out the scheme of the text itself. I found no contradiction between the two reports. From his list I take over:
+- his required change 2: replace "your first message" by exact references with numbers for (P2)-(P5), and say why B_m and Bh_m are regular sets, also for d = 1;
+- his wording for Lemma 35(a): the centres of the modes in out_{m-1} are at distance <= ell_{m-1} (not ell_m) from the surface;
+- his remark on polynomial decay: Tong and Li (arXiv:2610.22072v4) have full tori with actions that decay like a power for the quintic equation on the circle, so "polynomial decay is open" must name the equation;
+- Johansson-Kopidakis-Aubry 2010 must be quoted next to the theorem.
+
+*Changes against the first version:* this section; the condition before the public sentence in Section 2; the third serious point, the item on Froehlich, Spencer and Wayne in Section 8 and the first item of Section 9 (now with what Yuan writes, which I had not seen); the row on Poeschel in `LITERATURE-F.md`. The check of the proof, the computations, the fixes and the verdict are unchanged. A side result of the audit of Theorem G (AUDIT8-KAM.md): Section 13 treats all p >= 1, so fix 6 above (Remark 3 of 12.9) is settled there.

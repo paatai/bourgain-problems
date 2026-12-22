@@ -111,4 +111,5 @@ if __name__ == "__main__":
             DD[:, j] = a[0] / rho0[j] ** pp
         np.set_printoptions(linewidth=220, suppress=True)
         print("(13.5): p-th divided difference of omega_n in tau_n0 (points %s), divided by rho_n0^p; rows n, columns n0:\n" % pts, DD.round(5)); print("lam(p+1-p delta)T_{n n0}:\n", F.round(5)); np.set_printoptions(suppress=False)
-        print("max over n of the difference, for each n0:", np.array2string(np.abs(DD - F).max(0), precision=1)); print("for comparison: max_n |omega_n(tau_n0=2)-omega_n(tau_n0=1)|/rho_n0^p:", np.array2string(np.abs(D1).max(0), precision=2))
+        w, Q = np.linalg.eigh(H); ex = Q[:, linear_sum_assignment(-(psi @ Q) ** 2)[1]].T; Tx = (ex ** 2) @ (ex ** (2 * pp)).T; Fx = lam * ((pp + 1) * Tx - pp * np.diag(np.diag(Tx)))
+        print("max over n of the difference, for each n0:", np.array2string(np.abs(DD - F).max(0), precision=1)); print("the same, with T from the exact eigenfunctions of H (|psi-exact| = %.1e, residual linear coupling %.1e):" % (np.abs(np.abs(psi) - np.abs(ex)).max(), np.abs(psi @ H @ psi.T - np.diag(E)).max()), np.array2string(np.abs(DD - Fx).max(0), precision=1)); print("for comparison: max_n |omega_n(tau_n0=2)-omega_n(tau_n0=1)|/rho_n0^p:", np.array2string(np.abs(D1).max(0), precision=2))

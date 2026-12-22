@@ -1,6 +1,7 @@
 # Audit C: checks of the paper v1857.tex, Lemma 6.1 ((6.1), (6.4), (6.5)), Section 7.1 (covering) and Section 8.1
 import os; os.environ["OMP_NUM_THREADS"]="1"
-import numpy as np
+import numpy as np, functools
+print=functools.partial(print,flush=True)
 from scipy.sparse import diags
 from scipy.sparse.linalg import splu
 from scipy.interpolate import CubicSpline
@@ -22,7 +23,7 @@ def vortex(R,n,bc=None):
         x=splu(diags([lo,d,up],[-1,0,1]).tocsc()).solve(-F); f=f+x
         if abs(x).max()<1e-13: break
     return r,f
-r,f=vortex(60.,40000); S=CubicSpline(r,f); S1=S.derivative()
+r,f=vortex(100.,50000); S=CubicSpline(r,f); S1=S.derivative()
 
 def H(z,t): return 2/3*((z+t)**1.5-t**1.5)-np.sqrt(t)*z
 def test(c,rad,eps):                                                   # cut-off chi(x)=eta(|x-c|/rad), eta=(1-t^2)^4 for t<1 (C^3), solution u(x)=f(|x|/eps)e^{i th}
@@ -68,15 +69,15 @@ print("8.1: g_N on the unit ball: N, ||g_N||^2/N (partial sum l<3000), part of t
 for N in (1,2,4,8,16,32,64):
     t_,m_=norm2(N,3000); print(f" N={N:3d}  {t_/N:8.4f}  {m_/(4*np.pi):.6f}  {2*np.pi*N/t_:.4f}")
 
-# Section 7.1: the covering, tested in the ball and in a thin shell-like domain: overlap and covering radius
-def cover(dist,pts,eps):
-    d=dist(pts); P=pts[d>=4*eps]; r=dist(P)/2; order=rng.permutation(len(P)); C=[];Rr=[]
-    for i in order:
-        if len(C)==0 or np.all(np.linalg.norm(np.array(C)-P[i],axis=1)>=(np.array(Rr)+r[i])/10): C.append(P[i]);Rr.append(r[i])
-    C=np.array(C);Rr=np.array(Rr); cov=0;ov=0
-    for i in range(0,len(P),400):
-        D=np.linalg.norm(P[i:i+400,None,:]-C[None],axis=2); cov=max(cov,(D/Rr).min(axis=1).max()); ov=max(ov,(D<Rr).sum(axis=1).max())
-    return len(C),cov,ov
-g=np.linspace(-1,1,41); Q=np.array(np.meshgrid(g,g,g)).reshape(3,-1).T; Q=Q+rng.uniform(-.02,.02,Q.shape); n=np.linalg.norm(Q,axis=1); ball=Q[n<1]; sh=Q[(n<1)&(n>.6)]
-for nm,dst,p in (("ball",lambda y:1-np.linalg.norm(y,axis=1),ball),("shell .6<|x|<1",lambda y:np.minimum(1-np.linalg.norm(y,axis=1),np.linalg.norm(y,axis=1)-.6),sh)):
-    k_,c_,o_=cover(dst,p,.01); print(f"7.1 covering, {nm}: {k_} balls, max over x of min |x-x_i|/r_i = {c_:.4f} (claimed <= 4/19 = {4/19:.4f}), max overlap {o_} (claimed <= 33^3)")
+# Section 7.1: the covering near a flat piece of the boundary, d(x)=x_3 (random cloud; greedy maximal family of disjoint balls B_{r_i/10}(x_i), r_i=d(x_i)/2)
+P=np.column_stack((rng.uniform(-1,1,(60000,2)),rng.uniform(.3,1.5,60000))); C=np.zeros((60000,3)); Rr=np.zeros(60000); n=0
+for p in P:
+    r=p[2]/2
+    if n==0 or np.all(((C[:n]-p)**2).sum(1)>=((Rr[:n]+r)/10)**2): C[n]=p; Rr[n]=r; n+=1
+C=C[:n]; Rr=Rr[:n]; T=np.column_stack((rng.uniform(-.3,.3,(4000,2)),rng.uniform(.5,.9,4000))); cov=0; ov=0
+for i in range(0,4000,200):
+    D=np.linalg.norm(T[i:i+200,None,:]-C[None],axis=2); ov=max(ov,(D<Rr).sum(1).max())
+for i in range(0,60000,200):
+    D=np.linalg.norm(P[i:i+200,None,:]-C[None],axis=2); cov=max(cov,(D/Rr).min(1).max())
+print(f"7.1: covering, d=x_3: {n} balls; max over the cloud of min_i |x-x_i|/r_i = {cov:.4f} (claimed <= 4/19 = {4/19:.4f}); max overlap of the balls B_r_i = {ov} (claimed <= 33^3 = {33**3})")
+t=np.linspace(2,1e4,2000000); print("7.1: max of log(2+3t)/log t for t>=2:",(np.log(2+3*t)/np.log(t)).max(),"(claimed <= 3)")

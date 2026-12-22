@@ -1,6 +1,7 @@
 # Hostile audit of P128, class U: Theorem E and Theorem D (symmetric Cantor sets)
 
 Auditor: hostile referee (audit agent). 22 December 2026. **State of this file: FINAL REPORT (18:12 UTC).** The first verdict was sent at about 17:45 UTC (copy: `audit/AUDIT-first-verdict-1745.md`); it did not change.
+**Added later:** Section 7, the LaTeX version of the paper (Theorem 7, Corollary 8, Section 12, Remark 58): VALID. Section 8, the second proof in `BLIND.md`: complete and correct; it covers Theorem 7(a) (= Theorem E), not Theorem 7(b) (= Theorem D).
 
 Files audited (both frozen, in `audit/`):
 - (E) `THEOREM-E-frozen-1735.md`, sha256 `b7913e17888d46c40888ad7d5fbce3a09b9c0681c16933ed71eae7d0da002c78`;
@@ -209,6 +210,7 @@ As far as I can see, Theorems D and E are new, and so is the part "E ∈ U for �
 ### 6.2 Label and status
 
 Half disk: audited partial progress, the question stays open. Status line: "one hostile audit by a second AI agent; no blind reconstruction; not checked by a human expert". Because the threshold of Carleson's theorem is reached, I recommend a blind reconstruction of Theorem E before the result is presented as a main theorem.
+*Note, 19:15 UTC:* for Theorem E there is now a second proof by another agent, which had a hint. I checked it and found no error. The new status line is in 8.7. For Theorem D there is no second proof.
 
 ### 6.3 Sentences
 
@@ -223,6 +225,7 @@ Half disk: audited partial progress, the question stays open. Status line: "one 
 
 **Not accepted:** "we describe (characterize) U"; "we solve the problem"; "a complete classification of symmetric Cantor sets"; "a symmetric Cantor set is in U if and only if it is not a Beurling–Carleson set" (false, T7); "E ∈ U for all symmetric Cantor sets with Σε_j² < ∞ and ΣP_k = ∞";
 "the case β = 1 is settled"; "we prove E ∉ U for β > 1" without credit to Carleson; "independently reconstructed", "refereed", "verified by an expert". The word "threshold" is acceptable only together with "the case β = 1 is open".
+*Note, 19:15 UTC:* for Theorem E the word "reconstructed" is now acceptable, but only together with what the other agent had seen (8.7).
 
 ### 6.4 The gap that remains for symmetric Cantor sets
 
@@ -254,6 +257,8 @@ Half disk: audited partial progress, the question stays open. Status line: "one 
 | `papers/p128-null-sets-uniqueness-harmonic-functions.tex` (the version whose lemmas I used in the first part) | `ca6efcbc65f7ea795dc391b54a55f625681310196ae02c8161a2f59d67e32da9` |
 | `/home/ubuntu/work/p128-paper/sheet3/sheet-U.tex` (18:46 UTC) | `6c323e6cdafcc7d2d3c5cf7bbca29f97cfdc4a73435cba78af42c88abc7d5925` |
 | `/home/ubuntu/work/p128-paper/sheet3/SHEET-TEXT-3.md` (18:46 UTC), Part 2 | `77fe408c670ce73e2e30cb747ef46fec5b12c08bcc7f7879520e9b1ef906f553` |
+
+In `sheet-U.tex` the texts "Our progress" and "What remains" are the same, letter by letter, as in Part 2 of `SHEET-TEXT-3.md` (compared by a program).
 
 Read line by line: abstract, Section 1, Section 6 (for Example 23), Section 8, Section 12, Remark 58, Provenance; Theorem 7, Corollary 8 and the paragraph after it are in Section 1. By `diff`, the results from the rest of the paper that Section 12 uses (Lemmas 9, 10, 11, Theorem 4, Sections 8.1–8.3 with (8.4)) are the same, word for word, as in the version in `papers/`.
 
@@ -320,3 +325,119 @@ New: `we see that $P_k\le C'\min(\bar\eps_k,\eta_k)$ for all large $k$. So $P_k(
   so the conditions in (5) and (6) fail; but Theorem 7(a) applies with a_j = C(log(j+2))/(j+2), which is decreasing, because h_k ≤ C'(log k)²/k and P_k/h_k → ∞.
   Old: `to which none of the sufficient conditions in (5) and (6) applies, for example \(\varepsilon_j=1/(j+1)\).`
   New: `to which none of the sufficient conditions in (5), in (6) and in Theorem~7 of the paper named there applies, for example \(\varepsilon_j=1/(j+1)\).`
+
+---
+
+# Third part (22 December 2026, 19:15 UTC and later): the second proof in `BLIND.md`
+
+## 8. `BLIND.md` as a second proof of Theorem 7(a)
+
+### 8.1 File, and what its author had seen
+
+| File | sha256 |
+|---|---|
+| `BLIND.md`, version of 18:42 UTC (312 lines); I read this version completely | `6052cee8cab5bf5cc796f33527ce7e156497cdc21393a09971fec9633249daa6` |
+| `BLIND.md`, version of 19:02 UTC. By `diff` only line 2 is different: the comment of the coordinator now names the three facts, and this is right. The proof is the same, byte for byte | `a141d27488a177ac0f1d4fad74dc7559eeab12b3226ddeb020ff9a13292b9a27` |
+
+I read it only after my audits of the notes and of the LaTeX version were finished.
+
+Its author is another AI agent. It had the statement, three earlier facts and one sentence of hint. The facts are (F1) = Lemma 11 of the paper, (F2) = Theorem 4(b) with a sketch of its proof, (F3) = Carleson's theorem.
+The hint names three main ideas: the far field of a small gap as a contour integral, the bootstrap with M_j = c/h_j, and the grouping of small gaps near a much larger gap. The last step (Jensen's inequality for Φ_k, then k → ∞) is in the sketch in (F2).
+So this is a second proof with its own details. It is not a blind reconstruction, and it is not an independent discovery.
+
+### 8.2 Hypotheses
+
+**They are the hypotheses of Theorem 7(a), without any change:** P_k → 0; (a_j) positive and non-increasing; a_{j+1}/a_j → 1; Σa_j² < ∞; ε_j ≤ a_j for all large j; limsup P_k/h_k = ∞ with h_k = a_k + Σ_{j>k}a_j². "P_k/h_k → ∞ along a sequence" is the same as limsup = ∞. It is used only in the last step. The class U is defined by the same space J_E.
+
+* Theorem 7(a) is proved completely. With a_j = β/j, or a_j = a/j with a large a, one gets Corollary 8(a) and the first half of Corollary 8(b) as in the paper.
+* Theorem 7(b) is not covered.
+* The proof uses only the representation formula in (F1). It uses neither the estimate of Lemma 11 nor Theorem 4(b). So a mistake there would not touch it.
+
+### 8.3 Verdict
+
+**The proof is complete and correct.** I checked Sections 2–10 line by line, and every step a second time. I found no gap and no error. The three places that I was asked to look at are complete, too:
+
+**Lemma 4 (geometry of the captured gaps): complete.**
+1. f* is the first element of generation i* ≤ i in the chain from f to its root. In both cases f* ≠ ℓ, and ℓ is not captured by f*: in case (I) by (4.4), in case (II) because m is a root and f ∉ G(m).
+2. If i* < i, then dist(ℓ,f*) > K2^{−(i−i*)/4}r_{i*}. The elements of the chain before f* have generation ≥ i + 1. So by Lemma 2 dist(t,f*) ≤ (2^{−1/4} + θ_*)dist(ℓ,f*) for t ∈ f. This is the reason for the factor 2^{−(i−i')/4} in the capture rule: one generation gives the constant 1 − 2^{−1/4} = 0.159 > 0.15. If i* = i, then dist(t,f*) ≤ 0.01λ_i. If f = f*, there is nothing to prove. This gives (a).
+3. (b1): the old gaps can have any length. This does no harm, because one integrates over all points at distance ≥ 0.15K2^{−p/4}r_{j_0} from ℓ: 14·11·2^{−5p/8} ≤ 99.9 for p ≥ 1.
+4. (b2): the total length of G(f*) is ≤ (4/3)s_{i*} (Lemma 3), and the gaps f* of one generation are counted on both sides of ℓ. The result is ≤ 1400K^{−2} + 140θ_*² ≤ 1/K. The sum of (b1) and (b2) is ≤ 101/K; the proof needs 200/K.
+
+**Lemma 7 (a priori bound): complete.** It uses only |Φ| ≤ 1, (2.3), (2.5), Lemma 4(a) and Lemma 5(a). It does not use Q, so there is no circle.
+1. Step 0 is right: if dist(w,ℓ) ≥ κ_1λ_i for all ℓ ∈ B_j, then the sum of |Φ_ℓ(w)| is ≤ 10.7κ_1^{−2}η_j ≤ 1. On ∪A_j the condition holds by Lemma 4(a).
+2. The delicate points are those x ∈ X_j that are close to a small gap of B_j. For them Ψ_j is bounded on the circle with the diameter [p_−,p_+]. The three ranges of generations are complete: i' > n (Lemma 5(a)); i ≤ i' ≤ n (0.00049λ_i ≥ κ_1λ_{i'}); j < i' < i (choice of i as the smallest generation, 0.05λ_{i'} − 0.021λ_i ≥ 0.039λ_{i'}).
+3. For w on this circle and real q the nearest of the two points p_± is not farther from q than w. This is right for q inside and outside of [p_−,p_+].
+4. The closed disc is contained in D(x,0.042λ_i), and ∪A_j has distance ≥ 0.1λ_i from x. So Ψ_j is analytic there, and the maximum principle applies.
+5. Step 2 uses that T ∖ (∪A_j ∪ X_j) is a null set, because |E| = 0.
+
+**Section 8, Case 2 (points near small gaps): complete.**
+1. A bad root m_1 of the smallest generation i_1 exists: also for x_0 ∉ E, because x_0 then lies in a gap of B_j, and the root of this gap is bad. Cases 1 and 2 together contain every point of X_j.
+2. D = D(x_0,10K_2r_{i_1}) does not meet ∪A_j (factor 0.6), and M_jω_j ≤ 27.8K_2·200/K = 0.56 ≤ 1 in D by Lemma 4(b), case (I), with ℓ = m_1.
+3. The set F(I) is contained in D ∩ E ∩ X_j, and the hypotheses of (8.1) hold there. The sum S(x) is split at i_1 and n; for j < i < i_1 the choice of i_1 is used. The result is S(x) ≤ 1602σ + 765K_2^{−2}. So |Ψ_j| ≤ δQe^{−M_j} on F(I) with δ = 3·10^{−6}.
+4. Lemma 6 gives the factor e^{1−Λ/8} = e^{−0.7146} = 0.489 < ½. This is the narrowest place of the proof, but it is not critical: δ can be made as small as one likes with a larger K_2.
+5. The conclusion Q ≤ Q/2 is a contradiction, because 2 < Q < ∞. Q is finite by Lemma 7, for each s > 0. c_*, j_0 and all other constants do not depend on s.
+
+### 8.4 The other parts
+
+| Part | Result |
+|---|---|
+| Section 1, test against Carleson | correct: P_k/h_k ≤ e²Σ_{n≥k}P_n for large k |
+| (2.1)–(2.5) | correct |
+| (3.1)–(3.3) | correct. The two parts of (3.3) are ≤ 18τ and ≤ 20τ, together ≤ 40τ, uniformly in s |
+| (4.1)–(4.4), Lemma 1 | correct. (b): two captors of the same gap capture one another; the factor (4/3)·2^{−1} is ≤ 1, because i − i' ≥ 4 |
+| Lemma 2 | correct: 3(K⁵θ_*)^{1/4} = 0.0095 ≤ 0.01 |
+| Lemma 3 | correct: at most R/λ_i captured gaps on each side; 10.6Kθ_* ≤ ¼; geometric series 4/3 |
+| Lemma 5 | correct: distance ≥ 0.11λ_i; the integral in (b) is ≤ log 2 + 3log 4.1 = 4.93 |
+| Lemma 6 | correct: 0 ≤ W ≤ 8.72, W(x_0) ≥ log(10/3) = 1.204, 1.2/9 ≥ 1/8 |
+| (7.1), Lemma 9 | correct. (7.1) uses Q ≥ 2. ∪G(m) is inside 0.1r_i, the other gaps of A_i are outside 100r_i; M_iω_i ≤ 1.65 + 220/K; π²e⁴ = 538.9 |
+| (8.1), (8.2), Case 1 | correct |
+| Section 9 | correct: the gaps of A_k in E_k have total length ≤ 370Kθ_*τ\|E_k\|; the constant is c_*L_0/(24π); s = h_k is allowed, because the constants do not depend on s |
+| Section 10 | correct |
+
+One convention is not written down: the gaps of one generation must be numbered in the direction of the shorter way around the circle. It is needed in Lemma 3, Lemma 4(b2), Step 0 of Lemma 7 and (8.2). It is my point F1 again. It changes no constant.
+
+### 8.5 How the two proofs differ
+
+The plan is the same (contour integral, bootstrap, grouping, Jensen), because the hint gives it. These points are really different:
+
+| Point | Paper, Section 12 | `BLIND.md` |
+|---|---|---|
+| finiteness of the absorbed quantity | cut at generation N, "late gaps"; the number s in M_j depends on N | no cut; M_i = b + c_*/(h_i + s) with s > 0, and an a priori bound for all Ψ_j (Lemma 7) |
+| radius for the grouping of a small gap (generation j) with a larger one (generation i < j) | AM_ja_j2^{−(j−i)/4}L_{i−1}: it contains a_j of the small gap and the length of the arcs of generation i − 1 | K2^{−(j−i)/4}·3a_iM_iλ_i: it contains only numbers of the larger generation i |
+| points close to small gaps | a set Z of length ≥ r/2 of points near good points b ∈ E; the exceptional set has length ≤ r/5 (Lemma 54) | a Cantor subset of E of positive capacity, and Green's function (Lemmas 5 and 6) |
+| estimate at the points of E | the balanced estimate of Lemma 11 | absolutely convergent series at the points used (8.1) |
+| key sum over the generations | telescoping sum with e^x − 1 ≥ x, (P4) | comparison with the integral of h^{−2}e^{−c/h}, (3.3) |
+
+So an error in the paper's treatment of one of these five points would not be repeated here. This makes `BLIND.md` a real second check of Theorem 7(a), but not of the plan itself.
+
+### 8.6 Computations
+
+They support the check; they are not a part of it.
+
+* `audit/blind_constants.py`, output `blind_constants.txt`: 75 numerical inequalities of Sections 3–9 are certified with interval arithmetic. No violation. (k2), 1 − 0.06/0.15 ≥ 0.6 and 4/κ² + 2 ≤ 1602 hold with equality.
+* GEOMETRY-RESULT
+
+### 8.7 Consequences for the wording
+
+For Theorem 7(a), with the case ε_j = β/(j+1), β < 1. The label does not change: partial result, the question on U stays open.
+
+* **Accepted (status line):** "one hostile audit; a second proof by another AI agent, which saw only the statement, three earlier facts and one sentence of hint that names the main ideas; this second proof was audited, too; not checked by a human expert".
+* **Not accepted:** "blind reconstruction"; "independently discovered"; "independently reconstructed" without the words on the hint; any of these for Theorem 7(b).
+
+Exact text. W1–W3 are optional: the present sentences are true, the new ones say more. The old text of W4 is no longer true.
+
+**W1. Provenance** (`next-U`, `ba5926fc…`, L 1833).
+Old: `From this it wrote a complete proof, which the fourth agent read line by line without finding an error.`
+New: `From this it wrote a complete proof, which the fourth and the fifth agent read line by line without finding an error.`
+
+**W2. Sheet, "State of the checks"** (Part 2 of `SHEET-TEXT-3.md` and `sheet-U.tex`).
+Old: `and one sentence of hint, which names the main ideas; the second was not reconstructed.`
+New: `and one sentence of hint, which names the main ideas; the agent that had checked (6) also checked this second proof line by line and found no error; the second condition was not reconstructed.`
+
+**W3. The two yaml texts** (Part 2(d) of `SHEET-TEXT-3.md`; the old text occurs twice). The sheet says that the hint names the main ideas; the yaml texts should say it, too.
+Old: `and one sentence of hint; the blind reconstruction of the characterization is running`
+New: `and one sentence of hint that names the main ideas; the blind reconstruction of the characterization is running`
+
+**W4. Table of the gates in `SHEET-TEXT-3.md`** (internal).
+Old: `The auditor read the earlier text of the proofs, not yet Section 12 of the paper`
+New: `The auditor read the earlier text of the proofs, then compared Section 12 of the paper with it line by line (Section 7 of his report): valid`

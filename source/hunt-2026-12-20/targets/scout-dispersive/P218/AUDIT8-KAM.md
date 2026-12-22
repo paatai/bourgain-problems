@@ -14,7 +14,7 @@ I have not read `AUDIT8.md`, any other file AUDIT8-*, or Sections 14, 16, 17. My
 The three most serious points (none is an error):
 1. **Everything rests on (P5)**, now for linear forms in up to 2J+2 eigenvalues: 6002 for p = 1, 48002 for p = 2, 180002 for p = 3. This theorem and Sections 1 to 12 are AI-generated and audited only by AI agents. Section 13 is moreover a list of changes against two other texts. A paper needs one complete proof for general p.
 2. **The scope is the one of Theorem F**: |eps| <= eps_0, almost every V, extremely small solutions, existence only, no statement about typical initial data. The constants are even larger (A^beta >= 6*10^8 for p = 1, 1.5*10^{10} for p = 2).
-3. **Priority needs a person**: the same two sources as for Theorem F (Froehlich-Spencer-Wayne 1986, Section 4; Cong-Liu-Zhang-Zhao 2026).
+3. **Priority needs a person**: the same two sources as for Theorem F. Section 4.2 of Froehlich-Spencer-Wayne (1986) treats the random nonlinear Schroedinger equation, and the secondary sources contradict each other about what is proved there (Section 8). The other one is Cong-Liu-Zhang-Zhao 2026.
 
 What is gained over Theorem F: the equation of Bourgain and Wang (2008), i u_t = (eps Delta+V)u+delta|u|^{2p}u, is now covered for every p, for small hopping. This is the equation of the question P218.
 
@@ -35,7 +35,7 @@ A constant f(0) != 0 is added to V, so all nonconstant f are covered.
 | Large eps in d = 1 | not answered here |
 | Nonlinearities that are not functions of abs(u_x)^2 at one site, or not analytic at 0 (e.g. abs(u)^q u, q not an even integer) | not covered |
 
-**The public sentence that I accept** (with a positive final verdict of both auditors):
+**The public sentence that I accept** (with a positive final verdict of both auditors; nothing may be added that claims priority, "first" or "open since", until a person has read Section 4.2 of Froehlich-Spencer-Wayne 1986):
 
 > Let p >= 1 be an integer, and let the V_x be independent and bounded with bounded densities. For small hopping 0 < |eps| <= eps_0, lambda != 0 and almost every V, the equation i du/dt = (eps Delta+V)u+lambda|u|^{2p}u on Z^d has exact solutions, very small and almost periodic in time, on invariant tori of full dimension: every eigenfunction of H = eps Delta+V has a positive action and its own frequency, the frequencies are rationally independent, and the actions decay like exp(-c|x|^beta), where beta < 1 can be chosen. The same holds for every nonconstant real analytic f(|u|^2)u in place of lambda|u|^{2p}u. This is the equation for which Bourgain and Wang (2008) constructed quasi-periodic solutions and left almost-periodic solutions open. The proof was found and checked by AI systems; no mathematician has checked it. It uses another result of this project, a quantitative non-resonance theorem for the eigenvalues of the Anderson model.
 
@@ -128,7 +128,7 @@ Powers R^C and the constant factors are absorbed for L >= L_0, where L_0 depends
 ## 5. Attempts to break the claim
 
 1. *Large p.* The lower bound for the twist is |Bh_q|^{-p}, still a power of R. All losses are powers of rho_m that A beats. L_0 grows with p, nothing else.
-2. *A derivative of k.omega that vanishes.* For p >= 2 this happens. Example p = 2, two modes on a resonant pair of sites: omega_1-omega_2 = const*(I_2^2-I_1^2), which vanishes for I_1 = I_2 and has zero slope at I_1 = 0; with a third mode the slope can vanish inside [1,2]. A Lipschitz twist is false, the second divided difference is constant and not zero. So the change of strategy is necessary, and the author's remark 2 is right.
+2. *A derivative of k.omega that vanishes.* For p >= 2 this really happens in the case (tau). Example (script d) with p = 2, four orthonormal functions on four sites, k = (1,-1,1,-1): all |D_x| are below the threshold kap/(3.9B^p) of Prop. 40 (0.41 times the threshold), and at the actions (1.206, 1.812, 1.425, 2.000)rho the derivative of k.omega in the chosen amplitude is 9*10^{-10} times kap T, while its second divided difference is -1.98 times kap T. So a Lipschitz twist is false for p >= 2, the change of strategy is necessary, and the author's remark 2 is right. (For two modes on a resonant pair this does not happen: there omega_1-omega_2 = (lam/2)(I_2^2-I_1^2), with zero slope only at I_1 = 0.)
 3. *Large terms of low degree.* For p >= 2 the old torus shifts omega_n by about rho_{m+1}rho_m^{p-1}, much more than the twist rho_{m+1}^p. They are harmless only because they are polynomials of degree < p in each new amplitude. I looked for terms of these sizes with a square root or another dependence: none; every term of degree <= 2p+1 that is not a polynomial in the actions is <= rho_m^{M/2} by (c1).
 4. *Higher terms of f.* f = lam t^p+c t^{p+1}+...: they enter in degree >= 2p+4, hence only through |gam| >= p+1 in d_n. Tested numerically (Section 6, run A3).
 5. *Focusing or defocusing.* The sign of lam plays no role; the solutions are small.
@@ -160,18 +160,19 @@ RUNS_PLACEHOLDER
 
 Table with what I read: `audit8-kam/refs/LITERATURE-G.md`. Summary:
 - *The class of equations.* Bourgain-Wang 2008; Geng-Sun-Wang, J. Math. Phys. 64 (2023) 032701 (fixed V, amplitudes as parameters); Geng-Sun-Wang, Potential Anal. (2026) (hopping eps_n with |eps_n| <= eps e^{-rho|n|}); Liu-Wang, arXiv:2201.00173 (d = 1, every disorder): all treat delta|u|^{2p}u for every integer p >= 1, with finitely many frequencies. So "every p" is the natural generality, and Theorem G has it for tori of full dimension.
-- *Full dimension.* As for Theorem F (`audit7-kam/refs/LITERATURE-F.md`): the known results have no hopping, or a linear part that is diagonal in given variables. Poeschel (1990) and Froehlich-Spencer-Wayne (1986) allow general short-range nonlinear couplings there; in this respect they are more general than Theorem G.
+- *Full dimension.* As for Theorem F (`audit7-kam/refs/LITERATURE-F.md`): the results that I could read have no hopping, or a linear part that is diagonal in given variables. Poeschel (1990) and Froehlich-Spencer-Wayne (1986) allow general short-range nonlinear couplings there; in this respect they are more general than Theorem G.
+- *The most important open point* is the same as for Theorem F (AUDIT7-KAM.md, Section 8): Section 4.2 of Froehlich-Spencer-Wayne 1986. Yuan (arXiv:1212.4559) writes that their theorem "can also be applied to the discrete nonlinear Schroedinger equation with a random potential", with the operator -Delta+v; Aubry (arXiv:2212.05771) writes that they "conjecture" this; Bourgain (2006) states the theorem for eps = 0 and lists eps != 0 as open. If Section 4.2 contains a complete proof with hopping, then new in Theorem G are only the slower decay exp(-|x|^beta), beta < 1, the set of potentials (almost every V), and the proof.
 - *The method* (p-th derivative or divided difference bounded below, measure delta^{1/p}) is the one of Pyartli and Ruessmann; its use for one amplitude at a time in infinitely many variables, together with the identity (13.2), is what is new here, as far as I can see.
 - My searches today gave no theorem with full-dimensional tori at fixed hopping for any p. This is a statement about my search only.
 
 ## 9. What I could not check
 
 - (P5), beyond the reading of its proof for AUDIT5E-KAM.md; it is needed here for every fixed length 2J+2, and it is stated for every fixed length.
-- FSW 1986 Section 4; pages 3 ff. of Cong-Liu-Zhang-Zhao 2026.
+- FSW 1986 Section 4.2 (no legal open copy found); pages 3 ff. of Cong-Liu-Zhang-Zhao 2026.
 - The regime L >= L_0 by computation.
 
 ## 10. Verdict
 
 **VALID WITH MINOR FIXES** (fixes 1-5 of Section 7). The result is conditional only on (P5), a theorem of this project, and on standard facts about localization for the identification with the eigenfunctions of H.
 
-Three most serious issues: (1) dependence on (P5) for 2J+2 eigenvalues (48002 for p = 2) and on Sections 1 to 12, all of it checked only by AI agents, and the form of the text (changes of changes); (2) narrow scope: small hopping, extremely small solutions, existence only; (3) priority: FSW 1986 Section 4 and Cong-Liu-Zhang-Zhao 2026 must be read by a person before anything is said about novelty.
+Three most serious issues: (1) dependence on (P5) for 2J+2 eigenvalues (48002 for p = 2) and on Sections 1 to 12, all of it checked only by AI agents, and the form of the text (changes of changes); (2) narrow scope: small hopping, extremely small solutions, existence only; (3) priority: FSW 1986 Section 4.2 and Cong-Liu-Zhang-Zhao 2026 must be read by a person before anything is said about novelty.

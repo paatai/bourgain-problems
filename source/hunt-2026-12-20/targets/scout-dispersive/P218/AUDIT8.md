@@ -10,15 +10,15 @@ Own scripts, outputs and log: folder `audit8b/`.
 
 I have not read other files `AUDIT8-*`, and not `CONSTRUCTOR4.md`, `CONSTRUCTOR6.md`, `AUDIT4*.md`, `AUDIT5B.md`, `AUDIT5D-KAM.md`, `AUDIT6.md`, `AUDIT7-KAM.md`, `BLIND8.md`, or Sections 14, 16 and 17.
 
-STATUS: FIRST VERDICT.
+STATUS: FINAL. (New compared with the first version of 18:53 UTC: a third reading of 13.1 to 13.9; the two-stage test 5.8. The verdict, the list of changes and the public sentence are the same.)
 
 ## 0. Verdict
 
 **VALID WITH MINOR FIXES**, given the facts from outside.
 
-I followed every formula of 13.1 to 13.9 by hand and then read the section a second time with a list of possible errors. I also read Section 12 once more, line by line, to see whether p = 1 is used in a place that the list of changes does not mention. I found no error and no gap. The fixes are missing sentences (Section 7). They do not change the proof.
+I followed every formula of 13.1 to 13.9 by hand, read the section a second time with a list of possible errors, and a third time after the first verdict. I also read Section 12 once more, line by line, to see whether p = 1 is used in a place that the list of changes does not mention. I found no error and no gap. The fixes are missing sentences (Section 7). They do not change the proof.
 
-The heart of the result is right: as a function of ONE small action I_{n_0}, the frequency omega_n contains I_{n_0}^p with the coefficient lam (p+1-p delta_{nn_0}) sum_x psi_n(x)^2 psi_{n_0}(x)^{2p}. All terms of lower degree disappear in a difference quotient of order p. I derived the coefficient again and confirmed (13.5) on complete tori for p = 2 and p = 3, also with two shell modes in resonance (5.2 to 5.4).
+The heart of the result is right: as a function of ONE small action I_{n_0}, the frequency omega_n contains I_{n_0}^p with the coefficient lam (p+1-p delta_{nn_0}) sum_x psi_n(x)^2 psi_{n_0}(x)^{2p}. All terms of lower degree disappear in a difference quotient of order p. I derived the coefficient again and confirmed (13.5) on complete tori for p = 2 and p = 3, also with two shell modes in resonance (5.2 to 5.4). The new main idea for p >= 2, statement (c1), I tested by carrying out two stages of the scheme in polynomial algebra (5.8).
 
 Theorem G contains Theorem F (p = 1, with other constants). For small hopping it answers the question on almost-periodic solutions that Bourgain and Wang left open in 2008, for their own equation, with every p >= 1.
 
@@ -90,7 +90,7 @@ Where it is weak:
 
 ### Place 4: Prop. 38, the normal form around the torus
 
-14. **Which degrees feel which generator. OK.** A bracket with chi_D changes the degree D'' into D''+D-2. For the degrees <= 2p+2 one needs D'' <= 2p+4-D <= 2p+1, and there K^(D) contains only old variables. For D >= 2p+2 the degree is >= 2p+3. This proves (b') and the last statement of (e).
+14. **Which degrees feel which generator. OK.** A bracket with chi_D changes the degree D'' into D''+D-2. For the degrees <= 2p+2 one needs D'' <= 2p+4-D <= 2p+1, and there K^(D) contains only old variables. For D >= 2p+2 the degree is >= 2p+3. This proves (b') and the last statement of (e). In the test 5.8 not one monomial of degree <= 2p+1 contains a pure ring mode.
 15. **Why the lower degrees are harmless. OK.** By (c1) the terms of degree 3,...,2p+1 with |l| <= 1 are functions of the actions, up to rho_m^{M/2}. The rotation keeps this up to e^{-ell_m}, because an active z_a is +-q_{c(a)} up to e^{-ell_m} and c is injective. So in these degrees only the tiny rest is removed. The recursion for kap_D is right (one step costs at most rho_m^{-P_0-1}), and |chi_D| <= rho_m^{M/4} r follows from M/2-2p(P_0+1)-2pb_0 >= M/4 (266 >= 150 for p = 1, 2284 >= 1200 for p = 2).
 16. **Losses of the main induction. OK.** Division costs rho_m^{-P_0-0.1}, P_0 = (p+1)(p+2) = (p+1) times the exponent of the threshold. The smaller radius gives rho_m^{b_0(D-2)}. The exponent that remains is 3.85, and 3.5 is needed.
 17. **(e). OK.** The removed parts K'_D contain no terms with k = 0, alpha = beta. The coefficients of X_{2p+2} are <= rho_m^{246} for p = 1 (more for larger p). The monomials that were already removed at stage m (𝒜_1, 𝒜_2) consist of active variables with alpha != beta, and after the rotation they still have alpha' != beta' up to e^{-ell_m}. Test for p = 1, 2, 3 at eps = 0.1: their contribution to C_{nn_0} is at most 7e-5 (ell = 4), 2e-7 (ell = 6), 9e-9 (ell = 8). If one removed the monomials with inactive variables too, the error would be 7e-3 to 8e-3 with a resonant pair and about 2e-3 without one, for every ell (5.5). So the distinction active/inactive is needed, and it is made in the right way.
@@ -101,7 +101,7 @@ Where it is weak:
 19. **Classes. OK.** They are disjoint and complete. In class (E) the degree is >= 2J+3, |l| <= 1, j <= 2p+1, so nu >= 2J-2p, and 0.38(2J-2p) >= 3.7M.
 20. **(c). OK. This is the central point.** d_n is a sum of terms const (rho tau)^gam, and the constants do not depend on the new tau. If |gam| <= p and gam != p e_{n_0}, the degree in tau_{n_0} is < p, so the p-th difference quotient is zero. The term gam = p e_{n_0} gives rho^p C_{nn_0}. The terms with |gam| >= p+1 are <= (3rho/r_f^2)^{p+1} R^C <= rho^{p+0.9}. For n in out_{m+1} there are no terms with |gam| < p by (b'); this gives |d_n|^* <= rho^{p-0.04}, which is needed at the next stage (item 23).
 21. **(b), the induction closes. OK.** I derived the three statements again.
-   - (c1): low degrees come only from (D), and these are functions of the actions, because the normal form was made BEFORE the opening. The rest is <= rho^{2M}, the KAM steps change it by <= rho^{0.84M}, and rho^{M/2} is needed.
+   - (c1): low degrees come only from (D), and these are functions of the actions, because the normal form was made BEFORE the opening. In the test 5.8 every step of this normal form lowers the forbidden monomials by the factor rho^p. The rest is <= rho^{2M}, the KAM steps change it by <= rho^{0.84M}, and rho^{M/2} is needed.
    - (c2), l in S^(m+1): the coefficient of I_l in (lam/(p+1))|psi_lq_l+v|^{2p+2} is lam(p+1)psi_l^2|v|^{2p}. For old l it is 0 on both sides.
    - (c3): only monomials without opened variables count, up to rho^{0.76}, since two opened factors are needed if theta_c is absent.
 
@@ -143,7 +143,7 @@ Where it is weak:
 |---|---|
 | The derivative of k.omega in tau_{n_0} vanishes somewhere (possible for p >= 2) | True, and allowed. Only the difference quotient of order p is used. The price is the power 1/p in the measure |
 | Lower terms of the old torus, such as rho_mI_cI_{c'} for p = 2, are much larger than I^p | They are linear in the new action (p = 2), so the second difference quotient does not see them. Test: I_old = 6e-2, I_new = 1e-3, p = 3: omega_1 moves by 15 I_new^3 when I_2 is doubled, and the third difference quotient is right up to 3e-6 (5.3) |
-| Lower terms that are NOT functions of the actions, of size rho_m^{p-1} | They would be fatal (divisors rho_m^{p+2}). (c1) excludes them, and (c1) is reproduced (items 15, 21) |
+| Lower terms that are NOT functions of the actions, of size rho_m^{p-1} | They would be fatal (divisors rho_m^{p+2}). (c1) excludes them, and (c1) is reproduced (items 15, 21; test 5.8) |
 | The exceptional set of tau is a wild set | Lemma 36(d) holds for every measurable set |
 | Two shell modes in resonance (V_2-V_3 much smaller than eps) | Complete tori exist for p = 2, 3, with the predicted coefficients 0.254, 0.744 (p = 2) and 0.129, 0.499 (p = 3) (5.2) |
 | f with f(0) != 0 | f(0) is added to V. The bound D_0 stays, V_* becomes V_*+\|f(0)\| (change 6) |
@@ -173,8 +173,23 @@ The proof does not prove too much.
 5. `rotG.py`. Prop. 38(e) after the rotation, with the monomials of 𝒜_1 and 𝒜_2 removed before (item 17).
 6. `lemmasG.py`. Lemma 36 on random finite sets with smooth and rough functions, p = 1 to 4: the quotients (left side)/(right side) are at most 0.89 (a), 0.82 (b), 1.00 (c), 0.33 (d). Lemma 23' for p = 2, 3: the remainder divided by del^2 stays between 1.9 and 3.6 for del from 0.4 to 0.01. (13.6) and Lemma 37 on 200000 random monomials each.
 7. `sizesG.py`. Orders of magnitude of L_0 and of the largest action (Section 2). For d = 1, beta = 1/2: L_0 = 10^95 to 10^101 (p = 1), 10^110 to 10^116 (p = 2), 10^120 to 10^126 (p = 3).
+8. `schemeG.py`, `schemeG2.py`, `schemeG_floor.py`. Two stages of the scheme for one fixed tau, in polynomial algebra with my own code: normal form in the active modes, opening of mode 1, KAM steps, rotation of the shell block, normal form around the torus. Chains of 6 sites, eps = 0.02, resonant and non-resonant shell.
+   - **(c1).** p = 2, two active waiting modes. The largest coefficient with k = 0, alpha != beta in degree 4, if the first normal form has 0, 1, 2 steps:
 
-These tests cannot reach the scales of the proof. They test identities, coefficients and exponents.
+     | | 0 steps | 1 step | 2 steps |
+     |---|---|---|---|
+     | rho = 1e-2 | 8.2e-7 | 3.4e-10 | 7.6e-14 |
+     | rho = 1e-3 | 8.2e-8 | 3.4e-13 | 7.6e-19 |
+     | rho = 1e-2, the two modes in resonance | 3.8e-5 | 2.3e-8 | 8.5e-12 |
+     | rho = 1e-3, the two modes in resonance | 3.8e-6 | 2.3e-11 | 8.5e-17 |
+
+     These are the powers rho, rho^3, rho^5: each step gains rho^p, as the proof says. The allowed terms (rho I_cI_{c'}) have the size rho.
+   - **(c2), (c3)** (with at least one step). Errors <= 4.7e-4 rho for f = t^p and 2.7e-3 rho for f = t^2+3t^3 (allowed: rho^{0.75}).
+   - **(b').** No bad monomial for p = 2 and p = 3.
+   - **(e)** (with at least one step). Errors <= 1.2e-4 rho for f = t^p (with one active waiting mode 3.0e-3 rho^2 for p = 2 and 5.3e-3 rho^3 for p = 3), 8.0e-3 rho for f = t^2+3t^3 (allowed: rho^{0.6}).
+   - **Class (C).** The inactive mode is not normalized. It puts a floor under (c1). The floor contains the coupling of the opened mode to the inactive mode (eps^2 here, e^{-ell/2} in the proof): it falls by the factors 32, 16, 8 in the degrees 3, 4, 5 when eps is halved.
+
+These tests cannot reach the scales of the proof. They test identities, coefficients and exponents. In 5.8 the divisors are not small in comparison with rho.
 
 ## 6. Literature
 
@@ -190,7 +205,7 @@ These tests cannot reach the scales of the proof. They test identities, coeffici
 
 1. **Measurability.** The new norm controls a function in ONE V_x or in ONE tau_n at a time. So the functions are no longer Lipschitz on Pi, and the argument "closed conditions on Lipschitz functions" of Section 12 is gone. Lemma 36(d) and Fubini need measurable sets. Add: the eigenvalues and eigenvectors of the finite blocks, the square roots and the inverses of the divisors are continuous on the parameter sets, and all series converge uniformly. So all coefficients and frequencies are continuous, Pi_+ is relatively closed in Pi, and all sets are Borel.
 2. **(P5) and quantifiers.** (P5) is used for tuples of length up to 6002, 48002, 180002 for p = 1, 2, 3. Say that kap_2 and L_0 depend on p, and that the null set of V depends on eps, beta and f.
-3. **One complete text.** Section 13 is a list of changes to Section 12, and Section 12 refers to Sections 2, 10 and 11. No reader can check this. The paper should prove Theorem G directly, with p general from the beginning. Then Theorem F is the case p = 1, and its separate proof can be dropped.
+3. **One complete text.** Section 13 is a list of changes to Section 12, and Section 12 refers to Sections 2, 10 and 11. It took me three readings and all my notes of the day to check this, and a new reader cannot do it. The paper should prove Theorem G directly, with p general from the beginning. Then Theorem F is the case p = 1, and its separate proof can be dropped.
 4. **The required changes of Theorem F stay** (`AUDIT7.md`, Section 7): simple spectrum before (P5); exact statements for (P5) and (P2)-(P4); the range next to the theorem; "first" only "to our knowledge" and after the check of Froehlich, Spencer and Wayne.
 
 **Small corrections in the text**
@@ -229,4 +244,4 @@ I do not accept:
 - The sizes in 5.7 use guesses for some constants. They are orders of magnitude.
 - Literature: abstracts and search results only for the papers that are new in Section 6; pages 1 to 6 of Bourgain and Wang.
 
-First verdict: 18:53 UTC, 22 December 2026.
+First verdict: 18:53 UTC, 22 December 2026. Final version: 19:07 UTC, 22 December 2026.

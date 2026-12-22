@@ -12,38 +12,36 @@ strip lam_q/10. The script computes the smallest lam_q for which the strip suffi
 divides it by (log R_q)^2. If the quotient stays bounded from below, no choice of the
 radii and of the losses gives lam_q = (log R_q)^kappa with kappa < 2.
 """
-import mpmath as mp
-
-mp.mp.dps = 40
+import math
 
 
 def g(s, logR, d):
     """max(0, max_j [6 log(1+j^2 R^(d+1)) - s j]) over integers j >= 1."""
-    if s <= 0:
-        return mp.inf
-    best = mp.mpf(0)
     j0 = 12 / s
-    cands = {1, 2, 3}
+    cands = {1, 2}
     if j0 > 1:
-        cands |= {int(mp.floor(j0)), int(mp.floor(j0)) + 1}
+        cands |= {math.floor(j0), math.floor(j0) + 1}
+    best = 0.0
     for j in cands:
-        if j >= 1:
-            v = 6 * (2 * mp.log(j) + (d + 1) * logR
-                     + mp.log(1 + mp.exp(-2 * mp.log(j) - (d + 1) * logR))) - s * j
-            best = max(best, v)
+        t = 2 * math.log(j) + (d + 1) * logR
+        best = max(best, 6 * (t + math.log1p(math.exp(-t))) - s * j)
     return best
 
 
 def min_sigma(logX, logR, d):
     """smallest s with n_q g(s) <= X (bisection; g is decreasing)."""
-    logn = mp.log(2) + d * logR
-    lo, hi = mp.mpf(10) ** (-12), 20 * (d + 1) * logR + 50
-    if g(lo, logR, d) == 0 or mp.log(g(lo, logR, d)) + logn <= logX:
-        return mp.mpf(0)
-    for _ in range(90):
+    logn = math.log(2) + d * logR
+
+    def ok(s):
+        v = g(s, logR, d)
+        return v == 0 or math.log(v) + logn <= logX
+
+    lo, hi = 1e-6, 20 * (d + 1) * logR + 50
+    if ok(lo):
+        return 0.0
+    for _ in range(45):
         mid = (lo + hi) / 2
-        v = g(mid, logR, d)
-        if v == 0 or mp.log(v) + logn <= logX:
+        if ok(mid):
             hi = mid
         else:
             lo = mid
@@ -51,36 +49,35 @@ def min_sigma(logX, logR, d):
 
 
 def total_loss(loglam, logR, d, qstep):
-    logX = mp.log(300) + loglam
-    tot, n, full = mp.mpf(0), 0, None
+    """losses 2 sigma, added until a loss of 1e-6 is enough (then log(1/eh) > c n_q log R)."""
+    logX, tot, n = math.log(300) + loglam, 0.0, 0
     while True:
         s = min_sigma(logX, logR, d)
+        if s == 0.0:
+            return tot, n
         tot += 2 * s
         n += 1
-        logX += mp.log(qstep)
-        if s < mp.mpf(10) ** (-6) or n > 200000:
-            return tot, n
+        logX += math.log(qstep)
 
 
 def min_lambda(logR, d, qstep):
-    lo, hi = mp.mpf(0), mp.log(10 ** 6) + 2 * mp.log(logR)
-    for _ in range(18):
+    lo, hi = 0.0, math.log(1e6) + 2 * math.log(logR)
+    for _ in range(16):
         mid = (lo + hi) / 2
-        tot, _n = total_loss(mid, logR, d, qstep)
-        if tot <= mp.exp(mid) / 10:
+        if total_loss(mid, logR, d, qstep)[0] <= math.exp(mid) / 10:
             hi = mid
         else:
             lo = mid
-    return mp.exp(hi)
+    return math.exp(hi), total_loss(hi, logR, d, qstep)[1]
 
 
-print("smallest lam_q / (log R_q)^2 for one ring; asymptotic value 120 d (d+1)/log(qstep)")
+print("smallest lam_q / (log R_q)^2 for one ring (number of steps with a loss in brackets);")
+print("asymptotic value 120 d (d+1)/log(factor per step)")
 for d in (1, 2):
-    for qstep in (mp.mpf(6) / 5, mp.mpf(2)):
-        asym = 120 * d * (d + 1) / mp.log(qstep)
+    for qstep in (1.2, 2.0):
         row = []
         for logR in (50, 100, 300, 1000):
-            lam = min_lambda(mp.mpf(logR), d, qstep)
-            row.append("log R = %d: %s" % (logR, mp.nstr(lam / logR ** 2, 5)))
-        print("d = %d, factor per step %s, asymptotic %s;  %s"
-              % (d, mp.nstr(qstep, 3), mp.nstr(asym, 5), ";  ".join(row)), flush=True)
+            lam, n = min_lambda(float(logR), d, qstep)
+            row.append("log R = %d: %.1f (%d)" % (logR, lam / logR ** 2, n))
+        print("d = %d, factor %.1f, asymptotic %.0f:  %s"
+              % (d, qstep, 120 * d * (d + 1) / math.log(qstep), ";  ".join(row)), flush=True)

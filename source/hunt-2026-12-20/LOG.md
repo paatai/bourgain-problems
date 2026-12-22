@@ -1032,3 +1032,8 @@
   claim, Theorem F: sparse symmetric Cantor sets with sum eps_j^2 finite and sum P_k infinite that are not in U; audit
   and two reconstructions started. Two of three reconstructions of the characterization of S_3 ended with a technical
   error and are not continued.
+- 2026-12-22 11:16 PT: P128, class U: the author of Theorem F proved its converse for sparse sequences (THEOREM-G.md)
+  and the explicit example eps_{2^i} = beta/i, 0 < beta <= 1, critical case included (THEOREM-H.md); read by the
+  coordinator without finding an error; audit and two blind reconstructions started. Sheet texts for P181 and P178
+  written; the recording script was tested in a copy of the repository. The coordinator read the paper on P181/P178
+  completely (no error found).

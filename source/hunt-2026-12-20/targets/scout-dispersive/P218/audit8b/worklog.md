@@ -15,3 +15,8 @@
 - 18:48 `sizesG.py`: orders of magnitude of L_0 and of the largest action for p = 1, 2, 3.
 - 18:49 two web searches: Pyartli 1969, Xu-You-Qiu 1997 (Lemma 36(d)); full tori for the random equation with |u|^{2p}u: nothing earlier or parallel; Geng-Sun-Wang 2026 (abstract).
 - 18:51-18:53 `AUDIT8.md` written (first verdict): VALID WITH MINOR FIXES.
+- 18:54 First verdict sent to the coordinator.
+- 18:55-19:00 `schemeG.py`: two stages of the scheme in polynomial algebra, p = 2, 3, one active waiting mode. (c1)-(c3), (b'), (e) confirmed. Third reading of Section 13 (all of it): nothing new.
+- 19:02 `schemeG_floor.py`: the floor of the active monomials with alpha != beta contains the coupling to the inactive boundary mode.
+- 19:03-19:06 `schemeG2.py`: two active waiting modes (the critical case of (c1)), also in resonance. Each step of the first normal form gains rho^p.
+- 19:07-19:07 Final version of `AUDIT8.md`. `sizesG.py` checked: the condition on the strips is included with the exponents of 13.2.

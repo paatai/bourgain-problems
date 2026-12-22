@@ -1,0 +1,5 @@
+p = 2, rho = 1e-2, NF = 3; coupling of the boundary mode a_3 = max over x of |phi_1(x) phi_3(x)|
+eps = 0.040: a_3 = 3.6e-03; active, alpha != beta, D = 3, 4, 5: 2.5e-13 1.9e-11 3.2e-09; with the boundary mode: 8.9e-06 6.3e-06 6.7e-04; error in (e) 1.2e-06
+eps = 0.020: a_3 = 8.9e-04; active, alpha != beta, D = 3, 4, 5: 8.0e-15 1.2e-12 4.0e-10; with the boundary mode: 2.2e-06 8.0e-07 1.7e-04; error in (e) 3.0e-07
+eps = 0.010: a_3 = 2.2e-04; active, alpha != beta, D = 3, 4, 5: 2.5e-16 7.5e-14 5.0e-11; with the boundary mode: 5.6e-07 1.0e-07 4.2e-05; error in (e) 7.5e-08
+eps = 0.005: a_3 = 5.6e-05; active, alpha != beta, D = 3, 4, 5: 8.1e-18 4.7e-15 6.3e-12; with the boundary mode: 1.4e-07 1.3e-08 1.0e-05; error in (e) 1.9e-08
