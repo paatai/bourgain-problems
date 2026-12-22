@@ -61,7 +61,7 @@ stated as a separate result. The new section below gives a second proof, indepen
 (arXiv:1802.09603, Section 1.3) call Swerling's computation non-rigorous. Complete proofs of this base case are given here twice: Theorem 1(a) with phi = 0, and Proposition 0 in Section 6.2a. Bourgain
 (arXiv:1303.2881, introduction) attributes the same number to an unpublished note of Krishnapur (horizontal tangencies) and remarks that the total curvature gives it as well."
 
-**1c. NOTE.md.** The constants printed in arXiv:2208.04208 and in arXiv:2005.07179, (1.3), are misprinted. CONSTRUCTOR.md does not use them. The two lines of the table in NOTE.md that mentioned
+**1c. NOTE.md.** The constant printed in arXiv:2208.04208 (0.0225) is misprinted. The constant in arXiv:2005.07179, (1.3), is correct. CONSTRUCTOR.md does not use them. The two lines of the table in NOTE.md that mentioned
 them were changed ("misprinted, not used").
 
 ---

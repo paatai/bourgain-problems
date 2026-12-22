@@ -31,7 +31,7 @@ Read at the cited places:
 | Nazarov--Sodin 1507.02017, 1.1.3 | "huge discrepancy between the lower bounds ... and the upper bounds obtained by computing the mean number of special points in the nodal domains or in the zero set (cf. Nastasescu's undergraduate thesis)". No better upper bound |
 | Beliaev, Probab. Surveys 20 (2023), arXiv:2207.13448, section 4.1 | real value approximately 0.0589; no better upper bound |
 | Ingremeau--Rivera 1803.02228, Theorem 1.1 | lower bound 1.39e-4 |
-| de Courcy-Ireland--Eswarathasan 2005.07179, (1.3) | the constant printed there is misprinted; not used |
+| de Courcy-Ireland--Eswarathasan 2005.07179, (1.3) | c_LS <= 1/(2 pi sqrt3) = 0.0919 by all critical points, that is N/n <= 1.155; correct, but weak; not used |
 | Kurlberg--Wigman 1707.00766, sections 2.4, 2.5, 3.1 | flips used only for uniform upper bounds; Question 2.3 asks whether c_NS depends on finitely many Fourier coefficients of the spectral measure |
 | Rudnick--Wigman 1802.09603, 1.3 | Swerling's computation called non-rigorous; expected number of flips for arithmetic random waves |
 | Sartori 2208.04208 | the constant printed there is misprinted; not used |

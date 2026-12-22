@@ -4782,7 +4782,7 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 ### P318 Faber-Krahn-type rigorous improvements for nodal counts of random models (AX2-021) -- STATUS: STILL OPEN
 - Evidence: the Nazarov-Sodin constant for random spherical harmonics / random waves is not explicit. For the random plane wave lim N/n is at most 1/(sqrt(2) pi) = 0.2251 (Swerling 1962, as quoted in Beliaev-McAuley-Muirhead, Probab. Theory Related Fields 178 (2020) 655-698, arXiv:1807.10209, Proposition 1.15; added 22 December 2026). The proof uses the Kac-Rice formula, not Faber-Krahn. A smaller bound: L. Eriksson, "Two-sided bounds for the random plane wave nodal count and a sharp circle criterion", AIRR.SCIENCE ARR-2026-5EYKERMBNP98WVZJ, 15 December 2026 (working paper, AI-assisted, unrefereed): 0.02628 < lim N/n < 0.18856 (this project checked the upper bound only; added 22 December 2026; prediction 0.0624).
 - Searches done: arXiv `abs:"nodal domains" AND (abs:"Nazarov-Sodin" OR abs:"Bogomolny-Schmit" OR abs:"random plan...")` (3).
-- Most recent source confirming openness: none newer than the source (2013).
+- Most recent source confirming openness: L. Eriksson, 15 December 2026 (working paper, see above): "Neither endpoint of the numerical interval in Theorem 1 is proposed to be optimal." (22 December 2026)
 - Attackability: 1.
 
 *Source: `catalog/status_PDE.md`.*
