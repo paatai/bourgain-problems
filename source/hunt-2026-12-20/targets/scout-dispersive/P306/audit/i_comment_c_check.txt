@@ -1,0 +1,25 @@
+d=2: max |norm-1| 2.2e-16, max |u_1(x)-u| 2.2e-16, max |u_1(-x)-1+u_1(x)| 1.1e-16
+   N=   10: N*sep =    1.638   degree 2: 5.8e-02   degree 4: 4.6e-02
+   N=   30: N*sep =    2.801   degree 2: 1.8e-02   degree 4: 2.1e-02
+   N=  100: N*sep =    1.848   degree 2: 5.0e-03   degree 4: 6.0e-03
+   N=  300: N*sep =    4.484   degree 2: 3.2e-03   degree 4: 1.4e-03
+   N= 1000: N*sep =    2.206   degree 2: 5.9e-04   degree 4: 5.5e-04
+   N= 3000: N*sep =    2.040   degree 2: 1.9e-04   degree 4: 2.0e-04
+d=3: max |norm-1| 2.2e-16, max |u_1(x)-u| 6.7e-16, max |u_1(-x)-1+u_1(x)| 8.9e-16
+   N=   10: N*sep =    3.856   degree 2: 1.6e-01   degree 4: 4.3e-02
+   N=   30: N*sep =    2.464   degree 2: 3.9e-02   degree 4: 1.2e-02
+   N=  100: N*sep =    8.212   degree 2: 1.7e-02   degree 4: 2.0e-03
+   N=  300: N*sep =   19.264   degree 2: 5.2e-03   degree 4: 1.5e-03
+   N= 1000: N*sep =   22.834   degree 2: 2.5e-03   degree 4: 4.0e-04
+   N= 3000: N*sep =   32.190   degree 2: 5.9e-04   degree 4: 1.7e-04
+d=4: max |norm-1| 2.2e-16, max |u_1(x)-u| 3.3e-16, max |u_1(-x)-1+u_1(x)| 2.8e-16
+   N=   10: N*sep =    7.490   degree 2: 6.3e-02   degree 4: 3.6e-02
+   N=   30: N*sep =   11.114   degree 2: 3.9e-02   degree 4: 2.0e-02
+   N=  100: N*sep =   24.412   degree 2: 2.1e-02   degree 4: 5.2e-03
+   N=  300: N*sep =   43.925   degree 2: 7.2e-03   degree 4: 2.0e-03
+   N= 1000: N*sep =   78.642   degree 2: 3.7e-03   degree 4: 4.9e-04
+   N= 3000: N*sep =   34.587   degree 2: 9.1e-04   degree 4: 3.1e-04
+
+real	0m0.550s
+user	0m0.342s
+sys	0m0.106s
