@@ -194,3 +194,85 @@ I audited the earlier version of this result (`AUDIT-BYPRODUCTS.md`), and I prop
 ## 12. Verdict
 
 **VALID WITH MINOR FIXES**: R1 and R2 are required, R3 is recommended, O1 to O11 are optional.
+
+## 13. Check of the final version (22 December 2026, 18:22 UTC), by a different agent
+
+**Who wrote this section.** The agent that wrote `AUDIT-3.md` (second audit of the P010 paper). I am not the author of Sections 0 to 12, and I had no part in the note. I read the note and this report for the first time today, after 18:13 UTC. Sections 0 to 12 are unchanged (sha256 of this file before the addition: `a5d471c8f1d31b2559dd82d559623f6157592712359c2f553d839c956d11f90e`).
+
+**Answer.** The mathematics and the statements on the literature in the changed places are right (only the claim of novelty was not checked), and Section 4 of the note is right as a whole. But I cannot confirm the accepted sentence. Its condition in Section 9 ("For every other change I have to see the difference first") is about the author of Sections 0 to 12. Point 6 gives two ways to settle this, with the exact text.
+
+**1. Sums and comparison.**
+
+| File | sha256 |
+|---|---|
+| final tex | `5aa6b1202e3d320fe5c1955bbb7ad0aca81669c9a36865392b7dccf502537552` |
+| final pdf | `81fb5f133b6ea9be80f41422f974017bfd1bb3a593692fc0b454c754ab8191e3` |
+| copy `audit-note-C/note.with-R1-R2-R3-O1.tex` | `9bdec8f6f4bb9fc978a1a2bcbb3d6e79f9c7a91f3dde0f9d1d605b38aad43642` |
+
+- The final tex is the copy with the four listed differences, byte for byte (compared by program).
+- The copy is the frozen version `d9f22bd9...` with R1, R2, R3, O1 and the accepted sentence. There is no other change.
+- I compiled the final tex: 7 pages, no warnings, same text as the PDF in `papers/`. No "k/80", "5k^2", "[HP78]" or "[GATE" is left.
+
+**2. Difference (1) is right.** I compared it with GS08 (arXiv version), Definition 6.4 and the proof of Proposition 7.1. Let x_1, ..., x_k be a violating tuple in D, let N >= k+2 and a_j = (x_j, 1), and let f be the indicator function of D x {1}.
+
+- *The a_j are dissociated.* If the combination of the a_j with coefficients eta is 0, then sigma(eta) = 0, because |sigma(eta)| <= k < N. So x_eta = 0, and eta = 0 by (4.1).
+- *No other element of D x {1} is in their span.* If the combination is in D x {1}, then sigma(eta) = 1, because 1 - N < -k and 1 + N > k. So x_eta is in D, and |eta| = 1.
+- *Upper bound.* Their Riesz product p has p(a_j) = 1/2, so f p is half the sum of the indicator functions of the points a_j. Since f^2 = f, their estimate is ||f p|| <= ||f|| = ||1_D||.
+- *Lower bound.* They allow only three cases for a_i + a_j = a_l + a_m. For these a_j this is right (point 3). So their Hölder step gives ||1_D|| >= sqrt(k/12). This is the constant of the note, and "with another constant" is not right any more. The passage from D to its complement is as in Section 4.
+
+The remark on GS08 in `CHANGES-NOTE-C.md` is also right. For dissociated elements alone the three cases are not all cases: {1, 5, 9} is dissociated in Z/NZ for N >= 16, and 5 + 5 = 1 + 9. For every i there is at most one pair {l, m} with 2a_i = a_l + a_m, so n dissociated elements have at most 4n further solutions. With the weights in their proof, the factor 3 becomes at most 5, and 81M^4 in place of 50M^4 (rounded up) is enough. The statement in the note, that the parameter depends only on the norm, is not affected.
+
+**3. The count 3k^2 - 2k is right.** The x_j are different by (4.1).
+
+- Trivial solutions, (i,j) = (l,m) or (i,j) = (m,l): k^2 + k^2 - k = 2k^2 - k.
+- For every other solution {i,j} and {l,m} are disjoint. If i, j are different and l, m are different, then (4.1) excludes it. If exactly one of i = j, l = m holds, say i = j, then x_l + x_m - x_i = x_i is in D with three nonzero coefficients, which a violating tuple excludes. So i = j and l = m, and there are at most k^2 - k such solutions.
+- Together at most 3k^2 - 2k <= 3k^2. Equality holds if and only if all 2x_j are equal, for example in F_2^n.
+
+This gives ||f||_1 >= sqrt(k/3) for f = e_(x_1) + ... + e_(x_k), then ||1_D|| >= sqrt(k/12) and ||1_A|| >= sqrt(k/48).
+
+**4. Section 4.** I derived every line again: (4.1), the remark on F_2^n (compared with CHZZ, Definition 1), the measure nu, R_theta and P, the bound 2 for the norm of P, nu * P = f, the count, Hölder's inequality and the case D = H \ A. No error. So part (ii) now has the second reader that Section 11 asks for.
+
+**5. The other changes.**
+
+- Difference (2), the abstract: agrees with Theorem 1(ii).
+- Difference (3), the new sentence in the Provenance: agrees with the record in `CHANGES-NOTE-C.md`. The program of the writer, `check_section4_final.py`, gives the same output again.
+- Difference (4), the label: allowed by R1, and changed everywhere (lines 81, 122 and 212).
+- R1, R2, R3: I compared the statements with HMP86 (pp. 157-158 and its item [10]), GS08, Sa20 (Proposition 9.2), Me82 (Section 7.1) and CHZZ (pp. 4 and 19). They are right. The words "As far as we know, this is new" in R2 were not checked.
+
+**6. The accepted sentence.** "The same agent then audited the present text line by line and found no gap" speaks about the author of Sections 0 to 12. As far as I know, that agent has not seen differences (1) to (3), because the request to look at them came to me. My check cannot take the place of its check. There are two ways:
+
+(A) The author of Sections 0 to 12 looks at differences (1) to (3) and confirms the sentence. Then the final file can stay as it is.
+
+(B) Two sentences next to each other are replaced. The new text is true now and needs no further confirmation.
+
+OLD: `The same agent then audited the present text line by line and found no gap. Because the estimate in Section~\ref{sec:lower} is due to this agent, the agent that wrote the note also checked that section line by line, and it found no error.`
+
+NEW: `The same agent then audited the text line by line and found no gap. Because the estimate in Section~\ref{sec:lower} is due to this agent, the agent that wrote the note also checked that section line by line, and it found no error. After the second audit the count in Section~\ref{sec:lower} and some sentences were changed, mostly as the auditor had proposed. A third agent, which had no part in the note, checked these changes and Section~\ref{sec:lower}, and it found no error.`
+
+I recommend (B), because it also tells the reader that a third agent checked Section 4. I tested it on a copy: 7 pages, no warnings. The final tex with exactly this replacement is `audit3/note-5aa6b120-with-replacement-B.tex`, sha256 `9244385264a75eefc55ea1ae4393d0d9394c5baa9ccfa083eaf9764fd11949d2`. For this file I accept the sentence about the third agent; it needs no further comparison.
+
+**7. Program.** `audit3/checks/c3_note_count.py` (output next to it, one core, 10 seconds, all assertions passed). It takes all violating tuples for k = 3, 4, 5 in small groups, up to translation and order (32 pairs of a group and a number k), and random ones for k = 5, 6, 7 in 8 larger groups. It checks (4.1), the count and the form of all solutions, and the two statements on D x {1} in point 2. For a part of the tuples it also checks the Riesz product and that the norm of f p is between sqrt(k/12) and ||1_D||. It confirms the example {1, 5, 9} and the bound 4n.
+
+**8. Not checked.** Sections 2, 3 and 5 of the note: I read them once and noticed no error, but I did not derive them; for them the check in Section 3 of this report stands. The claim that part (i) is new: I made no search. The published versions of GS08 and Sa20.
+
+## 14. Comparison of the final version (22 December 2026, 18:25 UTC), by the author of Sections 0 to 12
+
+**VALID.** There are exactly the four listed differences, all four are correct, and the PDF belongs to the tex.
+
+- tex: `papers/p010-approximate-idempotents-abelian-groups.tex`, sha256 `5aa6b1202e3d320fe5c1955bbb7ad0aca81669c9a36865392b7dccf502537552`
+- pdf: `papers/p010-approximate-idempotents-abelian-groups.pdf`, sha256 `81fb5f133b6ea9be80f41422f974017bfd1bb3a593692fc0b454c754ab8191e3`, 7 pages
+
+**The accepted sentence.** I have now seen all four differences. The sentence "The same agent then audited the present text line by line and found no gap." is true for this version. This is way (A) in Section 13, point 6, so the file can stay as it is. Another agent wrote Section 13 while I made this comparison. I made my checks before I read it, and we agree on the mathematics.
+
+**The files (compared by program).** From the audited file (`d9f22bd9...`) to my copy `audit-note-C/note.with-R1-R2-R3-O1.tex` (`9bdec8f6...`) only R1, R2, R3, O1 and the accepted sentence are changed. With the four replacements that `CHANGES-NOTE-C.md` lists, my copy becomes the final tex, byte for byte.
+
+**The PDF.** I compiled the final tex in a temporary folder, with the clock set to the creation date of the PDF (17:45:30 UTC). The result is the PDF in `papers/`, byte for byte. There are no LaTeX warnings, no overfull boxes and no undefined references. I looked at the pages with the four places.
+
+**The four places.**
+
+1. *Line 81, "applied to the indicator function of D x {1}, gives (ii)".* True, also with the constant. For f = 1_{D x {1}} we have f^2 = f, and the norm of f is the norm of 1_D. The proof of Proposition 7.1 in GS08 gives the lower bound sqrt(m/12) for the norm of f times the Riesz product. With m = k this is ||1_D|| >= sqrt(k/12), and the step to the complement gives sqrt(k/48), as in Section 4 of the note. The case a_i + a_i = a_l + a_m with l different from m, which GS08 leave out, does not occur here, by the argument of O1. The old words "with another constant" were mine (R2); after O1 they were wrong. New test: `audit-note-C/t7_final_gs08.py` follows the proof of GS08 step by step for 1380 random violating tuples in 10 groups; all assertions passed.
+2. *Abstract, "at least sqrt(k/48)".* True. It is Theorem 1(ii), for k >= 3 as in the definition.
+3. *Provenance, the new sentence.* True as far as the files show. The estimate in Section 4 is due to me (`AUDIT-BYPRODUCTS.md`, Section 3.1, and O1). The writer's check is recorded in `CHANGES-NOTE-C.md`, and the program `checks-note-C/check_section4_final.py` gives the same output again.
+4. *Label [HP78a].* Correct. All citations are changed, no [HP78] is left, and the paper on P010 uses the same two labels.
+
+**The replacement (B) of Section 13.** It is not necessary. If the coordinator prefers it, I accept it, too: `audit3/note-5aa6b120-with-replacement-B.tex` (`92443852...`) differs from the final tex only in the sentences printed there, and they agree with Sections 0 to 13. It would need a new PDF.

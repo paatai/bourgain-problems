@@ -979,3 +979,7 @@
   n^kappa is now credited to its first source, Bourgain, Trans. Amer. Math. Soc. 286 (1984), Proposition 4.4, and the
   false explanation in the earlier version is gone. Label unchanged: partial progress, audited, not independently
   reconstructed. Both questions of Bourgain stay open.
+- 2026-12-22 10:26 PT: P010: the note on the by-product (approximate idempotents on locally compact abelian groups, 7
+  pages) is final. The auditor compared it with his copy: exactly the four listed differences, all correct, and the
+  PDF belongs to the source. A second auditor derived Section 4 again and found no error. Audited only; there was no
+  reconstruction.
