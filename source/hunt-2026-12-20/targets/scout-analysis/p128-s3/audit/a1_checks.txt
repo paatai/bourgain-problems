@@ -1,0 +1,8 @@
+A  Lemma 1 with g supported on gaps away from x, y (so Re Phi(x) is given by a regular integral)
+   max |Re Phi(x)-Re Phi(y)| / (D_E max|Im Phi|/2pi) = 1.00000 (must be <= 1; extremal g reach 1.00000)
+   max |Im Phi - g| = 7.8e-16, |Phi(0)| = 8.6e-18
+   x=0.288 y=1.917: Re Phi(x)-Re Phi(y) = +0.0109002093,  -(1/2pi) int g(kappa_x-kappa_y) = +0.0109002093
+   x=3.451 y=5.752: Re Phi(x)-Re Phi(y) = -0.0054674588,  -(1/2pi) int g(kappa_x-kappa_y) = -0.0054674588
+   x=1.630 y=1.822: Re Phi(x)-Re Phi(y) = +0.0266903778,  -(1/2pi) int g(kappa_x-kappa_y) = +0.0266903778
+B  closed form of the gap integral
+   max relative error 4.2e-09

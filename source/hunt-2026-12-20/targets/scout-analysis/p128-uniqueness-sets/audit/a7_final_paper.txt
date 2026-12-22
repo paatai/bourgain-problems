@@ -1,0 +1,18 @@
+A  Lemma 9: 67 families, 3884 points, no violation; max S = 3.481 (44), max in (i) = 1.746 (11), max of (3.3) = 1.422 (10), max T/S where S < 1/8: 1.051 (81)
+B  (2.2): max |q_r|/|cot| = 1.000000, max |q_r'| 2 sin^2 = 1.000000 (both must be <= 1)
+   (2.3): conjugate function 5.4030325620, integral 5.4030325620
+   (2.4)/Lemma 5(c): Re Phi_v(x) = 0.0671162399, (1/4pi) int v/sin^2 = 0.0671162399, -(1/2pi) int g kappa_x = 0.0671162399
+C  (6.3) and (6.6): 400 random (zeta, d), violations 0, largest quotient left/right = 0.9982
+D  Step 1, eps = 1/80 (8 times), then 1/(200j): q = 10, |S_k|/|E_k| = 0.7861 (>= 0.75), min in (8.4) = 0.1562 (>= 1/12 = 0.0833), min in (8.3) / vartheta_1 = 20.89 (>= 1)
+D  Step 1, eps_j = 1/(40(j+1)): q = 12, |S_k|/|E_k| = 0.8282 (>= 0.75), min in (8.4) = 0.1561 (>= 1/12 = 0.0833), min in (8.3) / vartheta_1 = 12.75 (>= 1)
+D  Step 1, one larger eps_3 = 1/26: q = 10, |S_k|/|E_k| = 0.8402 (>= 0.75), min in (8.4) = 0.1562 (>= 1/12 = 0.0833), min in (8.3) / vartheta_1 = 26.43 (>= 1)
+   2 sum (m - 9/16)^-2 = 12.4280 (<= 16)
+E  8.3: identity exact, second part <= 1, third part below its bound
+   Example 21: P_k log(1/eta_k) for k = 2^4, 2^8, 2^12, 2^16, 2^19: 2.43, 2.72, 2.95, 3.15, 3.28
+F  6.4: largest int_{G_2}|kappa_b-kappa_b*| / (pi^2/i) = 0.4059 (<= 1)
+G  5.1: m_i(Y_i) < 0 < m_i(T minus Y_i) with varkappa_i = exp(-i(a_i-a_i*)/2): True
+H  distances of b, b* from the gaps l_j: min / L_{j-1} = 0.05432, from the end points of I: min / L_k = 0.28535 (>= 1/24 = 0.04167; limit value (7/16)^3/2 = 0.04187)
+   eps_j = 1/(j+1), k =  8, N = 3: far part 0.0031, near part 0.5250 (+ at most 1.151 for the generations left out)
+   eps_j = 1/(j+1), k = 10, N = 4: far part 0.0005, near part 0.3271 (+ at most 1.205 for the generations left out)
+   eps_j = 1/(j+1), k = 12, N = 4: far part 0.0000, near part 0.2069 (+ at most 1.205 for the generations left out)
+   eps_j = 1/(j+1), k = 14, N = 5: far part 0.0000, near part 0.1347 (+ at most 1.205 for the generations left out)

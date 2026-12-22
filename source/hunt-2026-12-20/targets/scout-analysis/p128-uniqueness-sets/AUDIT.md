@@ -426,3 +426,584 @@ sets between the two conditions of sentence 4."
 
 **VALID WITH MINOR FIXES** (fixes 1-6). Theorem 1 VALID; Theorem 2(a) VALID; 2(b) VALID WITH MINOR FIXES; 2(c) VALID; Theorem 3 VALID; Theorem 4 VALID; the correction to the literature CONFIRMED. The sheet stays **OPEN**, with partial progress
 by this project.
+
+## 10. Final paper
+
+(22 December 2026, read from 13:50 to 14:25 UTC by the agent that wrote Sections 1-9; these sections are unchanged. BLIND.md was opened only for this part. "The paper" is the file in the first line of the table,
+[V] is Vymenets, Zap. Nauchn. Sem. POMI 222 (1995), 78-123, as above. Numbers of theorems, sections and formulas are those of the paper.)
+
+| File | Version that I read (sha256) |
+|---|---|
+| `papers/p128-null-sets-uniqueness-harmonic-functions.tex`, 13:26 UTC | `6ff48ad1040cb5d47af0a7629bfa7a98c1cb065d9525ed42b88d79fa87c790e2` |
+| the same, `.pdf`, 19 pages (agrees with a new compilation of the tex file) | `5a68a244d001e2eaa6f2edf7c57aa21717ab2d25f23c00be278f53b7ce16ee41` |
+| `SHEET-TEXT.md` | `aadb9bbd78cd3fb60df9bbfb0be58f28ae3d36983485a49cbf8e60be73b6ccb4` |
+
+### 10.1 Verdict
+
+**VALID WITH MINOR FIXES.**
+
+* *Proofs.* I found no wrong step and no gap. Theorems 1-4, Proposition 11, Corollaries 12 and 23 and all lemmas, examples and remarks are right as stated, with all constants. The proofs taken from BLIND.md and the
+  rewritten passages are right in their present form.
+* *One statement outside the proofs is wrong (Fix 1).* The last item of the list in Section 1.4 counts the symmetric Cantor sets with Σε_j² < ∞, ΣP_k = ∞ and limsup P_k log(1/η_k) < ∞ among the sets that cannot be decided. For U this
+  is right, for S_3 it is wrong: *a symmetric Cantor set of length zero with Σε_j² < ∞ is never in S_3.* This follows from Lemma 18 of [V], which the paper cites, and it has a proof of half a page with the tools of the paper. So
+  Theorem 4(a) can be stated as "E ∈ S_3 if and only if Σε_j² = ∞". The same defect is in SHEET-TEXT.md and in my own Section 8 (sentence 4 and "What remains"); these two sentences of Section 8 are replaced by S4 and S6 below.
+* *Fixes 2-6* change the wording in the abstract, in Sections 1.4 and 9 and in the Provenance.
+* *The question itself stays OPEN, and the reader sees this at once*: in the paper in the fourth sentence of the abstract, in the italic sentence of Section 1.1 and in Section 1.4; on the sheet in the verdict, in the label and the
+  first paragraph of "Our progress" and in "What stays open".
+* *Correction of Vymenets on the sheet:* I recommend the **long form** (10.5).
+
+### 10.2 Step-by-step check
+
+I read the tex file completely three times and recomputed every display.
+
+| Place | Result | What I recomputed |
+|---|---|---|
+| 1.2: positive porosity gives M_E = ∞; the set {0} ∪ {1/log(n+2)} | OK | ∫_J dist(θ,E) dθ ≥ \|J\|²/4 and sin^{−2} ≥ 4/r². The n-th gap is ≍ 1/(n log² n), so Σ\|ℓ\| log(1/\|ℓ\|) ≍ Σ 1/(n log n) = ∞, and 0 is unilateral, so E_* = ∅ |
+| (2.1)-(2.4) | OK | q_r' = (α cos s − 1)/(α − cos s)² and (α − cos s) ∓ (α cos s − 1) = (α ± 1)(1 ∓ cos s); (2.3) by dominated convergence; the sign in (2.4) by hand and numerically |
+| Lemmas 5, 6 | OK | the arc between x, y ∈ E is a union of gaps and a null set; (d): bounded functional against a double pole |
+| Lemma 7 | OK | Φ − iH[g] is a real constant and purely imaginary at 0; the double integral over a gap is ∫_ℓ dist(t,E)/(2 sin²) dt; the bound is uniform in r, so the limit r → 1 is allowed |
+| (3.1), (3.2), Lemma 8 | OK | \|W\| = dist(W,E) ≤ L/4 ≤ π/2; 2\|W\|·4π²/ρ² gives 8π²; an arc with dist(x,W) < δ/2 has \|W\| < δ/2 and lies in O |
+| Lemma 9 | OK | (3.3): 5·2^{−i}, sum 10; 1 + 10 = 11 (W_n itself is one of the arcs with j ≥ n); 4·11 = 44; 4S < 1/2; 2·4·10 = 80, 81 |
+| Lemma 10, Proposition 11, Corollary 12 | OK | ρ/4 ≤ \|x−θ\| ≤ ρ on supp v_W; x ∈ W: the part \|θ−x\| ≥ \|W\| vanishes; Σ\|W\|² ≤ \|O\|²; 46·16 = 736; [Ru91, 4.13] in both directions |
+| Theorem 1, Remarks 13, 14 | OK | finite-dimensional space of measures; double poles; the two cases \|ℓ\| ≤ δ and \|ℓ\| > δ |
+| Lemmas 15, 16 | OK | \|w+σ\| ≥ \|w\|; \|k̃\| ≤ (88+2)A_1C_F r; h̃_1(p) ≥ a_1/32; (32/a_1)(2A_1 + 44A_1 + 1) = A_2 |
+| 5.3 (Theorem 2(a)) | OK | at most two Δ_j contain a point; N² = 0; (1+A_2)ε_0 = 1/4; the limit in (5.3) is row l of (5.2); at most four h_j on a gap; one kernel vector h_0 |
+| 5.4 (Theorem 2(b)) | OK | β, C_1 = 8/(β(1−q)); the new numbering changes only finitely many indices; the last gap by ∫_T Im Φ = 0 |
+| 6.1, (6.2)-(6.4) | OK | (6.3) holds even with ζ_j/2; (6.4) for every k; E_* = {b_k}. The construction without the auxiliary set Q is complete |
+| Lemma 17 | OK | 𝓕(1/z̄) = −conj 𝓕(z); zeros w(e^{ib_k}) ≍ b_k^{1/2} in the right half-plane against the Blaschke condition |
+| 6.3 (a set in U) | OK | ζ_j ≤ s_c²/(cmC_m) for j ≥ m; 1/m + 1/(2m) ≤ 2/m; the part over (0,b_m) is at most b_m max P_α |
+| 6.4 (a set outside S_3) | OK | the gaps of G_1 lie in intervals with b_{j+1} < (9/8)b_{k_i}, so their ζ_j tend to 0; the integral over G_2 is at most π²/i |
+| (6.6), Examples 18, 19 | OK | gap length ζ_jt_i²/4; d_j(2 + log(16/(ζ_jd_j²))); Example 19: b_{k+1}/b_k = 1 − 1/(8i), and the sum over d_j log(1/(ζ_jd_j)) converges |
+| Remark 20 | OK | identity theorem at 1; the points −b_m are needed so that the gaps split at ±b_m |
+| Theorem 3 | OK | (iii) ⇒ (i), Case 1: \|h(T∖P)\| = π, so \|h(P)\| = π; Case 2: h(E) ⊃ E_1 ∈ U |
+| Theorem 4(a), as printed | OK | ∫ over ℓ_j(x) is at least ε_j². See Fix 1 for the converse |
+| Theorem 4(b) | OK | Step 1: (qη)^{1/2} + 2ϑ(q+1) ≤ 1/8 + 1/8, and 1/12, 1/24; Step 2: 2Σ(m−9/16)^{−2} = 12.43 ≤ 16; Step 3: π/(2ϑ_1L_k); Step 4: 2/p − 3pL_0P_k log(1/η_k)/(16π) |
+| 8.3, Examples 21, 22 | OK | Abel summation and the three parts of the sum; log(P_k/P_n) ≤ 2((n−k)η_k)^{1/2} ≤ 2 for k < n ≤ k + 1/η_k; Example 21: η_k ≤ 1/(k+1), P_k ≥ c(log(k+1))^{−1/2}; Example 22: porosity 0 at points with alternating letters |
+| Section 9, Corollary 23 | OK | read again with the page images of [V], pp. 100-104, 107, 108, 115, 118-120; wording: Fix 3 |
+| "What remains true" | OK as an idea | (2) and (3) are Remarks D and C of 4.6; two additions: Fix 4 |
+
+### 10.3 Fix 1: symmetric Cantor sets and S_3
+
+*Statement.* Let E be as in Theorem 4 and Σε_j² < ∞. Then E ∉ S_3.
+
+*First proof, by Lemma 18 of [V], p. 119* (E a null set, a_n ∈ E pairwise different, all F_{a_n}^E ∈ L¹(T), and the family {F_{a_n}^E} uniformly integrable; then E ∉ S_3). Let ε_j ≤ 1/8 for j > k_0. For a point x of a fixed arc of generation
+k_0 write down for j > k_0 the letter L or R, the side on which x lies in step j. Take infinitely many points a_n ∈ E in this arc for which no letter occurs three times in a row. By (8.8) in 1i, dist(a_n, ℓ_j(a_n)) ≥ L_{j−1}/24 for all
+j > k_0 and dist(a_n, ∂I_k(a_n)) ≥ L_k/24 for all k ≥ k_0. So, as in Step 2 of 8.2, ∫_{E_k} F_{a_n}^E dθ ≤ Cη_k for all k ≥ k_0 and all n, and F_{a_n}^E ≤ C(k) on T∖E_k. As η_k → 0, the family is uniformly integrable. ∎
+
+*Second proof, with the tools of the paper:* the new subsection in 1i below. It is a variant of 6.4: two points b ≠ b* of E, very close to each other, for which the small gaps are invisible in the sense of Step 2 of 8.2.
+
+I found this during the reading; it is not in BLIND.md. Only I have checked the second proof (three times by hand; the distances and both parts of the estimate also numerically, A7 H). **The writer has to check it before it is printed.** If
+there is no time for this, use the minimal variant at the end of 10.4.
+
+A consequence that may be added (optional) after Theorem 4: `So the converse of Theorem~\ref{thm:finite} is true for these sets: $E\in S_3$ if and only if $E_*$ is finite.` (If Σε_j² = ∞, the proof in 8.1 gives E_* = ∅.)
+
+### 10.4 Old and new wording for the paper
+
+All strings below are also in `audit/final_paper_fixes.py`. Every old string occurs exactly once in the version that I read. The script applies them to copies (`python3 final_paper_fixes.py OUTDIR full` or `minimal`); it does not change the
+paper. I compiled both copies: no warnings, no undefined references, no overfull boxes; 20 pages (full), 19 pages (minimal).
+
+#### Fix 1 (Theorem 4(a) as an equivalence)
+
+**1a.** Abstract, (4).
+
+Old:
+
+```latex
+(4)~For symmetric Cantor sets we give a condition that implies $E\in S_3$ and a condition that implies $E\in U$.
+```
+
+New:
+
+```latex
+(4)~A symmetric Cantor set of length zero, for which step $j$ removes the middle parts of relative length $\eps_j$, is in $S_3$ if and only if $\sum_j\eps_j^2=\infty$; we also give a condition which implies that it is in $U$.
+```
+
+**1b.** Theorem 4(a).
+
+Old:
+
+```latex
+\item[(a)] If $\sum_j\eps_j^2=\infty$, then $E\in S_3$.
+```
+
+New:
+
+```latex
+\item[(a)] $E\in S_3$ if and only if $\sum_j\eps_j^2=\infty$.
+```
+
+**1c.** Section 1.2, the paragraph after Theorem 4.
+
+Old:
+
+```latex
+The remaining cases are not decided by Theorem~\ref{thm:cantor}. An example is $\eps_j=1/(j+1)$, where
+```
+
+New:
+
+```latex
+If $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$, then $E\notin S_3$, but Theorem~\ref{thm:cantor} does not decide whether $E\in U$. An example is $\eps_j=1/(j+1)$, where
+```
+
+**1d.** Section 1.3, first paragraph.
+
+Old:
+
+```latex
+In the opposite direction he gave a condition for $E\notin S_3$ \cite[Lemma~18, p.~119]{Vy95a}.
+```
+
+New:
+
+```latex
+In the opposite direction he gave a condition for $E\notin S_3$ \cite[Lemma~18, p.~119]{Vy95a}; the sets of Theorem~\ref{thm:cantor} with $\sum_j\eps_j^2<\infty$ satisfy it.
+```
+
+**1e.** Section 1.4, first sentence.
+
+Old:
+
+```latex
+As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor} are new.
+```
+
+New:
+
+```latex
+As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor} are new. (That $\sum_j\eps_j^2<\infty$ implies $E\notin S_3$ in Theorem~\ref{thm:cantor}(a) also follows from \cite[Lemma~18]{Vy95a}.)
+```
+
+**1f.** Section 1.4, last item of the list.
+
+Old:
+
+```latex
+\item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$.
+```
+
+New:
+
+```latex
+\item for symmetric Cantor sets with $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$, whether $E\in U$ (they are not in $S_3$ by Theorem~\ref{thm:cantor}(a)).
+```
+
+**1g.** Heading of Section 8.1.
+
+Old:
+
+```latex
+\subsection{Notation and proof of (a)}
+```
+
+New:
+
+```latex
+\subsection{Notation and proof of the first half of (a)}
+```
+
+**1h.** End of Section 8.1.
+
+Old:
+
+```latex
+So $E_*=\emptyset$, and $E\in S_3$ by Theorem~\ref{thm:finite}. This proves (a).
+```
+
+New:
+
+```latex
+So $E_*=\emptyset$, and $E\in S_3$ by Theorem~\ref{thm:finite}. This is the first half of (a); the second half is proved in Section~\ref{ss:cantornotS}.
+```
+
+**1i.** New subsection between 8.2 and 8.3 (the old 8.3 becomes 8.4; all references are by labels). The old string is the heading of the old 8.3; it stays after the new text.
+
+Old:
+
+```latex
+\subsection{Beurling--Carleson sets and examples}\label{ss:BC}
+```
+
+New:
+
+```latex
+\subsection{Proof of the second half of (a)}\label{ss:cantornotS}
+
+Let $\sum_j\eps_j^2<\infty$. We show that $E\notin S_3$. As in the proof of (b), distances between points of the initial arc are measured along this arc, and $C$ denotes constants that depend only on $L_0$.
+
+Suppose that $E\in S_3$. As in Section~\ref{ss:notS} there is $C_0$ such that every $f\in C(E)$ with $|f|\le1$ is $\Ree\Phi|_E$ for some $\Phi\in\J_E$ with $\|\Phi\|\le C_0$. Let $k$ be so large that $\eps_j\le1/8$ for $j>k$, let $n\ge1$, and let $I$ be an arc of generation $k$. For $x\in E\cap I$ and $j>k$ let the \emph{letter of $x$ in step $j$} be $\mathsf L$ or $\mathsf R$ if $I_j(x)$ is the left or the right one of the two arcs of generation $j$ in $I_{j-1}(x)$. Let $b\in E\cap I$ be the point with the letters $\mathsf{LRLR}\dots$, and let $b^*\in E\cap I$ be the point which has the same first $2n$ letters and then the letters $\mathsf{RLRL}\dots$. Then $0<|b-b^*|\le L_{k+2n}\le4^{-n}L_k$. We claim that for $x\in\{b,b^*\}$
+\begin{equation}\label{eq:letters}
+\dist(x,\ell_j(x))\ge\tfrac1{24}L_{j-1}\ \text{ for all }j>k\quad\text{and}\quad\dist(x,\partial I)\ge\tfrac1{24}L_k .
+\end{equation}
+No letter of $x$ occurs three times in a row. Let the letter of $x$ in step $j$ be $\mathsf L$; the other case is symmetric. Let $i\in\{1,2,3\}$ be the smallest number for which the letter in step $j+i$ is $\mathsf L$. Then the right end point of $I_{j+i-1}(x)$ is the left end point of $\ell_j(x)$, and $x$ is in the left one of the two arcs of generation $j+i$ in $I_{j+i-1}(x)$. So
+\[
+\dist(x,\ell_j(x))\ge L_{j+i-1}-L_{j+i}\ge\tfrac12L_{j+i-1}\ge\tfrac12\big(\tfrac7{16}\big)^3L_{j-1}\ge\tfrac1{24}L_{j-1}.
+\]
+The second estimate in \eqref{eq:letters} is proved in the same way.
+
+As in Step~2 of the proof of (b), \eqref{eq:letters} implies $\int_{E_k}\dist(\theta,E)\sin^{-2}((x-\theta)/2)\,d\theta\le C\eta_k$ for $x\in\{b,b^*\}$. Let $\Phi\in\J_E$, $\|\Phi\|\le C_0$, $\Ree\Phi(b)=1$ and $\Ree\Phi(b^*)=0$. We apply Lemma~\ref{lem:balanced} to $b$ and to $b^*$, where $G_1$ is the union of the gaps in $E_k$, and get
+\[
+1=\Ree\Phi(b)-\Ree\Phi(b^*)\le\frac{C_0}{2\pi}\int_{\T\setminus E_k}|\kappa_b-\kappa_{b^*}|\,d\theta+CC_0\eta_k .
+\]
+By \eqref{eq:letters} the points between $b$ and $b^*$ have distance at least $L_k/24$ from $\T\setminus E_k$. So, as in Section~\ref{ss:notS}, the last integral is at most $24\pi^2|b-b^*|/L_k\le24\pi^2\,4^{-n}$. We let first $n\to\infty$ and then $k\to\infty$ and get a contradiction. Hence $E\notin S_3$. \qed
+
+\subsection{Beurling--Carleson sets and examples}\label{ss:BC}
+```
+
+#### Fixes 2-6
+
+**2a.** Abstract. (The example on p. 102 and the one on p. 120; the README line on the sheet already says "two examples".)
+
+Old:
+
+```latex
+We also correct a proposition and an example in the literature and say what remains true.
+```
+
+New:
+
+```latex
+We also correct a proposition and two examples in the literature and say what remains true.
+```
+
+**2b.** Section 1.4, the same.
+
+Old:
+
+```latex
+a proposition and an example in \cite{Vy95a} are not correct as printed;
+```
+
+New:
+
+```latex
+a proposition and two examples in \cite{Vy95a} are not correct as printed;
+```
+
+**3.** Section 9, first paragraph. By (3.4) of [V] γ_0^n = ½(β_n + β_{n+1}), so the printed sets are a part of the sets in the paper, not all of them. (Corollary 23 is about the larger class, so nothing else changes.)
+
+Old:
+
+```latex
+These are the sets in \cite[(3.1)--(3.4), p.~101]{Vy95a}.
+```
+
+New:
+
+```latex
+The sets in \cite[(3.1)--(3.4), p.~101]{Vy95a} are of this form; there the midpoint of $\beta_{n+1}$ and $\beta_n$ also belongs to the sequence.
+```
+
+**4a.** Section 9, "What remains true". The displayed inequality needs |ν|(E) = 0, and the reader is not told what has to be proved.
+
+Old:
+
+```latex
+(the angular limit of the conjugate Poisson integral) has the constant value $\gamma$ on $E$.
+```
+
+New:
+
+```latex
+(the angular limit of the conjugate Poisson integral) has the constant value $\gamma$ on $E$. We have to show that $\nu=0$. By \cite[Lemma~10, p.~104]{Vy95a} $\nu$ has no atoms on $E$, so $|\nu|(E)=0$.
+```
+
+**4b.** Section 9, "What remains true", (3). ν is a measure, so the L¹ approximation of Remark 20 is not enough, and the term 2πγ has to be removed. The new text is right: let σ be a real measure on Y = [δ,2π−δ] and s ∈ R with ∫κ_{b_k}dσ + s = 0 for all b_k < δ. Then 𝓕(z) = (1/2π)∫_Y (e^{iθ}+z)/(e^{iθ}−z) dσ is equal to −is/2π at e^{ib_k} → 1, hence everywhere in the complement of the arc; 𝓕(0) is real, so s = 0, 𝓕 = 0 and σ = 0. So the pairs (Σc_kκ_{b_k}, Σc_k) are dense in C(Y) × R, and (P_α, 0) can be approximated.
+
+Old:
+
+```latex
+For (3) one then proceeds as in Remark~\ref{rem:twosided}.
+```
+
+New:
+
+```latex
+For (3) one then proceeds as in Remark~\ref{rem:twosided}, but one approximates $P_\alpha$ uniformly on $[\delta,2\pi-\delta]$ and not only in $L^1$, by linear combinations of the functions $\kappa_{b_k}$ in which the sum of the coefficients is close to $0$ (because of the term $2\pi\gamma$). The same argument shows that this is possible.
+```
+
+**5a.** Provenance, first paragraph (the third agent did not see the second half of Theorem 4(a)).
+
+Old:
+
+```latex
+A third AI agent, which saw only the statements, proved
+```
+
+New:
+
+```latex
+A third AI agent, which saw only the statements of the earlier version, proved
+```
+
+**5b.** Provenance, end of the second paragraph. The sentence on the writer's check must be true when it is printed.
+
+Old:
+
+```latex
+The line-by-line check does not cover these passages in their present form. In other places only signs, constants and the wording were changed.
+```
+
+New:
+
+```latex
+In other places only signs, constants and the wording were changed. The second agent then read the complete new paper line by line and found no error in the proofs. The small changes that it asked for, mostly in Section~\ref{sec:corr}, are included here. It also added the second half of Theorem~\ref{thm:cantor}(a): the earlier versions contained only the implication from $\sum_j\eps_j^2=\infty$ to $E\in S_3$. The proof in Section~\ref{ss:cantornotS} was checked by the agent that wrote the paper, but not by the third agent.
+```
+
+**6a.** Section 1.4 (single sets of this kind are decided, for example Example 19).
+
+Old:
+
+```latex
+In particular we cannot decide
+```
+
+New:
+
+```latex
+In particular we cannot decide in general
+```
+
+**6b.** Section 1.4, second item, goes with 6a.
+
+Old:
+
+```latex
+\item in general, sets for which $E''$ is infinite or contains bilateral limit points;
+```
+
+New:
+
+```latex
+\item sets for which $E''$ is infinite or contains bilateral limit points;
+```
+
+#### Minimal variant of Fix 1
+
+If the new subsection is not wanted, use the following three instead of 1a-1i, 5a and 5b. Theorem 4 and the abstract then stay as they are, apart from 2a.
+
+**1c'.** Section 1.2, the paragraph after Theorem 4 (instead of 1c).
+
+Old:
+
+```latex
+The remaining cases are not decided by Theorem~\ref{thm:cantor}. An example is $\eps_j=1/(j+1)$, where
+```
+
+New:
+
+```latex
+If $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$, then $E\notin S_3$ by \cite[Lemma~18, p.~119]{Vy95a} (applied to infinitely many points of $E$ that never lie three times in a row on the same side of the removed gaps), but Theorem~\ref{thm:cantor} does not decide whether $E\in U$. An example is $\eps_j=1/(j+1)$, where
+```
+
+**1f'.** Section 1.4, last item of the list (instead of 1f).
+
+Old:
+
+```latex
+\item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$.
+```
+
+New:
+
+```latex
+\item for symmetric Cantor sets with $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$, whether $E\in U$ (if $\sum_j\eps_j^2<\infty$, then $E\notin S_3$ by \cite[Lemma~18, p.~119]{Vy95a}).
+```
+
+**5b'.** Provenance, end of the second paragraph (instead of 5a and 5b).
+
+Old:
+
+```latex
+The line-by-line check does not cover these passages in their present form. In other places only signs, constants and the wording were changed.
+```
+
+New:
+
+```latex
+In other places only signs, constants and the wording were changed. The second agent then read the complete new paper line by line and found no error in the proofs. The small changes that it asked for are included here.
+```
+
+#### Optional
+
+* Abstract, last two sentences. The paper has several theorems, and other papers of the collection use the plural: `The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.`
+
+### 10.5 SHEET-TEXT.md
+
+*Covered by the theorems?* Yes, sentence by sentence: (a)(1) is Theorem 1; (a)(2) is Theorem 2 (with S3); (a)(3) is Theorem 3; (a)(4) is Theorem 4, but "The remaining cases are not decided" is wrong for S_3 (S4); the converse that fails is
+Example 18; the idea of the proof and the credit are right (S5 adds Lemma 18 of [V]). (b)1, 2, 4, 5: right, compared with the page images (p. 533 is in Section 0.6 "Main Results"; pp. 124 and 126 of the paper in Algebra i Analiz). (c): S6.
+(d): S7, S8; I parsed the yaml blocks after the changes, and the README text has none of the forbidden characters.
+
+*Open?* Visible at once (see 10.1).
+
+*Short or long form of the correction?* **Long form**, that is the block under "Alternative", with S1 and S2; the two paragraphs before it are then not used. Reasons: (1) the condition of 4.8 is fulfilled, because the author of the claim checked
+Remarks C and D in SECOND-READING.md. (2) A public correction to the paper of another author should say in the same place what remains true. (3) Only the long form mentions the example on p. 120, which the paper and the README line name.
+(4) The short form needs the additional paragraph on the logarithmic potential anyway. The final text is:
+
+```latex
+{\sloppy \emph{Correction to the literature (22~December 2026).} As printed, the Proposition on p.~101 and the explicit null set on p.~102 of Yu.~Vymenets, Zap. Nauchn. Sem. POMI 222 (1995), 78--123, are not correct: all points of these sets lie on one side of the limit point \(1\), and none of these sets is in \(U\). (The first display on p.~104 leaves out the complementary arc on the other side of \(1\).) Both statements become true if the complex conjugate points are added to the set. The example on p.~120 has the same defect (that set is in \(S_3\)); the statement that it illustrates (there are closed null sets outside both \(U\) and \(S_3\)) is true. The existence theorems of the paper (Theorems \(1\) and \(1'\) and the corollary on logarithmic potentials, which contains the statement quoted above), which are deduced there from this Proposition, remain true, with points on both sides of the limit point. Bourgain's theorem (Theorem~3 of the 1995 paper in Geom. Funct. Anal.) is not affected. A proof that these sets are not in \(U\), and the ideas of the proofs of what remains true, are in Section~9 of the paper named under ``Our progress''. The Russian original was read, not the English translation. This correction was found by an AI system and checked by a second one, not by a human and not by the author of the paper.\par}
+```
+
+The corollary on p. 107 of [V] contains the statement on the sheet (f ∈ C(T), f = U^f = 0 on the set ⇒ f = 0), so the insertion S1 is right. The short form is also correct. If it is used, add at its end: `The example on p.~120 has the same
+defect (that set is in \(S_3\)), but the statement that it illustrates is true.`
+
+*Old and new wording.* S1-S8 can be used with both variants of Fix 1, because S4-S8 are also right with [V], Lemma 18, alone. With the minimal variant delete the word "also" in S5 and S8 and the last sentence in the brackets of S5. S9 only with
+the full variant.
+
+**S1.** (b)3, long form of the correction.
+
+Old:
+
+```text
+the corollary on logarithmic potentials), which are deduced there from this Proposition, remain true, with points on both sides of the limit point.
+```
+
+New:
+
+```text
+the corollary on logarithmic potentials, which contains the statement quoted above), which are deduced there from this Proposition, remain true, with points on both sides of the limit point.
+```
+
+**S2.** (b)3, long form of the correction.
+
+Old:
+
+```text
+is not affected. The Russian original was read, not the English translation.
+```
+
+New:
+
+```text
+is not affected. A proof that these sets are not in \(U\), and the ideas of the proofs of what remains true, are in Section~9 of the paper named under ``Our progress''. The Russian original was read, not the English translation.
+```
+
+**S3.** (a)(2).
+
+Old:
+
+```text
+if \(b_k\) decreases strictly to \(0\) and \(\sum_kb_k^{1/2}=\infty\)
+```
+
+New:
+
+```text
+if \(b_k\in(0,2\pi)\) decreases strictly to \(0\) and \(\sum_kb_k^{1/2}=\infty\)
+```
+
+**S4.** (a)(4).
+
+Old:
+
+```text
+If \(\sum_j\varepsilon_j^2=\infty\), then \(E\in S_3\). If \(\sum_j\varepsilon_j^2<\infty\) and \(\limsup_kP_k\log(1/\eta_k)=\infty\), then \(E\in U\). The remaining cases are not decided, except for Beurling--Carleson sets, which are not in \(U\).
+```
+
+New:
+
+```text
+Then \(E\in S_3\) if and only if \(\sum_j\varepsilon_j^2=\infty\). If \(\sum_j\varepsilon_j^2<\infty\) and \(\limsup_kP_k\log(1/\eta_k)=\infty\), then \(E\in U\). If \(\sum_j\varepsilon_j^2<\infty\) and this upper limit is finite, the theorem does not decide whether \(E\in U\); if \(\sum_kP_k<\infty\), then \(E\) is a Beurling--Carleson set and hence not in \(U\).
+```
+
+**S5.** (a), "Credit and what was known".
+
+Old:
+
+```text
+As far as we know, (1)--(4) are new.\par}
+```
+
+New:
+
+```text
+As far as we know, (1)--(4) are new. (In (4), that \(\sum_j\varepsilon_j^2<\infty\) implies \(E\notin S_3\) also follows from Lemma~18, p.~119, of Vymenets. This implication was added after the blind reconstruction.)\par}
+```
+
+**S6.** (c), "What remains".
+
+Old:
+
+```text
+symmetric Cantor sets between the two conditions of (4).\par}
+```
+
+New:
+
+```text
+whether a symmetric Cantor set of length zero is in \(U\) if \(\sum_j\varepsilon_j^2<\infty\), \(\sum_kP_k=\infty\) and \(\limsup_kP_k\log(1/\eta_k)<\infty\).\par}
+```
+
+**S7.** (d), project_status.yaml.
+
+Old:
+
+```text
+one condition for S_3 and one for U for symmetric Cantor sets;
+```
+
+New:
+
+```text
+a symmetric Cantor set of length zero with ratios eps_j is in S_3 if and only if the sum of eps_j^2 is infinite, and there is a condition for such a set to be in U;
+```
+
+**S8.** (d), paragraph for the README table.
+
+Old:
+
+```text
+(4) For symmetric Cantor sets of length zero there is one condition for S_3 and one for U, with a gap between them.
+```
+
+New:
+
+```text
+(4) A symmetric Cantor set of length zero with ratios eps_j is in S_3 if and only if the sum of eps_j^2 is infinite (if the sum is finite, this also follows from a lemma of Vymenets); there is also a condition for such a set to be in U, but it does not decide all cases.
+```
+
+**S9.** (a), last paragraph (only if the paper has 20 pages at the end).
+
+Old:
+
+```text
+(19 pages, 2026, \texttt{papers/
+```
+
+New:
+
+```text
+(20 pages, 2026, \texttt{papers/
+```
+
+All blocks were compiled together in a copy of the sheet after these changes (4 pages, no warnings, no overfull boxes).
+
+### 10.6 Abstract, introduction, credit, Provenance, bibliography
+
+* *Abstract.* Every sentence is covered: (1) Theorem 1, (2) Theorem 2 with (c) for "best possible", (3) Theorem 3, (4) Theorem 4, the last part Section 9. Changes: 1a, 2a.
+* *Introduction.* 1.1-1.3 are right; I compared the quotations and page numbers with the page images of the paper in GAFA (pp. 530, 532, 533, 557-562), of [V] and of the paper in Algebra i Analiz (pp. 124, 126). Changes: 1c-1f, 2b, 6a, 6b.
+* *Credit.* Fair. The scheme of the proof of Theorem 1, Bourgain's construction and Akhieser's theorem are named at the right places. Missing is only that Lemma 18 of [V] decides the Cantor sets with Σε_j² < ∞ (1d, 1e).
+* *Provenance.* The sentences on my audit agree with Sections 1-9, those on the third agent with BLIND.md: it proved all four theorems from the statements, and it proved that the set with β_n = π/2^n is in S_3 and not in U for every choice of the
+  two-sided sequences. The list of replaced proofs is complete as far as I can see. The sentence "The line-by-line check does not cover these passages in their present form" is no longer true after this section (5a, 5b).
+* *Bibliography.* All six DOIs agree with Crossref (title, volume, pages, year); arXiv:2604.12997v2 is of 11 July 2026; the data of the English translations are right; Section 2.3 of Chapter I in [St70] is the integral of Marcinkiewicz.
+* No email address and no affiliation in the tex file.
+
+### 10.7 Computations (A7)
+
+Own code, one core, 46 seconds: `audit/a7_final_paper.py`, output `audit/a7_final_paper.txt`. No violation of any printed bound.
+
+| | What | Result |
+|---|---|---|
+| A | Lemma 9 in exact arithmetic, 67 families of arcs, 3884 points | max S = 3.48 (bound 44); in (i) 1.75 (11); (3.3) 1.42 (10); total sum/S where S < 1/8: 1.05 (81) |
+| B | (2.2), (2.3), (2.4), sign in Lemma 7 | agree to 10 digits |
+| C | (6.3), (6.6), 400 random cases | largest quotient left/right 0.998 |
+| D | 8.2, Steps 1 and 2, three sequences ε_j | \|S_k\|/\|E_k\| = 0.79, 0.83, 0.84 (bound 0.75); (8.4) 0.156 (1/12); 2Σ(m−9/16)^{−2} = 12.43 (16) |
+| E | 8.3, Example 21 | identity exact; P_k log(1/η_k) = 2.43, 2.72, 2.95, 3.15, 3.28 for k = 2^4, 2^8, 2^12, 2^16, 2^19 (slow growth, as (log k)^{1/2}) |
+| F | 6.4 | the integral over G_2 is at most 0.41 of π²/i |
+| G | 5.1 | the constant of the Möbius map |
+| H | Fix 1 | distances at least 0.0543 L_{j−1} and 0.285 L_k (needed: 1/24 = 0.0417). For ε_j = 1/(j+1), k = 8, 10, 12, 14: far part 0.003, 0.0005, 0, 0, near part 0.53, 0.33, 0.21, 0.13 (generations up to about 20) |
+
+### 10.8 Not checked
+
+The English translation of [V] (not seen). The originals of [Ca52] (its theorem is quoted as in [V], p. 119) and [BW90] (quoted also in the paper in Algebra i Analiz, p. 124). [BE95] and [Ru91] only as standard references. No human has checked
+anything in this file.

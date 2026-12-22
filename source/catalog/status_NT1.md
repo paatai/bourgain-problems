@@ -184,6 +184,12 @@ Counts: SOLVED 11, PARTIALLY SOLVED 15, STILL OPEN 39, UNCLEAR 1, EXCLUDED-OWNER
 - Attackability: 4 (per deep status: a concrete, elementary CONDITIONAL counterexample already exists and needs audit; verifying/refining it is a checkable new result).
 
 ### P128 Structure of the uniqueness classes U and S_3 (ABGHV, GAFA 1995) (ZB-057) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Partial results of this project (AI-generated proofs, audited by AI, not refereed, not
+  checked by a human), 22 December 2026: see the sheet and papers/p128-null-sets-uniqueness-harmonic-functions.pdf. A
+  closed set E of length zero is in S_3 if only finitely many of its points have a finite Marcinkiewicz integral, and
+  it is not in S_3 if uncountably many have; a symmetric Cantor set of length zero is in S_3 if and only if the sum of
+  the squares of its ratios is infinite. As printed, the Proposition on p. 101 and the examples on pp. 102 and 120 of
+  Vymenets (Zap. Nauchn. Sem. POMI 222) are not correct; his existence theorems remain true. The question stays open.
 - Evidence: ABGHV: "The structure of sets of classes U and S3 remains rather unclear. There is a large gap between the known necessary condition for E not in U (m(E) = 0) and the sufficient one ... (E' is finite)." Partial progress: Yu. Ya. Vymenets, "On sets of uniqueness for harmonic functions in the unit circle", Zap. Nauchn. Sem. POMI 222 (1995) 78-123 (J. Math. Sci. 87:5 (1997) 3828-3858, doi 10.1007/BF02355827): there exist countable closed uniqueness sets for the logarithmic potential (f in C(T), f|_E = 0, U^f|_E = 0 => f = 0), while every countable porous closed subset of T is a non-uniqueness set. By a theorem of Carleson (1952) every Beurling-Carleson set (closed, null, sum |I| log(1/|I|) < infinity over the complementary arcs) is a non-uniqueness set (Vymenets, pp. 119-120; added 22 December 2026). No later work (the translation has 0 recorded citations).
 - What remains: a characterization (or sharp necessary/sufficient metric conditions) of U and S_3; the question is open-ended.
 - Searches done: web "Vymenets uniqueness sets Cauchy problem Laplace equation logarithmic potential Zap. Nauchn. Sem. POMI 222 1995"; arXiv queries listed in targets/abghv-interp/STATUS.md Sec. 1.7 (all:"free interpolation" AND all:porous, all:"logarithmic potentials" AND all:uniqueness ..., au:Havin: nothing relevant).
