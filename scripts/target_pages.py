@@ -9,6 +9,7 @@ from __future__ import annotations
 
 # short strings for the README column. They use the four allowed labels.
 OUR = {
+    "P371": "verified (passed hostile audit and blind reconstruction): the answer is no for every gamma < 1, for real and for complex scalars, by a construction of L. Eriksson; the variant with constants that depend on the space is open for general spaces of finite cotype",
     "P302": "verified (passed hostile audit and blind reconstruction): on the standard torus T^d the map is Lipschitz on bounded subsets of L^p for all p > d/2 if and only if Bourgain's conjecture on eigenfunctions (P112) holds, and at p = d/2 it is discontinuous for d = 3 and all even d; before: sharp constant on spheres and surfaces of revolution (the sphere case is Kerdelhue 2013)",
     "P026": "verified (passed hostile audit and blind reconstruction): the answer is yes, up to an absolute constant; the analogue with the maximum over signs in place of the average is open",
     "P210": "verified (passed hostile audit and blind reconstruction): the answer is yes for all 0 < s < n; our part is the case of non-integer s with 2 < p <= n - l, the other cases were known, in part only from unrefereed preprints of 2026",
