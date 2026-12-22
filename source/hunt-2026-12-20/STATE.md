@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-22 01:08 PT (extension running).
+Last updated: 2026-12-22 01:20 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -51,7 +51,10 @@ The coordinator writes the gate results of P334, P306 and P412 on their sheets h
 (this was his task from the start); he gives these texts to nobody. The owner has not confirmed this reading: say so in the
 final report.
 
-### Workers (model claude-opus-5-6, max effort; updated 22 Dec 08:34 UTC)
+Added 22 Dec 09:15 UTC: the hostile audit of the P293 text (bc-02e11dcc) was stopped under the usage policy at 09:08 UTC. The scope is
+closed: no audit, no half disk, nothing from this text on the sheet; what the auditor left in p293-kloosterman-kernel/audit/ is not used.
+
+### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:15 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
 - P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
   passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).
@@ -105,18 +108,20 @@ RESULTS SO FAR (see Queue for what is still missing for each)
 - P049 (covering estimate (2.13) of Bourgain's convex-body paper): new claim of the analysis scout (targets/scout-analysis/
   p049-covering-estimate/): (2.13) with C C_{1,infty}(B) instead of C n log n, and conversely. Audit bc-fd01192a (15:00; its file
   says VALID WITH MINOR FIXES, scope and credit), blind RECONSTRUCTED (9d1eb14, BLIND.md, C_0 = 5, C_1 = 131). Then: half disk.
-- P302 (Lipschitz dependence of the propagator on L^p potentials, tori): new claim of the dispersive scout (targets/scout-dispersive/
-  P302/): Lipschitz for all p > d/2 iff Bourgain's eigenfunction conjecture; fails at p = d/2 for d = 3 and even d. Theorem 3(b) is the
-  same fact as P291 (independent proof). Audit bc-f6445bf1 (AUDIT.md, 15:30), blind bc-a3013060 (cloud, 18:00). Then: half disk.
+- P302 (Lipschitz dependence of the propagator on L^p potentials, tori; targets/scout-dispersive/P302/): Lipschitz for all p > d/2
+  iff Bourgain's eigenfunction conjecture; fails at p = d/2 for d = 3 and even d. Audit VALID WITH MINOR FIXES, blind RECONSTRUCTED
+  for Theorems 1-3 (c099f49). => half disk; the public sentence is in AUDIT.md, Section 7. Theorem 3(b) is the same fact as P291.
+- P284 (continuity of the integrated density of states, every d >= 2, for alloy-type potentials with any single-site law and for
+  Poisson potentials): new claim of the Schroedinger scout (targets/scout-schroedinger/P284-ids-high-dimension/). Coordinator read it
+  completely, no error. Audit bc-e10be2d9 (AUDIT.md, 19:00), blind bc-715337b6 (cloud, 22:00), paper bc-0d8956dc (papers/p284-*,
+  15:00). Then: half disk (general ergodic potentials in d >= 4 stay open). A second result (sampling functions) is being written.
 - P412 (FIKS), P413, P411: new claims of the Schroedinger scout (targets/scout-schroedinger/P412-fiks/): (1) CONSTRUCTOR.md: on the
   lines theta_2 = theta_1 + 1/2 + j omega any contact interaction (outside a countable set of u) destroys dynamical localization
   (conserved quantity); (2) CONSTRUCTOR-2-ac.md: |u| > D(a): absolutely continuous spectrum and ballistic pairs for every theta_1
   and phase differences near 1/2 (this is what [BJK] announced and never published). Audits: bc-ccdb5d9e (AUDIT.md, 15:30) and
   bc-28dbc69e (AUDIT-2-ac.md, 17:00); blinds: dynamics RECONSTRUCTED (08:40 UTC, P412-fiks/BLIND-dynamics.md), ac bc-c06625f1 (cloud, 19:30). Disk of P412
   after the gates: at least half (equal phases theta_1 = theta_2 stay open). P413, P411: half at most, depends on the audit's wording.
-- P293 (Bourgain-Demeter kernel): dynamics scout, targets/scout-dynamics/p293-kloosterman-kernel/: rigorous only for n = 1, 2 and
-  an exact formula and main term; numerical evidence that the conjecture fails for n = 1 mod 4, lambda a square. Final claim
-  fc2983f. Audit bc-02e11dcc (AUDIT.md, 17:30) decides what the sheet may say. No half disk planned.
+- P293 (Bourgain-Demeter kernel): closed (audit stopped by the platform, see above). Text of the scout is committed (fc2983f) and unused.
 - P244: closed (write-up stopped by the platform, see above).
 - P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
 - P370: audit of Eriksson's preprint VALID WITH MINOR FIXES, blind RECONSTRUCTED (targets/ons-p370/) => YELLOW.

@@ -652,3 +652,10 @@
   machines: P185 bc-1225c44e, P301 bc-e49c679b, P069 second part bc-eb103d28. Paper on P110: bc-edbb4e74. Stopped by
   the platform under the usage policy: the P291 blind (about 08:39 UTC) and the second batch of sheet helper B (08:49
   UTC). Both scopes are closed. There will be no blind for P291.
+- 2026-12-22 01:13 PT: P302: hostile audit VALID WITH MINOR FIXES and blind RECONSTRUCTED (Theorems 1-3); it gets a
+  half disk at assembly. Sheet helper A, second batch committed (P022, P210, P371, P026 with the results; P003, P010,
+  P032, P035, P046, P047, P128 with sources and locations; 17 stray anchors). New partial claim P284: the integrated
+  density of states of the continuum Anderson model is continuous at all energies in every dimension for every
+  non-degenerate single-site law of bounded support, and for repulsive Poisson potentials (Schroedinger scout; read by
+  the coordinator); audit, blind and paper started. The hostile audit of the P293 text was stopped by the platform
+  under the usage policy at 09:08 UTC; this scope is closed and nothing from it goes on the sheet.
