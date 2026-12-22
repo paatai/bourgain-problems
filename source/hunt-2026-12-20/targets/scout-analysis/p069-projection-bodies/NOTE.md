@@ -40,3 +40,33 @@ contains points that are not fixed.
 
 (An earlier plan used the ball instead of the cylinder: local uniqueness of Π²K = cK near the ball in the Hausdorff
 metric for bodies of revolution. It needs L^p regularity theory and is much longer; dropped.)
+
+---
+
+## Second part: bodies of revolution (08:31–08:51 UTC, file `CONSTRUCTOR-2-revolution.md`)
+
+**Statement.** The same two questions, for spaces of dimension n ≥ 3 whose unit ball is a linear image of a body of revolution.
+Answer to question 1: exactly ℓ_2^n and ℓ_2^{n−1} ⊕_∞ R. Also: Π^kK → ball for every body of revolution that is not a cylinder.
+
+**Why it is not constant-chasing.** It is a classification of the solutions of Π²K = cK in an infinite-dimensional class, without
+regularity and without closeness to the ball.
+
+**Idea.** For fixed height t the radius R_K(t) of the horizontal section of ΠK is a supremum of linear functions of the slope of the
+profile of K. So |ΠK|^{1/(n−1)} is a convex function of the slope and |K| is a linear one; hence critical points of |ΠK|/|K|^{n−1} are
+minimizers. Obstacle: a facet orthogonal to the axis makes the functional non-differentiable (the cylinder is a solution and not a
+minimizer). Way out: the equation itself fixes all constants near the facet; the slope distribution N near slope 0 then
+satisfies N ≥ qN with q > 1, so N = 0.
+
+**Openness check for this part (08:35–08:47 UTC).** Searches: "Petty bodies of revolution", "Π²K homothetic bodies of revolution ellipsoid
+cylinder", "classification Π²K = cK 2026", "iterates of the projection body operator bodies of revolution global convergence",
+"second projection body classification 2026", "Volumes of projection bodies of some classes of convex bodies".
+- F. Mielke-Sulz, arXiv:2609.13517: Petty's inequality for bodies of revolution, all n ≥ 3, with equality cases (read; it mentions the equation
+  Π²K = αK only in the introduction; the author states that ChatGPT was used as a supporting tool). F. Dorrek: the same, with AI help (web page).
+- S. Chen, Y. Feng, Y. Li, D. Xi, L. Xu, preprint of August 2026: Petty's conjecture for n = 3 (abstract and introduction read).
+- OpenAI, preprint of 24 September 2026 (AI-generated, not refereed; a web page says that there is a Lean formalization): Petty's conjecture for n ≥ 4
+  (introduction read, text searched for Π²K = cK: only quoted as background).
+- Sihan Chen (hexagonmath.org 2611.00401) and Yiqian Zhang (arXiv:2611.17926), November 2026: the analogous questions for the *polar* projection body; not our equation.
+- arXiv:2302.11973: "The global classification of fixed points of Π_i² has only been settled in the polytopal case by Weil and in the 1-homogeneous case by Schneider."
+- Saroglou, arXiv:1409.4347 (text searched for "revolution"): lower bounds and Π²K ⊂ 8|K|K for zonoids in R³ with equality for cylinders; no classification.
+Nothing found on solutions of Π²K = cK among bodies of revolution, or on global convergence of Π^kK.
+The minimum of Petty's product does not give the classification: solutions are critical points, not only minimizers (the cylinder is one).
