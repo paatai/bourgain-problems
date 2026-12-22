@@ -78,6 +78,9 @@ if (mu+nu)A - t mu is an integer multiple of mu - nu and (mu-nu)A - t mu is an i
 ## To check
 
 1. The proof, also for negative trace.
-2. Literature: examples of trigonometric polynomials over hyperbolic toral automorphisms with a vanishing exponent (Bjerkloev, Avila-Damanik-Zhang: they allow a discrete exceptional set of
-   energies; do they say whether it can be non-empty for the cat map?).
+2. Literature (checked by worker X2, 22 December 2026): A. Avila, D. Damanik, Z. Zhang, Invent. Math. 231 (2023), Theorem 7.1, prove that for a
+   non-constant Hoelder function over such a base the set of energies with zero exponent is discrete. Their example of a non-empty set is the random
+   dimer model (last example of their Section 7, after Corollary 7.8). They do not say whether the set can be non-empty for a trigonometric polynomial
+   over a toral automorphism. K. Bjerkloev's examples are for x -> Kx with real-analytic functions.
+   A second family of examples (odd trace) is in TORAL_REMARK_ODD_TRACE.md; nothing here depends on it.
 3. Consistency with Chulaevsky-Spencer (small coupling, which energies are excluded) and with Theorem 2 of the source.
