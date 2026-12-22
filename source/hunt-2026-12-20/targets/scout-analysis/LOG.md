@@ -113,3 +113,5 @@ Reported to the coordinator at 15:42 with a list of attack points. Consistency t
 - 17:44 LaTeX section for Theorems E and D (`p128-u-cantor/paper-draft/section-cantor-U.tex`, `intro-theorem.tex`), list of changes
   (`PAPER-CHANGES.md`), test (`build_test.py`: compiles, 33 pages, no undefined or double labels). New small remark with proof:
   if k P_k is bounded, neither condition can hold, for any choice of (a_j).
+- 18:12 audit of D and E final (`p128-u-cantor/AUDIT.md`): VALID WITH MINOR FIXES, no gap, no error. 18:16 F1-F3, order of the constants (K1-K8),
+  credit to Carleson for beta > 1 entered in `p128-u-cantor/paper-draft/`; sentences of Section 6.3 in `PAPER-CHANGES.md`. Frozen files unchanged.
