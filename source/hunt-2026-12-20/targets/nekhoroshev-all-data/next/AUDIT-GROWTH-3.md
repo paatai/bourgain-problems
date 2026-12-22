@@ -1,8 +1,8 @@
 # AUDIT-GROWTH-3: hostile audit of `frozen/GROWTH-3-frozen-1742.md`
 
-Auditor (AI, Grok Build), 22 December 2026. Audited file: sha256 `a95caa76cf102cdad55f73786df8a585b8820f4ffee02e55471161d7c28fbb52`, 392 lines (checked at the start and at the end). The later version `GROWTH-3-frozen-1746.md` has the same sections 0 to 5; only section 6 (sanity checks) is different. Scripts and outputs: `audit-growth-3/`. I wrote my own programs before I opened the author's script. I have not read any file `BLIND-GROWTH-3*`.
+Auditor (AI, Grok Build), 22 December 2026. Audited file: sha256 `a95caa76cf102cdad55f73786df8a585b8820f4ffee02e55471161d7c28fbb52`, 392 lines (checked at the start and at the end). The later version `GROWTH-3-frozen-1746.md` has the same sections 0 to 5; only section 6 (sanity checks) is different. Scripts and outputs: `audit-growth-3/`. I wrote my own programs before I opened the author's script. I read `BLIND-GROWTH-3.md` only after the first verdict, for the comparison in section 8.
 
-**FIRST VERDICT (18:18 UTC): VALID WITH MINOR FIXES.** The fixes concern only the text around the proof.
+**FINAL VERDICT (19:00 UTC): VALID WITH MINOR FIXES. All six fixes are entered in the current file `GROWTH-3.md`** (18:49 UTC, sha256 `b8656ec70d9fb3c468a6bc7bf339892127087d87be3dc7638ed37a55e4fdc3fe`). The fixes concern only the text around the proof. The first verdict (18:18 UTC) was the same.
 
 - **The proof is correct.** I checked sections 0 to 4 completely by hand, four times, the last time after the first verdict. I found no error and no gap. The proof uses only elementary facts, and all of them are proved in the text.
 - **Most serious defect: the novelty sentence.** For \(q\ge3\) growth from small to large \(H^s\) norm is known for small positive \(s\) (\(0<s<\frac12-\frac1q\)). Section 5 refers to the credits of `GROWTH.md`, where growth "of positive order" is called new. For \(q\ge3\) this is false. Theorem 1 itself (\(\sigma>3\)) is not touched.
@@ -136,17 +136,21 @@ The limit for a free chain is \(\frac{64}{3\pi}=6.79\). With \(\nu=2\) (\(q=2,\d
 
 *The condition \(\eta\lesssim1/J\) is really needed.* At \(J=100\) the ratio is at least 4.9 for \(\eta\le2/J\), but 0.44 (\(q=2\)) and 0.94 (\(q=3\)) for \(\eta=16/J\). So (3.1) fails there. The restriction \(\sigma>3\) belongs to this construction.
 
-**5.4 The equation itself (`b7_pde.c`, `b7_more.py`).** Direct integration of the equation against the resonant system, \(\eta=0.1\). Error \(\sup_t\|V-b\|_1/\varrho\):
+**5.4 The equation itself (`b7_pde.c`, `b7_more.py`, `b7_small.py`).** Direct integration of the equation against the resonant system, \(\eta=0.1\). Error \(\sup_t\|V-b\|_1/\varrho\):
 
 | Case | \(\varrho\) | error | order | expected |
 |---|---|---|---|---|
 | \(q=3\), one link | 0.35, 0.3, 0.25, 0.2 | 0.0624, 0.0243, 0.00814, 0.00215 | 6.13, 5.99, 5.97 | 6 |
 | \(q=3\), extra term \(0.05\lvert u\rvert^8u\) | 0.35, 0.3, 0.25, 0.2 | 1.229, 0.924, 0.650, 0.419 | 1.85, 1.92, 1.97 | 2 |
 | \(q=4\), one link | 0.4, 0.35, 0.3 | 0.185, 0.0649, 0.0190 | 7.85, 7.98 | 8 |
+| \(q=3\), one link, odd data | 0.22, 0.19, 0.165 | 1.512, 0.631, 0.274 | 5.97, 5.91 | 6 |
+| \(q=3\), one link, even data | 0.22, 0.19, 0.165 | 1.500, 0.641, 0.276 | 5.80, 5.98 | 6 |
+| \(q=3\), two links | 0.25, 0.21, 0.18 | 0.848, 0.299, 0.120 | 5.98, 5.94 | 6 |
+| \(q=4\), two links | 0.22, 0.2, 0.18 | 5.69, 3.09, 1.44 | 6.40, 7.23 | 8 |
 
-Dilation \(k=1,2,3\) at \(\varrho=0.35\): the error is 0.0624, 0.0155, 0.0069 for the pure power (like \(k^{-2}\)) and 1.23, 1.27, 1.27 with the extra term. So it does not grow with \(k\). The focusing sign gives the same error up to 0.02 %.
+Dilation \(k=1,2,3\) at \(\varrho=0.35\): the error is 0.0624, 0.0155, 0.0069 for the pure power (like \(k^{-2}\)) and 1.23, 1.27, 1.27 with the extra term. So it does not grow with \(k\). The focusing sign gives the same error up to 0.02 %. For \(q=4\) with two links \(\varrho\) is not yet small enough: the order still rises towards 8. There the dilation \(k=2\) reduces the error at \(\varrho=0.22\) from 5.69 to 1.77.
 
-In these runs up to 99.98 % of the small mass \(\eta^2\) moves from \(M_0\) to \(M_1\), and the \(H^{10}\) norm of the solution of the equation grows by the factor 20.2, as in the resonant system. (Modes 25, 34, −15, 18, −3.)
+In these runs up to 99.98 % of the small mass \(\eta^2\) moves from \(M_0\) to \(M_1\), and the \(H^{10}\) norm of the solution of the equation grows by the factor 20.2, as in the resonant system. (Modes 25, 34, −15, 18, −3.) Growth of the \(H^{10}\) norm in the later runs, equation at the smallest \(\varrho\) (resonant system in brackets): odd and even data 3.726 (3.726); two links, \(q=3\): 9.111 (9.114); two links, \(q=4\): 2.986 (2.992).
 
 **5.5 Section 4 with the parameters of the proof (`b8_endtoend.cpp`).** \(N,R,J\) from the text, \(\eta=\frac1{2J}\), base point of Lemma 4.
 
@@ -160,7 +164,7 @@ In these runs up to 99.98 % of the small mass \(\eta^2\) moves from \(M_0\) to \
 
 (4.2) and (1.7) hold in all cases. Links that the wave has not reached were treated as identical spectators; for \(J=300\) (\(q=3\)) and \(J=200\) (\(q=4\)) the full chain gives the same ten digits. A first version of the program gave NaN because of rounding errors (the low modes turn very fast for large \(J\)); the failed output is kept at the top of `b8_endtoend.out`.
 
-**5.6 The author's script.** The table for part C in the version of 17:46 agrees with my program in all digits (`b6_table_section6.out`); for the row \(q=4\), \(J=40\), which was missing in the text, I get 0.858, 2.477, 4.146, 5.830, 7.520. A complete rerun is pending (final verdict).
+**5.6 The author's script.** The table for part C in the version of 17:46 agrees with my program in all digits (`b6_table_section6.out`); for the row \(q=4\), \(J=40\), which was missing in the text, I get 0.858, 2.477, 4.146, 5.830, 7.520. A complete rerun of a copy of `scripts/growth3_checks.py` (sha256 `0cff9ce09fec02798c58d1a6d5d2fe29dbd1c0d2e2ab35a2ca89afd9d05dc251`) gives "ALL OK"; its 33 result lines are the same, character by character, as those in `scripts/growth3_checks.out` (`author_script_rerun.out`).
 
 ## 6. Literature: what \(q\ge3\) adds
 
@@ -193,7 +197,11 @@ All of them concern the text, none the proof.
 
 ## 8. Verdict
 
-**VALID WITH MINOR FIXES** (section 7; fix 1 is necessary for every public text).
+**VALID WITH MINOR FIXES** (section 7; fix 1 is necessary for every public text). All six fixes are entered in the current `GROWTH-3.md`.
+
+*Current file.* `GROWTH-3.md` of 18:49 UTC, sha256 `b8656ec70d9fb3c468a6bc7bf339892127087d87be3dc7638ed37a55e4fdc3fe`. I compared it with the audited version by `diff`. Sections 1 to 4 are identical. In section 0 only "As far as I know" was added. I read the new sections 5 to 7 and the new status line; they are correct, except for one small point in section 6. Old: "The conserved quantities (2.6) changed by less than \(10^{-12}\) in the first four runs. I stopped my own run for the last row before its end. The five values of this row are from the program of the auditor (`audit-growth-3/b6_table_section6.out`), which gives the same numbers as my script in the other four rows." The output file of the author (17:47 UTC) does contain the last row, with the same five values and "ALL OK", and my rerun confirms it. New: "The conserved quantities (2.6) changed by less than \(10^{-12}\) in all five runs. The program of the auditor (`audit-growth-3/b6_table_section6.out`) gives the same numbers in all five rows." In section 7, item 5, delete "(values from the program of the auditor)".
+
+*Comparison with the independent reconstruction.* `BLIND-GROWTH-3.md` (sha256 `f55909f036aedb048fa832a9db418a8990bcbf604c144d4b7022a06c8a060177`) proves the same statement: same equation and class of \(\varphi\), all \(q\ge2\), all \(\sigma>3\), (i), (ii) with the time \(C\varepsilon^{-2q}\), odd and even data. Only the remark that the power \(\varepsilon^{-2q}\) is optimal (section 0, two lines) is not part of the statement there. The outline is the same (a chain of links on a fixed background of low modes, a virial argument for the transport). The details are different: links with four different low modes, other data at time 0 (they already have a current), another choice of the frequencies. The threshold \(\sigma>3\) has the same reason there: with \(N\) links the square of the norm grows by a factor of size \(N^{\sigma-3}\). I compared the statements and read the outline; I did not audit that proof.
 
 *The three most serious issues*
 

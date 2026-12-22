@@ -13,7 +13,7 @@ Line numbers refer to the version of 17:46. The changes from 17:30 to 17:46 are 
 
 **Not audited here:** Theorem 2 of the two-theorem draft (`GROWTH-2.md`) and `GROWTH-3.md`.
 
-**STATUS: first list of findings (18:02 UTC). The verdict on the version of 19:15 UTC will be added at the end.**
+**STATUS.** Sections 0 to 8: first list of findings on version A (18:02 UTC). Section 9: final verdict on version A (READY). Sections 10 to 16: version B, the text for all \(q\ge2\) with the time bound for \(q=2\).
 
 ## 0. Result for the version of 17:46
 
@@ -204,6 +204,125 @@ Quick reading, no audit. I recomputed the main numbers and the order of the choi
 - `GROWTH.md` (17:34), section 5, still says "a Sobolev norm of positive order" in the sentence on novelty. For \(\varphi(y)=y^m\), \(m\ge3\), this is too broad (R1). The paper has the right words.
 - The sheet and the paper P191 contain the sentence "a condition like \(\varphi''(0)\ne0\) is necessary, because the cubic equation is integrable". Both audits rejected this sentence for P151. Correct is: "some condition that excludes the cubic equation is necessary".
 
-## 9. Verdict on the version of 19:15 UTC
+## 9. Final verdict on version A (22 December 2026, 19:00 UTC by the clock of the machine)
 
-To be written.
+Read: `papers/p151-growth-sobolev-norms-quintic-nls-circle.tex` = `next/paper/p151-version-A.tex` of 18:16:00 UTC, sha256 `1ff7e5a38c30dffa316751ebf6b5846150d9133e69af264b9413533c08618889`, 18 pages (frozen copy: `audit-paper-p151/paper-A-1816-frozen.tex`).
+
+- I compared all lines that changed since the version of 17:46. R1 to R5 and O1 to O4 are entered, and correctly. The other changes are correct.
+- It compiles without warnings, and the text of my PDF is the same as the text of the PDF in `papers/`. All 37 entries of the bibliography are cited, and no label is undefined.
+- **Verdict: READY. No mandatory change.** Version A is a correct paper and can stay as the fallback.
+- One optional correction (A1), line 684. The theorems on \(\mathbb T^2\) contain no bound of the form \(C\varepsilon^{-4}\) for the time, so they are stronger only than part (i).
+  - Old: `are stronger, since they cover all $\sigma>1$.`
+  - New: `are stronger than part~(i), since they cover all $\sigma>1$.`
+
+---
+
+# Version B (22 December 2026)
+
+Referee: the same agent. Everything was read except Section 6 (the proof of Theorem 2), which another reader checks.
+
+| file | sha256 | frozen copy |
+| --- | --- | --- |
+| `next/paper/p151-version-B-draft.tex`, 18:35:22 UTC, 1262 lines, PDF of 31 pages | `c68d6aeb82810a032d755c477673224bc0d13059ce23a9656bb5510ae7035510` | `audit-paper-p151/paper-B-1835-frozen.tex` |
+| `next/paper/p151-version-B-draft-2.tex`, 18:45:58 UTC | `2a004cc832dca5025dc8b016e367e4f5da5b2edfe6a040efbce40d126eebbc39` | `audit-paper-p151/paper-B2-1845-frozen.tex` |
+
+I read the first file completely and then all lines that changed in the second one. The changes are only in "Rates", in "All data in a ball" and in the Provenance. Sections 1 to 6 are identical in both files. Line numbers refer to draft 2.
+
+The variant with one theorem (`p151-version-B-one-draft-2.tex`, sha256 `d4de5619f2ada996a6bca281133c10c3cff5119b8b85ab98515da409f5ddc9d6`) has literally the same Sections 2 to 5. So the result for these sections holds for it too.
+
+## 10. First verdict on version B (19:06 UTC by the clock of the machine)
+
+- **Theorem 1 and its proof (Sections 2 to 5): correct, no gap.** I read Sections 2 and 3 three times and Sections 4 and 5 twice, line by line, and recomputed every identity, sign and constant. Lemmas 4 and 5 have proofs that are not in `GROWTH-3.md` and that no audit had seen. They are correct.
+- **The statements are the ones that were reconstructed** (section 13).
+- **Introduction, literature, remarks, references:** correct, with one inexact sentence in the abstract (B2) and one in the remarks (B1).
+- **All fixes that `AUDIT-GROWTH-3.md` requires are entered.** I found no forbidden sentence.
+- **Verdict: READY after the corrections B1 and B3, for everything except Section 6.** They concern two sentences outside the proofs, not the mathematics. B2 and B4 are recommended, B5 is optional. The place on Section 6 in the Provenance is still open.
+
+## 11. Sections 2 to 5, line by line
+
+| place | what was checked | result |
+| --- | --- | --- |
+| (2.2)–(2.4) | both classical identities; the link for sums and for squares, computed with \(Q=a^2-ab+b^2\) | OK |
+| (2.5), (2.6) | \(\psi_0,\dots,\psi_3\); \(\psi_0=\psi_1+\psi_2-2\psi_3\); the formula for \(\psi_1\psi_2\); independence of the three and of the five forms | OK |
+| (2.7)–(2.9) | elimination of \(M_1,\dots,M_J\); \(s_r(\sum m_jw^{(j)})=m_r\); both directions of (2.8); at least five non-zero components | OK |
+| Lemma 4 | new proof. The largest index with a non-zero hat coefficient; the parts of degree 2 and 4 in \((a_i,b_i)\) | OK |
+| Lemma 5 | new proof. The part \(D_0\) contains \((\tilde p_1+\tilde p_2+\tilde p_3)m^2\); coefficients of \(E^2\); the four cases; \(S_0=pm\); \(p^2=1\); \(p=1\) if \(e=c\) | OK |
+| Lemma 6 | \(\mathcal F\) is finite and contains every polynomial that is used; the values are different; (C1) with \(\sum c_\ell=1\); (C2) in both directions, also for \(\Lambda\cup(-\Lambda)\); the count \(\ge6\) for \(q=2\) | OK |
+| Lemma 7 | \(g_r=0\), \(\alpha_r=\frac1R\), \(\beta_r\in(-\frac1R,0)\), \(M_r^2>M_{r-1}^2+R^{-2}\); strict inequalities; the case \(j=0\) is trivial | OK |
+| (3.1)–(3.5) | invariance of the support and of the symmetry; law of the phases; sign \(\kappa\) for \(\nu=2\) | OK |
+| (3.6)–(3.9) | derivative of \(\mathbb E\lvert X\rvert^{2q+2}\), factor \(\nu\), sign; the constants of motion; \(0\le T_r\le\eta^2\) | OK |
+| Prop. 8, Steps 1, 2 | rotated system and signs; moments; independence of \(\theta_{M_0},\dots,\theta_{M_J}\); charge | OK |
+| Step 3 | which terms vanish; \(\lVert\mathcal N\rVert\le CJ^{q-1}\eta^3\); (3.15); \(\gamma=6\) for \(q=2\); (3.16), (3.17) | OK |
+| Step 4 | the shifts that remove the terms without \(Y_1\); \(\lvert Y_1\rvert\le5\); \(P_n\) and the exchange of two variables; \(I_{\alpha_j}=I_{g_j}-3T_j\) | OK |
+| Step 5 | \(\mathcal X'\), \(\mathcal G'\), \(\varpi_j'\), summation by parts, the factor \(\frac8J\), all error terms | OK |
+| Step 6 | \(\frac{3J}{40}\), \(\frac9{40}\), \(\frac9{200}\), \(\frac58\), \(\frac12\), \(\frac18\), \(\frac5{16}\), \(\frac J{320}\), \(\frac J{160}\); \(J\ge100\) is enough | OK |
+| Section 3.5 | both signs of \(\mu\); \(\tau_*\) | OK |
+| Section 4 | gauge \(\varphi(0)=0\); local theory in \(\ell^1\); weights \(\beta_m\); every estimate is uniform in \(k\), because \(\lvert k^2\Omega\rvert\ge1\) | OK |
+| Section 5 | \(J=320NR^2\); (5.3); Jensen; (5.4); norms at both times; \(C'\) and \(\varrho_1\) do not depend on \(k\); (5.6); both parts; the formula for \(C\) in part (ii) | OK |
+| end of Section 5 | "Other norms": the exponent in Gronwall's inequality is bounded, because \(\lVert U\rVert_1^{2q}T\le(2b)^{2q}\tau_*\); so \(\lVert u(t)\rVert_{H^s}\le C_sk^{s-\sigma}\) times a constant | OK |
+
+*Two exact computations of my own* (they are not needed for the proof):
+- `lemma45_check.py/.out`. The rank of the \(f_\ell\) and of the \(f_\ell^2\) is \(3J+1\) for \(J\le8\) (Lemma 4). Complete enumeration at random integer points for \(q\le5\) and small \(J\), for \(\Lambda\) and for \(\Lambda\cup(-\Lambda)\): (C1) and (C2) hold in all 51 cases.
+- `hop_check.py/.out`. The coefficients \(H_{jl}\), summed directly from the definition (3.1) over all resonances with random values \(I_\ell\), are equal to (3.15) in rational arithmetic, for \(q=2,\dots,6\), \(\nu=1,2\) and both signs \(\kappa\). The terms that the text calls zero are zero.
+
+## 12. Comparison with `GROWTH-3.md` and `AUDIT-GROWTH-3.md`
+
+Same statement and same proof as in `GROWTH-3.md`. The differences are all correct:
+- other variables: \((s_r,t_r)\) are now \((a_r,b_r)\), and \(M_0\) is a variable
+- new proofs of Lemmas 4 and 5: direct elimination instead of induction
+- the finite set \(\mathcal F\) of polynomials is written down
+- "Other norms" is added
+- new names for many quantities, used consistently
+
+The fixes of `AUDIT-GROWTH-3.md`, section 7:
+
+| fix | in version B |
+| --- | --- |
+| 1 (necessary): new only for norms of order at least \(\frac12\); cite Carles–Gassot and Christ–Colliander–Tao | entered (Sections 1.2 and 1.4) |
+| 2: full class of Guardia–Haus–Procesi; their negative evidence for the circle | entered (Section 1.2) |
+| 3: the case \(\varphi'(0)\ne0\) | the paper says only "We have no result" |
+| 4, 5, 6 | concern text that is not in the paper |
+| optional: real-valued data | entered (Section 1.1) |
+
+The sections of `GROWTH-3.md` that contain the proof did not change after that audit (its section 8).
+
+## 13. The statements and the reconstructions
+
+- **Theorem 1** is the statement of `BLIND-GROWTH-3.md`: the same class of \(\varphi\), all \(q\ge2\), all \(\sigma>3\), (i), (ii) with \(T\le C\varepsilon^{-2q}\), odd and even data. A quick reading of that proof shows no gap. It has the same idea and the same reason for \(\sigma>3\), but four low modes in each link and other data.
+- **Theorem 2 and Corollary 3** differ from `BLIND-GROWTH-TIME.md` in two harmless points. There the exponent is \(b=(280\sigma-6)/(\sigma-3)\), here it is \(648\sigma/(\sigma-3)\). Since \(b\) is smaller and \(A\ge1\), the reconstructed statement implies the one in the paper. And there \(\varphi(0)=0\) is assumed, which is only a phase factor.
+- That Theorem 2 contains Theorem 1 for \(q=2\), and the deduction of the Corollary from Theorem 2, are correct.
+
+## 14. Introduction, remarks, literature
+
+- I checked every sentence that is new since version A, and all numbers in the text: 2.8 (see B5), 0.6, 0.25 in Section 7; 4.0, 5.3, 6.0, 6.4 in the Provenance; \(10^{29000}\) after Theorem 2, with the constants of Section 6 as printed.
+- I compared the new citations with the papers: [GG10] Corollary 5 and Remark 3; [GG17] Theorem 1; [Xu14] Theorem 1.3; [Thi19] Theorem 1; [Giu21] Theorem 2.3 with the bound for the time; [MM26] Lemma 6.8; [LMMT26] Section 1.1; [Che26], abstract; [GK15] Section 1 and Theorem 1; [BPTV25] Theorem 1.2; [Bou02] Section 9; the quotation from [GHP16]. All are right.
+- 41 entries, all cited; no undefined label. Both files compile without warnings, and the text of my PDFs is the text of the PDFs in `next/paper/`.
+- The facts in the new text of the Provenance agree with the files of the audits and of the reconstructions. `AUDIT-GROWTH-3.md` does not name its author, so **the coordinator should confirm that this was a third agent**.
+
+## 15. Corrections for version B
+
+**B1 (necessary), line 1157.** The theorem on \(\mathbb T^2\) has no bound of the form \(C\varepsilon^{-2q}\), so it is stronger only than part (i).
+- Old: `is stronger, since it covers all $\sigma>1$.`
+- New: `is stronger than part~(i), since it covers all $\sigma>1$.`
+
+**B2 (recommended), abstract, line 58.** The range is \(0<s<\frac12-\frac1q\), as Section 1.2 says correctly. "Less than \(\frac12\)" can be read as the whole interval.
+- Old: `in norms of order less than $\frac12$ (Carles and Gassot)`
+- New: `in norms of small positive order (Carles and Gassot)`
+
+**B3 (necessary), Provenance, line 1162.** Two proofs in the printed text differ from the audited ones, and they were checked only now.
+- Old: `A third AI agent audited in the same way the proof for all $q$, which is the proof that is printed here.`
+- New: `A third AI agent audited in the same way the proof for all $q$. This is the proof that is printed here, except that Lemmas~\ref{lem:independent} and~\ref{lem:squares} have new proofs. The agent that had made the first of these audits then read Sections~\ref{sec:intro} to~\ref{sec:proof} and~\ref{sec:remarks} of the present text line by line and found no error in the mathematics.`
+- The place "[To be completed: …]" in line 1163 has to be filled after the check of Section 6.
+
+**B4 (recommended).** A recent preprint on the half-wave equation belongs to "Other equations on the circle": X. Chen, arXiv:2609.24930v2 (20 October 2026, not refereed), global solutions whose \(H^s\) norms grow exponentially for \(\frac12<s<\frac32\).
+- Line 171, after `where $\Pi$ is the projection to the frequencies $n\ge0$.` add: `For the same half-wave equation, solutions whose $H^s$ norms with $\frac12<s<\frac32$ grow exponentially are announced in the preprint \cite{Che26b}, which is not refereed and which we did not check.`
+- Bibliography, after [Che26] add: `\bibitem[Che26b]{Che26b} X.~Chen, \emph{Infinite cascades for the defocusing cubic half-wave equation on the torus}, preprint (2026), arXiv:2609.24930.`
+- Line 1174. Old: `For \cite{HPTV15} and \cite{Kuk97} we read only the abstract,` New: `For \cite{HPTV15}, \cite{Kuk97} and \cite{Che26b} we read only the abstract,`
+
+**B5 (optional), Section 7, line 1141.** The three values are 2.81, 2.87 and 2.90 (`paper/tests-B/transport_q2_eta.out`).
+- Old: `is about $2.8$ times the right-hand side if $\eta=4/J$`
+- New: `is between $2.8$ and $3$ times the right-hand side if $\eta=4/J$`
+
+## 16. Final verdict on version B
+
+To be added after the corrections of the writer.

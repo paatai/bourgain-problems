@@ -237,3 +237,86 @@ Half disk: audited partial progress, the question stays open. Status line: "one 
 * *Regular sequences.* Let ε_j = 1/j + γ/(j log j) for large j. Then P_k ~ c/(k(log k)^γ). So E ∈ U for γ < 0 (Corollary (1)), E ∉ U for γ > 1 (Carleson), and 0 ≤ γ ≤ 1 is open.
   In general, for ε_j = O(1/j) the open case is exactly: kP_k is bounded and ΣP_k = ∞. (Then thm:cantor(b) and Theorem D do not apply either: P_n ≥ e^{−2}P_k for k < n ≤ k + 1/η_k, so P_k ≤ Cη_k.)
 * *Irregular sequences.* Let ε_{2^i} = β/i and ε_j = 2^{−j} for all other j. Then ΣP_k = ∞ for every β, and E ∈ U is proved for β < ½ (Theorem D). For β ≥ ½ it is open. Here the gap is large: P_k is only a power of 1/log k.
+
+---
+
+# Second part (22 December 2026, 18:43 UTC and later): the LaTeX version of the paper
+
+## 7. Comparison with the LaTeX version
+
+### 7.1 Files
+
+| File | sha256 |
+|---|---|
+| `/home/ubuntu/work/p128-paper/v8-s3/out-U/p128-null-sets-uniqueness-harmonic-functions.tex` (1863 lines; the version that I read) | `91e9a0cf2595237b55572846d9a412ae9a52b0c9504079b8a7478ca3c39c5e6b` |
+| the .pdf in the same folder (46 pages) | `676c48437aa0facfeca50e496b3bbf6955bae95ccd2c577f6c7a424cfa87afd8` |
+| `/home/ubuntu/work/p128-paper/v8-s3/next-U/p128-null-sets-uniqueness-harmonic-functions.tex` (18:45 UTC). By `diff` it differs from the version above only in the paragraph "Symmetric Cantor sets in U" of the Provenance | `ba5926fc4f87aaced11b64f2f5b1e00f339a14e52c2cc05bcc3fec4f113b8598` |
+| `papers/p128-null-sets-uniqueness-harmonic-functions.tex` (the version whose lemmas I used in the first part) | `ca6efcbc65f7ea795dc391b54a55f625681310196ae02c8161a2f59d67e32da9` |
+| `/home/ubuntu/work/p128-paper/sheet3/sheet-U.tex` (18:46 UTC) | `6c323e6cdafcc7d2d3c5cf7bbca29f97cfdc4a73435cba78af42c88abc7d5925` |
+| `/home/ubuntu/work/p128-paper/sheet3/SHEET-TEXT-3.md` (18:46 UTC), Part 2 | `77fe408c670ce73e2e30cb747ef46fec5b12c08bcc7f7879520e9b1ef906f553` |
+
+Read line by line: abstract, Section 1, Section 6 (for Example 23), Section 8, Section 12, Remark 58, Provenance; Theorem 7, Corollary 8 and the paragraph after it are in Section 1. By `diff`, the results from the rest of the paper that Section 12 uses (Lemmas 9, 10, 11, Theorem 4, Sections 8.1–8.3 with (8.4)) are the same, word for word, as in the version in `papers/`.
+
+### 7.2 Verdict for the LaTeX version
+
+**VALID. Section 12 proves Theorem 7 and Corollary 8.** The statements are the statements that I audited. The proof is the audited proof with a different notation and in a different order; my fixes F1, F2 and F3 are carried out. I rechecked every step in the new wording and found no gap and no error. The changes in 7.4 are optional, except for the two sentences in the Provenance, which must follow the facts.
+
+### 7.3 What is different, and the result of the check
+
+Notation (notes → paper): κ → γ, κ_3 → γ_1, λ → δ, J → N, q_ℓ → F_ℓ, N → K, N_0 → K_0, C_1 → C_6, c_3 → c_6, C_4 → C_7, C_5 → C_8, C_6 → C_9, c_7 → c_*, C_8 → C_10, κ' → ϰ; in D: R → M.
+
+| Paper | Notes | Difference | Check |
+|---|---|---|---|
+| Theorem 7(a), (b); Corollary 8 | E; D; Corollary of E | none in content; the proof of the Corollary (a_j = a/j, h_k ≤ (a + a²)/k) is new | correct |
+| Paragraph after Corollary 8 | – | "leaves open exactly one case" for ε_j = O(1/j): kP_k bounded and ΣP_k = ∞; ε_j = 1/(j+1) has P_k = 1/(k+1); (b) contains Theorem 4(b), because ε̄_k ≤ η_k^{1/2}; the irregular example is that of 6.4 | correct |
+| (12.2) | reflection in E and D | direct bound for the Poisson integral for 0 < Im w ≤ 1 | correct; it needs radii ≤ 1, and this is guaranteed by L_k ≤ 1 (Section 12.3 and (K8)) |
+| (12.4) | Lemma 2 of D, Section 1 of E | the hypothesis of Lemma 11 is now explained (gaps of generation > p as the first family) | correct |
+| **"Numbering", (12.5)** | my fix F1 | new wording and a formula: dist(x, ℓ) ≥ (m−1)L_{j−1} + L_j in the direction of the shorter way | correct: in this direction there are m − 1 complete arcs and a piece of length L_j between x and ℓ. For a gap ℓ in an arc I that is numbered from I, dist(ℓ,·) ≥ dist(I,·) is used. I checked each use (Lemmas 48, 49, 52(a), 53, 54, 55) |
+| Lemma 45 | Lemmas 3, 5 of D; Lemma 5 of E | one lemma for all contour integrals; B = max(sup, e^{−M}) | correct; the hypotheses (𝒬 within 3.1ρ, the rest beyond 5ρ, ρ ≤ 1/10) hold in Lemma 51 (ρ ≤ L_i/100) and in Lemma 56 (ρ_j ≤ Ac_0L_{j−1}) |
+| Lemma 46 | Section 6 of D, Section 7 of E | one lemma for both parts | correct with c(α) = pL_0/4π and C(α) = L_0/(π(1−\|α\|)) |
+| Lemmas 47–51, end of (b) | Lemma 6 of E; D | 10^{−4} instead of the old constant (F2); C_2, C_3, C_4 are chosen before c_0 | correct |
+| (P1)–(P6), Lemmas 52, 53 | (a)–(f), Lemmas 1, 2 of E | the central gap is treated with the distance from I | correct |
+| Lemma 54 | Lemma 3 of E | (X3) has a new argument with a point y ∈ ℓ ∩ I; the claim \|x' − θ_ℓ\| > 4ρ_j is now separate | correct: d ≥ 0.49L_{j_1−1} − r/2 ≥ 0.4L_{j_1−1}; 0.01 − 1/800 ≥ 0.008 > 1/200 > γ_1 |
+| Lemmas 55, 56, Proposition 57 | Lemmas 4, 5, Proposition of E | the bound inside the disc is in Lemma 45(a) | correct |
+| **Section 12.9, (K1)–(K8)** | my list in 3.2 | the order γ, A, c_0, k, N (then s), eight conditions on k | correct: the same order and the same conditions as in 3.2. ϰC_10 ≤ 3/8. K_0 = 2C_10C'_γ depends only on γ. A^{1/2} ≥ 208 gives Ac_0 ≤ A^{−3} ≤ 1.3·10^{−14}. All side conditions of the lemmas follow. One formal point on (K6), see 7.4 |
+| **The constant 700 in (K7), Section 12.10** | Section 7 of E (a constant C) | explicit | correct: 72·2^{1/16}·Σ_{n≥0}2^{−3n/16} + 72 = 688.94 ≤ 700. (12.x) P_i ≤ 2^{2δ(k−i)}P_k holds for all 0 ≤ i ≤ k and large k, also for the first generations |
+| Section 12.10, N → ∞ | Section 7 of E | the same | correct; k is fixed, Φ_k depends on N, Φ does not |
+| **Remark 58, second half** (bounded kP_k) | not in my texts | new | **correct.** Let m_k = min(a_k, τ_k) and n = k + ⌊1/m_k⌋. Then n ≥ 1/m_k (as k ≥ 1), P_k ≤ e²P_n ≤ e²C/n ≤ e²Cm_k ≤ e²Ch_k. For (b): P_k ≤ C' min(ε̄_k, η_k), so P_k(η_k + ε̄_k)^{−1/2} ≤ C'η_k^{1/2} → 0 |
+| Section 1.4; Example 23, second half | – | new: the two necessary conditions (not in S_3, not Beurling–Carleson) are not sufficient for U | correct: the same points b_k, but ζ_j = exp(−1/d_j) with d_j = b_j − b_{j+1}. The gaps in (b_{j+1}, b_j) have total length d_j and length ≤ ζ_j each, so they contribute at least d_j log(1/ζ_j) = 1 to Σ\|ℓ\| log(1/\|ℓ\|), for every j. E ∉ U by Theorem 2(a), which holds for every choice of ζ_j, and E ∉ S_3 by Section 6.4, because ζ_j → 0 |
+
+Numbers: `audit/constants_check_paper.py` (output `constants_check_paper.txt`) certifies 46 numerical inequalities of Section 12 with interval arithmetic. This is a check of constants, not of arguments.
+
+### 7.4 Proposed changes (exact text)
+
+All are optional except P1. L = line of the .tex `91e9a0cf…`.
+
+**P1. Provenance** (L 1831; in the version `ba5926fc…` the same sentences). When this comparison is used, two sentences are no longer true.
+Old: `The second half of Remark~\ref{rem:Ucarl} (for bounded $kP_k$) was not in the text that it checked.`
+New: `The second half of Remark~\ref{rem:Ucarl} (for bounded $kP_k$) was not in that text.`
+Old: `\gate{Open: the fifth agent has not yet read Section~\ref{sec:cantorU} in its present wording.}`
+New: `The fifth agent then compared Section~\ref{sec:cantorU} in its present wording, with Remark~\ref{rem:Ucarl}, line by line with the text that it had checked, and found no error.`
+
+**P2. (K6)** (L 1768). Section 12.9 says that each condition contains only numbers that were chosen before, but M_k contains s, which is chosen in step 6. (In (K3) this is explained, in (K6) not.)
+Old: `(K6)~$C_\gamma e^{-M_k}\le1$;`
+New: `(K6)~$C_\gamma e^{-c_0/(2h_k)}\le1$, so that $C_\gamma e^{-M_k}\le1$;`
+
+**P3. Section 12.10** (L 1775). G_k is a finite union of open arcs, and the equality is exact.
+Old: `Up to finitely many points $\T\setminus G_k$ is the set $E_k$ without the gaps in $\mathcal G_k$ of generation larger than $k$.`
+New: `The set $\T\setminus G_k$ is $E_k$ without the gaps in $\mathcal G_k$ of generation larger than $k$.`
+
+**P4. Remark 58** (L 1788), the reason for e².
+Old: `So $P_k\le e^2P_n$ for $k\le n\le k+1/m_k$.`
+New: `As $1-t\ge e^{-2t}$ for $0\le t\le\frac12$, we get $P_k\le e^2P_n$ for $k\le n\le k+1/m_k$.`
+
+**P5. Remark 58** (L 1788), the last step for (b).
+Old: `we see that $P_k\le C'\min(\bar\eps_k,\eta_k)$ for all large $k$, and (b) does not apply.`
+New: `we see that $P_k\le C'\min(\bar\eps_k,\eta_k)$ for all large $k$. So $P_k(\eta_k+\bar\eps_k)^{-1/2}\le C'\eta_k^{1/2}\to0$, and (b) does not apply.`
+
+### 7.5 Sentences on the class U: abstract, Section 1, sheet
+
+* **Abstract and Section 1 of the paper: accepted.** They contain only sentences that I accept. β > 1 is credited to Carleson everywhere; for β = 1 it is said that the case is not decided; "U stays open" is said. The word "threshold" occurs only as an invisible label in the source; I searched the text of the PDF.
+* **Sheet, item (6) and "State of the checks" (Part 2 of `SHEET-TEXT-3.md`): accepted.** The new sentence on the reconstruction says exactly what the other agent had seen.
+* **Sheet, "What remains": one correction. The mistake is in my own sentence in 6.3.** The sheet has only the special case ε_j = O(1/j) of Theorem 7(a). So "to which none of the sufficient conditions in (5) and (6) applies" also describes sets that are in U by Theorem 7(a), and these are not open. Example: ε_j = β/(j+1) with ½ < β < 1 if j is not a power of 2, and ε_j = (log j)/j if j = 2^i, i ≥ 3. Here ε_j is not O(1/j), P_k is comparable to k^{−β}, and η_k ≥ c/k,
+  so the conditions in (5) and (6) fail; but Theorem 7(a) applies with a_j = C(log(j+2))/(j+2), which is decreasing, because h_k ≤ C'(log k)²/k and P_k/h_k → ∞.
+  Old: `to which none of the sufficient conditions in (5) and (6) applies, for example \(\varepsilon_j=1/(j+1)\).`
+  New: `to which none of the sufficient conditions in (5), in (6) and in Theorem~7 of the paper named there applies, for example \(\varepsilon_j=1/(j+1)\).`

@@ -1,0 +1,1815 @@
+   ARBITRARILY LARGE FINITE GROWTH OF HIGH SOBOLEV NORMS
+           FOR NONLINEAR SCHRÖDINGER EQUATIONS
+             WITHOUT CUBIC TERM ON THE CIRCLE
+
+                                       CURATED BY PAATA IVANISVILI
+
+
+        Abstract. We consider the equation iut + uxx = φ(|u|2 )u on the circle, where φ is real analytic
+        near 0, not constant, and φ′ (0) = 0. Examples are the nonlinearities ±|u|2q u with an integer q ≥ 2,
+        in particular the quintic equation, defocusing or focusing. Let σ > 3. We prove finite growth of the
+        H σ norm from small data, by any prescribed factor: for all 0 < δ ≤ 1 ≤ K there is a trigonometric
+        polynomial with H σ norm at most δ whose solution has H σ norm at least K at some later time.
+        For every fixed A > 1 and all small ε there are data of size at most ε whose H σ norm grows
+        to Aε within the time Cε−2q , where q ≥ 2 is the order of the first non-zero derivative of φ at 0
+        and C depends on A. The exponent 2q is optimal. If φ′′ (0) ̸= 0, then the time for the growth
+        from δ to K is at most C(K/δ)b , where b and the astronomically large constant C depend only
+        on φ and σ. The data are special, and they depend on δ and K. They can be chosen odd or
+        even. On the two-dimensional torus the first statement is known for all σ > 1, by Colliander, Keel,
+        Staffilani, Takaoka and Tao (cubic equation), Haus and Procesi (quintic equation) and Guardia,
+        Haus and Procesi (analytic nonlinearities). On the circle, growth of Sobolev norms by any factor
+        was known for large data (Kuksin), for several other equations (Bourgain; Gérard and Grellier;
+        Giuliani; Maspero and Murgante) and, for the defocusing powers with q ≥ 3, in norms of order
+        less than 21 (Carles and Gassot). In our solutions almost all of the mass stays on finitely many
+        low modes. A much smaller amplitude moves to higher and higher frequencies along a chain of
+        resonances of degree six, like a free quantum particle on a finite path. We do not obtain a solution
+        with an unbounded norm, and we say nothing about the growth of a single solution as t → ∞. We
+        have no result for 1 < σ ≤ 3, and none for equations with a cubic term, φ′ (0) ̸= 0. The proof was
+        generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+
+
+
+
+                                               1. Introduction
+                                                                                                             inx on T
+                                                                                               P
+1.1. The question and the theorem. Let T = R/2πZ. For a function u =                              n∈Z un e
+and σ ≥ 0 let                           X
+                              ∥u∥2H σ =   (1 + n2 )σ |un |2 .
+                                                     n∈Z
+We consider the equation
+(1.1)                                 iut + uxx = φ(|u|2 )u,          x ∈ T,
+where φ is a real-valued function that is real analytic in a neighbourhood of 0 ∈ R, is not constant,
+and satisfies φ′ (0) = 0. Let q be the smallest positive integer with φ(q) (0) ̸= 0. So
+(1.2)                    q ≥ 2,       φ′ (0) = · · · = φ(q−1) (0) = 0,       φ(q) (0) ̸= 0.
+The main examples are the equations iut + uxx = ±|u|2q u with an integer q ≥ 2, defocusing or
+focusing. For q = 2 this is the quintic equation.
+   If the norm ∥u(t)∥H σ with σ > 1 becomes large while mass and energy stay bounded, then
+energy has moved to high frequencies. Does this happen? In a survey of 2002 Bourgain considers
+defocusing equations with periodic boundary conditions in dimension one, two and three, among
+   Date: 22 December 2026.
+   2020 Mathematics Subject Classification. Primary 35Q55; Secondary 35B34, 35B35, 37K55.
+   Key words and phrases. nonlinear Schrödinger equation, growth of Sobolev norms, energy transfer, resonances of
+degree six, virial identity.
+
+                                                           1
+2                                   CURATED BY PAATA IVANISVILI
+
+them equations on the circle with an arbitrary power. After a theorem on global well-posedness
+he states the problem: “True growth of Sobolev norms for s > 1?” He remarks that growth like a
+power of the time is possible for certain nonlinear wave equations in dimension one, which contain a
+selfadjoint multiplier, and he adds: “No such examples are known for NLSs” [Bou02, Section 9]. For
+the defocusing cubic equation on the two-dimensional torus Colliander, Keel, Staffilani, Takaoka
+and Tao [CKSTT10] proved that for every σ > 1 the H σ norm of a solution can grow from an
+arbitrarily small value to an arbitrarily large one. Haus and Procesi [HP15, Theorem 1.1] proved
+the same for the defocusing quintic equation on T2 , and Guardia, Haus and Procesi [GHP16,
+Theorem 1.4 and Remark 1.5] for equations with an analytic nonlinearity on T2 . On the circle,
+growth of high Sobolev norms by any factor was known for large data, whose size depends on the
+factor (Kuksin, see Section 1.2). We prove two theorems for small data in H σ .
+Theorem 1. Let σ > 3, and let φ and q be as in (1.2).
+   (i) For all 0 < δ ≤ 1 ≤ K there are a trigonometric polynomial u0 and a time T > 0 such that
+       the solution u of (1.1) with u(0) = u0 exists on [0, T ] and
+                                  ∥u0 ∥H σ ≤ δ,     ∥u(T )∥H σ ≥ K.
+    (ii) For every A > 1 there are C, ε0 > 0, which depend only on φ, σ and A, such that for every
+         0 < ε < ε0 there are a trigonometric polynomial u0 and a time 0 < T ≤ Cε−2q such that
+         the solution u of (1.1) with u(0) = u0 exists on [0, T ] and
+                                  ∥u0 ∥H σ ≤ ε,     ∥u(T )∥H σ ≥ Aε.
+In both parts u0 can be chosen odd, and it can also be chosen even.
+   In part (i) there is no bound for T , and part (ii) does not say how C depends on A. For q = 2 a
+longer version of the proof gives a bound.
+Theorem 2. Let σ > 3, let φ be as in (1.2) with q = 2, and let γσ = 648 σ/(σ − 3). There is a
+constant C ≥ 1, which depends only on φ and σ, such that for all 0 < δ ≤ 1 and all A ≥ 1 there
+are a trigonometric polynomial u0 and a time
+                                          0 < T ≤ C Aγσ δ −4
+such that the solution u of (1.1) with u(0) = u0 exists for all times and
+                                  ∥u0 ∥H σ ≤ δ,     ∥u(T )∥H σ ≥ Aδ.
+One can choose u0 odd, and one can also choose u0 even.
+   For q = 2 this contains Theorem 1: with A = K/δ we get part (i) with T ≤ C K γσ δ −γσ −4 .
+We prove Theorem 1 first and separately, because its proof is much shorter. The bound for T
+is polynomial in form, but the constant C that the proof gives is astronomically large: for σ =
+3.5, 4, 6, 20 and A = δ = 21 |φ′′ (0)| = 1 the time T in the proof is larger than 1029000 . In dimension
+two the bounds that we know for growth from δ to K in H σ are exponential in a power of K/δ;
+see Section 1.2. Theorem 2 has a consequence for bounds that hold for all data in a ball.
+Corollary 3. Let σ > 3 and 0 < δ ≤ 1, and let φ, γσ and C be as in Theorem 2. For all T ≥ Cδ −4
+                                                                  δ 4 T 1/γσ
+                  sup ∥u(t)∥H σ : 0 ≤ t ≤ T, ∥u(0)∥H σ ≤ δ ≥ δ                  ,
+                                                                     C
+where the supremum is taken over all smooth solutions of (1.1) that exist for all times.
+Proof. Take A = (δ 4 T /C)1/γσ ≥ 1 in Theorem 2.                                                      □
+   So this supremum is at least as large as a small power of T . For the defocusing quintic equation
+                                                    ′
+and integers σ ≥ 4 it is at most C ′ (1+T )(σ−1)/2+ε for every ε′ > 0, where C ′ depends only on σ and
+ε′ [BPTV25, Theorem 1.2]. The exponent 1/γσ is less than 1/648, and we did not try to improve it.
+The solution that we use depends on T . So Corollary 3 says nothing about the growth of a single
+                    GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                              3
+
+solution as t → ∞. There is indeed an equation for which such a supremum grows like a power of
+the time although each of the solutions is bounded: Gérard and Grellier [GG10, Corollary 5 and
+Remark 3] proved this for the cubic Szegő equation on the circle and the data eix + ε′ with ε′ → 0.
+   What is not proved. The theorems give no solution with an unbounded H σ norm. The solution
+in Theorem 1(i) depends on δ and K, and we know nothing about the growth of its norm after the
+time T . In particular we have no example of a single solution whose norm grows like a power of
+the time. Bourgain’s remark is about such examples. For q ≥ 3 we have no bound for the time in
+terms of δ and K. We have no result for 1 < σ ≤ 3, and none for equations with a cubic term, that
+is, with φ′ (0) ̸= 0. The obstacles are described in Section 7.
+   We add some comments.
+   Solutions. By a solution on [0, T ] we mean a solution whose Fourier coefficients are absolutely
+summable and depend continuously on t in the norm of ℓ1 ; see Section 4.1. It is unique, and it is
+smooth in x, because u0 is a trigonometric polynomial.
+   The data. Our data have 3J low modes with equal coefficients and one mode at a higher
+frequency, whose coefficient is smaller by a factor of order 1/J. (For odd and for even data there
+are also the negatives of these modes.) The low modes keep almost all of the mass. Only the
+small part moves, to frequencies that are larger than the first one by a factor of order A1/σ , where
+A = K/δ in Theorem 1(i). So the high frequency is already present in the data, and the theorem
+does not describe a cascade that starts from low modes alone.
+   Real data and boundary conditions. Our even data are linear combinations of cosines with real
+coefficients, and our odd data are i times linear combinations of sines with real coefficients. If
+u solves (1.1), then so does −iu. So in both cases there are also real-valued data with the same
+property. An odd solution satisfies u(t, 0) = u(t, π) = 0, and an even one satisfies ux (t, 0) =
+ux (t, π) = 0. So the same statements hold for (1.1) on [0, π] with Dirichlet and with Neumann
+conditions, if the norms are defined by the coefficients of the sine and the cosine series.
+   The time ε−2q is optimal. We may assume that φ(0) = 0 (Section 4). Since H σ (T) is an algebra,
+∥φ(|u|2 )u∥H σ ≤ C∥u∥2q+1
+                        Hσ   for small u. If ∥u0 ∥H σ ≤ ε and ∥u∥H σ ≤ Aε on [0, t], then Duhamel’s
+formula gives ∥u(t)∥H σ ≤ ε + CtA2q+1 ε2q+1 . So for every A > 1 there is c > 0 such that for all
+small ε all data of size at most ε stay below Aε up to the time      −2q
+                                                                P cε .
+   Other norms. In Theorem 1(i) one can also achieve that n |un (t)| and, for a given 1 ≤ s < σ,
+the norm ∥u(t)∥H s are smaller than a prescribed positive number for all 0 ≤ t ≤ T ; see Section 5.3.
+So |u(t, x)|, the mass, the energy and all Sobolev norms of order at most s stay small during the
+whole time, while the H σ norm grows from δ to K.
+   The conditions on φ. If φ is constant, then (1.1) is linear and all norms are constant. So under
+the condition φ′ (0) = 0 part (i) of Theorem 1 holds if and only if the equation is not linear. For
+the cubic equation, φ(y) = ±y, there is no such growth. This equation is completely integrable,
+and its conservation laws bound the H σ norms with integers σ ≥ 1 for all times; see [CKSTT10,
+Section 1]. In the defocusing case this holds for all real σ ≥ 1 [KST17, Corollary 1.1]. In Section 7
+we come back to equations with a cubic term.
+1.2. What is known. Dimension two. The proof in [CKSTT10] rests on resonances of the cubic
+equation, which are rectangles in Z2 . The frequencies are arranged in generations. The common
+amplitudes b1 , . . . , bN of the generations satisfy the “toy model”
+                                −iḃj = −|bj |2 bj + 2 b̄j (b2j−1 + b2j+1 ),
+and there are orbits for which almost all of the mass moves from one generation to the next, close
+to heteroclinic connections between periodic orbits. Guardia and Kaloshin [GK15, Theorem 1]
+estimated the time: they found solutions whose H σ norm grows by a factor K within the time
+Kc . These data can be chosen small in L2 , but it is not claimed that they are small in H σ . For
+growth from δ to K in H σ the bound for the time is exp((K/δ)c ) [GK17, Theorem 0.1]. Haus and
+Procesi [HP15] treated the quintic equation. Guardia, Haus and Procesi [GHP16, Theorem 1.4]
+4                                   CURATED BY PAATA IVANISVILI
+
+treated the defocusing nonlinearities |u|2(d−1) u for all integers d ≥ 2, also with additional analytic
+terms of higher order, and with the same bound for the time. By their Remark 1.5 the theorem is
+also valid for focusing equations. In these papers, too, rectangles are the building blocks. For the
+cubic equation there are also growing solutions near quasi-periodic solutions which depend on one
+variable only [GHHMP23].
+   Dimension one: negative evidence. In dimension one there are no non-degenerate rectangles.
+The quintic equation has other resonant sets which exist there, for example six different frequencies
+with k1 + k2 + k3 = k4 + k5 + k6 and k12 + k22 + k32 = k42 + k52 + k62 , or four frequencies with
+k1 + 2k2 = 2k3 + k4 and k12 + 2k22 = 2k32 + k42 . Haus and Procesi studied these two types and found
+that “there is no orbit transferring all the energy from some modes to others” [HP15, Section 1.2
+and Appendix C]. They add that if one could prove diffusion in a toy model built with such sets, “or
+other resonant sets that exist already in one dimension”, “then one could hope to prove the same
+type of result for some one-dimensional (non-cubic) NLS” [HP15, Section 1.3]. For nonlinearities
+of any degree Guardia, Haus and Procesi consider sets which are unions of many resonances of
+order k > 2 and contain no other simple resonances. Then “one is left with a small perturbation
+of an action preserving system, having again two periodic orbits but no heteroclinic connection
+between them. While clearly this does not in any way constitute a proof, it gives some interesting
+negative evidence about the possibility of extending these results to the NLS on the circle” [GHP16,
+Section 1]. In [HP17, Section 1] the difficulty is that “even if it is still true that unstable solutions
+exist one is not able to prove full energy transfer”.
+   Our proof is not covered by this evidence, for two reasons. The part of the solution that moves
+has a very small amplitude: if the low modes have amplitude 1, then it is of order 1/J, where J
+is the length of a chain of resonances. So its motion is almost linear. And no full transfer of mass
+from one generation to the next is needed: a fixed background of low modes keeps almost all of the
+mass. The price is the restriction σ > 3, which makes the background small in H σ .
+   The quintic equation on the circle. Grébert and Thomann [GT12, Theorems 1.3 and 1.4] con-
+structed solutions that exchange energy between the four modes n, n + k, n + 3k, n + 4k. The
+growth of the H σ norm which they allow “is bounded by cs for some constant c” [GT12, Section 1]
+(here s = σ). Bernier, Faou and Grébert describe this result with the words “but without arbitrary
+growth of the high Sobolev norms” [BFG20, Section 1]. In Theorem 1 the number σ is fixed and the
+factor is arbitrary. Haus and Thomann [HT13, Section 1.2] found superpositions of arbitrarily many
+solutions of this kind, but “there is no energy transfer between two different resonant clusters”, and
+in their example the H s norm “is almost preserved”. Haus and Procesi [HP17, Theorem 1.1] found
+quasi-periodic solutions near the solutions with four modes. Takaoka studied exchanges between
+four modes for a derivative nonlinear Schrödinger equation [Tak17, Theorem 1.1], and between four
+groups of modes for the quintic equation on a long circle [Tak20, Theorem 1.2].
+   Upper bounds. For the defocusing quintic equation on the circle and for all σ > 1 and ε′ > 0 one
+has                                                          σ−1  ′
+                                     ∥u(t)∥H σ ≤ C (1 + |t|) 2 +ε ,
+where C depends on σ, ε′ and u(0). This is due to Bourgain [Bou04]; see [CKO12, Section 1].
+For higher powers see [CKO12, Theorem 1.2] and [BPTV25, Theorem 1.2], and for earlier bounds
+[Sta97, Soh11].
+   Large data. Kuksin considered the defocusing equation −iwt = −h∆w + |w|2p w with an integer
+p ≥ 1 and a small dispersion h > 0, for odd periodic functions in dimension one, two and three.
+Let ∥w∥L2 ≥ 1 and m ≥ 2. Within a time of order h−1/3 the C m norm of w becomes at least as
+large as a negative power of h [Kuk06, Theorem 9.1]. For m ≥ 4 the same is true for mean values
+of the H m norm over long time intervals [Kuk06, Theorem 9.3]; see also [Kuk97]. The function
+h−1/(2p) w(t/h, x) solves the equation with h = 1. In dimension one this is (1.1) with φ(y) = y p ,
+up to complex conjugation. So this is growth by any factor for large data, and the size of the data
+depends on the factor; see also [CKSTT10, Section 1]. The cubic equation on the circle is included,
+and for this equation part (i) of Theorem 1 is false, as we saw above.
+                      GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                               5
+
+   Norms of low order. Let q ≥ 2. For every s < 0 the H s norm of a solution of iut + uxx =
+±|u|2q u on the circle can grow from an arbitrarily small value to an arbitrarily large one [CK17,
+Theorem 1.1], [Kis19, Theorem 1.1]. There mass moves from high to low frequencies. For q ≥ 3
+there is a similar effect in norms of small positive order, 0 < s < 12 − 1q : see [CCT03, Theorem 2]
+for the real line and both signs, and [CG25, Theorem 1.2 and Remark 1.3] for the circle and the
+defocusing sign. In all these results the growth happens within an arbitrarily short time. So the
+norms of the data of order more than 21 are large there. We consider norms of order σ > 3 and
+data that are small in the same norm.
+   Constructed equations on the circle. Bourgain [Bou95, Corollary 2, p. 133] constructed a Hamil-
+tonian equation −iut = −uxx + Γ(u) on the circle with a “smooth and local” nonlinear term Γ(u)
+and with the following property: for a fixed number s0 , for all s > 0 and for all δ > 0, the solutions
+with ∥u(0)∥H s < δ do not stay in a bounded subset of H s0 ; see also [Bou94, Proposition 4.5]. The
+term Γ(u) is real-valued, so it is not of the form φ(|u|2 )u. It is an infinite sum of small and rapidly
+oscillating terms, which are chosen for this purpose. For a wave equation with a cubic nonlinearity
+and a “spectrally defined Laplacian” Bourgain constructed solutions with divergent Sobolev norms
+[Bou96]; see [CKSTT10, Section 1].
+   Other equations on the circle. For the half-wave equation iut − |D|u = |u|2 u Gérard and Grellier
+[GG12, Corollary 1] found for every σ > 1 a sequence of data that tends to zero and for which the
+H σ norm grows by factors that tend to infinity. This is an analogue of part (ii) of Theorem 1. The
+equation is not dispersive, and the proof uses the integrable cubic Szegő equation iut = Π(|u|2 u)
+[GG10], where Π is the projection to the frequencies n ≥ 0. The Szegő equation has unbounded
+orbits: for a dense Gδ set of smooth data the H s norms with s > 12 grow, along a sequence of times,
+faster than every power of the time [GG17, Theorem 1]. For two related equations there are smooth
+solutions whose H s norms with s > 21 grow exponentially: the equation iut = Π(|u|2 u) + αu0 with
+α > 0, where u0 is the mean value of u (Xu [Xu14, Theorem 1.3]), and a quadratic Szegő equation
+(Thirouin [Thi19, Theorem 1]). For the Schrödinger equation with a convolution potential and the
+nonlinearity cos(N x)|u|2 u, where the potential and N depend on δ and K, growth from δ to K was
+proved by Giuliani [Giu21, Theorem 2.3], who also studied wave equations. If K = δ −a with a fixed
+a > 1, then the time is at most C (K/δ)6 . For quasilinear equations growth from δ to K was proved
+by Maspero and Murgante [MM26, Theorem 1.1], for ut = −i|D|α u+|u|2 ux with 0 < α < 1, and by
+Langella, Maspero, Murgante and Terracina [LMMT26, Theorem 1.1], for gravity water waves with
+constant vorticity. These proofs also give a time that is bounded by a power of K/δ, see [MM26,
+Lemma 6.8] and [LMMT26, Section 1.1]. In the solutions of [MM26] most of the mass stays on
+the two modes ±1. These modes generate a transport operator which moves a much smaller part
+of the solution to high frequencies, and the growth is proved with a positive commutator. Our
+proof has the same structure, but the mechanism is different: equation (1.1) is semilinear, and
+we use exact resonances. For linear Schrödinger equations with a time-periodic potential Maspero
+[Mas22] deduced growth of Sobolev norms from a Mourre estimate, that is, from the positivity of
+a commutator, for a resonant average of the potential.
+1.3. The idea of the proof. Consider first the quintic equation iut + uxx = |u|4 u. The functions
+         2
+Vn = ein t un satisfy
+                      X
+      iV̇n =                eiΩt Vn1 Vn2 Vn3 V̄n′1 V̄n′2 , Ω = n2 + n′2   ′2   2    2    2
+                                                                     1 + n2 − n1 − n2 − n3 .
+             n1 +n2 +n3 =n′1 +n′2 +n
+
+For small solutions and long times the terms with Ω ̸= 0 average out. The terms with Ω = 0
+correspond to two triples of integers with the same sum and the same sum of squares. As in
+[CKSTT10, HP15] we look for a finite set of modes which is closed under these resonances and on
+which the resonant system is simple.
+  One resonance. We use resonances of the form
+                   M ′ + g + g = M + α + β,        M ′2 + g 2 + g 2 = M 2 + α2 + β 2 ,
+6                                             CURATED BY PAATA IVANISVILI
+
+
+    M0                   M1                  M2              ···             MJ−1                  MJ   total mass η 2
+
+
+
+          α1 , β1 , g1        α2 , β2 , g2                   ···                    αJ , βJ , gJ        amplitude 1
+
+         Figure 1. The chain. The r-th link is the resonance Mr + gr + gr = Mr−1 + αr + βr .
+         The small amplitude moves in the upper row. The low modes in the lower row are
+         an almost fixed background.
+
+where M and M ′ are high frequencies and α, β, g are low ones. An example is g = 0, M = n2 + n,
+α = n + 1, β = −n, M ′ = n2 + n + 1. Suppose that the three low modes have amplitude 1 and that
+M and M ′ have small amplitudes z and z ′ . To the first order in z, z ′ the resonant system says that
+                                             iż = cz + 6z ′ ,      iż ′ = cz ′ + 6z
+with the same real constant c in both equations. So the small amplitude moves from M to M ′ with
+a rate of order one. The low modes are needed for this, but they are not used up.
+   A chain of resonances. Let M0 < M1 < · · · < MJ be high frequencies such that Mr−1 and Mr
+are connected by a resonance with its own low modes αr , βr , gr . If all 3J low modes have amplitude
+1, then the small amplitudes z0 , . . . , zJ of the high modes satisfy, up to an error,
+                         iżj = czj + 6 (zj−1 + zj+1 )             (0 ≤ j ≤ J, z−1 = zJ+1 = 0).
+This is the Schrödinger equation of a free particle on the path {0, . . . , J}. In contrast to the
+toy model above it is linear. If the particle starts at the point 0, then its distance from     P 0 grows
+proportionally to the time. So after a time of order J a fixed part of the mass η 2 := j |zj |2 is
+found on modes Mj with j ≥ cJ. See Figure 1.
+   Higher powers. For q > 2 we use the same chain. The resonances of the equation have now
+2q + 2 entries, and for each step of the particle along the chain any q − 2 of the low modes can be
+spectators, which occur on both sides of the relation. So the rate of the hopping is not 6, but a
+number γ of order J q−2 . For q ≥ 4 the particle can also jump over several links at once, but the
+rates of these jumps are smaller, by a factor of order J −2 or less.
+   The sizes. Up to a common factor, which makes all frequencies integers, we can take M0 = 1,
+αr ≈ R1 , βr ≈ − R1 and gr ≈ 0 with a large integer R. Then Mr2 − Mr−1          2   ≈ R22 . If J is a large
+multiple of R2 , then MJ is as large as we like, and the H σ norm of the high part grows by a large
+factor. The energy for this comes from the low modes, which dominate in the H 1 norm. But their
+contribution to the square of the H σ norm is at most of the order JR−2σ , and for large σ this is
+less than the contribution η 2 of the high part at the beginning. So we need JR−2σ ≲ η 2 . On the
+other hand, η must not be too large. The transport changes the squares of the low amplitudes by
+amounts up to 2η 2 . Since the total mass is about 3J, this changes the frequencies of the low modes
+by amounts of the order J q−1 η 2 , and these changes should not destroy the resonances during the
+time of the transport, which is of the order J/γ ≈ J 3−q . This leads to η ≲ J1 for all q. As J is of
+the order R2 , both conditions together say that R−2σ ≲ R−6 . This is why we assume σ > 3.
+   What has to be proved. First, the set of all modes Mj , αr , βr , gr has to be closed under resonances,
+and we have to know all resonances in it. For this we use a chain with 2J + 1 free parameters
+and choose a generic rational point (Section 2). It turns out that all resonances in the set are
+generated by the links of the chain. So the resonant system can be written as an average over
+3J + 1 independent random phases, and the proofs do not need a list of the resonances. Second,          the
+low modes have to keep their amplitudes. This follows from conservation laws. If Tr = j≥r |zj |2
+                                                                                                P
+is the mass beyond the r-th link of the chain, then the amplitudes of the modes αr , βr , gr satisfy
+for all times
+                            |vαr |2 = |vβr |2 = 1 − Tr ,   |vgr |2 = 1 + 2Tr .
+                     GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                                  7
+
+Third, the coefficients of the hopping equation are only nearly constant, so the
+                                                                               P transport needs a
+robust proof. We use a virial argument: the derivative of the mean position j j|zj |2 is the total
+current along the chain, and the current stays positive once the particle has started (Section 3).
+Finally, (1.1) is approximated by the resonant system in a standard way, with low modes of a small
+amplitude ϱ and on the time scale ϱ−2q (Section 4). This gives part (ii) of the theorem. For part
+(i) we replace x by kx with a large integer k. This makes the H σ norm of the data as large as δ
+even if ϱ is very small, and the error estimates do not depend on k (Section 5).
+   The time. For Theorem 2 we need a chain with frequencies that are bounded by a power of J,
+                                    5
+and we have to avoid the factor eCJ which Gronwall’s inequality would give on the time scale of the
+transport. We insert integers for the parameters of the chain and count the chains with unwanted
+resonances. Here we also exclude all resonances in which two modes on the same side are outside
+the chain and the other four are in the chain. For such chains the part of the solution outside the
+chain stays negligible for the whole time (Section 6). This section is not needed for Theorem 1.
+1.4. What seems to be new. Growth of a high Sobolev norm by any factor is not new for the
+equations iut + uxx = |u|2q u on the circle if large data are allowed, and for other equations on
+the circle it is known also for small data; see Section 1.2. As far as we know, the following is
+new: for a fixed equation iut + uxx = φ(|u|2 )u on the circle, growth of a Sobolev norm of order
+at least 21 by any prescribed factor from data that are small in the same norm, and the bounds
+for the time in Theorem 1(ii) and in Theorem 2. We found no earlier result of this kind in the
+searches that we made (22 December 2026). The searches used arXiv, zbMATH Open, OpenAlex
+and Semantic Scholar, but not MathSciNet. We know [Bou96], [Bou00], [Bou04] and [Kuk97] only
+through abstracts and through other papers.
+   The ingredients of the proof are known: resonances of degree six in dimension one [GT12, HP15],
+finite sets of modes that are closed under resonances and are chosen generically [CKSTT10, HP15],
+the approximation by the resonant system, and positive commutators [Mas22, MM26]. What seems
+to be new is their combination: each link of the chain has its own low modes, which serve as an
+almost fixed background, and only a small amplitude moves. So the transport is almost a linear
+problem, and no heteroclinic orbits are needed.
+   Chains of resonances with low modes of equal amplitude were used before in the companion
+paper [SAD], for analytic and Gevrey norms. There the length of the chain does not depend on
+the size of the data. A very small part of the mass at the end of the chain is enough, because the
+weights in the norm are exponential, and this part is found by an expansion for short times. For
+Sobolev norms the chain has to be long, and a fixed part of the mass has to travel far. For this we
+need an estimate for the transport that is uniform in the length of the chain.
+
+                                       2. Chains of resonances
+  From now on q ≥ 2 is the integer in (1.2).
+2.1. Relations and chains. A relation consists of two (q + 1)-tuples of integers, the left entries
+n1 , . . . , nq+1 and the right entries n′1 , . . . , n′q+1 , with
+                                 q+1
+                                 X            q+1
+                                              X             q+1
+                                                            X             q+1
+                                                                          X
+(2.1)                                  ni =         n′i ,         n2i =         n′2
+                                                                                 i .
+                                 i=1          i=1           i=1           i=1
+The relation is trivial if the right entries are a permutation of the left ones. The simplest non-trivial
+relations that we use come from the classical identities
+(2.2)     (a − b)2 + a2 + b2 = 2 (a2 − ab + b2 ),           (a − b)4 + a4 + b4 = 2 (a2 − ab + b2 )2 .
+   Let J ≥ 1, and let P be the ring of the real polynomials in the 2J + 1 variables M0 and
+a1 , b1 , . . . , aJ , bJ . For 1 ≤ r ≤ J we define elements of P by
+(2.3)   Mr = Mr−1 + (ar − br )2 ,      αr = Mr − b2r ,      βr = Mr − a2r ,            gr = Mr − (a2r − ar br + b2r ).
+8                                      CURATED BY PAATA IVANISVILI
+
+The polynomials with index r depend only on M0 and on the variables with index at most r. Since
+Mr−1 = Mr − (ar − br )2 , the identities (2.2) with a = ar and b = br say that
+(2.4)     Mr + 2gr = Mr−1 + αr + βr ,              Mr2 + 2gr2 = Mr−1
+                                                                 2
+                                                                     + αr2 + βr2                (1 ≤ r ≤ J).
+This is the r-th link of the chain. At integer points it gives a relation for q = 2 with the left entries
+Mr , gr , gr and the right entries Mr−1 , αr , βr . For q > 2 we can add the same q − 2 integers to both
+sides.
+   We can also write
+             Mr = Mr−1 + ψ0 ,       αr = Mr−1 + ψ1 ,         βr = Mr−1 + ψ2 ,    gr = Mr−1 + ψ3 ,
+(2.5)
+                    ψ0 = (a − b)2 ,    ψ1 = a2 − 2ab,          ψ2 = b2 − 2ab,   ψ3 = −ab,
+where the quadratic forms ψ0 , . . . , ψ3 are evaluated at (a, b) = (ar , br ). They satisfy
+(2.6)                  ψ0 = ψ1 + ψ2 − 2ψ3 ,             ψ1 ψ2 = 2ψ1 ψ3 + 2ψ2 ψ3 − 3ψ32 .
+The forms ψ1 , ψ2 , ψ3 are linearly independent, and so are the five forms ψ12 , ψ22 , ψ32 , ψ1 ψ3 , ψ2 ψ3 of
+degree four. To see the second statement, compare in a linear relation first the coefficients of a4
+and b4 , then those of a3 b and ab3 , and then that of a2 b2 .
+2.2. Linear relations. Let L be the set of the 4J +1 labels M0 , . . . , MJ and αr , βr , gr (1 ≤ r ≤ J).
+We call the labels αr , βr , gr low. For ℓ ∈ L let fℓ ∈ P be the polynomial with this name, and let
+δℓ ∈ ZL be the unit vector with the component 1 at ℓ. For 1 ≤ r ≤ J let
+                                 w(r) = δMr + 2δgr − δMr−1 − δαr − δβr ∈ ZL
+be the vector that belongs to the r-th link. Let VR ⊂ RL be the real span of w(1) , . . . , w(J) , and let
+V = VR ∩ ZL . Since the component of r mr w(r) at αr is −mr , V consists of the combinations of
+                                        P
+
+the w(r) with integer coefficients.
+  For c = (cℓ ) ∈ RL put
+                                                 J
+                                                 X
+                                      sr (c) =         cMj       (0 ≤ r ≤ J),
+                                                 j=r
+          ĉαr = cαr + sr (c),       ĉβr = cβr + sr (c),         ĉgr = cgr − 2sr (c)          (1 ≤ r ≤ J).
+These are the coefficients which one obtains when M1 , . . . , MJ are eliminated: if hℓ (ℓ ∈ L) are
+elements of a real vector space with hMr = hMr−1 + hαr + hβr − 2hgr for 1 ≤ r ≤ J, then
+                         X                             J
+                                                       X                                   
+(2.7)                          cℓ hℓ = s0 (c) hM0 +          ĉαr hαr + ĉβr hβr + ĉgr hgr ,
+                         ℓ∈L                           r=1
+
+                                                             By (2.4) we can take hℓ = 1, hℓ = fℓ or hℓ = fℓ2 .
+                         P
+because hMj = hM0 +        r≤j (hαr + hβr − 2hgr ).
+Moreover
+(2.8)              c ∈ VR ⇐⇒ s0 (c) = 0 and ĉαr = ĉβr = ĉgr = 0 (1 ≤ r ≤ J).
+Indeed, if c = r mr w(r) and mJ+1 = 0, then cMj = mj − mj+1 for j ≥ 1 and cM0 = −m1 . So
+                 P
+sr (c) = mr for r ≥ 1 and s0 (c) = 0, and the numbers with a hat vanish. Conversely, if the right-
+       side of (2.8) holds, then c = r sr (c) w(r) . By (2.7) and (2.8) we have ℓ cℓ = 0, ℓ cℓ fℓ = 0
+                                    P                                          P         P
+handP
+and ℓ cℓ fℓ2 = 0 for all c ∈ VR . Finally,
+(2.9)              every vector c ̸= 0 in VR has at least five non-zero components.
+Indeed, with sr = sr (c) and sJ+1 = 0 we have cαr = cβr = −sr , cgr = 2sr and cMj = sj − sj+1 .
+An index r with sr ̸= 0 gives three components. The sequence s0 , . . . , sJ+1 begins and ends with 0
+and is not constant, so at least two of its differences are not zero.
+                        L . If                                2
+                               P                      P
+Lemma
+P         4. Let c ∈  R          ℓ cℓ fℓ = 0 in P  or   ℓ cℓ fℓ = 0 in P, then c ∈ VR . In particular
+  ℓ cℓ = 0.
+                            GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                       9
+
+Proof. Suppose that the numbers with a hat do not all vanish. Let i be the largest index r for
+which one of ĉαr , ĉβr , ĉgr is not zero. In (2.7) with hℓ = fℓ or hℓ = fℓ2 only the terms with r = i
+depend on ai , bi . By (2.5) the part of degree two in (ai , bi ) of the first sum is ĉαi ψ1 + ĉβi ψ2 + ĉgi ψ3 ,
+and the part of degree four of the second sum is ĉαi ψ12 + ĉβi ψ22 + ĉgi ψ32 , both evaluated at (ai , bi ).
+They are not zero, because the forms are linearly independent. This is a contradiction. So the
+numbers with a hat vanish, and (2.7) gives s0 (c)M0 = 0 or s0 (c)M02 = 0. Hence s0 (c) = 0, and we
+use (2.8).                                                                                                      □
+   The next lemma is the reason why the chain is closed under resonances.
+Lemma 5. Let c, e ∈ RL , ℓ cℓ = 1, and suppose that
+                          P
+                                X       2 X
+(2.10)                              eℓ fℓ =       cℓ fℓ2  in P.
+                                               ℓ                  ℓ
+                                                       P
+                                                       P
+Then there is a label ℓ∗ ∈ L such that ℓ eℓ fℓ = fℓ∗ or ℓ eℓ fℓ = −fℓ∗ . If e = c, then the sign is
++.
+                P
+Proof. Let S = ℓ eℓ fℓ .
+   Step 1: S = pfℓ∗ for some number p and some label ℓ∗ . If all numbers êαr , êβr , êgr , ĉαr , ĉβr , ĉgr
+vanish, then S = s0 (e)M0 by (2.7). Otherwise let i be the largest index r for which one of these
+six numbers is not zero. We write
+            (p1 , p2 , p3 ) = (êαi , êβi , êgi ),        (p̃1 , p̃2 , p̃3 ) = (ĉαi , ĉβi , ĉgi ), m = Mi−1 ,
+                                      P3                                 P3
+and ψj for ψj (ai , bi ). Let E = j=1 pj ψj and Ẽ = j=1 p̃j ψj . By (2.7) and (2.5)
+                                              X
+                     S = S0 + E,                     cℓ fℓ2 = D0 + 2mẼ + p̃1 ψ12 + p̃2 ψ22 + p̃3 ψ32 ,
+                                                   ℓ
+where S0 , D0 , m do not depend on ai , bi . We compare the parts of degree four and two in (ai , bi )
+in (2.10):
+(2.11)                               E 2 = p̃1 ψ12 + p̃2 ψ22 + p̃3 ψ32 ,      S0 E = mẼ.
+By (2.6)
+            E 2 = p21 ψ12 + p22 ψ22 + (p23 − 6p1 p2 ) ψ32 + 2p1 (2p2 + p3 ) ψ1 ψ3 + 2p2 (2p1 + p3 ) ψ2 ψ3 .
+The five products are linearly independent. So
+              p̃1 = p21 ,    p̃2 = p22 ,   p̃3 = p23 − 6p1 p2 ,       p1 (2p2 + p3 ) = 0,    p2 (2p1 + p3 ) = 0.
+There are four cases.
+      • p1 ̸= 0 and p2 ̸= 0. Then p1 = p2 and p3 = −2p1 , so E = p1 ψ0 . Moreover p̃1 = p̃2 = p21 and
+        p̃3 = −2p21 , so Ẽ = p21 ψ0 .
+      • p1 ̸= 0 and p2 = 0. Then p3 = 0, E = p1 ψ1 and Ẽ = p21 ψ1 .
+      • p1 = 0 and p2 ̸= 0. In the same way E = p2 ψ2 and Ẽ = p22 ψ2 .
+      • p1 = p2 = 0. Then E = p3 ψ3 and Ẽ = p23 ψ3 . By the choice of i we have p3 ̸= 0.
+In all cases E = p ψj and Ẽ = pE with a number p ̸= 0 and some j ∈ {0, 1, 2, 3}. By (2.11)
+S0 = pm, so S = p (m + ψj ), and   P m +2 ψj is 2one of2 M i , αi , βi , gi .
+   Step 2: p = ±1. We have ℓ cℓ fℓ = S = p fℓ∗ . Lemma 4, applied to the vector c − p2 δℓ∗ ,
+                                                         2
+
+givesPp2 = ℓ cℓ = 1. If e = c, then ℓ cℓ fℓ = pfℓ∗ , and Lemma 4, applied to c − p δℓ∗ , gives
+             P                             P
+p = ℓ cℓ = 1.                                                                                       □
+10                                        CURATED BY PAATA IVANISVILI
+
+2.3. Integer modes. Let F ⊂ P be the set of all polynomials of the following forms that are not
+zero, where h1 , . . . , h2q+2 are any elements of {±fℓ : ℓ ∈ L}:
+                                          q+1
+                                         X              2q+1
+                                                         X           2        q+1
+                                                                              X              2q+1
+                                                                                              X         
+                       h1 − h2 ,                 hi −           hi        −          h2i −           h2i ,
+                                           i=1          i=q+2                  i=1           i=q+2
+                                   q+1
+                                   X            2q+2
+                                                X                q+1
+                                                                 X                2q+2
+                                                                                  X
+                                         hi −           hi ,              h2i −           h2i .
+                                   i=1          i=q+2            i=1              i=q+2
+This set is finite. If we insert rational numbers for the variables and multiply all values by a common
+denominator, we obtain integers.
+Lemma 6. Consider a point with rational coordinates M0 , a1 , b1 , . . . , aJ , bJ at which no element of
+F vanishes. Then the 8J + 2 numbers fℓ , −fℓ (ℓ ∈ L) are pairwise different. Let d ≥ 1 be an integer
+such that all numbers dfℓ are integers, let Λ = {dfℓ : ℓ ∈ L}, and let Λ∗ = Λ or Λ∗ = Λ ∪ (−Λ).
+Then:
+  (C1) If 2q + 1 of the 2q + 2 entries of a relation are in Λ∗ , then so is the last one.
+  (C2) For two (q + 1)-tuples with entries in Λ∗ let vℓ+ be the number of left entries equal to dfℓ
+       minus the number of right entries equal to dfℓ , and let vℓ− be the number of left entries equal
+       to −dfℓ minus the number of right entries equal to −dfℓ . The two tuples form a relation if
+       and only if v + ∈ V and v − ∈ V.
+Proof. The polynomials fℓ − fℓ′ with ℓ ̸= ℓ′ and fℓ + fℓ′ are not zero. Otherwise Lemma 4 says that
+δℓ − δℓ′ or δℓ + δℓ′ is in VR . The first is impossible by (2.9), and the second because the sum of the
+components is 2. So at our point the numbers ±fℓ are pairwise different, and every element of Λ∗
+is equal to ±dfℓ with a unique label ℓ and a unique sign.
+   Proof of (C1). A relation remains a relation if its two tuples are exchanged or if one of them is
+permuted. So we may assume that n′q+1 is the last entry. For ℓ ∈ L let cℓ be the number of left
+entries with label ℓ minus the number of entries with label ℓ among             ′        ′
+                                                                         P n1 , . . . , nq . Let eℓ be defined
+in the same way, but with each entry counted with its sign. Then ℓ cℓ = 1, and (2.1) says that
+                                           X                        X
+                                 n′q+1 = d     eℓ fℓ ,   n′2
+                                                          q+1 = d
+                                                                  2
+                                                                       cℓ fℓ2 .
+                                                 ℓ                                   ℓ
+                              2
+                                  − ℓ cℓ fℓ2 vanishes at our point. It has the second of the four forms
+                      P              P
+So the polynomial       ℓ eℓ fℓ
+above, so it is zero in P. By Lemma 5 n′q+1 = ±dfℓ∗ for some label ℓ∗ . If Λ∗ = Λ, then all signs are
++, so e = c and n′q+1 = dfℓ∗ . In both cases n′q+1 ∈ Λ∗ .
+                                +  −             +    −
+                                                                                       P
+P Proof2 of (C2). Put c = v ++v −and e = v − v . The equations (2.1) say that ℓ eℓ fℓ = 0 and
+                   P point. If vP, v ∈
+   ℓ cℓ fℓ = 0 at our
+                                       2
+                                           V, then this is true. Conversely, suppose that (2.1) holds.
+The polynomials ℓ eℓ fℓ and ℓ cℓ fℓ have the third and the fourth form above, so they are zero
+in P. By Lemma 4 c and e are in VR , and so are v + = 21 (c + e) and v − = 12 (c − e). These are
+integer vectors.                                                                                      □
+   For q = 2 this means that every relation in Λ∗ is trivial or one of the links, up to a common
+sign, permutations and an exchange
+                                 P of the twoPsides. Indeed,
+                                                       P      let v ∈ V, v ̸= 0 and sr = sr (v). By
+the formulas after (2.9) we have ℓ |vℓ | = 4 r |sr | + j |sj − sj+1 | ≥ 6, with equality only for
+v = ±w(r) . For q > 2 there are many more relations, but we do not need a list.
+Lemma 7. For all integers J, R ≥ 1 there is a rational point as in Lemma 6 with M0 > 0 and
+                            2                                         j  2
+(2.12) |αr |, |βr |, |gr | ≤ M0 (1 ≤ r ≤ J),    Mj > 0, Mj2 ≥ 1 +          M0 (0 ≤ j ≤ J).
+                            R                                         2R2
+                       GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                        11
+
+Proof. Consider first the real point that is defined by M0 = 1 and, recursively, by ar = (Mr−1 + R1 )1/2
+and br = Mr−1 /ar . By (2.5) we have at this point gr = Mr−1 − ar br = 0 and
+                                                         2
+                                                      Mr−1
+                       1                                                       Mr−1        1 
+  αr = a2r − Mr−1 = ,          βr = b2r − Mr−1 =              − M r−1  = −              ∈  − ,0 .
+                       R                            Mr−1 + R1              RMr−1 + 1         R
+Moreover Mr ≥ Mr−1 ≥ 1, and by (2.4) Mr2 = Mr−1    2   + αr2 + βr2 > Mr−1
+                                                                       2   + R12 , hence Mj2 ≥ 1 + Rj2 .
+So for r ≥ 1 and j ≥ 1 all inequalities in (2.12) are strict at this point, and they remain true in a
+neighbourhood. The zero set of a non-zero polynomial has no interior points. So the neighbourhood
+contains a rational point at which no element of F vanishes.                                         □
+
+                        3. The resonant system on a chain
+3.1. The equations. We write ∥v∥1 = n |vn | for the norm of ℓ1 (Z). For v = (vn ) ∈ ℓ1 (Z) let
+                                    P
+                               X
+(3.1)                R(v)n =      vn1 · · · vnq+1 v̄n′1 · · · v̄n′q (n ∈ Z),
+where the sum is over all integers for which (n1 , . . . , nq+1 ) and (n′1 , . . . , n′q , n) are the two tuples of
+a relation. We have ∥R(v)∥1 ≤ ∥v∥2q+1
+                                    1   . For real µ ̸= 0 we consider the resonant system
+(3.2)                                              iv̇ = µ R(v).
+   Fix J ≥ 1, a rational point as in Lemma 6, d and Λ. We treat two cases at the same time.
+      • General data: ν = 1 and Λ∗ = Λ.
+      • Even or odd data: ν = 2 and Λ∗ = Λ ∪ (−Λ). In this case we consider only sequences with
+         v−n = κvn for all n, where κ = 1 for even and κ = −1 for odd data.
+If v is supported in Λ∗ , then so is R(v), by (C1). Relations are invariant under n 7→ −n. So if
+v−n = κvn for all n, then R(v)−n = κ2q+1 R(v)n = κ R(v)n . This shows that (3.2) is an ordinary
+differential equation on the finite-dimensional space of the sequences just described. Its unknowns
+are the numbers vdfℓ , and we write
+                  vℓ = vdfℓ ,    R(v)ℓ = R(v)dfℓ       (ℓ ∈ L),        zj = vMj     (0 ≤ j ≤ J).
+3.2. Random phases. We write R(v) as an average. Let θM0 and θℓ , ℓ low, be 3J + 1 independent
+random variables with the uniform distribution on R/2πZ, and let
+                                           j
+                                           X
+(3.3)                      θMj = θM0 +           (θαr + θβr − 2θgr )         (1 ≤ j ≤ J).
+                                           r=1
+
+We write E for the expectation. For c ∈ ZL
+                     X                                          X      
+(3.4)         E exp i     cℓ θℓ = 1 if c ∈ V,               E exp i  cℓ θℓ = 0 otherwise.
+                           ℓ∈L                                         ℓ∈L
+                                                                      P
+Indeed, by (2.7) the sum in the exponent is equal to s0 (c)θM0 + r (ĉαr θαr + ĉβr θβr + ĉgr θgr ). So
+the expectation is 1 if all these integer coefficients vanish, and 0 otherwise, and we use (2.8).
+  If ν = 2, let θ′ = (θℓ′ ) be an independent copy of θ = (θℓ ). Put
+                                                          ′
+                                                                               X
+               Eℓ = eiθℓ if ν = 1,       Eℓ = eiθℓ + κ eiθℓ if ν = 2,     X=      vℓ Eℓ .
+                                                                                            ℓ∈L
+If v is supported in Λ∗ (and v−n = κvn in the case ν = 2), then
+                              R(v)ℓ = E |X|2q X e−iθℓ
+                                                     
+(3.5)                                                       (ℓ ∈ L).
+To see this, we expand X q+1 X̄ q e−iθℓ . The function X is a sum over the modes n ∈ Λ∗ , where
+the phase θℓ′ belongs to the mode dfℓ′ and θℓ′ ′ to the mode −dfℓ′ . So the terms of the expansion
+correspond to the choices of n1 , . . . , nq+1 , n′1 , . . . , n′q ∈ Λ∗ . Let v + and v − be the vectors in (C2)
+for the tuples (n1 , . . . , nq+1 ) and (n′1 , . . . , n′q , dfℓ ). By (3.4) and since θ and θ′ are independent, the
+12                                          CURATED BY PAATA IVANISVILI
+
+expectation of the product of the exponentials is 1 if v + , v − ∈ V, and it is 0 otherwise. By (C2)
+the first case occurs exactly for the relations.
+3.3. Conservation laws and data. Let x ∈ RL satisfy xMj = xM0 + r≤j (xαr + xβr − 2xgr ) for
+                                                                         P
+1 ≤ j ≤ J. Then
+                                       X                   
+(3.6)                                       xℓ Im v̄ℓ R(v)ℓ = 0
+                                                  ℓ∈L
+for all v as in (3.5). To prove this, let τ ∈ R and replace θ by θ + τ x and θ′ by θ′ + τ x. The joint
+distribution does not change. So E|X|2q+2 does not change if all vℓ are replaced by eiτ xℓ vℓ . We
+take the derivative at τ = 0 and get
+                                 h         X           i             X
+               0 = 2(q + 1) Re E |X|2q X̄
+                                                                                       
+                                              ixℓ vℓ Eℓ = 2(q + 1) ν    xℓ Im v̄ℓ R(v)ℓ .
+                                                        ℓ     ℓ
+                                                      ′
+In the case ν = 2 we used that X becomes κX if θ and θ are exchanged. So the two terms of Eℓ
+give the same contribution.
+               d
+                  |vℓ |2 = 2µ Im(v̄ℓ R(v)ℓ ). So ℓ xℓ |vℓ |2 is constant for every solution. The numbers
+                                                P
+   By (3.2) dt
+xM0 , xαr , xβr , xgr are arbitrary. With Tr = Jj=r |zj |2 this means that the quantities
+                                                P
+
+              J
+              X
+(3.7)               |zj |2 ,     |vαr |2 + Tr ,             |vβr |2 + Tr ,       |vgr |2 − 2Tr      (1 ≤ r ≤ J)
+              j=0
+are constant.
+  From now on we use the initial values
+(3.8)            vℓ (0) = 1 (ℓ low),              z0 (0) = η ∈ (0, 12 ],            zj (0) = 0 (1 ≤ j ≤ J).
+Then for all times
+            XJ
+(3.9)           |zj |2 = η 2 ,       |vαr |2 = |vβr |2 = 1 − Tr ,             |vgr |2 = 1 + 2Tr ,   0 ≤ Tr ≤ η 2 .
+              j=0
+In particular the solution is bounded and exists for all times. The low modes keep their amplitudes
+up to a relative error of order η 2 .
+3.4. Transport along the chain.
+Proposition 8. There are numbers c∗ ∈ (0, 12 ] and J∗ ≥ 100, which depend only on q, and numbers
+γ = γ(q, ν, J) > 0 such that the following holds. Let J ≥ J∗ be even, let 0 < η ≤ c∗ /J and µ = 1.
+                                                                                     J
+Then the solution of (3.2) with the initial values (3.8) satisfies at the time t∗ = 40γ
+                                                  J
+                                                  X                           J 2
+(3.10)                                                  j |zj (t∗ )|2 ≥          η .
+                                                                             160
+                                                  j=0
+For q = 2 we have γ = 6.
+Proof. C denotes positive constants that depend only on q. They can change from linePto line. For
+vectors in CJ+1 with the indices 0, . . . , J let ∥ · ∥ be the Euclidean norm and ⟨y, y ′ ⟩ = j ȳj yj′ . We
+assume that J ≥ 100 and Jη ≤ 21 .
+   Step 1: The phases of the low modes. For low ℓ let Iℓ = |vℓ |2 . By (3.9) |Iℓ − 1| ≤ 2η 2 ≤ 12 . So we
+                    1/2
+can write vℓ = Iℓ eiϕℓ with a C 1 function ϕℓ . Put
+                               j
+                               X
+                      Ψj =       (ϕαr + ϕβr − 2ϕgr ),                  yj = e−iΨj zj         (0 ≤ j ≤ J).
+                               r=1
+                     GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                                13
+
+In (3.5) we replace θℓ by θℓ − ϕℓ for the low labels ℓ, and we do not change θM0 . By (3.3) θMj is
+replaced by θMj − Ψj . We do the same with θ′ . The joint distribution does not change. So with
+                                                                J
+                                           1/2
+                                X                               X
+                        Y =              Iℓ Eℓ ,           Z=         yj EMj ,         X =Y +Z
+                                ℓ low                           j=0
+
+the system (3.2) takes the form
+                                       −iθ                                   −1/2
+             iẏj = Ψ̇j yj + E |X|2q Xe Mj ,                                          Re E |X|2q Xe−iθℓ
+                                                                                                      
+(3.11)                                                          ϕ̇ℓ = −Iℓ                                   (ℓ low).
+For the second equation we divide iv̇ℓ = eiϕℓ E[|X|2q Xe−iθℓ ] by eiϕℓ and take the real part.
+   Step 2: Two facts about the averages.
+   (a) Moments. Let ϑ1 , . . . , ϑm be independent and uniformly distributed, let x1 , . . . , xm ∈ C, and
+let p ≥ 1 be an integer. Then
+                         X             2p   X  p! 2 Y               X       p
+                      E        xi eiϑi    =             |xi |2ki ≤ p!    |xi |2 ,
+                                                k!
+                           i                       |k|=p          i                       i
+
+where the sum is over multi-indices k = (k1 , . . . , km ). The low phases are independent. The
+J + 1 phases θM0 , . . . , θMJ are independent, too, because θMj = θMj−1 + θαj + θβj − 2θgj and
+θαj is uniformly distributed and independent of θβj , θgj , θM0 , . . . , θMj−1 . So we have in Lp of the
+probability space for 1 ≤ p ≤ 2q + 2
+                                                                       J
+                                                                                 iθ
+                                                                       X
+                               1/2
+(3.12)        ∥Y ∥Lp ≤ CJ            ,       ∥Z∥Lp ≤ Cη,                      xj e Mj         ≤ C∥x∥   (x ∈ CJ+1 ).
+                                                                                         Lp
+                                                                       j=0
+The first bound also holds if some of the terms in Y are omitted.
+                                                         iθ
+   (b) Charge. If θM0 is replaced by θM0 + τ , then all e Mj are multiplied by eiτ , and the low phases
+do not change. So the expectation of a product of exponentials of the phases vanishes unless the
+                                                 iθ                                         −iθ
+product contains as many factors of the form e Mj (with any j) as factors of the form e Mj . The
+                 ′
+same holds for θ .
+   Step 3: The equation for y. We expand |X|2q X = (Y + Z)q+1 (Ȳ + Z̄)q in the first equation of
+(3.11). By (b) the terms with an even number of factors Z, Z̄ have the expectation zero, and so
+have the terms with one factor Z̄ and no factor Z. In the terms with one factor Z and no factor Z̄
+            ′
+the phases θM   do not contribute. So
+              l
+
+                                     J
+                                                                                        i(θ −θ ) 
+                                     X
+                                                                Hjl = (q + 1) E |Y |2q e Ml Mj ,
+                                                                               
+(3.13)          iẏj = Ψ̇j yj +            Hjl yl + Nj ,
+                                     l=0
+
+where Nj consists of the terms with at least three factors Z, Z̄. For x ∈ CJ+1 the number j x̄j Nj
+                                                                                             P
+                                          P       −iθ
+is a sum of expectations of products of j x̄j e Mj , of m ≥ 3 factors Z, Z̄ and of 2q + 1 − m factors
+Y, Ȳ . By Hölder’s inequality and (3.12) each of them is at most C∥x∥η m J (2q+1−m)/2 ≤ C∥x∥η 3 J q−1 .
+So
+(3.14)                                               ∥N ∥ ≤ CJ q−1 η 3 .
+   The coefficients Hjl . The distribution of the phases is invariant under θ 7→ −θ, θ′ 7→ −θ′ . So the
+numbers Hjl are real and Hjl = Hlj . The number Hjj = (q + 1) E|Y |2q =: H0 does not depend on
+j. Now let j = l + s with s ≥ 1, and consider the multi-indices
+                                            j
+                                            X                                        j
+                                                                                     X
+                                                                          ′
+                                     ρ=          (δαr + δβr ),          ρ =2              δgr
+                                           r=l+1                                 r=l+1
+
+of length 2s. Then θMl − θMj = − ℓ (ρ − ρ′ )ℓ θℓ . We expand Y q and Ȳ q by the multinomial
+                                      P
+formula, with multi-indices k and k′ for the 3Jν low phases. The expectation does not vanish only
+14                                      CURATED BY PAATA IVANISVILI
+
+if k − k′ = ρ − ρ′ . Since ρ and ρ′ have disjoint supports, this means that k = m + ρ and k′ = m + ρ′
+with a multi-index m of length q − 2s. So Hjl = 0 if 2s > q, and
+                                    X             (q!)2            1     ′
+(3.15)             Hjl = (q + 1)                           ′
+                                                              I m+ 2 (ρ+ρ )  if 2s ≤ q,
+                                          (m + ρ)! (m + ρ )!
+                                 |m|=q−2s
+
+where I x = ℓ Iℓxℓ . For ν = 2 the number Iℓ also belongs to the phase θℓ′ , and the signs κ cancel,
+              Q
+because k and k′ have the same part m at the phases θ′ . Let γ be the value of Hj,j−1 that we
+get if all Iℓ are replaced by 1. It does not depend on j, because the sum is symmetric in the low
+                                                                22
+labels. For q = 2 there is only the term m = 0 and γ = 3 · 1·2     = 6. The two factorials in (3.15) are
+between 1 and q!. The number of multi-indices m is at most (6J)q−2s , and for s = 1 it is at least
+(3J)q−2 /(q − 2)!. In (3.15) every power I x has the degree |x| = q, and |Iℓ − 1| ≤ 2η 2 ≤ 12 . Therefore
+                      C −1 J q−2 ≤ γ ≤ CJ q−2 ,        |Hj,j−1 − γ| ≤ Cη 2 J q−2 ≤ Cη 2 γ,
+(3.16)
+                                 0 ≤ Hjl ≤ CJ q−4 ≤ CJ −2 γ         (|j − l| ≥ 2).
+Hence
+(3.17)           (Hjl ) = H0 + γ A + L,          Ajl = 1 if |j − l| = 1,
+                                                                    Ajl = 0 otherwise,
+where L is real and symmetric, Ljl = 0 for j = l and for |j − l| > 2q , and l |Ljl | ≤ C(η 2 + J −2 )γ
+                                                                             P
+
+for every j. So the norm of the matrix (|Ljl |) is at most C(η 2 + J −2 )γ.
+   Step 4: The differences of the phases. We show that
+(3.18)                      |Ψ̇j − Ψ̇j−1 | ≤ CJ q−1 η 2 ≤ CJη 2 γ         (1 ≤ j ≤ J).
+By definition Ψ̇j − Ψ̇j−1 = ϕ̇αj + ϕ̇βj − 2ϕ̇gj . Let n be one of the labels αj , βj , gj . We expand the
+second equation of (3.11) for ℓ = n in Z, Z̄. By (b) the terms with exactly one factor Z or Z̄ do
+not contribute.
+   The terms with Z, Z̄. Let Y = Y1 + Y2 , where Y1 is the sum of the three terms with the phases
+θαj , θβj , θgj . (For ν = 2 the terms with θα′ j , θβ′ j , θg′ j belong to Y2 .) So |Y1 | ≤ 5. We expand in Y1 , Y2
+as well. A term without factors Y1 , Ȳ1 has the expectation zero. To see this, let τ ∈ R and replace
+(θαj , θβj ) by (θαj + τ, θβj − τ ) if n = αj or n = βj , and (θgj , θαj ) by (θgj + τ, θαj + 2τ ) if n = gj . By
+(3.3) the phases θM0 , . . . , θMJ do not change, and neither do θ′ and the phases in Y2 . So Z and Y2
+do not change, but e−iθn is multiplied by e−iτ or by eiτ . Hence every contributing term contains
+a factor Y1 or Ȳ1 , which is bounded, m ≥ 2 factors Z, Z̄ and 2q − m other factors. By Hölder’s
+inequality and (3.12) it is at most Cη m J (2q−m)/2 ≤ Cη 2 J q−1 .
+   The terms without Z, Z̄. With multi-indices k for the 3Jν low phases they give
+                                                                       X (q + 1)! q!
+                            Pn (I) := In−1/2 E |Y |2q Y e−iθn =                            I k.
+                                                                  
+                                                                            (k + δn )! k!
+                                                                  |k|=q
+
+At most CJ q−1 of these multi-indices contain a given label ℓ. So |∂Pn /∂Iℓ | ≤ CJ q−1 as long as all
+Iℓ are in [ 12 , 2]. If n′ is another low label, then Pn′ is obtained from Pn by exchange of the variables
+In and In′ . So |Pn (I) − Pn′ (I)| ≤ CJ q−1 |In − In′ |. By (3.9) Iαj = Iβj = Igj − 3Tj . Therefore
+                   |Pαj + Pβj − 2Pgj | ≤ CJ q−1 |Iαj − Igj | + |Iβj − Igj | ≤ CJ q−1 η 2 .
+                                                                           
+(3.19)
+This proves (3.18).
+   Step 5: Two observables. From now on we use the time τ = γt, and ′ denotes the derivative with
+respect to τ . By (3.13), (3.14), (3.16) and (3.17)
+(3.20)            iy ′ = γ −1 (Ψ̇ + H0 ) y + Ay + γ −1 Ly + γ −1 N ,        γ −1 ∥N ∥ ≤ CJη 3 ,
+                         GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                                15
+
+
+where Ψ̇ is the diagonal matrix with the entries Ψ̇j . Let
+                                                                                              j
+                                             λj = 2(J−j)
+                                                                                              X
+         λj = 1    (1 ≤ j ≤ J2 ),                    J        ( J2 ≤ j ≤ J),           χj =         λi (0 ≤ j ≤ J).
+                                                                                              i=1
+
+Then 0 ≤ χj ≤ j, the sequence χj is non-decreasing, χj = j for j ≤ J2 , and |χj − χl | ≤ |j − l|. Put
+y−1 = yJ+1 = 0 and
+                               J
+                               X                             J
+                                                             X
+                         X =         χj |yj |2 ,      G=           λj ϖj ,     ϖj = 2 Im(ȳj yj−1 ).
+                               j=0                           j=1
+
+For the free particle, iy ′ = Ay, the number ϖj is the current from j − 1 to j. We have G = ⟨y, By⟩
+with the Hermitian matrix B given by (By)j = −iλj yj−1 + iλj+1 yj+1 , where λ0 = λJ+1 = 0. Since
+∥B∥ ≤ 2, |G| ≤ 2η 2 .
+  The derivative of X . It is equal to 2 Im j χj ȳj (iyj′ ). The first term in (3.20) is real and diagonal
+                                           P
+and gives 0. The matrix A gives
+                   J
+                   X                               J
+                                                   X
+                         χj (ϖj − ϖj+1 ) =               (χj − χj−1 ) ϖj = G,            ϖ0 = ϖJ+1 = 0.
+                   j=0                             j=1
+
+Since L is real and symmetric, it gives γ −1 j,l (χj − χl ) Ljl Im(ȳj yl ). Here |χj − χl | ≤ 2q if Ljl ̸= 0,
+                                             P
+
+so this is at most C(η 2 + J −2 )η 2 in modulus. The term with N gives at most 2Jη · CJη 3 . So
+(3.21)                                        |X ′ − G| ≤ C(J 2 η 2 + J −2 ) η 2 .
+    The derivative of G. It is equal to 2 Im⟨By, iy ′ ⟩. The number H0 gives 0. The matrix Ψ̇ gives
+2γ −1 Jj=1 λj (Ψ̇j − Ψ̇j−1 ) Re(ȳj−1 yj ), and by (3.18) this is at most CJη 2 · η 2 in modulus. L gives
+      P
+
+at most C(η 2 + J −2 )η 2 and N gives at most 4η · CJη 3 . For the matrix A we compute with
+yj′ = −i(yj−1 + yj+1 ):
+                   ϖj′ = 2|yj−1 |2 − 2|yj |2 + 2 Re(ȳj+1 yj−1 − ȳj yj−2 )                   (1 ≤ j ≤ J).
+With λ1 = 1 and λJ = 0 summation by parts gives
+             J
+             X                               J−1
+                                             X                               J−1
+                                                                             X
+                   λj ϖj′ = 2|y0 |2 − 2                               2
+                                                   (λj − λj+1 )|yj | + 2           (λj − λj+1 ) Re(ȳj+1 yj−1 ).
+             j=1                             j=1                             j=1
+
+Here λj − λj+1 = 0 for j < J2 and λj − λj+1 = J2 for J2 ≤ j ≤ J − 1. So with m =                                           2
+                                                                                                             P
+                                                                                                              j≥J/2−1 |yj |
+                                                8
+(3.22)                                 G ′ ≥ 2|y0 |2 −
+                                                   m − C(Jη 2 + J −2 ) η 2 .
+                                                J
+  Step 6: Conclusion. Let 0 ≤ τ ≤ 40   J
+                                         . Put ω = J 2 η 2 + J −1 ≤ c2∗ + J∗−1 . We choose c∗ so small
+and J∗ ≥ 100 so large, depending only on q, that Cω is as small as we need in the following finitely
+many places.
+  (a) By (3.21) |X ′ | ≤ 2η 2 + Cωη 2 ≤ 3η 2 , and X (0) = 0. So X ≤ 3τ η 2 ≤ 3J    2          J
+                                                                                40 η . For j ≥ 2 − 1 we
+have χj ≥ J2 − 1 ≥ J3 , so m ≤ 409 2
+                                  η . Therefore
+                                Z τ
+                                    8             J 8 9 2          9 2
+                                      m dτ ′ ≤      · ·    η =         η .
+                                 0 J             40 J 40         200
+   (b) By (3.20) (|y0 |2 )′ = 2 Im(ȳ0 iy0′ ) ≥ −2|y0 ||y1 | − C(η 2 + J −2 + Jη 2 ) η 2 ≥ − 23 η 2 , because
+2|y0 ||y1 | ≤ η 2 . So |y0 (τ )|2 ≥ (1 − 23 τ ) η 2 and
+                                      Z 1/2                1   3 2 5 2
+                                             2|y0 |2 dτ ≥ 2   −   η = η .
+                                       0                    2 16      8
+16                                 CURATED BY PAATA IVANISVILI
+
+   (c) We have G(0) = 0, because yj (0) = 0 for j ≥ 1. The integral of the last term in (3.22) over
+    J
+[0, 40 ] is at most Cωη 2 . So by (a) and (b)
+                                  5     9              1          1          J
+                          G(τ ) ≥    −     − Cω η 2 ≥ η 2               ≤τ ≤        ,
+                                   8 200                 2            2         40
+                                     9               1                     1 
+                          G(τ ) ≥ −      + Cω η 2 ≥ − η 2            0≤τ ≤        .
+                                     200               8                      2
+                                                     J
+   (d) By (3.21) and (c) we have at the time τ = 40
+                     1 J         1    1 2    J           J         5      J  2     J 2
+                X ≥ η2         −     −    η −    Cω η 2 ≥         −      −        η ≥     η ,
+                     2     40 2        16     40             80 16 320                160
+            5     J
+because 16     ≤ 320 for J ≥ 100. Since χj ≤ j and |yj | = |zj |, this is (3.10).                □
+3.5. Other values of µ. Let v be the solution of (3.2) with µ = 1 and the initial values (3.8).
+Since R(v̄) = R(v), the function v(µt) for µ > 0 and the function v(|µ|t) for µ < 0 solve (3.2) with
+this µ, and they have the same real initial values. So under the conditions of Proposition 8 the
+inequality (3.10) holds for this solution at the time
+                                                     J
+(3.23)                                       τ∗ =          .
+                                                  40 γ |µ|
+                         4. Approximation by the resonant system
+   If we replace u by eiφ(0)t u, then φ is replaced by φ − φ(0). So we may assume that φ(0) = 0.
+Then
+                                           X                 φ(q) (0)
+(4.1)                       φ(y) = µy q +       φj y j , µ=           ̸= 0.
+                                                               q!
+                                            j>q
+
+We fix rφ ∈ (0, 1] with j>q |φj |(2rφ )2j < ∞. For a function U on T let ∥U ∥1 = m |Um | be the
+                        P                                                       P
+
+ℓ1 norm of its Fourier coefficients. We have ∥U V ∥1 ≤ ∥U ∥1 ∥V ∥1 .
+4.1. Dilation and local theory. Let k ≥ 1 be an integer. If U solves
+(4.2)                           iUt + k 2 Uxx = φ(|U |2 )U,    x ∈ T,
+then u(t, x) = U (t, kx) solves (1.1). We have ukm = Um , and the other coefficients of u vanish.
+   The linear group of (4.2) is isometric in ℓ1 , and the nonlinearity is Lipschitz continuous on the
+ball ∥U ∥1 ≤ rφ . So for ∥U (0)∥1 < 12 rφ Duhamel’s formula has a unique solution that is continuous
+in t with values in ℓ1 , and it can be continued Pas long as ∥U (t)∥1 < 12 rφ .
+   If U (0) is a trigonometric polynomial, then m (1 + |m|)s |Um (t)| is bounded on every compact
+interval on which the solution exists with ∥U (t)∥1 < 21 rφ , for every Ps > 0. To see this, let L ≥ 1
+and βm = min{(1 + |m|)s , L}. These weights satisfy βm1 +···+mp ≤ ps i βmi , so
+                              βm (|U |2j U )m ≤ (2j + 1)s+1 ∥U ∥2j
+                          X                                        X
+                                                                1     βm |Um |.
+                         m                                       m
+By
+P the choice of rφ these estimates can be summed over j. Gronwall’s inequality gives a bound for
+   m βm |Um (t)| which does not depend on L, and we let L → ∞. Hence the solution is smooth in
+x.
+                         GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                              17
+
+4.2. The approximation. Let µ be as in (4.1).
+Proposition 9. Let v ∈ C 1 ([0, τ∗ ]; ℓ1 (Z)) be a solution of (3.2) with support in a finite set. There
+are ϱ0 , C > 0, which depend only on φ, τ∗ and sup ∥v∥1 , such that for all integers k ≥ 1 and all
+0 < ϱ ≤ ϱ0 the solution U of (4.2) with Um (0) = ϱ vm (0) exists on [0, ϱ−2q τ∗ ] and
+                                       2 2
+                   X
+(4.3)                  Um (t) − e−ik m t ϱ vm (ϱ2q t) ≤ Cϱ3        (0 ≤ t ≤ ϱ−2q τ∗ ).
+                       m∈Z
+
+Proof. In this proof C denotes constants that depend only on the quantities named in the proposi-
+                      2 2
+tion. Put Vm (t) = eik m t Um (t). By Duhamel’s formula V is continuously differentiable with values
+in ℓ1 , and
+                                                                              X 2
+(4.4) iV ′ = µ R(V ) + µ N (t, V ) + W(t, V ),          N (t, V )m =              eik Ωt Vn1 · · · Vnq+1 V̄n′1 · · · V̄n′q ,
+where the last sum is over all integers n1 , . . . , nq+1 , n′1 , . . . , n′q with i ni = i n′i + m and
+                                                                                   P         P
+
+                                                        q
+                                                        X            q+1
+                                                                     X
+                                          Ω := m + 2
+                                                              n′2
+                                                               i −         n2i ̸= 0.
+                                                        i=1          i=1
+
+The term W contains the powers j > q in (4.1), so ∥W(t, V )∥1 ≤ C∥V ∥2q+3           1   if ∥V ∥1 ≤ rφ . In
+                  ′          2q+1
+particular ∥V ∥1 ≤ C∥V ∥1 . Since R is homogeneous of degree 2q+1, the function ṽ(t) = ϱ v(ϱ2q t)
+satisfies iṽ ′ = µ R(ṽ), and ṽ(0) = V (0).
+   Let b = 1 + sup ∥v∥1 , and let [0, T ′ ) be the largest interval in [0, ϱ−2q τ∗ ] on which the solution
+exists and ∥V ∥1 < 2bϱ. We assume that 2bϱ0 < 12 rφ . Let 0 ≤ t < T ′ . Then we have the following
+estimates.
+         Rt
+       • 0 ∥W∥1 dt′ ≤ Cϱ−2q ϱ2q+3 = Cϱ3 .
+               Rt
+       • In 0 N dt′ we integrate each term by parts. We have |k 2 Ω| ≥ 1, since Ω is a non-zero
+         integer. So by the product rule the ℓ1 norm of this integral is at most
+        2 sup ∥V ∥2q+1
+                  1    + (2q + 1) t sup ∥V ∥2q      ′
+                                            1 sup ∥V ∥1 ≤ Cϱ
+                                                            2q+1
+                                                                 + Cϱ−2q ϱ4q+1 ≤ Cϱ2q+1 ≤ Cϱ3 .
+      • ∥R(V ) − R(ṽ)∥1 ≤ Cϱ2q ∥V − ṽ∥1 .
+                                         Rt
+Hence ∥V (t) − ṽ(t)∥1 ≤ Cϱ3 + Cϱ2q 0 ∥V − ṽ∥1 dt′ . Since ϱ2q t ≤ τ∗ , Gronwall’s inequality gives
+∥V (t) − ṽ(t)∥1 ≤ Cϱ3 . If ϱ0 is small enough, this implies ∥V (t)∥1 ≤ (b − 1)ϱ + Cϱ3 ≤ bϱ on [0, T ′ ).
+So the solution can be continued, it exists on the whole interval [0, ϱ−2q τ∗ ], and the estimate holds
+there. This is (4.3).                                                                                 □
+   It is important that ϱ0 and C do not depend on k.
+
+                                             5. Proof of Theorem 1
+  Let σ > 3 and A ≥ 1. We consider one of the three cases of general, even and odd data. All
+choices in Section 5.1 depend only on φ, σ, A and on the case.
+5.1. The chain. Choose an integer N ≥ 1 with
+(5.1)                                            (1 + N )σ ≥ 2σ+2 A2 .
+Let c∗ and J∗ be as in Proposition 8. For an integer R ≥ 1 put
+                                                            c∗
+(5.2)                               J = 320 N R2 ,      η= .
+                                                            J
+Then J is even and
+                      3J(2/R)2σ
+                                 = 3c∗−2 J 3 4σ R−2σ = 3c−2       3 σ 6−2σ
+                                                         ∗ (320N ) 4 R     .
+                          η2
+18                                      CURATED BY PAATA IVANISVILI
+
+Since σ > 3, we can fix R so large that J ≥ J∗ and
+                                                    2 2σ
+(5.3)                                           3J          ≤ η2.
+                                                     R
+This is the only place where σ > 3 is used. Fix a rational point as in Lemma 7 for these J, R, and
+d, Λ, Λ∗ , ν as in Section 3.1. Let v be the solution of (3.2) with µ as in (4.1) and the initial values
+(3.8), and with v−n = κvn in the case ν = 2. Let τ∗ be as in (3.23) and zj = vdMj (τ∗ ). By (3.9)
+and Section 3.5 the numbers |zj |2 /η 2 have the sum 1 and satisfy (3.10). We use Jensen’s inequality
+for the convex function y 7→ y σ and then (2.12), (3.10) and (5.2):
+                    J                      J                                    J
+                   X                     X      |zj |2 σ                1 X |zj |2 σ
+                       Mj2σ |zj |2 ≥ η 2      Mj2 2        ≥ M02σ η 2 1 +           j 2
+                                                   η                      2R2         η
+(5.4)              j=0                    j=0                                 j=0
+                                                     J σ
+                                   ≥ M02σ η 2 1 +            = (1 + N )σ M02σ η 2 .
+                                                   320R2
+5.2. The solution and its norms. Let ϱ0 and C be as in Proposition 9 for this v. For an integer
+k ≥ 1 and 0 < ϱ ≤ ϱ0 let U be the solution in that proposition, and put
+                                     u(t, x) = U (t, kx),         T = ϱ−2q τ∗ .
+Then u solves (1.1) on [0, T ], and u(0) is a trigonometric polynomial. In the case ν = 2 it is even
+if κ = 1 and odd if κ = −1. For general data
+                                               J
+                                     ikdM0 x
+                                               X                                 
+                     u(0, x) = ϱ η e         +     eikdαr x + eikdβr x + eikdgr x .
+                                                      r=1
+     The norm at the time 0. By Lemma 6 the elements of Λ∗ are non-zero integers, so 1 + k 2 m2 ≤
+2k 2 m2 for m ∈ Λ∗ . Put m0 = dM0 . By (2.12) and (5.3)
+                                     X
+                   ∥u(0)∥2H σ = ϱ2          (1 + k 2 m2 )σ |vm (0)|2
+                                     m∈Λ∗
+                                                  2 2σ      
+                              ≤ ν 2σ (km0 )2σ ϱ2 3J       + η 2 ≤ ν 2σ+1 (km0 )2σ ϱ2 η 2 .
+                                                    R
+So ∥u(0)∥H σ ≤ ε, where
+(5.5)                                       ε := (ν 2σ+1 )1/2 (km0 )σ ϱ η.
+     The norm at the time T . By (4.3), Minkowski’s inequality and (5.4)
+         X J                   1/2    J
+                                       X              1/2
+              Mj2σ |UdMj (T )|2      ≥ϱ    Mj2σ |zj |2      − C ′ ϱ3 ≥ (1 + N )σ/2 M0σ ϱ η − C ′ ϱ3 ,
+            j=0                               j=0
+
+where C ′ = C maxj Mjσ . There is ϱ1 ∈ (0, ϱ0 ], which does not depend on k, such that for 0 < ϱ ≤ ϱ1
+the right-hand side is at least 2−1/2 (1 + N )σ/2 M0σ ϱ η. In the case ν = 2 the modes −dMj give the
+same contribution as the modes dMj . So by (5.5) and (5.1)
+(5.6)              ∥u(T )∥2H σ ≥ ν (km0 )2σ 12 (1 + N )σ ϱ2 η 2 = 2−σ−2 (1 + N )σ ε2 ≥ A2 ε2 .
+5.3. Conclusion. Part (ii). Let A > 1 and k = 1. For given small ε we define ϱ by (5.5).
+Then ϱ ≤ ϱ1 , ∥u(0)∥H σ ≤ ε and ∥u(T )∥H σ ≥ Aε. The time is T = τ∗ ϱ−2q = Cε−2q with C =
+τ∗ (ν 2σ+1 )q (mσ0 η)2q .
+   Part (i). Let A = K/δ and ε = δ. For k ≥ 1 we define ϱ by (5.5). Then ϱ → 0 as k → ∞, and
+we choose k so large P that ϱ ≤ ϱ1 . Then ∥u(0)∥H σ ≤ δ and ∥u(T )∥H σ ≥ Aδ = K.
+   In both parts         n |un (t)| = ∥U (t)∥1 ≤ 2bϱ on [0, T ] with b = 1 + sup ∥v∥1 , by the proof of
+Proposition 9. Now let s ≥ 0, and consider the weights βm in Section 4.1. Since ∥U ∥2q            2q
+                                                                                        1 T ≤ (2b) τ∗ ,
+                       GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                      19
+
+the inequality there and Gronwall’s inequality give m (1 + |m|)s |Um (t)| ≤ Cs ϱ on [0, T ], where Cs
+                                                      P
+does not depend on k and ϱ. We have 1 + k 2 m2 ≤ k 2 (1 + |m|)2 and therefore
+                               X
+                   ∥u(t)∥H s ≤   (1 + k 2 m2 )s/2 |Um (t)| ≤ Cs k s ϱ (0 ≤ t ≤ T ).
+                                   m
+In part (i) ϱ is equal to k −σ times a constant, by (5.5). So n |un (t)| and, for s < σ, also ∥u(t)∥H s
+                                                             P
+tend to 0 uniformly on [0, T ] as k → ∞. This completes the proof of Theorem 1 and of the comment
+on other norms in Section 1.1.                                                                       □
+
+                                6. A polynomial bound for the time
+   In this section q = 2, and we prove Theorem 2. A relation has now three left and three right
+entries. The proof of Theorem 1 gives no bound for the time, for two reasons. We do not control
+the denominator d in Lemma 6, and Gronwall’s inequality in the proof of Proposition 9 gives a
+factor exp(CJ 5 ). So we change three things.
+      • We insert integers for the variables of the chain. Then there are no denominators, and we
+        can count the bad points in a box.
+      • We choose the chain in such a way that no resonance creates a pair of modes outside the
+        chain; see condition (C3) below. The main point is that a polynomial of degree at most
+        four in one variable, which is not a square, only rarely takes a value that is the square of
+        an integer.
+      • Then the part of the solution outside the chain can grow only through terms that are cubic
+        in this part, or not resonant, or of higher order. So the solution stays close to the chain
+        for the whole time, and Gronwall’s inequality is not needed. We apply the argument of
+        Section 3.4 to the solution itself.
+We made no attempt to find good exponents.
+   In this section fℓ denotes the polynomials in (2.3) or their values at a given point. We have
+8J + 2 ≤ 10J polynomials ±fℓ . The degree of fℓ is at most 2, and fℓ − M0 does not depend on M0 .
+The elements of the set F in Section 2.3 have degree at most 4, and for q = 2
+(6.1)                          |F| ≤ (10J)2 + (10J)5 + 2 (10J)6 ≤ 3 (10J)6 .
+6.1. Pair creation. Consider a point with integer coordinates at which no element of F vanishes.
+In Lemma 6 we can take d = 1. So Λ = {fℓ : ℓ ∈ L}, and Λ∗ = Λ or Λ∗ = Λ ∪ (−Λ). The new
+condition for Λ∗ is the following.
+  (C3) If exactly two entries of a relation are not in Λ∗ , then one of them is a left entry and the
+           other one is a right entry.
+Suppose that n, n′ are two entries on the same side, that h0 is the third entry of this side, and that
+h1 , h2 , h3 are the entries of the other side. Then n + n′ = S and n2 + n′2 = Q, where
+(6.2)           S = h1 + h2 + h3 − h0 ,         Q = h21 + h22 + h23 − h20 ,      D = 2Q − S 2 ,
+and D = (n−n′ )2 is the square of an integer. We show that for most chains this is not possible with
+h0 , . . . , h3 ∈ Λ∗ and n, n′ ∈
+                               / Λ∗ . We call (h0 ; h1 , h2 , h3 ) a configuration if h0 , . . . , h3 are elements
+of {±fℓ } ⊂ P and h0 ∈    / {h1 , h2 , h3 }. There are at most (10J)4 configurations. For a configuration
+(6.2) defines polynomials S, Q, D ∈ P, and the degree of D is at most 4. The sign of h = ςfℓ is
+ς ∈ {1, −1}.
+Lemma 10. (a) Suppose that the four elements of a configuration have the same sign ς and that
+D = E 2 with E ∈ P. Then 21 (S + E) and 21 (S − E) are elements of {ςfℓ : ℓ ∈ L}.
+  (b) If the four signs are not all equal, then D is not of the form ξP 2 with ξ ≥ 0 and P ∈ P.
+20                                        CURATED BY PAATA IVANISVILI
+
+Proof of (a). We may assumeP   that ς = 1. PLet cℓ be thePnumber of the i ∈ {1, 2, 3} with hi = fℓ ,
+minus 1 if h0 = fℓ . Then S = ℓ cℓ fℓ , Q = ℓ cℓ fℓ2 and ℓ cℓ = 2. Since h0 ∈
+                                                                            / {h1 , h2 , h3 }, exactly
+one component of c is negative, and it is equal to −1. Put n = 2 (S + E) and n′ = 21 (S − E). Then
+                                                               1
+
+(6.3)                           n + n′ = S,         n2 + n′2 = 21 (S 2 + E 2 ) = Q.
+   Step                                                  ′
+      P 1: It is enough to ′2showPthat one of 2n, n is one of the fℓ . Suppose that n = fℓ . Then
+n′ =    ℓ′ (c − δℓ )ℓ′ fℓ′ and n = ℓ′ (c − δℓ )ℓ′ fℓ′ . The components of c − δℓ have the sum 1. So n is
+                                                                                                               ′
+
+one of the fℓ′ by Lemma 5 (with e = c).
+   Step 2: Degrees. The highest powers of n2 and n′2 cannot cancel, because these are squares of
+real polynomials. So by (6.3) n and n′ have degree at most 2, and they do not depend on a variable
+on which Q does not depend.
+   Step 3: The last index. If ĉαr = ĉβr = ĉgr = 0 for all r, then (2.7) with hℓ = 1, fℓ , fℓ2 says that
+s0 (c) = 2, S = 2M0 and Q = 2M02 . So D = 0 and n = n′ = M0 . Otherwise let i be the largest
+index r for which one of these three numbers is not zero. We write (p, p′ , p′′ ) = (ĉαi , ĉβi , ĉgi ), a = ai ,
+b = bi and m = Mi−1 . With the forms (2.5) we have Mi = m + ψ0 , αi = m + ψ1 , βi = m + ψ2 and
+gi = m + ψ3 . Let P ′ be the ring of the polynomials in M0 and in the variables with index less than
+i, so that m ∈ P ′ . By (2.7)
+        S = S0 + pψ1 + p′ ψ2 + p′′ ψ3 ,        Q = Q0 + 2m (pψ1 + p′ ψ2 + p′′ ψ3 ) + pψ12 + p′ ψ22 + p′′ ψ32
+with S0 , Q0 ∈ P ′ . By Step 2 n = n2 +n1 +n0 and n′ = n′2 +n′1 +n′0 , where n2 , n′2 are quadratic forms
+in (a, b) with real coefficients, n1 , n′1 are linear forms in (a, b) with coefficients in P ′ , and n0 , n′0 ∈ P ′ .
+We compare the parts of degree 4, 3 and 2 in (a, b) in (6.3). Since n2 + n′2 = pψ1 + p′ ψ2 + p′′ ψ3 and
+n′1 = −n1 , we get
+(6.4)                                     n22 + n′2    2    ′ 2    ′′ 2
+                                                 2 = pψ1 + p ψ2 + p ψ3 ,
+(6.5)                    n1 (n2 − n′2 ) = 0,       n21 + n2 (n0 − m) + n′2 (n′0 − m) = 0.
+   Step 4: n2 , n′2 ∈ {0, ψ0 , ψ1 , ψ2 , ψ3 }, and they are not both zero. At the points (a, b) = (1, 0), (0, 1)
+and (1, 1) the triple (ψ1 , ψ2 , ψ3 ) has the values (1, 0, 0), (0, 1, 0) and (−1, −1, −1). So the values
+of n2 and n′2 at these points have the sums p, p′ , −p − p′ − p′′ , and their squares have the sums
+p, p′ , p + p′ + p′′ . If w + w′ = w2 + w′2 = z for two real numbers w, w′ and an integer z, then
+0 ≤ (w − w′ )2 = 2z − z 2 , so z ∈ {0, 1, 2} and w, w′ ∈ {0, 1}. We apply this to the values of n2 , n′2
+at the first two points and to the values of −n2 , −n′2 at the third point. A quadratic form in two
+variables is determined by its values at three points no two of which are proportional. So
+                       n2 = x ψ1 + x′ ψ2 + (x′′ − x − x′ ) ψ3       with x, x′ , x′′ ∈ {0, 1},
+where x, x′ , −x′′ are the three values, and n′2 has the same form with numbers x̃, x̃′ , x̃′′ ∈ {0, 1}.
+By (2.6) and since x2 = x and x′2 = x′ , the coefficients of ψ1 ψ3 and ψ2 ψ3 in n22 with respect to the
+basis ψ12 , ψ22 , ψ32 , ψ1 ψ3 , ψ2 ψ3 are 2x(x′ + x′′ − 1) and 2x′ (x + x′′ − 1). By (6.4)
+             x(x′ + x′′ − 1) + x̃(x̃′ + x̃′′ − 1) = 0,     x′ (x + x′′ − 1) + x̃′ (x̃ + x̃′′ − 1) = 0.
+The pair x(x′ + x′′ − 1), x′ (x + x′′ − 1) is (0, 0) if (x, x′ , x′′ ) is one of the five triples (0, 0, 0),
+                                                 
+
+(1, 1, 0), (1, 0, 1), (0, 1, 1) and (0, 0, 1). These triples belong to the forms 0, ψ0 , ψ1 , ψ2 , ψ3 , because
+ψ0 = ψ1 + ψ2 − 2ψ3 . For the other three triples (1, 0, 0), (0, 1, 0) and (1, 1, 1) the pair is (−1, 0),
+(0, −1) and (1, 1). The sum of two of these four pairs is (0, 0) only if both are (0, 0). This proves
+the first statement. The second one follows from (p, p′ , p′′ ) ̸= 0.
+   Step 5: The case n2 ̸= n′2 . By (6.5) n1 = 0 and n2 (n0 − m) + n′2 (n′0 − m) = 0. Two different
+elements of {ψ0 , ψ1 , ψ2 , ψ3 } are linearly independent over R and therefore also over P ′ . So n0 = m
+if n2 ̸= 0, and n′0 = m if n′2 ̸= 0. Hence one of n, n′ is m + ψj for some j, that is, Mi , αi , βi or gi ,
+and we are done by Step 1.
+   Step 6: The case n2 = n′2 = ψj with j ∈ {1, 2, 3}. By (6.5) n21 = ψj w with w = 2m−n0 −n′0 ∈ P ′ .
+The forms ψ1 = a(a − 2b), ψ2 = b(b − 2a) and ψ3 = −ab are products of two linear forms that
+are not proportional. If w ̸= 0, then such a linear form divides ψj w exactly once, so ψj w is not a
+                     GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                  21
+
+square. Hence w = 0, n1 = 0, n0 + n′0 = 2m and S = n + n′ = 2(m      P + ψj )2= 2fℓ for   one of the labels
+                                                                                       2
+ℓ = αi , βi , gi . By Lemma 4 the vector c − 2δℓ is in VR , so Q = ℓ′ cℓ fℓ′ = 2fℓ . Therefore D = 0
+                                                                          ′
+
+and n = n′ = fℓ .
+    Step 7: The case n2 = n′2 = ψ0 is impossible. Here p = p′ = 2 and p′′ = −4, and ĉαr = ĉβr =
+ĉgr = 0 for r > i. We write sr = sr (c). Then cαr = cβr = −sr and cgr = 2sr for r > i, and
+cαi = cβi = 2 − si and cgi = 2(si − 2). The sum of the negative components of c is −1. If sr ̸= 0
+for some r > i or si ̸= 2, then the negative ones among these three components have a sum of at
+most −2. So sr = 0 for r > i and si = 2. Then cMi = si − si+1 = 2 (with sJ+1 = 0), and the other
+components of c with the labels αr , βr , gr , Mr , r ≥ i, vanish. So two of h1 , h2 , h3 are equal to Mi .
+The third one, which we call h, and h0 are in P ′ , and h ̸= h0 . Therefore
+               D = 2(2Mi2 + h2 − h20 ) − (2Mi + h − h0 )2 = (h − h0 )(h + 3h0 − 4Mi ),
+and Mi = m + (a − b)2 . If D = E 2 , then for b = 0 we have E = e1 a + e0 with e0 , e1 ∈ P ′ , and
+e21 = −4(h − h0 ) ̸= 0, e1 e0 = 0 and e20 = (h − h0 )(h + 3h0 − 4m). So h + 3h0 − 4Mi−1 = 0. By
+Lemma 4 the vector of the coefficients of this combination is in VR . It has at most three non-zero
+components, so it is zero by (2.9). But then h = h0 = Mi−1 , a contradiction. This proves (a). □
+Proof of (b). Let hi = ςi f(i) with ςi ∈ {1, −1} and f(i) = M0 + ϕi ∈ {fℓ } (0 ≤ i ≤ 3), where ϕi does
+not depend on M0 . Put ς = ς1 + ς2 + ς3 − ς0 . The coefficient of M02 in D is 4 − ς 2 . Since D does
+not change if all four signs are changed, there are three cases.
+     • ς = 4. The coefficient of M02 is −12. If D = ξP 2 , then ξ < 0.
+     • ς = 2. Since the signs are not all equal, we may assume that ς1 = ς2 = 1 and ς3 = ς0 = −1.
+       The coefficient of M02 is 0, and that of M0 is
+                     4(ϕ1 + ϕ2 + ϕ3 − ϕ0 ) − 4(ϕ1 + ϕ2 − ϕ3 + ϕ0 ) = 8(ϕ3 − ϕ0 ).
+       It is not zero, because h3 ̸= h0 . So D has degree 1 in M0 and is not of the form ξP 2 .
+     • ς = 0. We may assume that ς1 = ς2 = ς0 = 1 and ς3 = −1. Put n = f(1) + f(2) − f(0) and
+       n′ = −f(3) . Then S = n + n′ and
+      D − (n − n′ )2 = 2(Q − n2 − n′2 ) = −4(f(0) − f(1) )(f(0) − f(2) ) = −4(ϕ0 − ϕ1 )(ϕ0 − ϕ2 ).
+        The right-hand side does not depend on M0 , and it is not zero, because h0 ̸= h1 , h2 . Since
+        n − n′ = 2M0 + ϕ1 + ϕ2 + ϕ3 − ϕ0 , D is a quadratic polynomial in M0 with a non-zero
+        discriminant. The discriminant of ξP 2 is zero if P has degree 1 in M0 . So D is not of this
+        form.                                                                                      □
+6.2. Square values of polynomials.
+Lemma 11. Let F ∈ R[s] be a polynomial of degree at most 4 which is not the square of a real
+polynomial. Let I be an interval of length at most L, let H > 0 and 0 < λ ≤ 1, and suppose that
+F ≤ H 2 on I. Then I contains at most
+                                   170 (H/λ)1/3 + Lλ1/6 + 1
+                                                             
+
+integers s for which F (s) is the square of an integer. If L ≥ 1 and 1 ≤ H ≤ L3 , then there are at
+most 510 H 1/9 L2/3 such integers.
+                               √
+Proof. Where F > 0 let h = F . From F ′ = 2hh′ , F ′′ = 2h′2 + 2hh′′ and F ′′′ = 6h′ h′′ + 2hh′′′ we
+get
+                                   G
+                         h′′′ =        ,    G = 4F 2 F ′′′ − 6F F ′ F ′′ + 3F ′3 .
+                                8F 5/2
+If F ≤ 0 everywhere, then F (s) is the square of an integer at most at the zeros of F . There are at
+most 4 of them, since F ̸= 0. If F > 0 on some interval and G = 0 identically, then h is on this
+interval a polynomial of degree at most 2, and F = h2 , which is excluded. So we may assume that
+G ̸= 0. Then F is not constant. If l is the degree of F , then F 5 has the degree 5l, and the degree
+of G2 is at most 6l − 6 < 5l. So the polynomial G2 − 64λ2 F 5 is not zero. The zeros of F , of G and
+22                                     CURATED BY PAATA IVANISVILI
+
+of G2 − 64λ2 F 5 are at most 4 + 9 + 20 = 33 points. They divide I into at most 34 open intervals.
+On each of these intervals either F < 0, or F > 0, h′′′ ̸= 0 and |h′′′ | − λ has a constant sign. Let I ′
+be one of the intervals with F > 0.
+   Case 1: |h′′′ | > λ on I ′ . If s and s + 3w are in I ′ and w > 0, then the third difference
+h(s + 3w) − 3h(s + 2w) + 3h(s + w) − h(s) is equal to w3 h′′′ (ζ) for some ζ ∈ I ′ . Since 0 < h ≤ H,
+its modulus is at most 4H. So w ≤ (4H/λ)1/3 . Hence I ′ has length at most 5(H/λ)1/3 , and it
+contains at most 5(H/λ)1/3 + 1 integers.
+   Case 2: |h′′′ | < λ on I ′ . Let s0 < s1 < s2 < s3 be integers in I ′ for which h(si ) is an integer.
+The divided difference
+                               X3       Y
+                                  h(si ) (si − sj )−1 = 61 h′′′ (ζ), ζ ∈ I ′,
+                             i=0        j̸=i
+
+is not zero, and its product with i<j (sj − si ) is an integer. So 1 ≤ λ6 (s3 − s0 )6 and s3 − s0 ≥ λ−1/6 .
+                                   Q
+
+We order the integers s ∈ I ′ with h(s) ∈ Z. The first, the fourth, the seventh of them and so on
+have distances of at least λ−1/6 . So there are at most 3(|I ′ |λ1/6 + 1) of them.
+   Altogether the number of integers s ∈ I for which F (s) is the square of an integer is at most
+33 + 34 5(H/λ)1/3 + 1 + 3Lλ1/6 + 3 · 34. This proves the first statement. For the second one we
+put λ = H 2/3 L−2 ≤ 1. Then (H/λ)1/3 = Lλ1/6 = H 1/9 L2/3 ≥ 1.                                          □
+Lemma 12. Let F ∈ P have degree at most 4, and suppose that F is not of the form ξP 2 with
+ξ ∈ R and P ∈ P. Then there are one of the variables, s, and a polynomial ∆ ̸= 0 of degree at
+most 8 in the other variables such that the following holds. If we insert real numbers with ∆ ̸= 0
+for the other variables, then F , as a polynomial in s, is not the square of a real polynomial.
+                                                                           Q e
+Proof. The ring P is a unique factorization domain. We write F = ξ j Fj j with ξ ∈ R \ {0} and
+irreducible polynomials Fj , no two of which are proportional. Some ej is odd. Let s be a variable
+on which this Fj depends, and let K be the field of the rational functions in the other variables.
+By Gauss’s lemma Fj is irreducible in K[s], and it occurs in F with the odd multiplicity ej in K[s],
+too. So F is not of the form ξP 2 with ξ ∈ K and P ∈ K[s]. Let F = lj=0 cj sj with cl ̸= 0 and
+                                                                             P
+1 ≤ l ≤ 4. The degree of cj is at most 4 − j.
+      • l = 1 or l = 3. Put ∆ = cl . If ∆ ̸= 0, then the degree of F in s is odd.
+                                        c1 2     c2 −4c c
+                                              − 1 4c20 2 , the polynomial c21 − 4c0 c2 is not zero. Put
+                                            
+      • l = 2. Since F = c2 s + 2c        2
+        ∆ = c2 (c21 − 4c0 c2 ). Its degree is at most 8. If ∆ ̸= 0, then F is a quadratic polynomial in
+        s with two different roots.
+      • l = 4. Here c4 is a constant. With W = 8c24 s2 + 4c3 c4 s + 4c2 c4 − c23 we have
+     64c34 F = W 2 + 8c4 G1 s + G0 ,    G1 = 8c1 c24 − 4c2 c3 c4 + c33 ,   G0 = 64c0 c34 − (4c2 c4 − c23 )2 .
+        G1 and G0 are not both zero. Put ∆ = G1 if G1 ̸= 0, and ∆ = G0 otherwise. The degree
+        of ∆ is at most 4. Suppose that ∆ ̸= 0 and that F is the square of a real polynomial in s.
+        Then c4 > 0, and 64c34 F = W12 with a polynomial W1 of degree 2, whose leading coefficient
+        we can take to be 8c24 . So (W1 − W )(W1 + W ) = 8c4 G1 s + G0 has degree at most 1 in s.
+        Since W1 + W has degree 2, we get W1 = W and G1 = G0 = 0, a contradiction.              □
+6.3. Good chains of polynomial size.
+Proposition 13. There is an absolute constant C0 such that for all integers J ≥ 1 and R ≥
+3 there are a number M∗ ≤ C0 J 78 R2 (R2 + J)2 and a point with positive integer coordinates
+M0 , a1 , b1 , . . . , aJ , bJ with the following properties. No element of F vanishes at this point. The
+                     GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                    23
+
+condition (C3) holds for Λ∗ = Λ and for Λ∗ = Λ ∪ (−Λ). With Θ = 1 + J/R2 we have
+                                                            j 
+                      M∗ ≤ M0 ≤ 1.01 M∗ ,      M j ≥ M∗ 1 + 2        (0 ≤ j ≤ J),
+                                      √                     R
+(6.6)
+                                     3 Θ
+               |αr |, |βr |, |gr | ≤     M∗ (1 ≤ r ≤ J),   |fℓ | ≤ 1.2 ΘM∗ (ℓ ∈ L).
+                                      R
+Proof. We use the variables xr = ar − br and br instead of ar and br . This is a linear change of
+variables. It does not change the ring P and the degrees of the polynomials, and integer points
+correspond to integer points. By (2.5)
+(6.7) Mr = Mr−1 + x2r ,    αr = Mr−1 − b2r + x2r ,   βr = Mr−1 − b2r − 2xr br ,    gr = Mr−1 − b2r − xr br .
+  The box. Put
+    L = 1066 J 38 (R2 + J),   x∗ = 10JL,       M∗ = (Rx∗ )2 = 100J 2 R2 L2 ,      λr = M∗ + (r − 1)x2∗ .
+Let B be the set of all points with integer coordinates and
+                                                     p             p
+   M∗ ≤ M0 < M∗ + L,         x∗ ≤ xr < x∗ + L,      ⌈ λr ⌉ ≤ br < ⌈ λr ⌉ + L                (1 ≤ r ≤ J).
+So B is a product of 2J + 1 sets of L consecutive integers, and |B| = L2J+1 . We choose br close to
+√
+  Mr−1 , because then αr , βr , gr are small compared with M∗ .
+                                                                         2
+                                                                                                    1 2
+                                                          x∗
+                                                             ≤ x10∗ ≤ x10∗ . So x2∗ ≤ x2r ≤ x2∗ 1+ 10J
+                                                                                                       
+   Step 1: (6.6) holds at all points of B. Note that L = 10J                                             ≤
+ 2      0.21
+             
+x∗ 1 + J and
+                  M∗ + jx2∗ ≤ Mj ≤ M∗ + L + jx2∗ + 0.21 x2∗ ≤ M∗ + jx2∗ + 0.31 x2∗ .
+Since x2∗ = M∗ /R2 and L ≤ M∗ /100, this gives the statements about M0 and Mj , and also
+Mj ≤ M∗ Θ + 0.31    ≤ 1.04 ΘM∗ . For j = r − 1 it says that λr ≤ Mr−1 ≤ λr + 0.31 x2∗ . Moreover
+√          √ 9                       √            √
+  λr ≤ br ≤ λr + L and x∗ ≤ Rx∗ ≤ λr ≤ b∗ := Θ Rx∗ . Therefore
+                                  p
+               −0.21 x∗ b∗ ≤ −(2L λr + L2 ) ≤ Mr−1 − b2r ≤ 0.31 x2∗ ≤ 0.31 x∗ b∗ ,
+                   x2r ≤ 1.21 x2∗ ≤ 1.21 x∗ b∗ ,       xr br ≤ 1.1 x∗ · 1.1 b∗ = 1.21 x∗ b∗ .
+                                                           √                       √
+By (6.7) |αr |, |βr |, |gr | ≤ 2.63 x∗ b∗ , and x∗ b∗ = Θ M∗ /R. Finally 3 Θ/R ≤ Θ. The same
+computation shows that |fℓ | ≤ 1.2 ΘM∗ also holds for real values of the variables between the
+smallest and the largest value that is allowed in B.
+   Step 2: Counting. A non-zero polynomial of degree at most l vanishes at no more than l L2J
+points of B (Schwartz–Zippel; this follows by induction on the number of variables). We say that
+a configuration is of type I if D = ξP 2 with ξ ≥ 0 and P ∈ P, of type II if D = ξP 2 with ξ < 0 and
+0 ̸= P ∈ P, and of type III if D is not of the form ξP 2 with ξ ∈ R and P ∈ P. Every configuration
+has one of these types.
+   Let B1 be the set of the points of B at which one of the following polynomials vanishes: the
+elements of F, the polynomials P for the configurations of type II, and the polynomials ∆ of
+Lemma 12 (for the variables M0 , x1 , b1 , . . . , xJ , bJ and for F = D) for the configurations of type
+III. By (6.1) these are at most 3(10J)6 + (10J)4 ≤ 4 · 106 J 6 non-zero polynomials of degree at most
+8. So |B1 | ≤ 3.2 · 107 J 6 L2J ≤ 14 L2J+1 .
+   Let B2 be the set of the points of B \ B1 at which D is the square of an integer for some
+configuration of type III. By Step 1 D ≤ 2Q ≤ 6 (1.2 ΘM∗ )2 ≤ H 2 with
+                                H = 3 ΘM∗ = 300 J 2 (R2 + J)L2 ≤ L3 ,
+also for real values of the variables as in Step 1. Fix a configuration of type III, the variable s of
+Lemma 12 and values of the other variables with ∆ ̸= 0. For the values there are at most L2J
+possibilities. By Lemma 11 there are at most 510 H 1/9 L2/3 values of s for which D is the square of
+an integer. So
+                            |B2 | ≤ (10J)4 · L2J · 510 H 1/9 L2/3 ≤ 21 L2J+1 ,
+24                                         CURATED BY PAATA IVANISVILI
+
+because (1.02 · 107 J 4 )9 H ≤ 1.2 · 1063 J 36 · 300 J 2 (R2 + J)L2 ≤ L3 .
+   Step 3: Conclusion. There is a point in B \ (B1 ∪ B2 ). At this point no element of F vanishes.
+Suppose that (C3) does not hold for Λ∗ . Then there is a relation such that two entries n, n′ on the
+same side are not in Λ∗ , and the third entry h0 of this side and the entries h1 , h2 , h3 of the other
+side are in Λ∗ . If h0 = h3 , say, then n + n′ = h1 + h2 and n2 + n′2 = h21 + h22 , so {n, n′ } = {h1 , h2 },
+a contradiction. So h0 ∈    / {h1 , h2 , h3 }, and these four integers are the values of the elements of a
+configuration, which we denote by the same letters. If Λ∗ = Λ, then all four signs are 1. At our
+point D = (n − n′ )2 is the square of an integer. So the configuration is not of type III. It   √ is not of
+type II, because then D = ξP 2 < 0 at our point. So it is of type I, and D = E 2 with E = ξ P ∈ P.
+By Lemma 10 the four signs are equal, say to ς, and 21 (S + E) and 12 (S − E) are elements of {ςfℓ }.
+The values of these two polynomials at our point are n and n′ . So n, n′ ∈ Λ∗ , a contradiction.
+Finally M∗ = 10134 J 78 R2 (R2 + J)2 , and ar = xr + br is positive.                                       □
+6.4. The solution near the chain. Let c∗ and J∗ be the numbers in Proposition 8 for q = 2.
+This proposition remains true if we make c∗ smaller and J∗ larger. We may assume that they are
+so small and so large that Lemma 15 below holds, too. They are absolute constants.
+Proposition 14. There is a constant c1 ∈ (0, 1), which depends only on φ, such that the fol-
+lowing holds. Let J ≥ J∗ be even and η = c∗ /J. Consider a point with integer coordinates
+M0 , a1 , b1 , . . . , aJ , bJ at which no element of F vanishes, and one of the two cases of Section 3.1
+with d = 1: Λ∗ = Λ and ν = 1, or Λ∗ = Λ ∪ (−Λ), ν = 2 and κ = ±1. Suppose that (C3) holds for
+Λ∗ . Let W ≥ 1 be a number with |fℓ | ≤ W for all ℓ. Let v(0) be the sequence with support in Λ∗
+and with the values (3.8), where v−n (0) = κvn (0) if ν = 2. Let k ≥ 1 be an integer and
+(6.8)                                           0 < ϱ ≤ c1 J −16 W −1 .
+Then the solution U of (4.2) with U (0) = ϱ v(0) exists for all times, and at the time T = 240J|µ| ϱ−4
+                               J                                    J
+                               X                                    X                        J 2 2
+(6.9)          0.99 ϱ2 η 2 ≤         |UMj (T )|2 ≤ 1.01 ϱ2 η 2 ,          j |UMj (T )|2 ≥       ϱ η .
+                                                                                            210
+                               j=0                                  j=0
+
+   The proof fills the rest of this subsection. C and c denote positive constants that depend only on
+φ. “If ϱ is small” means: if (6.8) holds with a sufficiently small c1 = c1 (φ). We use this for finitely
+                                                         ′
+many conditions, which have the form ϱ ≤ cJ −p W −p with p ≤ 16 and p′ ≤ 1. We        P assume     that
+φ(0) = 0, and rφ is as in Section 4. We write ∥y∥2 for the norm of ℓ (Z) and ∥y∥h1 = n (1+n )|yn |2 .
+                                                                    2            2              2
+
+   Conservation laws. For every sequence y
+                                                            1/2
+(6.10)                                  ∥y∥1 ≤ 4 ∥y∥2 ∥y∥h1      .
+To see this, let y ̸= 0 and l = ∥y∥h1 /∥y∥2 ≥ 1. The sum over |n| ≤ l is at most (2l + 1)1/2 ∥y∥2 ≤
+(3∥y∥2 ∥y∥h1 )1/2 . Since           −2 ≤ 2 ≤ 4 , the sum over |n| > l is at most ( 4 )1/2 ∥y∥
+                          P
+                            |n|>l n      ⌊l⌋   l                                      l        h1 =
+2(∥y∥2 ∥y∥h1 )1/2 .
+  As long as ∥U ∥1 < 21 rφ , the solution is smooth in x (Section 4.1), and
+                                                        Z 2π                       Z y
+          X
+                     2               2
+                                       X
+                                            2   2     1            2
+               |Um |     and       k     m |Um | +           Υ(|U | ) dx,   Υ(y) =     φ,
+           m                           m
+                                                     2π 0                           0
+
+are constant. We have |Υ(y)| ≤ Cy 3 for 0 ≤ y ≤ rφ2 . Fix r1 ∈ (0, 21 rφ ], which depends only on φ,
+such that 2Cr14 ≤ 0.1 for this C. As long as ∥U ∥1 ≤ r1 , we have |Υ(|U |2 )| ≤ Cr14 |U |2 . Since k ≥ 1,
+it follows that
+                       ∥U (t)∥2h1 ≤ ∥U (0)∥2h1 + 2Cr14 ∥U (0)∥22 ≤ 1.1 ∥U (0)∥2h1 .
+Now ∥v(0)∥22 = ν(3J + η 2 ) ≤ 6.01J and ∥v(0)∥2h1 ≤ (1 + W 2 ) 6.01J ≤ 12.02 JW 2 . With (6.10) we
+get
+(6.11)         ∥U (t)∥22 ≤ 6.01 Jϱ2 ,          ∥U (t)∥h1 ≤ 3.7 J 1/2 W ϱ,       ∥U (t)∥1 ≤ 13 (JW )1/2 ϱ.
+                        GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                           25
+
+If ϱ is small, then the last number is less than 12 r1 . By continuity ∥U ∥1 ≤ r1 holds as long as the
+solution exists. So it exists for all times, and (6.11) holds for all t.
+                                            2 2
+   Normalized variables. Let Vm (t) = eik m t Um (t), τ = |µ|ϱ4 t and
+                          v(τ ) = ϱ−1 V (t) if µ > 0,          v(τ ) = ϱ−1 V (t) if µ < 0.
+                                                               J
+For τ = 0 this is the given v(0). We consider 0 ≤ τ ≤ t∗ = 240   . The formula (4.4) gives for both
+signs of µ (recall that R(V ) = R(V̄ ))
+             dv                                                 X
+           i    = R(v) + N ♯ (τ, v) + W ♯ (τ, v), N ♯ (τ, v)m =    eiωΩ τ vn1 vn2 vn3 v̄n′1 v̄n′2 ,
+             dτ
+                                                                            Ω̸=0
+
+where the sum and Ω are as in (4.4), |ωΩ | = k 2 |Ω| |µ|−1 ϱ−4 , and ∥W ♯ (τ, v)∥1 ≤ Cϱ2 ∥v∥71 . If ν = 2,
+then v−n = κvn . Put
+                              X eiωΩ τ
+                   Φ(τ, v)m =           vn1 vn2 vn3 v̄n′1 v̄n′2 ,  w = v + Φ(τ, v).
+                                   ωΩ
+                                      Ω̸=0
+
+Then i∂τ Φ = −N ♯ , so
+                 dw                                                               h dv i
+(6.12)         i    = R(w) + e,       e = R(v) − R(w) + W ♯ (τ, v) + i Dv Φ(τ, v)        .
+                 dτ                                                                 dτ
+We have ∥Φ(τ, v)∥1 ≤ |µ|ϱ4 ∥v∥51 , because k, |Ω| ≥ 1. Suppose that ∥v∥1 ≤ 10J and that ϱ is small.
+                          dv
+Then ∥Φ∥1 ≤ Cϱ4 J 5 and ∥ dτ ∥1 ≤ CJ 5 , so the last term in e is at most Cϱ4 J 9 in ℓ1 , and the same
+is true for R(v) − R(w). Hence
+(6.13)                   ∥w − v∥1 ≤ Cϱ4 J 5 ,          ∥w∥1 ≤ 11J,          ∥e∥1 ≤ Cϱ2 J 7 .
+The weight (1 + m2 )1/2 is at most the sum of the weights of n1 , n2 , n3 , n′1 , n′2 .                 So ∥Φ∥h1 ≤
+5|µ|ϱ4 ∥v∥41 ∥v∥h1 , and by (6.11)
+(6.14)                                           ∥w∥h1 ≤ 4 J 1/2 W.
+ The modes outside Λ∗ . Let wout be the restriction of w to Z \ Λ∗ , and let Ξ(τ ) = ∥wout (τ )∥22 .
+We claim: if ϱ is small, then for 0 ≤ τ ≤ t∗
+(6.15)                   ∥v∥1 ≤ 7.5J,         Ξ ≤ ϱ3 ,        ∥wout ∥1 ≤ 8 J 1/4 W 1/2 ϱ3/4 .
+The third inequality follows from the second one, (6.14) and (6.10). Let [0, τ ′ ) be the largest interval
+in [0, t∗ ] on which ∥v∥1 < 10J and Ξ < ϱ3 . It is not empty, because ∥v(0)∥1 ≤ ν(3J + η) ≤ 6.1J
+and, since v(0) vanishes outside Λ∗ , Ξ(0) ≤ ∥Φ(0, v(0))∥21 ≤ Cϱ8 J 10 ≤ 41 ϱ3 . By (6.12)
+                             dΞ         X                      X
+                                = 2 Im      w̄n R(w)n + 2 Im       w̄n en .
+                             dτ
+                                              n∈Λ
+                                               / ∗                       n∈Λ
+                                                                          / ∗
+
+For a relation (n1 , n2 , n3 ; n′1 , n′2 , n′3 ) let p = wn1 wn2 wn3 w̄n′1 w̄n′2 w̄n′3 , and let l and l′ be the numbers
+of
+P the left and of the    right entries that are not in Λ∗ . We can permute the right entries, so
+                     1P ′
+    / ∗ w̄n R(w)n = 3
+   n∈Λ                    l p, where the last sum is over all relations. If we exchange the two triples
+of a relation, then p becomes p̄, and l and l′ are exchanged. Hence
+                                     X                 1 X ′
+(6.16)                           Im       w̄n R(w)n =         (l − l) p.
+                                                       6i
+                                          n∈Λ
+                                           / ∗
+
+There are no relations with l + l′ = 1, by (C1).      If l + l′ = 2, then l = l′ = 1 by (C3), and the
+coefficient in (6.16) is zero. So only relations with l + l′ ≥ 3 contribute, and |l′ − l| ≤ 3. There are
+20 ways to choose three positions for entries outside Λ∗ . We drop the condition for the squares and
+26                                   CURATED BY PAATA IVANISVILI
+
+use Young’s inequality, with two factors in ℓ2 and the others in ℓ1 . So the modulus of (6.16) is at
+most 21 · 20 ∥w∥31 ∥wout ∥1 ∥wout ∥22 . On [0, τ ′ ) it follows with (6.13) that
+                dΞ
+                      ≤ 20 ∥w∥31 ∥wout ∥1 Ξ + 2Ξ1/2 ∥e∥2 ≤ C J 13/4 W 1/2 ϱ3/4 + J 7 ϱ1/2 ϱ3 .
+                                                                                             
+                dτ
+Since t∗ ≤ J, we get Ξ ≤ 14 ϱ3 + C(J 17/4 W 1/2 ϱ3/4 + J 8 ϱ1/2 )ϱ3 ≤ 21 ϱ3 on [0, τ ′ ) if ϱ is small.
+Moreover Λ∗ has at most 8J + 2 ≤ 8.02J elements, and ∥v∥22 ≤ 6.01J by (6.11). So n∈Λ∗ |vn | ≤
+                                                                                                 P
+
+(8.02J · 6.01J)1/2 ≤ 7J and n∈Λ                                                                           ′
+                                  P
+                                       / ∗ |vn | ≤ ∥wout ∥1 + ∥Φ∥1 ≤ 1, hence ∥v∥1 ≤ 7.5J on [0, τ ). By
+              ′
+continuity τ = t∗ , and (6.15) holds on [0, t∗ ].
+   The modes in Λ∗ . Let win be the restriction of w to Λ∗ . For n ∈ Λ∗
+                            dwn
+(6.17)                    i     = R(win )n + ẽn ,        ẽn = en + R(w)n − R(win )n .
+                             dτ
+The difference R(w)n − R(win )n is a sum over relations with n′3 = n ∈ Λ∗ that contain an entry
+outside Λ∗ . By (C1) they contain at least two such entries. So the sum over n ∈ Λ∗ of the moduli
+of these differences is at most 10 ∥wout ∥21 ∥w∥31 . By (6.13) and (6.15)
+               X                                                   X
+                   |ẽn | ≤ ζ1 := C ϱ2 J 7 + J 7/2 W ϱ3/2 ,            |wn (0) − vn (0)| ≤ ζ0 := Cϱ4 J 5 .
+                                                            
+(6.18)
+            n∈Λ∗                                             n∈Λ∗
+
+If ϱ is small, then ζ0 + Jζ1 is much smaller than η 2 = c2∗ J −2 .
+                                                               So the restriction of w to Λ∗ is an
+approximate solution of the resonant system. We need a version of Proposition 8 for such functions.
+In the next lemma the time is denoted by t, as in Section 3.4.
+Lemma 15. If c∗ is small enough and J∗ is large enough, then there is an absolute constant
+                                                                                             J
+c2 ∈ (0, 1) with the following property. Let J ≥ J∗ be even, η = c∗ /J and t∗ = 240            , and let
+                                                                Λ     1
+Λ∗ , ν, κ, v(0) be as in Proposition 14. Let w : [0, t∗ ] → C be a C function, with w−n = κwn if
+                                                                   ∗
+
+ν = 2, such that
+                                               X                     X
+            iẇn = R(w)n + ẽn (n ∈ Λ∗ ),            |ẽn | ≤ ζ1 ,      |wn (0) − vn (0)| ≤ ζ0
+                                                n∈Λ∗                 n∈Λ∗
+
+with numbers ζ0 , ζ1 ≥ 0 for which ζ := ζ0 + Jζ1 ≤ c2 η 2 . Then the numbers zj = wMj satisfy at the
+time t∗
+                           J                               J
+                          X                               X              J 2
+                             |zj |2 − η 2 ≤ 10−3 η 2 ,       j |zj |2 ≥     η .
+                                                                        200
+                           j=0                             j=0
+
+Proof. We go through the proof of Proposition 8 for the function w instead of v, with q = 2, γ = 6,
+τ = 6t and wℓ = wfℓ , and we say what changes. C denotes absolute constants.
+   Conservation laws. Suppose that |wn | ≤ 2 for all n up to some time. By (3.6) the derivatives of
+the quantities (3.7), formed with w, contain only the terms with ẽn . So they are at most Cζ1 in
+modulus. At the time 0 these quantities differ from η 2 , 1, 1, 1 by at most Cζ0 . So they differ from
+these numbers by at most Cζ. This means that
+                              X
+                                  |zj |2 − η 2 ≤ Cζ,      0 ≤ Tr ≤ η 2 + Cζ,
+(6.19)                          j
+                   2
+             |wαr | − 1 + Tr ≤ Cζ,        |wβr |2 − 1 + Tr ≤ Cζ,        |wgr |2 − 1 − 2Tr ≤ Cζ.
+If c2 is small, then Cζ ≤ 10−3 η 2 and therefore |wn | < 2. By continuity (6.19) holds on [0, t∗ ]. This
+proves the first statement of the lemma. We also see that |Iℓ − 1| ≤ 3η 2 for Iℓ = |wℓ |2 , ℓ low.
+   Steps 1 to 3. The phases ϕℓ , the numbers Ψj and yj = e−iΨj zj are defined as before. (Now
+ϕℓ (0) need not be zero.) In (3.11) there are the additional terms e−iΨj ẽMj in the first equation and
+     −1/2
+−Iℓ     Re(e−iϕℓ ẽℓ ) in the second one. Steps 2 and 3 use only that |Iℓ − 1| ≤ Cη 2 and ∥y∥ ≤ Cη. So
+(3.14), (3.16) and (3.17) remain true, and in (3.13) there is the additional vector ẽy = (e−iΨj ẽMj )j
+with ∥ẽy ∥ ≤ ζ1 .
+                      GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                     27
+
+  Step 4. In (3.19) the differences |Iαj − Igj | and |Iβj − Igj | are now at most 3Tj + Cζ ≤ Cη 2 . The
+additional terms change ϕ̇αj + ϕ̇βj − 2ϕ̇gj by at most Cζ1 ≤ Cη 2 . So (3.18) remains true.
+  Step 5. In (3.20) there is the additional term 16 ẽy . It changes X ′ by at most 2J∥y∥ζ1 ≤ CJη ζ1 ,
+and G ′ and (|y0 |2 )′ by at most Cη ζ1 . Since Jζ1 ≤ c2 η 2 ,
+                          |X ′ − G| ≤ C(J 2 η 2 + J −2 + c2 ) η 2 ,
+                                  G ′ ≥ 2|y0 |2 − J8 m − C(Jη 2 + J −2 + c2 J −1 ) η 2 ,
+                       (|y0 |2 )′ ≥ −2|y0 ||y1 | − C(Jη 2 + J −2 + c2 ) η 2 .
+                                                      P
+  Step 6. At the time 0 we have |z0 − η| ≤ ζ0 and j≥1 |zj | ≤ ζ0 . Hence
+                          |y0 (0)|2 ≥ (1 − 2c2 ) η 2 ,   0 ≤ X (0) ≤ Jζ02 ≤ c2 η 2 ,
+                                         X
+                              |G(0)| ≤ 2    |zj (0)||zj−1 (0)| ≤ 4η ζ0 ≤ 4c2 η 2 .
+                                             j≥1
+
+Let ω = J 2 η 2 + J −1 + c2 ≤ c2∗ + J∗−1 + c2 . With this ω the estimates (a) to (d) of Step 6 change only
+by terms Cωη 2 , or CωJη 2 in (d). In each of these estimates there is some room. So if c∗ , J∗−1 and
+                                                                   R 1/2
+c2 are small enough, we get as before |X ′ | ≤ 3η 2 , m ≤ 10     2
+                                                             40 η , 0
+                                                                                      9 2
+                                                                         2|y0 |2 dτ ≥ 16 η , then G ≥ 12 η 2 for
+1        J                1 2                1                         J
+2 ≤ τ ≤ 40 and G ≥ − 8 η for 0 ≤ τ ≤ 2 , and at the time τ = 40 , that is t = t∗ ,
+                                  1 2 J      1   1 2              J 2
+                              X ≥   η      −     −    η − CωJη 2 ≥     η .
+                                  2     40 2       16              200
+Since χj ≤ j and |yj | = |zj |, this proves the lemma.                                                       □
+End of the proof of Proposition 14. If ϱ is small, then ζ0 + Jζ1 ≤ c2 η 2 in (6.18). So by (6.17) the
+restriction of w to Λ∗ satisfies the assumptions of Lemma 15. By (6.13) ∥w − v∥1 ≤ 10−3 η if ϱ is
+small. So at the time τ = t∗
+                                          X J         1/2
+                          (1 − 0.002) η ≤      |vMj |2      ≤ (1 + 0.002) η,
+                                                       j=0
+                        J
+                       X                 1/2        J 1/2                         J 1/2
+                              j |vMj |2          ≥              η − J 1/2 10−3 η ≥              η.
+                                                      200                             210
+                        j=0
+
+The time τ = t∗ is t = T , and |UMj (T )| = ϱ |vMj (t∗ )|. This proves (6.9).                                □
+6.5. Proof of Theorem 2. Let σ > 3, 0 < δ ≤ 1, A ≥ 1 and ν ∈ {1, 2}. In this proof C denotes
+constants that depend only on φ and σ.
+   The parameters. Let N be the smallest integer with N σ ≥ 2σ+1 A. Then N ≥ 3 and N ≤ CA1/σ .
+For an integer R ≥ 3 put
+                                            c∗               J
+                    J = 220 N R2 ,     η= ,        Θ = 1 + 2 = 1 + 220N.
+                                            J               R
+Then J is even and
+                             √
+                      3J  3 Θ 2σ
+                                    = 3c−2   3 σ σ −2σ
+                                        ∗ J 9 Θ R         ≤ C N σ+3 R6−2σ .
+                       η2    R
+Since σ > 3, we can choose R ≥ 3 with J ≥ J∗ and
+                              3√Θ 2σ                            σ+3
+(6.20)                    3J           ≤ η2     and     R ≤ C N 2(σ−3) .
+                                R
+Then
+                                                      σ+3           2σ          2
+(6.21)                              J ≤ C N 1+ σ−3 = C N σ−3 ≤ C A σ−3 .
+28                                    CURATED BY PAATA IVANISVILI
+
+Take M∗ and M0 , ar , br as in Proposition 13, and let W = 1.2 ΘM∗ . Since R2 ≤ J and Θ ≤ J, we
+have M∗ ≤ CJ 81 and W ≤ CJ 82 .
+   The norms. Let k ≥ 1 be an integer and 0 < ϱ ≤ ϱ∗ := c1 J −16 W −1 , let U and T be as in
+Proposition 14, and let u(t, x) = U (t, kx). (If φ(0) ̸= 0, then we multiply by e−iφ(0)t .) This is a
+solution of (1.1) for all times, u(0) is a trigonometric polynomial, and for ν = 2 it is even if κ = 1
+and odd if κ = −1. The elements m of Λ∗ are not zero, so 1 + k 2 m2 ≤ 2k 2 m2 . By (6.6) and (6.20),
+and since 1.012 ≤ 2,
+                                      3√Θ        2σ              
+                   2         σ 2σ 2
+            ∥u(0)∥H σ ≤ ν 2 k ϱ 3J             M∗      + M02σ η 2
+                                           R
+                      ≤ ν 2σ (1 + 2σ )(kM∗ )2σ ϱ2 η 2 ≤ (λk σ ϱ)2 ,   λ := (ν 22σ+1 )1/2 M∗σ η.
+Let S = j |UMj (T )|2 . By Jensen’s inequality for y 7→ y 2σ , (6.6) and (6.9)
+         P
+
+            J                                J
+            X                             1 X                       2σ                J ϱ2 η 2 2σ
+                   Mj2σ |UMj (T )|2 ≥ S             Mj |UMj (T )|2         ≥ S M∗2σ 1 +
+                                          S                                             210 R2 S
+             j=0                              j=0
+
+                                  ≥ 0.99 ϱ η M∗2σ (1 + N )2σ ,
+                                              2 2
+
+             J
+because 210·1.01 R2
+                    = 220N
+                      212.1 ≥ N . For ν = 2 the modes −Mj give the same contribution. So
+                                                        0.99
+       ∥u(T )∥2H σ ≥ ν k 2σ · 0.99 ϱ2 η 2 M∗2σ (1 + N )2σ =    (1 + N )2σ (λk σ ϱ)2 ≥ A2 (λk σ ϱ)2 .
+                                                      22σ+1
+   The time. Let k be the smallest integer k ≥ 1 with δ/(λk σ ) ≤ ϱ∗ , and let ϱ = δ/(λk σ ). Then
+λk σ ϱ = δ, so ∥u(0)∥H σ ≤ δ and ∥u(T )∥H σ ≥ Aδ. If k ≥ 2, then δ/(λ(k − 1)σ ) > ϱ∗ and therefore
+ϱ > 2−σ ϱ∗ . So
+        Jϱ−4
+               ≤ CJ max λ4 δ −4 , ϱ−4   ≤ C max J −3 M∗4σ δ −4 , J 65 W 4 ≤ C max J 324σ−3 δ −4 , J 393 .
+                                                                                                     
+  T =                              ∗
+       240 |µ|
+Since 324 σ > 972 and δ ≤ 1, we get T ≤ CJ 324σ δ −4 , and (6.21) gives T ≤ C A648σ/(σ−3) δ −4 . This
+proves Theorem 2.                                                                                  □
+
+                                  7. Remarks and open questions
+   The range 1 < σ ≤ 3. We do not know whether Theorem 1 is true for 1 < σ ≤ 3. The proofs use
+σ > 3 in (5.3) and (6.20). With J links and low modes of size 1/R, where J is at least of the order
+R2 , the low modes contribute JR−2σ to the square of the norm. This has to be small compared
+with η 2 ≤ J −2 . The bound for η in Proposition 8 keeps the change of the frequencies of the low
+modes small. Our construction seems to need a bound of this kind: in numerical solutions of the
+resonant system for q = 2 and J = 100, 200, 400 the left-hand side of (3.10) is about 2.8 times the
+right-hand side if η = 4/J, but less than 0.6 times if η = 16/J and less than 0.25 times if η = 32/J.
+We do not claim that σ = 3 is a natural limit.
+   Unbounded orbits. The theorems give growth by any finite factor, and the solution depends on
+the factor. We do not know whether (1.1) has a solution with lim supt→∞ ∥u(t)∥H σ = ∞. For the
+cubic equation on R × Td , d ≥ 2, such solutions exist [HPTV15]. For the defocusing cubic equation
+on T2 such a solution is announced in the recent preprint [Che26], which is not refereed and which
+we did not check. On the circle one knows such solutions for the Szegő equations in Section 1.2
+and for an equation with a constructed nonlocal term [Bou95, Corollary 1, p. 132].
+   Rates. We do not know the best exponent of A in Theorem 2, and we know nothing about the
+rate at which the norm of a single solution can grow. For q ≥ 3 our proof gives no bound for the
+time T in Theorem 1(i), because the denominator d comes from a generic choice in Lemma 7, and
+we do not control its size. We did not try to extend Section 6 to q ≥ 3. The numbers in the proofs
+are finite but enormous.
+                     GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                29
+
+   All data in a ball, and single solutions. By Corollary 3 a bound ∥u(t)∥H σ ≤ C ′ (1 + |t|)a with the
+same C ′ for all data in a ball of H σ is false if a < 1/γσ . For the cubic equation on T2 the theorem of
+Guardia and Kaloshin [GK15, Theorem 1] excludes in the same way a bound C ′ (1 + |t|)a ∥u(0)∥H σ
+with the same C ′ for all solutions, if a > 0 is small. On T2 Bourgain conjectured that for s > 1 the
+H s norm of a solution grows more slowly than every power of the time, see [GK15, Section 1]. This
+is a statement about one solution as t → ∞. Corollary 3 neither supports nor contradicts such a
+statement for the circle.
+   Special data. The theorems say nothing about typical data. For equations with a cubic term,
+generic small data of size ε keep their size for times of order ε−M with any M , if σ is large [BFG20];
+an earlier result is in [Bou00], see [BFG20, Section 1]. The proofs use the cubic term.
+   Equations with a cubic term. If φ′ (0) ̸= 0, then the cubic term changes the frequency of the
+mode n by −φ′ (0)|un |2 , up to a common term. For low modes of equal amplitude ϱ these changes
+cancel in the resonances (2.4), but the transport of the small amplitude ϱη changes the actions
+of the modes in a link by amounts of order ϱ2 η 2 . This detuning must be much smaller than the
+interaction, whose strength is at most of the order ϱ4 . For fixed η and small ϱ this is not the case,
+so our proof does not work. (For analytic and Gevrey norms η can be so small that a cubic term
+does no harm; see [SAD].)
+   Tori of higher dimension. As in [CKSTT10, Section 1] one can use solutions that depend on fewer
+variables. Let Γ ⊂ Rm be a lattice of rank m, let TΓ = Rm /Γ be the flat torus, whose frequencies
+form the dual lattice, and let γ ̸= 0 be a vector with γ · x ∈ 2πZ for all x ∈ Γ. If w solves
+iws + wyy = |γ|−2 φ(|w|2 )w on the circle, then u(t, x) = w(|γ|2 t, γ · x) solves iut + ∆u = φ(|u|2 )u
+on TΓ . The function |γ|−2 φ satisfies (1.2), too, and the H σ norms of u and w are equivalent, with
+constants that depend on γ and σ. So Theorem 1 holds on every flat torus, rational or irrational;
+the constants in part (ii) depend also on the torus. On the square torus T2 the theorem of Guardia,
+Haus and Procesi [GHP16, Theorem 1.4 and Remark 1.5] is stronger, since it covers all σ > 1.
+
+                                             Provenance
+   The proofs were generated using Grok Bot using Grok Build. The paper is unrefereed, and no
+human has checked the proofs.
+   Audits. The proof of Theorem 1 for q = 2 was found first, in a version with explicit constants
+and with other proofs in Sections 2 and 3. Two AI agents, which had no part in finding it, audited
+it independently of each other, with the task to refute it. A third AI agent audited the proof for
+all q in the same way. This is the proof that is printed here. The proof of Theorem 2 was audited
+by one of the first two agents. It was adapted afterwards to the present form of Sections 2 and 3;
+this concerns mainly Lemma 15. [To be completed: check of the adapted Section 6.] All verdicts
+are “valid with minor fixes”, and no error or gap was found in the proofs. The fixes concern credits
+and sentences outside the proofs, and they are made here. The audits concern texts from which
+this paper was written by another AI agent, which checked every step again.
+   Independent proofs. Two further AI agents found complete proofs of Theorem 1 for q = 2. One
+of them was given only the statement, and the other one the statement and a hint of one sentence.
+[To be completed: all q and Theorem 2 .]
+   Computations. For q = 2, 3, 4 and small J the statements (C1) and (C2) were tested by exact
+computation at random points, and the formula (3.5) numerically. In numerical solutions of the
+                                       1
+resonant system for q = 2 with η = 2J     the left-hand side of (3.10) is 4.0, 5.3, 6.0 and 6.4 times
+the right-hand side for J = 50, 100, 200 and 400. Lemma 10 was tested for all configurations with
+J ≤ 4, and (C3) at random points of the box in the proof of Proposition 13 with J ≤ 4. The proofs
+do not use these computations.
+   Sources. The papers in the list of references were read at the cited places, with the following
+exceptions. For [HPTV15] and [Kuk97] we read only the abstract, and for [Che26] only the abstract
+and the first pages. We did not see the papers [Bou96], [Bou00], [Bou04] and [Sta97]. We cite them
+30                                        CURATED BY PAATA IVANISVILI
+
+through [CKSTT10], [BFG20], [CKO12] and [GK15]. For papers on arXiv the numbers of theorems
+and sections are those of the arXiv version.
+
+                                                    References
+[BFG20] J. Bernier, E. Faou and B. Grébert, Rational normal forms and stability of small solutions to nonlinear
+    Schrödinger equations, Ann. PDE 6 (2020), no. 2, Paper No. 14; arXiv:1812.11414.
+[Bou94] J. Bourgain, Harmonic analysis and nonlinear partial differential equations, Proceedings of the International
+    Congress of Mathematicians, Vol. 1, 2 (Zürich, 1994), Birkhäuser, Basel, 1995, 31–44.
+[Bou95] J. Bourgain, Aspects of long time behaviour of solutions of nonlinear Hamiltonian evolution equations, Geom.
+    Funct. Anal. 5 (1995), no. 2, 105–140; preprint IHES/M/94/18.
+[Bou96] J. Bourgain, On the growth in time of higher Sobolev norms of smooth solutions of Hamiltonian PDE,
+    Internat. Math. Res. Notices 1996, no. 6, 277–304.
+[Bou00] J. Bourgain, On diffusion in high-dimensional Hamiltonian systems and PDE, J. Anal. Math. 80 (2000),
+    1–35.
+[Bou02] J. Bourgain, On the global Cauchy problem for the nonlinear Schrödinger equation, Proc. Natl. Acad. Sci.
+    USA 99 (2002), no. 24, 15262–15268.
+[Bou04] J. Bourgain, Remarks on stability and diffusion in high-dimensional Hamiltonian systems and partial differ-
+    ential equations, Ergodic Theory Dynam. Systems 24 (2004), no. 5, 1331–1357.
+[BPTV25] D. Berti, F. Planchon, N. Tzvetkov and N. Visciglia, New bounds on the high Sobolev norms of the 1D
+    NLS solutions, J. Differential Equations 430 (2025), 113202; arXiv:2407.17993.
+[CCT03] M. Christ, J. Colliander and T. Tao, Ill-posedness for nonlinear Schrödinger and wave equations, preprint
+    (2003), arXiv:math/0311048.
+[CG25] R. Carles and L. Gassot, Pathological set with loss of regularity for nonlinear Schrödinger equations, Ann.
+    Inst. H. Poincaré C Anal. Non Linéaire 42 (2025), no. 3, 715–753; arXiv:2304.10958.
+[Che26] X. Chen, A note on the sharp growth of Sobolev norms for the defocusing cubic NLS on the square torus,
+    preprint (2026), arXiv:2612.24938.
+[CK17] R. Carles and T. Kappeler, Norm-inflation with infinite loss of regularity for periodic NLS equations in
+    negative Sobolev spaces, Bull. Soc. Math. France 145 (2017), no. 4, 623–642; arXiv:1507.04218.
+[CKO12] J. Colliander, S. Kwon and T. Oh, A remark on normal forms and the “upside-down” I-method for periodic
+    NLS: growth of higher Sobolev norms, J. Anal. Math. 118 (2012), no. 1, 55–82; arXiv:1010.2501.
+[CKSTT10] J. Colliander, M. Keel, G. Staffilani, H. Takaoka and T. Tao, Transfer of energy to high frequencies in
+    the cubic defocusing nonlinear Schrödinger equation, Invent. Math. 181 (2010), no. 1, 39–113; arXiv:0808.1742.
+[GG10] P. Gérard and S. Grellier, The cubic Szegő equation, Ann. Sci. Éc. Norm. Supér. (4) 43 (2010), no. 5, 761–810;
+    arXiv:0906.4540.
+[GG12] P. Gérard and S. Grellier, Effective integrable dynamics for a certain nonlinear wave equation, Anal. PDE 5
+    (2012), no. 5, 1139–1155; arXiv:1110.5719.
+[GG17] P. Gérard and S. Grellier, The cubic Szegő equation and Hankel operators, Astérisque 389 (2017);
+    arXiv:1508.06814.
+[GHHMP23] M. Guardia, Z. Hani, E. Haus, A. Maspero and M. Procesi, Strong nonlinear instability and growth of
+    Sobolev norms near quasiperiodic finite gap tori for the 2D cubic NLS equation, J. Eur. Math. Soc. 25 (2023),
+    no. 4, 1497–1551; arXiv:1810.03694.
+[GHP16] M. Guardia, E. Haus and M. Procesi, Growth of Sobolev norms for the analytic NLS on T2 , Adv. Math.
+    301 (2016), 615–692; arXiv:1503.02468.
+[Giu21] F. Giuliani, Transfers of energy through fast diffusion channels in some resonant PDEs on the circle, Discrete
+    Contin. Dyn. Syst. 41 (2021), no. 11, 5057–5085; arXiv:2009.04228.
+[GK15] M. Guardia and V. Kaloshin, Growth of Sobolev norms in the cubic defocusing nonlinear Schrödinger equation,
+    J. Eur. Math. Soc. 17 (2015), no. 1, 71–149; arXiv:1205.5188.
+[GK17] M. Guardia and V. Kaloshin, Erratum to “Growth of Sobolev norms in the cubic defocusing nonlinear
+    Schrödinger equation”, J. Eur. Math. Soc. 19 (2017), no. 2, 601–602.
+[GT12] B. Grébert and L. Thomann, Resonant dynamics for the quintic nonlinear Schrödinger equation, Ann. Inst.
+    H. Poincaré C Anal. Non Linéaire 29 (2012), no. 3, 455–477; arXiv:1111.6827.
+[HP15] E. Haus and M. Procesi, Growth of Sobolev norms for the quintic NLS on T2 , Anal. PDE 8 (2015), no. 4,
+    883–922; arXiv:1405.1538.
+[HP17] E. Haus and M. Procesi, KAM for beating solutions of the quintic NLS, Comm. Math. Phys. 354 (2017),
+    no. 3, 1101–1132; arXiv:1609.01684.
+[HPTV15] Z. Hani, B. Pausader, N. Tzvetkov and N. Visciglia, Modified scattering for the cubic Schrödinger equation
+    on product spaces and applications, Forum Math. Pi 3 (2015), e4; arXiv:1311.2275.
+[HT13] E. Haus and L. Thomann, Dynamics on resonant clusters for the quintic non linear Schrödinger equation,
+    Dyn. Partial Differ. Equ. 10 (2013), no. 2, 157–169; arXiv:1210.7291.
+                        GROWTH OF HIGH SOBOLEV NORMS FOR NLS ON THE CIRCLE                                          31
+
+[Kis19] N. Kishimoto, A remark on norm inflation for nonlinear Schrödinger equations, Commun. Pure Appl. Anal.
+     18 (2019), no. 3, 1375–1402; arXiv:1806.10066.
+[KST17] T. Kappeler, B. Schaad and P. Topalov, Scattering-like phenomena of the periodic defocusing NLS equation,
+     Math. Res. Lett. 24 (2017), no. 3, 803–826; arXiv:1505.07394.
+[Kuk97] S. B. Kuksin, Oscillations in space-periodic nonlinear Schrödinger equations, Geom. Funct. Anal. 7 (1997),
+     no. 2, 338–363.
+[Kuk06] S. B. Kuksin, Hamiltonian PDEs, with an appendix by D. Bambusi, Handbook of dynamical systems,
+     Vol. 1B, Elsevier, Amsterdam, 2006, 1087–1133.
+[LMMT26] B. Langella, A. Maspero, F. Murgante and S. Terracina, Transfer of energy for pure-gravity water waves
+     with constant vorticity, preprint (2026), arXiv:2604.08343.
+[Mas22] A. Maspero, Growth of Sobolev norms in linear Schrödinger equations as a dispersive phenomenon, Adv.
+     Math. 411 (2022), 108800; arXiv:2101.09055.
+[MM26] A. Maspero and F. Murgante, One dimensional energy cascades in a fractional quasilinear NLS, Arch.
+     Ration. Mech. Anal. 250 (2026), no. 1, Paper No. 3; arXiv:2408.01097.
+[SAD] Small analytic data for the cubic-quintic nonlinear Schrödinger equation on the circle: most, but not all, are
+     stable for a long time, curated by P. Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+[Soh11] V. Sohinger, Bounds on the growth of high Sobolev norms of solutions to nonlinear Schrödinger equations on
+     S 1 , Differential Integral Equations 24 (2011), no. 7–8, 653–718; arXiv:1003.5705.
+[Sta97] G. Staffilani, On the growth of high Sobolev norms of solutions for KdV and Schrödinger equations, Duke
+     Math. J. 86 (1997), no. 1, 109–142.
+[Tak17] H. Takaoka, Energy transfer model for the derivative nonlinear Schrödinger equations on the torus, Discrete
+     Contin. Dyn. Syst. 37 (2017), no. 11, 5819–5841; arXiv:1603.01947.
+[Tak20] H. Takaoka, Energy transfer model and large periodic boundary value problem for the quintic nonlinear
+     Schrödinger equations, Discrete Contin. Dyn. Syst. 40 (2020), no. 11, 6371–6398; arXiv:1905.13680.
+[Thi19] J. Thirouin, Optimal bounds for the growth of Sobolev norms of solutions of a quadratic Szegő equation, Trans.
+     Amer. Math. Soc. 371 (2019), no. 5, 3673–3690; arXiv:1710.01512.
+[Xu14] H. Xu, Large-time blowup for a perturbation of the cubic Szegő equation, Anal. PDE 7 (2014), no. 3, 717–731;
+     arXiv:1307.5284.
+

@@ -1,0 +1,588 @@
+2a3
+> \usepackage{etoolbox}
+34a36
+> \newcommand{\gate}[1]{\textbf{[\,#1\,]}}
+36a39,42
+> \makeatletter
+> \AtBeginEnvironment{enumerate}{\@beginparpenalty=10000 }
+> \AtBeginEnvironment{itemize}{\@beginparpenalty=10000 }
+> \makeatother
+44c50
+< \keywords{Uniqueness set, free interpolation, Cauchy problem for the Laplace equation, disc algebra, Marcinkiewicz integral, porosity, Cantor set, Blaschke condition}
+---
+> \keywords{Uniqueness set, free interpolation, Cauchy problem for the Laplace equation, disc algebra, Marcinkiewicz integral, porosity, bi-Lipschitz map, Cantor set}
+47c53,55
+< Let $\Har$ be the space of real functions that are harmonic in the unit disc and $C^1$ up to the unit circle $\T$. A closed set $E\subset\T$ is in the class $U$ if every $u\in\Har$ with $u=D_nu=0$ on $E$ vanishes, and in the class $S_3$ if $u\mapsto D_nu|_E$ maps $\{u\in\Har:u|_E=0\}$ onto $C(E)$. Aleksandrov, Bourgain, Giesecke, Havin and Vymenets introduced these classes and wrote in 1995 that their structure ``remains rather unclear''. The question to describe $U$ and $S_3$ is open, and it stays open after this paper: we prove partial results on closed sets of length zero. Let $E_*$ be the set of all $x\in E$ for which the Marcinkiewicz integral $\int_\T\dist(\theta,E)\sin^{-2}((x-\theta)/2)\,d\theta$ is finite. (1)~If $E_*$ is finite, then $E\in S_3$, and hence $E\notin U$. (2)~Let the second derived set $E''$ be finite and consist of one-sided limit points. Then a Blaschke condition on $E_*$ implies $E\notin U$, and if $E''$ is a single point, geometric convergence of $E_*$ to this point implies $E\in S_3$. Both conditions are best possible for the family of all sets with given limit points, but they do not decide each single set. (3)~$E$ has only finitely many two-sided limit points if and only if every image of $E$ under a homeomorphism of $\T$ is in $S_3$, and if and only if no such image is in $U$. (4)~A symmetric Cantor set of length zero, for which step $j$ removes the middle parts of relative length $\eps_j$, is in $S_3$ if and only if $\sum_j\eps_j^2=\infty$; we also give a condition which implies that it is in $U$, but for $U$ some cases stay open. (5)~With an idea of Vymenets we get from a known criterion an explicit metric condition that is necessary for $E\in S_3$, and we deduce that $E\notin S_3$ if $E_*$ is uncountable. So for $S_3$ only the sets of length zero for which $E_*$ is countably infinite stay open. We also correct a proposition and two examples in the literature and say what remains true. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+---
+> Let $\Har$ be the space of real functions that are harmonic in the unit disc and $C^1$ up to the unit circle $\T$. A closed set $E\subset\T$ is in the class $U$ if every $u\in\Har$ with $u=D_nu=0$ on $E$ vanishes, and in the class $S_3$ if $u\mapsto D_nu|_E$ maps $\{u\in\Har:u|_E=0\}$ onto $C(E)$. Aleksandrov, Bourgain, Giesecke, Havin and Vymenets introduced these classes and wrote in 1995 that their structure ``remains rather unclear''. We characterize $S_3$ by a metric condition. The question to describe $U$ stays open; for $U$ we prove partial results on closed sets of length zero. For $x\in E$ let $f_x(\theta)=\dist(\theta,E)\sin^{-2}((x-\theta)/2)$. (1)~$E\in S_3$ if and only if $E$ has length zero and the numbers $\|f_x-f_y\|_{L^1(\T)}\in[0,\infty]$, $x\ne y$, are bounded below by a positive constant. The necessity of this condition is a special case of a known criterion. Equivalently, $E$ has length zero, and of any two points of $E$ at least one sees a fixed amount of gaps of $E$ within a distance comparable to the distance between the two points. So $S_3$ is invariant under bi-Lipschitz homeomorphisms of $\T$. (2)~Let $E$ have length zero, and let $E_*$ be the set of all $x\in E$ with $f_x\in L^1(\T)$. If $E_*$ is finite, then $E\in S_3$, and hence $E\notin U$. If $E_*$ is uncountable, then $E\notin S_3$. (3)~Let the second derived set $E''$ be finite and consist of one-sided limit points. Then a Blaschke condition on $E_*$ implies $E\notin U$, and if $E''$ is a single point, geometric convergence of $E_*$ to this point implies $E\in S_3$. Both conditions are best possible for the family of all sets with given limit points, but they do not decide each single set. (4)~$E$ has only finitely many two-sided limit points if and only if every image of $E$ under a homeomorphism of $\T$ is in $S_3$, and if and only if no such image is in $U$. (5)~Let $E$ be a symmetric Cantor set of length zero whose $j$-th step removes the middle part of relative length $\eps_j$. Then $E\in S_3$ if and only if $\sum_j\eps_j^2=\infty$.
+> We also give a condition which implies that $E\in U$, but for $U$ some cases stay open.
+> We also correct a proposition and two examples in the literature. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+67c75
+< \emph{The question is open, and this paper does not answer it.} We do not characterize $U$ or $S_3$. We prove partial results about \emph{null sets}, that is, closed sets of length zero.
+---
+> \emph{In this paper we characterize $S_3$ by a metric condition \textup{(}Theorem~\ref{thm:necessary} and Corollary~\ref{cor:geom}\textup{)}. We do not characterize $U$; for $U$ the question stays open.} In particular, the gap that is named in the quotation, between $m(E)=0$ and ``$E'$ is finite'', concerns $U$, and it is not closed here. For $U$ we prove partial results about \emph{null sets}, that is, closed sets of length zero.
+116c124
+< It was known that ``$E'_b$ is finite'' implies $E\in S_3$ and $E\notin U$. By Theorem~\ref{thm:top} no weaker topological condition does this; what remains is a question about metric properties of $E$. (In the other direction, every closed set $E$ without interior points has an image $h(E)\in S_3$: it is contained in a Cantor set, some homeomorphism of $\T$ maps this Cantor set onto a middle-thirds Cantor set, and each subset of the latter has positive porosity at all its points, so Theorem~\ref{thm:finite} applies.)
+---
+> It was known that ``$E'_b$ is finite'' implies $E\in S_3$ and $E\notin U$. By Theorem~\ref{thm:top} no weaker topological condition does this; what remains is a question about metric properties of $E$, which Theorem~\ref{thm:necessary} answers for $S_3$. (In the other direction, every closed set $E$ without interior points has an image $h(E)\in S_3$: it is contained in a Cantor set, some homeomorphism of $\T$ maps this Cantor set onto a middle-thirds Cantor set, and each subset of the latter has positive porosity at all its points, so Theorem~\ref{thm:finite} applies.)
+126c134,135
+< For example, (b) holds for $\eps_j=1/(2(j+1)\log(j+1))$, see Example~\ref{ex:U}; this is an explicit perfect null set in $U$. (Explicit countable sets in $U$ can be obtained from \cite{Vy95a}, see Section~\ref{sec:corr}.) The set $E$ is a Beurling--Carleson set if and only if $\sum_kP_k<\infty$ (Section~\ref{ss:BC}), and then $E\notin U$. If $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$, then $E\notin S_3$, but Theorem~\ref{thm:cantor} does not decide whether $E\in U$. An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$ and $\eta_k$ is comparable to $1/k$.
+---
+> For example, (b) holds for $\eps_j=1/(2(j+1)\log(j+1))$, see Example~\ref{ex:U}; this is an explicit perfect null set in $U$. (Explicit countable sets in $U$ can be obtained from \cite{Vy95a}, see Section~\ref{sec:corr}.) The set $E$ is a Beurling--Carleson set if and only if $\sum_kP_k<\infty$ (Section~\ref{ss:BC}), and then $E\notin U$ by Carleson's theorem (Section~\ref{ss:known}).
+> If $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$, then $E\notin S_3$, but Theorem~\ref{thm:cantor} does not decide whether $E\in U$. An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$ and $\eta_k$ is comparable to $1/k$.
+128c137
+< The last theorem is about $S_3$. For a null set $E$ and $x,y\in E_*$ let
+---
+> The next theorem characterizes $S_3$. For $x,y\in E$ with $x\ne y$ let
+130c139
+< D_E(x,y)=\int_\T\dist(\theta,E)\,\Big|\frac1{\sin^2((x-\theta)/2)}-\frac1{\sin^2((y-\theta)/2)}\Big|\,d\theta .
+---
+> D_E(x,y)=\int_\T\dist(\theta,E)\,\Big|\frac1{\sin^2((x-\theta)/2)}-\frac1{\sin^2((y-\theta)/2)}\Big|\,d\theta\in[0,\infty].
+132c141
+< This is the distance in $L^1(\T)$ of the integrands of $M_E(x)$ and $M_E(y)$. So $D_E(x,y)\le M_E(x)+M_E(y)<\infty$.
+---
+> If $E$ is a null set and $x,y\in E_*$, then this is the distance in $L^1(\T)$ of the integrands of $M_E(x)$ and $M_E(y)$, so $D_E(x,y)\le M_E(x)+M_E(y)<\infty$. If one of the two points is not in $E_*$, then $D_E(x,y)=\infty$ (see the beginning of Section~\ref{sec:necessary}).
+135c144
+< Let $E$ be a null set.
+---
+> Let $E\subset\T$ be closed and not empty.
+137,138c146,147
+< \item[(a)] If $E\in S_3$, then there is $c>0$ such that $D_E(x,y)\ge c$ for all $x,y\in E_*$ with $x\ne y$.
+< \item[(b)] If $E_*$ is uncountable, then $E\notin S_3$.
+---
+> \item[(a)] $E\in S_3$ if and only if $|E|=0$ and there is $c>0$ such that $D_E(x,y)\ge c$ for all $x,y\in E$ with $x\ne y$.
+> \item[(b)] If $|E|=0$ and $E_*$ is uncountable, then $E\notin S_3$.
+142c151,171
+< Theorems~\ref{thm:finite} and~\ref{thm:necessary} decide whether a null set $E$ is in $S_3$, except if $E_*$ is countably infinite. Then both cases occur: the sets in Examples~\ref{ex:lac} and~\ref{ex:neither} have a countably infinite $E_*$; the former is in $S_3$, and the latter is not. The condition in (a) is a special case of a known criterion, see Section~\ref{ss:new}; we do not know whether it is also sufficient for $E\in S_3$. For the Cantor sets in Theorem~\ref{thm:cantor}, $E_*$ is empty if $\sum_j\eps_j^2=\infty$ and uncountable if $\sum_j\eps_j^2<\infty$ (Section~\ref{ss:cantora} and Proposition~\ref{prop:cantorstar}).
+---
+> The necessity of the condition in (a) is a special case of a known criterion, see Section~\ref{ss:new}. If $E_*$ is finite, then only finitely many pairs matter in (a), and we get Theorem~\ref{thm:finite} again; but its proof in Section~\ref{sec:finite} is much shorter. If $E_*$ is countably infinite, then both cases occur: the sets in Examples~\ref{ex:lac} and~\ref{ex:neither} have a countably infinite $E_*$; the former is in $S_3$, and the latter is not. For the Cantor sets in Theorem~\ref{thm:cantor}, $E_*$ is empty if $\sum_j\eps_j^2=\infty$ and uncountable if $\sum_j\eps_j^2<\infty$ (Section~\ref{ss:cantora} and Proposition~\ref{prop:cantorstar}). Since no set is in both classes, (a) also gives a necessary condition for $U$: \emph{if a null set $E$ is in $U$, then the infimum of $D_E(x,y)$ over all $x,y\in E$ with $x\ne y$ is $0$.}
+> 
+> The condition in (a) can be expressed by the gaps near the two points. For $x\in E$ and $R>0$ let
+> \begin{equation}\label{eq:NE}
+> N_E(x,R)=\int_{\{\theta\in\T:|\theta-x|<R\}}\frac{\dist(\theta,E)}{|\theta-x|^2}\,d\theta\in[0,\infty].
+> \end{equation}
+> This number measures the gaps of $E$ that are seen from $x$ at distances less than $R$.
+> 
+> \begin{corollary}\label{cor:geom}
+> Let $E\ne\emptyset$ be a null set.
+> \begin{enumerate}
+> \item[(a)] $E\in S_3$ if and only if there are $A<\infty$ and $c>0$ such that
+> \begin{equation}\label{eq:geom}
+> N_E(x,A|x-y|)+N_E(y,A|x-y|)\ge c\qquad\text{for all }x,y\in E\text{ with }x\ne y.
+> \end{equation}
+> \item[(b)] If $E\in S_3$ and $\varphi$ is a bi-Lipschitz homeomorphism of $\T$ onto $\T$, then $\varphi(E)\in S_3$.
+> \end{enumerate}
+> \end{corollary}
+> 
+> So a null set is in $S_3$ if and only if of any two of its points at least one sees a fixed amount of gaps within a distance comparable to the distance between the two points. In (a) one may replace $N_E(x,R)$ by the sum of $\min(1,|\ell|/\dist(x,\ell))^2$ over all gaps $\ell$ of $E$ with $\dist(x,\ell)<R$, see Remark~\ref{rem:gaps}. By Theorem~\ref{thm:top}, part (b) is not true for all homeomorphisms $\varphi$. We do not know whether $U$ is invariant under bi-Lipschitz homeomorphisms.
+> 
+147a177,178
+> If $u$ is prescribed on $E$, too, then the answer was known: the closed sets $E$ for which $u\mapsto(u|_E,D_nu|_E)$ maps $\Har$ onto $C^1(E)\times C(E)$ are exactly the porous sets \cite[Theorem~1]{ABGHV95}. Here $C^1(E)$ is the space of the restrictions to $E$ of all real functions in $C^1(\T)$. The property that defines $S_3$ is called ``much more delicate'' in \cite[p.~532]{ABGHV95}.
+> 
+150c181
+< Carleson \cite{Ca52} proved that for a null set $E$ there is a function $G\ne0$ which is analytic in $\D$ and has a derivative $G'$ that is continuous on $\D\cup\T$, with $G=G'=0$ on $E$, if and only if $E$ is a Beurling--Carleson set. Then $u=\Ree G$ shows that $E\notin U$; this is noted in \cite[pp.~119--120]{Vy95a}. If in the definition of $U$ the class $C^1$ is replaced by $C^s$ with $1<s\le\infty$, then the uniqueness sets are exactly the closed sets that are not Beurling--Carleson sets \cite[p.~126]{Vy95b} (a set of positive length is not a Beurling--Carleson set). So the question is special for $s=1$.
+---
+> Carleson \cite{Ca52} proved that for a null set $E$ there is a function $G\ne0$ which is analytic in $\D$ and has a derivative $G'$ that is continuous on $\D\cup\T$, with $G=G'=0$ on $E$, if and only if $E$ is a Beurling--Carleson set. Then $u=\Ree G$ shows that a Beurling--Carleson set is not in $U$; this is noted in \cite[1.5.2, p.~540]{ABGHV95} and in \cite[pp.~119--120]{Vy95a}. If in the definition of $U$ the class $C^1$ is replaced by $C^s$ with $1<s\le\infty$, then the uniqueness sets are exactly the closed sets that are not Beurling--Carleson sets \cite[p.~126]{Vy95b} (a set of positive length is not a Beurling--Carleson set). So the question is special for $s=1$.
+156c187,189
+< As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor} and part (b) of Theorem~\ref{thm:necessary} are new. (We have not seen the thesis \cite{Vy94} of Vymenets, which is on the same subject.) Part (a) of Theorem~\ref{thm:necessary} is the case of two point masses of the known criterion for $S_3$ in terms of measures \cite[4.5 and 4.5.2]{ABGHV95}, \cite[Lemma~17]{Vy95a}; only its explicit form is new. The idea to compare two points of $E$ is taken from the proof of \cite[Lemma~18]{Vy95a}; there the two points are very close to each other, and the small gaps contribute uniformly little to both. Theorem~\ref{thm:necessary}(b), and the implication from $\sum_j\eps_j^2<\infty$ to $E\notin S_3$ in Theorem~\ref{thm:cantor}(a), can also be deduced from this lemma. See Remark~\ref{rem:L18} and Section~\ref{ss:cantornotS}. The scheme that leads from information on annihilating measures to $E\in S_3$ is that of \cite[4.5--4.7]{ABGHV95}, and the scheme of the construction in Theorem~\ref{thm:onesided}(c) is Bourgain's \cite[Section~5]{ABGHV95}. The completeness statement in Lemma~\ref{lem:akh} is an $L^1$ version of a theorem of Akhieser. Two consequences concern earlier work. First, the converse of the theorem of Vymenets quoted above is false: Example~\ref{ex:lac} is a countable closed set in $S_3$ with infinitely many points of porosity zero. (He writes: ``We do not know whether the converse is true'' \cite[p.~115; our translation]{Vy95a}.) Second, by Theorem~\ref{thm:onesided}(b) a proposition and two examples in \cite{Vy95a} are not correct as printed; Section~\ref{sec:corr} explains this and says what remains true. Bourgain's theorem is not affected.
+---
+> As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor}, the sufficiency of the condition in Theorem~\ref{thm:necessary}(a), Theorem~\ref{thm:necessary}(b),
+> and Corollary~\ref{cor:geom} are new.
+> (We have not seen the thesis \cite{Vy94} of Vymenets, which is on the same subject.) The necessity of the condition in Theorem~\ref{thm:necessary}(a) is the case of two point masses of the known criterion for $S_3$ in terms of measures \cite[4.5 and 4.5.2]{ABGHV95}, \cite[Lemma~17]{Vy95a}; only its explicit form is new. The sufficiency says that in this criterion it is enough to consider two point masses, see Remark~\ref{rem:pairs}. The idea to compare two points of $E$ is taken from the proof of \cite[Lemma~18]{Vy95a}; there the two points are very close to each other, and the small gaps contribute uniformly little to both. Theorem~\ref{thm:necessary}(b), and the implication from $\sum_j\eps_j^2<\infty$ to $E\notin S_3$ in Theorem~\ref{thm:cantor}(a), can also be deduced from this lemma. See Remark~\ref{rem:L18} and Section~\ref{ss:cantornotS}. The scheme that leads from information on annihilating measures to $E\in S_3$ is that of \cite[4.5--4.7]{ABGHV95}, and the scheme of the construction in Theorem~\ref{thm:onesided}(c) is Bourgain's \cite[Section~5]{ABGHV95}. The completeness statement in Lemma~\ref{lem:akh} is an $L^1$ version of a theorem of Akhieser. Two consequences concern earlier work. First, the converse of the theorem of Vymenets quoted above is false: Example~\ref{ex:lac} is a countable closed set in $S_3$ with infinitely many points of porosity zero. (He writes: ``We do not know whether the converse is true'' \cite[p.~115; our translation]{Vy95a}.) Second, by Theorem~\ref{thm:onesided}(b) a proposition and two examples in \cite{Vy95a} are not correct as printed; Section~\ref{sec:corr} explains this and says what remains true. Bourgain's theorem is not affected.
+158c191
+< The main question stays open: \emph{no characterization of $U$ or of $S_3$ is known.} For $S_3$ only the null sets with a countably infinite $E_*$ are left: sets of positive length are not in $S_3$ (Lemma~\ref{lem:positive}), and Theorems~\ref{thm:finite} and~\ref{thm:necessary}(b) decide the other null sets. For $U$ we have no such reduction. In particular we cannot decide in general whether $E\in U$ for
+---
+> For $U$ the question stays open: \emph{no characterization of $U$ is known.} A null set in $U$ is not in $S_3$, and it is not a Beurling--Carleson set. These are two explicit metric conditions (for $S_3$ by Theorem~\ref{thm:necessary}(a)), but together they are not sufficient for $E\in U$, see Example~\ref{ex:neither}. In particular we cannot decide in general whether $E\in U$ for
+163a197
+> For $S_3$ the proof of Theorem~\ref{thm:necessary}(a) gives no explicit bound for the norms of the interpolating functions, see Remark~\ref{rem:pairs}.
+174a209,210
+> For the converse in Theorem~\ref{thm:necessary}(a) we have to bound $\|\lambda\|$ by $C\|r^*\lambda\|$ for all measures $\lambda$ on $E_*$. If $\|r^*\lambda\|$ is small, then by duality $\lambda$ can be changed by a small measure such that the new measure $\sigma$ is almost invisible in the gaps: the field $\int\sin^{-2}((x-\theta)/2)\,d\sigma(x)$ is nearly $0$ there, in a weak sense. Since the integrands of $M_E(x)$ are uniformly separated, this field would be large if there were no cancellation. So we have to exclude that the contributions of different parts of $\sigma$ cancel each other in most of the gaps. Masses far from an arc $W$ in a gap can only cancel each other there if $\sigma$ changes its sign in the chain of the dyadic arcs that contain $W$, and the total effect of this is bounded by a small multiple of the variation of $\sigma$. Masses near $W$ cannot cancel each other on the whole arc $W$, by compactness and unique continuation. A more precise outline is given at the beginning of Section~\ref{sec:suff}. Corollary~\ref{cor:geom} follows by an elementary comparison of $D_E(x,y)$ with $N_E$.
+> 
+389c425
+< \section{Proof of Theorem~\ref{thm:finite}}
+---
+> \section{Proof of Theorem~\ref{thm:finite}}\label{sec:finite}
+639a676,677
+> 
+> Now let $\zeta_j=\exp(-1/d_j)$ for $j\ge1$ instead. As before, $E\notin U\cup S_3$. Every gap $\ell\subset(b_{j+1},b_j)$ has length at most $\zeta_j$, so these gaps contribute at least $d_j\log(1/\zeta_j)=1$ to the sum $\sum_\ell|\ell|\log(1/|\ell|)$, and $E$ is not a Beurling--Carleson set. So a null set that is neither in $S_3$ nor a Beurling--Carleson set need not be in $U$.
+753c791,793
+< \section{A necessary condition for \texorpdfstring{$S_3$}{S3}}\label{sec:necessary}
+---
+> \section{Proof of Theorem~\ref{thm:necessary}: necessity}\label{sec:necessary}
+> 
+> \subsection{Pairs of points}
+755c795
+< \subsection{Proof of Theorem~\ref{thm:necessary}}
+---
+> For $x\in E$ let $f_x(\theta)=\dist(\theta,E)\sin^{-2}((x-\theta)/2)$. Let $E$ be a null set. Then $x\in E_*$ if and only if $f_x\in L^1(\T)$, and $D_E(x,y)=\|f_x-f_y\|_{L^1(\T)}$ for $x,y\in E_*$ with $x\ne y$. We have $D_E(x,y)>0$ for all $x\ne y$ in $E$, because the kernels $\sin^{-2}((x-\theta)/2)$ and $\sin^{-2}((y-\theta)/2)$ are equal for only two values of $\theta$, the midpoints of the two arcs between $x$ and $y$.
+757c797
+< For a null set $E$ and $x\in E$ let $f_x(\theta)=\dist(\theta,E)\sin^{-2}((x-\theta)/2)$. Then $x\in E_*$ if and only if $f_x\in L^1(\T)$, and $D_E(x,y)=\|f_x-f_y\|_{L^1(\T)}$ for $x,y\in E_*$.
+---
+> \emph{If $x\in E\setminus E_*$, then $D_E(x,y)=\infty$ for all $y\in E$ with $y\ne x$.} Indeed, let $r=|x-y|/2$. The function $f_x$ is bounded on $\{|\theta-x|\ge r\}$, so its integral over $\{|\theta-x|<r\}$ is infinite. On this set $|\theta-y|\ge r$, so $f_y$ is bounded there. Hence the condition in Theorem~\ref{thm:necessary}(a) is a condition on the pairs of points of $E_*$.
+778,779c818,819
+< \begin{proof}[Proof of Theorem~\ref{thm:necessary}]
+< (a) Let $E\in S_3$. By the open mapping theorem there is $C$ such that every $h\in C(E)$ with $|h|\le1$ is $\Ree\Phi|_E$ for some $\Phi\in\J_E$ with $\|\Phi\|\le C$. For $x,y\in E_*$ with $x\ne y$ take $h$ with $h(x)=1$ and $h(y)=-1$. Then $2\le CD_E(x,y)/4\pi$ by Lemma~\ref{lem:two}. So (a) holds with $c=8\pi/C$.
+---
+> \begin{proof}[Proof of the necessity in Theorem~\ref{thm:necessary}(a), and of \textup{(b)}]
+> (a) Let $E\in S_3$. Then $|E|=0$ by Lemma~\ref{lem:positive}. By the open mapping theorem there is $C$ such that every $h\in C(E)$ with $|h|\le1$ is $\Ree\Phi|_E$ for some $\Phi\in\J_E$ with $\|\Phi\|\le C$. For $x,y\in E_*$ with $x\ne y$ take $h$ with $h(x)=1$ and $h(y)=-1$. Then $2\le CD_E(x,y)/4\pi$ by Lemma~\ref{lem:two}. So the condition in (a) holds with $c=8\pi/C$. That it is sufficient is proved in Section~\ref{sec:suff}.
+781c821
+< (b) Let $E\in S_3$, and let $c$ be the constant in (a). The open balls in $L^1(\T)$ with radius $c/2$ and centres $f_x$, $x\in E_*$, are pairwise disjoint. Since $L^1(\T)$ is separable, there are at most countably many of them. So $E_*$ is countable.
+---
+> (b) Let $|E|=0$ and $E\in S_3$, and let $c$ be the constant in (a). The open balls in $L^1(\T)$ with radius $c/2$ and centres $f_x$, $x\in E_*$, are pairwise disjoint. Since $L^1(\T)$ is separable, there are at most countably many of them. So $E_*$ is countable.
+783a824,827
+> \begin{remark}\label{rem:length}
+> In Theorem~\ref{thm:necessary}(a) the condition $|E|=0$ could be omitted, because it follows from the condition on $D_E$. Indeed, let $|E|>0$. By \eqref{eq:elem} we have $\int_E\sin^{-2}((x-\theta)/2)\,dx\le2\pi^2/\dist(\theta,E)$ for $\theta\in\T\setminus E$, so $\int_E\int_\T f_x\,d\theta\,dx\le4\pi^3$. Hence $f_x\in L^1(\T)$ for almost all $x\in E$, and, as in the proof of (b), the distances $D_E(x,y)$ of these uncountably many functions are not bounded below by a positive constant.
+> \end{remark}
+> 
+785c829
+< Theorem~\ref{thm:necessary}(a) is a special case of a known condition. Let $\mu$, $\nu$ be real measures on $\T$ with $\int_\T\Ree\Phi\,d\mu+\int_\T\Imm\Phi\,d\nu=0$ for all $\Phi\in\J_E$, let $\mu_s$ be the singular part of $\mu$, and let $\mu_a$, $\nu_a$ be the absolutely continuous parts. If $E\in S_3$, then $\|\mu_s\|\le\gamma(\|\mu_a\|+\|\nu_a\|)$ with a constant $\gamma$ that depends only on $E$ \cite[4.5.2]{ABGHV95}, \cite[Lemma~17, p.~116]{Vy95a}. By the proof of Lemma~\ref{lem:two} we can take $\mu=\delta_x-\delta_y$ and $d\nu=(k-p)\,d\theta/2\pi$, where $k=\kappa_x-\kappa_y$ and $p$ is constant on each gap, with the value of $k$ at the midpoint (compare \cite[Lemma~19, p.~122]{Vy95a}). As $\|\nu\|\le D_E(x,y)/4\pi$, this gives (a).
+---
+> The necessity in Theorem~\ref{thm:necessary}(a) is a special case of a known criterion. Let $E$ be a null set. Let $\mu$, $\nu$ be real measures on $\T$ with $\int_\T\Ree\Phi\,d\mu+\int_\T\Imm\Phi\,d\nu=0$ for all $\Phi\in\J_E$, let $\mu_s$ be the singular part of $\mu$, and let $\mu_a$, $\nu_a$ be the absolutely continuous parts. Then $E\in S_3$ if and only if $\|\mu_s\|\le\gamma(\|\mu_a\|+\|\nu_a\|)$ for all such $\mu$ and $\nu$, with a constant $\gamma$ that depends only on $E$ \cite[4.5 and 4.5.2]{ABGHV95}; for the necessity see also \cite[Lemma~17, p.~116]{Vy95a}. By the proof of Lemma~\ref{lem:two} we can take $\mu=\delta_x-\delta_y$ and $d\nu=(k-p)\,d\theta/2\pi$, where $k=\kappa_x-\kappa_y$ and $p$ is constant on each gap, with the value of $k$ at the midpoint (compare \cite[Lemma~19, p.~122]{Vy95a}). As $\|\nu\|\le D_E(x,y)/4\pi$, this gives the necessity in (a).
+791c835
+< There are sets to which Theorem~\ref{thm:necessary}(a) applies, but not the lemma. Let $E$ be a set as in Section~\ref{ss:notS}. Then $E_*=\{b_k:k\ge1\}$, and $F_{b_k}^E\to\infty$ as $k\to\infty$ on the gap $(c,2\pi)$, because $0$ is an end point of this gap. But $D_E(b,b^*)\to0$ for the pairs $b,b^*$ in Section~\ref{ss:notS}. Indeed, the integrals of $f_b$ and $f_{b^*}$ over $G_1$ tend to $0$ by \eqref{eq:zeta2}, and on $G_2$ we have $\dist(\theta,E)\le\tau(\theta)$, so $|f_b-f_{b^*}|\le\pi^3d/\tau^2$ and $\int_{G_2}|f_b-f_{b^*}|\,d\theta\le2\pi^3/i$.
+---
+> There are sets for which Theorem~\ref{thm:necessary}(a) gives $E\notin S_3$, but the lemma does not. Let $E$ be a set as in Section~\ref{ss:notS}. Then $E_*=\{b_k:k\ge1\}$, and $F_{b_k}^E\to\infty$ as $k\to\infty$ on the gap $(c,2\pi)$, because $0$ is an end point of this gap. But $D_E(b,b^*)\to0$ for the pairs $b,b^*$ in Section~\ref{ss:notS}. Indeed, the integrals of $f_b$ and $f_{b^*}$ over $G_1$ tend to $0$ by \eqref{eq:zeta2}, and on $G_2$ we have $\dist(\theta,E)\le\tau(\theta)$, so $|f_b-f_{b^*}|\le\pi^3d/\tau^2$ and $\int_{G_2}|f_b-f_{b^*}|\,d\theta\le2\pi^3/i$.
+820a865,1289
+> 
+> \section{Proof of Theorem~\ref{thm:necessary}(a): sufficiency}\label{sec:suff}
+> 
+> In this section we complete the proof of Theorem~\ref{thm:necessary}. Let $E$ be a null set with
+> \[
+> \Delta:=\inf\{D_E(x,y):x,y\in E,\ x\ne y\}>0\qquad(\inf\emptyset=\infty).
+> \]
+> We show that $E\in S_3$. If $E_*=\emptyset$, this is a case of Theorem~\ref{thm:finite}. So from now on let $E_*\ne\emptyset$.
+> 
+> \emph{Conventions.} $C$ and $c$ are positive absolute constants that may change from line to line, and $C(A,\dots)$ depends only on the parameters shown. We write $s\asymp t$ if $cs\le t\le Cs$. For a measure $\tau$ let $|\tau|$ be its variation and $\|\tau\|=|\tau|(\T)$. For real $t$ let $t^\pm=\max(\pm t,0)$.
+> 
+> \emph{Outline.} If $\|r^*\lambda\|$ is small for a measure $\lambda$ on $E_*$, then by duality there are small measures $\mu,\nu$ such that $\sigma=\lambda-\mu$ is almost invisible on every Whitney arc $W$: the integral $\int\Ree\Phi_v\,d\sigma$ is equal to $\int v'\,d\nu$ if $\supp v\subset W$. Let $V(W)$ be the size that the ``field'' of $\sigma$ would have on $W$ without any cancellation. On the one hand, $\Delta>0$ implies that $\sum_W|W|^2V(W)$ is at least a constant times $\|\lambda\|-\|\mu\|$ (Lemma~\ref{lem:lowerX}). On the other hand, $\sum_W|W|^2V(W)\le t\|\sigma\|+C(t)(\|\mu\|+\|\nu\|)$ for every $t>0$. For this we have to exclude that the contributions of different parts of $\sigma$ to the field cancel each other on many arcs. If only masses take part that are far from $W$, then $\sigma$ changes its sign in the chain of dyadic arcs that contain $W$, and this is paid by the variation of $\sigma$ (Lemma~\ref{lem:light}). If near masses take part, then the field cannot be small on the whole arc $W$, by compactness and unique continuation (Lemma~\ref{lem:compact}).
+> 
+> \subsection{Reduction and duality}\label{ss:dual}
+> 
+> Let $f_x$ be as in Section~\ref{sec:necessary}. The functions $f_x$, $x\in E_*$, have mutual distances at least $\Delta$ in the separable space $L^1(\T)$, so $E_*$ is countable. By Corollary~\ref{cor:only} and approximation in norm it is enough to find $\gamma<\infty$ such that
+> \begin{equation}\label{eq:goal}
+> \|\lambda\|\le\gamma\,\|r^*\lambda\|
+> \end{equation}
+> for all real measures $\lambda\ne0$ with a finite support $B\subset E_*$. Fix such a $\lambda$. For $\Phi\in\J_E$ we have $|\int_E\Ree\Phi\,d\lambda|\le\|r^*\lambda\|\,\|\Phi\|\le\sqrt2\,\|r^*\lambda\|\max(\max_\T|\Ree\Phi|,\max_\T|\Imm\Phi|)$. By the Hahn--Banach theorem there are real measures $\mu,\nu$ on $\T$ with
+> \begin{equation}\label{eq:hb}
+> \int_E\Ree\Phi\,d\lambda=\int_\T\Ree\Phi\,d\mu+\int_\T\Imm\Phi\,d\nu\quad(\Phi\in\J_E),\qquad\|\mu\|+\|\nu\|\le\sqrt2\,\|r^*\lambda\|.
+> \end{equation}
+> If $\|\mu\|>\|\lambda\|$, then \eqref{eq:goal} holds with $\gamma=\sqrt2$. So let $\|\mu\|\le\|\lambda\|$, and let
+> \[
+> \sigma=\lambda-\mu,\qquad\|\sigma\|\le2\|\lambda\|.
+> \]
+> For real $v\in C^\infty(\T)$ let $R_v=-\widetilde{(v')}$. If $\supp v\cap E=\emptyset$, then $\Phi_v\in\J_E$, $\Ree\Phi_v=R_v$ and $\Imm\Phi_v=v'$ on $\T$ by Lemma~\ref{lem:reform}(c), so
+> \begin{equation}\label{eq:inv}
+> \int_\T R_v\,d\sigma=\int_\T v'\,d\nu .
+> \end{equation}
+> 
+> \subsection{Whitney arcs and kernels}\label{ss:kernels}
+> 
+> Let $\kappa_x'=\partial_\theta\kappa_x$, so $f_x=2\dist(\cdot,E)\kappa_x'$. For $x\in\T$ let
+> \[
+> h(x)=\int_\T\dist(\theta,E)\big(\kappa_x'(\theta)-\tfrac12\big)\,d\theta=\frac12\int_\T\dist(\theta,E)\cot^2((x-\theta)/2)\,d\theta\in(0,\infty].
+> \]
+> By Fatou's lemma $h$ is lower semicontinuous, and $h<\infty$ on $E_*$. So $m_E:=\min_\T h\in(0,\infty)$. Let
+> \[
+> \delta=\min(\Delta/8,\,m_E/4).
+> \]
+> As $B$ is finite and $f_b\in L^1(\T)$ for $b\in B$, there is a finite family $\mathcal F\subset\Wh(E)$ such that with $G=\bigcup_{W\in\mathcal F}W$
+> \begin{equation}\label{eq:G}
+> \frac12\int_G|f_b-f_{b'}|\,d\theta\ge2\delta\quad(b,b'\in B,\ b\ne b'),\qquad\int_G\dist(\theta,E)\big(\kappa_b'(\theta)-\tfrac12\big)\,d\theta\ge2\delta\quad(b\in B).
+> \end{equation}
+> The constants below do not depend on $\mathcal F$ and $B$. For $\theta\in W\in\Wh(E)$ we have $|W|\le\dist(\theta,E)\le2|W|$. Let $\theta_W$ be the centre of $W$ and $c_Q$ the centre of an arc $Q$ (we regard $\T$ as an arc of length $2\pi$; its centre $c_\T$ is chosen below). Let
+> \[
+> d_W(x)=|W|+|x-\theta_W|,\qquad d(Q,W)=|W|+|Q|+|c_Q-\theta_W|,\qquad m(Q)=|Q|\sum_{W\in\mathcal F}|W|^2d(Q,W)^{-3}.
+> \]
+> For $\theta\in W$ we have $d(Q,W)\ge|Q|+|\theta-c_Q|$. As $|W|\le d(Q,W)$, it follows that
+> \begin{equation}\label{eq:mQ}
+> m(Q)\le|Q|\sum_{W\in\mathcal F}|W|\,d(Q,W)^{-2}\le|Q|\int_\T(|Q|+|\theta-c_Q|)^{-2}\,d\theta\le2 .
+> \end{equation}
+> 
+> \begin{lemma}\label{lem:kW}
+> For each $W\in\mathcal F$ there is a continuous function $k_W:\T\to(0,\infty)$ such that
+> \begin{enumerate}
+> \item[(a)] $k_W(x)\asymp d_W(x)^{-2}$ for $x\in\T$;
+> \item[(b)] if $I$ is an arc, $|I|\le\pi$, and $d_W\ge t>0$ on $I$, then $|k_W(x)-k_W(y)|\le Ct^{-3}|I|$ for $x,y\in I$;
+> \item[(c)] $|W|^2\,|\int_\T k_W\,d\sigma|\le C(|\nu|(W)+|\mu|(W))$.
+> \end{enumerate}
+> \end{lemma}
+> 
+> \begin{proof}
+> We have $\rho(x,W)\le d_W(x)\le\frac32\rho(x,W)$. Let $v_W$ and $R_W=R_{v_W}$ be as in Lemma~\ref{lem:test}. By this lemma, its proof and \eqref{eq:parts}, $R_W\asymp|W|^2d_W^{-2}$ and $|R_W'|\le C|W|^2d_W^{-3}$ on $\T\setminus W$. Let $k_W=|W|^{-2}R_W$ on $\T\setminus W$, and let $k_W$ be affine on $\cl W$. As $|W|\le d_W\le\frac32|W|$ on $\cl W$, we get (a) and $|k_W'|\le Cd_W^{-3}$ except at the end points of $W$, and hence (b). By \eqref{eq:inv} $|\int R_W\,d\sigma|=|\int v_W'\,d\nu|\le A_1|\nu|(W)$. The measure $\lambda$ is carried by $E$, so $|\sigma|(W)=|\mu|(W)$. On $W$ we have $|R_W|\le A_1$ and $|W|^2k_W\le C$. So
+> \[
+> \Big||W|^2\int_\T k_W\,d\sigma-\int_\T R_W\,d\sigma\Big|=\Big|\int_W(|W|^2k_W-R_W)\,d\sigma\Big|\le C|\mu|(W),
+> \]
+> and (c) follows.
+> \end{proof}
+> 
+> \subsection{Dyadic arcs}\label{ss:dyadic}
+> 
+> For $\omega\in[0,2\pi)$ and $j\ge0$ let $\mathcal Q_j=\mathcal Q_j(\omega)$ be the set of the $2^j$ arcs $[\omega+2\pi k2^{-j},\omega+2\pi(k+1)2^{-j})$, $0\le k<2^j$, and $\mathcal Q=\bigcup_j\mathcal Q_j$. So $\mathcal Q_0=\{\T\}$, and we take $c_\T=\omega+\pi$. The letters $Q,Q',Q^*,R,R'$ denote elements of $\mathcal Q$. For $Q\in\mathcal Q_j$ let $\operatorname{gen}(Q)=j$. For $i\le\operatorname{gen}(Q)$ let $Q^{(i)}\supset Q$ be the arc of generation $\operatorname{gen}(Q)-i$ that contains $Q$, and let $Q^{(i)}=\T$ for $i>\operatorname{gen}(Q)$. Let
+> \[
+> X=\sum_{Q\in\mathcal Q}m(Q)\,|\sigma(Q)| .
+> \]
+> This is finite, because $m(Q)\le|Q|\sum_{W\in\mathcal F}|W|^{-1}$. For $i\ge1$ let
+> \[
+> \operatorname{Ca}_i(Q^*)=\sum_{Q\subset Q^*,\ \operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i}|\sigma(Q)|\;-\;|\sigma(Q^*)|\ \ge0 .
+> \]
+> 
+> \begin{lemma}\label{lem:tele}
+> For $i\ge1$ we have $\sum_{Q^*}\operatorname{Ca}_i(Q^*)\le i\|\sigma\|$ and $\sum_{\operatorname{gen}(Q)\ge i}m(Q^{(i)})|\sigma(Q)|\le X+2i\|\sigma\|$.
+> \end{lemma}
+> 
+> \begin{proof}
+> Let $S_j=\sum_{Q\in\mathcal Q_j}|\sigma(Q)|\le\|\sigma\|$. The sum of $\operatorname{Ca}_i(Q^*)$ over $\operatorname{gen}(Q^*)\le n$ is $\sum_{j\le n}(S_{j+i}-S_j)\le\sum_{n<j\le n+i}S_j\le i\|\sigma\|$. The second sum is $\sum_{Q^*}m(Q^*)(|\sigma(Q^*)|+\operatorname{Ca}_i(Q^*))$. Use \eqref{eq:mQ}.
+> \end{proof}
+> 
+> \begin{lemma}\label{lem:rep}
+> For every $\omega$ and $W\in\mathcal F$ there are numbers $a_Q(W)\asymp|Q|\,d(Q,W)^{-3}$, $Q\in\mathcal Q$, with $k_W(x)=\sum_{Q\ni x}a_Q(W)$ for all $x\in\T$. Hence $\int_\T k_W\,d\sigma=\sum_Qa_Q(W)\sigma(Q)$.
+> \end{lemma}
+> 
+> \begin{proof}
+> Let $q_Q=|Q|\,d(Q,W)^{-3}$. If $x\in Q$, then $|x-c_Q|\le|Q|/2$, so $d(Q,W)\ge\max(|Q|,d_W(x))$ and $q_Q\le\min(|Q|\,d_W(x)^{-3},|Q|^{-2})$. Therefore $\sum_{Q\ni x}q_Q\le Cd_W(x)^{-2}$, and there is an absolute constant $c_1>0$ such that
+> \[
+> f(x):=k_W(x)-c_1\sum_{Q\ni x}q_Q\ge\tfrac12k_W(x)>0 .
+> \]
+> Let $\iota_Q=\inf_Qf$, $a_\T=c_1q_\T+\iota_\T$ and $a_Q=c_1q_Q+(\iota_Q-\iota_{Q^{(1)}})$ for $Q\ne\T$. Since $\iota_Q\ge\iota_{Q^{(1)}}\ge0$, we have $a_Q\ge c_1q_Q$. For the upper bound suppose first that $d(Q,W)\le8|Q|$. As $Q$ contains a point $x$ with $|x-\theta_W|\ge|Q|/4$, we have $\iota_Q\le k_W(x)\le C|Q|^{-2}\le Cq_Q$. Now let $d:=d(Q,W)>8|Q|$. Since $d(\T,W)<4\pi$, we have $Q\ne\T$, and $|Q|<d/8<\pi/2$. For $x\in Q^{(1)}$ we have $|x-c_Q|\le\frac32|Q|$, so $d\le d_W(x)+\frac52|Q|$ and $d_W(x)\ge d/2$. By Lemma~\ref{lem:kW}(b) the oscillation of $k_W$ on $Q^{(1)}$ is at most $Cq_Q$. The arcs $Q'\supset Q^{(1)}$ contribute the same number to $\sum_{Q'\ni x}q_{Q'}$ for all $x\in Q^{(1)}$, and the smaller arcs contribute at most $\sum_{l\ge0}2^{-l}|Q|(d/2)^{-3}=16q_Q$. So the oscillation of $f$ on $Q^{(1)}$ is at most $Cq_Q$, and $\iota_Q-\iota_{Q^{(1)}}\le Cq_Q$.
+> 
+> Let $x\in Q_n\in\mathcal Q_n$ for $n\ge0$. Then $\sum_{j\le n}a_{Q_j}=c_1\sum_{j\le n}q_{Q_j}+\iota_{Q_n}$. For large $n$ the second case applies to $Q_n$, so $|\iota_{Q_n}-f(x)|\le Cq_{Q_n}\to0$. In the limit $\sum_{Q\ni x}a_Q=k_W(x)$. The last statement follows by Fubini's theorem, since $\sum_Qa_Q|\sigma|(Q)=\int k_W\,d|\sigma|<\infty$.
+> \end{proof}
+> 
+> For $W\in\mathcal F$ let $V(W)=\sum_Qa_Q(W)|\sigma(Q)|$. By Lemma~\ref{lem:rep}
+> \begin{equation}\label{eq:VX}
+> cX\le\sum_{W\in\mathcal F}|W|^2V(W)\le CX .
+> \end{equation}
+> 
+> \begin{lemma}\label{lem:lowerX}
+> For every $\omega$ we have $\|\lambda\|\le\|\mu\|+C\delta^{-1}X$.
+> \end{lemma}
+> 
+> \begin{proof}
+> Let $\varkappa(t)=\frac12\sin^{-2}(t/2)$ for $0<t\le\pi$. This function is decreasing, $\varkappa(\pi)=\frac12$, and $|\varkappa'(t)|\le Ct^{-3}$. For $\theta\in G$ let $t_Q(\theta)=\max(|c_Q-\theta|,\dist(\theta,E),\min(|Q|,\pi))$ and
+> \[
+> K_Q(\theta)=\dist(\theta,E)\,\varkappa(t_Q(\theta)),\qquad K_x(\theta)=\dist(\theta,E)\,\varkappa\big(\max(|x-\theta|,\dist(\theta,E))\big)\quad(x\in\T).
+> \]
+> These functions are in $L^1(G)$, whose norm is denoted by $\|\cdot\|$. For $b\in B$ we have $|b-\theta|\ge\dist(\theta,E)$, so $K_b=\frac12f_b$ on $G$. Moreover $t_\T=\pi$ and $K_\T=\frac12\dist(\cdot,E)$. By \eqref{eq:G} the distance between two different points $K_b,K_{b'}$, and between $K_b$ and $K_\T$, is at least $2\delta$. For $u\in L^1(G)$ let
+> \[
+> \mathcal U(u)=\sum_{b\in B}\sgn(\lambda(\{b\}))\,\big(1-\|u-K_b\|/\delta\big)^+ .
+> \]
+> At most one term is not $0$. So $|\mathcal U|\le1$, $\mathcal U(K_b)=\sgn\lambda(\{b\})$, $\mathcal U(K_\T)=0$. Also $\mathcal U$ is Lipschitz with constant $1/\delta$. This is clear for two points in the same ball $\{\|u-K_b\|<\delta\}$, or if one of them is in no such ball. For $u,u'$ in the balls around $K_b$ and $K_{b'}$, $b\ne b'$, we have $|\mathcal U(u)-\mathcal U(u')|\le2-(\|u-K_b\|+\|u'-K_{b'}\|)/\delta\le2-(2\delta-\|u-u'\|)/\delta=\|u-u'\|/\delta$.
+> 
+> Since $\dist(G,E)>0$, we have $\mathcal U(K_Q)-\mathcal U(K_x)\to0$ for $x\in Q$, $|Q|\to0$, uniformly in $x$. So summation by parts over the generations gives
+> \[
+> \int_\T\mathcal U(K_x)\,d\sigma(x)=\mathcal U(K_\T)\sigma(\T)+\sum_{Q\ne\T}\big(\mathcal U(K_Q)-\mathcal U(K_{Q^{(1)}})\big)\sigma(Q),\qquad\mathcal U(K_\T)=0 .
+> \]
+> Let $Q\ne\T$. Then $|t_Q-t_{Q^{(1)}}|\le|Q|$ and $t_{Q^{(1)}}\ge\frac12t_Q$; the latter is clear if $t_Q$ is equal to $\dist(\theta,E)$ or $|Q|$, and if $t_Q=|c_Q-\theta|\ge|Q|$, then $t_{Q^{(1)}}\ge|c_{Q^{(1)}}-\theta|\ge t_Q-\frac12|Q|$. For $\theta\in W$ we have $t_Q\ge\frac13(|c_Q-\theta|+\dist(\theta,E)+|Q|)\ge\frac16d(Q,W)$. So $|K_Q-K_{Q^{(1)}}|\le C|W|\,|Q|\,d(Q,W)^{-3}$ on $W$, and hence $|\mathcal U(K_Q)-\mathcal U(K_{Q^{(1)}})|\le\delta^{-1}\|K_Q-K_{Q^{(1)}}\|\le C\delta^{-1}m(Q)$. Therefore $|\int\mathcal U(K_x)\,d\sigma(x)|\le C\delta^{-1}X$. On the other hand this integral is at least $\int\mathcal U(K_x)\,d\lambda(x)-\|\mu\|=\|\lambda\|-\|\mu\|$.
+> \end{proof}
+> 
+> \subsection{Choice of \texorpdfstring{$\omega$}{omega}}\label{ss:grid}
+> 
+> Let $a,i_0\ge1$ and $i_1\ge2$ be integers, $A=2^a$ and $\eta=2^{-i_1}$. Let $\mathcal B$ be the set of all $Q$ with $Q^{(i_0)}\ne\T$ and $\dist(c_Q,\partial Q^{(i_0)})\le A|Q|$, and let
+> \[
+> Y=\sum_{Q\in\mathcal B}m(Q)|\sigma(Q)|,\qquad Z=\sum_{Q\ne\T}m(Q)\,e(Q),\qquad e(Q)=\sum_{Q'}\frac{|Q'|}{\eta|Q|}\,|\sigma(Q')|,
+> \]
+> where the last sum is over all $Q'\subset Q$ with $|Q'|\le2\eta|Q|$ and $\dist(c_{Q'},\partial Q)\le2\eta|Q|$.
+> 
+> \begin{lemma}\label{lem:omega}
+> There is $\omega\in[0,2\pi)$ such that $Y\le CA2^{-i_0}(X+\|\sigma\|)$ and $Z\le Ci_1\eta(X+\|\sigma\|)$.
+> \end{lemma}
+> 
+> \begin{proof}
+> Let $\mathbf E$ denote the mean value over $\omega\in[0,2\pi)$. The sums $X,Y,Z$ are bounded Borel functions of $\omega$. Fix $j$ and write $\omega=\omega_0+2\pi l2^{-j}$ with $0\le\omega_0<2\pi2^{-j}$ and $0\le l<2^j$. The set $\mathcal Q_j$ depends only on $\omega_0$. For $i\le j$ and $Q\in\mathcal Q_j$ let the \emph{position} of $Q$ in $Q^{(i)}$ be the number $k\in\{0,\dots,2^i-1\}$ of arcs of $\mathcal Q_j$ in $Q^{(i)}$ that lie before $Q$. For fixed $\omega_0$ and $Q\in\mathcal Q_j$ each position occurs for the same number of values $l$. So for each function $F\ge0$ of arcs and each set $\mathcal K$ of positions
+> \begin{equation}\label{eq:pos}
+> \mathbf E\sum F(Q)=2^{-i}\,\#\mathcal K\;\mathbf E\sum_{Q\in\mathcal Q_j}F(Q),
+> \end{equation}
+> where the sum on the left is over all $Q\in\mathcal Q_j$ whose position in $Q^{(i)}$ is in $\mathcal K$. If $Q$ has the position $k$ in $Q^{(i)}\ne\T$, then $\dist(c_Q,\partial Q^{(i)})=\min(k+\frac12,2^i-k-\frac12)|Q|$.
+> 
+> At most $2A$ positions in $Q^{(i_0)}$ give $\dist(c_Q,\partial Q^{(i_0)})\le A|Q|$. By \eqref{eq:pos}, summed over $j$, $\mathbf EY\le2A2^{-i_0}\,\mathbf EX$. Next, $Z=\sum_{Q'}|\sigma(Q')|\sum_i(2^{-i}/\eta)\,m(Q'^{(i)})$, where the inner sum is over those $i$ with $Q'^{(i)}\ne\T$, $2^{-i}\le2\eta$ and $\dist(c_{Q'},\partial Q'^{(i)})\le2\eta2^i|Q'|$. For given $i$ with $2\eta2^i\ge1$ the last condition holds for at most $8\eta2^i$ positions. As $|c_{Q'}-c_{Q'^{(i)}}|\le2^i|Q'|/2$, the number $m(Q'^{(i)})$ is comparable to $2^i|Q'|\sum_W|W|^2(|W|+2^i|Q'|+|c_{Q'}-\theta_W|)^{-3}$, which depends only on $i$ and the arc $Q'$. So \eqref{eq:pos} and Lemma~\ref{lem:tele} give
+> \[
+> \mathbf EZ\le C\sum_{i\ge i_1-1}\frac{2^{-i}}\eta\,8\eta\,\mathbf E\sum_{\operatorname{gen}(Q')\ge i}m(Q'^{(i)})|\sigma(Q')|\le C\sum_{i\ge i_1-1}2^{-i}\,\mathbf E(X+2i\|\sigma\|)\le Ci_1\eta\,\mathbf E(X+\|\sigma\|).
+> \]
+> Hence $\mathbf E[Y/(A2^{-i_0})+Z/(i_1\eta)]\le C\,\mathbf E(X+\|\sigma\|)$, and there is $\omega$ for which this inequality holds without $\mathbf E$.
+> \end{proof}
+> 
+> From now on $\omega$ is as in Lemma~\ref{lem:omega}, for parameters $a,i_0,i_1$ that will be chosen at the end.
+> 
+> \subsection{Four classes of arcs}\label{ss:classes}
+> 
+> Let $L_1\ge2$ be another parameter and $L=AL_1$. We divide $\mathcal F$ into four classes and estimate the sum of $|W|^2V(W)$ over each of them.
+> 
+> \emph{Class I: $|\int k_W\,d\sigma|\ge\frac12V(W)$.} By Lemma~\ref{lem:kW}(c), and since the arcs are pairwise disjoint,
+> \begin{equation}\label{eq:I}
+> \sum_{W\in\mathrm I}|W|^2V(W)\le C(\|\mu\|+\|\nu\|).
+> \end{equation}
+> If $W\notin\mathrm I$, then $V(W)>0$. The numbers $\sum_Qa_Q(W)\sigma(Q)^+$ and $\sum_Qa_Q(W)\sigma(Q)^-$ have the sum $V(W)$ and a difference of absolute value less than $\frac12V(W)$. So
+> \begin{equation}\label{eq:quarter}
+> \sum_Qa_Q(W)\sigma(Q)^\pm>\tfrac14V(W)\qquad\text{for both signs.}
+> \end{equation}
+> For $W\in\mathcal F$ we consider the following sets of arcs:
+> \begin{itemize}
+> \item $\mathcal Q_{\mathrm{far}}(W)$: all $Q$ with $A|Q|<d(Q,W)$;
+> \item $\mathcal Q_{\mathrm{bad}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$ and $W\not\subset Q^{(i_0)}$;
+> \item $\mathcal Q_{\mathrm{near}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$ and $d(Q,W)\le L|W|$;
+> \item $\mathcal Q_{\mathrm{good}}(W)$: all $Q$ with $A|Q|\ge d(Q,W)$, $d(Q,W)>L|W|$ and $W\subset Q^{(i_0)}$.
+> \end{itemize}
+> Each $Q\in\mathcal Q$ belongs to at least one of them. Let $V_{\mathrm{far}}(W)$ be the sum of $a_Q(W)|\sigma(Q)|$ over $\mathcal Q_{\mathrm{far}}(W)$, and define $V_{\mathrm{bad}}(W)$ and $V_{\mathrm{near}}(W)$ in the same way.
+> 
+> \emph{Class II: $W\notin\mathrm I$ and $V_{\mathrm{far}}(W)+V_{\mathrm{bad}}(W)\ge V(W)/32$.}
+> 
+> \begin{lemma}\label{lem:II}
+> $\sum_{W\in\mathrm{II}}|W|^2V(W)\le C(a/A+A2^{-i_0})(X+\|\sigma\|)$.
+> \end{lemma}
+> 
+> \begin{proof}
+> Let $Q\in\mathcal Q_{\mathrm{far}}(W)$. Then $\operatorname{gen}(Q)\ge a$, because otherwise $A|Q|\ge4\pi$, while $d(Q,W)\le\frac72\pi$. So $|Q^{(a)}|=A|Q|<d(Q,W)$, and $d(Q^{(a)},W)\le d(Q,W)+\frac32A|Q|\le\frac52d(Q,W)$. Hence $a_Q(W)\le(C/A)\,|Q^{(a)}|\,d(Q^{(a)},W)^{-3}$, and by Lemma~\ref{lem:tele}
+> \[
+> \sum_{W\in\mathcal F}|W|^2V_{\mathrm{far}}(W)\le\frac CA\sum_{\operatorname{gen}(Q)\ge a}m(Q^{(a)})|\sigma(Q)|\le\frac CA(X+2a\|\sigma\|).
+> \]
+> Let $Q\in\mathcal Q_{\mathrm{bad}}(W)$. Then $Q^{(i_0)}\ne\T$, and there is $p\in W\setminus Q^{(i_0)}$. As $|p-c_Q|\le|c_Q-\theta_W|+\frac12|W|\le d(Q,W)\le A|Q|$, and the shorter arc between $c_Q$ and $p$ meets $\partial Q^{(i_0)}$, we have $Q\in\mathcal B$. So $\sum_{W\in\mathcal F}|W|^2V_{\mathrm{bad}}(W)\le CY$. Now use Lemma~\ref{lem:omega}.
+> \end{proof}
+> 
+> \emph{Class III: $W\notin\mathrm I\cup\mathrm{II}$ and $V_{\mathrm{near}}(W)\ge V(W)/32$. Class IV: all other arcs.} By \eqref{eq:quarter} we have for $W\in\mathrm{IV}$
+> \begin{equation}\label{eq:goodarcs}
+> \sum_{Q\in\mathcal Q_{\mathrm{good}}(W)}a_Q(W)\sigma(Q)^\pm\ge\tfrac14V(W)-\tfrac1{32}V(W)-\tfrac1{32}V(W)\ge\tfrac18V(W)\qquad\text{for both signs.}
+> \end{equation}
+> 
+> \subsection{Class IV: only masses far from \texorpdfstring{$W$}{W}}\label{ss:light}
+> 
+> \begin{lemma}\label{lem:light}
+> $\sum_{W\in\mathrm{IV}}|W|^2V(W)\le C(i_0)L_1^{-1}\|\sigma\|$.
+> \end{lemma}
+> 
+> \begin{proof}
+> For $W\in\mathcal F$ let $\mathcal C(W)=\{R\in\mathcal Q:W\subset R,\ |R|>L_1|W|\}$. If $R\in\mathcal C(W)$ and $R\ne\T$, then $R^{(1)}\in\mathcal C(W)$. So, if $\mathcal C(W)\ne\emptyset$, then $\mathcal C(W)=\{Q_0\subsetneq Q_1\subsetneq\dots\subsetneq Q_n=\T\}$ with $|Q_l|=2^l|Q_0|$, and
+> \begin{equation}\label{eq:Wl}
+> |W|<2^{-l}|Q_l|/L_1 .
+> \end{equation}
+> 
+> \emph{Step 1: from $\mathcal Q_{\mathrm{good}}(W)$ to $\mathcal C(W)$.} Let $W\in\mathrm{IV}$, $Q\in\mathcal Q_{\mathrm{good}}(W)$ and $Q^*=Q^{(i_0)}$. Then $|Q^*|\ge|Q|\ge d(Q,W)/A>L_1|W|$ and $W\subset Q^*$, so $Q^*\in\mathcal C(W)$. Moreover $a_Q(W)\le C|Q|^{-2}\le C4^{i_0}|Q^*|^{-2}$. For $i\ge1$ the sum of $\sigma(Q)^\pm$ over all $Q\subset Q^*$ with $\operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i$ is
+> \[
+> \tfrac12\big(|\sigma(Q^*)|+\operatorname{Ca}_i(Q^*)\pm\sigma(Q^*)\big)=\sigma(Q^*)^\pm+\tfrac12\operatorname{Ca}_i(Q^*).
+> \]
+> If $Q^*\ne\T$, then $Q^{(i_0)}=Q^*$ means that $Q\subset Q^*$ and $\operatorname{gen}(Q)=\operatorname{gen}(Q^*)+i_0$; if $Q^*=\T$, it means that $\operatorname{gen}(Q)\le i_0$. As $\operatorname{Ca}_i(\T)$ does not decrease when $i$ increases, in both cases the sum of $\sigma(Q)^\pm$ over all $Q$ with $Q^{(i_0)}=Q^*$ is at most $(i_0+1)(\sigma(Q^*)^\pm+\operatorname{Ca}_{i_0}(Q^*))$. So \eqref{eq:goodarcs} gives, with a constant $C_1=C_1(i_0)$,
+> \begin{equation}\label{eq:chain}
+> V(W)\le C_1\sum_{R\in\mathcal C(W)}|R|^{-2}\big(\sigma(R)^\pm+\operatorname{Ca}_{i_0}(R)\big)\qquad\text{for both signs.}
+> \end{equation}
+> For fixed $R$ the arcs $W$ with $R\in\mathcal C(W)$ are pairwise disjoint subsets of $R$ of length less than $|R|/L_1$, so the sum of $|W|^2$ over them is at most $|R|^2/L_1$. Let $\mathrm{IV}'$ be the set of those $W\in\mathrm{IV}$ for which $C_1\sum_{R\in\mathcal C(W)}|R|^{-2}\operatorname{Ca}_{i_0}(R)\ge\frac12V(W)$. Then
+> \[
+> \sum_{W\in\mathrm{IV}'}|W|^2V(W)\le\frac{2C_1}{L_1}\sum_R\operatorname{Ca}_{i_0}(R)\le\frac{2C_1i_0}{L_1}\|\sigma\| .
+> \]
+> 
+> \emph{Step 2: the scale of the positive and of the negative part.} Let $W\in\mathrm{IV}\setminus\mathrm{IV}'$ and $S^\pm(W)=\sum_{R\in\mathcal C(W)}|R|^{-2}\sigma(R)^\pm$. By \eqref{eq:chain}
+> \begin{equation}\label{eq:Spm}
+> V(W)\le2C_1S^\pm(W)\qquad\text{for both signs.}
+> \end{equation}
+> For $R\in\mathcal C(W)$ we have $d(R,W)\le3|R|$, so $|R|^{-2}\le C_2a_R(W)$ with an absolute constant $C_2$. Hence, for every $W\in\mathcal F$,
+> \begin{equation}\label{eq:SV}
+> \sum_{R\in\mathcal C(W)}|R|^{-2}|\sigma(R)|\le C_2V(W).
+> \end{equation}
+> Let $\mathcal C(W)=\{Q_0\subsetneq\dots\subsetneq Q_n=\T\}$, and let $i_\pm$ be the least index $i$ with $\sum_{l\le i}|Q_l|^{-2}\sigma(Q_l)^\pm\ge\frac12S^\pm(W)$. As $S^\pm(W)>0$, we have $\sigma(Q_{i_+})>0>\sigma(Q_{i_-})$, so $i_+\ne i_-$. We only consider the arcs $W$ with $i_+<i_-$ and call them arcs of type $+$. The others are treated in the same way with $-\sigma$ in place of $\sigma$.
+> 
+> Let $W$ be of type $+$ and $c_0=\frac12(1-2^{-1/4})$, so $\sum_{l\ge0}c_02^{-l/4}=\frac12$. There is $l\le i_+$ with $|Q_l|^{-2}\sigma(Q_l)^+\ge c_02^{-l/4}S^+(W)$. Let $s(W)$ be the least such $l$, and $R(W)=Q_{s(W)}$. By \eqref{eq:Spm}, for $s=s(W)$ and $R=R(W)$,
+> \begin{equation}\label{eq:VR}
+> V(W)\le C_32^{s/4}|R|^{-2}\sigma(R),\qquad C_3=2C_1/c_0 .
+> \end{equation}
+> Let $\mathcal R_s$ be the finite set of all $R(W)$, where $W$ is of type $+$ and $s(W)=s$. Then $\sigma(R)>0$ for $R\in\mathcal R_s$. By \eqref{eq:Wl} the sum of $|W|^2$ over all $W$ of type $+$ with $s(W)=s$ and $R(W)=R$ is at most $2^{-s}|R|^2/L_1$. So
+> \begin{equation}\label{eq:typeplus}
+> \sum_{W\text{ of type }+}|W|^2V(W)\le\frac{C_3}{L_1}\sum_{s\ge0}2^{-3s/4}\sum_{R\in\mathcal R_s}\sigma(R).
+> \end{equation}
+> 
+> \emph{Step 3: growth.} Let $R\subsetneq R'$ be in $\mathcal R_s$, and let $\sigma(Q)>0$ for all $Q\in\mathcal Q$ with $R\subset Q\subset R'$. We claim that
+> \begin{equation}\label{eq:growth}
+> \sigma(R)\le C_42^{s/4}(|R|/|R'|)^2\sigma(R'),\qquad C_4=C_4(i_0).
+> \end{equation}
+> Let $W,W'$ be of type $+$ with $R(W)=R$, $R(W')=R'$ and $s(W)=s(W')=s$, and let $\mathcal C(W)=\{Q_0\subsetneq\dots\subsetneq Q_n\}$. So $R=Q_s$ and $s\le i_+<i_-$, where $i_\pm$ belong to $W$. The arc $Q_{i_-}$ contains $R$, and $\sigma(Q_{i_-})<0$. So $Q_{i_-}$ is not contained in $R'$, and hence $Q_{i_-}\supsetneq R'$. All $Q_l$ with $l\ge i_-$ contain $R'\in\mathcal C(W')$, so they belong to $\mathcal C(W')$. The indices $l<i_-$ contribute less than $\frac12S^-(W)$ to $S^-(W)$. By \eqref{eq:Spm}, by \eqref{eq:SV} for $W'$ and by \eqref{eq:VR} for $W'$
+> \[
+> V(W)\le2C_1S^-(W)\le4C_1\sum_{l\ge i_-}|Q_l|^{-2}\sigma(Q_l)^-\le4C_1C_2V(W')\le4C_1C_2C_32^{s/4}|R'|^{-2}\sigma(R').
+> \]
+> On the other hand $|R|^{-2}\sigma(R)\le C_2V(W)$ by \eqref{eq:SV}. This proves \eqref{eq:growth}.
+> 
+> \emph{Step 4: the largest arcs.} For $R\in\mathcal R_s$ let $t(R)$ be the largest $R'\in\mathcal R_s$ such that $R\subset R'$ and $\sigma(Q)>0$ for all $Q\in\mathcal Q$ with $R\subset Q\subset R'$. Let $\mathcal M=\{t(R):R\in\mathcal R_s\}$. For $R_0\in\mathcal M$ there are at most $2^n$ arcs $R\subset R_0$ of generation $\operatorname{gen}(R_0)+n$, so by \eqref{eq:growth}
+> \[
+> \sum_{R:\,t(R)=R_0}\sigma(R)\le\sigma(R_0)+\sum_{n\ge1}2^nC_42^{s/4}4^{-n}\sigma(R_0)=(1+C_42^{s/4})\,\sigma(R_0).
+> \]
+> We claim that $\sum_{R\in\mathcal M}\sigma(R)\le\|\sigma\|$. Let $R_1\subsetneq R_2$ be in $\mathcal M$, $R_1=t(R)$. There is $Q\in\mathcal Q$ with $R_1\subsetneq Q\subsetneq R_2$ and $\sigma(Q)\le0$, since otherwise $\sigma>0$ on all dyadic arcs between $R$ and $R_2$, and $t(R)$ would contain $R_2$. For $R\in\mathcal M$ let $Q_1(R),Q_2(R),\dots$ be the maximal elements of the set of all $Q\subsetneq R$ with $\sigma(Q)\le0$ that contain an element of $\mathcal M$. They are pairwise disjoint, and there are finitely many of them. Let $H(R)=R\setminus\bigcup_kQ_k(R)$. Then
+> \[
+> \sigma(R)=\sigma(H(R))+\sum_k\sigma(Q_k(R))\le\sigma(H(R))\le|\sigma|(H(R)).
+> \]
+> The sets $H(R)$, $R\in\mathcal M$, are pairwise disjoint. This is clear for disjoint arcs, and if $R_1\subsetneq R_2$ are in $\mathcal M$, then $R_1$ is contained in some $Q_k(R_2)$, as we have just seen. So $\sum_{R\in\mathcal M}\sigma(R)\le\|\sigma\|$, and
+> \[
+> \sum_{R\in\mathcal R_s}\sigma(R)\le(1+C_42^{s/4})\|\sigma\| .
+> \]
+> As $\sum_s2^{-3s/4}(1+C_42^{s/4})<\infty$, the lemma follows from \eqref{eq:typeplus}.
+> \end{proof}
+> 
+> \subsection{Class III: near masses}\label{ss:heavy}
+> 
+> For each $\eta$ we fix once and for all a function $\Lambda=\Lambda_\eta\in C^\infty(\R)$ with $0\le\Lambda\le1$, $\Lambda=0$ outside $[0,1]$, $\Lambda=1$ on $[\eta,1-\eta]$ and $|\Lambda'|\le2/\eta$. For $Q\ne\T$, $Q=[x_Q,x_Q+|Q|)$, let $\varphi_Q(x_Q+t)=\Lambda(t/|Q|)$ for $0\le t\le|Q|$ and $\varphi_Q=0$ on $\T\setminus Q$. Let $\varphi_\T=1$. Then $\varphi_Q\in C^\infty(\T)$.
+> 
+> \begin{lemma}\label{lem:cut}
+> $|\sigma(Q)-\int\varphi_Q\,d\sigma|\le e(Q)$ for $Q\ne\T$, with $e(Q)$ as in Section~\ref{ss:grid}.
+> \end{lemma}
+> 
+> \begin{proof}
+> Let $\chi=1-\varphi_Q$ on $Q$. As $\chi(c_Q)=0$, summation by parts gives
+> \[
+> \sigma(Q)-\int_\T\varphi_Q\,d\sigma=\int_Q\chi\,d\sigma=\sum_{Q'\subsetneq Q}\big(\chi(c_{Q'})-\chi(c_{Q'^{(1)}})\big)\sigma(Q').
+> \]
+> Since $|c_{Q'}-c_{Q'^{(1)}}|=\frac12|Q'|$, each difference is at most $|Q'|/(\eta|Q|)$ in absolute value. If it is not $0$, then one of the two points has distance less than $\eta|Q|$ to $\partial Q$. If this is $c_{Q'}$, then $\frac12|Q'|\le\dist(c_{Q'},\partial Q)<\eta|Q|$. If it is $c_{Q'^{(1)}}$, then $|Q'|\le\dist(c_{Q'^{(1)}},\partial Q)<\eta|Q|$ and $\dist(c_{Q'},\partial Q)<2\eta|Q|$. So $Q'$ occurs in the sum $e(Q)$.
+> \end{proof}
+> 
+> For an arc $W$ let $\mathcal V(W)$ be the set of all real $v\in C^\infty(\T)$ whose support is a compact subset of $W$, with $|v'|\le1$ and $|v''|\le|W|^{-1}$.
+> 
+> \begin{lemma}\label{lem:compact}
+> Let $c_*>0$. There is $\eps_1>0$, depending only on $A,L,\eta,c_*$, with the following property. Let $\omega\in[0,2\pi)$ and $\mathcal Q=\mathcal Q(\omega)$, let $W\subset\T$ be an open arc with $|W|\le\pi/2$, let $\sigma$ be a real measure on $\T$, and let $V_0=\sum_{Q\in\mathcal Q}|Q|\,d(Q,W)^{-3}|\sigma(Q)|>0$. If
+> \[
+> \sum_{Q\in\mathcal Q_{\mathrm{near}}(W)}|Q|\,d(Q,W)^{-3}\Big|\int_\T\varphi_Q\,d\sigma\Big|\ge c_*V_0,
+> \]
+> then $|\sigma|(W)+\sup_{v\in\mathcal V(W)}|\int_\T R_v\,d\sigma|\ge\eps_1|W|^2V_0$.
+> \end{lemma}
+> 
+> We first draw the conclusion.
+> 
+> \begin{lemma}\label{lem:III}
+> $\sum_{W\in\mathrm{III}}|W|^2V(W)\le Ci_1\eta(X+\|\sigma\|)+C(A,L,\eta)(\|\mu\|+\|\nu\|)$.
+> \end{lemma}
+> 
+> \begin{proof}
+> Let $V_{\mathrm{err}}(W)$ be the sum of $a_Q(W)e(Q)$ over all $Q\in\mathcal Q_{\mathrm{near}}(W)$ with $Q\ne\T$. By Lemma~\ref{lem:omega} $\sum_{W\in\mathcal F}|W|^2V_{\mathrm{err}}(W)\le CZ\le Ci_1\eta(X+\|\sigma\|)$. So the arcs $W\in\mathrm{III}$ with $V_{\mathrm{err}}(W)\ge V(W)/64$ contribute at most $Ci_1\eta(X+\|\sigma\|)$. Let $W\in\mathrm{III}$ and $V_{\mathrm{err}}(W)<V(W)/64$. By Lemma~\ref{lem:cut} the sum of $a_Q(W)|\int\varphi_Q\,d\sigma|$ over $\mathcal Q_{\mathrm{near}}(W)$ is at least $V_{\mathrm{near}}(W)-V_{\mathrm{err}}(W)\ge V(W)/64$. By Lemma~\ref{lem:rep} the assumption of Lemma~\ref{lem:compact} holds with an absolute constant $c_*$, and $V(W)\le CV_0$. For $v\in\mathcal V(W)$ we have $|\int R_v\,d\sigma|=|\int v'\,d\nu|\le|\nu|(W)$ by \eqref{eq:inv}, and $|\sigma|(W)=|\mu|(W)$. So $|W|^2V(W)\le C\eps_1^{-1}(|\mu|(W)+|\nu|(W))$. Sum over these arcs, which are pairwise disjoint.
+> \end{proof}
+> 
+> \begin{proof}[Proof of Lemma~\ref{lem:compact}]
+> Suppose that the lemma is false for some $A,L,\eta,c_*$. Then there are $\omega_n,W_n,\sigma_n$ that satisfy the assumptions, such that with $w_n=|W_n|$ and $V_0=V_0(n)$
+> \begin{equation}\label{eq:contra}
+> w_n^2V_0(n)=1,\qquad|\sigma_n|(W_n)+\sup_{v\in\mathcal V(W_n)}\Big|\int_\T R_v\,d\sigma_n\Big|\to0 .
+> \end{equation}
+> By a rotation we may assume that $0$ is the centre of $W_n$. We identify $\T$ with $(-\pi,\pi]$, so $W_n=(-w_n/2,w_n/2)$ and $d_{W_n}(x)=w_n+|x|$. We may assume that $w_n\to w\in[0,\pi/2]$.
+> 
+> \emph{Step 1.} There is an absolute constant $C$ such that $|\int f\,d\sigma_n|\le C$ for each $n$ and each Lipschitz function $f$ on $\T$ with $|f|\le w_n^2d_{W_n}^{-2}$ and $|f'|\le w_n^2d_{W_n}^{-3}$ almost everywhere. To see this we omit the index $n$. For $Q\in\mathcal Q$ let $y_Q\in\cl Q$ be a point with maximal distance from $0$. This distance is at least $|Q|/4$ and at least $|c_Q|$. So $d_W(y_Q)\ge\frac18d(Q,W)$ and $|f(y_Q)|\le64w^2d(Q,W)^{-2}$. We have
+> \[
+> \int_\T f\,d\sigma=f(y_\T)\sigma(\T)+\sum_{Q\ne\T}\big(f(y_Q)-f(y_{Q^{(1)}})\big)\sigma(Q).
+> \]
+> Since $d(\T,W)\le2|\T|$, we have $|f(y_\T)|\le Cw^2|\T|\,d(\T,W)^{-3}$. Let $Q\ne\T$. If $d(Q,W)\le8|Q|$, then $d(Q^{(1)},W)\ge d(Q,W)$, and $|f(y_Q)-f(y_{Q^{(1)}})|\le128w^2d(Q,W)^{-2}\le Cw^2|Q|\,d(Q,W)^{-3}$. If $d(Q,W)>8|Q|$, then $d_W\ge\frac12d(Q,W)$ on $Q^{(1)}$, as in the proof of Lemma~\ref{lem:rep}, and the bound for $f'$ gives the same estimate. So $|\int f\,d\sigma|\le Cw^2V_0=C$.
+> 
+> \emph{Step 2.} If $Q\in\mathcal Q_{\mathrm{near}}(W_n)$, then $w_n/A\le|Q|\le Lw_n$ and $|c_Q|\le Lw_n$. So $\mathcal Q_{\mathrm{near}}(W_n)$ has at most $N=N(A,L)$ elements. As $|Q|\,d(Q,W_n)^{-3}\le w_n^{-2}$, the assumption of the lemma and \eqref{eq:contra} give an arc $P_n\in\mathcal Q_{\mathrm{near}}(W_n)$ with
+> \begin{equation}\label{eq:Pn}
+> \Big|\int_\T\varphi_{P_n}\,d\sigma_n\Big|\ge c_*/N .
+> \end{equation}
+> 
+> \emph{Step 3: the case $w=0$.} Let $\mathcal X$ be the space of all $h\in C^1(\R)$ for which $(1+|t|)^2|h(t)|$ and $(1+|t|)^3|h'(t)|$ tend to $0$ as $|t|\to\infty$, with the norm $\|h\|_{\mathcal X}=\sup_t\max((1+|t|)^2|h(t)|,(1+|t|)^3|h'(t)|)$. The functions with compact support are dense in $\mathcal X$: if $\Theta\in C^\infty(\R)$ has compact support, $\Theta=1$ on $[-1,1]$ and $\Theta_M(t)=\Theta(t/M)$, then $(1-\Theta_M)h\to0$ in $\mathcal X$ as $M\to\infty$. For $h\in C^1(\R)$ with compact support and large $n$ let $\langle\tau_n,h\rangle=\int h(x/w_n)\,d\sigma_n(x)$. By Step~1 $|\langle\tau_n,h\rangle|\le C\|h\|_{\mathcal X}$. For each $M$ the space of all $h\in C^1(\R)$ with support in $[-M,M]$ is separable. So after passing to a subsequence $\langle\tau_n,h\rangle\to\langle\tau,h\rangle$ for all $h\in C^1(\R)$ with compact support, and $\tau$ extends to a continuous linear functional on $\mathcal X$. Moreover we have:
+> \begin{quote}
+> (*) Let $h_n\in C^1(\T)$ and $g_n(t)=h_n(w_nt)$ for $|t|\le\pi/w_n$. Suppose that $|g_n(t)|\le K(1+|t|)^{-3}$ and $|g_n'(t)|\le K(1+|t|)^{-4}$ with $K$ independent of $n$, and $g_n\to g$ in $C^1([-M,M])$ for all $M$. Then $g\in\mathcal X$ and $\int h_n\,d\sigma_n\to\langle\tau,g\rangle$.
+> \end{quote}
+> Indeed $\int h_n(x)\Theta_M(x/w_n)\,d\sigma_n(x)\to\langle\tau,g\Theta_M\rangle$ for fixed $M$. By Step~1 the integral of $h_n(x)(1-\Theta_M(x/w_n))$ is at most $CK/M$ in absolute value, and $\langle\tau,g\Theta_M\rangle\to\langle\tau,g\rangle$ as $M\to\infty$.
+> 
+> (i) Let $W_0=(-\frac12,\frac12)$. If $h\in C^1(\R)$ has compact support in $W_0$, then $\langle\tau,h\rangle=0$, because $|\langle\tau_n,h\rangle|\le\max|h|\cdot|\sigma_n|(W_n)\to0$.
+> 
+> (ii) Let $u\in C^\infty(\R)$ be real with compact support in $W_0$, $u_n(x)=w_n^2u(x/w_n)$ and $v_n=u_n'$. Then $v_n'(x)=u''(x/w_n)$ and $v_n''(x)=w_n^{-1}u'''(x/w_n)$, so $c_uv_n\in\mathcal V(W_n)$ with a constant $c_u>0$, and $\int R_{v_n}\,d\sigma_n\to0$ by \eqref{eq:contra}. For $w_n\le|x|\le\pi$ we get from \eqref{eq:parts}
+> \[
+> R_{v_n}(x)=\frac1{4\pi}\int_\T\frac{u_n'(\theta)\,d\theta}{\sin^2((x-\theta)/2)}=-\frac1{4\pi}\int_\T u_n(\theta)\,\frac{\cos((x-\theta)/2)}{\sin^3((x-\theta)/2)}\,d\theta,
+> \]
+> so $|R_{v_n}(x)|\le C_uw_n^3|x|^{-3}$ and $|R_{v_n}'(x)|\le C_uw_n^3|x|^{-4}$. We have $R_{v_n}=-\widetilde{(u_n'')}$ and $\cot(y/2)=2/y+k(y)$, where $k$ is real analytic on $(-2\pi,2\pi)$. So for $|t|\le M$ and large $n$
+> \[
+> R_{v_n}(w_nt)=-\frac1\pi\,\mathrm{p.v.}\!\int_\R\frac{u''(s)}{t-s}\,ds-\frac1{2\pi}\int_\T u_n(\theta)\,k''(w_nt-\theta)\,d\theta .
+> \]
+> The first term does not depend on $n$; we call it $g(t)$. The second term tends to $0$ in $C^1([-M,M])$. So (*) gives $\langle\tau,g\rangle=0$. For $t\notin\supp u$ we have $g(t)=-\frac2\pi\int_\R u(s)(t-s)^{-3}\,ds$.
+> 
+> (iii) We show that $\langle\tau,h\rangle=0$ for every $h\in C^\infty(\R)$ with compact support. Let $0<\alpha<\frac12$, and let $\chi_0\in C^\infty(\R)$ be $0$ on $[-\alpha,\alpha]$ and $1$ outside a compact subset of $W_0$. By (i) $\langle\tau,h\rangle=\langle\tau,\chi_0h\rangle$ for all $h\in\mathcal X$. Let $\rho\in C^\infty(\R)$ be real with compact support and $\int\rho=1$, and let $k\ge0$ be an integer. For large $j$ the support of $u(s)=j^{k+1}\rho^{(k)}(js)$ is contained in $(-\alpha,\alpha)$, and by $k$ integrations by parts the function $g$ in (ii) is
+> \[
+> g(t)=-\frac2\pi\int_\R\frac{u(s)\,ds}{(t-s)^3}=(-1)^{k+1}\frac{(k+2)!}\pi\int_\R\frac{j\rho(js)\,ds}{(t-s)^{k+3}}\qquad(|t|\ge\alpha).
+> \]
+> As $j\to\infty$, the functions $\chi_0g$ converge in $\mathcal X$ to $\chi_0(t)t^{-k-3}$ times a constant that is not $0$. So (ii) gives
+> \begin{equation}\label{eq:powers}
+> \langle\tau,\chi_0(t)\,t^{-k-3}\rangle=0\qquad(k=0,1,2,\dots).
+> \end{equation}
+> Now let $h\in C^\infty(\R)$ have compact support. The function $h_1(y)=y^{-3}h(1/y)$, $h_1(0)=0$, is $0$ near $y=0$, so it is in $C^\infty(\R)$, and there are polynomials $p_m$ that converge to $h_1$ in $C^1([-1/\alpha,1/\alpha])$. Then $\chi_0(t)t^{-3}p_m(1/t)\to\chi_0(t)h(t)$ in $\mathcal X$, and \eqref{eq:powers} gives $\langle\tau,h\rangle=\langle\tau,\chi_0h\rangle=0$.
+> 
+> (iv) For large $n$ we have $P_n\ne\T$, because $|P_n|\le Lw_n$. Let $P_n=[w_nx_n,w_nx_n+w_nq_n)$. Then $q_n\in[1/A,L]$ and $|x_n|\le2L$. We may assume that $q_n\to q$ and $x_n\to x_0$. The functions $t\mapsto\varphi_{P_n}(w_nt)=\Lambda((t-x_n)/q_n)$ converge in $C^1(\R)$ to $\Lambda((t-x_0)/q)$, and their supports are in a fixed compact set. So $\int\varphi_{P_n}\,d\sigma_n\to\langle\tau,\Lambda((\cdot-x_0)/q)\rangle$, and this is $0$ by (iii), in contradiction to \eqref{eq:Pn}.
+> 
+> \emph{Step 4: the case $w>0$.} For large $n$ we have $w_n\ge w/2$, and $d_{W_n}\le2\pi$. So Step~1 gives $|\int f\,d\sigma_n|\le C(w)\|f\|_{C^1(\T)}$ for $f\in C^1(\T)$. After passing to a subsequence $\int f\,d\sigma_n\to\langle\tau,f\rangle$ for all $f\in C^1(\T)$, where $\tau$ is a continuous linear functional. Let $W_\infty=(-w/2,w/2)$. As in (i), $\langle\tau,f\rangle=0$ if $\supp f\subset W_\infty$. If $v\in C^\infty(\T)$ is real with $\supp v\subset W_\infty$, then for some $c_v>0$ we have $c_vv\in\mathcal V(W_n)$ for all large $n$, so $\langle\tau,R_v\rangle=0$. Let $0<\alpha<w/2$, and let $\chi_0\in C^\infty(\T)$ be $0$ on $[-\alpha,\alpha]$ and $1$ outside a compact subset of $W_\infty$, so $\langle\tau,f\rangle=\langle\tau,\chi_0f\rangle$ for $f\in C^1(\T)$. Let $q(x)=\sin^{-2}(x/2)$ and, with $\rho$ as in (iii), $v(\theta)=j^{k+1}\rho^{(k)}(j\theta)$. By \eqref{eq:parts} and $k$ integrations by parts we have $4\pi R_v(x)=\int_\R j\rho(j\theta)\,q^{(k)}(x-\theta)\,d\theta$ for $|x|\ge\alpha$ and large $j$, and as $j\to\infty$ we get $\langle\tau,\chi_0q^{(k)}\rangle=0$ for all $k\ge0$. Let $s=\cot(x/2)$. Then $q=1+s^2$ and $\frac d{dx}=-\frac12(1+s^2)\frac d{ds}$. By induction $q^{(k)}=(1+s^2)q_k(s)$ with $q_0=1$ and $q_{k+1}=-\frac12((1+s^2)q_k)'$, so $q_k$ is a polynomial of degree exactly $k$. Hence $\langle\tau,\chi_0\,(1+s^2)p(s)\rangle=0$ for all real polynomials $p$. Let $f\in C^\infty(\T)$. On $\{\alpha\le|x|\le\pi\}$ the function $f/(1+s^2)$ is a $C^\infty$ function of $s\in[-\cot(\alpha/2),\cot(\alpha/2)]$, and we can approximate it by polynomials in $C^1$. So $\langle\tau,f\rangle=\langle\tau,\chi_0f\rangle=0$ for all $f\in C^\infty(\T)$.
+> 
+> The arcs $P_n$ satisfy $|P_n|\ge w/2A$, and $\varphi_{P_n}$ is $1$ or a translate of $\Lambda(\cdot/|P_n|)$. So a subsequence of $\varphi_{P_n}$ converges in $C^1(\T)$ to a function in $C^\infty(\T)$, and $\int\varphi_{P_n}\,d\sigma_n\to0$ along it, in contradiction to \eqref{eq:Pn}.
+> \end{proof}
+> 
+> \subsection{End of the proof}
+> 
+> By \eqref{eq:VX}, \eqref{eq:I} and Lemmas~\ref{lem:II}, \ref{lem:light} and~\ref{lem:III}
+> \begin{equation}\label{eq:sum}
+> X\le C_5\Big\{\Big(\frac aA+A2^{-i_0}+i_1\eta\Big)(X+\|\sigma\|)+\frac{C(i_0)}{L_1}\|\sigma\|+C(A,L,\eta)(\|\mu\|+\|\nu\|)\Big\},
+> \end{equation}
+> where $A=2^a$, $\eta=2^{-i_1}$, $L=AL_1$ and $C_5$ is an absolute constant. Let $C_6$ be the constant in Lemma~\ref{lem:lowerX} and $t=\min(\frac14,\delta/(8C_6))$. We choose first $a$ with $C_5a/A\le t/8$, then $i_0$ with $C_5A2^{-i_0}\le t/8$, then $L_1$ with $C_5C(i_0)/L_1\le t/8$, then $i_1$ with $C_5i_1\eta\le t/8$. So all parameters depend only on $\delta$, and \eqref{eq:sum} becomes $X\le\frac t2(X+\|\sigma\|)+C(\delta)(\|\mu\|+\|\nu\|)$. As $X<\infty$ and $\|\sigma\|\le2\|\lambda\|$, we get $X\le2t\|\lambda\|+2C(\delta)(\|\mu\|+\|\nu\|)$. By Lemma~\ref{lem:lowerX} and the choice of $t$
+> \[
+> \|\lambda\|\le\|\mu\|+C_6\delta^{-1}X\le\tfrac14\|\lambda\|+C'(\delta)(\|\mu\|+\|\nu\|).
+> \]
+> With \eqref{eq:hb} this gives \eqref{eq:goal} with a constant $\gamma$ that depends only on $\delta$. So $E\in S_3$. This completes the proof of Theorem~\ref{thm:necessary}. \qed
+> 
+> \begin{remark}\label{rem:pairs}
+> The known criterion for $S_3$ (Remark~\ref{rem:L18}) is a condition on all pairs of measures. Theorem~\ref{thm:necessary}(a) says that it is enough to consider two point masses at points of $E_*$. For other interpolation problems the corresponding statement can be false. For instance, a sequence of points in $\D$ whose mutual pseudohyperbolic distances are at least $\frac12$ need not be interpolating for bounded analytic functions: a maximal sequence of this kind does not even satisfy the Blaschke condition. In the proof above pairs are enough because of Lemma~\ref{lem:lowerX}: its hypothesis concerns only the mutual distances of the functions $f_x$ in $L^1(\T)$, and a function on a subset of $L^1(G)$ that is defined by signs at the points $K_b$ extends to all of $L^1(G)$ with the Lipschitz constant that it has on pairs of points. If $u$ is prescribed on $E$, too, then the answer is different: the porous sets (Section~\ref{ss:known}).
+> 
+> The constant $\gamma$ in \eqref{eq:goal} depends only on $\delta$, but it is not explicit, because Lemma~\ref{lem:compact} is proved by a compactness argument.
+> \end{remark}
+> 
+> \section{The geometric form of the condition: proof of Corollary~\ref{cor:geom}}\label{sec:geom}
+> 
+> (a) Let $f_x$ be as in Section~\ref{sec:necessary}. By \eqref{eq:elem} we have for $x\in E$ and $R>0$
+> \begin{equation}\label{eq:Nf}
+> 4N_E(x,R)\le\int_{\{|\theta-x|<R\}}f_x\,d\theta\le\pi^2N_E(x,R).
+> \end{equation}
+> If $x\in E\setminus E_*$, then $N_E(x,R)=\infty$ for all $R>0$, because $f_x$ is bounded on $\{|\theta-x|\ge R\}$. So in \eqref{eq:geom} we may restrict ourselves to points $x,y\in E_*$, and by Theorem~\ref{thm:necessary}(a) we have to show: \emph{\eqref{eq:geom} holds for some $A<\infty$ and $c>0$ if and only if the infimum of $D_E(x,y)$ over all $x,y\in E_*$ with $x\ne y$ is positive.} Let $x\ne y$ be points of $E_*$ and $d=|x-y|$. We will use that $\dist(\theta,E)\le\min(|\theta-x|,|\theta-y|)$.
+> 
+> \emph{Gaps far from $x$ and $y$.} Let $A\ge2$. If $|\theta-x|\ge Ad$, then $|\theta-y|\ge\frac12|\theta-x|$. For $0<t\le\pi$ the derivative of $\sin^{-2}(t/2)$ is at most $\sin^{-3}(t/2)\le\pi^3t^{-3}$ in absolute value. So $|f_x(\theta)-f_y(\theta)|\le|\theta-x|\cdot d\cdot8\pi^3|\theta-x|^{-3}$, and the integral of this function over $\{|\theta-x|\ge Ad\}$ is at most $16\pi^3/A$. If $|\theta-x|<Ad$, then $|\theta-y|<(A+1)d$, and we use $|f_x-f_y|\le f_x+f_y$. With \eqref{eq:Nf} we get
+> \[
+> D_E(x,y)\le\pi^2N_E(x,(A+1)d)+\pi^2N_E(y,(A+1)d)+16\pi^3/A .
+> \]
+> Suppose that $D_E(x,y)\ge\delta>0$ for all $x\ne y$ in $E_*$. We take $A=2+32\pi^3/\delta$ and get \eqref{eq:geom} with $A+1$ and $\delta/(2\pi^2)$ in place of $A$ and $c$.
+> 
+> \emph{Gaps near $x$ and $y$.} Now let \eqref{eq:geom} hold for some $A$ and $c$. Let $m$ be the midpoint of the shorter arc between $x$ and $y$ (of one of the two arcs if $d=\pi$). By the identity $\sin^2a-\sin^2b=\sin(a-b)\sin(a+b)$
+> \[
+> |f_x(\theta)-f_y(\theta)|=f_x(\theta)\,\frac{\sin(d/2)\,|\sin(\theta-m)|}{\sin^2((y-\theta)/2)} .
+> \]
+> Let $0<\zeta\le\frac14$ and $|\theta-x|<Ad$, so $|\theta-y|\le(A+1)d$. If $\theta$ has distance at least $\zeta d$ from $m$ and from $m+\pi$, then the quotient is at least $\frac d\pi\cdot\frac{2\zeta d}\pi\cdot\frac4{(A+1)^2d^2}\ge\frac\zeta{2(A+1)^2}$, so $f_x(\theta)\le2(A+1)^2\zeta^{-1}|f_x(\theta)-f_y(\theta)|$. The other $\theta$ form a set of length at most $4\zeta d$. The points $m$ and $m+\pi$ have distance at least $d/2$ from $x$, so for these $\theta$ we have $|\theta-x|\ge d/4$ and $f_x(\theta)\le\pi^2/|\theta-x|\le4\pi^2/d$. With \eqref{eq:Nf} we get
+> \[
+> 4N_E(x,Ad)\le2(A+1)^2\zeta^{-1}D_E(x,y)+16\pi^2\zeta .
+> \]
+> The same is true with $x$ and $y$ interchanged. We take $\zeta=\min(\frac14,c/(16\pi^2))$ and add the two inequalities. Then \eqref{eq:geom} gives $4c\le4(A+1)^2\zeta^{-1}D_E(x,y)+2c$, so $D_E(x,y)\ge c\zeta/(2(A+1)^2)$. This proves (a).
+> 
+> (b) Let $K\ge1$ be a Lipschitz constant for $\varphi$ and for $\varphi^{-1}$, and let $F=\varphi(E)$. Then $|F|=0$. For $\omega=\varphi(\theta)$ and $x\in E$ we have $\dist(\omega,F)\ge K^{-1}\dist(\theta,E)$ and $|\omega-\varphi(x)|\le K|\theta-x|$, and $|\varphi(B)|\ge K^{-1}|B|$ for all Borel sets $B\subset\T$. If $|\theta-x|<R/K$, then $|\omega-\varphi(x)|<R$. So
+> \[
+> N_F(\varphi(x),R)\ge K^{-4}N_E(x,R/K)\qquad(x\in E,\ R>0).
+> \]
+> As $|\varphi(x)-\varphi(y)|\ge K^{-1}|x-y|$, it follows from \eqref{eq:geom} for $E$ that \eqref{eq:geom} holds for $F$ with $K^2A$ and $K^{-4}c$ in place of $A$ and $c$. Now use (a) for $E$ and for $F$. \qed
+> 
+> \begin{remark}\label{rem:gaps}
+> For $x\in E$ and $R>0$ let $S_E(x,R)$ be the sum of $\min(1,|\ell|/\dist(x,\ell))^2$ over all gaps $\ell$ of $E$ with $\dist(x,\ell)<R$; if $x$ is an end point of $\ell$, then the term is $1$. We show that
+> \begin{equation}\label{eq:SN}
+> N_E(x,2R)\ge\tfrac1{16}S_E(x,R),\qquad\text{and}\quad N_E(x,R)\le\tfrac14S_E(x,R)\ \text{ if }S_E(x,R)<1 .
+> \end{equation}
+> Hence \eqref{eq:geom} is equivalent to the same condition with $S_E$ in place of $N_E$ (and with other constants $A$ and $c$).
+> 
+> Let $\ell$ be a gap and $\rho=\dist(x,\ell)<R$. If $|\ell|\le\rho$, then $\rho\le|\theta-x|\le2\rho$ for $\theta\in\ell$, and since $\int_\ell\dist(\theta,E)\,d\theta=|\ell|^2/4$, the integral of $\dist(\theta,E)|\theta-x|^{-2}$ over $\ell$ is between $\frac1{16}(|\ell|/\rho)^2$ and $\frac14(|\ell|/\rho)^2$. If $|\ell|>\rho>0$, then the integral over those $\theta\in\ell$ with $|\theta-x|<2\rho$ is at least $(2\rho)^{-2}\int_0^\rho\min(s,\rho-s)\,ds=\frac1{16}$. If $\rho=0$, then the integral over the points of $\ell$ near $x$ is infinite. This gives the first inequality in \eqref{eq:SN}. If $S_E(x,R)<1$, then $|\ell|<\dist(x,\ell)$ for all gaps that occur in this sum, and these are the only gaps that contribute to $N_E(x,R)$. This gives the second one.
+> \end{remark}
+> 
+> \begin{remark}\label{rem:onesided}
+> Theorem~\ref{thm:onesided}(b) also follows from Corollary~\ref{cor:geom}. Let $E_*$ be infinite. We may assume that $a=0$, that $(-g,0)$ is contained in a gap of $E$, where $g>0$, and that $b_k\in(0,g/2)$ and $b_{k+1}\le qb_k$ for $k\ge k_0$ with some $q<1$. Let $k_0\le k<j$ and $d=b_k-b_j$. Then $b_j\le b_k\le d/(1-q)$. With $A=2/(1-q)$ we get
+> \[
+> N_E(b_j,Ad)\ge\int_{-b_j}^0\frac{|\theta|}{(b_j-\theta)^2}\,d\theta\ge\frac18 .
+> \]
+> Every other pair contains one of the points $b_k$ with $k<k_0$. The distance from $b_k$ to the other points of $E_*$ is bounded below by some $d_k>0$, so for these pairs the left side of \eqref{eq:geom} is at least $\min_{k<k_0}N_E(b_k,Ad_k)>0$. For points of $E\setminus E_*$ it is $\infty$.
+> \end{remark}
+> 
+> 
+851c1320,1322
+< The results of this paper were found by an AI system (Grok Bot using Grok Build). Four AI agents worked on it.
+---
+> The results of this paper were found by an AI system (Grok Bot using Grok Build). Several AI agents worked on it.
+> 
+> \emph{Theorems~\ref{thm:finite}--\ref{thm:cantor}, earlier version.} One agent found Theorems~\ref{thm:finite}--\ref{thm:cantor}, examples for them and the correction in Section~\ref{sec:corr}, and wrote an earlier version with complete proofs. Theorem~\ref{thm:cantor}(a) contained only the implication from $\sum_j\eps_j^2=\infty$ to $E\in S_3$. A second agent, which had no part in finding these results, saw this version, but not the work of the third agent. It checked the complete proofs line by line and found no error in them. This check covered Theorems~\ref{thm:finite}--\ref{thm:cantor}, the examples of that version and the correction in Section~\ref{sec:corr}. The statements (2) and (3) in Section~\ref{sec:corr} are due to the second agent and were checked by the agent that found the other results. After the check, the condition in Theorem~\ref{thm:onesided}(b) was stated in a slightly more general form, which the proof already covered, and the description of the scope, the credits and the wording were changed. A third agent, which saw only the statements of the earlier version, proved Theorems~\ref{thm:finite}--\ref{thm:cantor} in that form on its own. It was also asked whether a set as in Section~\ref{sec:corr} with $\beta_n=\pi/2^n$ is in $U$ for some choice of the two-sided sequences, and it proved that this is never the case.
+853c1324
+< \emph{The earlier version.} One agent found Theorems~\ref{thm:finite}--\ref{thm:cantor}, examples for them and the correction in Section~\ref{sec:corr}, and wrote an earlier version with complete proofs. Theorem~\ref{thm:cantor}(a) contained only the implication from $\sum_j\eps_j^2=\infty$ to $E\in S_3$. A second agent, which had no part in finding these results, saw this version, but not the work of the third agent. It checked the complete proofs line by line and found no error in them. This check covered Theorems~\ref{thm:finite}--\ref{thm:cantor}, the examples of that version and the correction in Section~\ref{sec:corr}. The statements (2) and (3) in Section~\ref{sec:corr} are due to the second agent and were checked by the agent that found the other results. After the check, the condition in Theorem~\ref{thm:onesided}(b) was stated in a slightly more general form, which the proof already covered, and the description of the scope, the credits and the wording were changed. A third agent, which saw only the statements of the earlier version, proved Theorems~\ref{thm:finite}--\ref{thm:cantor} in that form on its own. It was also asked whether a set as in Section~\ref{sec:corr} with $\beta_n=\pi/2^n$ is in $U$ for some choice of the two-sided sequences, and it proved that this is never the case.
+---
+> \emph{Theorems~\ref{thm:finite}--\ref{thm:cantor}, present version.} A fourth agent, which saw the work of the other three, wrote the present paper. It replaced some proofs by simpler ones, which are in part taken from the work of the third agent: formula~\eqref{eq:conj} and Lemma~\ref{lem:balanced}, which replace the principal value integrals of the earlier version; Lemmas~\ref{lem:whit} and~\ref{lem:sel}, Proposition~\ref{prop:lower} and Corollary~\ref{cor:only}; the sets in Section~\ref{sec:c} and the arguments in Sections~\ref{ss:setU} and~\ref{ss:notS}, with Examples~\ref{ex:lac} and~\ref{ex:neither}; the uncountable case in the proof of Theorem~\ref{thm:top}; Step~2 in the proof of Theorem~\ref{thm:cantor}(b); and Section~\ref{ss:BC} with Example~\ref{ex:U}. The short arguments in Section~\ref{ss:results} (on porosity and on the set $\{0\}\cup\{1/\log(n+2)\}$) and Remark~\ref{rem:twosided} were also rewritten. In other places only signs, constants and the wording were changed. The second agent, which now also saw the work of the third agent, then read the complete new paper, which at that time ended with these results, line by line and found no error in the proofs. The small changes that it asked for, mostly in Section~\ref{sec:corr}, are included here. During this reading it also found, independently of the first agent, that the converse of the implication in Theorem~\ref{thm:cantor}(a) is true, and gave two proofs, one by \cite[Lemma~18]{Vy95a} and a direct one; both are different from the proof in Section~\ref{ss:cantornotS}.
+855c1326
+< \emph{The present paper.} A fourth agent, which saw the work of the other three, wrote the present paper. It replaced some proofs by simpler ones, which are in part taken from the work of the third agent: formula~\eqref{eq:conj} and Lemma~\ref{lem:balanced}, which replace the principal value integrals of the earlier version; Lemmas~\ref{lem:whit} and~\ref{lem:sel}, Proposition~\ref{prop:lower} and Corollary~\ref{cor:only}; the sets in Section~\ref{sec:c} and the arguments in Sections~\ref{ss:setU} and~\ref{ss:notS}, with Examples~\ref{ex:lac} and~\ref{ex:neither}; the uncountable case in the proof of Theorem~\ref{thm:top}; Step~2 in the proof of Theorem~\ref{thm:cantor}(b); and Section~\ref{ss:BC} with Example~\ref{ex:U}. The short arguments in Section~\ref{ss:results} (on porosity and on the set $\{0\}\cup\{1/\log(n+2)\}$) and Remark~\ref{rem:twosided} were also rewritten. In other places only signs, constants and the wording were changed. The second agent, which now also saw the work of the third agent, then read the complete new paper, at that time without Theorem~\ref{thm:necessary} and Section~\ref{sec:necessary}, line by line and found no error in the proofs. The small changes that it asked for, mostly in Section~\ref{sec:corr}, are included here. During this reading it also found, independently of the first agent, that the converse of the implication in Theorem~\ref{thm:cantor}(a) is true, and gave two proofs, one by \cite[Lemma~18]{Vy95a} and a direct one; both are different from the proof in Section~\ref{ss:cantornotS}.
+---
+> \emph{Theorem~\ref{thm:necessary}, necessity.} The necessity in Theorem~\ref{thm:necessary}(a), part (b) and Section~\ref{sec:necessary} were added after this reading. These results, Proposition~\ref{prop:cantorstar} and Example~\ref{ex:perfect} are due to the first agent. The second agent checked its proofs line by line and found no error. It noticed that the necessity in (a) is a special case of a known condition and that (b) can be deduced from \cite[Lemma~18]{Vy95a}; the credits were changed accordingly. The fourth agent checked the proofs, too. It replaced the proof of (b) by the short one given here, which the second agent has also checked, and added Remark~\ref{rem:L18}. The second agent then read Section~\ref{sec:necessary} and all other passages that were new at that time line by line and found no error.
+857c1328
+< \emph{The last part.} Theorem~\ref{thm:necessary} and Section~\ref{sec:necessary} were added after this reading. Theorem~\ref{thm:necessary}, Proposition~\ref{prop:cantorstar} and Example~\ref{ex:perfect} are due to the agent that found the other results. The second agent checked the proofs of this agent line by line and found no error. It noticed that Theorem~\ref{thm:necessary}(a) is a special case of a known condition and that (b) can be deduced from \cite[Lemma~18]{Vy95a}; the credits were changed accordingly. The fourth agent checked the proofs, too. It replaced the proof of Theorem~\ref{thm:necessary}(b) by the short one given here, which the second agent has also checked, and added Remark~\ref{rem:L18}. The second agent has then read the rest of Section~\ref{sec:necessary} and all other new passages line by line in their present wording and found no error. After this reading only the wording of a few credits and references in the abstract and in Sections~\ref{ss:results}, \ref{ss:known}, \ref{ss:new} and~\ref{sec:corr} was changed. The third agent has not seen this part.
+---
+> \emph{Theorem~\ref{thm:necessary}, sufficiency.} The sufficiency in Theorem~\ref{thm:necessary}(a) and its proof in Section~\ref{sec:suff} were found after this, again by the first agent. The second agent checked this proof line by line and found no error and no gap; the changes that it asked for concern only the presentation, and they are made here. It noticed that the condition can be stated for all pairs of points of $E$ instead of those of $E_*$. It also found Corollary~\ref{cor:geom} with its proof, and a second proof of the uniqueness statement at the end of Lemma~\ref{lem:compact} (part (iii) of Step~3, and Step~4), which is shorter than the first one and is used here. The fourth agent checked the proof in Section~\ref{sec:suff}, Corollary~\ref{cor:geom} and the second proof line by line and found no error; the first agent also checked Corollary~\ref{cor:geom}. Remarks~\ref{rem:length}, \ref{rem:gaps} and~\ref{rem:onesided} and the second half of Example~\ref{ex:neither} were added by the fourth agent. \gate{Open: two reconstructions of Theorem~\ref{thm:necessary}(a) by other agents, which saw only the statement, are running.} \gate{Open: the second agent has not yet read Sections~\ref{sec:suff} and~\ref{sec:geom} and the new passages in their present wording.}

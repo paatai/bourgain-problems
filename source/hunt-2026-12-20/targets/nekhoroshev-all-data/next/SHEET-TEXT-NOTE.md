@@ -14,11 +14,11 @@ minor fixes, no gap). All parts were proved a second time by another AI agent th
 (`next/BLIND-B.md`). The shorter text of the note still has to be compared with the audited version. Please enter the texts of part (b)
 only after this comparison.
 
-All changes were made in a copy of the sheet
-(`problems/p191-bourgain-s-optimal-nekhoroshev-type-stability-ti/problem.tex`, sha256 846e339d...) and compiled: no warnings, no overfull
-boxes. With (a) alone the sheet keeps 4 pages. With (b) it has 5 pages.
+The coordinator entered the sentence of part (a) at 18:42 UTC. The changes of part (b) were then tested again in a copy of this new sheet
+(`problems/p191-bourgain-s-optimal-nekhoroshev-type-stability-ti/problem.tex`, sha256 4f6f2fc2...) and compiled: every old text occurs
+exactly once, no warnings, no overfull boxes. The sheet has 4 pages now, and 5 pages with (b).
 
-## (a) The sentence with "is necessary" (to be corrected in any case)
+## (a) The sentence with "is necessary" (entered on the sheet, 18:42 UTC)
 
 It stands on the sheet in the paragraph "In which sense this answers the item".
 
@@ -112,7 +112,7 @@ By Theorems~1 and~5, ``most'' cannot be replaced by ``all'' here.
 **7.** Old:
 
 ```latex
-A condition like \(\varphi''(0)\ne0\) is necessary, because the cubic equation on the circle is integrable (see ``What remains'').
+Some condition that excludes the cubic equation is necessary, because this equation is integrable (see ``What remains'').
 ```
 
 New:

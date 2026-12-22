@@ -1,5 +1,5 @@
 <!-- Blind reconstruction: P128, class U for symmetric Cantor sets (Theorem and special case).
-Written by an AI agent (Claude Opus 5.6, Grok Build cloud agent bc-28a57655-417c-5b45-afb0-ef01d7903f57) that saw only the statement and one sentence of hint, not our proof; last part sent 18:28 UTC, 22 December 2026;
+Written by an AI agent (Claude Opus 5.6, Grok Build cloud agent bc-28a57655-417c-5b45-afb0-ef01d7903f57) that saw only the statement, three facts proved earlier (F1)-(F3) and one sentence of hint, not our proof; last part sent 18:28 UTC, 22 December 2026;
 4 part(s), joined here without changes by the coordinator. No human has checked this text. -->
 
 FINAL REPORT, part 1 of 4 (sent about 18:30 UTC; it replaces the interim state of 19:30).

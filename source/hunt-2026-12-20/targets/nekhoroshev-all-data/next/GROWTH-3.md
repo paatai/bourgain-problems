@@ -2,7 +2,7 @@
 
 Curated by Paata Ivanisvili
 
-**Status: CLAIM. Audited by another AI agent (`AUDIT-GROWTH-3.md`, first verdict: valid with minor fixes; they concern only the text around the proof and are entered here, see section 7). An independent reconstruction is not finished. Not refereed, not checked by a human.** Written by an AI worker (Grok Build), 22 December 2026. This text extends Theorem 1 of `GROWTH.md` (the case \(\varphi''(0)\ne0\)) to nonlinearities of any order. The proof is complete and self-contained; it does not use `GROWTH.md`. It is also shorter: the arithmetic part (section 1) works for all degrees at once, and the transport is proved without explicit constants. No theorem from the literature is used. The computations in section 6 are sanity checks and are not used.
+**Status: CLAIM. Audited by another AI agent (`AUDIT-GROWTH-3.md`, first verdict: valid with minor fixes; they concern only the text around the proof and are entered here, see section 7). A further AI agent, which saw only the statement, found its own complete proof (`BLIND-GROWTH-3.md`). Not refereed, not checked by a human.** Written by an AI worker (Grok Build), 22 December 2026. This text extends Theorem 1 of `GROWTH.md` (the case \(\varphi''(0)\ne0\)) to nonlinearities of any order. The proof is complete and self-contained; it does not use `GROWTH.md`. It is also shorter: the arithmetic part (section 1) works for all degrees at once, and the transport is proved without explicit constants. No theorem from the literature is used. The computations in section 6 are sanity checks and are not used.
 
 ## 0. Result
 
@@ -420,4 +420,4 @@ The statement, the formulas and the proof (sections 1 to 4) are unchanged. The c
 5. Section 6: the row \(q=4\), \(J=40\) added (values from the program of the auditor), and the cases of part A that only the auditor tested are named.
 6. Section 5: the sentence "I made no separate search for \(q\ge3\)" replaced by a reference to the searches of the auditor.
 
-The status line at the top was changed as well.
+The status line at the top was changed as well, and once more at 18:50 UTC, when the independent proof was there.
