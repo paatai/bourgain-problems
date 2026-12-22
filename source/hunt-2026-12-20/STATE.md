@@ -271,6 +271,18 @@ P185 blind bc-6e5518ed: ERROR at 15:57, reason unknown (wait for the notice). Fu
 - **P047**: do not publish before D3 and D6 are corrected (bidisc-cotype/draft/p047-v2-final or p047-corrected-3).
 - Commits up to c8fa0b9. README is re-rendered but not committed (waits for the papers p010-approximate-idempotents, p151, p218 small hopping, positive density, random NLS). Lists: /home/ubuntu/work/coord/todo.txt.
 
+### Interim report 18:55 UTC (22 Dec)
+- **P181, P178**: audits A (bc-c5d39c4a) and B (bc-4f74b6a5) VALID for every part of P181; audit C (bc-9b9f15c2) of P178 first pass positive. Theorem C reconstructed with a hint (BLIND-C-2.md). Still running: B (bc-3dbaf12d no hint, bc-9b260025 hint), C (bc-8c59bc06 no hint), D (bc-4eaea8b5 no hint, bc-22f8b056 hint). LIT.md complete: no earlier answer for N = 3; interior case = Bethuel-Orlandi-Smets 2005; N = 2 known (Monteil-Rodiac-Van Schaftingen 2021; Comte-Mironescu 1995; Mironescu 1994). Paper 1 bc-becaccb3 (/home/ubuntu/work/build/p181/).
+- **P178-P181-EXT** (all dimensions, all weights, two-sided bounds by the minimal connection): audits bc-c5d39c4a -> AUDIT-EXT-A.md, bc-5d40ea46 -> AUDIT-EXT-B.md; blind of the interior estimates for every N: bc-f57dac88 (hint; 20:30/22:30) -> P178-P181-EXT/BLIND-N.md; paper 2 by bc-a040bc91 (/home/ubuntu/work/build/p181ext/).
+- **P218**: papers small-hopping, positive-density, random-nls released and committed with SHEET-TEXT-5 (gates_p218d.py). Theorem D: two audits, two reconstructions (BLIND7-B no hint, BLIND7 hint). Theorem F: audits AUDIT7, AUDIT7-KAM positive; blinds bc-e6e18e3b (no hint), bc-3d7251b8 (hint), bc-a3679af5 (hint, ordered 18:58, 20:45/23:30) -> BLIND10-C.md. G, H, I: audits AUDIT8, AUDIT8-KAM, AUDIT8-LOC, AUDIT8-RATES; blinds bc-3c9fa28d (G), bc-3ce22679 (localization). Paper bc-e496505e; LaTeX of the author in P218/paper-full-torus/author-latex/.
+- **P151**: all q (GROWTH-3) and time bound (GROWTH-2): audits valid, both reconstructed without a hint (next/BLIND-GROWTH-3.md, next/BLIND-GROWTH-TIME.md). Paper version B (next/paper/, writer bc-99c63902) is the target; readers bc-7f917a91 (all but Section 6), bc-8817a38c (Section 6) 20:15/21:15.
+- **P191**: second note in papers/ (not committed) waits for the comparison by bc-0cac4965 (20:30/21:15), then gates_p191c.py; first paper with two changed lines in next/paper-p191/.
+- **P128**: class U: audit final, reconstructed with a hint (p128-u-cantor/BLIND.md). S_3: third blind bc-28a57655 (hint, 20:45/22:45) -> p128-s3/BLIND-PART2-C.md, because the first two are silent since 15:42. Readers of the paper: bc-490c768f (U), bc-03334141 (S_3) 20:00/20:45; writer bc-97d0c454 final 22:30.
+- **P185**: edges paper: corrections P1-P5 of AUDIT-2-edges.md, Section 12.6, at bc-6629abf8 (19:30); Theorem C final valid (AUDIT-3-average.md); Theorem D two audits VALID; uniform version bc-1a622f39 until 21:15; second paper 21:30/23:00.
+- **P003**: main paper with four changed sentences committed; bc-00b863c3 reads these and the last changes of the CCP note (19:30); then gates_p003c.py note. Lean proof of Theorem 1: bc-c1115074.
+- **P035** betting method: audit bc-414f103e, blind bc-ec1c17d9, note bc-f5708174.
+- P047, P010, P032, P334, P027, P192 finished. Backup: the bundle is split into parts in the store.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d
