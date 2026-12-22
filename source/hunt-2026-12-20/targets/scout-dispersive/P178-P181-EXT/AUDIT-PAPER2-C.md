@@ -8,7 +8,7 @@ Before that I read version 1 (sha256 96436e8d…, copy `audit/C/paper2-frozen-96
 **Not read before my own verdict (written and sent 20:12 UTC):** AUDIT-EXT-A.md, the BLIND files, and AUDIT-EXT-B.md except its Section 11.3, which I read by order of the coordinator (Part E). After the verdict I read these files; what I took from them is only in Part H. No verdict changed.
 **Seen before this task:** at 18:55 UTC, during the audit of P178, I printed the first 60 lines of the first text of the extension (`CONSTRUCTOR.md`: the statements, and the proof of Proposition 1, which is Proposition 3.6 in the paper). I did not open that file again.
 
-**Status.** Final for version 2, 22 December 2026, 20:22 UTC.
+**Status.** Parts A–H: version 2, final, 22 December 2026, 20:22 UTC. Part I: version 3 (the diff v2 → v3), final, 20:46 UTC: **VALID**, one sentence about a source must be changed (l. 134).
 
 ## Result
 
@@ -294,3 +294,86 @@ Only in my report: W1 (false sentence in Section 9.5), W4, W5, W6, W8, W9, and t
 
 **Text on the provenance (l. 32).** I compared every sentence with the headers and the verdict lines of AUDIT-EXT-A.md, AUDIT-EXT-B.md, BLIND-N.md, BLIND-B2.md, BLIND-LIM.md, P181/BLIND-B-1.md, P181/BLIND-C-2.md, P178/BLIND-D-1.md and with ADDENDA.md. All sentences agree with these files, also those about hints and about the facts that were given. I did not audit the blind proofs themselves.
 A possible text for the place holder: `The present paper was then read line by line by two AI referees, one of whom had also been a referee of the first text. They found no error in the proofs. A few sentences in the introduction and in Section~\ref{sec:remarks} were corrected, and the convergence of the potential for $N=2$ in Section~\ref{subsec:mean} was added.` (This is true only after the fixes have been made. One should not write that the other referee had never seen the first text; see the head of this report.)
+
+## I. Version 3: the diff v2 → v3
+
+**Object.** `/home/ubuntu/work/build/p181ext/versions/v3.tex`, sha256 f96714eba66bf5887ea7d23875ca803d7da8558561d069b453c146b17ea36873, 1069 lines, 26 pages. Frozen copy: `audit/C/paper2-v3-frozen-f96714eb.tex`. Line numbers in this part belong to version 3.
+**How I compared.** I read all 24 hunks of the diff v2 → v3. I also applied the common patch `v2-fixes-BC.diff` to v2 and compared the result with v3. The remaining 17 hunks are the text that no auditor had seen; everything else is exactly the common patch.
+**Not read before this verdict:** the findings of auditor B on version 3. One exception: when I looked up Section 11.3 of AUDIT-EXT-B.md for the attribution of Lemma 6.4, the search also showed one line of B's answer on the provenance ("4. … TRUE"). My answer on this sentence had been fixed before.
+
+**Verdict: VALID.** I found no error in the mathematics of the diff. One sentence about a source must be changed (l. 134). One change is optional (l. 981).
+
+### I.1 The new places
+
+| Line | Content | Result |
+|---|---|---|
+| 786 | plane waves with M² = log(1/ε), also with CE in place of 1 | Correct. V = ε²k²/4 and E = O(k). The left side of (7.6) is about abs(B_{3/4})k^{p/2}. The right side with CE is C_p(ε^{4-p}k²abs(B_{4/5})/4 + CE) = O(k) for p < 4, and p/2 > 1. The condition 0 < M < 1/ε holds. The conjecture is quoted correctly ([BOS05], p. 331, after (3.11)). No change needed: a fixed large M already gives both statements, since M^p beats M². |
+| 923 | "For smooth g this is Stokes' theorem, … by approximation" | Correct. For N = 2, C^∞(∂G;S¹) is dense in H^{1/2}(∂G;S¹). If g_n → g, add the harmonic extension of g_n − g to U; then both sides converge. The misprint after Definition 3.3 is really in arXiv:2008.13512v2. |
+| 975–979 | (9.3), and the limit for N = 2 | Correct; see I.2. |
+| 975 | credit to Lefter and Rădulescu | Correct; see I.3. |
+| 981 | "if and only if", for every N | Correct; see I.2. |
+| 984 | (8.3) for all solutions with abs(u) ≤ 1 in G and abs(u) = 1 on ∂G | Correct. The proof uses only that 1 − abs(u)² is in H¹₀ ∩ L^∞, and the weak equation. |
+| 948 | Λ(g) > 0 for a map of degree one around a small (N−3)-sphere | Correct. Half-spheres in the normal 3-spaces, the coarea formula, and Theorem 2(a). These g are in H^{1/2}, because abs(∇g) ≤ C/dist. |
+| 153, 728 | the monotonicity formula of Modica | The attribution is correct. Villegas, arXiv:2003.04400, Theorem 2.2, quotes [Mod89] with exactly this formula and with the lower bound c₀R^{N−1} for R ≥ 1. [Mod85, Theorem II] is still cited in l. 725. |
+| 128 | Stern; Bethuel, Orlandi and Smets; Bethuel, Brezis and Orlandi | Correct. The bound is for abs(∇abs(u)²)², as in Stern (A.15). The weight (1+abs(log d))^{−1} is not larger than the printed one, so the statement follows from [BOS05, Corollary 1.4]. |
+| 132 | Pigati and Stern; the example with exp(2πi r^{−α}) | Correct. g is continuous at r = 1 (g = 1 there). |
+| 58, 122, 134 (first part), 960, 988, 32 (last addition), 46, bibliography | wording, credits, new entries [LR96], [Mod89] | Correct, except the end of l. 134; see I.4. |
+
+### I.2 Section 9.4 (l. 973–981), every step
+
+1. [MRV21, Theorem 7.3(vi)]: every sequence ε_n → 0 has a subsequence along which e_ε(g) − E_sg(g)log(1/ε) converges, and the limit is the number W_min of (7.19). This number depends only on G and g. The theorem is for g in H^{1/2} and for bounded planar Lipschitz domains; they need not be simply connected. The energies are normalized in the same way. For S¹ the factor E_sg(g) is the infimum of πΣd_i², so it is π abs(D) = Λ(g). Hence the whole family converges, and (9.3) follows for every fixed λ > 0.
+2. e_{λε}(g) − e_ε(g) ≤ (λ^{−2} − 1)v(ε) is the first inequality of the section with s = ε and t = λε; this is allowed if ε and λε are in (0,1).
+3. λ < 1: the factor λ^{−2} − 1 is positive, so liminf v ≥ Λ(g)log(1/λ)/(λ^{−2} − 1). λ > 1: the factor is negative, so limsup v ≤ the same expression. For λ → 1 it tends to Λ(g)/2 from both sides.
+4. "If and only if", for every N. If (9.3) holds for all λ, use step 3. If v converges, then the limit is Λ(g)/2 by (9.2), and (9.1) gives e_{λε} − e_ε = 2∫_{λε}^{ε} v(t)dt/t → Λ(g)log(1/λ). If λ > 1, the integral has the opposite sign, and the result is the same.
+5. That the question remains for N ≥ 3 is not an oversight: (9.1), (9.2) and the concavity of the minimal energy as a function of ε^{−2} do not exclude oscillations of v (`p2c_v3.py`, item 3).
+
+Remark for l. 981 (optional change). "For N ≥ 3 we do not know whether this is true" means: for every g. For some g it is true:
+- if Λ(g) = 0, by Theorem 2(d);
+- for N = 3, G = B_1 and g(x) = x'/abs(x') with x' = (x_1,x_2). Let ρ(z) = (1−z²)^{1/2}, and let I(δ) = π log(1/δ) + γ + o(1) be the minimal energy in the unit disc for the data e^{iθ}. Slices give e_ε(g) ≥ ∫ I(ε/ρ(z))dz. For the upper bound take a map w in the plane with w = x'/abs(x') for abs(x') ≥ R and with E_1(w;B_R) ≤ π log R + γ + η, and use w(x'/ε) outside of two balls of radius 4Rε around the poles; in these balls an extension with energy C(R)ε exists. So e_ε(g) = 2π log(1/ε) + 2γ + π∫log ρ dz + o(1). This is (9.3), and v(ε) → π = Λ(g)/2.
+
+### I.3 The credit in l. 975
+
+I downloaded [LR96] from numdam.org and read the setting (p. 172), Theorem 1 (p. 174) and Theorem 2 with its proof (p. 178–180) in the page images. Setting: G smooth, bounded, simply connected, star-shaped; g smooth with degree d > 0. Theorem 2 (p. 179): (1/(4ε_n²))(1−abs(u_{ε_n})²)² w → (π/2)Σδ_{a_j} weakly* in C(\overline G)'. The test function 1 gives the total mass πd/2 = Λ(g)/2. On p. 178 the authors write that they generalize a result of [BBH94]. The theorem is stated for the sequence of Theorem 1 there. For star-shaped G and w = 1 every sequence has such a subsequence: this is how [MRV21] describe the result of [BBH94] (after their Theorem 7.3). For d < 0 take the complex conjugate, and for d = 0 the energies are bounded. So "For smooth g and star-shaped G this is known" is right. The bibliographic data are right.
+
+### I.4 Exact texts
+
+**Required, l. 134.** CHANGES-v2-v3.md says that the original of [Mod89] was not accessible and that the formula was compared with Villegas, arXiv:2003.04400, Theorem 2.2. But l. 134 says that the author has seen the abstract or the first page of [Mod89]. The true source must be named. (There is a public abstract, but it does not contain the formula. So the new text is better also if the author has seen the abstract.) [LR96] is added because l. 975 quotes [BBH94] after it.
+
+OLD: `We quote \cite{BBH94} after \cite{Bre94,Mir94}, \cite{Str93,Str94} after \cite{Bre94,GL1}, and \cite{San98} after \cite{MRV21}. We have seen only the abstracts or the first pages of \cite{BBBO01,BOS04,CM95,CM96,Mir94,Mod85,Mod89}.`
+
+NEW: `We quote \cite{BBH94} after \cite{Bre94,LR96,Mir94}, \cite{Mod89} after S.~Villegas, arXiv:2003.04400, Theorem~2.2, \cite{Str93,Str94} after \cite{Bre94,GL1}, and \cite{San98} after \cite{MRV21}. We have seen only the abstracts or the first pages of \cite{BBBO01,BOS04,CM95,CM96,Mir94,Mod85}.`
+
+The formula itself is proved in the paper (l. 724–728), so no proof depends on this source.
+
+**Optional, l. 981.**
+
+OLD: `For $N\ge3$ we do not know whether this is true.`
+
+NEW: `For $N\ge3$ we do not know whether this is true for every $g$.`
+
+The required change is in `audit/C/v3-fixes-C.diff`. With both changes and with the planned text in l. 32 the paper has 26 pages, no overfull boxes and no undefined references (`p2c_fixes_v3.py`, output `p2c_fixes_v3_out.txt`).
+
+### I.5 The planned sentences of the provenance (l. 32): are they true for me?
+
+1. "The second version of this paper was read completely by two AI referees who were asked to find errors; one of them had also read the first text." **True.** I read all of version 2. (Sections 2–6.3 I had read in version 1; they are the same except l. 194 and 613.) The referee who had read the first text is B. I had printed the first 60 lines of the first text (head of this report); the sentence does not deny this.
+2. "They found no error in the proofs." **True.**
+3. "They corrected two statements in Section 9, one of which was also in the introduction, and proposed changes of the wording and of the credits." **True.** The two statements are my W1 (Section 9.5) and W2 (Section 9.3 and l. 119 of version 2; also found by B).
+4. "Lemma 6.4 for N ≠ 3 was proposed by one of them and checked by the other." **True.** It is Section 11.3 of B's report; I checked it before I saw version 2 (Part E).
+5. "Both then compared the third version with the second one." **True for me** with this part.
+
+The sentence that is already in l. 32, "The proof that the potential energy converges for N = 2 … is due to the two AI referees of this paper, who found it independently of each other", is also **true for me**: I found W3 before I read B's Section 11 (except 11.3).
+"All these agents use the same AI model": I cannot check this.
+
+### I.6 Computations
+
+`audit/C/p2c_v3.py`, output `p2c_v3_out.txt`; all assertions passed. These are tests, not proofs.
+(1) The quotient of the two sides of (7.6) with CE, for the plane waves with M² = k, grows like k^{p/2−1} for p = 2.2, 3, 3.8 and N = 2, 3, 4; for p = 4 and 5 it is bounded.
+(2) For the radial minimizers in the disc, (9.3) and both bounds for v(ε) hold with Λ = π; v(0.005) = 1.57078, and π/2 = 1.57080.
+(3) An increasing concave function that satisfies (9.1) and (9.2), while v oscillates.
+(4) (8.3) for solutions that are not minimizers: f(r)e^{inθ} with n = 2, 3, and a real solution with an interface in an annulus.
+(5) The two forms of the weight in [BOS05, Corollary 1.4].
+
+### I.7 After my verdict: comparison with auditor B
+
+I sent the verdict at 20:47 UTC and then read Section 15 of AUDIT-EXT-B.md (sections 15.1–15.5) and `audit/B/paper/fixes_v3.py`. Nothing in I.1–I.6 was changed after that, except the number of the section in I.5, item 3.
+B has the same verdict (valid, no error) and asks for the same single change in l. 134. The two new texts say the same; only the order of the parts is different, so either of them can be used. The optional change in l. 981 is only in my report. B's answers on the provenance agree with mine.

@@ -1156,3 +1156,12 @@
   valid; one false remark (sets with k_i = i^3 and beta > 3 are Beurling-Carleson sets) is corrected. P185, almost
   every frequency: first auditor final (valid with minor fixes); first complete version of the paper (19 pages) is
   with both auditors.
+- 2026-12-22 13:04 PT: P181 and P178: version 4 of the first paper (31 pages) and version 4 of the second paper (all
+  dimensions, 26 pages) are in `papers/`. The auditor of the first paper compared version 4 with the audited version
+  (four changed lines; released without exception, `P181/AUDIT-B.md`, Section 15). The sheets of P181 and P178 now
+  have a paragraph "Every dimension". P306: an AI agent without part in the earlier work audited the printed paper
+  (`P306/AUDIT-PAPER-2.md`): Theorems 1, 2 and Corollaries 3, 4 valid; five small fixes for credit (Enciso,
+  Peralta-Salas and Torres de Lizaur 2021; Georgiev and Mukherjee 2018; Ingremeau's upper bound in dimension two in
+  the abstract) and Provenance are entered, also three optional ones; the two new citations were compared with the
+  sources by the coordinator. The sheet now says that the stronger form was reconstructed without a hint. README
+  generator: optional key `papers` for the order of several papers of one problem.

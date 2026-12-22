@@ -4,7 +4,7 @@ Hostile audit, auditor B, 22 December 2026, begun 17:57 UTC. The report of the o
 
 Objects: `audit/CONSTRUCTOR-frozen-1751.md` (sha256 930e71ab..., checked) and `audit/ADDENDA-frozen-1800.md` (sha256 6c8f22be..., checked). Scripts and outputs: `audit/B/`.
 
-STATE OF THIS FILE: closed, 22 December 2026, 19:58 UTC. The final verdict refers to the installed version v-install-3 (section 14). Sections 1-10: the frozen proof. Section 11: Section 5 of the paper (v1857). Section 12: comparison of the complete paper (v-install-1). Section 13: the six blind reconstructions. Section 14: installed version, printed sheets, final verdict.
+STATE OF THIS FILE: closed, 22 December 2026, 20:57 UTC. The final verdict refers to v4, tex sha256 425143c1... (section 15). Sections 1-10: the frozen proof. Section 11: Section 5 of the paper (v1857). Section 12: comparison of the complete paper (v-install-1). Section 13: the six blind reconstructions. Section 14: v-install-3, printed sheets, verdict. Section 15: v4, released.
 
 ## 0. Verdict in short
 
@@ -17,10 +17,10 @@ STATE OF THIS FILE: closed, 22 December 2026, 19:58 UTC. The final verdict refer
 | Main Theorem (answers OP 4) | VALID |
 | A3 (0 <= e_eps - e_{2 eps} <= C_G (1 + norm(g)^2)) | VALID |
 | Theorem D and the bound of the Jacobian (answers OP 1), as in Section 6 of the paper | VALID (section 12) |
-| the paper, v-install-1 (all sections) and v-install-3 (all changes) | all theorems, corollaries and proofs VALID, no gap; one false clause in a remark (Section 8.4, question 1: a hypothesis on dG is missing; section 12.6, W7) |
+| the paper, v-install-1 (all sections) and all changes up to v4 | all theorems, corollaries and proofs VALID, no gap; the one false clause in a remark (Section 8.4, question 1; section 12.6, W7) is corrected since v-install-3b |
 | the blind reconstructions B-1, B-2, C-1, C-2, D-1, D-2 | all VALID and complete (section 13) |
 
-No error and no gap was found in the theorems and proofs. The remarks in section 8 are cosmetic. In v-install-3 the attribution of the two-dimensional result (W1) and the description of the hints (W5) are corrected; the false clause in Section 8.4 (W7) and the ambiguous sentence after Corollary 1.1 (W8) are NOT yet corrected.
+No error and no gap was found in the theorems and proofs. The remarks in section 8 are cosmetic. In v-install-3 the attribution of the two-dimensional result (W1) and the description of the hints (W5) are corrected; the false clause in Section 8.4 (W7) and the ambiguous sentence after Corollary 1.1 (W8) are corrected in v-install-3b (13679659...) and in v4.
 
 ## 1. Claim as stated
 
@@ -578,3 +578,19 @@ For v-install-3 (tex 47f6c0dd..., pdf d0ef3968...):
 - The two sheets say nothing that is wrong, as far as I checked them (14.3).
 
 The verdict carries over, without any exception, to the version that differs from v-install-3 only by the patch of 14.2 (sha256 13679659...), or by its parts W7 and W8. Any other change needs a new comparison.
+
+## 15. v4, the version for installation
+
+22 December 2026, 20:50-20:57 UTC. Objects: `prepared-v4/v4.tex`, sha256 425143c1a5f2243c252df3a57bbbf673b1a9ee585e4e701e0c57df926df731f0, and `prepared-v4/v4.pdf`, sha256 ef26b4076214b360ab3ba4257df836c3bfb09c9dd99fde280ebb68ac8b4cc048. The installed version (v-install-3b, 13679659...) is v-install-3 with my patch of 14.2, so W7-W10 are entered. Against it v4 has exactly four changed lines.
+
+| line | compared with | result |
+|---|---|---|
+| 41, switch \EXTtrue | Compiled once: 31 pages, no unresolved reference, no overfull line, text equal to the prepared PDF. Sections 8.3 and 8.4 keep their numbers. The title in [GL2] is that of the companion paper, which is in `papers/` (a242d83e..., its version 4). | right |
+| 160, Stern | Text of the published article (text extract, not the PDF of the journal). On a closed manifold and for ALL solutions (A.14) bounds int V and (A.15) bounds int abs(grad abs(u)^2)^2 + (1-abs(u)^2) abs(grad u)^2 by C (E/log(1/eps)) log(2+E/log(1/eps)). For E = O(log(1/eps)) both are bounded, and so is int abs(grad abs(u))^2: use abs(grad abs(u)) <= abs(grad abs(u)^2) where abs(u) >= 1/2, and abs(grad u)^2 <= (4/3)(1-abs(u)^2) abs(grad u)^2 where abs(u) < 1/2. | right; it is a special case of what Stern states, and line 162 has the general form of (A.15) |
+| 160, weight | [BOS05, (1.5)] prints abs(1+log dist)^{-1}. This weight is not integrable at dist = 1/e. The proof, (3.15), gives the factor 1+abs(log r). Since abs(1+log d) <= 1+abs(log d), the new sentence also follows from the printed one. | right, better than before |
+| 166 | arXiv:1612.00544v3: (5.7) is int abs(grad abs(u))^2 + W/eps^2 <= C, (5.11) is int (1-abs(u)^2) abs(grad u)^2 <= C, both for energies <= C log(1/eps). It is an earlier version: Remark A.6 of the article takes back an assertion of "an earlier version of this paper", and Remark 5.3 of the preprint contains it. | right |
+| 1380 | Companion paper, version 3 (f96714eb...): Theorem 1, Theorem 2 (b), (c), l. 910, Sections 9.4-9.6. The limit exists for all N >= 2 ([ABO05, Corollary 5.6] for N >= 3, [MRV21, Theorem 7.3] for N = 2). In (c) c depends on N and alpha, C on G and alpha, neither on g. N = 3 and dG simply connected: [BBM04, Theorem 6]. Last sentence: the companion paper lists the convergence for N >= 3 and the solutions that are not minimizers as open and says nothing on best constants in Theorems C and D; for N = 2 it shows that the potential energy converges, but Section 8.4 is about G in R^3. | right |
+
+In the companion paper I read the proofs of the two lower bounds and of l. 910: right. For Theorem 1 and for Theorem 2 (a), (b) I rely on its two auditors. Its version 4 differs from version 3 in three places (l. 31-32, 134, 981), not in two; none of them touches Theorem 1, Theorem 2 or l. 910.
+
+**Verdict: v4 (425143c1...) is RELEASED. No change is needed. The verdict of 14.4 holds for it without exception.**

@@ -110,11 +110,16 @@ def recorded_entry(pid: str, recorded: dict[str, dict]) -> dict:
 
 
 def paper_paths(rec: dict) -> list[str]:
+    found = {f"papers/{p.name}" for p in (ROOT / "papers").glob(f"{rec['id'].lower()}-*.pdf")}
+    if rec.get("papers"):  # explicit order of the papers
+        if set(rec["papers"]) != found:
+            raise SystemExit(f"problems.yaml: {rec['id']}: the key papers must list exactly {sorted(found)}")
+        return list(rec["papers"])
     rel = f"papers/{rec['id'].lower()}-{rec['slug']}.pdf"
     if (ROOT / rel).is_file():
         return [rel]
     # otherwise papers/<id>-<other-slug>.pdf (a paper may carry its own title slug; a problem may have several papers)
-    return [f"papers/{p.name}" for p in sorted((ROOT / "papers").glob(f"{rec['id'].lower()}-*.pdf"))]
+    return sorted(found)
 
 
 def paper_link(rec: dict) -> str:
