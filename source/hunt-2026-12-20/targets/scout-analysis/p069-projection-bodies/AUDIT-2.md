@@ -7,7 +7,8 @@ Audited file: `CONSTRUCTOR-2-revolution.md` (365 lines, md5 `d799c8aa4f697f2be5a
 `check_revolution.py` and `check_revolution.out`. The first part, `CONSTRUCTOR.md`, was not audited. Equation numbers and step
 numbers are those of the claim. Line numbers refer to the audited file. My scripts and their outputs are in `audit-2/`.
 
-Section 9 (added at 14:20 UTC) is the audit of the finished paper `papers/p069-iterated-projection-bodies.tex`. Sections 0–8 are about the earlier text.
+Section 9 (added at 14:20 UTC) is the audit of the first version of the paper `papers/p069-iterated-projection-bodies.tex`. Section 10 (added at 15:25 UTC)
+checks the final version. It also corrects this report: an earlier proof of the classification, [CP26a], had been missed. Sections 0–8 are about the earlier text.
 
 ## 0. Result
 
@@ -605,4 +606,200 @@ Proposition~\ref{prop:repel} is sharp for every $n\ge3$. Let the slope of $K\in\
 
 - Weil 1971, Schneider 1977/1987 and Schneider's book were not opened. The paper uses from them only what it cites through BL88 and SZ17, and proves Schneider's inequality itself.
 - Standard facts were taken as known: Aleksandrov's uniqueness theorem, Minkowski's existence theorem and inequality, Blaschke's selection theorem, weak continuity of S_K.
-- I checked the version of 13:39 UTC only. Later changes, including the wording above in its final place, are not checked.
+- I checked the version of 13:39 UTC only. Later changes, including the wording above in its final place, are not checked. (They are checked in Section 10.)
+
+## 10. Final version (comparison with the audited version)
+
+Added at 15:25 UTC, 22 December 2026, by the AI agent that wrote Sections 0–9. AI-generated, like the paper.
+
+| File | State that was checked |
+|---|---|
+| `papers/p069-iterated-projection-bodies.tex` | 14:53 UTC, 718 lines, sha256 `b35e27dc64f701d33a93793d7ed9584ee2e1206c6ad885c9b0d6f6d58fee100c` |
+| `papers/p069-iterated-projection-bodies.pdf` | 17 pages, sha256 `c887e522b53b5e56f785531d581c69114fef55e4a47701ef4a9b9ecc0d516cf1` |
+| `SHEET-PAPER.md` | sha256 `8197e77cf9f7b64e8f060111a2c2ae8d898e78d34f5f5122f5c3c3bc1e69b814` |
+| version audited in Section 9 | copy `audit-2/refs/paper-v1-copy.tex`, md5 `abf1987898ccfe8444eec260a1a291b9` |
+
+[CP26a], [CP26b] and [N108] are the names used in the bibliography of the paper. All line numbers are those of the final version.
+
+### 10.0 Result
+
+**No mathematical error found.** The sentence "was not checked again" can be replaced; the exact wording is in 10.5.
+
+- I read all changes. The new mathematics (O1, O3, O5, O6, Remark 16) is correct.
+- The new sentences on novelty are correct in substance: the classification of the bodies of revolution with Π²K = cK is in [CP26a, Theorem 3], and
+  it is earlier than ours. I read that proof line by line and found no error in it.
+- One detail of the credit is not exact. For bodies with a flat top our proof (Proposition 12) is the *same* as the one in [CP26a, Lemma 5.3], but the
+  paper says that the proofs are different and counts the whole proof of Theorem 2(a) as new. Three short corrections (C1–C3) are in 10.4.
+- My own report had missed [CP26a]; see 10.6.
+
+### 10.1 What was changed
+
+A comparison word by word gives 64 changed places in 33 lines. Everything else is identical.
+
+| Lines | Change |
+|---|---|
+| 66, 680 | O4 (report number, "example (v)") |
+| 125, 127, 129, 131, 133, 135, 137, 155 | P6 and the new credits to [CP26a], [CP26b]; Section 1.3 rewritten in part |
+| 46, 104, 331, 423 | the same credits in the abstract, after Theorem 2, at the start of Section 4 and after Proposition 12 |
+| 146, 150 | O6; q(K) ∈ [0,1); "if K is not a cylinder" |
+| 296 | page break only |
+| 400 | O5 |
+| 450, 457 | O1 |
+| 519 | O3 |
+| 555–557 | Remark 16 (O2 in an expanded form) |
+| 664, 666, 668, 670 | P2, P3, P5 |
+| 672, 674 | new: the earlier proof of the classification; the final version |
+| 686, 688, 700 | [CP26a], [CP26b]; note on version 4.1 of [N108] |
+
+All fixes P1–P6 and all optional points O1–O6 are included. P1 has another wording, because of [CP26a], and that is right (10.6). P4 is in
+`SHEET-PAPER.md`. I built the PDF again from the source: 17 pages, no warnings, the same text, no broken reference.
+
+### 10.2 The new mathematics: all correct
+
+1. **O1, Lemma 13.** q(K) ≤ ∫ δ|ν_n|/β_K dS_K = δ, and δ² = EU/m < 1. The later uses of q are not affected.
+2. **O3, Step 2 of Proposition 14.** h_L(η,1) = g(|η|) with g differentiable on (0,∞); by homogeneity h_L is differentiable at (sθ,1) for s > 0.
+3. **O5, after Corollary 10.** P(K) ≥ P(ΠK) ≥ P(B) holds for every body of revolution K, since P is invariant under affine maps and ΠK is origin-symmetric.
+4. **Remark 16.** I recomputed every step from the text of the paper.
+   - b exists and is positive because x ≤ δ < 1; w_K = b + p/m, so p/(m w_K) = x.
+   - μ = (1−x)·(unit mass at 0) + x·(unit mass at δ/x), and δ/x ≥ 1, so q(K) = x.
+   - ρ_L(s) = γb for s ≤ 1/p, because the positive part in the formula for ρ_L vanishes there. So L = ΠK has the slope 0 on (0,γb) and a slope larger than
+     1/p on (γb,a). Here 1/p ≥ τ is the condition δ/x ≥ 1.
+   - The minimum in Step 3 is therefore 0 for |y| < γb and δ for |y| > γb, and γb/a = b/w_K = 1−x. This gives q(ΠK) = δ(1−(1−x)^m) = ψ(x).
+   - (0,δ] is the full range of q for bodies that are not cylinders, so the remark covers all cases.
+5. **Section 1.4.** "q(K) ∈ [0,1)" and "if K is not a cylinder" are correct; the second is needed.
+6. **"Only the orbits of cylinders converge to the cylinder"** (lines 133, 670 and the sheet) is correct and more exact than the old wording.
+
+*Computation.* `audit-2/a10_remark16.py` tests Remark 16 without the formulas of the paper: it uses only the surface area measure of K and
+h_{ΠK}(u) = ½∫|⟨u,ν⟩| dS_K. For n = 3, 4, 5, 8, 20, 60 and x/δ = 0.05, 0.4, 0.8, 1 the relative error of q(ΠK) = ψ(x) is at most 1.2·10⁻⁹. Part 4 of
+`a8_repelling.py` had tested the same family for n up to 1000. These are checks, not proofs.
+
+### 10.3 The new statements on credit and novelty
+
+| Statement in the paper | Source that I opened | Result |
+|---|---|---|
+| The classification in Theorem 2(a), and with it (c), is [CP26a, Theorem 3], for all n ≥ 3, for Π²K = cK and ΠK = AK | commit d4ac785413, `main.tex`, Theorem 3 and Section 5 | correct |
+| It is "some hours" earlier | commit of 22 Dec, 01:26:41 UTC; a first write-up with the strictly convex case for all n ≥ 3 is in commit 76542c5782 of 21 Dec, 23:44:42 UTC. Our second part: 08:31–08:51 UTC (`LOG.md`) | correct |
+| "by another method"; "the two proofs are different" | Section 5 there: maximum principle for the squared axis ratio of the tangent ellipsoids | correct for bodies without a flat top; **not for bodies with a flat top** (C1–C3) |
+| Our proof was found independently | our logs, both parts, both audits and both blind reconstructions do not mention [CP26a]; it is on a branch that is not merged | nothing speaks against it; the files cannot prove it |
+| Π^iK = AK follows from these two equations by Schneider's inequality | Lemma 5 of the paper | correct |
+| [CP26a, Theorem 3] and [N108, §6.9] give, for n = 3, convergence to the ball or to the cylinder; it is not shown there that only cylinders converge to the cylinder | N108, "Dynamics", and the proposition on the cylinder (first order only; it says itself that this does not exclude fixed points near the cylinder) | correct |
+| All orbits of other bodies in [N108, §7.2] approached the ball | 13 starting bodies there | correct |
+| Lemma S; the note in version 4.1 | commit 15a8ccec40, §8 | correct; see C4 |
+| [CP26b, Theorem 1 and Theorem 7] | commit 57ef9bd7f2, `main.tex` | quoted correctly; I did not check the proofs, and the paper says that they were not checked |
+| None of [N108], [CP26a], [CP26b] treats the second question | full text searched; [CP26b] quotes only the first question, [N108] quotes Bourgain and Lindenstrauss only for Weil's proof | correct |
+| New: Theorems 1 and 3, Theorem 2(b) with Proposition 14 | keyword search in all 129 `.md` and `.tex` files on projection bodies and the related Busemann–Petty problems in `paatai/nazarov-problems` (branch head 3514ae4dcc4a, 15:20 UTC; it contains [CP26a], [CP26b] and version 4.1) | nothing earlier found; about the cylinder there is only the first-order statement |
+| The maximum principle of our second blind reconstruction is close to the method of [CP26a] | σ in `BLIND-2-revolution.md` is the number κ of [CP26a] | correct |
+
+*The proof in [CP26a, Section 5].* I checked Lemmas 5.1–5.5 and the three cases at the end (supremum of κ attained inside, at 0, at ∞), with the exchange of limits
+and the null sets. I found no gap. It uses n ≥ 3 at the right place (Lemma 5.4). So the credit for the classification is deserved, and Lemma S is settled there.
+
+### 10.4 Corrections of credit
+
+None of them concerns the mathematics. I tested the wording in a copy outside the repository: it compiles, and the paper keeps 17 pages.
+
+**C1. Section 1.3, line 133.** [CP26a, Lemma 5.3] and Proposition 12 have the same proof, with the same formula: compare the radius of the flat face and the half-height
+of cK and Π²K, then compare K with the inscribed cylinder. Old:
+
+```
+The two proofs are different: the one in \cite{CP26a} considers the ellipsoids of revolution that are tangent to $K$ at its boundary points, and the supremum of their axis ratios.
+```
+
+New:
+
+```
+If $K$ has an $(n-1)$-dimensional face orthogonal to the axis, the argument is the same (Proposition~\ref{prop:top} and \cite[Lemma~5.3]{CP26a}). In the other case the two proofs are different: the one in \cite{CP26a} considers the ellipsoids of revolution that are tangent to $K$ at its boundary points, and the supremum of their axis ratios.
+```
+
+**C2. Section 1.3, line 137.** Old:
+
+```
+and the proof of Theorem~\ref{thm:rev}(a), but not the classification itself.
+```
+
+New:
+
+```
+and the main part of the proof of Theorem~\ref{thm:rev}(a), which is Proposition~\ref{prop:min}, but not the classification itself.
+```
+
+**C3. After Proposition 12, line 423.** Old:
+
+```
+A comparison of this kind is used for $n=3$ in the proof of \cite[Theorem~C]{N108} and for all $n\ge3$ in the proof of \cite[Lemma~5.3]{CP26a}.
+```
+
+New:
+
+```
+The same argument is in the proof of \cite[Lemma~5.3]{CP26a}, for all $n\ge3$. A similar comparison is used for $n=3$ in the proof of \cite[Theorem~C]{N108}.
+```
+
+**C4 (optional). Bibliography, [N108], line 700.** The default branch of the collection still has version 4, so a reader who follows the link does not find the note. Old:
+
+```
+A note in \S8 of version~4.1 (22 December 2026) says that Lemma~S is true, by \cite[Theorem~3]{CP26a}.
+```
+
+New:
+
+```
+A note in \S8 of version~4.1 (22 December 2026, \url{https://github.com/paatai/nazarov-problems/tree/15a8ccec40/paper/projection-body-fixed-points}) says that Lemma~S is true, by \cite[Theorem~3]{CP26a}.
+```
+
+The words "by another method" in the abstract, in line 104 and in the sheet, and "earlier and different proof" in line 331, can stay: they describe the proof as a whole.
+
+### 10.5 Replacement for "was not checked again"
+
+**Paper, line 674.** Old:
+
+```
+\emph{The final version} was not checked again by another agent. Besides the corrections it contains two additions: Remark~\ref{rem:sharp}, which was proposed and proved by the agent that checked the first version, and the references to \cite{CP26a} and \cite{CP26b}. The paper is unrefereed, and no human has checked the proofs.
+```
+
+New:
+
+```
+\emph{The final version.} Besides the corrections, the final version contains two additions: Remark~\ref{rem:sharp}, which was proposed and proved by the agent that checked the first version, and the references to \cite{CP26a} and \cite{CP26b}. The same agent compared the final version with the first version word by word. It checked every change, read the proof in \cite[Section~5]{CP26a}, and found no mathematical error; for Remark~\ref{rem:sharp} this is not an independent check. After this comparison only the present paragraph and a few sentences on credits were changed. The paper is unrefereed, and no human has checked the proofs.
+```
+
+If C1–C4 are not used, write "only the present paragraph was changed" instead of "only the present paragraph and a few sentences on credits were changed".
+
+**`SHEET-PAPER.md`.** Old:
+
+```
+The final version, with small corrections, one more remark and more credits, was not checked again.
+```
+
+New:
+
+```
+The same agent then compared the final version, which has small corrections, one more remark and more credits, with the first one word by word, and found no mathematical error.
+```
+
+Each old text in 10.4 and 10.5 occurs exactly once in its file. The new sentences are true only if nothing else is changed after sha256 `b35e27dc…`.
+If the texts are replaced exactly as given, the files have the following sha256, so this can be checked without reading them again:
+
+| File | Replacements | sha256 afterwards |
+|---|---|---|
+| paper, `.tex` | C1, C2, C3, C4 and the paragraph above | `6f413802f3e418939afff25e4a6c54c3da84c4e468a6f06c5e047f190d702d06` |
+| paper, `.tex` | C1, C2, C3 and the paragraph above | `c2ee3fa6304491ddfa89b6e53463b05009d65f96cd51c4832db96f554f4d57af` |
+| paper, `.tex` | only the paragraph, with "only the present paragraph was changed" | `b6b6c857b21c61e74c71b925600ced853735f8b348aa4ac6e8d533ed3b307882` |
+| `SHEET-PAPER.md` | the sentence above | `9eee255f7ede3f4de38a3f52726adbc5896aee6b7008001b164d4aaa1e4dea36` |
+
+### 10.6 Corrections to this report
+
+- **Section 9.4 is wrong in one point.** It says that I know of no earlier source for Theorem 2(a) for n ≥ 4. [CP26a] existed at that time (commit of 01:26 UTC). My searches
+  (Sections 5 and 9.4) covered the web and the default branch of the collection; [CP26a] is on a public branch that is not merged.
+- **P1 is superseded.** Its wording claims the classification as new. The writer was right not to use it.
+- **Section 5.1** says that N108 needs an update because our result proves Lemma S. The update exists (version 4.1), and it rightly names [CP26a].
+- **Section 7, suggested sheet text.** After "it left the strictly convex case open" add: "This case was settled, for all n ≥ 3, in another paper of the same collection
+  (22 December 2026, AI-generated), some hours before the proof here."
+
+The status of P069 does not change: partial progress, both questions stay open without rotational symmetry.
+
+### 10.7 What was not checked
+
+- The proofs in [CP26b]; the parts of [CP26a] that do not concern projection bodies; [N108] outside the cited places.
+- Remark 16 by an agent other than the one that proposed it and the writer.
+- Any change made after the version with the sha256 above, including the wording of 10.4 and 10.5 in its final place.
+- I made no new web search for this section; the last one was at 14:15 UTC.
