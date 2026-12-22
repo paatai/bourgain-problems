@@ -1131,6 +1131,10 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p046"></a>
 
 ### P046 ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection (ZA-038) -- STATUS: STILL OPEN
+- Update of 22 December 2026: remark of this project (both gates passed, not checked by a human; no answer to (a) or
+  (b)): every ℓ¹-multiplier of A(D³) is square summable over the set of all n in which two of the three frequencies
+  are positive and comparable. Added to the evidence: Kislyakov, Trudy MIAN 155 (1981), Theorem 6: for every n the ℓ²
+  norm over max k_i <= N is at most C K (n log(Nn))^{1/2}.
 - Update of 22 December 2026: the quotation of Kislyakov (1988), garbled before, is repaired (it is on p. 157), and
   the two questions are written out. Fournier (1979) with two partial results and newer sources for openness (up to
   2023) are added. The question stays open for all n ≥ 3.
