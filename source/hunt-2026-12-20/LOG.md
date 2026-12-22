@@ -603,3 +603,8 @@
   claims the theorem of our P110 proof (n = 3, 4) five days earlier; it was not used and is not evaluated here. P110
   will therefore be recorded with that credit. The hardness remark on P213 is withdrawn from the batch audit for the
   same reason; in its place the batch gets the P035 item (the bidual of C^1 of the cube is not a Grothendieck space).
+- 2026-12-22 00:17 PT: P257, second step: the local bound N^2 per disc looks improvable to N log N (exact curvature
+  formula through the osculating exponential, telescoping over scales; numerics for random harmonic functions agree).
+  This would give E log E for all compact real-analytic surfaces. Plan written
+  (targets/nodal-curvature-log/COORDINATOR_NOTES.md), constructor and an independent attempt from the statement alone
+  started.

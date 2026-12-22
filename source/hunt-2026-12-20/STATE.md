@@ -53,6 +53,9 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   (targets/llr-tau/BLIND.md); write-up bc-97e14527 running (14:00 UTC), then audit.
 - P257 (E^{3/2} for curvature of nodal lines): blind RECONSTRUCTED (07:29 UTC, targets/nodal-curvature/BLIND.md); write-up bc-4c17a8f8
   running (14:00 UTC), then audit.
+- P257, second step (started 08:20 UTC): K(disc) <= C N log N would give K_phi <= C E log E. Coordinator's plan in
+  targets/nodal-curvature-log/COORDINATOR_NOTES.md; constructor bc-4deca9f5 (this VM, claim due 18:30 UTC), independent attempt from the
+  statement only: bc-e57598cd (cloud, until 22:00 UTC; serves as the blind if both succeed).
 - P244 (sector counts with the Lax-Phillips remainder): found by X2's helper and by X4 independently; write-up bc-b4920ece ->
   targets/sector-remainder/CONSTRUCTOR.md (14:00 UTC), then audit. Disk: half.
 - P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
