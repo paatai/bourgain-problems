@@ -816,3 +816,8 @@
   bc-36dbb45c without), the paper (bc-99c63902). The continuation of P191 (all small data are stable beyond every
   power if and only if the nonlinearity is affine) is with a hostile auditor (bc-0cac4965) and with the earlier blind
   worker bc-f787e552.
+- 2026-12-22 08:05 PT: P218: the sheet now has the corrected credit for the published paper of Liu and Wang (Theorem
+  7.1 there holds in every dimension under localization, Wegner and Minami estimates) and a paragraph on dimension one
+  for every hopping (audited, both steps reconstructed by a blind worker; the first step rests on the eigenvalue
+  bound, which was audited twice but not reconstructed). The amplitude paper has 31 pages now; its referee
+  (bc-8d2d86cb) reads the printed version until 20:15.
