@@ -867,3 +867,19 @@
   A(B_d), C^k(T^d) has the Dunford-Pettis property if and only if H^inf(D^d), H^inf(B_d), W^{k,inf}(T^d) has it. No
   case with d >= 2 is decided. A hostile audit with a literature check is running; the result can become a remark on
   the sheet, no disk.
+- 2026-12-22 08:41 PT: P151: the blind reconstruction of the growth theorem (quintic NLS on the circle, sigma > 3;
+  statement and a hint of one line) is complete: `nekhoroshev-all-data/next/BLIND-GROWTH.md`, all three parts
+  RECONSTRUCTED. It uses its own parametrisation of the resonances over a function field, exact conservation laws, a
+  virial identity and Jensen's inequality. It was read completely by the coordinator; no error was found. Two hostile
+  audits and a second reconstruction without a hint are running.
+- 2026-12-22 08:41 PT: P003, complete continuity property: first verdict of the hostile audit VALID WITH MINOR FIXES
+  (`basis-rnp/ccp/AUDIT-CCP.md`); an agent that saw only the two statements and a hint of one line found a complete
+  proof with the constant K = 25 instead of 2001 (`basis-rnp/ccp/BLIND-A.md`; read completely by the coordinator, no
+  error found). The auditor now checks this second proof line by line. The result answers the CCP half of the question
+  of Girardi and Johnson (1995); it does not answer the question of the sheet P003.
+- 2026-12-22 08:41 PT: P218: both hostile audits of Theorem D (density of the excited modes at least 1 - C|eps|^{1/8})
+  are final, VALID (`AUDIT5D.md`, `AUDIT5D-KAM.md`). The same constructor claims Theorem E: for the cubic equation all
+  eigenmodes except those centred in thin shells of total density zero can be excited at the same time
+  (`CONSTRUCTOR5-section11-density-one.md`, frozen copy in `audit5/`). It uses one estimate of the eigenvalue paper as
+  a black box. Two hostile audits and two blind reconstructions (one with a hint of one line) are running. A referee
+  for the paper on Theorem D has started.

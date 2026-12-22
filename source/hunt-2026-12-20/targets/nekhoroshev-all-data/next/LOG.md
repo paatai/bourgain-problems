@@ -32,3 +32,6 @@ All times UTC, 22 December 2026. One CPU core, no git, no posting.
 - 15:52 to 15:54 Five more literature searches. Nothing for a semilinear NLS on the circle; Haus and Procesi (2015) mention the one-dimensional case as a hope; Maspero and Murgante (2025) treat a quasilinear equation.
 - 15:55 Formula (2.3) checked by brute force; Proposition 6 checked numerically in its own range; all constants checked with exact fractions.
 - 15:57 Reread as a referee. Changes: shorter case 1 in Lemma 3, reason why f-f', f+f' are not zero, weights in the local theory, citations.
+- 15:57 `GROWTH.md` reported (sha256 36dbf29a...). 15:59 to 16:03 `SYMMETRIC.md` written; `scripts/check_relations_sym.py`: 81 points, no violation.
+- 16:10 Message from the coordinator: priority for a polynomial bound of the time in `GROWTH.md` (plan with integer chains, condition (C3), no Gronwall).
+- 16:15 to 16:33 Analysis of the plan. Integer chains work (Schwartz-Zippel). Condition (C3) (no pair creation n+n'+x = y1+y2+y3 with n,n' outside) is the open arithmetic step. Exact test `scripts/growth2_c3test.py`: no configuration fails identically, sporadic failures, rarer for larger D. Reported to the coordinator.

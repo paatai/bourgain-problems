@@ -1,0 +1,90 @@
+##### eps=0.01, DEG=6
+eps=0.01, lam=1.0, V=[ 0.9   -0.35   0.21   0.215 -0.95   0.52  -0.08   0.66 ], S_1=[0, 1], S_2=[6, 7]
+|T_1|=3.680e-03 |Y_1|=6.305e-04
+STAGE 1: r_1=2.500e-03 rho=4.411e-04 6.107e-04 e_1=|P_1|=4.187e-03
+stage 1 step 0: r=2.50e-03 e=|P|=4.187e-03 (degree<=2: 4.16e-03) |F|=7.217e-03=e^0.90, 18 vectors k, |k|<=4; divisors: k.om 1.25, vec 0.564, zz 0.127, zbz 1.25; res 0e+00; bad k=0 0e+00; |om^| 6.10e-04 |M^| 1.59e-06
+        |P_+|_(eta r)=2.816e-05=e^1.913, degree<=2: 2.339e-05; terms 808
+stage 1 step 1: r=4.84e-04 e=|P|=2.816e-05 (degree<=2: 2.34e-05) |F|=4.080e-05=e^0.96, 44 vectors k, |k|<=10; divisors: k.om 1.25, vec 0.563, zz 0.122, zbz 1.25; res 3e-19; bad k=0 0e+00; |om^| 5.72e-08 |M^| 5.66e-08
+        |P_+|_(eta r)=2.062e-07=e^1.469, degree<=2: 9.524e-10; terms 632
+STAGE 2: r_2=2.086e-05 rho=9.190e-07 6.605e-07; |P_1^fin|=2.062e-07 (degree<=2: 9.52e-10) |P_1^bd|=7.780e-03 |T_2|=1.641e-02 |Y_2|=1.737e-05
+         e_2=|P_2|=1.643e-02, e_1^(25/16)=1.924e-04
+stage 2 step 0: r=2.09e-05 e=|P|=1.643e-02 (degree<=2: 1.64e-02) |F|=1.985e-02=e^0.95, 58 vectors k, |k|<=9; divisors: k.om 0.74, vec 0.601, zz 0.0358, zbz 0.102; res 1e-18; bad k=0 0e+00; |om^| 9.19e-07 |M^| 1.39e-06
+        |P_+|_(eta r)=1.130e-03=e^1.651, degree<=2: 1.129e-03; terms 1869
+stage 2 step 1: r=6.08e-06 e=|P|=1.130e-03 (degree<=2: 1.13e-03) |F|=4.020e-03=e^0.81, 218 vectors k, |k|<=8; divisors: k.om 0.24, vec 0.0937, zz 0.00712, zbz 0.0987; res 4e-19; bad k=0 0e+00; |om^| 3.19e-08 |M^| 3.19e-08
+        |P_+|_(eta r)=1.921e-07=e^2.279, degree<=2: 4.412e-08; terms 1396
+stage 2 step 2: r=7.94e-07 e=|P|=1.921e-07 (degree<=2: 4.41e-08) |F|=8.923e-08=e^1.05, 196 vectors k, |k|<=7; divisors: k.om 0.202, vec 0.0928, zz 0.00743, zbz 0.313; res 2e-19; bad k=0 0e+00; |om^| 3.40e-14 |M^| 3.65e-14
+        |P_+|_(eta r)=1.866e-09=e^1.300, degree<=2: 2.624e-12; terms 703
+stage 2 step 3: r=1.00e-08 e=|P|=1.866e-09 (degree<=2: 2.62e-12) |F|=4.822e-12=e^1.30, 74 vectors k, |k|<=6; divisors: k.om 0.269, vec 0.0919, zz 0.0351, zbz 0.299; res 1e-19; bad k=0 0e+00; |om^| 1.21e-18 |M^| 1.04e-16
+        |P_+|_(eta r)=1.863e-09=e^1.000, degree<=2: 0.000e+00; terms 213
+RHO 0.00044109286269667253 0.00061074396373385429 9.1897397717229789e-07 6.6051254609258901e-07
+OMEGA1 0.90052119677525111 -0.34964813988006116
+OMEGA 0.90052119677524967 -0.3496481399255924 -0.080300712496874871 0.66013590183291826
+ 
+reality defect 1.5e-29; |u_j|/rho_j^(1/2) on S: [0.99841139 1.0009865  1.00064647 0.99890767] ; |u_x| elsewhere: [4.41232735e-04 7.82745143e-06 1.79223198e-07 1.59268137e-05]
+om-xi: [4.41192621e-04 6.10332581e-04 9.50486010e-07 6.60998748e-07] ; change of om_0, om_1 by stage 2: [-1.44328993e-15 -4.55312454e-11]
+largest change of U on Lam_1 by stage 2: 5.84e-09
+t=    1.0: error on Lam_1 3.19e-16, on ring 2 and site 4 8.67e-19 = 1.07e-15 rho_(2)^(1/2);  linear flow only: 1.51e-05, 2.14e-07;  frequencies before stage 2: 9.06e-10
+t=   30.0: error on Lam_1 1.16e-14, on ring 2 and site 4 3.00e-17 = 3.69e-14 rho_(2)^(1/2);  linear flow only: 4.52e-04, 3.12e-07;  frequencies before stage 2: 2.74e-08
+t=  400.0: error on Lam_1 1.53e-13, on ring 2 and site 4 3.19e-16 = 3.92e-13 rho_(2)^(1/2);  linear flow only: 6.00e-03, 3.62e-07;  frequencies before stage 2: 3.62e-07
+t= 3000.0: error on Lam_1 1.25e-12, on ring 2 and site 4 2.28e-15 = 2.81e-12 rho_(2)^(1/2);  linear flow only: 3.92e-02, 2.74e-06;  frequencies before stage 2: 2.74e-06
+ALL OK
+##### eps=0.02, DEG=6
+eps=0.02, lam=1.0, V=[ 0.9   -0.35   0.21   0.215 -0.95   0.52  -0.08   0.66 ], S_1=[0, 1], S_2=[6, 7]
+|T_1|=1.469e-02 |Y_1|=1.046e-03
+STAGE 1: r_1=2.500e-03 rho=4.411e-04 6.107e-04 e_1=|P_1|=1.574e-02
+stage 1 step 0: r=2.50e-03 e=|P|=1.574e-02 (degree<=2: 1.56e-02) |F|=2.804e-02=e^0.86, 18 vectors k, |k|<=4; divisors: k.om 1.25, vec 0.564, zz 0.117, zbz 1.25; res 0e+00; bad k=0 0e+00; |om^| 6.09e-04 |M^| 1.27e-05
+        |P_+|_(eta r)=8.805e-05=e^2.249, degree<=2: 6.305e-05; terms 1070
+stage 1 step 1: r=7.19e-04 e=|P|=8.805e-05 (degree<=2: 6.31e-05) |F|=1.095e-04=e^0.98, 50 vectors k, |k|<=12; divisors: k.om 1.25, vec 0.563, zz 0.109, zbz 1.25; res 5e-19; bad k=0 0e+00; |om^| 9.05e-07 |M^| 9.02e-07
+        |P_+|_(eta r)=1.529e-06=e^1.434, degree<=2: 1.211e-08; terms 912
+STAGE 2: r_2=4.370e-05 rho=2.462e-06 1.770e-06; |P_1^fin|=1.529e-06 (degree<=2: 1.21e-08) |P_1^bd|=2.965e-02 |T_2|=5.095e-02 |Y_2|=6.262e-05
+         e_2=|P_2|=5.101e-02, e_1^(25/16)=1.523e-03
+stage 2 step 0: r=4.37e-05 e=|P|=5.101e-02 (degree<=2: 5.10e-02) |F|=6.473e-02=e^0.92, 64 vectors k, |k|<=10; divisors: k.om 0.742, vec 0.6, zz 0.024, zbz 0.0963; res 4e-19; bad k=0 0e+00; |om^| 2.46e-06 |M^| 1.12e-05
+        |P_+|_(eta r)=7.052e-03=e^1.665, degree<=2: 7.044e-03; terms 3925
+stage 2 step 1: r=1.79e-05 e=|P|=7.052e-03 (degree<=2: 7.04e-03) |F|=2.447e-02=e^0.75, 348 vectors k, |k|<=9; divisors: k.om 0.029, vec 0.104, zz 0.0232, zbz 0.0938; res 3e-19; bad k=0 0e+00; |om^| 5.07e-07 |M^| 5.11e-07
+        |P_+|_(eta r)=3.018e-06=e^2.566, degree<=2: 1.188e-06; terms 3690
+stage 2 step 2: r=4.05e-06 e=|P|=3.018e-06 (degree<=2: 1.19e-06) |F|=4.918e-06=e^0.96, 366 vectors k, |k|<=9; divisors: k.om 0.029, vec 0.104, zz 0.0222, zbz 0.216; res 4e-19; bad k=0 0e+00; |om^| 1.52e-12 |M^| 4.56e-12
+        |P_+|_(eta r)=4.102e-08=e^1.338, degree<=2: 6.162e-10; terms 2202
+stage 2 step 3: r=8.94e-08 e=|P|=4.102e-08 (degree<=2: 6.16e-10) |F|=1.328e-09=e^1.20, 242 vectors k, |k|<=8; divisors: k.om 0.203, vec 0.0833, zz 0.023, zbz 0.18; res 3e-19; bad k=0 0e+00; |om^| 1.23e-15 |M^| 5.29e-14
+        |P_+|_(eta r)=4.521e-09=e^1.130, degree<=2: 7.441e-16; terms 668
+RHO 0.00044109286269667253 0.00061074396373385429 2.4624543325259648e-06 1.769889051503037e-06
+OMEGA1 0.90076155717435402 -0.35042427631798717
+OMEGA 0.90076155717418804 -0.35042427622945754 -0.081202026221688803 0.66054400682529035
+ 
+reality defect 1.2e-27; |u_j|/rho_j^(1/2) on S: [0.9968483  1.0016354  1.00097252 0.99788014] ; |u_x| elsewhere: [8.80780983e-04 3.12504279e-05 1.22186043e-06 5.20158588e-05]
+om-xi: [4.41490760e-04 6.08430527e-04 2.96602086e-06 1.77812827e-06] ; change of om_0, om_1 by stage 2: [-1.65978342e-13  8.85296281e-11]
+largest change of U on Lam_1 by stage 2: 7.75e-08
+t=    1.0: error on Lam_1 3.29e-16, on ring 2 and site 4 4.34e-19 = 3.26e-16 rho_(2)^(1/2);  linear flow only: 3.15e-05, 1.50e-06;  frequencies before stage 2: 4.61e-09
+t=   30.0: error on Lam_1 1.15e-14, on ring 2 and site 4 3.89e-17 = 2.92e-14 rho_(2)^(1/2);  linear flow only: 4.50e-04, 2.22e-06;  frequencies before stage 2: 1.40e-07
+t=  400.0: error on Lam_1 1.59e-13, on ring 2 and site 4 4.72e-16 = 3.55e-13 rho_(2)^(1/2);  linear flow only: 5.94e-03, 1.97e-06;  frequencies before stage 2: 1.84e-06
+t= 3000.0: error on Lam_1 1.24e-12, on ring 2 and site 4 4.01e-15 = 3.02e-12 rho_(2)^(1/2);  linear flow only: 3.92e-02, 1.38e-05;  frequencies before stage 2: 1.38e-05
+ALL OK
+##### eps=0.01, DEG=6, near resonance V_6 ~ V_0
+eps=0.01, lam=1.0, V=[ 0.9    -0.35    0.21    0.215  -0.95    0.52    0.9004 -0.17  ], S_1=[0, 1], S_2=[6, 7]
+|T_1|=3.680e-03 |Y_1|=6.305e-04
+STAGE 1: r_1=2.500e-03 rho=4.411e-04 6.107e-04 e_1=|P_1|=4.187e-03
+stage 1 step 0: r=2.50e-03 e=|P|=4.187e-03 (degree<=2: 4.16e-03) |F|=7.217e-03=e^0.90, 18 vectors k, |k|<=4; divisors: k.om 1.25, vec 0.564, zz 0.127, zbz 1.25; res 0e+00; bad k=0 0e+00; |om^| 6.10e-04 |M^| 1.59e-06
+        |P_+|_(eta r)=2.816e-05=e^1.913, degree<=2: 2.339e-05; terms 808
+stage 1 step 1: r=4.84e-04 e=|P|=2.816e-05 (degree<=2: 2.34e-05) |F|=4.080e-05=e^0.96, 44 vectors k, |k|<=10; divisors: k.om 1.25, vec 0.563, zz 0.122, zbz 1.25; res 3e-19; bad k=0 0e+00; |om^| 5.72e-08 |M^| 5.66e-08
+        |P_+|_(eta r)=2.062e-07=e^1.469, degree<=2: 9.524e-10; terms 632
+STAGE 2: r_2=2.086e-05 rho=9.190e-07 6.605e-07; |P_1^fin|=2.062e-07 (degree<=2: 9.52e-10) |P_1^bd|=7.780e-03 |T_2|=2.587e-02 |Y_2|=1.303e-05
+         e_2=|P_2|=2.588e-02, e_1^(25/16)=1.924e-04
+stage 2 step 0: r=2.09e-05 e=|P|=2.588e-02 (degree<=2: 2.59e-02) |F|=1.455e-02=e^1.16, 58 vectors k, |k|<=9; divisors: k.om 1.07, vec 0.601, zz 0.0358, zbz 0.102; res 3e-18; bad k=0 0e+00; |om^| 9.18e-07 |M^| 3.45e-06
+        |P_+|_(eta r)=1.010e-03=e^1.888, degree<=2: 1.008e-03; terms 1693
+stage 2 step 1: r=6.97e-06 e=|P|=1.010e-03 (degree<=2: 1.01e-03) |F|=1.021e-02=e^0.66, 202 vectors k, |k|<=8; divisors: k.om 0.000236, vec 0.202, zz 0.0353, zbz 0.000236; res 4e-19; bad k=0 0e+00; |om^| 3.72e-08 |M^| 3.73e-08
+        |P_+|_(eta r)=4.522e-07=e^2.118, degree<=2: 1.936e-07; terms 1381
+stage 2 step 2: r=8.80e-07 e=|P|=4.522e-07 (degree<=2: 1.94e-07) |F|=9.322e-05=e^0.64, 216 vectors k, |k|<=7; divisors: k.om 0.000236, vec 0.201, zz 0.172, zbz 0.000236; res 3e-19; bad k=0 0e+00; |om^| 2.33e-14 |M^| 1.70e-13
+        |P_+|_(eta r)=5.179e-09=e^1.306, degree<=2: 1.950e-09; terms 697
+stage 2 step 3: r=1.10e-08 e=|P|=5.179e-09 (degree<=2: 1.95e-09) |F|=3.829e-08=e^0.90, 94 vectors k, |k|<=6; divisors: k.om 0.000236, vec 0.559, zz 0.0353, zbz 0.000236; res 4e-19; bad k=0 0e+00; |om^| 5.08e-19 |M^| 2.52e-18
+        |P_+|_(eta r)=2.937e-09=e^1.030, degree<=2: 2.633e-16; terms 232
+RHO 0.00044109286269667253 0.00061074396373385429 9.1897397717229789e-07 6.6051254609258901e-07
+OMEGA1 0.90052119677525111 -0.34964813988006116
+OMEGA 0.90052119677524967 -0.3496481399255924 0.900756982352931 -0.17009276679274457
+ 
+reality defect 2.6e-28; |u_j|/rho_j^(1/2) on S: [0.99841139 1.0009865  0.99908279 1.00079556] ; |u_x| elsewhere: [4.41232644e-04 7.82606449e-06 2.18981626e-07 2.51782641e-05]
+om-xi: [4.41192621e-04 6.10332581e-04 9.55027041e-07 6.60720041e-07] ; change of om_0, om_1 by stage 2: [-1.44328993e-15 -4.55312454e-11]
+largest change of U on Lam_1 by stage 2: 2.40e-09
+t=    1.0: error on Lam_1 2.11e-16, on ring 2 and site 4 9.32e-18 = 1.15e-14 rho_(2)^(1/2);  linear flow only: 1.51e-05, 9.04e-08;  frequencies before stage 2: 9.11e-10
+t=   30.0: error on Lam_1 7.06e-15, on ring 2 and site 4 3.22e-16 = 3.96e-13 rho_(2)^(1/2);  linear flow only: 4.52e-04, 2.33e-07;  frequencies before stage 2: 2.73e-08
+t=  400.0: error on Lam_1 9.98e-14, on ring 2 and site 4 4.41e-15 = 5.43e-12 rho_(2)^(1/2);  linear flow only: 6.00e-03, 3.64e-07;  frequencies before stage 2: 3.64e-07
+t= 3000.0: error on Lam_1 8.05e-13, on ring 2 and site 4 3.36e-14 = 4.13e-11 rho_(2)^(1/2);  linear flow only: 3.92e-02, 2.73e-06;  frequencies before stage 2: 2.73e-06
+ALL OK

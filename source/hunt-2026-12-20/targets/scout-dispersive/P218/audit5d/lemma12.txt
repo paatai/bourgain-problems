@@ -1,0 +1,16 @@
+seed 1, l=12, S=(-3, 1), eps=0.0001: unitary 9e-72, block form 9e-72, psi orthogonal 2e-86
+   log|M_1| = -164, log|M_2| = -93 (needed <= -3l = -36); log|Phi-phi| = -163 (needed <= -5l = -60)
+   |d(xi-V)|/(eps^1.5 |dV|) = 0.27;  |M| e^{3dist+3dist}/eps = 1.4, Lipschitz 0.96;  |U-1| 26, |U_jy| 20;  |psi-delta| e^{6|x-j|}/eps^.5 = 1.4e+02, Lipschitz 96;  log Lip(M_1,M_2) = -87
+seed 2, l=16, S=(-4, 0, 1), eps=0.0001: unitary 3e-70, block form 1e-71, psi orthogonal 2e-70
+   log|M_1| = -160, log|M_2| = -115 (needed <= -3l = -48); log|Phi-phi| = -161 (needed <= -5l = -80)
+   |d(xi-V)|/(eps^1.5 |dV|) = 0.03;  |M| e^{3dist+3dist}/eps = 0.1, Lipschitz 0.051;  |U-1| 0.12, |U_jy| 1.4;  |psi-delta| e^{6|x-j|}/eps^.5 = 19, Lipschitz 23;  log Lip(M_1,M_2) = -116
+seed 3, l=20, S=(-5, -2, 2, 5), eps=1.0e-5: unitary 2e-70, block form 9e-72, psi orthogonal 5e-84
+   log|M_1| = -161, log|M_2| = -172 (needed <= -3l = -60); log|Phi-phi| = -161 (needed <= -5l = -100)
+   |d(xi-V)|/(eps^1.5 |dV|) = 0.026;  |M| e^{3dist+3dist}/eps = 0.014, Lipschitz 0.023;  |U-1| 0.025, |U_jy| 0.6;  |psi-delta| e^{6|x-j|}/eps^.5 = 4.5, Lipschitz 7.2;  log Lip(M_1,M_2) = -162
+seed 4, l=20, S=(0, 1, 2, 3, 4), eps=1.0e-5: unitary 2e-70, block form 1e-71, psi orthogonal 3e-72
+   log|M_1| = -162, log|M_2| = -168 (needed <= -3l = -60); log|Phi-phi| = -161 (needed <= -5l = -100)
+   |d(xi-V)|/(eps^1.5 |dV|) = 0.031;  |M| e^{3dist+3dist}/eps = 0.0053, Lipschitz 0.019;  |U-1| 0.0035, |U_jy| 0.23;  |psi-delta| e^{6|x-j|}/eps^.5 = 6.8, Lipschitz 6;  log Lip(M_1,M_2) = -162
+
+real	0m2.811s
+user	0m2.787s
+sys	0m0.024s

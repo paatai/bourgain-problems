@@ -1,0 +1,7 @@
+eps      goodness(max)  |psi-1|/e^.75  Lip psi/eps^.5   sum_j|d(xi_j-V_j)|/(eps^1.5|dV|)   max|xi-V|/eps^1.75   |M|/eps(10.2)   ||dM||/(eps|dV|)   Lip U_jy/eps^.5   M formula
+1e-16         2.328      5.873e+6     1.651e+10      2.383e+8      2.844e+4       6.65e-7        0.3013      1.645e+9    4.298e-162   (rejected 1)
+1e-24         2.661      5.872e+6     2.159e+10       3.95e+8      2.757e+4     6.816e-13      2.806e-5      1.532e+9    5.824e-162   (rejected 2)
+1e-32         3.588      6.003e+6     1.935e+10      3.526e+8      2.517e+4     6.629e-19      2.636e-9      1.439e+9    6.688e-162   (rejected 3)
+1e-48          2.39      6.325e+6     2.218e+10      3.903e+8      2.931e+4     6.636e-31      1.98e-17      1.081e+9     4.02e-162   (rejected 1)
+1e-64         2.968      6.072e+6     1.758e+10      2.648e+8      2.908e+4     6.643e-43     1.617e-25      8.831e+8    4.852e-162   (rejected 0)
+goodness must be <= 4 (literal definition with A = 4).  All other columns must stay bounded as eps -> 0 (the constants C of the text contain 3^{8d+8}).

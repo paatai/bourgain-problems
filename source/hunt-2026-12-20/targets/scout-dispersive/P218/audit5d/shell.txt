@@ -1,0 +1,25 @@
+gam=1e-02 core 6 shell 4 (max weight 5.5e+01): 126 cases, sup|g_w| gam^2 = 0.11, sup|b| gam^3 = 0.07, relative residual 6e-15
+gam=1e-02 core 6 shell 8 (max weight 3.0e+03): 126 cases, sup|g_w| gam^2 = 0.12, sup|b| gam^3 = 0.075, relative residual 9e-15
+gam=1e-02 core 6 shell 16 (max weight 8.9e+06): 125 cases, sup|g_w| gam^2 = 0.23, sup|b| gam^3 = 1.4, relative residual 9e-15
+gam=1e-02 core 6 shell 20 (max weight 4.9e+08): 117 cases, sup|g_w| gam^2 = 0.34, sup|b| gam^3 = 0.22, relative residual 1e-14
+gam=1e-02 core 6 shell 40 (max weight 2.4e+17): 16 cases, sup|g_w| gam^2 = 0.048, sup|b| gam^3 = 0.042, relative residual 1e-14
+gam=1e-02 core 6 shell 80 (max weight 5.5e+34): 5 cases, sup|g_w| gam^2 = 0.0012, sup|b| gam^3 = 0.012, relative residual 1e-14
+gam=1e-02 core 20 shell 60 (max weight 1.1e+26): 6 cases, sup|g_w| gam^2 = 0.0044, sup|b| gam^3 = 0.0066, relative residual 2e-14
+gam=1e-03 core 6 shell 4 (max weight 5.5e+01): 126 cases, sup|g_w| gam^2 = 0.003, sup|b| gam^3 = 0.00015, relative residual 6e-15
+gam=1e-03 core 6 shell 8 (max weight 3.0e+03): 126 cases, sup|g_w| gam^2 = 0.0078, sup|b| gam^3 = 0.0018, relative residual 1e-14
+gam=1e-03 core 6 shell 16 (max weight 8.9e+06): 126 cases, sup|g_w| gam^2 = 0.24, sup|b| gam^3 = 0.013, relative residual 2e-14
+gam=1e-03 core 6 shell 20 (max weight 4.9e+08): 126 cases, sup|g_w| gam^2 = 0.018, sup|b| gam^3 = 0.003, relative residual 5e-15
+gam=1e-03 core 6 shell 40 (max weight 2.4e+17): 54 cases, sup|g_w| gam^2 = 0.014, sup|b| gam^3 = 0.00047, relative residual 6e-15
+gam=1e-03 core 6 shell 80 (max weight 5.5e+34): 46 cases, sup|g_w| gam^2 = 0.0066, sup|b| gam^3 = 0.0022, relative residual 7e-15
+gam=1e-03 core 20 shell 60 (max weight 1.1e+26): 54 cases, sup|g_w| gam^2 = 0.074, sup|b| gam^3 = 0.0052, relative residual 2e-14
+Where the proof must stop: V = 0 in the shell (H_Sh is not localized), hopping 0.3, kappa inside the band, all divisors >= gam = 1e-2:
+  shell 4: 6 cases, sup|g_w| = 2.0e+03, sup|b| = 6.8e+04, e^shell = 5.5e+01
+  shell 8: 6 cases, sup|g_w| = 4.9e+04, sup|b| = 3.0e+08, e^shell = 3.0e+03
+  shell 12: 6 cases, sup|g_w| = 2.8e+06, sup|b| = 4.5e+11, e^shell = 1.6e+05
+  shell 16: 5 cases, sup|g_w| = 1.0e+08, sup|b| = 1.3e+15, e^shell = 8.9e+06
+  shell 20: 2 cases, sup|g_w| = 1.3e+05, sup|b| = 3.6e+17, e^shell = 4.9e+08
+  shell 40: 0 cases, sup|g_w| = 0.0e+00, sup|b| = 0.0e+00, e^shell = 2.4e+17
+
+real	0m38.563s
+user	0m36.928s
+sys	0m1.617s

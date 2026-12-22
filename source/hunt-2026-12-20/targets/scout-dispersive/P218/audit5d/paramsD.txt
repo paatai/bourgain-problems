@@ -1,0 +1,53 @@
+smallest log L (step 2%) such that all inequalities hold for all m of the grid up to 14000, and which one is the last to be satisfied
+d=1 beta=0.05 n=4: log L_0 = 735; last violated: ['(10.5)']; holds also for larger L: True
+d=1 beta=0.10 n=4: log L_0 = 353; last violated: ['(10.5)']; holds also for larger L: True
+d=1 beta=0.25 n=4: log L_0 = 121; last violated: ['(10.5)', 'R_m^C <= e_m^{-1/1000}']; holds also for larger L: True
+d=1 beta=0.50 n=5: log L_0 = 91.9; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=1 beta=0.75 n=6: log L_0 = 187; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=1 beta=0.90 n=6: log L_0 = 466; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=1 beta=0.95 n=7: log L_0 = 951; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=2 beta=0.05 n=4: log L_0 = 750; last violated: ['(10.5)']; holds also for larger L: True
+d=2 beta=0.10 n=4: log L_0 = 367; last violated: ['(10.5)']; holds also for larger L: True
+d=2 beta=0.25 n=4: log L_0 = 129; last violated: ['(10.5)']; holds also for larger L: True
+d=2 beta=0.50 n=5: log L_0 = 91.9; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=2 beta=0.75 n=6: log L_0 = 187; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=2 beta=0.90 n=6: log L_0 = 466; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=2 beta=0.95 n=7: log L_0 = 951; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=3 beta=0.05 n=4: log L_0 = 750; last violated: ['(10.5)']; holds also for larger L: True
+d=3 beta=0.10 n=4: log L_0 = 367; last violated: ['(10.5)']; holds also for larger L: True
+d=3 beta=0.25 n=4: log L_0 = 134; last violated: ['(10.5)']; holds also for larger L: True
+d=3 beta=0.50 n=5: log L_0 = 91.9; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=3 beta=0.75 n=6: log L_0 = 187; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=3 beta=0.90 n=6: log L_0 = 466; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+d=3 beta=0.95 n=7: log L_0 = 951; last violated: ['r_{m+1}^-C <= exp(ell_{m-1}/10)']; holds also for larger L: True
+
+(10.5) alone: smallest log L such that log L_m <= R_m^{beta/2} for all m of the grid
+d=1 beta=0.05: log L_0 = 745.5
+d=1 beta=0.10: log L_0 = 358.3
+d=1 beta=0.25: log L_0 = 120.6
+d=1 beta=0.50: log L_0 = 51.46
+d=1 beta=0.75: log L_0 = 30.75
+d=1 beta=0.95: log L_0 = 22.85
+d=2 beta=0.05: log L_0 = 745.5
+d=2 beta=0.10: log L_0 = 365.5
+d=2 beta=0.25: log L_0 = 128
+d=2 beta=0.50: log L_0 = 56.81
+d=2 beta=0.75: log L_0 = 33.95
+d=2 beta=0.95: log L_0 = 25.22
+d=3 beta=0.05: log L_0 = 760.4
+d=3 beta=0.10: log L_0 = 372.8
+d=3 beta=0.25: log L_0 = 133.1
+d=3 beta=0.50: log L_0 = 59.11
+d=3 beta=0.75: log L_0 = 36.03
+d=3 beta=0.95: log L_0 = 26.77
+
+Lemma 16, exponents of r_m (q = r^{2/3-1/100}, e^{Z_m} = r^{-1/100}):
+  p=1: dy: 1.2933, dtheta: 0.6267, dz: 0.9700, dzdz: 1.3133 -> times 1.8 = exponent of e_m: 1.1280
+  p=2: dy: 2.6067, dtheta: 1.9400, dz: 2.2833, dzdz: 2.6267 -> times 1.8 = exponent of e_m: 3.4920
+  p=3: dy: 3.9200, dtheta: 3.2533, dz: 3.5967, dzdz: 3.9400 -> times 1.8 = exponent of e_m: 5.8560
+strip loss: 3n/100*pi^2/6 for n = 7: 0.3454 < 1/2;  exponent of <j> for a >= 1: 8+14a+6d+6-(6d+28)a = (14+6d)(1-a)
+v_m after many stages: beta=0.05: 2.00..49.05, beta=0.25: 2.00..9.14, beta=0.50: 2.00..5.94, beta=0.75: 2.00..4.95, beta=0.95: 2.00..4.85
+
+real	2m28.609s
+user	2m28.529s
+sys	0m0.012s
