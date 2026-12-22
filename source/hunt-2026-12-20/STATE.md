@@ -68,7 +68,7 @@ recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet
 scripts/render_readme.py. Examples: coord/gates_a.py to gates_m.py (safe to run again). Yellow changes only at assembly
 (coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 40 partial.
 
-### Results (updated 22 Dec 11:35 UTC)
+### Results (updated 22 Dec 12:25 UTC)
 GREEN, recorded: P014 (paper p014, 10 pages, final and committed 04e5a36; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
   with leanchecker and nanoda ended with EXIT 0 at 10:44 UTC, /home/ubuntu/work/lean-p014-check), P022, P026, P210 (credit line: integer s Dai et al.; the auditor advises against a
   plain "solved by this project"), P371 (credit Eriksson and Pisier; yellow is the alternative to name), P334 (x -> Kx, all non-constant
@@ -98,6 +98,8 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 | P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | bc-03334141 (17:00) | bc-d0bf85e0 (21:30) |
 | P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
 | P003 B (failure of the CPCP) | basis-rnp/ | bc-414f103e (AUDIT-B.md, 17:30) | bc-e1fe9dc3 (21:30) |
+| **P003 C: FULL ANSWER YES to Bourgain's Problem 1 (1980)** (claim since 11:50 UTC; every real space without the RNP has a subspace with a basis without the RNP; case CPCP by a random dyadic subtree and flat telescoping; the coordinator checked the idea step by step, no gap) | basis-rnp/CONSTRUCTOR-2.md (sketch), CONSTRUCTOR-C.md (complete text, about 13:45) | launch as soon as the text is frozen (two auditors) | bc-e55a1540 (no hint; one hint after 15:30: "one large tree, two separated copies of the same small combination, random dyadic subtree") and bc-a3891ac0 (with this hint), both 21:30 |
+| P089 (Riesz-Raikov averages for every real theta; partial: triple logarithm) | scout-analysis/p089-riesz-raikov/ | bc-166eac85 (AUDIT.md, first 15:00, final 17:00) | bc-ae707714 (21:30) |
 | P191 (small data in Gevrey and analytic norms: "most" cannot be replaced by "all"; partial progress) | nekhoroshev-all-data/ | bc-e60f42e4 (AUDIT.md, 18:00) | bc-f787e552 (21:30); paper p191 by the constructor bc-d872b007 (first 15:30, final 19:00) |
 | P032 (operators from U with a spread Pietsch measure; question itself open) | u-dual-gt/ | bc-0ff3b166 (AUDIT.md, 18:00) | bc-95fcc046 (21:30) |
 | P218 (eigenvalues of random operators) | scout-dispersive/P218/ | bc-1a622f39 (17:00) | bc-66dfa9b4 (21:30) |
@@ -113,13 +115,14 @@ proposes the new sheet text). P412 bc-2752e8b6 (16 pages, read completely by the
 15:30; then AI sentence in the abstract and Provenance). P284, second paper on almost every sampling function bc-0d8956dc (11 pages, read by the coordinator;
 AUDIT-PAPER-2.md by bc-84aa6dd5, 14:30; then the bold GATE mark goes). P217 bc-97e14527 (AUDIT-AB.md done: both theorems valid, required fixes in
 its Section 6.2; next version in llr-tau/next/, 14:00; referee of the whole paper bc-6b6ea4f0, 17:30). New papers: P027 bc-ac320e5b (14:30); P141
-bc-d3fbfe4e and P257 bc-4deca9f5 (first version 15:30, final 18:30); P003 bc-9d9157ef (first version 17:30, final 19:00).
+bc-d3fbfe4e and P257 bc-4deca9f5 (first version 15:30, final 18:30); P003: writer bc-8e64abef (Paper on bases and
+Radon-Nikodym; plan since 12:20: main theorem = full answer, Theorem B as one case; complete 17:00, final 19:30).
 When a paper is final: title and page count on the sheets (coord/gates_m.py, done for P302; P412 line 105, P413 line 90 say "No paper was written"),
 commit it.
 
 ### Constructors still running (stop 20:00 UTC; last new claims 18:30 UTC)
 P206 bc-0fbaaef0 and independently bc-be96cef3; P303 bc-853bf223; P257 bc-4deca9f5 (Sections 10 to 12); P047 bc-c3c86e7b (bidisc-cotype);
-P003 bc-9d9157ef (open case CPCP and finite cotype until 14:30, then the paper); P035 bc-f5708174 (dpp-biduals); P046 bc-3eb38af1; P032 bc-538e1b06 (u-dual-gt); scouts: analysis bc-33dbd3cc (P069, P291 text
+P003 bc-9d9157ef (writes CONSTRUCTOR-C.md, the full answer, 13:45; then the PCP version); P035 bc-f5708174 (dpp-biduals); P046 bc-3eb38af1; P032 bc-538e1b06 (u-dual-gt); scouts: analysis bc-33dbd3cc (P069, P291 text
 fixes, then P089), Schroedinger bc-6629abf8 (P185, P284 fixes, then P192, P311), dispersive bc-a040bc91 (P301). Second reader P162, P423:
 bc-346fe84e. P027: constructor bc-ac320e5b writes the paper papers/p027-disc-algebra-operators-into-b-l2 (since 10:46, due 14:30); the coordinator
 read the proof line by line and found no gap. New since 10:58 UTC (claims until 18:30, stop 19:30): P191 bc-d872b007 (targets/nekhoroshev-all-data/:

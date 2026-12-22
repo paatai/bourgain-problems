@@ -727,3 +727,11 @@
   "most" cannot be replaced by "all"; the exponent 4 is optimal. Read completely by the coordinator, no gap found.
   Partial progress at most (Bourgain's time itself is not touched). Audit bc-e60f42e4 (18:00) and blind bc-f787e552
   (21:30) started at 11:31 UTC; the constructor writes the paper p191.
+- 2026-12-22 04:02 PT: P003: the constructor claims the full answer YES to Bourgain's Problem 1 (CONSTRUCTOR-2.md,
+  sketch). Coordinator's check of the idea: order of choices node by node, two separated copies of each small
+  combination, random dyadic subtree, convergence case (blocks of dimension at most 2), divergence case (no type,
+  telescoping with l_1 blocks). No gap seen. Complete text ordered (CONSTRUCTOR-C.md, 13:45 UTC); two blinds started
+  (bc-e55a1540 without a hint, bc-a3891ac0 with a hint of one line); paper plan changed (writer bc-8e64abef). P089:
+  partial claim (convergence of the averages for every real theta under a triple logarithm condition; o(log log N) for
+  all f in L^2). Audit bc-166eac85, blind bc-ae707714. P284, second paper: audit VALID WITH MINOR FIXES; the writer
+  makes the final version.
