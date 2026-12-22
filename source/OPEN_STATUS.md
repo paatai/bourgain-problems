@@ -407,7 +407,7 @@ Sorted by problem number. Short name, key citation and attackability are the bat
 | [P315](#p315) | Nodal intersections with curved curves >> lambda | Bourgain–Rudnick, arXiv:1308.4247 (2013) | **STILL OPEN** | Bourgain-Rudnick arXiv:1308.4247 | 2 |  |
 | [P316](#p316) | Uniform lower bound for the restriction L¹ norm of toral eigenfunctions on curved curves | Bourgain–Rudnick, arXiv:1308.4247 (2013) | **STILL OPEN** | Zhang–Zhu, arXiv:2606.08650 (2026) (related) | 2 |  |
 | [P317](#p317) | Optimal Pleijel constant 2/pi (Polterovich) | Bourgain, arXiv:1308.4422 (2013) | **STILL OPEN** | Bourgain, IMRN 2015; Steinerberger, Ann. Henri Poincare 15 (2014) | 2 |  |
-| [P318](#p318) | Faber-Krahn-type improvements for nodal counts of random models | Bourgain, arXiv:1308.4422 (2013) | **STILL OPEN** | Beliaev-McAuley-Muirhead 2020 (upper bound 0.2251, after Swerling 1962) | 1 |  |
+| [P318](#p318) | Faber-Krahn-type improvements for nodal counts of random models | Bourgain, arXiv:1308.4422 (2013) | **STILL OPEN** | Eriksson, 15 December 2026 (upper bound 0.18856, working paper); Beliaev-McAuley-Muirhead 2020 (0.2251, after Swerling 1962) | 1 |  |
 | [P319](#p319) | Poisson eigenvalue statistics for A-B at all small coupling | Bourgain, arXiv:1308.4562 (2013) | **STILL OPEN** | Bourgain arXiv:1308.4562 (special lambda only) | 1 |  |
 | [P320](#p320) | Relax #S h > p^{1/2+delta} in double character sums | Bourgain–Konyagin–Shparlinski, arXiv:1308.4803 (2013) | **STILL OPEN** | BKS arXiv:1308.4803 | 1 |  |
 | [P321](#p321) | Legendre sums of quadratics, root finding below p^{1/2} | Bourgain–Konyagin–Shparlinski, arXiv:1308.4803 (2013) | **STILL OPEN** | BKS arXiv:1308.4803 | 1 |  |
@@ -4780,7 +4780,7 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p318"></a>
 
 ### P318 Faber-Krahn-type rigorous improvements for nodal counts of random models (AX2-021) -- STATUS: STILL OPEN
-- Evidence: the Nazarov-Sodin constant for random spherical harmonics / random waves is not explicit. For the random plane wave lim N/n is at most 1/(sqrt(2) pi) = 0.2251 (Swerling 1962, as quoted in Beliaev-McAuley-Muirhead, Probab. Theory Related Fields 178 (2020) 655-698, arXiv:1807.10209, Proposition 1.15; added 22 December 2026). The proof uses the Kac-Rice formula, not Faber-Krahn. No smaller bound was found (prediction 0.0624).
+- Evidence: the Nazarov-Sodin constant for random spherical harmonics / random waves is not explicit. For the random plane wave lim N/n is at most 1/(sqrt(2) pi) = 0.2251 (Swerling 1962, as quoted in Beliaev-McAuley-Muirhead, Probab. Theory Related Fields 178 (2020) 655-698, arXiv:1807.10209, Proposition 1.15; added 22 December 2026). The proof uses the Kac-Rice formula, not Faber-Krahn. A smaller bound: L. Eriksson, "Two-sided bounds for the random plane wave nodal count and a sharp circle criterion", AIRR.SCIENCE ARR-2026-5EYKERMBNP98WVZJ, 15 December 2026 (working paper, AI-assisted, unrefereed): 0.02628 < lim N/n < 0.18856 (this project checked the upper bound only; added 22 December 2026; prediction 0.0624).
 - Searches done: arXiv `abs:"nodal domains" AND (abs:"Nazarov-Sodin" OR abs:"Bogomolny-Schmit" OR abs:"random plan...")` (3).
 - Most recent source confirming openness: none newer than the source (2013).
 - Attackability: 1.

@@ -100,7 +100,7 @@ Conventions.
 | P311 | Restricted spectral gap for A-B transfer matrices without arithmetic assumptions | STILL OPEN | Bourgain arXiv:1307.6867 (source) | 1 |
 | P313 | Lifespan of smooth solutions of 3D Euler | SOLVED (claimed, negative) | F. Zheng arXiv:2610.02509 (Oct 2026 exposition of a Sept 2026 manuscript) | n/a |
 | P317 | Optimal Pleijel constant 2/pi (Polterovich) | STILL OPEN | Bourgain, IMRN 2015; Steinerberger, Ann. Henri Poincare 15 (2014) | 2 |
-| P318 | Faber-Krahn-type improvements for nodal counts of random models | STILL OPEN | Beliaev-McAuley-Muirhead 2020 (upper bound 0.2251, after Swerling 1962) | 1 |
+| P318 | Faber-Krahn-type improvements for nodal counts of random models | STILL OPEN | Eriksson, 15 December 2026 (upper bound 0.18856, working paper); Beliaev-McAuley-Muirhead 2020 (0.2251, after Swerling 1962) | 1 |
 | P319 | Poisson eigenvalue statistics for A-B at all small coupling | STILL OPEN | Bourgain arXiv:1308.4562 (special lambda only) | 1 |
 | P322 | Minami-type estimate for 1D A-B at small disorder | STILL OPEN | Bourgain arXiv:1308.4905 (source) | 1 |
 | P323 | Optimal L^2 cutoff for focusing mass-critical Gibbs measures | SOLVED | Oh-Sosoe-Tolomeo, Invent. Math. 227 (2022) (arXiv:1709.02045); Xian arXiv:2204.09561 | n/a |
@@ -709,7 +709,7 @@ Conventions.
 - Attackability: 2 for the 2/π conjecture. Improving Bourgain's explicit ε is precise and checkable but of modest value.
 
 ### P318 Faber-Krahn-type rigorous improvements for nodal counts of random models (AX2-021) -- STATUS: STILL OPEN
-- Evidence: the Nazarov-Sodin constant for random spherical harmonics / random waves is not explicit. For the random plane wave lim N/n is at most 1/(sqrt(2) pi) = 0.2251 (Swerling 1962, as quoted in Beliaev-McAuley-Muirhead, Probab. Theory Related Fields 178 (2020) 655-698, arXiv:1807.10209, Proposition 1.15; added 22 December 2026). The proof uses the Kac-Rice formula, not Faber-Krahn. No smaller bound was found (prediction 0.0624).
+- Evidence: the Nazarov-Sodin constant for random spherical harmonics / random waves is not explicit. For the random plane wave lim N/n is at most 1/(sqrt(2) pi) = 0.2251 (Swerling 1962, as quoted in Beliaev-McAuley-Muirhead, Probab. Theory Related Fields 178 (2020) 655-698, arXiv:1807.10209, Proposition 1.15; added 22 December 2026). The proof uses the Kac-Rice formula, not Faber-Krahn. A smaller bound: L. Eriksson, "Two-sided bounds for the random plane wave nodal count and a sharp circle criterion", AIRR.SCIENCE ARR-2026-5EYKERMBNP98WVZJ, 15 December 2026 (working paper, AI-assisted, unrefereed): 0.02628 < lim N/n < 0.18856 (this project checked the upper bound only; added 22 December 2026; prediction 0.0624).
 - Searches done: arXiv `abs:"nodal domains" AND (abs:"Nazarov-Sodin" OR abs:"Bogomolny-Schmit" OR abs:"random plan...")` (3).
 - Most recent source confirming openness: none newer than the source (2013).
 - Attackability: 1.
