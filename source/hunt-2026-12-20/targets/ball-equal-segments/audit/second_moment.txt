@@ -1,0 +1,36 @@
+d=2 M=  1024 K=1.00e+00  cap: 1.01/0.65  two caps: 1.02/0.66  band: 1.01/0.65  random: 1.02/0.66  band piece: 1.02/0.66
+d=2 M=  1024 K=9.96e-02  cap: 0.60/0.35  two caps: 0.81/0.46  band: 0.62/0.14  random: 0.40/0.19  band piece: 0.61/0.14
+d=2 M=  1024 K=9.77e-03  cap: 0.66/0.42  two caps: 0.89/0.47  band: 0.55/0.27  random: 0.39/0.28  band piece: 0.53/0.27
+d=2 M=  1024 K=9.77e-04  cap: 1.07/1.07  two caps: 0.98/0.98  band: 1.02/1.02  random: 1.07/1.07  band piece: 1.00/1.00
+d=2 M=  1024 K=9.77e-03  cap: 0.66/0.41  two caps: 0.87/0.44  band: 0.53/0.26  random: 0.40/0.28  band piece: 0.53/0.27
+d=2 M=  1024 K=9.77e-04  cap: 0.96/0.96  two caps: 1.04/1.04  band: 0.97/0.97  random: 1.00/1.00  band piece: 0.96/0.96
+d=2 M=  4096 K=1.00e+00  cap: 1.01/0.72  two caps: 1.00/0.72  band: 1.01/0.72  random: 1.01/0.72  band piece: 1.00/0.72
+d=2 M=  4096 K=1.00e-01  cap: 0.59/0.35  two caps: 0.80/0.46  band: 0.58/0.12  random: 0.36/0.17  band piece: 0.63/0.12
+d=2 M=  4096 K=1.00e-02  cap: 0.60/0.35  two caps: 0.80/0.45  band: 0.36/0.12  random: 0.25/0.13  band piece: 0.40/0.11
+d=2 M=  4096 K=9.77e-04  cap: 0.77/0.53  two caps: 0.96/0.71  band: 0.56/0.44  random: 0.51/0.49  band piece: 0.67/0.45
+d=2 M=  4096 K=2.44e-03  cap: 0.63/0.40  two caps: 0.87/0.45  band: 0.45/0.27  random: 0.36/0.29  band piece: 0.46/0.27
+d=2 M=  4096 K=2.44e-04  cap: 1.07/1.07  two caps: 0.99/0.99  band: 1.05/1.05  random: 1.06/1.06  band piece: 0.98/0.98
+d=2 M= 16384 K=1.00e+00  cap: 1.00/0.77  two caps: 1.00/0.77  band: 1.00/0.77  random: 1.00/0.77  band piece: 1.00/0.77
+d=2 M= 16384 K=1.00e-01  cap: 0.57/0.34  two caps: 0.79/0.44  band: 0.56/0.11  random: 0.34/0.18  band piece: 0.57/0.11
+d=2 M= 16384 K=1.00e-02  cap: 0.56/0.33  two caps: 0.81/0.45  band: 0.36/0.08  random: 0.18/0.09  band piece: 0.37/0.08
+d=2 M= 16384 K=9.77e-04  cap: 0.68/0.37  two caps: 0.82/0.44  band: 0.45/0.21  random: 0.27/0.23  band piece: 0.57/0.27
+d=2 M= 16384 K=6.10e-04  cap: 0.64/0.41  two caps: 0.82/0.43  band: 0.54/0.27  random: 0.33/0.31  band piece: 0.61/0.32
+d=2 M= 16384 K=6.10e-05  cap: 0.97/0.97  two caps: 0.99/0.99  band: 1.06/1.06  random: 1.03/1.03  band piece: 0.90/0.90
+worst ratio {'cap': np.float64(1.07), 'two caps': np.float64(1.04), 'band': np.float64(1.06), 'random': np.float64(1.07), 'band piece': np.float64(1.02)}
+d=3 M=  4096 K=1.00e+00  cap: 1.62/1.30  two caps: 1.63/1.30  band: 1.62/1.30  random: 1.62/1.29  band piece: 1.62/1.30
+d=3 M=  4096 K=1.00e-01  cap: 1.03/0.54  two caps: 1.24/0.65  band: 0.95/0.34  random: 0.77/0.45  band piece: 0.91/0.34
+d=3 M=  4096 K=1.00e-02  cap: 1.11/0.54  two caps: 1.25/0.63  band: 0.51/0.20  random: 0.44/0.22  band piece: 0.63/0.24
+d=3 M=  4096 K=9.77e-04  cap: 1.06/0.64  two caps: 1.19/0.70  band: 0.61/0.44  random: 0.61/0.46  band piece: 0.94/0.56
+d=3 M=  4096 K=2.44e-03  cap: 1.12/0.56  two caps: 1.21/0.61  band: 0.52/0.26  random: 0.46/0.25  band piece: 0.89/0.41
+d=3 M=  4096 K=2.44e-04  cap: 1.32/1.32  two caps: 1.29/1.29  band: 1.26/1.26  random: 1.33/1.33  band piece: 1.29/1.29
+d=3 M= 32768 K=1.00e+00  cap: 1.62/1.42  two caps: 1.62/1.42  band: 1.62/1.43  random: 1.62/1.42  band piece: 1.62/1.42
+d=3 M= 32768 K=1.00e-01  cap: 1.01/0.58  two caps: 1.19/0.66  band: 0.90/0.37  random: 0.76/0.54  band piece: 0.92/0.38
+d=3 M= 32768 K=1.00e-02  cap: 0.95/0.47  two caps: 1.16/0.60  band: 0.46/0.16  random: 0.37/0.19  band piece: 0.46/0.17
+d=3 M= 32768 K=1.01e-03  cap: 1.04/0.48  two caps: 1.14/0.54  band: 0.30/0.14  random: 0.28/0.14  band piece: 0.65/0.25
+d=3 M= 32768 K=3.05e-04  cap: 0.94/0.47  two caps: 1.06/0.53  band: 0.38/0.22  random: 0.37/0.23  band piece: 0.76/0.36
+d=3 M= 32768 K=3.05e-05  cap: 1.25/1.25  two caps: 1.24/1.24  band: 1.28/1.28  random: 1.30/1.30  band piece: 1.31/1.31
+worst ratio {'cap': np.float64(1.62), 'two caps': np.float64(1.63), 'band': np.float64(1.62), 'random': np.float64(1.62), 'band piece': np.float64(1.62)}
+
+real	0m31.537s
+user	0m13.597s
+sys	0m12.593s
