@@ -847,3 +847,8 @@
 - 2026-12-22 08:24 PT: P185: the blind reconstruction of the statement on the Lyapunov exponent of the skew-shift near
   the edges of the spectrum was stopped by the platform under its usage policy. It is not repeated and not handed on.
   The result can be recorded as "audit only" at best.
+- 2026-12-22 08:26 PT: P047: corrected paper (18 pages) and sheet. The first example in the section on obstacles was
+  wrong as printed (a constant was missing); no theorem uses it. New credit: Proposition 9 of Bourgain's paper of 1985
+  implies the inequality for n elementary tensors with an additional factor C_kappa n^kappa (`NOTE-BOURGAIN-P9.md`;
+  the argument was checked by the coordinator); what is new is the constant that does not depend on n. The section on
+  strips is still being audited and is not in the paper.

@@ -238,3 +238,15 @@ Remark: (a) would follow if for every common density w the class |F_j|<=K||f_j||
 - New mathematical text in the paper that the auditor has not seen in this form: Section 4.6 (one functional) and the example for the sharpness of Lemma 1 in Section 7.
   Both write out remarks of the audit. The sentence in Section 1.5 on what the method of Kislyakov (1987) gives for elementary tensors is stated without proof (proof: audit/EASY-VERSION.md, Remark G).
 - Label: audited, not independently reconstructed. CONSTRUCTOR-2.md is not audited and is not used.
+
+## Notes Q (22 December 2026, 15:53-16:17 UTC): corrections 7 of the audit, credit to Bourgain's Proposition 9, version with strips
+
+- AUDIT.md, Section 7 read completely. Corrections 1-6 and suggestions 3-7 are entered in drafts (folder draft/), nothing in papers/ was changed.
+- Found while checking the literature for strips: Bourgain 1985, Proposition 9 (p. 285, page image read) gives the inequality of Corollary 1.1 with an additional factor C_kappa n^kappa, hence cotype q for elementary tensors, q > 2.
+  Not stated by Bourgain, but a short consequence. Not mentioned in the public paper, on the sheet or in AUDIT.md. Our theorems stay true. Proof and comparison: NOTE-BOURGAIN-P9.md (checked by me only).
+- draft/p047-corrected-2.tex/.pdf (18 pages): corrected paper with this credit. draft/SHEET-CHANGES.md: replacements for problem.tex, project_status.yaml, problems.yaml, tested on scratch copies.
+- draft/p047-v2.tex/.pdf (26 pages): the same with the new Section 7. Read again completely on the page images, every inequality checked; two sentences reworded.
+- Differences: CHANGES.md.
+- SHEET-TEXT-2.md (16:17 UTC): additions for problem.tex, project_status.yaml, problems.yaml if the version with strips is published; tested on scratch copies (sheet: 5 pages).
+- 16:17 UTC: message to the coordinator with two questions (corrected paper to papers/ now? replacements on the sheet?). Waiting for the answer and for the audit of CONSTRUCTOR-2.md.
+- To do after a positive verdict (at the latest 18:45 UTC): enter its corrections in draft/p047-v2.tex and SHEET-TEXT-2.md, rebuild in /tmp, look at the pages, copy .tex and .pdf to papers/, write old and new sha256 here, message by 19:15 UTC.

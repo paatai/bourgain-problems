@@ -40,7 +40,13 @@ A in Lemma 5 -> Q. Theorem 3 is stated in the paper for all H(eps) in L^p (in th
 11. References: Dechamps-Gondim 1985, Kislyakov 1987, 1991, 1995, 2000, Pisier 1992.
 
 The proofs of Theorems 1, 2, 3, of the corollaries, of Lemmas 1, 2, 3, 5 and of Proposition 4 were not changed.
-Section 4.6 and the example for the sharpness of Lemma 1 are the only new mathematical text; both write out remarks of the audit.
+Section 4.6 and the example for the sharpness of Lemma 1 are the largest pieces of new mathematical text; both write out remarks of the audit.
+(Corrected on 22 December, 16:16 UTC, after Section 7.7 of AUDIT.md. The following smaller pieces are also new in comparison with the frozen text.)
+
+12. Section 1.5, "A fixed reflexive subspace": the sentences with Bourgain 1985, Proposition 13, and Rosenthal's theorem, and the direct sum argument written out.
+13. Before Theorem 3: the corresponding statement for p = 1, with the remark that it would imply cotype 2 and is open.
+14. The proof of Corollary 1.3 is written out.
+15. First example of the section on obstacles: the condition with ||f_j||.
 
 ## Changed places in SHEET-TEXT.md (13:27 UTC -> version after the audit)
 
@@ -53,3 +59,30 @@ Section 4.6 and the example for the sharpness of Lemma 1 are the only new mathem
 5. (e): text for the case that the paper is not published.
 6. After the first reading by the coordinator (15:18 UTC): in "Novelty" the sentence on Kislyakov's example speaks only about the inequality for elementary tensors (15:19 UTC),
    because the example says nothing about the L^p statement (3); in the last paragraph of (a) the remark on the stopped attempt (15:20 UTC).
+
+## Corrected paper, second form: draft/p047-corrected-2.tex (18 pages), compared with the public file papers/p047-cotype-dual-bidisc-algebra.tex (17 pages)
+
+From Section 7 of AUDIT.md (15:52 UTC):
+1. Correction 1 (first example of the section on obstacles): "let 0<delta<1 ... <= C||f_j|| delta^{-1} 1 ...", "(r, C delta^{-1})-dominated". In the public file only f_j = 0 satisfies the printed condition for small delta.
+2. Corrections 2-5: a pointer in example (ii) after Definition 2; a sentence on Lemma 3 in 1.6; "for cotype 2 see also [DG85, p. 177]"; "Bourgain gave another proof in [Bo84b, Section 6]; see also [Bo85, Section 2]".
+3. Suggestions 3, 4, 5. Suggestions 1 and 2 are optional and were not used.
+
+New, not from the audit (reason and proof: NOTE-BOURGAIN-P9.md):
+4. Abstract, one sentence: with an additional factor C_kappa n^kappa the first inequality follows from an inequality of Bourgain (1985).
+5. After Corollary 1.1: the same with the reference [Bo85, Proposition 9].
+6. Section 1.5: new paragraph "Product densities" with a short proof and the comparison with Theorem 2.
+
+No theorem, corollary, lemma or proof was changed. The first form (17 pages, only items 1-3) is draft/p047-corrected.tex.
+
+## Version with the section on strips: draft/p047-v2.tex (26 pages) = second corrected form plus
+
+1. New Section 7 "Where the logarithm comes from, and strips"; the section "Where the method stops" is now Section 8.
+2. One sentence in the abstract, one in 1.4, two in 1.5 (comparison with Proposition 9; "We did not find ... in these sources either"), one in Section 8, two in the Provenance.
+
+Section 7 compared with CONSTRUCTOR-2.md:
+- Contains Definition 3, Theorem 4, Corollary 4.1, Lemmas 6 and 7 with complete proofs. Proposition 6 is Proposition 8 in the paper. Theorem 5 and Sections 6.3, 6.4 are omitted (length).
+- Notation: P_delta -> script P_delta, R -> script R_delta, sigma -> gamma, "regular" kappa -> "slowly varying" phi, U -> u^sharp, |s|_* -> d(x,t), kappa -> chi and T -> script T and F' -> F^chi in Lemma 7,
+  V_N -> script V_N, S -> Gamma, C_3 -> 1/theta with 0<theta<=1, theta_j -> t_j, C_2 -> C_9, k^{(delta)} -> k_delta, c_1 -> c_3.
+- The strip has measure at most delta/2, so the pointwise condition gives (7.3) with K itself. ||F_j||_1 <= K||f_j|| follows directly from the Cauchy-Schwarz inequality.
+- i_0 <= C(1+log K+log(1/theta)). N is an integer in Proposition 8. The remark on finite rank is precise: k_0 = ceil(2 delta^{-1} log(1/delta)), change at most delta in the supremum norm.
+- Small steps are written out: M > 0, truncation of F_j, the estimates of ||chi||_1, "for x != t" at the kernel of (1-P_delta)R_-.

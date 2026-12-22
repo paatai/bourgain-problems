@@ -3,6 +3,7 @@
 Hostile audit following `AUDIT_PROTOCOL.md`. Referee: AI worker (Grok Build), 22 December 2026.
 Audited text: `audit/CONSTRUCTOR-frozen-1323.md`, sha256 `abf176d71313520ee6a06f65d599218de14095b029c34d542b2fbc324a4e9484` (checked).
 State of this file: FINAL VERSION (14:49 UTC). A first complete version with the same verdicts was saved at 13:42 UTC.
+Section 7 (comparison with the paper of 15:20 UTC) was added at 15:52 UTC. Sections 0–6 were not changed. Its result: the verdicts hold for the paper; six small corrections.
 Files of the referee: `audit/PROP4-SECOND-PROOF.md`, `audit/EASY-VERSION.md`, `audit/scripts/`, `audit/refs/` (sources).
 
 ## 0. Result in brief
@@ -272,3 +273,338 @@ there, but the pointer to Bourgain–Davis is still wrong, and Kislyakov (1987) 
   cotype of `A(D²)*`.
 * The proofs in the two arXiv papers of December 2026.
 * Novelty in the strict sense. A search that finds nothing is not a proof.
+
+## 7. Comparison with the paper (version of 15:20 UTC)
+
+Added on 22 December 2026, 15:52 UTC. Sections 0–6 were not changed.
+The paper and `SHEET-TEXT.md` were compared with the text that I audited (`audit/CONSTRUCTOR-frozen-1323.md`, sha256 `abf176d7…`).
+Frozen copies: `audit/paper-1520/`, with the checksums in `SHA256SUMS`.
+
+| File | sha256 |
+|---|---|
+| `p047-cotype-dual-bidisc-algebra.tex` | `088e241431e2c19a2753963c3f6aa627af01ab46bbee8d4c9843bcca16002d7b` |
+| `p047-cotype-dual-bidisc-algebra.pdf` (17 pages) | `379f38eaf9bae1e923a88db778e165abdefb14b5ab981105a83e1ba39a496773` |
+| `SHEET-TEXT.md` | `1e57a76e97b407a2f668172321f7f68237f85ae3bef9f8c58c588dea9321eeb1` |
+| `CHANGES.md` | `f617069b5b0c927fbd47a9d9355899dc84cf81fa25a61b9e24c67556efa775be` |
+
+### 7.0 Result
+
+* **Statements and proofs.** All theorems, corollaries, lemmas and Proposition 4 have the same hypotheses, constants and order of
+  quantifiers as in the audited text. Every proof as printed is correct. **The verdicts of Section 0 hold for the paper.**
+* **New passages.** Section 4.6, the example for the sharpness of Lemma 1, and the sentence on the method of Kislyakov (1987) are correct.
+* **One mathematical slip.** It is in the first example of Section 7. As printed, only `f_j = 0` satisfies the condition (a factor `π` is
+  missing). No proof uses this example. This is Correction 1.
+* **Corrections 2–5** (paper) and **Correction 6** (`SHEET-TEXT.md`) concern a pointer, one sentence on Lemma 3, and three sentences on
+  sources.
+* With Corrections 1–6 both texts can be used. They change no theorem, no proof and no constant, so they need no new audit.
+
+### 7.1 How I compared
+
+* I read the complete source twice and looked at all 17 printed pages. There are no undefined references and no overfull lines.
+* A script extracted all formulas of both texts (1072 and 1298). I replaced the letters as listed in `CHANGES.md` and let the script list
+  the remaining differences for Sections 1.3, 2, 3, 4.1–4.5, 5 and 6. I looked at every one of them. They are differences of notation, or
+  intermediate steps that the paper writes out.
+* I derived every inequality of Sections 1.3–7 again from the printed text.
+* Scripts: `audit/scripts/paper_formulas.py`, `paper_compare.py`, `paper_fixes.py`. The last one checks that every old wording below
+  occurs exactly once.
+
+### 7.2 Statements and proofs, part by part
+
+| Paper | Audited text | Result |
+|---|---|---|
+| Definition 1, Theorem 1, Corollaries 1.1 and 1.2 with proof | Section 1 | The same. |
+| Corollary 1.3 with proof | Section 1 | The same statement. The proof is written out with an integer `k ≥ 1`, and the case without such a `k` is treated. Correct. |
+| Definition 2, examples (i), (ii) | Sections 1 and 6 | The same. One wrong pointer (Correction 2). |
+| Theorem 2, Corollary 2.1 with proof | Section 1 | The same. |
+| Theorem 3 | Sections 1 and 7 | Now stated for all `H(ε) ∈ L^p(T²)`, as in the remark after the old proof. The step uses Fejér kernels and `E\|H∗k\| ≤ (E\|H\|)∗k` for `k ≥ 0`. Correct. |
+| Corollary 3.1 | Section 1 | The same. Two inequalities are now in one line. |
+| 2.1–2.4: two facts, Lemmas 1, 2, 3 | 2.0–2.3 | The same constants and exponents. |
+| Section 3: Proposition 4 with proof | Section 3 | The same: `63/64 ≤ q < 1`, exponents `4(1−q)`, `1/16`, `15/16`, constants 15 and 30, `C_1 = 30C_4`, `T = C_7R⁴`. |
+| 4.1–4.5: proof of Theorem 1 | 4.0–4.4 | The same choice `1−q = (192 s(1+log K))^{−1}`. The final constant is printed as `192 C s(1+log K)`. |
+| 4.6: one functional | – | New, correct: 7.3 (a). |
+| 5.1–5.4: proof of Theorem 2 | 5.0–5.4 | The same choice `1−q = (192 r′(1+log H))^{−1}`. The final constant is printed as `384 C r′(1+log H)`. |
+| Section 6: Lemma 5, proofs of Theorem 3 and Corollary 3.1 | Section 7 | The same. |
+| 1.4: what remains open | 8.1, 8.2 | Correct. The two consequences for a space without finite cotype are now stated separately (item 30 of Section 3). The second one holds for all `n`: if `B = e^{c√n/C_0−C} < C_0`, use Corollary 2.1 with `max(B,1)` in place of `C_0` and with `K = 1`. |
+| Section 7: where the method stops | 8.4 | Correct except for the first example (Correction 1). |
+
+### 7.3 Passages that I had not seen in this form
+
+**(a) Section 4.6 (one functional). Correct.**
+
+1. For `n = 1` we have `λ_1 = 1` and `Λ = M = ‖f‖_*`. So (4.5) and (4.4) give `∫‖c^x‖_E dx ≤ C∫𝒮 dx ≤ C(1−q)^{−1}‖f‖_*` with `(1−q)^{−1} = 192 s(1+log K)`. This is (4.6).
+2. The left side of (4.6) is the norm of `𝓡f` in `L¹(T;W)`, which is the projective tensor product of `L¹(T)` and `W`. The natural map from `L¹(T)` to `A(D)*` has norm at most 1 and maps `H¹_0` to 0. So the norm of `f` in the projective tensor product of `A(D)*` and `W` is not larger.
+3. The lifts of `c` with finite norm in (4.1) form a coset of `H¹_0 ∩ L^r(V^{1−r}dy)`. This subspace is closed, because the `L¹` norm is at most the norm in (4.1) (Hölder's inequality and `∫V = 1`). By (4.1) the coset depends linearly and continuously on `c ∈ W`. In a uniformly convex space the element of smallest norm in a coset of a closed subspace is unique and depends continuously on the coset. So `(x,y) ↦ c̃^x(y)` has a measurable version.
+4. Definition 2 holds with `dm = dx`, `dν = V dy`, `ψ(x,y) = c̃^x(y)/V(y)` and `r = s′`. The integral there is `∫(∫|c̃^x|^r V^{1−r}dy)^{1/r}dx ≤ 4K∫‖c^x‖_E dx ≤ 4CKs(1+log K)‖f‖_*`.
+5. `log K′ ≤ C_s(1+log K)`. So Theorem 2 with `r = s′` and the reduction in 4.1 give Theorem 1 with a constant `C_s(1+log K)`. The last sentence of 4.6 is right.
+
+**(b) Sharpness of the constant in Lemma 1 (Section 7). Correct.** `R_−` keeps the terms `ϱ^k e^{−ik(x−σ)}`, `k ≥ 0`, of the Poisson kernel.
+Their sum is `(1−ϱe^{−i(x−σ)})^{−1}`. The limit `ϱ → 1` is allowed, because `|1−ϱe^{is}|² ≥ ½|1−e^{is}|²` for `½ ≤ ϱ < 1`. With normalized
+measure `|1−e^{is}| ≤ |s|` gives `(∫|1−e^{is}|^{−q}ds)^{1/q} ≥ π^{−1}(1−q)^{−1}`. The right side of Lemma 1 is `C(P,A)/(1−q)`, because `U ≡ 1`. So the
+order `1/(1−q)` is sharp. (Exact value: `∫|1−e^{is}|^{−q}ds = Γ(1−q)/Γ(1−q/2)²`, which is about `1/(π(1−q))` for `q` near 1.)
+
+**(c) What the method of Kislyakov (1987) gives for elementary tensors (Section 1.5, stated without proof). Correct.** The proof is Remark G in
+`audit/EASY-VERSION.md`, with `a_j` and `b_j` exchanged. I read it again line by line. It gives the constant `C(1+log K)`.
+There is also a short proof from Theorem 2. Let `A_j` represent `a_j` with `‖A_j‖_2 ≤ K`, and let the measure `μ_j` with `‖μ_j‖ = ‖b_j‖` represent `b_j`.
+Use Definition 2 with `x` and `y` interchanged, `dν = dx`, `m = |μ_j|`, `ψ(x,y) = A_j(x)·(dμ_j/d|μ_j|)(y)`. The integral there is
+`‖A_j‖_2‖b_j‖ ≤ K‖a_j⊗b_j‖`, because `‖a_j‖ = 1`. So `a_j⊗b_j` is `(2,K)`-dominated. (`K ≥ 1` holds, because `1 = ‖a_j‖ ≤ ‖A_j‖_2`.)
+
+**(d) Three smaller passages. Correct.**
+
+* *The statement for `p = 1` before Theorem 3.* It implies cotype 2 by Minkowski's inequality. It is indeed open; see Suggestion 1.
+* *Section 1.5, uniformity by a direct sum.* The operator `(2^{−i}ρ_i)_i` is bounded. If it were `s`-summing with constant `γ`, then `4^i < π_i(ρ_i) ≤ π_s(ρ_i) ≤ 2^iγ` for all `i ≥ s`. This is false for large `i`.
+* *Section 1.5, from Corollary 6.2 to an inequality with a constant.* The corollary is qualitative ("bounded if and only if"). The inequality with an absolute constant follows by the closed graph theorem.
+
+### 7.4 Corrections (exact wording)
+
+**Correction 1. Section 7, first paragraph.** With normalized measure the set `{|x−y|<δ}` has measure `δ/π`. So the printed condition gives
+`‖f_j‖ ≤ ‖f_j‖/π`, that is, `f_j = 0`.
+
+Old:
+
+```latex
+For example, suppose that $f_j$ is represented by a function $F_j$ with $|F_j(x,y)|\le\|f_j\|\,\delta^{-1}\one_{\{|x-y|<\delta\}}$. Then $f_j$ is $(r,\delta^{-1})$-dominated,
+```
+
+New:
+
+```latex
+For example, let $0<\delta<1$ and suppose that $f_j$ is represented by a function $F_j$ with $|F_j(x,y)|\le C\|f_j\|\,\delta^{-1}\one_{\{|x-y|<\delta\}}$. Then $f_j$ is $(r,C\delta^{-1})$-dominated,
+```
+
+**Correction 2. Example (ii) after Definition 2.** The last proof before this place is that of Corollary 1.3. The basis `e_i` is in the proof of
+Corollaries 1.1 and 1.2.
+
+Old:
+
+```latex
+be as in the last proof, with $d$ in place of $k$.
+```
+
+New:
+
+```latex
+be as in the proof of Corollary~\ref{cor:rank}, with $d$ in place of $k$.
+```
+
+**Correction 3. Section 1.6.** Lemma 3 is for the weights `w = |G_{g_0}|²`. Every weight has a majorant of this form; Section 2.4 says this correctly.
+For a completely arbitrary weight the lemma is false. Example: on one half of `T` let `w = 1` and `X = 0`; on the other half let `w = η` and
+`X = LT`. Let `L → ∞` and `L^{7/8}η → 0`. Then (2.3) and (2.5) give `1−ρ → 1` on the second half and `1−ρ → 0` in mean on the first half, so
+`(1−ρ)(0) → ½`. But Jensen's inequality for `log|1−ρ|` gives `(1−ρ)(0) → 0`.
+
+Old:
+
+```latex
+These cutoff functions are constructed in Lemma~\ref{lem:cutoff} for an arbitrary weight.
+```
+
+New:
+
+```latex
+Lemma~\ref{lem:cutoff} gives such functions for a majorant of any weight.
+```
+
+**Correction 4. Section 1.1.** Page 177 of Déchamps-Gondim speaks of cotype 2 and of Grothendieck's theorem, not of finite cotype.
+
+Old:
+
+```latex
+are Problem~1 in \cite[Section~6]{Bo84b}; see also \cite[p.~177]{DG85}.
+```
+
+New:
+
+```latex
+are Problem~1 in \cite[Section~6]{Bo84b}; for cotype $2$ see also \cite[p.~177]{DG85}.
+```
+
+**Correction 5. Section 1.5, "Special elementary tensors".** Section 2 of Bourgain (1985) has the title "Results of Kisliakov on Fourier coefficients
+of functions in the bidisc algebra", and p. 282 says that the theorem and its consequences "were proved by S.V. Kisliakov a few years ago". Bourgain
+bases the proof on an interpolation inequality for the double Riesz projection. Kislyakov's own proof uses an inequality of the same kind (1981, Lemma 4,
+p. 88). Bourgain does not say that his proof is new. The derivation in Trans. AMS 286, Section 6, from Corollary 6.2 is a different proof.
+
+Old:
+
+```latex
+Bourgain gave other proofs in \cite[Section~6]{Bo84b} and \cite[Section~2]{Bo85}.
+```
+
+New:
+
+```latex
+Bourgain gave another proof in \cite[Section~6]{Bo84b}; see also \cite[Section~2]{Bo85}.
+```
+
+**Correction 6. `SHEET-TEXT.md`, (b3), first item.** The same reason. The inequality is derived on pp. 288–289.
+
+Old:
+
+```latex
+Bourgain gives another proof in the paper of this sheet (Section~2, Corollary~4, pp.~282--283: the \(\ell^1\)-multipliers of \(A(D^2)\) are the square summable systems), and an extension (Proposition~7, p.~284,
+```
+
+New:
+
+```latex
+Bourgain presents this theorem in the paper of this sheet (Section~2, Corollary~4, pp.~282--283: the \(\ell^1\)-multipliers of \(A(D^2)\) are the square summable systems; the inequality on which the proof is based is derived in Section~4), and he gives an extension (Proposition~7, p.~284,
+```
+
+*Number of pages.* I compiled the paper with Corrections 1–5 in a scratch folder. It still has 17 pages, also with Suggestions 3–5. With
+Suggestion 1 or 2 it has 18 pages. Then "17 pages" in `SHEET-TEXT.md` (a) must be changed.
+
+### 7.5 Suggestions (optional)
+
+**Suggestion 1. Before Theorem 3.** The words "it is open" have a source. By duality the statement for `p = 1` says: for all `φ_j ∈ A(D²)` with
+`Σ|φ_j|² ≤ 1` there are `Φ_ε ∈ A(D²)` with `‖Φ_ε‖_∞ ≤ C` and `E ε_jΦ_ε = φ_j`. This is property (∗∗) of Kislyakov (1995), p. 65, for the span of the
+Rademacher functions. By the same page it holds if and only if `A(D²)` satisfies Grothendieck's theorem and `A(D²)*` has cotype 2. For `A(D²)` the
+first property implies the second (pp. 65–66). By p. 64 it is not known whether `A(D²)` satisfies Grothendieck's theorem. (Déchamps-Gondim, p. 177,
+already says this in 1985.)
+
+Old:
+
+```latex
+This would imply that $A(\D^2)^*$ has cotype $2$, and it is open.
+```
+
+New:
+
+```latex
+This would imply that $A(\D^2)^*$ has cotype $2$. By duality it is equivalent to Grothendieck's theorem for $A(\D^2)$; see \cite[pp.~65--66]{Ki95}. It is open.
+```
+
+**Suggestion 2. Section 1.5.** With 7.3 (c) the unproved sentence gets a proof.
+
+Old:
+
+```latex
+We do not use this and omit the proof.
+```
+
+New:
+
+```latex
+We do not use this and omit the proof. The inequality also follows from Theorem~\ref{thm:dominated}, because $a_j\otimes b_j$ is then $(2,K)$-dominated.
+```
+
+**Suggestion 3. Beginning of Section 4.** In Déchamps-Gondim, pp. 179–180, the correction term is analytic in the projected variable, so it
+disappears after the projection. In (4.2) it only vanishes as a functional on `A(D²)`. The observation that after the projection it lies in `H¹_0`
+for each fixed value of the projected variable is due to Kislyakov (1987, p. 148, first lines).
+
+Old:
+
+```latex
+correspond to the part of his proof that is due to Bourgain \cite[pp.~177--180]{DG85}.
+```
+
+New:
+
+```latex
+correspond to the part of his proof that goes back to Bourgain \cite[pp.~177--180]{DG85}; the first claim in \eqref{eq:slices} is due to Kislyakov \cite[p.~148]{Ki87}.
+```
+
+**Suggestion 4. Reference [Ki81].** Use the English title of Math-Net, as in `SHEET-TEXT.md`.
+
+Old:
+
+```latex
+functions that are analytic in the disc and in the bidisc}
+```
+
+New:
+
+```latex
+functions that are analytic in the disc and bidisc}
+```
+
+**Suggestion 5. Provenance.** Only if nothing except the wording listed here is changed.
+
+Old:
+
+```latex
+line by line, in an earlier version of this text, and found no gap.
+```
+
+New:
+
+```latex
+line by line, in an earlier version of this text, found no gap, and compared the statements and proofs of the paper with that version.
+```
+
+**Suggestion 6. `SHEET-TEXT.md`, (a), end of "More general families".** The statement for `p = 1` implies cotype 2, but by Suggestion 1 it is
+formally stronger. "Corresponds" says too much.
+
+Old:
+
+```latex
+The question on cotype 2 corresponds to \(p=1\).
+```
+
+New:
+
+```latex
+The analogous statement for \(p=1\) would imply that \(A(D^2)^*\) has cotype 2; it is open.
+```
+
+**Suggestion 7. `SHEET-TEXT.md`, (a), "Idea of the proof".** The order `1/(1−q)` is proved in the paper. The older sources give no formula for the constant.
+
+Old:
+
+```latex
+with respect to the signs and \(y\), with a constant of order \(1/(1-q)\). This half of the scheme is due to Bourgain.
+```
+
+New:
+
+```latex
+with respect to the signs and \(y\). This half of the scheme is due to Bourgain; the paper shows that the constant is of order \(1/(1-q)\).
+```
+
+### 7.6 Credit and quotations, sentence by sentence
+
+"Image" means that I read the place on an image of the page. "Text" means a machine-read text or the text layer of a PDF.
+
+| Sentence in the paper | Source and place | Seen as | Result |
+|---|---|---|---|
+| 1.1: `A(D)*` has cotype 2 | Bourgain, Acta 152, Corollary 2.11 | text | covered |
+| 1.1: quotation "This problem is open …" | Bourgain 1985, p. 285 | image | exact |
+| 1.1: Problem 1 | Trans. AMS 286, Section 6 | text | covered: (a) cotype 2, (b) finite cotype |
+| 1.1: "see also [DG85, p. 177]" | Déchamps-Gondim, p. 177 | image | only cotype 2: Correction 4 |
+| 1.1: problem of Pisier | Adv. Math. 93, Problem 8.5 | text | covered |
+| 1.5: extension theorem | Trans. AMS 286, Theorem 5.1; Déchamps-Gondim, Théorème 1.6, pp. 176–177 | text; image | covered |
+| 1.5: simpler proof, dual form | Kislyakov 1987, pp. 146–148; 1991, Section 4.2 | image | covered |
+| 1.5: remark after Problem 1 | Trans. AMS 286, Section 6 (it refers to Corollary 5.2) | text | covered |
+| 1.5: operators into spaces of finite cotype | Acta 152, Corollary 2.8 | text | covered |
+| 1.5: a reflexive subspace of `E` is isomorphic to a subspace of `L¹` and has type `p > 1` | Bourgain 1985, Proposition 13, p. 289; Déchamps-Gondim, p. 176, remark (Rosenthal) | image | covered |
+| 1.5: multiples of characters | Kislyakov 1981, Theorem 4, p. 87 | image | covered |
+| 1.5: "Bourgain gave other proofs" | Trans. AMS 286, Section 6; Bourgain 1985, pp. 282–283, 288–289 | text; image | Correction 5 |
+| 1.5: tensors `e^{−imx}⊗b_m` | Trans. AMS 286, Corollary 6.2; Bourgain 1985, Proposition 7, p. 284; Déchamps-Gondim, Corollaire 1.8, p. 177 | text; image; image | covered |
+| 1.5: example of Kislyakov | 1991, Theorem 4.3.5, pp. 74–75; ESI 711, Section 11 | image; text | covered, with all details (set `S`, norm 1, cotype 2 of the duals) |
+| 1.5: Grothendieck's theorem | Kislyakov 1995, pp. 64, 65, 66 | image | covered |
+| 1.5: the dual of the injective tensor product of `A(D)` and `X` has cotype 2 | Kislyakov 1995, Theorem 2 and the remark after it, p. 66 | image | covered |
+| 1.5: quotation from the abstract | Kislyakov 2000, publisher's page | text | exact; I have not seen the paper itself |
+| 1.6: the scheme and its first half | Kislyakov 1987, pp. 146–148; Déchamps-Gondim, pp. 177–180 | image | covered; Kislyakov himself gives this credit to Bourgain (p. 146) |
+| 2.2: Lemma 1 | Déchamps-Gondim, Théorème 1.9, pp. 177–179; Bourgain–Davis, Corollary 1.4 | image; text | covered |
+| 2.3: Lemma 2 and its proof | Bourgain 1985, p. 284; Déchamps-Gondim, pp. 179–180; Bourgain–Davis, Section 2 | image; image; text | covered |
+| 2.4: majorants of general weights | Déchamps-Gondim, Théorème 1.2, p. 175; also Bourgain 1985, Theorem 1, p. 281 | image | covered |
+| Section 4: the scheme; equivalence of the norms of `L¹/H¹_0` and `L^q/H^q_0` | Kislyakov 1987, Lemma 2, pp. 147–149; 1991, pp. 70–71 | image | covered; Suggestion 3 |
+
+* The sentence "As far as we know, Theorems 1–3 and their corollaries are new" agrees with Section 5.
+* The data of the 12 references (volume, year, pages) agree with the sources that I have.
+* Déchamps-Gondim, p. 177, also says about dimension `n > 1`: "ces approches ne peuvent pas aboutir". This is about the methods of that text for the
+  full statements. It does not contradict Theorems 1–3, which are for restricted families and are proved here. Nothing has to be changed.
+
+### 7.7 Provenance, SHEET-TEXT.md, CHANGES.md
+
+* **Provenance.** Correct as far as I can know it. The sentence on the attempt that "was stopped by the platform" is about work that I did not see. The coordinator should confirm it.
+* **`SHEET-TEXT.md`, (a).** The two public sentences are word for word mine. All other sentences are covered by the theorems or by the sources in 7.6. In (1) and (2) the condition `K ≥ 1` is not written, but it holds automatically. Suggestions 6 and 7.
+* **`SHEET-TEXT.md`, (b)–(e).** The French quotation in (b1) is exact (p. 177). (b1), (b2), (b4), (b5), (c), (d), (e) are covered. (b3) needs Correction 6. Its second item (complemented copy of `ℓ¹`, so the dual has no finite cotype) is Theorem 4.3.5 of the survey of 1991.
+* **`CHANGES.md`.** All entries are correct, but the list is not complete. These differences from the audited text are missing:
+  (i) in 1.5 the sentences with Bourgain 1985, Proposition 13, and Rosenthal's theorem, and the direct sum argument written out;
+  (ii) the statement for `p = 1` before Theorem 3; (iii) the proof of Corollary 1.3 written out;
+  (iv) the condition with `‖f_j‖` in the first example of Section 7 (the slip of Correction 1 came in here; the audited text has only the densities `δ^{−1}1_{|x−y|<δ}`).
+  So the sentence "Section 4.6 and the example for the sharpness of Lemma 1 are the only new mathematical text" is not exact.
+
+### 7.8 What I could not check
+
+* Page images of Trans. AMS 286, Acta Math. 152, Pisier (1992) and Bourgain–Davis (1986). I read machine-read texts of these four.
+* Kislyakov (2000), except for the abstract. It is still the first source to look at before a stronger claim of novelty is made.
+* Changes made to the paper or to `SHEET-TEXT.md` after 15:20 UTC. (At 15:48 UTC all four files still had the checksums above.)
