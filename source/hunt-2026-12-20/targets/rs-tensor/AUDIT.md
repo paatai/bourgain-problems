@@ -234,7 +234,7 @@ not to the audit.
 
 ## 5. Literature check (22 December 2026)
 
-> **Coordinator's note, 22 December 2026, 06:20 UTC. This section is out of date on the main point.** L. Eriksson,
+> **Coordinator's note, 22 December 2026, 06:08 UTC. This section is out of date on the main point.** L. Eriksson,
 > "Three Is the Sharp Tensor Threshold for Rademacher-Sidon Systems (Bourgain-Lewko Note p. 1349)", AIRR working paper
 > ARR-2026-7PS6KN0T34826TC6, v1, deposited 15 December 2026, 16:11:59 UTC (not peer reviewed),
 > https://airr.science/papers/ARR-2026-7PS6KN0T34826TC6/, proves both cases: S_k(a) >= gamma^3 A/(8 M^k) for every
