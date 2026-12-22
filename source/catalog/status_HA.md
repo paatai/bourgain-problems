@@ -569,6 +569,13 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: n/a (claimed answered).
 
 ### P168 Which spaces X, W^{1,d} ⊂ X ⊂ BMO, admit F = Σ R_j Y_j with Y_j ∈ L^∞ ∩ X? (ZC-006, LD-046) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: Partial progress of this project (AI-generated proofs, audited by AI, the main part
+  reconstructed independently by a second AI agent, not refereed, not checked by a human), 22 December 2026: for the
+  critical Besov and Triebel–Lizorkin spaces with Morrey norms (among them Q_α) and for Sobolev spaces over
+  rearrangement-invariant spaces it is decided which of them have the weak and which have the strong form; see the
+  sheet and papers/p168-bounded-riesz-decompositions.pdf. Close earlier sources: Van Schaftingen (J. Funct. Anal. 236
+  (2006); Proc. AMS 138 (2010)), Cohen–DeVore–Tadmor (arXiv:2405.12703), Curcă (Ann. Sc. Norm. Super. Pisa 2025;
+  arXiv:2604.23158), Zhang (arXiv:2610.35882). A condition on a general X is not known.
 
 - Catalog: Bourgain–Brezis, JAMS 16 (2003), pp. 395–396: "This raises the question what are the function spaces X, W^{1,d} ⊂ X ⊂ BMO, such that every F ∈ X has a decomposition (1.10) F = Σ_{j=1}^d R_j Y_j where Y_j ∈ L^∞ or (assuming the Riesz transforms bounded on X) the stronger property Y_j ∈ L^∞ ∩ X."
 - Evidence:

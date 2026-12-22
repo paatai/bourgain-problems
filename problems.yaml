@@ -2004,7 +2004,18 @@ problems:
   paper: Bourgain–Brezis, J. Am. Math. Soc. 16 (2003)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), partial: not a
+    characterization of all X. For the critical Besov and Triebel-Lizorkin spaces with Morrey norms
+    B^s_{p,q}, F^s_{p,q} (1 <= p < infinity, 1 <= q <= infinity) that contain W^{1,d} the question is
+    decided: every F in X is a sum of R_j Y_j with Y_j in L^infinity and in X if and only if s > 1/p;
+    with Y_j in L^infinity only, if and only if s > 1/p, or X = B^{1/p}_{p,1}, or X = F^1_{1,q}. So
+    Q_alpha(R^d) has both properties if and only if alpha > 1/2, and B^{1/p}_{p,1} (1 < p < infinity)
+    is a Riesz-invariant space with the weak property and without the strong one. The strong property
+    also holds for Sobolev spaces over rearrangement-invariant spaces E inside L^{d,infinity} with
+    Boyd indices strictly between 0 and 1. For the classical critical spaces (s = d/p) most of this
+    was known. The F scale, the rearrangement-invariant spaces, the torus, and the missing strong
+    property of B^{1/p}_{p,1} for p > d and for p = 1 passed the audit only. AI-generated, unrefereed,
+    not checked by a human. Open: a condition on a general X, for both properties'
   slug: which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x
   pdf: problems/p168-which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x/problem.pdf
   solution: ''

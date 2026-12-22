@@ -1,0 +1,20 @@
+(1) sup of |G| + S/4 over all sequences 0 <= w_k <= eta (value iteration)
+  s= 0.3 eta= 0.010: sup=0.5647  (3999 iterations)
+  s= 0.3 eta= 0.001: sup=0.5293  (3999 iterations)
+  s= 0.5 eta= 0.010: sup=0.5567  (3999 iterations)
+  s= 0.5 eta= 0.001: sup=0.5273  (3999 iterations)
+  s= 1.0 eta= 0.010: sup=0.5450  (3999 iterations)
+  s= 1.0 eta= 0.001: sup=0.5235  (3999 iterations)
+  s= 2.0 eta= 0.010: sup=0.5286  (973 iterations)
+  s= 2.0 eta= 0.001: sup=0.5174  (3999 iterations)
+  control, factor 1 in wbar: s= 1.0 eta= 0.010: sup=1.0860
+  control, no damping:       s= 1.0 eta= 0.010: sup=5.0060 (stopped above 5)
+(2) activity estimate, q = 1: largest ratio found, and the bound (2/s) log2(1/lam) + 1 + 1/(1-2^{-s/2})
+  s=0.5 lam= 1.000: ratio=  1.700   bound=  7.285
+  s=0.5 lam= 0.100: ratio=  4.385   bound= 20.573
+  s=0.5 lam= 0.010: ratio= 10.280   bound= 33.861
+  s=0.5 lam= 0.001: ratio= 23.918   bound= 47.148
+  s=1.0 lam= 1.000: ratio=  1.614   bound=  4.414
+  s=1.0 lam= 0.100: ratio=  3.455   bound= 11.058
+  s=1.0 lam= 0.010: ratio=  6.075   bound= 17.702
+  s=1.0 lam= 0.001: ratio= 12.996   bound= 24.346
