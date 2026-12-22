@@ -65,9 +65,7 @@ RUNNING
   does them): P246, P256, P286, P287, P363, P370, P371, P372, P368, P369, P024, P161, P210, P022.
 
 ### Queue
-- P372 GREEN at assembly (both gates passed): paper PDF with F1-F4 applied, project_status `solved`, recorded_results,
-  our_progress; credit Eriksson's earlier independent claim if X5 confirms it; then P368 (note part) and P369 texts.
-- P372 PRIORITY: Eriksson, AIRR ARR-2026-7PS6KN0T34826TC6 v1 (15 Dec 2026) proves both statements with better constants,
+- P372 at assembly: YELLOW, see below; then P368 (note part) and P369 texts (F6 of the audit). Priority: Eriksson, AIRR ARR-2026-7PS6KN0T34826TC6 v1 (15 Dec 2026) proves both statements with better constants,
   six days before ours. Read at the source by the coordinator and by X5 (no gap). Paper writer told to present ours as a
   second, independent proof. Disk: YELLOW (literature solution, credit Eriksson; independent proof by this project
   audited and blind-reconstructed). X5's P372 comparison goes to lit/X5.md.
