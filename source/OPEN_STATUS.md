@@ -1162,6 +1162,14 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p047"></a>
 
 ### P047 Cotype, or even finite cotype, of A(D²)* (ZA-039) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Partial progress of this project (AI-generated proof, audited by AI, not independently
+  reconstructed, not refereed, not checked by a human), 22 December 2026: the cotype 2 inequality in A(D²)* holds with
+  an absolute constant for elementary tensors a_j⊗b_j, and with the constant C(1+log k) for functionals of tensor rank
+  at most k; cotype 2 and finite cotype stay open (see the sheet and papers/p047-cotype-dual-bidisc-algebra.pdf). A
+  later source for the question: Pisier, Adv. Math. 93 (1992), Problem 8.5 (which Banach spaces X make A(X)* a space
+  of cotype 2; X = A(D) is the bidisc algebra), so the statement that no later paper addresses the question was not
+  correct. Known special cases: Kislyakov, Trudy Mat. Inst. Steklov. 155 (1981), Theorem 4; Bourgain, Trans. AMS 286
+  (1984), Corollaries 5.2 and 6.2.
 - Update of 22 December 2026: Bourgain asked the same two questions in Trans. Amer. Math. Soc. 286 (1984), Section 6,
   Problem 1; the partial result given there is added. The question stays open.
 - Evidence:
