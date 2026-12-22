@@ -201,7 +201,7 @@ Quick reading, no audit. I recomputed the main numbers and the order of the choi
 ## 8. Side remarks for the coordinator
 
 - **Correction of my own report.** `AUDIT-GROWTH.md`, table in Section 5, gives wrong pages for Takaoka, DCDS 40 (2020). Right is 6371–6398 (Crossref). The paper and `LIT-GROWTH.md` have the right pages.
-- `GROWTH.md` (17:34), section 5, still says "a Sobolev norm of positive order" in the sentence on novelty. For \(\varphi(y)=y^m\), \(m\ge3\), this is too broad (R1). The paper has the right words.
+- `GROWTH.md` (17:34), section 5, said "a Sobolev norm of positive order" in the sentence on novelty. For \(\varphi(y)=y^m\), \(m\ge3\), this is too broad (R1). The version of 18:49 has the right words, and so has the paper.
 - The sheet and the paper P191 contain the sentence "a condition like \(\varphi''(0)\ne0\) is necessary, because the cubic equation is integrable". Both audits rejected this sentence for P151. Correct is: "some condition that excludes the cubic equation is necessary".
 
 ## 9. Final verdict on version A (22 December 2026, 19:00 UTC by the clock of the machine)
@@ -214,6 +214,7 @@ Read: `papers/p151-growth-sobolev-norms-quintic-nls-circle.tex` = `next/paper/p1
 - One optional correction (A1), line 684. The theorems on \(\mathbb T^2\) contain no bound of the form \(C\varepsilon^{-4}\) for the time, so they are stronger only than part (i).
   - Old: `are stronger, since they cover all $\sigma>1$.`
   - New: `are stronger than part~(i), since they cover all $\sigma>1$.`
+- `SHEET-TEXT-GROWTH.md` of 18:15:08 (sha256 `33bb09113deb22a47c572a3d49806575691945e43c65b6d177a527b6880f55de`): S1 to S7 are entered, and the number of pages (18) is right. One small remark on the optional line for `partial` in (d): write "for suitable data of size eps" instead of "for data of size eps", as in the README line above it.
 
 ---
 
@@ -232,7 +233,7 @@ The variant with one theorem (`p151-version-B-one-draft-2.tex`, sha256 `d4de5619
 
 ## 10. First verdict on version B (19:06 UTC by the clock of the machine)
 
-- **Theorem 1 and its proof (Sections 2 to 5): correct, no gap.** I read Sections 2 and 3 three times and Sections 4 and 5 twice, line by line, and recomputed every identity, sign and constant. Lemmas 4 and 5 have proofs that are not in `GROWTH-3.md` and that no audit had seen. They are correct.
+- **Theorem 1 and its proof (Sections 2 to 5): correct, no gap.** I read Sections 2 to 5 three times line by line and recomputed every identity, sign and constant. (The first verdict was sent after two complete readings and a quick look at Sections 2 and 3 for the table below. The third complete reading was finished at 19:09 UTC and changed nothing.) Lemmas 4 and 5 have proofs that are not in `GROWTH-3.md` and that no audit had seen. They are correct.
 - **The statements are the ones that were reconstructed** (section 13).
 - **Introduction, literature, remarks, references:** correct, with one inexact sentence in the abstract (B2) and one in the remarks (B1).
 - **All fixes that `AUDIT-GROWTH-3.md` requires are entered.** I found no forbidden sentence.
@@ -261,9 +262,10 @@ The variant with one theorem (`p151-version-B-one-draft-2.tex`, sha256 `d4de5619
 | Section 5 | \(J=320NR^2\); (5.3); Jensen; (5.4); norms at both times; \(C'\) and \(\varrho_1\) do not depend on \(k\); (5.6); both parts; the formula for \(C\) in part (ii) | OK |
 | end of Section 5 | "Other norms": the exponent in Gronwall's inequality is bounded, because \(\lVert U\rVert_1^{2q}T\le(2b)^{2q}\tau_*\); so \(\lVert u(t)\rVert_{H^s}\le C_sk^{s-\sigma}\) times a constant | OK |
 
-*Two exact computations of my own* (they are not needed for the proof):
+*Three computations of my own* (they are not needed for the proof):
 - `lemma45_check.py/.out`. The rank of the \(f_\ell\) and of the \(f_\ell^2\) is \(3J+1\) for \(J\le8\) (Lemma 4). Complete enumeration at random integer points for \(q\le5\) and small \(J\), for \(\Lambda\) and for \(\Lambda\cup(-\Lambda)\): (C1) and (C2) hold in all 51 cases.
 - `hop_check.py/.out`. The coefficients \(H_{jl}\), summed directly from the definition (3.1) over all resonances with random values \(I_\ell\), are equal to (3.15) in rational arithmetic, for \(q=2,\dots,6\), \(\nu=1,2\) and both signs \(\kappa\). The terms that the text calls zero are zero.
+- `identities_check.py/.out`. The identities (2.2) to (2.6), the formula for \(E^2\) and the four cases of Lemma 5, symbolically; the formulas for \(\mathcal X'\), \(\mathcal G\) and \(\mathcal G'\) with all terms, for random data; the constants of Step 6 and of (5.4), in rational arithmetic. All agree.
 
 ## 12. Comparison with `GROWTH-3.md` and `AUDIT-GROWTH-3.md`
 
@@ -322,6 +324,10 @@ The sections of `GROWTH-3.md` that contain the proof did not change after that a
 **B5 (optional), Section 7, line 1141.** The three values are 2.81, 2.87 and 2.90 (`paper/tests-B/transport_q2_eta.out`).
 - Old: `is about $2.8$ times the right-hand side if $\eta=4/J$`
 - New: `is between $2.8$ and $3$ times the right-hand side if $\eta=4/J$`
+
+All five apply to the variant with one theorem as well; the old texts are the same there.
+
+**Side remark on `SHEET-TEXT-GROWTH-B.md`** (18:43 UTC; I read it quickly, this was not part of the task). I found no false statement. Section 0, item 5, and the README line in (d) should get the same change as B2: "in norms of small positive order" instead of "norms of order less than 1/2".
 
 ## 16. Final verdict on version B
 

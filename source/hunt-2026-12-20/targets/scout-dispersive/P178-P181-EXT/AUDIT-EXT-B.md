@@ -120,6 +120,10 @@ Classical tools (maximal theorem in L^{4/3}, Besicovitch, Calderon-Zygmund, Poin
 - e_tests2d.py (own minimizer gl2d.py, unit disc, N = 2): 30 boundary data at eps = 0.05 and 0.025: exp(i d theta) up to d = 64, steps of width down to 0.06, pairs of steps, random phases with amplitude up to 30, exp(iA cos n theta), directions of Gaussian fields; ||g||^2 up to 654. Largest values of Q/(1+||g||^2):
   int V 0.241, int|grad|u||^2 0.535, int|Ju| 0.518, zeta^{1/4} 1.59, zeta^{1/2} 1.02, zeta 0.650, p = 2.5: 1.45, p = 4: 0.373, Theorem B 0.978. No growth with ||g||. Lemma 8: E(B_{7/8})/k^2 <= 2.12.
 - f_rings3d.py (N = 3, solid cylinder, axisymmetric, data exp(i phi(z)) with 1 to 4 full turns, L_G(g) = 0): ||g||^2 between 41 and 162, eps = 0.08, 0.04, 0.02. Largest values of Q/(1+||g||^2): int V 0.186, int|grad|u||^2 0.491, int|Ju| 0.479, zeta^{1/4} 1.08, zeta^{1/2} 0.835, zeta 0.593, eps int|grad u|^3 0.547, Theorem B 0.821.
+- g_fixed.py (N = 2, unit disc, g fixed, eps = 0.1, 0.05, 0.025, 0.0125; Prop. 1 and Theorem 2 (a), (b)): for g = exp(i d theta), d = 1, 2, 4, int V = 1.562, 3.122, 6.247 (pi d/2 = 1.571, 3.142, 6.283) and int|Ju| = 3.136, 6.284, 12.576 (pi d) at eps = 0.0125, int|grad|u||^2 = 1.74, 3.45, 6.89.
+  E({d < eps}) is halved with eps (d = 1: .374, .182, .090, .045), E({d < 4eps}) -> 0 (1.66, .73, .34, .17), as (1.2) says. The weighted energy of Theorem B decreases slowly (4.28 to 3.79; 11.2 to 9.7), in agreement with (1.1). zeta^{1/4} and p = 2.5 grow to finite limits. The same for a step of width 0.5 and for data of degree 1 with an unbounded phase 6 loglog(1/theta).
+- j_degree0.py (data of degree 0, Lam(g) = 0; Theorem 2 (d)): minimizers from two starts (harmonic extension, lifting). g = exp(4i cos theta): for eps = 0.1, 0.05, 0.025 the minimizer has a dipole (int V = 3.13, int|Ju| = 6.30), for eps = 0.0125 it has no zero (energy 25.10 against 27.12) and int V = 0.031, int|grad|u||^2 = 0.0006, int|Ju| = 0.020.
+  g = exp(6i loglog(1/theta)) (phase in H^{1/2}, unbounded): int V = .764, .547, .360, .226, int|grad|u||^2 = 3.87, 2.45, 1.27, .62, int|Ju| = 3.57, 2.85, 1.97, 1.22, min|u| = .20, .32, .50, .66 for eps = 0.1, ..., 0.0125: slow convergence to 0, as predicted. Two steps +-2pi of width 0.5: the dipole wins down to eps = 0.0125; on the branch without zeros int V = 2.25, .74, .22.
 - h_planewave.py: the plane wave (1-eps^2M^2)^{1/2} exp(iMx_1) against [BOS, (3.11)] and against (D2), see finding F1.
 
 ## 6. Attempts to break the statements by examples
@@ -129,7 +133,7 @@ Classical tools (maximal theorem in L^{4/3}, Besicovitch, Calderon-Zygmund, Poin
    Lemma 10: a ring of radius rho = 2^j eps alone in B_{2r}(x), r = 2^i eps, would give int V about rho. A ring can only be in equilibrium in an outer flow of speed about log(rho/eps)/rho, and (2.2) allows at most the speed C i/r at scale r; so rho/r >= c j/i. This is compatible with the bound i^{-C_7} r and explains why a power of i has to be lost. For N = 2 the lemma is trivial (int V >= c near a zero, r^{N-2} = 1).
 3. Dipoles at all scales on dG (sum l_j < infinity, sum l_j log(1/l_j) = infinity): each dipole adds about l_j to ||g||^2 and (pi/2) l_j to int V; its line stays at distance <= C l_j from dG, so it adds only O(l_j) to the integral in Theorem B, although it adds pi l_j log(l_j/eps) to the energy. The example shows that the weight in Theorem B is needed; no contradiction.
 4. L_G(g) = 0 and e_eps(g) unbounded (g = exp(i|x|^{-a}) near a point of dG, 1/2 <= a < 1, N = 3): the zeros of w lie at depth about |x|^{1+a}; int_{|w|<1/2} d^{-2} is about int r^{-a} dr < infinity, and the part from d < A eps tends to 0. In agreement with (1.2) and (d).
-5. G not simply connected. Solid torus with winding number 1 on the meridians: g is smooth, T(g) = 0, but Lam(g) > 0 (a line along the core is forced). (a), (b) and the first three statements of (d) are true there; the statements with L_G would be false, and they are claimed only for dG simply connected. Annulus (N = 2): Lam(g) = pi|d_1-d_2|. OK
+5. G not simply connected. Solid torus in R^3 with winding number 1 on the meridians: g is smooth, T(g) = 0, but Lam(g) > 0: a closed line in the class of the core is forced, and Lam(g) = pi times the length of the shortest one, the inner equator of dG [Canevari-Orlandi, ARMA 241 (2021), Theorem A and the example in their Section 2]. The line tends to dG, at a distance of order 1/log(1/eps) (heuristic: gain of length against repulsion by the Dirichlet data), so (1.2) is not contradicted. (a), (b) and the first three statements of (d) are true there; the statements with L_G would be false, and they are claimed only for dG simply connected. Annulus (N = 2): Lam(g) = pi|d_1-d_2|. OK
 6. Solutions that are not minimizers: nothing is claimed. The proofs use minimality in Lemma 6 (so in (2.1), (2.2), Theorem C, Lemma 10) and in Part I.
 7. al -> 0 and p -> 2: the constants must blow up (script c: like pi/al and 2pi/(p-2)); the text does not claim uniformity. OK
 
@@ -146,11 +150,18 @@ F2 (credit). The weight zeta^1 is [BOS, (3.12)]: int_{B_{3/4}} zeta|grad u|^2 <=
    Also the first inequality of (3.2) (test function zeta u, constant 3/2) is the global form of [BOS, (3.2), (3.3)]; cite it.
 F3 (credit). The scheme of Lemma 10 (a) (a new modulus tau(|u|)|u| = 1 off the vorticity set, |J u~| <= CV, current = harmonic gradient + part controlled by the vorticity) is [BOS, Sections 4.1, 4.2, (4.7), (4.11)]. New is its quantitative use at one scale (int V < i^{-C_7}r^{N-2}) against clearing-out. One sentence of credit.
 F4 (credit, dimension 2). "So the analogues of OP 1 and OP 4 ... hold in every dimension" (line 18) and the paragraph "Known" say nothing about N = 2, where most of the statements are known for fixed g. See Section 8. The headline should say N >= 3, or give the credits for N = 2.
-F5 (wording). Theorem 2 (d): "int_G V -> 0" and "|u_eps| -> 1" have to be read for the whole family eps -> 0, not along one sequence eps_n. The proof of (ii) => (i) sums over dyadic values 2^{-n}eps' and needs all of them. One added phrase.
+F5 (wording). Theorem 2 (d): "int_G V -> 0" and "|u_eps| -> 1" have to be read for the whole family eps -> 0, not along one sequence eps_n. The proof of (ii) => (i) sums over dyadic values 2^{-n}eps' and needs all of them. One added phrase. (For N = 3, dG simply connected, one sequence is enough, because liminf int V >= c L_G(g) by (c); in general the same follows with O1.)
 F6 (constants). J+1 >= k/8 in Theorem C (i) needs k >= 106, that is eps_0 <= 1e-46. This is allowed ("as small as needed"), but a reader who tests numbers will stop here; J+1 >= k/16 for k >= 60, say, or the remark "for eps small" as in ADDENDA A1 helps.
 F7 (constants). In (c) the constants depend on G and, for the weights, on al; "independent of g" is right.
 F8 (references). For the misprints in the appendix of [BOS] cite Pigati-Stern, arXiv:2204.06491, footnotes 2 and 3 (they found the first slip of Section 4 independently). The second slip (r_0 = 0 for N = 2) concerns only N = 2.
 F9 (notation). N is the dimension and N(x,r) = Theta(x,r)/k in Theorem C. Two letters would be better.
+
+O1 (opportunity, not an error: (c) and the last part of (d) in EVERY dimension and for EVERY G). Canevari-Orlandi, "Topological singular set of vector-valued maps, II", Arch. Ration. Mech. Anal. 241 (2021) 1065-1135, arXiv:2003.01354 (text opened: hypotheses (H1)-(H4), Theorem A, Remark 2, (P2), (P3), Section 2) treat a bounded smooth domain in R^{n+k}, n >= 0, and data in W^{1-1/k,k}(dG).
+   With k = 2, n = N-2, target circle S^1, f(y) = (1-|y|^2)^2/4 >= dist(y,S^1)^2/4 their Remark 2 says: for every N >= 2, every G and every g in H^{1/2}(dG;S^1)
+        e_eps(g) = pi m_G(g) log(1/eps) + o(log 1/eps),   m_G(g) := minimal mass of an integral (N-2)-chain in the class C(G,g) that g determines in the closure of G.   So Lam(g) = pi m_G(g).
+   Lower bound of the Jacobian, for every eps and every u in H^1_g(G;R^2), |u| <= 1, smooth in G: by (P3) the level chain S_y(u) belongs to C(G,g) for a.e. |y| < 1, by (P2) it has no mass on dG, and in G its mass is H^{N-2}(u^{-1}(y)) for a.e. y. The coarea formula (|Ju| is the coarea factor, by Cauchy-Binet) gives
+        int_G |Ju| >= int_{|y|<1} H^{N-2}(u^{-1}(y)) dy >= pi m_G(g).
+   With (a), (b), (3.2) this proves (c) and all equivalences of (d) for every N >= 2 and every bounded smooth G, with m_G(g) in place of L_G(g); for N = 3, dG simply connected, m_G = L_G. Cost: one more citation and five lines. If the author uses it, these lines have to be audited with the text of the paper at hand; the present verdict concerns the statement of the object only.
 
 ## 8. Novelty: what stays new for N = 2, N = 3, N >= 4
 
@@ -163,9 +174,52 @@ MRV, Theorem 7.3 (iii), checked in the text: for g in W^{1/2,2}(dOmega,N) and mi
 | Thm 1 (1), int abs(Ju) | known for smooth g (Comte-Mironescu 1995, 1996); fixed g in H^{1/2}: follows from MRV and Comte-Mironescu by localization, not stated anywhere. NEW: uniformity in g | P178 (this project) | NEW, also in the interior |
 | Thm 1 (2), weights | known for smooth g (Mironescu 1994, Hong 1997); fixed g in H^{1/2}: by localization. NEW: uniformity in g | al >= 1 interior: BOS (3.12); al > 3/8: P178. NEW: 0 < al <= 3/8 | al >= 1 interior: BOS (3.12). NEW: 0 < al < 1, and all al up to the boundary |
 | Thm 1 (3), p > 2 | fixed g: follows at once from the weak L^2 bound of MRV and abs(grad u) <= C/eps. NEW: uniformity in g | p >= 4 interior: BOS (3.11). NEW: 2 < p < 4, and p >= 4 up to the boundary | as for N = 3 |
-| Theorem B in R^N, Prop. 1 | NEW | Theorem B: P181. NEW: Prop. 1 | NEW |
-| Thm 2 (a), (b), (d) | nothing essentially new: for simply connected G Lam(g) = pi abs(deg g), the limits are known (BBH, MRV), and e_eps(g) = o(log) means deg g = 0, e_eps(g) = O(1) | NEW. ((a) for int V and int abs(grad abs(u))^2 in the interior: BOS. (d) for e_eps(g) = O(1): easy and known) | NEW |
-| Thm 2 (c) | not claimed | NEW (the lower bound of int abs(Ju) is immediate from [BBM, (1.3)]) | not claimed |
+| Theorem B in R^N, Prop. 1 | fixed g: follows from MRV, Thm 7.3 (i), (vi) (strong convergence up to dG away from finitely many points). NEW: the bound C_G(1+norm(g)^2), uniform in g and eps | Theorem B: P181. NEW: Prop. 1 | NEW |
+| Thm 2 (a), (b), (d) | nothing essentially new: for simply connected G Lam(g) = pi abs(deg g), the limits are known (BBH, MRV), and e_eps(g) = o(log) means deg g = 0, e_eps(g) = O(1), u_eps -> u_* in H^1(G) (MRV, Thm 7.3 (i)) | NEW. ((a) for int V and int abs(grad abs(u))^2 in the interior: BOS. (d) for e_eps(g) = O(1): easy and known) | NEW |
+| Thm 2 (c) | not claimed (known) | NEW (the lower bound of int abs(Ju) is immediate from [BBM, (1.3)]) | not claimed; true and new with O1 |
 | Lemma 10, Theorem D | Lemma 10 is trivial for N = 2 (int V >= c near a zero) | NEW as a statement; Theorem D for al = 1/2 is P178 | NEW |
 
 No source was found that contains one of the entries marked NEW. This is a search of limited depth, not a proof of novelty. Nearest relatives: Canevari-Fu-Wang 2606.27691, Theorem C (N = 3, finite fundamental group, so not S^1); Bethuel-Brezis-Orlandi 2001, Prop. 1 (special data, constants depend on M_0); Stern 2021, (A.14), (A.15) (closed manifolds, all solutions, weight zeta^1).
+
+What stays new, in one line per dimension:
+- N = 2: of Theorem 1 only the uniformity in g (one constant C_G for all g and all eps); of Theorem 2 nothing.
+- N = 3: of Theorem 1 the weights 0 < al <= 3/8, all weights with a bound up to the boundary, and (3) (2 < p < 4 inside, all p > 2 up to the boundary); Theorem 2 (a)-(d); Proposition 1, Lemma 10. Part (1) is P178 and P181.
+- N >= 4: Theorem 1 except the interior cases al >= 1 and p >= 4, which follow from [BOS] once int V is bounded; the bound of int V itself without the logarithm of [BOS, Thm 1.1] and up to the boundary; Theorem 2 (a), (b), (d); Theorem B, Proposition 1, Lemma 10, Theorem D.
+
+## 9. Public sentences
+
+ACCEPTED (no vertical bars, for YAML files and the README):
+
+"Extension (audited, not independently reconstructed). Let N >= 3, let G in R^N be a bounded smooth domain, g in H^{1/2}(dG;S^1), and u_eps any minimizer of the Ginzburg-Landau energy with trace g. For all eps in (0,1) the integrals over G of (1-abs(u_eps)^2)^2/(4 eps^2), abs(grad abs(u_eps))^2, abs(Ju_eps) and (1-abs(u_eps)^2)^alpha abs(grad u_eps)^2 (alpha > 0) are at most C (1+norm(g)^2), where norm(g)^2 is the Dirichlet energy of the harmonic extension of g and C depends only on G and alpha; for p > 2 the integral of eps^{p-2} abs(grad u_eps)^p over the points at distance > eps from dG has a bound of the same kind. For fixed g, abs(u_eps) -> 1 strongly in H^1(G) as eps -> 0 if and only if the minimal energy is o(log 1/eps). For N = 2 and fixed g such bounds were known (Bethuel-Brezis-Helein, Mironescu, Comte-Mironescu for smooth g; Monteil-Rodiac-Van Schaftingen for g in H^{1/2}); there only the uniform dependence on g is new."
+
+Optional addition for N = 3, dG simply connected: "For fixed g the lower and upper limits of these integrals over G, as eps -> 0, lie between c L(g) and C L(g), where L(g) is the length of a minimal connection and 0 < c < C do not depend on g; the integral of abs(Ju_eps) is at least pi L(g) for every eps."
+
+Short form for a list: "The bounds of Open Problems 1 and 4 hold for minimizers in every dimension N >= 3, uniformly in g, with all weights (1-abs(u)^2)^alpha, alpha > 0, and all powers p > 2 (audited, not independently reconstructed)."
+
+NOT to be used:
+1. "new in dimension 2", "Open Problems 1 and 4 were open in every dimension" (they were posed for N = 3; for N = 2 and fixed g the statements are known).
+2. "(3) is new for all p > 2" (p >= 4 inside is [BOS, (3.11)]); "the weights are new for all alpha" (alpha >= 1 inside is [BOS, (3.12)]).
+3. "proves (or: disproves) the conjecture of Bethuel-Orlandi-Smets on L^p norms". Correct is: "for minimizers their inequality (3.11) holds for every p > 2 with an additional term log(1/eps)^{p-2} E; for 2 < p < 4 an additional term is necessary".
+4. Anything about all solutions. Minimality is used in Part I, Lemma 6, Lemma 10.
+5. "lim int V = (pi/2) L(g)" or "lim int abs(Ju_eps) = pi L(g)" as a result: open.
+6. "abs(u_eps) -> 1 uniformly", "u_eps -> u_* in H^1(G)" for L(g) = 0 (false in general when e_eps(g) is unbounded).
+7. The statements with L(g) when dG is not simply connected (false there, example 5 of Section 6), unless L(g) is replaced by the minimal mass of O1 and that addition is audited.
+8. "int V -> 0 along a sequence implies ..." for N >= 4: the proof of (d) covers the whole family eps -> 0 only (for N = 3, dG simply connected, one sequence is enough, by (c)).
+9. "independently verified", "independently reconstructed".
+
+## 10. Verdict
+
+| Statement | Verdict |
+|---|---|
+| Theorem 1 (1), (2), (3), N >= 2 | VALID |
+| Theorem 2 (a) | VALID |
+| Theorem 2 (b) | VALID |
+| Theorem 2 (c) | VALID |
+| Theorem 2 (d) | VALID (add "for the whole family eps -> 0", F5) |
+| Proposition 1 | VALID |
+| Lemma 10 | VALID |
+| Theorem D (D1), (D2), (D3) | VALID |
+| Theorem B and Theorem C in R^N, Lemmas 6, 7, 8, 11 | VALID |
+| The text as a whole (credit, headline, "Known" and "New") | VALID WITH MINOR FIXES: F1-F5 before publication, F6-F9 optional |
+
+Errors in proofs: none found. Gaps: none found. Label: "audited, not independently reconstructed" (I followed the author's route; every step was recomputed, no second proof of the main steps was found by me).

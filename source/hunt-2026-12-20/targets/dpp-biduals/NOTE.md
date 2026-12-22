@@ -1,9 +1,10 @@
 # NOTE, target P035: Dunford-Pettis property of the biduals of A(B_d), A(D^d), C^(k)(T^d)
 
-Status line (updated 18:38 UTC, 22 Dec 2026): no case with d >= 2 settled. Sections marked "proved" are complete; sections marked "sketch" are not proofs.
+Status line (updated 19:11 UTC, 22 Dec 2026): no case with d >= 2 settled. Sections marked "proved" are complete; sections marked "sketch" are not proofs.
 Files: CONSTRUCTOR-v3.md (decompositions, reduction to H^inf(B_d), H^inf(D^d), W^{k,inf}(T^d); audited, AUDIT.md), LOCAL-FORM.md (finite statement equivalent to the DPP of the bidual; proved, not audited),
 MODEL.md (the special case (L0) holds for one martingale model of Lip(R^2); proved, not audited), MODEL-2.md (the full finite form (L) holds uniformly for ALL scalar tree models; proved, not audited; contains MODEL.md),
 DISC.md (the method of MODEL-2.md gives a new proof of Bourgain's theorem that H^inf(D) has the DPP, and a weaker statement for the ball; proved, not audited), SHEET-TEXT.md, LOG.md.
+The LaTeX note "A betting argument for the Dunford-Pettis property" (work file /home/ubuntu/work/build/p035/p035-betting-dunford-pettis.tex, outside the repository) contains the results of MODEL-2.md and DISC.md with new, simplified proofs, and new results (LOG.md, entry 19:11 UTC). It decides no case of the question.
 
 ## 1. The precise statement attacked
 

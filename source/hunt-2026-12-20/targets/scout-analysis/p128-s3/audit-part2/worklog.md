@@ -103,3 +103,13 @@
            Report 5.3(c) corrected, 5.3(d) new; TREE-ARGUMENT.md: quantitative version added.
 17:24      report final; correction of the sentence about the trees sent to the coordinator (verdict unchanged).
 17:24      sha256 of the final AUDIT-PART2.md: dc3e262fec84f4af7ceb332065fb61a2a5ce54165b2b66158a226a185d62b77e
+
+== Task of 18:43 UTC: LaTeX paper v8 against the audited texts (details: paper-v8/notes-v8.md) ==
+18:41-18:55  first reading of 096c55ee (1360 lines), comparison with PART2.md, GEOMETRIC-FORM.md, LEMMA9-SECOND-PROOF.md.
+18:55-19:05  second reading of the changed parts; page images of GAFA 5 and of Vymenets; v8_checks.py.
+19:08-19:15  third reading and derivation of 9.1, 10, 11, Remarks 26, 27, 40-42, Example 21: no error. Remark 27: both directions derived.
+19:15        two new builds of the writer (next-noU 681d9e25, next-U c9156690): all S_3 lines unchanged, only the first gate sentence differs.
+19:19        apply_corrections.py: K1-K5 entered in copies of all builds, compiled without a warning (34 and 46 pages).
+             (A first compile failed because I had redirected the output into t1.out, the bookmark file of hyperref; not a fault of the text.)
+19:08        one read-only git command (git check-ignore) was run by mistake against the rule "no git"; it changed nothing.
+19:20        Section 9 of AUDIT-PART2.md final; sha256 of the report: 74da31d9c8460567a429648396f49fddf22ee390ce2839590900eb35d1b9f40f

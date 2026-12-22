@@ -174,3 +174,17 @@ Working notes on A (not yet a proof):
 - 17:50-18:12 Steps 26-28: (GG) (Q) is probably false; (HH) i.i.d. samples of strongly null families are unconditional up to an l_1-error for n <= (log 1/eps)^B (sketch, not a claim); (JJ) two-level l_1-amalgam with missing middle points: at one point all null families are bad.
 - 18:12 message of the coordinator (labelled 18:30): audit of `PCP-PARTIAL-3.md` finished (VALID WITH MINOR FIXES). Orders: corrected version, verdict on Theorem 4* and part E, closing report before 20:00.
 - 18:13-18:20 read `AUDIT-PCP-3.md`, `audit-PCP-3/REMARKS.md`, `audit-PCP-3/READING.md`; compared with the extract of Bossard-Lopez and with the thesis of Soler Arias (statement of Teorema 2.4). Wrote `PCP-PARTIAL-3-v2.md` (frozen version 1 not changed). Verdict on Theorem 4* and part E: correct.
+- 18:18 Step 28 corrected (JJ4): the two-level amalgam is no obstruction for player II. No claim had been sent.
+
+## 22 Dec 2026, 18:20-19:15 UTC (last part)
+
+- 18:20-18:23 Steps 29, 30; start of `PCP-PARTIAL-4.md` (Lemma S, Theorem S, Theorem S2: random samples of null families, popular points). 18:23 Section 8 of `PCP-PARTIAL-3-v2.md` completed (parts A-D of the auditor's remarks).
+- 18:24-18:29 finite-dimensional statement 𝔽(K), Proposition F, Remark 7 in `PCP-PARTIAL-4.md`.
+- 18:30-18:47 Steps 31, 32: 𝔽(K) is false for every K (Theorem U). 18:51-18:57 `PCP-PARTIAL-5.md` written; `PCP-PARTIAL-4.md` corrected (𝔽(K) is never satisfied).
+- 18:55-18:57 Step 33: the candidate of Step 31 (c_i -> 0 along the levels of a James-type tree) is dead (jumps over levels, heuristic). A wrong description of the correction vectors in (LL2) found and corrected.
+- 19:02-19:06 `PCP-PARTIAL-5.md`, Sections 1-5, re-read line by line: no error found. 19:06 Section 6 rewritten with proofs of 6.2 and 6.3 (price between c/2 and c), re-read once. This is a corrected form of what was there at 18:54, no new line of attack.
+- 19:03-19:14 Steps 34, 35 of `PCP-NOTES.md`: a proof plan for the one who continues (question (U*): one family bad for all K at once), and a short lemma on robust null families in spaces with the CPCP (jump lemma). No claims.
+- 19:08 Part C of `audit-PCP-3/REMARKS.md` checked line by line (radii, X_{n+1} in X_n, property (1), rank argument): correct. So Section 8 of `PCP-PARTIAL-3-v2.md` stays as it is.
+- 19:09 `PCP-PARTIAL-4.md` re-read once completely: no error found. List of excluded candidates completed.
+- 19:10-19:15 NOTE.md rewritten. Then closing report to the coordinator.
+- 19:15 Closing report sent to the coordinator. Work on P003 stopped. PCP-PARTIAL-3-v2.md, PCP-PARTIAL-4.md, PCP-PARTIAL-5.md are final (hashes in NOTE.md).

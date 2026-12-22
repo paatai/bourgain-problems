@@ -248,3 +248,165 @@ On novelty: "We found no earlier result of this kind for a fixed equation \(iu_t
 - Not read: `AUDIT-GROWTH.md`, `audit-growth/`, `LIT-GROWTH.md`, `lit-growth/`, all `BLIND-*` files, `GROWTH-3.md` and its frozen copies, `SHEET-TEXT-GROWTH.md`, `paper/`, the paper p151, and the author's living file `GROWTH-2.md`. I saw only file names in directory listings.
 - Lemma 14 was tested numerically mainly with errors much larger than allowed, because the allowed size \(10^{-10}J^{-2}\) is near the limit of double precision.
 - For the literature I read arXiv or preprint versions, only the theorems and introductions quoted here. Bourgain 1996 and 2004 and the Erratum of Guardia–Kaloshin are known to me only through other sources. MathSciNet was not available.
+
+
+---
+
+# Second audit, 22 December 2026, 18:50–19:30 UTC: Section 6 of the paper, version B, and the independent proof
+
+Same auditor as above. The text above is not changed.
+
+**Read file:** `paper/p151-version-B-draft.tex`, sha256 `c68d6aeb82810a032d755c477673224bc0d13059ce23a9656bb5510ae7035510`; `.pdf` (31 pages), sha256 `946a5f5499a288e5dfcba293c8585d7b80d07f864aff28b4e18dc3182060552c`. A frozen copy is `audit-growth-2-time/paper-B/read-c68d6aeb.tex`.
+**Newer file:** `paper/p151-version-B-draft-2.tex`, sha256 `2a004cc832dca5025dc8b016e367e4f5da5b2edfe6a040efbce40d126eebbc39`. I compared the two texts: Section 6 and all statements and numbers are identical, only Section 7 and "Provenance" differ. So this audit holds for draft 2 as well.
+
+## B1. Verdict
+
+**VALID WITH MINOR FIXES.** I read Section 6 line by line as a new proof, including Lemma 15, and the whole proof of Proposition 8 for \(q=2\), because Lemma 15 goes through it. I found no error and no gap. Theorem 2 and Corollary 3 are correct as stated. All fixes are sentences outside the proofs (B7).
+
+The independent proof in `BLIND-GROWTH-TIME.md` is **complete**, and its better exponent \((280\sigma-6)/(\sigma-3)\) is justified (B8).
+
+This verdict assumes the statements of Sections 2–5 that Section 6 uses: Lemma 4 with (2.8) and (2.9), Lemma 5, Lemma 6 (with \(d=1\)), (3.5), (3.6), the local theory in Section 4 and (4.4). They are checked by the other reader. I read these statements and used them as they are printed; the steps where they enter are named in B2.
+
+## B2. Section 6, step by step
+
+| Place | What I checked | Result |
+|---|---|---|
+| 6, (6.1) | number and degrees of the polynomials in \(\mathcal F\) for \(q=2\) | correct |
+| 6.1, reduction to \(D=(n-n')^2\) | (6.2); at most \((10J)^4\) configurations; \(h_0\notin\{h_1,h_2,h_3\}\) | correct |
+| Lemma 10(a), Steps 1–3 | Step 1 uses Lemma 5; real polynomials, so the highest squares cannot cancel; comparison of the parts of degree 4, 3, 2 in \((a_i,b_i)\) gives (6.4), (6.5) | correct |
+| Step 4 | values at \((1,0),(0,1),(1,1)\); five triples give the pair \((0,0)\), the others give \((-1,0),(0,-1),(1,1)\), and no two of these cancel | correct; also by enumeration |
+| Steps 5, 6 | independence of the forms; \(\psi_jw\) is no square for \(w\ne0\); \(D=0\) at the end of Step 6 | correct |
+| Step 7 | negative components have the sum \(-1\); \(D=(h-h_0)(h+3h_0-4M_i)\); contradiction with (2.9) | correct |
+| Lemma 10(b) | the three cases \(\varsigma=4,2,0\); after a change of all signs these are all cases | correct |
+| Lemma 11 | \(h'''=G/(8F^{5/2})\); \(33\) points, \(34\) intervals; \(33+34+102=169\le170\); third differences; divided differences | correct |
+| Lemma 12 | the cases \(l=1,3\), \(l=2\), \(l=4\); degrees at most 8 | correct |
+| Prop. 13, Step 1 | constants 1.01, 1.04, 2.63, 1.2; also for real values of the variables, which Step 2 needs | correct |
+| Prop. 13, Step 2 | \(\lvert\mathfrak B_1\rvert\le\frac14L^{2J+1}\), \(\lvert\mathfrak B_2\rvert\le\frac12L^{2J+1}\); \(H\le L^3\), \(D\le H^2\); the exponents 38 and 78 | correct |
+| Prop. 13, Step 3 | types I, II, III; both cases of \(\Lambda_*\) | correct |
+| Prop. 14, conservation laws | (6.10); both signs of \(\varphi\); constants 1.1, 3.7, 13; global existence | correct |
+| Prop. 14, normal form | \(i\partial_\tau\Phi=-\mathcal N^\sharp\); (6.12), (6.13), (6.14) | correct |
+| Prop. 14, outer modes | symmetry (6.16); no relation with one outer entry by (C1), none with two on one side by (C3); 20 positions; exponents \(\frac{17}4\), 8; \(\lVert v\rVert_1\le7.5J\); the continuity argument closes | correct |
+| Prop. 14, inner modes | (6.17), (6.18): \(\varrho^2J^7\) and \(J^{7/2}W\varrho^{3/2}\) | correct |
+| "If \(\varrho\) is small" | all conditions have the form \(\varrho\le cJ^{-p}W^{-p'}\) with \(p\le16\), \(p'\le1\). The worst one is \(J^8\varrho^{1/2}\le c\) | correct |
+| Lemma 15 | see B3 | correct |
+| End of the proof of Prop. 14 | \((200^{-1/2}-10^{-3})^2=0.00486\ge\frac1{210}\) | correct |
+| 6.5, parameters | \(N\ge3\); \(J=220NR^2\) is even; (6.20), (6.21); order of the choices | correct |
+| 6.5, norms | \(1+k^2m^2\le2k^2m^2\); \(\nu=1,2\); Jensen; \(\frac{220N}{212.1}\ge N\); \(0.99\cdot2\ge1\) | correct |
+| 6.5, time | \(J^{324\sigma-3}\), \(J^{393}\), \(\gamma_\sigma=\frac{648\sigma}{\sigma-3}\); \(C\) depends only on \(\varphi\) and \(\sigma\) | correct |
+
+## B3. Lemma 15 (transport for approximate solutions)
+
+This lemma is new, and nobody had audited it. It is correct. In detail:
+
+1. **Conservation laws.** By (3.6) only the terms with \(\tilde e_n\) remain. The four kinds of quantities in (3.7) have derivatives of at most \(8\zeta_1\) and initial errors of at most \(3\zeta_0\). So \(C=3\) is possible in (6.19) (for \(\lvert w_n\rvert\le2\), \(t\le J/240\)). The continuity argument for \(\lvert w_n\rvert<2\) is complete.
+2. **Steps 1 to 3.** The phases \(\phi_\ell\) are differentiable, because the low modes stay away from zero. That \(\phi_\ell(0)\ne0\) is possible does no harm: no estimate uses \(\phi_\ell(0)=0\). The symmetry \(w_{-n}=\kappa w_n\) is part of the hypothesis and holds in Prop. 14.
+3. **Step 4.** The difference \(I_{\alpha_j}-I_{g_j}\) is now \(-3T_j+O(\zeta)\); this is \(O(\eta^2)\), as before.
+4. **Step 5.** The error enters \(\mathcal X'\) with the weight \(\chi_j\le J\), so it costs \(2J\lVert y\rVert\zeta_1\le C\eta\cdot c_2\eta^2\). There is no factor \(e^{cJ}\), because the error is only integrated once. This is the point of the lemma.
+5. **Step 6.** \(\mathcal X(0)\) and \(\mathcal G(0)\) are no longer zero, and the text gives the correct bounds. The room is sufficient: \(\int_0^{1/2}2\lvert y_0\rvert^2\ge\frac58\eta^2-2c_2\eta^2\), \(\frac8J\int m\le0.05\,\eta^2\), so \(\mathcal G\ge0.51\,\eta^2\) up to small terms; at the end \(\frac1{80}-\frac5{16J}\ge\frac1{200}\) with a margin of \(0.0043\,J\eta^2\) for \(J\ge100\).
+6. **No circle in the constants.** \(c_*\), \(J_*\), \(c_2\) are absolute. \(c_1\) is chosen after them and depends on \(\varphi\).
+
+**Explicit constants.** With my own explicit version of all constants \(C\) in this proof, every inequality of Step 6 holds for \(c_*=0.02\), \(J_*=100\), \(c_2=3\cdot10^{-4}\), for \(\nu=1\) and \(\nu=2\) and all even \(J\ge J_*\). So "small enough" is not empty and not extreme.
+
+## B4. Own computations (folder `audit-growth-2-time/paper-B/`)
+
+| Script | Content | Result |
+|---|---|---|
+| `b1_identities.py` | 33 exact checks: identities (2.4), (2.6), (6.2), (6.4), Steps 4 and 7, Lemma 10(b), Lemmas 11 and 12, all numbers in Prop. 13 | all correct |
+| `b2_box.py` | Lemma 10 for all configurations with \(J\le3\) (with signs) and \(J=4\) (one sign); (6.6) and \(D\le H^2\) for eight pairs \((J,R)\) up to \(J=5940\); (C1), (C2), (C3) at random points of the box, \(J\le4\), \(\nu=1,2\) | no violation |
+| `b3_lemma15.py`, A | formula for \(\mathcal R(v)\) on the chain against the definition (3.1), nine cases | relative error \(<2\cdot10^{-15}\) |
+| B, D | explicit constants of Lemma 15; the bounds of Steps 3–5 at 7500 random states that satisfy (6.19), with random errors | all inequalities hold; quotient actual/allowed at most \(0.999\) |
+| C | Lemma 15 itself for \(J=100,400\), with errors that work against the transport | \(\sum j\lvert z_j\rvert^2\ge0.033\,J\eta^2\) (needed: \(0.005\)); the same with errors up to 1000 times larger than allowed |
+| C | the numbers in "Provenance" and Section 7: 4.0, 5.3, 6.0, 6.4; about 2.8; less than 0.6; less than 0.25 | confirmed: 3.98, 5.29, 6.01, 6.39; 2.81–2.90; at most 0.59; at most 0.23 |
+| `b4_size_of_T.py` | size of \(T\), see B5 | confirmed |
+| `b5_section65.py` | all parameters of Section 6.5 with 2500 digits, \(\sigma=3.2,3.5,4,6,20\), \(A=1,\dots,10^{160}\), \(\delta=1,10^{-3},10^{-30}\), \(\nu=1,2\), also the case \(k>1\) | no violated inequality; \(T/(A^{\gamma_\sigma}\delta^{-4})\) stays bounded |
+
+The random tests (C1)–(C3) and the numerical solutions test only small \(J\) or the resonant system. They do not replace the proof.
+
+## B5. Theorem 2, Corollary 3, size of the constant
+
+- **Theorem 2** follows as stated, with \(\gamma_\sigma=648\sigma/(\sigma-3)\), for all \(0<\delta\le1\) and \(A\ge1\), with global solutions, for odd and for even data.
+- **Corollary 3** follows as stated: \(A\ge1\) exactly if \(T\ge C\delta^{-4}\), and the solution is smooth and global.
+- "For \(q=2\) this contains Theorem 1" is correct: part (i) with \(A=K/\delta\), part (ii) with fixed \(A\).
+- **"For \(\sigma=3.5,4,6,20\) and \(A=\delta=\frac12\lvert\varphi''(0)\rvert=1\) the time \(T\) in the proof is larger than \(10^{29000}\)": correct.** The proof leaves \(c_*\), \(J_*\) and \(R\) open. I minimized \(T\) over all admissible values (\(c_*\le\frac12\), \(J_*\ge100\), every \(R\) with (6.20)). The minimum is \(10^{56483}\), \(10^{37600}\), \(10^{29448}\), \(10^{61176}\) for the four values of \(\sigma\). This agrees with the author's script. With the constants of B3 (\(c_*=0.02\)) the smallest of the four numbers is \(10^{31252}\).
+- The sentences after Corollary 3 (upper bound of [BPTV25] for integers \(\sigma\ge4\), \(1/\gamma_\sigma<1/648\), the example of Gérard and Grellier, "What is not proved") are correct.
+
+## B6. The mandatory fixes on the literature
+
+**Both are entered.** Section 1.4 claims novelty only for an equation \(iu_t+u_{xx}=\varphi(\lvert u\rvert^2)u\) with a fixed \(\varphi\), for small data in the same norm, and it treats the time bound separately. Section 1.2 names the earlier results on the circle and in dimension two that I had asked for. I checked these citations against the sources again (theorem numbers and content) and found no error.
+
+## B7. Corrections
+
+**1 (needed, open place in "Provenance").** Old text (draft):
+
+> `[\emph{To be completed: check of the adapted Section~\ref{sec:poly}.}]`
+
+(draft 2: `[\emph{To be completed: check of the printed text of Section~\ref{sec:poly}.}]`). New text:
+
+> `The same agent then checked the printed text of Section~\ref{sec:poly} line by line, including Lemma~\ref{lem:perturbed}, and tested its constants with its own programs. It found no error or gap.`
+
+**2 (needed, two lines below; otherwise the text contradicts correction 1).** Old text:
+
+> `The audits concern texts from which this paper was written by another AI agent, which checked every step again.`
+
+New text:
+
+> `Except for the check of Section~\ref{sec:poly}, the audits concern texts from which this paper was written by another AI agent, which checked every step again.`
+
+If the other reader also checks the printed Sections 2–5, both sentences should name these sections as well.
+
+**3 (recommended, Section 7, "All data in a ball, and single solutions").** Draft 2 has: `The preprint \cite{Che26} announces that it is false.` The sentence should carry the same reservation as the paragraph "Unbounded orbits". New text:
+
+> `The preprint \cite{Che26}, which is not refereed and which we did not check, announces that it is false for the defocusing cubic equation on $\T^2$.`
+
+**4 (optional, introduction of Section 6).** Old text: `We apply the argument of Section~\ref{subsec:transport} to the solution itself.` New text: `We apply the argument of Section~\ref{subsec:transport} to the solution itself, after a normal form transformation.` Reason: Lemma 15 is applied to \(w=v+\Phi\), not to \(v\).
+
+**5 (recommended, Section 7, "Rates", only draft 2).** Old text:
+
+> `A second proof, which was not audited (see the section ``Provenance''), gives the smaller exponent $(280\,\sigma-6)/(\sigma-3)$.`
+
+New text:
+
+> `A second proof, which is not printed here (see the section ``Provenance''), gives the smaller exponent $(280\,\sigma-6)/(\sigma-3)$.`
+
+**6 (recommended together with 5, "Provenance", "Independent proofs", only draft 2).** Old text:
+
+> `The agent that wrote this paper read them and found no gap. They were not audited.`
+
+New text:
+
+> `The agent that wrote this paper read them and found no gap. The agent that audited Theorem~\ref{thm:poly} also checked the second proof of this theorem line by line and found no gap. The other proofs were not audited.`
+
+## B8. The independent proof `BLIND-GROWTH-TIME.md`
+
+**Read file:** sha256 `1df32f3ec816e815c05274c3bbd5aa87cda486529852e622747a73d15bee60e0` (copy: `audit-growth-2-time/paper-B/read-blind-1df32f3e.md`). I read all of it, not only Sections 3 and 5.
+
+**Result: complete, no gap found.** It proves Theorem 2 and the Corollary with \(b=(280\sigma-6)/(\sigma-3)\) instead of \(648\sigma/(\sigma-3)\). The text is not self-contained: it quotes formulas from the earlier text `BLIND.md`, which I did not read. I derived or checked every quoted fact myself. In the table these facts are marked "quoted". If this proof is printed, they must be proved there: (3.2), (3.3), the data (4.6) and the formulas (4.1)–(4.4) of `BLIND.md`.
+
+| Place | What I checked | Result |
+|---|---|---|
+| 2, choice of the parameters | order \(B,J,q,\mu,D,\rho\); (2.2) follows from \(68(\sigma-1)-16\ge120\); both norms; \(\rho^{-4}J\le CJ^{140\sigma-3}\delta^{-4}\), \(J\le CA^{2/(\sigma-3)}\) | correct; also with 60 digits for \(A\le10^{640}\) |
+| 3.1 | (3.1) solves the link equations and is linear in each variable, so there is one denominator \(D_0\) | correct |
+| (3.2), (3.3), **quoted** | only trivial and chain relations hold identically | correct; own computer proof for all \(J\), see below |
+| 3.2, Claim 0, (3.7)–(3.10), Claim E | square roots in \(\mathbb K\); cases A and B; the two maps to \(\{0,\pm a,\pm b\}\) | correct; also by computer for all \(J\) |
+| 3.3, Lemma S | larger sieve: at most \((p+3)/2\) classes for \(p\nmid\Delta\); \(1.4\log N\) against \(\log N\); \(\alpha=0\) allowed | correct |
+| 3.3, Lemma Q | the case \(f=cw^2\); an odd factor has multiplicity 1; degree of \(\Delta_i\) | correct |
+| 3.4 | box (with \(w_j\le\frac34q\), **quoted**, derived again); side lengths at least \(2N\); three exclusions; \(D_0=120\,C_1^2J^{35}\) | correct |
+| 4, Lemma V | (4.1)–(4.4), **quoted**, derived again and tested; all constants in (4.2)–(4.6) and 4.4; the factor \(J^3\) in place of \(e^{cJ}\) | correct |
+| 5.1, 5.2 | global existence; \(\lVert e\rVert_1\le6(hE)^{1/2}\) and (5.4) | correct |
+| **5.3, outer modes** | see below | correct |
+| 5.4, 5.5 | inner modes; \(\varepsilon=C_4J^7\rho^2\le\mu/(100J^8)\); the continuity argument closes | correct |
+
+**The energy argument for the outer modes (5.3)** is complete. With one outer index all terms are non-resonant by (d). With two outer indices on the same side there is no resonance by (e). With two on opposite sides the resonant part is Hermitian and drops out exactly. The non-resonant terms are integrated by parts once, with \(\lvert\Omega\rvert\ge1\), and the boundary term vanishes at \(t=0\). With three or more outer indices one factor \(\lVert e\rVert_1\) is small. Its contribution to the first bracket is \(64\cdot23^3\cdot6\cdot10^{-6}/52=0.0898<0.1\), so this bracket is at most \(\frac12\) and can be absorbed. The result \(E_*\le C_3J^8\rho^3\) is far below the bound that was assumed.
+
+**Computer proof of (3.3) and of Claim E for all \(J\)** (`audit-growth-2-time/blind/t1_relations.c`). A tuple of five (four) symbols involves at most 10 (8) of the variables \(n_j\). After a renumbering it is a tuple of the chain with \(J=9\) (\(J=7\)). For \(J=9\) I tested all 573,440,232 five-tuples at one point modulo \(2^{61}-1\): the relation holds there only for the 393,576 trivial and the 108 chain tuples, so no other relation can be an identity. For \(J=7\) I tested all 4,667,328 four-tuples modulo up to 80 primes: exactly the 189,216 trivial and the 84 chain tuples always give a square. Both conclusions are rigorous, because an identity (a square) would pass the test at every point.
+
+**Numerical tests** (`blind/t2_lemmaV.py`): the resonant system against the definition for \(J=1,2,3\) at integer points of the box, odd and even; the identities (4.1), (4.3), (4.4); Lemma V for \(J=20,\dots,160\) with adverse errors up to \(10^{10}\) times larger than allowed: at least \(0.97\,\mu\) arrives in \(j\ge J/12\) (needed: \(0.1\,\mu\)).
+
+**Consequence for the paper.** The two proofs use different chains, different counting lemmas and different transport arguments, so Theorem 2 now has two independent proofs that I checked. The better exponent may be mentioned as in correction 5. It should not replace \(\gamma_\sigma\) in Theorem 2 or in Corollary 3 unless this proof is printed. The remark in the blind text that every \(b>(152\sigma-6)/(\sigma-3)\) is possible is only a sketch, and it should not be used.
+
+## B9. Limits of this second audit
+
+- I read the statements of Sections 2–5 that Section 6 uses, and the proof of Proposition 8 for \(q=2\), but not the other proofs of these sections. I also did not check the text for \(q\ge3\).
+- Not read: `AUDIT-GROWTH.md`, `audit-growth/`, `LIT-GROWTH.md`, `lit-growth/`, `GROWTH-3*`, the other `BLIND-*` files, `SHEET-TEXT-GROWTH.md`.
+- The constants \(c_*,J_*,c_2\) were computed with my own explicit version of the estimates. The constant \(c_1\) depends on \(\varphi\) and was not computed.
+- No human has checked this audit.

@@ -1,6 +1,6 @@
 # P191, continuation: stability of all small data beyond every power of 1/ε if and only if φ is affine. Hostile audit
 
-Hostile referee, working alone, 22 December 2026. **Final version, 17:05 UTC** (first verdict 16:38 UTC). AI-generated, like the audited text. No human has checked either.
+Hostile referee, working alone, 22 December 2026. **Final version, 17:05 UTC** (first verdict 16:38 UTC). Section 8 (19:13 UTC) is new: the printed note and the changed lines of the first paper. AI-generated, like the audited text. No human has checked either.
 
 Audited text: `frozen/CONSTRUCTOR-frozen-1528.md`, sha256 `1ccd5ebe14231bb8ee3c12f7607c2337c36a80ddaaddf431c26588c9ffdd9a75` (checked). Numbers in brackets are those of this text. [M] = A. Maspero, Nonlinearity 31 (2018), 1981-2030, arXiv:1707.01668.
 
@@ -192,3 +192,96 @@ There is a supplement for odd and even data with q ≥ 3, `SYMMETRIC.md` in this
 - "Independently verified" or "confirmed by simulation". Correct is: audited by another AI agent; simulations agree with the predicted transfer for q = 3 and 4.
 
 **Paper or second note?** A second, short note. Reasons: (1) The paper has 24 pages, is self-contained, frozen and audited, and its Theorems 1 to 3 have an independent second proof. The new result has only this audit. (2) The method is different (Birkhoff coordinates, one published theorem as a black box, tuning). (3) The title and the abstract of the paper are about the cubic-quintic equation, and it treats odd and even data, which the new result does not for q ≥ 3. In the paper only one sentence should change, in Section 1.6: "We do not treat the case that φ''(0) = 0 and φ is not affine", with a pointer to the note. The note can be called "All small analytic data are stable beyond every power of 1/ε only for affine nonlinearities" and must quote the paper for the chains (Lemmas 6 to 8).
+
+## 8. The printed note and the first paper (22 December 2026, 19:13 UTC)
+
+Final version. Same auditor as in sections 1 to 7. "l." means a line of the tex file. No human has checked this.
+
+### 8.1 Texts
+
+| Text | sha256 | Copy |
+|---|---|---|
+| Note, `papers/p191-stability-small-data-affine-nonlinearity.tex`, 520 lines, 13 pages | `4e99426cec7e38ac51574d31eccf4690692537a58fa0a097c488654e03631603` | `audit/note-4e99426c.tex` |
+| pdf of the note | `1431515816a515398495a77c43da9ff1b836cc5dbd6ea55fb9050274aa990c95` | |
+| First paper, new variant, `next/paper-p191/variant-provenance/p191-small-analytic-data-nls-circle.tex`, 939 lines, 24 pages | `f48dee75048472aff635137880b982ef2c28c5f1aa6744da3a9586298ce0966c` | `audit/paper-f48dee75.tex` |
+| pdf of the variant | `6f95416e9726a4f70bc5e2d38017b3803b00a99fb42d97473fc761b4afaa7085` | |
+| First paper, version in `papers/` | `5631733c1686aaa9d904550df57a6b7bc42562757dada9e3ea767da762b49f28` | |
+
+I compiled both tex files. There are no warnings, and both pdf files show the text of their tex file.
+
+### 8.2 Verdicts
+
+- **Note: VALID WITH MINOR FIXES.** The statements are those of the audited text. I found no error and no gap in the proof. Two sentences outside the proof must be changed (8.6, numbers 1 and 2), one more change is optional. With them the note can be released.
+- **First paper, variant `f48dee75…`: RELEASED.** The three changed lines are right (8.7).
+
+### 8.3 The note against the audited text
+
+I read the note four times from the first to the last line and computed every formula again. `NOTE-COMPARISON.md` describes the differences correctly.
+
+| Note | Result |
+|---|---|
+| Theorem 1, Corollary 2 | Same statements, same quantifiers. The Corollary follows as in l. 80. |
+| Lemma 3 (l. 125-131) | OK. The coefficient of a monomial has at most one non-zero component. The factors are (e/r)^d M (polarization) and 2^d (sum over the two halves). |
+| Proposition 4 (l. 141-165) | OK. Scaling κ = π√(2λ): the quadratic part gets the factor 1, the quartic part κ²/(4π²) = λ/2. *Case λ < 0 (l. 164):* H^c_+∘S = -H^c, H^c∘Ψ = -h_+∘S, σ(Sζ',Sζ'') = -σ(ζ',ζ''), and real pairs go to real pairs, because all monomials have odd degree. |
+| Remark 5 (l. 168) | OK. This is my fix 7. Weights with s < 1 are covered by Lemma 3. |
+| Lemma 6, Lemma 8, (4.4), proof of (A) and (B1) | OK, same proofs. |
+| **Lemma 7 (l. 195-200), new computation of h_4** | OK. (c) in order two gives σ(dΨ_(3)(ζ)ζ',ζ) = 3σ(Ψ_(3)(ζ),ζ'), so χ = ¼σ(Ψ_(3)(ζ),ζ) has dχ[ζ'] = σ(Ψ_(3)(ζ),ζ'), and dH_2[Ψ_(3)] = -dχ[X_{H_2}] contains no monomial with Σn_i² = Σn_i'². Hence h_4 = (λ/2)(2(Σu_nv_n)² - Σ(u_nv_n)²), and (3.2) follows. Tested exactly (8.4). |
+| Lemma 9, Lemma 10 | OK. *(R2) (l. 312-326):* links may be jumped over, with 2\|i-j\| ≤ q. The multisets in both lines are right, also for i > j. |
+| Proposition 11, Step 1 (l. 344-348) | OK. The matrix is symmetric, because c_l and c_r change places if i and j do. |
+| **Step 4 (l. 361-376), one list (6.3)** | OK. All four lines are right. Every monomial is in one of them, except the resonant ones of degree 2l ≤ 4q with o = 0 (they are in 𝒬) or o = 1; and among the latter those with 2l ≥ 2q+4 are in line 3. The order is not circular: y ≤ Cη uses only line 1 and Lemma 8(a). The tail bound Cρ^{d-o}y^o follows from Cauchy's estimate in two variables. |
+| **Step 5 (l. 378-389), phase factor B_x** | OK. For x ∈ X a resonant monomial with one outside factor does not exist up to degree 4q (R1). So the rest g_x has the integral C(ρ^{2q+1}+η²/ρ). T sup\|B_x'\| ≤ C gives (6.4). 𝒬_{q+1} is symmetric, so κ_0 does not depend on x, and (6.5) holds. The new error η²/ρ is better than the old one (η). |
+| Step 6 (l. 391-409) | OK. The actions of Z(0) are tuned, not those of U(0) (l. 403). This distinction is needed, because ρ⁴ is not small compared with ρ^{2q}. |
+| Step 7 (l. 411-427) | OK. *Phases (l. 415-423):* they cancel for every number of links between i and j, also for i > j. The powers of ρ add up to 2q. |
+| Step 8, proofs of (B2), (B3) | OK. C_3 = 8J+6 gives ‖Z^0‖_w ≤ ε/2. The constants 1 and A in the proof of (B3) are enough, because U(0) = Z^0 has finite support and nothing is truncated. |
+
+### 8.4 Computations for the changed places
+
+Programs are my own. They are sanity checks; the proof does not need them.
+
+1. *Exact tests, `note_checks.py`, output `note_checks.out`: all OK.*
+   - Lemma 7: the four identities for Ψ_(3) and χ at random points in Gaussian rationals; h_4 and (3.2) in degree 4 as polynomials with rational coefficients, for the modes -4..4 (λ = 8/7) and -6..6 (λ = 3/7).
+   - Lemma 10 and Step 1: at 319 random rational points (q = 2,…,6, J ≤ 3) every relation has the stated form, and the counted matrix is the matrix (a_{ji}) of Step 1. At the other random points one of the conditions fails, as it must on a zero set.
+   - Step 5: κ_0 counted for q = 2,…,6 and J ≤ 3; it is the same for all x ∈ X.
+2. *Simulation, `note_steps.c`, `note_steps_run.py`, output `note_steps.out`.* λ = 0, μ = 1, q = 2, 3, 4, modes 0, 5, -4 and 20 → 21, T = time of the full transfer. (For q = 4 these modes violate (R0), but (R0) is needed only for λ ≠ 0.) For λ = 0 one has Z = U, so (6.4), (6.5) and (6.8) can be measured directly.
+   - The quotients in (6.4) stay bounded as ρ decreases, both for η = ρ/20 (η² dominates) and for η = ρ^{q+1}.
+   - For η = ρ^{q+1} the errors in (6.5) and (6.8) tend to 0. Example q = 3: 2.9·10^{-2} and 1.1·10^{-1} for ρ = 0.3; 9.6·10^{-4} and 3.5·10^{-3} for ρ = 0.17.
+   - |V_1(T)|/η = 1.00001 for q = 3, ρ = 0.17 (predicted: 1).
+   - The case λ ≠ 0 was simulated in section 4.
+
+### 8.5 Introduction, credits, Provenance
+
+- *Sources.* I compared every quotation and every cited theorem of Section 1.2 with the source: Maspero (Theorems 1.1, 1.2, Corollary 1.3), Kappeler et al. (Theorem 1.1, Remark 1.1), Bernier-Procesi (Section 1), Bernier-Camps (Section 1), Liu-Xiang (Theorem 2.1), Bambusi (Corollary 1.4), Grébert-Thomann, and the first paper. All are right. The data in the list of references agree with Crossref and arXiv.
+- *What is called new.* Only (B2) for q ≥ 3 and the "only if" part. (A), (B1), (B3) are credited correctly. One restriction is missing (8.6, number 1). The inexact wording comes from my own section 5.
+- *Idea (l. 90-92), "What is not proved" (l. 95).* Right. My fixes 1 to 4, 6 and 7 are done; fix 5 does not apply.
+- *Provenance.* "Independent proof" is right: I compared it with the statement, the hint, the outline and Sections 2, 3, 5 and 6 of `BLIND-B.md` (methods only; I did not check that proof). "Computations" and "Sources" are right.
+
+### 8.6 Corrections for the note
+
+1. **l. 87 (needed).** If φ'(0) = φ''(0) = 0, the "only if" part follows already from (B3), and the note itself does not count (B3) as new.
+   - Old: "`and therefore also the ``only if'' part of the equivalence if $\vphi''(0)=0$.`"
+   - New: "`and therefore also the ``only if'' part of the equivalence if $\vphi''(0)=0$ and $\vphi'(0)\ne0$. (If $\vphi'(0)=0$, then (B3) is enough for this part.)`"
+2. **l. 492 (needed).**
+   - Old: "`[GATE: comparison with the audited version]`"
+   - New: "`The same agent compared the two versions, read the present text line by line, and found no error in the proof.`"
+3. **l. 87 (optional).** The statement of Theorem 4 of the first paper contains no bound for Σ|u_n(t)|. Its proof does (‖h‖_1 + ‖v‖_1 ≤ Cρ with ρ = ε/(κE), E → ∞).
+   - Old: "`after a small change of $\vth$ and $B$.`"
+   - New: "`after a small change of $\vth$ and $B$; the bound for $\sum_n|u_n(t)|$ follows from the proof there.`"
+
+`audit/note-corrected.tex` is the note with these three changes and no other one: sha256 `38627069447c404899fea6fa4257908a41cd50f4be81eb8d660efb3b96b7b5ef`, 13 pages, no warnings; the pdf is next to it. With the changes 1 and 2 only, the sha256 is `bf3cf1d3e3183e0b2b805853b830d73f6087711fcb622abdfa835179a949e1e5`. If the final file has one of these two hashes, no further comparison is needed.
+
+### 8.7 The first paper: three changed lines
+
+The variant differs from the version in `papers/` in the lines 120, 153 and 881 only. The version in `papers/` is the one that the first auditor released by its hash (`../AUDIT.md`, section 13.4).
+
+1. **l. 120 (Section 1.3): right.**
+   - Old: "`It shows that a condition like $\vphi''(0)\ne0$ is necessary.`"
+   - New: "`It shows that some condition that excludes the cubic equation is necessary.`"
+   - The new sentence is more exact. By the note the condition φ''(0) ≠ 0 itself is not necessary, but "not affine" is.
+2. **l. 153 (Section 1.6): right.** Added after "We do not treat the case that φ''(0) = 0 and φ is not affine.":
+   - "`For periodic data it is treated in the note ``All small analytic data are stable beyond every power of $1/\eps$ only for affine nonlinearities'' (22 December 2026, generated by the same AI system, not refereed). There the exponent $4$ becomes $2q$, where $q$ is the least integer $j\ge2$ with $\vphi^{(j)}(0)\ne0$.`"
+   - The title is quoted exactly. The exponent agrees with (B1) and (B2). "For periodic data" is needed and is there. Since the sentence names the note, both files should appear together.
+3. **l. 881 (Provenance): right.** Added after "The same agent read the changed places and found no error.":
+   - "`Two later changes, in Sections~\ref{subsec:consequences} and~\ref{subsec:open}, were read by another AI agent.`"
+   - The labels print as 1.3 and 1.6, and these are the sections of the lines 120 and 153. I am this other agent. Without the new sentence the old one would not be exact, because the first auditor did not see the two changes.
+
+I did not audit the rest of the first paper. For the comparison I read its Sections 1.2 to 1.6, 8.3, 8.4 and Provenance, and nothing there contradicts the new sentences.

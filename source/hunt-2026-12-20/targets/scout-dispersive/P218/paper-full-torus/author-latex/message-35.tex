@@ -1,0 +1,26 @@
+% MESSAGE 35. WRAP-UP (19:06 UTC). All three LaTeX tasks are finished, plus one useful addition. No mathematical error was found while writing. All parts were compiled together (amsart + amssymb, no own macros, 26 pages, no errors; only a few slightly overfull lines). I also compared the text of Messages 26-33 by a script with the compiled files: identical, except one deliberate change of wording in Message 33.
+
+1. WHAT YOU HAVE, AND WHERE IT BELONGS
+- Section p = 1 (written by the writer): at the beginning \label{sec:loc} "The localization hypothesis" = Message 31 (A) (defines eq:Loc, ν, eq:G1nu, prop:loc). The list of the exponents with ν = Message 31 (B). At the end \label{sec:Zd} "The eigenfunctions of H on Z^d" (lem:Zd) and \label{sec:basis} (lem:basis = Lemma 35, proof of (i), (v) for φ_n) = Message 33; it replaces my 12.8.
+- Section "General nonlinearities" \label{sec:general} (thm:G, all p >= 1, all nonconstant analytic f) = Messages 26, 27, 28, 29, 30 in this order.
+- Section "Other rates of decay" \label{sec:rates} (thm:rates, prop:linear = Corollary 44) = Message 34.
+- Appendix "Localization on intervals in dimension one" \label{app:loc} (proves prop:loc: small |ε| for every d, every ε != 0 for d = 1) = Message 32.
+- Bibliography entries: KS, Minami, HSS, DG, GK (Message 32), KM (33), Cong (34). Checked on arXiv: titles and authors of HSS, DG, GK, KM, Cong; journal data of HSS and DG. NOT checked (from memory): all data of KS and Minami, journal data of KM and GK.
+
+2. LABELS WHICH THE p = 1 SECTION MUST DEFINE (my numbers in brackets): thm:F; eq:wegner (P5); lem:flow (5'); lem:cell (20); lem:shell (23); prop:kam (24); eq:smalldiv (11.8); sec:scales (12.1); lem:modes (28); prop:tworadii (29); sec:induction (12.3); sec:nf (12.4); eq:HK (formula 12.3); prop:nf (30); lem:opening (31); eq:Mhat (formula 12.6); lem:bdry (32); sec:measure (12.6); prop:twist (33); eq:dV (formula 12.7); prop:measure (34); sec:end (12.7); eq:fourier (formula 12.12). lem:basis is now defined in Message 33.
+
+3. THE ONLY QUOTED INPUT is now eq:wegner = (P5): tuples of length <= 2J+2, cubes and rings, for all large sides. (P2)-(P4) are no longer quoted: Lemma lem:Zd proves what is needed from (Loc) and (P5) for c = (1,-1). (Loc) is proved in the appendix for small |ε| (all d) and for d = 1 (all ε != 0); for d >= 2 and large |ε| it is a hypothesis. For d = 1 the paper needs one more sentence after eq:wegner, because there a ring is not connected:
+"If $d=1$, a ring is a union of two intervals which are not neighbours, and its eigenvalues are those of the two intervals. The estimate \eqref{eq:wegner} for it follows from the estimate for intervals with a constant term, i.e.\ for $|c_1E_{i_1}+\dots+c_jE_{i_j}-c_0|\le\eta$ with $c_0\in\mathbb R$: one of the two parts of $c$ has a norm $\ge1/2$; we fix $V$ on the other interval and the eigenvalues which are taken from it (at most $|\Lambda|^M$ possibilities), and their contribution is the constant $c_0$."
+(So state eq:wegner with c_0, as in your (P5).)
+
+4. DIFFERENCES FROM THE FROZEN TEXTS (for the auditors of 13, 14, 16)
+- Lemma 35(a): corrected as the audit asked (inner side: distance <= ℓ_{m-1}). In case (1) of the rates this is essential, not only wording, because there ℓ_m can be larger than R_{m-1}.
+- Section 13: P^{e,1} is now defined explicitly (G'∘Φ^nf - Γ'), and the bound for the divisors is written with R_{m+1}^C instead of Q_m. The statements are the same.
+- Section 16: condition (S6) is dropped (it follows from lem:Zd and 4ν <= μ); cases (1), (3) are now called (1), (2); in the exponential case only A >= A_0 is required; Remark (a) now contains the short reason why (S5) is FALSE for κ <= 2, for every choice of the radii and of the losses.
+- Appendix: same proof as Lemma 42. A Monte Carlo test today (d = 1, ε = 1, V uniform on [-1,1], 24 sites, distances 1 to 16) agrees with Lemma lem:green: left side 0.79 ... 0.37, right side 3.3 ... 1.7. It is only a plausibility check.
+
+5. κ > 1 (stopped as you asked): faster growing radii do not help, by Remark (a). One would have to charge the resonances with the spatial extent of the monomials (tree weights); this is only an idea, nothing is proved.
+
+6. STILL OPEN BEFORE SUBMISSION: somebody must read Section 4.2 of Froehlich-Spencer-Wayne, J. Stat. Phys. 42 (1986) 247-274, before the paper says "first". I could read only the abstract; the secondary sources contradict each other (details in Message 25). Safe formulation until then: new are the absence of any assumption on the eigenvalues of εΔ+V, tori of full dimension for almost every V, every power p and every analytic f, every ε != 0 for d = 1, and actions which decay as slowly as exp(-(log|x|)^κ), κ > 2.
+
+I am ready for questions of the auditors and for changes which the writer needs.

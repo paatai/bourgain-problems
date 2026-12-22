@@ -1,7 +1,7 @@
 # Hostile audit of P128, class U: Theorem E and Theorem D (symmetric Cantor sets)
 
 Auditor: hostile referee (audit agent). 22 December 2026. **State of this file: FINAL REPORT (18:12 UTC).** The first verdict was sent at about 17:45 UTC (copy: `audit/AUDIT-first-verdict-1745.md`); it did not change.
-**Added later:** Section 7, the LaTeX version of the paper (Theorem 7, Corollary 8, Section 12, Remark 58): VALID. Section 8, the second proof in `BLIND.md`: complete and correct; it covers Theorem 7(a) (= Theorem E), not Theorem 7(b) (= Theorem D).
+**Added later:** Section 7, the LaTeX version of the paper (Theorem 7, Corollary 8, Section 12, Remark 58): VALID. Section 8, the second proof in `BLIND.md`: complete and correct; it covers Theorem 7(a) (= Theorem E), not Theorem 7(b) (= Theorem D). Section 9, the present state of the paper and of the sheet: the corrections are carried out.
 
 Files audited (both frozen, in `audit/`):
 - (E) `THEOREM-E-frozen-1735.md`, sha256 `b7913e17888d46c40888ad7d5fbce3a09b9c0681c16933ed71eae7d0da002c78`;
@@ -415,7 +415,9 @@ So an error in the paper's treatment of one of these five points would not be re
 They support the check; they are not a part of it.
 
 * `audit/blind_constants.py`, output `blind_constants.txt`: 75 numerical inequalities of Sections 3–9 are certified with interval arithmetic. No violation. (k2), 1 − 0.06/0.15 ≥ 0.6 and 4/κ² + 2 ≤ 1602 hold with equality.
-* GEOMETRY-RESULT
+* `audit/blind_geometry.py`, output `blind_geometry.txt`: test of Lemmas 1 and 2 and of Lemma 4(a) with its CLAIM, with exact positions (long integers). The author's own test had ε_i = a_i = const, M_i = const and j_0 = 0. Here a_i, ε_i ≤ a_i and M_i vary, and there are four old generations with large ratios. Most gaps were placed just inside or just outside of a capture radius.
+  Parameters (K, θ_*) = (10, 10^{−15}), (10³, 10^{−25}), (10^{10}, 10^{−60}). 30 482 gaps; 16 797 of them are captured, 909 by two or more gaps; 5191 chains with three or more steps; 2.4 million pairs (ℓ, f). **No violation.** The smallest value of dist(f,ℓ)/dist(ℓ,f*) was 0.1593. The proof gives ≥ 1 − 2^{−1/4} − θ_* = 0.1591, and it needs 0.15. So the test reached the critical case.
+* Checked by hand only: Lemma 3, Lemma 4(b), and all analytic parts (Lemmas 5–9, Sections 8 and 9).
 
 ### 8.7 Consequences for the wording
 
@@ -441,3 +443,23 @@ New: `and one sentence of hint that names the main ideas; the blind reconstructi
 **W4. Table of the gates in `SHEET-TEXT-3.md`** (internal).
 Old: `The auditor read the earlier text of the proofs, not yet Section 12 of the paper`
 New: `The auditor read the earlier text of the proofs, then compared Section 12 of the paper with it line by line (Section 7 of his report): valid`
+
+---
+
+## 9. Final state of the texts (22 December 2026, 19:25 UTC)
+
+While I wrote Section 8, the writer of the paper carried out the corrections. I compared the new files with the versions that I had read (`diff`, and a program that makes my replacements and compares the result).
+
+| File | sha256 | Result |
+|---|---|---|
+| `/home/ubuntu/work/p128-paper/v8-s3/next-U/p128-null-sets-uniqueness-harmonic-functions.tex` (19:15 UTC) | `c915669082c62a33ad6cb9bde5bd2f39fed61cd447bb13e46d4f32c7c36ca030` | P1–P5 and W1 are carried out, letter by letter. The only other change is in the Provenance, in the paragraph on the sufficiency in Theorem 5 (two gates). It does not concern the class U |
+| the .pdf in the same folder (46 pages) | `cdf6c546daf1a6cfa7f936eb449a927d9ab99206f1b093919739a45ef052ae4c` | has the new sentences |
+| `/home/ubuntu/work/p128-paper/sheet3/sheet-U.tex` (19:16 UTC) | `a8afb343ebe79ed67fdaded151b5156549ffdcfa19016385c241025c48cba19b` | "What remains" (7.5) and W2 are carried out, letter by letter. The other changes concern only the reconstruction of the characterization of S_3 |
+| `/home/ubuntu/work/p128-paper/sheet3/sheet-U.pdf` | `36acff2fbc921bfdcc9a7213b83fa22c03cb7295bd473f77c3a6f5f243e54e95` | has the new sentences |
+| `/home/ubuntu/work/p128-paper/sheet3/SHEET-TEXT-3.md` (18:46 UTC, not changed) | `77fe408c670ce73e2e30cb747ef46fec5b12c08bcc7f7879520e9b1ef906f553` | still has the old texts of W2, W3, W4 and of "What remains" in Part 2(c) |
+
+**Final verdict. The LaTeX version `c9156690…` is VALID: Section 12 proves Theorem 7 and Corollary 8, and Remark 58 is correct. On the class U nothing is left to correct in the paper and in `sheet-U.tex`.**
+
+State of the checks for the class U: Theorem 7(a) has one hostile audit and a second proof (by an agent with a hint), which was audited, too. Theorem 7(b) has one hostile audit only. No human has checked these proofs.
+
+I have not read `THEOREM-F.md` and `THEOREM-G.md` in this folder. If one of them goes into the paper, the example of the irregular sequence after Corollary 8, the table in 6.4 and "What remains" must be compared with it.

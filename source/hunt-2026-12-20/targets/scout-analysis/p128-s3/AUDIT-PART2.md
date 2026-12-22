@@ -3,6 +3,7 @@
 22 December 2026. Auditor: an AI agent, not the author; the same agent audited Part 1 and the paper.
 Text audited: `PART2.md`, sha256 64b11ec318a46d73e2373f937f21097a25f202d58b92b3cae43b46b153858d6b, frozen as `audit-part2/PART2_frozen.md` at 15:42 UTC. The file on disk had not changed at the end of the audit.
 Work log, own derivations, scripts and outputs: `audit-part2/`.
+Added at 19:20 UTC: Section 9 compares the LaTeX paper (build of 18:24 UTC) with the audited texts. Released; corrections only in its Provenance section.
 
 ## 0. Verdict in brief
 
@@ -250,3 +251,146 @@ If (G) is added and checked, a more concrete sentence is possible, and I prefer 
 **Theorem C ("if"): VALID. Every lemma: VALID. PART2.md as a whole: VALID WITH MINOR FIXES** (fixes 1–6).
 
 The three most serious issues, none of them mathematical: (1) the remark after the proof is false without the hypothesis Δ(E) > 0; (2) the result settles S_3 only, and the one concrete gap named in the quotation concerns U and stays open; this must be said wherever the result is announced; (3) the proof is long, partly by compactness (no explicit constant), checked so far only by AI, and the thesis of Vymenets has not been seen, so novelty is not certain.
+
+## 9. The LaTeX paper, build of 18:24 UTC ("v8", without the section on U), compared with the audited texts
+
+22 December 2026, 18:41–19:20 UTC. Same auditor. Order of the coordinator: 18:43 UTC.
+
+### 9.1 Verdict
+
+**RELEASED: no statement, proof, constant or citation has to be changed.** Missing before publication are only corrections in "Provenance": K1, K2, K3 (exact text in 9.5) and the answer of the writer to K4. If exactly these texts are entered, I do not have to read the paper again.
+
+I read the complete `.tex` line by line, Sections 9.1, 10, 11, the second half of Example 21, the abstract, 1.1–1.5 and Provenance three times. I derived every step of 9.1, 10 and 11 again and compared Section 10 with `PART2.md`. I found no error and no gap. All six fixes of Section 7 are entered. No forbidden sentence occurs.
+
+| Read file | sha256 |
+|---|---|
+| `/home/ubuntu/work/p128-paper/v8-s3/out-noU/p128-null-sets-uniqueness-harmonic-functions.tex` (1360 lines) | 096c55ee7d58a62f3bce43b9d2e60e5b3d554cfd25f2e7d93df7187ee87542a4 |
+| the same, `.pdf` (34 pages) | 1c512d8b6be31778a665883d5b24bb39e9a238bedd272fc1f96eeceae7fdc7a4 |
+
+| Compared with | sha256 |
+|---|---|
+| `PART2.md` | 64b11ec318a46d73e2373f937f21097a25f202d58b92b3cae43b46b153858d6b |
+| `audit-part2/GEOMETRIC-FORM.md` | 870a224ea2003c99cc2d57e6e02cf6f5c4fdfa4504409cec0c23afab1762198d |
+| `audit-part2/LEMMA9-SECOND-PROOF.md` | 5a9d69ab5611f2f861d39b335c6da723db0f5eca2ff4c7d363db774961e81425 |
+| the last version of the paper that I had read (`papers/p128-….tex`) | ca6efcbc65f7ea795dc391b54a55f625681310196ae02c8161a2f59d67e32da9 |
+
+Frozen copies (`read_v8.tex`, `read_v8.pdf`), the diff to ca6efcbc and the scripts are in `audit-part2/paper-v8/`. My own run of pdflatex gives a PDF with the same text, without a warning and without an undefined or double label. No e-mail address and no affiliation occurs.
+
+**Newer builds.** At 19:15 UTC the writer made two new builds. I compared them with `diff`.
+* `next-noU/` (tex 681d9e25b706d2d008b981a6d3e12630d65ba1c7bee4302d43ef9906f1dcfa01): only the first `\gate` sentence is different (K2). The verdict holds for this file.
+* `next-U/` (tex c915669082c62a33ad6cb9bde5bd2f39fed61cd447bb13e46d4f32c7c36ca030, with the class U): of the lines of the read version only 54, 135, 188, 195, 205 and 1328 are changed; new lines stand after 171 and 1288. All other lines are the same, so the verdict holds for them. I have not checked the passages on U.
+
+*Rule for later builds.* In `diff read_v8.tex NEW.tex` the changed lines of `read_v8.tex` may only be 1328 (K1–K4, K5b), 1153 and 1220 (K5) and 36 (the macro `\gate`, which is deleted), and in a version with U also those just named. If another line on S_3 is changed, it must be read again.
+
+*Acceptance test.* `audit-part2/paper-v8/apply_corrections.py IN.tex OUT.tex none|hint [K4]` enters K1–K5 in a copy (`none` or `hint`: the two cases of K2; `K4`: the restricted sentence). I ran it on the builds of 18:24 and 19:15 UTC, without and with U: each old text occurs exactly once, no gate is left, and the results compile without a warning (34 and 46 pages). The final file of the writer should agree with OUT.tex up to line breaks: `diff <(tr -s ' \n' '\n' < OUT.tex) <(tr -s ' \n' '\n' < FINAL.tex)` shows nothing, or only K5 if it was not entered.
+
+### 9.2 Place by place
+
+Numbers of v8. "Same" means: the same as the audited text up to notation (D_E without the factor ½, so Δ = 2Δ(PART2); η = γ; i_1 = g).
+
+| Place | Compared with | Result |
+|---|---|---|
+| Abstract, 1.1–1.5 | Sections 2 and 7 of this report, `GEOMETRIC-FORM.md` | right; see 9.3, 9.4 |
+| Theorem 5(a) for all x ≠ y in E; Section 9.1 | Section 2 of this report; ca6efcbc | right. D_E(x,y) > 0 for x ≠ y (the two kernels are equal for two values of θ only); D_E = ∞ if one point is not in E_*; necessity with c = 8π/C |
+| Remark 26 (new) | derived | right: ∫_E sin^{−2}((x−θ)/2)dx ≤ 2π²/dist(θ,E), so ∫_E ‖f_x‖dx ≤ 4π³; then separability |
+| Remark 27, first paragraph, now "if and only if" | GAFA 5, p. 558 (4.5, (13)) and p. 559 (4.5.2); Vymenets, p. 116 (Lemma 17) | right. 4.5.2 reads: "It is not hard to prove that (13) is not only sufficient, but also necessary for E to belong to S_3." I also derived both directions in the form of the remark: sufficiency by duality; for the necessity μ_s and ν_s are carried by E′ (local theorem of F. and M. Riesz), and Im Φ = 0 there |
+| Head of Section 10, 10.1, 10.2, Lemma 30 | PART2, Sections 1, 2, Lemma 1 | same. The case E_* = ∅ is separated. m(Q) ≤ 2 (PART2: 8) is right, because d(Q,W) ≥ \|Q\| + \|θ − c_Q\| for θ ∈ W |
+| Lemmas 31–35 | PART2, Lemmas 2–6 | same. The factor 2i in Lemma 31 follows from m ≤ 2. d(Q,W) ≤ 7π/2 in Lemma 35 is right, because \|W\| ≤ π/2 by (3.2) |
+| Lemma 36, Steps 1–4 | PART2, 5.1–5.4 | same |
+| Lemmas 37, 39 | PART2, Lemmas 8, 10 | same |
+| Lemma 38, Steps 1, 2, 3(i), (ii), (iv) | PART2, Lemma 9 | same; Step 1 now for Lipschitz functions, which is all that is used |
+| **Lemma 38, Step 3(iii)** | `LEMMA9-SECOND-PROOF.md` | right: sign (−1)^{k+1}, factor (k+2)!/π, convergence in 𝒳, h_1(y) = y^{−3}h(1/y), passage to polynomials |
+| **Lemma 38, Step 4** | same | right: 4πR_v(x) = ∫ jρ(jθ)q^{(k)}(x−θ)dθ with the sign +; q^{(k)} = (1+s²)q_k(s), degree exactly k; the last contradiction |
+| End of the proof | PART2, Section 7 | same; order a, i_0, L_1, i_1; the absorption is right (≤ ¼); γ depends only on δ |
+| Remark 40 (new) | fix 6 | right, also the example for H^∞ (a maximal ½-separated sequence is a ½-net, so ∑(1−\|z_n\|) = ∞) |
+| Section 11, proof of Corollary 6 | `GEOMETRIC-FORM.md` | right with all constants: 16π³/A, A = 2 + 32π³/δ, δ/(2π²); ζ = min(¼, c/(16π²)), D_E ≥ cζ/(2(A+1)²); K²A, K^{−4}c |
+| Remark 41 (new) | derived | right: 1/16 and ¼; the two conditions are equivalent, with (2A, c/16) in one direction and (A, min(1,4c)) in the other |
+| Remark 42 (new) | derived | right: log 2 − ½ ≥ 1/8; also the pairs that contain a b_k with k < k_0 |
+| Example 21, second half (new) | derived | right: the gaps in (b_{j+1},b_j) fill this interval and have lengths ≤ ζ_j = exp(−1/d_j), so they contribute at least d_j·(1/d_j) = 1 for each j. E ∉ U by Theorem 2(a), E ∉ S_3 by Section 6.4, because ζ_j → 0 |
+| 1.4: "together they are not sufficient for E ∈ U" | Example 21 | right |
+| 1.3: complete data, C¹(E), "much more delicate"; Beurling–Carleson sets are not in U | GAFA 5, pp. 530, 532 (0.3.3), 533 (Theorem 1), 540 (1.5.2) | right |
+| Provenance | this report, `PART2-RESPONSE.md`, `CHECK-GEOMETRIC-FORM.md`, `PROOF-SOURCES-v8.md` | K1–K4 |
+
+### 9.3 The six fixes of Section 7
+
+| Fix | Entered |
+|---|---|
+| 1. the remark after the proof needs Δ(E) > 0 | yes: the remark is left out; Δ > 0 is assumed in the first sentence of Section 10 |
+| 2. E_* = ∅ separately | yes: first paragraph of Section 10 |
+| 3. Λ fixed once for each parameter | yes: first sentence of 10.7 |
+| 4. clash N(A,L) / N(W) | yes: N(W) is now V_near(W) |
+| 5. the gap of the quotation concerns U and stays open | yes: 1.1, last paragraph; abstract and 1.4 say that the question for U stays open |
+| 6. context: complete data, why pairs are enough, contrast to H^∞ | yes: 1.3 and Remark 40 |
+
+Recommendations 7 (all pairs of E; geometric form) and 8 (second proof) are entered, too. Recommendation 9 (growth of the constant) is rightly left out, because it has no written proof.
+
+### 9.4 Forbidden sentences
+
+Searched in the `.tex`, every hit read in its context. None of these occurs: "solved"; "the structure of U and S_3 is described"; "completely described"; "no characterization of U or of S_3 is known"; "do not characterize U or S_3"; "it is not known whether … also sufficient"; "only the sets with countably infinite E_* stay open"; "this paper does not answer it". The hits of "characterize", "stays open", "no characterization of U is known" and "countably infinite" are true sentences.
+
+### 9.5 Corrections, exact text
+
+Each old text occurs exactly once in 096c55ee… (the second old text of K2: in the two builds of 19:15 UTC).
+
+**K1 (necessary; closes the gate on me).** Old:
+```latex
+\gate{Open: the second agent has not yet read Sections~\ref{sec:suff} and~\ref{sec:geom} and the new passages in their present wording.}
+```
+New (true now, for the versions with and without U):
+```latex
+The second agent also read Sections~\ref{sec:suff} and~\ref{sec:geom}, the new parts of Section~\ref{sec:necessary}, the second half of Example~\ref{ex:neither} and the new passages on $S_3$ in the abstract and in the introduction in their present wording, line by line, and found no error.
+```
+
+**K2 (necessary; the gate on the reconstruction; the coordinator knows the facts).** Old, 18:24 build (not exact: one of the two agents also had a hint, `kickoffs/p128_S3_hint.txt`; by the coordinator's notes both ended without a result):
+```latex
+\gate{Open: two reconstructions of Theorem~\ref{thm:necessary}(a) by other agents, which saw only the statement, are running.}
+```
+Old, 19:15 build (exact):
+```latex
+\gate{Open: another agent, which saw the statement and one sentence of hint, works on a reconstruction of Theorem~\ref{thm:necessary}(a).}
+```
+New, if no reconstruction is finished (the text that the writer has prepared; it is right):
+```latex
+Theorem~\ref{thm:necessary}(a) was not reconstructed by another agent from its statement.
+```
+New, if the agent with the hint has a complete proof and somebody has read it (this describes `kickoffs/p128_S3_hint.txt`; to be adapted if the agent saw another text):
+```latex
+Another agent, which had not seen this proof, proved the sufficiency in Theorem~\ref{thm:necessary}(a) again. It saw the statement, the statements of Lemmas~\ref{lem:reform} and~\ref{lem:positive}, Proposition~\ref{prop:lower} and Corollary~\ref{cor:only}, and one sentence of hint, which names the duality argument, the randomly shifted dyadic arcs and the compactness argument for a single Whitney arc.
+```
+
+**K3 (necessary; accuracy about my audit: fix 1 was a false remark, not presentation).** Old:
+```latex
+the changes that it asked for concern only the presentation, and they are made here.
+```
+New:
+```latex
+the changes that it asked for concern the presentation and one remark, which is left out here, and they are made.
+```
+
+**K4 (question to the writer).** "The fourth agent checked the proof in Section~\ref{sec:suff}, Corollary~\ref{cor:geom} and the second proof line by line and found no error." `CHECK-GEOMETRIC-FORM.md` (17:49 UTC) covers Corollary 6 and the second proof, and it says that it does not cover Theorem C. `PROOF-SOURCES-v8.md` (18:26 UTC), Part A, says that Sections 10.1–10.6 and Lemmas 30–37 were read line by line and that the constants were derived again. For Lemma 38, Steps 1, 2, 3(i), (ii), (iv), for Lemma 39 and for the end of the proof I found no record of a check. If the writer has checked these parts, too, the sentence stays as it is. If not, old:
+```latex
+The fourth agent checked the proof in Section~\ref{sec:suff}, Corollary~\ref{cor:geom} and the second proof line by line
+```
+new:
+```latex
+The fourth agent checked Lemmas~\ref{lem:kW}--\ref{lem:cut}, Corollary~\ref{cor:geom} and the second proof line by line
+```
+
+**K5 (optional, wording).**
+(a) Lemma 38, end of Step 4: `$|P_n|\ge w/2A$` → `$|P_n|\ge w/(2A)$`.
+(b) Provenance: `the uniqueness statement at the end of Lemma~\ref{lem:compact}` → `the uniqueness statement in the proof of Lemma~\ref{lem:compact}`.
+(c) Lemma 38 is stated for every open arc W, but d(Q,W) and 𝒬_near(W) were defined for W ∈ 𝓕 only: `let $W\subset\T$ be an open arc with $|W|\le\pi/2$, let $\sigma$` → `let $W\subset\T$ be an open arc with $|W|\le\pi/2$ (we use the notation $d(Q,W)$ and $\mathcal Q_{\mathrm{near}}(W)$ for all such arcs), let $\sigma$`.
+
+*The sheet.* `SHEET-TEXT-3.md` (18:46 UTC) was not part of the order, and I did not check it. One of its gates is closed by this section: "(2), last clause" (second half of Example 21). There `was added by the agent that wrote the paper and has not been audited yet` → `was added by the agent that wrote the paper and passed the hostile audit`. The sentences "the blind reconstruction of (1) by two other agents, which see only the statement, is running" need the same correction as K2.
+
+### 9.6 Computations
+
+`audit-part2/paper-v8/v8_checks.py`, output `v8_checks.txt`, one core, 2 min 15 s; consistency tests, not proofs. No violation.
+* Lemma 38: the formula for g in Step 3(iii) for k ≤ 4 (relative error ≤ 1.2·10^{−28}), the formula for 4πR_v in Step 4 for k ≤ 3 (≤ 2.6·10^{−33}), q^{(k)} = (1+s²)q_k(s) for k ≤ 7 (≤ 4.6·10^{−41}).
+* Remark 26: largest quotient 0.405 (bound 1). Remark 41: 10⁶ gaps, values 0.118 to 0.248 for |ℓ| ≤ ρ (bounds 1/16 and ¼), at least 0.118 for |ℓ| > ρ (bound 1/16). Remark 42: 0.193 (bound 1/8).
+* Section 11(a): 540 combinations of a pair and A on four countable sets of Section 6.1, largest quotients 0.235 and 0.013 (bound 1). Section 11(b): 4·10⁵ single gaps, smallest quotient 1.06 (bound 1).
+* Example 21: the contribution of each interval is at least 1.
+
+### 9.7 Limits
+
+I know the audited texts, and Corollary 6 and the second proof in Lemma 38 are my own; for these two I am not an independent reader (the first agent checked Corollary 6, the writer of the paper checked both). Sections 2–8, 9.2 and 12 are the same as in ca6efcbc…, which I had audited, except for the second half of Example 21 and one new label; I read them, but I did not derive them again. The passages on U in the other version, the sheet and the statements in Provenance on the work of other agents beyond the logs named in 9.2 are not checked. No human has checked anything.

@@ -11,3 +11,8 @@
        Vymenets p. 116 Lemma 17, (5.6): necessity with proof OK.
        Writer's log PROOF-SOURCES-v8.md: "Sections 10.1-10.6 ... Lemmas 30-37 | S. I read it line by line against P2 and derived the constants again"; for Lemma 38 (rest), Lemma 39 and the end only "S" -> ask for confirmation (K4).
        next-noU/ (built 18:45) has the same tex 096c55ee.
+19:05  v8_checks.py (1)-(7): formulas of Step 3(iii) and Step 4 confirmed with 28-40 digits; constants of Remark 26, 41, 42, Section 11(a), (b) and Example 21 confirmed. 2 min 15 s on one core.
+       Mechanical: no undefined or multiply defined labels, no warning in the log, 34 pages, no e-mail address or affiliation, no non-ASCII character, two \gate lines (both in Provenance).
+       First agent's check of the geometric form: PART2-RESPONSE.md (17:18 UTC): "I have checked GEOMETRIC-FORM.md and found no error" -> the sentence in Provenance is right.
+       Draft of the verdict: mathematics right; required: K1 (gate on me), K2 (gate on the reconstructions), K3 (accuracy about my audit), K4 (confirmation by the writer); wording: K5.
+       Next: second reading of 10.1-10.5 (lines 866-1150) with fresh eyes, then Section 9 of the report, then the message.

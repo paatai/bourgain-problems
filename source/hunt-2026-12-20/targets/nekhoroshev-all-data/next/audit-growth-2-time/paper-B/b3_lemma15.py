@@ -55,7 +55,7 @@ def constants(c, J0, c2, nu, verbose=False):
     conds = {"|w_n|<2 and first statement: 3 zeta<=1e-3 eta^2": ka <= 1e-3, "|X'|<=3": x1 <= 3, 'm<=10/40': m <= .25, "(|y0|^2)'>=-3/2": y0 <= 1.5, 'int 2|y0|^2>=9/16': Y >= 9/16, 'G>=1/2': g1 >= .5, 'G>=-1/8': g0 <= 1/8, 'X>=J/200': Xend(J0) >= J0/200 and .5/40-eX/40 >= 1/200}
     if verbose:
         print("  nu=%d c_*=%.4g J_*=%d c_2=%.1e: n=%.1f p=%.1f; |X'|<=%.4f, m<=%.4f, int 2|y0|^2>=%.4f, G>=%.4f, G>=-%.4f, X/J>=%.5f" % (nu, c, J0, c2, n, p, x1, m, Y, g1, g0, Xend(J0)/J0))
-    return conds
+    conds_only = conds; constants.last = dict(l=l, n=n, p=p, s=s, eX=eX, e0=e0); return conds_only
 def partB():
     print('Part B: explicit constants')
     for nu in (1, 2):
@@ -65,6 +65,32 @@ def partB():
                 if all(constants(c, J0, 3e-4, nu).values()): best = c
             print('  nu=%d, J_*=%d, c_2=3e-4: all inequalities of Step 6 hold for c_* up to %.4f' % (nu, J0, best))
     for nu in (1, 2): cd = constants(0.02, 100, 3e-4, nu, True); print('     ', cd if not all(cd.values()) else 'all %d conditions hold' % len(cd))
+
+def partD():
+    print("Part D: the bounds of Steps 3-5 of the proof with the explicit constants, at random states that satisfy (6.19); largest value of actual/allowed")
+    for J, nu, c in ((100, 1, .02), (100, 2, .02), (400, 2, .02), (100, 1, .5), (100, 2, .5)):
+        c2 = 3e-4; constants(c, J, c2, nu); k = constants.last; eta = c/J; ze = c2*eta**2; z1 = ze/J; mx = np.zeros(7)
+        lam = np.array([1. if i <= J/2 else 2*(J-i)/J for i in range(1, J+1)]); chi = np.concatenate([[0], np.cumsum(lam)])
+        for trial in range(1500):
+            kind = trial % 5; z = rng.normal(size=J+1)+1j*rng.normal(size=J+1)
+            if kind == 1: z = np.exp(-1j*np.pi/2*np.arange(J+1)*rng.choice([1, -1]))*np.exp(-((np.arange(J+1)-rng.uniform(0, J))/rng.uniform(1, J/3))**2)
+            if kind == 2: z = z*(rng.random(J+1) < 3/J); z[0] += 1e-3
+            if kind == 3: z = z*np.exp(-np.arange(J+1)/rng.uniform(.2, 5))
+            if kind == 4: z = z*np.exp(-(J-np.arange(J+1))/rng.uniform(.2, 5))
+            z *= eta/np.linalg.norm(z)*np.sqrt(1+3*c2*rng.uniform(-1, 1)); Tr = np.cumsum((np.abs(z)**2)[::-1])[::-1][1:]
+            I = np.concatenate([1-Tr, 1-Tr, 1+2*Tr])+3*ze*rng.uniform(-1, 1, 3*J); ph = rng.uniform(0, 2*np.pi, 3*J)
+            y = np.concatenate([z, np.sqrt(I)*np.exp(1j*ph)]); e = rng.normal(size=4*J+1)+1j*rng.normal(size=4*J+1)
+            if trial % 2: e = e*(rng.random(4*J+1) < 2/J); e[rng.integers(J+1)] += 1
+            e *= z1/np.abs(e).sum()/nu; F = (rhs(y, J, nu)+e)/6           # i dy/dtau
+            dphi = -(F[J+1:]*np.exp(-1j*ph)).real/np.sqrt(I); jump = dphi[:J]+dphi[J:2*J]-2*dphi[2*J:]; Psi = np.concatenate([[0], np.cumsum(ph[:J]+ph[J:2*J]-2*ph[2*J:])])
+            Y = np.exp(-1j*Psi)*z; iY = np.exp(-1j*Psi)*F[:J+1]+np.concatenate([[0], np.cumsum(jump)])*Y         # i Y' = e^{-i Psi} i z' + Psi' Y
+            p1 = nu*I.sum(); p2 = nu*(I**2).sum(); h = np.sqrt(I[:J]*I[J:2*J])*I[2*J:]; lin = 3*(2*p1**2-p2)*Y; lin[1:] += 6*h*Y[:-1]; lin[:-1] += 6*h*Y[1:]
+            N = 6*(np.exp(-1j*Psi)*(F[:J+1]-e[:J+1]/6))-lin
+            w = 2*(Y[1:].conj()*Y[:-1]).imag; G = (lam*w).sum(); dY = -1j*iY; dX = 2*(chi*(Y.conj()*dY).real).sum()
+            dG = (lam*2*(dY[1:].conj()*Y[:-1]+Y[1:].conj()*dY[:-1]).imag).sum(); m = (np.abs(Y[J//2-1:])**2).sum(); y0 = abs(Y[0])**2; dy0 = 2*(Y[0].conj()*dY[0]).real
+            eG = (2*k['p']*k['s']+4*k['s']**.5*k['n'])*J*eta**2+8*k['l']*k['s']*eta**2+2/3*k['s']**.5*c2*eta/J
+            mx = np.maximum(mx, [np.abs(h-1).max()/(k['l']*eta**2), np.linalg.norm(N)/6/(k['n']*J*eta**3), np.abs(jump).max()/(k['p']*J*eta**2), abs(dX-G)/(k['eX']*eta**2), (2*y0-8/J*m-dG)/(eG*eta**2), (-2*abs(Y[0]*Y[1])-dy0)/(k['e0']*eta**2), abs(G)/(2*k['s']*eta**2)])
+        print('  J=%d nu=%d c_*=%.2f: |sqrt(I_a I_b)I_g-1| %.3f, |N| %.3f, |Psi_j\'-Psi_(j-1)\'| %.3f, |X\'-G| %.3f, G\' from below %.3f, (|y_0|^2)\' from below %.3f, |G| %.3f' % ((J, nu, c)+tuple(mx)), flush=True)
 
 def run(J, nu, eta, zeta, mode, T, nst):
     y = np.ones(4*J+1, complex); y[:J+1] = 0; y[0] = eta; j = np.arange(J+1); z0 = zeta/2; z1 = zeta/2/J
@@ -93,4 +119,4 @@ def partC():
     print('Numbers quoted in the paper (Sections 7 and Provenance), quotient of the two sides of (3.10) at t_*=J/240:')
     print('  eta=1/(2J), J=50,100,200,400:', ['%.2f' % (160*run(J, 1, .5/J, 0, '-', J/240, max(400, 4*J))[1]) for J in (50, 100, 200, 400)], '(paper: 4.0, 5.3, 6.0, 6.4)')
     for k in (4, 16, 32): print('  eta=%d/J, J=100,200,400:' % k, ['%.2f' % (160*run(J, 1, k/J, 0, '-', J/240, max(2000, 16*J))[1]) for J in (100, 200, 400)], {4: '(paper: about 2.8)', 16: '(paper: less than 0.6)', 32: '(paper: less than 0.25)'}[k], flush=True)
-if __name__ == '__main__': partA(); partB(); partC()
+if __name__ == '__main__': partA(); partB(); partD(); partC()

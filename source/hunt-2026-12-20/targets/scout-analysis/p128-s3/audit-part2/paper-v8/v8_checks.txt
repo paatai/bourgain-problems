@@ -6,3 +6,20 @@
 (3) Remark 41, one gap (rho, rho+L) seen from x = 0
   |l|<=rho: I/(|l|/rho)^2 in [0.11778, 0.24752] (claim: in [1/16, 1/4]);  |l|>rho: min of the part at distance < 2rho 0.11778 (claim >= 1/16)
 (4) Section 11(a) on closed countable sets of Section 5.1 (c = 1)
+  540 tests: max D_E/(pi^2 (N+N) + 16 pi^3/A) = 0.2349, max 4N/(2(A+1)^2 D_E/zeta + 16 pi^2 zeta) = 0.0129 (both must be <= 1)
+   min D_E over the pairs of the first 10 points b_k, 2^-k, zeta=1: 2.7348
+   min D_E over the pairs of the first 10 points b_k, 2^-k, zeta=1/(j+1): 2.7098
+   min D_E over the pairs of the first 10 points b_k, 1/(k+1)^2, zeta=1/(j+1): 0.7601
+   min D_E over the pairs of the first 10 points b_k, pairs of Example 21, zeta=1/(j+1): 0.1002
+(5) Remark 42: int_0^1 s/(1+s)^2 ds = log 2 - 1/2 = 0.19315 >= 1/8
+(6) Example 21, second half: zeta_j = exp(-1/d_j)
+  integral form of the contribution of (b_{j+1}, b_j), j < 598: min 1.0000 (claim >= 1)
+   direct sum, d=0.50, zeta=1.35e-01: 58866 gaps cover 0.4980 of 0.5000, partial sum 4.039, largest gap/zeta 0.0156
+   direct sum, d=0.25, zeta=1.83e-02: 870066 gaps cover 0.2490 of 0.2500, partial sum 2.864, largest gap/zeta 0.0039
+   direct sum, d=0.15, zeta=1.27e-03: 4000000 gaps cover 0.1469 of 0.1500, partial sum 2.214, largest gap/zeta 0.0014
+(7) Section 11(b), one gap (r, r+L), map with slopes in [1/K, K], K = 3
+  min N_F K^4/N_E = 1.061 (must be >= 1)
+
+real	2m14.988s
+user	1m45.024s
+sys	0m2.517s

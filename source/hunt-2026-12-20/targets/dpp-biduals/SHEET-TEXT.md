@@ -7,3 +7,8 @@ So the question of Saccone quoted above, whether \(H^\infty(B_n)\) has the DPP, 
 Our proof of the equivalences is AI-generated and was audited by another AI agent; it is not refereed, and no human has checked it.
 % OPTIONAL, NOT AUDITED (LOCAL-FORM.md, Theorem 2; do not use before it has been checked):
 % Equivalently, \(\ell_\infty(\mathbb{N};X)\) has the DPP, where \(X\) is \(C^{(k)}(\T^d)\), \(A(\mathbb{D}^d)\) or \(A(B_d)\); this is a statement about finite systems in \(X\) and \(X^*\), uniform in their length.
+
+% SECOND REMARK, 22 December 2026, 19:11 UTC, on the note "A betting argument for the Dunford-Pettis property". Remark, no case of the question. Do not use it before the audit of the note is complete; the last sentence has to be adapted to the result of the audit.
+\item \emph{Remark (new examples and a new proof for \(d=1\); no case of the question).} A betting strategy on randomly chosen labels, together with a finite form of the DPP that passes to biduals, shows that the Lipschitz-free space \(\mathcal F(V)\), \(\mathrm{Lip}_0(V)\) and all further duals have the DPP if \(V\) is the infinite diamond graph or the infinite Laakso graph, that \(L_1[0,1]/Y\) and all its duals have it if \(Y\) is the closed span of an arbitrary set of Haar functions, and it gives a new proof of Bourgain's theorem that \(H^\infty(\mathbb{D})\) and all its duals have it (Acta Math. 152 (1984), Corollary 5.4).
+The method works for martingales with scalar values and one time parameter; for \(d\ge2\) it gives only a weaker statement for the ball, and no case of the question is decided.
+The proofs are in the note ``A betting argument for the Dunford--Pettis property'' (22 December 2026); they are AI-generated and unrefereed, and no human has checked them.

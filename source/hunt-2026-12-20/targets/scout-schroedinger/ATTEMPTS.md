@@ -79,3 +79,11 @@ Finished result of this attempt: Theorem C in P185-skewshift-lyapunov/CONSTRUCTO
   N^2 + sum_{0<|a|<N} (sin(pi(N-|a|)a alpha)/sin(pi a alpha))^2, for a.e. alpha this is not (2+o(1)) N^2 (see the remark in Section 5 of
   CONSTRUCTOR-3-average.md). Numerically L/L_* varies between 0.27 and 1.85 for lambda = 0.1 (golden mean).
 
+
+### Correction, 22 December 2026, 19:20 UTC
+
+The second item above (pointwise bounds for special couplings near p/q) was too pessimistic. For fixed q and eps -> 0 the pointwise asymptotics hold:
+CONSTRUCTOR-4-bulk.md (Theorem D). My estimate of the non-resonant harmonics used the wrong order of the windows and wrong phase indices. With the
+right order the non-resonant terms are removed by a change of variables, and a symmetry of Gauss sums makes the gain function the same in all cells.
+What stays open is uniformity in q (needed for almost every alpha). There the sum over the 8q non-resonant terms is estimated with absolute values, and
+eps_0 is much smaller than q^(-2).

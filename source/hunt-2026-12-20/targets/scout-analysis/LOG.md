@@ -126,3 +126,9 @@ Reported to the coordinator at 15:42 with a list of attack points. Consistency t
 - 19:12 **Theorem H** (`p128-u-cantor/THEOREM-H.md`, sha256 ffa1ebda...4d28): eps_{2^i} = beta/i, other eps_j = 2^{-j}: E in U for
   0 < beta <= 1 (example of AUDIT.md, Section 6.4). Reported 19:12.
 - Wrong reference in F and G ("AUDIT.md, T7"; correct: Section 6.4) is corrected at the top of THEOREM-H.md; F and G stay as reported.
+- 19:16 (request of the coordinator, 19:14) reference "T7" replaced by "Section 6.4" in F and G, note in H adapted. Final, frozen:
+  F c251f001...2abf, G 81be8455...a7d9, H 3542ac6a...ee81. Only these lines changed (old hashes above).
+- 19:17 `p128-u-cantor/SUMMARY-FGH.md` for the writer.
+- State at the end of my work: P128 (Theorems 1-4, A-C, D, E audited; E also reconstructed; F, G, H claims, audits and two blind
+  reconstructions running), P089 (audited; blind only partly reconstructed), P291 (audited), P049, P069, P213 (both gates).
+  I answer questions of the auditors until 22:30 UTC. F, G, H are frozen; corrections only in answer to the auditor.

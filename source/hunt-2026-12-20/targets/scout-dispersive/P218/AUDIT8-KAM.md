@@ -1,11 +1,11 @@
 # AUDIT8-KAM: independent hostile audit of Theorem G (all modes, every power p >= 1, every nonconstant analytic nonlinearity)
 
-Independent sub-agent, 22 December 2026. AI audit of an AI-generated proof; no person has checked this text. FIRST VERSION.
+Independent sub-agent, 22 December 2026. AI audit of an AI-generated proof; no person has checked this text. FINAL VERSION. (The first version, sent at 19:18 UTC, is kept as `audit8-kam/AUDIT8-KAM.first-version.md`; the verdict is the same. The changes are listed in Section 11.)
 
 Audited text: `audit8/CONSTRUCTOR5-section13-all-powers-frozen-1830.md` (sha256 b6e47cfe694f9b576061706f602b064f6f790ddfbae33267fc4add6f1255ca95), Section 13, read three times completely; every estimate was derived again by hand.
 Section 13 is a list of changes. So I also went once more through Section 12 (`audit7/CONSTRUCTOR5-section12-frozen-1732.md`) line by line and asked at every line: does it use p = 1, and if so, does Section 13 say what replaces it? I used my audits of Sections 1, 2, 5, 10, 11 (AUDIT5D-KAM.md, AUDIT5E-KAM.md) and of Section 12 (AUDIT7-KAM.md), and read again the proofs of Lemma 5, Prop. 24 and Lemma 23 for the new norm.
 
-I have not read `AUDIT8.md`, any other file AUDIT8-*, or Sections 14, 16, 17. My scripts and outputs are in `audit8-kam/scripts/`, the literature notes in `audit8-kam/refs/LITERATURE-G.md`. No file of the author was changed.
+Before the first version I had not read `AUDIT8.md`, any other file AUDIT8-*, or Sections 14, 16, 17. After it was sent I read `AUDIT8.md` (Section 11). My scripts and outputs are in `audit8-kam/scripts/`, the literature notes in `audit8-kam/refs/LITERATURE-G.md`. No file of the author was changed.
 
 ## 0. Verdict in short
 
@@ -130,7 +130,7 @@ Powers R^C and the constant factors are absorbed for L >= L_0, where L_0 depends
 1. *Large p.* The lower bound for the twist is |Bh_q|^{-p}, still a power of R. All losses are powers of rho_m that A beats. L_0 grows with p, nothing else.
 2. *A derivative of k.omega that vanishes.* For p >= 2 this really happens in the case (tau). Example (script d) with p = 2, four orthonormal functions on four sites, k = (1,-1,1,-1): all |D_x| are below the threshold kap/(3.9B^p) of Prop. 40 (0.41 times the threshold), and at the actions (1.206, 1.812, 1.425, 2.000)rho the derivative of k.omega in the chosen amplitude is 9*10^{-10} times kap T, while its second divided difference is -1.98 times kap T. So a Lipschitz twist is false for p >= 2, the change of strategy is necessary, and the author's remark 2 is right. (For two modes on a resonant pair this does not happen: there omega_1-omega_2 = (lam/2)(I_2^2-I_1^2), with zero slope only at I_1 = 0.)
 3. *Large terms of low degree.* For p >= 2 the old torus shifts omega_n by about rho_{m+1}rho_m^{p-1}, much more than the twist rho_{m+1}^p. They are harmless only because they are polynomials of degree < p in each new amplitude. I looked for terms of these sizes with a square root or another dependence: none; every term of degree <= 2p+1 that is not a polynomial in the actions is <= rho_m^{M/2} by (c1).
-4. *Higher terms of f.* f = lam t^p+c t^{p+1}+...: they enter in degree >= 2p+4, hence only through |gam| >= p+1 in d_n. Tested numerically (Section 6, run A3).
+4. *Higher terms of f.* f = lam t^p+c t^{p+1}+...: they enter in degree >= 2p+4. So they give terms with |gam| >= p+1 in d_n, or terms that contain also an old action; the latter change the coefficient of I_{n_0}^p itself, but only by a factor <= rho_{q-1}^{0.7} (they are part of Err, Err' in (c2), (c3)). Both are inside the error in (13.5). Tested numerically with c = 10 (Section 6, run A3). (The first version mentioned only the terms of the first kind.)
 5. *Focusing or defocusing.* The sign of lam plays no role; the solutions are small.
 6. *V = 0.* For V = 0, d >= 3 and p >= 1 small solutions disperse. No contradiction: such V form a null set, (G1) and (G2') fail.
 7. *Non-analytic f, for example |u|^q with q not even.* Not claimed. (Then K would not be a power series in q, conj(q).)
@@ -138,13 +138,37 @@ Powers R^C and the constant factors are absorbed for L >= L_0, where L_0 depends
 
 ## 6. Computations (all my own; 1 core)
 
-RUNS_PLACEHOLDER
+| Script | What | Result |
+|---|---|---|
+| a_constants.py | all inequalities between exponents of Section 13, for p = 1,...,60 | none fails; the smallest rooms are in the table of point 7 |
+| b_lemmas.py | (13.2), (13.3) by exact expansion, p <= 4; Lemma 36(a), (b) for rough random functions, p <= 3; Lemma 36(d), p <= 6; Lemma 37; Lemma 23' with p = 3; (13.6) | exact equality; all ratios <= 1 (0.998 for 1/F, p = 1, so (b) is nearly sharp there); at most 0.33 of the bound; 15373 result monomials, no violation; 0.42 and 0.026; sp+g <= 2Sig in all cases |
+| d_slope.py | slope of k.omega in one amplitude, p = 2 | vanishes inside the case (tau): Section 5, item 2 |
+| c_scheme_p.cpp, .py | the scheme of the text itself (normal form, opening, KAM steps) for any p, f = lam t^p+c t^{p+1}, on a chain of 6 sites (rings 3+3), eps = 0.02, one resonant shell pair (eta_c(a)^2 = 0.54/0.46), all 6 modes opened. The torus is then compared with a direct integration of the equation up to t = 3000, and the p-th divided differences of all 6 frequencies in all 6 amplitudes are formed | next table |
+
+| Run | p, c | actions rho_n | error of the torus at t = 3000, relative to each mode; in brackets the error of the linear flow | largest difference between Delta^p omega_n/rho_{n_0}^p and lam(p+1-p delta)T^{(p)}_{nn_0}, over all n, n_0 |
+|---|---|---|---|---|
+| A1 | 2, 0 | 1.8*10^{-2} to 1.0*10^{-4} | 4.1*10^{-8} (0.93) | 2.3*10^{-3} (entries up to 1) |
+| A2 | 2, 0 | 5.4*10^{-3} to 3.1*10^{-4} | 2.5*10^{-8} (0.1) | 2.0*10^{-4}; and 5*10^{-6} (all digits that I printed) if T is formed with the exact eigenfunctions of H |
+| A3 | 2, 10 | as A1 | 1.5*10^{-6} (1.1) | not computed |
+| P1 | 1, 0 | 1.8*10^{-3} to 1.0*10^{-5} | 7.3*10^{-5} (1.9) | 2.3*10^{-3} |
+| P3 | 3, 0 | 5.4*10^{-2} to 9.4*10^{-4} | 9.4*10^{-7} (0.46) | not computed |
+
+What the runs show:
+- *The twist (13.5).* In A1 and A2 the terms of lower degree are visible: max_n |omega_n(tau_{n_0} = 2)-omega_n(tau_{n_0} = 1)|/rho_{n_0}^p is 4.8 and 5.5 for the resonant pair in A1 (3 would be the value without them). They disappear completely in the second divided difference. This is the main new mechanism of the proof, and it works. (In the toy the rings are only 3 sites wide. So the psi_n of the text are eigenfunctions only up to a linear coupling of 6*10^{-4}; this explains the difference 2.0*10^{-4} in A2. In the theorem this coupling is e^{-ell}.)
+- *(c1).* At the end of stage 1 the terms of degree 3, 4, 5 with |l| <= 1 that are not functions of y and |z_a|^2 have norm <= 1.8*10^{-8} (A1); the terms that are such functions are present in degree 4 (1.8*10^{-7}). For p = 3 also in degree 6.
+- *(c2), (c3).* Errors of the coefficients 1.8*10^{-5} and 6.0*10^{-6} in A1 (largest coefficients 4.7*10^{-3} and 0.33).
+- *Prop. 38(e).* Exact in stage 1 (4*10^{-16}, also for p = 1, 3); in stage 2 the errors are <= 8*10^{-6} (A1), 2*10^{-8} (A2), 4*10^{-5} (P1), 7*10^{-7} (P3).
+- *Prop. 38(b').* No term of degree <= 2p+1 contains a new variable: exactly 0 in all runs.
+- *Higher terms of f* (A3): the identities stay; the new terms appear only in the errors, for example 1.1*10^{-3} in (c3), of the order c rho_l psi_l(x)^2 with an old mode l.
+- *(12.12).* |c_n/rho_n^{1/2}-1| <= 1.3*10^{-6}, h_n <= 4.5*10^{-4}, |g_n| <= 1.7*10^{-2}rho_n^{1/2} (forced oscillation of the shell pair) in all runs.
+
+*What they do not show.* The theorem needs rho_{m+1} = rho_m^{A^beta} with A^beta >= 6*10^8. No computer can reach this. The runs test the algebra: which terms occur, their signs and coefficients, and that the composition of the transformations is right. They say nothing about the estimates for L >= L_0. The error of P1 grows linearly in t (2.4*10^{-8} per unit of time), as an error of a frequency does; I expect that it comes from the truncation at degree 8. More runs are in progress (P1 with a higher degree; three rings with p = 2; the third divided differences for p = 3); their results will be in the final version.
 
 ## 7. Fixes and remarks for the author
 
 *Fixes:*
-1. **Measurability.** The new |.|^* compares only parameters that differ in one coordinate. On an arbitrary set Pi this does not give joint continuity. Say once that all functions of the parameters are built from measurable functions of (V,tau) by sums, products, quotients, contour integrals and limits, so they and the sets Pi are measurable; this is needed for Lemma 36(d) and for Fubini. Or keep sup+Lip in the l^1-distance as one more entry of the maximum: Lemma 36(a),(b) remain true.
-2. **f(0) != 0.** Say: V_x+f(0) has the same density bound; the localization estimates do not change under a shift by a constant, so eps_0 is the same; V_* is replaced by V_*+|f(0)| in the later constants. (The gauge transformation e^{-if(0)t} would shift all omega_n by f(0), and then the independence would need an argument. Adding f(0) to V needs none.)
+1. **Measurability.** The new |.|^* compares only parameters that differ in one coordinate. On an arbitrary set Pi a bound of |.|^* does not give joint continuity, and the argument of Section 12 ("Lipschitz functions, closed conditions") is gone. Say once (this is the formulation of `AUDIT8.md`, better than mine): on every admissible cell the eigenvalues and eigenvectors of the finite blocks are continuous; sums, products, inverses of functions bounded below, contour integrals and uniformly convergent series of continuous functions are continuous; so all coefficients and frequencies are continuous on Pi, the conditions |d| >= thr/W_k are relatively closed, and all parameter sets are Borel. This is needed for Lemma 36(d) and for Fubini.
+2. **f(0) != 0.** Say: V_x+f(0) has the same density bound; the localization estimates do not change under a shift by a constant, so eps_0 is the same (Lemma 2 needs only 2d(1+4D_0)|eps|^{1/2} <= e^{-5}, without V_*); V_* is replaced by V_*+|f(0)| in the later constants. (The gauge transformation e^{-if(0)t} would shift all omega_n by f(0), and then the independence would need an argument. Adding f(0) to V needs none.)
 3. **Dependence.** The null set of V depends on eps, f, beta; A on beta, p; L_0 on all of these. Prop. 41 needs R_{m+1}^C <= rho_m^{-1/p}, while the convention of 12.1 gives only rho_m^{-1/1000}; so for p > 1000 the convention must be changed to rho_m^{-1/(1000p)}. This is harmless.
 4. **Presentation.** A list of changes to a text that is itself a list of changes to Section 11 cannot be refereed by a person. Write one proof for general p. It contains Theorem F (with J = 3000 in place of 1300) and replaces Remark 3 of 12.9.
 5. **The fixes for Theorem F carry over** (AUDIT7-KAM.md, Section 7), above all "almost surely H_{B_m} and H_{Bh_m} have simple spectrum" before (P5) is applied to tuples of different indices.
@@ -152,9 +176,10 @@ RUNS_PLACEHOLDER
 *Remarks:*
 6. In (13.6) one has sp+g <= 2Sig; this is clearer than the bound with 4Sig, and it shows that a factor e^{-2Sig} is left for the summation.
 7. Say in 13.6 why P^{sm} is small also with e^{sp} (point 2, third item).
-8. Lemma 36(d) is a form of Pyartli's lemma (1969), a standard tool under Ruessmann's non-degeneracy condition. K. Rogers, "Sharp van der Corput estimates and minimal divided differences" (arXiv:math/0311013), proves it with divided differences; his proof works for a measurable set E and gives the better bound |E| <= (2^{2p-1}delta/c)^{1/p}. Cite both.
+8. Lemma 36(d) is a form of Pyartli's lemma (1969), a standard tool under Ruessmann's non-degeneracy condition. K. Rogers, "Sharp van der Corput estimates and minimal divided differences" (arXiv:math/0311013), proves it with divided differences; his proof works for a measurable set E and gives the better bound |E| <= (2^{2p-1}delta/c)^{1/p}. In KAM theory see also J. Xu, J. You, Q. Qiu, Math. Z. 226 (1997), 375-387, Lemma 2.1 (found by the other auditor). Cite them.
 9. Tell the reader why |delta_q(a)|^* <= rho_q^{p-0.05} is needed for a in out_q (point 4, third item). It is easy to overlook.
 10. The name 𝒜_i, E (energy, set in Lemma 36(d)), kap (max|k_n|, |X_D|, constants kap_i) and (13.2) (formula and section) have several meanings.
+11. Small corrections of `AUDIT8.md` that I checked and support: in the proof of Prop. 38 "Lemma 28(b) (13.3)" means Section 13.3; put sp := 0 for a monomial without variables, and replace g by max(g,0) in (13.6), since the weight factor is 1 for w = 1; say in (c1) and Prop. 38(b) that monomials with |l| >= 2 are not restricted, also in the degrees 4,...,2p+1, and that they go to class (A).
 
 ## 8. Literature
 
