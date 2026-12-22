@@ -1,0 +1,10 @@
+family                      runs   max K_LP/(2K*)   range of K*
+squares, equal radii         10       0.2500       0.7188 .. 1.1055
+squares, one band            10       0.2721       0.4961 .. 0.6875
+squares, many bands          10       0.2500       0.4163 .. 0.7500
+abstract, sparse             10       0.2211       22.1562 .. 48.0086
+abstract, dense              10       0.2725       10.5204 .. 43.3762
+disjoint sets + hub           2       0.1250       1.0000 .. 1.0000
+disjoint sets, one point      2       0.2500       8.0000 .. 8.0000
+largest K_LP/(2 K*) = 0.2725 (Lemma 2: <= 1)
+ALL ASSERTIONS PASSED

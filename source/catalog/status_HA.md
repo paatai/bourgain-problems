@@ -241,13 +241,21 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: 2. It is precise, but the two-dimensional methods (Kislyakov's interpolation, Bourgain's bilinear forms on H^∞) are known not to extend easily.
 
 ### P049 Improving the n log n covering estimate (weak (1,1) for convex bodies) (PL-008, ZA-049) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project, verified (passed hostile audit and blind
+  reconstruction). In the covering estimate (2), which is (2.13) in the ICM lecture, n log n can be replaced by an
+  absolute constant times the weak type (1,1) constant of the centred maximal operator of the body, and up to
+  constants no smaller bound is possible. So for Euclidean balls it holds with Cn (Stein and Strömberg 1983, Theorem
+  3). For general convex bodies an improvement of (2) is equivalent to an improvement of the bound Cn log n for the
+  weak type (1,1) constant, and this stays open. The covering estimate is deduced from the maximal inequality, so
+  there is no new bound for the maximal operator. AI-generated proof, audited internally, not peer reviewed. Also
+  added to the evidence: Hagelstein, Nazarov and Radillo-Murguia, arXiv:2610.30327 (unrefereed). See the sheet.
 
 - Catalog: Bourgain, survey IHES/M/86/17 §8 (also ICM 1986 p. 874): "(2) $\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*}\le C\,n\log n$ ... One could hope to improve the second inequality."
 - Evidence:
   - J. Bourgain, M. Mirek, E. M. Stein, B. Wróbel, arXiv:1812.00153 (survey, 2018), §3: [TeX] "In \cite{SteinStro} the third author and Str\"omberg proved that for general symmetric convex bodies $G\subset\RR^d$ one has ... $C_1(d,G)\le Cd\log d$ ... This is the best known result to date".
   - For Euclidean balls, Stein–Strömberg's O(d) has now been improved (claimed) to O(√d log d) by Spector–Stockdale, arXiv:2609.05377 (Sept 2026; see P418). That proof goes through the heat semigroup, not through the covering estimate.
   - For cubes the weak (1,1) constant is ≳ d^{1/4} (Iakovlev–Strömberg, per 1812.00153), so no dimension-free covering bound can hold for all bodies.
-- What remains: any o(n log n) bound for general symmetric convex bodies, or an improved covering inequality (2).
+- What remains: any o(n log n) bound in (2) for general symmetric convex bodies or for cubes. By our result of 22 December 2026 this is the same problem as an o(n log n) bound for the weak (1,1) constant.
 - Searches done: arXiv API `abs:"weak type (1,1)" AND abs:"maximal function" AND abs:dimension AND abs:balls` (1 hits; first listed: 2010.07379); arXiv API `abs:"Stein" AND abs:"Stromberg" AND abs:maximal` (1 hits; first listed: 1502.06836).
 - Most recent source confirming openness: Spector–Stockdale, arXiv:2609.05377 (2026): [TeX] "to our knowledge, the order of growth in the general $O(n)$ Euclidean ball weak-type $(1,1)$ upper bound has not previously improved, and no lower bound diverging with the dimension is known." This concerns balls; for general bodies, 1812.00153 (2018) says d log d is "the best known result to date".
 - Attackability: 2. It is precise, but the covering inequality is tight for its method, and the cube lower bound d^{1/4} limits what is possible.

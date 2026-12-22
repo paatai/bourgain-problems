@@ -192,7 +192,7 @@ The table lists 51 zbMATH records read in full and 4 related preprints. Secondar
 ### ZA-010  $\ell_\infty$-sums of finite-dimensional spaces: does the DPP pass to the duals of the summands?
 - Paper: as ZA-009. Link: as ZA-009
 - Location: §4, remark 4
-- Quote: "4. So far, we do not know the answer to the following question: Suppose $(X_j)$ a sequence of finite dimensional Banach spaces such that $\oplus_\infty X_n$ is D-P. Does $\oplus_\infty X_n^*$ then have the D-P property?" (The text layer has "©„" for $\oplus_\infty$; restored. The mixed indices j/n are as printed.)
+- Quote: "4. So far, we do not know the answer to the following question: Suppose $(X_n)$ a sequence of finite dimensional Banach spaces such that $\oplus_\infty X_n$ is D-P. Does $\oplus_\infty X_n^*$ then have the D-P property?" (The text layer has "©„" for $\oplus_\infty$; restored. The index is $n$ throughout, checked on the page image on 22 December 2026.)
 - Type: question
 - Area: Banach spaces (Dunford–Pettis property, local theory)
 - Source of text: journal text (OCR via the DOI). Castillo–González 1994 (http://dml.cz/dmlcz/702008), p. 7, Question 1(a), confirms the question was still open: "Let {X_n} be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that ℓ_∞(X_n) has the DPP? This is a difficult question. Bourgain [B1] proved that ℓ_∞(ℓ_1^n) has the DPP, and asked if ℓ_∞(X_n^*) has the DPP when ℓ_∞(X_n) has it." (image-checked)

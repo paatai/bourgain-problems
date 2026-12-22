@@ -147,6 +147,10 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: zbMATH and web search for Talagrand's DPP counterexample; Gierz's text.
 
 ### P014 ℓ∞-sums of finite-dimensional spaces: does DPP pass to the duals of the summands? (ZA-010) -- STATUS: STILL OPEN
+- Update of 22 December 2026: answered in the negative by the project (AI-generated proof, hostile audit and blind
+  reconstruction both passed; see the problem sheet). A search in zbMATH, OpenAlex and arXiv on the same day found no
+  answer in the literature. Talagrand, Israel J. Math. 44 (1983) 317-321, does not answer it. The quotation was
+  corrected against the page image: (X_n), not (X_j).
 - Evidence:
   - J. M. F. Castillo, M. González, Acta Univ. Carolin. Math. Phys. 35 (1994) 5–12, Question 1(a): "Let {Xn} be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that ℓ∞(Xn) has the DPP? This is a difficult question. Bourgain [B1] proved that ℓ∞(ℓ1^n) has the DPP, and asked if ℓ∞(Xn*) has the DPP when ℓ∞(Xn) has it."
   - Their Question 1(b) was answered by González–Gutiérrez (2001, DOI 10.1017/s0305004101005175). Related: Cabello–Pérez-García–Villanueva, J. London Math. Soc. 74 (2006).
