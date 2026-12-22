@@ -1,0 +1,137 @@
+\section{\texorpdfstring{Almost sure non-resonance: proof of Theorem~\ref{thm:as}}{Almost sure non-resonance: proof of Theorem 1}}\label{sec:as}
+
+In this section the laws of the $V_x$ are absolutely continuous, and nothing else is assumed. Let $\Omega=\R^{\Z^d}$ with the product topology, and let $\PP$ be the law of $V$ on $\Omega$. We write $H_V=\eps\Delta+V$ for $V\in\Omega$. A subset of $\Omega$ is called negligible if it is contained in a Borel set of probability $0$. If $\psi\in\ell^2(\Z^d)$ satisfies $H_V\psi=E\psi$ at all sites, then $V\psi=E\psi-\eps\Delta\psi\in\ell^2(\Z^d)$. So the eigenfunctions are exactly the non-zero solutions $\psi\in\ell^2(\Z^d)$ of this equation. The equation has real coefficients. So the real part and the imaginary part of an eigenfunction are eigenfunctions or $0$.
+
+Let $\UB$ be the set of all real $\psi\in\ell^2(\Z^d)$ with $\|\psi\|\le1$, with the topology of pointwise convergence. $\UB$ is a closed subset of $[-1,1]^{\Z^d}$, so it is compact and metrizable. The set of all $(V,E,\psi)\in\Omega\times\R\times\UB$ with $H_V\psi=E\psi$ is closed, because the equation at a single site contains only finitely many coordinates. We often use that the projection $Y\times K\to Y$ maps closed sets to closed sets if $K$ is compact.
+
+\subsection{Eigenvalues avoid null sets}\label{subsec:nullsets}
+
+\begin{lemma}\label{lem:null}
+Let $X\subset\Z^d$ be a set of $m$ sites, and let $B\subset\R^m$ be a Lebesgue null set. Let $\cA_X(B)$ be the set of all $V\in\Omega$ for which there are $(E_1,\dots,E_m)\in B$ and real functions $\psi_1,\dots,\psi_m\in\ell^2(\Z^d)$ with $H_V\psi_j=E_j\psi_j$ for all $j$ and $\det(\psi_j(x)^2)_{j\le m,\,x\in X}\ne0$. Then $\cA_X(B)$ is negligible. Moreover, for all fixed values $V_y$, $y\notin X$, the set of all $(V_x)_{x\in X}\in\R^X$ with $V\in\cA_X(B)$ is a Lebesgue null set.
+\end{lemma}
+
+\begin{proof}
+Let $|\cdot|_2$ be the Euclidean norm. For $\psi=(\psi_1,\dots,\psi_m)\in\UB^m$ let $M(\psi)=(\psi_j(x)^2)_{j\le m,\,x\in X}$. For $N\in\N$ and $\vphi\in\UB^m$ let $\cW_{N,\vphi}$ be the set of all $\psi\in\UB^m$ with $\|\psi_j-\vphi_j\|\le1/(4N\sqrt m)$ for all $j$ and $|M(\psi)v|_2\ge|v|_2/N$ for all $v\in\R^X$. If $\vphi$ runs through a countable set that is dense in $\UB^m$ in the norm topology, then every $\psi\in\UB^m$ with $\det M(\psi)\ne0$ lies in one of the sets $\cW_{N,\vphi}$. For $S\subset\R^m$ let $\cA_{N,\vphi}(S)$ be the set of all $V$ for which there are $E\in S$ and $\psi\in\cW_{N,\vphi}$ with $H_V\psi_j=E_j\psi_j$ for all $j$. We may multiply the functions in the definition of $\cA_X(B)$ by constants, so $\cA_X(B)$ is the union of countably many sets $\cA_{N,\vphi}(B)$. Fix $N$ and $\vphi$.
+
+Let $V,V'\in\Omega$ agree outside $X$, let $\psi,\psi'\in\cW_{N,\vphi}$, $H_V\psi_j=E_j\psi_j$ and $H_{V'}\psi_j'=E_j'\psi_j'$ for all $j$. Since $H_V-H_{V'}$ is bounded and both operators are self-adjoint,
+\begin{equation}\label{eq:twoV}
+(E_j-E_j')\ska{\psi_j',\psi_j}=\ska{\psi_j',H_V\psi_j}-\ska{H_{V'}\psi_j',\psi_j}=\sum_{x\in X}(V_x-V_x')\psi_j'(x)\psi_j(x) .
+\end{equation}
+Let $v=(V_x)_{x\in X}$ and $v'=(V_x')_{x\in X}$. We have $\|\psi_j-\psi_j'\|\le1/(2N\sqrt m)$, $|\psi_j(x)|\le1$ and $|\ska{\psi_j',\psi_j}|\le1$. So \eqref{eq:twoV} and the inequality of Cauchy and Schwarz give
+\[
+\Bigl|\sum_{x\in X}\psi_j(x)^2(v_x-v_x')\Bigr|\le|E_j-E_j'|+\frac{|v-v'|_2}{2N\sqrt m}\qquad(1\le j\le m).
+\]
+We take Euclidean norms over $j$. The left side becomes $|M(\psi)(v-v')|_2\ge|v-v'|_2/N$. Hence
+\begin{equation}\label{eq:lip}
+|v-v'|_2\le2N\,|E-E'|_2 .
+\end{equation}
+
+Fix the values $V_y$, $y\notin X$. By \eqref{eq:lip}, for each $E\in\R^m$ there is at most one $v\in\R^X$ with $V\in\cA_{N,\vphi}(\{E\})$, and where it exists $v$ is a Lipschitz function of $E$ with constant $2N$. We cover an open set $O\subset\R^m$ by countably many closed cubes with disjoint interiors. The image of a cube of side $\ell$ lies in a cube of side $4N\sqrt m\,\ell$. So the set of all $v$ with $V\in\cA_{N,\vphi}(O)$ has measure at most $C_N|O|$, where $C_N=(4N\sqrt m)^m$. Since $|B|=0$, the set of all $v$ with $V\in\cA_{N,\vphi}(B)$ is a null set. This proves the last claim.
+
+The set $\cW_{N,\vphi}$ is closed in $\UB^m$: the first condition is closed by Fatou's lemma, and $M(\psi)$ is continuous. So $\cA_{N,\vphi}(K)$ is closed in $\Omega$ for every compact $K\subset\R^m$, and $\cA_{N,\vphi}(O)$ is a Borel set for every open $O$, because $O$ is a countable union of compact sets. Let $O_i\supset B$ be open sets with $|O_i|\to0$. The law of $(V_x)_{x\in X}$ is absolutely continuous, and the sections of $\cA_{N,\vphi}(O_i)$ have measure at most $C_N|O_i|$. So by Fubini's theorem $\PP(\cA_{N,\vphi}(O_i))\to0$. The Borel set $\bigcap_i\cA_{N,\vphi}(O_i)$ has probability $0$ and contains $\cA_{N,\vphi}(B)$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:as}(a)}{Proof of Theorem 1(a)}}\label{subsec:a}
+For neighbours $x,y$ (that is, $|x-y|_1=1$) let $A_{xy}$ be the set of all $V\in\Omega$ for which there are $E\in\R$ and $\psi\in\UB$ with $H_V\psi=E\psi$ and $\psi(x)=0\ne\psi(y)$. $A_{xy}$ is the union over $N\in\N$ of the sets that we get with the additional conditions $|E|\le N$ and $|\psi(y)|\ge1/N$, and these sets are closed. So $A_{xy}$ is a Borel set. We show that $\PP(A_{xy})=0$.
+
+Fix all $V_{x'}$ with $x'\ne x,y$. Let $H_0$ be the operator with these values and with $V_x=V_y=0$, and let $g(z)=\ska{\delta_x,(H_0-z)^{-1}\delta_y}$ for $\Im z>0$. Let $Z\subset\R$ be the set of all $E$ that are eigenvalues of $H_0$ or for which $g(E+i\eta)$, $\eta\downarrow0$, converges to $0$ or does not converge in $\C$. We claim that $|Z|=0$. There are only countably many eigenvalues. By polarization $g$ is a linear combination of functions $h(z)=\ska{\vphi,(H_0-z)^{-1}\vphi}$ with $\Im h\ge0$, and $h=i(1+b)/(1-b)$ with the bounded function $b=(h-i)/(h+i)$. So $g$ is a quotient of two bounded holomorphic functions on the upper half plane. It is not identically $0$, because
+\[
+(H_0-z)^{-1}\delta_y=-z^{-1}\delta_y-z^{-2}H_0\delta_y+z^{-2}(H_0-z)^{-1}H_0^2\delta_y
+\]
+shows that $z^2g(z)\to-\ska{\delta_x,H_0\delta_y}=-\eps$ for $z=i\eta$, $\eta\to\infty$. So by the theorems of Fatou and of F.\ and M.\ Riesz $g(E+i\eta)$ has a finite non-zero limit for almost every $E$, and $|Z|=0$.
+
+Let $V\in A_{xy}$ have the fixed values outside $\{x,y\}$, and let $E,\psi$ be as in the definition of $A_{xy}$. Since $\psi(x)=0$, the value $V_x$ does not matter, and
+\begin{equation}\label{eq:rankone}
+(H_0-E)\psi=-V_y\psi(y)\delta_y .
+\end{equation}
+We claim that $E\in Z$. Suppose that $E$ is not an eigenvalue of $H_0$. Then the right side of \eqref{eq:rankone} is not $0$, and
+\[
+\psi=-V_y\psi(y)(H_0-E-i\eta)^{-1}\delta_y-i\eta(H_0-E-i\eta)^{-1}\psi .
+\]
+For $\eta\downarrow0$ the last term converges to $\one_{\{E\}}(H_0)\psi=0$. The value at $x$ gives $0=-V_y\psi(y)\lim_{\eta\downarrow0}g(E+i\eta)$. So $g(E+i\eta)\to0$ and $E\in Z$.
+
+Hence the potential $V'$ that equals $V$ except that $V'_x=0$ belongs to $\cA_{\{y\}}(Z)$, with $m=1$. By the last claim of Lemma~\ref{lem:null}, $V_y$ is in a Lebesgue null set that depends only on the fixed values. So for all fixed values the set of all $(V_x,V_y)$ with $V\in A_{xy}$ is a null set in $\R^2$, and $\PP(A_{xy})=0$ by Fubini's theorem.
+
+Let $V$ be outside the union of all $A_{xy}$, and suppose that an eigenfunction of $H_V$ vanishes at some site. We may assume that it is real: its real part or its imaginary part is not identically $0$. Since $\Z^d$ is connected, there are neighbours $x,y$ with $\psi(x)=0\ne\psi(y)$, and $V\in A_{xy}$, a contradiction. If an eigenvalue has two linearly independent eigenfunctions, then a linear combination of them is an eigenfunction that vanishes at $0$. So all eigenvalues are simple. This proves (a). In the following, eigenfunctions are chosen real; this is possible by (a). \qed
+
+\subsection{Two free sites}\label{subsec:two}
+The following computation is used in the proof of (b) and again in Section~\ref{sec:cube}. Let $b_1,\dots,b_d$ be the unit vectors of $\Z^d$. We write $x=(x_1,x')$ with $x'\in\Z^{d-1}$, and call the set of all points with first coordinate $i$ the layer $i$. With $e=E/\eps$ the equation $(\eps\Delta+V)\psi=E\psi$ at the point $x$ is
+\begin{equation}\label{eq:rec}
+\psi(x+b_1)=\Bigl(e-\frac{V_x}\eps\Bigr)\psi(x)-\psi(x-b_1)-\sum_{i=2}^d\bigl(\psi(x+b_i)+\psi(x-b_i)\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+Let $r_0\ge1$, $z\in\Z^d$, and let $K$ be the set of all $z+kb_1+(0,w)$ with $0\le k<r_0$, $w\in\Z^{d-1}$, $|w|_1\le r_0-1-k$. Suppose that \eqref{eq:rec} holds at all points of $K$, and put
+\[
+p_1=-V_z/\eps,\qquad p_2=-V_{z+b_1}/\eps .
+\]
+Then for $1\le l\le r_0$
+\begin{equation}\label{eq:two}
+\psi(z+lb_1)=\ua_l+\psi(z)A_l(e)\,p_1+\bigl(\ua_1+\psi(z)p_1\bigr)B_l(e)\,p_2 .
+\end{equation}
+Here $A_l$ and $B_l$ are polynomials in one variable. $A_l$ is monic of degree $l-1$, $B_1=0$, and $B_l$ is monic of degree $l-2$ for $l\ge2$. Their coefficients are polynomials with integer coefficients in the numbers $V_y/\eps$, $y\in K\setminus\{z,z+b_1\}$. The number $\ua_l$ is a polynomial with integer coefficients in $e$, in the same numbers $V_y/\eps$ and in the values of $\psi$ on the layers $z_1-1$ and $z_1$ at points $x$ with $|x'-z'|_1\le r_0$. The polynomials $A_l,B_l$ do not depend on $\psi$ and $e$, and $A_l,B_l,\ua_l$ do not depend on $V_z$ and $V_{z+b_1}$.
+\end{lemma}
+
+\begin{proof}
+We only use the values of functions at the points $z+kb_1+(0,w)$ with $k\le r_0$ and $|w|_1\le r_0-\max(k,0)$. The recursion \eqref{eq:rec} determines them for $k\ge1$ from the values for $k=-1$ and $k=0$. Consider \eqref{eq:rec} with $V_z$ and $V_{z+b_1}$ replaced by $0$. Let $\psi^0$ be its solution with the same values as $\psi$ on the layers $z_1-1$ and $z_1$. Let $Y^1$ be its solution that is $0$ on the layer $z_1$ and equal to $\one_{\{z+b_1\}}$ on the layer $z_1+1$, and let $Y^2$ be its solution that is $0$ on the layer $z_1+1$ and equal to $\one_{\{z+2b_1\}}$ on the layer $z_1+2$. The equation is linear. In comparison with $\psi^0$, the term with $V_z$ adds the source $p_1\psi(z)$ at $z+b_1$, and the term with $V_{z+b_1}$ adds the source $p_2\psi(z+b_1)$ at $z+2b_1$. So for $l\ge1$
+\[
+\psi(z+lb_1)=\psi^0(z+lb_1)+p_1\psi(z)Y^1(z+lb_1)+p_2\psi(z+b_1)Y^2(z+lb_1),
+\]
+where $Y^2(z+b_1)=0$. For $l=1$ this is $\psi(z+b_1)=\psi^0(z+b_1)+p_1\psi(z)$. This gives \eqref{eq:two} with $\ua_l=\psi^0(z+lb_1)$, $A_l(e)=Y^1(z+lb_1)$ and $B_l(e)=Y^2(z+lb_1)$. By \eqref{eq:rec} and induction on $k\ge1$, $Y^1(z+kb_1+(0,w))$ is a polynomial in $e$ of degree at most $k-1-|w|_1$ (and it is $0$ if this number is negative), and for $w=0$ it is monic of degree $k-1$. Indeed, in the step from $k$ to $k+1$ the term $eY^1$ raises the degree by one. The neighbours in the layer contribute the degree at most $k-1-(|w|_1-1)=k-|w|_1$, and for $w=0$ only $k-2$. In the same way $Y^2(z+kb_1+(0,w))$ has degree at most $k-2-|w|_1$ for $k\ge2$, and for $w=0$ it is monic of degree $k-2$.
+\end{proof}
+
+\begin{lemma}\label{lem:alg}
+Let $m\ge1$, $r_0=\lceil(m+1)/2\rceil$, let $A_l,B_l$ be as in Lemma~\ref{lem:two}, and let $\kappa_1,\dots,\kappa_m,e_1,\dots,e_m\in\R$. Put
+\begin{equation}\label{eq:kl}
+k_{l,0}=\sum_{j=1}^m\kappa_jA_l(e_j)^2,\qquad k_{l,1}=2\sum_{j=1}^m\kappa_jA_l(e_j)B_l(e_j)\qquad(1\le l\le r_0).
+\end{equation}
+Then $\kappa_1\prod_{j=2}^m(e_1-e_j)$ is a linear combination of the numbers $k_{l,0}$ and $k_{l,1}$. The moduli of the coefficients are bounded by a constant that depends only on $m$, $d$ and on an upper bound for the numbers $|e_j|$ and $|V_y/\eps|$, $y\in K\setminus\{z,z+b_1\}$.
+\end{lemma}
+
+\begin{proof}
+The polynomials $A_1^2$, $A_2B_2$, $A_2^2$, $A_3B_3$, \dots, $A_{r_0}B_{r_0}$, $A_{r_0}^2$ are monic of the degrees $0,1,2,3,\dots,2r_0-3,2r_0-2$. So every polynomial of degree at most $2r_0-2$ is a linear combination of them. Since $2r_0-2\ge m-1$, this is true for $P(X)=\prod_{j=2}^m(X-e_j)$. We put $X=e_i$, multiply by $\kappa_i$ and sum over $i$. As $P(e_i)=0$ for $i\ge2$, the claim follows. The coefficients of $A_l$, $B_l$ and $P$ are bounded, and the linear system for the coefficients of the linear combination is triangular with ones on the diagonal.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:as}(b)}{Proof of Theorem 1(b)}}\label{subsec:b}
+
+\begin{proposition}\label{prop:indep}
+Let $V\in\Omega$ be such that the numbers $V_x/\eps$, $x\in\Z^d$, are algebraically independent over $\Q$. Let $E_1,\dots,E_m$ be distinct real numbers, and let $\psi_1,\dots,\psi_m:\Z^d\to\R$ be functions without zeros such that $(\eps\Delta+V)\psi_j=E_j\psi_j$ on $\Z^d$. Then $\psi_1^2,\dots,\psi_m^2$ are linearly independent.
+\end{proposition}
+
+(It is not assumed that the $\psi_j$ decay.)
+
+\begin{proof}
+Suppose that $\sum_j\kappa_j\psi_j(x)^2=0$ for all $x\in\Z^d$, where the real numbers $\kappa_j$ are not all $0$. We omit the indices with $\kappa_j=0$. So we may assume that $m\ge1$ and that all $\kappa_j\ne0$. Let $e_j=E_j/\eps$, $r_0=\lceil(m+1)/2\rceil$, $r=2r_0+1$, $L=rS$ with an integer $S$, and $Q=\{1,\dots,L\}^d$.
+
+\emph{Step 1 (parameters).} Let $\theta$ be the finite list of the following numbers, for $1\le j\le m$: $e_j$ and $\kappa_j$; the values of $\psi_j$ at the points $x$ with $x_1\in\{0,1\}$ and $x'\in\{1,\dots,L\}^{d-1}$; the values of $\psi_j$ at the points $x\notin Q$ with $1\le x_1\le L$ that are neighbours of a point of $Q$. The length of the list is
+\[
+q=m\bigl(2+2L^{d-1}+2(d-1)L^{d-1}\bigr)=m(2+2dL^{d-1}).
+\]
+By \eqref{eq:rec} and induction on $x_1$, for $x\in Q$ the number $\psi_j(x)$ is a polynomial with integer coefficients in the numbers of $\theta$ and in the numbers $V_y/\eps$ with $y\in Q$, $y_1<x_1$.
+
+\emph{Step 2 (free sites).} Let $F_0=\Q(\theta)\subset\R$ be the field generated by $\theta$. Order the points of $Q$ linearly such that $y$ comes before $x$ if $y_1<x_1$. We call $x\in Q$ free if $V_x/\eps$ is transcendental over the field $F_0(V_y/\eps:y\text{ before }x)$. By assumption
+\[
+L^d\le\trdeg_\Q F_0(V_x/\eps:x\in Q)=\trdeg_\Q F_0+\#\{x\in Q:x\text{ free}\}\le q+\#\{x\in Q:x\text{ free}\}.
+\]
+So at most $q$ sites of $Q$ are not free. Divide $Q$ into $S^d$ cubes of side $r$. Since $q=m(2+2dr^{d-1}S^{d-1})<S^d$ for large $S$, there is one of these cubes, $Q'=a+\{1,\dots,r\}^d$, in which all sites are free. Let $z=a+(1,r_0+1,\dots,r_0+1)$ and $F_1=F_0(V_y/\eps:y\in Q,\ y_1<z_1)$. For $x\in Q'$ the field $F_0(V_y/\eps:y\text{ before }x)$ contains $F_1$ and all $V_y/\eps$ with $y\in Q'$ before $x$. So the numbers $V_x/\eps$, $x\in Q'$, are algebraically independent over $F_1$. By Step~1 all values of the $\psi_j$ on the layers $z_1-1$ and $z_1$ at points $x$ with $|x'-z'|_1\le r_0$ are in $F_1$.
+
+\emph{Step 3 (a polynomial identity).} The set $K$ of Lemma~\ref{lem:two} and the points $z+lb_1$, $1\le l\le r_0$, are contained in $Q'$. Let $F_2$ be the field generated by $F_1$ and the numbers $V_y/\eps$ with $y\in Q'\setminus\{z,z+b_1\}$. The numbers $p_1=-V_z/\eps$ and $p_2=-V_{z+b_1}/\eps$ are algebraically independent over $F_2$. By \eqref{eq:two} the relation $\sum_j\kappa_j\psi_j(z+lb_1)^2=0$ is a polynomial relation between $p_1$ and $p_2$ with coefficients in $F_2$. So all its coefficients vanish. The coefficients of $p_1^2$ and of $p_1^2p_2$ are the numbers $k_{l,0}$ and $k_{l,1}$ of \eqref{eq:kl} with $\kappa_j\psi_j(z)^2$ in the place of $\kappa_j$. By Lemma~\ref{lem:alg}
+\[
+\kappa_1\psi_1(z)^2\prod_{j=2}^m(e_1-e_j)=0 .
+\]
+But $\kappa_1\ne0$, $\psi_1(z)\ne0$, and the $e_j$ are distinct. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:as}\textup{(b)}]
+Let $g\ne0$ be a polynomial with rational coefficients in finitely many of the variables $V_x/\eps$. Its zero set is a Lebesgue null set, and the laws are absolutely continuous. So almost surely $g(V/\eps)\ne0$. There are countably many such polynomials. Hence almost surely the numbers $V_x/\eps$ are algebraically independent over $\Q$. By (a) almost surely all eigenfunctions are without zeros and can be chosen real. So Proposition~\ref{prop:indep} applies.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:as}(c) and of Corollary~\ref{cor:dioph}}{Proof of Theorem 1(c) and of Corollary 2}}\label{subsec:c}
+\begin{proof}[Proof of Theorem~\ref{thm:as}\textup{(c)}]
+Let $V$ be such that (a) and (b) hold and $V\notin\cA_X(B)$ for all sets $X$ of $m$ sites. By Lemma~\ref{lem:null} this is almost surely the case. Suppose that $(E_1,\dots,E_m)\in B$ for distinct eigenvalues of $H$ with real eigenfunctions $\psi_1,\dots,\psi_m$. By (b) the $m$ functions $\psi_j^2$ are linearly independent. So there is a set $X$ of $m$ sites with $\det(\psi_j(x)^2)_{j\le m,\,x\in X}\ne0$, and $V\in\cA_X(B)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dioph}]
+(i) For $k\in\Z^m\setminus\{0\}$ the set of all $\omega\in[-R,R]^m$ with $|k\cdot\omega|<\gamma|k|^{-\tau}$ has measure at most $C(R,m)\gamma|k|^{-\tau-1}$. If $\tau>m-1$, the sum over $k$ is finite. Let $\gamma\to0$: the set of all $\omega$ with $\inf_{k\ne0}|k|^\tau|k\cdot\omega|=0$ is a null set. In the second case only $C(R,m)|k|$ integers $n$ matter for each $k$, and $\tau>m$ is enough. Use (c) for these null sets and for rational $\tau$. (ii) The zero set of a non-zero polynomial is a null set, and there are countably many polynomials with rational coefficients. Use (c). (iii) If the two lists are different, cancel the equal terms. What remains is a relation $\sum_ik_iE'_i=0$ with distinct eigenvalues $E'_i$ and non-zero integers $k_i$, in contradiction to (ii). (iv) For finite sums this is Kronecker's theorem and (ii). In general the tails of the sum are small in $\ell^2(\Z^d)$, uniformly in $t$ and in the $\theta_j$.
+\end{proof}
+

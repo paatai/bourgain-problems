@@ -138,6 +138,54 @@ Changed in SHEET-TEXT.md: item (1) in (b), line 1, and note 6 in Section 0. Item
 Not seen by the referee yet: all of these changes. Only [LW24] was compared with its published version; the other papers are quoted by their arXiv numbering where it exists, as the paper says.
 
 
-## Amplitude paper: small edits collected for the final round (not yet made). Written 16:06 UTC
+## Amplitude paper: small edits collected for the final round. Begun 16:03 UTC, continued 16:10 UTC. ALL MADE in the version of 16:37 UTC (PAPER-VERSION-AMPLITUDE.txt: C1, M1, M2, R3); the head of CONSTRUCTOR6.md at 16:39 UTC
 
 - Section 1.3, "which was found independently and is simpler": AUDIT-PAPER-SMALL-HOPPING.md asks the other paper to say exactly what "independently" means (the agent had not seen our proof, but had received a short sketch of another strategy, which its proof does not follow). Use the same words here, as soon as the coordinator has confirmed them.
+- Section 10.3, sentence before the proof of Lemma 19: "There is a second proof, which was found independently and needs neither ..." becomes "There are two other proofs, see the section Provenance. One of them needs neither ..." (since 16:01 UTC there are two: BLIND8.md, BLIND8-B.md).
+- Lemma 19, Step 5, after the definition of B_+ (optional, helps the reader; answer to the question on the second bad event, see CHANGES6.md): "Both conditions describe a resonance with the outside. If we extend $u$ by the equation to $\{0,1,\dots\}$, then $(1-c_Nm_+)u(N)=a_Nu(0)$ as in \eqref{eq:match}. So $1-c_Nm_+=0$ means that $u(0)=0$, that is, $u$ is an eigenfunction of the operator on the half-line $\{1,2,\dots\}$, and it does not grow from $N$ towards $0$. The second condition means that most of the mass of $u$ is far to the right of $N$."
+- Comment "% GATE: the whole Section 10 (arbitrary disorder) depends on a separate audit." at the head of Section 10: the audit is final; delete. All GATE comments: check at the end.
+- CONSTRUCTOR6.md, head: name BLIND8-B.md next to BLIND8.md (text only; then new sha256 in CHANGES6.md).
+
+
+## Eigenvalue paper: final version, 16:37 UTC (replaces the version of 15:57 UTC)
+
+| File | sha256 |
+|---|---|
+| papers/p218-eigenvalues-anderson-model-nonresonance.tex | 96a799ddfda5b9d94191cc60b082a4f101e938f304d6e79d2ae411ac96d1e842 |
+| papers/p218-eigenvalues-anderson-model-nonresonance.pdf (36 pages) | ee5a80c303c3e7533827a6e9666ab5d5bcd4c38aba0ee417500fd27f5a6ddfca |
+| P218/SHEET-TEXT.md | 67650c40b9841631e2dde6fe00c379eac10e148ca82d0a57f11a8c0c1de664bb |
+
+Compared with 424d00b2 (paper) and 09812a38 (sheet text). Sections 2 to 8 and the abstract are identical to 424d00b2. All theorem numbers and all other label numbers are unchanged.
+
+Changed in the paper:
+- F13, F14, the parenthesis in "New", and the new items [Ch12], [Ch22], [KN13], word for word as in AUDIT-PAPER-EIGENVALUES.md, with one addition: [Ch12] says that the longer arXiv version has another title, and names version 4 (1005.3387v4), because "Theorem 1" is its numbering.
+- F15 (optional), Section 1.1, word for word. Because of it one more place had to change, Section 1.8 (4): "only the second one uses bounds of this kind" is now "of these two only [CP2] uses bounds of this kind".
+- O3 (optional, in the report since 16:33 UTC), Section 1.7 and the new item [CS09], word for word.
+- Provenance, end of the first paragraph: "Several of these agents use the same AI model, so common errors are possible."
+
+The cited places in [KN13], [Ch12] (journal version and arXiv version), [Ch22] and [CS09] were read before they were entered.
+
+Changed in SHEET-TEXT.md:
+- S5 and S6, word for word, with one addition in S6: "where \(\rho\) is the density of the \(V_x\)".
+- Item (1) of (b), two places: "(the arXiv version 2201.00173v1 treats only \(d=1\), the published version every \(d\), see below)", and at the end "These theorems are stated for \(d=1\), but they are a part of the proof of the main theorem there, ..., and by Section 7 of the published version (Theorem 7.1) this proof works for every \(d\), if ...".
+- 36 pages in (a) and in note 5; line 1, head, notes 6 and 7.
+
+Not seen by the referee yet: the addition in [Ch12], the sentence in Section 1.8 (4), the Provenance sentence, the addition in S6, and the two places in item (1).
+
+
+## Eigenvalue paper: final version, 16:43 UTC (replaces the version of 16:37 UTC)
+
+| File | sha256 |
+|---|---|
+| papers/p218-eigenvalues-anderson-model-nonresonance.tex | bf9d1e5124c5416f6cd618605ad7676c27f04a588fe1894734fbc2d14bbddd08 |
+| papers/p218-eigenvalues-anderson-model-nonresonance.pdf (36 pages) | b4027c8249fedefad68b2c5938563a0ccb622fedba3df02699607de3d195d1ff |
+| P218/SHEET-TEXT.md | 81a7425db5c4379642a48e97f1ebd4fbb00a5ec8d8cf6709b0c69e21c840b351 |
+
+All statements of theorems, propositions and lemmas, all proofs (Sections 2 to 8), the abstract and all numbers are identical to 424d00b2. The entry of 16:37 UTC describes the other changes. New since then:
+
+- Section 1.3, after the definition of an l-regular set: "Examples are all cubes of side at least l, all rings {x in Z^d : R/2 < |x| <= R} with R >= 2l, and all unions of l-regular sets", with the reason in one sentence. After Theorem 4: L_0 and the constants "do not depend on the set Lambda, which need not be connected; for example, they are the same for all rings {R/2 < |x| <= R} with R >= 2L_0". Reason: Theorem 4(iii) is used as a black box in CONSTRUCTOR5-section11-density-one.md, fact (P5). I went through the proof of Theorem 4 again for this: it uses only the cubes Q_x in Lambda, distances inside such a cube, and |Lambda|.
+  For the sets there (R_m = 2^mL): B_1 and B_1 u B_2 are cubes; B_m is the ring with R = R_m, m >= 2; B_(m-1) u B_m is a union of two such sets. So L >= L_0 is enough. The words "for every cube or cubic annulus" in (P5) need this restriction: side or thickness at least L_0.
+- Section 1.7, "Small divisors", two conditions made exact. (1) [CS08, Theorem 2]: "in boxes Lambda_j that are not all close to each other" is now "if one of the boxes Lambda_j is far from both boxes with the other sign"; this is equivalent to the hypothesis of the theorem. The old words say too much: boxes near a, b against boxes near a, b, with a far from b, are not all close to each other, but the theorem does not cover them. (2) O3: the words "if the two groups of boxes are ``separable'' [CS09, Definition 1.2]" are added, because [CS09] claims the extension to n particles only for such boxes.
+- SHEET-TEXT.md, S5: the same correction, "for eigenvalues of finite boxes, if one of the boxes is far from all the boxes with the other sign". Notes 5 and 7.
+
+So O3 and S5 are not word for word any more; each has one change. Not seen by the referee yet: the changes of this entry and those named at the end of the entry of 16:37 UTC.

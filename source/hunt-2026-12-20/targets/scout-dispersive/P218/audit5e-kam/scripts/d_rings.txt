@@ -1,0 +1,23 @@
+(1) d=1, L=8: B_2 regular with side R_1=2L: True;  Bh_3 = Lam_3 minus Lam_1, side 2L: True
+(1) d=2, L=8: B_2 regular with side R_1=2L: True;  Bh_3 = Lam_3 minus Lam_1, side 2L: True
+(1) d=3, L=4: B_2 regular with side R_1=2L: True;  Bh_3 = Lam_3 minus Lam_1, side 2L: as B_2
+(2) d=1, ring 32 < |x| <= 64, eps=0.004: max over |x-y| <= 6 of sum_n|psi_n(x)||psi_n(y)|e^(4|x-y|) = 3.5e+04, R^(2d+2) = 1.7e+07
+(2) d=1, ring 32 < |x| <= 64, eps=0.01: max over |x-y| <= 6 of sum_n|psi_n(x)||psi_n(y)|e^(4|x-y|) = 4.4e+05, R^(2d+2) = 1.7e+07
+(2) d=2, ring 8 < |x| <= 16, eps=0.002: max over |x-y| <= 6 of sum_n|psi_n(x)||psi_n(y)|e^(4|x-y|) = 4.8e+05, R^(2d+2) = 1.7e+07
+(2) d=2, ring 8 < |x| <= 16, eps=0.005: max over |x-y| <= 6 of sum_n|psi_n(x)||psi_n(y)|e^(4|x-y|) = 3.4e+06, R^(2d+2) = 1.7e+07
+(3) d=1, ring with 16 sites, eps=0.3: quantiles of min|k.E| (|k|_1<=4) at 0.3%, 3%, 30%: 8.3e-07 8.5e-06 9.6e-05; local exponents s = 0.99, 0.95
+(3) d=1, ring with 16 sites, eps=1.0: quantiles of min|k.E| (|k|_1<=4) at 0.3%, 3%, 30%: 1.7e-06 1.8e-05 2.0e-04; local exponents s = 0.98, 0.95
+(3) d=2, ring with 56 sites, eps=0.2: quantiles of min|k.E| (|k|_1<=4) at 0.3%, 3%, 30%: 4.4e-09 4.5e-08 5.5e-07; local exponents s = 0.99, 0.92
+(4) d=1, beta=0.5, L=2^8, R = 2^18, 2^28, 2^48, 2^68: missing fraction ['2.2e-01', '3.9e-02', '1.2e-03', '3.8e-05'] ; times R^((1-beta)/2): [4.9, 4.93, 4.93, 4.93]
+(4) d=2, beta=0.5, L=2^8, R = 2^18, 2^28, 2^48, 2^68: missing fraction ['1.9e-01', '3.3e-02', '1.0e-03', '3.3e-05'] ; times R^((1-beta)/2): [4.27, 4.27, 4.27, 4.27]
+(4) d=3, beta=0.25, L=2^8, R = 2^18, 2^28, 2^48, 2^68: missing fraction ['4.1e-02', '3.1e-03', '1.7e-05', '9.4e-08'] ; times R^((1-beta)/2): [4.46, 4.47, 4.48, 4.48]
+(5) trial 0, eps=0.01: modes 1025, opened 169; max residual |(H-E_n)psi_n| = 1.1e-15, max distance to an eigenfunction of H = 6.5e-14, injective: True
+(6)      block out_2 u in_3 of size 204: max |spec(H_Bh) - spec(block + diag)| = 6.7e-15
+(5) trial 1, eps=0.01: modes 1025, opened 168; max residual |(H-E_n)psi_n| = 1.3e-15, max distance to an eigenfunction of H = 3.3e-14, injective: True
+(6)      block out_2 u in_3 of size 204: max |spec(H_Bh) - spec(block + diag)| = 1.1e-14
+(5) trial 2, eps=0.3: modes 1025, opened 168; max residual |(H-E_n)psi_n| = 3.1e-06, max distance to an eigenfunction of H = 2.1e-05, injective: True
+(6)      block out_2 u in_3 of size 204: max |spec(H_Bh) - spec(block + diag)| = 4.7e-10
+(5) trial 3, eps=0.3: modes 1025, opened 166; max residual |(H-E_n)psi_n| = 1.1e-04, max distance to an eigenfunction of H = 2.2e-04, injective: True
+(6)      block out_2 u in_3 of size 205: max |spec(H_Bh) - spec(block + diag)| = 2.7e-11
+(5) trial 4, eps=1.0: modes 1025, opened 172; max residual |(H-E_n)psi_n| = 2.3e-01, max distance to an eigenfunction of H = 8.1e-01, injective: True
+(6)      block out_2 u in_3 of size 203: max |spec(H_Bh) - spec(block + diag)| = 9.7e-03

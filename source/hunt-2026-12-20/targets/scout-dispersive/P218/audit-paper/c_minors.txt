@@ -1,0 +1,21 @@
+(a) ratio [Z]/max_K|det Z_KK| for symmetric Z, bound (2k)^{k/2}
+  k=2: largest ratio: random 1.018, local search 1.409, search from 2x2 blocks 1.414 -> 1.414; bound 4.0
+  k=3: largest ratio: random 1.000, local search 1.299, search from 2x2 blocks 1.414 -> 1.414; bound 14.7
+  k=4: largest ratio: random 1.094, local search 1.000, search from 2x2 blocks 2.000 -> 2.000; bound 64.0
+  k=5: largest ratio: random 1.000, local search 1.000, search from 2x2 blocks 2.000 -> 2.000; bound 316.2
+  control (not symmetric): ratio 999999.9999999995
+(b) the transform Z'
+  largest relative error of |minor(Z)| = |det P| |minor(Z')|: 5.4e-15;  max |Z'_ij|^2 = 1.063 <= 2
+(c) Steps 3 and 4 on operators
+  Lam=(6,) n=2 eps=0.3: |U|=5, |N|=1, Schur 7e-16, Cramer 1e-16, Z symmetric 0e+00, coefficient = eps^n det Z_KK: minor 1e-17, finite differences 4e-17
+  Lam=(6,) n=2 eps=1.0: |U|=5, |N|=1, Schur 6e-16, Cramer 2e-17, Z symmetric 0e+00, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 8e-17
+  Lam=(8,) n=4 eps=0.3: |U|=6, |N|=1, Schur 2e-16, Cramer 3e-17, Z symmetric 0e+00, coefficient = eps^n det Z_KK: minor 3e-18, finite differences 7e-18
+  Lam=(8,) n=4 eps=1.0: |U|=6, |N|=1, Schur 3e-15, Cramer 3e-17, Z symmetric 0e+00, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 0e+00
+  Lam=(4, 3) n=1 eps=0.3: |U|=10, |N|=5, Schur 3e-15, Cramer 1e-16, Z symmetric 0e+00, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 0e+00
+  Lam=(4, 3) n=1 eps=1.0: |U|=10, |N|=5, Schur 4e-16, Cramer 7e-18, Z symmetric 0e+00, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 6e-15
+  Lam=(4, 4) n=2 eps=0.3: |U|=9, |N|=4, Schur 3e-15, Cramer 7e-17, Z symmetric 2e-16, coefficient = eps^n det Z_KK: minor 1e-17, finite differences 1e-17
+  Lam=(4, 4) n=2 eps=1.0: |U|=9, |N|=4, Schur 5e-16, Cramer 5e-18, Z symmetric 5e-16, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 7e-16
+  Lam=(5, 3) n=2 eps=0.3: |U|=10, |N|=3, Schur 3e-15, Cramer 6e-17, Z symmetric 3e-17, coefficient = eps^n det Z_KK: minor 1e-17, finite differences 3e-17
+  Lam=(5, 3) n=2 eps=1.0: |U|=10, |N|=3, Schur 1e-15, Cramer 0e+00, Z symmetric 3e-16, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 4e-16
+  Lam=(3, 3, 2) n=1 eps=0.3: |U|=9, |N|=5, Schur 5e-15, Cramer 7e-17, Z symmetric 3e-17, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 1e-16
+  Lam=(3, 3, 2) n=1 eps=1.0: |U|=9, |N|=5, Schur 6e-16, Cramer 3e-17, Z symmetric 9e-16, coefficient = eps^n det Z_KK: minor 0e+00, finite differences 2e-15

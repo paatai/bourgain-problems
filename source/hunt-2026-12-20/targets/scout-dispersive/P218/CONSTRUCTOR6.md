@@ -1,6 +1,6 @@
 # P218, sixth note: almost-periodic solutions of the non-linear random Schroedinger equation on Z for EVERY hopping eps != 0 (arbitrary disorder)
 
-scout-dispersive, 22 December 2026. AI-generated. State: audited (AUDIT6.md, final version 15:54 UTC: valid with minor fixes, conditional on (P4)); Theorem F and the existence of dominant modes were also proved by an agent that saw only the statements (BLIND8.md, 15:44 UTC). The fixes of the audit are entered here at 16:01 UTC; list of all changes: CHANGES6.md; the audited text is
+scout-dispersive, 22 December 2026. AI-generated. State: audited (AUDIT6.md, final version 15:54 UTC: valid with minor fixes, conditional on (P4)); Theorem F and the existence of dominant modes were also proved by two agents that saw only the statements (BLIND8.md, 15:44 UTC; BLIND8-B.md, 16:01 UTC). The fixes of the audit are entered here at 16:01 UTC; list of all changes: CHANGES6.md; the audited text is
 audit6/CONSTRUCTOR6-frozen-1515.md (sha256 b599d03f...). This note extends case (I) of Theorem D of CONSTRUCTOR4.md (audited: AUDIT4.md, AUDIT4-KAM.md; reconstructed: BLIND4.md, BLIND4-B.md). Only two things are new: a weaker condition on the excited modes (Section 0), for which the twist lemma still holds (Section 2),
 and the proof that for d = 1 and every eps != 0 there are infinitely many modes with this property (Section 1). The proof uses, as Theorem D does, property (P4), that is Theorem B (iii) of CONSTRUCTOR2.md (audited, not reconstructed).
 

@@ -1,0 +1,277 @@
+73c73
+< We consider the equation $iu_t=(\eps\Delta+V)u+\lambda|u|^{2p}u$ on $\Z^d$ with an integer $p\ge1$. The values of the random potential $V$ are independent and identically distributed with a bounded density of compact support, and $\eps\ne0$ is fixed and small. Bourgain and Wang (2008) constructed time quasi-periodic solutions, with values of the potential as parameters, and remarked that their method does not yet extend to a construction of almost-periodic solutions. The existence of almost-periodic solutions is proved in a companion paper, again with parameters that are taken from the potential. Here the potential is fixed, and the amplitudes are the parameters. We prove that for almost every $V$ the following holds for all real $\lambda\neq0$ and for all sparse sequences of eigenfunctions of $\eps\Delta+V$ that are concentrated near one site: for most choices of small amplitudes, which decay exponentially in the position, there is an invariant torus of infinite dimension close to the corresponding torus of the linear equation. The solutions on it are almost periodic in time with infinitely many rationally independent frequencies, and exponentially localized in space, uniformly in time. The tori are not of full dimension, and a stronger question in a survey of Bourgain (2006), which asks for almost-periodic solutions on a full set of frequencies, stays open. The proof consists of a Birkhoff normal form of high order and a KAM iteration in which more and more modes are used. The small divisors of the normal form are controlled by a Diophantine theorem for the eigenvalues of $\eps\Delta+V$ from another companion paper, which is unrefereed too. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+---
+> We consider the equation $iu_t=(\eps\Delta+V)u+\lambda|u|^{2p}u$ on $\Z^d$ with an integer $p\ge1$. The values of the random potential $V$ are independent and identically distributed with a bounded density of compact support, and $\eps\ne0$ is fixed and small. Bourgain and Wang (2008) constructed time quasi-periodic solutions, with values of the potential as parameters, and remarked that their method does not yet extend to a construction of almost-periodic solutions. The existence of almost-periodic solutions is proved in a companion paper, again with parameters that are taken from the potential. Here the potential is fixed, and the amplitudes are the parameters. We prove that for almost every $V$ the following holds for all real $\lambda\neq0$ and for all sparse sequences of eigenfunctions of $\eps\Delta+V$, each of which is concentrated near a single site: for most choices of small amplitudes, which decay exponentially in the position, there is an invariant torus of infinite dimension close to the corresponding torus of the linear equation. The solutions on it are almost periodic in time with infinitely many rationally independent frequencies, and exponentially localized in space, uniformly in time. For $d=1$ we find solutions of this kind for every $\eps\neq0$; they are built on special eigenfunctions, which are rare if $|\eps|$ is large. The tori are not of full dimension, and a stronger question in a survey of Bourgain (2006), which asks for almost-periodic solutions on a full set of frequencies, stays open. The proof consists of a Birkhoff normal form of high order and a KAM iteration in which more and more modes are used. These results depend on a Diophantine theorem for the eigenvalues of $\eps\Delta+V$, which controls the small divisors of the normal form; it is proved in another companion paper, which is unrefereed too. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+76a77
+> \enlargethispage{2pt}
+95c96
+< The question of Bourgain and Wang has a positive answer: if $|\eps|$ is small, then for almost every $V$ the equation \eqref{eq:nls} has almost-periodic solutions with infinitely many rationally independent frequencies. In this paper we prove a theorem of this kind in which the potential is fixed and the \emph{amplitudes} are the parameters; its proof uses information on the eigenvalues of $H$. The bare existence of almost-periodic solutions does not need such information. It is proved in the companion paper \cite{CP2}, where, as in \cite{BW08}, the parameters are taken from the potential. The two results are compared in Section~\ref{subsec:known}. Neither of them answers the stronger question of the survey \cite{Bo06}: in our solutions only a sparse sequence of modes is excited, and the invariant tori, although infinite-dimensional, are not of full dimension.
+---
+> The question of Bourgain and Wang has a positive answer: if $|\eps|$ is small, then for almost every $V$ the equation \eqref{eq:nls} has almost-periodic solutions with infinitely many rationally independent frequencies. In this paper we prove a theorem of this kind in which the potential is fixed and the \emph{amplitudes} are the parameters; its proof uses arithmetic information on the eigenvalues of $H$. The bare existence of almost-periodic solutions needs no arithmetic information on the eigenvalues (only localization for small $|\eps|$). It is proved in the companion paper \cite{CP2}, where, as in \cite{BW08}, the parameters are taken from the potential. The two results are compared in Section~\ref{subsec:known}. Neither of them answers the stronger question of the survey \cite{Bo06}: in our solutions only a sparse sequence of modes is excited, and the invariant tori, although infinite-dimensional, are not of full dimension.
+155c156
+< For $d=1$ condition (L) holds for every $\eps\neq0$, by the method of Kunz and Souillard; see \cite[Section~4.1]{Dam11}, where the bound is proved in finite boxes, uniformly in their size, and passes to the limit by Fatou's lemma. But Theorem~\ref{thm:main} is a result on small hopping also in this case, because good modes exist only if $|\eps|$ is small compared with the disorder. Indeed, let $d=1$ and $\gamma\le1/100$, let $\psi$ be a normalized eigenfunction of $H$ with $\psi(x)^2\ge1-\gamma$, and let $y=x+1$. The eigenvalue equation at the site $y$ gives $|\eps|(\sqrt{1-\gamma}-\sqrt\gamma)\le(2W+2|\eps|)\sqrt\gamma$, hence $|\eps|\le4W\sqrt\gamma$.
+---
+> For $d=1$ condition (L) holds for every $\eps\neq0$, by the method of Kunz and Souillard. We refer to the proof of \cite[Theorem~4.1]{Dam11}, not to its statement, which is weaker: the proof bounds the expectation in \eqref{eq:L} for the restrictions of $H$ to finite boxes, uniformly in their size, and this bound passes to the limit by Fatou's lemma, see \cite[(49)]{St11} (compare Section~\ref{subsec:sources}). But Theorem~\ref{thm:main} is a result on small hopping also in this case, because good modes exist only if $|\eps|$ is small compared with the disorder. Indeed, let $d=1$ and $\gamma\le1/100$, let $\psi$ be a normalized eigenfunction of $H$ with $\psi(x)^2\ge1-\gamma$, and let $y=x+1$. The eigenvalue equation at the site $y$ gives $|\eps|(\sqrt{1-\gamma}-\sqrt\gamma)\le(2W+2|\eps|)\sqrt\gamma$, hence $|\eps|\le4W\sqrt\gamma$. In Section~\ref{sec:onedim} we replace good modes by a larger class of modes and prove that for $d=1$ and \emph{every} $\eps\neq0$ the equation \eqref{eq:nls} has, for almost every $V$, exponentially localized almost-periodic solutions with infinitely many rationally independent frequencies (Theorem~\ref{thm:onedim}); these modes are rare if $|\eps|$ is large, and the result depends, like Theorem~\ref{thm:main}, on Theorem~A below.
+160c161
+< \emph{Quasi-periodic solutions.} In \cite{BW08} the potential is used as a parameter. Results with a \emph{fixed} potential, in which the amplitudes are the parameters, are known too. For $d=1$ Liu and Wang \cite[Theorem~1.1]{LW24} admit an arbitrary disorder, that is, every $\eps\neq0$. Outside an event of small probability they consider all eigenfunctions $\psi_{\alpha_1},\dots,\psi_{\alpha_b}$ whose centres lie near $b$ given sites $\beta_k$ with $10L\le|\beta_k|\le L^3$ and $|\beta_k-\beta_{k'}|\ge10L$, where $L$ is large, and for a large set of amplitudes and small $\lambda$ they continue the solution $\sum_ka_ke^{-iE_{\alpha_k}t}\psi_{\alpha_k}$ of the linear equation to a quasi-periodic solution of \eqref{eq:nls}. On $\Z^d$, for small $\eps$ and $\lambda$, Geng, Sun and Wang \cite{GSW23} ``fix the random potential $V$ in a good set'' and ``use small amplitudes as parameters to construct quasiperiodic solutions''. In \cite{GSW26} they prove in this way a KAM theorem, which gives linearly stable quasi-periodic solutions, for hopping terms $\eps_n\Delta$ with $|\eps_n|\le\eps e^{-\varrho|n|}$; that gauge invariance reduces the number of terms in such an iteration, a fact that we use too, is explained in \cite[Section~1]{GSW26}. (We could read only the abstract of \cite{GSW23} and the first two pages of \cite{GSW26}.) W.-M. Wang \cite[Theorem~1.1]{Wa26} constructs, for small $\eps$ and without a small factor in front of the nonlinear term, quasi-periodic solutions near finitely many sites with amplitudes in $[1,2]$; the parameters are the values of $V$ at these sites, and she remarks that the amplitudes can be used instead \cite[Remark~1.2]{Wa26}. For quasi-periodic potentials see Geng, You and Zhao \cite[Theorem~1]{GYZ14} ($d=1$; the potential is fixed and the parameters are the initial amplitudes) and Shi and Wang \cite[Theorem~1.1]{SW26} ($d\ge1$).
+---
+> \emph{Quasi-periodic solutions.} In \cite{BW08} the potential is used as a parameter. Results with a \emph{fixed} potential, in which the amplitudes are the parameters, are known too, and in every dimension. Outside an event of small probability Liu and Wang \cite[Theorems~1.1 and~7.1]{LW24} consider arbitrary eigenfunctions $\psi_{\alpha_1},\dots,\psi_{\alpha_b}$ whose centres lie near $b$ given sites $\beta_k$ with $10L\le|\beta_k|\le L^3$ and $|\beta_k-\beta_{k'}|\ge10L$, where $L$ is large; there is no condition on the shape of these eigenfunctions. For a large set of amplitudes and small $\lambda$ they continue the solution $\sum_ka_ke^{-iE_{\alpha_k}t}\psi_{\alpha_k}$ of the linear equation to a quasi-periodic solution of \eqref{eq:nls}. Theorem~1.1 there is for $d=1$ and arbitrary disorder, that is, for every $\eps\neq0$. Theorem~7.1 is for every $d\ge1$ and assumes that the eigenfunctions of $H$ are localized with a semi-uniform bound and that $H$ satisfies the estimates of Wegner and Minami; these assumptions ``are satisfied in arbitrary dimensions at high disorder'' \cite[Remark~16]{LW24}, that is, for small $|\eps|$. (We refer to the published version of \cite{LW24}. The arXiv version of 2022 contains only the case $d=1$.) On $\Z^d$, for small $\eps$ and $\lambda$, Geng, Sun and Wang \cite{GSW23} ``fix the random potential $V$ in a good set'' and ``use small amplitudes as parameters to construct quasiperiodic solutions''. In \cite{GSW26} they prove in this way a KAM theorem, which gives linearly stable quasi-periodic solutions, for hopping terms $\eps_n\Delta$ with $|\eps_n|\le\eps e^{-\varrho|n|}$; that gauge invariance reduces the number of terms in such an iteration, a fact that we use too, is explained in \cite[Section~1]{GSW26}. (We could read only the abstract of \cite{GSW23} and the first two pages of \cite{GSW26}.) W.-M. Wang \cite[Theorem~1.1]{Wa26} constructs, for small $\eps$ and without a small factor in front of the nonlinear term, quasi-periodic solutions near finitely many sites with amplitudes in $[1,2]$; the parameters are the values of $V$ at these sites, and she remarks that the amplitudes can be used instead \cite[Remark~1.2]{Wa26}. For quasi-periodic potentials see Geng, You and Zhao \cite[Theorem~1]{GYZ14} ($d=1$; the potential is fixed and the parameters are the initial amplitudes) and Shi and Wang \cite[Theorem~1.1]{SW26} ($d\ge1$).
+162c163
+< So case (F) of Theorem~\ref{thm:main} is to a large extent known, and we do not present it as a main result. As far as we can see, it adds the following: one set of potentials of \emph{full} measure works for all finite sets of $\gamma_p$-good modes simultaneously, there is no condition on the positions of these modes, and in the scaling of Remark~\ref{rem:scaling} the relative measure of the excluded amplitudes is at most a constant times the coupling. For a nonlinear wave equation on an interval with a white noise potential, Dong, Jian and Yuan \cite[Theorem~1.1]{DJY26} (a preprint) recently proved a theorem of this form, with one event of probability one for all finite sets of modes.
+---
+> So case (F) of Theorem~\ref{thm:main} is to a large extent known, and we do not present it as a main result. As far as we can see, it adds the following to \cite[Theorem~7.1]{LW24}: one set of potentials of \emph{full} measure works for all finite sets of $\gamma_p$-good modes simultaneously, there is no condition on the positions of these modes, and in the scaling of Remark~\ref{rem:scaling} the relative measure of the excluded amplitudes is at most a constant times the coupling. In another respect it is weaker: we need modes that are concentrated near one site, and \cite{LW24} does not. For a nonlinear wave equation on an interval with a white noise potential, Dong, Jian and Yuan \cite[Theorem~1.1]{DJY26} (a preprint) recently proved a theorem of this form, with one event of probability one for all finite sets of modes.
+175c176
+< We searched the literature for almost-periodic solutions of \eqref{eq:nls} with a random potential and $\eps\neq0$ (last search on 22 December 2026) and, apart from \cite{CP2}, found none. With the reservation about \cite{FSW86} made above, case (I) of Theorem~\ref{thm:main} and part (ii) of Corollary~\ref{cor:main} are new as far as we know; except for the exponential decay, part (ii) is also proved in \cite{CP2}.
+---
+> We searched the literature for almost-periodic solutions of \eqref{eq:nls} with a random potential and $\eps\neq0$ (last search on 22 December 2026) and, apart from \cite{CP2}, found none. With the reservations about \cite{FSW86} and \cite{CLZZ26} made above, case (I) of Theorem~\ref{thm:main} and part (ii) of Corollary~\ref{cor:main} are new as far as we know; except for the exponential decay, part (ii) is also proved in \cite{CP2}. A claim of priority would require that Section~4.2 of \cite{FSW86} and the complete text of \cite{CLZZ26} are read first.
+198c199
+< \noindent This is the only result that we use without proof, besides localization (Section~\ref{subsec:sources}) and textbook theorems. We need it only for $r=jp+1$ with $1\le j\le999$. The paper \cite{CP1} is unrefereed too. The proof of this theorem was checked by AI agents, but, in contrast to the other parts of the proof of Theorem~\ref{thm:main}, it was not found again by an independent agent; see the section Provenance at the end. For earlier lower bounds of this type, in finite volume and for related models, see \cite[Theorem~3.5]{LW24}, \cite[Theorem~5]{DHP25} and the introduction of \cite{CP1}.
+---
+> \noindent This is the only result that we use without proof, besides localization (Section~\ref{subsec:sources}) and textbook theorems. We need it only for $r=jp+1$ with $1\le j\le999$. The paper \cite{CP1} is unrefereed too. The proof of this theorem was checked twice by AI agents, but, in contrast to the other parts of the proof of Theorem~\ref{thm:main}, it was not found again by an independent agent; see the section Provenance at the end. For earlier lower bounds of this type, in finite volume and for related models, see \cite[Theorem~3.5]{LW24}, \cite[Theorem~5]{DHP25} and the introduction of \cite{CP1}.
+201c202
+< (1) \emph{Tori of full dimension.} The set $S$ in case (I) is lacunary and contains only good modes. Bourgain's question about almost-periodic solutions ``on a full set of frequencies'' \cite{Bo06} is not answered. (2) \emph{Larger hopping.} For $d=1$ the operator $H$ is localized for every $\eps\ne0$, but for large $|\eps|$ there are no good modes, and our theorem is empty (Remark~\ref{rem:hopping}). (3) \emph{Typical data.} The initial values that we obtain are special. We do not know whether, for example, most exponentially localized small initial values lead to solutions that stay localized for all times. (4) \emph{Constants.} The number $\delta_0$ depends on $V$, $p$ and $\lambda$, in case (F) also on $S$, and no lower bound for it is given. Our estimates are far from optimal: the proof works with $a=\mu/(32(10^6p+1))$ and with an extremely small $\delta_0$.
+---
+> (1) \emph{Tori of full dimension.} The set $S$ in case (I) is lacunary and contains only good modes (in Section~\ref{sec:onedim}: only $p$-dominant modes). Bourgain's question about almost-periodic solutions ``on a full set of frequencies'' \cite{Bo06} is not answered. (2) \emph{Larger hopping, and other modes.} For $d\ge2$ we need small $|\eps|$. For $d=1$ the operator $H$ is localized for every $\eps\ne0$, but for large $|\eps|$ there are no good modes, and Theorem~\ref{thm:main} is empty (Remark~\ref{rem:hopping}). In Section~\ref{sec:onedim} we use other modes for $d=1$; we do not know whether every sparse sequence of modes can be excited. (3) \emph{Typical data.} The initial values that we obtain are special. We do not know whether, for example, most exponentially localized small initial values lead to solutions that stay localized for all times. (4) \emph{Constants.} The number $\delta_0$ depends on $V$, $p$ and $\lambda$, in case (F) also on $S$, and no lower bound for it is given. Our estimates are far from optimal: the proof works with $a=\mu/(32(10^6p+1))$ and with an extremely small $\delta_0$.
+204c205
+< Let the $V_x$ be independent and identically distributed with a bounded density of compact support. Then (L) holds for small $|\eps|$ and every $d\ge1$, by the work of Aizenman and Molchanov and of Aizenman; we use the presentation of Stolz \cite{St11} (numbering of arXiv:1104.2317). Theorem~3 there gives the exponential decay of fractional moments of the Green function for large disorder, that is, for small $|\eps|$, uniformly in the energy. With it the proof of Theorem~4 there shows that $\E|\mu_{x,y}|(\R)\le C_Le^{-\mu|x-y|}$, see (49) there, where $|\mu_{x,y}|$ is the total variation of the spectral measure $\mu_{x,y}=\bra\delta_x,\mathbf 1_{(\cdot)}(H)\delta_y\ket$; the spectrum lies in a fixed bounded interval. Proposition~5.3 there gives pure point spectrum. The eigenvalues are simple by \cite[Theorem~1]{NNS13}. For a simple pure point spectrum $|\mu_{x,y}|(\R)=\sum_n|\psi_n(x)||\psi_n(y)|$, and the eigenfunctions can be chosen real. This is (L).
+---
+> Let the $V_x$ be independent and identically distributed with a bounded density of compact support. Then (L) holds for small $|\eps|$ and every $d\ge1$, by the work of Aizenman and Molchanov and of Aizenman; we use the presentation of Stolz \cite{St11} (numbering of arXiv:1104.2317). Theorem~3 there gives the exponential decay of fractional moments of the Green function for large disorder, that is, for small $|\eps|$, uniformly in the energy. With it the proof of Theorem~4 there shows that $\E|\mu_{x,y}|(\R)\le C_Le^{-\mu|x-y|}$, see (43) there, where $|\mu_{x,y}|$ is the total variation of the spectral measure $\mu_{x,y}=\bra\delta_x,\mathbf 1_{(\cdot)}(H)\delta_y\ket$; the spectrum lies in a fixed bounded interval. Proposition~5.3 there gives pure point spectrum. The eigenvalues are simple by \cite[Theorem~1]{NNS13}. For a simple pure point spectrum $|\mu_{x,y}|(\R)=\sum_n|\psi_n(x)||\psi_n(y)|$, and the eigenfunctions can be chosen real. This is (L).
+215c216
+< (4) \emph{Twist.} For $k\neq0$ small divisors are avoided by excluding amplitudes. For good modes the matrix of the second derivatives of $Z$ is diagonally dominant, in such a strong form that $\pm k\cdot\omega$ increases with the amplitude $y_j$, where $|k_j|=\max|k_s|$, faster than all eigenvalues of the quadratic part can move. This gives small exceptional sets for all Melnikov conditions at once. The condition $|x_{s_{i+1}}|\ge2|x_{s_i}|$ is used three times: for the twist if $p\ge2$; because in every step there may be only few vectors $k$; and because the modes of $S$ that are new in a step must be far from the modes that were used before.
+---
+> (4) \emph{Twist.} For $k\neq0$ small divisors are avoided by excluding amplitudes. For good modes the matrix of the second derivatives of $Z$ is diagonally dominant, in such a strong form that $\pm k\cdot\omega$ increases with the amplitude $y_j$, where $|k_j|=\max|k_s|$, faster than all eigenvalues of the quadratic part can move. This gives small exceptional sets for all Melnikov conditions at once. The condition $|x_{s_{i+1}}|\ge2|x_{s_i}|$ is used three times: for the twist (if $p\ge2$; for the modes of Section~\ref{sec:onedim} for every $p$); because in every step there may be only few vectors $k$; and because the modes of $S$ that are new in a step must be far from the modes that were used before.
+243c244
+< As $\sum_n|\psi_n(y)|^2=1$, at most $C(1+|y|)$ of the points $x_n$ are equal to $y$; the sum over $|y-x|\le j$ gives (P2). If we divide $|\psi_n(x_n)||\psi_n(y)|\le Q(x_n,y)$ by $|\psi_n(x_n)|$, we get (P3). The lower bound \eqref{eq:lowercentre} is not used in the rest of the paper.
+---
+> As $\sum_n|\psi_n(y)|^2=1$, at most $C(1+|y|)$ of the points $x_n$ are equal to $y$; the sum over $|y-x|\le j$ gives (P2). If we divide $|\psi_n(x_n)||\psi_n(y)|\le Q(x_n,y)$ by $|\psi_n(x_n)|$, we get (P3). The lower bound \eqref{eq:lowercentre} is used again only in Section~\ref{sec:onedim}.
+245c246
+< The set of potentials in Theorem~\ref{thm:main} is the set of all $V$ with (P1)--(P4). It does not depend on $p$ and $\lambda$. From now on, except in Section~\ref{subsec:good}, \emph{we fix a potential $V$ with these properties.}
+---
+> The set of potentials in Theorem~\ref{thm:main} is the set of all $V$ with (P1)--(P4). It does not depend on $p$ and $\lambda$. From now on, except in Sections~\ref{subsec:good} and~\ref{subsec:existdom}, \emph{we fix a potential $V$ with these properties.}
+921a923,1133
+> % GATE: the whole Section 10 (arbitrary disorder) depends on a separate audit.
+> \section{One dimension: arbitrary disorder}\label{sec:onedim}
+> 
+> For $d=1$ condition (L) holds for every $\eps\ne0$ (Remark~\ref{rem:hopping}). In this section we show that almost-periodic solutions exist in this whole range.
+> 
+> \begin{theorem}\label{thm:onedim}
+> Let $d=1$, let the $V_x$ be independent and identically distributed with a bounded density of compact support, and let $\eps\neq0$ be arbitrary. For almost every $V$ the following holds for all integers $p\ge1$ and all real $\lambda\neq0$. The equation \eqref{eq:nls} has solutions that are almost periodic in time with infinitely many rationally independent frequencies and satisfy $\sup_{t\in\R}|u(t,x)|\le Ce^{-a|x|}$ for all $x\in\Z$.
+> \end{theorem}
+> 
+> In these solutions an infinite but very sparse set of special eigenfunctions of $H$ is excited, and such eigenfunctions are rare if $|\eps|$ is large (see the end of Section~\ref{subsec:dominant}). So this is an existence theorem for special initial values; it is not a statement on the localization of other solutions. Like Theorem~\ref{thm:main} it depends on Theorem~A, which is proved in \cite{CP1}. For small $|\eps|$ the existence of almost-periodic solutions is also proved in \cite{CP2}, without Theorem~A; for other $\eps$ we do not know a second proof.
+> 
+> With the reservations made in Section~\ref{subsec:known} Theorem~\ref{thm:onedim} is new as far as we know. For finitely many frequencies arbitrary disorder is treated by Liu and Wang \cite[Theorem~1.1]{LW24}, without a condition on the shape of the eigenfunctions.
+> 
+> The solutions are obtained as in case (I) of Theorem~\ref{thm:main}, but from modes that need not be concentrated near one site. The assumption that the modes in $S$ are good was used in Sections~\ref{sec:twist}--\ref{sec:limit} only for the twist condition, that is, for Lemma~\ref{lem:twist}. We show that in case (I) a weaker condition is sufficient (Theorem~\ref{thm:dominant}), and that for $d=1$ and every $\eps\neq0$ there are many modes that satisfy it (Proposition~\ref{prop:existdom}).
+> 
+> \subsection{Dominant modes}\label{subsec:dominant}
+> For modes $n$ and $j$ let
+> \[
+> T^{(p)}_{nj}=\sum_x\psi_n(x)^2\psi_j(x)^{2p},\qquad\tau_j=T^{(p)}_{jj}=\sum_x\psi_j(x)^{2p+2}.
+> \]
+> The mode $j$ is called \emph{$p$-dominant} if
+> \begin{equation}\label{eq:dominant}
+> 4(p+1)\,T^{(p)}_{nj}\le\tau_j\qquad\text{for all modes }n\ne j .
+> \end{equation}
+> So in the leading part $Z_1$ of the normal form a $p$-dominant mode interacts with itself much more than with any other single mode. It need not be concentrated near one site. Every $\gamma_p$-good mode $j$ is $p$-dominant: if $n\ne j$, then $\psi_n(x_j)^2\le1-\psi_j(x_j)^2\le\gamma_p$, and $\sum_{x\ne x_j}\psi_j(x)^2\le\gamma_p$, so $4(p+1)T^{(p)}_{nj}\le8(p+1)\gamma_p\le\frac1{50}$, whereas $\tau_j\ge(1-\gamma_p)^{p+1}\ge0.99$.
+> 
+> \begin{theorem}\label{thm:dominant}
+> Assume {\rm(L)}. In case {\rm(I)}, Theorem~\ref{thm:main} remains true, for the same potentials and with the same number $a$, if $S=\{s_1,s_2,\dots\}$ is a set of $p$-dominant modes instead of $\gamma_p$-good modes. Here $R_0=R_0(V,p)$ may be larger than before, and $\delta_0$ and $C$ depend only on $V$, $p$ and $\lambda$.
+> \end{theorem}
+> 
+> As in case (I), this is a theorem on lacunary sets $S$ only. Condition \eqref{eq:dominant} bounds the interaction of the mode $j$ with single modes $n$; that the sum over all other modes of $S$ is small, too, follows from the distances of the centres. So, in contrast to case (F) of Theorem~\ref{thm:main}, we get nothing for dominant modes whose centres are near each other. (For finite sets $S=\{s_1,\dots,s_b\}$ with $|x_{s_1}|\ge R_0$ and $|x_{s_{i+1}}|\ge2|x_{s_i}|$ the same proof works.)
+> 
+> \begin{proposition}\label{prop:existdom}
+> Let $d=1$, let the $V_x$ be independent and identically distributed with a bounded density of compact support, and let $\eps\neq0$. Almost surely the following holds for every $p\ge1$: the set of the centres of the $p$-dominant modes of $H$ has a positive lower density in $\Z$.
+> \end{proposition}
+> 
+> The proof looks for a special configuration of $V$ near a site, and it gives an extremely small density. But dominant modes are indeed rare if $|\eps|$ is large. We computed the eigenfunctions for samples of $V$ on intervals of length $1000$, with $V_x$ uniformly distributed on $[0,1]$, for at least $3\cdot10^4$ modes for every value of $\eps$. The share of $1$-dominant modes was about $42\,\%$ for $\eps=0.05$, $16\,\%$ for $\eps=0.1$, $0.9\,\%$ for $\eps=0.25$, $0.015\,\%$ for $\eps=0.5$ and $0.02\,\%$ for $\eps=1$. (This is a computation in floating point arithmetic. It is an illustration and is not used in any proof.)
+> 
+> \begin{proof}[Proof of Theorem~\ref{thm:onedim}]
+> For $d=1$ condition (L) holds for every $\eps\ne0$ (Remark~\ref{rem:hopping}). By Proposition~\ref{prop:existdom} we can choose, for almost every $V$ and for every $p$, $p$-dominant modes $s_1,s_2,\dots$ one after the other with $|x_{s_1}|\ge R_0(V,p)$ and $|x_{s_{i+1}}|\ge2|x_{s_i}|$. Theorem~\ref{thm:dominant} gives the solutions.
+> \end{proof}
+> 
+> \subsection{The twist for dominant modes}\label{subsec:twistdom}
+> The potential $V$ is fixed again and has the properties (P1)--(P4). By \eqref{eq:lowercentre}
+> \begin{equation}\label{eq:taulower}
+> \tau_j\ge\psi_j(x_j)^{2p+2}\ge c\,(1+|x_j|)^{-p-1}\qquad\text{for all modes }j .
+> \end{equation}
+> For good modes $\tau_j\ge0.99$. For $p$-dominant modes we have only \eqref{eq:taulower}, so $\tau_j$ may be as small as a power of $1/|x_j|$. The twist in the following lemma is proportional to $\tau_j$, and so it may be weak for modes that are far away. We can afford this for two reasons. First, the error terms in the lemma are exponentially small in $|x_j|$, and $|x_j|\ge R_0$ with a large $R_0$. Secondly, in the measure estimate the mode $j$ takes part only in the steps $\nu$ with $|x_j|\le2L_\nu$, where $L_\nu$ is a multiple of $\log(1/\beta_\nu)$. In these steps $1/\tau_j\le C(1+2L_\nu)^{p+1}$ is at most a power of $\log(1/\beta_\nu)$, whereas the relative measure of the excluded amplitudes is $1/\tau_j$ times a positive \emph{power} of $\beta_\nu$. In the language of Section~\ref{subsec:param} the loss is a slow factor. (For the modes that are constructed in Section~\ref{subsec:existdom} there is no loss at all: they satisfy $\tau_j\ge c_0^{p+1}$ with a constant $c_0>0$.)
+> 
+> \begin{lemma}\label{lem:twistdom}
+> There is $R_0=R_0(V,p)\ge1$ with the following property. Let $S=\{s_1,s_2,\dots\}$ be a set of $p$-dominant modes with $|x_{s_1}|\ge R_0$ and $|x_{s_{i+1}}|\ge2|x_{s_i}|$ for all $i$, let $\eta_s=\delta^2e^{-4a|x_s|}$ for $s\in S$, and let $\delta$ be small. Let $y\in Y$, let $S'\subset S$ be finite, and let $I(y)$ be the sequence with $I_s=y_s$ for $s\in S'$ and $I_n=0$ for all other modes. Let $k\in\Z^{S'}\setminus\{0\}$, let $j\in S'$ be an index with $|k_j|=\max_s|k_s|$, let $n,m\notin S'$ be modes and $s_1,s_2\in\{-1,0,1\}$. Then
+> \begin{equation}\label{eq:twistdom}
+> \sgn(\lambda k_j)\,\frac{\partial}{\partial y_j}\Bigl[\sum_{s\in S'}k_s(\partial_sZ)(I(y))+s_1(\partial_nZ)(I(y))+s_2(\partial_mZ)(I(y))\Bigr]\ge\frac{p|\lambda|}4\,\tau_j\,|k_j|\,\eta_j^{p-1}.
+> \end{equation}
+> \end{lemma}
+> 
+> \begin{proof}
+> In this proof $C$ does not depend on $S$ and $S'$. Let
+> \[
+> X(x)=y_j\psi_j(x)^2,\qquad X'(x)=\sum_{s\in S'\setminus\{j\}}y_s\psi_s(x)^2 .
+> \]
+> 
+> \emph{The leading part.} All terms in \eqref{eq:Z1} have the sign of $\lambda$. The term with $I_j^{p+1}$ gives
+> \begin{equation}\label{eq:dom1}
+> \sgn(\lambda)\,\partial_j^2Z_1(I(y))\ge p|\lambda|\,y_j^{p-1}\tau_j .
+> \end{equation}
+> Let $n\ne j$. The terms of $\partial_n\partial_jZ_1(I(y))$ that contain no $y_s$ with $s\ne j$ come from the term with $I_j^pI_n$ in \eqref{eq:Z1}. There the square of the multinomial coefficient is $(p+1)^2$, and so these terms are together equal to $\lambda p(p+1)y_j^{p-1}T^{(p)}_{nj}$. The other terms contain a factor $y_s$ with $s\ne j$. Since $\binom{p+1}{\bi}^2\le(p+1)!\binom{p+1}{\bi}$, they are together at most
+> \[
+> |\lambda|p(p+1)!\sum_x\psi_n(x)^2\psi_j(x)^2\bigl[(X+X')^{p-1}-X^{p-1}\bigr](x).
+> \]
+> Because of $\sum_n\psi_n(x)^2=1$, this number and also its sum over all $n\ne j$ are at most $|\lambda|p(p+1)!\,\Sigma'$ with $\Sigma'=\sum_x\psi_j(x)^2[(X+X')^{p-1}-X^{p-1}](x)$.
+> 
+> \emph{Claim:} with $g'(x)=\sum_{s\in S\setminus\{j\}}\psi_s(x)^2$ we have
+> \begin{equation}\label{eq:domclaim}
+> \Sigma'\le Ce^{-(\mu/16)|x_j|}\eta_j^{p-1},\qquad\sum_{s\in S\setminus\{j\}}T^{(p)}_{sj}=\sum_x\psi_j(x)^{2p}g'(x)\le Ce^{-(\mu/16)|x_j|}.
+> \end{equation}
+> \emph{Proof of the claim.} By (P3), $\psi_s(x)^2\le C(1+|x_s|)^{2A_0}e^{-\mu|x-x_s|}$. Let first $|x-x_j|\le\frac14|x_j|$. As in the proof of Lemma~\ref{lem:twist}, $|x-x_s|\ge\frac14\max(|x_s|,|x_j|)$ for $s\in S\setminus\{j\}$. The numbers $|x_s|$, $s\in S$, are different positive integers, so $g'(x)\le Ce^{-(\mu/8)|x_j|}$. Since $\delta^2=e^{4a|x_j|}\eta_j$ and $4a\le\mu/16$, this gives $X'(x)\le2\delta^2g'(x)\le Ce^{-(\mu/16)|x_j|}\eta_j$, and with $X(x)\le2\eta_j$ we get $[(X+X')^{p-1}-X^{p-1}](x)\le Ce^{-(\mu/16)|x_j|}\eta_j^{p-1}$. As $\sum_x\psi_j(x)^2=1$, these $x$ contribute to the two sums in \eqref{eq:domclaim} at most $Ce^{-(\mu/16)|x_j|}\eta_j^{p-1}$ and $Ce^{-(\mu/8)|x_j|}$. For $|x-x_j|>\frac14|x_j|$ we use $X+X'\le2\delta^2$, $g'(x)\le1$ and
+> \[
+> \sum_{|x-x_j|>|x_j|/4}\psi_j(x)^2\le C(1+|x_j|)^{2A_0+d}e^{-(\mu/4)|x_j|}\le Ce^{-(\mu/8)|x_j|}.
+> \]
+> The contribution of these $x$ to $\Sigma'$ is at most $C\delta^{2(p-1)}e^{-(\mu/8)|x_j|}=Ce^{-(\mu/8-4a(p-1))|x_j|}\eta_j^{p-1}\le Ce^{-(\mu/16)|x_j|}\eta_j^{p-1}$, because $4a(p-1)<\mu/16$, and to the second sum at most $Ce^{-(\mu/8)|x_j|}$. This proves the claim.
+> 
+> By \eqref{eq:taulower}, $e^{-(\mu/16)|x_j|}\le Ce^{-(\mu/32)|x_j|}\tau_j$. So if $R_0$ is large, depending on $V$ and $p$, then $|x_j|\ge R_0$ and \eqref{eq:domclaim} imply
+> \begin{gather}
+> \sum_{s\in S'\setminus\{j\}}|\partial_s\partial_jZ_1(I(y))|\le\frac{p|\lambda|}{32}\,\tau_j\eta_j^{p-1},\label{eq:dom2}\\
+> |\partial_n\partial_jZ_1(I(y))|\le|\lambda|p(p+1)\,y_j^{p-1}T^{(p)}_{nj}+\frac{p|\lambda|}{32}\,\tau_j\eta_j^{p-1}\qquad\text{for all }n\ne j.\label{eq:dom3}
+> \end{gather}
+> 
+> \emph{The terms $Z_i$ with $i\ge2$.} The sequence $I(y)$ satisfies the hypothesis of Lemma~\ref{lem:Z} with $a'=a$ and $h=2\delta^2$. Since $ip-1\ge(p-1)+p$ for $i\ge2$, (Z4) and \eqref{eq:taulower} give
+> \[
+> \sum_n|\partial_n\partial_jZ_i(I(y))|\le C(1+|x_j|)^A(2\eta_j)^{ip-1}\le C\delta^{2p}(1+|x_j|)^Ae^{-4ap|x_j|}\eta_j^{p-1}\le C\delta^{2p}\tau_j\eta_j^{p-1}.
+> \]
+> So for small $\delta$ all $i\ge2$ together contribute to this sum at most $\frac{p|\lambda|}{32}\tau_j\eta_j^{p-1}$.
+> 
+> \emph{Conclusion.} The derivative in \eqref{eq:twistdom} is $k_j\partial_j^2Z+\sum_{s\ne j}k_s\partial_j\partial_sZ+s_1\partial_j\partial_nZ+s_2\partial_j\partial_mZ$, where $|k_s|\le|k_j|$, $|k_j|\ge1$ and $n,m\ne j$. By \eqref{eq:dominant}, $2p(p+1)\max(T^{(p)}_{nj},T^{(p)}_{mj})\le\frac p2\tau_j$. So by \eqref{eq:dom1}, \eqref{eq:dom2} and \eqref{eq:dom3} the product of the derivative with $\sgn(\lambda k_j)$ is at least
+> \[
+> p|\lambda|\tau_j\Bigl[|k_j|y_j^{p-1}-\tfrac12y_j^{p-1}-\tfrac1{32}|k_j|\eta_j^{p-1}-\tfrac2{32}\eta_j^{p-1}-\tfrac3{32}|k_j|\eta_j^{p-1}\Bigr]\ge p|\lambda|\tau_j|k_j|\eta_j^{p-1}\bigl(\tfrac12-\tfrac6{32}\bigr).
+> \]
+> The last term in the bracket comes from the $Z_i$ with $i\ge2$: they contribute at most $(|k_j|+2)\frac{p|\lambda|}{32}\tau_j\eta_j^{p-1}$.
+> \end{proof}
+> 
+> \emph{The constant in \eqref{eq:dominant}.} The proof shows what is needed. The number $4(p+1)$ can be replaced by any number $K>2(p+1)$, if the other constants are adapted: then the two terms with $n$ and $m$ cost at most the part $2(p+1)/K<1$ of the leading term. For $K<2(p+1)$ the argument fails. Indeed, for $|k_j|=1$, $n=m$ and $s_1=s_2=-k_j$ the leading part of the left side of \eqref{eq:twistdom} is $p|\lambda|y_j^{p-1}\bigl(\tau_j-2(p+1)T^{(p)}_{nj}\bigr)$, and this is negative if $2(p+1)T^{(p)}_{nj}>\tau_j$. (In the samples of Section~\ref{subsec:dominant} the condition $4T^{(1)}_{nj}<\tau_j$ for all $n\ne j$, which belongs to $p=1$, holds for about $6\,\%$ of the modes if $\eps=0.25$, and for about $2\,\%$ if $\eps=1$.)
+> 
+> \begin{proof}[Proof of Theorem~\ref{thm:dominant}]
+> We repeat the proof of Theorem~\ref{thm:main} in case (I), with the number $R_0$ of Lemma~\ref{lem:twistdom}. In Sections~\ref{sec:coord}--\ref{sec:limit} the modes in $S$ enter through their centres and through $\eta_s$, and the assumption that they are good enters only through Lemma~\ref{lem:twist}, of which only \eqref{eq:twist2} is used, once, in the proof of Lemma~\ref{lem:measure}. There $n,m\in\cA'_\nu$, so $n,m\notin S$, and we can use \eqref{eq:twistdom} instead. The proof of Lemma~\ref{lem:measure} changes as follows.
+> 
+> The increment of the first part of $\cL_i$, multiplied by $\sgn(\lambda k_j)$, is now at least $\frac{p|\lambda|}4\tau_j|k_j|\eta_j^{p-1}t$. The norm of the increment of the second part is at most $|k_j|\beta_{\nu(j)}^{1/4-15\iota}t/\eta_j$, as before. Since $j\in S_{\nu(j)}$, we have $|x_j|\le2L_{\nu(j)}$. So by \eqref{eq:weights} and \eqref{eq:taulower}
+> \[
+> \tau_j\eta_j^p\ge c\,(1+2L_{\nu(j)})^{-p-1}\beta_{\nu(j)}^{6\iota}.
+> \]
+> The factor $(1+2L_\nu)^{p+1}$ is slow, and $\frac14-15\iota>6\iota$. So for small $\delta$ the increment of the second part is at most $\frac{p|\lambda|}8\tau_j|k_j|\eta_j^{p-1}t$, and by Weyl's inequality the $l$-th eigenvalue of $\sgn(\lambda k_j)\cL_i$ increases from $y$ to $y'$ at least by $\frac{p|\lambda|}8\tau_j\eta_j^{p-1}t$. The normalized measure of the set of the $y_j$ for which this eigenvalue is in $(-\alpha_\nu,\alpha_\nu)$ is therefore at most
+> \[
+> \frac{16\,\alpha_\nu}{p|\lambda|\tau_j\eta_j^p}\le C(1+2L_\nu)^{p+1}\beta_\nu^{2\iota},
+> \]
+> because $j\in S_\nu$. So here, and in the bound for the increment of the second part, the smallness of $\tau_j$ costs only a slow factor, which is absorbed by a power of $\beta_\nu$ or $\beta_{\nu(j)}$. The rest of the proof of Lemma~\ref{lem:measure} is unchanged, and so are all other parts of the proof of Theorem~\ref{thm:main}.
+> \end{proof}
+> 
+> \subsection{Dominant modes exist}\label{subsec:existdom}
+> Let $d=1$, and let the $V_x$ be independent and identically distributed with a density that is bounded by $\rho_\infty$ and supported in $[-W,W]$. The main step in the proof of Proposition~\ref{prop:existdom} is the following lemma.
+> 
+> \begin{lemma}\label{lem:existdom}
+> Let $\eps\ne0$. There is $c_0>0$ such that for every $p\ge1$ there is an event of positive probability on which $H$ has a $p$-dominant mode $n$ with $\psi_n(0)^2\ge c_0$.
+> \end{lemma}
+> 
+> The idea is simple. Let $V_0$ be close to one point of the support of the law, and let $V_x$ be close to another one for $1\le|x|\le N$. Then $H$ is near $0$ close to an operator that has exactly one bound state. The corresponding eigenfunction of $H$ dominates all others near $0$, unless it is in resonance with a state outside $[-N,N]$. We show with the Lyapunov exponent and with spectral averaging in $V_0$ that such resonances are improbable. (There is a second proof, which was found independently and needs neither the bound \eqref{eq:L} nor spectral averaging: for most energies $E$ near the energy of the bound state the solutions that decay at $+\infty$ and at $-\infty$ are glued at the site $0$, this gives an eigenfunction for exactly one value $V_0=v(E)$, and $v$ is bi-Lipschitz on the set of these energies.)
+> 
+> \begin{proof}
+> The unitary map $u(x)\mapsto(-1)^xu(x)$ changes $\eps$ into $-\eps$ and does not change the squares of the eigenfunctions. So let $\eps>0$. The notation of this proof is not used elsewhere.
+> 
+> \emph{Order of the choices.} The proof has four parameters: a radius $R$, a small number $\vartheta$ for the weak convergence in Step~2, the width $\eta$ of the windows for the values of $V$ near $0$, and the length $N$. They are chosen in this order: first $R$, then $\vartheta$ depending on $R$, then $\eta$ depending on $R$ and $\vartheta$, and $N$ at the end, depending on all of them; see \eqref{eq:choices}. The number $q<1$ in Step~4 and the constants $C_\eta$ below depend on $\eta$, but not on $N$. For this reason $\eta$ has to be fixed before $N$ tends to infinity.
+> 
+> \emph{Notation.} Let $v_0<v_1$ be two points in the support of the law of $V_0$, and $h=v_1-v_0$. Almost surely $H$ has pure point spectrum with simple eigenvalues, and we consider only such $V$. Let $\mu_x=\sum_n\psi_n(x)^2\delta_{E_n}$ be the spectral measure of $H$ for $\delta_x$.
+> 
+> \emph{Step 1: the limit operator.} Let $H_*=\eps\Delta+v_0+h\bra\cdot,\delta_0\ket\delta_0$. Let $\chi>0$ be the number with $2\eps\sinh\chi=h$, and let $c_*=\tanh\chi$ and $\varphi(x)=c_*^{1/2}e^{-\chi|x|}$. Then $\norm\varphi=1$ and $H_*\varphi=E_*\varphi$ with $E_*=v_0+2\eps\cosh\chi>v_0+2\eps$. There is no other eigenvalue: let $H_*u=Eu$ with $0\ne u\in\ell^2(\Z)$. For $x\neq0$ the equation $\eps(u(x+1)+u(x-1))=(E-v_0)u(x)$ has solutions in $\ell^2$ near $\pm\infty$ only if $|E-v_0|>2\eps$, and then $u(x)=u(0)z^{|x|}$ with $|z|<1$, $\eps(z+z^{-1})=E-v_0$ and $u(0)\ne0$. The equation at $x=0$ is $2\eps z+h=\eps(z+z^{-1})$. So $\eps(z^{-1}-z)=h>0$, which gives $z=e^{-\chi}$. Hence the spectrum of $H_*$ on the orthogonal complement of $\varphi$ is $[v_0-2\eps,v_0+2\eps]$, and the only atom of the spectral measure $\mu^*_x$ of $H_*$ for $\delta_x$ is $E_*$, with mass $\varphi(x)^2$. We fix $\sigma$ with $0<2\sigma<E_*-v_0-2\eps$ and put $\mathcal I=[E_*-\sigma,E_*+\sigma]$. The distance of $\mathcal I$ from $[v_0-2\eps,v_0+2\eps]$ is larger than $\sigma$.
+> 
+> \emph{Step 2: local spectral measures.} For $N\ge1$ and $0<\eta<\sigma/2$ let $\Omega_{N,\eta}$ be the event that $|V_0-v_1|<\eta$ and $|V_x-v_0|<\eta$ for $1\le|x|\le N$. It has positive probability. \emph{Claim:} for all $R\ge1$ and $\vartheta>0$ there are $N_1$ and $\eta_1$ such that for $N\ge N_1$, $\eta\le\eta_1$ and $V\in\Omega_{N,\eta}$
+> \begin{equation}\label{eq:locmeas}
+> \mu_0(\mathcal I)\ge c_*-\vartheta,\qquad\mu_x(\mathcal I)\le\varphi(x)^2+\vartheta,\qquad\mu_x(\{E\})\le\vartheta\qquad(|x|\le R,\ E\notin\mathcal I).
+> \end{equation}
+> Otherwise there are $R$, $\vartheta$ and potentials $V^{(i)}\in\Omega_{N_i,\eta_i}$ with $N_i\to\infty$, $\eta_i\to0$, for which, after passing to a subsequence, always the same one of the three inequalities is false for the same $x$. The operators $H^{(i)}$ are uniformly bounded and converge strongly to $H_*$, so the measures $\mu_x^{(i)}$ converge weakly to $\mu_x^*$. Hence $\liminf\mu_0^{(i)}(\mathcal I)\ge\mu_0^*(\operatorname{int}\mathcal I)=\varphi(0)^2=c_*$ and $\limsup\mu_x^{(i)}(\mathcal I)\le\mu^*_x(\mathcal I)=\varphi(x)^2$. So the third inequality is false: $\mu_x^{(i)}(\{E_i\})>\vartheta$ with $E_i\notin\mathcal I$, and we may assume $E_i\to E'$. Then $\mu^*_x([E'-\varrho,E'+\varrho])\ge\vartheta$ for all $\varrho>0$, so $E'$ is an atom of $\mu_x^*$, but $E'\ne E_*$. This contradiction proves the claim.
+> 
+> \emph{Step 3: the half-lines.} Let $E\in\R$. For $u$ on $\{N,N+1,\dots\}$ consider
+> \begin{equation}\label{eq:halfline}
+> \eps u(x+1)+\eps u(x-1)+V_xu(x)=Eu(x)\qquad(x\ge N+1).
+> \end{equation}
+> The Lyapunov exponent is positive for every $E\in\R$, by F\"urstenberg's theorem \cite[Theorem~2.17]{Dam11}. So by the theorem of Oseledec and Ruelle \cite[Theorem~2.8]{Dam11}, for fixed $E$ almost surely \eqref{eq:halfline} has an exponentially decaying solution $u\ne0$. All solutions in $\ell^2$ are multiples of $u$, because the Wronskian of two such solutions is constant and tends to $0$. The restriction of $u$ to $\{N+1,N+2,\dots\}$ is determined up to a factor by the $V_x$ with $x\ge N+2$. If $u(N+1)=0$, then $u(N)=-u(N+2)\ne0$. If $u(N+1)\ne0$ and $u(N)=0$, then $V_{N+1}=E-\eps u(N+2)/u(N+1)$, which has probability $0$. So almost surely $u(N)\ne0$, and in the same way $u(N+1)\neq0$. Let
+> \[
+> m_+=\frac{u(N+1)}{u(N)},\qquad M_+=\sum_{x>N}\frac{u(x)^2}{u(N)^2}<\infty .
+> \]
+> The law of $M_+$ does not depend on $N$. (For fixed $N$ these are measurable functions of $E$ and $V$ on a measurable set: let $f_L(E,V)$ be the minimum of $\sum_{x=N}^Lu(x)^2$ over the solutions of \eqref{eq:halfline} with $u(N)^2+u(N+1)^2=1$. It is continuous in $(E,V)$. There is a solution in $\ell^2$ if and only if $\sup_Lf_L<\infty$, and then it is, up to signs, the limit of the minimizers.) In the same way we define $m_-$ and $M_-$ for the half-line $\{\dots,-N-1,-N\}$.
+> 
+> \emph{Step 4: the interval $\{1,\dots,N\}$.} Let $E\in\mathcal I$, $V\in\Omega_{N,\eta}$, and let $H_N$ be the restriction of $H$ to $\ell^2(\{1,\dots,N\})$. For $1\le x\le N$ we have $E-V_x\ge D:=E_*-\sigma-v_0-\eta>2\eps$. Let $q=2\eps/D<1$. This number depends on $\eta$, but not on $N$; from now on $\eta$ is fixed, and only $N$ varies. By the Neumann series for $(E-H_N)^{-1}$, in which all terms have nonnegative matrix elements,
+> \begin{equation}\label{eq:insideG}
+> 0<\eps(E-H_N)^{-1}(x,y)\le\frac\eps D\sum_{i\ge|x-y|}q^i=\frac{q^{|x-y|+1}}{2(1-q)} .
+> \end{equation}
+> Let $\psi\in\ell^2(\Z)$ be a real solution of $H\psi=E\psi$, and suppose that $u$, $m_+$ and $M_+$ exist for this $E$ and that $u(N)\ne0$. On $\{N,N+1,\dots\}$ $\psi$ is a multiple of $u$. The equation $(E-H_N)\psi=\eps\psi(0)\delta_1+\eps\psi(N+1)\delta_N$ on $\{1,\dots,N\}$ gives
+> \begin{equation}\label{eq:match}
+> (1-c_Nm_+)\,\psi(N)=a_N\,\psi(0),\qquad\sum_{x>N}\psi(x)^2=M_+\,\psi(N)^2
+> \end{equation}
+> with $a_N=\eps(E-H_N)^{-1}(N,1)\in\bigl(0,\frac{q^N}{2(1-q)}\bigr]$ and $c_N=\eps(E-H_N)^{-1}(N,N)\in\bigl(0,\frac q{2(1-q)}\bigr]$. These two numbers depend only on $E$ and $V_1,\dots,V_N$.
+> 
+> \emph{Step 5: bad energies are rare.} Let $\mathcal B_+$ be the set of all $E\in\mathcal I$ for which $u$, $m_+$, $M_+$ do not exist or $u(N)=0$ or
+> \[
+> |1-c_Nm_+|<q^{N/4}\qquad\text{or}\qquad M_+>q^{-N/4}.
+> \]
+> Let $\mathcal B_-$ be the corresponding set for the other side, and $\mathcal B=\mathcal B_+\cup\mathcal B_-$. This set does not depend on $V_0$. Fix $E\in\mathcal I$, $\eta$, and values of $V_x$, $1\le|x|\le N$, with $|V_x-v_0|<\eta$. The other $V_x$ are independent of these values. $\PP(M_+>q^{-N/4})$ tends to $0$ for $N\to\infty$, because the law of $M_+$ does not depend on $N$. Let $\zeta=q^{N/4}\le\frac12$. If $|1-c_Nm_+|<\zeta$, then $1/m_+$ is in an interval of the length $2c_N\zeta/(1-\zeta^2)\le3c_N\zeta$. By \eqref{eq:halfline} with $x=N+1$
+> \[
+> \frac1{m_+}=\frac{E-V_{N+1}}\eps-\frac{u(N+2)}{u(N+1)},
+> \]
+> and the last quotient does not depend on $V_{N+1}$. So the conditional probability of $|1-c_Nm_+|<\zeta$ is at most $3\eps\rho_\infty c_N\zeta\le Cq^{N/4}$. Hence $\PP(E\in\mathcal B\,|\,V_x,1\le|x|\le N)$ is bounded by a number $\pi_N(E)\le1$ that does not depend on these $V_x$ and tends to $0$ for every $E\in\mathcal I$. With $|\mathcal B|$ for the Lebesgue measure we get
+> \begin{equation}\label{eq:badset}
+> \E\bigl(|\mathcal B|\,\big|\,V_x,1\le|x|\le N\bigr)\le\int_{\mathcal I}\pi_N(E)\,dE\to0\qquad(N\to\infty,\ \eta\text{ fixed}),
+> \end{equation}
+> uniformly for $|V_x-v_0|<\eta$, $1\le|x|\le N$.
+> 
+> \emph{Step 6: spectral averaging in $V_0$.} By \eqref{eq:avg} the conditional expectation of $\mu_0(\mathcal B)\mathbf 1_{|V_0-v_1|<\eta}$, given all $V_x$ with $x\ne0$, is at most $\rho_\infty|\mathcal B|$. So by \eqref{eq:badset}
+> \[
+> \E\bigl(\mu_0(\mathcal B)\,\big|\,\Omega_{N,\eta}\bigr)\le\frac{\rho_\infty}{\PP(|V_0-v_1|<\eta)}\int_{\mathcal I}\pi_N(E)\,dE\to0\qquad(N\to\infty,\ \eta\text{ fixed}).
+> \]
+> Hence for large $N$ the conditional probability of $\mu_0(\mathcal B)<c_*/4$, given $\Omega_{N,\eta}$, is at least $\frac12$.
+> 
+> \emph{Step 7: an eigenfunction close to $\varphi$.} Let $R\ge1$ and $0<\vartheta\le c_*/4$ be given, let $\eta\le\eta_1$ be fixed, and let $N\ge N_1$ be large, with the numbers $\eta_1$ and $N_1$ from Step~2, which depend only on $R$ and $\vartheta$. Let $V\in\Omega_{N,\eta}$ and $\mu_0(\mathcal B)<c_*/4$; this happens with positive probability. By \eqref{eq:locmeas} $\mu_0(\mathcal I\setminus\mathcal B)\ge c_*-\vartheta-c_*/4>0$, so there is a mode $s$ with $E_s\in\mathcal I\setminus\mathcal B$ and $\psi_s(0)\neq0$. By \eqref{eq:match} and the definition of $\mathcal B$
+> \[
+> |\psi_s(N)|\le q^{-N/4}a_N\le C_\eta q^{3N/4},\qquad\sum_{x>N}\psi_s(x)^2\le q^{-N/4}\psi_s(N)^2\le C_\eta q^{5N/4},
+> \]
+> and the same is true on the other side. Here $C_\eta$ depends on $\eta$, but not on $N$. Let $\psi'$ be equal to $\psi_s$ on $[-N,N]$ and $0$ elsewhere. Then $\norm{\psi_s-\psi'}\le C_\eta q^{N/2}$. The function $(H_*-E_s)\psi'$ is the sum of $(H_*-H)\psi'$, whose norm is at most $\eta$, and of $(H-E_s)\psi'$, which is supported in $\{\pm N,\pm(N+1)\}$ and has a norm of at most $C_\eta q^{N/2}$. The distance of $E_s$ from the spectrum of $H_*$ on the orthogonal complement of $\varphi$ is at least $\sigma$. So the component of $\psi'$ orthogonal to $\varphi$ has a norm of at most $(\eta+C_\eta q^{N/2})/\sigma$. As $\norm{\psi_s}=1$, we get for the right choice of the sign of $\psi_s$
+> \begin{equation}\label{eq:close}
+> \norm{\psi_s-\varphi}\le\vartheta':=\frac{2\eta}\sigma+C_\eta q^{N/2}.
+> \end{equation}
+> 
+> \emph{Step 8: conclusion.} By \eqref{eq:close}, $|\psi_s(x)^2-\varphi(x)^2|\le2\vartheta'$ for all $x$. Let $n\ne s$ and $|x|\le R$. If $E_n\notin\mathcal I$, then $\psi_n(x)^2\le\vartheta$ by \eqref{eq:locmeas}. If $E_n\in\mathcal I$, then $\psi_n(x)^2\le\mu_x(\mathcal I)-\psi_s(x)^2\le\vartheta+2\vartheta'$. We use this for $|x|\le R$ and $\psi_n(x)^2\le1$ for $|x|>R$, and get for all $n\neq s$
+> \[
+> T^{(p)}_{ns}\le\vartheta+2\vartheta'+\sum_{|x|>R}\psi_s(x)^2\le\vartheta+2\vartheta'+2\vartheta'^2+2\sum_{|x|>R}\varphi(x)^2,\qquad\tau_s\ge\psi_s(0)^{2p+2}\ge(c_*-2\vartheta')^{p+1}.
+> \]
+> Let $t_p=(c_*/2)^{p+1}/(4(p+1))$, so $t_p\le c_*/2$. We choose, in this order,
+> \begin{equation}\label{eq:choices}
+> \begin{aligned}
+> &\text{the radius }R\text{ with }2\textstyle\sum_{|x|>R}\varphi(x)^2\le\tfrac14t_p;\\
+> &\text{the number }\vartheta=\min\bigl(\tfrac14c_*,\tfrac14t_p\bigr);\\
+> &\text{the width }\eta<\tfrac12\sigma\text{ with }\eta\le\eta_1(R,\vartheta)\text{ and }2\eta/\sigma\le\tfrac1{16}t_p;\\
+> &\text{the length }N\ge N_1(R,\vartheta)\text{ with }C_\eta q^{N/2}\le\tfrac1{16}t_p\text{ and }q^{N/4}\le\tfrac12\text{, so large that the last}\\
+> &\qquad\text{statement of Step 6 holds.}
+> \end{aligned}
+> \end{equation}
+> Then $\vartheta'\le\frac18t_p$, and the sum of the four terms in the bound for $T^{(p)}_{ns}$ is at most $t_p$. Since $2\vartheta'\le c_*/2$, we get $\tau_s\ge(c_*/2)^{p+1}=4(p+1)t_p\ge4(p+1)T^{(p)}_{ns}$ for all $n\neq s$. So $s$ is $p$-dominant, and $\psi_s(0)^2\ge c_*-2\vartheta'\ge c_*/2=:c_0$.
+> \end{proof}
+> 
+> \begin{proof}[Proof of Proposition~\ref{prop:existdom}]
+> Fix $p$, and let $\eta$ and $N$ be as in \eqref{eq:choices}. Let $G_0$ be the event that $V\in\Omega_{N,\eta}$ and $\mu_0(\mathcal B)<c_*/4$. It is measurable: by Step~3 the condition $E\in\mathcal B$ is jointly measurable in $(E,V)$, and $V\mapsto\mu_0$ is weakly continuous. By Step~6 it has positive probability, and by Steps~7 and~8 almost surely on $G_0$ there is a $p$-dominant mode $n$ with $\psi_n(0)^2\ge c_0$. Let $G$ be the set of all $x\in\Z$ for which the translate of $G_0$ by $x$ occurs. By the ergodic theorem $G$ has almost surely a positive density, and almost surely for every $x\in G$ there is a $p$-dominant mode $n$ with $\psi_n(x)^2\ge c_0$. Let $x\in G$, $|x|\le R$, and let $n$ be such a mode. By (P3), $c_0^{1/2}\le|\psi_n(x)|\le C(1+|x_n|)^{A_0}e^{-(\mu/2)|x-x_n|}$. So $|x-x_n|\le C\log(2+|x_n|)$, and therefore $|x-x_n|\le C\log(2+R)$. As $\sum_x\psi_n(x)^2=1$, every mode $n$ belongs in this way to at most $1/c_0$ sites $x$. As $\psi_n(x_n)^2\ge\psi_n(x)^2\ge c_0$ and $\sum_n\psi_n(y)^2=1$ for all $y$, at most $1/c_0$ of these modes have the same centre $y$. So at least $c_0^2\,\#(G\cap[-R,R])$ sites in $[-R-C\log(2+R),R+C\log(2+R)]$ are centres of $p$-dominant modes. This proves that the lower density of the set of these centres is positive.
+> \end{proof}
+> 
+928c1140,1143
+< \emph{Theorem~A} is quoted from \cite{CP1}. Its proof was audited, but there is no independent proof of it, and none is planned. So Theorem~\ref{thm:main} and Corollary~\ref{cor:main} depend on a theorem that has passed only one of the two kinds of checks.
+---
+> % GATE: Section 10: audit final (VALID WITH MINOR FIXES), two independent proofs of both steps. Open: referee report on the printed text.
+> \emph{Section~\ref{sec:onedim}} was added later. The proof of Theorem~\ref{thm:onedim} has two steps, Theorem~\ref{thm:dominant} (tori over dominant modes) and Proposition~\ref{prop:existdom} (dominant modes exist). Both steps passed an audit by one agent, who found no gap; the corrections are included here. The two agents that had written the independent proofs of Theorem~\ref{thm:main} also proved both steps. They saw only the statements, and this time neither of them received a hint. For Theorem~\ref{thm:dominant} each of them repeated its own proof of case (I) with a new twist estimate. Their proofs of Proposition~\ref{prop:existdom} differ from each other and from ours. One of them is described in Section~\ref{subsec:existdom}. The other one uses spectral averaging in $V_0$, as ours does, but it obtains the dominance over the other modes by compactness from their orthogonality to the constructed mode. We read both proofs and found no error.
+> 
+> \emph{Theorem~A} is quoted from \cite{CP1}. Its proof was audited twice, but there is no independent proof of it, and none is planned. Theorem~\ref{thm:main}, the parts (ii) and (iii) of Corollary~\ref{cor:main}, and Theorems~\ref{thm:onedim} and~\ref{thm:dominant} rest on it. So all these results depend on a theorem that has passed only one of the two kinds of checks. If it were wrong, the existence of almost-periodic solutions for small $|\eps|$ would still follow from \cite{CP2}, but Theorem~\ref{thm:onedim} would have no proof for the other values of $\eps$.
+930c1145
+< In Section~\ref{subsec:four} the derivation of (P2) and (P3) from (L) is new in the present version; the exponents of $1+|x|$ and $1+|x_n|$ were larger before. No other agent has checked this short derivation. The paper is unrefereed, and no human has checked the proofs.
+---
+> The short derivation of (P2) and (P3) from (L) in Section~\ref{subsec:four} was checked in the audit of Section~\ref{sec:onedim}. The paper is unrefereed, and no human has checked the proofs.
+977c1192
+< \bibitem[LW24]{LW24} W.~Liu and W.-M.~Wang, \emph{Nonlinear Anderson localized states at arbitrary disorder}, Comm. Math. Phys. \textbf{405} (2024), no.~11, Paper No.~272; arXiv:2201.00173.
+---
+> \bibitem[LW24]{LW24} W.~Liu and W.-M.~Wang, \emph{Nonlinear Anderson localized states at arbitrary disorder}, Comm. Math. Phys. \textbf{405} (2024), no.~11, Paper No.~272. We quote the published version, which we read in the form at \url{https://par.nsf.gov/servlets/purl/10580475}; it contains more than arXiv:2201.00173.

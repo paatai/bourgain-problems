@@ -1,0 +1,243 @@
+paper       bf9d1e5124c5416f6cd618605ad7676c27f04a588fe1894734fbc2d14bbddd08 
+SHEET-TEXT  81a7425db5c4379642a48e97f1ebd4fbb00a5ec8d8cf6709b0c69e21c840b351 
+pdf         b4027c8249fedefad68b2c5938563a0ccb622fedba3df02699607de3d195d1ff
+
+fixes in the live files
+  F13       recommended  new wording 1x, old wording left 0x   Section 1.7, end of "Profiles of eigenfunctions"
+  F14       recommended  new wording 0x, old wording left 0x   Section 1.7, "Small divisors", after the sentence on two particles
+  F13, F14  recommended  new wording 1x, old wording left 0x   Section 1.7, "New"
+  F13, F14  recommended  new wording 0x, old wording left 1x   bibliography, before [CLZZ26]
+  F14       recommended  new wording 1x, old wording left 0x   bibliography, before [LW24]
+  F15       optional     new wording 1x, old wording left 0x   Section 1.1, paragraph after the quotation
+  S5        required     new wording 0x, old wording left 0x   (a), last sentence of "Credit and what was known"
+  S6        recommended  new wording 0x, old wording left 1x   (b), first new item, at its end
+  sentence on the common model: 1x in the paper, 0x in SHEET-TEXT.md
+
+#### paper: lines that differ from old version + fixes
+
+-- live line 129
+
+== paper: differences from the expected text (- expected, + live)
+  [1] line 1: ...'cube of side $\\ell$ that is contained in '
+     - $\Lam$;
+     + $\Lam$. Examples are
+  [2] line 1: ...'in $\\Lam$; all cubes of side at least '
+     - $\ell$
+     + $\ell$,
+  [3] line 1: ...'$\\Lam$; all cubes of side at least $\\ell$ '
+     - are
+     + all
+  [4] line 1: ...'all cubes of side at least $\\ell$ are '
+     - examples.
+     + rings $\{x\in\Z^d:R/2<|x|\le R\}$ with $R\ge2\ell$, and all unions of $\ell$-regular sets. (For a point $x$ of the ring let $|x|=|x_i|$. The $i$-th side of the cube can be chosen in $\{t\in\Z:R/2<|t|\le R\}$, and the other sides in $\{t\in\Z:|t|\le R\}$.)
+  4 differences
+
+-- live line 211
+
+== paper: differences from the expected text (- expected, + live)
+  [1] line 1: ...' $s$, and we do not control this dependence.'
+     - 
+     + They do not depend on the set $\Lam$, which need not be connected; for example, they are the same for all rings $\{R/2<|x|\le R\}$ with $R\ge2L_0$.
+  1 differences
+
+-- live line 318
+
+== paper: differences from the expected text (- expected, + live)
+  [1] line 1: ...'concerns the numbers $E_1+E_2-E_3-E_4$ for eigenvalues $E_j$ of '
+     - $H_{\Lam_j}$
+     + $H_{\Lam_j}$,
+  [2] line 1: ...'the numbers $E_1+E_2-E_3-E_4$ for eigenvalues $E_j$ of $H_{\\Lam_j}$ '
+     - in
+     + if one of the
+  [3] line 1: ...'for eigenvalues $E_j$ of $H_{\\Lam_j}$ in boxes $\\Lam_j$ '
+     - 
+     + is far from both boxes with the other sign. They write in \cite[Section~2]{CS09}
+  [4] line 1: ...' eigenvalues $E_j$ of $H_{\\Lam_j}$ in boxes $\\Lam_j$ that'
+     - 
+     + the proof works for $n$ particles too, that is, for the numbers $E_1+\dots+E_n-E_{n+1}-\dots-E_{2n}$, if the two groups of boxes
+  [5] line 1: ...'$E_j$ of $H_{\\Lam_j}$ in boxes $\\Lam_j$ that are '
+     - not
+     + ``separable'' \cite[Definition~1.2]{CS09}. An explicit bound for them is proved by Klein and Nguyen \cite[Corollary~2.4]{KN13}, if one of the $2n$ boxes is disjoint from all the $n$ boxes of the other group, and by Chulaevsky \cite[Theorem~1]{Ch12}, for Gaussian and some other laws, if no permutation brings the centres of the two groups of boxes close to each other. Tuples of eigenvalues whose centres are
+  [6] line 1: ...'$\\Lam_j$ that are not all close to each '
+     - other.
+     + other are not covered there.
+  6 differences
+
+-- live line 343
+
+== paper: differences from the expected text (- expected, + live)
+  [1] line 1: ...'which are described in Section~\\ref{subsec:question}, treat such solutions; '
+     - 
+     + of these two
+  [2] line 1: ...'are described in Section~\\ref{subsec:question}, treat such solutions; only '
+     - the second one
+     + \cite{CP2}
+  2 differences
+
+-- live line 1192
+
+== paper: differences from the expected text (- expected, + live)
+  [1] line 1: ...' these remarks it is not an independent check.'
+     - 
+     + Several of these agents use the same AI model, so common errors are possible.
+  1 differences
+
+-- live line 1222
+
+== paper: differences from the expected text (- expected, + live)
+  [1] line 1: ...''
+     - 
+     + \bibitem[Ch12]{Ch12} V.~Chulaevsky, \emph{On resonances in disordered multi-particle systems}, C. R. Math. Acad. Sci. Paris \textbf{350} (2012), no.~1--2, 81--85; longer version, with another title: arXiv:1005.3387v4.
+
+\bibitem[Ch22]{Ch22} V.~Chulaevsky, \emph{Non-local Minami-type estimates for a class of quasi-periodic media}, arXiv:2211.14535, 2022. Preprint, not refereed.
+  1 differences
+
+-- live line 1233
+
+== paper: differences from the expected text (- expected, + live)
+  [1] line 1: ...''
+     - 
+     + \bibitem[CS09]{CS09} V.~Chulaevsky and Y.~Suhov, \emph{Multi-particle Anderson localisation: induction on the number of particles}, Math. Phys. Anal. Geom. \textbf{12} (2009), no.~2, 117--139; arXiv:0811.2530.
+  1 differences
+
+#### SHEET-TEXT.md: lines that differ from old version + fixes
+
+-- live line 1
+
+== SHEET-TEXT.md: differences from the expected text (- expected, + live)
+  [1] line 1: ...'# SHEET-TEXT: P218 (22 December 2026, version of '
+     - 15:57
+     + 16:43
+  [2] line 1: ...'P218 (22 December 2026, version of 15:57 UTC, '
+     - after
+     + with the fixes S1 to S6 of
+  [3] line 1: ...'2026, version of 15:57 UTC, after the referee '
+     - report
+     + and
+  [4] line 1: ...'version of 15:57 UTC, after the referee report '
+     - and
+     + the correction of
+  4 differences
+
+-- live line 3
+
+== SHEET-TEXT.md: differences from the expected text (- expected, + live)
+  [1] line 1: ...'and 10 of AUDIT3.md. The fixes S1 to '
+     - S4
+     + S6
+  [2] line 1: ...' AUDIT3.md. The fixes S1 to S4 of AUDIT-PAPER-EIGENVALUES.md'
+     - 
+     + (state of 16:31 UTC)
+  [3] line 1: ...'to S4 of AUDIT-PAPER-EIGENVALUES.md are entered word for '
+     - word.
+     + word, with one correction in S5 and one addition in S6, see note 7.
+  3 differences
+
+-- live line 15
+
+== SHEET-TEXT.md: differences from the expected text (- expected, + live)
+  [1] line 1: ...'5. The number of pages '
+     - (35)
+     + (36)
+  [2] line 1: ...'is that of the version of the paper '
+     - after
+     + with
+  [3] line 1: ...'of the version of the paper after the '
+     - referee
+     + referee's
+  [4] line 1: ...'the version of the paper after the referee '
+     - report.
+     + fixes F1 to F15, his suggestion O3, and the remark on rings (Sections 1.3 and 1.5).
+  [5] line 2: ...'the main theorem goes over. The referee has '
+     - not seen
+     + compared
+  [6] line 2: ...'goes over. The referee has not seen the '
+     - new
+     + 
+  [7] line 2: ...'The referee has not seen the new item '
+     - (1).
+     + of 15:57 UTC with the published version and found it right. After that I changed two places in it, so that every sentence with d = 1 also points to the result for every d: "the published version every d, see below" in the parenthesis at the beginning, and "(Theorem 7.1)" at the end, where three sentences became one.
+  [8] line 2: ...'not seen the new item (1). SHEET-TEXT-5-without-D.md, (d), '
+     - has
+     + and the sheet have
+  [9] line 2: ...'new item (1). SHEET-TEXT-5-without-D.md, (d), has the older '
+     - item with one added sentence;
+     + item;
+  [10] line 2: ...' added sentence; the item here can replace it.'
+     - 
+     + 7. **S5 and S6.** S5 changes only the last sentence of "Credit and what was known" in (a). S6 adds (4) and (5) at the end of the first new item in (b). Neither of them touches (1), (2) or (3). I read the cited places in all three papers (Klein and Nguyen, Corollary 2.4; Chulaevsky 2012, Theorem 2.1, and arXiv:1005.3387v4, Theorem 1; Chulaevsky 2022, Theorems 1 and 2). One correction of mine in S5: "for eigenvalues of finite boxes that are not all close to each other" is now "for eigenvalues of finite boxes, if one of the boxes is far from all the boxes with the other sign". This is the exact condition in both cited theorems (for n = 2 it is equivalent to the hypothesis of Chulaevsky and Suhov, for all n it is the hypothesis of Klein and Nguyen with "far from" instead of "disjoint from"). The words "not all close to each other" say too much: boxes near a, b with the sign + and boxes near a, b with the sign -, with a far from b, are not all close to each other, but no theorem covers them. One addition of mine in (4): "where \(\rho\) is the density of the \(V_x\)", because the sheet does not explain the symbol.
+  10 differences
+
+-- live line 51
+
+== SHEET-TEXT.md: differences from the expected text (- expected, + live)
+  [1] line 1: ...'Y.~Krivolapov, A.~Soffer, J. Stat. Phys. 131 (2008) 843--865). '
+     - Apart
+     + For
+  [2] line 1: ...'A.~Soffer, J. Stat. Phys. 131 (2008) 843--865). Apart '
+     - from
+     + independent
+  [3] line 1: ...'J. Stat. Phys. 131 (2008) 843--865). Apart from '
+     - the special tuples of Liu
+     + \(V_x\)
+  [4] line 1: ...' Apart from the special tuples of Liu and'
+     - Wang, and from a bound of V.~Chulaevsky and Y.~Suhov (Comm. Math. Phys. 283 (2008) 479--489, Theorem~2) that covers \(E_1+E_2-E_3-E_4\) for eigenvalues of finite boxes that are not all close to each other, we found no earlier proof of such bounds for
+     + 
+  [5] line 1: ...'linear combinations of three or more eigenvalues with '
+     - \(\sum_jk_j=0\).
+     + \(\sum_jk_j=0\) we found earlier proofs of such bounds only for special tuples of eigenvalues: those of Liu and Wang, and bounds for systems of \(n\) particles, which cover \(E_1+\dots+E_n-E_{n+1}-\dots-E_{2n}\) for eigenvalues of finite boxes, if one of the boxes is far from all the boxes with the other sign (V.~Chulaevsky and Y.~Suhov, Comm. Math. Phys. 283 (2008) 479--489, Theorem~2, for \(n=2\); A.~Klein and S.~T.~Nguyen, J. Stat. Phys. 151 (2013) 938--973, Corollary~2.4, for all \(n\)).
+  5 differences
+
+-- live line 57
+
+== SHEET-TEXT.md: differences from the expected text (- expected, + live)
+  [1] line 1: ...'the non-linear random Schr\\"odinger equation at fixed hopping\'\' '
+     - (35
+     + (36
+  1 differences
+
+-- live line 63
+
+== SHEET-TEXT.md: differences from the expected text (- expected, + live)
+  [1] line 1: ...'(2024), 272 (the arXiv version 2201.00173v1 treats only '
+     - \(d=1\)),
+     + \(d=1\), the published version every \(d\), see below),
+  [2] line 1: ...'2.6 (finite volume). These theorems are stated for '
+     - \(d=1\).
+     + \(d=1\),
+  [3] line 1: ...'(finite volume). These theorems are stated for \\(d=1\\). '
+     - They
+     + but they
+  [4] line 1: ...'theorem there, on quasi-periodic solutions with finitely many '
+     - frequencies.
+     + frequencies,
+  [5] line 1: ...'there, on quasi-periodic solutions with finitely many frequencies. '
+     - By
+     + and by
+  [6] line 1: ...' frequencies. By Section 7 of the published version'
+     - 
+     + (Theorem 7.1)
+  [7] line 1: ...' scales \\(L\\), up to a slowly varying factor).'
+     - 
+     + (4)~Systems of \(n\) particles without interaction: A.~Klein, S.~T.~Nguyen, "The bootstrap multiscale analysis for the multi-particle Anderson model", J. Stat. Phys. 151 (2013), 938--973, arXiv:1212.5638, Corollary 2.4, bound the probability that \(|E_1+\dots+E_n-E_{n+1}-\dots-E_{2n}|\le\eta\) for some eigenvalues \(E_j\) of \(H\) in boxes \(\Lambda_j\) of side at most \(L\) by \(2n\|\rho\|_\infty\eta L^{2nd}\), where \(\rho\) is the density of the \(V_x\), if one of the boxes is disjoint from all the boxes with the other sign. For \(n=2\) see already V.~Chulaevsky, Y.~Suhov, Comm. Math. Phys. 283 (2008), 479--489, arXiv:0708.2056, Theorem 2, and for other positions of the boxes, but only for Gaussian and some other laws, V.~Chulaevsky, C. R. Math. Acad. Sci. Paris 350 (2012), 81--85, arXiv:1005.3387. (5)~V.~Chulaevsky, "Non-local Minami-type estimates for a class of quasi-periodic media", arXiv:2211.14535 (2022, not refereed), Theorem 2: for certain deterministic potentials with countably many random parameters and small \(\varepsilon\), the probability that the eigenvalues with \(N\) given centres lie in given intervals \(I_1,\dots,I_N\) is at most \(C\prod_j|I_j|\), where \(C\) depends on the centres.
+  7 differences
+
+same sections: True | parts that differ from 424d00b2: ['\\subsection{The question}\\label{subsec:question}', '\\subsection{Setting for the quantitative bounds}\\label{subse', '\\subsection{General sets of eigenvalues}\\label{subsec:genera', '\\subsection{What was known}\\label{subsec:known}', '\\subsection{Limits of the results, and open problems}\\label{', '\\section*{Provenance}', '\\begin{thebibliography}{99}']
+theorem, proof and formula environments: 77 / 77, identical: True
+
+compiled: exit code 0, 35 pages, 0 warnings []
+compiled: exit code 0, 36 pages, 0 warnings []
+labels: 121 / 121; missing [], new [], other number []
+quoted by the amplitude paper: thm:infinite = 5 , prop:good = 6
+text of the PDF in papers/ = text of the compiled PDF: True
+bibliography: 41 items, not cited [], undefined []
+comments left in the source: []
+page numbers in SHEET-TEXT.md: ['(5 pages', '(36 pages'] | compiled: 36
+
+title of this paper: \title[Non-resonance of Anderson eigenvalues]{Non-resonance of the eigenvalues of the Anderson model,\\ and long-time localization for the non-linear random\\ Schr\"odinger equation at fixed hopping} 
+p218-almost-periodic-solutions-positive-density.tex 223a17c6
+   title in our bibliography: NOT NAMED; quotes no theorem number; our title there: ['Non-resonance of the eigenvalues of the Anderson model, and long-time localization for the non-linear random Schr\\"odinger equation at fixed hopping']
+p218-almost-periodic-solutions-random-nls.tex a1f51a8a
+   title in our bibliography: ['CP2']; quotes ['Theorem~5(iii) and Proposition~6']; our title there: ['Non-resonance of the eigenvalues of the Anderson model, and long-time localization for the non-linear random Schr\\"odinger equation at fixed hopping']
+p218-almost-periodic-solutions-small-hopping.tex 687fe780
+   title in our bibliography: ['CP1']; quotes no theorem number; our title there: ['Non-resonance of the eigenvalues of the Anderson model, and long-time localization for the non-linear random Schr\\"odinger equation at fixed hopping']

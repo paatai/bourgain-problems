@@ -1,0 +1,81 @@
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. They were checked by other AI agents in December 2026. There were two kinds of checks: an audit, that is, a line-by-line check by an agent whose task is to find errors, and an independent proof by an agent that sees only the statements. Several of these agents use the same AI model, so common errors are possible. The checks were made for earlier versions of the text with the same proofs. The present text was then read as a whole by one of the auditors, who found no gap; this is not a further independent check.
+
+\emph{Theorem~\ref{thm:main} and Lemma~\ref{lem:good}} were audited by two agents. Both went through the whole proof and found no gap. Their corrections concern wording, scope and credit, and they are included here. Two further agents were asked to prove Theorem~\ref{thm:main} for a fixed potential with the properties (P1) to (P4). The statement that they received was slightly weaker: $\gamma_p$ and $a$ were not explicit, and there were no rates for the measure of the excluded amplitudes and for the distance to the solutions of the linear equation. Each of them wrote a complete proof of both cases. One of these two agents had received a hint of one sentence that named the main steps, the other one had received no hint. Both proofs have the same structure as the proof in this paper and differ from it in the details. For example, the remainder of the normal form and the resonant amplitudes are estimated in other ways. We compared the three proofs and found no contradiction; the two independent proofs have not been audited. One of the two agents also proved that good modes exist, and the bound for their density in Lemma~\ref{lem:good} is taken from its proof. That $\delta_0$ and $C$ do not depend on $S$ in case (I) was noticed in the course of the checks.
+
+\emph{Section~\ref{sec:onedim}} was added later. The proof of Theorem~\ref{thm:onedim} has two steps, Theorem~\ref{thm:dominant} (tori over dominant modes) and Proposition~\ref{prop:existdom} (dominant modes exist). Both steps passed an audit by one agent, who found no gap; the corrections are included here. The two agents that had written the independent proofs of Theorem~\ref{thm:main} also proved both steps. They saw only the statements, and this time neither of them received a hint. For Theorem~\ref{thm:dominant} each of them repeated its own proof of case (I) with a new twist estimate. Their proofs of Proposition~\ref{prop:existdom} differ from each other and from ours. One of them is described in Section~\ref{subsec:existdom}. The other one uses spectral averaging in $V_0$, as ours does, but it obtains the dominance over the other modes by compactness from their orthogonality to the constructed mode. We read both proofs and found no error.
+
+\emph{Theorem~A} is quoted from \cite{CP1}. Its proof was audited twice, but there is no independent proof of it in the sense explained above, and none is planned. (The proof of \cite[Theorem~3]{CP1}, which gives the value of $\tau_r$ mentioned after Theorem~A, goes back to an agent that had audited the proof of Theorem~5 there. So it is not an independent check.) Theorem~\ref{thm:main}, the parts (ii) and (iii) of Corollary~\ref{cor:main}, and Theorems~\ref{thm:onedim} and~\ref{thm:dominant} rest on it. So all these results depend on a theorem that has passed only one of the two kinds of checks. If it were wrong, the existence of almost-periodic solutions for small $|\eps|$ would still follow from \cite{CP2}. The proof there was audited twice, and two further agents proved the theorem again; one of them saw only the statement, the other one also a hint of one line. But Theorem~\ref{thm:onedim} would have no proof for the other values of $\eps$.
+
+The short derivation of (P2) and (P3) from (L) in Section~\ref{subsec:four} was checked in the audit of Section~\ref{sec:onedim}. The paper is unrefereed, and no human has checked the proofs.
+
+\begin{thebibliography}{CLZZ26}
+
+\bibitem[AF88]{AF88} C.~Albanese and J.~Fr\"ohlich, \emph{Periodic solutions of some infinite-dimensional Hamiltonian systems associated with non-linear partial difference equations~I}, Comm. Math. Phys. \textbf{116} (1988), no.~3, 475--502.
+
+\bibitem[BGR24]{BGR24} J.~Bernier, B.~Gr\'ebert and T.~Robert, \emph{Infinite dimensional invariant tori for nonlinear Schr\"odinger equations}, arXiv:2412.11845v2, 2025. Preprint, not refereed.
+
+\bibitem[BMP23]{BMP23} L.~Biasco, J.~E.~Massetti and M.~Procesi, \emph{Small amplitude weak almost periodic solutions for the 1d NLS}, Duke Math. J. \textbf{172} (2023), no.~14, 2643--2714; arXiv:2106.00499.
+
+\bibitem[Bo96]{Bo96} J.~Bourgain, \emph{Construction of approximative and almost periodic solutions of perturbed linear Schr\"odinger and wave equations}, Geom. Funct. Anal. \textbf{6} (1996), no.~2, 201--230. We used the preprint IHES/M/95/80; the number of the section is that of the preprint.
+
+\bibitem[Bo06]{Bo06} J.~Bourgain, \emph{Nonlinear Schr\"odinger equation with a random potential}, Illinois J. Math. \textbf{50} (2006), no.~1--4, 183--188.
+
+\bibitem[BoC26]{BoC26} R.~Bottini and L.~Corsi, \emph{Almost-periodic solutions for quasi-integrable Hamiltonian systems on an infinite lattice}, arXiv:2612.20670, 2026. Preprint, not refereed.
+
+\bibitem[BW08]{BW08} J.~Bourgain and W.-M.~Wang, \emph{Quasi-periodic solutions of nonlinear random Schr\"odinger equations}, J. Eur. Math. Soc. (JEMS) \textbf{10} (2008), no.~1, 1--45; arXiv:0805.4632.
+
+\bibitem[CLZZ26]{CLZZ26} H.~Cong, Z.~Liu, Z.~Zhang and J.~Zhao, \emph{The existence of full dimensional KAM tori for infinite dimensional Hamiltonian systems without external parameters}, J. Stat. Phys. \textbf{193} (2026), Paper No.~132.
+
+\bibitem[CP1]{CP1} \emph{Non-resonance of the eigenvalues of the Anderson model, and long-time localization for the non-linear random Schr\"odinger equation at fixed hopping}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+
+\bibitem[CP2]{CP2} \emph{Almost-periodic solutions of the nonlinear random Schr\"odinger equation for small hopping}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+
+\ifwithD
+\bibitem[CP3]{CP3} \emph{Almost-periodic solutions of the nonlinear random Schr\"odinger equation with a positive density of excited modes}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+
+\fi
+\bibitem[CSZ26]{CSZ26} H.~Cong, Y.~Shi and Z.~Zhang, \emph{Localization for random coupled harmonic oscillators on $\mathbb Z^d$}, Lett. Math. Phys. \textbf{116} (2026), no.~2, Paper No.~26; arXiv:2303.01077.
+
+\bibitem[Da11]{Dam11} D.~Damanik, \emph{A short course on one-dimensional random Schr\"odinger operators}, arXiv:1107.1094, 2011.
+
+\bibitem[DHP25]{DHP25} W.~De~Roeck, F.~Huveneers and O.~A.~Pro\'sniak, \emph{Long persistence of localization in a disordered anharmonic chain beyond the atomic limit}, Comm. Math. Phys. \textbf{406} (2025), Paper No.~155; arXiv:2308.11243.
+
+\bibitem[DJY26]{DJY26} Y.~Dong, W.~Jian and X.~Yuan, \emph{Almost-sure quenched KAM tori for nonlinear wave equations with a spatial white-noise potential}, arXiv:2611.26634, 2026. Preprint, not refereed.
+
+\bibitem[FKS12]{FKS12} S.~Fishman, Y.~Krivolapov and A.~Soffer, \emph{The nonlinear Schr\"odinger equation with a random potential: results and puzzles}, Nonlinearity \textbf{25} (2012), no.~4, R53--R72; arXiv:1108.2956.
+
+\bibitem[FLS15]{FLS15} E.~Fontich, R.~de~la~Llave and Y.~Sire, \emph{Construction of invariant whiskered tori by a parameterization method. Part~II: Quasi-periodic and almost periodic breathers in coupled map lattices}, J. Differential Equations \textbf{259} (2015), no.~6, 2180--2279; arXiv:1406.1091.
+
+\bibitem[FSW86]{FSW86} J.~Fr\"ohlich, T.~Spencer and C.~E.~Wayne, \emph{Localization in disordered, nonlinear dynamical systems}, J. Stat. Phys. \textbf{42} (1986), no.~3--4, 247--274.
+
+\bibitem[GSW23]{GSW23} J.~Geng, Y.~Sun and W.-M.~Wang, \emph{Quasiperiodic solutions to nonlinear random Schr\"odinger equations at fixed potential realizations}, J. Math. Phys. \textbf{64} (2023), no.~3, Paper No.~032701.
+
+\bibitem[GSW26]{GSW26} J.~Geng, Y.~Sun and W.-M.~Wang, \emph{KAM theorem for discrete nonlinear random equations at fixed potential realizations}, Potential Anal. \textbf{65} (2026), no.~1, Paper No.~5.
+
+\bibitem[GYZ14]{GYZ14} J.~Geng, J.~You and Z.~Zhao, \emph{Localization in one-dimensional quasi-periodic nonlinear systems}, Geom. Funct. Anal. \textbf{24} (2014), no.~1, 116--158.
+
+\bibitem[HS26]{HS26} S.~Hu and Y.~Sun, \emph{Localized state for nonlinear disordered Stark model}, arXiv:2603.09243, 2026. Preprint, not refereed.
+
+\bibitem[JKA10]{JKA10} M.~Johansson, G.~Kopidakis and S.~Aubry, \emph{KAM tori in 1D random discrete nonlinear Schr\"odinger model?}, Europhys. Lett. EPL \textbf{91} (2010), 50001; arXiv:1007.1912.
+
+\bibitem[LW24]{LW24} W.~Liu and W.-M.~Wang, \emph{Nonlinear Anderson localized states at arbitrary disorder}, Comm. Math. Phys. \textbf{405} (2024), no.~11, Paper No.~272. We quote the published version, which we read in the form at \url{https://par.nsf.gov/servlets/purl/10580475}; it contains more than arXiv:2201.00173.
+
+\bibitem[NNS13]{NNS13} S.~Naboko, R.~Nichols and G.~Stolz, \emph{Simplicity of eigenvalues in Anderson-type models}, Ark. Mat. \textbf{51} (2013), no.~1, 157--183; arXiv:1001.3440.
+
+\bibitem[P\"o90]{Po90} J.~P\"oschel, \emph{Small divisors with spatial structure in infinite dimensional Hamiltonian systems}, Comm. Math. Phys. \textbf{127} (1990), no.~2, 351--393.
+
+\bibitem[P\"o02]{Po02} J.~P\"oschel, \emph{On the construction of almost periodic solutions for a nonlinear Schr\"odinger equation}, Ergodic Theory Dynam. Systems \textbf{22} (2002), no.~5, 1537--1549.
+
+\bibitem[SW26]{SW26} Y.~Shi and W.-M.~Wang, \emph{Anderson localized states for the quasi-periodic nonlinear Schr\"odinger equation on $\mathbb Z^d$}, Forum Math. Sigma \textbf{14} (2026), Paper No.~e88; arXiv:2405.17513.
+
+\bibitem[St11]{St11} G.~Stolz, \emph{An introduction to the mathematics of Anderson localization}, in: Entropy and the quantum~II, Contemp. Math. \textbf{552}, Amer. Math. Soc., Providence, RI, 2011, 71--108; arXiv:1104.2317.
+
+\bibitem[Wa26]{Wa26} W.-M.~Wang, \emph{Anderson localized states of the nonlinear random Schr\"odinger equations revisited}, Canad. Math. Bull., published online 9 November 2026, 7~pp.
+
+\bibitem[Yu12]{Yu12} X.~Yuan, \emph{KAM theorems and open problems for infinite dimensional Hamiltonian with short range}, arXiv:1212.4559, 2012. Preprint, not refereed.
+
+\end{thebibliography}
+
+\end{document}

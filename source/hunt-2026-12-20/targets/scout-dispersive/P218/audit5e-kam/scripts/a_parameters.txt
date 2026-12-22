@@ -1,0 +1,117 @@
+beta=0.01: N=4, v_*=579.080, J=440191, M=2J=880382
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 250.1250]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.694; true exponent with the actual v_m: 202077.8
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.1974
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 2.73e+18 with Theorem 4(iii) of the eigenvalue paper, about 1.76e+06 with its Theorem 3(iv)
+beta=0.05: N=4, v_*=117.427, J=89568, M=2J=179136
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 49.3420]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.427; true exponent with the actual v_m: 42049.2
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.1974
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 2.30e+16 with Theorem 4(iii) of the eigenvalue paper, about 3.58e+05 with its Theorem 3(iv)
+beta=0.10: N=4, v_*=59.731, J=45748, M=2J=91496
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 24.2486]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.377; true exponent with the actual v_m: 22049.2
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.1974
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 3.06e+15 with Theorem 4(iii) of the eigenvalue paper, about 1.83e+05 with its Theorem 3(iv)
+beta=0.25: N=4, v_*=25.141, J=19477, M=2J=38954
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 9.2046]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.318; true exponent with the actual v_m: 10058.8
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.1974
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 2.36e+14 with Theorem 4(iii) of the eigenvalue paper, about 7.79e+04 with its Theorem 3(iv)
+beta=0.50: N=5, v_*=13.657, J=10755, M=2J=21510
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 5.9782]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.337; true exponent with the actual v_m: 5017.1
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.2467
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 3.98e+13 with Theorem 4(iii) of the eigenvalue paper, about 4.30e+04 with its Theorem 3(iv)
+beta=0.75: N=6, v_*=9.867, J=7877, M=2J=15754
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 4.9787]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.699; true exponent with the actual v_m: 3314.4
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.2961
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 1.56e+13 with Theorem 4(iii) of the eigenvalue paper, about 3.15e+04 with its Theorem 3(iv)
+beta=0.90: N=6, v_*=8.619, J=6929, M=2J=13858
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 3.9215]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.759; true exponent with the actual v_m: 3190.3
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.2961
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 1.06e+13 with Theorem 4(iii) of the eigenvalue paper, about 2.77e+04 with its Theorem 3(iv)
+beta=0.99: N=7, v_*=8.056, J=6501, M=2J=13002
+  ok   (5/4)^N between 2^(1+beta) and 2.5*2^beta, N <= 7
+  ok   (11.9) 1.8 <= v_m <= v_*   v_m in [2.0000, 4.6055]
+  ok   Lemma 22 range e^{v_*} <= rb <= e^{1.7}   smallest exponent 2.0000
+  ok   tail R_2i, i > J: 0.79J-600v_* >= 302 > 301 (= exponent of e_m rho_m)   302.170; true exponent with the actual v_m: 2437.5
+  ok   terms with z^± only and terms of Z: r^2 <= e_m^3.4 = rho_m^1020 <= rho_m^301
+  ok   r^2 <= rho_m/4
+  ok   e_{m,N} <= e_{m+1}^2
+  ok   gam_{m,0} = e_m^{1/100} = rho_m^3; bad set / second twist = rho_m^2
+  ok   total loss of a strip < 1/2   0.3454
+  ok   6Q LL gam^-2 e <= e^0.9 leaves e^0.08 for 6 Q LL
+  ok   P_+: 1.9-0.6 = 1.3 > 1.25 and 1+0.3 = 1.3 > 1.25
+         size of kap_2 for d=1: about 8.79e+12 with Theorem 4(iii) of the eigenvalue paper, about 2.60e+04 with its Theorem 3(iv)
+Prop. 26:
+  ok   case 1: 1/4.1-small >= 1/6
+  ok   case 2: 1-2/3.9 >= 0.48, 0.48-small >= 0.4 >= 1/3   1-2/3.9 = 0.4872
+  ok   (b): 1/2-small >= 1/3
+  ok   (11.7) d=1: sum_n R^(-d-1) <= 3^d/L   1.504/L
+  ok   (11.7) d=2: sum_n R^(-d-1) <= 3^d/L   3.518/L
+  ok   (11.7) d=3: sum_n R^(-d-1) <= 3^d/L   7.559/L
+LL_m <= exp(R_m^{beta/2}): smallest i with L = 2^i from which on the bound holds for all m (product of the exact one-mode maxima)
+  d=1, beta=0.5: L_0 = 2^87
+  d=1, beta=0.75: L_0 = 2^53
+  d=2, beta=0.5: L_0 = 2^94
+  d=2, beta=0.75: L_0 = 2^58
+ALL OK

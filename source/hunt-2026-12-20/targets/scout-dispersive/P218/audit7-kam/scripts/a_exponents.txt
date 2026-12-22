@@ -1,0 +1,48 @@
+rhob_{2J+3} >= r_f (loss 7/8)                                                          margin          0.899 
+r_f >= rho_{m+1}^{0.005}                                                               margin        2.4e+04 
+K: P^high at R^C r_0: degree 3                                                         margin          0.097 
+quartic at r_0                                                                         margin          2.199 
+chi_3 at rhob' <= rho_m^3.5                                                            margin          0.497 
+f of Lemma 5' <= rho_m^3.4 (D=3)                                                       margin          0.595 
+chi_4 at rhob' <= rho_m^3.5                                                            margin           10.5 
+f of Lemma 5' <= rho_m^3.4 (D=4)                                                       margin           10.6 
+chi_2602 at rhob' <= rho_m^3.5                                                         margin      2.599e+04 
+f of Lemma 5' <= rho_m^3.4 (D=2602)                                                    margin      2.599e+04 
+chi_3 <= rho_m^190 r                                                                   margin          2.996 
+P^sm,1: r_f^-3 rho^1900 <= rho^1800 (also 4^(2J) losses)                               margin      9.999e+08 
+loss of 2J steps <= r_f^-3                                                             margin      2.601e+04 
+kap_4 <= rho_m^300                                                                     margin             89 
+q_*/r_f <= rho^0.39                                                                    margin        6.4e+04 
+Lemma 31 (E) at r=rho^310: <= rho^366                                                  margin      4.642e+08 
+Lemma 31 (E) at r=rho: <= rho^980                                                      margin      5.042e+08 
+P^sm,1 o Op at rho^310 <= rho^1100                                                     margin      7.998e+08 
+(A),(B),(D>=2) at rho: <= rho^1.95                                                     margin       3.48e+05 
+3rho/r_f^2 <= 1/2                                                                      margin      9.948e+06 
+second order in Lemma 31(c) <= rho^1.9                                                 margin       7.96e+05 
+rho/r_f^4 <= rho^0.75                                                                  margin      2.296e+06 
+quartic with nu>=2: r_f^-2 (q_*/r_f)^2 <= rho^0.76                                     margin       1.96e+05 
+(D) |delta_{m+1}|: r_f^-2 rho <= rho^0.95                                              margin       3.48e+05 
+P°low rho^360 <= e=rho^300                                                             margin             60 
+r=rho^310 <= e rhob = rho^301                                                          margin              9 
+end: eh_N <= rho_{m+2}^2990 (in units of rho_{m+1}: 299.9 (6/5)^N)                     margin      5.865e+09 
+change of P^high: eh^0.85 <= rho^250                                                   margin           4.99 
+twist error rho*rho_m^0.6 <= rho rho_m^0.55                                            margin           0.04 
+err rho^1.9 against rho rho_m^0.55                                                     margin          9e+06 
+rho_m^0.7 -> rho_m^0.65                                                                margin           0.04 
+|D| R^C <= rho_m^0.9                                                                   margin           0.04 
+(12.8): rho_{q+1}^0.9 <= rho_q rho_{q-1}^0.4 (units rho_q, rho_{q-1}=rho_q^{1/Ab})     margin          9e+06 
+measure: rho_m^3/rho_m <= rho_m                                                        margin           0.99 
+chi_*: 2(r_*/r_f)^2 <= rho_m^180 rho_{m+1}^0.5                                         margin      4.948e+06 
+chi_*: rho_m^190 r_*                                                                   margin           9.99 
+(12.9) y: r_*^2 chi_* <= rho^1.4                                                       margin          1e+06 
+(12.9) z: <= rho^0.49                                                                  margin          9e+04 
+t_0 |theta'-theta| <= 1/4                                                              margin          1e+06 
+t_0 |y'| <= rho_m^2/4                                                                  margin          1e+07 
+t_0 |z'| <= rho_m/2                                                                    margin          9e+05 
+(12.12): rho_{q-1}^0.3 R^C <= rho_{q-1}^0.2                                            margin           0.09 
+(12.12): rho_{q-1}^-3 rho_q^1.4 <= rho_{q-1}^0.2 rho_q^0.5                             margin          9e+06 
+(12.12): |U-U_q| <= rho_q^10 (units rho_q)                                             margin          3e+06 
+independence: rho_{m+1}^0.9 << rho_m^3                                                 margin          9e+06 
+A^beta = 1e7: N = 102  all OK: True
+larger A^beta: [(10000001, (True, 102)), (20000000, (True, 105)), (100000000, (True, 114)), (10000000000, (True, 139))]
+smallest A^beta with all inequalities: 5200400

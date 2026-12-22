@@ -1,0 +1,1365 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Almost-periodic solutions of the nonlinear random Schroedinger equation with a positive density of excited modes},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\raggedbottom
+\makeatletter\@secpenalty=0 \makeatother
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\sD}{\mathsf{D}}
+\newcommand{\mX}{\mathsf{X}}
+\newcommand{\mW}{\mathsf{W}}
+\newcommand{\mA}{\mathsf{A}}
+\newcommand{\mF}{\mathsf{F}}
+\newcommand{\mT}{\mathsf{T}}
+\newcommand{\mO}{\mathsf{O}}
+\newcommand{\mQ}{\mathsf{Q}}
+\newcommand{\mE}{\mathsf{E}}
+\newcommand{\mG}{\mathsf{G}}
+\newcommand{\mR}{\mathsf{R}}
+\newcommand{\mK}{\mathsf{K}}
+\newcommand{\mN}{\mathsf{N}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bone}{\mathbf{1}}
+\newcommand{\bsig}{\boldsymbol{\sigma}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\La}{\Lambda}
+\newcommand{\Om}{\Omega}
+\newcommand{\Hh}{\widehat H}
+\newcommand{\zh}{\widehat z}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\bn}[1]{\lVert#1\rVert_\bullet}
+\newcommand{\tn}[1]{\lvert\!\lvert\!\lvert#1\rvert\!\rvert\!\rvert}
+\newcommand{\btn}[1]{\bigl\lvert\!\bigl\lvert\!\bigl\lvert#1\bigr\rvert\!\bigr\rvert\!\bigr\rvert}
+\newcommand{\ang}[1]{\langle#1\rangle}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[A positive density of excited modes]{Almost-periodic solutions of the nonlinear random\\ Schr\"odinger equation with a positive density\\ of excited modes}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 37K55, 35Q55; Secondary 82B44, 37K60, 35B15}
+
+\keywords{nonlinear random Schr\"odinger equation, almost-periodic solutions, infinite-dimensional invariant tori, KAM theory, Anderson localization}
+
+\begin{abstract}
+We consider the equation $i\,\partial_tu=(\eps\Delta+V)u+\lambda|u|^{2p}u$ on $\Z^d$, $d\ge1$, with an integer $p\ge1$, a real $\lambda$ and a random potential $V$ with independent values that have uniformly bounded densities and uniformly bounded supports. Let $0<|\eps|\le\eps_0$, where $\eps_0$ is very small and depends only on $d$ and on these bounds, and let $0<\alpha<1$. We prove that for almost every $V$ there are arbitrarily small solutions, localized in space and almost periodic in time, in which a set $S$ of modes of positive density is excited at the same time. The lower density of $S$ is at least $1-C|\eps|^{1/8}$. The frequencies $\omega_j$, $j\in S$, are rationally independent and close to $V_j$, and the logarithm of the squared amplitude at the site $j$ is of the order of $-|j|^\alpha$ for large $|j|$. Each of these solutions fills an embedded torus of infinite dimension. The set $S$ depends on $V$. It does not contain the sites where the potential is unfavourable, nor the sites in certain thin shells. So the tori do not have full dimension, and Bourgain's question of 2006 about almost-periodic solutions on a full set of frequencies stays open. We also show that for almost every $V$ every finite set of favourable sites can be excited, for a set of small amplitudes that has density one at $0$; this refines the quantifiers of known theorems on quasi-periodic solutions. The parameters of the KAM iteration are the values of $V$ at the excited sites, which, up to small corrections, do not enter the operator that governs the other modes. No arithmetic information on the eigenvalues of $\eps\Delta+V$ is needed (only localization for small $|\eps|$); their Diophantine properties are avoided, not proved. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+On $\Z^d$, $d\ge1$, let $|x|=|x_1|+\dots+|x_d|$ and $(\Delta u)_x=\sum_{|y-x|=1}u_y$. Let $V=(V_x)_{x\in\Z^d}$ be a family of independent real random variables such that, with constants $D_0$ and $V_*$,
+\begin{equation}\label{eq:V}
+V_x\text{ has a density that is bounded by }D_0,\quad\text{and}\quad|V_x|\le V_*\qquad\text{for all }x\in\Z^d.
+\end{equation}
+The $V_x$ need not be identically distributed. We consider the equation
+\begin{equation}\label{eq:nls}
+i\,\frac{du_x}{dt}=\eps(\Delta u)_x+V_xu_x+\lambda|u_x|^{2p}u_x,\qquad x\in\Z^d,
+\end{equation}
+with real $\eps$ (the hopping), real $\lambda$ and an integer $p\ge1$. For $\lambda=0$ and small $\eps\ne0$ the operator $H=\eps\Delta+V$ has almost surely an orthonormal basis of exponentially localized eigenfunctions. So every solution is a superposition of time periodic functions; it is almost periodic in time, in general with infinitely many frequencies. What remains of this for $\lambda\ne0$?
+
+Bourgain and Wang \cite{BW08} constructed quasi-periodic solutions, for small $\eps$ and a small nonlinearity. The parameters are the values of $V$ at finitely many given sites. They remark that their method, ``as it stands, does not yet extend to a construction of almost-periodic solutions'', and that for such a construction ``we will need more information on the spectrum of the linear operator $H=\epsilon\Delta+V$'' \cite[p.~7]{BW08}. In a survey of 2006 Bourgain had asked for more, namely for ``almost-periodic solutions (on a full set of frequencies)'' of \eqref{eq:nls} with $\eps\neq0$ \cite[p.~184, problem~(b)]{Bo06}; he writes the problem for $d=p=1$ and for more general couplings of finite range. These words mean invariant tori of full dimension, with one frequency for each lattice site.
+
+The companion paper \cite{CP3} shows that for small $|\eps|$ and almost every $V$ there are almost-periodic solutions with infinitely many rationally independent frequencies. But there the excited sites are extremely sparse: a ball of radius $R$ contains only about $\log\log R$ of them. In the present paper a set of sites of \emph{positive density} is excited, and this density tends to $1$ as $\eps\to0$. This is still less than what Bourgain asked for in 2006.
+
+\subsection{Results}\label{subsec:results}
+Let $\T=\R/2\pi\Z$. For a set $S\subset\Z^d$ let $\T^S$ be the torus with the product topology, and for $k\in\Z^S$ with finite support let $k\cdot\omega=\sum_{j\in S}k_j\omega_j$. We write $B(0,R)=\{x\in\Z^d:|x|\le R\}$.
+
+\begin{mainthm}[a positive density of excited modes]\label{thm:D}
+There are $\eps_0>0$ and $C_0$, depending only on $d,D_0,V_*$, with the following property. Let $0<|\eps|\le\eps_0$, $0<\alpha<1$, $\lambda\in\R$ and $p\ge1$. For almost every $V$ and all sufficiently large integers $L$ (how large, may depend on $V$) there are a set $S\subset\Z^d$ and numbers $\rho_j^0>0$, $j\in S$, with
+\begin{itemize}
+\item[(a)] $\displaystyle\liminf_{R\to\infty}\frac{|S\cap B(0,R)|}{|B(0,R)|}\ge1-C_0|\eps|^{1/8}$,
+\item[(b)] $\exp(-C(L+|j|)^\alpha)\le\rho_j^0\le\exp(-2|j|^\alpha)$ for all $j\in S$, where $C$ depends only on $\alpha$,
+\end{itemize}
+and a measurable set $\cT\subset[1,2]^S$ of product Lebesgue measure at least $1-\frac1L$ such that for every $\tau\in\cT$ the following is true. Put $\rho_j=\tau_j\rho_j^0$. There are a vector $\omega\in\R^S$ and a continuous injective map $U:\T^S\to\ell^2(\Z^d)$ with
+\begin{itemize}
+\item[(c)] $k\cdot\omega\neq0$ for every $k\in\Z^S\setminus\{0\}$ with finite support, and $|\omega_j-V_j|\le|\eps|$ for all $j\in S$.
+\item[(d)] For every $\theta\in\T^S$ the function $u(t)=U(\theta+t\omega)$ belongs to $C^1(\R;\ell^2(\Z^d))$ and solves \eqref{eq:nls}. It is Bohr almost periodic. The closure of its orbit is $U(\T^S)$, and this set is homeomorphic to the infinite-dimensional torus $\T^S$.
+\item[(e)] For all $j\in S$ and $\theta\in\T^S$ we have $U(\theta)_j=\rho_j^{1/2}\bigl(c_je^{-i\theta_j}+h_j(\theta)\bigr)$ with a number $c_j\in[\frac9{10},1]$ and a continuous function $h_j$ with $|h_j|\le\frac1{100}$. So $\frac12\rho_j^{1/2}\le|u_j(t)|\le2\rho_j^{1/2}$ for each of these solutions and all $t\in\R$, and the Fourier--Bohr coefficient $\lim_{T\to\infty}\frac1T\int_0^Tu_j(t)e^{i\omega_jt}\,dt$ is not zero.
+\item[(f)] $|U(\theta)_x|\le Ce^{-|x|^\alpha}$ for all $x$ and $\theta$, where $C$ does not depend on $L$, $V$ and $\tau$. Moreover, $\sup_\theta\norm{U(\theta)}\to0$ as $L\to\infty$.
+\end{itemize}
+\end{mainthm}
+
+So all modes of a set of density at least $1-C_0|\eps|^{1/8}$ are excited at the same time, with actions that decay like a stretched exponential function. What is not excited are, roughly speaking, the sites $j$ for which $H$ has no eigenfunction that is well concentrated at $j$, and all sites in thin shells near the spheres $|x|=2^mL$, $m=1,2,\dots$, whose union has density $0$. The set $S$ depends on $V$, $\eps$, $\alpha$ and $L$, but not on $\lambda$, $p$ and $\tau$. If $L$ is replaced by $2L$, then $S$ changes only in a finite ball.
+
+Theorem~\ref{thm:D} is a qualitative result, and it has clear limits. The bound $\eps_0$ that the proof gives is extremely small: for $d=1$ and $V_x$ uniformly distributed on $[-1,1]$ it is less than $1.3\cdot10^{-6}$. The number $L$ is very large, and all actions $\rho_j$ are smaller than $\exp(-L^\alpha)$. The set $S$ depends on $V$. For every $\eps$ some modes are not excited, so the set of frequencies is not full, and Bourgain's question of 2006 remains open. Finally, the theorem says only that such solutions exist; it says nothing about typical initial data. Details are given in Section~\ref{subsec:limits}.
+
+Theorem~\ref{thm:D} implies that for small $|\eps|$ and almost every $V$ almost-periodic solutions with infinitely many rationally independent frequencies exist. This is also the main statement of \cite{CP3}, where the actions decay in a different way.
+
+The second theorem is about finitely many frequencies. Here the sites are given in advance, as long as they are good.
+
+\begin{mainthm}[finitely many good modes]\label{thm:C}
+Let $\eps_0,C_0$ be the constants of Theorem~\ref{thm:D}, and let $0<|\eps|\le\eps_0$, $\lambda\in\R$ and $p\ge1$. There are random sets $\cJ(V)\subset\Z^d$, which do not depend on $\lambda$ and $p$, with the following properties.
+\begin{itemize}
+\item[(i)] $\PP(j\in\cJ(V))\ge1-C_0|\eps|^{1/8}$ for every $j\in\Z^d$. For $j\in\cJ(V)$ the operator $H$ has a simple eigenvalue $E_j$ with $|E_j-V_j|\le|\eps|$ and a real normalized eigenfunction $\vphi_j$ with $|\vphi_j(x)-\delta_{xj}|\le|\eps|^{1/2}e^{-6|x-j|}$ for all $x$. If the $V_x$ are identically distributed, then almost surely $\cJ(V)$ has a density, and it is at least $1-C_0|\eps|^{1/8}$.
+\item[(ii)] For almost every $V$ the following is true for all finite sets $\emptyset\ne S\subset\cJ(V)$. Let $b=|S|$ and $|\rho|_\infty=\max_j\rho_j$ for $\rho\in(0,1)^S$. Let $\cT_S$ be the set of all $\rho\in(0,1)^S$ for which there are $\omega\in\R^S$ with $k\cdot\omega\ne0$ for all $k\in\Z^S\setminus\{0\}$ and an injective real analytic map $U:\T^S\to\ell^2(\Z^d)$ with
+\begin{equation}\label{eq:close}
+\begin{gathered}
+|\omega_j-E_j|\le|\rho|_\infty^{1/3}\qquad(j\in S),\\
+\Bigl|U(\theta)_x-\sum_{j\in S}\rho_j^{1/2}e^{-i\theta_j}\vphi_j(x)\Bigr|\le|\rho|_\infty^{5/6}\,e^{-\frac12\dist(x,S)}\qquad(x\in\Z^d,\ \theta\in\T^S)
+\end{gathered}
+\end{equation}
+such that for every $\theta\in\T^S$ the function $u(t)=U(\theta+t\omega)$ belongs to $C^1(\R;\ell^2(\Z^d))$ and solves \eqref{eq:nls}, and such that the Fourier--Bohr coefficient of $\ang{\vphi_j,u(t)}$ for the frequency $\omega_j$ is not zero for any $j\in S$. Then $\cT_S$ has density one at $0$: the outer Lebesgue measure of $(0,\delta)^S\setminus\cT_S$, divided by $\delta^b$, tends to $0$ as $\delta\to0$.
+\end{itemize}
+\end{mainthm}
+
+In other words, for a large set of small amplitudes the solution $\sum_j\rho_j^{1/2}e^{-i(\theta_j+E_jt)}\vphi_j$ of the linear equation continues to a solution of \eqref{eq:nls} with the same number of frequencies, and all $b$ frequencies are present in this solution. The bound $\eps_0$ does not depend on $\lambda$, $p$, $\alpha$ or $b$. No smallness of $\lambda$ is assumed; the solutions are small instead. This is the same thing: if $u$ solves \eqref{eq:nls} and $c>0$, then $c^{-1}u$ solves \eqref{eq:nls} with $\lambda c^{2p}$ in the place of $\lambda$. Both theorems are statements for fixed $\eps,\lambda,p$ (and $\alpha$), and the set of potentials of measure zero that the proof excludes depends on these numbers.
+
+\subsection{What was known, and what is new}\label{subsec:known}
+\emph{Infinitely many frequencies, without hopping.} If the linear part is diagonal and its frequencies can be used as parameters, then tori of full dimension are known, also with actions that decay more slowly than in Theorem~\ref{thm:D}. For $\eps=0$ and a small anharmonic coupling of finite range Fr\"ohlich, Spencer and Wayne \cite{FSW86} constructed such tori with actions of the size $e^{-|j|^{d+\delta}}$, $\delta>0$, see \cite[Theorem~1.1]{Bo06} for $d=1$ and \cite[(1.5)]{Yu12}. P\"oschel \cite[Section~3]{Po90} weakened this condition on the decay: the actions may be of the size $e^{-|j|}$, and even $e^{-\log^b|j|}$ with $b>1$. In \cite{Po90} the coupling of neighbours must be $O(|I|^a)$ with some $a>1$, where $I$ stands for the actions; a hopping term corresponds to the excluded case $a=1$. The frequencies are independent random variables in \cite{Po90}; for the theorem of \cite{FSW86} Yuan writes ``weakly correlated'' \cite[p.~1]{Yu12}. For the nonlinear Schr\"odinger equation on the circle with a random Fourier multiplier Bourgain \cite{Bo05} obtained tori of full dimension with actions of the size $e^{-r|n|^{1/2}}$; in \cite[Theorem~4.1]{Bo06} he states this for $e^{-|n|^\alpha}$ with $0<\alpha\le1$. Cong, Liu, Shi and Yuan \cite{CLSY18} proved it for all exponents $0<\alpha<1$ and showed that these tori are linearly stable and stable for long times. Cong \cite{Co24} obtained the slower decay $e^{-\log^\sigma|n|}$ with $\sigma>2$, Biasco, Massetti and Procesi \cite{BMP21} constructed more general tori, and Bernier and Procesi \cite{BP26} treat equations on the circle without external parameters. For couplings of long range see \cite{DFP26} and \cite{CDZZ26}. Small divisor conditions with products over all modes, for all integer vectors, were introduced by Bourgain in \cite{Bo05}, see \cite[(1.8)]{CLSY18}, \cite[(1.5)]{Co24} and \cite[Definition~1.1]{BMP21}; we use such conditions, too. So neither the decay of the actions in Theorem~\ref{thm:D} nor the form of the small divisor conditions is new. What is new is the hopping term.
+
+Cong, Liu, Zhang and Zhao \cite{CLZZ26} construct tori of full dimension for every fixed $V$, if $\sum_jI_j^2$ is added to the linear part $\sum_jV_jI_j$ of the Hamiltonian and the actions $I_j$ are the parameters. We could read only the first two pages of this paper, and no hopping term is mentioned there. If $p=1$ and $H$ is written in the basis of its eigenfunctions, then \eqref{eq:nls} also gets a diagonal linear part with fixed frequencies and a quartic term with exponentially decaying coefficients. We do not know whether the theorem of \cite{CLZZ26} can be applied to this form of the equation. If it can, it gives tori of full dimension for $p=1$. But there are two differences. The quartic term contains terms like $|z_j|^2\Re(z_j\bar z_k)$, while the perturbation in the related paper \cite[(1.6)]{CDZZ26} is a power series in the actions. And if the $V_x$ are identically distributed, then almost surely there are infinitely many resonant pairs of neighbouring sites, near which the quartic term is not close to a multiple of $\sum_jI_j^2$.
+
+In the abstract of \cite{Bo05} Bourgain distinguishes two kinds of tori of full dimension: those that are obtained by successive small perturbations of finite-dimensional tori, with actions that decay very fast and in a nonexplicit way, as in \cite{Po02}, and those that are obtained by treating all modes at once, with an explicit decay. The present construction lies between the two. The modes of one ring after the other are excited, but all good modes of a ring at the same time, and the decay is explicit. In \cite{BGR25} (equations on the circle without external parameters) one mode after the other is excited, and the excited modes form a sparse set.
+
+\emph{Infinitely many frequencies, with hopping.} For \eqref{eq:nls} with $\eps\ne0$ we found no theorem with infinitely many frequencies in the literature, apart from the companion papers; for $d=p=1$ there are numerical results \cite{JKA10}. We have to make a reservation about \cite{FSW86}, of which we could read only the abstract and the first two pages. The equations of motion in its introduction contain a random linear coupling of neighbouring oscillators, that is, an analogue of the hopping. According to Yuan \cite[p.~1--3]{Yu12} the theorem of \cite{FSW86} is formulated for a diagonal linear part; for strong disorder it is applied after a passage to the eigenfunctions of the linear part, and it ``can also be applied to the discrete nonlinear Schr\"odinger equation with a random potential'', with the linear part $-\Delta+v$ and a nonlinearity of convolution type. He refers to Section~4.2 of \cite{FSW86}. So \cite{FSW86} may contain a claim for $\eps\neq0$. We do not know what is proved there and, in particular, how the small divisors of the eigenvalues, which are not independent, are treated. Later authors, among them authors of \cite{FSW86}, do not regard the case $\eps\ne0$ as settled. Wayne \cite[p.~480]{Wa90} writes that in \cite{FSW86} and in two other papers ``infinite dimensional invariant tori were constructed for some approximate models of anharmonic, disordered, crystals''. Bourgain \cite[p.~184]{Bo06} states the theorem of \cite{FSW86} for $\eps=0$ and then poses problem~(b) for $\eps\ne0$. According to Aubry \cite[Section~3.1]{Au22} the authors of \cite{FSW86} conjectured that their theorem remains valid for lattice Hamiltonians whose linear part shows complete Anderson localization. More quotations are given in \cite[Section~1.3]{CP3}. With this reservation, Theorem~\ref{thm:D} is new as far as we know. Before anyone claims priority for it, a person should read \cite{FSW86} (mainly Sections~1,~2 and~4.2) and \cite{CLZZ26}.
+
+\emph{Finitely many frequencies.} Theorem~\ref{thm:C} has to be compared with several known results. In \cite{BW08} the sites are given in advance, the parameters are the values of $V$ at these sites, and the probability of the set of admissible potentials tends to $1$ when $\eps$ and the coupling constant tend to $0$. In the following papers the potential is fixed and the amplitudes are the parameters, as in Theorem~\ref{thm:C}. Liu and Wang \cite{LW24} consider independent and identically distributed $V_x$ with a bounded density on a bounded interval. For every $b$ and every $\epsilon'>0$ there is an event of probability at least $1-\epsilon'$ on which any $b$ eigenfunctions, whose centres lie near $b$ given sites that are far from each other, can be excited: for amplitudes in $[1,2]^b$ outside a small set and a small nonlinearity the solution of the linear equation continues to a quasi-periodic solution of \eqref{eq:nls}. This is proved for $d=1$ and every $\eps\ne0$ \cite[Theorem~1.1]{LW24}, and for every $d$ under the assumption that $H$ is localized and satisfies the estimates of Wegner and Minami \cite[Theorem~7.1]{LW24}; for small $|\eps|$ this is the case \cite[Remark~16]{LW24}. Geng, Sun and Wang \cite{GSW23} also treat $\Z^d$ and small $\eps$; they ``fix the random potential $V$ in a good set'' and ``use small amplitudes as parameters to construct quasiperiodic solutions''. We could read only the abstract of \cite{GSW23}. For a hopping term that decays exponentially in the position they prove a KAM theorem, which gives linearly stable quasi-periodic solutions \cite{GSW26}. These results are more general than Theorem~\ref{thm:C} in one respect: in \cite{LW24} the eigenfunctions may have any shape, and for $d=1$ no smallness of $\eps$ is needed. As far as we can see, what Theorem~\ref{thm:C} adds is only in the quantifiers, for small $|\eps|$. For almost every $V$ \emph{every} finite set of good sites can be excited: there is no condition on the distances of these sites or on the ratios of the amplitudes, and the set of admissible amplitudes has density one at~$0$. Two other features are not new: the bound for $|\eps|$ does not depend on $b$ in \cite{LW24} either, and if the sites may be chosen depending on $V$, then a statement for almost every $V$ follows from \cite{LW24} too.
+
+Several sources were read only in part: of \cite{BGR25}, \cite{BMP21}, \cite{BW08}, \cite{CLSY18} and \cite{Co24} the introductions, of \cite{Au22} Section~3.1, of \cite{LW24} the introduction and Section~7, of \cite{Po90} Sections~1 to~3, and of \cite{Yu12} Section~1. Of \cite{BP26}, \cite{CDZZ26}, \cite{CLZZ26}, \cite{DFP26}, \cite{FSW86}, \cite{GSW26} and \cite{Wa90} we read the abstracts and the first two pages. The papers \cite{AM93}, \cite{Bo05}, \cite{GSW23} and \cite{Po02} are known to us only from their abstracts or from other papers.
+
+\subsection{Ideas of the proof}\label{subsec:ideas}
+(1) \emph{The other modes do not see the parameters.} As in \cite{BW08} the parameters are the values $V_j$ at the excited sites $j\in S$. The modes that are not excited are governed by the restriction of $H$ to $\Z^d\setminus S$. This operator does not contain the parameters. So its eigenvalues $\mu$, about which we know nothing, stay almost fixed when the parameters move, while $k\cdot\omega$ moves if $k\neq0$. Hence lower bounds for $|k\cdot\omega|$, $|k\cdot\omega\pm\mu|$ and $|k\cdot\omega\pm\mu\pm\mu'|$ with $k\neq0$ can be enforced by removing a small set of parameters, wherever $\mu$ and $\mu'$ are. For $k=0$ no condition is needed: by gauge invariance the terms with $k=0$ that are quadratic in the other modes $z$ have the form $\bar z_xz_y$, and they are kept in the normal form. In this way the Diophantine properties of the eigenvalues of $H$ are avoided; nothing is proved about them.
+
+(2) \emph{All good sites of a ring at once.} The stage $m$ of the construction takes place in the box $|x|\le R_m=2^mL$. It begins with the opening of all good sites in the ring between the boxes with the numbers $m-1$ and $m$, except those near the boundary of the ring. A site $j$ is called good if $H$ in this ring has an eigenfunction that is well concentrated at $j$; for small $|\eps|$ this has a probability close to $1$. A unitary map, which is given by an explicit formula and is close to the identity with exponentially decaying errors, takes these eigenfunctions to coordinate vectors (Lemma~\ref{lem:split}). The actions of the new modes are of the size $\exp(-cR_m^\alpha)$. This is so small that the new modes are only a small perturbation in stage $m$. Then a fixed number of KAM steps in the box follows, and the perturbation becomes so small that the next stage can begin.
+
+(3) \emph{Many frequencies.} In stage $m$ there are about $R_m^d$ frequencies, and the perturbation has the size $\beta_m=\exp(-R_m^\alpha)$, where $\alpha$ may be small. If one works with strips $|\Im\theta_j|<s$ of a fixed width and imposes the same lower bound for all $k$ with $|k|\le K$, then $K$ must be at least of the size $R_m^\alpha$, and the number of these $k$ is larger than every power of $1/\beta_m$. This is too expensive. As in \cite{Bo05}, \cite{CLSY18} and \cite{BMP21} we use conditions with products,
+\[
+|k\cdot\omega|\ge\frac\gamma{\varpi_k},\quad\dots,\qquad\varpi_k=\prod_j\bigl(1+k_j^2(2+|j|)^{d+1}\bigr),
+\]
+for \emph{all} $k\neq0$. The sum of $1/\varpi_k$ over all $k$ is finite and does not depend on the number of modes. The price is a loss of powers of $\varpi_k$ in the small divisors. It is paid for with wide strips: if the action of the mode $j$ is $\rho_j$, then we may allow $|\Im\theta_j|\le c\log(1/\rho_j)$ at the cost of a factor $\rho_j^{-c}$.
+
+(4) \emph{One parameter at a time.} To estimate the probability of a resonance for a given $k$ we vary only one value $V_i$, where $|k_i|$ is maximal, and keep all other values of $V$ fixed. So neither the volume of the parameter space nor the number of the possible sets $S$ enters. But one has to know how often the set $S$ changes when $V_i$ is varied. Therefore good sites are defined with a rounded potential. Then in stage $m$ the number of changes is at most a power of $R_m$ (Lemma~\ref{lem:round}).
+
+(5) \emph{Localization in a thin shell.} The coupling between the box and its complement is not small. It causes only a small error if the transformations of stage $m$ are close to the identity near the boundary of the box. For this purpose we need that the eigenfunctions of $H$ in the shell $R_m-\ell_m\le|x|\le R_m$, $\ell_m=R_m^{(1+\alpha)/2}$, are exponentially localized. This is true with high probability, by the estimate of Aizenman and Molchanov for small $|\eps|$ (Lemmas~\ref{lem:fm} and~\ref{lem:ef}). The error is of the size $\exp(-\ell_m)$, and this is much smaller than $\exp(-R_{m+1}^\alpha)$. In the rest of the box the localization of the modes that are not excited is not needed. Apart from the existence of good sites this is all that we use about the spectral properties of $H$, and it is proved here.
+
+The same scheme gives Theorem~\ref{thm:C}. Then all modes are opened in the first stage, and the boxes grow with a fixed set $S$.
+
+\subsection{Limits of the results}\label{subsec:limits}
+(1) \emph{Small hopping only.} For $d=1$ the operator $H$ is localized for every $\eps\ne0$, but large $|\eps|$ is not covered. For $d=1$ and every $\eps\ne0$ almost-periodic solutions over sparse sets of modes are constructed in \cite{CP2}. The number $1.3\cdot10^{-6}$ after Theorem~\ref{thm:D} comes from the condition $q\le e^{-5}$ in Section~\ref{subsec:green} alone, and other conditions are more restrictive. We did not optimize the constants.
+
+(2) \emph{Not of full dimension.} For fixed $\eps$ the set $S$ is not all of $\Z^d$. For example, if the $V_x$ are uniformly distributed on an interval, then with a positive probability $V_j$ is so close to the value of $V$ at a neighbouring site that $j$ is not good. So a positive fraction of the sites is not excited, and the modes near these sites only follow. In a torus of full dimension every mode of the linear equation would contribute its own frequency. So the last part of problem~(b) of \cite{Bo06} is not answered here.
+
+(3) \emph{The set $S$ and the amplitudes.} In Theorem~\ref{thm:D} the set $S$ is chosen depending on $V$, and the actions decay at least like $e^{-|j|^\alpha}$ with some $\alpha>0$. Without hopping a slower decay is known, see Section~\ref{subsec:known}. We do not know whether it is possible for $\eps\ne0$.
+
+(4) \emph{No statement on typical initial data.} The initial values of our solutions form a very small set. We do not know whether the solutions with typical small and exponentially decaying initial values stay localized for all times.
+
+\subsection{Companion papers}\label{subsec:companion}
+Three other papers of this collection treat related questions. In \cite{CP3} one mode at a time is excited, with the values of $V$ at the excited sites as parameters. The general plan of the present paper is the same, but all steps are given here in full. The paper \cite{CP2} constructs almost-periodic solutions of \eqref{eq:nls} for a \emph{fixed} potential, with the amplitudes as parameters and sparse sets of modes; it uses lower bounds for integer linear combinations of the eigenvalues of $H$, which are proved in \cite{CP1}. The proofs in the present paper do not use these three papers.
+
+Section~\ref{sec:linear} contains the linear estimates and Section~\ref{sec:ham} the norms and flows. One KAM step is carried out in Section~\ref{sec:step} and the scheme with infinitely many stages in Section~\ref{sec:scheme}, for both theorems at the same time. In Sections~\ref{sec:proofD} and~\ref{sec:proofC} probabilities are estimated and the proofs of the theorems are completed.
+
+\section{Linear estimates}\label{sec:linear}
+
+\subsection{Conventions}\label{subsec:conv}
+$B(x,R)=\{y\in\Z^d:|y-x|\le R\}$, $\dist$ is the distance for the norm $|\cdot|$ on $\Z^d$, and $\ang j=2+|j|$ for $j\in\Z^d$. For vectors $a,b$ indexed by sites, $\ang{a,b}=\sum_x\overline{a_x}b_x$ and $\norm a=\ang{a,a}^{1/2}$. Let $\be_x$ be the unit vector of the site $x$, and let $\chi_j=\sum_{|x-j|=1}\be_x$. For finite sets $|\cdot|$ is the number of elements, for subsets of $\R^n$ it is the Lebesgue measure, and for vectors $v\in\R^n$ we use $|v|=\sum_i|v_i|$. Put
+\[
+I=[-V_*-1,V_*+1].
+\]
+For a complex function $f$ on a set of real vectors let
+\begin{equation}\label{eq:star}
+|f|^*=\sup|f|+\Lip(f),
+\end{equation}
+where $\Lip(f)$ is the smallest Lipschitz constant. Then $|fg|^*\le|f|^*|g|^*$.
+
+$C$ denotes constants that may change from line to line. In Section~\ref{sec:linear}, and everywhere in front of a positive power of $|\eps|$, they depend only on $d,D_0,V_*$. Otherwise they may also depend on $\eps,\lambda,p$, on the exponent $\alpha$, and on the number $\tau_*$ of Section~\ref{sec:scheme}. \emph{No constant depends on $L$, on the stage $m$ of the construction, or on the number of modes.}
+
+\subsection{Green functions and eigenfunctions in finite sets}\label{subsec:green}
+For $\La\subset\Z^d$ let $H_\La$ be the restriction of $\eps\Delta+V$ to $\ell^2(\La)$, that is, $(H_\La u)_x=V_xu_x+\eps\sum_{y\in\La,\,|y-x|=1}u_y$. For finite $\La$ this is a symmetric matrix, and $G_\La(x,y;E)$ are the entries of $G_\La(E)=(H_\La-E)^{-1}$. Put
+\begin{equation}\label{eq:q}
+D_1=1+4D_0,\qquad q=2dD_1|\eps|^{1/2}.
+\end{equation}
+We assume from now on that $\eps\ne0$ and $q\le e^{-5}$. Then $2d|\eps|\le\frac12$. The next lemma is the fractional moment bound of Aizenman and Molchanov \cite{AM93} for strong disorder, see also \cite[Theorem~3]{St11}, for finite sets and with explicit constants.
+
+\begin{lemma}\label{lem:fm}
+Let $\La\subset\Z^d$ be finite, $E\in\R$ and $x,y\in\La$. Almost surely $H_\La-E$ is invertible, and
+\[
+\E|G_\La(x,y;E)|^{1/2}\le D_1\,q^{|x-y|}.
+\]
+\end{lemma}
+
+\begin{proof}
+$\det(H_\La-E)$ is a polynomial in the variables $V_x$, $x\in\La$, in which the monomial $\prod_xV_x$ has the coefficient $1$. So it is almost surely not zero. For $v\in\R$ we have
+\begin{equation}\label{eq:apriori}
+\E|V_x-v|^{-1/2}\le1+D_0\int_{-1}^1|t|^{-1/2}\,dt=D_1.
+\end{equation}
+The equation $(H_\La-E)G_\La(E)=1$ gives, by the Schur complement,
+\begin{align*}
+G_\La(x,x)&=\Bigl(V_x-E-\eps^2\sum_{x',x''}G_{\La\setminus\{x\}}(x',x'')\Bigr)^{-1},\\
+G_\La(x,y)&=-\eps\,G_\La(x,x)\sum_{x'}G_{\La\setminus\{x\}}(x',y)\qquad(y\neq x),
+\end{align*}
+where $x',x''$ run over the neighbours of $x$ in $\La$. The matrix $G_{\La\setminus\{x\}}$ does not depend on $V_x$. So we may first integrate over $V_x$, and \eqref{eq:apriori} gives $\E|G_\La(x,x)|^{1/2}\le D_1$ and, for $x\ne y$,
+\[
+\E|G_\La(x,y)|^{1/2}\le D_1|\eps|^{1/2}\sum_{x'}\E|G_{\La\setminus\{x\}}(x',y)|^{1/2}.
+\]
+By induction on $|\La|$ the right side is at most $D_1|\eps|^{1/2}\cdot2dD_1q^{|x-y|-1}=D_1q^{|x-y|}$, because $|x'-y|\ge|x-y|-1$ and $q\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:ef}
+Let $\La\subset\Z^d$ be finite and $0<\delta<1$. With probability at least $1-\delta$ there are a real orthonormal basis $(\psi_n)$ of eigenvectors of $H_\La$ and sites $x_n\in\La$ such that for all $n$ and all $x\in\La$
+\[
+|\psi_n(x)|\le C_\psi e^{-4|x-x_n|},\qquad C_\psi:=(1+D_0|I|)\,|\La|^{5/2}\delta^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} The discriminant of the characteristic polynomial of $H_\La$ is a polynomial in the $V_x$. It is not the zero polynomial, since the eigenvalues are distinct if $V_x=tn_x$ with distinct integers $n_x$ and large $t$. So almost surely all eigenvalues of $H_\La$ are simple. Then $(\psi_n)$ is unique up to signs, and $\Sigma(x,y)=\sum_n|\psi_n(x)||\psi_n(y)|$ is well defined. It is a measurable function of $V$: if $P_n$ is the orthogonal projection onto the eigenspace of the $n$-th eigenvalue, then $\Sigma(x,y)=\sum_n|P_n(x,y)|$, and the $P_n$ depend continuously on $V$ on the open set where all eigenvalues are simple. In the same way $|\psi_n(x)|=P_n(x,x)^{1/2}$ is measurable.
+
+\emph{Step 2: dependence on one value of $V$.} Let $x\ne y$ be in $\La$, and fix the values of $V$ off $x$. Let $H'=H_{\La\setminus\{x\}}$, let $\chi$ be the sum of the $\be_{x'}$ over the neighbours $x'$ of $x$ in $\La$, and
+\[
+F(E)=E+\eps^2\ang{\chi,(H'-E)^{-1}\chi},\qquad E\notin\spec(H').
+\]
+Let $\psi$ be a normalized real eigenvector of $H_\La$ with the eigenvalue $E$, and let $\psi'$ be its restriction to $\La\setminus\{x\}$. The eigenvalue equation says
+\begin{equation}\label{eq:eigen}
+(H'-E)\psi'=-\eps\psi(x)\chi,\qquad(V_x-E)\psi(x)+\eps\ang{\chi,\psi'}=0.
+\end{equation}
+
+If $E\notin\spec(H')$, then $\psi(x)\neq0$, since otherwise $\psi'=0$. Hence $\psi'=-\eps\psi(x)(H'-E)^{-1}\chi$ and $V_x=F(E)$, and since $\norm\psi=1$,
+\begin{equation}\label{eq:Fprime}
+|\psi(x)|^{-2}=1+\eps^2\norm{(H'-E)^{-1}\chi}^2=F'(E).
+\end{equation}
+Conversely, every solution $E\notin\spec(H')$ of $F(E)=V_x$ is an eigenvalue of $H_\La$.
+
+If $E\in\spec(H')$ and $\psi(x)\neq0$, then $V_x$ is determined by $E$: let $\widetilde\psi$ be an eigenvector for the same $E$ and for another value $\widetilde V_x$ with $\widetilde\psi(x)\ne0$; if we take the scalar products of the two eigenvalue equations with $\widetilde\psi$ and $\psi$ and subtract, we get $(V_x-\widetilde V_x)\psi(x)\widetilde\psi(x)=0$. So this case occurs only for finitely many values of $V_x$. For all other values the eigenvectors with $E\in\spec(H')$ vanish at $x$.
+
+Therefore, for almost every $V_x$,
+\begin{equation}\label{eq:sumF}
+\sum_n|\psi_n(x)|^{3/2}|\psi_n(y)|^{1/2}=\sum_{E:\,F(E)=V_x}F'(E)^{-1}\bigl|\eps\bigl((H'-E)^{-1}\chi\bigr)(y)\bigr|^{1/2}.
+\end{equation}
+
+\emph{Step 3: averaging.} The set $\spec(H')$ divides $\R$ into finitely many intervals. On each of them $F$ is smooth with $F'\ge1$. We integrate \eqref{eq:sumF} over $V_x$, whose density is at most $D_0$, and substitute $V_x=F(E)$ on each of these intervals. All eigenvalues $E$ lie in $I$ if $|V_x|\le V_*$. So the conditional expectation of \eqref{eq:sumF} is at most
+\[
+D_0\int_I\bigl|\eps\bigl(G_{\La\setminus\{x\}}(E)\chi\bigr)(y)\bigr|^{1/2}\,dE .
+\]
+We take the expectation over the other values of $V$ and use Lemma~\ref{lem:fm} and \eqref{eq:q}:
+\[
+\E\sum_n|\psi_n(x)|^{3/2}|\psi_n(y)|^{1/2}\le D_0|I|\,|\eps|^{1/2}\,2dD_1\,q^{|x-y|-1}=D_0|I|\,q^{|x-y|}.
+\]
+The same holds with $x$ and $y$ exchanged. By the Cauchy--Schwarz inequality, applied to the sum over $n$ and to $\E$,
+\[
+\E\,\Sigma(x,y)\le D_0|I|\,q^{|x-y|}\qquad(x\neq y),
+\]
+because $|\psi_n(x)||\psi_n(y)|=|\psi_n(x)|^{3/4}|\psi_n(y)|^{1/4}\cdot|\psi_n(x)|^{1/4}|\psi_n(y)|^{3/4}$.
+
+\emph{Step 4.} Since $\Sigma(x,x)=1$ and $qe^4\le1$, Chebyshev's inequality shows for $t>1$ that
+\[
+\PP\bigl(\Sigma(x,y)>te^{-4|x-y|}\text{ for some }x,y\in\La\bigr)\le|\La|^2D_0|I|\,t^{-1}.
+\]
+Take $t=(1+D_0|I|)|\La|^2\delta^{-1}$; then the right side is at most $\delta$. Outside this event let $x_n$ be a site where $|\psi_n|$ is maximal. Then $|\psi_n(x_n)|\ge|\La|^{-1/2}$ and $|\psi_n(x)|\le\Sigma(x,x_n)/|\psi_n(x_n)|\le|\La|^{1/2}te^{-4|x-x_n|}$.
+\end{proof}
+
+\subsection{Good sites}\label{subsec:good}
+Let $\La\subset\Z^d$ be finite or $\La=\Z^d$. Let $j\in\La$ be a site whose $2d$ neighbours all belong to $\La$, and put $\La'=\La\setminus\{j\}$. Let $V$ be a potential on $\La$ with $|V_x|\le V_*+\frac12$, and let $0<A\le4$. We write $\cG_j(A;\La,V)$ for the set of all $E\in I$ for which there is a real symmetric kernel $G=G(x,y)$, $x,y\in\La'$, with
+\begin{equation}\label{eq:G}
+(H_{\La'}-E)G(\cdot,y)=\be_y,\qquad|G(x,y)|\le A|\eps|^{-1/4}\bigl(1+|x-j|+|y-j|\bigr)^{4d+4}e^{-8|x-y|}\qquad(x,y\in\La').
+\end{equation}
+For finite $\La$ this means that $E\notin\spec(H_{\La'})$, that $G=G_{\La'}(E)$, and that the bound in \eqref{eq:G} holds. The set $\cG_j(A;\La,V)$ does not depend on $V_j$. For $E\in\cG_j(A;\La,V)$ put
+\begin{equation}\label{eq:f}
+\begin{gathered}
+f_j(E)=-\eps\,G\chi_j\in\ell^2(\La'),\qquad\psi_j(E)=\be_j+f_j(E)\in\ell^2(\La),\\
+v_j(E)=v_j(E;\La,V)=E-\eps\ang{\chi_j,f_j(E)}=E+\eps^2\ang{\chi_j,G\chi_j}.
+\end{gathered}
+\end{equation}
+The site $j$ is called \emph{$A$-good for $(\La,V)$} if $V_j\in v_j(\cG_j(A;\La,V))$. By part~(b) of the next lemma $H_\La$ then has an eigenvector that is concentrated at $j$.
+
+\begin{lemma}\label{lem:good}
+There is $\eps_0=\eps_0(d,D_0,V_*)>0$ such that the following holds for $0<|\eps|\le\eps_0$ and $0<A\le4$, with constants $C$ that do not depend on $\La$.
+\begin{itemize}
+\item[(a)] Let $E\in\cG_j(A;\La,V)$. Then $E$ is not an eigenvalue of $H_{\La'}$, and the kernel $G$ is unique. We have $|f_j(E)_x|\le C|\eps|^{3/4}e^{-7|x-j|}$. If $V'$ is a second potential with $|V'_x|\le V_*+\frac12$, if $E'\in\cG_j(A;\La,V')$, and if $f_j'(E')$ belongs to $V'$, then for all $x\in\La'$
+\begin{equation}\label{eq:fdiff}
+|f_j(E)_x-f_j'(E')_x|\le C|\eps|^{1/2}e^{-6|x-j|}\Bigl(|E-E'|+\sum_{z\in\La'}e^{-|z-j|}|V_z-V'_z|\Bigr).
+\end{equation}
+In particular $|v_j(E)-E|^*\le C|\eps|^{3/2}$ on $\cG_j(A;\La,V)$, and $\frac12|E-E'|\le|v_j(E)-v_j(E')|\le2|E-E'|$ for $E,E'\in\cG_j(A;\La,V)$.
+\item[(b)] If $V_j=v_j(E)$ with $E\in\cG_j(A;\La,V)$, then $H_\La\psi_j(E)=E\psi_j(E)$, and $E$ is a simple eigenvalue of $H_\La$.
+\item[(c)] Let $V$ be random as in \eqref{eq:V}. If $\cE\subset\cG_j(A;\La,V)$ is a measurable set that does not depend on $V_j$, then $\PP(V_j\in v_j(\cE))\le2D_0\,\E|\cE|$. If $A\ge\frac14$, then $\E|I\setminus\cG_j(A;\La,V)|\le C|\eps|^{1/8}$ and $\PP(j\text{ is $A$-good for }(\La,V))\ge1-C|\eps|^{1/8}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:G} the columns of $G$ belong to $\ell^2(\La')$. If $g\in\ell^2(\La')$ and $(H_{\La'}-E)g=0$, then $g_y=\ang{(H_{\La'}-E)G(\cdot,y),g}=\ang{G(\cdot,y),(H_{\La'}-E)g}=0$ for all $y$. So $E$ is not an eigenvalue. The columns of the difference of two kernels lie in the null space of $H_{\La'}-E$, so $G$ is unique. The bound for $f_j(E)_x$ follows from \eqref{eq:G}, since only the entries $G(x,y)$ with $|y-j|=1$ occur.
+
+Let $G$ and $G'$ be the kernels for $(E,V)$ and $(E',V')$, and $D_z=(E-E')-(V_z-V'_z)$. We claim
+\begin{equation}\label{eq:resolv}
+G(x,y)-G'(x,y)=\sum_{z\in\La'}G(x,z)\,D_z\,G'(z,y).
+\end{equation}
+For fixed $y$ both sides are functions of $x$ in $\ell^2(\La')$, and the operator $H_{\La'}-E$ with the potential $V$ maps both of them to the function $z\mapsto D_zG'(z,y)$. As $E$ is not an eigenvalue, they are equal. For $|y-j|=1$ we have by \eqref{eq:G}
+\[
+|G(x,z)G'(z,y)|\le C|\eps|^{-1/2}\bigl(2+|x-j|+|z-j|\bigr)^{8d+8}e^{-8|x-z|-8|z-j|}\le C|\eps|^{-1/2}e^{-6|x-j|-|x-z|-|z-j|},
+\]
+because $|x-z|+|z-j|\ge|x-j|$. We multiply by $|\eps||D_z|$, sum over $z$ and $y$, and get \eqref{eq:fdiff}. With $V=V'$ this gives the bound for $|v_j(E)-E|^*$. If $|\eps|$ is small, then $v_j=\id+h$ with $|h|\le\frac12$ and $\Lip(h)\le\frac12$, and the last statement follows.
+
+(b) By \eqref{eq:G} and \eqref{eq:f}, $(H_{\La'}-E)f_j=-\eps\chi_j$. So $(H_\La\psi_j)_x=\eps(\chi_j)_x+(H_{\La'}f_j)_x=E(f_j)_x$ for $x\in\La'$, and $(H_\La\psi_j)_j=V_j+\eps\ang{\chi_j,f_j}=E$, because $V_j=v_j(E)$. If the eigenspace had a dimension greater than $1$, it would contain a vector $g\ne0$ with $g_j=0$. Then $(H_{\La'}-E)g=0$, in contradiction to (a).
+
+(c) $V_j$ is independent of all other values of $V$ and has a density of at most $D_0$, and $v_j$ has the Lipschitz constant $2$. This gives the first statement. Let $A\ge\frac14$. For finite $\La$ we use Lemma~\ref{lem:fm}, Chebyshev's inequality for $|G_{\La'}(x,y;E)|^{1/2}$ and Fubini's theorem, and get
+\begin{equation}\label{eq:sumpairs}
+\E|I\setminus\cG_j(A;\La,V)|\le|I|\sum_{x,y\in\La'}2|\eps|^{1/8}\bigl(1+|x-j|+|y-j|\bigr)^{-2d-2}e^{4|x-y|}D_1q^{|x-y|}\le C|\eps|^{1/8},
+\end{equation}
+because $qe^4\le1$ and $\sum_{(x,y)\in\Z^{2d}}(1+|x|+|y|)^{-2d-2}<\infty$. For $\La=\Z^d$ we apply this to the balls $B(j,n)$. If $E\in\cG_j(A;B(j,n),V)$ for infinitely many $n$, then a subsequence of the kernels converges pointwise, and the limit satisfies \eqref{eq:G} for $\La=\Z^d$. So $I\setminus\cG_j(A;\Z^d,V)$ is contained in the lower limit of the sets $I\setminus\cG_j(A;B(j,n),V)$, and Fatou's lemma gives the same bound.
+
+Finally we extend $h$ from $\cG_j=\cG_j(A;\La,V)$ to $I$ with the same bounds: take $\inf_{E'\in\cG_j}(h(E')+\frac12|E-E'|)$, cut off at $\pm\frac12$, or $h=0$ if $\cG_j$ is empty. Then $\id+h$ is an increasing function on $I$ with a Lipschitz constant of at most $2$, and its image is an interval that contains $[-V_*,V_*]$. So $[-V_*,V_*]\setminus v_j(\cG_j)$ is contained in the image of $I\setminus\cG_j$, and $\PP(V_j\notin v_j(\cG_j))\le2D_0\,\E|I\setminus\cG_j|$.
+\end{proof}
+
+\emph{Remark on measurability.} The set of all $(V,E)$ with $|V_x|\le V_*+\frac12$ and $E\in\cG_j(A;\La,V)$ is compact in the product topology, and $G(x,y)$ is a continuous function on it. This follows from \eqref{eq:G}, because every limit of kernels satisfies \eqref{eq:G} and the kernel is unique. So the set of all $V$ for which $j$ is $A$-good is closed, and on it the number $E=v_j^{-1}(V_j)$ is a continuous function of $V$.
+
+\subsection{Several good sites}\label{subsec:several}
+Let $\La$ be as in Section~\ref{subsec:good}, and let $S'\subset\La$ be a finite set such that all neighbours of its points belong to $\La$. We fix the values of $V$ on $\La\setminus S'$. Let $\cV\subset[-V_*,V_*]^{S'}$ be a set of vectors $V_{S'}=(V_j)_{j\in S'}$ such that for $V_{S'}\in\cV$ all sites of $S'$ are $4$-good for $(\La,V)$. For $V_{S'}\in\cV$ and $j\in S'$ let
+\begin{equation}\label{eq:xi}
+\xi_j\in\cG_j(4;\La,V)\ \text{ with }\ v_j(\xi_j;\La,V)=V_j,\qquad\psi^{(j)}=\psi_j(\xi_j).
+\end{equation}
+By Lemma~\ref{lem:good} the number $\xi_j$ is unique, and $H_\La\psi^{(j)}=\xi_j\psi^{(j)}$. We consider $\xi_j$ and $\psi^{(j)}$ as functions on $\cV$, and $|\cdot|^*$ refers to this set. Note that $\cG_j(4;\La,V)$ depends on the values $V_l$, $l\in S'\setminus\{j\}$. So $\xi_j$ depends on all the variables $V_l$, $l\in S'$.
+
+\begin{lemma}\label{lem:several}
+If $\eps_0$ is small enough, then for $0<|\eps|\le\eps_0$, with constants $C$ that do not depend on $\La$, $S'$ and $\cV$:
+\begin{itemize}
+\item[(a)] $|\xi_j-V_j|\le C|\eps|^{3/2}$, and $\sum_{j\in S'}\bigl|(\xi_j-V_j)(V_{S'})-(\xi_j-V_j)(V'_{S'})\bigr|\le C|\eps|^{3/2}|V_{S'}-V'_{S'}|$ for $V_{S'},V'_{S'}\in\cV$;
+\item[(b)] $|\psi^{(j)}_x-\delta_{xj}|^*\le C|\eps|^{1/2}e^{-6|x-j|}$ for $x\in\La$;
+\item[(c)] the numbers $\xi_j$, $j\in S'$, are distinct, and the vectors $\psi^{(j)}$, $j\in S'$, are pairwise orthogonal.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The first bound is contained in Lemma~\ref{lem:good}(a). Let $H$, $\xi_j$, $\psi^{(j)}$ belong to $V_{S'}$ and $H'$, $\xi_j'$, $\psi'^{(j)}$ to $V'_{S'}$, where $H=H_\La$. Since these operators are symmetric,
+\[
+(\xi_j-\xi_j')\ang{\psi^{(j)},\psi'^{(j)}}=\ang{H\psi^{(j)},\psi'^{(j)}}-\ang{\psi^{(j)},H'\psi'^{(j)}}=\sum_{l\in S'}(V_l-V_l')\,\psi^{(j)}_l\psi'^{(j)}_l .
+\]
+By Lemma~\ref{lem:good}(a), $\ang{\psi^{(j)},\psi'^{(j)}}=1+O(|\eps|^{3/2})$, the term with $l=j$ on the right side is $V_j-V_j'$, and $|\psi^{(j)}_l\psi'^{(j)}_l|\le C|\eps|^{3/2}e^{-14|l-j|}$ for $l\ne j$. We sum over $j$ and get
+\[
+\sum_j|(\xi_j-\xi_j')-(V_j-V_j')|\le C|\eps|^{3/2}\Bigl(\sum_j|\xi_j-\xi_j'|+\sum_l|V_l-V_l'|\Bigr).
+\]
+If $|\eps|$ is small, this implies (a).
+
+(b) follows from Lemma~\ref{lem:good}(a), from \eqref{eq:fdiff} with $E=\xi_j$, $E'=\xi_j'$, and from $|\xi_j-\xi'_j|\le2|V_{S'}-V'_{S'}|$.
+
+(c) Let $j\neq l$ and suppose that $\xi_j=\xi_l$. By Lemma~\ref{lem:good}(b) this is a simple eigenvalue. So $\psi^{(l)}=c\,\psi^{(j)}$ with a number $c$. But $\psi^{(j)}_j=\psi^{(l)}_l=1$ and $|\psi^{(j)}_l|,|\psi^{(l)}_j|\le\frac12$, so that $|c|\ge2$ and $|c|\le\frac12$, a contradiction. Eigenvectors for different eigenvalues are orthogonal.
+\end{proof}
+
+\subsection{Splitting off the modes of a set}\label{subsec:split}
+In the situation of Section~\ref{subsec:several} let $B$ be a finite set with $S'\subset B\subset\La$. Put $\vartheta=0$ if $B=\La$, and $\vartheta=\exp(-\dist(\La\setminus B,S'))$ if $B\neq\La$. If $B\neq\La$, then the vectors $\psi^{(j)}$ must be cut off, and this causes errors of the size $\vartheta$. We construct a unitary map that takes $\psi^{(j)}|_B$, $j\in S'$, up to small corrections, to coordinate vectors.
+
+\begin{lemma}\label{lem:split}
+If $\eps_0$ is small enough, then for $0<|\eps|\le\eps_0$ there are real matrices $\mX:\C^{S'}\to\C^B$ and $\mW:\C^{B\setminus S'}\to\C^B$, depending on $V_{S'}\in\cV$, such that $(\zeta,z)\mapsto\mX\zeta+\mW z$ is a unitary map from $\C^{S'}\times\C^{B\setminus S'}$ onto $\C^B$ and
+\begin{equation}\label{eq:split}
+\ang{\mX\zeta+\mW z,H_B(\mX\zeta+\mW z)}=\sum_{j\in S'}\xi_j|\zeta_j|^2+\ang{z,(H_{B\setminus S'}+M)z}+\ang{\zeta,M_1\zeta}+2\Re\ang{z,M_2\zeta}
+\end{equation}
+with real matrices $M,M_1,M_2$; $M$ and $M_1$ are symmetric. With constants $C$ that do not depend on $\La,B,S',\cV$ we have $\norm{M(V_{S'})-M(V'_{S'})}_{\rm op}\le C|\eps||V_{S'}-V'_{S'}|$ and
+\begin{align}
+|M_{xy}|^*,\ |\mW_{xy}-\delta_{xy}|^*&\le C|\eps|\,e^{-|x-y|-2\dist(x,S')-2\dist(y,S')},\label{eq:MW}\\
+|\mW_{jy}|^*&\le C|\eps|^{1/2}e^{-4|y-j|},\label{eq:Wj}\\
+|\mX_{xj}-\delta_{xj}|^*&\le C|\eps|^{1/2}e^{-4|x-j|},\qquad\sum_{l\in S'}|\mX_{jl}-\delta_{jl}|\le C|\eps|^{1/2},\label{eq:X}\\
+|\mX_{xj}-\vphi^{(j)}_x|^*,\ |(M_2)_{xj}|^*&\le C\vartheta e^{-4|x-j|},\qquad|(M_1)_{lj}|^*\le C\vartheta e^{-4|l-j|}.\label{eq:trunc}
+\end{align}
+Here $\vphi^{(j)}=\psi^{(j)}/\norm{\psi^{(j)}}$ and $j,l\in S'$. We have $x\in B$ in the estimates of $\mX$, and $x,y\in B\setminus S'$ in \eqref{eq:MW}, in \eqref{eq:Wj} and in the estimate of $M_2$. In particular $\mX_{jj}\ge\frac9{10}$, and $M_1=0$, $M_2=0$ if $B=\La$.
+\end{lemma}
+
+\begin{proof}
+\emph{A norm.} For a matrix $Z=(Z_{xj})$ with columns $j\in S'$ and rows $x$ in $B$, in $B\setminus S'$ or in $S'$, whose entries are functions on $\cV$, let
+\[
+\bn Z=\max\Bigl\{\sup_x\sum_je^{4|x-j|}|Z_{xj}|^*,\ \sup_j\sum_xe^{4|x-j|}|Z_{xj}|^*\Bigr\}.
+\]
+By the triangle inequality for $|\cdot|$, $\bn{ZZ'}\le\bn Z\bn{Z'}$ if $Z'$ is an $S'\times S'$ matrix, and $\bn{Z^TZ'}\le\bn Z\bn{Z'}$. Since $4|x-j|+4|y-j|\ge|x-y|+2\dist(x,S')+2\dist(y,S')+|x-j|$ and $\sum_je^{-|x-j|}\le C$, we have for two such matrices
+\begin{equation}\label{eq:ZZT}
+|(ZZ'^T)_{xy}|^*\le\sum_j|Z_{xj}|^*|Z'_{yj}|^*\le C\,\bn Z\bn{Z'}\,e^{-|x-y|-2\dist(x,S')-2\dist(y,S')} .
+\end{equation}
+Moreover, by Schur's test, $\norm{(ZZ'^T)(V_{S'})-(ZZ'^T)(V'_{S'})}_{\rm op}\le2\bn Z\bn{Z'}|V_{S'}-V'_{S'}|$. For $S'\times S'$ matrices with $\bn Z,\bn{Z'}\le\frac14$ the matrices $(1+Z)^{\pm1/2}$ and $(1+Z)^{-1}$ are given by power series with coefficients in $[-1,1]$. Hence, for each of these three functions $\Phi$, $\bn{\Phi(Z)-1}\le2\bn Z$ and $\bn{\Phi(Z)-\Phi(Z')}\le2\bn{Z-Z'}$.
+
+\emph{The matrix $\mX$.} Let $\mX_0$ be the matrix with the columns $\psi^{(j)}|_B$. Lemma~\ref{lem:several}(b) gives $|(\mX_0)_{xj}-\delta_{xj}|^*\le C|\eps|^{1/2}e^{-6|x-j|}$, so $\bn{\mX_0-(\delta_{xj})}\le C|\eps|^{1/2}$. Let $\mN$ be the diagonal matrix with the entries $\norm{\psi^{(j)}}$, and $\mG=\mX_0^T\mX_0$. By Lemma~\ref{lem:several}(c)
+\[
+\mG_{jl}=\delta_{jl}\norm{\psi^{(j)}}^2-\sum_{x\in\La\setminus B}\psi^{(j)}_x\psi^{(l)}_x .
+\]
+If $x\in\La\setminus B$, then $e^{4|j-l|}e^{-6|x-j|-6|x-l|}\le e^{-2|x-j|-2|x-l|}\le\vartheta e^{-|x-j|-|x-l|}$. So $\bn{\mG-\mN^2}\le C|\eps|\vartheta$ and $\bn{\mN^2-1}\le C|\eps|$. Define $\mX=\mX_0\mG^{-1/2}$. The columns of $\mX$ are orthonormal, $\bn{\mX-(\delta_{xj})}\le C|\eps|^{1/2}$, which is \eqref{eq:X}, and $\bn{\mX-\mX_0\mN^{-1}}\le C\vartheta$, which is the first estimate in \eqref{eq:trunc}.
+
+\emph{The matrix $\mW$.} We write $\mX=\binom{\mA}{\mF_1}$, where $\mA$ contains the rows in $S'$ and $\mF_1$ the rows in $B\setminus S'$. Put
+\[
+\mT=(\mA\mA^T)^{1/2},\qquad\mO=\mT^{-1}\mA,\qquad\mF=\mF_1\mO^T,\qquad\mQ=(1+\mT)^{-1},\qquad\mE=1-\mF\mQ\mF^T.
+\]
+Then $\mO$ is orthogonal, and $\bn{\mT-1},\bn{\mO-1},\bn\mF\le C|\eps|^{1/2}$. We have $\mX=\binom\mT\mF\mO$, and $\mX^T\mX=1$ gives $\mT^2+\mF^T\mF=1$. Let $\mW=\binom{-\mF^T}\mE$. Since $\mT$ and $\mQ$ commute and $(1+\mT)\mQ=1$,
+\begin{align*}
+\mW^T\mW&=\mF\mF^T+\mE^2=1+\mF\bigl[1-2\mQ+\mQ(1-\mT^2)\mQ\bigr]\mF^T=1+\mF\bigl[1-(1+\mT)\mQ\bigr]\mF^T=1,\\
+\mW^T\tbinom\mT\mF&=-\mF\mT+\mF-\mF\mQ(1-\mT^2)=\mF\bigl[-\mT+1-(1-\mT)\bigr]=0 .
+\end{align*}
+So the map $(\zeta,z)\mapsto\mX\zeta+\mW z$ is isometric, and it is unitary because both spaces have the same dimension. The bounds for $\mW$ in \eqref{eq:MW} and \eqref{eq:Wj} follow from \eqref{eq:ZZT} and $\bn\mF\le C|\eps|^{1/2}$.
+
+\emph{The quadratic form.} Since $H_\La\psi^{(j)}=\xi_j\psi^{(j)}$, we have $H_B\mX_0=\mX_0\diag(\xi)+\mR$ with $\mR_{xj}=-\eps\sum\psi^{(j)}_{x'}$, where the sum is over the neighbours $x'\in\La\setminus B$ of $x$. As $e^{4|x-j|}e^{-6|x'-j|}\le e^4\vartheta e^{-|x'-j|}$ for these $x'$, we get $\bn\mR\le C|\eps|\vartheta$. From $\mW^T\mX_0=0$ we obtain
+\begin{gather*}
+M_2:=\mW^TH_B\mX=\mW^T\mR\mG^{-1/2},\\
+M_1:=\mX^TH_B\mX-\diag(\xi)=\mG^{1/2}\diag(\xi)\mG^{-1/2}-\diag(\xi)+\mG^{-1/2}\mX_0^T\mR\mG^{-1/2}.
+\end{gather*}
+Since $\diag(\xi)$ commutes with $\mN$ and $\bn{\mG^{\pm1/2}-\mN^{\pm1}}\le C\vartheta$, this gives the bounds for $M_1$ and $M_2$ in \eqref{eq:trunc}. Finally let $\mK_{xj}=1$ if $|x-j|=1$ and $\mK_{xj}=0$ otherwise ($x\in B\setminus S'$, $j\in S'$), and write $B'=B\setminus S'$. The matrix $H_B$ has the blocks $H_{S'}$, $\eps\mK^T$, $\eps\mK$, $H_{B'}$. So
+\begin{multline*}
+M:=\mW^TH_B\mW-H_{B'}=\mF H_{S'}\mF^T-\eps\mF(\mE\mK)^T-\eps(\mE\mK)\mF^T\\
+-\mF\mQ(H_{B'}\mF)^T-(H_{B'}\mF)\mQ\mF^T+\mF\mQ\bigl(\mF^TH_{B'}\mF\bigr)\mQ\mF^T .
+\end{multline*}
+Here $\bn{H_{S'}}\le C$ and $\bn{\eps\mE\mK}\le C|\eps|$. The rows in $B'$ of the equation $H_B\mX_0=\mX_0\diag(\xi)+\mR$ express $H_{B'}\mX_0|_{B'}$ by $\mX_0|_{B'}\diag(\xi)$, $\eps\mK\mX_0|_{S'}$ and $\mR$; hence $\bn{H_{B'}\mF}\le C|\eps|^{1/2}$. So every term of $M$ has the form $ZZ'^T$ with $\bn Z,\bn{Z'}\le C|\eps|^{1/2}$, and the bounds for $M$ follow from \eqref{eq:ZZT} and the remark after it.
+\end{proof}
+
+\section{Hamiltonian formalism}\label{sec:ham}
+
+\subsection{The Hamiltonian and the bracket}\label{subsec:bracket}
+Let $g(t)=\lambda t^{p+1}/(p+1)$ and
+\begin{equation}\label{eq:H}
+\cH(u)=\ang{u,(\eps\Delta+V)u}+\sum_xg(|u_x|^2),\qquad u\in\ell^2(\Z^d).
+\end{equation}
+The equation \eqref{eq:nls} is $i\,du_x/dt=\partial\cH/\partial\bar u_x$. The function $\cH$ is invariant under the \emph{gauge transformations} $u\mapsto e^{-ia}u$, $a\in\R$.
+
+Let $S,\cX\subset\Z^d$ be disjoint, and let $S$ be finite. We use the variables $\theta\in\T^S$, $y\in\R^S$ and $z\in\C^\cX$. For functions of $(\theta,y,z,\bar z)$ put
+\begin{equation}\label{eq:br}
+\{F,G\}=\sum_{j\in S}\bigl(F_{\theta_j}G_{y_j}-F_{y_j}G_{\theta_j}\bigr)-i\sum_{x\in\cX}\bigl(F_{z_x}G_{\bar z_x}-F_{\bar z_x}G_{z_x}\bigr),
+\end{equation}
+where the indices denote partial derivatives. The equations of motion of a Hamiltonian $\cH$ are $F'=\{F,\cH\}$, that is, $\theta'=\cH_y$, $y'=-\cH_\theta$ and $iz_x'=\cH_{\bar z_x}$. If $\rho>0$, $|y_j|<\rho$ and $\zeta=(\rho+y_j)^{1/2}e^{-i\theta_j}$, then $\{\zeta,\bar\zeta\}=-i$, as for the variables $z_x$. So a pair $(\theta_j,y_j)$ may be replaced by the complex variable $\zeta$. A map is called \emph{canonical} if it preserves the bracket. (The set $\cX$ will be finite, except in Section~\ref{sec:scheme}, where we also consider maps with infinitely many variables $z_x$. But each of these maps changes only finitely many variables, and the changes depend only on finitely many variables.) $X_F$ is the Hamiltonian vector field of $F$, and $X_F^t$ is its flow; so $\frac d{dt}G\circ X_F^t=\{G,F\}\circ X_F^t$.
+
+\subsection{Series and norms}\label{subsec:norms}
+We consider series
+\begin{equation}\label{eq:series}
+P=\sum_{k,l,\ba,\ba'}P_{kl\ba\ba'}\,e^{ik\cdot\theta}\,y^l\,z^{\ba}\,\bar z^{\ba'},\qquad k\in\Z^S,\ l\in\N_0^S,\ \ba,\ba'\in\N_0^\cX,
+\end{equation}
+with a finite set $\cX$, whose coefficients are functions of the parameters $V_S=(V_j)_{j\in S}$ in a set $\Pi\subset\R^S$, with the distance $|V_S-V_S'|$. For functions of the parameters we use the norm \eqref{eq:star}. The variables $z$ and $\bar z$ are treated as independent complex variables. A point is called \emph{real} if $\theta$ and $y$ are real and $\bar z$ is the complex conjugate of $z$. With $|\ba|=\sum_x\ba_x$, the number $2|l|+|\ba|+|\ba'|$ is called the \emph{degree} of a monomial. All our Hamiltonians are real at real points and are gauge invariant, that is, invariant under $\theta_j\mapsto\theta_j+a$ (for all $j$ simultaneously), $z\mapsto e^{-ia}z$, $\bar z\mapsto e^{ia}\bar z$. This means
+\begin{equation}\label{eq:gauge}
+P_{kl\ba\ba'}=0\quad\text{unless}\quad\sum_{j\in S}k_j=|\ba|-|\ba'| .
+\end{equation}
+Moreover, all Hamiltonians except the generating functions $F$ below have \emph{real coefficients}. This comes from the symmetry $u\mapsto\bar u$ of $\cH$, and it is used only to have real symmetric matrices in Section~\ref{sec:step}.
+
+The widths of the strips will be different for different angles. Let $s=(s_j)_{j\in S}$ with $s_j>0$ and $s\cdot|k|=\sum_js_j|k_j|$. Let $r>0$, and let $w:\cX\to[1,\infty)$ be a function, called a \emph{weight}. Put
+\[
+\norm P_{s,r,w}=\sum|P_{kl\ba\ba'}|^*\,e^{s\cdot|k|}\,r^{2|l|}\prod_x\Bigl(\frac r{w_x}\Bigr)^{\ba_x+\ba_x'},
+\]
+\begin{equation}\label{eq:tn}
+\tn P_{s,r,w}=\max\Bigl\{\max_j\norm{P_{y_j}},\ r^{-2}\max_j\norm{P_{\theta_j}},\ r^{-1}\max_xw_x\norm{\partial_xP},\ \max_{x,x'}w_xw_{x'}\norm{\partial_x\partial_{x'}P}\Bigr\},
+\end{equation}
+where all norms $\norm\cdot$ in \eqref{eq:tn} have the indices $s,r,w$, and $\partial_x$ stands for $\partial/\partial z_x$ and for $\partial/\partial\bar z_x$ (the maxima are taken over both). The first norm is submultiplicative. Constants do not contribute to $\tn P$. Both norms are increasing functions of the $s_j$.
+
+A monomial of degree $m$ contributes to each term of $\tn P_{s,r,w}$ a non-negative number times $r^{m-2}$. So for $0<\eta<1$
+\begin{equation}\label{eq:scal}
+\tn P_{s,\eta r,w}\le\eta^{-2}\tn P_{s,r,w},\qquad\tn P_{s,\eta r,w}\le\eta\,\tn P_{s,r,w}\ \text{ if all terms of $P$ have degree}\ge3.
+\end{equation}
+If $w=w_0^t$ with a fixed weight $w_0$, then each norm in \eqref{eq:tn}, with its factor, is a sum of functions $ae^{a't}$ with $a\ge0$ and $a'\in\R$. So it is a convex function of $t$, and
+\begin{equation}\label{eq:convex}
+\tn P_{s,r,w_0^t}\le\max\bigl(\tn P_{s,r,1},\tn P_{s,r,w_0}\bigr)\qquad(0\le t\le1).
+\end{equation}
+Let $\cD_w(s,r)$ be the complex domain $|\Im\theta_j|<s_j$, $|y_j|<r^2$, $|z_x|,|\bar z_x|<r/w_x$. A number in the place of $s$ stands for the vector with equal components.
+
+\subsection{Flows}\label{subsec:flows}
+\begin{lemma}\label{lem:flow}
+There is an absolute constant $C_1\ge1$ with the following property. Let $0<\sigma\le\frac14$, let $\bsig=(\sigma_j)_{j\in S}$ with $\sigma\le\sigma_j<s_j$, let $N=1+|S|+2|\cX|\ge2$, and let $F$ satisfy
+\[
+\ff:=C_1N\sigma^{-2}\tn F_{s,r,w}\le\tfrac12 .
+\]
+Then for $|t|\le1$ the map $X_F^t$ is defined on $\cD_w(s-\bsig,(1-\sigma)r)$ and maps it into $\cD_w(s,r)$. It moves $\theta_j$, $y_j$ and $z_x,\bar z_x$ at most by $\tn F_{s,r,w}$, $r^2\tn F_{s,r,w}$ and $(r/w_x)\tn F_{s,r,w}$. If $\tn G_{s,r,w}<\infty$, and if $G_t$, $0\le t\le1$, is a continuous family with $\sup_t\tn{G_t}_{s,r,w}<\infty$, then
+\begin{gather*}
+\tn{G\circ X_F^t-G}_{s-\bsig,(1-\sigma)r,w}\le4\ff\,\tn G_{s,r,w},\qquad\tn{G\circ X_F^t}_{s-\bsig,(1-\sigma)r,w}\le4\,\tn G_{s,r,w},\\
+\btn{\textstyle\int_0^1\{G_t,F\}\circ X_F^t\,dt}_{s-\bsig,(1-\sigma)r,w}\le4\ff\,\sup_t\tn{G_t}_{s,r,w}.
+\end{gather*}
+Moreover $\norm{f_{\theta_j}}_{s-\bsig,r,w}\le\sigma^{-1}\norm f_{s,r,w}$ for every series $f$.
+\end{lemma}
+
+\begin{proof}
+The last statement follows from $ae^{-\sigma_ja}\le\sigma_j^{-1}\le\sigma^{-1}$ for $a\ge0$. For $0\le\tau\le\sigma$ we write $\norm\cdot_\tau$ and $\tn\cdot_\tau$ for the norms with $s-\frac\tau\sigma\bsig$, $(1-\tau)r$ in the place of $s,r$. In this proof $C$ is an absolute constant.
+
+(i) \emph{Loss of derivatives.} For $0\le\tau<\tau+\delta\le\sigma$ put $r''=(1-\tau-\delta)r$. We have $1-\tau-\delta\le(1-\tau)e^{-\delta}$ and $\frac\delta\sigma\bsig\cdot|k|\ge\delta|k|$. So a monomial $f=ae^{ik\cdot\theta}y^lz^{\ba}\bar z^{\ba'}$ satisfies $\norm f_{\tau+\delta}\le e^{-\delta(|k|+2|l|+|\ba|+|\ba'|)}\norm f_\tau$. Hence for every series $f$
+\begin{equation}\label{eq:loss}
+\sum_j\norm{f_{\theta_j}}_{\tau+\delta}+r''^2\sum_j\norm{f_{y_j}}_{\tau+\delta}+\sum_x\frac{r''}{w_x}\bigl(\norm{f_{z_x}}_{\tau+\delta}+\norm{f_{\bar z_x}}_{\tau+\delta}\bigr)\le\delta^{-1}\norm f_\tau .
+\end{equation}
+Indeed, for a monomial the left side is $(|k|+|l|+|\ba|+|\ba'|)\norm f_{\tau+\delta}$, and $ne^{-\delta n}\le\delta^{-1}$.
+
+(ii) \emph{Brackets.} From \eqref{eq:loss} and \eqref{eq:tn} we get
+\begin{equation}\label{eq:brack}
+\norm{\{f,G\}}_{\tau+\delta}\le2\delta^{-1}\norm f_\tau\,\tn G_{\tau'}\qquad\text{for }0\le\tau'\le\tau+\delta .
+\end{equation}
+Here we use $\norm\cdot_{\tau+\delta}\le\norm\cdot_{\tau'}$ for the derivatives of $G$ and $((1-\tau')r)^2\le\frac{16}9r''^2$.
+
+(iii) \emph{Brackets in the norm $\tn\cdot$.} Let $\frac\sigma2\le\tau<\tau+\delta\le\sigma$. We claim
+\begin{equation}\label{eq:claim3}
+\tn{\{G,F\}}_{\tau+\delta}\le CN(\delta\sigma)^{-1}\,\tn G_\tau\,\tn F_0 .
+\end{equation}
+For a first derivative $\partial=\partial_{y_j},\partial_{\theta_j},\partial_x$ we have $\partial\{G,F\}=\{\partial G,F\}+\{G,\partial F\}$. We apply \eqref{eq:brack} to $\{\partial G,F\}$ with $f=\partial G$ at the level $\tau$ (loss $\delta$), and to $\{\partial F,G\}$ with $f=\partial F$ at the level $0$ (loss $\tau+\delta\ge\frac\sigma2$) and $\tau'=\tau$. This gives the bound $C(\delta^{-1}+\sigma^{-1})\tn G_\tau\tn F_0$ for the first three terms of \eqref{eq:tn}. For the second derivatives we use
+\[
+\partial_x\partial_{x'}\{G,F\}=\{\partial_x\partial_{x'}G,F\}+\{G,\partial_x\partial_{x'}F\}+\{\partial_xG,\partial_{x'}F\}+\{\partial_{x'}G,\partial_xF\}.
+\]
+The first two brackets are treated in the same way. In $\{\partial_xG,\partial_{x'}F\}$ the part with the derivatives in $\theta$ and $y$ is, by \eqref{eq:loss} for $\partial_xG$ (loss $\delta$) and for $\partial_{x'}F$ (loss at least $\frac\sigma2$), at most
+\[
+2\cdot\delta^{-1}\norm{\partial_xG}_\tau\cdot\tfrac2\sigma\norm{\partial_{x'}F}_0\cdot r''^{-2}\le C(\delta\sigma)^{-1}(w_xw_{x'})^{-1}\tn G_\tau\tn F_0 ,
+\]
+and the part with the derivatives in $z,\bar z$ is, by the last term in \eqref{eq:tn}, at most
+\[
+2\sum_{x''}(w_xw_{x''})^{-1}(w_{x''}w_{x'})^{-1}\tn G_\tau\tn F_0\le2|\cX|(w_xw_{x'})^{-1}\tn G_\tau\tn F_0 .
+\]
+This proves \eqref{eq:claim3}.
+
+(iv) \emph{Iteration.} Let $\operatorname{ad}^nG=\{\dots\{\{G,F\},F\},\dots,F\}$ with $n$ brackets. We apply \eqref{eq:claim3} $n$ times with $\delta=\sigma/(2n)$, starting from the level $\frac\sigma2$, and get $\tn{\operatorname{ad}^nG}_\sigma\le(2CNn\sigma^{-2}\tn F_0)^n\tn G_{\sigma/2}$. Since $n^n\le e^nn!$ and $\tn G_{\sigma/2}\le(1-\frac\sigma2)^{-2}\tn G_0\le2\tn G_0$, we obtain with $C_1=2eC$
+\begin{equation}\label{eq:adn}
+\frac1{n!}\tn{\operatorname{ad}^nG}_\sigma\le2\,\ff^n\,\tn G_0 .
+\end{equation}
+
+(v) \emph{The flow.} As long as a trajectory of $X_F$ (for complex times) stays in $\cD_w(s-\frac12\bsig,(1-\frac\sigma2)r)$, the velocities of $\theta_j$, $y_j$ and $z_x,\bar z_x$ are at most $\tn F_0$, $r^2\tn F_0$ and $(r/w_x)\tn F_0$. By assumption $\tn F_0\le\sigma^2/(2C_1N)\le\sigma/16$. So a trajectory that starts in $\cD_w(s-\bsig,(1-\sigma)r)$ exists for all complex $t$ with $|t|\le2$ and does not leave the larger domain; for the $y$ variables note that $(1-\frac\sigma2)^2-(1-\sigma)^2\ge\frac{13}{16}\sigma$. Therefore $t\mapsto G\circ X_F^t$ is analytic for $|t|<2$, and $G\circ X_F^t=\sum_nt^n\operatorname{ad}^nG/n!$ for $|t|\le1$. By \eqref{eq:brack} and \eqref{eq:adn} this series converges absolutely in the norms that we use. Since $\ff\le\frac12$, the sums $\sum_{n\ge1}2\ff^n\le4\ff$ and $\sum_{n\ge0}2\ff^n\le4$ give the first two estimates. For the third one,
+\[
+\int_0^1\{G_t,F\}\circ X_F^t\,dt=\sum_{n\ge0}\int_0^1\frac{t^n}{n!}\operatorname{ad}^{n+1}G_t\,dt ,
+\]
+and by \eqref{eq:adn} the norm of the $n$-th term is at most $\frac{(n+1)!}{n!}\int_0^1t^n\,dt\cdot2\ff^{n+1}\sup_t\tn{G_t}_0=2\ff^{n+1}\sup_t\tn{G_t}_0$.
+\end{proof}
+
+\section{One KAM step}\label{sec:step}
+
+\subsection{The setting}\label{subsec:setting}
+For $k\in\Z^{\Z^d}$ with finite support put
+\begin{equation}\label{eq:varpi}
+\begin{gathered}
+\varpi_k=\prod_j\bigl(1+k_j^2\ang j^{d+1}\bigr);\qquad\text{then}\\
+\sum_k\frac1{\varpi_k}=\prod_j\Bigl(1+2\sum_{a\ge1}\frac1{1+a^2\ang j^{d+1}}\Bigr)\le\exp\Bigl(4\sum_{j\in\Z^d}\ang j^{-d-1}\Bigr)=:C_\varpi<\infty .
+\end{gathered}
+\end{equation}
+
+Let $\La\subset\Z^d$ be finite, and let $S$ and $\Om$ be disjoint subsets of $\La$. Put $\cX=\La\setminus S$, so that $\Om\subset\cX$. We suppose that $H_\Om$ has a real orthonormal basis of eigenvectors $\psi_n$, with the eigenvalues $E_n$, and that there are sites $x_n\in\Om$ with
+\begin{equation}\label{eq:psi}
+|\psi_n(x)|\le C_\psi e^{-4|x-x_n|}\qquad(x\in\Om).
+\end{equation}
+We use the weight
+\begin{equation}\label{eq:wOm}
+w(x)=\exp\bigl(a\dist(x,\La\setminus\Om)\bigr),\qquad0<a\le1 .
+\end{equation}
+So $w=1$ on $\cX\setminus\Om$: localization is needed only in the set $\Om$. The values of $V$ off $S$ are fixed, and the parameters are the numbers $V_j$, $j\in S$, with $V_S=(V_j)_{j\in S}$ in a measurable set $\Pi\subset[-V_*,V_*]^S$. \emph{The operators $H_\cX$ and $H_\Om$ do not depend on the parameters.} Let
+\[
+\cN=\omega\cdot y+\ang{z,(H_\cX+M)z},
+\]
+where the vector $\omega\in\R^S$ and the real symmetric matrix $M$ on $\cX$ are functions of $V_S\in\Pi$ such that
+\begin{itemize}
+\item[(N1)] if $V_S,V_S'\in\Pi$ differ only in the coordinate $V_i$, then
+\[
+\sum_{l\in S}\bigl|(\omega_l-V_l)(V_S)-(\omega_l-V_l)(V_S')\bigr|\le\tfrac18|V_i-V_i'|\quad\text{and}\quad\norm{M(V_S)-M(V_S')}_{\rm op}\le\tfrac18|V_i-V_i'|;
+\]
+\item[(N2)] $|\omega_l-V_l|^*\le1$ for all $l\in S$, and $w_xw_{x'}|M_{xx'}|^*\le1$ for all $x,x'\in\cX$.
+\end{itemize}
+Let $P$ be a real, gauge invariant series with real coefficients. For such series we write
+\[
+\tn P_{s,r}=\max\bigl(\tn P_{s,r,1},\tn P_{s,r,w}\bigr).
+\]
+Finally let $Q\ge2$ be a number with $Q\ge1+|S|+2|\La|+C_\psi+|I|$.
+
+\begin{proposition}\label{prop:kam}
+There is an absolute constant $\kappa_0$ such that the following is true. Let $0<r\le1$, $0<\sigma\le\frac14$ and $\bsig=(\sigma_j)_{j\in S}$ with $\sigma_j\ge\sigma$ and $2\sigma_j<s_j$, and let
+\begin{equation}\label{eq:small}
+\cL=\sup_{k\in\Z^S}(1+|k|)^2\varpi_k^6\,e^{-\bsig\cdot|k|},\qquad\tn P_{s,r}\le\beta\le\Bigl(\frac\sigma{Q\cL}\Bigr)^{\kappa_0},\qquad\gamma=\beta^{1/100},\qquad\eta=\beta^{0.3}.
+\end{equation}
+Let $\Pi_+$ be the set of all $V_S\in\Pi$ such that
+\begin{equation}\label{eq:div}
+|k\cdot\omega|\ge\frac\gamma{\varpi_k},\qquad|k\cdot\omega+\varsigma\nu|\ge\frac\gamma{\varpi_k},\qquad|k\cdot\omega+\varsigma\nu+\varsigma'\nu'|\ge\frac\gamma{\varpi_k}
+\end{equation}
+for all $k\in\Z^S\setminus\{0\}$, all $\varsigma,\varsigma'\in\{1,-1\}$ and all $\nu,\nu'\in\spec(H_\cX+M)\cup\spec(H_\Om)$.
+\begin{itemize}
+\item[(a)] For $V_S\in\Pi_+$ there is a real, gauge invariant function $F$, which contains only monomials of degree at most $2$, with $\tn F_{s-\bsig,r}\le\beta^{0.9}$, such that $(\cN+P)\circ X_F^1=\text{\rm const}+\cN_++P_+$, where $\cN_+=\omega_+\cdot y+\ang{z,(H_\cX+M_+)z}$, $M_+$ is real symmetric, $P_+$ is real and gauge invariant with real coefficients, and, with the norms that belong to $\Pi_+$,
+\begin{equation}\label{eq:newbounds}
+|\omega_{+,l}-\omega_l|^*\le\beta,\qquad w_xw_{x'}|(M_+-M)_{xx'}|^*\le\beta,\qquad\tn{P_+}_{s-2\bsig,\eta r}\le\beta^{5/4}.
+\end{equation}
+\item[(b)] Let $k\ne0$ be fixed. If the eigenvalues of $H_\cX+M$ are numbered in increasing order, then \eqref{eq:div} consists of conditions on at most $21|\La|^2$ functions $\phi$ of $V_S$. Let $i\in S$ be a site with $|k_i|=\max_l|k_l|$. If $V_S,V_S'\in\Pi$ differ only in the coordinate $V_i$, then
+\[
+|\phi(V_S)-\phi(V_S')|\ge\tfrac58|V_i-V_i'| .
+\]
+So for given $V_l$, $l\in S\setminus\{i\}$, the set of all $V_i$ with $V_S\in\Pi$ and $|\phi(V_S)|<\gamma/\varpi_k$ has a diameter of at most $4\gamma/\varpi_k$.
+\end{itemize}
+\end{proposition}
+
+In \eqref{eq:div} there is no upper bound for $|k|$. Instead the lower bound depends on $k$ through the product $\varpi_k$, and $\sum_k\varpi_k^{-1}$ is bounded independently of $S$. This is paid for with the factor $\cL$, which will be harmless because the strips are wide.
+
+\subsection{Proof of Proposition \ref{prop:kam}}\label{subsec:proofkam}
+(b) There are at most $1+4|\cX|+16|\cX|^2\le21|\La|^2$ functions. If $V_i$ changes by $\Delta$, then $k\cdot V_S$ changes by $k_i\Delta$, and $k\cdot(\omega-V_S)$ changes at most by $\frac18|k_i||\Delta|$, by (N1). Every eigenvalue of $H_\cX+M$ changes at most by $\frac18|\Delta|$, by (N1) and Weyl's inequality, and the $E_n$ do not change. Hence $\phi$ changes at least by $\frac78|k_i||\Delta|-\frac14|\Delta|\ge\frac58|\Delta|$. The last statement follows.
+
+(a) In this proof $C$ and $A$ denote absolute constants. By \eqref{eq:small} the numbers $Q$, $\cL$ and $\sigma^{-1}$ are at most $\beta^{-1/\kappa_0}$, and $\beta\le8^{-\kappa_0}$. So for every fixed $A$
+\begin{equation}\label{eq:absorb}
+A\,(Q\cL\sigma^{-1})^A\le\beta^{-1/100}\qquad\text{if }\kappa_0\ge\kappa_0(A).
+\end{equation}
+Only finitely many values of $A$ occur below; this determines $\kappa_0$. Let $\gamma_k=\gamma/\varpi_k\le1$ and $\Hh=H_\cX+M$.
+
+\smallskip
+\emph{Step 1: the homological equation.} Let $R$ be the sum of all terms of $P$ of degree at most $2$, and let $[R]$ be the sum of its terms with $k=0$. By \eqref{eq:gauge} a term with $k=0$ and of degree at most $2$ is a constant or a multiple of $y_j$ or of $z_{x'}\bar z_x$. So
+\[
+[R]=\text{const}+\widehat\omega\cdot y+\ang{z,\widehat Mz}
+\]
+with $\widehat\omega\in\R^S$ and a matrix $\widehat M$ that is real, since the coefficients are real, and symmetric, since $P$ is real at real points. We look for $F$ with
+\begin{equation}\label{eq:hom}
+\{\cN,F\}+R=[R].
+\end{equation}
+By \eqref{eq:br}
+\[
+\{\cN,F\}=-\omega\cdot F_\theta+i\sum_x\bigl((\Hh z)_xF_{z_x}-(\Hh\bar z)_xF_{\bar z_x}\bigr).
+\]
+Write $R=\sum_ke^{ik\cdot\theta}R^k$ with
+\begin{equation}\label{eq:Rk}
+R^k=R^k_0+\sum_jR^k_jy_j+(h^+,z)+(h^-,\bar z)+(z,Y^{++}z)+(z,Y^{+-}\bar z)+(\bar z,Y^{--}\bar z),
+\end{equation}
+where $(a,b)=\sum_xa_xb_x$, and where $Y^{++}$ and $Y^{--}$ are symmetric. For $k\neq0$ we look for $F^k=iF_*^k$, where $F_*^k$ has the same form as \eqref{eq:Rk} with unknown numbers $F_0^k,F_j^k$, vectors $g^\pm$ and matrices $B^{++},B^{+-},B^{--}$; and $F^0=0$. If we insert this into \eqref{eq:hom} and compare coefficients, the equation splits into
+\begin{align}
+(-k\cdot\omega)\,F_0^k&=R_0^k,\qquad(-k\cdot\omega)\,F_j^k=R_j^k,\label{eq:h1}\\
+(-k\cdot\omega+\varsigma\Hh)\,g&=h,\label{eq:h2}\\
+-k\cdot\omega\,B+\varsigma\Hh B+\varsigma'B\Hh&=Y,\label{eq:h3}
+\end{align}
+where $\varsigma=\pm1$ for $(g,h)=(g^\pm,h^\pm)$, and where $(\varsigma,\varsigma')$ is $(1,1)$ for the matrices with the index ${+}{+}$, $(1,-1)$ for the index ${+}{-}$, and $(-1,-1)$ for the index ${-}{-}$.
+
+For $V_S\in\Pi_+$ these equations have unique solutions, because the eigenvalues of the operators on the left sides are the numbers $-k\cdot\omega$, $-k\cdot\omega+\varsigma\nu$ and $-k\cdot\omega+\varsigma\nu+\varsigma'\nu'$ with $\nu,\nu'\in\spec(\Hh)$. The solutions are real, and $B^{++},B^{--}$ are symmetric. So $F$ has purely imaginary coefficients. Since $\{\cN,\cdot\}$ commutes with complex conjugation at real points and with the gauge transformations, and since $F$ is the unique solution of \eqref{eq:hom} of this form with $F^0=0$, it is real and gauge invariant. A bracket of a series with real coefficients and of $F$ has real coefficients, by \eqref{eq:br}.
+
+\smallskip
+\emph{Step 2: weighted bounds.} We say that a vector $h$ is \emph{$w$-bounded by} $\sD$ if $w_x|h_x|\le\sD$ for all $x$, and that a matrix $Y$ is $w$-bounded by $\sD$ if $w_xw_{x'}|Y_{xx'}|\le\sD$ for all $x,x'$. For $k\ne0$ let $\sD_k$ be the smallest number such that
+\begin{equation}\label{eq:Dk}
+r^{-2}|R_0^k|^*,\quad|R_j^k|^*,\quad r^{-1}w_x|h_x^\pm|^*,\quad w_xw_{x'}|Y_{xx'}|^*\quad\text{are at most }\sD_k
+\end{equation}
+for all $j,x,x'$ and $Y=Y^{++},Y^{+-},Y^{--}$. In $\tn P_{s,r,w}$ the coefficient $R_0^k$ occurs in $r^{-2}\norm{P_{\theta_j}}$ with the factor $|k_j|$, which is at least $1$ for some $j$. The numbers $R_j^k$, $h_x^\pm$ and $Y_{xx'}$ occur in the other three terms of \eqref{eq:tn}. Hence
+\begin{equation}\label{eq:sumD}
+\sum_{k\ne0}\sD_ke^{s\cdot|k|}\le\bigl(2|S|+2|\cX|+3|\cX|^2\bigr)\beta\le CQ^2\beta .
+\end{equation}
+
+\emph{Claim.} The coefficients of $F_*^k$ satisfy \eqref{eq:Dk} on $\Pi_+$ with $C(1+|k|)Q^A\gamma_k^{-6}\sD_k$ in the place of $\sD_k$.
+
+We use the following facts. Since $a\le1$ we have $w_x\le w_{x'}e^{|x-x'|}$. If $x\in\Om$ has a neighbour in $\cX\setminus\Om$, then $w_x\le e$. By (N2), $w_x\sum_{x'}|M_{xx'}||g_{x'}|\le\sum_{x'}|g_{x'}|/w_{x'}\le Q\norm g$. Let $w_n=w(x_n)$. If a vector $h$ on $\Om$ is $w$-bounded by $\sD$, then \eqref{eq:psi} gives $w_n|\ang{\psi_n,h}|\le\sum_xe^{|x-x_n|}|\psi_n(x)|\,w_x|h_x|\le Q^2\sD$ for all $n$. Conversely, if $w_n|\ang{\psi_n,g}|\le\sD$ for all $n$, then $w_x|g_x|\le\sum_ne^{|x-x_n|}|\psi_n(x)|\,w_n|\ang{\psi_n,g}|\le Q^2\sD$ for all $x\in\Om$. In the same way, with $Q^4$ instead of $Q^2$, one passes between $w$-bounds of a matrix $B$ on $\Om$ and bounds of $w_nw_{n'}|(\psi_n,B\psi_{n'})|$.
+
+\emph{The numbers $F_0^k,F_j^k$.} They are bounded by $\gamma_k^{-1}$ times the right sides.
+
+\emph{The vectors $g$.} Let $\mu\in\R$, let $(\mu+\varsigma\Hh)g=h$ on $\cX$, let $h$ be $w$-bounded by $\sD$, and suppose that the eigenvalues of $\mu+\varsigma\Hh$ and of $\mu+\varsigma H_\Om$ have a modulus of at least $\gamma_k$. We show that
+\begin{equation}\label{eq:vector}
+g\ \text{ is $w$-bounded by }\ CQ^6\gamma_k^{-2}\sD .
+\end{equation}
+For \eqref{eq:h2} this is applied with $\mu=-k\cdot\omega$. First, $\norm g\le\gamma_k^{-1}\norm h\le\gamma_k^{-1}Q\sD$. This is the desired bound on $\cX\setminus\Om$, where $w=1$. On $\Om$ we have
+\[
+(\mu+\varsigma H_\Om)\,g|_\Om=h',\qquad h'_x=h_x-\varsigma\eps\sum_{x'\in\cX\setminus\Om,\,|x'-x|=1}g_{x'}-\varsigma(Mg)_x .
+\]
+By the facts above and $2d|\eps|\le\frac12$, $h'$ is $w$-bounded by $\sD+2e\norm g+Q\norm g\le CQ^2\gamma_k^{-1}\sD$. So $w_n|\ang{\psi_n,h'}|\le CQ^4\gamma_k^{-1}\sD$. We divide by $|\mu+\varsigma E_n|\ge\gamma_k$ and get $w_n|\ang{\psi_n,g|_\Om}|\le CQ^4\gamma_k^{-2}\sD$ for all $n$, and this gives \eqref{eq:vector}.
+
+\emph{The matrices $B$.} Let $Y$ in \eqref{eq:h3} be $w$-bounded by $\sD$. Let $\chi$ be a real normalized eigenvector of $\Hh$ with the eigenvalue $\nu$. Then
+\[
+(-k\cdot\omega+\varsigma'\nu+\varsigma\Hh)\,B\chi=Y\chi ,
+\]
+and $Y\chi$ is $w$-bounded by $Q\sD$. By \eqref{eq:div} we can apply \eqref{eq:vector} with $\mu=-k\cdot\omega+\varsigma'\nu$, and $B\chi$ is $w$-bounded by $CQ^7\gamma_k^{-2}\sD$. We multiply with $\chi_{x'}$ and sum over an orthonormal basis of eigenvectors $\chi$ of $\Hh$. This gives $w_x|B_{xx'}|\le CQ^8\gamma_k^{-2}\sD$ for all $x,x'\in\cX$. The transposed equation has the same form, so also $w_{x'}|B_{xx'}|\le CQ^8\gamma_k^{-2}\sD$. If $x\notin\Om$ or $x'\notin\Om$, then one of the two weights is $1$, and we have a $w$-bound for $B_{xx'}$. For $x,x'\in\Om$ we write \eqref{eq:h3} as an equation for the restriction $B'$ of $B$ to $\Om\times\Om$:
+\[
+-k\cdot\omega\,B'+\varsigma H_\Om B'+\varsigma'B'H_\Om=Y',
+\]
+where $Y'_{xx'}$ is the sum of $Y_{xx'}$, of terms $-\varsigma\eps B_{x''x'}$ with $x''\in\cX\setminus\Om$ and $|x''-x|=1$ (then $w_x\le e$), of the corresponding terms $-\varsigma'\eps B_{xx''}$ (then $w_{x'}\le e$), and of $-\varsigma(MB)_{xx'}-\varsigma'(BM)_{xx'}$. The bounds that we have just proved and
+\[
+w_xw_{x'}|(MB)_{xx'}|\le\sum_{x''}w_x|M_{xx''}|\,w_{x'}|B_{x''x'}|\le CQ^9\gamma_k^{-2}\sD
+\]
+show that $Y'$ is $w$-bounded by $CQ^9\gamma_k^{-2}\sD$. In the basis $(\psi_n)$ the divisors are $-k\cdot\omega+\varsigma E_n+\varsigma'E_{n'}$. So $w_nw_{n'}|(\psi_n,B'\psi_{n'})|\le CQ^{13}\gamma_k^{-3}\sD$, and $B$ is $w$-bounded by $CQ^{17}\gamma_k^{-3}\sD$.
+
+\emph{Lipschitz constants.} Let $V_S,V_S'\in\Pi_+$, let $B,\widetilde B$ be the solutions of \eqref{eq:h3} at $V_S$ and $V_S'$, and write $dB=B-\widetilde B$, and in the same way $d\omega,dM,dY$ for the other differences. We subtract the two equations:
+\[
+-k\cdot\omega\,dB+\varsigma\Hh\,dB+\varsigma'\,dB\,\Hh=dY+(k\cdot d\omega)\widetilde B-\varsigma(dM)\widetilde B-\varsigma'\widetilde B(dM),
+\]
+where $\omega$ and $\Hh$ are taken at $V_S$. By (N2), $|k\cdot d\omega|\le2|k||V_S-V_S'|$, and $dM$ is $w$-bounded by $|V_S-V_S'|$. The product of two matrices that are $w$-bounded by $\sD$ and $\sD'$ is $w$-bounded by $|\cX|\sD\sD'$. So the right side is $w$-bounded by $C(1+|k|)Q^A\gamma_k^{-3}\sD|V_S-V_S'|$ if $\sD$ is a bound as in \eqref{eq:Dk} for $Y$, which includes the Lipschitz constants. By the estimate for the matrices $B$, $dB$ is $w$-bounded by $C(1+|k|)Q^A\gamma_k^{-6}\sD|V_S-V_S'|$. The vectors $g$ and the numbers $F_0^k,F_j^k$ are treated in the same way. This proves the claim.
+
+\smallskip
+\emph{The norm of $F$.} $F$ is a polynomial of degree at most $2$ in $y,z,\bar z$. Hence each of the terms in \eqref{eq:tn} for $F$ is at most $CQ^2$ times the sum over $k$ of $(1+|k|)e^{(s-\bsig)\cdot|k|}$ times the bounds in the claim; the factor $1+|k|$ comes from $F_{\theta_j}$. This holds for the weight $w$ and also for the weight $1$, because $w\ge1$. With $\gamma_k^{-6}=\gamma^{-6}\varpi_k^6$, \eqref{eq:sumD} and \eqref{eq:absorb}
+\[
+\tn F_{s-\bsig,r}\le CQ^A\gamma^{-6}\sum_{k\ne0}(1+|k|)^2\varpi_k^6e^{-\bsig\cdot|k|}\cdot\sD_ke^{s\cdot|k|}\le CQ^A\gamma^{-6}\cL\beta\le\beta^{-0.01}\gamma^{-6}\beta=\beta^{0.93}.
+\]
+
+\smallskip
+\emph{Step 3: the new Hamiltonian.} Taylor's formula for $\cN\circ X_F^t$ and $R\circ X_F^t$ and \eqref{eq:hom} give
+\[
+(\cN+P)\circ X_F^1=\cN+[R]+P_+,\qquad P_+=\int_0^1\{(1-t)[R]+tR,F\}\circ X_F^t\,dt+(P-R)\circ X_F^1 .
+\]
+So $\omega_+=\omega+\widehat\omega$ and $M_+=M+\widehat M$. The numbers $\widehat\omega_l$ and $\widehat M_{xx'}$ are coefficients of $P$, which occur in the first and in the last term of \eqref{eq:tn}. This gives the first two bounds in \eqref{eq:newbounds}. The series $(1-t)[R]+tR$ and $P-R$ arise from $P$ if its coefficients are multiplied by numbers in $[0,1]$. So their norms $\tn\cdot_{s,r}$ are at most $\beta$. By \eqref{eq:absorb} the number $\ff=C_1N\sigma^{-2}\tn F_{s-\bsig,r}$ in Lemma~\ref{lem:flow} is at most $\beta^{0.92}\le\frac12$. We apply this lemma with $s-\bsig$ in the place of $s$ and with the weights $w$ and $1$, use \eqref{eq:scal} to pass from the radius $(1-\sigma)r$ to $\eta r$, and note that all terms of $P-R$ have degree at least $3$. So
+\[
+\tn{P_+}_{s-2\bsig,\eta r}\le\eta^{-2}(4\ff\beta+4\ff\beta)+\tn{P-R}_{s,\eta r}\le8\beta^{0.92}\beta^{1-0.6}+\eta\beta\le8\beta^{1.32}+\beta^{1.3}\le\beta^{5/4}.\qed
+\]
+
+\section{The scheme}\label{sec:scheme}
+
+\subsection{Two situations}\label{subsec:two}
+Both theorems are proved with the same scheme of infinitely many stages. In stage $m$ we work in a box $\La_m$. First the modes of a finite set $S^{(m)}$ of sites are \emph{opened}: after a linear change of variables near $S^{(m)}$ the variables that belong to these sites are replaced by angles and actions. Then Proposition~\ref{prop:kam} is applied a fixed number $n$ of times. There are two situations.
+
+(I) \emph{For Theorem~\ref{thm:D}.} A number $\alpha\in(0,1)$ is given, and modes are opened in every stage. We put $\tau_*=1$.
+
+(II) \emph{For Theorem~\ref{thm:C}.} A finite set $S\ne\emptyset$ is given, and all its modes are opened in the first stage. Here $\alpha=\frac12$, and $\tau_*\in(0,\frac12)$ is a given number.
+
+\emph{Constants.} Let $\eps_0$ be so small that $q\le e^{-5}$, that Lemmas~\ref{lem:good}, \ref{lem:several} and~\ref{lem:split} hold for $0<|\eps|\le\eps_0$, that $C_0\eps_0^{1/8}\le\frac12$, and that finitely many inequalities of the form $C|\eps|^{1/2}\le10^{-3}$ below hold, where $C$ and $C_0$ depend only on $d,D_0,V_*$. Here $C_0$ is the constant $C$ in the last inequality of Lemma~\ref{lem:good}(c). Let $\kappa_0$ be the constant of Proposition~\ref{prop:kam}, and
+\[
+\kappa_1=3d+5,\qquad\kappa_2=14d+13 .
+\]
+Let $\eps,\lambda,p$ and $\alpha$, $\tau_*$ be given, $0<|\eps|\le\eps_0$. The only remaining constant is a large integer $L$. We write $L_0$ for lower bounds of $L$ that depend only on $d,D_0,V_*,\eps,\lambda,p,\alpha,\tau_*$; finitely many such bounds will be needed. (They tend to infinity as $\alpha\to0$ or $\alpha\to1$.)
+
+\emph{Boxes and rings.} Let $R_m=2^mL$ and $\ell_m=R_m^{(1+\alpha)/2}$ for $m\ge0$. For $m\ge1$ let
+\[
+\La_m=B(0,R_m),\qquad\La_m^+=B(0,R_m+1),\qquad\La_m^c=\Z^d\setminus\La_m,\qquad\La_0=\emptyset,
+\]
+and
+\begin{align*}
+B_1&=B(0,R_1-1),&B_m&=\{x:R_{m-1}+2\le|x|\le R_m-1\}&&(m\ge2),\\
+B_1^\circ&=\{x:|x|<R_1-\ell_1\},&B_m^\circ&=\{x:R_{m-1}+\ell_{m-1}<|x|<R_m-\ell_m\}&&(m\ge2).
+\end{align*}
+So $B_m\subset\La_m\setminus\La_{m-1}$, and $B_{m+1}$ does not meet $\La_m^+$.
+
+\emph{Sites and weights.} In situation (I) let $S^{(m)}\subset B_m^\circ$, $m\ge1$, be arbitrary sets, and let
+\[
+\Om_m=\{x:R_m-\ell_m\le|x|\le R_m\},\qquad w_m(x)=\exp\bigl(\dist(x,\La_m\setminus\Om_m)\bigr)\quad(x\in\La_m).
+\]
+In situation (II) let $S\subset B(0,L/8)$, $S^{(1)}=S$, $S^{(m)}=\emptyset$ for $m\ge2$, and
+\[
+\Om_m=\La_m\setminus S,\qquad w_m(x)=\exp\bigl(a_m\dist(x,S)\bigr),\qquad a_m=\frac12+\frac1{2m} .
+\]
+In both situations let $S_m=S^{(1)}\cup\dots\cup S^{(m)}$ and $S=\bigcup_mS^{(m)}$. So $w_m$ has the form \eqref{eq:wOm} for $\La=\La_m$, $\Om=\Om_m$. Let $w_\infty=1$ in situation (I), and $w_\infty(x)=\exp(\frac12\dist(x,S))$ in situation (II). We put $\dist(x,\emptyset)=\infty$ and $e^{-\infty}=0$. For $L\ge L_0$ the following is true for all $m\ge1$:
+\begin{itemize}
+\item[(W1)] $S_m\subset\La_m\setminus\Om_m$. In situation {\rm(I)} we have $S\cap\Om_m=\emptyset$ for all $m$.
+\item[(W2)] $w_m(x)\le\exp(\dist(x,S^{(m)}))$ for $x\in B_m$. If $x\in B_m$ has a neighbour outside $B_m$, then $\dist(x,S^{(m)})\ge\ell_{m-1}-2$.
+\item[(W3)] On $\La_m$ the weights $w_{m+1}$ and $w_\infty$ are powers $w_m^t$ of $w_m$ with exponents $t\in[0,1]$.
+\item[(W4)] If $|x|=R_m$, $|x'|=R_m+1$ and $|x-x'|=1$, then $w_m(x)\ge e^{\ell_m}$ and $w_{m+1}(x')\le e^{-\ell_m}w_m(x)$.
+\end{itemize}
+In situation (I), (W1) and (W2) follow from the definitions, $w_{m+1}=1$ on $\La_m^+$, because $R_m+1<R_{m+1}-\ell_{m+1}$, and $w_m(x)\ge e^{\ell_m}$ for $|x|=R_m$. In situation (II) the second part of (W2) concerns only $m=1$ and $|x|=2L-1$, and in (W3) the exponents are $a_{m+1}/a_m$ and $1/(2a_m)$. For (W4) let $D=\dist(x,S)\ge\frac{15}{16}R_m$. Then $w_m(x)\ge e^{D/2}\ge e^{\ell_m}$ and
+\[
+\frac{w_{m+1}(x')}{w_m(x)}\le\exp\bigl(a_{m+1}(D+1)-a_mD\bigr)\le\exp\Bigl(1-\frac{15R_m}{32\,m(m+1)}\Bigr)\le e^{-\ell_m},
+\]
+since $\ell_m=R_m^{3/4}$ and $R_m^{1/4}=(2^mL)^{1/4}\ge4m(m+1)$ for $L\ge L_0$.
+
+\subsection{Sizes, radii and strips}\label{subsec:scales}
+Let
+\[
+\beta_m=\exp(-R_m^\alpha),\qquad\beta_{m,\nu}=\beta_m^{(5/4)^\nu},\qquad n=\min\{\nu\in\N:(5/4)^\nu\ge2^{1+\alpha}\}.
+\]
+Then $\beta_{m+1}=\beta_m^{2^\alpha}$ and $\beta_{m,n}\le\beta_{m+1}^2$. Moreover $4\le n\le7$, and $(5/4)^n\le\frac52\cdot2^\alpha$, since $n$ is minimal. The radii are
+\[
+r_1=\beta_1^2,\qquad r_{m,0}=r_m,\qquad r_{m,\nu+1}=\beta_{m,\nu}^{0.3}\,r_{m,\nu},\qquad r_{m+1}=r_{m,n}=r_m\Bigl(\frac{\beta_{m,n}}{\beta_m}\Bigr)^{1.2}.
+\]
+Write $r_m=\beta_m^{v_m}$. Then $v_1=2$ and $v_{m+1}=2^{-\alpha}\bigl(v_m-1.2+1.2\,(5/4)^n\bigr)$. If $v_m\ge2$, then $v_{m+1}\ge2^{-\alpha}\cdot0.8+2.4\ge2$; and $v_{m+1}\le2^{-\alpha}v_m+3$. So with a constant $C$ that depends only on $\alpha$
+\begin{equation}\label{eq:rm}
+\beta_m^C\le r_m\le\beta_m^2 .
+\end{equation}
+Since $\frac{1+\alpha}2>\alpha$, for every $A$ there is $L_0(A)$ such that for $L\ge L_0(A)$ and all $m\ge1$
+\begin{equation}\label{eq:negl}
+R_m^A\le\beta_m^{-1/1000},\qquad(r_m\,r_{m+1}\,\beta_{m+1})^{-A}\le\exp\bigl(\tfrac1{10}\ell_{m-1}\bigr).
+\end{equation}
+
+The strips for the angles are wide. Put $\mathsf s_m=\frac1{100}\log(1/r_m)$; so
+\begin{equation}\label{eq:strip}
+e^{\mathsf s_m}=r_m^{-1/100},\qquad\mathsf s_m\ge\tfrac1{50}R_m^\alpha .
+\end{equation}
+For $j\in S^{(q)}$ and $m\ge q$ let
+\[
+s_j^{(q)}=\mathsf s_q,\qquad\sigma_j^{(m)}=\frac{\mathsf s_q}{100\,(m-q+1)^2},\qquad s_j^{(m+1)}=s_j^{(m)}-3n\,\sigma_j^{(m)},
+\]
+and $s^{(m)}=(s_j^{(m)})_{j\in S_m}$, $\bsig^{(m)}=(\sigma_j^{(m)})_{j\in S_m}$. Since $3n\le21$ and $\frac{21}{100}\cdot\frac{\pi^2}6<\frac12$, we have $s_j^{(m)}\ge\frac12\mathsf s_q\ge2$ for all $m\ge q$, if $L\ge L_0$. Let $\sigma_m=1/(100m^2)$; so $\sigma_m\le\sigma_j^{(m)}$. The product $\varpi_k$ in \eqref{eq:varpi} is harmless in these strips:
+
+\begin{lemma}\label{lem:products}
+For $L\ge L_0$ and all $m\ge1$
+\[
+\cL_m:=\sup_{k\in\Z^{S_m}}(1+|k|)^2\varpi_k^6\,e^{-\bsig^{(m)}\cdot|k|}\le\exp\bigl(R_m^{\alpha/2}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The expression is at most $\prod_jp_j(|k_j|)$ with $p_j(a)=(1+a)^2(1+a^2\ang j^{d+1})^6e^{-\sigma_ja}$ and $\sigma_j=\sigma_j^{(m)}$. We have $p_j(0)=1$, and for $a\ge1$
+\[
+p_j(a)\le2^8a^{14}\ang j^{6d+6}e^{-\sigma_ja}.
+\]
+Since $\ang j\ge2$ and $a\le2^a$, this is at most $\ang j^{(6d+28)a}e^{-\sigma_ja}$. So $p_j(a)\le1$ for all $a$ if $\sigma_j\ge(6d+28)\log\ang j$. In every case $p_j(a)\le C\ang j^{6d+6}m^{28}$, because $a^{14}e^{-\sigma_ja}\le C\sigma_j^{-14}$ and $\sigma_j\ge\sigma_m$. Now let $j\in S^{(q)}$, $q\le m$, and $\sigma_j<(6d+28)\log\ang j$. Since $|j|\le R_q$ and $\sigma_j\ge\mathsf s_q/(100m^2)$, \eqref{eq:strip} gives $R_q^\alpha\le Cm^2\log(2+R_q)$, and therefore $|j|\le R_q\le Cm^{3/\alpha}$. So at most $Cm^{3d/\alpha}$ factors can be greater than $1$, and each of them is at most $Cm^C$. Hence $\log\cL_m\le Cm^{4d/\alpha}\le(2^mL)^{\alpha/2}$ for all $m\ge1$, if $L\ge L_0$.
+\end{proof}
+
+\emph{Amplitudes.} For $j\in S^{(m)}$ let
+\begin{equation}\label{eq:rho}
+\rho_j^0=r_m^{4/3},\qquad\rho_j=\tau_j\rho_j^0,
+\end{equation}
+with $\tau_j\in[1,2]$ in situation (I) and $\tau_j\in[\tau_*,1]$ in situation (II). For $L\ge L_0$ we have $r_m^2\le\rho_j/100$. Finally let
+\[
+Q_m=R_m^{\kappa_1},\qquad\delta_m=2\beta_m^{0.9}.
+\]
+Table~\ref{tab:scales} lists the scales.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & definition or size & meaning\\
+\midrule
+$\eps_0$ & depends on $d,D_0,V_*$ & bound for the hopping\\
+$\kappa_1$, $\kappa_2$ & $3d+5$, $14d+13$ & exponents of $Q_m=R_m^{\kappa_1}$ and of the rounding $h_m=R_m^{-\kappa_2}$\\
+$L$ & large integer & depends on $\eps,\lambda,p,\alpha,\tau_*$ and on $V$\\
+$R_m$, $\ell_m$ & $2^mL$, $R_m^{(1+\alpha)/2}$ & radius of the box $\La_m$, thickness of the shell in situation (I)\\
+$\beta_m$, $\beta_{m,\nu}$ & $\exp(-R_m^\alpha)$, $\beta_m^{(5/4)^\nu}$ & perturbation in stage $m$, before the steps $0$ and $\nu$\\
+$r_m$, $r_{m,\nu}$ & $\beta_m^C\le r_m\le\beta_m^2$ & size of the variables $z$; that of the variables $y$ is $r_m^2$\\
+$\rho_j$, $j\in S^{(m)}$ & $\tau_jr_m^{4/3}$ & squared amplitudes\\
+$\mathsf s_m$ & $\frac1{100}\log(1/r_m)$ & width of the strips of the angles that are new in stage $m$\\
+$\sigma_j^{(m)}$, $\sigma_m$ & $\sigma_m=1/(100m^2)\le\sigma_j^{(m)}$ & loss of width in one step of stage $m$\\
+$\gamma$ & $\beta_{m,\nu}^{1/100}$ & small divisors: at least $\gamma/\varpi_k$\\
+$\delta_m$ & $2\beta_m^{0.9}$ & relative displacement in stage $m$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Constants and scales. The constants in the first two lines depend on $d,D_0,V_*$ only, $L$ is chosen last, and the other quantities are functions of $L$, $m$ and $\nu$.}\label{tab:scales}
+\end{table}
+
+\subsection{Parameters and opening maps}\label{subsec:open}
+The values of $V$ off $S$ are fixed, and the parameters are the numbers $V_j$, $j\in S$. In stage $m$ only the vector $V_{S_m}=(V_j)_{j\in S_m}$ occurs. For every $m$ let $\cV_m$ be a measurable set of vectors $V_{S_m}\in[-V_*,V_*]^{S_m}$ such that for $V_{S_m}\in\cV_m$ and all $q\le m$ the sites of $S^{(q)}$ are $4$-good
+\begin{equation}\label{eq:goodhist}
+\text{for }(B_q,V)\ \text{ in situation (I)},\qquad\text{for }(\Z^d,V)\ \text{ in situation (II)},
+\end{equation}
+and such that $V_{S_{m+1}}\in\cV_{m+1}$ implies $V_{S_m}\in\cV_m$. The sets $\cV_m$ will be specified in Sections~\ref{sec:proofD} and~\ref{sec:proofC}.
+
+For $j\in S^{(m)}$ let $\xi_j$ be the number in \eqref{eq:xi}, and let
+\[
+\mX^{(m)},\ \mW^{(m)},\ M^{[m]},\ M_1^{[m]},\ M_2^{[m]}
+\]
+be the matrices of Lemma~\ref{lem:split} for $S'=S^{(m)}$ and $B=B_m$, where $\La=B_m$ in situation (I) and $\La=\Z^d$ in situation (II). (For $S^{(m)}=\emptyset$ this means $\mW^{(m)}=1$, $M^{[m]}=0$.) In situation (I) we have $M_1^{[m]}=0$ and $M_2^{[m]}=0$, and all these objects depend only on the values of $V$ in $B_m$. In situation (II) the matrices for $m=1$ satisfy \eqref{eq:trunc} with $\vartheta\le e^{-L}$. The operators $H_{\La_m\setminus S_m}$ and $H_{\Om_m}$ do not depend on the parameters.
+
+The \emph{opening map} $O_m$ is defined for $(\theta,y,z)$ with $\theta\in\T^{S_m}$, $y\in\R^{S_m}$, $z\in\ell^2(\Z^d\setminus S_m)$. Its value is $\bigl((\theta_j,y_j)_{j\in S_{m-1}},\zh\bigr)$ with $\zh\in\ell^2(\Z^d\setminus S_{m-1})$, where $\zh_x=z_x$ for $x\notin B_m$ and
+\begin{equation}\label{eq:opening}
+\zh|_{B_m}=\mX^{(m)}\zeta+\mW^{(m)}\bigl(z|_{B_m\setminus S^{(m)}}\bigr),\qquad\zeta_j=(\rho_j+y_j)^{1/2}e^{-i\theta_j}\quad(j\in S^{(m)}).
+\end{equation}
+It is defined and analytic for $|y_j|<r_m^2$, $j\in S^{(m)}$, also for complex $y_j$ and $\theta_j$. Since unitary maps preserve the bracket, Section~\ref{subsec:bracket} shows that $O_m$ is canonical, and it commutes with the gauge transformations. If $S^{(m)}=\emptyset$, then $O_m=\id$.
+
+For $Y\subset\Z^d$ and $z=(z_x)$ let
+\begin{equation}\label{eq:HY}
+\cH_Y(z)=\ang{z_Y,H_Yz_Y}+\sum_{x\in Y}g(|z_x|^2),\qquad\Gamma_m=2\eps\Re\sum_{|x|=R_m,\,|x'|=R_m+1,\,|x-x'|=1}\bar z_xz_{x'},
+\end{equation}
+where $z_Y$ is the restriction of $z$ to $Y$ and $H_Y$ is the restriction of $H$ to $\ell^2(Y)$.
+
+\subsection{The induction hypothesis}\label{subsec:hyp}
+\begin{itemize}
+\item[(J$_m$)] There are a measurable set $\Pi_m\subset\cV_m$ and, for every $V_{S_m}\in\Pi_m$, a map $\Psi_m^0$ that is defined for
+\begin{equation}\label{eq:dom}
+|\Im\theta_j|<s_j^{(m)},\quad|y_j|<r_m^2\ (j\in S_m),\qquad|z_x|,|\bar z_x|<r_m\ (x\in\La_m\setminus S_m)
+\end{equation}
+and for arbitrary $(z_x)_{x\in\La_m^c}\in\ell^2$. It is analytic and canonical and commutes with the gauge transformations. It does not change $z_x$ for $x\in\La_m^c$, and its other components do not depend on these variables. Moreover
+\begin{equation}\label{eq:Jm}
+\cH\circ\Psi_m^0=\text{const}+\omega^{(m)}\cdot y+\ang{z,(H_{\La_m\setminus S_m}+M^{(m)})z}+P_m+\Gamma_m+\cH_{\La_m^c}.
+\end{equation}
+Here $M^{(m)}$ is a real symmetric matrix on $\La_m\setminus S_m$. The function $P_m$ depends only on $\theta,y$ and $z_x$, $x\in\La_m\setminus S_m$, it is real and gauge invariant with real coefficients, and
+\begin{equation}\label{eq:Pm}
+\tn{P_m}_{s^{(m)},r_m,w}\le\beta_m\qquad\text{for }w=1\text{ and }w=w_m .
+\end{equation}
+The vector $\omega^{(m)}-\xi$ is the sum of all vectors $\widehat\omega$, and $M^{(m)}$ is the sum of $M^{[1]},\dots,M^{[m]}$ and of all matrices $\widehat M$, where $\widehat\omega=\omega_+-\omega$ and $\widehat M=M_+-M$ are the changes in all applications of Proposition~\ref{prop:kam} in the stages before stage $m$.
+\end{itemize}
+
+\subsection{Opening of modes}\label{subsec:lemopen}
+\begin{lemma}\label{lem:open}
+Let $L\ge L_0$, and put $P_m^{\rm op}=T_m+Y_m+\sum_{x\in\La_m\setminus(\La_{m-1}\cup B_m)}g(|z_x|^2)$ with
+\begin{gather*}
+T_m=2\eps\Re\sum_{x\in B_m,\,x'\notin B_m,\,|x-x'|=1}\overline{(\zh_x-z_x)}\,z_{x'}+\ang{\zeta,M_1^{[m]}\zeta}+2\Re\ang{z,M_2^{[m]}\zeta},\\
+Y_m=\sum_{x\in B_m}g(|\zh_x|^2),
+\end{gather*}
+where $\zh$ and $\zeta$ are given by \eqref{eq:opening}. Then $\tn{P_m^{\rm op}}_{s^{(m)},r_m,w}\le\frac12\beta_m$ for $w=1$ and $w=w_m$.
+\end{lemma}
+
+\begin{proof}
+We omit the index $m$ at $r_m$ and write $S'=S^{(m)}$. The norms $\norm\cdot$ have the indices $s^{(m)},r,w$. By (W2) a site $x\in B_m$ with a neighbour $x'\notin B_m$ does not belong to $S'$, so $z_x$ is a variable; and $x'\in\La_m\setminus S_m$. If $S'=\emptyset$, then $\zh=z$ and $T_m=0$, and the following estimates remain true. Of the angles only $\theta_j$, $j\in S'$, occur, and for these the strip has the width $\mathsf s_m$, so that $\norm{e^{\pm i\theta_j}}=r^{-1/100}$. Put
+\[
+\varrho=r^{\frac23-\frac1{100}} .
+\]
+
+\emph{Preparations.} Since $\tau_*r^{4/3}\le\rho_j\le2r^{4/3}$ and $\norm{y_j}=r^2\le\rho_j/100$, the power series of $(\rho_j+y_j)^{\pm1/2}$ give
+\begin{equation}\label{eq:zeta}
+\norm{\zeta_j},\ \norm{\partial_{\theta_j}\zeta_j}\le C\varrho,\qquad\norm{\partial_{y_j}\zeta_j}\le Cr^{-\frac23-\frac1{100}},
+\end{equation}
+and the same holds for $\bar\zeta_j=(\rho_j+y_j)^{1/2}e^{i\theta_j}$. By \eqref{eq:X}, $|\mX_{xj}|^*\le Ce^{-4|x-j|}$. We claim that for $x\in B_m$ and $x_1\in B_m\setminus S'$
+\begin{equation}\label{eq:Ax}
+\begin{gathered}
+\norm{\zh_x},\norm{\overline{\zh_x}}\le A_x:=C\Bigl(\varrho\,e^{-3\dist(x,S')}+\frac r{w(x)}\Bigr),\\
+w(x)A_x\le C\varrho,\qquad w(x_1)|\mW_{xx_1}|^*\le Cw(x)e^{-|x-x_1|}.
+\end{gathered}
+\end{equation}
+For $x\notin S'$ we use \eqref{eq:MW} and $w(x),w(x_1)\le e^{\dist(\cdot,S')}$ from (W2): the last estimate is clear for $x_1=x$, and for $x_1\ne x$ the left side is at most $C|\eps|e^{-|x-x_1|}$. Moreover
+\[
+\sum_{x_1}|\mW_{xx_1}|^*\frac r{w(x_1)}\le\frac r{w(x)}+Cr\,e^{-2\dist(x,S')}\le\frac{Cr}{w(x)} .
+\]
+For $x\in S'$ we have $w(x)=1$ and $w(x_1)\le e^{|x-x_1|}$, and we use \eqref{eq:Wj}. The bound for $\zh_x$ follows, and the second estimate in \eqref{eq:Ax} is a consequence of the first one and of $w(x)\le e^{\dist(x,S')}$.
+
+\emph{The term $T_m$.} Let $x\in B_m$, $x'\notin B_m$ be neighbours, and $D=\dist(x,S')\ge\ell_{m-1}-2$. We have
+\[
+\zh_x-z_x=\sum_j\mX_{xj}\zeta_j+\sum_{x_1}(\mW-1)_{xx_1}z_{x_1},
+\]
+and $w(x')\le e\,w(x)\le e^{1+D}$. So $w(x')|\mX_{xj}|^*\le Ce^{-3D}$ and, by \eqref{eq:MW}, $w(x')w(x_1)|(\mW-1)_{xx_1}|^*\le Ce^{-D}$. By \eqref{eq:trunc} and (W2) the entries of $M_1$ and $w(x_1)|(M_2)_{x_1j}|^*$ are at most $C\vartheta$; these terms occur only for $m=1$ in situation (II), and there $\vartheta\le e^{-L}\le e^{-\ell_0}$. We insert this and \eqref{eq:zeta} into \eqref{eq:tn}. Every one of the at most $CR_m^{C}$ terms is at most $Cr^{-2}e^{-\ell_{m-1}+2}$, so that $\tn{T_m}\le CR_m^Cr_m^{-2}e^{-\ell_{m-1}}\le\frac18\beta_m$ by \eqref{eq:negl}.
+
+\emph{The term $Y_m$.} We have $g(|\zh_x|^2)=\frac\lambda{p+1}(\zh_x\overline{\zh_x})^{p+1}$. By \eqref{eq:zeta} and \eqref{eq:Ax} the four parts of \eqref{eq:tn} have the bounds
+\begin{align*}
+\norm{\partial_{y_j}Y_m}&\le C\sum_xA_x^{2p+1}e^{-4|x-j|}\,r^{-\frac23-\frac1{100}}\le C\varrho^{2p+1}r^{-\frac23-\frac1{100}},\\
+r^{-2}\norm{\partial_{\theta_j}Y_m}&\le Cr^{-2}\sum_xA_x^{2p+1}e^{-4|x-j|}\varrho\le Cr^{-2}\varrho^{2p+2},\\
+r^{-1}w(x_1)\norm{\partial_{x_1}Y_m}&\le Cr^{-1}\sum_xw(x)A_x^{2p+1}e^{-|x-x_1|}\le Cr^{-1}\varrho^{2p+1},\\
+w(x_1)w(x_2)\norm{\partial_{x_1}\partial_{x_2}Y_m}&\le C\sum_xw(x)^2A_x^{2p}e^{-|x-x_1|-|x-x_2|}\le C\varrho^{2p}.
+\end{align*}
+Since $p\ge1$, all these exponents of $r$ are at least $4\bigl(\frac23-\frac1{100}\bigr)-2>0.6$. So $\tn{Y_m}\le Cr_m^{0.6}\le C\beta_m^{1.2}\le\frac18\beta_m$, by \eqref{eq:rm}.
+
+\emph{The other terms.} The sum over $x\notin B_m$ gives at most $Cr^{2p}\le\frac18\beta_m$, since $w\ge1$.
+\end{proof}
+
+\subsection{\texorpdfstring{The first stage: proof of (J$_1$)}{The first stage: proof of (J1)}}\label{subsec:first}
+Let $\Psi_1^0=O_1$, $\Pi_1=\cV_1$, $\omega_j^{(1)}=\xi_j$, $M^{(1)}=M^{[1]}$ and $P_1=P_1^{\rm op}$. By \eqref{eq:split} the quadratic form $\ang{u,Hu}$ at $u=O_1(\theta,y,z)$ is
+\begin{equation}\label{eq:form1}
+\sum_{j\in S^{(1)}}\xi_j(\rho_j+y_j)+\ang{z,(H_{\Z^d\setminus S_1}+M^{[1]})z}+T_1 ,
+\end{equation}
+because the coupling of $\zh|_{B_1}$ to the sites outside $B_1$ is the sum of the first part of $T_1$ and of the coupling of $z|_{B_1\setminus S^{(1)}}$ to these sites. The form of $H_{\Z^d\setminus S_1}$ is the sum of the forms of $H_{\La_1\setminus S_1}$ and $H_{\La_1^c}$ and of $\Gamma_1$. This gives \eqref{eq:Jm} for $m=1$. The bound \eqref{eq:Pm} is Lemma~\ref{lem:open}.
+
+\subsection{\texorpdfstring{The KAM steps of stage $m$}{The KAM steps of stage m}}\label{subsec:stage}
+Assume (J$_m$), and assume that $H_{\Om_m}$ has the property \eqref{eq:psi} with
+\begin{equation}\label{eq:Cpsi}
+C_\psi=(1+D_0|I|)\,|\La_m|^{5/2}R_m^4 .
+\end{equation}
+We apply Proposition~\ref{prop:kam} $n$ times, for $\nu=0,\dots,n-1$, with $\La=\La_m$, $S=S_m$, $\Om=\Om_m$, $w=w_m$ and
+\[
+Q=Q_m,\qquad\sigma=\sigma_m,\qquad\bsig=\bsig^{(m)},\qquad\beta=\beta_{m,\nu},\qquad r=r_{m,\nu},\qquad s=s^{(m)}-3\nu\,\bsig^{(m)},
+\]
+to the part of \eqref{eq:Jm} that contains only variables of $\La_m$, that is, to the right side of \eqref{eq:Jm} without $\Gamma_m+\cH_{\La_m^c}$. In each step only $2\bsig^{(m)}$ of the loss $3\bsig^{(m)}$ is used here; the rest is needed in Lemma~\ref{lem:bd}. We check the assumptions.
+
+For $L\ge L_0$ we have $Q_m\ge1+|S_m|+2|\La_m^+|+C_\psi+|I|$, because $\kappa_1>\frac52d+4$. By Lemma~\ref{lem:products}
+\[
+\Bigl(\frac{Q_m\cL_m}{\sigma_m}\Bigr)^{\kappa_0}\le\bigl(100\,m^2R_m^{\kappa_1}\exp(R_m^{\alpha/2})\bigr)^{\kappa_0}\le\exp(R_m^\alpha)=\beta_m^{-1}\qquad(L\ge L_0),
+\]
+and $\beta_{m,\nu}\le\beta_m$. This is the condition for $\beta$ in \eqref{eq:small}. Also $2\sigma_j^{(m)}<s_j$, since $s_j\ge s_j^{(m+1)}+3\sigma_j^{(m)}$. The conditions (N1) and (N2) are satisfied for the following reason. Let $q\le m$. The matrix $M^{[q]}$ is supported in $B_q\times B_q$, and the sets $B_q$ are disjoint. If only one parameter $V_i$, $i\in S^{(q)}$, varies, then of the $\xi_j$ and $M^{[q']}$ only those with $j\in S^{(q)}$ and $q'=q$ change. By Lemma~\ref{lem:several}(a) and Lemma~\ref{lem:split} they contribute at most $C|\eps||V_i-V_i'|\le\frac1{100}|V_i-V_i'|$ in (N1). By (W3) and (W2) we have $w_m\le w_q\le\exp(\dist(\cdot,S^{(q)}))$ on $B_q$. So \eqref{eq:MW} shows that they contribute at most $\frac1{100}$ in (N2). A change $\widehat\omega$, $\widehat M$ from a step with $\beta=\beta_{q,\nu'}$, $q\le m$, satisfies \eqref{eq:newbounds} with the weight $w_q\ge w_m$, and it is supported in $\La_q$. So it contributes at most $\beta_{q,\nu'}$ in (N2) and at most $Q_q\beta_{q,\nu'}|V_i-V_i'|$ in (N1). The sum of these contributions over all steps is at most $\sum_q7Q_q\beta_q\le\frac1{100}$ for $L\ge L_0$.
+
+So all $n$ steps can be carried out. We obtain a set $\Pi_m^+\subset\Pi_m$, functions $F_{m,\nu}$, $0\le\nu<n$, with
+\begin{equation}\label{eq:Fmn}
+\tn{F_{m,\nu}}_{s^{(m)}-(3\nu+1)\bsig^{(m)},\,r_{m,\nu},\,w}\le\beta_{m,\nu}^{0.9}\qquad(w=1,\ w=w_m)
+\end{equation}
+and the map
+\[
+\Phi^{(m)}=X^1_{F_{m,0}}\circ X^1_{F_{m,1}}\circ\dots\circ X^1_{F_{m,n-1}} ,
+\]
+such that for $V_{S_m}\in\Pi_m^+$ the part of \eqref{eq:Jm} in $\La_m$, composed with $\Phi^{(m)}$, is
+\begin{equation}\label{eq:fin}
+\text{const}+\omega^{m,{\rm fin}}\cdot y+\ang{z,(H_{\La_m\setminus S_m}+M^{m,{\rm fin}})z}+P_m^{\rm fin},\qquad\tn{P_m^{\rm fin}}_{s^{(m+1)},r_{m+1},w}\le\beta_{m,n}\le\beta_{m+1}^2
+\end{equation}
+for $w=1$ and $w=w_m$. The map $\Phi^{(m)}$ does not act on the variables $z_x$, $x\in\La_m^c$. Since $r_{m,\nu+1}\le(1-\sigma_m)r_{m,\nu}$, Lemma~\ref{lem:flow} with the weight $1$ shows that it maps the domain $|\Im\theta_j|<s_j^{(m+1)}$, $|y_j|<r_{m+1}^2$, $|z_x|,|\bar z_x|<r_{m+1}$ into the domain \eqref{eq:dom}.
+
+\subsection{Boundary terms}\label{subsec:boundary}
+\begin{lemma}\label{lem:bd}
+For $L\ge L_0$ we have $\Gamma_m\circ\Phi^{(m)}=\Gamma_m+P_m^{\rm bd}$, where $P_m^{\rm bd}$ depends only on $\theta,y$ and $z_x$, $x\in\La_m^+\setminus S_m$, is real and gauge invariant with real coefficients, and
+\[
+\tn{P_m^{\rm bd}}_{s^{(m+1)},r_{m+1},w}\le\beta_{m+1}^2\qquad\text{for }w=1\text{ and }w=w_{m+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w=1$ or $w=w_{m+1}$. Let $F=F_{m,\nu}$, $r=r_{m,\nu}$, $\bsig=\bsig^{(m)}$, $s=s^{(m)}-3\nu\bsig$ and $\fp=\max(\tn F_{s-\bsig,r,1},\tn F_{s-\bsig,r,w_m})\le\beta_m^{0.9}$. By \eqref{eq:br} and \eqref{eq:HY}
+\[
+\{\Gamma_m,F\}=-i\eps\sum_{|x|=R_m,\,|x'|=R_m+1,\,|x-x'|=1}\bigl(\bar z_{x'}F_{\bar z_x}-z_{x'}F_{z_x}\bigr).
+\]
+$F$ has degree at most $2$. So $\{\Gamma_m,F\}$ is a sum of at most $C|\La_m^+|^2$ terms of the following two types. Here $z^\pm$ stands for $z$ and $\bar z$, $x_1\in\La_m\setminus S_m$, and $e(\theta)$ is a function of $\theta$ whose norm $\norm e_{s-\bsig}$ is estimated by the third and the fourth term of \eqref{eq:tn} for $F$ with the weight $w_m$:
+\[
+e(\theta)z_{x'}^\pm,\quad\norm e_{s-\bsig}\le\frac{|\eps|r\fp}{w_m(x)};\qquad\qquad e(\theta)z_{x'}^\pm z_{x_1}^\pm,\quad\norm e_{s-\bsig}\le\frac{|\eps|\fp}{w_m(x)w_m(x_1)}.
+\]
+By the last statement of Lemma~\ref{lem:flow}, $\norm{e_{\theta_j}}_{s-2\bsig}\le\sigma_m^{-1}\norm e_{s-\bsig}$. We insert this into \eqref{eq:tn} with the weight $w$, use $1\le w\le w_m$ on $\La_m$, which follows from (W3), and find that each of these terms contributes at most $C\sigma_m^{-1}\fp\,w(x')/w_m(x)$. By (W4) this quotient is at most $e^{-\ell_m}$ for both weights. So for $L\ge L_0$
+\begin{equation}\label{eq:GF}
+\tn{\{\Gamma_m,F_{m,\nu}\}}_{s-2\bsig,r,w}\le C\sigma_m^{-1}|\La_m^+|^2\beta_m^{0.9}e^{-\ell_m}\le e^{-\ell_m}.
+\end{equation}
+
+We apply Lemma~\ref{lem:flow} with $\cX=\La_m^+\setminus S_m$ and the weight $w$, from the strips $s-2\bsig$ to $s-3\bsig$. This is possible because $\tn F_{s-\bsig,r,w}\le\fp$ by \eqref{eq:convex} and (W3), and because $C_1Q_m\sigma_m^{-2}\beta_m^{0.9}\le\frac12$ for $L\ge L_0$. Let $P_{(\nu)}$ be defined by
+\[
+\Gamma_m\circ X^1_{F_{m,0}}\circ\dots\circ X^1_{F_{m,\nu-1}}=\Gamma_m+P_{(\nu)},\qquad P_{(0)}=0 .
+\]
+Then $P_{(\nu+1)}=P_{(\nu)}\circ X_F^1+\int_0^1\{\Gamma_m,F\}\circ X_F^t\,dt$ with $F=F_{m,\nu}$. We write $p_\nu$ for the norm of $P_{(\nu)}$ with the indices $s^{(m)}-3\nu\bsig$, $r_{m,\nu}$, $w$. By Lemma~\ref{lem:flow}, \eqref{eq:GF} and \eqref{eq:scal}
+\[
+p_{\nu+1}\le4\Bigl(\frac{r_{m,\nu}}{r_{m,\nu+1}}\Bigr)^2\bigl(p_\nu+e^{-\ell_m}\bigr).
+\]
+After $n\le7$ steps we get $\tn{P_m^{\rm bd}}_{s^{(m+1)},r_{m+1},w}=p_n\le7\cdot4^7(r_m/r_{m+1})^2e^{-\ell_m}\le\beta_{m+1}^2$, by \eqref{eq:negl}.
+\end{proof}
+
+\subsection{\texorpdfstring{From stage $m$ to stage $m+1$}{From stage m to stage m+1}}\label{subsec:next}
+We show that (J$_m$) and the assumption on $H_{\Om_m}$ in Section~\ref{subsec:stage} imply (J$_{m+1}$). Let
+\begin{gather*}
+\Psi_{m+1}^0=\Psi_m^0\circ\Phi^{(m)}\circ O_{m+1},\qquad\Pi_{m+1}=\{V_{S_{m+1}}\in\cV_{m+1}:V_{S_m}\in\Pi_m^+\},\\
+\omega^{(m+1)}=\bigl(\omega^{m,{\rm fin}},(\xi_j)_{j\in S^{(m+1)}}\bigr),\qquad M^{(m+1)}=M^{m,{\rm fin}}+M^{[m+1]},\qquad P_{m+1}=P_m^{\rm fin}+P_m^{\rm bd}+P_{m+1}^{\rm op}.
+\end{gather*}
+The forms of $H_{\La_m\setminus S_m}$ and $H_{\La_m^c}$ and $\Gamma_m$ add up to the form of $H_{\Z^d\setminus S_m}$. So the part of $\cH\circ\Psi_m^0\circ\Phi^{(m)}$ that is quadratic in $z$, apart from $P_m^{\rm fin}+P_m^{\rm bd}$, is $\ang{z,(H_{\Z^d\setminus S_m}+M^{m,{\rm fin}})z}$. The set $B_{m+1}$ does not meet $\La_m^+$. Therefore $O_{m+1}$ does not change the variables $\theta_j,y_j$, $j\in S_m$, and $z_x$, $x\in\La_m^+\setminus S_m$, and so it changes neither $P_m^{\rm fin}$ and $P_m^{\rm bd}$ nor the term with $M^{m,{\rm fin}}$. As in Section~\ref{subsec:first} the form of $H_{\Z^d\setminus S_m}$ becomes
+\[
+\sum_{j\in S^{(m+1)}}\xi_j(\rho_j+y_j)+\ang{z,(H_{\Z^d\setminus S_{m+1}}+M^{[m+1]})z}+T_{m+1},
+\]
+and the sum of $g(|z_x|^2)$ over $x\in\La_m^c$ becomes $Y_{m+1}$ plus the sum over $x\in\La_m^c\setminus B_{m+1}$. We split $H_{\Z^d\setminus S_{m+1}}$ again into the parts in $\La_{m+1}$ and $\La_{m+1}^c$ and $\Gamma_{m+1}$, and obtain \eqref{eq:Jm} for $m+1$. The function $P_{m+1}$ depends only on variables of $\La_{m+1}$, because $\La_m^+\subset\La_{m+1}$. The map $\Psi_{m+1}^0$ is defined on the domain \eqref{eq:dom} for $m+1$, by the last remark in Section~\ref{subsec:stage}.
+
+It remains to prove \eqref{eq:Pm}. By (W3), \eqref{eq:convex} and \eqref{eq:fin}, $\tn{P_m^{\rm fin}}_{s^{(m+1)},r_{m+1},w_{m+1}}\le\beta_{m+1}^2$. With Lemmas~\ref{lem:open} and~\ref{lem:bd}
+\[
+\tn{P_{m+1}}_{s^{(m+1)},r_{m+1},w}\le2\beta_{m+1}^2+\tfrac12\beta_{m+1}\le\beta_{m+1}\qquad(w=1,w_{m+1}).
+\]
+This is (J$_{m+1}$).
+
+\subsection{The limit}\label{subsec:limit}
+We say that \emph{all stages can be carried out} for $V$, $\tau$ and $L$ if for all $m\ge1$ the operator $H_{\Om_m}$ has the property \eqref{eq:psi} with \eqref{eq:Cpsi} and $V_{S_m}\in\Pi_m^+$. For $x\in\La_m\setminus\La_{m-1}$, $m\ge1$, let
+\[
+A_x=\frac{C_3\,r_m^{2/3}}{w_\infty(x)}\ \text{ if $x\in B_m$ and $S^{(m)}\neq\emptyset$},\qquad A_x=\frac{r_m}{w_\infty(x)}\ \text{ otherwise},
+\]
+with a constant $C_3$ that will be fixed in the proof. We put $\mX^{(m)}_{xj}=0$ for $x\notin B_m$.
+
+\begin{proposition}\label{prop:limit}
+Let $L\ge L_0$, and suppose that all stages can be carried out for $V,\tau$ and $L$. Then there are a vector $\omega\in\R^S$ and a continuous map $U:\T^S\to\ell^2(\Z^d)$ with the following properties.
+\begin{itemize}
+\item[(a)] $|\omega_j-\xi_j|\le4\beta_m$ for $j\in S^{(m)}$, and $k\cdot\omega\ne0$ for every $k\in\Z^S\setminus\{0\}$ with finite support.
+\item[(b)] For every $\theta\in\T^S$ the function $u(t)=U(\theta+t\omega)$ belongs to $C^1(\R;\ell^2(\Z^d))$ and solves \eqref{eq:nls}.
+\item[(c)] $|U(\theta)_x|\le A_x$ for all $x$ and $\theta$, and $\sum_xA_x^2$ is finite and tends to $0$ as $L\to\infty$.
+\item[(d)] For $x\in\La_m\setminus\La_{m-1}$, $m\ge1$, we have
+\[
+U(\theta)_x=\sum_{j\in S^{(m)}}\mX^{(m)}_{xj}\rho_j^{1/2}e^{-i\theta_j}+\sum_{m'\ge m}h_{x,m'}(\theta),
+\]
+where $h_{x,m'}$ depends only on the angles $\theta_l$, $l\in S_{m'}$, is analytic for $|\Im\theta_l|<\frac12$ and satisfies $|h_{x,m'}|\le C\delta_{m'}A_x$ there.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+\emph{Domains.} We call $\theta_j,y_j$, $j\in S_m$, and $z_x,\bar z_x$, $x\in\La_m\setminus S_m$, the \emph{variables of stage $m$}. Let $\cD^m(t,r)$ be the set of all points whose variables of stage $m$ satisfy $|\Im\theta_j|<t$, $|y_j|<r^2$ and $|z_x|,|\bar z_x|<r/w_\infty(x)$. By (W3) and \eqref{eq:convex} the estimates \eqref{eq:Fmn}, \eqref{eq:fin} and Lemma~\ref{lem:bd} also hold for the weight $w_\infty$, and all strips in them have a width of at least $2$. So we can apply Lemma~\ref{lem:flow} with $s=2$, $\sigma=\frac14$ and the weight $w_\infty$ to $F_{m,n-1},\dots,F_{m,0}$. Since $\sum_\nu\beta_{m,\nu}^{0.9}\le2\beta_m^{0.9}=\delta_m$, we see that for $0<t\le1$ the map $\Phi^{(m)}$ maps $\cD^m(t,r_{m+1})$ into $\cD^m(t+\delta_m,r_m)$ and that
+\begin{equation}\label{eq:displ}
+\text{it moves $\theta_j$, $y_j$ and $z_x,\bar z_x$ at most by }\ \delta_m,\quad r_m^2\delta_m\quad\text{and}\quad\frac{r_m}{w_\infty(x)}\delta_m .
+\end{equation}
+
+\emph{A bound for all stages.} Let $\Psi_m=\Psi_m^0\circ\Phi^{(m)}=O_1\circ\Phi^{(1)}\circ\dots\circ O_m\circ\Phi^{(m)}$. We claim that for $m'\ge m$
+\begin{equation}\label{eq:Psibound}
+|(\Psi_{m'}(v))_x|\le A_x\qquad\text{if }x\in\La_m\setminus\La_{m-1}\text{ and }v\in\cD^{m'}(\tfrac34,r_{m'+1}).
+\end{equation}
+The maps $O_q$ and $\Phi^{(q)}$ with $q<m$ do not change the coordinate with the index $x$, because $x\notin\La_{m-1}$. So $(\Psi_{m'}(v))_x$ is the $x$-coordinate of $O_m(v')$ with $v'=\Phi^{(m)}\circ O_{m+1}\circ\Phi^{(m+1)}\circ\dots\circ O_{m'}\circ\Phi^{(m')}(v)$. By downward induction on $q=m',m'-1,\dots,m$ the point $\Phi^{(q)}\circ O_{q+1}\circ\dots\circ\Phi^{(m')}(v)$ belongs to $\cD^q(\frac34+\sum_{q'\ge q}\delta_{q'},r_q)$. For $q=m'$ this was shown above. If it holds for $q+1$, then we use that $O_{q+1}$ does not change the variables of stage $q$, so the argument of $\Phi^{(q)}$ lies in $\cD^q(\frac34+\sum_{q'>q}\delta_{q'},r_{q+1})$. Hence $v'\in\cD^m(1,r_m)$ for $L\ge L_0$. In particular $|\zeta_j|\le Cr_m^{2/3}$ in \eqref{eq:opening}. If $x\notin B_m$ or $S^{(m)}=\emptyset$, then \eqref{eq:Psibound} is clear. If $x\in B_m$ and $S^{(m)}\neq\emptyset$, then $w_\infty(x)\le\exp(\frac12\dist(x,S^{(m)}))$, and as in the proof of \eqref{eq:Ax} we get
+\begin{equation}\label{eq:XWbound}
+\sum_j|\mX_{xj}|\le\frac C{w_\infty(x)},\qquad\sum_{x_1}\frac{|\mW_{xx_1}|}{w_\infty(x_1)}\le\frac C{w_\infty(x)} .
+\end{equation}
+This gives \eqref{eq:Psibound} if $C_3$ is large enough. By \eqref{eq:rm} the sum $\sum_xA_x^2$ is at most $C\sum_mR_m^d\beta_m^{8/3}$. This is finite and tends to $0$ as $L\to\infty$.
+
+\emph{Convergence.} For $|\Im\theta_j|<\frac34$ let $U_m(\theta)=\Psi_m(\theta,0,0)$. It depends on $\theta_j$, $j\in S_m$, and $U_m(\theta)_x=0$ for $x\notin\La_m$. We claim that for $|\Im\theta_j|\le\frac12$
+\begin{equation}\label{eq:Udiff}
+|U_{m+1}(\theta)_x-U_m(\theta)_x|\le8\delta_{m+1}A_x\ (x\in\La_m),\qquad|U_{m+1}(\theta)_x|\le A_x\ (x\in\La_{m+1}\setminus\La_m).
+\end{equation}
+The second estimate is contained in \eqref{eq:Psibound}. For the first one let $v=(\theta,0,0)$, and let $v'$ be the part of $O_{m+1}(\Phi^{(m+1)}(\theta,0,0))$ that consists of the variables of stage $m$. The map $O_{m+1}$ does not change these variables. So by \eqref{eq:displ} the components of $v'-v$ are at most $\delta_{m+1}$ for $\theta_j$, $r_{m+1}^2\delta_{m+1}$ for $y_j$ and $r_{m+1}\delta_{m+1}/w_\infty(x)$ for $z_x$. For $x\in\La_m$ we have $U_{m+1}(\theta)_x=\Psi_m(v')_x$ and $U_m(\theta)_x=\Psi_m(v)_x$. Let $t_0=1/(4\delta_{m+1})\ge2$. For complex $t$ with $|t|<t_0$ the point $v+t(v'-v)$ lies in $\cD^m(\frac34,r_{m+1})$. By \eqref{eq:Psibound} the analytic function $t\mapsto\Psi_m(v+t(v'-v))_x$ is bounded by $A_x$ for $|t|<t_0$. By Cauchy's estimate its derivative is at most $A_x/(t_0-1)\le2A_x/t_0=8\delta_{m+1}A_x$ for $|t|\le1$. This gives \eqref{eq:Udiff}.
+
+If we apply \eqref{eq:Udiff} repeatedly, we get for $m'>m$
+\[
+\norm{U_{m'}(\theta)-U_m(\theta)}^2\le\Bigl(8\sum_{q>m}\delta_q\Bigr)^2\sum_xA_x^2+\sum_{x\notin\La_m}A_x^2 .
+\]
+So the maps $U_m$, considered as functions of all angles, converge in $\ell^2(\Z^d)$, uniformly on $\T^S$, to a continuous map $U$ with $|U(\theta)_x|\le A_x$. This proves (c).
+
+(d) Let $x\in\La_m\setminus\La_{m-1}$ and $(\theta',y',z')=\Phi^{(m)}(\theta,0,0)$. Then $U_m(\theta)_x$ is the $x$-coordinate of $O_m(\theta',y',z')$. We take $h_{x,m'}=(U_{m'}-U_{m'-1})_x$ for $m'>m$ and
+\[
+h_{x,m}=U_m(\theta)_x-\sum_{j\in S^{(m)}}\mX_{xj}\rho_j^{1/2}e^{-i\theta_j} .
+\]
+For $m'>m$ the bound is \eqref{eq:Udiff}. By \eqref{eq:displ}, $|(\rho_j+y'_j)^{1/2}e^{-i\theta'_j}-\rho_j^{1/2}e^{-i\theta_j}|\le C\delta_mr_m^{2/3}$ and $|z'_x|\le\delta_mr_m/w_\infty(x)$. With \eqref{eq:XWbound} the bound for $h_{x,m}$ follows.
+
+(a) For $j\in S^{(q)}$ and $m\ge q$ the number $\omega_j^{(m+1)}=\omega_j^{m,{\rm fin}}$ differs from $\omega_j^{(m)}$ at most by $\sum_\nu\beta_{m,\nu}\le2\beta_m$, by \eqref{eq:newbounds}. So $\omega_j=\lim_m\omega_j^{(m)}$ exists, and $|\omega_j-\omega_j^{(m)}|\le4\beta_m$ for $m\ge q$. For $m=q$ we have $\omega_j^{(q)}=\xi_j$. Now let $k\ne0$ have finite support in $S$. For all large $m$ the support is contained in $S_m$, and in the first step of stage $m$ Proposition~\ref{prop:kam} gives $|k\cdot\omega^{(m)}|\ge\beta_m^{1/100}/\varpi_k$. Hence
+\[
+|k\cdot\omega|\ge\frac{\beta_m^{1/100}}{\varpi_k}-4|k|\beta_m ,
+\]
+and this is positive for large $m$, because $k$ is fixed.
+
+(b) By (J$_m$), \eqref{eq:fin} and Lemma~\ref{lem:bd}
+\[
+\cH\circ\Psi_m=\text{const}+\omega^{m,{\rm fin}}\cdot y+\ang{z,(H_{\La_m\setminus S_m}+M^{m,{\rm fin}})z}+P'+\Gamma_m+\cH_{\La_m^c},\qquad P'=P_m^{\rm fin}+P_m^{\rm bd}.
+\]
+At the point $(\theta,0,0)$ with real $\theta$ the derivatives of all terms are zero, except for $\omega^{m,{\rm fin}}\cdot y$ and $P'$. The map $\Psi_m$ is canonical, and it is the identity in all but finitely many variables. So $X_\cH(\Psi_m(v))=D\Psi_m(v)\,X_{\cH\circ\Psi_m}(v)$, and
+\begin{equation}\label{eq:XH}
+X_\cH(U_m(\theta))=\sum_{j\in S_m}\omega_j^{m,{\rm fin}}\,\frac{\partial U_m}{\partial\theta_j}(\theta)+Z_m(\theta),\qquad Z_m(\theta)=D\Psi_m(\theta,0,0)\,X_{P'}(\theta,0,0).
+\end{equation}
+Let $\beta_m'=2\beta_{m+1}^2$. As noted above, $\tn{P'}\le\beta_m'$ with the weight $w_\infty$, the radius $r_{m+1}$ and strips of width $2$. So the components of $X_{P'}(\theta,0,0)$ are at most $\beta_m'$ for $\theta_j$, $r_{m+1}^2\beta_m'$ for $y_j$ and $(r_{m+1}/w_\infty(x))\beta_m'$ for $z_x$, and they vanish for $x\notin\La_m^+$. Hence $(\theta,0,0)+tX_{P'}(\theta,0,0)\in\cD^m(\frac34,r_{m+1})$ for $|t|<1/(2\beta_m')$. By \eqref{eq:Psibound} and Cauchy's estimate for the derivative at $t=0$, $|Z_m(\theta)_x|\le2\beta_m'A_x$ for $x\in\La_m$. For $x\in\La_m^+\setminus\La_m$ the map $\Psi_m$ does not change $z_x$, and $|Z_m(\theta)_x|\le r_{m+1}\beta_m'$. For the other $x$ it is zero. Therefore $\sup_\theta\norm{Z_m(\theta)}\to0$ as $m\to\infty$.
+
+Let $\theta\in\T^S$, and let $u_m(t)=U_m(\theta+t\omega^m)$ with $\omega_j^m=\omega_j^{m,{\rm fin}}$ for $j\in S_m$ and $\omega_j^m=\omega_j$ for the other $j\in S$. By \eqref{eq:XH}
+\begin{equation}\label{eq:integral}
+u_m(t)-u_m(0)=\int_0^t\bigl(X_\cH(u_m(t'))-Z_m(\theta+t'\omega^m)\bigr)\,dt'.
+\end{equation}
+The map $X_\cH(u)=-i(\eps\Delta u+Vu+\lambda|u|^{2p}u)$ is locally Lipschitz continuous on $\ell^2(\Z^d)$. Since $U_m\to U$ uniformly, since $U$ is uniformly continuous on the compact group $\T^S$ and since $\omega_j^m\to\omega_j$ for every $j$, the functions $u_m(t)$ converge to $u(t)=U(\theta+t\omega)$, uniformly for bounded $t$. So we can pass to the limit in \eqref{eq:integral}, and $u\in C^1(\R;\ell^2(\Z^d))$ is a solution of \eqref{eq:nls}.
+\end{proof}
+
+\subsection{Consequences of rational independence}\label{subsec:conseq}
+Let $\omega$ and $U$ be as in Proposition~\ref{prop:limit}. By Kronecker's theorem, and because the trigonometric polynomials in finitely many angles are dense in $C(\T^S)$, the line $\{\theta+t\omega:t\in\R\}$ is dense and equidistributed in $\T^S$. So the closure of the orbit of $u(t)=U(\theta+t\omega)$ is $U(\T^S)$, and $u$ is Bohr almost periodic, since $U$ is continuous on the compact group $\T^S$. If $U$ is injective, then it is a homeomorphism onto its image. For a continuous linear functional $\ell$ on $\ell^2(\Z^d)$ and $j\in S$ we have, with the normalized Haar measure $d\theta'$,
+\begin{equation}\label{eq:FBU}
+\lim_{T\to\infty}\frac1T\int_0^T\ell(u(t))\,e^{i\omega_jt}\,dt=e^{-i\theta_j}\int_{\T^S}\ell(U(\theta'))\,e^{i\theta_j'}\,d\theta' .
+\end{equation}
+This is the Fourier--Bohr coefficient of $\ell(u)$ for the frequency $\omega_j$.
+
+\subsection{Measurability}\label{subsec:meas}
+We need that the sets in the probabilistic arguments of Sections~\ref{sec:proofD} and~\ref{sec:proofC} are measurable. By the remark at the end of Section~\ref{subsec:good} the numbers $\xi_j$ and the entries of the matrices in Lemma~\ref{lem:split} are continuous functions of $V$ on the closed set of all $V$ for which the sites of $S'$ are $4$-good. By Step~1 of the proof of Lemma~\ref{lem:ef} the condition \eqref{eq:psi} for $H_{\Om_m}$ is measurable up to a null set. Let the sets $S^{(1)},S^{(2)},\dots$ be fixed, and let the set of all $V$ with $V_{S_m}\in\cV_m$ be a Borel set for every $m$. We show by induction on $m$: \emph{if a null set of values of $V$ off $S_m$ is removed, then the set of all $(V,\tau)$ such that $H_{\Om_q}$, $q\le m$, have the property \eqref{eq:psi} with \eqref{eq:Cpsi} and $V_{S_m}\in\Pi_m$ is a Borel set, on which $\omega^{(m)}$, $M^{(m)}$ and all coefficients of $P_m$ are Borel functions; and the same holds for $\Pi_m^+$ and for the coefficients of $F_{m,\nu}$, $P_m^{\rm fin}$ and $P_m^{\rm bd}$.} For $m=1$ we have $\Pi_1=\cV_1$, and the coefficients of $P_1$ are given by explicit formulas in $\tau$, $\xi_j$ and the entries of the matrices in Lemma~\ref{lem:split}. In a KAM step the eigenvalues of $H_{\Om_m}$ and $\Hh$ are continuous functions of the entries of these matrices. So the countably many conditions \eqref{eq:div} define a Borel set. On this set the coefficients of $F$ are rational functions of $\omega$, of the entries of $H_\cX$ and $M$ and of finitely many coefficients of $P$, because for every $k$ the finite linear systems \eqref{eq:h1}--\eqref{eq:h3} are uniquely solvable. The coefficients of $P_+$ are given by the convergent series in the proof of Lemma~\ref{lem:flow}. So they are limits of polynomials in the coefficients of $P$ and $F$. In the same way the coefficients of $P_m^{\rm bd}$ are limits of polynomials in those of the $F_{m,\nu}$. Finally, the coefficients of $P_{m+1}^{\rm op}$ are given by explicit formulas as for $m=1$, and $\Pi_{m+1}$ is defined by $\cV_{m+1}$ and $\Pi_m^+$. This completes the induction.
+
+\section{\texorpdfstring{Proof of Theorem \ref{thm:D}}{Proof of Theorem 1}}\label{sec:proofD}
+We work in situation (I) of Section~\ref{subsec:two}. Let $0<|\eps|\le\eps_0$ and $L\ge L_0$.
+
+\subsection{The set of excited sites}\label{subsec:sites}
+A site $j\in B_m^\circ$ should be excited if it is good for $(B_m,V)$. This property depends on all values of $V$ in $B_m$, so the set of excited sites changes when one value $V_i$ is varied. To limit the number of these changes we round the potential. Let
+\[
+h_m=R_m^{-\kappa_2},
+\]
+let $[V]_m$ be the potential whose values are obtained from the $V_x$ by rounding down to integer multiples of $h_m$, and put
+\begin{equation}\label{eq:SmV}
+\begin{gathered}
+S^{(m)}(V)=\{j\in B_m^\circ:\ j\text{ is $2$-good for }(B_m,[V]_m)\},\\
+S_m(V)=\bigcup_{q\le m}S^{(q)}(V),\qquad S(V)=\bigcup_{m\ge1}S^{(m)}(V).
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:round}
+Let $L\ge L_0$ and $m\ge1$.
+\begin{itemize}
+\item[(a)] Let $A\in\{\frac12,1,2\}$ and $j\in B_m^\circ$, and let $V,V'$ be potentials on $B_m$ with $|V_x|,|V'_x|\le V_*+\frac12$ and $|V_x-V_x'|\le h_m$ for all $x$. If $j$ is $A$-good for $(B_m,V)$, then $j$ is $2A$-good for $(B_m,V')$. In particular all sites of $S^{(m)}(V)$ are $4$-good for $(B_m,V)$, and $S^{(m)}(V)$ contains all sites of $B_m^\circ$ that are $1$-good for $(B_m,V)$.
+\item[(b)] If one value $V_i$ varies in $[-V_*,V_*]$ and all other values of $V$ are fixed, then the sequence $\bigl(S^{(1)}(V),\dots,S^{(m)}(V)\bigr)$ takes at most $R_m^{\kappa_2+1}$ different values.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Let $V_j=v_j(E;B_m,V)$ with $E\in\cG_j(A;B_m,V)$. Write $h=h_m$, $Y=B_m\setminus\{j\}$ and $G=G_Y(E)$ for the potential $V$, and let $|E'-E|\le2h$. By Lemma~\ref{lem:good}(a), $|E-V_j|\le C|\eps|^{3/2}$, so $E'\in I$. If we pass from $(V,E)$ to $(V',E')$, the matrix $H_Y-E$ is replaced by $H_Y-E+D$ with a diagonal matrix $D$ whose entries are at most $3h$. The Green function becomes $G'=\sum_{n'\ge0}G(-DG)^{n'}$. For $x,y\in Y$ we have $1+|x-j|+|y-j|\le1+4R_m$. So $|G(x,y)|\le ae^{-8|x-y|}$ with $a=A|\eps|^{-1/4}(1+4R_m)^{4d+4}$, and the term with the index $n'$ is at most $a(3ha|B_m|)^{n'}e^{-8|x-y|}$. Since $a\le CR_m^{4d+4}$, $|B_m|\le CR_m^d$ and $\kappa_2=14d+13$, each of the numbers
+\[
+3ha|B_m|,\qquad6h(1+4R_m)^{4d+4}a|B_m|,\qquad18h\,a^3|B_m|^2
+\]
+is at most $CR_m^{-1}\le\frac12$ for $L\ge L_0$. So the series converges, and the sum over $n'\ge1$ is at most $6ha^2|B_m|e^{-8|x-y|}\le A|\eps|^{-1/4}e^{-8|x-y|}$. So $E'\in\cG_j(2A;B_m,V')$.
+
+Next we compare $v_j(E')$ for $V'$ with $v_j(E)$ for $V$. If $x$ and $y$ are neighbours of $j$, the term with $n'=1$ is at most
+\[
+3h\sum_{z\in Y}A^2|\eps|^{-1/2}(2+|z-j|)^{8d+8}e^{-16(|z-j|-1)}\le C|\eps|^{-1/2}h ,
+\]
+and the sum over $n'\ge2$ is at most $2a(3ha|B_m|)^2\le h$. Hence $v_j(E';B_m,V')-E'$ differs from $v_j(E;B_m,V)-E=V_j-E$ at most by $C|\eps|^{3/2}h\le\frac12h$. So the function $E'\mapsto v_j(E';B_m,V')-V_j'$, which is continuous on $[E-2h,E+2h]$, is at least $2h-\frac12h-h>0$ for $E'=E+2h$, and it is negative for $E'=E-2h$. It has a zero in between, and $j$ is $2A$-good for $(B_m,V')$. The other statements follow, since $|V-[V]_m|\le h_m$.
+
+(b) $V_i$ influences only the set $S^{(q)}(V)$ with $i\in B_q$, and it does so only through $[V_i]_q$, which takes at most $2V_*/h_q+2$ values.
+\end{proof}
+
+By (a) and Lemma~\ref{lem:good}(c) every site $j\in B_m^\circ$ belongs to $S(V)$ with a probability of at least $1-C_0|\eps|^{1/8}$. The density of $S(V)$ is studied in Section~\ref{subsec:density}.
+
+For a sequence of sets $S^{(m)}\subset B_m^\circ$, $m\ge1$, we use the scheme of Section~\ref{sec:scheme} with
+\begin{equation}\label{eq:Vm}
+\cV_m=\bigl\{V_{S_m}\in[-V_*,V_*]^{S_m}:\ S^{(q)}(V)=S^{(q)}\text{ for all }q\le m\bigr\}.
+\end{equation}
+This set depends on the values of $V$ off $S_m$, and only on those in $B_1\cup\dots\cup B_m$. By Lemma~\ref{lem:round}(a) it satisfies the condition \eqref{eq:goodhist}. We call $(S^{(1)},\dots,S^{(m)})$ the \emph{history} of $V$ up to stage $m$ if $S^{(q)}(V)=S^{(q)}$ for all $q\le m$. For a given $V$ the scheme is applied with its own history, that is, with $S^{(m)}=S^{(m)}(V)$ for all $m$.
+
+\subsection{Probability}\label{subsec:probD}
+\begin{proposition}\label{prop:prob}
+Let $0<|\eps|\le\eps_0$ and $L\ge L_0$. For every fixed $\tau\in[1,2]^{\Z^d}$, with probability at least $1-L^{-4}$ all stages can be carried out for $V$, $\tau$ and $L$, with $S^{(m)}=S^{(m)}(V)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:ef} with $\La=\Om_m$ and $\delta=R_m^{-4}$, the operator $H_{\Om_m}$ has the property \eqref{eq:psi} with \eqref{eq:Cpsi} with probability at least $1-R_m^{-4}$. This property depends only on the values of $V$ in the shell $\Om_m$, and by (W1) no shell contains a site of $S(V)$.
+
+Suppose now that all $H_{\Om_m}$ have this property, and that stage $m$ is the first one that cannot be carried out. Then $V_{S_m}\in\Pi_m\setminus\Pi_m^+$ for the history of $V$. So in some step $\nu<n$, for some $k\in\Z^{S_m}\setminus\{0\}$ and for one of the at most $21|\La_m|^2$ functions $\phi$ of Proposition~\ref{prop:kam}(b),
+\begin{equation}\label{eq:bad}
+|\phi(V_{S_m})|<\beta_{m,\nu}^{1/100}/\varpi_k .
+\end{equation}
+Fix $\nu$, a vector $k\in\Z^{\La_m}\setminus\{0\}$ and the number of the function $\phi$. Let $i$ be the first site, in a fixed order of $\La_m$, with $|k_i|=\max_l|k_l|$, and fix all values $V_x$, $x\neq i$. By Lemma~\ref{lem:round}(b) there are at most $R_m^{\kappa_2+1}$ histories up to stage $m$ when $V_i$ varies. Consider one of them, such that $S_m$ contains the support of $k$; so $i\in S_m$. The property of the operators $H_{\Om_q}$ does not depend on $V_i$. Let $\Pi$ be the set of the parameters $V_{S_m}$ of this history for which stage $m$ is reached and its steps $0,\dots,\nu-1$ can be carried out. We apply Proposition~\ref{prop:kam}(b) with this set $\Pi$: the set of all $V_i$ for which $V$ has this history, $V_{S_m}\in\Pi$ and \eqref{eq:bad} holds has a diameter of at most $4\beta_{m,\nu}^{1/100}/\varpi_k$. (The values of $V_i$ that belong to one history need not form an interval, but the proposition compares only two points of $\Pi$.) Since $V_i$ is independent of the other values of $V$ and has a density of at most $D_0$, the probability of our event for fixed $\nu$, $k$ and $\phi$ is at most $R_m^{\kappa_2+1}\cdot4D_0\beta_m^{1/100}/\varpi_k$. By \eqref{eq:varpi} the sum over $\nu$, $k$ and $\phi$ is at most
+\[
+7\cdot21\,|\La_m|^2\cdot4D_0C_\varpi\,R_m^{\kappa_2+1}\exp\bigl(-\tfrac1{100}R_m^\alpha\bigr)\le R_m^{-4}\qquad(L\ge L_0).
+\]
+Finally $\sum_m2R_m^{-4}=2L^{-4}\sum_m2^{-4m}\le L^{-4}$. (For the measurability see Section~\ref{subsec:meas}. Because of the rounding, the set of all $V$ with a given history up to stage $m$ is a finite union of products of intervals.)
+\end{proof}
+
+In this argument neither the number of excited modes nor the number of possible sets $S_m$ enters, because only one value of $V$ is varied at a time.
+
+\subsection{\texorpdfstring{End of the proof of (b)--(f)}{End of the proof of (b)-(f)}}\label{subsec:endD}
+Let $\mu$ be the product Lebesgue measure on $[1,2]^{\Z^d}$, and let $\cT_L(V)$ be the set of all $\tau\in[1,2]^{\Z^d}$ such that all stages can be carried out for $V,\tau$ and $L$. By Proposition~\ref{prop:prob} and Fubini's theorem the expectation of $\mu([1,2]^{\Z^d}\setminus\cT_L(V))$ is at most $L^{-4}$. So this measure exceeds $1/L$ with probability at most $L^{-3}$. By the Borel--Cantelli lemma, for almost every $V$ we have $\mu(\cT_L(V))\ge1-1/L$ for all sufficiently large integers $L$. The construction uses only the numbers $\tau_j$ with $j\in S:=S(V)$. So $\cT_L(V)$ is determined by a set $\cT\subset[1,2]^S$ of the same measure. Let $\tau\in\cT$. We take $\omega$ and $U$ from Proposition~\ref{prop:limit}, with $\rho_j=\tau_j\rho_j^0$ and $\rho_j^0=r_m^{4/3}$ for $j\in S^{(m)}$.
+
+\emph{(b).} Let $j\in S^{(m)}$. Then $|j|\le R_m\le2(L+|j|)$, because $|j|>R_{m-1}$ for $m\ge2$. By \eqref{eq:rm}, $\exp(-CR_m^\alpha)\le\rho_j^0\le\beta_m^{8/3}=\exp(-\frac83R_m^\alpha)$. This gives (b).
+
+\emph{(c).} By Proposition~\ref{prop:limit}(a) and Lemma~\ref{lem:several}(a), $|\omega_j-V_j|\le4\beta_1+C|\eps|^{3/2}\le|\eps|$ for $L\ge L_0$.
+
+\emph{(f).} For $x\in\La_m\setminus\La_{m-1}$ we have $|x|\le R_m$ and $A_x\le Cr_m^{2/3}\le C\exp(-\frac43R_m^\alpha)\le Ce^{-|x|^\alpha}$, where $C$ does not depend on $L$. So (f) follows from Proposition~\ref{prop:limit}(c).
+
+\emph{Lower bounds.} Let $j\in S^{(m)}$. By \eqref{eq:rho}, $r_m^{2/3}\le\rho_j^{1/2}$ and $\rho_l/\rho_j=\tau_l/\tau_j\le2$ for $l\in S^{(m)}$. Proposition~\ref{prop:limit}(d) with $x=j$ gives
+\begin{equation}\label{eq:Uj}
+U(\theta)_j=\rho_j^{1/2}\bigl(\mX_{jj}e^{-i\theta_j}+h_j(\theta)\bigr),\qquad h_j=\sum_{l\in S^{(m)},\,l\neq j}\mX_{jl}\Bigl(\frac{\rho_l}{\rho_j}\Bigr)^{1/2}e^{-i\theta_l}+\rho_j^{-1/2}\sum_{m'\ge m}h_{j,m'}(\theta),
+\end{equation}
+where $\frac9{10}\le\mX_{jj}\le1$ and $\rho_j^{-1/2}|h_{j,m'}|\le C\delta_{m'}$ for $|\Im\theta_l|<\frac12$. Let $|\cdot|_\T$ be the distance on $\T$. By \eqref{eq:X} the first sum is at most $C|\eps|^{1/2}$, and as a function of $\theta$ it has the Lipschitz constant $C|\eps|^{1/2}$ with respect to $\sup_l|\theta_l-\theta'_l|_\T$. The function $h_{j,m'}$ depends on $|S_{m'}|\le CR_{m'}^d$ angles, and by Cauchy's estimate its partial derivatives at real points are at most $C\delta_{m'}\rho_j^{1/2}$. Since $\sum_{m'}(1+R_{m'}^d)\delta_{m'}$ is small for $L\ge L_0$, we get for all $j\in S$ and all real $\theta,\theta'$
+\begin{equation}\label{eq:hj}
+|h_j(\theta)|\le\tfrac1{100},\qquad|h_j(\theta)-h_j(\theta')|\le\tfrac1{100}\sup_l|\theta_l-\theta_l'|_\T .
+\end{equation}
+
+\emph{(e).} The formula in (e) is \eqref{eq:Uj} with $c_j=\mX_{jj}$; the function $h_j$ is continuous, since the series in \eqref{eq:Uj} converges uniformly. By \eqref{eq:hj}, $\frac12\rho_j^{1/2}\le|U(\theta)_j|\le2\rho_j^{1/2}$. By \eqref{eq:FBU} the Fourier--Bohr coefficient of $u_j$ for the frequency $\omega_j$ has at least the modulus $\rho_j^{1/2}(\frac9{10}-\frac1{100})>0$.
+
+\emph{(d).} We show that $U$ is injective. Suppose that $U(\theta)=U(\theta')$ and $\Delta:=\sup_l|\theta_l-\theta_l'|_\T>0$. Choose $j\in S$ with $|\theta_j-\theta_j'|_\T\ge\frac12\Delta$. Then
+\[
+\mX_{jj}\bigl|e^{-i\theta_j}-e^{-i\theta_j'}\bigr|\ge\tfrac9{10}\cdot\tfrac2\pi\cdot\tfrac12\Delta>\tfrac1{100}\Delta,
+\]
+while $\mX_{jj}(e^{-i\theta_j}-e^{-i\theta_j'})=h_j(\theta')-h_j(\theta)$ by \eqref{eq:Uj}. This contradicts \eqref{eq:hj}. Now (d) follows from Proposition~\ref{prop:limit}(b) and Section~\ref{subsec:conseq}. By (a), which is proved next, and since $C_0\eps_0^{1/8}\le\frac12$, the set $S$ is infinite, so $\T^S$ is an infinite-dimensional torus.
+
+\subsection{\texorpdfstring{The density of $S$}{The density of S}}\label{subsec:density}
+It remains to prove (a). Since there are only countably many $L$, it is enough to show:
+
+\begin{lemma}\label{lem:density}
+For every fixed $L\ge L_0$, almost surely
+\[
+\liminf_{R\to\infty}\frac{|S(V)\cap B(0,R)|}{|B(0,R)|}\ge1-C_0|\eps|^{1/8}.
+\]
+\end{lemma}
+
+\begin{proof}
+The events $j\in S(V)$ are not independent, and we compare them with local events. For $j\in B_m^\circ$ let $l=l_m=\lfloor R_m^{1/4}\rfloor$. Then $B(j,l+1)\subset B_m$ for $L\ge L_0$. Let $\mathrm{Loc}_j$ be the event that $j$ is $\frac14$-good for $(B(j,l),V)$. By Lemma~\ref{lem:good}(c) it fails with probability at most $p_0:=C_0|\eps|^{1/8}$.
+
+(1) \emph{For $j\in B_m^\circ$ we have $\PP(\mathrm{Loc}_j\text{ and }j\notin S(V))\le Cl_m^{-2}$.} Put $Y=B_m\setminus\{j\}$ and $Y'=B(j,l)\setminus\{j\}$. Let $N_j$ be the set of all $E\in I\setminus\spec(H_Y)$ such that
+\begin{equation}\label{eq:far}
+|G_Y(x,y;E)|\le\tfrac14|\eps|^{-1/4}\bigl(1+|x-j|+|y-j|\bigr)^{4d+4}e^{-8|x-y|}
+\end{equation}
+for all $x,y\in Y$ with $|x-j|+|y-j|>\frac l2$. The set $N_j$ does not depend on $V_j$. As in \eqref{eq:sumpairs}, $\E|I\setminus N_j|$ is at most $C$ times the sum of $(1+|x-j|+|y-j|)^{-2d-2}$ over all these pairs in $\Z^{2d}$, and this is at most $Cl^{-2}$. Suppose that $\mathrm{Loc}_j$ occurs, and let $V_j=v_j(E;B(j,l),V)$ with $E\in\cG_j(\frac14;B(j,l),V)$. By Lemma~\ref{lem:good}(c) the probability that $\mathrm{Loc}_j$ occurs and $E\notin N_j$ is at most $2D_0\E|I\setminus N_j|\le Cl^{-2}$. We show that $E\in N_j$ implies $j\in S(V)$. Let $x,y\in Y$ with $|x-j|+|y-j|\le\frac l2$. By the resolvent identity
+\begin{equation}\label{eq:resolvent2}
+G_Y(x,y;E)=G_{Y'}(x,y;E)-\eps\sum_{|z-j|=l,\,|z'-j|=l+1,\,|z-z'|=1}G_{Y'}(x,z;E)\,G_Y(z',y;E).
+\end{equation}
+The factors in the sum are bounded by \eqref{eq:G} with $A=\frac14$ and by \eqref{eq:far}. Since $|x-z|+|z'-y|\ge2l-\frac l2=\frac32l$ and $|x-y|\le\frac l2$, the second term is at most
+\[
+Cl^{C}|\eps|^{1/2}e^{-12l}\le Cl^C|\eps|^{1/2}e^{-8l}e^{-8|x-y|}\le\tfrac14|\eps|^{-1/4}e^{-8|x-y|}\qquad(L\ge L_0).
+\]
+Hence $E\in\cG_j(\frac12;B_m,V)$. If $x$ and $y$ are neighbours of $j$, then $|x-z|+|z'-y|\ge2l-1$, and the second term in \eqref{eq:resolvent2} is at most $Cl^Ce^{-16l}$. So $V_j':=v_j(E;B_m,V)$ satisfies $|V_j'-V_j|\le Cl^Ce^{-16l}\le h_m$ for $L\ge L_0$. Let $V'$ be the potential on $B_m$ with the value $V_j'$ at $j$ and the values of $V$ elsewhere. Then $j$ is $\frac12$-good for $(B_m,V')$. By Lemma~\ref{lem:round}(a), applied to $V'$ and $V$, $j$ is $1$-good for $(B_m,V)$, and $j\in S^{(m)}(V)$. This proves (1).
+
+(2) By (1) the expected number of the sites $j\in B_m^\circ$ for which $\mathrm{Loc}_j$ occurs and $j\notin S(V)$ is at most $CR_m^{d-1/2}$. By Markov's inequality and the Borel--Cantelli lemma this number is almost surely at most $R_m^{d-1/4}$ for all large $m$.
+
+(3) $\mathrm{Loc}_j$ depends only on the values of $V$ in $B(j,l_m)$. So for sites $j\in B_m^\circ$ in a fixed residue class modulo $2l_m+1$ these events are independent. Let $\varkappa>0$ and $R_{m-1}<R\le R_m$. The class contains at most $C(R_m/l_m)^d$ sites of $B_m^\circ\cap B(0,R)$. By Hoeffding's inequality the number of those for which $\mathrm{Loc}_j$ fails exceeds $p_0$ times the number of all of them by more than $\varkappa(R_m/l_m)^d$ with probability at most $\exp(-c\varkappa^2(R_m/l_m)^d)$, where $c>0$ depends only on $d$. There are at most $(2l_m+1)^d$ classes and $R_m$ values of $R$, and $(R_m/l_m)^d\ge R_m^{3d/4}$. So the sum of these probabilities over the classes, over $R$ and over $m$ is finite. Hence almost surely, for all large $m$ and all these $R$, the number of the sites in $B_m^\circ\cap B(0,R)$ for which $\mathrm{Loc}_j$ fails is at most
+\[
+p_0\,|B_m^\circ\cap B(0,R)|+C\varkappa R_m^d .
+\]
+
+(4) The number of the sites of $B(0,R)$ that belong to no $B_q^\circ$ is at most $C\sum_{q\le m}R_q^{d-1}\ell_q\le CR_m^{d-1}\ell_m$ for $R_{m-1}<R\le R_m$. This is $o(R^d)$, because $\ell_m=R_m^{(1+\alpha)/2}$ and $R_m\le2R$.
+
+We add the contributions of all rings $B_q^\circ$, $q\le m$; in (3) we take the radius $R_q$ for $q<m$. For $R_{m-1}<R\le R_m$ and $R\to\infty$ we get
+\[
+|B(0,R)\setminus S(V)|\le p_0\,|B(0,R)|+C\sum_{q\le m}\bigl(\varkappa R_q^d+R_q^{d-1/4}\bigr)+o(R^d)\le p_0\,|B(0,R)|+C\varkappa R^d+o(R^d).
+\]
+Since $\varkappa>0$ is arbitrary and $p_0=C_0|\eps|^{1/8}$, the lemma follows. The proof of Theorem~\ref{thm:D} is complete.
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem \ref{thm:C}}{Proof of Theorem 2}}\label{sec:proofC}
+
+\subsection{The set of good eigenfunctions}\label{subsec:goodef}
+Let $0<|\eps|\le\eps_0$ and
+\begin{equation}\label{eq:JV}
+\cJ(V)=\{j\in\Z^d:\ j\text{ is $1$-good for }(\Z^d,V)\}.
+\end{equation}
+By Lemma~\ref{lem:good}(c), $\PP(j\in\cJ(V))\ge1-C_0|\eps|^{1/8}$ for every $j$. Let $j\in\cJ(V)$. There is exactly one number $E_j\in\cG_j(4;\Z^d,V)$ with $v_j(E_j;\Z^d,V)=V_j$, and it belongs to $\cG_j(1;\Z^d,V)$. By Lemma~\ref{lem:good} it is a simple eigenvalue of $H$ with the eigenvector $\psi_j(E_j)=\be_j+f_j(E_j)$, and $|f_j(E_j)_x|\le C|\eps|^{3/4}e^{-7|x-j|}$. With $\vphi_j=\psi_j(E_j)/\norm{\psi_j(E_j)}$ we get (i), if $\eps_0$ is small. If the $V_x$ are identically distributed, then $V$ is a stationary and ergodic random field, and the ergodic theorem shows that almost surely $\cJ(V)$ has the density $\PP(0\in\cJ(V))\ge1-C_0|\eps|^{1/8}$.
+
+\subsection{Probability}\label{subsec:probC}
+We use the scheme in situation (II). Fix a finite set $S\subset\Z^d$ with $b=|S|\ge1$ elements and a number $\tau_*\in\{\frac13,\frac14,\frac15,\dots\}$. Let $L\ge L_0$ with $S\subset B(0,L/8)$, and for all $m$ let
+\[
+\cV_m=\{V_S\in[-V_*,V_*]^S:\ S\subset\cJ(V)\}.
+\]
+This set depends on the values of $V$ off $S$, and by the remark at the end of Section~\ref{subsec:good} the set of all $V$ with $S\subset\cJ(V)$ is closed. The number $\xi_j$ in \eqref{eq:xi} is $E_j$.
+
+\begin{lemma}\label{lem:probC}
+Let $\tau\in[\tau_*,1]^S$ be fixed. The probability that $S\subset\cJ(V)$ and that not all stages can be carried out for $V,\tau$ and $L$ is at most $L^{-4}$.
+\end{lemma}
+
+\begin{proof}
+This is a simpler version of the proof of Proposition~\ref{prop:prob}. By Lemma~\ref{lem:ef} the operator $H_{\Om_m}=H_{\La_m\setminus S}$ has the property \eqref{eq:psi} with \eqref{eq:Cpsi} with probability at least $1-R_m^{-4}$. Suppose that this is true for all $m$, that $S\subset\cJ(V)$, and that stage $m$ is the first one that cannot be carried out. Then \eqref{eq:bad} holds for some step $\nu<n$, some $k\in\Z^S\setminus\{0\}$ and one of the at most $21|\La_m|^2$ functions $\phi$. We fix $\nu$, $k$ and the number of $\phi$, let $i\in S$ be the first site with $|k_i|=\max_l|k_l|$, and fix all values $V_x$, $x\ne i$. The operators $H_{\La_q\setminus S}$ do not depend on $V_i$. By Proposition~\ref{prop:kam}(b), the set of all $V_i$ for which this happens has a diameter of at most $4\beta_{m,\nu}^{1/100}/\varpi_k$. So the probability of our event is at most $7\cdot21|\La_m|^2\cdot4D_0C_\varpi\exp(-\frac1{100}R_m^\alpha)\le R_m^{-4}$, and $\sum_m2R_m^{-4}\le L^{-4}$.
+\end{proof}
+
+\subsection{\texorpdfstring{End of the proof of (ii)}{End of the proof of (ii)}}\label{subsec:endC}
+Let $\cT_L(V)$ be the set of all $\tau\in[\tau_*,1]^S$ such that all stages can be carried out for $V,\tau$ and $L$. By Lemma~\ref{lem:probC}, Fubini's theorem and Chebyshev's inequality, the probability that $S\subset\cJ(V)$ and $|[\tau_*,1]^S\setminus\cT_L(V)|>1/L$ is at most $L^{-3}$. By the Borel--Cantelli lemma, for almost every $V$ with $S\subset\cJ(V)$ we have
+\begin{equation}\label{eq:TL}
+\bigl|[\tau_*,1]^S\setminus\cT_L(V)\bigr|\le\frac1L\qquad\text{for all sufficiently large integers }L.
+\end{equation}
+There are only countably many finite sets $S$ and numbers $\tau_*$. So almost every $V$ has this property for all finite $S\subset\cJ(V)$ and all $\tau_*$. Fix such a $V$ and a set $S\subset\cJ(V)$. By \eqref{eq:rho} the squared amplitudes are $\rho=\widehat\rho_L\,\tau$ with
+\[
+\widehat\rho_L=r_1^{4/3}=\beta_1^{8/3}=\exp\bigl(-\tfrac83(2L)^{1/2}\bigr).
+\]
+
+\emph{Claim.} If $L$ is large enough, depending on $V$, $S$ and $\tau_*$, and $\tau\in\cT_L(V)$, then $\widehat\rho_L\,\tau\in\cT_S$, where $\cT_S$ is the set in Theorem~\ref{thm:C}.
+
+We take $\omega$ and $U$ from Proposition~\ref{prop:limit}. By part~(a) of this proposition $k\cdot\omega\neq0$ for $k\ne0$, and $|\omega_j-E_j|\le4\beta_1=4\widehat\rho_L^{\,3/8}\le(\tau_*\widehat\rho_L)^{1/3}\le|\rho|_\infty^{1/3}$ for large $L$. By part~(d) the map $U$ is the uniform limit of analytic functions on the set $|\Im\theta_j|<\frac12$. So $U$ is real analytic. Put
+\begin{equation}\label{eq:Rx}
+\mathcal R(\theta)_x=U(\theta)_x-\sum_{j\in S}\rho_j^{1/2}e^{-i\theta_j}\vphi_j(x).
+\end{equation}
+We estimate it for $|\Im\theta_j|<\frac12$. In Lemma~\ref{lem:split} we have $\vphi^{(j)}=\vphi_j$ and $\vartheta\le e^{-L}$. So \eqref{eq:trunc} gives $|\mX_{xj}-\vphi_j(x)|\le Ce^{-L}e^{-4|x-j|}$ for $x\in B_1$. For $x\notin B_1$ we have $|x-j|\ge L$ and $|\vphi_j(x)|\le e^{-6|x-j|}\le e^{-L}e^{-4|x-j|}$. With Proposition~\ref{prop:limit}(d) and $A_x\le Cr_1^{2/3}/w_\infty(x)$ we obtain for all $x\in\Z^d$
+\[
+|\mathcal R(\theta)_x|\le C\bigl(\delta_1r_1^{2/3}+e^{-L}\bigr)e^{-\frac12\dist(x,S)} ,
+\]
+where $C$ may depend on $b$. Here $\delta_1r_1^{2/3}=2\beta_1^{0.9+4/3}=2\widehat\rho_L^{\,67/80}$, and $e^{-L}$ is smaller than every power of $\widehat\rho_L$. Since $\frac{67}{80}>\frac56$, the right side is at most $(\tau_*\widehat\rho_L)^{5/6}e^{-\dist(x,S)/2}\le|\rho|_\infty^{5/6}e^{-\dist(x,S)/2}$ for large $L$. This is \eqref{eq:close}.
+
+The vectors $\vphi_l$, $l\in S$, are orthonormal, by Lemma~\ref{lem:several}(c). So for $j\in S$
+\begin{equation}\label{eq:gj}
+\ang{\vphi_j,U(\theta)}=\rho_j^{1/2}e^{-i\theta_j}+g_j(\theta),\qquad g_j=\ang{\vphi_j,\mathcal R},\qquad|g_j(\theta)|\le|\rho|_\infty^{5/6}\sum_x|\vphi_j(x)|\le2|\rho|_\infty^{5/6}
+\end{equation}
+for $|\Im\theta_l|<\frac12$. For large $L$ we have $\rho_j\ge\tau_*\widehat\rho_L>4\widehat\rho_L^{\,5/3}\ge4|\rho|_\infty^{5/3}$, that is, $\rho_j^{1/2}>2|\rho|_\infty^{5/6}$. By \eqref{eq:FBU} the Fourier--Bohr coefficient of $\ang{\vphi_j,u(t)}$ for the frequency $\omega_j$ is not zero.
+
+Finally $U$ is injective. Suppose that $U(\theta)=U(\theta')$ and $\Delta:=\max_l|\theta_l-\theta'_l|_\T=|\theta_j-\theta_j'|_\T>0$. By Cauchy's estimate the partial derivatives of $g_j$ at real points are at most $4|\rho|_\infty^{5/6}$. So \eqref{eq:gj} gives
+\[
+\rho_j^{1/2}\cdot\tfrac2\pi\Delta\le\rho_j^{1/2}\bigl|e^{-i\theta_j}-e^{-i\theta_j'}\bigr|=|g_j(\theta')-g_j(\theta)|\le4b\,|\rho|_\infty^{5/6}\Delta ,
+\]
+which is impossible for large $L$. With Proposition~\ref{prop:limit}(b) and Section~\ref{subsec:conseq} the claim is proved.
+
+\emph{Density.} Let $\delta>0$ be small, and let $L$ be the largest integer with $\widehat\rho_L\ge\delta$. So $\widehat\rho_{L+1}<\delta\le\widehat\rho_L$, and $\widehat\rho_L/\delta\to1$ as $\delta\to0$, because $(2L+2)^{1/2}-(2L)^{1/2}\to0$. By the claim
+\[
+(0,\delta)^S\setminus\cT_S\ \subset\ \widehat\rho_L\,\bigl((0,1)^S\setminus\cT_L(V)\bigr),
+\]
+and by \eqref{eq:TL} the measure of the right side is at most $\widehat\rho_L^{\,b}(b\,\tau_*+1/L)$. Hence the upper limit of $\delta^{-b}|(0,\delta)^S\setminus\cT_S|$ for $\delta\to0$ is at most $b\,\tau_*$. Since $\tau_*$ can be chosen arbitrarily small, the limit is $0$. This completes the proof of Theorem~\ref{thm:C}.\qed
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. The proofs of Theorems~\ref{thm:D} and~\ref{thm:C} were found by one AI agent. A second AI agent read them line by line and found no gap.
+
+\emph{Theorem~\ref{thm:D}.} The proof of Theorem~\ref{thm:D} passed two independent hostile audits and was reconstructed independently, from the statement alone, by a further AI agent. The auditors were two AI agents with the task to find an error; one of them looked in particular at the KAM step. They found no error and no gap, and they asked for no change in the proof. The changes that they required concerned the statement, the limits and the credits, and they are included here.
+
+The agent that reconstructed the theorem got no hint. (Before that it had reconstructed the main theorem of \cite{CP3}, also without a hint.) The statement that it received had $L=2^n$, and it did not contain the upper bound and the Fourier--Bohr coefficients in~(e). Its proof has the same strategy: all good sites of a ring are opened at the same time, the strips for $\theta_j$ have a width that grows like $|j|^\alpha$, and only one value $V_i$ is varied at a time. It differs in the details: the radii of the boxes grow by a factor that depends only on~$\alpha$, there is one KAM step for each box, and in the place of the product conditions there is one lower bound for all $k$ with $\sum_j|j|^\alpha|k_j|\le K$. With another choice of the good sites it seems to give $1-C|\eps|^{1/2}$ in the place of $1-C_0|\eps|^{1/8}$ in~(a). This improvement was not audited, and we do not claim it.
+
+\emph{Theorem~\ref{thm:C}} was audited by another AI agent with the task to find an error. It found no error and no gap. Its remarks concerned an exponent, the credits, the measurability and the scope of the statement, and they are included here. There was no independent reconstruction of this proof. The audited proof used a slightly different scheme (a cut-off $|k|\le K$ in the small divisor conditions, and boxes whose radii grow faster).
+
+A further AI agent wrote this paper. It checked every step again and found no gap. It gave the proofs the present form, with the same KAM proposition and the same scheme for both theorems, and it added details that were short in the first version, for example the Lipschitz bounds in Section~\ref{subsec:proofkam}, the estimates in Lemma~\ref{lem:open}, the measurability remarks and the injectivity of $U$ in Theorem~\ref{thm:C}.
+
+Finally another AI agent read the text of this paper as a referee, with the task to find an error, and in particular the new form of the proof of Theorem~\ref{thm:C}. It found no error and no gap. Its remarks concerned the introduction and this section, and they are included here.
+
+The paper is unrefereed, and no human has checked the proofs.
+
+\begin{thebibliography}{CLZZ26}
+
+\bibitem[AM93]{AM93} M.~Aizenman and S.~Molchanov, \emph{Localization at large disorder and at extreme energies: an elementary derivation}, Comm. Math. Phys. \textbf{157} (1993), 245--278.
+
+\bibitem[Au22]{Au22} S.~Aubry, \emph{Diffusion without spreading of a wave packet in nonlinear random models}, in: Chaos, Fractals and Complexity, Springer Proc. Complexity, Springer, Cham, 2023, 3--35; arXiv:2212.05771.
+
+\bibitem[BGR25]{BGR25} J.~Bernier, B.~Gr\'ebert and T.~Robert, \emph{Infinite dimensional invariant tori for nonlinear Schr\"odinger equations}, arXiv:2412.11845v2, 2025. Preprint.
+
+\bibitem[BMP21]{BMP21} L.~Biasco, J.~E.~Massetti and M.~Procesi, \emph{Almost periodic invariant tori for the NLS on the circle}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{38} (2021), 711--758; arXiv:1903.07576.
+
+\bibitem[Bo05]{Bo05} J.~Bourgain, \emph{On invariant tori of full dimension for 1D periodic NLS}, J. Funct. Anal. \textbf{229} (2005), 62--94.
+
+\bibitem[Bo06]{Bo06} J.~Bourgain, \emph{Nonlinear Schr\"odinger equation with a random potential}, Illinois J. Math. \textbf{50} (2006), 183--188.
+
+\bibitem[BP26]{BP26} J.~Bernier and M.~Procesi, \emph{Lagrangian invariant tori for completely resonant nonlinear Schr\"odinger equations}, arXiv:2610.26044, 2026. Preprint.
+
+\bibitem[BW08]{BW08} J.~Bourgain and W.-M.~Wang, \emph{Quasi-periodic solutions of nonlinear random Schr\"odinger equations}, J. Eur. Math. Soc. (JEMS) \textbf{10} (2008), 1--45; arXiv:0805.4632. The page numbers are those of the journal.
+
+\bibitem[CDZZ26]{CDZZ26} H.~Cong, W.~Ding, Z.~Zhang and J.~Zhao, \emph{The existence of full dimensional KAM tori for infinite dimensional Hamiltonian systems with long range interactions}, arXiv:2607.10259, 2026. Preprint.
+
+\bibitem[CLSY18]{CLSY18} H.~Cong, J.~Liu, Y.~Shi and X.~Yuan, \emph{The stability of full dimensional KAM tori for nonlinear Schr\"odinger equation}, J. Differential Equations \textbf{264} (2018), 4504--4563; arXiv:1705.01658.
+
+\bibitem[CLZZ26]{CLZZ26} H.~Cong, Z.~Liu, Z.~Zhang and J.~Zhao, \emph{The existence of full dimensional KAM tori for infinite dimensional Hamiltonian systems without external parameters}, J. Stat. Phys. \textbf{193} (2026), Paper No.~132.
+
+\bibitem[Co24]{Co24} H.~Cong, \emph{The existence of full dimensional KAM tori for nonlinear Schr\"odinger equation}, Math. Ann. \textbf{390} (2024), 671--719; arXiv:2103.14777.
+
+\bibitem[CP1]{CP1} \emph{Non-resonance of the eigenvalues of the Anderson model, and long-time localization for the non-linear random Schr\"odinger equation at fixed hopping}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+
+\bibitem[CP2]{CP2} \emph{Almost-periodic solutions of the nonlinear random Schr\"odinger equation with the amplitudes as parameters}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+
+\bibitem[CP3]{CP3} \emph{Almost-periodic solutions of the nonlinear random Schr\"odinger equation for small hopping}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+
+\bibitem[DFP26]{DFP26} D.~Dolgopyat, B.~Fayad and J.~Paradela, \emph{Kolmogorov invariant torus theorem for weakly interacting particles~I: Full dimensional tori}, arXiv:2605.15928, 2026. Preprint.
+
+\bibitem[FSW86]{FSW86} J.~Fr\"ohlich, T.~Spencer and C.~E.~Wayne, \emph{Localization in disordered, nonlinear dynamical systems}, J. Stat. Phys. \textbf{42} (1986), 247--274.
+
+\bibitem[GSW23]{GSW23} J.~Geng, Y.~Sun and W.-M.~Wang, \emph{Quasiperiodic solutions to nonlinear random Schr\"odinger equations at fixed potential realizations}, J. Math. Phys. \textbf{64} (2023), Paper No.~032701.
+
+\bibitem[GSW26]{GSW26} J.~Geng, Y.~Sun and W.-M.~Wang, \emph{KAM theorem for discrete nonlinear random equations at fixed potential realizations}, Potential Anal. \textbf{65} (2026), Paper No.~5, doi:10.1007/s11118-026-10279-8.
+
+\bibitem[JKA10]{JKA10} M.~Johansson, G.~Kopidakis and S.~Aubry, \emph{KAM tori in 1D random discrete nonlinear Schr\"odinger model?}, Europhys. Lett. EPL \textbf{91} (2010), 50001; arXiv:1007.1912.
+
+\bibitem[LW24]{LW24} W.~Liu and W.-M.~Wang, \emph{Nonlinear Anderson localized states at arbitrary disorder}, Comm. Math. Phys. \textbf{405} (2024), Paper No.~272; arXiv:2201.00173 (preprint of 2022, only $d=1$). We used the accepted manuscript of the published version, \url{https://par.nsf.gov/servlets/purl/10580475}.
+
+\bibitem[P\"o90]{Po90} J.~P\"oschel, \emph{Small divisors with spatial structure in infinite dimensional Hamiltonian systems}, Comm. Math. Phys. \textbf{127} (1990), 351--393.
+
+\bibitem[P\"o02]{Po02} J.~P\"oschel, \emph{On the construction of almost periodic solutions for a nonlinear Schr\"odinger equation}, Ergodic Theory Dynam. Systems \textbf{22} (2002), 1537--1549.
+
+\bibitem[St11]{St11} G.~Stolz, \emph{An introduction to the mathematics of Anderson localization}, in: Entropy and the quantum~II, Contemp. Math. \textbf{552}, Amer. Math. Soc., Providence, RI, 2011, 71--108; arXiv:1104.2317.
+
+\bibitem[Wa90]{Wa90} C.~E.~Wayne, \emph{Periodic and quasi-periodic solutions of nonlinear wave equations via KAM theory}, Comm. Math. Phys. \textbf{127} (1990), 479--528.
+
+\bibitem[Yu12]{Yu12} X.~Yuan, \emph{KAM theorems and open problems for infinite-dimensional Hamiltonian with short range}, Sci. China Math. \textbf{57} (2014), 1479--1486; arXiv:1212.4559. The page numbers are those of the preprint.
+
+\end{thebibliography}
+
+\end{document}

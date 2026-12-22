@@ -1,0 +1,17 @@
+# sha256 of the two papers on P218 with the potential as parameter and of the two sheet texts
+# written 17:39 UTC, 22 December 2026, by the writer of these files
+
+6aed3b766d1cb784a5e6b32bcd6ec9f19bf049e0a46632954ceb55823dba5601  papers/p218-almost-periodic-solutions-small-hopping.tex
+e3321b3e3292aaf21a590cdfe2177e9ec7104f1a97ba657ba727fa0d2950094d  papers/p218-almost-periodic-solutions-small-hopping.pdf
+ec8a5fcd32cac8f40db20d65ac7abbda578a9736937b8e7840439f9f06c7a46c  papers/p218-almost-periodic-solutions-positive-density.tex
+0640df99991f9d9a48ca85d8551d09005f5e43c7e39073e174aed9f5f5c3e97c  papers/p218-almost-periodic-solutions-positive-density.pdf
+e55412cb33380ea8de4ee272b417ca8f2a463b08ba166e7c02169a4d67b18732  source/hunt-2026-12-20/targets/scout-dispersive/P218/SHEET-TEXT-5-without-D.md
+f15b7c67204281a5d0200550f098a4174d5c6642332a98f163d1d3d35bf8599d  source/hunt-2026-12-20/targets/scout-dispersive/P218/SHEET-TEXT-5.md
+
+# check: cd /agent/repos/bourgain-problems/ && grep -v "^#" source/hunt-2026-12-20/targets/scout-dispersive/P218/SHA256-PAPERS.txt | sha256sum -c
+
+# pages: small-hopping 27, positive-density 34
+# versions: small-hopping = v11 (27 pages): v10 = 8cf1a131... (referee: VALID) plus the credit to Bourgain 1996 (his point F27: Section 1.3, one entry in the references, the list of sources read in part); nothing else has changed, except one clause in Section 1.3 ("the eigenvalues of the linear operator are close to the squares of the integers, up to a constant factor")
+# positive-density = v5 (34 pages): v4 = cd97b694... (referee: both theorems VALID WITH MINOR FIXES; second reader: VALID) plus F8, F9, S5 of the referee's second list and B1 (Bourgain 1996) of the second reader. No theorem, lemma or formula number has changed
+# positive-density, Provenance: the last but one paragraph (on the two readers of the text) is a mark; it is true only if the final verdict of the referee (AUDIT-PAPER-POSITIVE-DENSITY.md) is positive
+# SHEET-TEXT-5.md, SHEET-TEXT-5-without-D.md: the sentence on the idea of rapidly decreasing amplitudes is corrected (Bourgain 1996); 34 pages for the positive-density paper

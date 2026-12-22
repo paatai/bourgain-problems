@@ -1,0 +1,14 @@
+(A) derivative of d in tau_{n0} against lam rho_q[2 sum psi_{n0}^2 D_x - k T], derivative in V_x against D_x; errors divided by kap
+d=1 R=[16, 32, 64] |B|=[33, 32, 64] |S|=[23, 4, 28] blocks |Y|=[24, 32] out=18 eps=0.05: 60 functions d; error tau 1.9e-05, error V 9.3e-04 (1/|B_3| = 1.6e-02)
+d=1 R=[16, 32, 64] |B|=[33, 32, 64] |S|=[22, 4, 28] blocks |Y|=[25, 32] out=18 eps=0.30: 59 functions d; error tau 1.8e-04, error V 6.3e-04 (1/|B_3| = 1.6e-02)
+d=1 R=[24, 48, 96] |B|=[49, 48, 96] |S|=[33, 8, 48] blocks |Y|=[36, 44] out=24 eps=0.10: 60 functions d; error tau 1.5e-04, error V 2.6e-04 (1/|B_3| = 1.0e-02)
+d=2 R=[4, 8, 16] |B|=[81, 208, 800] |S|=[25, 12, 227] blocks |Y|=[131, 336] out=358 eps=0.03: 24 functions d; error tau 2.5e-06, error V 6.7e-02 (1/|B_3| = 1.3e-03)
+(B) dichotomy: min over k of max(a,b), a = 4|B| max|D_x|/kap, b = |B||[...]|/(0.48 kap); must be >= 1
+random V: 1595 vectors k, min max(a,b) = 13.37 at a = 11, b = 13.37 ('null', 1, 2, 1000); smallest singular value of psi_n(x)^2 in the last ring 5.4e-02
+V = 0 (extended eigenfunctions, psi_n^2 = psi_{N+1-n}^2): 1667 vectors k, min max(a,b) = 3.00 at a = 2.8e-08, b = 3.00 ('null', 1, 2, 30); smallest singular value of psi_n(x)^2 in the last ring 1.0e-10
+V symmetric (pairs): 1673 vectors k, min max(a,b) = 13.76 at a = 3.5, b = 13.76 ('null', 1, 1, 3); smallest singular value of psi_n(x)^2 in the last ring 1.0e-01
+d=2 random: 480 vectors k, min max(a,b) = 63.04 at a = 63, b = 35.22 ('null', 1, 1, 1000); smallest singular value of psi_n(x)^2 in the last ring 9.2e-03
+
+real	1m18.000s
+user	1m17.429s
+sys	0m0.301s

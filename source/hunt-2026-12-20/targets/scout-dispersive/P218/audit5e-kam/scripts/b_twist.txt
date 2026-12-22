@@ -1,0 +1,29 @@
+(1) phase average of K_4 against (lam/2)<I,(2T-diag T)I>: error 4.4e-16
+d=1, eps=0.05: |B_1|=49, |B_2|=48, |S|=61, block 24, out_2 12; gaps 3.4e-04, 5.1e-03
+    Lemma 23(b): max |d mu0_c/dV_x - psi_c(x)^2| = 1.3e-08
+    Lemma 23(c): max difference = 5.3e-06
+    (11.12): |dd/dV_x - D_x|/kap <= 7.4e-05;  (11.13): error/(lam rho kap) <= 3.2e-08 (rounding level 1e-09);  normalized speed max(6|B|D, 3|B|twist) >= 150.3
+    (3) worst real k: min max(4|B| max|D_x|, 2|B| twist) = 93.03 (the proof needs >= 1)
+d=1, eps=0.15: |B_1|=49, |B_2|=48, |S|=60, block 25, out_2 12; gaps 1.3e-03, 8.6e-04
+    Lemma 23(b): max |d mu0_c/dV_x - psi_c(x)^2| = 2.9e-04
+    Lemma 23(c): max difference = 6.4e-04
+    (11.12): |dd/dV_x - D_x|/kap <= 7.8e-05;  (11.13): error/(lam rho kap) <= 5.0e-10 (rounding level 1e-09);  normalized speed max(6|B|D, 3|B|twist) >= 121.0
+    (3) worst real k: min max(4|B| max|D_x|, 2|B| twist) = 30.35 (the proof needs >= 1)
+d=1, eps=0.3: |B_1|=81, |B_2|=80, |S|=100, block 41, out_2 20; gaps 3.6e-04, 1.6e-03
+    Lemma 23(b): max |d mu0_c/dV_x - psi_c(x)^2| = 1.3e-01
+    Lemma 23(c): max difference = 6.6e-02
+    (11.12): |dd/dV_x - D_x|/kap <= 5.0e-04;  (11.13): error/(lam rho kap) <= 4.3e-02 (rounding level 1e-09);  normalized speed max(6|B|D, 3|B|twist) >= 95.3
+    (3) worst real k: min max(4|B| max|D_x|, 2|B| twist) = 17.66 (the proof needs >= 1)
+d=2, eps=0.02: |B_1|=121, |B_2|=320, |S|=125, block 164, out_2 152; gaps 1.1e-05, 7.4e-05
+    Lemma 23(b): max |d mu0_c/dV_x - psi_c(x)^2| = 2.9e-03
+    Lemma 23(c): max difference = 1.5e-02
+    (11.12): |dd/dV_x - D_x|/kap <= 8.5e-04;  (11.13): error/(lam rho kap) <= 1.7e-04 (rounding level 1e-09);  normalized speed max(6|B|D, 3|B|twist) >= 345.8
+    (3) worst real k: min max(4|B| max|D_x|, 2|B| twist) = 388.99 (the proof needs >= 1)
+d=2, eps=0.06: |B_1|=121, |B_2|=320, |S|=123, block 166, out_2 152; gaps 1.1e-05, 3.7e-05
+    Lemma 23(b): max |d mu0_c/dV_x - psi_c(x)^2| = 8.6e-02
+    Lemma 23(c): max difference = 2.7e-01
+    (11.12): |dd/dV_x - D_x|/kap <= 8.6e-03;  (11.13): error/(lam rho kap) <= 2.4e-05 (rounding level 1e-09);  normalized speed max(6|B|D, 3|B|twist) >= 293.5
+    (3) worst real k: min max(4|B| max|D_x|, 2|B| twist) = 114.35 (the proof needs >= 1)
+extreme case |B|=8: max|D|=2.2e-16, |B|*|2 sum psi^2 D - T k| = 1.000 (proof: >= 1-2/3.9 = 0.487)
+extreme case |B|=16: max|D|=6.8e-16, |B|*|2 sum psi^2 D - T k| = 1.000 (proof: >= 1-2/3.9 = 0.487)
+ALL OK

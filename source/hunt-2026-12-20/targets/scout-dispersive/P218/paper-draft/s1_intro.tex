@@ -1,0 +1,179 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $d\ge1$ and $(\Delta u)(x)=\sum_{|y-x|_1=1}u(y)$ for functions $u$ on $\Z^d$. Bourgain and Wang \cite{BW08} construct time quasi-periodic solutions of the equation
+\begin{equation}\label{eq:BW}
+iu_t=(\eps\Delta+V)u+\delta|u|^{2p}u\qquad\text{on }\Z^d
+\end{equation}
+with a random potential $V$ and small $\eps,\delta$. They explain why they do not use a method of KAM type \cite[Section~1]{BW08}:
+
+\begin{quote}\small
+\textit{Remark.} For the random Schr\"odinger operator $H=\eps\Delta+V$ ($\eps\ll1$), no Diophantine property of the eigenvalues seems to be known at present. So a possible extension of the standard KAM method [\dots] is not feasible.
+\end{quote}
+
+\noindent At the end of the same section they come to almost-periodic solutions, that is, to infinitely many frequencies: ``In order to construct almost-periodic solutions, we will need more informations on the spectrum of the linear operator $H=\eps\Delta+V$.'' (We quote the arXiv version.) Whether \eqref{eq:BW} has almost-periodic solutions with infinitely many frequencies is the question behind this paper. \emph{We do not answer it.} We prove Diophantine properties of the eigenvalues: first for almost every potential and without control of the constants, and then with quantitative bounds. With these bounds we show that small localized solutions stay localized for very long times, and we construct almost-periodic \emph{approximate} solutions.
+
+Throughout the paper $\eps\in\R$, $\eps\ne0$, the numbers $V_x$, $x\in\Z^d$, are independent real random variables, and $H=\eps\Delta+V$. This operator is self-adjoint on $\{u\in\ell^2(\Z^d):Vu\in\ell^2(\Z^d)\}$. An eigenvalue of $H$ is a number with an eigenfunction in $\ell^2(\Z^d)$. We write $|\cdot|$ for the sup norm on $\Z^d$, $\Z^m$ and $\R^m$ and for the Lebesgue measure of a set, $|\cdot|_1$ for the $\ell^1$ norm on $\Z^d$, $\|\cdot\|$ for the norm of $\ell^2$, and $k\cdot E=k_1E_1+\dots+k_mE_m$.
+
+\subsection{Almost sure statements}\label{subsec:as}
+
+\begin{theorem}\label{thm:as}
+Suppose that the law of every $V_x$ is absolutely continuous with respect to the Lebesgue measure.
+\begin{itemize}
+\item[(a)] Almost surely no eigenfunction of $H$ vanishes at any site. So almost surely all eigenvalues of $H$ are simple.
+\item[(b)] Almost surely the following holds: if $E_1,\dots,E_m$ are distinct eigenvalues of $H$ with eigenfunctions $\psi_1,\dots,\psi_m$, then the functions $|\psi_1|^2,\dots,|\psi_m|^2$ on $\Z^d$ are linearly independent.
+\item[(c)] Let $m\ge1$ and let $B\subset\R^m$ be a Lebesgue null set. Then almost surely no $m$-tuple $(E_1,\dots,E_m)$ of distinct eigenvalues of $H$ belongs to $B$.
+\end{itemize}
+\end{theorem}
+
+The laws may depend on $x$, and they need not be bounded or have moments. Localization is not assumed; if $H$ has no eigenvalues, then the theorem is empty. Part (a) is known; the proof below is that of Simon \cite{Si94}. Part (c) says that a property that holds for Lebesgue almost every vector of $\R^m$ holds almost surely for \emph{all} $m$-tuples of distinct eigenvalues.
+
+\begin{corollary}\label{cor:dioph}
+Under the assumption of Theorem~\ref{thm:as}, almost surely the following holds for all $m\ge1$ and all distinct eigenvalues $E_1,\dots,E_m$ of $H$.
+\begin{itemize}
+\item[(i)] For every $\tau>m-1$ there is $\gamma>0$ such that $|k\cdot E|\ge\gamma|k|^{-\tau}$ for all $k\in\Z^m\setminus\{0\}$. For every $\tau>m$ there is $\gamma>0$ such that $|k\cdot E-n|\ge\gamma|k|^{-\tau}$ for all $k\in\Z^m\setminus\{0\}$ and $n\in\Z$.
+\item[(ii)] $E_1,\dots,E_m$ are algebraically independent over $\Q$. In particular $1,E_1,\dots,E_m$ are linearly independent over $\Q$.
+\item[(iii)] If $E_{i_1}+\dots+E_{i_r}=E_{j_1}+\dots+E_{j_r}$ for eigenvalues of $H$, then the two lists agree up to the order.
+\item[(iv)] Let $u_0=\sum_jc_j\psi_j$ with eigenfunctions $\psi_j$ for distinct eigenvalues. Then the closure of the orbit $\{e^{-itH}u_0:t\in\R\}$ in $\ell^2(\Z^d)$ is the full torus $\{\sum_jc_je^{i\theta_j}\psi_j:\theta_j\in\R\}$.
+\end{itemize}
+\end{corollary}
+
+In (i) the number $\gamma$ depends on $V$, on the eigenvalues and on $\tau$, and we say nothing about its size. For $m\ge2$ the set of all $\omega\in\R^m$ with $\inf_{k\ne0}|k|^{m-1}|k\cdot\omega|>0$ is a null set (theorem of Khinchin and Groshev), so by (c) the exponent $\tau=m-1$ is almost surely not possible for any $m$-tuple.
+
+Three remarks may help to judge Theorem~\ref{thm:as}.
+
+\emph{Which part of} (b) \emph{is trivial.} If $\sum_j\kappa_j|\psi_j(x)|^2=0$ for all $x$ and the $\psi_j$ are normalized, then summation over $x$ gives $\sum_j\kappa_j=0$. So (b) has content only for relations with $\sum_j\kappa_j=0$. This is the relevant case: since \eqref{eq:BW} is invariant under $u\mapsto e^{i\theta}u$, its small divisors are the numbers $k\cdot E$ with $\sum_jk_j=0$, for example $E_1-E_2+E_3-E_4$.
+
+\emph{Finite volume.} For the restriction of $H$ to a finite set, all this is easy, because the exceptional potentials form a proper algebraic set. The content is infinite volume, where the eigenvalues can be dense in intervals and are not smooth functions of the potential.
+
+\emph{Singular laws.} Theorem~\ref{thm:as}(c) is false for some singular laws. Let $d=1$, $\eps=1$, and let $V_x$ take only the two values $a$ and $b$, with fixed positive probabilities. If $|b-a|$ is large, then the density of states measure is purely singular continuous (Martinelli and Micheli), and $H$ is localized (Carmona, Klein and Martinelli); see \cite[Section~4, Theorem~4.9 and the text after it]{KM07}. So the density of states measure is carried by a fixed null set $B\subset\R$, hence $\EE\ska{\delta_x,\one_{\R\setminus B}(H)\delta_x}=0$ for all $x$, and almost surely all eigenvalues of $H$ are in $B$. We do not know whether (b) or Corollary~\ref{cor:dioph} hold for such laws.
+
+\subsection{Quantitative bounds}\label{subsec:quant}
+From now on we assume the following.
+\begin{itemize}
+\item[(D)] The $V_x$ are independent, and $V_x$ has a density $\rho_x$ with $0\le\rho_x\le\rho$ that vanishes outside $[-W,W]$, where $\rho$ and $W\ge1$ do not depend on $x$.
+\end{itemize}
+For a non-empty set $\Lam\subset\Z^d$ let $H_\Lam$ be the restriction of $H$ to $\ell^2(\Lam)$, that is, the operator with the matrix elements of $H$ at pairs of sites in $\Lam$. Put $W_1=W+2d|\eps|$, so $\|H_\Lam\|\le W_1$. By $C$ and $c>0$ we denote constants that depend only on $m,d,\eps,W,\rho$ (and on $\mu$, $C_L$ if condition (L) below is assumed); they may change from line to line, and we do not compute them. The exponents $\beta$, $s$, $\tau_*$ depend only on $m$ and $d$. A cube of side $\ell\in\N$ is a translate of $\{1,\dots,\ell\}^d$. A set $\Lam\subset\Z^d$ is called $\ell$-regular if every point of $\Lam$ lies in a cube of side $\ell$ that is contained in $\Lam$; all cubes of side at least $\ell$ are examples. If a set of potentials is not known to be measurable, then $\PP$ is its outer probability; all our bounds are proved by inclusion in a measurable set.
+
+% GATE (audit and blind reconstruction of the quantitative part): statement of Theorem 3.
+\begin{theorem}[finite volume]\label{thm:finite}
+Assume \textup{(D)}. For every $m\ge1$ there are $L_0\in\N$, $\beta\ge1$ and $s\in(0,1)$, which depend only on $m$ and $d$, and a constant $C$ such that the following holds for every finite $L_0$-regular set $\Lam\subset\Z^d$.
+\begin{itemize}
+\item[(i)] For every $u\in(0,1]$ there is an event $G_u$ with $\PP(G_u)\le C|\Lam|^\beta u$ such that for all Borel sets $B\subset\R^m$
+\[
+\PP\bigl(\{\text{some $m$-tuple of distinct eigenvalues of $H_\Lam$ lies in $B$}\}\setminus G_u\bigr)\le C|\Lam|^\beta u^{-\beta}|B| .
+\]
+\item[(ii)] For all Borel sets $B\subset\R^m$
+\[
+\PP(\text{some $m$-tuple of distinct eigenvalues of $H_\Lam$ lies in $B$})\le C|\Lam|^\beta|B|^s .
+\]
+\item[(iii)] Let $c\in\R^m$ with $|c|\ge1$, $c_0\in\R$ and $\eta>0$. Then
+\[
+\PP\bigl(|c_1E_1+\dots+c_mE_m-c_0|\le\eta\text{ for some distinct eigenvalues $E_1,\dots,E_m$ of $H_\Lam$}\bigr)\le C|\Lam|^\beta\eta^s .
+\]
+\item[(iv)] For every $\tau>m-1$ there is $C(\tau)$ such that for all $\gamma\in(0,1]$ the probability that $|k\cdot E|<\gamma|k|^{-\tau}$ for some $k\in\Z^m\setminus\{0\}$ and some $m$-tuple $E$ of distinct eigenvalues of $H_\Lam$ is at most $C(\tau)|\Lam|^\beta\gamma^s$.
+\end{itemize}
+\end{theorem}
+
+No localization is assumed here, $d$ is arbitrary and $\eps\ne0$ is arbitrary. For products $B=I_1\times\dots\times I_m$ the bound (ii) is weaker than the usual Wegner estimate. The content is in thin sets as in (iii). If the $\rho_x$ have bounded variation and $\sum_jc_j\ne0$, then (iii) is easy, and even with $s=1$. To see this, note that the ordered eigenvalues satisfy $\lam_i(V+t)=\lam_i(V)+t$ for $t\in\R$. So $\sum_x\partial f/\partial V_x=\sum_jc_j$ for $f=\sum_jc_j\lam_{i_j}$, and one can integrate by parts in the variables $V_x$. The combinations with $\sum_jc_j=0$ are invariant under this shift. For them one has to know that the profiles $|\psi_j|^2$ are different in a quantitative sense, and this is the main point of the proof.
+
+In infinite volume the eigenvalues can be dense in intervals. So lower bounds must depend on the places where the eigenfunctions live. We need localization in the following standard form.
+\begin{itemize}
+\item[(L)] Almost surely $H$ has pure point spectrum with simple eigenvalues $E_n$ and real normalized eigenfunctions $\psi_n$, $n\in\N$, and there are $\mu>0$ and $C_L$ with
+\[
+\EE\,Q(x,y)\le C_Le^{-\mu|x-y|}\quad\text{for all }x,y\in\Z^d,\qquad Q(x,y)=\sum_n|\psi_n(x)||\psi_n(y)| .
+\]
+\end{itemize}
+($Q(x,y)$ is the total variation of the spectral measure of $H$ for the vectors $\delta_x$, $\delta_y$.) Condition (L) is known if the $V_x$ are independent and identically distributed with a bounded density of compact support, in two cases: for $d=1$ and every $\eps\ne0$ (Kunz and Souillard; see \cite[Section~4.1]{Da11}), and for $d\ge2$ and $0<|\eps|\le\eps_0$, where $\eps_0>0$ depends on $d$ and on the density (Aizenman and Molchanov, Aizenman; see \cite[Sections~4--6]{St11}).
+
+Let $c_d=\bigl(\sum_{x\in\Z^d}(1+|x|)^{-d-1}\bigr)^{-1}$. We call $x\in\Z^d$ a \emph{centre} of a normalized eigenfunction $\psi$ if $|\psi(x)|^2\ge c_d(1+|x|)^{-d-1}$. Every normalized eigenfunction has a centre, since otherwise $\|\psi\|<1$.
+
+% GATE (audit and blind reconstruction of the quantitative part): statement of Theorem 4.
+\begin{theorem}[infinite volume]\label{thm:infinite}
+Assume \textup{(D)} and \textup{(L)}. For every $m\ge1$ there are $\beta\ge1$, $s\in(0,1)$ and $\tau_*>0$, which depend only on $m$ and $d$, and a constant $C$ such that the following holds.
+\begin{itemize}
+\item[(i)] For all $x_1,\dots,x_m\in\Z^d$, $h\in(0,1]$ and all Borel sets $B\subset\R^m$, the probability that there are distinct eigenvalues $E_1,\dots,E_m$ of $H$ with $(E_1,\dots,E_m)\in B$ and with normalized eigenfunctions that satisfy $|\psi_j(x_j)|^2\ge h$ for all $j$ is at most $Ch^{-\beta}|B|^s$.
+\item[(ii)] Let $0<s'<s$, $c\in\R^m$ with $|c|\ge1$, and $c_0\in\R$. Then
+\[
+\EE\,\sup|c_1E_1+\dots+c_mE_m-c_0|^{-s'}\le C(s')h^{-\beta},
+\]
+where the supremum is over all $m$-tuples of distinct eigenvalues of $H$ with $|\psi_j(x_j)|^2\ge h$ for all $j$ \textup($\sup\emptyset=0$\textup). If $q>m+\beta$, then
+\[
+\EE\,\sum\ \prod_{j=1}^m|\psi_j(x_j)|^{2q}\,|c_1E_1+\dots+c_mE_m-c_0|^{-s'}\le C(s',q),
+\]
+where the sum is over all $m$-tuples of distinct eigenvalues of $H$. The constants $C(s')$ and $C(s',q)$ do not depend on $x_1,\dots,x_m$, $c$, $c_0$ and $h$.
+\item[(iii)] Almost surely for every $m\ge1$ and every $\tau>m-1$ there is $\gamma>0$ such that
+\begin{equation}\label{eq:dioph}
+|k_1E_1+\dots+k_mE_m|\ge\gamma\,|k|^{-\tau}\,\bigl(1+\max_j|x_j|\bigr)^{-\tau_*}
+\end{equation}
+for all $k\in\Z^m\setminus\{0\}$, all $m$-tuples of distinct eigenvalues $E_1,\dots,E_m$ of $H$, and all centres $x_j$ of the eigenfunctions $\psi_j$.
+\item[(iv)] Almost surely for every $b\ge1$ and every $\tau>b-1$ there is $\gamma>0$ such that
+\[
+|k_1E_1+\dots+k_bE_b+s_1E_{b+1}+s_2E_{b+2}|\ge\gamma(1+|k|)^{-\tau}\bigl(1+\max_{j\le b+2}|x_j|\bigr)^{-\tau_*(b+2)}
+\]
+for all $(k,s_1,s_2)\in\Z^b\times\{-1,0,1\}^2$, $(k,s_1,s_2)\ne0$, and all distinct eigenvalues $E_1,\dots,E_{b+2}$ of $H$ with centres $x_1,\dots,x_{b+2}$. Here $\tau_*(b+2)$ is the exponent $\tau_*$ for $b+2$ in the place of $m$.
+\end{itemize}
+\end{theorem}
+
+So in the localized regime the whole point spectrum has a Diophantine property, with a loss that is polynomial in the localization centres. The number $\gamma$ in (iii) depends on $V$, $m$ and $\tau$. The bounds in (iv) are the Melnikov conditions, which are used in KAM theory, for all finite sets of tangential frequencies at once.
+
+\subsection{The non-linear equation}\label{subsec:nls}
+Let $p\ge1$ be an integer, $\lam\in\R$, and consider
+\begin{equation}\label{eq:NLS}
+iu_t=Hu+\lam|u|^{2p}u\qquad\text{on }\Z^d .
+\end{equation}
+Under (D) the operator $H$ is bounded, and \eqref{eq:NLS} is globally well-posed in $\ell^2(\Z^d)$. Assume (L), and choose a centre $x_n$ of $\psi_n$ for every $n$. For a weight $w:\Z^d\to[1,\infty)$ let $\nw{u}=\sum_nw(x_n)|\ska{u,\psi_n}|$. We use weights with
+\begin{equation}\label{eq:weight}
+w(x)\le C_0\,w(y)\,e^{a|x-y|}\quad\text{and}\quad w(x)\ge c_0(1+|x|)^\sigma\qquad\text{for all }x,y\in\Z^d,
+\end{equation}
+where $C_0,c_0,a,\sigma>0$. Examples are $w(x)=e^{a|x|}$ (for every $\sigma$) and $w(x)=(1+|x|)^\sigma$ (for every $a>0$).
+
+% GATE (audit and blind reconstruction of the non-linear part): statement of Theorem 5.
+\begin{theorem}\label{thm:nls}
+Assume \textup{(D)} and \textup{(L)}. There is a set of potentials of probability one such that for every $V$ in this set and every integer $p\ge1$ the following holds.
+\begin{itemize}
+\item[(i)] Let $\lam\in\R$, $M\ge1$ and $0<a<\mu$. There is $\sigma_*=\sigma_*(M,p,d)$ such that for every weight $w$ with \eqref{eq:weight}, $\sigma=\sigma_*$, there are $\delta_0>0$ and $C$ with the following property. If $u$ solves \eqref{eq:NLS} and $\delta:=\nw{u(0)}\le\delta_0$, then for all $|t|\le\delta^{-M}$
+\[
+\nw{u(t)}\le2\delta\qquad\text{and}\qquad\sum_nw(x_n)\bigl||\ska{u(t),\psi_n}|-|\ska{u(0),\psi_n}|\bigr|\le C\delta^{2p+1} .
+\]
+\item[(ii)] Let $0<a<a'<\mu$. There is $C_*=C_*(V,a,a')$ such that for all $M\ge1$ and $R_0>0$ there is $\lam_0>0$ with the following property. If $|\lam|\le\lam_0$ and $\sum_xe^{a'|x|}|u(0,x)|\le R_0$, then
+\[
+\sum_xe^{a|x|}|u(t,x)|\le C_*\sum_xe^{a'|x|}|u(0,x)|\qquad\text{for all }|t|\le|\lam|^{-M} .
+\]
+\item[(iii)] Let $\lam\in\R$, $M,N\ge1$ and $0<a<\mu$. There is $\sigma_*=\sigma_*(M,N,p,d)$ such that for every weight $w$ with \eqref{eq:weight}, $\sigma=\sigma_*$, there is $\delta_0>0$ with the following property. For every solution $u$ of \eqref{eq:NLS} with $\delta:=\nw{u(0)}\le\delta_0$ there is an almost-periodic function $U:\R\to\ell^2(\Z^d)$ with $U(0)=u(0)$,
+\begin{align*}
+\nw{iU_t-HU-\lam|U|^{2p}U}&\le\delta^N\qquad\text{for all }t\in\R,\\
+\nw{u(t)-U(t)}&\le\delta^N\qquad\text{for all }|t|\le\delta^{-M} .
+\end{align*}
+\end{itemize}
+\end{theorem}
+
+In (i) and (iii) the coupling $\lam$ is fixed and the solution is small; in (ii) the solution has size one and $\lam$ is small. The hopping $\eps$ is fixed in the localized regime. For $d=1$ every $\eps\ne0$ is allowed, that is, an arbitrarily weak disorder. The numbers $\delta_0$, $\lam_0$, $C$ and $C_*$ depend on $V$. The function $U$ in (iii) has in general infinitely many frequencies. It solves the equation only up to a small error, but for all times. This is not an answer to the question of Section~\ref{subsec:question}.
+
+\subsection{What was known}\label{subsec:known}
+\emph{One eigenvalue, and simplicity.} For $m=1$ Theorem~\ref{thm:as}(c) is a well-known consequence of spectral averaging. Simon \cite[Theorem~1]{Si94} proved for independent, identically distributed $V_x$ with a density that every $\delta_x$ is cyclic in intervals of pure point spectrum; his proof gives Theorem~\ref{thm:as}(a). For a general theorem on the simplicity of the point spectrum see Naboko, Nichols and Stolz \cite[Theorem~1]{NNS13}.
+
+\emph{Several eigenvalues in finite volume.} Aizenman and Warzel \cite[Lemma~3.2]{AW09} proved
+\begin{equation}\label{eq:AW}
+\EE\Bigl|\det\bigl(\ska{\delta_{y_k},\one_{I_j}(H_\Lam)\delta_{y_k}}\bigr)_{j,k=1}^m\Bigr|\le m!\,\rho^m\prod_{j=1}^m|I_j|
+\end{equation}
+for finite $\Lam$, sites $y_1,\dots,y_m\in\Lam$ and intervals $I_1,\dots,I_m$. They deduce a bound for $m$ given intervals under the condition that the profiles of the eigenfunctions are ``$\alpha$-distinct'' \cite[Definition~3.1 and Theorem~3.1]{AW09}. About eigenfunctions that overlap they write that one may wonder whether their profiles ``should typically be distinguishable''. Formula \eqref{eq:AW} is an important tool in our proof. What we add is a proof that the profiles are different, with bounds. Klopp \cite[Lemma~2.4]{Kl11} has such bounds for pairs: for eigenvalues $E,E'$ with $|E-E'|>2d$ in every dimension, and for $d=1$ near two fixed energies, outside an event of small probability; see also \cite[Lemma~2.10]{Kl11}.
+
+\emph{Small divisors.} De Roeck, Huveneers and Pro\'sniak \cite[Theorem~5]{DHP25} proved for $d=1$, an interval $\Lam$, even $m$ and non-zero integers $\sigma_k$ with $|\sigma_k|\le m$ that
+\[
+\PP\bigl(\min|\sigma_1\nu_1+\dots+\sigma_m\nu_m|\le\eta\bigr)\le C_m|\Lam|^m\eta^{1/(2m(m+1))},
+\]
+where the $\nu_k^2$ are different eigenvalues. This is the closest result that we know. It concerns the square roots $\nu_k$, and the authors write that their technique ``relies crucially'' on this \cite[Section~1.4]{DHP25}. Liu and Wang \cite[Theorem~3.5]{LW24} consider $d=1$, independent $V_x$ with the same bounded density on $[0,1]$, and finitely many sites that are far from each other. With probability at least $1-\epsilon$ they bound $|n\cdot\omega|$ and $|n\cdot\omega+E|$ from below, where $\omega$ consists of eigenvalues with eigenfunctions near these sites, $E$ is a further eigenvalue in a box, and $|n|$ and the box are finite with a size that depends on the coupling $\delta$ of the non-linear term. For the distances $E_i-E_j$ of eigenvalues in a box the estimate of Minami is available; see \cite{CGK09}.
+
+\emph{Fishman, Krivolapov and Soffer} met the small divisors $f=\sum_ic_iE_i$ with integers $c_i$ in their perturbation theory for \eqref{eq:NLS} with $d=1$. In \cite[Section~5]{FKS09} they deduce a bound for $\EE|f|^{-s}$, $s<1$, from a conjecture (Conjecture~3 and Corollary~4 there) and write that it ``is not known how to prove that for the Anderson model the profiles of the wave functions are distinct and how to quantify this''. In \cite[Section~5.1, item~(iv), (66)]{FKS12} the bound $\ska{|f|^{-s}}<\infty$ for $0<s<1$ is an open problem. Theorem~\ref{thm:infinite}(ii) gives such a bound for eigenvalues that belong to given sites, in the localized regime, but only for small $s$. Their earlier preprint \cite{FKS08b} contains a theorem of this kind for $d=1$ and the uniform law. Its proof is incomplete, as far as we can see, for two reasons. At the end of the section on the decay of the eigenstates, realizations are excluded for which two of the Lyapunov exponents $\gamma(E_{i_k})$ are close, and this is justified by an estimate for close \emph{energies}; but $\gamma(E)=\gamma(-E)$ for a symmetric law, so energies far from each other can have the same exponent. And in the proof of the theorem the number of the domains of integration is not controlled.
+
+\emph{Long-time localization.} For \eqref{eq:NLS} with random $V$ there are several results on times longer than every power of the inverse of the small parameter, or longer than a given power, in which both the hopping and the non-linear term are small perturbations of the diagonal operator $V$; see Wang and Zhang \cite{WZ09}, Cong, Shi and Zhang \cite{CSZ21}, Mi, Sun, Wang and Zhao \cite{MSWZ26} and the references there. The last authors write \cite[Section~1.3]{MSWZ26}: ``A more challenging problem is to establish long-time localization beyond the atomic limit, where the hopping coefficient is fixed in a regime in which the underlying linear operator exhibits localization, and only the nonlinear term is treated as a perturbation.'' For times of the order of the inverse square of the coupling they refer to earlier work of Fishman, Krivolapov and Soffer. For the disordered Klein--Gordon chain with fixed hopping, De Roeck, Huveneers and Pro\'sniak \cite{DHP25} proved slow transport on time scales longer than every power, in thermal equilibrium and not only for localized data; their approach ``does not directly extend to the nonlinear Schr\"odinger equation'' \cite[Section~1.3]{MSWZ26}. Theorem~\ref{thm:nls} solves the quoted problem for localized data and for times $\delta^{-M}$. For quasi-periodic solutions of \eqref{eq:NLS} with finitely many frequencies see \cite{BW08} and \cite{LW24}.
+
+\emph{New}, as far as we know, are Theorem~\ref{thm:as}(b), Theorem~\ref{thm:as}(c) for $m\ge2$, Corollary~\ref{cor:dioph}, and Theorems~\ref{thm:finite}, \ref{thm:infinite} and~\ref{thm:nls}. We searched the literature on 22 December 2026 and found no earlier proof.
+
+\subsection{What stays open}\label{subsec:open}
+(1) The question of Bourgain and Wang: does \eqref{eq:BW} have exact almost-periodic solutions with infinitely many frequencies? The results of this paper are not enough for this; for instance, the constants in Theorem~\ref{thm:infinite} are not controlled as $m\to\infty$. Also, the construction in \cite{BW08} uses a spectral separation property of a linearized operator \cite[(1.17)]{BW08}, which we do not study. (2) The bounds of Theorem~\ref{thm:infinite}(ii) for all $s'<1$, and explicit constants; our exponents $s$ are very small. (3) Singular laws. (4) Times longer than every power of $1/\delta$, and data that are not localized, in Theorem~\ref{thm:nls}.
+
+\subsection{Ideas of the proofs}\label{subsec:ideas}
+A cube of side $L$ contains $L^d$ independent numbers $V_x$, but for given $V$ the solutions of the eigenvalue equation in the cube are determined by $O(L^{d-1})$ numbers. So in some part of the cube the potential is independent of everything that determines the solutions up to there. A linear relation between the squares $|\psi_j|^2$ is then a polynomial identity in independent variables, and this is impossible for distinct $E_j$ (Section~\ref{sec:as}). In the quantitative version, the potential in many small cubes gives many independent chances to violate an approximate relation. In a cube of a large fixed side this beats the entropy of the $O(L^{d-1})$ parameters (Lemma~\ref{lem:cube}). If the profiles are different, then $m$ eigenvalues can be moved independently by changing the potential at $m$ sites, and averaging over these $m$ values of the potential gives the bounds; for the almost sure statements we use an elementary Lipschitz argument, and for the quantitative ones \eqref{eq:AW}. For Theorem~\ref{thm:nls} we write \eqref{eq:NLS} in the basis $\psi_n$ and use a Birkhoff normal form. The loss in \eqref{eq:dioph} is harmless in weighted $\ell^1$ spaces, because at least three factors are present in the non-linear term: one of them carries the weight, and another one pays for the loss.
+
