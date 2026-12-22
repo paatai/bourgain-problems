@@ -1,8 +1,9 @@
 # NOTE, target P035: Dunford-Pettis property of the biduals of A(B_d), A(D^d), C^(k)(T^d)
 
-Status line (updated 17:14 UTC, 22 Dec 2026): no case with d >= 2 settled. Sections marked "proved" are complete; sections marked "sketch" are not proofs.
+Status line (updated 18:38 UTC, 22 Dec 2026): no case with d >= 2 settled. Sections marked "proved" are complete; sections marked "sketch" are not proofs.
 Files: CONSTRUCTOR-v3.md (decompositions, reduction to H^inf(B_d), H^inf(D^d), W^{k,inf}(T^d); audited, AUDIT.md), LOCAL-FORM.md (finite statement equivalent to the DPP of the bidual; proved, not audited),
-MODEL.md (the finite form holds for a martingale model of Lip(R^2); proved, not audited), SHEET-TEXT.md, LOG.md.
+MODEL.md (the special case (L0) holds for one martingale model of Lip(R^2); proved, not audited), MODEL-2.md (the full finite form (L) holds uniformly for ALL scalar tree models; proved, not audited; contains MODEL.md),
+DISC.md (the method of MODEL-2.md gives a new proof of Bourgain's theorem that H^inf(D) has the DPP, and a weaker statement for the ball; proved, not audited), SHEET-TEXT.md, LOG.md.
 
 ## 1. The precise statement attacked
 
@@ -83,6 +84,11 @@ A(D^d)^** -> H^inf(D^d) is not a module over C(T^d), and the complement contains
 for given moduli of weak nullity and given delta the length of a "bad system" x_1,...,x_N in B_X, y_1,...,y_N in B_{X^*}, |<x_i,y_i>| >= delta, is bounded. For C^(1)(T^d) one may take Lipschitz functions on finite grids.
 So the question of Bourgain is whether his theorem of 1984 holds with bounds that depend only on the moduli.
 
+3.5. One time parameter (proved in DISC.md). Theorem 1 of DISC.md: let the functions in X be read along a continuous process (Brownian motion for the disc and the ball), so that they become bounded martingales. Then the finite form (L) holds for X if the functionals are weakly null, with a given modulus,
+on the larger space H_Gamma of all bounded functions that are orthogonal to the "analytic" functions of the process. For the disc H_Gamma = H^inf(D), and this is a new proof of Bourgain's theorem of 1984. For the ball it gives: <x_i,y_i> -> 0 if x_i -> 0 weakly in H^inf(B_d) and y_i -> 0 weakly in V^*,
+V = (L^1(S)/H^1_0(S))^* (Proposition 3 of DISC.md); V = H^inf for d = 1, but V is much larger for d >= 2, so this is not the DPP. For the polydisc one gets H^inf of a lexicographic half plane. With two time parameters there is a sufficient condition for D^2: the space Y of bounded functions on Omega x Omega
+that are conformal martingales in each variable contains H^inf(D^2) as a 1-complemented subspace; if Y has the DPP, so have H^inf(D^2) and A(D^2)^**.
+
 3.3. No dimension-free version is true. The linear functions span a 1-complemented copy of l_2^d in A(B_d) (projection f -> f'(0)z) and in Lip_0(R^d)
 (average the gradient over R^d with an invariant mean). l_2 is reflexive and infinite-dimensional, so the l_inf-sums over d of A(B_d)^** or of
 Lip_0(R^d) fail the DPP. Every proof of a positive answer must use that d is fixed.
@@ -156,7 +162,7 @@ constant along typical loops of T_J.
 
 5.1. Simplest models. (a) d = 1: Lip(R) = L^inf(R), no counterexample. (b) Martingale model: Y_K = {sum_{k<=K} a_k(e_{<k}, d_{<k}) e_k} on {+-1}^{2K} with the sup norm; the l_inf-sum of the
 Y_K is complemented in Lip(R^2) (lacunary scales, e_k = Rademacher functions of x, d_k = digits of y in a Cantor set, F -> int_0^x F; this sentence is only sketched). The finite form (L0) holds for the Y_K
-uniformly in K: PROVED in MODEL.md, Theorem M (without the case of l_1 spreading models). Idea: after the largest scale at which typical T_J carry flux through a point, all typical labels are inactive there; so the sum of the f_l,
+uniformly in K: PROVED in MODEL.md, Theorem M (without the case of l_1 spreading models). The full form (L), for all tree models with scalar values and bounded overshoot, is PROVED in MODEL-2.md, Theorem 1, by a different method (betting on the labels outside J). Idea of MODEL.md: after the largest scale at which typical T_J carry flux through a point, all typical labels are inactive there; so the sum of the f_l,
 l in J, started at that scale is a bounded test function.
 
 5.2. "Roads". Fix a scale s. In a cross-section R^{d-1} of the common direction of flow let 2^N roads S, S a subset of {1..N}, move in time; f_i = s 1_{i in S} on road S. A gate for v_i is a
@@ -190,10 +196,17 @@ gives the DPP of the spaces and of their duals only.
 controls the labels of J. In R^d two solenoidal measures have different curves through the same point; f_l, l in J, is controlled along the curves of T_{J'} but not across them.
 What remains to be excluded are "conveyors": the labels of J run one after the other on many short pieces (each at a scale r, with all other labels of J flat at scale r there), and at a gap about 1/eps_n labels of J fall together.
 
-## 7. What would settle something (state of 17:14 UTC)
+6.7. Where the proof of MODEL-2.md stops (heuristic; details in LOG.md, 18:16 and 18:18). The test function F follows the sum S_J of the chosen labels while |S_J| <= 2, stands still otherwise, and the offset V = F - S_J is removed by small bets on
+labels outside J: such a label is active now and inactive later, which gives a sure gain. Two points use the tree: (i) the values are scalars; if x(Q) is a vector, a bet moves V only in the direction in which the label moves, and an offset in a direction in which no
+other label moves cannot be removed in this way; (ii) the stopping rules are predictable; in R^d they must be replaced by smooth cut-offs. For vector-valued trees I have neither a proof nor a counterexample. LOG.md (18:31 and later) reduces this case, in a sketch, to a control
+problem (*) for one function x_l and a random set of lost steps; the open point there are directions in which x_l moves much less than in the others.
+
+## 7. What would settle something (state of 18:38 UTC)
 
 (0) Exact targets: the DPP of H^inf(B_d), H^inf(D^d), W^{k,inf}(T^d); equivalently the finite statement (L) of LOCAL-FORM.md for the spaces A(B_d), A(D^d), C^(k)(T^d). First test: (L0).
 (1) For C^(k): by Theorem A it is enough to decide the DPP for W^{k,inf}(T^d); k = 1, d = 2 is the first case. There only labels of neighbouring roads can interact, and the motion of the
     labels along typical currents has small energy sum c_i int |grad f_i . tau|^2 -> 0; a square function estimate for this energy alone would exclude configurations with a common direction of flow.
+(0') For D^2: the DPP of the two-parameter space Y (3.5, DISC.md 3.3), first for finite products of two trees, uniformly in the depth. This is a combinatorial question without cut-off functions. One parameter is settled by MODEL-2.md and DISC.md.
+(1') The next model: trees with values in R^h, h >= 2, and W_Q closed under real multiples only (MODEL-2.md is the case of scalars). Lip(R^d) contains this difficulty and the cut-off problem; H^inf(D^d) and H^inf(B_d) only the second one.
 (2) To disprove: find a configuration in which the two square sums in 5.2 are not the true constraints.
 (3) For A(B_d): decide the DPP of H^inf(B_d); no reduction to a real-variable problem found.

@@ -430,7 +430,7 @@ Tools that replace Lemma 1 / Doob of MODEL.md:
 What is missing: nodes with |theta| < c2 after the last cut (initial phase). There labels need not be quiet, and each restart costs c2. For W such that all circuits of W^perp with non-zero sum have one sign (Y_K, "transport type")
 the strands have theta = +-1 after their start, so there is no initial phase and the proof of Theorem M works without change. For general W open (relaxation of the excess slope by the drift P_W(m_Q) seems the right tool, but the last window before the leaf is not adapted).
 
-## NEW IDEA (time: see the shell date after this entry): relaxation by betting on the OTHER labels (Doob's upcrossing strategy)
+## NEW IDEA 17:53 UTC: relaxation by betting on the OTHER labels (Doob's upcrossing strategy)
 Tree model M_W, W arbitrary (scalar case first). Only one operation is used: predictable multipliers, dF = b dS + sum c_i' dX^i', b, c_i' chosen at the node. For x in D_l and random J containing l:
  1. F follows S_J = sum_{i in J} X^i while |S_J| <= 2 (b = 1) and is frozen (b = 0) while |S_J| > 2. After that U = F - S_J may be != 0, but |F| <= C always.
  2. RELAXATION of U: take a label i' NOT in J. Wait until |X^i'| >= kappa, then add +-dX^i' until |X^i'| <= kappa/2. While the bet is open |change| <= 2 because |X^i'| <= 1; when it closes F has moved by >= kappa/2 in the wanted direction.
@@ -439,3 +439,62 @@ Tree model M_W, W arbitrary (scalar case first). Only one operation is used: pre
     So after the last activity of J\l there are still >= M bets to win, and U -> 0 (|U| <= kappa) before the leaf. Then F(x) = S_J(x) + O(kappa) = X^l(x) + O(n kappa).
  So <F_J, (1/n) sum_J y_l> >= delta - small with ||F_J|| <= C absolute. Hence ||(1/n) sum_J y_l|| >= c delta: contradiction to b_y(n) -> 0. No analysis of T_J is needed!
 TO CHECK: overshoot (use (d) of the 17:48 entry), vector-valued case (directions of the bets), then the real space Lip(R^d) (localisation instead of predictable multipliers).
+
+## 18:01 UTC. The betting idea gives a complete proof for ALL scalar tree models M_W
+- Checked in detail: three modes. A: |U| <= kappa, F follows S_J. B: F frozen after an exit of S_J from [-2,2]; bets on all labels i' outside J with |X^i'| >= kappa, stake s = kappa/(8M), until |F| <= 1. C: F follows S_J again with an offset U, |U| <= 3, bets until |U| <= kappa.
+  |F| <= 8 + 3 C_W always (C_W from the overshoot lemma). For every leaf x and l, a random J containing l gives F_J(x) = x_l(x) + O(n kappa) with probability >= 1 - 2 n r/N, r = r(kappa, n, eta, W). To be written into MODEL-2.md.
+- Vector-valued case (needed for Lip(R^d), d >= 2): the bets move U only in the directions of the available displacements. Plan: classes of cells, "fixed time lemma" (at a fixed level sigma of the path of x the state is A with high probability), one leader label. Not proved.
+- Lip(R^d): predictable multipliers become F = sum over events of s chi_Q (f_i - l_Q), chi_Q a smooth cut-off at the scale of Q, l_Q the affine approximation. Transition layers only change the stakes, so no points are lost there. Heuristically (L0) is TRUE for Lip(R^d).
+
+## 18:16 UTC. MODEL-2.md written: the FULL property (L) for all scalar tree models
+- New point: groups I_1 < I_2 < ... with probabilities pi_j (Mazur for admissible families, Lemma 4), one random label i_j from each group, stakes s_i = S_j pi_j(i). This gives (L), not only (L0), uniformly in depth and tree; l_inf-sums have the DPP; so does Lip_0 of the diamond and Laakso graph limits. Re-read once line by line: no gap found. Only models.
+- VECTOR VALUES (x(Q) in R^l, W_Q a space of scalars times a fixed direction n_Q, or gradients). What changes: a bet on a label moves the offset V only in the directions in which this label moves.
+  Ideas noted, none complete:
+  1. FIXED TIMES. For fixed leaf w and fixed label l, a time that depends on (w,l) only is, with probability >= 1 - sum gamma_j over J, a time at which no other label of J is active. So a bounded number of prescribed times (last visits of x_l to cells, starts of the last excursions) is never disturbed.
+  2. OWN-LABEL BETS. Follow x_l with weight 1 + s g, g a function of the position of x_l. The disturbed moves of x_l are a small fraction of all moves of the same type, so a small s is enough on average. Linear feedback g = <x,V>/|V| gives the drift (s/2)(-Q + A)V with Q >= 0 (quadratic variation) and A antisymmetric (area), so d|V|^2 <= 0: the area term does no harm.
+  3. CAP. If |V_j| reaches a cap, label j is no longer followed until V_j is relaxed. So only the last moves before the end matter, and these are not disturbed by 1.
+  Open: small moves. The loss per disturbed move of size r is r, the gain by linear feedback is s r^2. With cells adapted to r the gain is s r, but the scales r may change along the path without bound.
+
+## (time: see the next heading) Vector-valued tree models: what I tried after MODEL-2.md (heuristic, nothing proved)
+Setting: x(Q) in R^h, W_Q closed under real scalars only. Give every label j of J its own function F_j (sum of the F_j = F). F_j follows x_{i_j} while x_{i_j} is in the small ball B(0,kappa) or while j is SERVED; only one label is served at a time.
+An excursion of x_{i_j} out of B(0,kappa) that starts while another label is served is LOST: F_j is frozen and the offset V_j = F_j - x_{i_j} changes by a vector of size <= 2 kappa.
+- Good: for fixed (w,l) the start of the last excursion of x_l is a fixed time, so with high probability it is not lost. Each single excursion is lost with probability <= gamma (small). So only the ACCUMULATION of many small offsets is a problem (number of excursions unbounded).
+- Reset by waiting: freeze F_j at f and start again when x_{i_j} is in B(f,eps). No accumulation if x_{i_j} returns to B(f,eps). Returns to cells of a FIXED finite partition are guaranteed for typical points (last visits = fixed times).
+  The bad case is an offset V such that the recurrent positions z of x_l satisfy |<z-z',V>| <= |z-z'|^2/2 for all pairs ("flat in the direction V").
+- Own-label bets repair the bad case if the oscillation of x_l in the direction V has one definite scale r (loss gamma r, gain s r per oscillation, gamma << s).
+- They do NOT repair it if x_l, seen along v_l, is a random walk with steps r -> 0 and the lost steps are mainly the steps against V: every strategy that uses x_l alone then has the drift gamma r per step, and the number of steps is ~ r^{-2} (optional stopping).
+  Then the activity of the other labels i' outside J is a signal for these steps; using it with weight n/n' (n' labels as a control group) makes the drift 0 on average over J. The fluctuations are not controlled: they are the processes D_i(t) = sum of the steps of x_l at times when i is active, vectors without a bound.
+- So a proof for vector values needs a new idea, or there is a counterexample of this random-walk type. If the vector-valued model fails, it would be the first structural reason to expect that Lip(R^d)^{**}-type spaces fail the DPP. I have no example.
+## 18:18 UTC. End of the step on vector values; next: NOTE.md and the final report
+
+
+## 18:20 UTC. The betting method gives a NEW PROOF of Bourgain's theorem for the disc (H^inf(D) has the DPP); what is missing for D^2
+- Run Brownian motion B in D from 0 to the exit time tau, X_i(t) = x_i(B_t), stop at the times when some X_i has moved by eta. This is a scalar tree model without overshoot. The function F_J of MODEL-2.md is a bounded random variable, F_J = F_0 + sum of (F_{tau_n}-measurable coefficients) times increments of the X_i.
+- E[F_J B_tau^k] = 0 for k >= 1, because x_i(z) z^k is holomorphic (optional stopping). So u_J(xi) = E[F_J | B_tau = xi] is in H^inf(D), |u_J| <= C. NO cut-off problem: the conditional expectation repairs it. Then MODEL-2, Lemma 6 path by path gives (L) for A(D).
+- D^2: E[F | B^1_tau, B^2_tau] is in H^inf(D^2) if F(.,w_2) and F(w_1,.) are both of this type (two-parameter tree). With one time parameter (first B^1, then B^2) one gets H^inf for the lexicographic order of Z^2 only. So for the polydisc the question becomes a question about PRODUCTS of two scalar trees. No cut-offs, but no stopping times either.
+- Ball: with Brownian motion in C^d the functions z_1 conj(z_2) etc. are not orthogonal to F. The projection fails.
+To be written into DISC.md.
+
+## Vector-valued trees, second attempt (time: see the next heading; heuristic, NOT a proof, but better than the attempt of 18:16-18:18)
+New ingredient: F_J may depend on the measures v_l, l in J (only its existence is needed). So the player may use the DRIFT of x_l under the probability nu_l = |v_l|/||v_l||.
+1. Each label j of J has its own function F_j. Hysteresis with two radii: F_j follows x_j while |x_j| <= 2 kappa ("in"); an "out" phase starts when |x_j| = 2 kappa and ends when |x_j| = kappa. In an out phase F_j follows x_j if no other label is in service at its start; otherwise F_j is frozen (LOST).
+   Labels that are not in service have |F_j| <= cap <= eps/n. So the labels j != l need no relaxation at all; for the true label l one needs only: at the start of the LAST out phase of x_l (a fixed time) no other label is in service and |V_l| < cap, V_l = F_l - x_l.
+2. Lost phases are macroscopic (displacement ~ kappa), so tiny steps are never lost. This removes the random-walk objection of 18:18. For fixed (w,l) each out phase is lost with probability <= gamma = n M(kappa)/N.
+3. Control: in served phases follow with weight 1 + g_k, |g_k| <= s, g_k predictable. V changes by (g_k 1_{not lost} - 1_{lost}) dz_k, z_k = macroscopic positions. Loss and control act on the SAME increments. With g_k = -s sign <grad Phi(V), mu_k>, mu_k = E_nu[dz_k | past],
+   the first-order terms are (1_{lost} - s 1_{not lost}) |<grad Phi(V), mu_k>|: good on average for every potential Phi if gamma << s, in all directions at once.
+4. Second-order terms (noise (s^2 + 1_{lost}) |dz_k|^2) are paid by the drift, because z is bounded: sum E <dz_k,e>^2 <= C kappa (sum E |<mu_k,e>| + kappa) for every unit vector e. For h = 1 (real scalars) this closes. For h >= 2 the potential Phi must be adapted to the directions in which z moves little
+   (quadratic form = John ellipsoid of the zonotope sum [-mu_k,mu_k] of a time window), and the window is not known in advance. This is the open point.
+5. Dual form of the control problem for a fixed J: min over predictable |g| <= s of E_nu |V_end| = sup over |phi| <= 1 of sum_k E_nu[-1_{lost} m_k(phi) - s 1_{not lost} |m_k(phi)|], m_k(phi) = E_nu[<phi,dz_k> | past].
+Even if this works it is only the tree model with vector values; for Lip(R^d) the smooth cut-offs remain.
+## 18:31 UTC. (continued below)
+- Simplification found after 18:31. Labels not in service only need |F_j| <= eta. So for the true label l nothing has to be relaxed at the end: it is enough that x_l is FOLLOWED in its last out phase. This gives a clean control problem, which would settle vector-valued trees (sketch of the reduction in items 1-3 above; not written out):
+  PROBLEM (*). Let 0 < kappa < eta, h >= 1. nu = probability on the branches of a finite tree, z_k = adapted sequence in R^h with |z_k| <= 2 kappa, T(w) = last time. L_J = random predictable set with P_J((k,w) in L_J) <= gamma for all (k,w).
+  Are there predictable psi^J with 1_{L_J} <= psi^J <= 1 (small negative values may be allowed), |sum_{k' <= k} psi^J_{k'} (z_{k'+1} - z_{k'})| <= eta for all k and w, and E_J E_nu psi^J_T <= eps(gamma; kappa, eta, h), where eps -> 0 as gamma -> 0?
+  h = 1 with steps >= kappa: I expect yes (betting on the oscillations of z itself; not written out). h >= 2: open; difficulty = directions in which z moves much less than in the others (flat directions). A convexity argument with the value function of the control problem gives the gain and the loss with the same derivative, but no comparison of the two at kinks.
+## 18:33 UTC. End of the mathematical work; final checks and report
+
+## 18:39 UTC. New task from the coordinator: a short note on the betting argument
+- Order (stamp 18:46): mathematical work on P035 ends; write an amsart note "A betting argument for the Dunford-Pettis property", work file /home/ubuntu/work/build/p035/p035-betting-dunford-pettis.tex (outside the repository).
+- First complete version 20:45, with the auditor's fixes 22:15, final 23:00 UTC. Literature check for Corollary 3 and for probabilistic proofs of the DPP of H^inf. Sheet text (three sentences) at the end of SHEET-TEXT.md.
+- MODEL-2.md, DISC.md and LOCAL-FORM.md (Sections 1-2) are frozen in audit-betting/; I do not change these files any more.
+- /tmp/sim (toy simulation of the betting rule, 4 runs: |V| <= eps at the end in all runs, max |F| <= 4.3) deleted; it was a sanity check only.
