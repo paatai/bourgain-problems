@@ -1,0 +1,97 @@
+--- p = 1
+ok   iota/p = 4a/kap 0.001 >= 0.001
+ok   kap <= mu/8 (a = mu/(32 r_+)): 1/8 >= 4(M-1)/(32 r_+) 0.125 >= 0.000124999875000125
+ok   4a(p-1) < mu/16 0.0625 > 0.0
+ok   4a <= mu/(8 r_+) 1.24999875000125e-07 >= 1.24999875000125e-07
+ok   (3.1) w_n^2 >= eps^{3 iota} 0.003 >= 0.0024
+ok   (3.1) eta_s >= eps^{6 iota/p} 0.006 >= 0.0057995002498750624
+ok   (3.1) rho eta >= eps^{15 iota} 0.015 >= 0.014799500249875062
+ok   r_0 <= delta 750.375 > 1.0
+ok   start: r_0^4 against eps_0 1.5 > 1.0
+ok   measure: (2M-1) iota >= 2p 2.001 >= 2.0
+ok   eps_0^{3/5} <= delta^{2p+1} 1200.6 > 3.0
+ok   correction < twist: 1/4-15i > 6i 0.235 > 0.006
+ok   measure of a zone: 8i-p*et > i 0.0022004997501249377 > 0.001
+--- p = 2
+ok   iota/p = 4a/kap 0.0005 >= 0.0005
+ok   kap <= mu/8 (a = mu/(32 r_+)): 1/8 >= 4(M-1)/(32 r_+) 0.125 >= 0.00012499993750003126
+ok   4a(p-1) < mu/16 0.0625 > 6.249996875001562e-08
+ok   4a <= mu/(8 r_+) 6.249996875001562e-08 >= 6.249996875001562e-08
+ok   (3.1) w_n^2 >= eps^{3 iota} 0.003 >= 0.0012
+ok   (3.1) eta_s >= eps^{6 iota/p} 0.003 >= 0.0028998750312421895
+ok   (3.1) rho eta >= eps^{15 iota} 0.015 >= 0.01189987503124219
+ok   r_0 <= delta 1500.375 > 1.0
+ok   start: r_0^4 against eps_0 1.5 > 1.0
+ok   measure: (2M-1) iota >= 2p 4.001 >= 4.0
+ok   eps_0^{3/5} <= delta^{2p+1} 2400.6 > 5.0
+ok   correction < twist: 1/4-15i > 6i 0.235 > 0.006
+ok   measure of a zone: 8i-p*et > i 0.002200249937515621 > 0.001
+--- p = 3
+ok   iota/p = 4a/kap 0.0003333333333333333 >= 0.0003333333333333333
+ok   kap <= mu/8 (a = mu/(32 r_+)): 1/8 >= 4(M-1)/(32 r_+) 0.125 >= 0.00012499995833334724
+ok   4a(p-1) < mu/16 0.0625 > 8.333330555556481e-08
+ok   4a <= mu/(8 r_+) 4.1666652777782406e-08 >= 4.1666652777782406e-08
+ok   (3.1) w_n^2 >= eps^{3 iota} 0.003 >= 0.0008
+ok   (3.1) eta_s >= eps^{6 iota/p} 0.002 >= 0.001933277787035494
+ok   (3.1) rho eta >= eps^{15 iota} 0.015 >= 0.010933277787035494
+ok   r_0 <= delta 2250.375 > 1.0
+ok   start: r_0^4 against eps_0 1.5 > 1.0
+ok   measure: (2M-1) iota >= 2p 6.001 >= 6.0
+ok   eps_0^{3/5} <= delta^{2p+1} 3600.6 > 7.0
+ok   correction < twist: 1/4-15i > 6i 0.235 > 0.006
+ok   measure of a zone: 8i-p*et > i 0.002200166638893518 > 0.001
+--- p = 7
+ok   iota/p = 4a/kap 0.00014285714285714287 >= 0.00014285714285714287
+ok   kap <= mu/8 (a = mu/(32 r_+)): 1/8 >= 4(M-1)/(32 r_+) 0.125 >= 0.0001249999821428597
+ok   4a(p-1) < mu/16 0.0625 > 1.0714284183673688e-07
+ok   4a <= mu/(8 r_+) 1.7857140306122813e-08 >= 1.7857140306122813e-08
+ok   (3.1) w_n^2 >= eps^{3 iota} 0.003 >= 0.00034285714285714285
+ok   (3.1) eta_s >= eps^{6 iota/p} 0.0008571428571428571 >= 0.0008285612252186068
+ok   (3.1) rho eta >= eps^{15 iota} 0.015 >= 0.009828561225218607
+ok   r_0 <= delta 5250.375 > 1.0
+ok   start: r_0^4 against eps_0 1.5 > 1.0
+ok   measure: (2M-1) iota >= 2p 14.001 >= 14.0
+ok   eps_0^{3/5} <= delta^{2p+1} 8400.6 > 15.0
+ok   correction < twist: 1/4-15i > 6i 0.235 > 0.006
+ok   measure of a zone: 8i-p*et > i 0.002200071423469752 > 0.001
+--- p = 50
+ok   iota/p = 4a/kap 2e-05 >= 2e-05
+ok   kap <= mu/8 (a = mu/(32 r_+)): 1/8 >= 4(M-1)/(32 r_+) 0.125 >= 0.00012499999750000004
+ok   4a(p-1) < mu/16 0.0625 > 1.2249999755000005e-07
+ok   4a <= mu/(8 r_+) 2.499999950000001e-09 >= 2.499999950000001e-09
+ok   (3.1) w_n^2 >= eps^{3 iota} 0.003 >= 4.8e-05
+ok   (3.1) eta_s >= eps^{6 iota/p} 0.00012 >= 0.00011599980000199997
+ok   (3.1) rho eta >= eps^{15 iota} 0.015 >= 0.009115999800002
+ok   r_0 <= delta 37500.375 > 1.0
+ok   start: r_0^4 against eps_0 1.5 > 1.0
+ok   measure: (2M-1) iota >= 2p 100.001 >= 100.0
+ok   eps_0^{3/5} <= delta^{2p+1} 60000.6 > 101.0
+ok   correction < twist: 1/4-15i > 6i 0.235 > 0.006
+ok   measure of a zone: 8i-p*et > i 0.002200009999900001 > 0.001
+--- independent of p
+ok   dg: 1-15i minus rho > 1-25i 0.976 > 0.975
+ok   Qh Lipschitz: 1/4-4i-rho > 1/4-14i 0.237 > 0.236
+ok   dQh: 1/4-3i-15i > 1/4-19i 0.232 > 0.231
+ok   rho_nu <= al/(slow) 0.009 > 0.008
+ok   F0 0.992 > 0.991
+ok   F1 0.99 > 0.988
+ok   added term in P2 0.742 > 0.0
+ok   F2 0.989 > 0.988
+ok   dF/dth against y-distance 0.987 > 0.015
+ok   dF/dy against sig 0.973 > 0.0
+ok   dF/dz against r w: 2(r w) exponent 0.988 > 0.753
+ok   |Phi-id|_* <= eps^{3/5} 0.61 > 0.6
+ok   min radius is r 0.375 > 0.009
+ok   |DPhi-1| <= eps^{1/5} 0.225 > 0.2
+ok   P>=3 1.225 > 1.2
+ok   tail in k 2.0 > 1.2
+ok   Er 1.737 > 1.5
+ok   bracket >= 5/4-17i 1.234 >= 1.233
+ok   bracket against eps_{nu+1} 1.233 > 1.2
+ok   6(b) normal modes: 5/12(1-14i)+3/4 > 1.1 1.1608333333333334 > 1.1
+ok   6(c): 4r > 1 1.5 > 1.0
+ok   r_{nu+1} <= r_nu/4, rho_{nu+1} <= rho_nu/8 0.0018 > 0.0
+ok   X_P: 5/8-3i > 3/5 0.622 > 0.6
+ok   frequencies 0.984 > 0.008
+sum of 5 sig_nu (2000 terms) = 0.41110854795684826 < 1/2 (limit pi^2/24 = 0.4112)
+ALL OK

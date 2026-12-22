@@ -1,0 +1,25 @@
+eigenvalues (s1,s2,n1,n2): [ 0.936472 -1.281352  1.721694 -0.386815]  max psi^2: [0.997031 0.995421 0.995098 0.996727]
+smallest divisor of the first normal form step: 0.10931439259929404
+normal form done, terms in R: 11817  time 1.5
+terms in a function: 7860
+configuration I [[0, 2], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3]]
+nu = 0: modes [0, 2], |P_nu|: degree <= 2: 9.315e-08, degree 3-4: 8.076e-08;  P real defect 1.4e-20; lost by the cut in k: 0.0e+00; time 2s
+  step 0: Q Hermitian defect 0.0e+00; Qh Hermitian defect 0.0e+00; |k0 terms| 1.18e-03; (4.7) residual in degree <= 2: 1.4e-20; F real defect 1.4e-20; smallest |eigenvalue| of L_0..L_5: 0.755 0.755 1.51 1.51
+nu = 1: modes [0, 1, 2], |P_nu|: degree <= 2: 3.159e-07, degree 3-4: 8.273e-08;  P real defect 1.1e-16; lost by the cut in k: 0.0e+00; time 2s
+  step 1: Q Hermitian defect 0.0e+00; Qh Hermitian defect 0.0e+00; |k0 terms| 9.08e-03; (4.7) residual in degree <= 2: 6.5e-19; F real defect 6.9e-18; smallest |eigenvalue| of L_0..L_5: 2.23 0.755 0.755 2.23 0.715 0.715
+nu = 2: modes [0, 1, 2, 3], |P_nu|: degree <= 2: 3.106e-08, degree 3-4: 1.657e-07;  P real defect 1.1e-16; lost by the cut in k: 0.0e+00; time 2s
+  step 2: Q Hermitian defect 0.0e+00; Qh Hermitian defect 5.3e-23; |k0 terms| 8.51e-04; (4.7) residual in degree <= 2: 1.1e-18; F real defect 5.6e-17; smallest |eigenvalue| of L_0..L_5: 2.23 0.755 0.755 0.117 0.481 0.481
+nu = 3: modes [0, 1, 2, 3], |P_nu|: degree <= 2: 8.105e-13, degree 3-4: 1.657e-07;  P real defect 1.1e-16; lost by the cut in k: 0.0e+00; time 5s
+  step 3: Q Hermitian defect 1.1e-19; Qh Hermitian defect 0.0e+00; |k0 terms| 8.70e-05; (4.7) residual in degree <= 2: 1.5e-22; F real defect 4.5e-16; smallest |eigenvalue| of L_0..L_5: 2.23 0.755 0.755 0.117 0.481 0.481
+nu = 4: modes [0, 1, 2, 3], |P_nu|: degree <= 2: 1.973e-19, degree 3-4: 1.657e-07;  P real defect 4.4e-16; lost by the cut in k: 0.0e+00; time 8s
+final Q(y0) =
+ [[ 1.721845e+00+0.j -4.397453e-07+0.j]
+ [-4.397453e-07+0.j -3.868109e-01+0.j]]
+frequencies om = [ 0.966546 -1.259203]   E_s = [ 0.936472 -1.281352]   om-E = [0.030074 0.022149]
+reality defect on the torus: 8.470329472543003e-22   |q| at t=0: [1.732048e-01 1.483243e-01 6.857235e-05 2.878378e-05]   y0^(1/2) = [0.173205 0.148324]
+t =    1.0: |U(th+t om) - u(t)| = 2.23e-15   (without the maps Phi, Psi: 1.80e-04)
+t =    7.0: |U(th+t om) - u(t)| = 1.45e-14   (without the maps Phi, Psi: 2.43e-04)
+t =   50.0: |U(th+t om) - u(t)| = 9.43e-14   (without the maps Phi, Psi: 1.09e-04)
+t =  300.0: |U(th+t om) - u(t)| = 2.76e-13   (without the maps Phi, Psi: 7.97e-05)
+total time 9 s
+ALL OK

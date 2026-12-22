@@ -1,0 +1,24 @@
+text: S_nu with 2L_nu, mu/4 replaced by kap
+   n S       m S     : smallest exponent 2.4673 at nu = 8, |x_n| = 0.964 L_nu, |x_m| = 2.000 L_nu, nu(n) = 4
+   n S       m normal: smallest exponent 1.2173 at nu = 4, |x_n| = 0.965 L_nu, |x_m| = 1.000 L_nu, nu(n) = 0
+   n normal  m S     : smallest exponent 2.8217 at nu = 3, |x_n| = 1.000 L_nu, |x_m| = 2.000 L_nu, nu(n) = 3
+   n normal  m normal: smallest exponent 1.5717 at nu = 0, |x_n| = 1.000 L_nu, |x_m| = 1.000 L_nu, nu(n) = 0
+   worst 1.2173
+S_nu with 2L_nu, mu/4 replaced by 2 kap
+   n S       m S     : smallest exponent 4.4755 at nu = 3, |x_n| = 1.000 L_nu, |x_m| = 2.000 L_nu, nu(n) = 0
+   n S       m normal: smallest exponent 1.2255 at nu = 8, |x_n| = 1.000 L_nu, |x_m| = 1.000 L_nu, nu(n) = 5
+   n normal  m S     : smallest exponent 4.8217 at nu = 8, |x_n| = 1.000 L_nu, |x_m| = 2.000 L_nu, nu(n) = 8
+   n normal  m normal: smallest exponent 1.5717 at nu = 0, |x_n| = 1.000 L_nu, |x_m| = 1.000 L_nu, nu(n) = 0
+   worst 1.2255
+NEGATIVE CONTROL: S_nu with L_nu
+   n S       m S     : smallest exponent 1.4318 at nu = 30, |x_n| = 0.482 L_nu, |x_m| = 1.000 L_nu, nu(n) = 26
+   n S       m normal: smallest exponent 1.5717 at nu = 0, |x_n| = 1.000 L_nu, |x_m| = 1.000 L_nu, nu(n) = 0
+   n normal  m S     : smallest exponent 0.8217 at nu = 3, |x_n| = 1.000 L_nu, |x_m| = 1.000 L_nu, nu(n) = 3
+   n normal  m normal: smallest exponent 1.5717 at nu = 0, |x_n| = 1.000 L_nu, |x_m| = 1.000 L_nu, nu(n) = 0
+   worst 0.8217
+lower bound of the text for m normal: (5/12)(1-14 iota)+3/4 = 1.1608333333333334
+ALL OK (text: > 1.1; control fails as it must)
+
+real	0m2.012s
+user	0m1.574s
+sys	0m0.405s

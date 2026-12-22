@@ -1,0 +1,11 @@
+(a) smallest singular value of P against the lower bound; comparison of the two determinants
+  D = (6,), eps = 0.5: min over 300 samples of sigma_min(P)/bound = 1.403;  |det L| / |det P prod(E_j-E_i)| between 1.00000000 and 1.00000000
+  D = (9,), eps = 1.0: min over 300 samples of sigma_min(P)/bound = 1.923;  |det L| / |det P prod(E_j-E_i)| between 1.00000000 and 1.00000000
+  D = (3, 3), eps = 0.5: min over 300 samples of sigma_min(P)/bound = 2.451;  |det L| / |det P prod(E_j-E_i)| between 1.00000000 and 1.00000000
+  D = (4, 3), eps = 0.3: min over 300 samples of sigma_min(P)/bound = 2.117;  |det L| / |det P prod(E_j-E_i)| between 1.00000000 and 1.00000000
+  D = (2, 2, 2), eps = 0.4: min over 300 samples of sigma_min(P)/bound = 2.712;  |det L| / |det P prod(E_j-E_i)| between 1.00000000 and 1.00000000
+(b) sigma_min(P), uniform law on [-1,1]: median and 1% quantile; exponent = slope of log(median) in log(number of sites)
+  d=1 eps=0.5 sites [8, 16, 32, 64, 128, 256]: median 6.5e-02 2.3e-02 1.2e-02 5.6e-03 2.4e-03 1.3e-03; 1% 1.6e-03 1.3e-03 7.1e-05 1.9e-04 1.3e-04 2.3e-05; slopes -1.47 -1.01 -1.06 -1.23 -0.90
+  d=1 eps=0.2 sites [8, 16, 32, 64, 128, 256]: median 1.6e-01 7.0e-02 3.8e-02 1.7e-02 8.4e-03 4.8e-03; 1% 1.6e-03 1.1e-03 1.8e-03 3.3e-04 1.2e-04 6.7e-05; slopes -1.16 -0.87 -1.13 -1.05 -0.82
+  d=2 eps=0.1 sites [16, 36, 64, 144, 256]: median 7.4e-02 2.8e-02 1.2e-02 4.5e-03 2.1e-03; 1% 1.4e-03 3.7e-04 5.1e-04 7.8e-05 5.5e-05; slopes -1.18 -1.52 -1.19 -1.35
+  d=2 eps=0.3 sites [16, 36, 64, 144, 256]: median 1.9e-02 4.6e-03 1.6e-03 5.3e-04 2.5e-04; 1% 7.9e-04 1.1e-04 3.3e-05 6.0e-06 4.8e-06; slopes -1.76 -1.79 -1.39 -1.31

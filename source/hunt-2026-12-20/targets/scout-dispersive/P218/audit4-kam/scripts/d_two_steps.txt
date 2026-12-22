@@ -1,0 +1,27 @@
+
+=== p = 1, d = 1, mu = 1, S: one;  a = 3.125e-08, kappa = 1.2500e-04, M = 1001, all constants C = 100
+smallest admissible log(1/eps_0) = 3.101e+05, that is log10(delta) = -67.31;  last inequality: freq at nu = 0
+  nu=0: log10 eps=-1.374e+05 r=-5.152e+04 al=-1099 rho=-1236  sig=0.05 K=1.27e+07 L=6.07e+09 b=1 log10N=31.4 log10Th=1.9 log10#Kk=7.403
+  nu=1: log10 eps=-1.649e+05 r=-6.182e+04 al=-1319 rho=-1484  sig=0.0125 K=6.07e+07 L=7.29e+09 b=1 log10N=31.6 log10Th=2.51 log10#Kk=8.084
+  nu=2: log10 eps=-1.978e+05 r=-7.419e+04 al=-1583 rho=-1780  sig=0.005556 K=1.64e+08 L=8.75e+09 b=1 log10N=31.8 log10Th=2.86 log10#Kk=8.516
+  nu=3: log10 eps=-2.374e+05 r=-8.902e+04 al=-1899 rho=-2137  sig=0.003125 K=3.5e+08 L=1.05e+10 b=1 log10N=32.1 log10Th=3.11 log10#Kk=8.845
+  positive margins for nu = 1..79: [] ;  slowest at nu = 79: freq
+  sum eps_nu^iota = 4.169e-138,  2 eps_0^iota = 8.338e-138,  delta^(2p) = 4.883e-138
+
+=== p = 1, d = 1, mu = 1, S: two;  a = 3.125e-08, kappa = 1.2500e-04, M = 1001, all constants C = 100
+smallest admissible log(1/eps_0) = 3.101e+05, that is log10(delta) = -67.31;  last inequality: freq at nu = 0
+  nu=0: log10 eps=-1.374e+05 r=-5.152e+04 al=-1099 rho=-1236  sig=0.05 K=1.27e+07 L=6.07e+09 b=2 log10N=31.4 log10Th=3.81 log10#Kk=14.81
+  nu=1: log10 eps=-1.649e+05 r=-6.182e+04 al=-1319 rho=-1484  sig=0.0125 K=6.07e+07 L=7.29e+09 b=2 log10N=31.6 log10Th=5.01 log10#Kk=16.17
+  nu=2: log10 eps=-1.978e+05 r=-7.419e+04 al=-1583 rho=-1780  sig=0.005556 K=1.64e+08 L=8.75e+09 b=2 log10N=31.8 log10Th=5.71 log10#Kk=17.03
+  nu=3: log10 eps=-2.374e+05 r=-8.902e+04 al=-1899 rho=-2137  sig=0.003125 K=3.5e+08 L=1.05e+10 b=2 log10N=32.1 log10Th=6.21 log10#Kk=17.69
+  positive margins for nu = 1..79: [] ;  slowest at nu = 79: freq
+  sum eps_nu^iota = 4.169e-138,  2 eps_0^iota = 8.338e-138,  delta^(2p) = 4.883e-138
+
+=== p = 1, d = 1, mu = 1, S: I;  a = 3.125e-08, kappa = 1.2500e-04, M = 1001, all constants C = 100
+smallest admissible log(1/eps_0) = 7.26e+05, that is log10(delta) = -157.58;  last inequality: L8 Prob(Zone) at nu = 0
+  nu=0: log10 eps=-3.216e+05 r=-1.206e+05 al=-2573 rho=-2895  sig=0.05 K=2.96e+07 L=1.42e+10 b=32 log10N=32.5 log10Th=60.9 log10#Kk=248.7
+  nu=1: log10 eps=-3.859e+05 r=-1.447e+05 al=-3088 rho=-3473  sig=0.0125 K=1.42e+08 L=1.71e+10 b=32 log10N=32.7 log10Th=80.2 log10#Kk=270.5
+  nu=2: log10 eps=-4.631e+05 r=-1.737e+05 al=-3705 rho=-4168  sig=0.005556 K=3.84e+08 L=2.05e+10 b=32 log10N=32.9 log10Th=91.4 log10#Kk=284.3
+  nu=3: log10 eps=-5.558e+05 r=-2.084e+05 al=-4446 rho=-5002  sig=0.003125 K=8.19e+08 L=2.46e+10 b=33 log10N=33.2 log10Th=103 log10#Kk=304.1
+  positive margins for nu = 1..79: [] ;  slowest at nu = 79: L8 Prob(Zone)
+  sum eps_nu^iota = 2.421e-322,  2 eps_0^iota = 4.842e-322,  delta^(2p) = 3.508e-322

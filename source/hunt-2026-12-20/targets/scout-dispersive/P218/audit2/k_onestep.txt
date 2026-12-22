@@ -1,0 +1,22 @@
+(1): 234 random sets, d <= 3, distance up to 11: largest relative error 2.9e-14;   (2): 120 sets, all K: largest error 6.2e-14
+(3): n = 2, smallest quotient max|principal minor|/max|minor| found: 0.724
+(3): n = 3, smallest quotient max|principal minor|/max|minor| found: 0.846
+(3): n = 4, smallest quotient max|principal minor|/max|minor| found: 1.000
+d = 1, box side 12, distance 4, real E: E|g|^(-0.45) =  4.69;  P(|g| <= t) for t = 1e-1, 1e-2, 1e-3: 0.6185 0.1418 0.0058
+d = 1, box side 40, distance 4, real E: E|g|^(-0.45) =  4.73;  P(|g| <= t) for t = 1e-1, 1e-2, 1e-3: 0.6225 0.1513 0.0042
+d = 2, box side  5, distance 4, real E: E|g|^(-0.45) =  4.54;  P(|g| <= t) for t = 1e-1, 1e-2, 1e-3: 0.6337 0.1008 0.0092
+d = 2, box side  8, distance 4, real E: E|g|^(-0.45) =  4.68;  P(|g| <= t) for t = 1e-1, 1e-2, 1e-3: 0.6628 0.1097 0.0090
+d = 2, box side 11, distance 4, real E: E|g|^(-0.45) =  4.73;  P(|g| <= t) for t = 1e-1, 1e-2, 1e-3: 0.6380 0.1092 0.0104
+d = 3, box side  4, distance 3, real E: E|g|^(-0.45) =  4.27;  P(|g| <= t) for t = 1e-1, 1e-2, 1e-3: 0.6563 0.0808 0.0067
+d = 3, box side  5, distance 3, real E: E|g|^(-0.45) =  5.11;  P(|g| <= t) for t = 1e-1, 1e-2, 1e-3: 0.7208 0.1264 0.0128
+ m | 1/s must exceed | loss in the centres must exceed, d = 1, 2, 3
+ 1 |               3 |       9      15      21
+ 2 |               7 |      26      46      66
+ 3 |              13 |      57     105     153
+ 4 |              21 |     108     204     300
+ 6 |              43 |     294     570     846
+10 |             111 |    1170    2310    3450
+
+real	0m9.154s
+user	0m9.138s
+sys	0m0.012s

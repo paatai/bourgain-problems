@@ -1,0 +1,243 @@
+--- p = 1: 79 inequalities; margin (left exponent minus right exponent)
+  OK  weak   +0.000600  (3.1) w_n^2 >= eps^{3 iota}
+  OK  weak   +0.000000  (3.1) delta^2 >= eps_0^{iota/p}
+  OK  weak   +0.000200  (3.1) eta_s >= eps^{6 iota/p}
+  OK  weak   +0.005000  (3.1) case F: eta_s >= eps^{6 iota/p}
+  OK  weak   +0.000000  (3.1) rho*eta_s >= eps^{15 iota}
+  OK  strict +0.500000  Start: C r_0^4 <= eps_0/2
+  OK  strict +1.000000  Start: C delta^{2M} <= eps_0/2 (in powers of delta)
+  OK  weak   +0.000000  St1: |dg/dy| <= 2 eps^{1-15i}
+  OK  weak   +0.000000  St1: |Qh_nm| <= eps^{1/4-3i}
+  OK  strict +0.001000  St1: ||Qh||_HS <= eps^{1/4-4i}
+  OK  strict +0.001000  St1: ||dQh/dy|| <= eps^{1/4-19i}
+  OK  strict +0.001000  (4.2) dg
+  OK  strict +0.001000  (4.2) Qh
+  OK  strict +0.001800  St1: rho_nu <= rho_{nu'}/8
+  OK  strict +0.231000  (4.3) sums converge
+  OK  strict +0.001000  St2: (K+2)C_1 rho <= al/2
+  OK  strict +0.001000  St3: |F0| <= eps^{1-9i}
+  OK  strict +0.000500  St3: l2 norm of p_k
+  OK  strict +0.000500  St3: |F1| <= c eps^{1-10i}
+  OK  strict +0.742000  St3: added term in P'
+  OK  weak   +0.000000  St3: |F2| <= c' eps^{1-11i}
+  OK  strict +0.001000  (4.8)
+  OK  strict +0.001000  St4: dF/dth <= eps^{1-13i}
+  OK  weak   +0.000000  St4: dF/dy <= 8 eps^{1-27i}
+  OK  strict +0.972000  St4: y stays in D3
+  OK  strict +0.973000  St4: th stays in D3
+  OK  strict +0.235000  St4: z stays in D3
+  OK  strict +0.002000  (4.9) I_n, n normal
+  OK  strict +0.001000  (4.9) I_s = y_s
+  OK  weak   +0.000000  St4: * norm exponent 5/8-15i
+  OK  strict +0.010000  St4: 8 eps^{5/8-15i} <= eps^{3/5}
+  OK  strict +0.366000  St4: rho_nu >= r_nu
+  OK  strict +0.025000  (4.10)
+  OK  strict +0.001800  St4: rho_{nu+1} <= rho_nu/4
+  OK  strict +0.075000  St4: r_{nu+1} <= r_nu/4
+  OK  weak   +0.000000  St5: P^{>=3} exponent 1+9/40
+  OK  strict +0.025000  St5: P^{>=3} <= eps_{nu+1}/16
+  OK  strict +0.800000  St5: Fourier tail
+  OK  strict +0.237000  St5: Er <= eps^{3/2}
+  OK  strict +0.300000  St5: Er <= eps_{nu+1}/16
+  OK  strict +0.001000  St5: G_t <= eps^{1-i}
+  OK  strict +0.739000  St5: {G,F}, y-th part
+  OK  strict +0.001000  St5: {G,F}, z part
+  OK  strict +0.033000  St5: {G,F} <= eps_{nu+1}/16
+  OK  strict +1.000000  St6(a), exponent of eps_{nu+1}
+  OK  weak   +0.000000  St6(b): first factor
+  OK  strict +0.060833  St6(b): normal new modes, power of eps_{nu+1}
+  OK  strict +0.100000  St6(b): >1
+  OK  strict +1.000000  St6(b): new modes of S
+  OK  strict +0.500000  St6(c): C r^4 <= eps_{nu+1}/8
+  OK  strict +0.001000  L8: old g, Qh parts
+  OK  strict +0.229000  L8: against the twist eta^p
+  OK  strict +0.001000  L8: Prob(Zone) <= eps^i
+  OK  weak   +0.001000  L8: eps_0^iota <= delta^{2p}
+  OK  strict +0.591000  S6: segment in D_nu (rho)
+  OK  strict +0.225000  S6: segment in D_nu (r)
+  OK  strict +0.001000  S6: frequencies, g part
+  OK  strict +3.816000  S6: frequencies, new modes (mu/4 >= 2kap)
+  OK  strict +0.976000  S6: |k.om| > 0
+  OK  strict +0.385000  S6: X_P, th
+  OK  strict +0.394000  S6: X_P, y
+  OK  strict +0.022000  S6: X_P, z
+  OK  weak   +1197.600000  S6: eps_0^{3/5} <= delta^{2p+1}
+  OK  weak   +0.124875  S2: kap <= mu/8
+  OK  weak   +0.124875  S2: kap <= 4 a r_+
+  OK  weak   +0.000000  S2: 2a <= mu/(16 r_+)
+  OK  strict +0.000000  S2: (2.1) decay left
+  OK  strict +0.000000  S2: (2.2) decay left
+  OK  strict +0.000000  L5: decay left
+  OK  weak   +1.000000  S2: indices <= (J+1)^2
+  OK  strict +0.062500  L6: 4a < mu/16
+  OK  strict +0.062500  L6: 4a(p-1) < mu/16
+  OK  weak   +0.249875  St6(b): mu/4 >= kap
+  OK  weak   +0.249750  S6: mu/4 >= 2 kap
+  OK  weak   +0.008334  L6: (1-th)^{p+1} >= 0.99
+  OK  weak   +0.000000  L6: 2*3^{p-1}+1 <= 3^p
+  OK  weak   +0.016250  L6: sum of mixed derivatives 1/200+1/100 <= 1/32
+  OK  weak   +0.480000  L6: diagonal 0.99-0.01 >= 1/2
+  OK  weak   +0.156250  (2.9): 1/2-1/32-2/32 >= 1/4
+--- p = 2: 79 inequalities; margin (left exponent minus right exponent)
+  OK  weak   +0.001800  (3.1) w_n^2 >= eps^{3 iota}
+  OK  weak   +0.000000  (3.1) delta^2 >= eps_0^{iota/p}
+  OK  weak   +0.000100  (3.1) eta_s >= eps^{6 iota/p}
+  OK  weak   +0.002500  (3.1) case F: eta_s >= eps^{6 iota/p}
+  OK  weak   +0.003000  (3.1) rho*eta_s >= eps^{15 iota}
+  OK  strict +0.500000  Start: C r_0^4 <= eps_0/2
+  OK  strict +1.000000  Start: C delta^{2M} <= eps_0/2 (in powers of delta)
+  OK  weak   +0.000000  St1: |dg/dy| <= 2 eps^{1-15i}
+  OK  weak   +0.000000  St1: |Qh_nm| <= eps^{1/4-3i}
+  OK  strict +0.001000  St1: ||Qh||_HS <= eps^{1/4-4i}
+  OK  strict +0.001000  St1: ||dQh/dy|| <= eps^{1/4-19i}
+  OK  strict +0.001000  (4.2) dg
+  OK  strict +0.001000  (4.2) Qh
+  OK  strict +0.001800  St1: rho_nu <= rho_{nu'}/8
+  OK  strict +0.231000  (4.3) sums converge
+  OK  strict +0.001000  St2: (K+2)C_1 rho <= al/2
+  OK  strict +0.001000  St3: |F0| <= eps^{1-9i}
+  OK  strict +0.000500  St3: l2 norm of p_k
+  OK  strict +0.000500  St3: |F1| <= c eps^{1-10i}
+  OK  strict +0.742000  St3: added term in P'
+  OK  weak   +0.000000  St3: |F2| <= c' eps^{1-11i}
+  OK  strict +0.001000  (4.8)
+  OK  strict +0.001000  St4: dF/dth <= eps^{1-13i}
+  OK  weak   +0.000000  St4: dF/dy <= 8 eps^{1-27i}
+  OK  strict +0.972000  St4: y stays in D3
+  OK  strict +0.973000  St4: th stays in D3
+  OK  strict +0.235000  St4: z stays in D3
+  OK  strict +0.002000  (4.9) I_n, n normal
+  OK  strict +0.001000  (4.9) I_s = y_s
+  OK  weak   +0.000000  St4: * norm exponent 5/8-15i
+  OK  strict +0.010000  St4: 8 eps^{5/8-15i} <= eps^{3/5}
+  OK  strict +0.366000  St4: rho_nu >= r_nu
+  OK  strict +0.025000  (4.10)
+  OK  strict +0.001800  St4: rho_{nu+1} <= rho_nu/4
+  OK  strict +0.075000  St4: r_{nu+1} <= r_nu/4
+  OK  weak   +0.000000  St5: P^{>=3} exponent 1+9/40
+  OK  strict +0.025000  St5: P^{>=3} <= eps_{nu+1}/16
+  OK  strict +0.800000  St5: Fourier tail
+  OK  strict +0.237000  St5: Er <= eps^{3/2}
+  OK  strict +0.300000  St5: Er <= eps_{nu+1}/16
+  OK  strict +0.001000  St5: G_t <= eps^{1-i}
+  OK  strict +0.739000  St5: {G,F}, y-th part
+  OK  strict +0.001000  St5: {G,F}, z part
+  OK  strict +0.033000  St5: {G,F} <= eps_{nu+1}/16
+  OK  strict +1.000000  St6(a), exponent of eps_{nu+1}
+  OK  weak   +0.000000  St6(b): first factor
+  OK  strict +0.060833  St6(b): normal new modes, power of eps_{nu+1}
+  OK  strict +0.100000  St6(b): >1
+  OK  strict +1.000000  St6(b): new modes of S
+  OK  strict +0.500000  St6(c): C r^4 <= eps_{nu+1}/8
+  OK  strict +0.001000  L8: old g, Qh parts
+  OK  strict +0.229000  L8: against the twist eta^p
+  OK  strict +0.001000  L8: Prob(Zone) <= eps^i
+  OK  weak   +0.001000  L8: eps_0^iota <= delta^{2p}
+  OK  strict +0.591000  S6: segment in D_nu (rho)
+  OK  strict +0.225000  S6: segment in D_nu (r)
+  OK  strict +0.001000  S6: frequencies, g part
+  OK  strict +3.816000  S6: frequencies, new modes (mu/4 >= 2kap)
+  OK  strict +0.976000  S6: |k.om| > 0
+  OK  strict +0.385000  S6: X_P, th
+  OK  strict +0.394000  S6: X_P, y
+  OK  strict +0.022000  S6: X_P, z
+  OK  weak   +2395.600000  S6: eps_0^{3/5} <= delta^{2p+1}
+  OK  weak   +0.124875  S2: kap <= mu/8
+  OK  weak   +0.124875  S2: kap <= 4 a r_+
+  OK  weak   +0.000000  S2: 2a <= mu/(16 r_+)
+  OK  strict +0.000000  S2: (2.1) decay left
+  OK  strict +0.000000  S2: (2.2) decay left
+  OK  strict +0.000000  L5: decay left
+  OK  weak   +1.000000  S2: indices <= (J+1)^2
+  OK  strict +0.062500  L6: 4a < mu/16
+  OK  strict +0.062500  L6: 4a(p-1) < mu/16
+  OK  weak   +0.249875  St6(b): mu/4 >= kap
+  OK  weak   +0.249750  S6: mu/4 >= 2 kap
+  OK  weak   +0.009722  L6: (1-th)^{p+1} >= 0.99
+  OK  weak   +2.000000  L6: 2*3^{p-1}+1 <= 3^p
+  OK  weak   +0.016250  L6: sum of mixed derivatives 1/200+1/100 <= 1/32
+  OK  weak   +0.480000  L6: diagonal 0.99-0.01 >= 1/2
+  OK  weak   +0.156250  (2.9): 1/2-1/32-2/32 >= 1/4
+--- p = 3: 79 inequalities; margin (left exponent minus right exponent)
+  OK  weak   +0.002200  (3.1) w_n^2 >= eps^{3 iota}
+  OK  weak   +0.000000  (3.1) delta^2 >= eps_0^{iota/p}
+  OK  weak   +0.000067  (3.1) eta_s >= eps^{6 iota/p}
+  OK  weak   +0.001667  (3.1) case F: eta_s >= eps^{6 iota/p}
+  OK  weak   +0.004000  (3.1) rho*eta_s >= eps^{15 iota}
+  OK  strict +0.500000  Start: C r_0^4 <= eps_0/2
+  OK  strict +1.000000  Start: C delta^{2M} <= eps_0/2 (in powers of delta)
+  OK  weak   +0.000000  St1: |dg/dy| <= 2 eps^{1-15i}
+  OK  weak   +0.000000  St1: |Qh_nm| <= eps^{1/4-3i}
+  OK  strict +0.001000  St1: ||Qh||_HS <= eps^{1/4-4i}
+  OK  strict +0.001000  St1: ||dQh/dy|| <= eps^{1/4-19i}
+  OK  strict +0.001000  (4.2) dg
+  OK  strict +0.001000  (4.2) Qh
+  OK  strict +0.001800  St1: rho_nu <= rho_{nu'}/8
+  OK  strict +0.231000  (4.3) sums converge
+  OK  strict +0.001000  St2: (K+2)C_1 rho <= al/2
+  OK  strict +0.001000  St3: |F0| <= eps^{1-9i}
+  OK  strict +0.000500  St3: l2 norm of p_k
+  OK  strict +0.000500  St3: |F1| <= c eps^{1-10i}
+  OK  strict +0.742000  St3: added term in P'
+  OK  weak   +0.000000  St3: |F2| <= c' eps^{1-11i}
+  OK  strict +0.001000  (4.8)
+  OK  strict +0.001000  St4: dF/dth <= eps^{1-13i}
+  OK  weak   +0.000000  St4: dF/dy <= 8 eps^{1-27i}
+  OK  strict +0.972000  St4: y stays in D3
+  OK  strict +0.973000  St4: th stays in D3
+  OK  strict +0.235000  St4: z stays in D3
+  OK  strict +0.002000  (4.9) I_n, n normal
+  OK  strict +0.001000  (4.9) I_s = y_s
+  OK  weak   +0.000000  St4: * norm exponent 5/8-15i
+  OK  strict +0.010000  St4: 8 eps^{5/8-15i} <= eps^{3/5}
+  OK  strict +0.366000  St4: rho_nu >= r_nu
+  OK  strict +0.025000  (4.10)
+  OK  strict +0.001800  St4: rho_{nu+1} <= rho_nu/4
+  OK  strict +0.075000  St4: r_{nu+1} <= r_nu/4
+  OK  weak   +0.000000  St5: P^{>=3} exponent 1+9/40
+  OK  strict +0.025000  St5: P^{>=3} <= eps_{nu+1}/16
+  OK  strict +0.800000  St5: Fourier tail
+  OK  strict +0.237000  St5: Er <= eps^{3/2}
+  OK  strict +0.300000  St5: Er <= eps_{nu+1}/16
+  OK  strict +0.001000  St5: G_t <= eps^{1-i}
+  OK  strict +0.739000  St5: {G,F}, y-th part
+  OK  strict +0.001000  St5: {G,F}, z part
+  OK  strict +0.033000  St5: {G,F} <= eps_{nu+1}/16
+  OK  strict +1.000000  St6(a), exponent of eps_{nu+1}
+  OK  weak   +0.000000  St6(b): first factor
+  OK  strict +0.060833  St6(b): normal new modes, power of eps_{nu+1}
+  OK  strict +0.100000  St6(b): >1
+  OK  strict +1.000000  St6(b): new modes of S
+  OK  strict +0.500000  St6(c): C r^4 <= eps_{nu+1}/8
+  OK  strict +0.001000  L8: old g, Qh parts
+  OK  strict +0.229000  L8: against the twist eta^p
+  OK  strict +0.001000  L8: Prob(Zone) <= eps^i
+  OK  weak   +0.001000  L8: eps_0^iota <= delta^{2p}
+  OK  strict +0.591000  S6: segment in D_nu (rho)
+  OK  strict +0.225000  S6: segment in D_nu (r)
+  OK  strict +0.001000  S6: frequencies, g part
+  OK  strict +3.816000  S6: frequencies, new modes (mu/4 >= 2kap)
+  OK  strict +0.976000  S6: |k.om| > 0
+  OK  strict +0.385000  S6: X_P, th
+  OK  strict +0.394000  S6: X_P, y
+  OK  strict +0.022000  S6: X_P, z
+  OK  weak   +3593.600000  S6: eps_0^{3/5} <= delta^{2p+1}
+  OK  weak   +0.124875  S2: kap <= mu/8
+  OK  weak   +0.124875  S2: kap <= 4 a r_+
+  OK  weak   +0.000000  S2: 2a <= mu/(16 r_+)
+  OK  strict +0.000000  S2: (2.1) decay left
+  OK  strict +0.000000  S2: (2.2) decay left
+  OK  strict +0.000000  L5: decay left
+  OK  weak   +1.000000  S2: indices <= (J+1)^2
+  OK  strict +0.062500  L6: 4a < mu/16
+  OK  strict +0.062500  L6: 4a(p-1) < mu/16
+  OK  weak   +0.249875  St6(b): mu/4 >= kap
+  OK  weak   +0.249750  S6: mu/4 >= 2 kap
+  OK  weak   +0.009969  L6: (1-th)^{p+1} >= 0.99
+  OK  weak   +8.000000  L6: 2*3^{p-1}+1 <= 3^p
+  OK  weak   +0.016250  L6: sum of mixed derivatives 1/200+1/100 <= 1/32
+  OK  weak   +0.480000  L6: diagonal 0.99-0.01 >= 1/2
+  OK  weak   +0.156250  (2.9): 1/2-1/32-2/32 >= 1/4
+p tested: 1..40, 100, 1000;  failures: []
+D^(j) = [('1', '0', '1'), ('7/8', '1', '7/8'), ('3/4', '2', '3/4'), ('5/8', '3', '5/8'), ('1/2', '4', '1/2')]
+sum of 5 sig_nu = 0.4112335167120566 (must be < 1/2)

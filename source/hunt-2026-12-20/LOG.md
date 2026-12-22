@@ -793,3 +793,9 @@
   `scout-analysis/p128-s3/PART2.md`); P185 (positive Lyapunov exponent at all energies near the edges of the spectrum,
   for almost every frequency and arbitrarily small couplings, `P185-skewshift-lyapunov/CONSTRUCTOR-2-edges.md`).
   Second independent audits of the final papers on P010, P027, P032, P141 and P257 are running.
+- 2026-12-22 07:48 PT: - 2026-12-22 07:52 PT: P218 recorded as solved for small hopping (green): the theorem on
+  almost-periodic solutions passed two hostile audits (`P218/AUDIT5.md`, `AUDIT5B.md`) and a blind reconstruction
+  without a hint (`P218/BLIND6-B.md`, finished 07:28 PT). The limits are written next to the disk: small |eps| only,
+  infinitely many frequencies in the sense of Bourgain and Wang (2008), no tori of full dimension. The bounds for
+  combinations of eigenvalues are audited only, except for part (a) of Theorem 2. The papers follow when their
+  referees' remarks are entered.

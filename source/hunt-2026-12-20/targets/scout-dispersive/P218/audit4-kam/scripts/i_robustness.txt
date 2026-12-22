@@ -1,0 +1,24 @@
+J =    100: failed: ['S6: X_P, z', 'St4: 8 eps^{5/8-15i} <= eps^{3/5}', 'St5: {G,F} <= eps_{nu+1}/16']
+J =    200: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}', 'St5: {G,F} <= eps_{nu+1}/16']
+J =    300: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}', 'St5: {G,F} <= eps_{nu+1}/16']
+J =    400: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}']
+J =    500: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}']
+J =    550: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}']
+J =    580: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}']
+J =    590: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}']
+J =    598: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}']
+J =    599: failed: ['St4: 8 eps^{5/8-15i} <= eps^{3/5}']
+J =    600: failed: none
+J =    601: failed: none
+J =    610: failed: none
+J =    700: failed: none
+J =    999: failed: none
+J =   2000: failed: none
+J =  10000: failed: none
+case one: log(1/eps_0) = 3.101e+05: inequalities whose log(LHS/RHS) is not decreasing in nu: none; worst over nu: nu=0: -0.00225, nu=1: -59.7, nu=2: -132, nu=5: -450, nu=20: -1.15e+04
+case two: log(1/eps_0) = 3.101e+05: inequalities whose log(LHS/RHS) is not decreasing in nu: none; worst over nu: nu=0: -0.00225, nu=1: -59.7, nu=2: -132, nu=5: -450, nu=20: -1.15e+04
+case I: log(1/eps_0) = 7.26e+05: inequalities whose log(LHS/RHS) is not decreasing in nu: none; worst over nu: nu=0: -0.0308, nu=1: -93.9, nu=2: -235, nu=5: -909, nu=20: -2.66e+04
+
+real	0m0.107s
+user	0m0.107s
+sys	0m0.001s

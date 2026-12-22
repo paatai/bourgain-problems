@@ -3418,6 +3418,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p218"></a>
 
 ### P218 Almost-periodic solutions for the nonlinear random Schrödinger equation (AX1-013) -- STATUS: STILL OPEN
+- Update of 22 December 2026: answered positively for small hopping by this project (AI-generated proof, passed a
+  hostile audit and a blind reconstruction, not checked by a human): for small |ε| ≠ 0 and almost every V there are
+  arbitrarily small almost-periodic solutions with infinitely many frequencies, localized in space; the proof needs
+  only localization, no arithmetic property of the eigenvalues. Also a Diophantine bound for all finite sets of
+  eigenvalues (audited). Tori of full dimension (Bourgain 2006), larger hopping and typical data stay open. See the
+  sheet and the papers p218-*. The literature verdict is unchanged.
 - Evidence:
   - Quasi-periodic (finite-dimensional) solutions exist: Bourgain-Wang, JEMS 10 (2008).
   - Nonlinear localized states at arbitrary disorder: Liu-Wang arXiv:2201.00173: "This paper proves a nonlinear analogue, thereby establishing a KAM-type persistence result for a non-integrable system".

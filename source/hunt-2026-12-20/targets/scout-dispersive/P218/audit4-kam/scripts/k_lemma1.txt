@@ -1,0 +1,25 @@
+(A) psi_n(0)^-2 = 1+F(E_n)
+   d=1 hop=0.02: 7 eigenvalues with psi(0)^2 > 1e-10, max |psi(0)^2 (1+F) - 1| = 6.4e-07
+   d=1 hop=0.2: 23 eigenvalues with psi(0)^2 > 1e-10, max |psi(0)^2 (1+F) - 1| = 2.6e-05
+   d=1 hop=1.0: 159 eigenvalues with psi(0)^2 > 1e-10, max |psi(0)^2 (1+F) - 1| = 1.4e-06
+   d=2 hop=0.02: 40 eigenvalues with psi(0)^2 > 1e-10, max |psi(0)^2 (1+F) - 1| = 1.5e-04
+   d=2 hop=0.2: 224 eigenvalues with psi(0)^2 > 1e-10, max |psi(0)^2 (1+F) - 1| = 3.4e-06
+   d=2 hop=1.0: 225 eigenvalues with psi(0)^2 > 1e-10, max |psi(0)^2 (1+F) - 1| = 8.1e-11
+(B) spectral averaging, int mu_0(B) dV_0 / |B|
+   ratio 1.0000
+(C) sup over beta (real, worst case) of int rho_0(v)|v-beta|^(-1/2) dv for the uniform density on [-W,W], bound 1+4rho
+   W=0.1: 6.325 <= 21.000
+   W=1.0: 2.000 <= 3.000
+   W=5.0: 0.894 <= 1.400
+(D) E sum{psi_n(0)^2 : psi_n(0)^2 < 1/(1+theta)}, theta = 1/1200, V uniform on [-1,1]
+   d=1 hop=0.0001: left side 0.0080, divided by theta^(-1/4) hop^(1/2): 0.136
+   d=1 hop=0.001: left side 0.0646, divided by theta^(-1/4) hop^(1/2): 0.347
+   d=1 hop=0.01: left side 0.5949, divided by theta^(-1/4) hop^(1/2): 1.011
+   d=2 hop=0.0001: left side 0.0147, divided by theta^(-1/4) hop^(1/2): 0.249
+   d=2 hop=0.001: left side 0.1374, divided by theta^(-1/4) hop^(1/2): 0.738
+   d=2 hop=0.01: left side 0.8754, divided by theta^(-1/4) hop^(1/2): 1.487
+ALL OK
+
+real	0m3.784s
+user	0m3.755s
+sys	0m0.025s
