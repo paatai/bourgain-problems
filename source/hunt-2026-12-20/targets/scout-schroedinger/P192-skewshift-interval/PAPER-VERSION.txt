@@ -1,0 +1,19 @@
+Version 3 of the paper: all fixes of AUDIT.md (version of 13:40 UTC), Section 11.6.
+Tue Dec 22 13:48:53 UTC 2026
+2e0c45285ec6949514ea04677da3d15727b25194ccde777dd1ee2203f514eeed  p192-skew-shift-spectral-gaps.tex
+01c674b97b4215e36955cb30c31350707a5d5e7a67eed470f3553129512b3c4b  p192-skew-shift-spectral-gaps.pdf   (16 pages)
+
+Differences to version 2 (12:58 UTC, tex 45ebd0a9...):
+1. audit/paper_fixes_v1258.diff, applied without a change (P2, P3, P4, P5, P7, P8, P10, P11, P12).
+2. The optional addition to P11, one sentence in Section 1.5, "Intervals": for x = alpha/2, irrational alpha and lambda in Lambda(alpha)
+   the spectrum of the operator on l^2(N) is not an interval either (minimality gives the essential spectrum Sigma(alpha,lambda);
+   only isolated eigenvalues in a gap). This is the only text that is not from the audit.
+3. Ancillary files (fix P10): lemma1_bracket.c, lemma1_bracket_strong_out.txt, lattice_ids.c, lattice_ids_out.txt,
+   lattice_ids_largeq_out.txt, lattice_bigq_out.txt. In the two C files only comments were changed (first lines, and the comment
+   at the function cossin); lemma1_bracket.c was compiled again and gives CERTIFIED for [-0.077,-0.073]. README.md extended.
+4. The Provenance text is the one accepted in AUDIT.md (fix P5), without a gate marker.
+
+Earlier versions
+Version 2, 12:58 UTC: tex 45ebd0a93747a5f8e619a93baf1d8179be89de1a3739559608fd05829178cc1f,
+                      pdf 6815ddbd32a53e77bc850c332f32f3286c526a44ac4462501618db297b6bccd2 (15 pages).
+Version 1, 12:37 UTC: tex e57b2203e1ad78e947d4f6a6f84db6677c449ef104e862c2bef677a14216269a.

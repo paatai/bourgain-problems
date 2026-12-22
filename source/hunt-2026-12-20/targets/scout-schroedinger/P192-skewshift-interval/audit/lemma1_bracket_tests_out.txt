@@ -1,0 +1,54 @@
+### negative controls: these must FAIL (the true extrema are about -0.079690 and -0.070983)
+--- Em=-0.0797 is below max E2: window around phi=3.597 (d=2^-16)
+NOT certified: i=117868 phi=3.597062 at least 1 below Em, at most 2 up to Ep
+NOT certified: i=117869 phi=3.597092 at least 1 below Em, at most 2 up to Ep
+Em=-79700 e-6 Ep=-73000 e-6 S=22 H=2^-9 del=2^-15 d=2^-16: phases i=117860..117869 of 205888 (cover [0,6.283203125], 2pi=6.283185307)
+not certified: 10; min number below Em: 1; max number up to Ep: 2; max(-q)=4.4272; 1 s
+--- Ep=-0.0709 is above min E3: window around phi=3.985 (d=2^-16)
+NOT certified: i=130583 phi=3.985093 at least 2 below Em, at most 3 up to Ep
+NOT certified: i=130584 phi=3.985123 at least 2 below Em, at most 3 up to Ep
+Em=-77000 e-6 Ep=-70900 e-6 S=22 H=2^-9 del=2^-15 d=2^-16: phases i=130575..130584 of 205888 (cover [0,6.283203125], 2pi=6.283185307)
+not certified: 10; min number below Em: 2; max number up to Ep: 3; max(-q)=4.4293; 1 s
+--- just inside: Em=-0.0796, Ep=-0.0711
+NOT certified: i=117879 phi=3.597397 at least 1 below Em, at most 2 up to Ep
+Em=-79600 e-6 Ep=-71100 e-6 S=22 H=2^-9 del=2^-15 d=2^-16: phases i=117850..117879 of 205888 (cover [0,6.283203125], 2pi=6.283185307)
+not certified: 30; min number below Em: 1; max number up to Ep: 2; max(-q)=4.4291; 1 s
+NOT certified: i=130594 phi=3.985428 at least 2 below Em, at most 3 up to Ep
+Em=-79600 e-6 Ep=-71100 e-6 S=22 H=2^-9 del=2^-15 d=2^-16: phases i=130565..130594 of 205888 (cover [0,6.283203125], 2pi=6.283185307)
+not certified: 30; min number below Em: 2; max number up to Ep: 3; max(-q)=4.4291; 1 s
+### other compilers / no optimisation, same command as the main run, window of phases
+Em=-77000 e-6 Ep=-73000 e-6 S=20 H=2^-8 del=2^-13 d=2^-12: phases i=7300..7439 of 12868 (cover [0,6.283203125], 2pi=6.283185307)
+not certified: 0; min number below Em: 2; max number up to Ep: 2; max(-q)=4.4286; 2 s
+### a stronger statement: common gap [-0.0790,-0.0716] for all phases
+  i=1999 phi=0.24408  not certified so far: 0  (6 s)
+  i=3999 phi=0.48823  not certified so far: 0  (11 s)
+  i=5999 phi=0.73237  not certified so far: 0  (16 s)
+  i=7999 phi=0.97651  not certified so far: 0  (21 s)
+  i=9999 phi=1.22065  not certified so far: 0  (26 s)
+  i=11999 phi=1.46479  not certified so far: 0  (31 s)
+  i=13999 phi=1.70893  not certified so far: 0  (36 s)
+  i=15999 phi=1.95307  not certified so far: 0  (41 s)
+  i=17999 phi=2.19721  not certified so far: 0  (46 s)
+  i=19999 phi=2.44135  not certified so far: 0  (51 s)
+  i=21999 phi=2.68549  not certified so far: 0  (56 s)
+  i=23999 phi=2.92963  not certified so far: 0  (62 s)
+  i=25999 phi=3.17377  not certified so far: 0  (67 s)
+  i=27999 phi=3.41791  not certified so far: 0  (72 s)
+  i=29999 phi=3.66205  not certified so far: 0  (77 s)
+  i=31999 phi=3.90619  not certified so far: 0  (82 s)
+  i=33999 phi=4.15033  not certified so far: 0  (87 s)
+  i=35999 phi=4.39448  not certified so far: 0  (92 s)
+  i=37999 phi=4.63862  not certified so far: 0  (97 s)
+  i=39999 phi=4.88276  not certified so far: 0  (102 s)
+  i=41999 phi=5.12690  not certified so far: 0  (107 s)
+  i=43999 phi=5.37104  not certified so far: 0  (113 s)
+  i=45999 phi=5.61518  not certified so far: 0  (118 s)
+  i=47999 phi=5.85932  not certified so far: 0  (123 s)
+  i=49999 phi=6.10346  not certified so far: 0  (128 s)
+Em=-79000 e-6 Ep=-71600 e-6 S=22 H=2^-9 del=2^-15 d=2^-14: phases i=0..51471 of 51472 (cover [0,6.283203125], 2pi=6.283185307)
+not certified: 0; min number below Em: 2; max number up to Ep: 2; max(-q)=4.4289; 132 s
+CERTIFIED for every real phi: exactly two eigenvalues below Em, no spectrum in [Em,Ep]
+
+real	2m11.925s
+user	2m11.736s
+sys	0m0.024s
