@@ -1,7 +1,7 @@
 # P213 — subspaces of R^{n×n} spanned by their singular elements: a remark for even n
 
-Status: CLAIM (small partial result). Not audited yet. Written 22 December 2026, 12:17 UTC.
-Verdict proposed: PARTIAL-CLAIM. The question of the sheet stays open.
+Status: small partial result. Audit: VALID WITH MINOR FIXES (`AUDIT.md`, 12:44 UTC). Blind reconstruction: RECONSTRUCTED (`BLIND.md`, 12:33 UTC). Both are AI-generated; no human has checked this text.
+Written 22 December 2026, 12:17 UTC; the corrections of the audit were entered at 12:58 UTC and are listed in Section 3. The question of the sheet stays open.
 
 ## 0. The question and the result
 
@@ -13,8 +13,15 @@ J. Bourgain, H. Brezis, *New estimates for elliptic equations and Hodge type sys
 B ∈ V with η^T B ξ ≠ 0. (This is the ellipticity condition of Bourgain and Brezis for a system that spans V; the notation is that of the project's paper
 `source/paper/bb_singular`, Section 2.)
 
-*Known before* (sheet P213 and that paper, Section 6): for odd n ≥ 3, V ≠ span Σ_V if and only if Σ_V is a linear hyperplane of V. For n = 2 and dim V = 2,
-V = span Σ_V if and only if det|_V is identically zero or indefinite. For even n ≥ 4 there was only the dimension bound dim V ≥ n(n−1)/2 + 2.
+*Known before* [fix 1]. In that paper, Section 5 "Remarks on Open Problem 4":
+* Proposition 5.1 (all n): V ≠ span Σ_V if and only if V = R·A_0 ⊕ H with A_0 invertible, H a hyperplane of V and A_0 + H consisting of invertible matrices.
+* Proposition 5.2: V = span Σ_V if dim V ≥ n(n−1)/2 + 2 (part (a)), and the classification of the spaces that are not spanned for dim V = n(n−1)/2 + 1 (part (c)).
+* Proposition 5.3: for odd n ≥ 3, V ≠ span Σ_V if and only if Σ_V is a linear hyperplane of V; then det|_V = ℓ·g with ker ℓ = Σ_V.
+* Proposition 5.4: for V with (N) and a given basis, a finite exact test of V = span Σ_V.
+* Proposition 5.5: for n = 2 and dim V = 2, V = span Σ_V if and only if det|_V is identically zero or indefinite.
+
+In the project's notes, `source/targets/bb-singular/CONSTRUCTOR.md` (audited there), **Proposition 5.5** (not the one of the paper): "Let V satisfy (N) and contain a matrix M of rank n−1 (if n is even) or n−2 (if n is odd). Then V is generated."
+So part (b) below for corank 1, that is for rank n − 1, is an older result of the project. The sign of g for odd n is in `ALT.md`, 6.2, of the same notes.
 
 **Theorem.** Let n be even and let V ⊂ R^{n×n} be a linear subspace.
 (a) If det takes positive and negative values on V, then V is spanned by its singular elements.
@@ -24,8 +31,13 @@ V = span Σ_V if and only if det|_V is identically zero or indefinite. For even 
 **Addition for odd n.** Let n be odd, let V satisfy (N) and V ≠ span Σ_V. Then det|_V = ℓ·g, where ℓ is a linear form with kernel Σ_V, g does not change sign on V and is not identically zero on Σ_V, and Σ_V contains
 matrices of rank n − 1.
 
-So for even n the question is open only if det|_V is semidefinite, not identically zero, and has zeros other than 0. In this case the sign of det does not decide: C^{m×m} ⊂ R^{2m×2m}, m ≥ 2, is spanned by its singular elements
-(the complex matrices of rank one span it over R), R·I_n ⊕ Skew_n is not, both satisfy (N), and det ≥ 0 on both.
+*What is added* [fixes 1, 2]. (a) is a corollary of Proposition 5.1 of the paper: A_0 + H is connected and consists of invertible matrices, and det(tA_0 + h) = t^n det(A_0 + h/t). It holds for every real form of even degree in place of det. It was not stated
+before for even n ≥ 4 (in the notes only as a sketch for almost every V, `STATUS.md`, O4). (b) is new only for corank ≥ 3, and only as a test: `AUDIT.md`, 3.10, shows that for spaces with (N) it reaches no space beyond Proposition 5.5 of the notes. For odd n the new
+points are that g is not identically zero on Σ_V and that rank n − 1 occurs, under (N).
+
+So for even n the question is open only if det|_V is semidefinite, not identically zero, and has zeros other than 0, and only for dim V ≤ n(n−1)/2, because Proposition 5.2 of the paper decides the larger dimensions [fix 6].
+The sign of det alone does not decide [fix 4]: for every even n = 2m ≥ 4, C^{m×m} ⊂ R^{n×n} is spanned by its singular elements (the complex matrices of rank one span it over R), R·I_n ⊕ Skew_n is not, both satisfy (N), and det ≥ 0 on both.
+These two spaces have dimension > n(n−1)/2, so the paper decides them already. An example in the open range (from `AUDIT.md`, 3.8): the complex *symmetric* m × m matrices, m ≥ 2, are spanned by their singular elements, satisfy (N), have det ≥ 0 and dimension m² + m ≤ n(n−1)/2.
 
 ## 1. Proofs
 
@@ -34,11 +46,13 @@ sign on {φ < 0}. By continuity det is ≥ 0 on V, or it is ≤ 0 on V. ∎
 
 *Lemma.* Let W be a linear space of bilinear forms on R^r × R^r such that for all nonzero u, v there is w ∈ W with w(u,v) ≠ 0. Then some w ∈ W is nondegenerate.
 
+[Fix 2: this Lemma is Proposition 5.1 of K. R. Davidson, L. W. Marcoux, H. Radjavi, *Transitive spaces of operators*, Integral Equations Operator Theory 61 (2008) 187–210, read in arXiv:0706.2449v1, p. 13: "If L ⊂ M_n is a subspace consisting of singular matrices, then L is not transitive."]
+
 *Proof.* Let ρ be the largest rank of an element of W and let w_0 have rank ρ. Suppose ρ < r. In suitable bases w_0 has the matrix diag(I_ρ, 0). For w ∈ W with matrix (b_{ij}) and i, j > ρ, the minor of w_0 + tw with the rows 1, …, ρ, i and
 the columns 1, …, ρ, j is t·b_{ij} + O(t²). It is 0 for all t, because w_0 + tw ∈ W has rank ≤ ρ. So b_{ij} = 0 for all w ∈ W; this contradicts the hypothesis. ∎
 
 *(b)* Let A ∈ V have odd corank r. Let K = ker A and K' = ker A^T; both have dimension r. For B ∈ V let w_B(ξ,η) = η^T B ξ on K × K'. By (N) and the Lemma there is B ∈ V with w_B nondegenerate. Choose bases of R^n (source and target) such that A = diag(I_{n−r}, 0).
-Then det(A + tB) = c·t^r·det(w_B) + O(t^{r+1}) with c ≠ 0, where det(w_B) is the determinant of the lower right r × r block of B. As r is odd, det(A + tB) takes both signs for small t. Now use (a). ∎
+Then det(A + tB) = c·t^r·det(w_B) + O(t^{r+1}) with c ≠ 0, where det(w_B) is the determinant of the lower right r × r block of B in these bases [fix 5]. As r is odd, det(A + tB) takes both signs for small t. Now use (a). ∎
 
 *(c)* follows from (a) and (b). ∎
 
