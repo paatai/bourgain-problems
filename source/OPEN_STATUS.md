@@ -99,7 +99,7 @@ Sorted by problem number. Short name, key citation and attackability are the bat
 | [P007](#p007) | L∞-space failing RNP without c0 | Bourgain, LNM 889 (1981) | **SOLVED** | Bourgain–Pisier, Bol. Soc. Brasil. Mat. 14 (1983) | n/a |  |
 | [P008](#p008) | Dor's complementation constant for L^1-isomorphs | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Dor, Ann. of Math. 102 (1975); Godefroy-Kalton-Li (2000) | 2 |  |
 | [P009](#p009) | Projection constants of near-l^1_n subspaces of L^1 | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Kadec-Snobar bound; Bourgain, Compositio Math. 43 (1981) | 2 |  |
-| [P010](#p010) | Translation-invariant L¹-isomorphs: complemented? | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Dor, Ann. of Math. 102 (1975) (nearly isometric case); Lefèvre–Li, Colloq. Math. 89 (2001) (necessary condition); Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement); Speckhofer, arXiv:2609.16735 (Haar levels, unrefereed) | 2 |  |
+| [P010](#p010) | Translation-invariant L¹-isomorphs: complemented? | Bourgain, Compos. Math. 43 (1981) | **STILL OPEN** | Dor, Ann. of Math. 102 (1975) (nearly isometric case); Lefèvre–Li, Colloq. Math. 89 (2001) (necessary condition); Host–Parreau, seminar 1978 and Astérisque 135–136 (1986) (criterion for quasi-Cohen sets); Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement); Speckhofer, arXiv:2609.16735 (Haar levels, unrefereed) | 2 |  |
 | [P011](#p011) | Walsh chaos (order ≥ 2) in L¹: L¹-space? ≅ L¹? | Bourgain, Compos. Math. 43 (1981) | **SOLVED** (negative) | Kalton–Pełczyński, Math. Ann. 309 (1997) | n/a |  |
 | [P012](#p012) | cotype of L¹/H¹₀ | Bourgain, Sém. Anal. Fonct. (1981) | **SOLVED** (cotype 2) | Bourgain, Acta Math. 152 (1984) | n/a |  |
 | [P013](#p013) | DPP of C(K,X), L¹(X) for X with DPP | Bourgain, Proc. Am. Math. Soc. 81 (1981) | **SOLVED** (negative) | Talagrand, Israel J. Math. 44 (1983) | n/a |  |
@@ -637,6 +637,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p010"></a>
 
 ### P010 Translation-invariant L¹-isomorphs: complemented? (ZA-007) -- STATUS: STILL OPEN
+- Update of 22 December 2026: The closest known result is a criterion of B. Host and F. Parreau for quasi-Cohen sets
+  (Séminaire sur la géométrie des espaces de Banach, École Polytechnique, 1977–1978, exposés 21–22, Proposition 5;
+  Astérisque 135–136 (1986), p. 158, Lemme 10). Project result of 22 December 2026 (AI-generated proof, audited by AI,
+  not refereed, not checked by a human): the answer is yes for every compact abelian group; see the sheet and
+  papers/p010-translation-invariant-subspaces-isomorphic-l1.pdf. The status line above is the literature verdict.
 
 - Catalog: J. Bourgain, "A counterexample to a complementation problem", Compositio Math. 43 (1981) 133–144, p. 142: [pdf] "PROBLEM 5: Let G be an uncountable compact abelian group and E a translation invariant subspace of L¹(G), such that E is isomorphic to L¹(G). Must E be complemented?"
 - Evidence:

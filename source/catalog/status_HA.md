@@ -21,7 +21,7 @@ Counts: SOLVED 28 (of which 15 rest on unrefereed claims), PARTIALLY SOLVED 13, 
 Attackability ≥ 4: P024, P083, P145 (details at the end).
 | Problem # | short name | verdict | key citation | attackability |
 |---|---|---|---|---|
-| P010 | Translation-invariant L¹-isomorphs: complemented? | STILL OPEN | Dor, Ann. of Math. 102 (1975) (nearly isometric case); Lefèvre–Li, Colloq. Math. 89 (2001) (necessary condition); Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement); Speckhofer, arXiv:2609.16735 (Haar levels, unrefereed) | 2 |
+| P010 | Translation-invariant L¹-isomorphs: complemented? | STILL OPEN | Dor, Ann. of Math. 102 (1975) (nearly isometric case); Lefèvre–Li, Colloq. Math. 89 (2001) (necessary condition); Host–Parreau, seminar 1978 and Astérisque 135–136 (1986) (criterion for quasi-Cohen sets); Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement); Speckhofer, arXiv:2609.16735 (Haar levels, unrefereed) | 2 |
 | P017 | Type p > 1 and distance to Hilbert space | STILL OPEN | Milman–Wolfson, Israel J. Math. 29 (1978) (qualitative only) | 1 |
 | P020 | Sine-sum problem (Bohr; "Bourgain–Konyagin") | PARTIALLY SOLVED | X. Hu, arXiv:2612.02554 (2026): N^{4/7−o(1)}; exact order open | 3 |
 | P023 | Sidon sets = finite unions of quasi-independent sets? | PARTIALLY SOLVED | Lewko, arXiv:2606.06669 (2026): bounded torsion; ℤ open | 1 |
@@ -107,6 +107,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 ## Entries
 
 ### P010 Translation-invariant L¹-isomorphs: complemented? (ZA-007) -- STATUS: STILL OPEN
+- Update of 22 December 2026: The closest known result is a criterion of B. Host and F. Parreau for quasi-Cohen sets
+  (Séminaire sur la géométrie des espaces de Banach, École Polytechnique, 1977–1978, exposés 21–22, Proposition 5;
+  Astérisque 135–136 (1986), p. 158, Lemme 10). Project result of 22 December 2026 (AI-generated proof, audited by AI,
+  not refereed, not checked by a human): the answer is yes for every compact abelian group; see the sheet and
+  papers/p010-translation-invariant-subspaces-isomorphic-l1.pdf. The status line above is the literature verdict.
 
 - Catalog: J. Bourgain, "A counterexample to a complementation problem", Compositio Math. 43 (1981) 133–144, p. 142: [pdf] "PROBLEM 5: Let G be an uncountable compact abelian group and E a translation invariant subspace of L¹(G), such that E is isomorphic to L¹(G). Must E be complemented?"
 - Evidence:
