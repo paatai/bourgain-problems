@@ -70,6 +70,13 @@ reconstruction, so it can only be recorded as a half disk with the label "passed
 raw transcriptions on P136, P150, P162, P178, P179, P256, P286, P288, P293, P296, P321, P332, P402; TeX labels printed as text and margin overflows;
 names of our own papers on 54 sheets; some titles in problems.yaml; verdict lines of P127, P212, P213, P252, P299, P328, P345, P369, P417.
 
+Added 22 Dec 13:20 UTC (gate results since 13:00): P257 recorded green (a06b5a4), P027 recorded green (3402cbb). P168: audit of version 3 positive, blind
+RECONSTRUCTED for all four parts: half disk when paper and SHEET-TEXT are done (writer bc-99c63902: 14:30 / 16:30 / 17:30 / 19:00; auditor bc-ca8eea7f 18:30).
+P318: blind RECONSTRUCTED; auditor bc-963c42a2 checks the later number 0.17380 (cert4d, 17:30); remark on the sheet only. P218: AUDIT2.md VALID WITH MINOR
+FIXES; its remark R0 (Lemma R, exponents of order m^3) was read line by line by the coordinator, second check AUDIT-R0.md by bc-b1e3401c (15:45); the paper
+(bc-8af58fdb, 16:30 / 19:30) uses R0, R1, R2; Theorem C has both gates (AUDIT3.md, BLIND3.md); the blind of part 2 (bc-49ac8ec9) is still running.
+P311/P263: first draft of a window theorem in scout-schroedinger/P311-P263-gap-window/CONSTRUCTOR.md (bc-6629abf8), to be reported; then audit and blind.
+
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
 scripts/render_readme.py. Examples: coord/gates_a.py to gates_m.py (safe to run again). Yellow changes only at assembly

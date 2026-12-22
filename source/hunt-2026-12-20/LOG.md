@@ -757,3 +757,8 @@
   referee's last reading VALID, two small wording changes, paper (28 pages), sheet, half disk recorded. P334: paper
   committed (17 pages), sheet names it. Audits read: P257 (final, green), P192, P191, P089, P318, P218 part 3;
   decisions in STATE.md. P027: new proof of Theorem 1 in the paper read line by line by the coordinator, no gap.
+- 2026-12-22 05:09 PT: 13:00-13:20 UTC. P257 (K <= C E on every compact real-analytic surface) and P027 (operator from
+  the disc algebra into B(l^2) without extension) recorded as solved, papers and sheets committed. Three blind
+  reconstructions finished, all positive: P168 (four parts), P318, P218 part 3 (long-time localization). P218 part 2:
+  audit positive; the auditor's Lemma R replaces the chain and gives exponents of order m^3; second check ordered.
+  P168: paper ordered.
