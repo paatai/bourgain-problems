@@ -36,3 +36,13 @@ bodies of revolution; (3) question 2 answered for this class in terms of complet
 (Math-Net.Ru, survey part). Proofs written in `p128-uniqueness-sets/CONSTRUCTOR.md`: (1) null sets in U have infinitely many points of finite Marcinkiewicz integral; (2) for E'' finite and unilateral, Blaschke and Carleson conditions on E_*, both sharp;
 (3) "E'_b finite" is the exact topological condition; (4) symmetric Cantor sets. By-product: two printed examples of Vymenets (p. 102, p. 120) are wrong, and his question (p. 115) about the converse of his Theorem 2 has the answer no. `sanity_checks.py/.out`: end-to-end
 test of the construction for a truncated set, Lemma 3 on random families. Reported to the coordinator.
+
+**10:05–10:22 — P206 (reading only; stopped at the coordinator's request, P206 and P303 have their own constructors now).** Read Bourgain–Kozma (refs/bk0612192) and the public note refs/eriksson-p206/proof.tex. No result, only an idea:
+with u = (f+g)/2, v = (f−g)/2 one needs disjoint spectra, |u|² + |v|² = 1 and Re(u v̄) = 0; signs of the high frequencies kL+m act as arbitrary sign multipliers on the slow variable for each fast harmonic k.
+
+**10:22–10:33 — P128.** Hostile reread of `p128-uniqueness-sets/CONSTRUCTOR.md`: no error in a proof, six corrections of wording. They were put into the file at 10:29:18; the audit had started at 10:27, so the version of 10:00 (sha256 d29c02de…)
+was restored at 10:32:02. The corrections are collected in `p128-uniqueness-sets/NOTE.md`, Section 7.
+
+**10:31–10:42 — audit fixes P069 and P291.** Read N108 (refs/n108: paper version 4, first write-up, note G; introduction, "Dynamics", "Open problems", Theorem G2), Saroglou 1409.4347 (statements), Ortega-Moreno–Schuster 2104.11552 and Ortega-Moreno 2112.03729
+(introductions), F. Dorrek's page, the Zenodo record of Chen–Feng–Li–Xi–Xu, the first pages of the OpenAI preprint; for P291 the places cited in 1107.1129, 2507.16599, 2104.13274, 2306.16981, 2508.05573v3, 2207.02967v2, 2603.10927v2, 1204.3927 (auditor's copies).
+All items of `AUDIT.md` and `AUDIT-2.md` (P069) and of `AUDIT.md` (P291) are in the text, with marks, and listed at the end of each file under "Corrections after the audit". No theorem or proof was changed.

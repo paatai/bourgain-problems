@@ -75,7 +75,7 @@ HALF, recorded: P302, P049, P412, P413, P284 (two results), P069 (two results), 
 GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and blind passed, but three places of the proof text must be
   repaired first: dispersive scout bc-a040bc91, then auditor bc-d8bf68b0 in P302/AUDIT-PAPER.md; then half); P257 with E^{3/2} (both gates;
   waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (audit: status unchanged, text only; blind running; the
-  corrections of the scout's text are done); P408 (audit: only a remark on the sheet, no disk).
+  corrections of the scout's text are done); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
 P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running (bc-098b8315, AUDIT-AB.md, 16:30), whole paper by a fresh
   referee (bc-6b6ea4f0, AUDIT-PAPER.md, 17:30). A and B-conditional were reconstructed blind before; the blind of the general theorem was stopped by the platform.
   Label: only what passed. Name the choice (green or half) for the owner in the final report. Paper p217 (25 pages) has GATE places in the
