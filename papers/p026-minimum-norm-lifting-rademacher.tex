@@ -1,0 +1,547 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The minimum-norm lifting of L\textasciicircum1/H\textasciicircum1\_0 preserves Rademacher means},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Levi}{\mathcal{L}}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Minimum-norm lifting and Rademacher means]{The minimum-norm lifting of $L^1/H^1_0$\\ preserves Rademacher means}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 30H10, 46B09; Secondary 32U05, 41A50, 47B35}
+\keywords{Minimum-norm lifting, Rademacher means, Hardy spaces, square functions, plurisubharmonic functions, Toeplitz operators}
+
+\begin{abstract}
+For $x\in L^1(\T)/H^1_0$ let $\sigma(x)$ be the representative of $x$ with minimal $L^1$-norm. Bourgain asked in 1984 whether this minimum-norm lifting $\sigma$ preserves Rademacher means. We show that it does, up to an absolute constant:
+\[
+\E\Bigl\|\sum_k\eps_k\sigma(x_k)\Bigr\|_1\ \le\ C\,\E\Bigl\|\sum_k\eps_kx_k\Bigr\|
+\]
+for all finite sequences $(x_k)$ in $L^1(\T)/H^1_0$. The inequality is false with $C=1$. The proof combines a theorem of Bourgain on liftings that depend on the whole sequence with the following inequality, which we did not find in the literature. There is an absolute constant $C$ such that $\int|h|\le C\int\dist(h,[0,\infty)^n)$ for all $n$ and all $h=(h_1,\dots,h_n)$ with $h_k\in H^1_0$; here $|\cdot|$ and $\dist$ are Euclidean. We give two proofs of it, each with an explicit plurisubharmonic function on $\C^n$. The inequality has an equivalent form for Toeplitz operators: $\sum_kT_{e_k}^2\ge c\,I$ on $H^2$ whenever $e_k\ge0$ and $\sum_ke_k^2=1$, with $c>0$ independent of the number of the functions $e_k$. The analogue of Bourgain's question with the maximum over all signs in place of the average is not settled here.
+\end{abstract}
+
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+Let $\T$ be the unit circle, and let $\int f$ be the integral of $f$ over $\T$ with respect to normalised Lebesgue measure. Functions are complex valued, $L^1=L^1(\T)$, and $z$ also denotes the identity function on $\T$. Let $H^1_0$ be the space of all $f\in L^1$ with $\hat f(j)=0$ for $j\le0$, and let $q\colon L^1\to L^1/H^1_0$ be the quotient map. The pairing $\langle f,u\rangle=\int fu$, without conjugation, identifies the dual of $L^1/H^1_0$ with the space $H^\infty$ of bounded analytic functions. Every $x\in L^1/H^1_0$ has exactly one representative $f\in L^1$ with $\|f\|_1=\|x\|$ (Doob \cite{Do41}; see also \cite[p.~796]{Ka74}). We denote it by $\sigma(x)$. The map $\sigma\colon L^1/H^1_0\to L^1$ is called the \emph{minimum-norm lifting}. We have $\sigma(cx)=c\,\sigma(x)$ for $c\in\C$, but $\sigma$ is not additive.
+
+Let $\eps_1,\eps_2,\dots$ be independent random signs, which take the values $1$ and $-1$ with probability $\frac12$, and let $\E$ be the expectation. The \emph{Rademacher mean} of a finite sequence $(y_k)$ in a Banach space is the number $\E\|\sum_k\eps_ky_k\|$.
+
+Section~4 of Bourgain's paper \cite{Bo84}, ``Properties of the minimum norm lifting'', ends with the following remark (Remark~(2) after Corollary~4.4, p.~40). There $\Pi$ is the circle, and $\int\cdots d\eps$ is the average over all signs.
+
+\begin{quote}\small
+(2) Assume $x_1,x_2,\dots,x_n$ a sequence in $L^1/H^1_0$. It follows from the results of section~2 that there exist functions $f_m\in L^1(\Pi)$ such that
+\[
+q(f_m)=x_m\quad\text{and}\quad\int\Bigl\|\sum\eps_mf_m\Bigr\|_1d\eps\le C\int\Bigl\|\sum\eps_mx_m\Bigr\|d\eps.
+\]
+Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means.
+\end{quote}
+
+\noindent The functions $f_m$ in this remark may depend on the whole sequence $x_1,\dots,x_n$. The question is whether the functions $\sigma(x_m)$, each of which depends on $x_m$ alone, have the same property: is there an absolute constant $C$ such that
+\begin{equation}\label{eq:main}
+\E\Bigl\|\sum_k\eps_k\sigma(x_k)\Bigr\|_1\ \le\ C\,\E\Bigl\|\sum_k\eps_kx_k\Bigr\|
+\end{equation}
+for all finite sequences $(x_k)$ in $L^1/H^1_0$? The reverse inequality holds with constant $1$, because $q(\sigma(x))=x$ and $\|q\|=1$. So \eqref{eq:main} means that the two Rademacher means are equivalent. The answer is yes.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that \eqref{eq:main} holds for all $n$ and all $x_1,\dots,x_n\in L^1/H^1_0$.
+\end{theorem}
+
+A constant is needed, since \eqref{eq:main} is false with $C=1$. Let $x_1=q(1)$ and $x_2=q(\bar z)$. The functions $1$ and $\bar z$ have norm $1$, and $\langle1,1\rangle=\langle\bar z,z\rangle=1$; hence $\|x_1\|=\|x_2\|=1$, $\sigma(x_1)=1$ and $\sigma(x_2)=\bar z$. The left-hand side of \eqref{eq:main} is therefore $\int|1+\bar z|=\frac4\pi$. On the other hand, $x_1+x_2$ is represented by $\bar z(1+\frac z2)^2=\bar z+1+\frac z4$, which has norm $\int|1+\frac z2|^2=\frac54$. By the substitution $z\mapsto-z$ we also have $\|x_1-x_2\|\le\frac54$. So $\E\|\eps_1x_1+\eps_2x_2\|\le\frac54<\frac4\pi$. In particular, $\sigma$ is not additive.
+
+The main step in the proof of Theorem~\ref{thm:main} is an inequality for analytic functions. Let $\R_+=[0,\infty)$, let $|\cdot|$ be the Euclidean norm on $\C^n$, and for $z\in\C^n$ let $\dist(z,\R_+^n)$ be the Euclidean distance from $z$ to the cone $\R_+^n\subset\R^n\subset\C^n$.
+
+\begin{theorem}\label{thm:dist}
+There is an absolute constant $C$ such that, for all $n$ and all $h=(h_1,\dots,h_n)$ with $h_k\in H^1_0$,
+\begin{equation}\label{eq:dist}
+\int|h|\ \le\ C\int\dist(h,\R_+^n).
+\end{equation}
+\end{theorem}
+
+The point is that $C$ does not depend on $n$. For $n=1$ the inequality holds with $C=2$ for every $h\in L^1$ with $\int h=0$. Indeed, the point of $\R_+$ nearest to $\zeta\in\C$ is $(\Re\zeta)^+$, so $|h|\le\dist(h,\R_+)+(\Re h)^+$, and $\int(\Re h)^+=\int(\Re h)^-\le\int\dist(h,\R_+)$. Applied to each component, this gives \eqref{eq:dist} with $C=2\sqrt n$.
+
+\begin{corollary}\label{cor:square}
+Let $x_1,\dots,x_n\in L^1/H^1_0$, and let $g_1,\dots,g_n\in L^1$ be any functions with $q(g_k)=x_k$. Then
+\begin{equation}\label{eq:square}
+\int\Bigl(\sum_k|\sigma(x_k)|^2\Bigr)^{1/2}\ \le\ (C+1)\int\Bigl(\sum_k|g_k|^2\Bigr)^{1/2},
+\end{equation}
+where $C$ is the constant of Theorem~\ref{thm:dist}.
+\end{corollary}
+
+So the minimum-norm lifting is, up to a constant factor, also the best lifting for the $L^1$-norm of the square function. Theorem~\ref{thm:main} follows from this and from a theorem of Bourgain.
+
+\begin{theorem}[Bourgain]\label{thm:lift}
+There is an absolute constant $C_B$ such that, for all $n$, all $x_1,\dots,x_n\in L^1/H^1_0$ have representatives $g_1,\dots,g_n\in L^1$, $q(g_k)=x_k$, with
+\[
+\int\Bigl(\sum_k|g_k|^2\Bigr)^{1/2}\ \le\ C_B\,\E\Bigl\|\sum_k\eps_kx_k\Bigr\|.
+\]
+\end{theorem}
+
+This is the first part of the remark quoted above, combined with Khinchin's inequality. A shorter proof is contained in the paper \cite{BD86} of Bourgain and Davis (proof of Theorem~2.1). We recall it in Section~\ref{sec:reduction}.
+
+\medskip
+\noindent\emph{Scope.} Theorem~\ref{thm:main} is about the average over the signs, and it holds up to an absolute constant, for which we did not try to find a good value. The version with the maximum over all signs in place of the average stays open for $\sigma$; see Remark~\ref{rem:max}.
+
+\medskip
+\noindent\emph{The idea.} If $f=\sigma(x)$, then there is a function $u\in H^\infty$ with $\|u\|_\infty\le1$ and $uf=|f|$. Let $g$ be another representative of $x$. Then $u(f-g)$ is in $H^1_0$, and it is equal to $|f|-ug$. So its distance from $\R_+$ is at most $|g|$. We do this for every $x_k$, with different multipliers $u_k$, and obtain a function with values in $\C^n$ to which Theorem~\ref{thm:dist} applies. Different multipliers do no harm, because square functions depend only on moduli.
+
+To prove Theorem~\ref{thm:dist}, it suffices to find a plurisubharmonic function $V$ on $\C^n$ with
+\begin{equation}\label{eq:V}
+V(0)=0\qquad\text{and}\qquad V(z)\le C\dist(z,\R_+^n)-|z|\quad(z\in\C^n),
+\end{equation}
+because then we can extend $h$ analytically to the disc, put $h_\rho(\zeta)=h(\rho\zeta)$ for $0<\rho<1$, and get $0=V(h(0))\le\int V(h_\rho)$; and \eqref{eq:dist} follows if we let $\rho\to1$. Conversely, by a theorem of Hollenbeck, Kalton and Verbitsky \cite[Theorem~2.3]{HKV03}, such a function must exist if \eqref{eq:dist} is true with the constant $C$. We construct such functions explicitly, in two different ways. A convex function $V$ cannot satisfy \eqref{eq:V} with $C$ independent of $n$ (Remark~\ref{rem:analytic}).
+
+\medskip
+\noindent\emph{Plan.} In Section~\ref{sec:reduction} we deduce Corollary~\ref{cor:square} and Theorem~\ref{thm:main} from Theorem~\ref{thm:dist}. Sections~\ref{sec:first} and~\ref{sec:second} contain two proofs of Theorem~\ref{thm:dist}. They are independent of each other, and the second one is shorter. Section~\ref{sec:equiv} contains equivalent forms of Theorem~\ref{thm:dist}, one of them with Toeplitz operators. Section~\ref{sec:remarks} contains remarks and consequences, and Section~\ref{sec:lit} is about the literature.
+
+\section{\texorpdfstring{Reduction to Theorem~\ref{thm:dist}}{Reduction to Theorem 2}}\label{sec:reduction}
+
+The following lemma is well known; see \cite[(3.2)]{Ka74}.
+
+\begin{lemma}\label{lem:min}
+Let $f\in L^1$ and $\|f\|_1=\|q(f)\|$. Then there is $u\in H^\infty$ with $\|u\|_\infty\le1$ and $uf=|f|$ a.e.
+\end{lemma}
+
+\begin{proof}
+By the Hahn--Banach theorem there is $u$ in the unit ball of $H^\infty$ with $\int uf=\|q(f)\|=\|f\|_1$. Hence $\int(|f|-\Re(uf))=0$. The integrand is nonnegative, because $|uf|\le|f|$. So $\Re(uf)=|f|$ a.e., and since $|uf|\le|f|$ this means that $uf=|f|$ a.e.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:square}]
+Let $f_k=\sigma(x_k)$, let $u_k$ be the function given by Lemma~\ref{lem:min} for $f_k$, and put $h_k=u_k(f_k-g_k)$. Since $f_k-g_k\in H^1_0$ and $u_k\in H^\infty$, we have $h_k\in H^1_0$. Moreover
+\[
+h_k=|f_k|-u_kg_k .
+\]
+The vector $(|f_1|,\dots,|f_n|)$ belongs to $\R_+^n$ a.e. So the distance from $h=(h_1,\dots,h_n)$ to $\R_+^n$ is at most $\bigl(\sum_k|u_kg_k|^2\bigr)^{1/2}\le\gamma$, where $\gamma=\bigl(\sum_k|g_k|^2\bigr)^{1/2}$, and Theorem~\ref{thm:dist} gives $\int|h|\le C\int\gamma$. Since $|f_k|\le|h_k|+|g_k|$, we have $\bigl(\sum_k|f_k|^2\bigr)^{1/2}\le|h|+\gamma$. Integration gives \eqref{eq:square}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $g_1,\dots,g_n$ be the representatives of $x_1,\dots,x_n$ given by Theorem~\ref{thm:lift}. For complex numbers $c_k$ we have $\E|\sum_k\eps_kc_k|\le(\sum_k|c_k|^2)^{1/2}$. By Fubini's theorem, Corollary~\ref{cor:square} and Theorem~\ref{thm:lift},
+\[
+\E\Bigl\|\sum_k\eps_k\sigma(x_k)\Bigr\|_1\le\int\Bigl(\sum_k|\sigma(x_k)|^2\Bigr)^{1/2}\le(C+1)\int\Bigl(\sum_k|g_k|^2\Bigr)^{1/2}\le(C+1)\,C_B\,\E\Bigl\|\sum_k\eps_kx_k\Bigr\| .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}, after {\cite[pp.~510--511]{BD86}}]
+For $f\in L^2(\T)$ let $P_{\le0}f=\sum_{j\le0}\hat f(j)z^j$. We use the following fact. There is an absolute constant $\kappa$ such that
+\begin{equation}\label{eq:BD}
+\int\sum_k|a_k|^2\ \le\ \kappa^2\int\bigl(\E|F_\eps|\bigr)^2
+\end{equation}
+whenever $F_\eps\in L^2(\T)$, $\eps\in\{-1,1\}^n$, and $a_1,\dots,a_n\in L^2(\T)$ satisfy $P_{\le0}F_\eps=\sum_k\eps_ka_k$ for every $\eps$. To see this, let the operators on $L^2(\T)$ act for each fixed $\eps$, and use the norms of $L^1$ and $L^{1/2}$ with respect to $\eps$ for fixed $z\in\T$. The Hilbert transform is bounded from $L^2(\T;L^1)$ to $L^2(\T;L^{1/2})$ with a norm independent of $n$ \cite[Corollary~1.4]{BD86}, and so is $P_{\le0}$, which is a linear combination of the Hilbert transform, the identity and the mean value. By Khinchin's inequality, $(\sum_k|a_k|^2)^{1/2}$ is at most a constant times the $L^{1/2}$-norm of $\sum_k\eps_ka_k$. This proves \eqref{eq:BD}.
+
+Let $M=\E\|\sum_k\eps_kx_k\|$. If $M=0$, then $\sum_k\eps_kx_k=0$ for all signs, so all $x_k$ are $0$, and we take $g_k=0$. Let $M>0$. Put $F_\eps=\sigma(\sum_k\eps_kx_k)$ and $b=\E|F_\eps|$; thus $\int b=M$. Let $\Phi$ be an outer function with $|\Phi|=b+M$ on $\T$, and put
+\[
+f_k=\E[\eps_kF_\eps],\qquad a_k=P_{\le0}(\Phi^{-1/2}f_k),\qquad g_k=\Phi^{1/2}a_k\qquad(1\le k\le n).
+\]
+Here $\Phi^{-1/2}\in H^\infty$ and $\Phi^{1/2}\in H^2$, and $\Phi^{-1/2}f_k\in L^2(\T)$ because $|f_k|\le b$. We have $q(f_k)=\E[\eps_k\sum_j\eps_jx_j]=x_k$. The function $f_k-g_k=\Phi^{1/2}(\Phi^{-1/2}f_k-a_k)$ is the product of a function in $H^2$ and a function in $L^2(\T)$ with positive frequencies only, so it is in $H^1_0$. Hence $q(g_k)=x_k$.
+
+Next, the functions $\Phi^{-1/2}F_\eps$ are in $L^2(\T)$, because $|F_\eps|\le2^nb$, and $P_{\le0}(\Phi^{-1/2}F_\eps)=\sum_k\eps_ka_k$ for every $\eps$. To see this, write $F_\eps=\sum_Bw_B(\eps)f_B$, where $B$ runs through the subsets of $\{1,\dots,n\}$, $w_B(\eps)=\prod_{k\in B}\eps_k$ and $f_B=\E[w_B(\eps)F_\eps]$. If $B=\{k\}$, then $f_B=f_k$. For all other $B$ we have $q(f_B)=\sum_j\E[w_B(\eps)\eps_j]\,x_j=0$. Then $f_B\in H^1_0$ and $|f_B|\le b$, so $\Phi^{-1/2}f_B$ is in $L^2(\T)$ and has positive frequencies only, and $P_{\le0}(\Phi^{-1/2}f_B)=0$.
+
+So we can apply \eqref{eq:BD} to $\Phi^{-1/2}F_\eps$ and get $\int\sum_k|a_k|^2\le\kappa^2\int\frac{b^2}{b+M}\le\kappa^2M$. By the Cauchy--Schwarz inequality,
+\[
+\int\Bigl(\sum_k|g_k|^2\Bigr)^{1/2}=\int|\Phi|^{1/2}\Bigl(\sum_k|a_k|^2\Bigr)^{1/2}\le\Bigl(\int|\Phi|\Bigr)^{1/2}\Bigl(\int\sum_k|a_k|^2\Bigr)^{1/2}\le(2M)^{1/2}\,\kappa\,M^{1/2},
+\]
+and the theorem holds with $C_B=\sqrt2\,\kappa$.
+\end{proof}
+
+It remains to prove Theorem~\ref{thm:dist}.
+
+\section{\texorpdfstring{First proof of Theorem~\ref{thm:dist}}{First proof of Theorem 2}}\label{sec:first}
+
+For $\zeta\in\C$ put $\vphi(\zeta)=|\zeta|^2-|\zeta|\Re\zeta$. If $\zeta=re^{i\theta}$ with $r\ge0$, then $\vphi(\zeta)=r^2(1-\cos\theta)\ge0$. Let $N\ge1$ and $\delta>0$. For $z=(z_1,\dots,z_N)\in\C^N$ put $A(z)=\sum_{j=1}^N\vphi(z_j)$ and, if $z\ne0$,
+\[
+E(z)=\Re\sum_{j=1}^Nz_j^2+\frac{8A(z)^2}{|z|^2},\qquad V_\delta(z)=4000\,\bigl(A(z)+\delta\bigr)^{1/2}-E(z)^{1/2} .
+\]
+The first term of $V_\delta$ is controlled by the distance to the cone, because
+\begin{equation}\label{eq:Adist}
+A(z)^{1/2}\ \le\ \sqrt2\,\dist(z,\R_+^N)\qquad(z\in\C^N).
+\end{equation}
+Since $\dist(z,\R_+^N)^2=\sum_j\dist(z_j,\R_+)^2$, it suffices to show that $\vphi(\zeta)\le2\dist(\zeta,\R_+)^2$ for $\zeta=re^{i\theta}$. If $\cos\theta\le0$, then $\dist(\zeta,\R_+)=r$ and $\vphi(\zeta)\le2r^2$. If $\cos\theta>0$, then $\dist(\zeta,\R_+)^2=r^2\sin^2\theta=r^2(1-\cos\theta)(1+\cos\theta)\ge\vphi(\zeta)$. The function $E$ is a substitute for $|z|^2$; on $\R_+^N$ the two functions are equal. The reason for this substitution is explained at the beginning of Section~\ref{sec:second}.
+
+For a real $C^2$ function $f$ on an open subset of $\C^N$, a point $z$ in this set and $v\in\C^N$ let
+\[
+\Levi_f(z;v)=\sum_{j,k}\frac{\partial^2f}{\partial z_j\,\partial\bar z_k}(z)\,v_j\bar v_k,\qquad\partial f(v)=\sum_j\frac{\partial f}{\partial z_j}(z)\,v_j .
+\]
+If $H$ is a holomorphic map from an open subset of $\C$ to the domain of $f$, then
+\begin{equation}\label{eq:chain}
+\Delta(f\circ H)=4\,\Levi_f(H;H') .
+\end{equation}
+If $g$ is another such function and $\psi$ is a $C^2$ function of one real variable, then
+\begin{equation}\label{eq:rules}
+\Levi_{\psi(f)}=\psi'(f)\,\Levi_f+\psi''(f)\,|\partial f(v)|^2,\qquad\Levi_{fg}=f\,\Levi_g+g\,\Levi_f+2\Re\bigl(\partial f(v)\,\overline{\partial g(v)}\bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:V}
+\textup{(a)} For all $z\in\C^N\setminus\{0\}$ we have $E(z)\ge\frac12|z|^2$. Hence $V_\delta$ is defined and continuous on $\C^N\setminus\{0\}$, and it is $C^\infty$ on the set $\Omega$ of all $z\in\C^N$ with $z_j\ne0$ for every $j$.
+
+\textup{(b)} If $z\in\Omega$ and $0<\delta\le|z|^2$, then $\Levi_{V_\delta}(z;v)\ge0$ for all $v\in\C^N$.
+\end{proposition}
+
+\begin{proof}
+We write $z_j=r_je^{i\theta_j}$ and $c_j=\cos\theta_j$, so that $A=\sum_jr_j^2(1-c_j)$ and $0\le A\le2|z|^2$.
+
+(a) We have $\cos2\theta=1-2(1-\cos\theta)(1+\cos\theta)\ge1-4(1-\cos\theta)$. Hence $\Re\sum_jz_j^2=\sum_jr_j^2\cos2\theta_j\ge|z|^2-4A$, and
+\[
+E-\frac{|z|^2}2\ \ge\ \frac{|z|^2}2-4A+\frac{8A^2}{|z|^2}=\frac8{|z|^2}\Bigl(A-\frac{|z|^2}4\Bigr)^2\ \ge\ 0 .
+\]
+The other assertions follow, because $\vphi$ is continuous on $\C$ and $C^\infty$ on $\C\setminus\{0\}$.
+
+(b) Fix $z\in\Omega$ and $v\in\C^N$, and put
+\[
+D=\Levi_A(z;v),\qquad\alpha=\partial A(v),\qquad\beta=\sum_j\bar z_jv_j .
+\]
+Then $\beta=\partial f(v)$ for $f(z)=|z|^2$, and $|\beta|^2\le|z|^2|v|^2$. All Levi forms below are taken at $(z;v)$.
+
+\emph{Step 1.} For $\zeta=re^{i\theta}\ne0$ and $c=\cos\theta$ a computation gives
+\[
+\frac{\partial\vphi}{\partial\zeta}=r\Bigl[e^{-i\theta}\Bigl(1-\frac c2\Bigr)-\frac12\Bigr],\qquad\Bigl|\frac{\partial\vphi}{\partial\zeta}\Bigr|^2=\frac{r^2}4(1-c)(5-3c),\qquad\frac{\partial^2\vphi}{\partial\zeta\,\partial\bar\zeta}=\frac{4-3c}4 .
+\]
+So, with $a_j=\frac14(4-3c_j)$,
+\begin{equation}\label{eq:D}
+D=\sum_ja_j|v_j|^2,\qquad\frac14\le a_j\le\frac74,\qquad|v|^2\le4D .
+\end{equation}
+
+\emph{Step 2.} We claim that
+\begin{equation}\label{eq:alpha}
+|\alpha|^2\ \le\ 2AD\Bigl(1-\frac{3A}{14|z|^2}\Bigr).
+\end{equation}
+By the Cauchy--Schwarz inequality, $|\alpha|^2\le D\sum_ja_j^{-1}\bigl|\frac{\partial\vphi}{\partial\zeta}(z_j)\bigr|^2$. By Step~1 and since $0<4-3c_j\le7$, the $j$-th term of the last sum is
+\[
+r_j^2(1-c_j)\,\frac{5-3c_j}{4-3c_j}=r_j^2(1-c_j)\Bigl(2-\frac{3(1-c_j)}{4-3c_j}\Bigr)\ \le\ 2r_j^2(1-c_j)-\frac37\,r_j^2(1-c_j)^2 .
+\]
+Again by the Cauchy--Schwarz inequality, $A^2\le|z|^2\sum_jr_j^2(1-c_j)^2$. So the sum is at most $2A-\frac{3A^2}{7|z|^2}$, which is \eqref{eq:alpha}. The gain over the trivial bound $|\alpha|^2\le2AD$ is what makes the proof work.
+
+\emph{Step 3.} By \eqref{eq:rules}, \eqref{eq:alpha} and $A\le A+\delta$,
+\[
+\Levi_{(A+\delta)^{1/2}}=\frac1{2(A+\delta)^{1/2}}\Bigl(D-\frac{|\alpha|^2}{2(A+\delta)}\Bigr)\ \ge\ \frac D{2(A+\delta)^{1/2}}\cdot\frac{3A}{14|z|^2} .
+\]
+Since $A+\delta\le3|z|^2$, it follows that
+\begin{equation}\label{eq:lower}
+\Levi_{(A+\delta)^{1/2}}\ \ge\ \frac{\sqrt3}{28}\,\frac{AD}{|z|^3} .
+\end{equation}
+
+\emph{Step 4.} By \eqref{eq:rules},
+\[
+\Levi_{A^2/|z|^2}=\frac{2A}{|z|^2}\,D+\frac2{|z|^2}\Bigl|\alpha-\frac A{|z|^2}\,\beta\Bigr|^2-\frac{A^2}{|z|^4}\,|v|^2 .
+\]
+We drop the last term and use $|\alpha-\frac A{|z|^2}\beta|^2\le2|\alpha|^2+2\frac{A^2}{|z|^4}|\beta|^2$. Here $|\alpha|^2\le2AD$ by \eqref{eq:alpha}, and $\frac{A^2}{|z|^4}|\beta|^2\le\frac{A^2}{|z|^2}|v|^2\le2A\cdot4D$ by \eqref{eq:D}. So
+\[
+\Levi_{A^2/|z|^2}\ \le\ \frac{2AD}{|z|^2}+\frac2{|z|^2}\,(4AD+16AD)=\frac{42AD}{|z|^2} .
+\]
+The Levi form of $\Re\sum_jz_j^2$ is $0$. Hence $\Levi_E\le336\,AD/|z|^2$, and since the square root is concave, \eqref{eq:rules} and (a) give
+\begin{equation}\label{eq:upper}
+\Levi_{E^{1/2}}\ \le\ \frac{\Levi_E}{2E^{1/2}}\ \le\ \frac{\sqrt2}{2|z|}\cdot\frac{336AD}{|z|^2}=168\sqrt2\,\frac{AD}{|z|^3} .
+\end{equation}
+
+\emph{Step 5.} Since $4000\sqrt3/28>247$ and $168\sqrt2<238$, we get $\Levi_{V_\delta}\ge(247-238)AD/|z|^3\ge0$ from \eqref{eq:lower} and \eqref{eq:upper}.
+\end{proof}
+
+\begin{proof}[First proof of Theorem~\ref{thm:dist}]
+Let $h_1,\dots,h_n\in H^1_0$. We denote their analytic extensions to the unit disc by the same letters; thus $h_k(0)=0$. Components that vanish identically contribute nothing to either side of \eqref{eq:dist}, and we may omit them. So we assume that no $h_k$ vanishes identically. Let $0<\rho<1$, $s>0$ and $0<\delta\le s^2$, and put
+\[
+H(\zeta)=\bigl(h_1(\rho\zeta),\dots,h_n(\rho\zeta),s\bigr)\in\C^{n+1},\qquad u(\zeta)=V_\delta(H(\zeta))\qquad(|\zeta|<1/\rho),
+\]
+where $V_\delta$ is taken with $N=n+1$. Since $|H|\ge s>0$, the function $u$ is defined and continuous.
+
+\emph{The function $u$ is subharmonic.} Let $Z$ be the set of all zeros of the functions $h_k(\rho\zeta)$, $1\le k\le n$, in the disc $|\zeta|<1/\rho$. This set has no accumulation point in the disc. If $\zeta\notin Z$, then $H(\zeta)\in\Omega$ and $\delta\le|H(\zeta)|^2$. So $u$ is $C^\infty$ outside $Z$, and $\Delta u\ge0$ there by \eqref{eq:chain} and Proposition~\ref{prop:V}(b). Now let $\zeta_0\in Z$, and let $B$ be a closed disc with centre $\zeta_0$ and radius $R$ that is contained in $\{|\zeta|<1/\rho\}$ and contains no other point of $Z$. Let $U$ be the continuous function on $B$ that is equal to $u$ on $\partial B$ and harmonic inside. For every $\eta>0$ the function $u-U+\eta\log(|\zeta-\zeta_0|/R)$ is subharmonic in the interior of $B$ without $\zeta_0$, vanishes on $\partial B$ and tends to $-\infty$ at $\zeta_0$. So it is at most $0$. Letting $\eta\to0$ we get $u\le U$ on $B\setminus\{\zeta_0\}$, and by continuity $u(\zeta_0)\le U(\zeta_0)$, which is the mean of $u$ over $\partial B$. Hence $u$ is subharmonic in $|\zeta|<1/\rho$, and $u(0)\le\int u$.
+
+\emph{Conclusion.} At $H(0)=(0,\dots,0,s)$ we have $A=0$ and $E=s^2$, so $u(0)=4000\,\delta^{1/2}-s$. On $\T$ put $h_\rho(\zeta)=(h_1(\rho\zeta),\dots,h_n(\rho\zeta))$. Since $\vphi(s)=0$, we have $A(H)=A(h_\rho)$, and $E(H)\ge\frac12|H|^2\ge\frac12|h_\rho|^2$ by Proposition~\ref{prop:V}(a). Therefore
+\[
+4000\,\delta^{1/2}-s\ \le\ \int u\ \le\ 4000\int\bigl(A(h_\rho)+\delta\bigr)^{1/2}-\frac1{\sqrt2}\int|h_\rho| .
+\]
+We let $\delta\to0$ and then $s\to0$, and use \eqref{eq:Adist}:
+\[
+\int|h_\rho|\ \le\ 4000\sqrt2\int A(h_\rho)^{1/2}\ \le\ 8000\int\dist(h_\rho,\R_+^n) .
+\]
+Finally let $\rho\to1$. Then $h_\rho\to h$ in $L^1$, and both $|\cdot|$ and $\dist(\cdot,\R_+^n)$ are Lipschitz functions on $\C^n$. So the inequality passes to the limit, and this proves \eqref{eq:dist} with $C=8000$.
+\end{proof}
+
+Letting $\delta\to0$ in $V_\delta$ and treating the zeros of the components as in this proof, one sees that the function $\sqrt2\,(4000A^{1/2}-E^{1/2})$, with the value $0$ at $z=0$, is plurisubharmonic on $\C^N$. It satisfies \eqref{eq:V} with $C=8000$.
+
+\section{\texorpdfstring{Second proof of Theorem~\ref{thm:dist}}{Second proof of Theorem 2}}\label{sec:second}
+
+In Section~\ref{sec:first} the function $|z|$ was replaced by $E^{1/2}$, because no function $CA^{1/2}-|z|$ is plurisubharmonic. Indeed, for $N=1$ and $\zeta=|\zeta|e^{i\theta}\ne0$ with $0<|\theta|\le\pi$ we have $A(\zeta)^{1/2}=\sqrt2\,|\zeta|\,|\sin\frac\theta2|$, with Laplacian $\frac{3\sqrt2}4\,|\zeta|^{-1}|\sin\frac\theta2|$. This is small compared with $\Delta|\zeta|=|\zeta|^{-1}$ if $\theta$ is small. The second proof keeps $|z|$ and changes the other term. It uses the function
+\[
+a_0(\zeta)=|\zeta|-\Re\zeta+|\Im\zeta|\qquad(\zeta\in\C),
+\]
+which is also comparable with $\dist(\zeta,\R_+)$, and for which $\Delta a_0\ge1/|\zeta|$ in the sense of distributions.
+
+Let $\lambda=1+\sqrt2$. Then $\lambda^2=2\lambda+1$ and $\lambda^3=2\lambda^2+\lambda$. For $\tau>0$ and $\zeta=x+iy\in\C$ let
+\[
+r=(x^2+y^2+\tau^2)^{1/2},\qquad\mu=(y^2+\tau^2)^{1/2},\qquad a_\tau(\zeta)=r-x+\mu .
+\]
+
+\begin{lemma}\label{lem:a}
+The function $a=a_\tau$ is $C^\infty$ and positive on $\C$, and it has the following properties:
+\begin{enumerate}
+\item[(i)] $\Delta a\ge1/r$;
+\item[(ii)] $|\nabla a|\le\lambda$;
+\item[(iii)] $a\,\Delta a+|\nabla a|^2\ge1$;
+\item[(iv)] $a\le\lambda r$;
+\item[(v)] $\dist(\zeta,\R_+)\le a_0(\zeta)\le\lambda\dist(\zeta,\R_+)$ and $0\le a_\tau(\zeta)-a_0(\zeta)\le2\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $r>|x|$, we have $a>\mu>0$. A computation gives $\Delta r=\frac1r+\frac{\tau^2}{r^3}$ and $\Delta\mu=\frac{\tau^2}{\mu^3}$. Hence $\Delta a\ge\frac1r$ and $\Delta a\ge\frac{\tau^2}{\mu^3}$.
+
+(ii) We have $|\nabla r|\le1$ and $|\nabla(\mu-x)|=(1+y^2/\mu^2)^{1/2}\le\sqrt2$.
+
+(iii) By the above, $a\,\Delta a\ge\mu\cdot\tau^2/\mu^3=\tau^2/\mu^2$. The two terms of $\partial a/\partial y=y/r+y/\mu$ have the same sign, so $|\nabla a|^2\ge y^2/\mu^2$. The sum is at least $(\tau^2+y^2)/\mu^2=1$.
+
+(iv) Since $x^2+\mu^2=r^2$, we have $\mu-x\le\sqrt2\,r$.
+
+(v) If $x\ge0$, then $\dist(\zeta,\R_+)=|y|$, and $0\le|\zeta|-x\le|y|$ gives $|y|\le a_0(\zeta)\le2|y|$. If $x<0$, then $\dist(\zeta,\R_+)=|\zeta|$, and $a_0(\zeta)=|\zeta|+|x|+|y|$ lies between $|\zeta|$ and $\lambda|\zeta|$. The last assertion follows from $0\le r-|\zeta|\le\tau$ and $0\le\mu-|y|\le\tau$.
+\end{proof}
+
+\begin{lemma}\label{lem:key}
+Let $h_1,\dots,h_n$ be holomorphic functions on an open set $O\subset\C$, let $\tau>0$, and put
+\[
+G=\Bigl(\sum_ka_\tau(h_k)^2\Bigr)^{1/2},\qquad W=\Bigl(\sum_k\bigl(|h_k|^2+\tau^2\bigr)\Bigr)^{1/2} .
+\]
+Then $\Delta W\le2\lambda^3\,\Delta G$ in $O$. In other words, $2\lambda^3G-W$ is subharmonic.
+\end{lemma}
+
+\begin{proof}
+Put $a_k=a_\tau(h_k)$, $r_k=(|h_k|^2+\tau^2)^{1/2}$, $s_k=|h_k'|$ and $S=(\sum_ks_k^2)^{1/2}$. All functions $a_k,r_k,G,W$ are positive and $C^\infty$. Since $h_k$ is holomorphic, $\Delta a_k=s_k^2\,(\Delta a_\tau)(h_k)$ and $|\nabla a_k|=s_k\,|(\nabla a_\tau)(h_k)|$. So Lemma~\ref{lem:a} gives
+\begin{equation}\label{eq:ak}
+\Delta a_k\ge\frac{s_k^2}{r_k},\qquad|\nabla a_k|\le\lambda s_k,\qquad a_k\Delta a_k+|\nabla a_k|^2\ge s_k^2,\qquad a_k\le\lambda r_k .
+\end{equation}
+In particular $G\le\lambda W$. Let
+\[
+v=\nabla G=\sum_k\frac{a_k}G\nabla a_k,\qquad X=\sum_ka_k\Delta a_k,\qquad Y=\sum_k\Bigl|\nabla a_k-\frac{a_k}Gv\Bigr|^2 .
+\]
+Since $\sum_ka_k^2=G^2$, expanding the square gives $Y=\sum_k|\nabla a_k|^2-|v|^2$. On the other hand, $G\Delta G+|v|^2=\frac12\Delta(G^2)=X+\sum_k|\nabla a_k|^2$. Therefore
+\begin{equation}\label{eq:GDG}
+G\,\Delta G=X+Y .
+\end{equation}
+
+We first estimate $v$. For each $k$ we have $\frac{a_k^2}{G^2}|v|^2\le2|\nabla a_k|^2+2|\nabla a_k-\frac{a_k}Gv|^2$. We multiply this by $\frac{a_k}{r_k}$ and sum over $k$. In the first term we use $\frac{a_k}{r_k}|\nabla a_k|^2\le\lambda^2\frac{a_ks_k^2}{r_k}\le\lambda^2a_k\Delta a_k$, and in the second one $\frac{a_k}{r_k}\le\lambda$. The result is
+\[
+\frac{|v|^2}{G^2}\sum_k\frac{a_k^3}{r_k}\ \le\ 2\lambda^2X+2\lambda Y .
+\]
+By H\"older's inequality with the exponents $\frac32$ and $3$,
+\[
+G^2=\sum_k\Bigl(\frac{a_k^3}{r_k}\Bigr)^{2/3}\bigl(r_k^2\bigr)^{1/3}\le\Bigl(\sum_k\frac{a_k^3}{r_k}\Bigr)^{2/3}W^{2/3},\qquad\text{that is,}\qquad\sum_k\frac{a_k^3}{r_k}\ge\frac{G^3}W .
+\]
+So we have $\frac GW|v|^2\le2\lambda^2X+2\lambda Y$. By \eqref{eq:ak}, $S^2\le X+\sum_k|\nabla a_k|^2=X+Y+|v|^2$. We multiply by $\frac GW\le\lambda$ and use \eqref{eq:GDG}:
+\[
+\frac GW\,S^2\ \le\ \lambda(X+Y)+2\lambda^2X+2\lambda Y\ \le\ (\lambda+2\lambda^2)(X+Y)=\lambda^3\,G\,\Delta G .
+\]
+Hence $S^2/W\le\lambda^3\Delta G$. Finally, $W\Delta W+|\nabla W|^2=\frac12\Delta(W^2)=2S^2$, because $\Delta|h_k|^2=4s_k^2$. So $\Delta W\le2S^2/W\le2\lambda^3\Delta G$.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\ref{thm:dist}]
+Let $h_1,\dots,h_n\in H^1_0$, extended analytically to the unit disc, and let $0<\rho<1$ and $\tau>0$. By Lemma~\ref{lem:key} the value of $2\lambda^3G-W$ at $0$ is at most its mean over the circle $|\zeta|=\rho$. Since $h_k(0)=0$ and $a_\tau(0)=2\tau$, we have $G(0)=2\tau\sqrt n$ and $W(0)=\tau\sqrt n$, so the value at $0$ is positive. With $h_\rho(\zeta)=(h_1(\rho\zeta),\dots,h_n(\rho\zeta))$ for $\zeta\in\T$ we obtain
+\[
+\int|h_\rho|\ \le\ \int W(\rho\zeta)\ \le\ 2\lambda^3\int G(\rho\zeta)\ \le\ 2\lambda^4\int\dist(h_\rho,\R_+^n)+4\lambda^3\tau\sqrt n .
+\]
+The last inequality follows from Lemma~\ref{lem:a}(v) and the triangle inequality in $\R^n$. Letting first $\tau\to0$ and then $\rho\to1$, as in Section~\ref{sec:first}, we get \eqref{eq:dist} with $C=2\lambda^4=34+24\sqrt2$.
+\end{proof}
+
+If we apply Lemma~\ref{lem:key} to affine functions $h_k$ and let $\tau\to0$, we see that
+\[
+V(z)=2\lambda^3\Bigl(\sum_ka_0(z_k)^2\Bigr)^{1/2}-|z|
+\]
+is a plurisubharmonic function on $\C^n$. It satisfies \eqref{eq:V} with $C=2\lambda^4$.
+
+\section{\texorpdfstring{Equivalent forms of Theorem~\ref{thm:dist}}{Equivalent forms of Theorem 2}}\label{sec:equiv}
+
+Let $P_+$ be the orthogonal projection of $L^2(\T)$ onto $H^2$, and let $P_-=I-P_+$. For a bounded real function $e$ on $\T$ let $T_ef=P_+(ef)$, $f\in H^2$. This is the Toeplitz operator on $H^2$ with symbol $e$; it is self-adjoint.
+
+\begin{proposition}\label{prop:equiv}
+The following statements are equivalent.
+\begin{enumerate}
+\item[(a)] Theorem~\ref{thm:main}: inequality \eqref{eq:main} holds with an absolute constant $C$.
+\item[(b)] Theorem~\ref{thm:dist}: inequality \eqref{eq:dist} holds with an absolute constant $C$.
+\item[(c)] There is an absolute constant $K$ such that, for all $n$, all $w=(w_1,\dots,w_n)$ with $0\le w_k\in L^1$ and all $h=(h_1,\dots,h_n)$ with $h_k\in H^1_0$,
+\begin{equation}\label{eq:wh}
+\int|w|\ \le\ K\int|w+h| .
+\end{equation}
+\item[(d)] There is an absolute constant $c>0$ such that, for all $n$ and all measurable functions $e_1,\dots,e_n\ge0$ on $\T$ with $\sum_ke_k^2=1$,
+\begin{equation}\label{eq:toeplitz}
+\sum_{k=1}^nT_{e_k}^2\ \ge\ c\,I\qquad\text{on }H^2 .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+All four statements are true, because (b) is. The point of the proposition is that each of them follows from any other one by a short argument. We state it so that experts can recognise the inequality in the form that is familiar to them.
+
+If $0\le w\in L^1$, then $\|q(w)\|\ge\langle w,1\rangle=\|w\|_1$, and hence $\sigma(q(w))=w$. So (c) is the special case $x_k=q(w_k)$, $g_k=w_k+h_k$ of Corollary~\ref{cor:square}. In (d) we have, for $f\in H^2$,
+\begin{equation}\label{eq:PP}
+\int\Bigl(\sum_kT_{e_k}^2f\Bigr)\bar f=\sum_k\|P_+(e_kf)\|_2^2=\|f\|_2^2-\sum_k\|P_-(e_kf)\|_2^2,
+\end{equation}
+because $T_{e_k}$ is self-adjoint and $\sum_k\|e_kf\|_2^2=\|f\|_2^2$.
+
+\begin{proof}
+(b)$\Rightarrow$(a) is proved in Section~\ref{sec:reduction}. This is the only implication that uses Theorem~\ref{thm:lift}.
+
+(b)$\Rightarrow$(c), with $K=C+1$. This is Corollary~\ref{cor:square}, as we have just seen.
+
+(a)$\Rightarrow$(c), with $K=\sqrt3\,C$. Put $x_k=q(w_k)$. Then $\sigma(x_k)=w_k$ and $q(w_k+h_k)=x_k$. For $c_k\in\C$ we have $\E|\sum_k\eps_kc_k|\le(\sum_k|c_k|^2)^{1/2}\le\sqrt3\,\E|\sum_k\eps_kc_k|$ by Khinchin's inequality. This and \eqref{eq:main} give
+\[
+\int|w|\le\sqrt3\,\E\Bigl\|\sum_k\eps_kw_k\Bigr\|_1\le\sqrt3\,C\,\E\Bigl\|\sum_k\eps_kx_k\Bigr\|\le\sqrt3\,C\,\E\Bigl\|\sum_k\eps_k(w_k+h_k)\Bigr\|_1\le\sqrt3\,C\int|w+h| .
+\]
+
+(c)$\Rightarrow$(b), with $C=K+1$. Let $h_k\in H^1_0$ and $w_k=(\Re h_k)^+$. Then $w$ is the point of $\R_+^n$ nearest to $h$, so $|w-h|=\dist(h,\R_+^n)$. We apply (c) to $w$ and $-h$ and get $\int|h|\le\int|w|+\int|w-h|\le(K+1)\int\dist(h,\R_+^n)$.
+
+(c)$\Rightarrow$(d), with $c=K^{-2}$. Let $f\in H^2$, $p_k=P_+(e_kf)$ and $n_k=P_-(e_kf)$. Since $e_k$ is real, $e_k|f|^2=\overline{e_kf}\,f=\bar p_kf+\bar n_kf$. Here $\bar n_k$ has positive frequencies only, so $\bar n_kf\in H^1_0$. We apply (c) to $w_k=e_k|f|^2$ and $h_k=-\bar n_kf$. Then $|w|=|f|^2$ and $w_k+h_k=\bar p_kf$, and we obtain
+\[
+\|f\|_2^2=\int|w|\ \le\ K\int|f|\Bigl(\sum_k|p_k|^2\Bigr)^{1/2}\ \le\ K\,\|f\|_2\Bigl(\sum_k\|p_k\|_2^2\Bigr)^{1/2} .
+\]
+By \eqref{eq:PP} this is \eqref{eq:toeplitz} with $c=K^{-2}$.
+
+(d)$\Rightarrow$(c), with $K=\frac{1+\theta}{1-\theta}$, where $\theta=(1-c)^{1/2}<1$. Let $w$ and $h$ be as in (c), and let $e_1,\dots,e_n$ be as in (d). We first show that
+\begin{equation}\label{eq:eh}
+\Bigl|\int\sum_ke_kh_k\Bigr|\ \le\ \theta\int|h| .
+\end{equation}
+This is clear if $h=0$. Otherwise $\log|h|$ is integrable. Let $f\in H^2$ be an outer function with $|f|^2=|h|$ on $\T$, and put $G_k=h_k/f$. Since $f$ is outer and $\sum_k|G_k|^2=|h|$ on $\T$, we have $G_k\in H^2$, and $G_k(0)=0$. Hence $\int P_+(e_kf)\,G_k=0$, and
+\[
+\int\sum_ke_kh_k=\int\sum_ke_kf\,G_k=\int\sum_kP_-(e_kf)\,G_k .
+\]
+By \eqref{eq:PP} and (d) we have $\sum_k\|P_-(e_kf)\|_2^2\le\theta^2\|f\|_2^2$. So the Cauchy--Schwarz inequality gives \eqref{eq:eh}, because $\|f\|_2^2=\sum_k\|G_k\|_2^2=\int|h|$. Now we choose $e_1,\dots,e_n$ such that $w_k=|w|\,e_k$; where $w=0$ we take $e_1=1$ and $e_k=0$ for $k>1$. Then
+\begin{align*}
+\int|w|=\int\sum_ke_kw_k&=\int\sum_ke_k(w_k+h_k)-\int\sum_ke_kh_k\\
+&\le\int|w+h|+\theta\int|h|\ \le\ (1+\theta)\int|w+h|+\theta\int|w| ,
+\end{align*}
+and this is \eqref{eq:wh} with $K=\frac{1+\theta}{1-\theta}$.
+\end{proof}
+
+\medskip
+\noindent\emph{Comments.} (1) By the vector-valued Nehari theorem (Page \cite[Theorem~4]{Pa70}; see \cite[Chapter~2]{Pe03}), the norm of the operator $f\mapsto(P_-(e_kf))_{k\le n}$ on $H^2$ is the distance from $e=(e_1,\dots,e_n)$ to $H^\infty(\T;\C^n)$ in $L^\infty(\T;\C^n)$. So by \eqref{eq:PP}, statement (d) also says the following: every measurable function $e\colon\T\to\R_+^n$ with $|e|=1$ has distance at most $\theta=(1-c)^{1/2}$ from $H^\infty(\T;\C^n)$, and $\theta<1$ does not depend on $n$. For fixed $n$ this is trivial: the distance from $e$ to the constant vector $(\frac1n,\dots,\frac1n)$ is at most $(1-\frac1n)^{1/2}$, because $\sum_ke_k\ge1$. This gives \eqref{eq:toeplitz} with $c=\frac1n$.
+
+(2) If $\T$ is the disjoint union of measurable sets $J_1,\dots,J_n$, then (d) with $e_k=\one_{J_k}$ gives
+\[
+\sum_k\|P_+(\one_{J_k}f)\|_2^2\ \ge\ c\,\|f\|_2^2\qquad(f\in H^2).
+\]
+This special case follows from \cite[Theorem~4.1]{Bo84}: here the proof of (c)$\Rightarrow$(d) needs \eqref{eq:wh} only for functions $w_k$ with disjoint supports, and for these see Remark~\ref{rem:maxnorm}.
+
+(3) Let $w_k\ge0$ be such that the conjugate functions $\tilde w_k$ are integrable. Then (c) with $h_k=\int w_k-w_k-i\tilde w_k$ gives an inequality for real functions:
+\[
+\int\Bigl(\sum_kw_k^2\Bigr)^{1/2}\ \le\ K\Bigl(\sum_k\Bigl(\int w_k\Bigr)^2\Bigr)^{1/2}+K\int\Bigl(\sum_k\tilde w_k^2\Bigr)^{1/2} .
+\]
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Positivity]
+In Theorem~\ref{thm:dist} the cone $\R_+^n$ cannot be replaced by $\R^n$, not even for $n=1$. For $0<\rho<1$ let $p+i\tilde p=(1+\rho z)/(1-\rho z)$ on $\T$, where $p$ is the Poisson kernel and $\tilde p$ is real, and let $h=i(p+i\tilde p-1)=-\tilde p+i(p-1)$. Then $h\in H^1_0$ and $\dist(h,\R)=|p-1|$, so $\int\dist(h,\R)\le2$. But
+\[
+\int|h|\ \ge\ \int|\tilde p|=\frac2\pi\log\frac{1+\rho}{1-\rho}\ \longrightarrow\ \infty\qquad(\rho\to1).
+\]
+The same function shows that the constant in Theorem~\ref{thm:dist} is at least $2$ for every $n$. Indeed, $\dist(h,\R_+)\le|p-1|+\tilde p^+$ and $\int\tilde p^+=\frac12\int|\tilde p|$, so $\int\dist(h,\R_+)\le2+\frac12\int|\tilde p|$. For $n=1$ the best constant is $2$.
+\end{remark}
+
+\begin{remark}[Analyticity]\label{rem:analytic}
+For functions that are only assumed to have mean zero, the order $\sqrt n$ of the trivial constant in \eqref{eq:dist} is correct. Let $n\ge2$, let $J_1,\dots,J_n$ be disjoint arcs of measure $\frac1n$, and let $h_k=\one_{J_k}-\frac1n$. Then $\int h_k=0$, and at almost every point $|h|^2=1-\frac1n$ and $\dist(h,\R_+^n)^2=\frac{n-1}{n^2}$. So $|h|=\sqrt n\,\dist(h,\R_+^n)$. It follows that no convex function $V$ satisfies \eqref{eq:V} with $C<\sqrt n$: by Jensen's inequality it would give \eqref{eq:dist} with this $C$ for all $h$ with mean zero.
+\end{remark}
+
+\begin{remark}[Disjoint supports and the maximum norm]\label{rem:maxnorm}
+If the functions $w_k$ in Proposition~\ref{prop:equiv}(c) have disjoint supports, then \eqref{eq:wh} follows from Theorem~4.1 of \cite{Bo84}, even in the stronger form
+\begin{equation}\label{eq:maxnorm}
+\int\max_kw_k\ \le\ K\int\max_k|w_k+h_k| .
+\end{equation}
+Indeed, we may assume that no $w_k$ vanishes identically. For such functions the theorem provides $g_k\in H^\infty$ with $\sum_k|g_k|\le1$ on $\T$ and $\langle w_k,g_k\rangle=\delta_1\|w_k\|_1$, where $\delta_1>0$ is an absolute constant. Therefore
+\[
+\delta_1\int\max_kw_k=\delta_1\sum_k\|w_k\|_1=\sum_k\langle w_k+h_k,g_k\rangle\ \le\ \int\max_k|w_k+h_k| .
+\]
+Without the assumption on the supports, \eqref{eq:maxnorm} is false with $K$ independent of $n$. Let $n\ge25$ and $\rho=1-\frac1n$, and let $F=-\log(1-\rho z)=a+ib$ on $\T$, with the principal branch and with $a,b$ real. Then $|b|\le\frac\pi2$ and $a\ge-\log2$, because $\Re(1-\rho z)>0$ and $|1-\rho z|\le2$. Put $w=a^+/\log n$ and $h=-F/\log n$. Since $F(0)=0$, we have $h\in H^1_0$, and $|w+h|=|a^--ib|/\log n<3/\log n$ on $\T$. If $z=e^{it}$ with $|t|\le\frac\pi n$, then $|1-\rho z|\le\frac1n+|t|<\frac5n$, so $a>\log\frac n5\ge\frac12\log n$ and $w>\frac12$. Now let $w_k$ and $h_k$ arise from $w$ and $h$ by rotation through the angle $2\pi k/n$, $1\le k\le n$. Then $\max_kw_k>\frac12$ and $\max_k|w_k+h_k|<3/\log n$ everywhere on $\T$. So $K\ge\frac16\log n$ in \eqref{eq:maxnorm}.
+\end{remark}
+
+\begin{remark}[The maximum over the signs]\label{rem:max}
+By Theorem~0.2 of \cite{Bo84}, every finite sequence $(x_k)$ in $L^1/H^1_0$ has representatives $f_k$ with
+\[
+\max_{\eps}\Bigl\|\sum_k\eps_kf_k\Bigr\|_1\ \le\ C\max_\eps\Bigl\|\sum_k\eps_kx_k\Bigr\|,
+\]
+where $C$ is absolute. They may depend on the whole sequence, and we do not know whether one can always take $f_k=\sigma(x_k)$. The reduction in Section~\ref{sec:reduction} does not apply, because the left-hand side is not determined, even up to constants, by the moduli $|f_k|$. For $f_1=\dots=f_n=1$ it is equal to $n$; for $n$ independent functions on $\T$ with values $\pm1$ and mean zero it is at most $\sqrt n$.
+\end{remark}
+
+\begin{remark}[Consequences]\label{rem:cons}
+(i) By Kahane's inequality, the analogue of \eqref{eq:main} for the moments $(\E\|\cdot\|^p)^{1/p}$, $0<p<\infty$, holds with constants that depend only on $p$.
+
+(ii) For a sequence $(x_k)_{k\ge1}$ in $L^1/H^1_0$ the series $\sum_k\eps_kx_k$ converges almost surely if and only if $\sum_k\eps_k\sigma(x_k)$ does. For such series almost sure convergence is equivalent to convergence in mean, so this follows from \eqref{eq:main}, applied to the blocks $x_k,\dots,x_l$.
+
+(iii) If $\delta>0$ and $\E\|\sum_k\eps_kc_k\sigma(x_k)\|_1\ge\delta\sum_k|c_k|\,\|x_k\|$ for all scalars $c_k$, then $\E\|\sum_k\eps_kc_kx_k\|\ge\delta_1\sum_k|c_k|\,\|x_k\|$ for all $c_k$, with $\delta_1=\delta/C$. This is Corollary~4.4 of \cite{Bo84}, where $\delta_1$ is some positive function of $\delta$.
+
+(iv) The dual of the disc algebra is the $\ell^1$-sum of $L^1/H^1_0$ and the space of singular measures on $\T$, and the minimum-norm lifting to the space of all measures is $(x,\mu)\mapsto(\sigma(x),\mu)$. So Theorem~\ref{thm:main} also holds for the dual of the disc algebra.
+\end{remark}
+
+\section{Literature}\label{sec:lit}
+
+We did not find Theorems~\ref{thm:main} and~\ref{thm:dist}, Corollary~\ref{cor:square} or the statements (c) and (d) of Proposition~\ref{prop:equiv} in the literature. We went through the titles and abstracts of the works that OpenAlex records as citing \cite{Bo84} (135 works), \cite{Bo83b} (58) and \cite{BD86} (33), and made a number of web searches. The chapters on uniform algebras (T.~W.~Gamelin and S.~V.~Kislyakov) and on classical harmonic analysis (S.~V.~Kislyakov) in the Handbook of the Geometry of Banach Spaces~I (2001), which we read as preprints (Erwin Schr\"odinger Institute, nos.~710 and~711), do not treat the minimum-norm lifting. Experts have not been asked. The proofs are short, and a specialist on Hardy spaces or on Toeplitz operators may know one of these statements.
+
+\medskip
+\noindent\emph{Liftings.} Theorem~\ref{thm:lift} is due to Bourgain. The proof of Bourgain and Davis recalled in Section~\ref{sec:reduction} is part of their proof that $L^1/H^1_0$ has cotype~$2$, which is also a theorem of Bourgain. Theorem~\ref{thm:lift} can also be derived from an interpolation theorem of Pisier \cite[formula~(4)]{Pi92}. Xu \cite[p.~451]{Xu93} has a similar result for the polydisc, and Kislyakov \cite[Section~4.2]{Ki91} has related results, in dual form, with exponentials from a $\Lambda_2$-set in place of the signs. In all these results the liftings depend on the whole sequence, and none of them is about $\sigma$. For $\sigma$ the closest results that we know are Theorem~4.1 and Corollary~4.4 of \cite{Bo84}; see Remarks~\ref{rem:maxnorm} and~\ref{rem:cons}(iii).
+
+\medskip
+\noindent\emph{Inequalities.} The inequality closest in spirit to \eqref{eq:wh} is in Bourgain's paper \cite{Bo83}. Let $\mathcal H$ be the space of all $h\in L^1(\T^{\mathbb N})$ with mean $0$ such that each increment $\E_kh-\E_{k-1}h$ is an $H^1_0$-function of the $k$-th variable, where $\E_k$ is the conditional expectation with respect to the first $k$ variables, and let $\mathfrak F$ be the $\sigma$-algebra generated by the signs of the real parts of the coordinates. Then there are constants $c,c'>0$ with
+\[
+\|h-\E[h\,|\,\mathfrak F]\|_1\ge c\,\|h\|_1\quad\text{and}\quad\|f-h\|_1\ge c'\|f\|_1\qquad(h\in\mathcal H,\ f\in L^1(\mathfrak F))
+\]
+\cite[Proposition~10 and Corollary~11]{Bo83}. Here positivity plays no role, and the functions are scalar. The use of plurisubharmonic functions for inequalities between boundary values of analytic functions is explained by the theorem of Hollenbeck, Kalton and Verbitsky \cite[Theorem~2.3]{HKV03} mentioned in Section~\ref{sec:intro}. It reduces Theorem~\ref{thm:dist} to the construction of a function $V$ with \eqref{eq:V}, but it does not provide this function.
+
+\medskip
+\noindent\emph{A result that is no contradiction.} Davis, Garling and Tomczak-Jaegermann \cite{DGT84} proved, with a result of Pisier, that $L^1/H^1_0$ has no equivalent uniformly PL-convex norm. According to \cite[p.~511]{BD86}, the reason is, roughly, that good complex martingales with values in $L^1/H^1_0$ cannot in general be lifted to good martingales with values in $L^1$. In Theorem~\ref{thm:main} the vectors $x_k$ are fixed, whereas the increments of such martingales depend on the earlier variables.
+
+\medskip
+\noindent\emph{What we could not read.} Of Bourgain's later paper \cite{Bo92} only the abstract and the list of references were accessible to us. The abstract speaks of $K$-functionals, of Hardy spaces on the ball and of Grothendieck's theorem for a quotient $L^1/H^1$ on the ball, and Xu \cite[p.~438]{Xu93} cites the paper for the ball version of Bourgain's theorem that $L^1/H^1$ is a GT space of cotype~$2$. The abstract mentions neither the minimum-norm lifting nor Rademacher means, but the paper itself should be checked. We know \cite{DGT84} only from its abstract, from a review and from \cite{BD86}.
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. The first proof of Theorem~\ref{thm:dist} and the deduction of Theorem~\ref{thm:main} passed a hostile audit, in which the form with Toeplitz operators was noticed. The second proof of Theorem~\ref{thm:dist} was found in an independent blind reconstruction, for which only the statements of Theorems~\ref{thm:main}, \ref{thm:dist} and~\ref{thm:lift} were given; it was not part of the audit. Audit and reconstruction were done by separate AI workers (December 2026). The proof of Proposition~\ref{prop:equiv}, the counterexample in Remark~\ref{rem:maxnorm}, the last paragraph of Section~\ref{sec:first} and the exposition of the proof of Theorem~\ref{thm:lift} were written later, for this note, and were not audited. Numerical experiments are consistent with the statements; the proofs do not use them. No human referee has checked this note.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bo83a]{Bo83} J.~Bourgain, \emph{Embedding $L^1$ in $L^1/H^1$}, Trans. Amer. Math. Soc. \textbf{278} (1983), no.~2, 689--702.
+
+\bibitem[Bo83b]{Bo83b} J.~Bourgain, \emph{$H^\infty$ is a Grothendieck space}, Studia Math. \textbf{75} (1983), no.~2, 193--216.
+
+\bibitem[Bo84]{Bo84} J.~Bourgain, \emph{New Banach space properties of the disc algebra and $H^\infty$}, Acta Math. \textbf{152} (1984), 1--48.
+
+\bibitem[Bo92]{Bo92} J.~Bourgain, \emph{Some consequences of Pisier's approach to interpolation}, Israel J. Math. \textbf{77} (1992), no.~1--2, 165--185.
+
+\bibitem[BD86]{BD86} J.~Bourgain and W.~J.~Davis, \emph{Martingale transforms and complex uniform convexity}, Trans. Amer. Math. Soc. \textbf{294} (1986), no.~2, 501--515.
+
+\bibitem[DGT84]{DGT84} W.~J.~Davis, D.~J.~H.~Garling and N.~Tomczak-Jaegermann, \emph{The complex convexity of quasi-normed linear spaces}, J. Funct. Anal. \textbf{55} (1984), no.~1, 110--150.
+
+\bibitem[Do41]{Do41} J.~L.~Doob, \emph{A minimum problem in the theory of analytic functions}, Duke Math. J. \textbf{8} (1941), no.~3, 413--424.
+
+\bibitem[HKV03]{HKV03} B.~Hollenbeck, N.~J.~Kalton and I.~E.~Verbitsky, \emph{Best constants for some operators associated with the Fourier and Hilbert transforms}, Studia Math. \textbf{157} (2003), no.~3, 237--278.
+
+\bibitem[Ka74]{Ka74} J.-P.~Kahane, \emph{Best approximation in $L^1(T)$}, Bull. Amer. Math. Soc. \textbf{80} (1974), no.~5, 788--804.
+
+\bibitem[Ki91]{Ki91} S.~V.~Kislyakov, \emph{Absolutely summing operators on the disc algebra}, Algebra i Analiz \textbf{3} (1991), no.~4, 1--77 (Russian); English transl., St. Petersburg Math. J. \textbf{3} (1992), no.~4, 705--774.
+
+\bibitem[Pa70]{Pa70} L.~B.~Page, \emph{Bounded and compact vectorial Hankel operators}, Trans. Amer. Math. Soc. \textbf{150} (1970), no.~2, 529--539.
+
+\bibitem[Pe03]{Pe03} V.~V.~Peller, \emph{Hankel Operators and Their Applications}, Springer, New York, 2003.
+
+\bibitem[Pi92]{Pi92} G.~Pisier, \emph{A simple proof of a theorem of Jean Bourgain}, Michigan Math. J. \textbf{39} (1992), no.~3, 475--484.
+
+\bibitem[Xu93]{Xu93} Q.~Xu, \emph{Some properties of the quotient space $(L^1(\mathbf T^d)/H^1(D^d))$}, Illinois J. Math. \textbf{37} (1993), no.~3, 437--454.
+
+\end{thebibliography}
+
+\end{document}
