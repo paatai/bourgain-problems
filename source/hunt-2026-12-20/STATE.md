@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-22 01:21 PT (extension running).
+Last updated: 2026-12-22 02:45 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -54,140 +54,93 @@ final report.
 Added 22 Dec 09:13 UTC: the hostile audit of the P293 text (bc-02e11dcc) was stopped under the usage policy at 09:08 UTC. The scope is
 closed: no audit, no half disk, nothing from this text on the sheet; what the auditor left in p293-kloosterman-kernel/audit/ is not used.
 
+Added 22 Dec 10:36 UTC: two more workers ended with status ERROR; the notice with the reason has not arrived yet: the dynamics scout
+(bc-9b5a5122; its P350 claim in progress; P408 was finished before) and the blind of P217's general theorem (bc-2fa9219a). Treated as
+stopped: no relaunch, no handover, unless the notice names a reason other than the usage policy.
+
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
-scripts/render_readme.py. Done: P014, P022, P026, P210, P371 (green), P302, P049, P412, P413 (half), P411 (recorded, no disk). Papers P022, P210,
-P026 (12 pages), P371 (9 pages) are committed. Yellow changes only at assembly (coord/assembly_yellow.py).
+scripts/render_readme.py. Examples: coord/gates_a.py to gates_h.py (safe to run again). Yellow changes only at assembly
+(coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 38 partial.
 
-### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:33 UTC)
-RESULTS SO FAR (see Queue for what is still missing for each)
-- P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
-  passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).
-- P026 (minimum-norm lifting): audit VALID WITH MINOR FIXES outside the proofs (f4a043d), blind RECONSTRUCTED => both gates passed
-  => GREEN; paper being written by bc-028f6eb7 (papers/p026-*, 14:00 UTC).
-- P022: paper done (1257fdc). P210: both blinds RECONSTRUCTED (263ace0), paper done => GREEN with the exact credit line (integer s:
-  Dai et al.; ours: non-integer s, 2 < p <= n-l). Tell the owner that the auditor advises against a plain "solved by this project".
-- P371 (Bourgain-Lewko Problem 10.5, every gamma < 1): audit VALID WITH MINOR FIXES (credit, citations; Lean check), blind
-  RECONSTRUCTED => GREEN with credit to L. Eriksson (construction; he announces the theorem by title, no public proof) and Pisier; name
-  yellow as the alternative in the final report. Rule: yellow if a complete public solution existed before ours (P372, P370, P110),
-  else green. Paper being written by bc-600cca34 (papers/p371-*, 14:00 UTC).
-- P217 (Long-Lubotzky-Reid conjecture): SOLVED-CLAIM for all n from refereed inputs (targets/llr-tau/CONSTRUCTOR.md, Theorem C; Theorem A
-  for SL(2,C)). Audits: bc-098b8315 (AUDIT-AB.md, A, B, literature, 16:30), bc-38a065be (AUDIT-C.md, 18:00); blind of the general
-  theorem bc-2fa9219a (cloud, 21:00; A and B-conditional were reconstructed before). Paper by the constructor bc-97e14527
-  (papers/p217-*, first version of 21 pages 09:20). Audit C is on disk: VALID WITH MINOR FIXES, but [SGV] Proposition 8 and Corollary 6 rest on a
-  proof of Varju with an acknowledged error; the auditor gives routes R1, R2 from other refereed sources. The writer was asked
-  (09:35) to base the paper on R1, R2; then a fresh referee reads the whole paper (also Lemma 7, (6.1), Proposition 14, Remarks 16-19). Both gates => GREEN (credit: Avni-Gelander Theorem 1.5(3) for the main step of C).
-- P014 (Dunford-Pettis property of l_infinity-sums and duals): answer NO. Audit VALID, no change of the proof; blind RECONSTRUCTED
-  (09:20 UTC) => GREEN, recorded, sheet written (quotation corrected: (X_n)). Open: paper bc-e1c3e041 (papers/p014-*, 10 pages, draft done 09:34; the proof is
-  shortened in six places, so the auditor reads it: AUDIT-PAPER.md, 13:30; then link and last line of the sheet), Lean bc-20a67136 (first half compiled 09:05; 19:30). For the owner: Talagrand 1983 and
-  Cembranos-Mendoza (LNM 1676, pp. 107-109) could not be read.
-- P306 (random wave model realized by explicit eigenfunctions beyond flat tori): SOLVED-CLAIM of the dispersive scout for all round
-  spheres (scout-dispersive/P306/: sums of N(l) zonal harmonics; nodal count). Audit bc-b4001605 (P306/AUDIT.md, 16:30); blind bc-c78f1c3f
-  RECONSTRUCTED A, B, C for all d >= 2 (BLIND.md, corrected version of 09:30 UTC). Paper bc-4c17a8f8 (papers/p306-*, draft 14:00). Both gates => GREEN. Sheet text: coordinator, at assembly.
-- P334 (Lyapunov exponent over x -> Kx): SOLVED-CLAIM of X2 for every non-constant real trigonometric polynomial (targets/
-  lyapunov-trig-poly/CONSTRUCTOR.md; coordinator read it, no error) and the coordinator's example L(E) = 0 for every hyperbolic A in
-  SL_2(Z), model (1.2) (TORAL_EXAMPLE.md, second version 08:49 UTC). Audit bc-9c8773e8 (both, 17:30), blind bc-b0406a95 (cloud, both, 20:00), paper by X2
-  (papers/p334-*, 16 pages, first version done 09:34; Bjerkloev's formula gives entire examples over every ergodic map, so ours are new
-  only as trigonometric polynomials). Both gates => GREEN (the general real-analytic statement is false: Bjerkloev). Sheet text: coordinator, at assembly.
-- P069 (projection bodies): PARTIAL-CLAIM of the analysis scout (scout-analysis/p069-projection-bodies/): Weil's equivalence fails
-  for general bodies, n >= 3. Audit VALID WITH MINOR FIXES (text only; added to the file); blind bc-0120f71e (cloud, started 09:26,
-  due 22:00). Both => half disk, label OPEN; accepted text in AUDIT.md, Section 6. Not the same as X2's stopped deduction D6.
-  Second claim (CONSTRUCTOR-2-revolution.md, 6ed8ff5): both questions answered for bodies of revolution, iterates converge to the
-  ball. Audit bc-a86d81ab (AUDIT-2.md, 19:00), blind bc-eb103d28 (cloud, 22:00).
-- P185 (skew shift): new claim of the Schroedinger scout (scout-schroedinger/P185-skewshift-lyapunov/, 1287f73): no lower bound for
-  the zero-energy exponent that is uniform in the frequency; Figotin-Pastur asymptotics fail for generic frequencies; 0 is in the
-  spectrum. The conjecture stays open. It also says that Theorem 1.1 of arXiv:1206.1362 (Krueger, unpublished) is false for r = 2:
-  change the sheet only after the audit has compared the texts word for word, in neutral words. Audit bc-cef911ff (18:30), blind
-  bc-1225c44e (cloud, 21:00). Then: half disk.
-- P301 (observability on tori): new claim of the dispersive scout (scout-dispersive/P301/, 0a9395d): bounded potentials in
-  W^{s,1}, s > 0, every dimension; a class that is new for d >= 4. The conjecture for all bounded potentials stays open for d >= 4.
-  Audit bc-d8bf68b0 (19:00), blind bc-e49c679b (cloud, 21:30). Then: half disk.
-- P110 (equal segments, n = 3, 4): audit VALID, no required fixes (7383524; also the Remark on general zonoids in R^3); blind
-  RECONSTRUCTED for all n >= 3 (9d1eb14, ball-equal-segments/BLIND.md) => both gates passed => YELLOW, because the AIRR record
-  ARR-2026-6KNZRVKT3Z8TM96W (L. Eriksson, 17 Dec 2026, same claim, not evaluated by us) is earlier; the sheet names both. The text is in
-  assembly_yellow.py. Paper on our independent proof: bc-edbb4e74 (papers/p110-*, first version 14:00, final 16:00).
-- P257 (E^{3/2} for curvature of nodal lines): blind RECONSTRUCTED (07:29 UTC, targets/nodal-curvature/BLIND.md); write-up done (158be38,
-  coordinator read Sections 2 to 6.1, no error found); audit bc-0fab74b5 (nodal-curvature/AUDIT.md, 16:30).
-- P257, second step (started 08:20 UTC): K(disc) <= C N log N would give K_phi <= C E log E. Coordinator's plan in
-  targets/nodal-curvature-log/COORDINATOR_NOTES.md; constructor bc-4deca9f5 (this VM, claim due 18:30 UTC), independent attempt from the
-  statement only: bc-e57598cd (cloud, until 22:00 UTC; serves as the blind if both succeed).
-- P291 (uniform resolvent region, square torus): new claim of the analysis scout (targets/scout-analysis/p291-uniform-resolvent/):
-  the bound on {|Im zeta| >= delta} fails on T^n for n = 3 and all even n >= 4 (rational tori of these dimensions too). Coordinator
-  read it, no error. Audit bc-afd77de0 (AUDIT.md, 15:00). The blind was stopped by the platform; there is no other blind. Then: half
-  disk with the label "passed hostile audit" only; remark on P112, P113.
-- P049 (covering estimate (2.13) of Bourgain's convex-body paper): new claim of the analysis scout (targets/scout-analysis/
-  p049-covering-estimate/): (2.13) with C C_{1,infty}(B) instead of C n log n, and conversely. Audit VALID WITH MINOR FIXES (scope and
-  credit), blind RECONSTRUCTED (9d1eb14, C_0 = 5, C_1 = 131) => half disk, label OPEN; recorded, sheet by helper A.
-- P302 (Lipschitz dependence of the propagator on L^p potentials, tori; targets/scout-dispersive/P302/): Lipschitz for all p > d/2
-  iff Bourgain's eigenfunction conjecture; fails at p = d/2 for d = 3 and even d. Audit VALID WITH MINOR FIXES, blind RECONSTRUCTED
-  for Theorems 1-3 (c099f49). => half disk; the public sentence is in AUDIT.md, Section 7. Theorem 3(b) is the same fact as P291.
-- Papers started 09:24 UTC: P302 bc-46bc7427 (papers/p302-propagator-rough-potentials-tori, 13:30), P412 bc-2752e8b6
-  (papers/p412-two-interacting-quasiperiodic-particles, 15:30; part 2 stays, its gates passed). When they are final: replace
-  "No paper was written" on the sheets P302, P412 (and P413) by title and page count, render the README, commit.
-- P284 (continuity of the integrated density of states, every d >= 2, for alloy-type potentials with any single-site law and for
-  Poisson potentials): new claim of the Schroedinger scout (targets/scout-schroedinger/P284-ids-high-dimension/). Coordinator read it
-  completely, no error. Audit bc-e10be2d9 (AUDIT.md, 19:00), blind bc-715337b6 (cloud, 22:00), paper bc-0d8956dc (papers/p284-*,
-  15:00). Then: half disk (general ergodic potentials in d >= 4 stay open). Second result (CONSTRUCTOR-2-sampling.md: for every ergodic
-  R^d-system the IDS is continuous for almost every and for generic sampling function; coordinator read it, no error): audit
-  bc-84aa6dd5 (AUDIT-2-sampling.md, 19:30), blind bc-41d9b587 (cloud, 22:00).
-- P408: NO RESULT for the problem itself; the dynamics scout answers Question 1.9 of J. Niksinski, arXiv:2608.17302 (permutation-invariant
-  bodies with unbounded discrete maximal functions; scout-dynamics/p408-.../). Audit bc-2801b2a1 (18:30). At most a remark on the sheet, no disk.
-- P412 (FIKS), P413, P411 (targets/scout-schroedinger/P412-fiks/): (1) dynamical part (CONSTRUCTOR.md): audit VALID WITH MINOR FIXES
-  (F1-F10 added to the file), blind RECONSTRUCTED (Theorems 1, 2, Corollaries 3, 4) => P412 and P413 half disks, P411 recorded without
-  a disk (negative result for special phases only); sheets written, 09:21 UTC. (2) CONSTRUCTOR-2-ac.md (|u| > D(a): absolutely
-  continuous spectrum and ballistic pairs for every theta_1 and phase differences near 1/2, what [BJK] announced): audit VALID WITH MINOR
-  FIXES, blind RECONSTRUCTED (09:20 UTC, a self-contained proof) => added to the P412 sheet, disk half. The manuscript of BJK is listed as
-  "available upon request" (CV of S. Jitomirskaya, item 106): contacting the authors is the owner's choice.
-- P293 (Bourgain-Demeter kernel): closed (audit stopped by the platform, see above). Text of the scout is committed (fc2983f) and unused.
-- P244: closed (write-up stopped by the platform, see above).
-- P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
-- P370: audit of Eriksson's preprint VALID WITH MINOR FIXES, blind RECONSTRUCTED (targets/ons-p370/) => YELLOW.
-- P161: CONFIRMED-SOLVED (claimed; audited) => YELLOW. P045, P060, P067: yellow, applied (e26777d).
-- P010: red, text only. P028: our Theorem K valid (closes a route), disk unchanged.
-RUNNING, OTHERS
-- Constructors until 19:00 UTC: P047 bc-c3c86e7b (bidisc-cotype), P003 bc-9d9157ef (basis-rnp), P035 bc-f5708174 (dpp-biduals),
-  P046 bc-3eb38af1 (tridisc-multipliers). Until 20:00: P027 bc-ac320e5b (disc-algebra-extension),
-  P032 bc-538e1b06 (u-dual-gt), analysis scout bc-33dbd3cc (scout-analysis; now on P291).
-- New scouts since 07:26 UTC (until 19:30 UTC; common text /home/ubuntu/work/coord/scout_common.md): dispersive PDE bc-a040bc91
-  (targets/scout-dispersive), Schroedinger operators bc-6629abf8 (scout-schroedinger), dynamics and decoupling bc-9b5a5122
-  (scout-dynamics). The analysis scout has P291 (region fails on square T^n for n = 3 and even n >= 4), then P128, P089, P303 ...
-- Second reader P162, P423: bc-346fe84e. X2 forward citations A: bc-57d933c0 (lit/X2.md, nearly complete).
-- Sheet texts, second round: list A bc-ecd440fa -> SHEET_UPDATES_2A.md (committed; second batch running: P022, P210, P371, P026, P035,
-  P128, 17 anchors); list B bc-842f5ea0 -> SHEET_UPDATES_2B.md (committed 0633d52; its second batch was stopped, see above). Rules in
-  /home/ubuntu/work/coord/sheet_round2_common.md. Both until 18:00 UTC.
-STOPPED BY THE PLATFORM (usage policy), closed for everybody
-- X4 (bc-274ded1c, sources and precise formulations of the UNCLEAR problems), stopped 22 Dec about 07:18 UTC; notice read 07:27 UTC. Its
-  scope is closed. lit/X4.md is a partial file: finished entries may be used as they are, nobody checks, extends or continues them;
-  P387 and P422 were not done; its own deductions (P121(b), parts of P140, remarks on P365) stay leads only (appendix saved in
-  lit/refs/X4/p121/appendix_A.md). The sheet helpers were told to leave X4.md aside (P073, P119, P132, P140, P143, P146, P150 get no
-  sheet change); the P244 writer works from the independent text of X2's helper only.
-- For the final report add X4 to the list of stopped workers above.
+### Results (updated 22 Dec 10:45 UTC)
+GREEN, recorded: P014 (paper p014, 10 pages, not committed yet; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
+  with leanchecker and nanoda ended with EXIT 0 at 10:44 UTC, /home/ubuntu/work/lean-p014-check), P022, P026, P210 (credit line: integer s Dai et al.; the auditor advises against a
+  plain "solved by this project"), P371 (credit Eriksson and Pisier; yellow is the alternative to name), P334 (x -> Kx, all non-constant
+  trigonometric polynomials; model (1.2) has counterexamples; paper p334, 16 pages), P306 (round spheres, literal reading; paper p306, 13 pages,
+  with stronger theorems that the auditor still reads: P306/AUDIT-PAPER.md).
+HALF, recorded: P302, P049, P412, P413, P284 (two results), P069 (two results), P291 (label "passed hostile audit", no blind).
+  P411 recorded without a disk.
+GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and blind passed, but three places of the proof text must be
+  repaired first: dispersive scout bc-a040bc91, then auditor bc-d8bf68b0 in P302/AUDIT-PAPER.md; then half); P257 with E^{3/2} (both gates;
+  waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (audit: status unchanged, text only; blind running; the
+  corrections of the scout's text are done); P408 (audit: only a remark on the sheet, no disk).
+P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running (bc-098b8315, AUDIT-AB.md, 16:30), whole paper by a fresh
+  referee (bc-6b6ea4f0, AUDIT-PAPER.md, 17:30). A and B-conditional were reconstructed blind before; there is no blind of the general theorem.
+  Label: only what passed. Name the choice (green or half) for the owner in the final report. Paper p217 (25 pages) has GATE places in the
+  abstract and in Provenance. Credit: Avni-Gelander Theorem 1.5(3) for the main step of C.
+P110: both gates passed => YELLOW at assembly (Eriksson's record ARR-2026-6KNZRVKT3Z8TM96W, 17 Dec 2026, is earlier); paper p110 by
+  bc-edbb4e74. P372 (paper), P370: YELLOW at assembly. P161: YELLOW. P162: YELLOW. P368: YELLOW. P423: YELLOW after the reader's last message.
+P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, P244: closed.
+
+### New claims (22 Dec, 09:36 to 10:30 UTC), all read by the coordinator; audits on this VM, blinds on cloud VMs
+| Problem | Files (targets/) | Audit | Blind |
+|---|---|---|---|
+| P027 (extension from the disc algebra) | disc-algebra-extension/ | bc-52ab63a5 (AUDIT.md, 14:30) | bc-e208e518 (17:00) |
+| P257 (K <= C E) | nodal-curvature-log/ | bc-6aaaa0b6 (AUDIT.md, 16:30) | bc-2b651b8e (21:30); independent E log E: bc-e57598cd |
+| P141 | scout-dispersive/P141/ | bc-b1e3401c (17:00) | bc-de6b1138 (21:30) |
+| P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | bc-03334141 (17:00) | bc-d0bf85e0 (21:30) |
+| P003 (basis and RNP) | basis-rnp/ | bc-ffb5b796 (16:30) | bc-43a4836e (20:00) |
+| P046 (tridisc) | tridisc-multipliers/ | bc-9f28eb36 (14:30) | bc-bee74c8a (17:00) |
+| P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | bc-1225c44e (21:00) |
+Save finished cloud blinds with `python3 /home/ubuntu/work/coord/save_blinds.py RUNDIR [ids]` (add new ids to its dictionary W); messages of
+workers: `python3 /home/ubuntu/work/coord/sent.py RUNDIR HH:MM MAXCHARS [ids]`; RUNDIR comes from the cursor-cloud tool batch-fetch-details.
+
+### Papers and referees
+P014 bc-e1c3e041 (final wording, 12:30); P334 bc-57d933c0 (final, 13:00; then model (1.2) until 18:30); P306 bc-4c17a8f8 (waits for bc-b4001605,
+P306/AUDIT-PAPER.md, 14:30); P412 bc-2752e8b6, 16 pages (referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md, 15:30); P302 bc-46bc7427, 10 pages
+(referee bc-d8bf68b0, P302/AUDIT-PAPER.md, 13:30); P284 bc-0d8956dc: random potentials, 13 pages (referee bc-e10be2d9, P284 AUDIT-PAPER.md, 13:30),
+and a second paper on almost every sampling function; P217 bc-97e14527 (referee bc-6b6ea4f0); P110 bc-edbb4e74.
+When a paper is final: title and page count on the sheets (P302, P412 line 105, P413 line 90 say "No paper was written"), commit it.
+
+### Constructors still running (stop 20:00 UTC; last new claims 18:30 UTC)
+P206 bc-0fbaaef0 and independently bc-be96cef3; P303 bc-853bf223; P257 bc-4deca9f5 (Sections 10 to 12); P047 bc-c3c86e7b (bidisc-cotype);
+P003 bc-9d9157ef; P035 bc-f5708174 (dpp-biduals); P046 bc-3eb38af1; P032 bc-538e1b06 (u-dual-gt); scouts: analysis bc-33dbd3cc (P069, P291 text
+fixes, then P089), Schroedinger bc-6629abf8 (P185, P284 fixes, then P192, P311), dispersive bc-a040bc91 (P301). Second reader P162, P423:
+bc-346fe84e. The P027 constructor bc-ac320e5b is idle and may write the P027 paper after its gates.
+Sheet helper A (bc-ecd440fa) is finished (24 sheets, 754571b). Do NOT commit or use: targets/sector-remainder/, sphere-parallels/audit/,
+sign-converse/audit-eriksson/, short-deductions/audit/d2_check.py, the audit folder of the P293 text.
 
 ### Queue
-- When a gate result arrives: update this file, LOG.md, commit, backup. When both gates of P026, P371, P210, P110 have passed:
-  paper in papers/ (sentence "generated using Grok Bot using Grok Build", "Curated by Paata Ivanisvili"), then green at assembly.
-  Credits: P371 Eriksson's tree construction (his P370 preprint; he cites a companion manuscript that we could not find);
+- When a gate result arrives: record, commit, backup. Papers: sentence "generated using Grok Bot using Grok Build", "Curated by Paata
+  Ivanisvili". Credits: P371 Eriksson's tree construction (his P370 preprint; he cites a companion manuscript that we could not find);
   P210 Dai et al., Arsenio, Long-Zou, journal page of the question 297; P110 Bourgain-Lindenstrauss cells, Lovett-Meka.
 - P372, P370, P368 => yellow at assembly. P368: Problem 10.2 is Pisier's theorem; its only open part (the "Note added") is P372.
   P369 stays half; tell the owner that green is his call. P370: do not call it formally verified; correct "What remains".
-- P026 sheet: the question is at the end of Section 4, p. 40; status UNCLEAR -> SOLVED (by the hunt).
-- P161 yellow. P162: second reader CONFIRMED-SOLVED (old, refereed: Bourgain 1999, Delort 2010) => yellow (it leaves `partial`; the
-  solution text keeps Eriksson's example with its link). P423: CONFIRMED-SOLVED in dimension 2 (both items negative, claimed) =>
-  yellow after the reader's final message (Lean rebuild still running).
-- The texts for P161, P162, P368, P370, P372, P423 are ready in /home/ubuntu/work/coord/assembly_yellow.py (runs apply_lit.py). Run it
-  at assembly, when both sheet helpers have finished; then edit scripts/target_pages.py (P162), the literature sentence, README.
+- P162: second reader CONFIRMED-SOLVED (old, refereed: Bourgain 1999, Delort 2010) => yellow (it leaves `partial`; the solution text keeps
+  Eriksson's example with its link). P423: CONFIRMED-SOLVED in dimension 2 (both items negative, claimed) => yellow after the reader's
+  final message (Lean rebuild still running).
+- The texts for P110, P161, P162, P368, P370, P372, P423 are ready in /home/ubuntu/work/coord/assembly_yellow.py (runs apply_lit.py). Run it
+  at assembly; then edit scripts/target_pages.py (P162), the literature sentence, README.
+- P306 sheet: when the stronger theorems pass, drop max|c_j| -> 0 from Theorem 1, add the nodal count on every closed manifold, and cite
+  Abert-Bergeron-Le Masson, arXiv:1810.05601v2, Problem 2 (asks for such manifolds). P014 sheet: "\ell_\infty" is printed with a literal
+  underscore in one place, braces around X_n are missing in the quotation; say that Cembranos-Mendoza pp. 107-109 were not read.
 - P130: lead only (arXiv:2610.22072v4, 20 Dec); overlaps with the stopped sweep X1, so no second reader, no status change.
 - P035 sheet: the "Grothendieck property" item should read E_n^{**}, answer negative for n >= 2 (X2.md); wait for the constructor.
-- P337 our_progress text and recorded_results entry: given to bc-ecd440fa.
 - Own unaudited deductions in lit/X2.md (P280(c), P041, P069, P163(e), P213, P178/P181) and X4.md (P121(b), P140): leads only.
-- P110, credit: AIRR ARR-2026-6KNZRVKT3Z8TM96W (L. Eriksson, v1, 17 Dec 2026) claims the same theorem for n = 3, 4, five days before our
-  proof. Nobody evaluates it (closed scope). If our proof passes both gates: YELLOW by the convention used for P372 (credit to the
-  earlier claim, "not evaluated by us", our proof and paper recorded as an independent proof). The final report must say so and name the
-  alternative (green). P213: our hardness remark is dropped (helper knew ARR-2026-4JN44STQF39R69XA, 16 Dec 2026).
+- P213: our hardness remark is dropped (helper knew ARR-2026-4JN44STQF39R69XA, 16 Dec 2026).
 - X2's table with ready sentences for 92 problems: lit/X2.md, "Table for the sheets"; plain LaTeX in lit/refs/X2/sheet_sentences.tex.
+- N108 of paatai/nazarov-problems: its open Lemma S is proved by our P069 result for bodies of revolution (all n >= 3). Tell the owner; that
+  repository is not touched.
 - Papers of the 5-day hunt cited on P028 (16 pages) and P181 (22 pages) are not in papers/; the sheets carry the corrections.
-- Final report: stopped scopes, including X4 if its notice says so; Eriksson's claim on P028 is unchecked by us; earlier
-  Eriksson results (P008, P009, P017, P025, P077, P088, P159, P367) are green in project_status.yaml, hunt literature is yellow.
+- Final report: all stopped scopes (above, with X4 and the two ERROR workers); Eriksson's claim on P028 is unchecked by us; P210 credit
+  wording; P371 yellow alternative; P110 yellow with green as the alternative; P231 disk; P217 choice; the manuscript of
+  Bourgain-Jitomirskaya-Kachkovskiy is listed as "available upon request" (contacting the authors is the owner's choice); Talagrand 1983 and
+  Cembranos-Mendoza (LNM 1676, pp. 107-109) not read for P014; Krueger's arXiv:1206.1362 (P185); earlier Eriksson results (P008, P009,
+  P017, P025, P077, P088, P159, P367) are green in project_status.yaml, hunt literature is yellow.
+STOPPED BY THE PLATFORM, details for X4: lit/X4.md is a partial file: finished entries may be used as they are, nobody checks, extends or
+  continues them; P387 and P422 were not done; its own deductions (P121(b), parts of P140, remarks on P365) stay leads only (appendix in
+  lit/refs/X4/p121/appendix_A.md). P073, P119, P132, P140, P143, P146, P150 get no sheet change from it.
 
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.

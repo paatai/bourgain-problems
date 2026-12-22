@@ -666,3 +666,14 @@
   (no error found), audit bc-84aa6dd5, blind bc-41d9b587 started. P408: audit bc-2801b2a1 of the answer to Niksinski's
   Question 1.9 started. Papers P026 and P371 committed. The P306 blind reconstructed A, B, C; its author is still
   editing the text.
+- 2026-12-22 02:36 PT: 22 Dec, 09:36 to 10:50 UTC (extension) - Lean: complete proof of P014 (Theorem 1 and the
+  negative answer, real and complex scalars) by bc-20a67136 (a7329d7). The coordinator read the four statement files
+  and rebuilt everything from a clean copy: leanchecker and nanoda accept it, EXIT 0. - Audits received: P334 VALID
+  WITH MINOR FIXES; P306, P301, P257 (E^{3/2}), P291, P284 (two texts), P069 (second text), P217 Theorem C, P014
+  paper: the same verdict; P185: valid, but the status of the problem does not change (credit to Han and Schlag;
+  Krueger's Theorem 1.1 fails for r = 2, 0 < g <= 1 and small Diophantine frequencies); P408: correct, only a remark.
+  - Blinds received: P301, P334, P306, P284 (both), P069 (both): RECONSTRUCTED. - Recorded: P334 and P306 green
+  (14ab240); P284, P069, P291 half (9d07a7c; P291 without a blind, the label says so). - New claims: P027, P257 with
+  the bound K <= C E, P141, P003, P046, P128 (46c0a5a). For each an audit on this VM and a blind on a cloud VM were
+  started; list in STATE.md. Whole-paper referees: P217, P412, P306, P302, P284. - Two workers ended with status ERROR
+  (dynamics scout, blind of P217's general theorem); treated as stopped.
