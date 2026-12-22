@@ -1,15 +1,34 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-21 20:20 PT (window closed 19:05 PT; post-window wrap-up done).
+Last updated: 2026-12-21 20:50 PT (extension running).
 
-Window: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT (03:05 UTC Dec 21 -> 03:05 UTC Dec 22).
-Branch: `cursor/bourgain-hunt-dec20-6e80` (from `main` at cf468b7). Pull request: see below.
-Log helper: `/home/ubuntu/work/logentry.sh <<'TXT' ... TXT` (stamps the real Pacific time). Commit helper: `/home/ubuntu/work/commit.sh "subject" ["body"]` (author and committer Paata Ivanishvili
-<ivanishvili.paata@gmail.com>, no trailers, secret scan kept). Reference copy of the Dec 5-11 private record:
-`/home/ubuntu/work/bourgain72` (restored from `/cursor/stores/bot/bourgain72`, read-only).
-Heartbeat: timer subscription every 45 minutes (sub_299200da-80cf-44ee-9720-7e8d4b7cd797); unsubscribe after the deadline.
+Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
+20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
+Branch of the extension: `cursor/bourgain-hunt-dec21-6e80` (from `cursor/bourgain-hunt-wrapup-6e80` = 8a462a6, the head
+of pull request #8). LOCAL ONLY until assembly: no push before 02:30 UTC Dec 23 (progress stays private). At the end:
+push and open a NEW pull request, unmerged (against main if #8 has been merged, else against #8's branch).
+Bundle backups: /cursor/stores/self/bourgain-ext.bundle (refresh at every heartbeat).
+Log helper: `/home/ubuntu/work/logentry.sh <<'TXT' ... TXT`. Commit helper: `/home/ubuntu/work/commit.sh "subject" ["body"]`.
+Timers (cursor-subscriptions): heartbeat every 45 min (sub_bad4875f), constructors stop 20:00 UTC (sub_01ca42a4),
+assembly 02:30 UTC (sub_ae0a5295), final report 03:50 UTC (sub_13cc6b5a). Unsubscribe all at the end.
 
-## RESUME HERE (window closed Mon 21 Dec 19:05 PT)
+## EXTENSION (21 Dec 20:05 PT -> 22 Dec 20:05 PT)
+Standing instructions: no user-facing message until the final report (about 04:05 UTC Dec 23); P231 disk untouched;
+pull requests #3, #4, #6, #7 untouched; no AskQuestion.
+
+### Workers (launched 21 Dec evening)
+(see the table below; update at every heartbeat)
+
+### Queue
+- P372: audit + two blind reconstructions running. If both gates pass: GREEN (paper PDF, project_status `solved`,
+  recorded_results, our_progress; then P368 (note part) and P369 ("open" remark) texts).
+- P371, P246, P010, P028 (Theorem K): audits; then blinds; then half disks (P371, P010 new half; P246 PARTIALLY SOLVED ->
+  half; P028 sheet text only).
+- Literature: second readers for P286/P287, P225, P416, P256, P161, P363, P280; P115 stays EXCLUDED unless a reader says
+  otherwise; new-source sweep since 19 Dec; forward-citation sweep.
+- Assembly backlog (sheet text only): see "Assembly notes" and "Sheet updates to make at assembly" below.
+
+## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d
   (d,2)-Besicovitch), all yellow, SOLVED (claimed). Total this hunt: 22 yellow literature resolutions, 0 green.

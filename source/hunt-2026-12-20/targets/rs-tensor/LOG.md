@@ -150,3 +150,12 @@ one counter, so the number is right; Pisier MRL Remark 2.6 (Chevet) and the
 §2 sentence on Gaussian versus sign RS are as cited. No mathematical errors
 found. NOTE.md cited "Pisier's Thm 1.16" for dominated biorthogonal systems;
 that remark is about w₀(δ). Corrected it to Remark 2.4 with Prop 2.3.
+
+**22 Dec, 04:40 UTC (coordinator).** The constructor's session ended before the
+proof of Theorem 5 was written into CONSTRUCTOR.md (the text pointed to a
+non-existent §5.3). Written out now as §4A from the construction in
+`check_k2_counterexample.py`, with every step proved (Hoeffding + union bound;
+invariance of U under x -> -x and x -> x·w(z); orthonormality; RS by
+conditioning on δ = εε'; the identity f⊗f − g⊗g = u⊗v + v⊗u; one infinite system on
+independent coordinates). §6 corrected: k = 2 is settled negatively, not open.
+Both theorems still need the hostile audit and the blind reconstruction.

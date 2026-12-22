@@ -110,7 +110,7 @@ The bound in (c) is optimal up to a factor of order $\sqrt{\log N}$. For any
 orthonormal $\psi_1,\dots,\psi_n$ the system $(\psi_i\otimes\psi_i)$ is again
 orthonormal, in $L_2(T\times T)$, so
 $\sum|a_i|\le\sqrt n\,\|\sum a_i\psi_i\otimes\psi_i\|_2\le\sqrt n\,\|\sum a_i\psi_i\otimes\psi_i\|_\infty$.
-The system is explicit (§5.3): $f_n=(x_n+w_n(y))/\sqrt2$ and
+The system is explicit (§4A): $f_n=(x_n+w_n(y))/\sqrt2$ and
 $g_n=(x_n-w_n(y))/\sqrt2$, where the $w_n$ are the non-trivial Walsh
 characters of $\mathbb Z_2^L$ and $x$ ranges over the sign vectors whose Walsh
 transform is flat.
@@ -372,6 +372,86 @@ in Pisier's MRL Remark 2.6 (Chevet's inequality). Pisier §2 notes that for
 bounded systems the Gaussian and sign versions of RS are equivalent. This
 direction is not new and is not re-proved here. ∎
 
+## 4A. Proof of Theorem 5
+
+(Written by the hunt coordinator on 21 December 2026 from the constructor's script `check_k2_counterexample.py`, which
+fixes the construction and checks it exactly for L = 3, 4. The proof below does not use the script.)
+
+Fix $L\ge1$, $N=2^L-1$, and $Y=\mathbb Z_2^L$ with the uniform probability. Index $n\in\{1,\dots,N\}$ by the non-zero
+elements of $\mathbb Z_2^L$ and let $w_n(y)=(-1)^{n\cdot y}$ be the non-trivial characters of $Y$, so
+$w_n(y+y')=w_n(y)w_n(y')$, $\mathbb E_yw_n=0$ and $w_nw_k=w_{n+k}$, which is again non-trivial when $n\ne k$
+($n+k\ne0$ in $\mathbb Z_2^L$). For $x\in\{-1,1\}^N$ put $S_x(y)=\sum_{n=1}^Nx_nw_n(y)$. Let
+$$t=\sqrt{2N\log(4N+4)},\qquad U=\Big\{x\in\{-1,1\}^N:\ \max_{y\in Y}|S_x(y)|\le t\Big\},\qquad p=|U|\,2^{-N}.$$
+
+**Step 1: $p\ge\frac12$.** Let $x$ be uniform on the cube. For fixed $y$ the numbers $x_nw_n(y)$ are i.i.d. uniform
+signs, so by Hoeffding's inequality $P(|S_x(y)|>t)\le2e^{-t^2/(2N)}=\frac{2}{4N+4}$. A union bound over the $N+1$
+points $y\in Y$ gives $P(x\notin U)\le\frac12$.
+
+**Step 2: symmetries of $U$.** (i) $x\in U\Leftrightarrow-x\in U$, since $S_{-x}=-S_x$. (ii) For $z\in Y$ put
+$x\cdot w(z):=(x_nw_n(z))_n$. Then $S_{x\cdot w(z)}(y)=\sum_nx_nw_n(z)w_n(y)=S_x(y+z)$, so
+$\max_y|S_{x\cdot w(z)}(y)|=\max_y|S_x(y)|$. Hence $x\mapsto-x$ and $x\mapsto x\cdot w(z)$ are bijections of $U$.
+
+**Step 3: orthonormality and (a).** Let $T=T_L:=U\times Y$ with the uniform probability, $u_n(x,y)=x_n$ and
+$v_n(x,y)=w_n(y)$. These $2N$ functions take values in $\{-1,1\}$. We have
+$\int v_nv_k=\mathbb E_yw_{n+k}=\delta_{nk}$, $\int u_nv_k=\mathbb E_U[x_n]\,\mathbb E_y[w_k]=0$ and $\int u_n^2=1$. For $n\ne k$ choose $z\in Y$
+with $w_{n+k}(z)=-1$, which exists because $w_{n+k}$ is non-trivial. The bijection $x\mapsto x\cdot w(z)$ of $U$
+sends $x_nx_k$ to $x_nx_kw_n(z)w_k(z)=-x_nx_k$, so $\int u_nu_k=\mathbb E_U[x_nx_k]=0$. By (i), $\mathbb E_U[x_n]=0$.
+So $(u_1,\dots,u_N,v_1,\dots,v_N)$ is orthonormal and consists of mean-zero functions. Define
+$$\psi_n=f_n:=\tfrac1{\sqrt2}(u_n+v_n),\qquad\psi_{N+n}=g_n:=\tfrac1{\sqrt2}(u_n-v_n)\qquad(1\le n\le N).$$
+The passage from $(u_n,v_n)$ to $(f_n,g_n)$ is an orthogonal transformation for each $n$, so
+$\psi^{(L)}=(\psi_1,\dots,\psi_{2N})$ is real, orthonormal and mean zero, and $|\psi_i|\le\frac{2}{\sqrt2}=\sqrt2$
+everywhere. This is (a).
+
+**Step 4: (b), RS.** Let $a,b\in\mathbb R^N$ and let $\varepsilon,\varepsilon'$ be independent uniform sign vectors in
+$\{-1,1\}^N$; the $2N$ signs $(\varepsilon,\varepsilon')$ are the Rademacher signs of the system $\psi^{(L)}$. Then
+$$F:=\sum_n\varepsilon_na_nf_n+\varepsilon'_nb_ng_n=\tfrac1{\sqrt2}\big(A(x)+B(y)\big),\qquad A(x)=\sum_n\alpha_nx_n,\quad B(y)=\sum_n\beta_nw_n(y),$$
+with $\alpha_n=\varepsilon_na_n+\varepsilon'_nb_n$ and $\beta_n=\varepsilon_na_n-\varepsilon'_nb_n$. Since $x\in U$ and
+$y\in Y$ vary independently, and all points of the finite space $T$ have positive mass,
+$$\|F\|_\infty\ge\max_TF=\tfrac1{\sqrt2}\Big(\max_{x\in U}A(x)+\max_{y\in Y}B(y)\Big)\ge\tfrac1{\sqrt2}\max_{x\in U}A(x),$$
+because $\max_YB\ge\mathbb E_yB=0$. Define $x^*\in\{-1,1\}^N$ by $x^*_n=\operatorname{sgn}\alpha_n$ if
+$\alpha_n\ne0$ and $x^*_n=\varepsilon_n$ if $\alpha_n=0$. If $x^*\in U$ then $\max_UA\ge A(x^*)=\sum|\alpha_n|$; in
+every case $\max_UA\ge\mathbb E_UA=0$. Hence
+$$\|F\|_\infty\ge\tfrac1{\sqrt2}\,\mathbf 1[x^*\in U]\,\sum_n|\alpha_n| .$$
+Put $\delta_n=\varepsilon_n\varepsilon'_n$. Then $\varepsilon$ and $\delta$ are independent uniform sign vectors,
+$\alpha_n=\varepsilon_n(a_n+\delta_nb_n)$, so $|\alpha_n|=|a_n+\delta_nb_n|$ depends only on $\delta$, and
+$x^*_n=\varepsilon_n\sigma_n$ with $\sigma_n=\sigma_n(\delta)\in\{-1,1\}$. Conditionally on $\delta$, $x^*$ is therefore
+uniform on $\{-1,1\}^N$, so $P(x^*\in U\mid\delta)=p$, and
+$$\mathbb E\|F\|_\infty\ge\tfrac p{\sqrt2}\,\mathbb E_\delta\sum_n|a_n+\delta_nb_n|=\tfrac p{\sqrt2}\sum_n\tfrac12\big(|a_n+b_n|+|a_n-b_n|\big)=\tfrac p{\sqrt2}\sum_n\max(|a_n|,|b_n|)\ge\tfrac p{2\sqrt2}\sum_n(|a_n|+|b_n|).$$
+With $p\ge\frac12$ this is RS with constant $4\sqrt2$ for real coefficients. For complex coefficients $c$, since the
+$\psi_i$ are real, $\|\sum\varepsilon_ic_i\psi_i\|_\infty\ge\max(\|\sum\varepsilon_i\operatorname{Re}c_i\,\psi_i\|_\infty,\|\sum\varepsilon_i\operatorname{Im}c_i\,\psi_i\|_\infty)$,
+so the expectation is at least $\frac1{4\sqrt2}\max(|\operatorname{Re}c|_1,|\operatorname{Im}c|_1)\ge\frac1{8\sqrt2}|c|_1$.
+This is (b).
+
+**Step 5: (c), the two-fold tensor.** Take $a_n=\frac1{2N}$ and $b_n=-\frac1{2N}$, so
+$\sum_n(|a_n|+|b_n|)=1$. For $s=(x,y)$, $s'=(x',y')$ in $T$,
+$$f_n(s)f_n(s')-g_n(s)g_n(s')=\tfrac12\big[(u_n+v_n)(s)(u_n+v_n)(s')-(u_n-v_n)(s)(u_n-v_n)(s')\big]=u_n(s)v_n(s')+v_n(s)u_n(s')=x_nw_n(y')+w_n(y)x'_n .$$
+Hence
+$$\Phi(s,s'):=\sum_n\big(a_n\,f_n\otimes f_n+b_n\,g_n\otimes g_n\big)(s,s')=\frac1{2N}\big(S_x(y')+S_{x'}(y)\big),\qquad|\Phi(s,s')|\le\frac{2t}{2N}=\frac tN ,$$
+because $x,x'\in U$. So the $\otimes^2$-Sidon constant $K$ of $\psi^{(L)}$ satisfies $1\le K\,t/N$, i.e.
+$K\ge N/t=\sqrt{N/(2\log(4N+4))}$, which tends to infinity with $L$. This is (c).
+
+**Step 6: one infinite system.** Let $\Omega=\prod_{L\ge1}T_L$ with the product probability and let $(\varphi_i)_{i\ge1}$
+list, for $L=1,2,\dots$, the functions of $\psi^{(L)}$ composed with the $L$-th coordinate projection. All of them have
+mean zero and different blocks depend on independent coordinates, so $(\varphi_i)$ is real and orthonormal, and
+$|\varphi_i|\le\sqrt2$.
+*RS.* Let $(c_i)$ be real and finitely supported, and fix the signs. The signed sum is $\sum_LF_L$, where $F_L$ is a
+real mean-zero function of the $L$-th coordinate and only finitely many $F_L$ are non-zero. It is a function of
+finitely many coordinates, each in a finite space with all points of positive mass, so its essential supremum is a
+maximum, and because the coordinates can be chosen independently $\max\sum F_L=\sum\max F_L$ and
+$\min\sum F_L=\sum\min F_L$. Mean zero gives $\max F_L\ge0\ge\min F_L$, so
+$$\Big\|\sum_LF_L\Big\|_\infty\ge\tfrac12\Big(\sum_L\max F_L-\sum_L\min F_L\Big)=\tfrac12\sum_L(\max F_L-\min F_L)\ge\tfrac12\sum_L\|F_L\|_\infty .$$
+Average over the signs (those of different blocks are independent) and apply Step 4 to each block:
+$\mathbb E\|\cdot\|_\infty\ge\frac12\sum_L\frac1{4\sqrt2}|c^{(L)}|_1$. So $(\varphi_i)$ is RS with constant $8\sqrt2$ for
+real coefficients, hence $16\sqrt2$ for complex ones.
+*Not $\otimes^2$-Sidon.* If the coefficients are supported on block $L$, $\sum c_i\varphi_i\otimes\varphi_i$ depends only on
+the two $L$-th coordinates, so its norm is the one computed on $T_L\times T_L$, and by (c) the $\otimes^2$-Sidon constant
+of $(\varphi_i)$ is at least $\sqrt{N_L/(2\log(4N_L+4))}$ for every $L$ ($N_L=2^L-1$). So $(\varphi_i\otimes\varphi_i)$ is
+not Sidon. ∎
+
+*Consistency with Theorem 1.* The same coefficients are not small in the three-fold tensor: at the diagonal point
+$s=(x,0)$, $\sum_n\big(a_nf_n(s)^3+b_ng_n(s)^3\big)=\frac1{2N}\sum_n2^{-3/2}\big((x_n+1)^3-(x_n-1)^3\big)=\sqrt2$, as
+$(x+1)^3-(x-1)^3=6x^2+2=8$. The third factor separates the two blocks that the second-order identity merges.
+
 ## 5. How this relates to Pisier's proof of the case k ≥ 4
 
 Numbering is that of arXiv:1602.02430v6 (Pisier, *On uniformly bounded
@@ -408,44 +488,46 @@ and in his 2016 talk slides. The openness check is in LOG.md.
 
 ## 6. What this does and does not settle
 
-**Settled (if the proof survives audit).** The k = 3 half of P372: for
-uniformly bounded orthonormal systems, and more generally for bounded systems
-with a bounded biorthogonal system, Rademacher-Sidon ⟺ $\otimes^3$-Sidon ⟺
-$\otimes^k$-Sidon for all $k\ge3$. So the equivalence range in Pisier's
-Theorem 2.7 goes down from $k\ge4$ to $k\ge3$, and $\otimes^4\Rightarrow\otimes^3$.
+**Settled (if the proofs survive audit).** Both cases of P372.
+
+* *k = 3 (positive).* For uniformly bounded orthonormal systems, and more
+  generally for bounded systems with a bounded biorthogonal system,
+  Rademacher-Sidon ⟺ $\otimes^3$-Sidon ⟺ $\otimes^k$-Sidon for all $k\ge3$. The
+  equivalence range in Pisier's Theorem 2.7 goes down from $k\ge4$ to $k\ge3$,
+  and $\otimes^4\Rightarrow\otimes^3$.
+* *k = 2 (negative).* RS does not imply $\otimes^2$-Sidon (Theorem 5). By
+  Corollary 2, neither does $\otimes^3$-Sidon or $\otimes^4$-Sidon. The last
+  statement answers Pisier's Remark 2.8 negatively.
+
+**Where the k = 3 argument breaks for k = 2 (context).** With two factors, the
+same construction
+($\mu_2(t,t')=\mathbb E_{z,z'}[\tau_\theta(z,z')h_z(t)h_{z'}(t')]$ with constant
+coefficients $c_n=\theta_n$) gives
+$$\langle\mu_2,\psi_k\otimes\psi_k\rangle=\theta_k+\sum_{n\ne k}\theta_n\beta_{nk}^2-e_k,\qquad|e_k|\le\tfrac\epsilon2\kappa^2C'^2,\quad\|\mu_2\|_1\le4\kappa^2/\epsilon .$$
+The leakage $L_k(\theta)=\sum_{n\ne k}\theta_n\beta_{nk}^2$ has nothing to
+cancel it. RS controls only $\beta_{kk}$. Bessel's inequality gives only
+$\sum_n|\beta_{nk}|^2\le\kappa^2C'^2$, which does not make $L_k$ small. The
+computation does give a sufficient condition: if for every unimodular $\theta$
+some family $(h_z)$ as in Lemma 2 (bounded by $\kappa$, diagonal 1, possibly
+depending on $\theta$) has $\max_k|L_k(\theta)|\le1/4$, then $\psi$ is
+$\otimes^2$-Sidon with constant $16\kappa^4C'^2$ (take
+$\epsilon=(2\kappa^2C'^2)^{-1}$). By Theorem 5 this condition fails, with every
+bound independent of $L$, for the systems $\psi^{(L)}$.
+
+The systems of Theorem 5 meet the known constraints on a k = 2 counterexample:
+they are not subgaussian uniformly in $L$ (Pisier, Thm 1.1), since
+$\sum_n(f_n-g_n)=\sqrt2\sum_nw_n(y)$ equals $\sqrt2N$ at $y=0$, a point of mass
+$2^{-L}$, while its $L_2$ norm is $\sqrt{2N}$; and they are not systems of
+characters (Rider). The converse of Pisier's second constraint (no
+Gaussian-dominated biorthogonal system) fails (§6.1): a $\otimes^2$-Sidon RS
+system can lack a Gaussian-dominated biorthogonal system.
 
 **Not settled.**
 
-1. **k = 2.** Whether RS (equivalently $\otimes^3$-Sidon) implies
-   $\otimes^2$-Sidon stays open. With two factors, the same construction
-   ($\mu_2(t,t')=\mathbb E_{z,z'}[\tau_\theta(z,z')h_z(t)h_{z'}(t')]$ with
-   constant coefficients $c_n=\theta_n$) gives
-   $$\langle\mu_2,\psi_k\otimes\psi_k\rangle=\theta_k+\sum_{n\ne k}\theta_n\beta_{nk}^2-e_k,\qquad|e_k|\le\tfrac\epsilon2\kappa^2C'^2,\quad\|\mu_2\|_1\le4\kappa^2/\epsilon .$$
-   The leakage $L_k(\theta)=\sum_{n\ne k}\theta_n\beta_{nk}^2$ has nothing to
-   cancel it. RS controls only $\beta_{kk}$. Bessel's inequality gives only
-   $\sum_n|\beta_{nk}|^2\le\kappa^2C'^2$, which does not make $L_k$ small. The
-   computation does give a sufficient condition: if for every unimodular
-   $\theta$ some family $(h_z)$ as in Lemma 2 (bounded by $\kappa$, diagonal 1,
-   possibly depending on $\theta$) has $\max_k|L_k(\theta)|\le1/4$, then
-   $\psi$ is $\otimes^2$-Sidon with constant $16\kappa^4C'^2$ (take
-   $\epsilon=(2\kappa^2C'^2)^{-1}$). For example
-   $\sum_{n\ne k}|\beta_{nk}|^2\le1/4$ for all $k$ suffices. Exact
-   biorthogonality ($\beta_{nk}=0$ for $n\ne k$, i.e. $v(z_n)=\mathbb E_z[z_nh_z]$
-   is a $\mu_4$-dominated biorthogonal system) is the $\mu_4$-analogue of
-   Pisier's condition (2.2). Whether RS always
-   allows small leakage is the k = 2 question in another form. Known
-   constraints on a k = 2 counterexample: it must be non-subgaussian (Pisier,
-   Thm 1.1), it cannot have a Gaussian-dominated biorthogonal system (Pisier,
-   Remark 2.4), and it cannot be a set of characters (Rider). The converse of
-   the second constraint fails (§6.1): a $\otimes^2$-Sidon RS system can lack
-   a Gaussian-dominated biorthogonal system. LOG.md records what was tried
-   during the hunt.
-2. Pisier's Remark 2.8 question ($\otimes^4\Rightarrow\otimes^2$?) is
-   equivalent to the k = 2 question by Corollary 2, and stays open.
-3. Matricial systems (Pisier §3, §5: $\dot\otimes^4$ for randomly Sidon
+1. Matricial systems (Pisier §3, §5: $\dot\otimes^4$ for randomly Sidon
    matricial systems) are not treated. The Riesz-product step used here is
    commutative.
-4. No claim is made about optimal constants.
+2. No claim is made about optimal constants.
 
 ### 6.1 A limit of Pisier's route for k = 2 (side result)
 

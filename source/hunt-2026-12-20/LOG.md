@@ -484,3 +484,11 @@
   (yellow), 165 SOLVED in total, 262 sheets. Assembly items not done (deadline): sheet-text fixes for confirmed
   partials and sheet errors (list in STATE.md), half-disk policy left as is (literature partials keep red disks per
   the catalog convention; half disks are for this project's audited work).
+- 2026-12-21 20:38 PT: EXTENSION: Paata Ivanisvili extended the hunt by 24 h (Mon 21 Dec 20:04 PT, until Tue 22 Dec
+  about 20:05 PT). Rules unchanged; P231 disk stays exactly as it is; PRs #3, #4, #6, #7 untouched; intermediate
+  progress stays private (local branch cursor/bourgain-hunt-dec21-6e80, no push before assembly). New protocol
+  addendum EXTENSION.md. P372: the proof of Theorem 5 (RS does not imply tensor^2-Sidon) was missing from
+  CONSTRUCTOR.md; written out as section 4A from the constructor's exactly checked construction, and section 6
+  corrected (k = 2 settled negatively). Next: hostile audit and two blind reconstructions of P372 (Theorem 1, Theorem
+  5); audits of P371, P246, P010, P028 Theorem K; second readers for P286/P287, P225, P416, P256, P161, P363, P280;
+  new-source sweep since 19 Dec; constructors P370 and P371 (general).
