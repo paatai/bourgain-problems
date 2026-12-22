@@ -1,0 +1,16 @@
+A. 400 random primitive lattices, d = 2..6: P_Lambda(Z^d) = Lambda* in all cases; Lambda* larger than Lambda in 395
+B. Lambda = Z(1,1,0,0)+Z(0,1,2,1), Gram = [[2, 1], [1, 6]], index [Lambda*:Lambda] = 11, sup|G| = 1.008, T = 0.10
+   class k = (0, 0, 0, 0)   |q|^2 = 0.0000  in Lambda: True   max |difference of Fourier coefficients| = 6.9e-10
+   class k = (0, 0, 0, -1)  |q|^2 = 0.8182  in Lambda: False  max |difference of Fourier coefficients| = 7.9e-10
+   class k = (0, 0, -1, 0)  |q|^2 = 0.2727  in Lambda: False  max |difference of Fourier coefficients| = 5.4e-10
+   class k = (-1, 0, 1, 0)  |q|^2 = 0.3636  in Lambda: False  max |difference of Fourier coefficients| = 9.5e-10
+   class k = (-1, 0, 0, 1)  |q|^2 = 1.0909  in Lambda: False  max |difference of Fourier coefficients| = 6.4e-10
+   class k = (-1, 0, 0, 0)  |q|^2 = 0.4545  in Lambda: False  max |difference of Fourier coefficients| = 3.0e-10
+   class k = (0, -1, 0, 0)  |q|^2 = 0.4545  in Lambda: False  max |difference of Fourier coefficients| = 3.2e-10
+   class k = (-1, 0, -1, 0) |q|^2 = 1.0909  in Lambda: False  max |difference of Fourier coefficients| = 1.2e-09
+   class k = (0, -1, -1, 0) |q|^2 = 0.3636  in Lambda: False  max |difference of Fourier coefficients| = 1.1e-09
+   class k = (0, 0, 1, 0)   |q|^2 = 0.2727  in Lambda: False  max |difference of Fourier coefficients| = 4.7e-10
+   class k = (0, 0, 0, 1)   |q|^2 = 0.8182  in Lambda: False  max |difference of Fourier coefficients| = 7.2e-10
+   worst 1.2e-09; largest coefficient outside k + Lambda (within the box) 6.0e-13; 60 s
+C. (a): sum ||W_kappa||^2 / ||w||^2 = 11.903190773692, c_Lambda = 11.903190773692
+   (c): sum int ||g e^{-it(-Delta+G)} W_kappa||^2 / int ||g e^{-it(-Delta_{T_Lambda}+G)} w||^2 = 11.9031907755

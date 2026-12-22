@@ -330,3 +330,58 @@ For the section "Our progress", once fixes 1 to 3 are in the proof:
 - [AM] omit the detailed proofs of Section 4 (iteration) and refer to Macià 2009 for Proposition 18. I checked how V enters there, but did not write these proofs out.
 - I did not re-prove the decoupling theorem of [BD]. I read the proof of [BZ, Theorem 2.1] once and the proof of [BGSZ, (8.1)] once; neither reading is a referee report.
 - The literature search can miss papers that are not on arXiv or not indexed.
+
+---
+
+## 10. Check of the repairs (22 December 2026, 11:20 UTC)
+
+By the same AI referee. No human has checked version 2 or this section. I compared CONSTRUCTOR.md, version 2 of 10:43:54 UTC, SHA-256
+`cfddd97030575efac9591bde8af01f685f952af4ba9f0c5cf0973b3e17cc1f00`, with the audited version 1 (CONSTRUCTOR_v1_audited.md) and with NOTE.md. Below, "Step" with
+a capital letter is a step of version 2, Section 3'; "audit step" is a number of Section 3 of this report.
+
+**Result.** All five points are closed. The proof of the main case (Theorem 1A) is now **VALID**. The verdicts on Theorem 1 in general (conditional on [BZ, Theorem 2.1])
+and on Theorem 2 stay as they were. One theorem number and some wording should still be corrected, see (a) to (f); this does not touch the proof. The sheet text of
+Section 8 needs no change.
+
+| Point | Status | Reason |
+|---|---|---|
+| 1. Function space on T_Λ (audit step 9) | **CLOSED** | Step 2 (Lemma 4, Corollary 5) proves (P) on all of L²(T_Λ), whose frequencies form Λ* = P_Λ(Z^d). The class of pairs (T_Λ, V_Λ), Λ ⊂ Z^d primitive, is stated, and it is closed under the induction |
+| 2. High frequencies and unique continuation (audit step 10) | **CLOSED** | Step 4 proves the estimate for spectral blocks of −Δ+V_Λ+c_0, and Step 5 passes to all data by [BDL], whose hypotheses hold on T^d and on every T_Λ. An eigenfunction that vanishes on an open set is 0 by the classical theorem of Carleman and Aronszajn for bounded potentials. The number of the theorem in [BDL] is wrong, see (a) |
+| 3. Iterated measures (audit steps 5, 6) | **CLOSED** | Step 3b treats them. The error is at most `2 sup‖Q‖ ‖θ‖_{L²} δ_n`, uniformly in h and in R_1,…,R_k; the commutators of the smooth V_n with the cut-offs are O_n(1/R_j); the invariance under all translations in s is proved. The restriction to R_Γ now comes before n → ∞ |
+| 4. Wrong reference (audit step 7) | **CLOSED** | Proposition 29 is named. It is no longer needed, because the data are localized by a function of −Δ+V_Λ, which commutes with the flow |
+| 5. Credit to [BGSZ, (8.1)] and [BZ, Theorem 1.8] (audit step 2, Section 6) | **CLOSED** | Step 1 derives (P) from (8.1) for d ≥ 3. Section 5 of version 2 says that (8.1) and [BZ, Theorem 1.8] together give Theorem 1A for d ≥ 3 and that neither paper states it. [BGSZ] is called refereed, [BZ] unrefereed |
+
+**Still to be corrected in version 2 (one number and wording; the proof stays as it is)**
+
+- (a) *Number of the theorem in [BDL].* Version 2 cites the journal with "Theorem 3.7". That is the number in arXiv:2306.00536 (versions 1 and 2). In the journal the same theorem is
+  **Theorem 3.8** (p. 12), and Corollary 3.7 there is about the wave equation. The wrong number comes from this report (audit step 10 and fix 3), because I had read only the
+  arXiv version. I have now read the journal version too (open access, HAL hal-04489225): statement, hypotheses and proof are the same. Write "Theorem 3.8 (Theorem 3.7 in
+  arXiv:2306.00536)" in Step 5 and in Sections 5 and 6.
+- (b) *Novelty.* Section 0 says "It is new for d >= 4." Write: "For d >= 4 it is new as far as we know; it also follows from [BGSZ, (8.1)] together with the unrefereed criterion
+  [BZ, Theorem 1.8], see Section 5." NOTE.md has the same phrase.
+- (c) *Form of [AM, Theorem 3].* Add after (3.2): "In the printed Theorem 3 of [AM] (p. 1256), and in (26) (p. 1270), sigma_Gamma acts on the functions with frequencies in Gamma. We use
+  the form of p. 1283, with sigma_Gamma on L^2(T_Gamma); it follows from (22), Proposition 24, Remark 28 and Section 5.4 there." The difference between the two spaces is exactly point 1.
+- (d) *Step 3b.* Take eta_j as the direction of P_{Λ_j}D_s instead of P_{Λ_j}D. Then Q is a multiplier in s whose values are operators in y, and `‖Q‖ ≤ sup‖K‖` is clear. For K with bounded
+  frequencies in y the two choices differ by O(1/R_j).
+- (e) *Quotation.* "We believe that this assumption should not be necessary" is the wording of the arXiv version. The journal (p. 1254) has: "We believe that this assumption is not necessary."
+- (f) "[BZ, last section]" is Appendix A of [BZ]. The sentence in the header that the corrections "have not been re-checked by the referee" is out of date.
+
+**What else changed.** I compared the two versions word by word. Lemmas 1 and 2, Corollary 3, Section 3 and the proof of Theorem 2 are the same as before (one remark was moved, and Lemma 1 names
+its source). The statements of the theorems were reworded as asked in audit steps 23, 29, 30 and 32. New, and outside the five points, is the sentence that C depends only on d, s, ω, T and on
+bounds for `‖V‖_∞` and for the W^{s,1} seminorm of V. It is taken from BLIND.md. It is right, and it also follows from Theorem 1A by compactness: suppose that real V_j are bounded in
+L^∞ ∩ W^{s,1} and that their best constants tend to infinity. A subsequence converges in L¹ to some V of the same class. Then V_j − V → 0 in W^{σ/r,r} for 0 < σ < s and r = (d+2)/2, so by Lemma 2 and
+Duhamel the propagators converge in operator norm, uniformly for 0 ≤ t ≤ T. For large j the constant of V_j is then at most 4 times that of V, a contradiction. So "gives no control of C" in Section 7
+is right only in the sense that there is no explicit bound.
+
+**Sheet text.** Nothing has to be changed. The condition "once fixes 1 to 3 are in the proof" is met, so the text of Section 8 can be used as it stands. I compared it with the sheet as it is since
+11:08 UTC and found no contradiction. (The sheet describes the potentials of [AM] in the words of arXiv v2, the text in the words of the journal; for bounded V this is the same class up to null sets.)
+Optional, after the first sentence: "The constant C can be chosen to depend only on d, s, ω, T and on bounds for ‖V‖_∞ and for the W^{s,1} seminorm of V." If the project later presents the proof of
+BLIND.md instead of Section 3', the sentence "The proof follows Anantharaman and Macià ..." has to be changed, and BLIND.md needs its own audit first.
+
+**Computations.** `audit/check_repairs.py`, output in `audit/check_repairs.txt` (one core, one minute). Λ* = P_Λ(Z^d) for 400 random primitive lattices, d = 2,…,6. Lemma 4 (b) for
+Λ = Z(1,1,0,0)+Z(0,1,2,1), index 11, with a trigonometric potential: the solutions on T⁴ and on T_Λ, computed by two different methods, agree for all 11 classes up to 1.2·10⁻⁹. The ratios in (a) and (c)
+equal c_Λ up to relative errors below 10⁻⁹. The author's `code/check_twist.py`, run again, gives the same output.
+
+**Not checked.** BLIND.md, except Lemmas 5, 6.1 and 6.2, which version 2 names as alternatives in Step 5. These are correct there, if (3.3) of version 2 takes the place of Proposition 4 of BLIND.md in the proof
+of Lemma 6.2. In particular I did not check the set E of finite perimeter for d = 3 (BLIND.md, Part II), which version 2 mentions in Section 4, Remark (2); Theorem 2 does not use it. I did not write out the
+detailed proofs that [AM] omit in their Section 4; version 2 says that it relies on the published statements there.
