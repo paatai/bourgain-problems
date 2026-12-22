@@ -253,3 +253,15 @@ balls of S_{≥ℓ+2} contribute at most Γ_{>ℓ}(y_k) ≤ 1, because β_k ∈ 
   Z. Wang, J. Yu, F. Zhang, X. Zhang, S. Zhao, arXiv:2612.15441 (Theorem B read; unrefereed). Mentioned only.
 - Literature search of 22 December 2026 (see NOTE.md): no paper found that improves (2.13) for some body or derives it from the weak
   type inequality.
+
+## Corrections after the audit (22 December 2026)
+
+Audit (`AUDIT.md`): valid with minor fixes. Blind reconstruction (`BLIND.md`): reconstructed, with better constants (5 and 131) and a different proof. The numbers are those of `AUDIT.md`, Section 7. Where the text above differs, the following holds.
+
+1. Scope. (2.13) holds with Cn for Euclidean balls. For general B an improvement of (2.13) is equivalent to an improvement of C_{1,inf}(B) <= C n log n and stays open. The covering estimate is deduced here from the maximal inequality; it gives no new bound for the maximal operator. Aldaz does not ask "the same thing": he asks for an additional selection process that improves the bounds.
+2. Status: partial progress. The problem stays open.
+3. Credit. Lemma 2 is the dual form of a weak type inequality (N. X. Uy 1979; A. M. Davie and B. Oksendal 1982, Lemma 2; see J. Verdera, arXiv:2109.06690). The way to join the bands in Section 2.3 is known from A. Criado and F. Soria, J. Funct. Anal. 265 (2013) 2553-2583, proof of Theorem 2.1 (localization theorem of A. Naor and T. Tao). Close in technique: arXiv:2612.15441, Lemma 3.56; for p > 1, A. Cordoba and R. Fefferman, Ann. of Math. 102 (1975) 95-100. New: the step to a true subcollection with its own increments I_j, and the equivalence for (2.12) and (2.13).
+4. Whenever the best constant in (2.13) is mentioned, the constant in (2.12) is a fixed number (13 above, 5 in the blind reconstruction).
+5. The sentence of the IHES survey is quoted from the problem sheet.
+6. Corollary 2: Theorem 3 of Stein and Stromberg is written for large n; for each of the remaining n the constant is finite.
+7. The gain is one of order only: with these constants the bound is smaller than that of Stein and Stromberg only for extremely large n.
