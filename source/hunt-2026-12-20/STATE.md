@@ -59,7 +59,7 @@ recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet
 scripts/render_readme.py. Done: P014, P022, P026, P210, P371 (green), P302, P049, P412, P413 (half), P411 (recorded, no disk). Papers P022, P210,
 P026 (12 pages), P371 (9 pages) are committed. Yellow changes only at assembly (coord/assembly_yellow.py).
 
-### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:34 UTC)
+### Workers (model claude-opus-5-6, max effort; updated 22 Dec 09:33 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
 - P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
   passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).

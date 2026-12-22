@@ -3867,6 +3867,11 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p256"></a>
 
 ### P256 Width of regular nodal arcs on T^2 is at most lambda^{-1+eps} (Bourgain-Rudnick Conjecture 1) (AX1-037) -- STATUS: STILL OPEN
+- Update of 22 December 2026: if A. Radomskii, arXiv:2612.26799v1 (Corollary 1.2, the Cilleruelo-Granville conjecture;
+  unrefereed, see P232) is correct, Theorem 2 of Bourgain and Rudnick holds with the exponent 1 in place of 1/2 (their
+  own remark after Theorem 2; the deduction was written out in lit-checks/P256.md). This concerns all arcs outside a
+  negligible part of the nodal set. For every regular arc the best bound is still lambda^{-1/3+eps}; the conjecture
+  stays open.
 - Evidence: Bourgain-Rudnick, Ann. Henri Poincare 12 (2011) 1027-1053, arXiv:1012.3843: w(C) << lambda^{-1/3+eps} for every regular arc (Thm 1, via Jarnik: arcs of length about lambda^{1/3} carry at most 2 lattice points; the authors note this step can be saturated); exponent 1/2 off a lambda^{1-delta} portion of the nodal length (Thm 2; exponent 1 there under Cilleruelo-Granville); exponent 1 on a positive proportion of the nodal length (Thm 3); the conjecture holds for almost all E. No later improvement of the uniform exponent 1/3 found.
 - Searches done: arXiv API abs:nodal AND (abs:width OR abs:thickness) AND (abs:torus OR abs:toral) (only 1012.3843 itself); Semantic Scholar citations of arXiv:1012.3843 (37 citing works; none studies arc width); full-text grep ("width", "1/3", "Bourgain-Rudnick") of the newest related works Xie-Zhang arXiv:2610.37423 (Oct 2026, L^p bounds for toral eigenfunctions), Cherubini-Laaksonen arXiv:2007.12143, Sartori arXiv:1911.06247 (no width result).
 - Most recent source confirming openness: no explicit restatement found; the evidence is that none of the 37 citing works (through Oct 2026) improves Theorem 1.
