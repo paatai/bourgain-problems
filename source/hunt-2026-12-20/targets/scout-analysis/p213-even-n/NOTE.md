@@ -57,6 +57,16 @@ All three are short linear algebra. I propose one sentence for the sheet, not mo
 
 ## 4. What stays open
 
-Even n and det|_V semidefinite, not identically zero, with nontrivial zeros. The sign does not decide: C^{m×m} ⊂ R^{2m×2m} (m ≥ 2) is generated and R·I_n ⊕ Skew_n is not; both satisfy (N) and have det ≥ 0. So Open Problem 4 stays open for even n ≥ 4.
+Even n and det|_V semidefinite, not identically zero, with nontrivial zeros. The sign does not decide: for every even n = 2m ≥ 4 [n ≥ 4 added after the audit], C^{m×m} ⊂ R^{n×n} is generated and R·I_n ⊕ Skew_n is not; both satisfy (N) and have det ≥ 0. So Open Problem 4 stays open for even n ≥ 4.
 
 *Sanity check* (`check_oddrank.py`, output `check_oddrank.txt`; not a part of the proof): V = V_0 + R·M with V_0 a restriction of quaternion or octonion multiplication (so (N) holds) and M random of odd rank, n = 4, 5, 6, 7, all odd ranks < n: the singular elements found span V in all 10 cases.
+
+## 5. After the audit (22 December 2026, 13:00 UTC)
+
+`AUDIT.md` (12:44 UTC, Section 9) read this note once. The seven fixes of its Section 6 are now in `CONSTRUCTOR.md` (Section 3 there). For this note they mean:
+
+1. *Credit, in addition to Section 1.* The paper's remarks on Open Problem 4 are its Section 5, not 6. Theorem A is a corollary of Proposition 5.1 of the paper. The Lemma is Proposition 5.1 of Davidson, Marcoux, Radjavi (2008).
+2. *Section 3, item 1, is too strong.* Theorem A was not stated before for even n ≥ 4, but it follows from Proposition 5.1 of the paper in two lines.
+3. *Section 3, item 3, is too strong.* det|_V = ℓ·g with ker ℓ = Σ_V is Proposition 5.3 of the paper, and the sign of g is `ALT.md`, 6.2. Under (N), what is added is: g is not identically zero on Σ_V, and Σ_V contains matrices of rank n − 1.
+4. *Theorem B.* The auditor found it correct. For even n it is part (b), and by `AUDIT.md`, 3.10, it reaches no space beyond Proposition 5.5 of the notes. For odd n it was not reconstructed blindly, and nobody has examined whether the ranks 1, 3, …, n − 4 give new spaces. So it stays in this note and does not go on the sheet.
+5. *The sentence proposed in Section 3 is withdrawn.* The sheet has the auditor's text (`AUDIT.md`, Section 8).

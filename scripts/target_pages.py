@@ -206,7 +206,7 @@ Let \(V\subseteq\R^{n\times n}\) be a linear subspace and let \(\Sigma_V=\{L\in 
 
 A subspace \(W\) has trivial spectrum if no matrix in \(W\) has a nonzero real eigenvalue. Equivalently, since \(W\) is a cone, no matrix in \(W\) has a nonzero invariant vector. For a general field the same sentence is the definition used by de Seguins Pazzis, with the eigenvalue required to lie in the field.
 
-The attack does not claim a classification in every dimension. It claims the four statements listed below.
+The attack does not claim a classification in every dimension. It claims the statements listed below.
 """,
         "previous": r"""
 No paper was found that answers Open Problem~4 in full. Van Schaftingen, J.\ Eur.\ Math.\ Soc.\ 15 (2013), Proposition~6.2, identifies ``spanned by singular matrices'' with the cancellation condition for the associated first-order operator. The structure of spaces with trivial spectrum is in Quinlan, Linear Algebra Appl.\ 434 (2011), and de Seguins Pazzis, Trans.\ Amer.\ Math.\ Soc.\ 365 (2013). The status note lists a dimension threshold, a classification at the threshold, an odd-dimensional statement, and a complete answer for \(n=2\) as unaudited at the time of that note. The audit of those statements is the progress section.

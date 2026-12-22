@@ -1,7 +1,7 @@
 # P213 — subspaces of R^{n×n} spanned by their singular elements: a remark for even n
 
 Status: small partial result. Audit: VALID WITH MINOR FIXES (`AUDIT.md`, 12:44 UTC). Blind reconstruction: RECONSTRUCTED (`BLIND.md`, 12:33 UTC). Both are AI-generated; no human has checked this text.
-Written 22 December 2026, 12:17 UTC; the corrections of the audit were entered at 12:58 UTC and are listed in Section 3. The question of the sheet stays open.
+Written 22 December 2026, 12:17 UTC; the corrections of the audit were entered between 12:56 and 13:00 UTC and are listed in Section 3. The question of the sheet stays open.
 
 ## 0. The question and the result
 
@@ -46,7 +46,8 @@ sign on {φ < 0}. By continuity det is ≥ 0 on V, or it is ≤ 0 on V. ∎
 
 *Lemma.* Let W be a linear space of bilinear forms on R^r × R^r such that for all nonzero u, v there is w ∈ W with w(u,v) ≠ 0. Then some w ∈ W is nondegenerate.
 
-[Fix 2: this Lemma is Proposition 5.1 of K. R. Davidson, L. W. Marcoux, H. Radjavi, *Transitive spaces of operators*, Integral Equations Operator Theory 61 (2008) 187–210, read in arXiv:0706.2449v1, p. 13: "If L ⊂ M_n is a subspace consisting of singular matrices, then L is not transitive."]
+[Fix 2] The Lemma is known: K. R. Davidson, L. W. Marcoux, H. Radjavi, *Transitive spaces of operators*, Integral Equations Operator Theory 61 (2008), 187–210, Proposition 5.1 (read in arXiv:0706.2449v1, p. 13): "If L ⊂ M_n is a subspace consisting of singular matrices, then L is not
+transitive." (Transitive: for all x ≠ 0 and y there is A ∈ L with Ax = y; for a linear space this is the hypothesis of the Lemma. The scalar field is not named there; the proof, which has the same idea, works over R.)
 
 *Proof.* Let ρ be the largest rank of an element of W and let w_0 have rank ρ. Suppose ρ < r. In suitable bases w_0 has the matrix diag(I_ρ, 0). For w ∈ W with matrix (b_{ij}) and i, j > ρ, the minor of w_0 + tw with the rows 1, …, ρ, i and
 the columns 1, …, ρ, j is t·b_{ij} + O(t²). It is 0 for all t, because w_0 + tw ∈ W has rank ≤ ρ. So b_{ij} = 0 for all w ∈ W; this contradicts the hypothesis. ∎
@@ -65,9 +66,24 @@ c ≠ 0). As det vanishes on H = ker ℓ, det|_V = ℓ·g, and this derivative i
 * Settled for even n: an indefinite determinant is sufficient, and under (N) one singular element of odd corank is sufficient. This is a test that needs one matrix.
 * Not settled: even n and det|_V semidefinite with nontrivial zeros. A special case is the question when a *real* subspace V of C^{m×m} is spanned by the A ∈ V with det_C A = 0 (then det A = |det_C A|²); this is a question on the common real zeros of two real
   forms of degree m, and I do not expect a simple general answer.
-* The remark also shortens the proof of r(n) ≤ max(n#n, n+1) in the project's paper for even n: take V with (N) and dim V = max(n#n, n+1) > n. For fixed ξ ≠ 0 there is M ∈ V, M ≠ 0, Mξ = 0. Take a basis of V that contains M and replace M by a matrix of rank n − 1 close to M. For a small
-  change (N) still holds (it is an open condition on the basis), and by (b) the new space is spanned by its singular elements.
-* The proofs use only elementary linear algebra. I do not know whether (a) or (b) has been stated before; I found it neither on the sheet, nor in the project's paper (Propositions O1–O6; the notes in `source/targets/bb-singular/STATUS.md`, O5, have (b) with the additional
-  hypothesis that det|_V has no real linear factor), nor in one web search (22 December 2026, 12:09 UTC). The sweeps L02 and X2 of this hunt list no paper that answers Open Problem 4.
+* [Fix 3] A remark on r(n) that stood here has been deleted (Section 3, item 3).
+* [Fixes 1, 7] The proofs use only elementary linear algebra. Neither the audit (about 20 web searches, `AUDIT.md`, Section 5) nor I (one web search, 22 December 2026, 12:09 UTC) found (a) or (b) in the literature; an unnoticed earlier statement is possible. Inside the project (b) with
+  corank 1 is Proposition 5.5 of the notes (Section 0). The sweeps L02 and X2 of this hunt list no refereed paper that answers Open Problem 4. The unrefereed record ARR-2026-4JN44STQF39R69XA v1 (L. Eriksson, *The span of the singular matrices in a real matrix space*, 16 December
+  2026) claims in its abstract "a coefficient test for Open Problem 4", that is a finite test for every subspace. It is not evaluated by us; according to `AUDIT.md`, Section 5, it does not state (a) or (b).
 
 *Sanity check* (`check_even.py`, not a part of the proof): 349 random subspaces of R^{4×4} (dimensions 2 to 5) on which det takes both signs; in every case the singular elements found by bisection span V.
+
+## 3. Corrections after the audit (22 December 2026)
+
+The seven fixes of `AUDIT.md`, Section 6, entered between 12:56 and 13:00 UTC. The statements (a), (b), (c), the addition for odd n and all proofs are unchanged. The audited version has sha256 `a83525492337c2b3df18e2675e784b6567e5bd0bf690732d29b8b0b3d39b5cca` (copy: `audit/CONSTRUCTOR.audited.md`).
+
+1. *Credit.* "Known before" (Section 0) was wrong: it named Section 6 of the paper instead of Section 5 and said that for even n ≥ 4 there was only the dimension bound. It now names Propositions 5.1, 5.2(a), (c), 5.3, 5.4, 5.5 of the paper and Proposition 5.5 of the notes, which is (b) for corank 1. The last item of
+   Section 2 is corrected in the same way ("Propositions O1–O6" are labels of `STATUS.md`).
+2. *Size of (a) and (b); the Lemma.* Section 0 now says that (a) is a corollary of Proposition 5.1 of the paper and holds for every real form of even degree. Section 1 credits the Lemma to Davidson, Marcoux and Radjavi, Proposition 5.1.
+3. *Remark on r(n).* Deleted from Section 2. It gave nothing for odd n, had no reason for the existence of V with (N) and dim V = max(n#n, n+1), and for even n it is Lemma 7 of `ALT.md` together with Proposition 5.5 of the notes. It must not replace the proof in the paper.
+4. *Examples.* R·I_n ⊕ Skew_n and C^{m×m} are now stated for even n = 2m ≥ 4 (for n = 2 the determinant is positive definite on R·I_2 ⊕ Skew_2; the blind reconstruction found the same). Both have more than n(n−1)/2 dimensions and were decided before; the complex symmetric matrices are named as an example in the open range.
+5. *Proof of (b).* "The lower right r × r block of B" is the block "in these bases".
+6. *Open range.* "Only for dim V ≤ n(n−1)/2" is added.
+7. *Literature.* The record of 16 December 2026 is named as a claim that is not evaluated by us.
+
+Not covered by the blind reconstruction, and not for the sheet: `AUDIT.md`, 3.10 (equivalence of the three conditions for spaces with (N)), and Theorem B of `NOTE.md` (all n), which the auditor read once and found correct (`AUDIT.md`, Section 9).
