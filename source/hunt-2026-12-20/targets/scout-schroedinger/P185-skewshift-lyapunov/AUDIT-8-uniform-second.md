@@ -5,7 +5,7 @@ Basis: [D] = `audit-bulk/CONSTRUCTOR-4-bulk_frozen.md`, sha256 `799255cb68085375
 Auditor: an AI agent that did not write the text or [D] and did not see the report of the first auditor (folder `audit-uniform/`). No human has checked this report.
 Scripts and outputs: `audit-uniform-2/`. Working log with times: `audit-uniform-2/worklog.md`.
 
-STATUS: in work (Parts A, B final; Parts C, D and Corollary V written, computations being completed).
+STATUS: FINAL for the audited text (22 December 2026, 20:50 UTC).
 
 ## 1. Verdict per part
 
@@ -85,7 +85,7 @@ Compared with the sheet it is new for this project: up to now the sheet has a st
     - *Step 2.* (F2) is an identity. \(\sum_{\mathcal H}|E_m|\le C_*(\frac1T+\sqrt\eta\log\frac1\eta)\). The product \(|Q||Q_mX_m|\) sums to \(\frac{C_*}T\), \(|Q||\mathbb X_m|\) to \(C_*\sqrt\eta\log\frac1\eta\), \(|R_m|\) to \(C_*\sqrt\eta\) (there are at most \(\frac1\eta+1\) blocks). The last one is the place where the third-order bound of Lemma C.1 without \(\log q\) is needed.
     - *Step 3.* The partial sums of the unpaired phases are at most \(\frac1\rho\) (constant frequency) or \(C\eta^{-1/2}\) (difference \(\pm2\eta\), at most 4 integers passed). \(V_m\) decays like \(\frac1{\sqrt\eta\,r(m)}+\sqrt\eta\) in both cases of the far end, \(V_m-V_{m-1}=-U_m\), and \(\sum(|V_m|+|V_{m-1}|)(|d_m|+|U_m|)\le C_*(\frac1T+\sqrt\eta\log\frac1\eta)\). The decay is needed, as the author says.
     - *Step 4.* \(d_m\) depends only on \(m-c'_K\), \(\varrho\), \(s\), \(\eta\). The sums over the intervals \(\mathcal H\) are independent of \(K\) up to \(C_*\sqrt\eta/T\).
-21. **Order of the constants.** \(C_*(M,\rho,s_1,s_2)\), then \(T\), then \(C_{*,T}\), then \(\eta_1(T)\). There is no circle, and \(q\) does not enter. The comparison is with the *same* three model matrices \(\mathcal U_\bullet^T\) as for \(q=1\).
+21. **Order of the constants.** \(C_*(M,\rho,s_1,s_2)\), then \(T\), then \(C_{*,T}\), then \(\eta_1(T)\). There is no circle, and \(q\) does not enter. The comparison is with the *same* three model matrices \(\mathcal U_\bullet^T\) as for \(q=1\). The only new parameter is a constant phase in \(\chi'\) (F9), and the proof allows every value of it.
 
 ### 4.4 Theorem U
 
@@ -135,3 +135,94 @@ Compared with the sheet it is new for this project: up to now the sheet has a st
 | Size of the excluded set for large \(q\) | at most \(4\pi\rho+4c_0^2\) for every \(q\) |
 | Absolutely continuous spectrum | right for each \(\lambda\) (F5) |
 
+## 5. Computations (own scripts, one core, floating point unless stated; they are tests, not a proof)
+
+**Part A.**
+- `u1_weyl_sup.py`, `u1b_growth.py`, `u1c_single.py`: *global* suprema (all intervals \(I\), all \(x,y,\beta,\beta'\); by FFT, up to a grid factor of at most 1.09 per variable) of the sums in (A.3) and (A.4) for \(\eta=\frac1{64}\).
+  - Single sums (`u1c_single.py`), all dyadic \(N\le q\) and \(N=q\), \(q\) up to 669297: \(|\sum|/(\sqrt N\Lambda(N))\le2.36\) for 17 fractions of the class (golden, all digits 2, all digits 14, the extreme sequences \([k^2,\dots,9,4,1]\) and \([126,56,14]\), alternating digits 1 and 14). The values at \(N=q\) become constant (golden: 2.19, 2.29, 2.35, 2.34, 2.36 for \(q=233\) to \(514229\)). For \(p=1\), outside of the class, the maximum is at \(N\approx\sqrt q\) and grows: 1.95 for \(q=10007\), 2.96 for \(q=100003\).
+  - Iterated sums at \(N=q\), golden fractions with \(q=13,34,89,233,610,1597,4181,10946\): \(1.94,2.42,2.75,2.94,3.08,3.18,3.21,3.25\) for opposite signs, and \(2.03\) to \(2.77\) for equal signs. The increase per unit of \(\log q\) goes from 0.50 to 0.04. So there is no \(\log q\), in agreement with (A.4). For \(p=1\) (outside of the class) the increase per unit of \(\log q\) stays at 0.14.
+- `u5_counting.py`: Fact 1.1, Lemma 1.2 and Lemma 1.3 by brute force. Largest value of (count)/\((\mathsf a(L)L\Delta)\) in 4000 random cases, supremum over \(\gamma\): 2.0 for \(L<q\), 9.0 for \(L\ge q\).
+
+**Parts B and C.**
+- `u7_block.py`: one block, \(4q\) values of \(x\) (full grid), \(\eta=10^{-3}\), \(s=2.5\), \(\tau=0,1\), 10 fractions with \(12\le q\le2584\): \(|X|/\delta\le5.2\), \(|\mathbb X|/\delta^2\le8.9\), \(|P-1-X-\mathbb X|/\delta^3\le12.9\), and \(|P_J-1|/\delta\le5.5\) for all initial pieces \(J\). No growth with \(q\).
+- `u6_identities.py`: (C.6) in 300 random cases, relative deviation at most \(2\cdot10^{-12}\). Lemma C.3 with exact rational phases, \(q\) up to 785, \(\eta\approx10^{-3},10^{-5}\): deviation at most \(2.6\eta\); (C.4) exact; \(\chi'=-2\pi rh/q-2\pi\varrho^2/\eta\) up to \(2\cdot10^{-13}\) for all tested \(K,x,y\). Lemma C.5, \(q\) up to 6765: at most 0.16 times the stated error with constant 1.
+- `u2_cell.c`: exact product of the \(\frac q\eta\) matrices of one cell against the model with six waves of constant amplitude (\(s=2.5\), \(\tau=0.4\), \(\rho=0.2\)). (Relative error)\(/\sqrt\eta\), median over random \((x,y,K,\kappa)\), for \(\eta\) between \(10^{-2}\) and \(10^{-5}\): between 3.5 and 6.6 for all 20 fractions with \(3\le q\le98924\), also for \(p=1\) and \(p=\frac{q-1}2\). No trend in \(q\).
+
+**Theorem U and Lemma 5.2.** (`u3_lyap.c`: direct iteration, exact phases mod \(2^{64}\), Sturm count.)
+- `u3_eta1e-3.txt`: 10 fractions, \(q=1\) to \(1009\), \(\eta=1.05\cdot10^{-3}\), \(\varrho=0.1,0.25,0.4\): \(L/L_*\) between 0.88 and 1.12 for \(s=2.5\), between 0.91 and 1.15 for \(s=5\); \((N_\lambda-N_0)\frac q\eta\) between \(-0.21\) and \(0.15\). No trend in \(q\).
+- `u4_scan.py`: search for bad fractions, 100 random \(p/q\in\mathcal C_{14}\) per line up to \(q=499\), \(\eta\approx10^{-3}\), \(\rho=0.1\). For \(s=2.5\) and \(s=5\) the spread of \(L/L_*\) is about the same for all ranges of \(q\) (extreme values 0.75 and 1.25). For \(s=10\) there are values down to 0.25; the largest deviations are at \(\varrho\) near \(\frac\rho2=0.05\).
+- `u10_eta_to_0.py`: these bad cases followed for \(\eta\to0\) at \(s=10\). At \(\eta=10^{-5}\) all 8 cases (\(q=1\) to \(987\)) have \(|L/L_*-1|\le0.013\) and \(|N_\lambda-N_0|\frac q\eta\le0.42\) (statistical error of \(L/L_*\) up to 0.005). So they are effects of finite \(\eta\): \(\varrho/\sqrt\eta\approx2\), the three resonances overlap.
+- `u12_collapse.py`: the same overlapping regime for 200 random fractions per line. At fixed \((s,\eta,\varrho)\) the values depend on \(c=\frac{rh}q\) mod 1 (\(pr\equiv h\)). A curve in \(c\) fitted to \(q\le40\) describes the data for \(q\in[100,300]\) and \(q\in[500,1000]\) as well as for \(q\le40\) (rms residuals at \(\eta=1.03\cdot10^{-3}\): 0.076 and 0.063, against 0.060; the values range from 0.21 to 0.87). So also the large finite-\(\eta\) effects do not grow with \(q\). At \(\eta=10^{-4}\) all values are between 0.94 and 1.15, with rms residuals 0.012, 0.017, 0.013 for the three ranges of \(q\).
+- `u8_matched.py`: 16 random fractions, \(5\le q\le58\), \(\eta=10^{-5}\), \(s=5\), each compared with a partner with \(q=1\) that has the same model parameters: rms difference of \(L/L_*\) 0.008 (statistical error 0.004) at a spread of 0.031, correlation 0.98; for \((N_\lambda-N_0)\frac q\eta\) correlation 0.94.
+
+**Corollary V.** `u9_random_alpha.py`: random \(\alpha\), first convergent in \(\mathcal C_{14}\) with \(5\le q_k\le300\) and \(a_{k+1}\ge3\cdot10^4\) (12 frequencies), random energies. \(L/L_*\) between 0.86 and 1.07 for \(A=6\), 0.980 and 1.018 for \(A=12\), 0.956 and 1.019 for \(A=24\). With \(a_{k+1}\ge10^3\) only (16 frequencies): 0.86 to 1.08, 0.97 to 1.20, 0.74 to 1.27; here \(\eta\) is not small enough for \(A=24\).
+
+I could not break the statement for any \(p/q\), inside or outside of the class.
+
+## 6. Does Corollary V contradict anything known?
+
+No.
+
+1. **Rational \(\alpha\) and vanishing exponent.** R. Han and W. Schlag (arXiv:2309.03423, Theorem 1.7, read): for \(\alpha=P/Q\), \(Q\ge3\), the exponent is 0 on the spectrum for \(0<|\lambda|<\lambda_0(P/Q)\). Theorem U at \(\alpha=P/Q\ne\frac pq\) needs \(\lambda\ge A_0\sqrt{q|\alpha-p/q|}\ge A_0Q^{-1/2}\). So the two statements are about different couplings (as in [D], Section 7).
+2. **Fixed \(\lambda\), \(\alpha\to p/q\).** The exponent is upper semicontinuous, so for a fixed \(\lambda<\lambda_0(p/q)\) it tends to 0 at every energy of the spectrum for \(p/q\). In Theorem U \(|\alpha-\frac pq|=\frac{\lambda^2}{A^2q}\) with \(A\le A_1\), so for fixed \(\lambda\) the frequency does not tend to \(p/q\).
+3. **Almost Mathieu, \(\alpha=0\).** Excluded: \(\alpha\ne\frac pq\) is assumed, and \(\lambda\to0\) with \(\alpha\) for \(q=1\).
+4. **\(E=0\).** It is known in this project that at \(E=0\) no lower bound of the form \(F(\lambda)\) holds for all irrational \(\alpha\), and \(L\to0\) as \(\alpha\to0\). \(E=0\) belongs to \(\kappa=\frac\pi2\), \(\frac{2q\kappa}\pi=q\), so it is in \(\mathcal X^{(k)}\) for every \(k\).
+5. **Bounded partial quotients** (golden mean): nothing is claimed.
+
+## 7. Literature
+
+Short search on the web on 22 December 2026 (five searches), and the sources on the sheet P185. I found no earlier theorem that gives a positive exponent for almost every frequency at arbitrarily small couplings for this operator.
+
+- J. Bourgain, LNM 1745 (2000), 37-66 (as quoted in H. Krüger, arXiv:0905.1791, Theorem 2.6): for each small \(\lambda\) there are frequencies \(\alpha(\lambda)\) from a set of positive measure, and the measure of the energies with \(L=0\) tends to 0. Here \(\alpha(\lambda)\to0\). For a *fixed* \(\alpha\) it gives nothing as \(\lambda\to0\). The same holds for Krüger's preprint of 2010 (\(0<\alpha<\alpha_0(\lambda)\)).
+- H. Krüger, DCDS Supplement 2011, 874-880: frequencies tending to \(2a/p\), \(\lambda\) small depending on \(p\), outside of a small set of energies. This is the nearest result to Theorem U; it is not uniform in \(p\).
+- H. Krüger, arXiv:0905.1791: skew-shift on \(\mathbb T^K\), \(\lambda\ge CK^{-1/2+\varepsilon}\).
+- R. Han, M. Lemm, W. Schlag, arXiv:1807.00233: second order perturbation theory at \(E=0\); they expect \(L\sim C\lambda^2\). At \(E=0\) Corollary V says nothing.
+- C. Wang, Commun. Math. Res. (2026): every coupling, energies near the top of the spectrum, a set of frequencies of positive measure.
+- C. Wang, Y. Peng, D. Piao, arXiv:2606.23316: large coupling only. Y. Shi, L. Wen, arXiv:2611.18320: the potential \(\tan\pi(\theta+n^2\alpha)\).
+
+The value \(L_*\) is the Figotin-Pastur value; it is not new.
+
+## 8. Required and recommended fixes
+
+Required (all small):
+- **F1 (Lemma 1.2).** Replace "\(\le\frac1{16q}\le\frac\Delta2\)" by "\(\le\frac1{16q}\le\frac9{16}\Delta\)", "\(\|hp/q+\gamma\|\le\frac32\Delta\)" by "\(\le2\Delta\)", and \(6q_i\Delta+1\), \(6q_i+L\), \(6+\frac L{q_i}\) by \(8q_i\Delta+1\), \(8q_i+L\), \(8+\frac L{q_i}\).
+- **F2 (use of \(\mathsf a\)).** \(\mathsf a(L)\) is defined for integers and is not monotone, but it is used as \(\mathsf a(2D)\), \(\mathsf a(2D_l)\), \(\mathsf a(L_i)\) with real \(D\) and with \(L\) known only up to a factor. State Propositions A.2 to A.4 with the decreasing function \(\bar{\mathsf a}(L)=6M\Lambda(L)^2\) of Lemma 1.3 instead. Nothing else changes.
+- **F3 (bumps in two variables).** "size \(16B^2\)" in one variable, "size \(256B^2\)" in two variables.
+- **F4 (Section 5.1, "use only the following").** Add three facts that do not depend on \(q,\varepsilon\): the convexity of \(\mathcal L(\tau)\) and \(\mathcal L(0)=L(E)\) (2.2 of [D]); \(|a_T|^2-|b_T|^2=1\) (Lemma 2 of [D]); the change of variables of 2.3 of [D] is bounded with bounded inverse.
+- **F5 (Corollary V, last sentence of the first part).** "For every \(\lambda\in J_k\) and almost every \((x,y)\) (the null set may depend on \(\lambda\)), \(H\) has no absolutely continuous spectrum in \([-2,2]\setminus\mathcal X^{(k)}\)."
+- **F6 (Lemma 5.3).** Assume \(c_0\le\frac12\) (then \(\sin\kappa_1\ge c_0\), so Lemma 5.2 applies at \(\kappa_1\)). In Corollary V \(c_0=\frac\mu4\).
+
+Recommended:
+- **F7 (Lemma C.1).** "with a constant \(C_3\ge1\) that is at least as large as both constants".
+- **F8 (Section 4, standing assumptions).** \(C_*\) and \(C_{*,T}\) depend also on \(s_2\) in Lemma C.6; say it once at the beginning.
+- **F9 (Section 0, item 3, and E.6).** The structure of the block cocycle is that of the case \(q=1\) with one more constant phase, \(-2\pi c\) in \(\chi'\), \(c=\frac{rh}q\) mod 1; for \(q=1\), \(c=0\). The proof covers every \(c\), because [D] allows every real \(\chi'\). But the last sentence of E.6 ("also the corrections at finite \(\eta\) do not depend visibly on \(q\)") is too strong: at finite \(\eta\) they depend on \(c\). Example (`u11_overlap.py`), \(s=10\), \(\varrho=0.064\), \(\eta=1.03\cdot10^{-3}\): \(L/L_*=0.33\) for \(\frac38\) (\(c=\frac12\)), but \(0.84\) for \(q=1\) with the same \(s,\eta\) and \(\chi'\) (and \(\varrho=0.068\)). Better: "the corrections at finite \(\eta\) do not grow with \(q\)".
+
+## 9. Public sentence that I accept
+
+"For the skew-shift Schrödinger operator with potential \(\lambda\cos(2\pi(y+nx+\frac{n(n-1)}2\alpha))\), for almost every frequency \(\alpha\) and every \(\mu\in(0,\frac12)\) there are arbitrarily small couplings \(\lambda\) (whole intervals \([\lambda_k,\lambda_k/\mu]\) with \(\lambda_k\to0\), whose union has positive lower logarithmic density at 0) for which the Lyapunov exponent is positive and lies between \((1-\mu)\) and \((1+\mu)\) times \(\frac{\lambda^2}{4(4-E^2)}\) at all energies \(E\in[-2,2]\) outside of a finite union of intervals of total length at most \(\mu\). The remaining energies in \([-2,2]\) carry at least the part \(1-\mu\) of the density of states, and for each of these couplings and almost every \((x,y)\) there is no absolutely continuous spectrum there."
+
+It must be accompanied by: "Proof written and checked by AI agents; no human has checked it. It does not cover all small couplings. The excluded intervals depend on \(k\) and always contain neighbourhoods of \(0\) and \(\pm2\). Nothing is proved on localization. The question P185 stays open."
+
+Short form (README, status file): "for almost every frequency there are arbitrarily small couplings (not all) for which the Lyapunov exponent is positive, and close to \(\lambda^2/(4(4-E^2))\), at all energies in \([-2,2]\) outside of a finite union of intervals of small total length (partial progress; audited by AI agents, not by a human)".
+
+`SHEET-TEXT.md`, Section 5, second item, forbids "for almost every frequency" for energies inside \((-2,2)\) at arbitrarily small couplings. If the coordinator accepts Corollary V, this item can be changed, but only with the words "there are arbitrarily small couplings" and with the excluded intervals.
+
+## 10. Sentences that must not be used
+
+- "P185 (or Bourgain's question, or the conjecture) is solved." "The Lyapunov exponent is positive at small coupling for almost every frequency" without "there are arbitrarily small couplings".
+- "For all small \(\lambda\)", "as \(\lambda\to0\)", "\(L\sim\lambda^2/(4(4-E^2))\) as \(\lambda\to0\)".
+- "For every irrational (or every Diophantine) frequency", "for the golden mean".
+- "At all energies", "on the whole spectrum", "in \((-2,2)\)" without the excluded intervals. "At \(E=0\)" or "near \(E=\pm2\)" for this result.
+- "Localization", "pure point spectrum", "no absolutely continuous spectrum" without "at these energies" and "for each of these couplings and almost every \((x,y)\)".
+- "The first result for small coupling", "a new formula". Allowed: "we found no earlier theorem of this kind for almost every frequency (short search)".
+- Any number for \(\eta_0\), or "the theorem holds for \(q^2|\alpha-p/q|\le10^{-5}\)". "The computations confirm (or verify) the theorem."
+- "Positivity at most energies" as the new point (known for small \(\alpha\) depending on \(\lambda\)); the new points are "almost every fixed \(\alpha\)" and "all energies outside of explicit intervals".
+- "Checked independently by a human", "refereed".
+
+## 11. Limits of this audit
+
+I am an AI agent. The verdict is relative to [D], which I read three times for its use of \(q\) and \(\varepsilon\), but did not audit again from the beginning. The textbook facts named in the text (Poisson summation, ergodicity of the Gauss map, Birkhoff, Lévy, Sturm, Ishii-Pastur) were not proved again; their hypotheses are satisfied. The computations are in floating point. The literature search was short. I did not reconstruct the proof blindly from the statement.
+
+## 12. Verdict
+
+**VALID WITH MINOR FIXES** (F1 to F6), relative to [D]: Section 1 and Part A valid with minor fixes; Part B valid; Part C valid; Theorem U, Lemmas 5.1 to 5.3 and Corollary V valid with minor fixes. No fix changes a main statement. P185 stays open.

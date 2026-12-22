@@ -14,7 +14,7 @@ The audited text is `audit-bulk/CONSTRUCTOR-4-bulk_frozen.md` (sha256 `799255cb6
 
 At 19:40 the writer added the other parts of the paper in `paper-bulk/build/`. I read the parts that state or use the new theorem: `part0.tex` (abstract), `part1.tex`, `part2.tex`, `part6.tex`, `part9_template.tex`, `prov_sharp1.txt`. Copies are in `audit-explicit/sharper/build_frozen/`, hashes in `audit-explicit/sharper/hashes_build.txt`. The files `part4_build.tex` and `part5_build.tex` differed from the audited files only in one line break and three headings (compared with `diff`).
 
-**State of this report: final.** The first verdict (Sections 1 to 7) was sent at 20:02. After that the writer put the fixes into the text and built the complete paper. **Section 8 is the final verdict on the complete paper**, with the answers to the four questions of the coordinator and to his four extra places. In Section 9 I checked the printed proofs of Theorem `thm:mean` and Corollary `cor:dos`. The verdict did not change.
+**State of this report: final.** The first verdict (Sections 1 to 7) was sent at 20:02. After that the writer put the fixes into the text and built the complete paper. **Section 8 is the final verdict on the complete paper**, with the answers to the four questions of the coordinator and to his four extra places. The texts for the writer are F9 in Section 8.7 and the text for line 806 in Section 8.8. In Section 9 I checked the printed proofs of Theorem `thm:mean` and Corollary `cor:dos`. The verdict did not change.
 
 ## 1. Verdict: VALID WITH MINOR FIXES
 
@@ -29,7 +29,7 @@ I derived every step of `part5.tex` again by hand. I found no gap and no wrong c
 (State of the final verdict.)
 
 1. **\(\varepsilon_0\) is not computed, and it is extremely small, even smaller than in Theorem D′.** The matrix of one cell has a norm of about \(e^{s^2/4}\), and the proof needs it with the absolute error \(\frac1{100}e^{-s_1^2/16}\), where \(s_1=A_1/(2\sin\frac{\pi\rho}{2q})\). All computations are far away from this range of \(\varepsilon\). They are not tests of the theorem. In Table 1 some deviations for \(A=70\) are even larger than the bound of the theorem, because \(\varepsilon=10^{-8}\) is not small enough. The text has to say this (fix F8).
-2. **Status.** Sections 4 and 5 of the paper were written by one AI agent and checked by one other AI agent (me). There is no independent reconstruction and no human check. The proof that the power \(A^{-5/2}\) is optimal is my own argument, so I am not an independent referee of it; the writer has checked it. I am also the agent that audited Theorem 3 and Theorem D′. The Provenance says all this.
+2. **Status.** Sections 4 and 5 of the paper were written by one AI agent and checked by one other AI agent (me). There is no independent reconstruction and no human check. The proof that the power \(A^{-5/2}\) is optimal is my own argument, so I am not an independent referee of it; the writer has checked it. I am also the agent that audited Theorem 3 and Theorem D′. The Provenance of the paper says this, as far as it concerns the paper.
 3. **Table 1 of the paper (computations, not part of the proofs).** One entry (\(\frac01\), \(A=70\), \(E=1.414\)) comes from an orbit that is not typical. It is \(613.06\), and the right value is about \(612.4\) (F10). One last digit is wrong (F9).
 
 (At the time of the first verdict the second issue was Remark `rem:next`: one sentence referred to the wrong bounds, and its last sentence was not proved. Fix F1 has repaired this.)
@@ -269,28 +269,176 @@ They were checked in a further hostile audit by another AI agent, which found th
 
 The same holds for `prov_fallback1.txt`, if the fallback is used.
 
-## 8. The build files after the first verdict (state of 20:06)
+## 8. The complete paper: final verdict
 
-The writer has put the fixes into `paper-bulk/build/` (20:02 and 20:06). I compared every file with my earlier copies by `diff`. Copies of the new state: `build_frozen_2006/`; hashes: `hashes_build_2006.txt` (`part5_build.tex` is `d88205b1845ba0fdd508602cdbdf259e5537f3aba34948b71d5042e4b807f3fe`). The audited files `part3.tex`, `part4.tex`, `part5.tex` are unchanged.
+| Version | sha256 of the tex file | Frozen copy in `audit-explicit/sharper/` |
+|---|---|---|
+| Version 1 (20:05, 21 pages) | `35a9d917746b3572d89ea3119724311820954d0c8d299be32b4d8d418da59028` | `paper_35a9/` |
+| **Version 2 (20:22, 21 pages). This is the version that counts** | `e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423` | `paper_e64c/` |
 
-| Change | Result |
-|---|---|
-| F2, F3, F4, F5 and the first part of F1 | as proposed, right |
-| `part2.tex`: \(\lvert f\rvert\ge0.49\,s\,h_0^2\) on one of the three lines | right, because \(\delta_0=\frac12s'h_0^2\) and \(s'\ge s-\varpi\) |
-| (`eq:sumphase`) is now stated modulo \(2\pi\) (`part3_build.tex`; one sentence in `part5_build.tex`) | right. The old text was not exact, because the numbers \(b_j\) are defined only modulo \(2\pi\). **I had overlooked this.** It has no consequence: the sum \(z_K^++z_K^-\) enters only as \(e^{i(z_K^++z_K^-)}\), in \(\kappa_1\). The means over \(y\) contain \(z_K^++z_{K+1}^-\), and there only the form \(4\pi y+2ih+c'\) is used |
-| new, shorter abstract | right; all theorems that it states are proved in the paper (I did not check its statements on the literature) |
-| second part of F1: the writer took the long form, with a proof, and the introduction now says "The power \(A^{-5/2}\) is optimal" | right, see below |
+(Between them the folder contained for one minute the state `a92ca098…`. It is version 2 without F6 and F7; copy `paper_a92c/`.)
 
-**The proof of optimality.** The argument is mine (F1, long form), with two sentences added by the writer. So I am not an independent referee of it. I went through the printed text again.
+**Verdict for version 2: VALID WITH MINOR FIXES.** Theorem 1, Corollary 2, Remark 10 and their proofs are right. Three small fixes remain: F8, F9 and F10 (Sections 8.7 and 8.8). All of them are in Section 8 of the paper (floating point computations), which is not part of the proofs. I also agree with those points of the other reader that touch my part (Section 8.8), for example with R1 in the abstract. No formula, no constant of a theorem and no step of a proof has to be changed. The verdict for version 1 is the same, with F6 and F7 in addition.
 
-1. If one integrates the series against \(\cos\beta\), only \(k=1\) remains, and \(\int_0^{2\pi}|\cos\beta|\,d\beta=4\). So the maximum over \(\beta\) of the modulus of the series is at least \(\frac\pi4|J_2(2s)|\), and \(J_2(2s)=(\pi s)^{-1/2}\bigl(\cos(2s-\frac{5\pi}4)+O(\frac1s)\bigr)\). Right.
-2. From Lemmas `lem:cell` and `lem:LZ`: \(\kappa_1=-\frac{\bar b_T^2}{|a_T|^2}\,e^{-2i(\chi_2+\chi_3)+i\chi'}\). So \(\beta\equiv2\phi_0+\pi+2\arg b_T+2(\chi_2+\chi_3)-\chi'\) modulo \(2\pi\). For fixed \(A,\kappa,T\) the numbers \(\phi_0\) and \(\arg b_T\) do not depend on \(\varepsilon\). With \(u=\bar u_n\) the number \(\chi_2=\chi_3\) is \(-\frac{s^2}8\int(\cot\pi(\varrho-u)+\cot\pi(\varrho+u))\,du\) over \([-\varrho+qT\sqrt\varepsilon,-qT\sqrt\varepsilon]\). It is continuous in \(\varepsilon\) and \(O(\log\frac1\varepsilon)\). Right.
-3. \(\chi'\equiv-\frac{2\pi r\mathsf k}q-\frac{2\pi\varrho^2}{q^2\varepsilon}\), because \(\frac\ell q=\frac1{q^2\varepsilon}\). Right. So \(\beta\) tends to \(+\infty\) continuously for \(\varepsilon\to0\), and takes every value modulo \(2\pi\).
-4. Conclusion. Fix \(\frac pq\) and \(\kappa\). Take a large \(A\) with \(|\cos(2s-\frac{5\pi}4)|\ge\frac12\). Then choose \(\delta'\) in (`eq:next`) as a small multiple of \(s^{-1/2}\), then \(T\), then \(\varepsilon\) arbitrarily small such that the series has its maximal modulus at \(\beta(\varepsilon)\). This gives \(|\frac L{L_*}-1|\ge cs^{-5/2}\) with an absolute \(c>0\). Right.
+Line numbers are those of version 2. Numbers and labels: Lemma 4 `lem:convex`, 5 `lem:cell`, 6 `lem:LZ`, 7 `lem:heights`, 8 `lem:bessel`, 9 `lem:growth`, Remark 10 `rem:next`, Theorem 3 `thm:mean`, Corollary 16 `cor:dos`; (2.10) `eq:sumphase`, (4.1) `eq:choiceT`, (4.2) `eq:choiceeps`, (4.6) `eq:modf`, (5.1) `eq:one`, (5.2) `eq:conv`, (5.3) `eq:final`, (5.4) `eq:next`.
 
-The computations agree: the maximum over \(\beta\) of the series times \(\sqrt s\) is at least \(.287\) for all \(s\in[15,60]\) (`y3_bessel.txt`), and Section 6 shows the oscillation on the original operator.
+### 8.1 Question 1: Sections 1.4, 4 and 5 against the audited text; fixes F1 to F5
 
-**F6 (recommended). `part5_build.tex`, last sentence of the remark.** It should say what "optimal" means, because \(T\) and \(\varepsilon_0\) depend on \(\delta'\).
+I compared the whole paper with the three audited files by a script (`y12_compare_35a9_audited.txt`, `y12_compare_e64c_audited.txt`). These are *all* differences:
+
+| Place in the paper | Difference to the audited file | Result |
+|---|---|---|
+| Section 2, (2.10) | "\(=\)" is now "\(\equiv\) modulo \(2\pi\)" | right, see 8.3 |
+| Section 3, proof of Lemma 5 | one long display is printed in two lines | same content |
+| Section 4, three headings | shorter | same content |
+| Section 4, sentence before (4.3) | "modulo \(2\pi\)" added | right |
+| Remark 10, first part | fix F1, first part | right |
+| Remark 10, second part | fix F1, long form, and in version 2 also F6 | right, see 8.2 |
+
+So the step tables in Sections 3 to 5 of this report hold for the paper. I have read the other parts of version 1 as well (they are the build files of 20:06).
+
+Section 1.4 (lines 125 to 134): I read it sentence by sentence. It agrees with the proof. \(|f|\ge0.49\,s\,h_0^2\) is right, because Lemma 7 gives \(\frac12s'h_0^2\) and \(s'\ge s-\varpi\). One cosmetic point, no fix needed: "the inverse \(e^{-s^2/4}\) of the squared norm" is right only up to a bounded factor (the squared norm is about \(4e^{s^2/4}\)).
+
+F1 to F5 are in the text, and they are right: F1 in lines 557 to 565, F2 and F3 in lines 128 to 132, F4 in line 806, F5 in line 826.
+
+### 8.2 Question 2: the power \(A^{-5/2}\) is optimal (end of Remark 10)
+
+The argument is mine (F1, long form). So I am not an independent referee of it. The line-by-line check of the writer (`CHANGES.md`, Section 3) is the only independent check. I read the printed text as if it were by somebody else and derived every step again. **It is right.**
+
+**Is \(\beta\) a continuous function of \(\varepsilon\) on a whole interval?** Yes, on \(0<\varepsilon<\varepsilon_1=(\frac\varrho{2qT})^2\), where the three windows are disjoint. Fix \(\frac pq,\kappa,A,T\). Then \(\mathsf k,\varrho,r,s\) are fixed too. Lemmas 5 and 6 give, with all signs,
+\[
+\kappa_1=-\frac{\bar b_T^2}{|a_T|^2}\,e^{-2i(\chi_2+\chi_3)+i\chi'},\qquad
+\beta\equiv2\phi_0+\pi+2\arg b_T+2(\chi_2+\chi_3)-\chi'\pmod{2\pi}.
+\]
+
+- \(\phi_0=\arg F_T\) and \(b_T\) do not depend on \(\varepsilon\), and \(b_T\ne0\), because \(|b_T|^2=|a_T|^2-1>0\).
+- \(\chi_2=\chi_3=-\frac{s^2}8\int_{qT\sqrt\varepsilon}^{\varrho-qT\sqrt\varepsilon}\bigl(\cot\pi(\varrho-u)+\cot\pi(\varrho+u)\bigr)du\). The integrand does not contain \(\varepsilon\), and the limits are continuous in \(\varepsilon\). It is essential that Lemma 5 takes the integral here and not the sum of the \(d_n\). The sum would jump when \(\varepsilon\) changes. The proof of Lemma 5 and Remark 10 say this correctly ("differs … from an integral", "are integrals of (3.3)").
+- \(\chi'=-\frac{2\pi r\mathsf k}q-\frac{2\pi\varrho^2}{q^2\varepsilon}\) is an admissible choice by (2.6) and (2.9). The phases \(b_j\) of the Gauss sums do not depend on \(\varepsilon\).
+
+**Does the main term run through all values?** Yes. \(\frac{2\pi\varrho^2}{q^2\varepsilon}\) is continuous and decreasing in \(\varepsilon\), and it tends to \(+\infty\) for \(\varepsilon\to0\), because \(\varrho\ge\frac\rho2>0\). The other terms are \(O(\log\frac1\varepsilon)\) with a constant that depends on \(q,\rho,s,T\). So \(\beta\to+\infty\). By the intermediate value theorem \(\beta\) takes every value modulo \(2\pi\) in every interval \((0,\varepsilon')\).
+
+**Are the error terms in (5.4) uniform there?** Yes. For given \(\delta'\) one first makes \(\varpi\) smaller and then chooses \(T\). Both depend only on \(q,\rho,A_1,\delta'\), and (4.1) does not contain \(\varepsilon\). Then \(\varepsilon_0\) is chosen. After that, (4.2), Lemmas 7 to 9, (5.1) and (5.2) hold for *all* \(0<\varepsilon\le\varepsilon_0\), with bounds that contain neither \(\varepsilon\) nor \(\beta\). The height \(h\) may jump between its three values when \(\varepsilon\) changes. This is harmless, because the error \(C(sh_0+\varpi^{1/2})\) is allowed for each of them. I also derived this error again: \(|\Delta S|\le\varpi+5sh_0^2\), and \(N\approx|\Delta S|^{-1}\) gives \(C|\Delta S|^{1/2}\).
+
+**The other steps.**
+
+- The series converges absolutely, so its integral against \(\cos\beta\) over \([0,2\pi]\) is \(\pi J_2(2s)\). Since \(\int_0^{2\pi}|\cos\beta|\,d\beta=4\), its largest modulus is at least \(\frac\pi4|J_2(2s)|\), and \(J_2(2s)=(\pi s)^{-1/2}\bigl(\cos(2s-\frac{5\pi}4)+O(\frac1s)\bigr)\).
+- Order of the choices: \(\frac pq\) and \(\kappa\); a large \(A\) with \(|\cos(2s-\frac{5\pi}4)|\ge\frac12\); \(\delta'=c's^{-1/2}\); \(T\); then arbitrarily small \(\varepsilon\) with the best \(\beta\). Result: \(|\frac L{L_*}-1|\ge cs^{-5/2}\) with an absolute \(c>0\). In version 2 the text says this (F6).
+- Numbers (`y10_optimal.txt`), for \(s\) in a grid on \([15,400)\): the maximum over \(\beta\) of the modulus of the series, times \(\sqrt s\), is between \(.29\) and \(1.05\) (truncation error at most \(.06\)). The lower bound \(\frac\pi4\sqrt s\,|J_2(2s)|\) is at least \(.20\) where \(|\cos(2s-\frac{5\pi}4)|\ge\frac12\).
+- Section 6 shows the oscillation on the original operator.
+
+(Not needed, only a remark: the condition on \(\cos(2s-\frac{5\pi}4)\) can be removed. With \(\cos2\beta\) in place of \(\cos\beta\) one gets the lower bound \(\frac\pi8|J_4(4s)|\). Where \(\cos(2s-\frac{5\pi}4)=0\) we have \(|\cos(4s-\frac{9\pi}4)|=2^{-1/2}\). So \(J_2(2s)\) and \(J_4(4s)\) are not both small, and the statement holds for every large \(A\).)
+
+### 8.3 Question 3: (2.10) holds modulo \(2\pi\)
+
+The correction of the writer is right. I had overlooked this point. The numbers \(b_j\) are phases, so they are fixed only modulo \(2\pi\), and (2.6) is a congruence. I looked for every place where (2.10) or \(\chi'\) is used:
+
+| Lines | Use | Is "modulo \(2\pi\)" enough? |
+|---|---|---|
+| 403, 412 | \(e^{i(z_K^++z_K^-)}=e^{2iz_K}e^{i\chi'}\), this gives \(\kappa_1=\frac{b_2b_3}{a_1a_3}e^{i\chi'}\) | yes, it is an exponential |
+| 565 | formula for \(\chi'\) in Remark 10, "modulo \(2\pi\)" | yes |
+
+After this, \(\chi'\) enters only through \(\beta=2\phi_0-\arg\kappa_1\). And \(\beta\) enters only in \(\cos^2\frac\theta2\) (4.6), in the distance to \(\pi+2\pi\mathbb Z\) (4.7) and in \(\cos(k\beta)\) with integers \(k\) (4.8), (5.4). All of these are periodic.
+
+The means over \(y\) in the proof of Lemma 9 need \(z_K=2\pi y+ih+c\) and \(z_K^++z_{K+1}^-=4\pi y+2ih+c'\). These are exact. They come from the definition (2.9) and not from (2.10). So nothing else changes.
+
+### 8.4 Question 4: Theorem 1, Corollary 2, abstract
+
+- **Theorem 1: right.** It is the statement of Section 2. \(34\cdot30^{-5/2}=.0069\), so \(0.99\) is right, and \(L_*\ge\frac{\lambda^2}{16}\) gives \(\frac{\lambda^2}{17}\).
+- **Corollary 2: right**, see Section 4, (6). All numbers have been changed: \(900=30^2\), \(0.99\), \(30+n\), \(\frac{30+n}2\ge30\), \(34(\frac{30+n}2)^{-5/2}\).
+- **Abstract: right**, with one exception in its second sentence, which I had overlooked. The other reader found it (R1, see 8.8): the question is open only for irrational \(\alpha\). The numbers of the abstract agree with Theorems 1 and 3.
+- **Other places.** The old numbers 70, 63, 0.98, 4900 occur only in the history (Provenance), and 70 for the second half of Table 1. "At least \(30\,Q^{-1/2}\)" for \(\alpha=\frac1Q\) (line 149) is right, because \(q\varepsilon\ge\frac1Q\) for every \(\frac pq\ne\frac1Q\).
+
+### 8.5 Question 4: the two tables
+
+All entries agree with the raw outputs of the writer, except one rounding (F9). Then I computed all values again with my own program (`x5_operator.c`; other \(x\); 16 values of \(y\) at the same time; `y11_tables_a.txt`, `y11_tables_b.txt`).
+
+**\(A=30\)** (22 values: Table 1, Table 2 and the four numbers in the text). They agree. The differences, divided by their standard errors, have the root mean square \(.80\) and the maximum \(2.7\). All entries of Table 1 are inside (5.3) and inside \(34A^{-5/2}\).
+
+**\(A=70\)** (12 values). For these I took two more values of \(x\) (`y15_table_values.py`, `y15_run70.txt`), so each of my values is a mean over 64 starting points. Eleven values agree with the writer (\(|z|\le1.8\)). One does not: \(\frac pq=\frac01\), \(E=1.414\). Bold: my deviation is outside of (5.3).
+
+| \(\frac pq\) | \(E\) | \(\frac{s^2}4\) | writer | own | own minus \(\frac{s^2}4\) | bound \(\frac3{2\sqrt s}\) |
+|---|---|---|---|---|---|---|
+| 0/1 | 1.782 | 1485.88 | 1485.93 (0.13) | 1485.96 (0.04) | +0.09 (0.04) | 0.17 |
+| 0/1 | 1.414 | 612.50 | 613.06 (0.17), \(z=+3.5\) | 612.44 (0.03) | -0.06 (0.03) | 0.21 |
+| 0/1 | 0.908 | 385.76 | 385.73 (0.12) | 385.82 (0.03) | +0.06 (0.03) | 0.24 |
+| 0/1 | 0.497 | 326.44 | 326.36 (0.15) | 326.30 (0.03) | -0.14 (0.03) | 0.25 |
+| 1/2 | 1.721 | 1181.87 | 1182.24 (0.12) | 1182.16 (0.03) | **+0.29 (0.03)** | 0.18 |
+| 1/2 | 1.176 | 467.91 | 467.63 (0.13) | 467.75 (0.05) | -0.16 (0.05) | 0.23 |
+| 1/2 | 0.558 | 332.10 | 332.16 (0.06) | 332.03 (0.04) | -0.07 (0.04) | 0.25 |
+| 1/3 | 1.580 | 815.24 | 815.66 (0.07) | 815.64 (0.03) | **+0.40 (0.03)** | 0.20 |
+| 1/3 | 1.323 | 544.28 | 544.17 (0.09) | 544.21 (0.03) | -0.07 (0.03) | 0.22 |
+| 1/3 | 0.736 | 354.26 | 354.30 (0.11) | 354.30 (0.03) | +0.04 (0.03) | 0.24 |
+| 2/5 | 1.541 | 753.74 | 752.91 (0.23) | 752.96 (0.07) | **-0.77 (0.07)** | 0.20 |
+| 2/5 | 0.964 | 398.81 | 398.81 (0.07) | 398.83 (0.03) | +0.02 (0.03) | 0.24 |
+
+*The entry \(\frac01\), \(E=1.414\).* The writer has \(613.06\,(0.17)\), my value is \(612.44\,(0.03)\). The reason is the starting point of his orbit. For \(q=1\) the phase \(z_K\) changes from cell to cell by \(2\pi(\frac12-\frac x\varepsilon)\), because \(\frac1\varepsilon=10^8\) is an even integer. I repeated his random numbers (`y14_orbits.py`): his \(x=0.134322824990\) gives \(\frac x\varepsilon=0.49899\) modulo \(1\). So the phase moves by only \(.001\) to \(.004\) turns per cell, and the phases of all 60 cells lie on an arc of \(15\) percent of the circle. His number is not a mean over \((x,y)\), and the blocks of the orbit are not independent, so the standard error is too small. The mean of \(\log|f|+\log|p_K|\) over the cells of this orbit (model with \(T\to\infty\)) is \(+.34\), and he measured \(\ell L-\frac{s^2}4=+.56\,(.17)\). The mean over all phases is close to \(0\). His program is right: with three other starting points, which I chose before the runs by their phases only, it gives \(612.38\,(.20)\), \(612.19\,(.17)\) and \(612.38\,(.20)\) (`y17_new_orbit.txt`). This is fix F10.
+
+*Weaker effect.* In the rows \(\frac01\), \(E=1.782\) the phases of the cells are close to only eight values. There the model gives a shift of about one standard error, and no fix is needed.
+
+**The table against the bound of the theorem.** The paper prints the bounds \(\frac3{2\sqrt s}\) and \(0.0008\) directly above the table. For \(A=70\) five deviations of the writer are larger than \(\frac3{2\sqrt s}\) (\(\frac01\) with \(1.414\); \(\frac12\) with \(1.721\) and \(1.176\); \(\frac13\) with \(1.580\); \(\frac25\) with \(1.541\)), and two quotients differ from \(1\) by more than \(34A^{-5/2}\) (\(\frac01\) with \(1.414\) and \(\frac25\) with \(1.541\)). My run confirms three of the five deviations and the second quotient. With \(\varepsilon=10^{-9}\) in place of \(10^{-8}\) these three become \(+.11\,(.04)\) for \(\frac25\) (before \(-.77\)), \(+.20\,(.04)\) for \(\frac13\) (before \(+.40\)) and \(+.09\,(.04)\) for \(\frac12\) (before \(+.29\)). The bounds are \(.20\), \(.20\) and \(.18\) (`y13_smaller_eps.txt`). So the deviations become smaller with \(\varepsilon\), as the writer expects. They do not contradict the theorem, because \(\varepsilon_0\) is much smaller than \(10^{-8}\). But the text must say that some entries are outside of the bound. This is fix F8.
+
+**Better values.** `y15_tex.txt` contains all lines of Table 1 with my values (64 starting points each) in LaTeX form, and the six values of Table 2, if the writer wants them. They are not needed. My standard errors contain only the variation with \(y\). In the first line of Table 2 (\(q=1\), \(E=0\)) one also sees a small variation with \(x\) (\(8.79\) to \(8.94\)).
+
+### 8.6 The changes of version 2, and the four places named by the coordinator
+
+`y12_compare_e64c_35a9.txt` shows all differences between the two versions. Sections 2 to 5 (except the last sentence of Remark 10), Theorem 3, Section 7 up to Remark 15, the statement of Corollary 16 and both tables are the same. I checked every changed sentence.
+
+**The four places:**
+
+1. *Line 66, \(0.914\,L_*\) at \(E=0\).* **Right, and the citation is right.** I read the formulas in the arXiv version of Sadel and Schulz-Baldes (local copy `audit-average/refs/`). Section 2, Theorem 1(i): \(\gamma=\frac{\lambda^2D(\pi)}8\int_0^\pi\rho(\theta)(1+\cos4\theta)\,d\theta+\dots\). Section 8: \(p=\frac12D(0)+\frac12D(\pi)\cos^2(2\theta)\), \(q=-\frac12D(\pi)\sin(4\theta)\). For independent values \(D(0)=D(\pi)\), so \(q=\frac12p'\) and \(\rho\) is proportional to \(p^{-1/2}\). The integral is \(8\,\Gamma(\frac34)^2/\Gamma(\frac14)^2=.913893\) (`y16_center.txt`). With the variance \(\frac{\lambda^2}2\) we have \(D=\frac12\) and \(\frac{\lambda^2D}8=\frac{\lambda^2}{16}=L_*(0)\).
+2. *Lines 123, 147, 154, 156.* **Right.**
+   - Line 123: the alternative follows from Theorem 3(3), and \(\Lambda^7/C\) from Corollary 16. For \(\alpha=0\) the potential is \(\lambda\cos\), so \(\lambda<2\) is the subcritical range.
+   - Line 147: \(0<|E|<2\) is right. Formula (6) of the source, \(\frac{\lambda^2D(\kappa)}{8\sin^2\kappa}\), needs a positive distance of \(\kappa\) to \(0,\frac\pi2,\pi\). The case \(E=0\) is formula (7) there, with a different constant, and the band edges are formula (8). \(D=\frac12\) gives \(L_*\).
+   - Lines 154 and 156: "no lower bound for \(L\) at single energies" is right, and it agrees with the abstract and with lines 102 and 105. "In the cases (i) to (iii)" is right too. The edges paper has \(k\ge k_0>0\), so it does not cover \(E=\pm2\), and there is no conflict. The additions "in \((-2,2)\)" and "in \([-2,2]\)" (S4, S5 in 8.8) are good, because outside of \([-2,2]\) there are lower bounds.
+3. *Line 46, the dense \(G_\delta\) set.* **Right.** It is Corollary 2(c). "Which has measure \(0\) in our construction" is right.
+4. *\(\mathcal G\) has measure \(0\) (line 586).* **Right.** \(\varepsilon_n(q)\) depends on \(q\) and not on \(p\), so \(\mathcal O_n+1=\mathcal O_n\). From \((30+n)^2q\,\varepsilon_n(q)=\lambda_n(q)^2\le(2nC(2q+3))^{-4}\) we get \(q\,\varepsilon_n(q)\le C'n^{-6}q^{-4}\) with \(C'=(4C)^{-4}\). Since \(\lambda_n(q)\le\frac1n\), we have \(\varepsilon_n(q)\le\frac1{961\,q}<\frac1q\) for every \(n\). So only the at most \(q+1\) fractions in \([0,1]\) matter. "For large \(n\)" is not needed, but it is not wrong. The sum is at most \(2\sum_q2q\cdot C'n^{-6}q^{-5}=4C'n^{-6}\zeta(4)\to0\). \(\mathcal G\) lies in every \(\mathcal O_n\) and also has period \(1\).
+
+**The other changes:**
+
+| Place | Change | Result |
+|---|---|---|
+| Abstract | \(0<\lvert E\rvert<2\); "no lower bound" in place of "nothing" | right |
+| Sections 1.3 and 1.6, limits of Theorem 3 | more careful sentences | right |
+| Remark 10, last sentence | F6 | right |
+| Corollary 16, beginning of the proof | \(\alpha\) is irrational, the skew-shift is minimal, the spectrum is the support of \(N_\lambda\), definition of a gap | right |
+| Corollary 16, end of the proof | a gap longer than \(4at\) that meets \([-2+\delta,2-\delta]\) contains some \([E-at,E+at]\) with \(\lvert E\rvert\le2-\frac\delta2\) | right: on one side of the common point the gap has length more than \(2at\), and \(at\le\frac\delta2\) |
+| Provenance | F7; a further agent has checked the proofs of Corollaries 2 and 16 | right. The second part agrees with `AUDIT-PAPER-BULK.md` |
+
+### 8.7 Fixes for the paper
+
+**Still to do in version 2: F8, F9, F10.** All three are in Section 8 of the paper. For line 806 the text in Section 8.8 is better, because it also contains the fix R7 of the other reader. The text for F8 and F10 given here is a shorter form, for the case that R7 is not used.
+
+**F8 and F10 (needed). Section 8 of the paper, end of line 806.** F8: the paper prints the bounds of the theorem directly above Table 1, and a reader who compares them with the columns for \(A=70\) finds entries outside of the bounds. The text must say this and give the reason. F10: one entry is not a mean value. I propose to leave the table as it is (it is the true output of the program) and to say this in the text. Another way is to replace the entry.
+
+Old:
+
+```latex
+we found $138.38\ (0.05)$ and $73.34\ (0.04)$ in place of the numbers in the last two lines of the table.
+```
+
+New:
+
+```latex
+we found $138.38\ (0.05)$ and $73.34\ (0.04)$ in place of the numbers in the last two lines of the table. For $A=70$ some of the deviations in the table are even larger than the bound $\frac3{2\sqrt s}$. This does not contradict Theorem~\ref{thm:main}, because the number $\eps_0$ of our proof is much smaller than $10^{-8}$.
+
+In the line $\frac pq=\frac01$, $E=1.414$ the value for $A=70$ has a further error. For $q=1$ and this $\eps$ the phase $z_K$ changes by almost the same angle from each cell to the next. For the starting point of this computation the angle is very small, and the phases of all $60$ cells lie on an arc of about $15$ percent of the circle. So the orbit does not give the mean over $(x,y)$. A second program, with $64$ other starting points, gave $612.44\ (0.03)$ and the quotient $0.9999$.
+```
+
+**F9 (trivial). Table 1, line 794.** For \(\frac pq=\frac12\) and \(\frac\kappa\pi=0.17\) we have \(E=2\cos(0.17\pi)=1.72148\). The entry was rounded twice.
+
+Old:
+
+```latex
+$1/2$ & 1.722 & 217.08
+```
+
+New:
+
+```latex
+$1/2$ & 1.721 & 217.08
+```
+
+**Done in version 2: F6 and F7.** F7 (Provenance) is in Section 9. F6 was the last sentence of Remark 10. It should say what "optimal" means, because \(T\) and \(\varepsilon_0\) depend on \(\delta'\).
 
 Old:
 
@@ -304,7 +452,29 @@ New:
 We use \eqref{eq:next}, where $\delta'$ is a small multiple of $s^{-1/2}$. So for fixed $\frac pq$ and $\kappa$ there are arbitrarily large $A$ and, for each of them, arbitrarily small $\eps$ with $\bigl|\frac{L(E)}{L_*(E)}-1\bigr|\ge cs^{-5/2}$. In this sense the power $A^{-5/2}$ in \eqref{eq:main} is optimal.
 ```
 
-**What is still to do.** The installed paper `papers/p185-lyapunov-exponent-skew-shift-bulk.tex` (`4ceac902…`, version with Theorem D′) has the old sentence of F2 in line 127. It disappears when the new version is installed. If a text on the uniform version is inserted at the mark `%%UNIFORM`, then the abstract ("We obtain nothing for a typical fixed \(\alpha\) at single energies …") and point (i) of the section "What stays open" have to agree with it.
+**Side remarks, no fix of version 2.**
+
+- `CHANGES.md`, Section 4 (what Sections 4 and 5 use about the cells): the determinant \(1\) of the exact cell matrices is used too, in the proof of (4.12). This matters only if another paper quotes that list.
+- The installed paper `papers/p185-lyapunov-exponent-skew-shift-bulk.tex` (`4ceac902…`, version with Theorem D′) still has the old sentence of F2 in line 127. It disappears when version 2 is installed.
+
+### 8.8 The list of the other reader
+
+After my own verdict was complete (21:00) I read the list `audit-paper-bulk/fixes_e64c.md` (R1 to R8, S1 to S8) of the other reader. I compared only the points that touch my part.
+
+- **R7 (line 806) is the same finding as F8.** We found it independently, and our numbers agree. His value for \(\frac01\), \(E=1.414\) is \(612.47\,(.05)\), mine is \(612.44\,(.03)\). He writes that the deviation in the table "seems to be statistical". The exact reason is the orbit (F10).
+- R7 and my text for F8 and F10 change the same line. **Take the following text for the whole line 806. It replaces R7, F8 and F10.**
+
+```latex
+Some of the deviations of $\ell L$ from $\frac{s^2}4$ are larger than the standard error. For $A=70$ two of the quotients ($1.0009$ and $0.9989$) are outside of the first bound, and five of the twelve deviations are larger than the second one. This does not contradict Theorem~\ref{thm:main}, because the number $\eps_0$ of our proof is much smaller than $10^{-8}$. We see three reasons. First, a deviation of the size $s^{-1/2}$, which oscillates with $\eps$, remains for $\eps\to0$, see \eqref{eq:next}; it is always smaller than the second bound. Second, $\eps$ is not small enough. In the case with the quotient $0.9989$ another program gave $752.93\ (0.13)$, $753.77\ (0.05)$ and $753.71\ (0.12)$ for $\eps=10^{-8}$, $10^{-9}$ and $10^{-10}$; the predicted value is $753.74$. Also, for $\frac pq=\frac25$, $A=30$ and the smaller value $\eps=10^{-8}$ we found $138.38\ (0.05)$ and $73.34\ (0.04)$ in place of the numbers in the last two lines of the table. Third, one orbit is not typical. In the case with the quotient $1.0009$ we have $q=1$, and the phase $z_K$ changes by almost the same angle from each cell to the next. For the starting point of this computation the angle is very small, and the phases of all $60$ cells lie on an arc of about $15$ percent of the circle. So this orbit does not give the mean over $(x,y)$. With $64$ other starting points we found $612.44\ (0.03)$ and the quotient $0.9999$.
+```
+
+- **R1 (line 46): I agree.** For \(\alpha=0\) and \(0<\lambda<2\) we have \(L(0)=0\).
+- **R6 (line 151): the new sentence agrees with Theorem 1** (\(2q+1\) intervals, positive part of the density of states for irrational \(\alpha\) and small \(\lambda\)). I did not check what it says about the preprint of Krüger.
+- **R8 (line 826): I agree.** My verdict on Sections 4 and 5 was "valid with minor fixes".
+- **S1, S6, S7: I agree.** S6 is in Section 1.4. The norm is \(|a|+|b|\) with \(|a|=e^{s^2/8}\), so it is between \(e^{s^2/8}\) and \(2e^{s^2/8}\). S7 agrees with the end of Remark 10.
+- **S2 to S5: I agree.** S2 is more exact than the printed sentence: if \(\sum_qq\,\varepsilon_0(q)<\infty\), then almost every \(\alpha\) has only finitely many \(\frac pq\) with \(|\alpha-\frac pq|\le\varepsilon_0(q)\).
+- R2 to R5 and S8 concern the literature. They are not my part.
+- F9 is not in his list. It is still needed.
 
 ## 9. `part7.tex` and `part8.tex`: Theorem `thm:mean` and Corollary `cor:dos`
 
@@ -346,4 +516,4 @@ Remark~\ref{rem:soft}, the statement of Corollary~\ref{cor:dos} and the idea of 
 
 ## 11. Files
 
-Folder `audit-explicit/sharper/`: `y1_constants` (all constants, interval arithmetic), `y2_heights` (adversarial test of the lemma on three heights), `y3_bessel` (Bessel lemma), `y4_onecell` (one cell with worst errors, 130 digits), `y5_beta` (drift, Landau–Zener phase), `y6_next`, `y8_small` (next term on the original operator), `y7_author_rows` (next term against the writer's measured rows), `y9_growth_model` (Lemma growth on the model), `y10_optimal` (size of the series), `y11_tables` (Tables 1 and 2 with my own program; outputs `_a` for \(A=30\), `_b` for \(A=70\)), `y12_compare` (text comparison), `y13_smaller_eps` (\(A=70\), \(\varepsilon=10^{-9}\)), `y14_orbits` (phases of the cells on the writer's orbits), `y15_table_values` (better values for the tables; outputs `y15_run70`, `y15_run30`, `y15_tex`), `y16_center` (constant at \(E=0\)), `y17_new_orbit` (writer's program with other starting points), `y18_apply_fixes` (applies F8 to F10 to a copy of version 2 and compiles it); each with `.py` and `.txt`. `y11_tables_a_badx.txt` is a first attempt with \(x=.2718\). There \(\frac1\varepsilon\) is an integer and for \(q=1\) all cells of a run have the same phase, so it is not a mean value; I kept it only for the record. Frozen copies: `build_frozen/` (19:40), `build_frozen_2002/`, `build_frozen_2006/`, `num_frozen/`, `paper_35a9/`, `paper_a92c/`, `paper_e64c/`, `../part3_frozen.tex`, `../part4_frozen.tex`, `../part5_frozen.tex`; hashes in `hashes_*.txt`. The operator program is `../x5_operator.c`.
+Folder `audit-explicit/sharper/`: `y1_constants` (all constants, interval arithmetic), `y2_heights` (adversarial test of the lemma on three heights), `y3_bessel` (Bessel lemma), `y4_onecell` (one cell with worst errors, 130 digits), `y5_beta` (drift, Landau–Zener phase), `y6_next`, `y8_small` (next term on the original operator), `y7_author_rows` (next term against the writer's measured rows), `y9_growth_model` (Lemma growth on the model), `y10_optimal` (size of the series), `y11_tables` (Tables 1 and 2 with my own program; outputs `_a` for \(A=30\), `_b` for \(A=70\)), `y12_compare` (text comparison), `y13_smaller_eps` (\(A=70\), \(\varepsilon=10^{-9}\)), `y14_orbits` (phases of the cells on the writer's orbits), `y15_table_values` (better values for the tables; outputs `y15_run70`, `y15_run30`, `y15_tex`), `y16_center` (constant at \(E=0\)), `y17_new_orbit` (writer's program with other starting points), `y18_apply_fixes` (applies F8 to F10 to a copy of version 2 and compiles it), `y20_combined` (the same with the list of the other reader); each with `.py` and `.txt`. `y19_eps10.txt` is one run of `x5_operator` with \(\varepsilon=10^{-10}\); its first line gives the parameters. `y11_tables_a_badx.txt` is a first attempt with \(x=.2718\). There \(\frac1\varepsilon\) is an integer and for \(q=1\) all cells of a run have the same phase, so it is not a mean value; I kept it only for the record. Frozen copies: `build_frozen/` (19:40), `build_frozen_2002/`, `build_frozen_2006/`, `num_frozen/`, `paper_35a9/`, `paper_a92c/`, `paper_e64c/`, `../part3_frozen.tex`, `../part4_frozen.tex`, `../part5_frozen.tex`; hashes in `hashes_*.txt`. The operator program is `../x5_operator.c`.

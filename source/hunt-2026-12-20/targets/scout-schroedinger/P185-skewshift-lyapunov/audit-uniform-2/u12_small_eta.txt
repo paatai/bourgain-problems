@@ -1,0 +1,12 @@
+s = 10, varrho = 0.062, eta = 0.0001, cells 500
+  q = 1 (c = 0): L/L_* = 1.1345, (N-N_0)q/eta = 0.004
+  fit for q in [2,40]: c = 0, 0.1, ..., 0.9: L/L_* = 1.143 1.125 1.065 1.001 0.975 0.952 0.971 1.011 1.078 1.113; (N-N_0)q/eta = -0.10 0.18 0.05 0.02 -0.01 -0.05 -0.07 0.13 -0.10 -0.05
+  q in [2,40]      n =  72: L/L_* from 0.944 to 1.147, rms residual 0.0124, largest 0.0365 (statistical error 0.0051) | (N-N_0)q/eta from -0.34 to 1.02, rms residual 0.138, largest 0.832
+  q in [100,300]   n =  24: L/L_* from 0.953 to 1.150, rms residual 0.0172, largest 0.0492 (statistical error 0.0052) | (N-N_0)q/eta from -0.28 to 0.25, rms residual 0.180, largest 0.372
+  q in [500,1000]  n =  24: L/L_* from 0.945 to 1.143, rms residual 0.0130, largest 0.0291 (statistical error 0.0054) | (N-N_0)q/eta from -0.22 to 0.21, rms residual 0.135, largest 0.251
+s = 10, varrho = 0.062, eta = 3e-05, cells 500
+  q = 1 (c = 0): L/L_* = 1.0231, (N-N_0)q/eta = 0.011
+  fit for q in [2,40]: c = 0, 0.1, ..., 0.9: L/L_* = 1.029 1.025 1.016 0.997 0.992 0.992 0.992 1.006 1.017 1.028; (N-N_0)q/eta = -0.01 -0.04 0.01 -0.10 -0.06 -0.03 -0.03 -0.06 -0.01 0.06
+  q in [2,40]      n =  72: L/L_* from 0.981 to 1.036, rms residual 0.0051, largest 0.0149 (statistical error 0.0034) | (N-N_0)q/eta from -0.71 to 0.32, rms residual 0.116, largest 0.585
+  q in [100,300]   n =  24: L/L_* from 0.991 to 1.032, rms residual 0.0059, largest 0.0153 (statistical error 0.0033) | (N-N_0)q/eta from -0.17 to 0.15, rms residual 0.095, largest 0.190
+  q in [500,1000]  n =  24: L/L_* from 0.990 to 1.036, rms residual 0.0057, largest 0.0138 (statistical error 0.0033) | (N-N_0)q/eta from -0.16 to 0.14, rms residual 0.091, largest 0.164

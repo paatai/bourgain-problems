@@ -21,9 +21,9 @@ r"""As far as we have seen, \cite{GF}, \cite{BrF} and \cite{Th} contain no rigor
 fix('R4','required','Theorem 1.2 of the preprint is the known result that is closest to Theorem 1, and it is not mentioned.',
 r"""for all $E\in[-2+\delta,-\delta]\cup[\delta,2-\delta]$ outside of a set of measure at most $\tau$. His proof gives""",
 r"""for all $E\in[-2+\delta,-\delta]\cup[\delta,2-\delta]$ outside of a set of measure at most $\tau$. If $\alpha$ also satisfies a Diophantine condition, then this set can be chosen as a finite union of intervals \cite[Theorem~1.2]{Kr10}; he remarks that he cannot ensure that there is spectrum outside of it. His proof gives""")
-fix('R4b','required (goes with R4)','',
+fix('R4b','required (goes with R4)','Conclusion from R4.',
 r"""So positivity for \emph{most} energies and special frequencies is not new.""",
-r"""So positivity for \emph{most} energies and special frequencies is not new, also not outside of finitely many intervals.""")
+r"""So positivity for \emph{most} energies and special frequencies is not new, and neither is positivity outside of finitely many intervals of energies.""")
 fix('R4c','required (goes with R4; the writer has to read the last page of the file first)','Theorem 1.2 is in the introduction, the remark is at the end of Section 5.',
 r"""We read the introduction and Section~3, in a copy of the \TeX{} file""",
 r"""We read the introduction and Sections~3 and~5, in a copy of the \TeX{} file""")
@@ -43,9 +43,9 @@ r"""Some of the deviations of $\ell L$ from $\frac{s^2}4$ are larger than the st
 fix('R8','required (after this audit)','The facts have changed.',
 r"""They were checked in a further hostile audit by another AI agent, which found them valid. The same agent""",
 r"""They were checked in a further hostile audit by another AI agent, which found them valid with minor corrections. The same agent""")
-fix('R8b','required (after this audit)','',
+fix('R8b','required (after this audit)','I read the complete paper; for Sections 4 and 5 the verdict is the one of `AUDIT-6-sharper.md`, so the text says "no error" and not "valid".',
 r"""The proofs of Corollaries~\ref{cor:main} and~\ref{cor:dos} were checked by another AI agent in a further hostile audit, which found them valid. This other agent also found that the set $\cG$ of Corollary~\ref{cor:main} has measure $0$.""",
-r"""Another AI agent read the complete paper in a further hostile audit. It found the proofs valid, and its corrections of the text are included. It also found that the set $\cG$ of Corollary~\ref{cor:main} has measure $0$, and it tested \eqref{eq:next} numerically.""")
+r"""Another AI agent read the complete paper in a further hostile audit. It found no error in the proofs, and its corrections of the text are included. It also found that the set $\cG$ of Corollary~\ref{cor:main} has measure $0$, and it tested \eqref{eq:next} numerically.""")
 
 fix('S1','recommended','The computations concern $0<m<2q$; at $\\pm2$ the number $L_*$ is not defined.',
 r"""Computations indicate that the formula fails at the points $2\cos\frac{\pi m}{2q}$, see""",
@@ -59,7 +59,7 @@ r"""For this it would be enough to have a version of Theorem~\ref{thm:main} that
 fix('S4','recommended (announced by you)','Outside of $[-2,2]$ the paper \\cite{LE} has lower bounds for almost every $\\alpha$ and arbitrarily small couplings.',
 r"""For almost every fixed $\alpha$ and all small couplings we have no lower bound for $L$ at single energies. We have""",
 r"""For almost every fixed $\alpha$ and all small couplings we have no lower bound for $L$ at single energies in $(-2,2)$. We have""")
-fix('S5','recommended (announced by you)','',
+fix('S5','recommended (announced by you)','Same reason as S4; $E=\\pm2$ is not covered by \\cite{LE}.',
 r"""In the cases (i) to (iii) we have no lower bound for $L$ at single energies, and""",
 r"""In the cases (i) to (iii) we have no lower bound for $L$ at single energies in $[-2,2]$, and""")
 fix('S6','recommended (Section 1.4, not my part)','"$(1+o(1))$ up to a bounded factor" is a contradiction in terms.',
@@ -68,7 +68,7 @@ r"""The norm of its solution operator is $e^{s^2/8}$ up to a bounded factor, whe
 fix('S7','optional','The sense is explained only at the end of the remark.',
 r"""The power $A^{-5/2}$ is optimal, see Remark~\ref{rem:next}.""",
 r"""For fixed $\frac pq$ and $\kappa$ the power $A^{-5/2}$ cannot be improved, see the end of Remark~\ref{rem:next}.""")
-fix('S8','needed for R2','',
+fix('S8','needed for R2','New entry of the bibliography.',
 r"""\bibitem[Th88]{Th}""",
 r"""\bibitem[SG]{SG} \emph{Spectral gaps of the skew-shift Schr\"odinger operator at small coupling}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; file \texttt{papers/p192-skew-shift-spectral-gaps.pdf} in the repository that contains this paper.
 

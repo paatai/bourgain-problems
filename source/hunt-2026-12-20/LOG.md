@@ -1179,3 +1179,10 @@
   each other: valid (`p128-u-cantor/AUDIT.md`, Section 13; `p128-u-cantor/AUDIT-SPARSE.md`, Part III). One wrong
   sentence in a remark (the case of steps i^3 and beta > 3) was found and corrected. The case eps_j = 1/(j+1) stays
   open.
+- 2026-12-22 13:08 PT: P185, uniform version (almost every frequency): the second hostile audit is final
+  (`P185-skewshift-lyapunov/AUDIT-8-uniform-second.md`): valid with minor fixes for every part, as the first one
+  (`AUDIT-7-uniform.md`). Decision: the paper "The Lyapunov exponent of the skew-shift Schroedinger operator at small
+  coupling: almost every frequency" is published when both auditors have compared the printed text. Label: partial
+  result, two hostile audits, not independently reconstructed. The two readers of the second paper (inside the
+  spectrum, special frequencies) are finished: valid with minor fixes (literature, one table, provenance); the writer
+  makes the final version.

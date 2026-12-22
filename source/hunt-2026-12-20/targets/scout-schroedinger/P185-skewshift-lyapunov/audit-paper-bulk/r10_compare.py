@@ -2,7 +2,7 @@
 import numpy as np, re, sys
 from r10_theory import *
 rows=[]; cur=None
-for l in open('r10_test.txt'):
+for l in open(sys.argv[1] if len(sys.argv)>1 else 'r10_test.txt'):
     if l.startswith('#'):
         m=re.search(r'p/q=(\d+)/(\d+) eps=(\S+) s=(\S+) A=(\S+) t=(\S+) rho=(\S+)',l); cur=dict(p=int(m[1]),q=int(m[2]),s=float(m[4]),t=float(m[6]),rho=float(m[7]),d=[]); rows.append(cur); cur['h']=l.strip()
     elif l[0].isdigit(): w=l.split(); cur['d'].append((float(w[1]),float(w[2]),float(w[3])))
@@ -16,5 +16,6 @@ for c in rows:
     print(c['h']); print('  bound 3/(2 sqrt s) = %.3f, max|F| = %.3f, J_2(2s) = %.3f'%(1.5/np.sqrt(s),np.abs(F(s,np.linspace(0,2*np.pi,721))).max(),jv(2,2*s)))
     print('  j  beta    measured (s.e.)     predicted  difference/s.e.')
     for j in range(len(d)): print('  %d  %.3f  %+.4f (%.4f)  %+.4f    %+.1f'%(j,b[j],d[j,1],d[j,2],f[j],(d[j,1]-f[j])/d[j,2]))
+    dd=d[:,1]-f; ww=1/np.maximum(d[:,2],0.01)**2; print('  common shift (weighted mean of measured - predicted) %+.4f (%.4f)'%(np.sum(ww*dd)/np.sum(ww),1/np.sqrt(np.sum(ww))))
     # fit of a phase shift as a consistency check
     sh=np.linspace(-np.pi,np.pi,721); w=1/np.maximum(d[:,2],0.01)**2; g=[np.sum(w*(d[:,1]-F(s,b+x))**2) for x in sh]; i=int(np.argmin(g)); print('  chi^2 (s.e. at least 0.01) without fit %.1f for %d points; best phase shift %.2f with chi^2 %.1f; zero hypothesis (no oscillation) %.1f'%(np.sum(w*(d[:,1]-f)**2),len(d),sh[i],g[i],np.sum(w*d[:,1]**2)))

@@ -54,7 +54,7 @@ NEW:
 for all $E\in[-2+\delta,-\delta]\cup[\delta,2-\delta]$ outside of a set of measure at most $\tau$. If $\alpha$ also satisfies a Diophantine condition, then this set can be chosen as a finite union of intervals \cite[Theorem~1.2]{Kr10}; he remarks that he cannot ensure that there is spectrum outside of it. His proof gives
 ```
 
-**R4b (l. 139), required (goes with R4).** 
+**R4b (l. 139), required (goes with R4).** Conclusion from R4.
 
 OLD:
 
@@ -65,7 +65,7 @@ So positivity for \emph{most} energies and special frequencies is not new.
 NEW:
 
 ```latex
-So positivity for \emph{most} energies and special frequencies is not new, also not outside of finitely many intervals.
+So positivity for \emph{most} energies and special frequencies is not new, and neither is positivity outside of finitely many intervals of energies.
 ```
 
 **R4c (l. 856), required (goes with R4; the writer has to read the last page of the file first).** Theorem 1.2 is in the introduction, the remark is at the end of Section 5.
@@ -138,7 +138,7 @@ NEW:
 They were checked in a further hostile audit by another AI agent, which found them valid with minor corrections. The same agent
 ```
 
-**R8b (l. 826), required (after this audit).** 
+**R8b (l. 826), required (after this audit).** I read the complete paper; for Sections 4 and 5 the verdict is the one of `AUDIT-6-sharper.md`, so the text says "no error" and not "valid".
 
 OLD:
 
@@ -149,7 +149,7 @@ The proofs of Corollaries~\ref{cor:main} and~\ref{cor:dos} were checked by anoth
 NEW:
 
 ```latex
-Another AI agent read the complete paper in a further hostile audit. It found the proofs valid, and its corrections of the text are included. It also found that the set $\cG$ of Corollary~\ref{cor:main} has measure $0$, and it tested \eqref{eq:next} numerically.
+Another AI agent read the complete paper in a further hostile audit. It found no error in the proofs, and its corrections of the text are included. It also found that the set $\cG$ of Corollary~\ref{cor:main} has measure $0$, and it tested \eqref{eq:next} numerically.
 ```
 
 **S1 (l. 84), recommended.** The computations concern $0<m<2q$; at $\pm2$ the number $L_*$ is not defined.
@@ -208,7 +208,7 @@ NEW:
 For almost every fixed $\alpha$ and all small couplings we have no lower bound for $L$ at single energies in $(-2,2)$. We have
 ```
 
-**S5 (l. 154), recommended (announced by you).** 
+**S5 (l. 154), recommended (announced by you).** Same reason as S4; $E=\pm2$ is not covered by \cite{LE}.
 
 OLD:
 
@@ -250,7 +250,7 @@ NEW:
 For fixed $\frac pq$ and $\kappa$ the power $A^{-5/2}$ cannot be improved, see the end of Remark~\ref{rem:next}.
 ```
 
-**S8 (l. 866), needed for R2.** 
+**S8 (l. 866), needed for R2.** New entry of the bibliography.
 
 OLD:
 

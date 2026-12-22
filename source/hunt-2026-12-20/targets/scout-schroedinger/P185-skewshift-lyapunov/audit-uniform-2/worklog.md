@@ -24,3 +24,11 @@ All times are true `date -u` times of the machine, 22 December 2026.
 - 20:38-20:39 Two more web searches: nothing new found.
 - 20:37-20:41 u9_random_alpha.py with a_{k+1} >= 30000 (a first run of 20:31 with too many sites was stopped at 20:36 and repeated with a bound for the number of sites).
 - 20:41 u10_eta_to_0.py started (large deviations at s = 10 followed for eta -> 0; before only printed by hand at 20:26).
+- 20:41-20:43 u10_eta_to_0.py: at s = 10 the deviations go to 0 for eta -> 0 for all q (q up to 987); at eta = 1e-3 there are two groups of values.
+- 20:43-20:46 u11_overlap.py, u12_collapse.py: explanation of the two groups. For overlapping resonances the values depend on c = r h/q mod 1 (this is 0 for q = 1), not only on chi'. As functions of c the values for q up to 1000 follow the curve of small q; no growth with q. No consequence for the proof; a remark for Part E.6 of the text.
+- 20:47-20:49 Report: Sections 5 to 12 written.
+- 20:48 u12_collapse.py for eta = 1e-4 and 3e-5 started.
+- 20:49 Message of the coordinator: new task (comparison of the printed paper) after the final verdict.
+- 20:50 Report proofread, numbers compared with the output files, status set to FINAL.
+- 20:50 Final verdict sent to the coordinator. Comparison of the printed paper started.
+- 20:50-21:04 Paper v1 read completely, Sections 1 to 11; compared with 6255fc04, with [D] and with the companion paper (statements that are cited). Sources of two credits opened: Fiedler, Jurkat, Koerner (Theorem 6) and Cellarosi, Selk (abstract, introduction, Section 9).
