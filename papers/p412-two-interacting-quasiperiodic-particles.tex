@@ -1,0 +1,672 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Interaction-induced delocalization for two quasi-periodic particles in almost opposite potentials},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\hA}{\hat{\mathcal{A}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\row}{\mathbf{x}}
+\newcommand{\dT}[1]{\|#1\|_{\T}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\DeclareMathOperator{\tr}{tr}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Two interacting quasi-periodic particles]{Interaction-induced delocalization for two\\ quasi-periodic particles in almost opposite potentials}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 47B39, 81Q10; Secondary 37C55, 82B44}
+\keywords{two interacting particles, almost Mathieu operator, Anderson localization, dynamical localization, absolutely continuous spectrum, reducibility of cocycles, eta-pairing}
+
+\begin{abstract}
+Two quantum particles on $\Z$ move in the potentials $\lambda\cos2\pi(n\omega+\theta_1)$ and $\lambda\cos2\pi(n\omega+\theta_2)$ and interact by a contact potential of strength $u$. Can the interaction delocalize them although each single particle is localized? This question comes from numerical work of Flach, Ivanchenko and Khomeriki and of Frahm and Shepelyansky, and it was recorded by Bourgain and Kachkovskiy. We treat the case that the two potentials are opposite or almost opposite, that is, $\theta_2-\theta_1$ is equal or close to $1/2$. (1)~Let $\omega$ be Diophantine and $|u|>4+2\lambda$. If $\theta_2-\theta_1$ is close enough to $1/2$, then for every $\theta_1$ the two-particle operator has some absolutely continuous spectrum near the energy $u$, and if a pair starts at one site, then a positive part of its wave packet moves away ballistically. A result of this type was announced by Bourgain, Jitomirskaya and Kachkovskiy in 2018; we know of no published proof. (2)~Let $\theta_2-\theta_1=1/2$. For every $u$ outside a countable set and for almost every $\theta_1$, the moments of order $p>1$ of such a pair are unbounded in time, although they are bounded for $u=0$, $\lambda>2$ and Diophantine $\omega$. The proof of (2) uses a conservation law that is known in physics as $\eta$-pairing. The case $\theta_1=\theta_2$ of the numerical work is not covered. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The model and the questions}\label{subsec:question}
+Let $v(\theta)=\cos2\pi\theta$. For $\lambda>0$ and $\omega,\theta_1,\theta_2\in\R$ consider on $\ell^2(\Z^2)$ the operator
+\begin{equation}\label{eq:model}
+H(\theta_1,\theta_2)=\Delta+\lambda\bigl(v(n_1\omega+\theta_1)+v(n_2\omega+\theta_2)\bigr)+U(n_1,n_2),
+\end{equation}
+where $\Delta$ is the sum over the four nearest neighbours, $(\Delta\psi)(n)=\sum_{|e|_1=1}\psi(n+e)$. It describes two particles on $\Z$ in almost Mathieu potentials, with the interaction potential $U$. Our main example is the contact interaction $U(n_1,n_2)=u\,\one_{n_1=n_2}$ with $u\in\R$. The assumption $\lambda>0$ is no restriction, because $-v(\theta)=v(\theta+1/2)$. Bourgain and Kachkovskiy \cite{BK19} prove Anderson localization for operators of this kind if $\lambda$ is large. In Section~1 of their paper they describe two motivations. The first one is a result for random potentials and its missing quasi-periodic analogue:
+
+\begin{quote}\small
+Another phenomenon is the following decoupling result: suppose the single particle is localized for some $\lambda$. Then, for sufficiently small finite range interaction $U$, where the smallness depends on $\lambda$, the multi-particle system will also be localized. Unfortunately, despite some progress obtained in the present paper, a similar question in the quasiperiodic case remains largely open, and our current results are obtained using 2D methods.
+\end{quote}
+
+\noindent The second one is the numerical work \cite{FS15} of Frahm and Shepelyansky:
+
+\begin{quote}\small
+They authors [\emph{sic}] considered the almost Mathieu case $v(\theta)=\cos(2\pi\theta)$ and conjectured that there are some regimes where the addition of the interaction potential can generate some delocalized states (FIKS, that is, freed by interaction kinetic states), based on numerical evidence.
+\end{quote}
+
+\noindent For $v=\cos2\pi\theta$ the localization theorem \cite[Theorem~2.3]{BK19} leaves out the energies close to the values of $U$. For the contact interaction these are the energies close to $0$ and to $u$. At the end of their introduction the authors write:
+
+\begin{quote}\small
+In the case where excluded energies belong to the non-interacting spectrum, the question of localization/delocalization remains largely open.
+\end{quote}
+
+\noindent The non-interacting spectrum is the spectrum of \eqref{eq:model} with $U=0$.
+
+\subsection{Results}\label{subsec:results}
+We consider phases for which $\theta_2-\theta_1$ is equal or close to $1/2$. Since $v(\theta+1/2)=-v(\theta)$, the two particles then see opposite or almost opposite potentials. Let $\dT x$ be the distance from $x\in\R$ to the nearest integer. We call $\omega$ \emph{Diophantine} if there are $\gamma>0$ and $\tau\ge1$ with
+\begin{equation}\label{eq:dioph}
+\dT{j\omega}\ge\gamma|j|^{-\tau}\qquad\text{for all }j\in\Z\setminus\{0\}.
+\end{equation}
+Let $\psi_t=e^{-itH(\theta_1,\theta_2)}\delta_{(k,k)}$ be the wave packet of two particles that start at the same site $k\in\Z$. Let $|x|=\max(|x_1|,|x_2|)$ for $x\in\Z^2$ and
+\begin{equation}\label{eq:moments}
+M_p(k,T)=\frac1T\int_0^T\sum_{x\in\Z^2}|x-(k,k)|^p\,|\psi_t(x)|^2\,dt .
+\end{equation}
+
+\begin{theorem}[almost opposite potentials]\label{thm:ac}
+Let $\lambda>0$, let $\omega$ be Diophantine, and let $U=u\,\one_{n_1=n_2}$ with $|u|>4+2\lambda$. There is a constant $c>0$, which depends only on $\lambda$, $\omega$ and $u$, with the following property. Let $\zeta_*>0$, let $s_0=c\min(1,\zeta_*)$, and let $\theta_1,\theta_2$ be phases with $\dT{\theta_2-\theta_1-\frac12}\le s_0$.
+\begin{enumerate}
+\item[(a)] $H(\theta_1,\theta_2)$ has non-trivial absolutely continuous spectrum in the interval $(u,u+\zeta_*)$ if $u>0$, and in $(u-\zeta_*,u)$ if $u<0$.
+\item[(b)] There are $c_0,c_1,T_0>0$, which depend on $\lambda,\omega,u$ and $\theta_2-\theta_1$ but not on $\theta_1$, such that for all $k\in\Z$ and $T\ge T_0$
+\begin{equation}\label{eq:ballistic}
+\frac1T\int_0^T\ \sum_{|x-(k,k)|\ge c_0T}|\psi_t(x)|^2\,dt\ \ge\ c_1,\qquad\text{hence}\qquad M_p(k,T)\ge c_1(c_0T)^p\quad\text{for all }p>0 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Here \emph{non-trivial absolutely continuous spectrum} in an interval means that the spectral subspace of the interval contains a non-zero vector whose spectral measure is absolutely continuous. We do not claim that the spectrum near $u$ is purely absolutely continuous. The number $\zeta_*$ plays no role in (b), where one can take $\zeta_*=1$. The non-interacting spectrum is contained in $[-4-2\lambda,4+2\lambda]$, so the energies in (a) lie outside of it. In Section~\ref{sec:ac} we prove the theorem for all real analytic $v$ with period $1$ and $v(\theta+1/2)=-v(\theta)$; there $4+2\lambda$ is replaced by the length of the smallest interval that contains the spectrum of the one-particle operator.
+
+\emph{Without interaction.} For $u=0$ we have $H(\theta_1,\theta_2)=h_{\theta_1}\otimes1+1\otimes h_{\theta_2}$ with the almost Mathieu operator $h_\theta=\Delta+\lambda v(n\omega+\theta)$ on $\ell^2(\Z)$. Let $\lambda>2$ and let $\omega$ be Diophantine. For almost every $\theta$ the operator $h_\theta$ has pure point spectrum with exponentially decaying eigenfunctions \cite[Theorem~2]{Jit99}, and it is dynamically localized \cite[Theorem~1.1]{GJ01}: there are $\kappa>0$ and numbers $C_{\theta,k}$ such that for almost every $\theta$
+\begin{equation}\label{eq:DL}
+\sup_{t\in\R}|\langle\delta_n,e^{-ith_\theta}\delta_k\rangle|\le C_{\theta,k}\,e^{-\kappa|n-k|}\qquad\text{for all }k,n\in\Z .
+\end{equation}
+This exponential form follows from \cite[Corollary~1.2]{JK13}, which gives a bound $Ce^{-\kappa'|n-k|}$, $\kappa'>0$, for the integral of the left side over $\theta\in[0,1]$. So for each fixed value of $\theta_2-\theta_1$ and for almost every $\theta_1$ the operator $H(\theta_1,\theta_2)$ without interaction has pure point spectrum, and all moments of a wave packet that starts at a single point of $\Z^2$ are bounded in time. In this sense the interaction in Theorem~\ref{thm:ac} creates delocalized states if $\lambda>2$, for a set of pairs of phases that has positive measure.
+
+\begin{theorem}[opposite potentials]\label{thm:dyn}
+Let $\lambda>0$, $U=u\,\one_{n_1=n_2}$ and $\theta_2=\theta_1+\frac12$.
+\begin{enumerate}
+\item[(a)] \textup{(Known.)} Let $u=0$, $\lambda>2$, and let $\omega$ be Diophantine. For almost every $\theta_1$, for all $k\in\Z$ and all $p>0$, $\sup_t\sum_x|x|^p|\psi_t(x)|^2<\infty$.
+\item[(b)] For every $\omega\in\R$ there is a countable set $E_*\subset[-4-2\lambda,4+2\lambda]$, which depends on $\lambda$ and $\omega$, with the following property. Let $u\notin E_*$. Then for almost every $\theta_1$, for all $k\in\Z$ and all $p>1$, we have $M_p(k,T)\to\infty$ as $T\to\infty$. This remains true if $\psi_t$ is replaced by $g(H)\psi_t$ in \eqref{eq:moments}, where $g\in C_c^\infty(\R)$ and $g(u)=1$.
+\item[(c)] Let $|u|>4+2\lambda$. There is $c>0$, which depends only on $\lambda$ and $u$, such that for all $\omega,\theta_1\in\R$, $k\in\Z$, $p>1$ and $T\ge c^{-2}$
+\begin{equation}\label{eq:quant}
+M_p(k,T)\ \ge\ \frac{p-1}{8p}\,\bigl(c\,T^{1/2}\bigr)^{p-1} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In (b) the interaction can be arbitrarily small, and the energy window can be an arbitrarily small neighbourhood of $u$. If $\lambda>2$ and $\omega$ is Diophantine, then $0\in E_*$ by (a). We do not know which other $u$ belong to $E_*$. So for $|u|\le4+2\lambda$ the theorem does not provide a single explicit pair $(u,\theta_1)$ to which it applies. If $\omega$ is Diophantine and $|u|>4+2\lambda$, then Theorem~\ref{thm:ac} with $\theta_2=\theta_1+\frac12$ gives more than (c), but (c) is explicit and holds for all $\omega$. The proof of Theorem~\ref{thm:dyn} works for two particles in the potentials $V$ and $-V$ for any bounded $V\colon\Z^d\to\R$, see Theorem~\ref{thm:general}.
+
+\emph{Three different properties.} Growth of moments, continuous spectrum and the escape of a positive part of the wave packet are different things. Theorem~\ref{thm:ac} gives all three. Theorem~\ref{thm:dyn} gives only the growth of moments. Its proof shows a little more: for every $\ell$, the average over $0\le t\le T$ of the sum of $|\psi_t(n,n)|$ over all $n$ with $|n-k|>\ell$ has a lower limit of at least $1$ as $T\to\infty$. But this is a statement on the $\ell^1$ norm of the diagonal and not on probabilities. It gives neither continuous spectrum nor the escape of a positive part of the wave packet, see Remark~\ref{rem:type}.
+
+\subsection{Ideas of the proofs}\label{subsec:ideas}
+If the potentials are opposite, we write the two-particle function as a matrix, $\psi(n,m)=(-1)^mA(n,m)$. Then $H$ becomes the operator $A\mapsto[h,A]+u\,\Pi A$, where $h$ is the operator of the first particle and $\Pi A$ is the diagonal part of $A$. The trace of a commutator is zero, so $\tr A$ is only multiplied by $e^{-iut}$ in time. If $u$ is not an eigenvalue of $H$, then by the mean ergodic theorem the time averages of $e^{iut}A_t$ tend to zero at every site, whereas their trace remains $1$. So the trace has to be carried by sites that are further and further away, and this forces the moments to grow. By a compression argument $u$ is an eigenvalue of $H$ only for countably many $u$.
+
+For Theorem~\ref{thm:ac} we use the same form of the operator. If the potentials are only almost opposite, they cancel on the diagonal up to a small potential $w$. For energies near $u$ the off-diagonal part of $A$ can be eliminated, because $u$ is not in the spectrum of the off-diagonal part of $H$. What remains is an equation on the diagonal. It has infinite range, but for energies close to $u$ we find solutions that are given by a quasi-periodic $\SL(2,\R)$ cocycle close to the identity. Eliasson's reducibility theorem then gives Bloch waves for a set of energies of positive measure. Wave packets made of these Bloch waves have absolutely continuous spectral measure and move ballistically.
+
+\subsection{What was known, and what is new}\label{subsec:known}
+\emph{Theorem~\ref{thm:ac}.} A result of this type was announced by Bourgain, Jitomirskaya and Kachkovskiy: in \cite[Section~1]{BK19}, where a joint manuscript is cited as in preparation, in the AMS abstract \cite{BJK18} of January 2018, and in a lecture of Kachkovskiy at the Institute for Advanced Study on 15 March 2019 \cite{Kac19}, which has the same set of phases and the reduction to the diagonal. We know of no published proof, and we have not seen the manuscript. A curriculum vitae of Jitomirskaya\footnote{\url{https://www.math.uci.edu/~szhitomi/wvita.pdf}, file of September 2022, item~106; seen on 22 December 2026.} lists a manuscript of the three authors with the title \emph{Localization and delocalization for interacting quasiperiodic particles at large energies} under ``Preprints in the final stages of preparation. Available upon request''. The announcement in \cite{BK19} reads: ``for fixed $u\gg\lambda$ and some subsequent choice of $\theta_1-\theta_2\approx\pi$ (depending on $u$), the operator (1.1) has some non-trivial absolutely continuous spectrum in that interval''; the interval is centred at $u$, and the phase difference $\pi$ is measured in radians, so it is $1/2$ in our notation. The abstract \cite{BJK18} has ``close to pi/2'' instead; this is the opposite phase if the phases have period $\pi$. So the phenomenon, the open set of phase differences and the reduction to the diagonal are not new. What we add, as far as is public, is a complete written proof, the explicit condition $|u|>4+2\lambda$, the statement for every $\theta_1$, for every Diophantine $\omega$ and for all real analytic $v$ with $v(\theta+1/2)=-v(\theta)$, and the ballistic bound (b).
+
+The effect was found numerically by Flach, Ivanchenko and Khomeriki \cite{FIK12} at equal phases; Frahm and Shepelyansky \cite{FS15}, who also have equal phases, named it FIKS. The model with two different phases appears in an earlier paper of Shepelyansky \cite[eq.~(3)]{She96}. For tightly bound pairs at equal phases Dufour and Orso \cite{DO12} found a criterion for localization, see Remark~\ref{rem:size}.
+
+\emph{Theorem~\ref{thm:dyn}.} Part (a) is known, as explained above. The conservation law behind (b) and (c) is the two-particle form of the $\eta$-pairing of C.~N.~Yang \cite{Yan89}. Yu, Luo and Clark \cite[eqs.~(2)--(4)]{YLC18} use it for the Hubbard model with random fields that act oppositely on the two spins. They also expect delocalized pairs: ``spin-up and spin-down electrons can hop together through a second order process, which leads to full charge delocalization in the half filled setting''. For the disordered Hubbard chain with such fields, localized spins and delocalized charges are also expected in \cite[p.~4]{PBZ16} and \cite[p.~3]{Tho23}. Electron--hole pairs in anticorrelated disorder were studied by Thomas et al.\ \cite{Tho00}, who note that the disorder is absent in the equation for the diagonal elements. For $U=0$ and opposite potentials the bounded solution $(-1)^{n_1}\one_{n_1=n_2}$ of $H\psi=0$ is pointed out in \cite[Remark~2.4(5)]{BK19} (the phases $\theta_1=\theta_2=1/4$ printed there seem to be a misprint; one needs $\theta_2=\theta_1+1/2$). For $U=u\,\one_{n_1=n_2}$ the same function solves $H\psi=u\psi$. In the form of a commutator the conservation law is the conservation of the trace in a Lindblad equation. For a random potential with thermal noise, where pure dephasing corresponds to an imaginary $u$, Fr\"ohlich and Schenker \cite[Theorem~1.1]{FSch16} proved that the mean square displacement grows linearly in time. It is also known that a single energy can force all moments of order $p>1$ to grow: see \cite[Corollary~1.1]{DT03}, and \cite[Theorem~1]{JSS03} for an example with pure point spectrum.
+
+An argument of the same kind for two particles with a real interaction is in a recent preprint of De Roeck, Hannani, Lerose and Vandenbosch \cite[Theorem~2.3 and Lemma~8.1]{DHLV26}. Their particles are in a linear potential, interact at distance one and start at the same site. The moments of order $p>1$ are unbounded in time, although the spectrum is pure point. The proof uses a bounded solution on a line, the conservation of the pairing with it, the decay of the time averages and the Cauchy--Schwarz inequality, as in Section~\ref{subsec:growth} below. After the reflection $x_2\mapsto-x_2$ the two particles are in opposite potentials. That the energy of the bounded solution is not an eigenvalue is checked there directly, for an interaction that is smaller than the slope of the potential. The general Lemma~7.1 of \cite{DHLV26}, which is used there for another purpose, also shows for fixed $\theta_1$ that $u$ is an eigenvalue of $H$ for at most countably many $u$. A rate as in (c) does not appear there. We found no earlier proof of delocalization for two quasi-periodic particles with a real interaction.
+
+\subsection{What stays open}\label{subsec:open}
+\emph{Equal phases.} We do not treat two particles in the same potential, $\theta_1=\theta_2$, the case of \cite{FIK12} and \cite{FS15}. There is then no cancellation on the diagonal, and our methods do not apply. For strong interaction the announcement \cite{BJK18} states that the additional band of spectrum near $u$ is localized for a fixed phase difference, equal phases included; by Theorem~\ref{thm:ac} the difference $\frac12$ has to be excluded there.
+
+\emph{Other phases.} The number $s_0$ in Theorem~\ref{thm:ac} is not explicit, and we have no result outside the small neighbourhood of the line $\theta_2=\theta_1+1/2$.
+
+\emph{Energies in the non-interacting spectrum.} If $|u|\le4+2\lambda$, we do not know the type of the spectrum near $u$, neither for opposite potentials nor for almost every pair of phases. For almost every pair of phases we also know nothing about the dynamics.
+
+\emph{Small interactions.} Theorem~\ref{thm:dyn} shows that the dynamical form of the decoupling property quoted above fails for the phases $\theta_2=\theta_1+1/2$. This is a set of measure zero. For almost every pair of phases the question is open; see Remark~\ref{rem:decoupling}.
+
+\section{\texorpdfstring{Opposite potentials: proof of Theorem~\ref{thm:dyn}}{Opposite potentials: proof of Theorem 2}}\label{sec:opposite}
+
+\subsection{Commutator form and conservation law}\label{subsec:commutator}
+Let $d\ge1$, let $V\colon\Z^d\to\R$ and $W\colon\Z^d\times\Z^d\to\R$ be bounded, and let $W(n,n)=0$ for all $n$. Let $h=\Delta+V$ on $\ell^2(\Z^d)$, where $\Delta$ is the sum over the $2d$ nearest neighbours. We regard functions $A$ on $\Z^d\times\Z^d$ as matrices and put
+\begin{equation}\label{eq:Hu}
+H_uA=hA-Ah+W\circ A+u\,\Pi A,
+\end{equation}
+where $(W\circ A)(n,m)=W(n,m)A(n,m)$ and $(\Pi A)(n,m)=\one_{n=m}A(n,m)$. Explicitly,
+\[
+(H_uA)(n,m)=\sum_{|e|_1=1}\bigl(A(n+e,m)-A(n,m+e)\bigr)+\bigl(V(n)-V(m)+W(n,m)+u\,\one_{n=m}\bigr)A(n,m).
+\]
+This is a bounded self-adjoint operator on $\ell^2(\Z^d\times\Z^d)$. Let $(\cS A)(n,m)=(-1)^{|m|_1}A(n,m)$. Then
+\begin{equation}\label{eq:gauge}
+\cS H_u\cS^{-1}=\Delta+V(n)-V(m)+W(n,m)+u\,\one_{n=m},
+\end{equation}
+where $\Delta$ is now the sum over the nearest neighbours in $\Z^{2d}$. So $H_u$ describes two particles in the opposite potentials $V$ and $-V$. The map $\cS$ is unitary, it does not change absolute values, and it maps $\delta_{(k,k)}$ to $\pm\delta_{(k,k)}$. For $d=1$, $V(n)=\lambda v(n\omega+\theta_1)$ and $W=0$ the operator \eqref{eq:gauge} is $H(\theta_1,\theta_1+\frac12)$ with the contact interaction, and $|\psi_t|=|e^{-itH_u}\delta_{(k,k)}|$. For $A\in\ell^1(\Z^{2d})$ let $\tr A=\sum_nA(n,n)$.
+
+\begin{lemma}\label{lem:trace}
+The operator $e^{-itH_u}$ is bounded on $\ell^1(\Z^{2d})$, and $\tr(e^{-itH_u}A)=e^{-iut}\tr A$ for $A\in\ell^1(\Z^{2d})$ and $t\in\R$.
+\end{lemma}
+
+\begin{proof}
+$H_u$ is bounded on $\ell^1(\Z^{2d})$, because its coefficients are bounded and it has finite range. So $e^{-itH_u}$ is given by a power series that converges in the operator norm of $\ell^1$. By Fubini's theorem $\tr(hA)=\sum_{n,m}h(n,m)A(m,n)=\tr(Ah)$. Moreover $\tr(W\circ A)=0$ and $\tr(\Pi A)=\tr A$. Hence $\tr(H_uA)=u\tr A$, and the lemma follows from the power series.
+\end{proof}
+
+In the original variables $\psi=\cS A$ the sum $\sum_n(-1)^{|n|_1}\psi(n,n)$ only gains the factor $e^{-iut}$ in time.
+
+\subsection{The exceptional set}\label{subsec:exceptional}
+Let $Q=1-\Pi$ and $G=H_0$, and let $G_Q=QGQ$, regarded as an operator on the space $Q\ell^2(\Z^{2d})$ of off-diagonal functions. Let $s_-$ and $s_+$ be the minimum and the maximum of the spectrum of $G_Q$. Clearly $\Pi G\Pi=0$. For $D\in\ell^2(\Z^d)$, regarded as a diagonal matrix, let $BD=QGD$. Then
+\begin{equation}\label{eq:B}
+(BD)(n,m)=D_m-D_n\ \text{ if }|n-m|_1=1,\qquad(BD)(n,m)=0\ \text{ otherwise.}
+\end{equation}
+So $B$ does not depend on $V$ and $W$, and it is injective, since constants are not in $\ell^2(\Z^d)$. Let $\cK=\ker B^*\subset Q\ell^2(\Z^{2d})$, let $P_\cK$ be the orthogonal projection onto $\cK$, and let
+\begin{equation}\label{eq:EVW}
+\cE(V,W)=\text{the set of all eigenvalues of the operator }G_\cK=P_\cK G_Q|_\cK\text{ on }\cK .
+\end{equation}
+This set is countable, it is contained in $[s_-,s_+]$, and it does not depend on $u$.
+
+\begin{lemma}\label{lem:exceptional}
+\textup{(i)} If $u$ is an eigenvalue of $H_u$, then $u\in\cE(V,W)$.
+
+\textup{(ii)} Let $(X,\mu)$ be a probability space. For $x\in X$ let $V_x$ and $W_x$ be as above, bounded uniformly in $x$ and such that $V_x(n)$ and $W_x(n,m)$ are measurable in $x$ for all $n,m$. There is a countable set $\cE_*\subset\R$ such that for every $u\notin\cE_*$ we have $u\notin\cE(V_x,W_x)$ for almost every $x\in X$.
+\end{lemma}
+
+\begin{proof}
+(i) Let $H_uA=uA$ with $A\ne0$. We apply $\Pi$ and $Q$ and obtain for $D=\Pi A$ and $R=QA$
+\[
+B^*R=0,\qquad BD+G_QR=uR .
+\]
+So $R\in\cK$. The range of $B$ is orthogonal to $\cK$, hence $G_\cK R=P_\cK G_QR=uR$. If $R=0$, then $BD=0$, so $D=0$ and $A=0$, a contradiction. Therefore $u$ is an eigenvalue of $G_\cK$.
+
+(ii) The space $\cK$ is the same for all $x$. Let $(e_i)$ be an orthonormal basis of $\cK$, and let $P_x(u)$ be the projection onto the kernel of $G_{\cK,x}-u$, where $G_{\cK,x}$ is the operator $G_\cK$ for $V_x$ and $W_x$. The matrix elements of $G_{\cK,x}$ are measurable in $x$. The same holds for its powers and for $P_x(u)=\lim_{j\to\infty}\exp(-j(G_{\cK,x}-u)^2)$. For fixed $x$ the projections $P_x(u)$, $u\in\R$, are mutually orthogonal, so for each $i$ and each finite set $F\subset\R$
+\[
+\sum_{u\in F}\int_X\|P_x(u)e_i\|^2\,d\mu(x)\le1 .
+\]
+Hence for each $i$ the integral is positive for at most countably many $u$. Let $\cE_*$ be the set of all $u$ for which it is positive for some $i$. If $u\notin\cE_*$, then for almost every $x$ we have $P_x(u)e_i=0$ for all $i$, that is, $u\notin\cE(V_x,W_x)$.
+\end{proof}
+
+\subsection{Growth of the moments}\label{subsec:growth}
+In the next theorem $|n|=\max_i|n_i|$ for $n\in\Z^d$.
+
+\begin{theorem}\label{thm:general}
+Let $u\notin\cE(V,W)$ and $k\in\Z^d$. Let $g=1$, or let $g\in C_c^\infty(\R)$ with $g(u)=1$, and let $A_t=e^{-itH_u}g(H_u)\delta_{(k,k)}$. Then for every $\ell>0$
+\begin{equation}\label{eq:l1mass}
+\liminf_{T\to\infty}\frac1T\int_0^T\sum_{|n-k|>\ell}|A_t(n,n)|\,dt\ \ge\ 1,
+\end{equation}
+and for every $p>d$
+\begin{equation}\label{eq:momentsgrow}
+\lim_{T\to\infty}\frac1T\int_0^T\sum_{n\in\Z^d}|n-k|^p\,|A_t(n,n)|^2\,dt=\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $A_0\in\ell^1(\Z^{2d})$ and $\tr A_0=1$.} This is clear for $g=1$. In general, let $x\in\Z^{2d}$ and $\phi(y)=\min(|x-y|_1,j)$. By Schur's test $e^{\phi}H_ue^{-\phi}-H_u$ has norm at most $4d(e-1)$. So $|(e^{-isH_u}\delta_x)(y)|\le e^{4d(e-1)|s|-\phi(y)}$, and we can let $j\to\infty$. We sum this bound over all $y$ with $|x-y|_1>8d(e-1)|s|$ and use the Cauchy--Schwarz inequality for the other $y$. This gives $\|e^{-isH_u}\delta_x\|_{\ell^1}\le C(1+|s|)^d$. Hence, with $\hat g(s)=\int g(E)e^{-isE}\,dE$, the integral $A_0=(2\pi)^{-1}\int\hat g(s)\,e^{isH_u}\delta_{(k,k)}\,ds$ converges absolutely in $\ell^1$. By Lemma~\ref{lem:trace}, $\tr A_0=(2\pi)^{-1}\int\hat g(s)e^{isu}\,ds=g(u)=1$.
+
+\emph{Step 2: proof of \eqref{eq:l1mass}.} By Lemma~\ref{lem:trace}, $t\mapsto A_t$ is a continuous function with values in $\ell^1$, and $\tr A_t=e^{-iut}$. Therefore
+\begin{equation}\label{eq:Abar}
+\bar A_T=\frac1T\int_0^Te^{iut}A_t\,dt\qquad\text{satisfies}\qquad\tr\bar A_T=1\quad\text{for all }T>0 .
+\end{equation}
+By the mean ergodic theorem $\bar A_T$ converges in $\ell^2$ to $\one_{\{u\}}(H_u)A_0$. This limit is zero, because $u$ is not an eigenvalue of $H_u$ by Lemma~\ref{lem:exceptional}(i). In particular $\bar A_T(n,n)\to0$ for each $n$. From
+\begin{equation}\label{eq:split}
+1=\tr\bar A_T\ \le\sum_{|n-k|\le\ell}|\bar A_T(n,n)|+\frac1T\int_0^T\sum_{|n-k|>\ell}|A_t(n,n)|\,dt
+\end{equation}
+we obtain \eqref{eq:l1mass}.
+
+\emph{Step 3: proof of \eqref{eq:momentsgrow}.} Let $p>d$ and $S_\ell=\sum_{|n|>\ell}|n|^{-p}$. By the Cauchy--Schwarz inequality, first in $n$ and then in $t$,
+\begin{equation}\label{eq:CS}
+\Bigl(\frac1T\int_0^T\sum_{|n-k|>\ell}|A_t(n,n)|\,dt\Bigr)^2\ \le\ S_\ell\cdot\frac1T\int_0^T\sum_n|n-k|^p\,|A_t(n,n)|^2\,dt .
+\end{equation}
+By \eqref{eq:l1mass} the lower limit of the last factor is at least $1/S_\ell$, for every $\ell$, and $S_\ell\to0$ as $\ell\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyn}\textup{(a)} and \textup{(b)}]
+(a) follows from \eqref{eq:DL}, because $\psi_t=e^{-ith_{\theta_1}}\delta_k\otimes e^{-ith_{\theta_2}}\delta_k$. For (b) let $d=1$ and $W=0$, let $X=\T$ with Lebesgue measure, and let $V_x(n)=\lambda v(n\omega+x)$. Then $G$ is the operator $A\mapsto hA-Ah$. Its spectrum is contained in $[-4-2\lambda,4+2\lambda]$, because the spectrum of $h$ lies in $[-2-\lambda,2+\lambda]$. So all sets $\cE(V_x,0)$, and also the countable set $E_*=\cE_*$ of Lemma~\ref{lem:exceptional}(ii), are contained in $[-4-2\lambda,4+2\lambda]$. Let $u\notin E_*$. For almost every $\theta_1$ we can apply Theorem~\ref{thm:general}, and $M_p(k,T)$ is at least the average in \eqref{eq:momentsgrow}, with $g=1$ or with the function $g$ from (b).
+\end{proof}
+
+\subsection{A quantitative bound outside the spectrum}\label{subsec:quant}
+
+\begin{theorem}\label{thm:quant}
+Let $d=1$ and $u\notin[s_-,s_+]$. Put
+\begin{equation}\label{eq:C0}
+C_0=\bigl(|u|+\max(|s_-|,|s_+|)\bigr)\Bigl(1+\frac{2\sqrt2}{\operatorname{dist}(u,[s_-,s_+])}\Bigr)\qquad\text{and}\qquad c=\tfrac1{16}\,C_0^{-1/2}.
+\end{equation}
+Then for $A_t=e^{-itH_u}\delta_{(k,k)}$, for all $k\in\Z$, $p>1$ and $T\ge c^{-2}$,
+\begin{equation}\label{eq:quant2}
+\frac1T\int_0^T\sum_{|n-k|>cT^{1/2}}|A_t(n,n)|\,dt\ge\frac12,\qquad\frac1T\int_0^T\sum_n|n-k|^p|A_t(n,n)|^2\,dt\ge\frac{p-1}{8p}\,\bigl(cT^{1/2}\bigr)^{p-1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The map $A(n,m)\mapsto(-1)^{n+m}A(n,m)$ turns $-H_u$ into the operator \eqref{eq:Hu} for $-V$, $-W$ and $-u$. Since $H_u$ is real, $|e^{itH_u}\delta_{(k,k)}|=|e^{-itH_u}\delta_{(k,k)}|$. So we may assume $u>s_+$. Let $\mu$ be the spectral measure of $\delta_{(k,k)}$ with respect to $H_u$. We first show
+\begin{equation}\label{eq:mubound}
+\mu([u-\eps,u+\eps])\le(C_0\eps/2)^{1/2}\qquad\text{for all }\eps>0 .
+\end{equation}
+Let $I=[u-\eps,u+\eps]$ and suppose $\mu(I)>0$. Put $A=\mu(I)^{-1/2}\one_I(H_u)\delta_{(k,k)}$, $D=\Pi A$, $R=QA$ and $F=(H_u-u)A$. Then $\|A\|=1$, $\|F\|\le\eps$, $D_k=\langle\delta_{(k,k)},A\rangle=\mu(I)^{1/2}$ and
+\[
+\Pi F=B^*R,\qquad QF=BD-(u-G_Q)R .
+\]
+We solve the second equation for $R$ and insert the result into $\langle D,\Pi F\rangle=\langle BD,R\rangle$:
+\[
+\langle BD,(u-G_Q)^{-1}BD\rangle=\langle D,\Pi F\rangle+\langle BD,(u-G_Q)^{-1}QF\rangle .
+\]
+We have $(u-G_Q)^{-1}\ge(u-s_-)^{-1}$ and $\|(u-G_Q)^{-1}\|=(u-s_+)^{-1}$. By \eqref{eq:B}, $\|BD\|^2=2\|\nabla D\|^2$ with $(\nabla D)_n=D_{n+1}-D_n$, hence $\|BD\|\le2\sqrt2$. Therefore
+\[
+\frac{2\|\nabla D\|^2}{u-s_-}\ \le\ \eps\Bigl(1+\frac{2\sqrt2}{u-s_+}\Bigr),\qquad\text{so}\qquad\|\nabla D\|^2\le C_0\eps/2 .
+\]
+Finally $|D_k|^2\le\sum_{n\ge k}\bigl||D_n|^2-|D_{n+1}|^2\bigr|$, and the same holds with the sum over $n<k$. The mean of the two bounds gives
+\[
+|D_k|^2\le\tfrac12\sum_n|D_{n+1}-D_n|\,(|D_n|+|D_{n+1}|)\le\|\nabla D\|\,\|D\|\le\|\nabla D\| .
+\]
+Since $|D_k|^2=\mu(I)$, this proves \eqref{eq:mubound}.
+
+The function $\bar A_T$ in \eqref{eq:Abar} is $\Phi_T(H_u)\delta_{(k,k)}$ with $\Phi_T(E)=T^{-1}\int_0^Te^{i(u-E)t}\,dt$, and $|\Phi_T(E)|^2\le\min(1,4T^{-2}|E-u|^{-2})$. For $0<s<1$ the minimum is larger than $s$ only if $|E-u|<2T^{-1}s^{-1/2}$. By \eqref{eq:mubound}
+\[
+\|\bar A_T\|^2=\int|\Phi_T|^2\,d\mu\ \le\ \int_0^1\bigl(C_0T^{-1}s^{-1/2}\bigr)^{1/2}ds=\tfrac43\,C_0^{1/2}T^{-1/2} .
+\]
+Let $\ell=cT^{1/2}$. Then $\ell\ge1$, and there are at most $2\ell+1\le3\ell$ integers $n$ with $|n-k|\le\ell$. So
+\[
+\sum_{|n-k|\le\ell}|\bar A_T(n,n)|\le(3\ell)^{1/2}\|\bar A_T\|\le\bigl(4c\,C_0^{1/2}\bigr)^{1/2}=\tfrac12 .
+\]
+The first part of \eqref{eq:quant2} now follows from \eqref{eq:split}. For the second part we use \eqref{eq:CS} and
+\[
+S_\ell=2\sum_{n>\ell}n^{-p}\le2\Bigl(\ell^{-p}+\frac{\ell^{1-p}}{p-1}\Bigr)\le\frac{2p}{p-1}\,\ell^{1-p}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyn}\textup{(c)}]
+In this case $[s_-,s_+]\subset[-4-2\lambda,4+2\lambda]$. So \eqref{eq:quant2} holds with $C_0$ replaced by the larger number $(|u|+4+2\lambda)(1+2\sqrt2/(|u|-4-2\lambda))$, and $M_p(k,T)$ is at least the second average in \eqref{eq:quant2}.
+\end{proof}
+
+\subsection{Remarks}\label{subsec:remarks}
+
+\begin{remark}[Excluded energies]\label{rem:excluded}
+Let $v$ be a continuous function with period $1$ and $v(\theta+1/2)=-v(\theta)$. Let $U(n_1,n_2)=f(n_1-n_2)$ with a bounded function $f$, and let $\theta_2=\theta_1+\frac12$. This is the case $u=f(0)$, $W(n,m)=f(n-m)\one_{n\ne m}$ of \eqref{eq:gauge}. So Theorem~\ref{thm:general} applies if $f(0)$ is outside a countable set, which depends on $\theta_1,\omega,\lambda$ and on the values $f(n)$, $n\ne0$. For each energy window around $E=f(0)$, the moments of order $p>1$ of the wave packet that starts at $(k,k)$, restricted to the window, are then unbounded in time. The energy $f(0)$ is one of the energies excluded in \cite[Theorem~2.3]{BK19}.
+
+For $v=\cos2\pi\theta$, irrational $\omega$, $\lambda>6$ and $|f(0)|<2\lambda-12$ this energy belongs to the non-interacting spectrum. To see this, let $\Sigma$ be the spectrum of $h_\theta$. It does not depend on $\theta$, it satisfies $\Sigma=-\Sigma\subset[-2-\lambda,2+\lambda]$, and its measure is $2\lambda-4$ for $\lambda>2$ (\cite[Theorem~2]{JKr02}, \cite[Theorem~1.5]{AK06}). The non-interacting spectrum is $\Sigma+\Sigma=\Sigma-\Sigma$. If it does not contain $E$, then $\Sigma$ and $\Sigma+E$ are disjoint subsets of an interval of length $4+2\lambda+|E|$. So $4\lambda-8\le4+2\lambda+|E|$, that is, $|E|\ge2\lambda-12$.
+
+Consequently, a version of \cite[Theorem~2.3]{BK19} for \emph{dynamical} localization, if there is one, has to exclude the energies near $f(0)$ if it covers all pairs of phases, with at most countably many exceptional values $f(0)$. Theorem~2.3 itself is about pure point spectrum with exponentially decaying eigenfunctions, and nothing follows about it.
+\end{remark}
+
+\begin{remark}[Small interactions]\label{rem:decoupling}
+Let $\lambda>2$ and let $\omega$ be Diophantine. For $\theta_2=\theta_1+\frac12$ and almost every $\theta_1$ dynamical localization holds at $u=0$ and fails for arbitrarily small $u\ne0$. The reason is not quasi-periodicity but the relation between the two potentials. Theorem~\ref{thm:general} holds for every bounded $V$, for example for two particles in opposite random potentials. The decoupling theorem for random potentials \cite[Theorem~1.1]{AW09} is about particles in the same potential, and there is no contradiction.
+\end{remark}
+
+\begin{remark}[Other parameters]\label{rem:other}
+If the countable set in Theorem~\ref{thm:dyn}(b) may depend on $\theta_1$, then the conclusion holds for every $\theta_1$; this is Theorem~\ref{thm:general}. Lemma~\ref{lem:exceptional}(ii) can also be applied to other families: for fixed $\theta_1$ and $\lambda$ there is a countable set of $u$ outside of which the conclusion holds for almost every $\omega$.
+
+Let $u$ and $\theta_1$ be such that $M_p(k,T)\to\infty$ for $\theta_2=\theta_1+\frac12$. For fixed $t$ the function $\psi_t$ depends continuously on $\theta_2$, so by Fatou's lemma $\sup_t\sum_x|x|^p|\psi_t(x)|^2\to\infty$ as $\theta_2\to\theta_1+\frac12$, even if the supremum is finite for each $\theta_2\ne\theta_1+\frac12$. But bounds that are uniform in the phases fail already without interaction: for $\lambda>2$ and irrational $\omega$ the operator $h_\theta$ has purely singular continuous spectrum for a dense set of $\theta$ \cite[Theorem~3]{JS94}.
+\end{remark}
+
+\begin{remark}[Type of the spectrum]\label{rem:type}
+The argument behind Theorem~\ref{thm:general} cannot give continuous spectrum, as the following example shows. For $r\ge1$ let $E_r$ be the operator on $\ell^2(\{0,1,2,\dots\})$ that replaces a function by its mean value on each of the intervals $[j2^r,(j+1)2^r)$, $j\ge0$. Let $H=\sum_{r\ge1}p_rE_r$ with $p_r=2^{-2^r}$, and $u=\sum_rp_r$. The matrix elements of $H$ decay exponentially, and $\sum_n(H\psi)(n)=u\sum_n\psi(n)$. The Haar functions form a complete orthogonal system of eigenfunctions of $H$ with finite support, and their eigenvalues $\sum_{r<j}p_r$, $j\ge1$, are different from $u$. So $u$ is not an eigenvalue, and as in the proof of Theorem~\ref{thm:general} all moments of order $p>1$ of $e^{-itH}\delta_0$ are unbounded in time. Nevertheless $H$ has pure point spectrum. A natural example with these properties is given by the two particles in a linear potential in \cite[Theorems~2.1 and~2.3]{DHLV26}.
+\end{remark}
+
+\section{\texorpdfstring{Almost opposite potentials: proof of Theorem~\ref{thm:ac}}{Almost opposite potentials: proof of Theorem 1}}\label{sec:ac}
+
+\subsection{A more general theorem}\label{subsec:general}
+For $r>0$ let $\T_r=\{\theta\in\C:|\Im\theta|<r\}$ and $\|F\|_r=\sup_{\T_r}|F|$. In this section functions of $\theta$ have period $1$, unless another period is mentioned. Let $\omega$ satisfy \eqref{eq:dioph}, and let $\theta_n=\theta+n\omega$. Let $a$ and $w$ be bounded holomorphic functions on $\T_{r_0}$ that are real on $\R$. For $\theta\in\R$ we consider on $\ell^2(\Z^2)$ the operator
+\begin{equation}\label{eq:Htheta}
+\begin{aligned}
+(H_\theta A)(n,m)={}&A(n+1,m)+A(n-1,m)-A(n,m+1)-A(n,m-1)\\&+\bigl(a(\theta_n)-a(\theta_m)+w(\theta_m)+u\,\one_{n=m}\bigr)A(n,m).
+\end{aligned}
+\end{equation}
+Let $L(a)$ be the length of the smallest interval that contains the spectrum of $h_\theta=\Delta+a(\theta_n)$ on $\ell^2(\Z)$. It depends on $\omega$, but not on $\theta$, because $\omega$ is irrational. Clearly $L(a)\le4+\max_\R a-\min_\R a$.
+
+\begin{theorem}\label{thm:acgeneral}
+Let $|u|>L(a)$. There is a constant $c>0$, which depends only on $a$, $r_0$, $u$, $L(a)$, $\gamma$ and $\tau$, with the following property. Let $\zeta_*>0$ and $\|w\|_{r_0}\le c\min(1,\zeta_*)$.
+\begin{enumerate}
+\item[(a)] For every $\theta\in\R$ the operator $H_\theta$ has non-trivial absolutely continuous spectrum in $(u,u+\zeta_*)$ if $u>0$, and in $(u-\zeta_*,u)$ if $u<0$.
+\item[(b)] There are $c_0,c_1,T_0>0$, which may depend on $w$, such that for all $\theta\in\R$, $k\in\Z$ and $T\ge T_0$
+\[
+\frac1T\int_0^T\ \sum_{|x-(k,k)|\ge c_0T}\bigl|(e^{-itH_\theta}\delta_{(k,k)})(x)\bigr|^2\,dt\ \ge\ c_1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ac}]
+Let $v$ be real analytic with period $1$ and $v(\theta+1/2)=-v(\theta)$, and let $a=\lambda v$. Let $\theta_2=\theta_1+\frac12+s$ modulo $1$, with $|s|\le\frac12$. Then $\lambda v(m\omega+\theta_2)=-a(m\omega+\theta_1+s)$. With the map $\cS$ of Section~\ref{subsec:commutator} we have $H(\theta_1,\theta_2)=\cS H_\theta\cS^{-1}$ for $\theta=\theta_1$ and $w=a-a(\cdot+s)$. We choose $r_0$ so small that $v$ is bounded and holomorphic on a strip that is wider than $\T_{r_0}$. Then $a'$ is bounded on $\T_{r_0}$, and $\|w\|_{r_0}\le|s|\,\|a'\|_{r_0}$. Since $\cS$ maps $\delta_{(k,k)}$ to $\pm\delta_{(k,k)}$ and does not change absolute values, Theorem~\ref{thm:acgeneral} gives (a) and (b). The function $w$ and the constants in (b) depend on $\theta_2-\theta_1$, but not on $\theta_1$. For $v=\cos2\pi\theta$ we have $L(\lambda v)\le4+2\lambda$.
+\end{proof}
+
+This proof shows that Theorem~\ref{thm:ac} holds for all real analytic $v$ with period $1$ and $v(\theta+1/2)=-v(\theta)$ if $4+2\lambda$ is replaced by $L(\lambda v)$. The statements on localization for $u=0$ in Section~\ref{subsec:results} are about $v=\cos2\pi\theta$ only.
+
+\emph{Plan of the proof of Theorem~\ref{thm:acgeneral}.} In Section~\ref{subsec:reduction} we eliminate the off-diagonal part of $A$ from the equation $H_\theta A=EA$. In Section~\ref{subsec:cocycle} we find solutions of the remaining equation on the diagonal with the help of a cocycle. In Sections~\ref{subsec:eliasson}--\ref{subsec:reducibility} we bring this cocycle into a normal form and apply Eliasson's theorem. Section~\ref{subsec:bloch} gives the Bloch vectors, and in Section~\ref{subsec:packets} we build wave packets from them.
+
+We may assume $u>0$. Indeed, the map $A(n,m)\mapsto(-1)^{n+m}A(n,m)$ turns $-H_\theta$ into the operator \eqref{eq:Htheta} for $-a$, $-w$ and $-u$. Moreover $L(-a)=L(a)$, and $|e^{itH_\theta}\delta_{(k,k)}|=|e^{-itH_\theta}\delta_{(k,k)}|$ because $H_\theta$ is real. So let $u>L(a)$ and
+\[
+\beta=u-L(a)>0,\qquad\eps=\|w\|_{r_0} .
+\]
+The letters $C$ and $\kappa$ denote positive constants that depend only on $a$, $r_0$, $u$, $L(a)$, $\gamma$ and $\tau$, and that may change from line to line. In particular they do not depend on $w$, as long as $\eps\le\eps_0$ with the number $\eps_0$ from Lemma~\ref{lem:CT} below.
+
+\subsection{Reduction to the diagonal}\label{subsec:reduction}
+Let $\Pi$ and $Q$ be as in Section~\ref{sec:opposite}, let $G_\theta=H_\theta-u\Pi$, and let $G_{Q,\theta}=QG_\theta Q$, regarded as an operator on off-diagonal functions. We define it for all $\theta\in\T_{r_0}$ by the same formula. For sequences $D=(D_n)$ and $f=(f_n)$ let $(\nabla D)_n=D_{n+1}-D_n$ and
+\[
+(Jf)(n,n+1)=f_n,\quad(Jf)(n+1,n)=-f_n,\quad(Jf)(n,m)=0\text{ if }|n-m|\ne1 .
+\]
+Then $(J^*R)_n=R(n,n+1)-R(n+1,n)$ and $J^*J=2$. Let $A=D+R$ with a diagonal matrix $D$ and an off-diagonal matrix $R$, and let $\zeta\in\R$. The equation $H_\theta A=(u+\zeta)A$ is equivalent to
+\begin{equation}\label{eq:twoeq}
+(J^*R)_{n-1}-(J^*R)_n=\bigl(\zeta-w(\theta_n)\bigr)D_n,\qquad(u+\zeta-G_{Q,\theta})R=J\nabla D .
+\end{equation}
+
+\begin{lemma}\label{lem:CT}
+There are $r\in(0,r_0)$ and $\eps_0,\kappa\in(0,1)$ such that the following holds for $\eps\le\eps_0$, $\theta\in\T_r$ and $z\in\C$ with $|z-u|<2\eps_0$.
+\begin{enumerate}
+\item[(i)] $z-G_{Q,\theta}$ is invertible, and $|(z-G_{Q,\theta})^{-1}(x,y)|\le Ce^{-\kappa|x-y|_1}$ for $x,y\in\Z^2$.
+\item[(ii)] $M_\theta(z)=J^*(z-G_{Q,\theta})^{-1}J$ is invertible on $\ell^2(\Z)$. The inverse $N_\theta(z)$ is a symmetric matrix, and $N_\theta(z)_{n,n+k}=N_k(\theta_n;z)$ with functions $N_k$ that are holomorphic in $(\theta,z)$, real for real $\theta$ and $z$, and satisfy $|N_k(\theta;z)|\le Ce^{-\kappa|k|}$.
+\item[(iii)] $N_\theta(z)\ge\beta/4$ if $\theta$ and $z$ are real.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $G^0_{Q,\theta}$ be the operator $G_{Q,\theta}$ for $w=0$. If $\theta$ is real, then $G^0_{Q,\theta}$ is a compression of $A\mapsto h_\theta A-Ah_\theta$, so it lies between $-L(a)$ and $L(a)$, and $u-G^0_{Q,\theta}\ge\beta$. Fix $y\in\Z^2$ and let $\phi(x)=\min(|x-y|_1,j)$. For $\theta\in\T_r$ the operator $e^{\kappa\phi}(z-G_{Q,\theta})e^{-\kappa\phi}$ differs from $u-G^0_{Q,\Re\theta}$ by an operator whose norm is at most
+\[
+|z-u|+2\sup_{\theta\in\T_r}|a(\theta)-a(\Re\theta)|+\eps+4(e^\kappa-1).
+\]
+We choose $r$, $\eps_0$ and $\kappa$ so small that this is at most $\beta/2$. Then the inverse has norm at most $2/\beta$, for every $j$, and (i) follows as $j\to\infty$.
+
+If $\theta$ and $z$ are real, then $\beta/2\le z-G_{Q,\theta}\le2u$, if $\eps_0$ is small enough. Because of $J^*J=2$ this gives $1/u\le M_\theta(z)\le4/\beta$, which proves (iii). For $\theta\in\T_r$ and $|z-u|<2\eps_0$ the resolvent identity shows that $M_\theta(z)-M_{\Re\theta}(\Re z)$ is small if $r$ and $\eps_0$ are small. By (i) the matrix elements of $M_\theta(z)$ decay exponentially, so conjugation with $e^{\kappa'\phi'}$, $\phi'(n)=\min(|n-n'|,j)$, also changes $M_\theta(z)$ only a little if $\kappa'$ is small. So after decreasing $r$, $\eps_0$ and $\kappa$ the inverse $N_\theta(z)$ exists, depends holomorphically on $(\theta,z)$ and has exponentially decaying matrix elements. The matrix of $G_{Q,\theta}$ is symmetric, and it is real for real $\theta$. So $N_\theta(z)$ is symmetric, and real for real arguments. Finally the shift $(n,m)\mapsto(n+1,m+1)$ transforms $G_{Q,\theta}$ into $G_{Q,\theta+\omega}$. Hence $N_\theta(z)_{n,n+k}=N_{\theta_n}(z)_{0,k}=:N_k(\theta_n;z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:return}
+Let $\theta\in\R$, $\zeta\in\R$, $|\zeta|<2\eps_0$, and let $D$ and $f$ be bounded sequences with
+\begin{equation}\label{eq:Df}
+D_{n+1}-D_n=\bigl(N_\theta(u+\zeta)f\bigr)_n,\qquad f_n-f_{n-1}=\bigl(w(\theta_n)-\zeta\bigr)D_n\qquad(n\in\Z).
+\end{equation}
+Then $R=(u+\zeta-G_{Q,\theta})^{-1}J\nabla D$ is well defined, $|R(n,m)|\le C\sup_j|D_j|\,e^{-\kappa|n-m|/2}$, and $A=D+R$ satisfies $H_\theta A=(u+\zeta)A$ at every point of $\Z^2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:CT} the matrices $(u+\zeta-G_{Q,\theta})^{-1}$, $M_\theta(u+\zeta)$ and $N_\theta(u+\zeta)$ decay exponentially, so they act on bounded functions, and they are inverse to $u+\zeta-G_{Q,\theta}$, $N_\theta(u+\zeta)$ and $M_\theta(u+\zeta)$ there. This gives the second equation in \eqref{eq:twoeq}. Moreover $J^*R=M_\theta(u+\zeta)\nabla D=f$, and so the first equation in \eqref{eq:twoeq} is the second one in \eqref{eq:Df}. The bound for $R$ follows from Lemma~\ref{lem:CT}(i), because $J\nabla D$ is supported on $|n-m|=1$ and $|n-j|+|m-j|\ge|n-m|$ for all $j$.
+\end{proof}
+
+\subsection{A cocycle}\label{subsec:cocycle}
+The first equation in \eqref{eq:Df} has infinite range. We show that for small $\zeta$ and $w$ there is a recursion of first order for $Y_n=(f_n,D_n)^{\mathsf T}$ all of whose solutions satisfy \eqref{eq:Df}. For functions $p,q$ on $\T_r$ let
+\begin{equation}\label{eq:X}
+X(\theta)=\mat1{w(\theta+\omega)-\zeta}01\mat10{p(\theta)}{1+q(\theta)},
+\end{equation}
+let $X^{(k)}(\theta)=X(\theta_{k-1})\cdots X(\theta_1)X(\theta)$ and $X^{(-k)}(\theta)=X^{(k)}(\theta_{-k})^{-1}$ for $k\ge1$, and $X^{(0)}=1$. Let $\row_k(\theta)=(x_{k,1}(\theta),x_{k,2}(\theta))$ be the first row of $X^{(k)}(\theta)$. If $Y_{n+1}=X(\theta_n)Y_n$ for all $n$, then
+\begin{equation}\label{eq:recursion}
+f_{n+k}=\row_k(\theta_n)Y_n,\qquad D_{n+1}-D_n=p(\theta_n)f_n+q(\theta_n)D_n,\qquad f_{n+1}-f_n=\bigl(w(\theta_{n+1})-\zeta\bigr)D_{n+1} .
+\end{equation}
+So $D$ and $f$ satisfy \eqref{eq:Df} if
+\begin{equation}\label{eq:fixedpoint}
+\bigl(p(\theta),q(\theta)\bigr)=\sum_{k\in\Z}N_k(\theta;u+\zeta)\,\row_k(\theta)
+\end{equation}
+and if the series converges absolutely.
+
+\begin{lemma}\label{lem:cocycle}
+There is $\nu_0\in(0,\eps_0)$ such that the following holds for $0<\nu\le\nu_0$, $\zeta\in\C$ and $|\zeta|+\eps\le\nu$.
+\begin{enumerate}
+\item[(i)] Equation \eqref{eq:fixedpoint} has a solution $(p,q)$ that is holomorphic in $\theta\in\T_r$ and in $\zeta$, real for real $\theta$ and $\zeta$, and satisfies
+\begin{equation}\label{eq:pq}
+\|q\|_r\le C\nu,\qquad\|p-P\|_r\le C\nu^{1/2},\qquad P(\theta)=\sum_{k\in\Z}N_k(\theta;u).
+\end{equation}
+\item[(ii)] There is a function $\sigma$, also holomorphic in $\theta$ and $\zeta$ and real for real $\theta$ and $\zeta$, with $\|\sigma\|_r\le C\nu$ and
+\begin{equation}\label{eq:det}
+\bigl(1+\sigma(\theta+\omega)\bigr)\det X(\theta)=1+\sigma(\theta).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\cB$ be the set of all pairs $(p,q)$ of holomorphic functions on $\T_r$ with $\|p\|_r\le C_*$ and $\|q\|_r\le\nu^{1/2}$, where $C_*-1$ is an upper bound for $\sum_k|N_k(\theta;z)|$. Let $\Lambda=\operatorname{diag}(\nu^{-1/2},1)$. For $(p,q)\in\cB$ and $\hat w=w(\cdot+\omega)-\zeta$ we have $\|\hat w\|_r\le\nu$ and
+\[
+\hat X=\Lambda X\Lambda^{-1}=\mat{1+\hat wp}{\nu^{-1/2}\hat w(1+q)}{\nu^{1/2}p}{1+q}=1+O(\nu^{1/2}).
+\]
+Hence $\|\hat X^{(k)}-1\|\le C\nu^{1/2}|k|e^{C\nu^{1/2}|k|}$ for $k\in\Z$, and since $\row_k=(1,0)\Lambda^{-1}\hat X^{(k)}\Lambda$,
+\begin{equation}\label{eq:rows}
+|x_{k,1}-1|\le C\nu^{1/2}|k|e^{C\nu^{1/2}|k|},\qquad|x_{k,2}|\le C\nu|k|e^{C\nu^{1/2}|k|}\qquad\text{on }\T_r .
+\end{equation}
+Let $\nu_0$ be so small that $C\nu_0^{1/2}\le\kappa/4$ here. Then the right side of \eqref{eq:fixedpoint} defines a pair $\Phi(p,q)$ with second component $O(\nu)$, and its first component differs from $\sum_kN_k(\theta;u+\zeta)$ by $O(\nu^{1/2})$ and from $P$ by $O(\nu^{1/2}+|\zeta|)$. So $\Phi$ maps $\cB$ into itself if $\nu_0$ is small. Let $(p,q)$ and $(p',q')$ be two pairs in $\cB$ and $\eta=\nu^{1/2}\|p-p'\|_r+\|q-q'\|_r$. The corresponding matrices $\hat X$ differ by $O(\eta)$, their products $\hat X^{(k)}$ by $O(|k|e^{\kappa|k|/4}\eta)$, and the components of $\row_k$ by $O(|k|e^{\kappa|k|/4}\eta)$ and $O(\nu^{1/2}|k|e^{\kappa|k|/4}\eta)$. Thus $\Phi$ is a contraction in the norm $\nu^{1/2}\|p\|_r+\|q\|_r$ if $\nu_0$ is small. The iteration starts with $(0,0)$, and its limit is holomorphic in $\theta$ and $\zeta$, and real for real arguments.
+
+(ii) Let $N_{nm}=N_\theta(u+\zeta)_{n,m}$. Let $Y_n=(f_n,D_n)^{\mathsf T}$ and $Y'_n=(f'_n,D'_n)^{\mathsf T}$ be two solutions of $Y_{n+1}=X(\theta_n)Y_n$, and $j_n=\det(Y_n,Y'_n)=f_nD'_n-f'_nD_n$. By \eqref{eq:recursion} and \eqref{eq:fixedpoint} we have $D_{n+1}-D_n=\sum_mN_{nm}f_m$, and $f_{n+1}-f_n$ is a multiple of $D_{n+1}$, with the same factor for both solutions. Hence
+\[
+j_{n+1}-j_n=f_n(D'_{n+1}-D'_n)-f'_n(D_{n+1}-D_n)=\sum_mg_{nm},\qquad g_{nm}=N_{nm}(f_nf'_m-f'_nf_m).
+\]
+Since $N_{nm}=N_{mn}$, we have $g_{nm}=-g_{mn}$. Let $S_n=\sum_{i\ge n>m}g_{im}$. Then $S_{n+1}-S_n=\sum_{i>n}g_{in}-\sum_{m<n}g_{nm}=-\sum_mg_{nm}$, so $j_n+S_n$ does not depend on $n$. By \eqref{eq:recursion}, $f_if'_m-f'_if_m$ is $j_n$ times the determinant of the matrix with the rows $\row_{i-n}(\theta_n)$ and $\row_{m-n}(\theta_n)$. Hence $S_n=\sigma(\theta_n)j_n$ with
+\[
+\sigma(\theta)=\sum_{i\ge0>m}N_\theta(u+\zeta)_{i,m}\bigl(x_{i,1}x_{m,2}-x_{i,2}x_{m,1}\bigr)(\theta).
+\]
+By \eqref{eq:rows} and Lemma~\ref{lem:CT} all series converge absolutely, and $\|\sigma\|_r\le C\nu$. If $j_0\ne0$, then $j_1=\det X(\theta)\,j_0$ and $(1+\sigma(\theta_1))j_1=(1+\sigma(\theta))j_0$ give \eqref{eq:det}.
+\end{proof}
+
+\subsection{Rotation number and Eliasson's theorem}\label{subsec:eliasson}
+Let
+\[
+\cR_x=\mat{\cos2\pi x}{-\sin2\pi x}{\sin2\pi x}{\cos2\pi x},\qquad\text{so that}\qquad\cR_x\binom1{-i}=e^{2\pi ix}\binom1{-i} .
+\]
+Let $\cC_0$ be the set of all continuous maps $A\colon\T\to\SL(2,\R)$ that are homotopic to a constant, and let $\rho(A)\in\R/\Z$ be the fibered rotation number of the cocycle $(\theta,y)\mapsto(\theta+\omega,A(\theta)y)$, measured in full turns \cite[Appendix~A]{AK06}. So $\rho(\cR_x)=x$. We use three facts.
+\begin{enumerate}
+\item[(R1)] If $A\colon\T\to\SL(2,\R)$ is continuous and $\|A(\theta)-\cR_x\|\le\eta\le\frac12$ for all $\theta$, then $A\in\cC_0$ and $\dT{\rho(A)-x}\le\eta/4$. The reason is that for every unit vector $y$ the angle between $A(\theta)y$ and $\cR_xy$ is at most $\arcsin\eta\le\pi\eta/2$.
+\item[(R2)] $\rho$ is continuous on $\cC_0$ with respect to uniform convergence.
+\item[(R3)] Let $A,A'\in\cC_0$, and let $B\colon\R/2\Z\to\SL(2,\R)$ be continuous with degree $j$ and $B(\theta+\omega)A(\theta)B(\theta)^{-1}=A'(\theta)$. Then $\rho(A')=\rho(A)+j\omega/2$ modulo $1$.
+\end{enumerate}
+(R2) and (R3) are standard, see \cite[Section~2.2]{AK06} and \cite[Proposition~10]{Pui06}. For $B(\theta)=\cR_{j\theta/2}$, which has degree $j$, (R3) is clear. If $B$ in (R3) has period $1$ and belongs to $\cC_0$, then $j=0$ and $\rho(A')=\rho(A)$. We say that $\vphi\in\R$ is \emph{Diophantine with respect to $\omega$} if there are $\gamma',\tau'>0$ with $\dT{2\vphi-j\omega}\ge\gamma'(1+|j|)^{-\tau'}$ for all $j\in\Z$. This holds for almost every $\vphi$.
+
+\begin{theorem}[Eliasson]\label{thm:eliasson}
+Let $r'>0$ and let $\omega$ satisfy \eqref{eq:dioph}. There is $\delta>0$, which depends only on $\gamma$, $\tau$ and $r'$, with the following property. Let $A\colon\T\to\SL(2,\R)$ have a holomorphic extension to $\T_{r'}$ with $\|A-1\|_{r'}<\delta$, and let $\rho(A)$ be Diophantine with respect to $\omega$. Then there are a real analytic map $B\colon\R/2\Z\to\SL(2,\R)$ and a constant matrix $A_*\in\SL(2,\R)$ with $B(\theta+\omega)A(\theta)B(\theta)^{-1}=A_*$.
+\end{theorem}
+
+It is important that $\delta$ does not depend on $\gamma'$ and $\tau'$. Eliasson proved a theorem of this kind for the Schr\"odinger equation in continuous time \cite[Theorem~A]{Eli92}. The version for cocycles is stated in \cite[Theorem~2.7]{AK06}, \cite[Theorem~11]{Pui06} and \cite[Theorem~A.1]{AJ10}, where $A$ can be close to an arbitrary constant matrix. These papers do not write out the proof for cocycles; according to \cite[Appendix~A]{AJ10} this was done in the thesis of S.~Hadj Amor. A published proof for cocycles, by embedding them into linear differential equations, is \cite[Theorem~1.4]{YZ13}. It contains Theorem~\ref{thm:eliasson}, because the number $\limsup_nq_n^{-1}\log q_{n+1}$ in part~(2) there, with the denominators $q_n$ of the convergents of $\omega$, is zero if $\omega$ is Diophantine. A different route is described in Remark~\ref{rem:routes}.
+
+\subsection{Normal form near the identity}\label{subsec:normalform}
+Let $\zeta_1\in(0,\nu_0/4]$ and $I_1=[\zeta_1/4,\zeta_1]$, and suppose $\eps\le\zeta_1$. We use Lemma~\ref{lem:cocycle} with $\nu=4\zeta_1$, for all complex $\zeta$ with $|\zeta|\le3\zeta_1$, and write $X_\zeta$ and $\sigma_\zeta$. Let $\nu_0$ be so small that $\|\sigma_\zeta\|_r\le\frac12$. By \eqref{eq:det}
+\[
+\cA_\zeta(\theta)=\bigl(1+\sigma_\zeta(\theta+\omega)\bigr)^{1/2}X_\zeta(\theta)\bigl(1+\sigma_\zeta(\theta)\bigr)^{-1/2}
+\]
+has determinant $1$. By \eqref{eq:X} and \eqref{eq:pq} it is of the form
+\begin{equation}\label{eq:Azeta}
+\cA_\zeta(\theta)=\mat{1+O(\zeta_1)}{-\zeta+O(\eps+\zeta_1^2)}{P(\theta)+O(\zeta_1^{1/2})}{1+O(\zeta_1)}\qquad\text{on }\T_r .
+\end{equation}
+The function $P$ depends on $w$, but not on $\zeta$. Let $p_0=\int_0^1P(\theta)\,d\theta$. By Lemma~\ref{lem:CT}(iii), for $\theta\in\R$ and large $\ell$,
+\[
+\frac\beta4\,\ell\le\bigl\langle\one_{[1,\ell]},N_\theta(u)\one_{[1,\ell]}\bigr\rangle=\sum_{n=1}^\ell P(\theta_n)+O(1),\qquad\text{hence}\qquad p_0\ge\beta/4,
+\]
+because $\theta_n$ is equidistributed modulo $1$. Let $b$ be the solution of $b(\theta+\omega)-b(\theta)=p_0-P(\theta)$ with mean value $0$. By \eqref{eq:dioph} it is holomorphic on $\T_{r/2}$ with $\|b\|_{r/2}\le C$, and it is real on $\R$. For $\zeta\in I_1$ let
+\begin{equation}\label{eq:Ahat}
+\hA_\zeta(\theta)=K_\zeta\mat10{b(\theta+\omega)}1\cA_\zeta(\theta)\mat10{-b(\theta)}1K_\zeta^{-1},\qquad K_\zeta=\operatorname{diag}\Bigl(\bigl(p_0/\zeta\bigr)^{1/4},\bigl(\zeta/p_0\bigr)^{1/4}\Bigr).
+\end{equation}
+The conjugation with $b$ replaces $P(\theta)$ in \eqref{eq:Azeta} by $p_0$. The conjugation with $K_\zeta$ multiplies the upper right entry by $(p_0/\zeta)^{1/2}$ and the lower left entry by $(\zeta/p_0)^{1/2}$. Therefore
+\begin{equation}\label{eq:normalform}
+\sup_{\T_{r/2}}\|\hA_\zeta-\cR_{\vartheta(\zeta)}\|\le C\bigl(\zeta_1+\eps\zeta_1^{-1/2}\bigr),\qquad2\pi\vartheta(\zeta)=(\zeta p_0)^{1/2}\qquad(\zeta\in I_1).
+\end{equation}
+
+\emph{Choice of $\zeta_1$.} Suppose that $\zeta_1\le c_2$ and $\eps\le c_3\zeta_1$ with small constants $c_2\in(0,\nu_0/4]$ and $c_3\in(0,1)$. Then the right side of \eqref{eq:normalform} is small, and by (R1) and (R2) there is a continuous function $\varrho\colon I_1\to\R$ such that $\varrho(\zeta)$ represents $\rho(\hA_\zeta)$ and
+\[
+|\varrho(\zeta)-\vartheta(\zeta)|\le C\bigl(\zeta_1+\eps\zeta_1^{-1/2}\bigr)\le C\bigl(c_2^{1/2}+c_3\bigr)\zeta_1^{1/2}\qquad(\zeta\in I_1).
+\]
+On the other hand $\vartheta(\zeta_1)-\vartheta(\zeta_1/4)=\vartheta(\zeta_1/4)=(\zeta_1p_0)^{1/2}/(4\pi)$, and $p_0\ge\beta/4$. Let $\delta$ be the constant of Theorem~\ref{thm:eliasson} for the strip $\T_{r/2}$. We fix $c_2$ and $c_3$, depending only on $a$, $r_0$, $u$, $L(a)$, $\gamma$ and $\tau$, so small that these estimates imply
+\begin{equation}\label{eq:choice}
+\sup_{\T_{r/2}}\|\hA_\zeta-1\|<\delta\ \text{ for }\zeta\in I_1,\qquad\varrho(I_1)\text{ is an interval of positive length in }(0,\tfrac14).
+\end{equation}
+Given $\zeta_*>0$, we take $\zeta_1=\min(c_2,\zeta_*/2)$. The assumption $\eps\le c\min(1,\zeta_*)$ of Theorem~\ref{thm:acgeneral} with $c=c_2c_3/2$ gives $\eps\le c_3\zeta_1$. From now on $w$ and $\zeta_1$ are fixed. Constants $C_K$ may depend on them, and on the set $K$ chosen below, but not on $\theta$ and on the site $k$.
+
+\subsection{Reducibility}\label{subsec:reducibility}
+
+\begin{lemma}\label{lem:rigid}
+Let $4\vphi\notin\Z+\omega\Z$. Let $P$ be a continuous function on $\R$ with period $2$ whose values are real $2\times2$ matrices of determinant $1$, and let $P(\theta+\omega)=\cR_\vphi P(\theta)\cR_{-\vphi}$. Then $P$ is a constant rotation.
+\end{lemma}
+
+\begin{proof}
+The map $P\mapsto\cR_\vphi P\cR_{-\vphi}$ is the identity on the span of $1$ and $\cR_{1/4}$. On the matrices $\bigl(\begin{smallmatrix}x&y\\y&-x\end{smallmatrix}\bigr)$ it is the multiplication with $\cR_{2\vphi}$ from the left, which has the eigenvalues $e^{\pm4\pi i\vphi}$. So in suitable coordinates every component $\chi$ of $P$ satisfies $\chi(\theta+\omega)=\mu\chi(\theta)$ with $\mu\in\{1,e^{4\pi i\vphi},e^{-4\pi i\vphi}\}$. The Fourier coefficients of $\chi$ with respect to the functions $e^{\pi ij\theta}$ satisfy $(e^{\pi ij\omega}-\mu)\hat\chi(j)=0$. For $\mu=1$ only $\hat\chi(0)$ can be different from zero, and for $\mu=e^{\pm4\pi i\vphi}$ all coefficients vanish, because $4\vphi\notin\Z+\omega\Z$. Therefore $P=x+y\,\cR_{1/4}$ with constants $x,y$, and $x^2+y^2=\det P=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:reduce}
+Let $\zeta\in I_1$, and suppose that $\vphi=\varrho(\zeta)$ is Diophantine with respect to $\omega$ and $4\vphi\notin\Z+\omega\Z$. There is a real analytic map $Z\colon\T\to\SL(2,\R)$ with
+\begin{equation}\label{eq:reduce}
+Z(\theta+\omega)\hA_\zeta(\theta)Z(\theta)^{-1}=\cR_\vphi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:choice} we can apply Theorem~\ref{thm:eliasson} and obtain $B\colon\R/2\Z\to\SL(2,\R)$ and $A_*$ such that $B(\theta+\omega)\hA_\zeta(\theta)B(\theta)^{-1}=A_*$. Let $j$ be the degree of $B$. By (R3), $\rho(A_*)=\vphi+j\omega/2$ modulo $1$. If $A_*$ had a real eigenvector, then $2\rho(A_*)=0$ and $2\vphi+j\omega\in\Z$, which is impossible because $\vphi$ is Diophantine with respect to $\omega$. So $A_*$ is conjugate in $\SL(2,\R)$ to a rotation, and after changing $B$ by a constant factor we have $A_*=\cR_{\vphi+j\omega/2}$. The map $B_1(\theta)=\cR_{-j\theta/2}B(\theta)$ has period $2$ and degree $0$, and $B_1(\theta+\omega)\hA_\zeta(\theta)B_1(\theta)^{-1}=\cR_\vphi$. Since $\hA_\zeta$ has period $1$, the function $P(\theta)=B_1(\theta+1)B_1(\theta)^{-1}$ satisfies the assumptions of Lemma~\ref{lem:rigid}. So $P$ is a constant rotation, and $P^2=B_1(\theta+2)B_1(\theta)^{-1}=1$, that is, $P=\pm1$. If $P=-1$, then $B_1$ runs on $[0,2]$ through a path from $B_1(0)$ to $-B_1(0)$ and then through the negative of the same path, so its degree is odd. This is a contradiction. Hence $P=1$, and $Z=B_1$ has period $1$.
+\end{proof}
+
+\subsection{Bloch vectors}\label{subsec:bloch}
+
+\begin{lemma}\label{lem:bloch}
+There are a compact set $K\subset(0,\frac14)$ of positive measure, a Borel function $E\colon K\to[u+\zeta_1/4,u+\zeta_1]$, a number $r'\in(0,r/2)$, and for $\vphi\in K$ a holomorphic function $y_\vphi=(e_\vphi,d_\vphi)^{\mathsf T}\colon\T_{r'}\to\C^2$ with period $1$, which is a Borel function of $\vphi$, such that:
+\begin{enumerate}
+\item[(i)] $X_\zeta(\theta)y_\vphi(\theta)=e^{2\pi i\vphi}y_\vphi(\theta+\omega)$ for $\zeta=E(\vphi)-u$;
+\item[(ii)] $|y_\vphi|\le C_K$ on $\T_{r'}$, and $d_\vphi(\theta)\ne0$ for every $\theta\in\R$;
+\item[(iii)] $|\{\vphi\in K:E(\vphi)\in S\}|\le C_K|S|$ for every Borel set $S\subset\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\cF$ be the set of all $\vphi\in\varrho(I_1)$ that are Diophantine with respect to $\omega$ and satisfy $4\vphi\notin\Z+\omega\Z$. It has full measure in $\varrho(I_1)$. For $\mu\in\N$, $\mu>2/r$, let $\cZ_\mu$ be the set of all $\zeta\in I_1$ for which there is a holomorphic map $Z\colon\T_{1/\mu}\to\SL(2,\C)$ with period $1$, real on $\R$, such that $\|Z\|\le\mu$ on $\T_{1/\mu}$ and \eqref{eq:reduce} holds with $\vphi=\varrho(\zeta)$. Since $\hA_\zeta$ and $\varrho(\zeta)$ depend continuously on $\zeta$, Montel's theorem shows that $\cZ_\mu$ is compact. By Lemma~\ref{lem:reduce}, $\cF\subset\bigcup_\mu\varrho(\cZ_\mu)$. So we can fix $\mu$ such that $\cF\cap\varrho(\cZ_\mu)$ has positive measure, and a compact set $K\subset\cF\cap\varrho(\cZ_\mu)$ of positive measure. For $\vphi\in K$ let
+\[
+\zeta(\vphi)=\min\{\zeta\in\cZ_\mu:\varrho(\zeta)=\vphi\},\qquad E(\vphi)=u+\zeta(\vphi).
+\]
+For each $t$ the set $\{\vphi\in K:\zeta(\vphi)\le t\}=K\cap\varrho(\cZ_\mu\cap[0,t])$ is compact, so $E$ is a Borel function.
+
+Let $\vphi\in K$ and $\zeta=\zeta(\vphi)$, let $Z$ be a map as in the definition of $\cZ_\mu$, and put
+\[
+F(\theta)=Z(\theta)K_\zeta\mat10{b(\theta)}1\bigl(1+\sigma_\zeta(\theta)\bigr)^{1/2},\qquad y_\vphi(\theta)=F(\theta)^{-1}\binom1{-i}\qquad(\theta\in\T_{r'},\ r'=1/\mu).
+\]
+Then $F(\theta+\omega)X_\zeta(\theta)F(\theta)^{-1}=\cR_\vphi$, and this gives (i). By Lemma~\ref{lem:rigid}, applied to $Z'Z^{-1}$, another choice $Z'$ of $Z$ differs from $Z$ by a constant rotation from the left. This changes $y_\vphi$ by a constant factor of modulus $1$. For real $\theta$ the matrix $F(\theta)^{-1}$ is real and invertible, so $d_\vphi(\theta)=x-iy$ with the entries $x,y$ of its second row, which are not both zero. This proves $d_\vphi(\theta)\ne0$, and we can normalize $y_\vphi$ by $d_\vphi(0)>0$. Then it is unique. The bound in (ii) follows from $\|Z^{-1}\|=\|Z\|\le\mu$. If $\zeta_i\to\zeta$ in the compact set $\{\zeta\in\cZ_\mu:\varrho(\zeta)\in K\}$, then by Montel's theorem and by uniqueness the corresponding normalized vectors converge locally uniformly. So $y_\vphi$ is a continuous function of $\zeta(\vphi)$, and a Borel function of $\vphi$.
+
+For (iii) let $\vphi,\vphi'\in K$, $\zeta=\zeta(\vphi)$, $\zeta'=\zeta(\vphi')$, and let $Z$ belong to $\zeta$ as above. By \eqref{eq:reduce} and (R3) the degree of $Z$ is zero, because $\omega$ is irrational. So the rotation number of $\hA'(\theta)=Z(\theta+\omega)\hA_{\zeta'}(\theta)Z(\theta)^{-1}$ is $\varrho(\zeta')=\vphi'$. The matrices $\hA_\zeta$ are holomorphic in $\zeta$ in a neighbourhood of $I_1$, hence $\|\hA'(\theta)-\cR_\vphi\|\le\mu^2\|\hA_{\zeta'}(\theta)-\hA_\zeta(\theta)\|\le C_K|\zeta'-\zeta|$ for $\theta\in\R$. If the last bound is at most $\frac12$, then (R1) applies, and because $\vphi$ and $\vphi'$ are in $(0,\frac14)$ we obtain the next estimate. Otherwise it is trivial, because $|\vphi-\vphi'|<\frac14$.
+\[
+|\vphi-\vphi'|\le C_K|E(\vphi)-E(\vphi')|\qquad\text{for all }\vphi,\vphi'\in K .
+\]
+So $E$ is injective, and its inverse is a Lipschitz map from $E(K)$ to $K$. This proves (iii).
+\end{proof}
+
+\subsection{\texorpdfstring{Wave packets and the end of the proof of Theorem~\ref{thm:acgeneral}}{Wave packets and the end of the proof of Theorem 11}}\label{subsec:packets}
+Let $\vphi\in K$. For $\theta\in\T_{r'}$ let $D_n=e^{2\pi in\vphi}d_\vphi(\theta_n)$, let $R=(E(\vphi)-G_{Q,\theta})^{-1}J\nabla D$ and $A^{\vphi,\theta}=D+R$. If $\theta$ is real, then $D_n$ and $f_n=e^{2\pi in\vphi}e_\vphi(\theta_n)$ satisfy $Y_{n+1}=X_\zeta(\theta_n)Y_n$ by Lemma~\ref{lem:bloch}(i), hence \eqref{eq:Df}, and Lemma~\ref{lem:return} gives
+\begin{equation}\label{eq:blochwave}
+H_\theta A^{\vphi,\theta}=E(\vphi)A^{\vphi,\theta}\qquad\text{at every point of }\Z^2 .
+\end{equation}
+The shift $(n,m)\mapsto(n+1,m+1)$ shows that $A^{\vphi,\theta}(n,n+j)=e^{2\pi in\vphi}\alpha_{\vphi,j}(\theta_n)$ with $\alpha_{\vphi,j}(\theta)=A^{\vphi,\theta}(0,j)$. These functions are holomorphic on $\T_{r'}$ with period $1$, and $|\alpha_{\vphi,j}|\le C_Ke^{-\kappa|j|/2}$, as in Lemma~\ref{lem:return}. So their Fourier coefficients satisfy $|\hat\alpha_{\vphi,j}(m)|\le C_Ke^{-\kappa|j|/2-\pi r'|m|}$. Moreover $\alpha_{\vphi,0}=d_\vphi$.
+
+Fix $\theta\in\R$ and $k\in\Z$. For $\xi\in L^2(K)$ let $(\cW\xi)(x)=\int_K\xi(\vphi)A^{\vphi,\theta}(x)\,d\vphi$, that is,
+\[
+(\cW\xi)(n,n+j)=\sum_{m\in\Z}e^{2\pi im\theta_n}\int_K\xi(\vphi)\,\hat\alpha_{\vphi,j}(m)\,e^{2\pi in\vphi}\,d\vphi .
+\]
+Since $K\subset(0,1)$, Parseval's identity in $n$ shows that for each $j$ and $m$ the $\ell^2$ norm in $n$ of the summand is at most $C_Ke^{-\kappa|j|/2-\pi r'|m|}\|\xi\|$. Therefore $\cW$ is a bounded operator from $L^2(K)$ to $\ell^2(\Z^2)$, with a bound that does not depend on $\theta$. By \eqref{eq:blochwave}
+\begin{equation}\label{eq:intertwine}
+g(H_\theta)\,\cW\xi=\cW\bigl((g\circ E)\,\xi\bigr)
+\end{equation}
+for $g(E)=E$, hence for polynomials, and by approximation for all bounded Borel functions $g$. Let
+\[
+\xi_0=\cW^*\delta_{(k,k)},\qquad\text{that is,}\qquad\xi_0(\vphi)=\overline{A^{\vphi,\theta}(k,k)}=e^{-2\pi ik\vphi}\,\overline{d_\vphi(\theta_k)},
+\]
+and $\chi=\cW\xi_0$. Then
+\begin{equation}\label{eq:overlap}
+\langle\chi,\delta_{(k,k)}\rangle=\|\xi_0\|^2=\varkappa(\theta_k),\qquad\varkappa(\theta)=\int_K|d_\vphi(\theta)|^2\,d\vphi .
+\end{equation}
+By Lemma~\ref{lem:bloch}(ii) the function $\varkappa$ is positive and continuous on $\R$, and it has period $1$. So $\varkappa\ge\varkappa_0$ with a constant $\varkappa_0>0$.
+
+\emph{Proof of \textup{(a)}.} Let $S$ be a Borel set of measure zero. By Lemma~\ref{lem:bloch}(iii) $E^{-1}(S)$ has measure zero, and by \eqref{eq:intertwine} $\|\one_S(H_\theta)\chi\|=\|\cW(\one_S(E)\xi_0)\|=0$. So the spectral measure of $\chi$ is absolutely continuous. It vanishes outside of $[u+\zeta_1/4,u+\zeta_1]\subset(u,u+\zeta_*)$, and $\chi\ne0$ by \eqref{eq:overlap}. This proves (a).
+
+\emph{Proof of \textup{(b)}.} We first show that
+\begin{equation}\label{eq:localdecay}
+\int_\R\ \sum_{|x-(k,k)|<\ell}|(e^{-itH_\theta}\chi)(x)|^2\,dt\le C_K(\ell+1)\qquad\text{for all }\ell>0 .
+\end{equation}
+Let $x=(n,n+j)$. By \eqref{eq:intertwine}, $(e^{-itH_\theta}\chi)(x)=\int_Ke^{-itE(\vphi)}\xi_0(\vphi)A^{\vphi,\theta}(x)\,d\vphi$, and $|\xi_0(\vphi)A^{\vphi,\theta}(x)|\le C_Ke^{-\kappa|j|/2}$. By Lemma~\ref{lem:bloch}(iii) the image of the measure $\xi_0(\vphi)A^{\vphi,\theta}(x)\,d\vphi$ under $E$ has a density that is bounded by $C_Ke^{-\kappa|j|/2}$, and it lives on an interval of length less than $1$. By Plancherel's theorem in $t$ we get $\int_\R|(e^{-itH_\theta}\chi)(n,n+j)|^2dt\le C_Ke^{-\kappa|j|}$. We sum over $j\in\Z$ and over the integers $n$ with $|n-k|<\ell$ and obtain \eqref{eq:localdecay}.
+
+Let $A_t=e^{-itH_\theta}\delta_{(k,k)}$. By \eqref{eq:overlap}, $\langle e^{-itH_\theta}\chi,A_t\rangle=\varkappa(\theta_k)\ge\varkappa_0$ for all $t$. We split this scalar product at the distance $\ell=c_0T$ from $(k,k)$. Since $\|A_t\|=1$,
+\[
+\varkappa_0^2\le2\sum_{|x-(k,k)|<\ell}|(e^{-itH_\theta}\chi)(x)|^2+2\|\chi\|^2\sum_{|x-(k,k)|\ge\ell}|A_t(x)|^2 .
+\]
+We take the average over $0\le t\le T$. By \eqref{eq:localdecay} the first term contributes at most $2C_K(c_0+1/T)$. This is at most $\varkappa_0^2/2$ if $c_0=\varkappa_0^2/(8C_K)$ and $T\ge T_0=8C_K/\varkappa_0^2$. So for $T\ge T_0$ the average of the last sum is at least $c_1=\varkappa_0^2/(4\sup\|\chi\|^2)$, where the supremum over $\theta$ and $k$ is finite. The constants do not depend on $\theta$ and $k$. This completes the proof of Theorem~\ref{thm:acgeneral}. \qed
+
+\subsection{Remarks}\label{subsec:remarks2}
+
+\begin{remark}[Other ways to obtain the Bloch waves]\label{rem:routes}
+The set $K$ and the Bloch vectors can also be obtained from a theorem of Avila, Fayad and Krikorian \cite[Theorem~1.3]{AFK11} on cocycles close to a rotation. It holds for all irrational frequencies, with a smallness condition that does not depend on the frequency. So it can be applied to the iterate of $\hA_\zeta$ of order $m=\lceil\zeta_1^{-1/2}\rceil$, a cocycle over the rotation by $m\omega$, whose rotation number is not small. This also gives a condition on $\|w\|_{r_0}$ that is linear in $\zeta_*$, because in $m$ steps the error in \eqref{eq:normalform} grows only to $O(\zeta_1^{1/2}+\eps/\zeta_1)$. The version of the proof that was audited first was of this kind. A third proof, found in the blind reconstruction, is self-contained. It improves the error in \eqref{eq:normalform} to $O(\zeta_1^2)$ by averaging and then uses a KAM iteration at a fixed Diophantine rotation number. It needs the stronger condition $\|w\|_{r_0}\le c\min(1,\zeta_*)^{3/2}$.
+\end{remark}
+
+\begin{remark}[The size of $s_0$]\label{rem:size}
+We have no explicit value of $s_0$ in Theorem~\ref{thm:ac}, because $\delta$ in Theorem~\ref{thm:eliasson} is not explicit. The expected size for large $|u|$ is seen as follows; this is only a heuristic argument. For large $u$ one has $N_\theta(u)\approx u/2$, and \eqref{eq:Df} becomes $\frac2u(D_{n+1}-2D_n+D_{n-1})\approx(w(\theta_n)-\zeta)D_n$ with $w(\theta)=2\lambda\sin(\pi s)\sin(2\pi\theta+\pi s)$, where $s=\theta_2-\theta_1-\frac12$. This is an almost Mathieu equation. Its critical coupling is $\lambda|u||\sin\pi s|=2$, and below this value absolutely continuous spectrum is expected. At $s=\frac12$, that is, at equal phases, this is the criterion $\lambda=2/|u|$ of Dufour and Orso \cite{DO12} for the localization of tightly bound pairs. For $\lambda>2$ and $|u|>4+2\lambda$ equal phases are far on the localized side.
+\end{remark}
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. Theorem~\ref{thm:ac} (with the more general Theorem~\ref{thm:acgeneral}) and Theorem~\ref{thm:dyn}(b),~(c) (with Theorems~\ref{thm:general} and~\ref{thm:quant}) each passed a hostile audit and a blind reconstruction by separate AI workers; in a blind reconstruction the proof is found from the statement alone. Theorem~\ref{thm:dyn}(a) is quoted from the literature. The paper itself, in which some points differ from the audited versions, was then checked by another AI referee, who found no gap; the changes that this referee required were made afterwards (22 December 2026). No human has checked the proofs.
+
+The differences are as follows. Lemma~\ref{lem:exceptional} uses the fixed operator $G_\cK$ instead of an orthogonality argument for eigenfunctions, and the constants in Theorem~\ref{thm:quant} are explicit. The proof of Theorem~\ref{thm:acgeneral} uses Theorem~\ref{thm:eliasson}, as the auditor had suggested, instead of \cite{AFK11}, and it chooses the set $K$ by compactness. The audited statement of Theorem~\ref{thm:ac} did not specify the size of $s_0$, and it had (b) for some $k$ only. The estimate in Lemma~\ref{lem:bloch}(iii), the bound \eqref{eq:localdecay} and the statement of (b) for every $k$ come from the blind reconstruction. New are the condition on $\|w\|_{r_0}$, which is now linear in $\zeta_*$, and the fact that the constants in (b) do not depend on $\theta$ and $k$. The referee of this paper checked all these changes and found them correct. As a sanity check, Lemma~\ref{lem:return} and the identity \eqref{eq:det} were tested numerically, and the referee also tested the statements of the theorems. The proofs do not depend on these computations.
+
+\begin{thebibliography}{99}
+
+\bibitem[AFK11]{AFK11} A.~Avila, B.~Fayad and R.~Krikorian, \emph{A KAM scheme for $\SL(2,\R)$ cocycles with Liouvillean frequencies}, Geom. Funct. Anal. \textbf{21} (2011), no.~5, 1001--1019; arXiv:1001.2878.
+
+\bibitem[AJ10]{AJ10} A.~Avila and S.~Jitomirskaya, \emph{Almost localization and almost reducibility}, J. Eur. Math. Soc. \textbf{12} (2010), no.~1, 93--131. We use the numbering of arXiv:0805.1761.
+
+\bibitem[AK06]{AK06} A.~Avila and R.~Krikorian, \emph{Reducibility or nonuniform hyperbolicity for quasiperiodic Schr\"odinger cocycles}, Ann. of Math. (2) \textbf{164} (2006), no.~3, 911--940.
+
+\bibitem[AW09]{AW09} M.~Aizenman and S.~Warzel, \emph{Localization bounds for multiparticle systems}, Comm. Math. Phys. \textbf{290} (2009), no.~3, 903--934; arXiv:0809.3436.
+
+\bibitem[BJK18]{BJK18} J.~Bourgain, S.~Jitomirskaya and I.~Kachkovskiy, \emph{Localization and delocalization for two interacting 1D quasiperiodic particles}, preliminary report, abstract 1137-47-103, received 29 January 2018, AMS Spring Western Sectional Meeting, Portland, 14--15 April 2018; \url{https://www.ams.org/amsmtgs/2248_abstracts/1137-47-103.pdf}. Printed in Abstracts of Papers Presented to the American Mathematical Society \textbf{39} (2018), no.~2, p.~735. We read an archived copy of the file.
+
+\bibitem[BK19]{BK19} J.~Bourgain and I.~Kachkovskiy, \emph{Anderson localization for two interacting quasiperiodic particles}, Geom. Funct. Anal. \textbf{29} (2019), no.~1, 3--43; arXiv:1811.09692.
+
+\bibitem[DHLV26]{DHLV26} W.~De Roeck, A.~Hannani, A.~Lerose and N.~Vandenbosch, \emph{Stark localization of interacting particles}, arXiv:2602.23352v2, 15 December 2026. The result on dynamical delocalization is not in the first version of 26 February 2026.
+
+\bibitem[DO12]{DO12} G.~Dufour and G.~Orso, \emph{Anderson localization of pairs in bichromatic optical lattices}, Phys. Rev. Lett. \textbf{109} (2012), 155306; arXiv:1206.0121.
+
+\bibitem[DT03]{DT03} D.~Damanik and S.~Tcheremchantsev, \emph{Power-law bounds on transfer matrices and quantum dynamics in one dimension}, Comm. Math. Phys. \textbf{236} (2003), no.~3, 513--534; arXiv:math-ph/0206025.
+
+\bibitem[Eli92]{Eli92} L.~H.~Eliasson, \emph{Floquet solutions for the $1$-dimensional quasi-periodic Schr\"odinger equation}, Comm. Math. Phys. \textbf{146} (1992), no.~3, 447--482.
+
+\bibitem[FIK12]{FIK12} S.~Flach, M.~Ivanchenko and R.~Khomeriki, \emph{Correlated metallic two-particle bound states in quasiperiodic chains}, EPL \textbf{98} (2012), 66002; arXiv:1112.3847.
+
+\bibitem[FS15]{FS15} K.~M.~Frahm and D.~L.~Shepelyansky, \emph{Freed by interaction kinetic states in the Harper model}, Eur. Phys. J. B \textbf{88} (2015), 337; arXiv:1509.02788.
+
+\bibitem[FSch16]{FSch16} J.~Fr\"ohlich and J.~Schenker, \emph{Quantum Brownian motion induced by thermal noise in the presence of disorder}, J. Math. Phys. \textbf{57} (2016), 023305; arXiv:1506.01921.
+
+\bibitem[GJ01]{GJ01} F.~Germinet and S.~Jitomirskaya, \emph{Strong dynamical localization for the almost Mathieu model}, Rev. Math. Phys. \textbf{13} (2001), no.~6, 755--765. We read the preprint mp\_arc 00-44.
+
+\bibitem[Jit99]{Jit99} S.~Ya.~Jitomirskaya, \emph{Metal-insulator transition for the almost Mathieu operator}, Ann. of Math. (2) \textbf{150} (1999), no.~3, 1159--1175.
+
+\bibitem[JK13]{JK13} S.~Jitomirskaya and H.~Kr\"uger, \emph{Exponential dynamical localization for the almost Mathieu operator}, Comm. Math. Phys. \textbf{322} (2013), no.~3, 877--882; arXiv:1208.2674.
+
+\bibitem[JKr02]{JKr02} S.~Ya.~Jitomirskaya and I.~V.~Krasovsky, \emph{Continuity of the measure of the spectrum for discrete quasiperiodic operators}, Math. Res. Lett. \textbf{9} (2002), no.~4, 413--421; arXiv:math/0107061.
+
+\bibitem[JS94]{JS94} S.~Jitomirskaya and B.~Simon, \emph{Operators with singular continuous spectrum: III. Almost periodic Schr\"odinger operators}, Comm. Math. Phys. \textbf{165} (1994), no.~1, 201--205.
+
+\bibitem[JSS03]{JSS03} S.~Jitomirskaya, H.~Schulz-Baldes and G.~Stolz, \emph{Delocalization in random polymer models}, Comm. Math. Phys. \textbf{233} (2003), no.~1, 27--48; arXiv:math-ph/0405024.
+
+\bibitem[Kac19]{Kac19} I.~Kachkovskiy, \emph{Localization and delocalization for interacting 1D quasiperiodic particles}, lecture at the Institute for Advanced Study, Princeton, 15 March 2019; \url{https://www.ias.edu/video/analysis/2019/0315-IlyaKachkovskiy}. We used the abstract and an automatic transcript.
+
+\bibitem[PBZ16]{PBZ16} P.~Prelov\v{s}ek, O.~S.~Bari\v{s}i\'c and M.~\v{Z}nidari\v{c}, \emph{Absence of full many-body localization in the disordered Hubbard chain}, Phys. Rev. B \textbf{94} (2016), 241104. We use the page numbers of arXiv:1610.02267v2.
+
+\bibitem[Pui06]{Pui06} J.~Puig, \emph{A nonperturbative Eliasson's reducibility theorem}, Nonlinearity \textbf{19} (2006), no.~2, 355--376. We use the numbering of arXiv:math/0503356v1.
+
+\bibitem[She96]{She96} D.~L.~Shepelyansky, \emph{Two interacting particles in the Harper model}, Phys. Rev. B \textbf{54} (1996), 14896--14898; arXiv:cond-mat/9609134.
+
+\bibitem[Tho00]{Tho00} P.~Thomas, I.~Varga, T.~Lemm, J.~E.~Golub, K.~Maschke, T.~Meier and S.~W.~Koch, \emph{Propagation of Coulomb-correlated electron--hole pairs in semiconductors with correlated and anticorrelated disorder}, Phys. Stat. Sol. (b) \textbf{218} (2000), no.~1, 125--132; arXiv:cond-mat/0002424.
+
+\bibitem[Tho23]{Tho23} S.~J.~Thomson, \emph{Disorder-induced spin-charge separation in the one-dimensional Hubbard model}, Phys. Rev. B \textbf{107} (2023), L180201. We use the page numbers of arXiv:2208.11731v1.
+
+\bibitem[Yan89]{Yan89} C.~N.~Yang, \emph{$\eta$ pairing and off-diagonal long-range order in a Hubbard model}, Phys. Rev. Lett. \textbf{63} (1989), 2144--2147. We know this paper only through its description in \cite{YLC18}.
+
+\bibitem[YLC18]{YLC18} X.~Yu, D.~Luo and B.~K.~Clark, \emph{Beyond many-body localized states in a spin-disordered Hubbard model}, Phys. Rev. B \textbf{98} (2018), 115106; arXiv:1803.02838.
+
+\bibitem[YZ13]{YZ13} J.~You and Q.~Zhou, \emph{Embedding of analytic quasi-periodic cocycles into analytic quasi-periodic linear systems and its applications}, Comm. Math. Phys. \textbf{323} (2013), no.~3, 975--1005. We use the numbering of arXiv:1202.2911v2.
+
+\end{thebibliography}
+
+\end{document}
