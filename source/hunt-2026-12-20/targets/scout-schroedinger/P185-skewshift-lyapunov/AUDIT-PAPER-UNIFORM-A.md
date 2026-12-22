@@ -4,12 +4,12 @@ Auditor A, 22 December 2026. This report was written by an AI agent. I had no pa
 
 - **Object:** `p185-lyapunov-exponent-skew-shift-almost-every-frequency.tex`, version 1, 820 lines, sha256 `2dccc777da236355beb0e8053962cae4a470a9f79b2ff94665a78fa7a418e0a0`; pdf 19 pages, sha256 `aef531ba68b4ce711ef443a5156294b7aab8f722da9dd1d3e5c7d68901837dd2`. My copies: `audit-paper-uniform-A/v1-frozen.tex`, `v1-frozen.pdf`.
 - **Compared with:** the working text `CONSTRUCTOR-5-uniform.md` (`6255fc04d7759a2a283855d0be147ed85afc706ae62d42f393a2c724690f4e39`), which I audited in `AUDIT-7-uniform.md`; [D] = `audit-bulk/CONSTRUCTOR-4-bulk_frozen.md` (`799255cb…`); the bulk paper [LB], version 2 (`e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423`); the edges paper [LE] (`papers/p185-lyapunov-exponent-skew-shift-edges.tex`, `1f37ae45…`).
-- **Not read:** the reports of the second auditor (`AUDIT-8-uniform-second.md`, `PAPER-V1-CHECK.md`, `audit-uniform-2/`). At 21:08 the author's working copy already had another hash (`3c299914…`). This report is about version 1 only.
+- **Not read:** the reports of the second auditor (`AUDIT-8-uniform-second.md`, `PAPER-V1-CHECK.md`, `audit-uniform-2/`). At 21:08 the author's working copy already had another hash (`3c299914…`). Sections 0 to 7 were written before I read any later version, and they are about version 1 only. Section 9 was added afterwards; for it I read the final version and the author's `CHANGES.md`, which quotes the second auditor, but not his reports.
 - **My part in the project:** I am one of the two auditors of [D], and the formula for \(|f|\) and a version with explicit constants in [LB] come from me. The new paper does not use them. It only says that [LB, Sections 4 and 5] has a sharper argument.
 
 ## 0. Verdict
 
-**VALID WITH MINOR FIXES.** All statements and proofs of version 1 are right as printed. I found no gap and no error in Theorem 1, Corollary 2, Lemmas 3 to 6, 8 to 15, 17 to 19 and Propositions 7 and 16. The fixes concern one half-sentence of the abstract, two sentences on computations, one credit, one word in Section 7.2 and one sentence of the Provenance.
+**VALID WITH MINOR FIXES.** (For the final version `11d84809…` see Section 9: **VALID**, three credit sentences should be changed.) All theorems, lemmas and proofs of version 1 are right as printed. One remark outside of the proofs is false; I overlooked it at first (Section 9.1). I found no gap and no error in Theorem 1, Corollary 2, Lemmas 3 to 6, 8 to 15, 17 to 19 and Propositions 7 and 16. The fixes concern one half-sentence of the abstract, two sentences on computations, one credit, one word in Section 7.2 and one sentence of the Provenance.
 
 | Place | Compared with | Verdict |
 |---|---|---|
@@ -287,8 +287,118 @@ If the corrections made after version 1 are not checked by an auditor, the Prove
 
 ## 8. Not covered
 
-- Any version after `2dccc777…`.
+- Any version after `11d84809…` (Section 9).
 - The proofs in [LB] and [LE] (audited separately; here I compared only the statements that are cited).
-- The papers of Young, Lyons, Gubinelli, Bourgain (2000, 2002), Thouless, and the proof of Wang (2026).
+- The papers of Young, Lyons, Gubinelli, Bourgain (2000, 2002), Thouless, Krüger (2010), and the proof of Wang (2026).
 - MathSciNet and zbMATH. The paper says that they were not used.
+- The sentences of the Provenance on the second auditor and on the coordinator.
 - No independent reconstruction. No human has checked anything.
+
+## 9. Added at 21:28: an oversight of mine, and the final version
+
+### 9.1 A false remark in version 1 that I overlooked
+
+Version 1 says after (7.3): "For real phases $f$ can have zeros or be very small." This is false. For real \(z\) the number \(\zeta(z)\) is real, so \(|f(z)|\ge1-|\kappa_1|=|a|^{-2}>0\). In Section 3.1, item 3, I wrote "OK" for this place, and I saw the mistake only when I read the changed text in the author's working copy. The remark is not used in any proof, so the verdict on Proposition 16 does not change. The final version has the right statement: \(f\) has no real zeros, and the value \(|a|^{-2}\) is attained, because \(2z-2\zeta(z)\) changes by \(4\pi\) over a period. (Numerically the minimum is \(|a|^{-2}\) up to \(2\cdot10^{-6}\).)
+
+### 9.2 The final version
+
+Object: tex sha256 `11d8480987b0012250f510c3010eb688984824a0d2ab0e2a38fd152ff83ec0e5` (my copy `working-copy-2121.tex`), pdf `26adfc7cde64d24f643ed25f66ab92d245a291a95ce994af7c14356d418b0371`, 20 pages. I compared it word by word with version 1. There are 21 changed places, and I checked all of them.
+
+- My corrections R1 to R6, O1, O2, O4 are entered (R1 and R3 in other words with the same content); instead of O3 the text says "special, arbitrarily small couplings" and "close to the predicted value", which is as good.
+- The only change in a theorem or lemma is "(the null set may depend on $\lambda$)" in Corollary 2. It is right.
+- No step of a proof changed. The new words in the proofs (\(C_1\) for \(C_3\) in Lemma 10, "for large \(s_0\)", "for each fixed \(\lambda\)", "For \(q=1\) we get the fraction 0 again") are right.
+- The new numbers of Section 11, checked with my own programs and other seeds:
+
+| Printed | My value | Program |
+|---|---|---|
+| \(\frac L{q\varepsilon}=5.28(9)\) for \(\frac{10946}{17711}\) | 5.272(34) | `t8_exponent.py` |
+| 5.29(2) for \(q=1\) | 5.302(2) | same |
+| 4.43(3) for \(\frac8{13}\) | 4.467(4) | same |
+| 5.47(3) for \(\frac{89}{144}\) | 5.458(7) | same |
+| \(\chi_0/2\pi=-0.06,0,0,-0.62\) | \(-0.0592,0,0,-0.6154\) | same |
+| difference \(12.4\,\frac\eta q\) for \(s=10\), \(\eta=2\cdot10^{-3}\), \(\frac pq=\frac{25}{32}\), \(\frac{q\kappa}\pi=12.05\) | 12.371(5), 12.371(4) | `t7_dos.py` |
+
+- *"It also depends on the phases \(b_j\), in particular on \(\chi_0\)": right.* I first doubted the words "in particular on \(\chi_0\)", because the limit matrices contain \(\chi_0\) only through \(\chi'\). So I tested it (`t6_phases.py`, `t6b_phases.py`): \(s=4.13\), \(\varrho=0.12\) and \(\chi'\) fixed, \(\frac1\eta\) between 268 and 476, two denominators and three choices of the other phases each. The mean of \(L/L_*\) is 1.14 to 1.27 for \(\chi_0=0\), 0.99 to 1.06 for \(\chi_0=-0.62\cdot2\pi\), 0.98 to 1.07 for \(-0.30\cdot2\pi\), 1.07 to 1.15 for \(-0.80\cdot2\pi\). So at this size of \(\eta\) the value of \(\chi_0\) matters, and it explains the low value for \(\frac8{13}\). This also completes the reason that I gave for R3. For \(\eta\to0\) with fixed \(s,\varrho,\chi'\) this dependence must disappear, by Lemma 15.
+- The numbers cited from [LB] agree with the new build `5ec08a5a…` and with the file that is in `papers/` since 21:25 (`584c8000…`; it differs from the build only by one sentence of the Provenance).
+
+### 9.3 Three credit sentences that should still be changed
+
+[LB] was corrected at the same three places after its own audit (`AUDIT-PAPER-BULK.md`, items R2, R3, R4). The two papers appear together and should not contradict each other. None of this concerns a proof. The file with all four new texts compiles without warnings (`fixes_A2.py`, `final-with-N1-N3.tex`, 20 pages).
+
+**N1 (Section 1.1, should).**
+
+OLD:
+
+```latex
+It is expected that $L(E)>0$ for all $\lambda>0$, all irrational $\alpha$ and all $E$; see \cite[p.~80]{Bo04}, \cite[p.~114]{Bo05} and \cite[Conjecture~1.1]{HLS}.
+```
+
+NEW:
+
+```latex
+It is expected that $L(E)>0$ for all $\lambda>0$, all irrational $\alpha$ and all $E$ \cite[Conjecture~1.1]{HLS}; see also \cite[p.~114]{Bo05}, for Diophantine $\alpha$, and \cite[p.~80]{Bo04}, on localization for typical $\alpha$.
+```
+
+Reason: only [HLS] says it for all irrational \(\alpha\).
+
+**N2 (Section 1.4, should).**
+
+OLD:
+
+```latex
+These papers contain no theorem.
+```
+
+NEW:
+
+```latex
+As far as we have seen, these papers contain no rigorous proof.
+```
+
+Reason: the Provenance says that only the abstract of [Th] was read.
+
+**N3 (Section 1.4, should; two places).**
+
+OLD:
+
+```latex
+Kr\"uger has a quantitative version \cite{Kr10}. In \cite{Kr11} he treats
+```
+
+NEW:
+
+```latex
+Kr\"uger has a quantitative version \cite{Kr10}. If $\alpha$ is also Diophantine, then his exceptional set can be chosen as a finite union of intervals, which are not explicit \cite[Theorem~1.2]{Kr10}. In \cite{Kr11} he treats
+```
+
+OLD:
+
+```latex
+This is the closest relative of \cite[Theorem~1]{LB} and of Theorem~\ref{thm:main} that we know.
+```
+
+NEW:
+
+```latex
+For frequencies near fractions $\frac pq\ne0$ this is the closest relative of \cite[Theorem~1]{LB} and of Theorem~\ref{thm:main} that we know.
+```
+
+Reason: positivity at every energy outside of finitely many intervals is known for small Diophantine \(\alpha\), by the preprint of 2010. The paper should say it where it names the closest known result. The statement "What is new" stays true, because there the frequency is chosen after \(\lambda\). I take the content of Theorem 1.2 from the new text of [LB]; I did not read the preprint.
+
+### 9.4 Provenance
+
+The sentences on my work in the final version are the texts of Section 7, word for word, and they are true. If N1 to N3 are entered:
+
+OLD:
+
+```latex
+its corrections concern only the abstract, one credit, the wording and Section~\ref{sec:num}.
+```
+
+NEW:
+
+```latex
+its corrections concern only the abstract, some credits, the wording and Section~\ref{sec:num}. It also compared the final version with version~1 and checked all changes.
+```
+
+The added sentence is true for `11d84809…` with N1 to N3 and with no other change.
