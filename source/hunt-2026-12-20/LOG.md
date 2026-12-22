@@ -1070,3 +1070,11 @@
   cleaner construction (exact cosine factor, no boundary layer). Audits of Theorems F, G, H: valid with minor fixes
   (`AUDIT-F.md`, `AUDIT-GH.md`, first complete versions). Three new blind tasks were given to workers that had
   finished: P306 stronger form (no hint), P218 Theorem I (no hint), P035 note Theorems 1 and 2 (one line of hint).
+- 2026-12-22 11:43 PT: P128: Theorems G and H (sparse symmetric Cantor sets in the class U, explicit critical example)
+  are reconstructed completely by two agents that saw only the statements and three facts (BLIND-GH-1.md, without a
+  hint; BLIND-GH-2.md, one sentence of hint). Both reduce them to one explicit criterion without a compactness
+  argument; the shorter proof (BLIND-GH-2.md, Sections 3-7) is proposed for the paper and is being audited. Final
+  verdicts of the two readers of the P128 paper: S_3 part released with corrections in Provenance (K1-K5), class U
+  part (Theorem 7, Corollary 8) valid. P218: Theorem G (all eigenmodes excited, every power and every non-constant
+  real analytic nonlinearity) is reconstructed without a hint (BLIND11-G-B.md). State of Theorem G: two audits, two
+  reconstructions; the eigenvalue bound used in it is audited twice and not reconstructed.
