@@ -2934,8 +2934,12 @@ Copied verbatim from the batch files, sorted by problem number. The line after e
 <a id="p185"></a>
 
 ### P185 Skew-shift Schrödinger operators: positive Lyapunov exponent and localization (MEM-003, ZC-040) -- STATUS: STILL OPEN
+- Update of 22 December 2026: added: J. Bourgain, Lecture Notes in Math. 1745 (2000), 37-66, Proposition 5 (small
+  coupling and small frequency, most energies; only the abstract was read). A remark of this project: at E = 0 and 0 <
+  λ <= 1 the exponent tends to 0 as ω tends to 0, so no positive lower bound depends on λ alone. The status is
+  unchanged (open).
 - Evidence:
-  - Positivity and localization are known only for large coupling, or with frequency/parameter exclusions: Bourgain-Goldstein-Schlag CMP 220 (2001); K. Tao arXiv:1712.07900; Han-Lemm-Schlag (2018); Kruger arXiv:1206.1362 (special examples).
+  - Positivity and localization are known only for large coupling, or with frequency/parameter exclusions: Bourgain-Goldstein-Schlag CMP 220 (2001); K. Tao arXiv:1712.07900; Han-Lemm-Schlag (2018); ~~Kruger arXiv:1206.1362 (special examples)~~ (removed on 22 December 2026: Theorem 1.1 of this unpublished preprint is false as stated for r = 2, 0 < g <= 1 and small Diophantine ω; see the sheet).
   - The conjecture that L(E) > 0 for all coupling λ ≠ 0 (and all E) is open.
   - Corrected 22 December 2026: the first item is incomplete. For the cosine potential Herman's argument gives L(E) >= log λ for all energies and all frequencies, so the conjecture concerns 0 < λ <= 1. There are results at small coupling: Bourgain, J. Anal. Math. 87 (2002), 37-75 (point spectrum for a set of frequencies of positive measure); Krüger, J. Anal. Math. 115 (2011), 343-387, Theorem 3.14 (positivity on a torus of large dimension).
 - Searches done: arXiv `abs:"skew-shift" AND abs:"Lyapunov"` (16, newest 2026).

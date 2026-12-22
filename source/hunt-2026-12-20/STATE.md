@@ -74,8 +74,8 @@ HALF, recorded: P302, P049, P412, P413, P284 (two results), P069 (two results), 
   P411 recorded without a disk.
 GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and blind passed; proof text repaired 10:43 UTC, the auditor
   bc-d8bf68b0 checks the repairs, section 'Check of the repairs' in P301/AUDIT.md; then run coord/gates_i.py, half); P257 with E^{3/2} (both gates;
-  waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (audit: status unchanged, text only; blind running; the
-  corrections of the scout's text are done); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
+  waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (DONE 11:05 UTC: blind passed; sheet has the remark and
+  the corrected evidence list, Krueger arXiv:1206.1362 is no longer evidence; recorded without a disk, status OPEN); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
 P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running (bc-098b8315, AUDIT-AB.md, 16:30), whole paper by a fresh
   referee (bc-6b6ea4f0, AUDIT-PAPER.md, 17:30). A and B-conditional were reconstructed blind before; the blind of the general theorem was stopped by the platform.
   Label: only what passed. Name the choice (green or half) for the owner in the final report. Paper p217 (25 pages) has GATE places in the

@@ -686,3 +686,8 @@
 - 2026-12-22 02:51 PT: P334 paper read completely by the coordinator (17 pages, version of 10:41 UTC): no objection.
   P301: sheet text prepared (coord/gates_i.py), to be applied after the auditor bc-d8bf68b0 has confirmed the repairs
   (asked at 10:52 UTC).
+- 2026-12-22 02:54 PT: P185: blind reconstruction finished (10:46 UTC), all parts reconstructed, with a second proof
+  of the main step that does not use Avila's theorems. Sheet P185 now has the remark (label: a remark on uniformity,
+  not progress towards positivity) and a corrected evidence list: Krueger's unpublished preprint arXiv:1206.1362
+  removed (Theorem 1.1 false as stated for r = 2, 0 < g <= 1, small Diophantine omega), Bourgain's Proposition 5
+  (Lecture Notes in Math. 1745) added. Status OPEN, no disk.
