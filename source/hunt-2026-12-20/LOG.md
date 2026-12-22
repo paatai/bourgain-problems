@@ -529,3 +529,8 @@
   as a second, independent one. - AUDIT.md section 5 of `targets/rs-tensor` carries a note that its literature
   statement is out of date. - Blind reconstructions started for P370 and P371 (cloud VMs). The second P246 audit was
   stopped by me and stays stopped.
+- 2026-12-21 22:10 PT: X5 stopped by the platform (usage policy) at 06:09 UTC, 22 December. It stays stopped, and its
+  scope is closed by the rule of Paata Ivanisvili: no list of Eriksson's AIRR records, no comparison of his P372 paper
+  with ours. No file lit/X5.md exists. What remains usable: its interim message of 06:06 UTC and my own reading of the
+  theorem and proof at the source. The P372 paper writer was told to drop the comparison and to state only the credit
+  facts.

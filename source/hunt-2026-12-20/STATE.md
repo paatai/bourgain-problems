@@ -22,8 +22,10 @@ workers, and do not hand their scope to another worker. Continue with work that 
 Stopped workers, and scopes nobody works on again: X1 (new sources since 19 Dec; lit/X1.md is partial), X3 (forward
 citations, number theory and combinatorics; nothing done), P246 audit (nothing written; a relaunch from 21:58 PT,
 bc-779e7b24, was stopped at 22:02 PT before it wrote anything), P286+P287 second reader (nothing written), P256+P363 second
-reader (P256.md finished before the stop, P363 not done), discrete scout (nothing done). No status changes from these
-scopes, except that the finished P256.md may be used as it is.
+reader (P256.md finished before the stop, P363 not done), discrete scout (nothing done), X5 (list of Eriksson's AIRR
+records up to 18 Dec, and the P372 comparison; bc-56b5bb69, stopped 21 Dec 22:09 PT; no file written, one interim
+message on P372 received before the stop). No status changes from these scopes, except that the finished P256.md may be
+used as it is, and that P372's credit rests on the coordinator's own reading of the source and on our own two gates.
 
 ### Workers (model claude-opus-5-6, max effort; updated 21 Dec 22:05 PT)
 FINISHED
@@ -40,7 +42,6 @@ RUNNING
 - X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md; asked to write the P210 claim to
   targets/bb-bounded-primitives/CONSTRUCTOR.md and to clarify P024 (Bourgain, Publ. Math. Orsay 83-01, exp. 3).
 - X4 unclear-problem sources bc-274ded1c-d75f-5a00-b447-535a78002aa7 -> lit/X4.md
-- X5 Eriksson AIRR records (up to 18 Dec) + P372 comparison bc-56b5bb69-3f81-5001-8d0a-5c3c074e1ccb -> lit/X5.md
 - P370: bc-69071bb6-db3c-5041-ab00-81d5407abd74 now HOSTILE AUDITOR of Eriksson's P370 paper
   (ARR-2026-2BW50K12FP9PRBJT, negative answer to BL 10.4) -> targets/ons-p370/AUDIT-eriksson.md
 - P028: bc-03cf74b8 now HOSTILE AUDITOR of Eriksson's full converse (ARR-2026-4ZYPFCET0B93P83H)
@@ -66,9 +67,9 @@ RUNNING
 
 ### Queue
 - P372 at assembly: YELLOW, see below; then P368 (note part) and P369 texts (F6 of the audit). Priority: Eriksson, AIRR ARR-2026-7PS6KN0T34826TC6 v1 (15 Dec 2026) proves both statements with better constants,
-  six days before ours. Read at the source by the coordinator and by X5 (no gap). Paper writer told to present ours as a
+  six days before ours. Theorem and proof read at the source by the coordinator; X5's interim message (before it was stopped) reported no gap. Paper writer told to present ours as a
   second, independent proof. Disk: YELLOW (literature solution, credit Eriksson; independent proof by this project
-  audited and blind-reconstructed). X5's P372 comparison goes to lit/X5.md.
+  audited and blind-reconstructed). No comparison of the two proofs (closed with X5); credit facts only.
 - P370, P371: blinds running; audits: P370 (Eriksson's paper) running; P371 CONSTRUCTOR2.md needs a hostile audit when
   its worker reports (Theorem 1 mainly; credit Eriksson).
 - P210: when X2's claim file is ready: hostile audit (same VM) + blind reconstruction (cloud VM).

@@ -239,8 +239,9 @@ not to the audit.
 > ARR-2026-7PS6KN0T34826TC6, v1, deposited 15 December 2026, 16:11:59 UTC (not peer reviewed),
 > https://airr.science/papers/ARR-2026-7PS6KN0T34826TC6/, proves both cases: S_k(a) >= gamma^3 A/(8 M^k) for every
 > k >= 3, and one system with values in {-1, 1}, gamma = 7/64, whose tensor square is not Sidon (blocks of 2n functions
-> with (2n)^{-1/2} <= inf S_2/A <= 72 n^{-1/2}). I read the theorem and the proof at the source; reader X5 re-derived
-> every step (lit/X5.md). Priority is Eriksson's. The hunt's proof of 21 December was found without knowledge of it.
+> with (2n)^{-1/2} <= inf S_2/A <= 72 n^{-1/2}). I read the theorem and the proof at the source. Reader X5 reported
+> in an interim message that it had checked every step without finding a gap; it was stopped by the platform before it
+> wrote its file. Priority is Eriksson's. The hunt's proof of 21 December was found without knowledge of it.
 
 **No published or posted answer to either case found.**
 
