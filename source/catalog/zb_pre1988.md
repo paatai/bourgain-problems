@@ -290,11 +290,11 @@ The table lists 51 zbMATH records read in full and 4 related preprints. Secondar
 - Paper: as ZA-019. Link: as ZA-019
 - Location: Theorem 3 (p. 194); §V "Remarks", remark 3 (p. 215)
 - Quote: "3. Our methods provides [sic] estimates of the form $\alpha(n)/n<(\log n)^{-1/2+\delta}$. Is it possible to replace α(n) by a constant?"
-- Context (not a quote): Theorem 3 takes disjointly supported $f_1,\dots,f_n$ in $L^1(\Pi)$ with $1\ge\|f_m\|_1\ge\|q(f_m)\|\ge\delta$, where q is the quotient map onto $L^1/H^1_0$. It produces $H^\infty$ functions $\varphi_m,\psi_m$ with $|\varphi_m|+|\psi_m|\le1$ and $\sum_m|1-\varphi_m|\le\alpha(n)$, where $\alpha(n)/n\to0$, together with a lower bound $\delta_1$ on a pairing with $f_m$; that last condition is hard to read on the scan.
+- Context (not a quote): Theorem 3 takes disjointly supported $f_1,\dots,f_n$ in $L^1(\Pi)$ with $1\ge\|f_m\|_1\ge\|q(f_m)\|\ge\delta$, where q is the quotient map onto $L^1/H^1_0$. It produces $H^\infty$ functions $\varphi_m,\psi_m$ with (ii) $|\varphi_m|+|\psi_m|\le1$ for each m, (iii) $\sum_m|1-\psi_m|\le\alpha(n)$, where $\alpha(n)/n\to0$, and (iv) $\langle f_m,\varphi_m\rangle=\delta_1$ for each m. (Corrected 22 December 2026 from the scan: this note had $\varphi_m$ in place of $\psi_m$ in (iii) and called (iv) hard to read.)
 - Type: question
 - Area: $H^\infty$ / Banach spaces
 - Source of text: journal pdf (matwbn; remark 3 image-checked)
-- First impression: niche; precise. Possibly related to Acta Math. 152 (1984), Theorem 4.1, which gives functions $g_m$ with $\sum|g_m|\le1$ and $\langle f_m,g_m\rangle=\delta_1\|f_m\|_1$; I could not decide whether that answers the question. Status guess: unknown. 72 h: low–medium, after the Acta check.
+- First impression: niche; precise. Related to Acta Math. 152 (1984), Theorem 4.1, which gives functions $g_m$ with $\sum|g_m|\le1$ and $\langle f_m,g_m\rangle=\delta_1\|f_m\|_1$. That theorem does not answer the question, because it gives no companion functions $\psi_m$ close to 1 (checked 22 December 2026). Status guess: unknown. 72 h: low–medium.
 
 ### ZA-021  Sine sums, Bohr's problem and a conjecture of Virot (lead; contents unknown)
 - Paper: J. Bourgain, "Sur les sommes de sinus", Publ. Math. Orsay 83-01, exposé 3, 1983. Link: none found
