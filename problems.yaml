@@ -51,10 +51,10 @@ problems:
     at most 58) that fails the RNP. This answers Problem 2 of Diestel and Uhl (1976), which Bourgain
     repeated as Problem 1 (1980). The same question for the point of continuity property (PCP) is not
     answered. Addition: if the space is real and fails the convex point of continuity property (CPCP),
-    the subspace can be chosen without the PCP. Verified for real scalars (passed hostile audit and
-    blind reconstruction, for spaces that fail the CPCP only with a hint); for complex scalars the
-    proof only passed the audits. Known before: the theorem with finite-dimensional decompositions in
-    place of bases (Bourgain 1980), and bases for dual spaces (Bourgain, as reported by Diestel in
+    the subspace can be chosen without the PCP (for this addition there is also a formal proof in Lean
+    4). Verified for real scalars (passed hostile audit and blind reconstruction); for complex scalars
+    the proof only passed the audits. Known before: the theorem with finite-dimensional decompositions
+    in place of bases (Bourgain 1980), and bases for dual spaces (Bourgain, as reported by Diestel in
     1978), for spaces that fail the complete continuity property (Wessel; Ghoussoub, Godefroy and
     Maurey), for spaces without the PCP that do not contain l^1 (Ghoussoub and Maurey) or satisfy a
     local condition (Girardi and Johnson), and for Banach lattices. We found no earlier proof of the
@@ -420,14 +420,14 @@ problems:
   status: OPEN
   status_label: OPEN
   our_progress: 'Answered negatively (AI-generated proof, audited by AI, not checked by a human;
-    passed hostile audit and two blind reconstructions, one of them without a hint): the dual of U
-    does not have the Grothendieck property. There is an absolute constant C such that for every n the
-    identity of l^1_n factors through U with norms at most C; so U* contains the spaces l^infinity_n
-    uniformly and has no finite cotype (which answers a further question of Bourgain), some bounded
-    operator from U* to l^2 is not absolutely summing, and some bounded operator from U to L^1 is not
-    2-summing. The same holds for the space of uniformly convergent Fourier series. The dual of the
-    disc algebra is different: it has the Grothendieck property and cotype 2 (Bourgain). No earlier
-    answer found, but the literature check is incomplete'
+    passed two hostile audits and two blind reconstructions, one of them without a hint): the dual of
+    U does not have the Grothendieck property. There is an absolute constant C such that for every n
+    the identity of l^1_n factors through U with norms at most C; so U* contains the spaces
+    l^infinity_n uniformly and has no finite cotype (which answers a further question of Bourgain),
+    some bounded operator from U* to l^2 is not absolutely summing, and some bounded operator from U
+    to L^1 is not 2-summing. The same holds for the space of uniformly convergent Fourier series. The
+    dual of the disc algebra is different: it has the Grothendieck property and cotype 2 (Bourgain).
+    No earlier answer found, but the literature check is incomplete'
   slug: grothendieck-property-u
   pdf: problems/p032-grothendieck-property-u/problem.pdf
   solution: ''
@@ -1098,7 +1098,12 @@ problems:
   paper: Bourgain, Israel J. Math. 71 (1990)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'partial progress, passed one hostile audit (no complete independent
+    reconstruction): for every real theta > 1, algebraic or not, the averages converge almost
+    everywhere for all f in L^2 with a very weak condition on the Fourier coefficients (a triple
+    logarithm), and for every f in L^2 they are o(log log N) almost everywhere; earlier conditions for
+    real theta had a power of log n (1948) or of log log n (1949, 1951); the question for all f in L^2
+    and transcendental theta stays open'
   slug: riesz-raikov-e-theorem-non-algebraic-theta
   pdf: problems/p089-riesz-raikov-e-theorem-non-algebraic-theta/problem.pdf
   solution: ''
@@ -2223,10 +2228,12 @@ problems:
   paper: Bourgain, Discrete Contin. Dyn. Syst. 10 (2004)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): a remark on uniformity
-    only, not progress towards positivity: at the energy E = 0 and for 0 < lambda <= 1 the exponent of
-    the skew shift with cosine potential tends to 0 as omega tends to 0, so no positive lower bound
-    can depend on lambda alone, not even for Diophantine omega; the question stays open'
+  our_progress: 'partial progress (passed one hostile audit, not reconstructed independently): for
+    almost every frequency there are arbitrarily small couplings for which the Lyapunov exponent is
+    positive on a non-empty part of the spectrum, namely for all |E| >= 2 + omega with some omega > 0,
+    without exceptional energies; nothing for energies with |E| < 2 + omega, which contain the bulk of
+    the spectrum, nothing for all small couplings, nothing on localization. Also (verified earlier):
+    at E = 0 no positive lower bound can depend on lambda alone. The question stays open'
   slug: skew-shift-positive-lyapunov-exponent-localizati
   pdf: problems/p185-skew-shift-positive-lyapunov-exponent-localizati/problem.pdf
   solution: ''
@@ -3080,7 +3087,7 @@ problems:
   paper: Bourgain–Rudnick, Ann. Henri Poincare 12 (2011)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact
+  our_progress: 'verified (passed two hostile audits and a blind reconstruction): on every compact
     real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature
     K_phi <= C_M E, for all three definitions of total curvature in the source; this is the stronger
     form of the question, the order E is attained on the flat torus, and C_M depends only on the
@@ -3088,7 +3095,7 @@ problems:
     the nodal set. In one disc of radius about E^(-1/2) with doubling exponent N the bound is C (1+N)
     log(2+N); in this local bound the logarithm is necessary, already for harmonic functions. The two
     definitions with polygons, the local bound for equations with a potential, the necessity of the
-    logarithm and the example on the torus passed the audit only. No human expert has checked the
+    logarithm and the example on the torus passed the two audits only. No human expert has checked the
     proof. Earlier: explicit bounds on the round sphere (2 pi l(l-1)), flat tori and flat Klein
     bottles, and order sqrt(E) for separable eigenfunctions. Open: C_M E for all smooth metrics,
     explicit constants, lower bounds'

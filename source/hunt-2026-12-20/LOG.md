@@ -883,3 +883,60 @@
   (`CONSTRUCTOR5-section11-density-one.md`, frozen copy in `audit5/`). It uses one estimate of the eigenvalue paper as
   a black box. Two hostile audits and two blind reconstructions (one with a hint of one line) are running. A referee
   for the paper on Theorem D has started.
+- 2026-12-22 09:58 PT: P151: the second reconstruction of the growth theorem (statement only, no hint) is complete and
+  saved word for word (`nekhoroshev-all-data/next/BLIND-GROWTH-2.md`), all parts RECONSTRUCTED. Both hostile audits of
+  `GROWTH.md` are final: VALID WITH MINOR FIXES (`AUDIT-GROWTH.md`, `AUDIT-GROWTH-2.md`). Both auditors advise a
+  remark and no disk for P151, because the recorded question (unbounded orbits, rates, T^2) is not touched. New texts
+  of the author: GROWTH-2 (polynomial time bound for quadratic nonlinearities) and GROWTH-3 (every real-analytic,
+  non-constant phi with phi'(0) = 0, optimal time, shorter arithmetic); GROWTH-3 was read completely by the
+  coordinator, no error found. Audits and reconstructions without a hint of both are running.
+- 2026-12-22 09:58 PT: P003, complete continuity property: the reconstruction without a hint is complete
+  (`basis-rnp/ccp/BLIND-B.md`, K = 530). The note is rewritten with the shorter proof (K = 25, basis constant 52) and
+  is being compared by the auditor. The words "in one of two cases with a hint" are removed from sheet and lists of
+  P003, because Theorem 2 now has a reconstruction without a hint. The auditor's own formal proof of Theorem 2 in Lean
+  4 (no unproved hypothesis, three standard axioms) is added as an ancillary folder of the paper. Paper: 24 pages,
+  fourth audit report `AUDIT-D.md`.
+- 2026-12-22 09:58 PT: P185: the hostile audit of the theorem on the Lyapunov exponent of the skew-shift near the
+  edges is final (`AUDIT-2-edges.md`: VALID WITH MINOR FIXES). Recorded as a half disk, audit only (the only blind
+  reconstruction was stopped by the platform and is not repeated). Paper
+  `papers/p185-lyapunov-exponent-skew-shift-edges.pdf` (15 pages). The author has two further results, both under
+  audit: the averaged Figotin-Pastur formula (`CONSTRUCTOR-3-average.md`) and a lower bound of the exponent at all
+  energies of the bulk outside small explicit intervals for couplings of the order A sqrt(q |alpha - p/q|)
+  (`CONSTRUCTOR-4-bulk.md`, Theorem D; read completely by the coordinator, no error found).
+- 2026-12-22 09:58 PT: P089: the first blind attempt has finished with a partial reconstruction
+  (`scout-analysis/p089-riesz-raikov/BLIND.md`); a second attempt was stopped by the platform under its usage policy
+  and is not repeated. The hostile audit is positive. Recorded as a half disk, audit only, with an exact description
+  of the partial reconstruction on the sheet.
+- 2026-12-22 09:58 PT: P128: the constructor proves a characterization of the class S_3 (`p128-s3/PART2.md`; audit
+  VALID WITH MINOR FIXES, two reconstructions running) and, for symmetric Cantor sets with ratios beta/(j+1), the
+  threshold beta = 1 for the class U (`p128-u-cantor/THEOREM-E.md`; audit and one reconstruction with a hint running;
+  the case beta > 1 is Carleson's). The class U stays open in general.
+- 2026-12-22 09:58 PT: P218: Theorem E (density one) has two positive audits (`AUDIT5E.md`, `AUDIT5E-KAM.md`) and a
+  complete reconstruction without a hint (`BLIND9-B.md`). New claim of the same constructor, Theorem F: for the cubic
+  equation and small hopping, for almost every potential, there are almost-periodic solutions with one independent
+  frequency and one positive action for EVERY eigenfunction (`CONSTRUCTOR5-section12-all-modes.md`). If it is right,
+  it answers in this case problem (b) of Bourgain's paper of 2006. Read completely by the coordinator, no error found;
+  two hostile audits and two reconstructions (with and without a hint) are running, a paper is being prepared outside
+  of the repository.
+- 2026-12-22 09:58 PT: P218: correction of a credit on the sheet. The idea to excite more and more modes with rapidly
+  decreasing amplitudes was used by Bourgain himself (Geom. Funct. Anal. 6 (1996), second part, nonlinear wave
+  equation) before Poeschel (2002).
+- 2026-12-22 09:58 PT: Second hostile audits of green papers. P010: no error; small corrections of the wording (paper
+  of 9 pages), a separate note on approximate idempotents is being checked. P032: VALID, paper version 5 (11 pages).
+  P257: VALID with small repairs, paper of 19 pages. P027: VALID, paper of 12 pages, last comparison running. The
+  sheets and lists of P010, P032 and P257 have the corrected wording.
+- 2026-12-22 09:58 PT: P047: two errors that are not in the theorems were found in paper and sheet: an explanation of
+  an obstacle is false (D3), and a credit has the wrong year (D6: Bourgain, Trans. Amer. Math. Soc. 286 (1984),
+  Proposition 4.4). A corrected paper (27 pages, with the section on strips) is ready and is being compared; until
+  then the present text on the sheet is known to be wrong at these two places.
+- 2026-12-22 09:58 PT: P191, P334: the continuation of P191 (small data without quadratic terms: the case of an affine
+  phi) and Theorem 3 of P334 (toral automorphisms) passed audit and reconstruction; the texts for paper and sheet are
+  being prepared. P192: repair of one line in the list of results. P035: remark on the sheet added (reduction to
+  H^infinity of the bidisc, no disk). P010: by-product note on approximate idempotents.
+- 2026-12-22 09:58 PT: P181 (Open Problem 4 of Bourgain, Brezis and Mironescu 2004): the constructor claims a complete
+  positive answer for ALL boundary data in H^{1/2} (`scout-dispersive/P181/CONSTRUCTOR.md`): the potential energy of
+  the minimizers and the H^1 norm of the modulus are bounded by C_G(1+||g||^2). Two new ingredients: a weighted bound
+  of the energy up to the boundary for minimizers (a comparison map in a boundary layer, Hardy's inequality, and the
+  constant 6/pi^2 + 3/8 < 1), and the interior bound of the potential for minimizers without the logarithm of Bethuel,
+  Orlandi and Smets. Read completely by the coordinator, no error found. Started at 17:57 UTC: two hostile audits, a
+  literature check, a paper writer and four blind reconstructions (each of the two theorems with and without a hint).

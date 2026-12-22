@@ -262,6 +262,15 @@ P185 blind bc-6e5518ed: ERROR at 15:57, reason unknown (wait for the notice). Fu
   (6b0230c). P185 sheet: condition on the frequency in C. Wang's theorem (4f845ba).
 - Second audits with first verdict VALID, only wording and credit to change: P010, P032, P257, P027; the writers bc-ac320e5b, bc-538e1b06, bc-4deca9f5 make new versions (18:00 to 18:30).
 
+### Interim report 18:00 UTC (22 Dec)
+- **P181 = Open Problem 4 of Bourgain-Brezis-Mironescu 2004: complete positive answer claimed** (scout-dispersive/P181/CONSTRUCTOR.md, frozen copy audit/CONSTRUCTOR-frozen-1751.md; author bc-a040bc91). Read completely by the coordinator, no error found. Running: audits AUDIT-A.md (bc-c5d39c4a), AUDIT-B.md (bc-4f74b6a5) 20:15/22:00; literature LIT.md (bc-e6702dda) 19:15/20:30; paper (bc-becaccb3, /home/ubuntu/work/build/p181/) 21:00/22:45/23:45; blinds: Theorem B without hint bc-3dbaf12d -> BLIND-B-1.md, with hint bc-9b260025 -> BLIND-B-2.md; Theorem C without hint bc-8c59bc06 -> BLIND-C-1.md, with hint bc-f57dac88 -> BLIND-C-2.md (20:15/22:45). GREEN needs: both audits positive, one complete reconstruction of B and one of C. The author now works on Open Problem 1 (P178) until 20:45.
+- **P218 Theorem F** (all modes, cubic equation; CONSTRUCTOR5-section12-all-modes.md; author bc-052f9c76): read completely, no error; audits AUDIT7-KAM.md (bc-987df316), AUDIT7.md (bc-b1e3401c) 20:15/22:15; blinds bc-e6e18e3b (no hint) -> BLIND10-B.md, bc-3d7251b8 (hint) -> BLIND10.md, 23:15; paper bc-e496505e (outside papers/), referee bc-ad943327. Theorem E: two audits positive, BLIND9-B.md complete.
+- **P185**: edges theorem recorded (half, audit only). Theorem C audit bc-ce29b9c8 -> AUDIT-3-average.md; Theorem D (bulk) audits bc-7a6f73d1 -> AUDIT-4-bulk-A.md, bc-1a622f39 -> AUDIT-4-bulk-B.md (19:30/21:00). No blind for P185 (closed scope).
+- **P151** (remark only, no disk): Theorem 1 gated (2 audits, 2 blinds). GROWTH-2: audit bc-8817a38c, blind bc-36dbb45c -> next/BLIND-GROWTH-TIME.md. GROWTH-3: audit bc-0cac4965, blind bc-f787e552 -> next/BLIND-GROWTH-3.md. Paper bc-99c63902, referee bc-7f917a91, literature bc-48ad2090.
+- **P089** recorded (half, audit only). **P003** new wording and Lean folder applied. P010, P032, P257 wording of the second audits applied. P218 sheet: credit to Bourgain 1996.
+- **P047**: do not publish before D3 and D6 are corrected (bidisc-cotype/draft/p047-v2-final or p047-corrected-3).
+- Commits up to c8fa0b9. README is re-rendered but not committed (waits for the papers p010-approximate-idempotents, p151, p218 small hopping, positive density, random NLS). Lists: /home/ubuntu/work/coord/todo.txt.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d
