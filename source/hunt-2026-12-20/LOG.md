@@ -1252,3 +1252,8 @@
 - 2026-12-22 15:01 PT: The coordinating agent read the papers of P302, P284 (both), P301 and P412 completely in their
   printed form and derived every step again, except for quoted theorems. No error was found and nothing was changed.
   This is a further check and does not change the gates.
+- 2026-12-22 15:17 PT: The coordinating agent read the following papers completely in their printed form and derived
+  every step again, except for quoted theorems and the computer calculations in ball arithmetic of P192: P192 (both
+  papers), P069 (iterated projection bodies), P191 (both papers), P217, P110, P372, and the paper on the
+  Dunford-Pettis property that is linked as a remark at P035. No error was found and nothing was changed. This is a
+  further check and does not change the gates.
