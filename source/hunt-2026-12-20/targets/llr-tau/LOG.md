@@ -1,0 +1,65 @@
+# LOG: llr-tau (P217)
+
+All times UTC, 22 December 2026. Constructor worker (AI).
+
+- 06:14 Start. Read the kickoff, ATTACK_PROTOCOL.md, EXTENSION.md, the P217 sheet and lit/L15.md.
+- 06:15-06:38 Downloaded and read the sources: Long-Lubotzky-Reid (published version and arXiv), Bourgain-Gamburd (CRAS, JEMS II),
+  Breuillard-Gamburd, Becker-Breuillard, Salehi Golsefidy-Varjú, Nori (scan, page images), and the classical inputs.
+- 06:38-06:48 Literature check (details below). Found Avni-Gelander, arXiv:2510.03492: its Theorem 1.5(3) is the main step needed to
+  remove the preprint from Theorem B. Decision: add Theorem C, re-prove that step from refereed inputs, and credit it to them.
+- 06:50 OCR restarted with OMP_THREAD_LIMIT=1 (request of the coordinator). Numerical scripts written and started (one thread, niced).
+- 06:51-07:10 Proofs written: CONSTRUCTOR.md, first complete version.
+- 07:10-07:14 Self-audit of every step. No mathematical error found. Small changes: rank argument in 1.3(c), notation clashes, the
+  bound for the heights in Section 7 written out in full.
+- 07:14-07:23 Second pass on the facts in Sections 1, 8, 9 and 11. **Corrections:**
+  - 8.4 gave wrong numbers for the citing papers in the first version. It gave 23 for Long-Lubotzky-Reid; the list has 24. For five
+    other sources it gave the citation counter of OpenAlex, not the number of works in the list that was read. All lists were merged
+    (196 works), read again by title, and saved in scripts/citing_lists.txt.
+  - 1.3(b) did not credit Super-approximation I, Theorem 2, for number fields. Added.
+  - 8.3 quoted the wording of v2 of Avni-Gelander as if it were that of v1. Corrected.
+  - 9.6 said that Theorem A does not use the bound for the exceptional set of primes. It uses it; zero density would be enough.
+    Corrected.
+  - Opened six more papers that cite Long-Lubotzky-Reid (arXiv:0803.4165, 1006.3365, 1102.4281, 1105.2372, 2107.14696, 2306.15370) and
+    Breuillard's PCMI lectures. None states the conclusion for groups with transcendental entries.
+  - Quotations compared mechanically with the sources (scripts/quotecheck.py); the passages of Nori compared with the page images.
+  - Read all proofs again, line by line. No mathematical error found.
+- 07:21 Section 10 written from the output files.
+- 07:24 Three larger cases of product_gap.py (option "big") were running without output yet. Stopped, because the VM is overloaded and
+  they are not needed. Section 10 uses the 12 finished cases only.
+- 07:25-07:31 Third reading of Sections 3-7, line by line. No mathematical error found.
+- Same time: opened seven of the eight works citing Long-Lubotzky-Reid that had been judged by title only: Lackenby (ICM 2010) and
+  arXiv:0804.3984, 0810.5252, 0708.3415, 1301.4369, 2002.00445, 1803.05868. The eighth is a dissertation; its download was refused.
+  They do not mention the conjecture, but several discuss towers of covers of hyperbolic 3-manifolds, so [LLR] was read again.
+  **Correction to 1.3:** it did not mention [LLR], Theorem 1.2, Propositions 3.1 and 4.1, nor that number-field results cover all
+  groups that are *isomorphic* to groups over number fields (for example torsion-free f.g. Kleinian groups). Both added, and the
+  description of the open part narrowed accordingly. The theorems and proofs are not affected.
+
+## Literature check: what was searched
+
+OpenAlex lists of citing works (scripts/openalex_cites.py), 11 sources; see scripts/citing_lists.txt.
+
+Local arXiv metadata index, title and abstract (scripts/litq.py), 19 queries:
+
+1. `expander* AND ("linear groups" OR "zariski" OR "semisimple")`
+2. `"property tau"`
+3. `tau AND "finite index" AND expander*`
+4. `specialization* AND expander*`
+5. `specialisation* AND expander*`
+6. `"spectral gap" AND specialization*`
+7. `"super approximation" OR superapproximation`
+8. `"Cayley graphs" AND (expanders OR "expander graphs" OR "expander family") AND ("SL" OR "linear group" OR "Lie type" OR zariski OR congruence OR "finite index")`
+9. `(property AND tau) AND (expander* OR congruence OR "3-manifolds" OR "3-manifold" OR "finite index")`
+10. `"thin groups" OR "thin group" OR "thin subgroups"`
+11. `"uniform expansion" AND (group* OR Cayley)`
+12. `"finitely generated" AND linear AND (expanders OR "expander graphs")`
+13. `title: (tau AND property)`
+14. `abstract: ("property (tau)" AND (nested OR cofinal OR residual*))`
+15. `("residually finite" AND expander*)`
+16. `(chain* AND "finite index" AND ("spectral gap" OR expander*))`
+17. `(profinite AND ("spectral gap" OR "strongly ergodic"))`
+18. `("random homomorphism" OR "random specialization" OR "generic specialization" OR "probabilistic super")`
+19. `("strong approximation" AND (transcendental OR "finitely generated ring" OR "arbitrary fields" OR specialization*))`
+
+Two web searches at 06:43, on the conjecture and on expanding quotients of linear groups. Their wording was not recorded.
+
+Text search in the downloaded papers: scripts/litcheck.py, output scripts/litcheck.out.

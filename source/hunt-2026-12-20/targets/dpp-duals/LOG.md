@@ -1,0 +1,39 @@
+# LOG: P014 (dpp-duals)
+
+All times UTC, 22 December 2026.
+
+- 06:47 Start. Read EXTENSION.md, ATTACK_PROTOCOL.md, the sheet p014.
+- 06:50 Bourgain, PAMS 81 (1981), 265-272: AMS server answers 403 (bot check); full scan obtained from the Web Archive
+  (refs/bourgain1981.pdf). Read completely (page images). Remark 4 of Section 4 is as quoted on the sheet, except that the
+  indices are n throughout: "Suppose (X_n) a sequence of finite dimensional Banach spaces such that (+)_inf X_n is D-P. Does
+  (+)_inf X_n^* then have the D-P property?" (The mixed j/n on the sheet comes from the OCR layer.)
+- 07:00 Talagrand, Israel J. Math. 44 (1983), 317-321: closed at Springer, no open copy found. Not read. The definition of his
+  space was read in J. Rodriguez, "A class of weakly compact sets in Lebesgue-Bochner spaces", arXiv:1611.07199, Section 2.1:
+  norm sup_n (sum_{|s|=n} sup_{t >= s} |x(t)|^2)^{1/2} on the dyadic tree. It contains uniformly complemented l_2^n
+  (antichains of level n), so its finite sections are useless here as they stand.
+- 07:10 Read the scout's IDEA.md. Proposition A there looks right; not needed. (CONSTRUCTOR.md 6.3 gives a direct example of
+  what it predicts: finite l_1-sums of the X_L destroy the property.)
+- 07:10-07:25 Analysis. Combinatorial norms (graphs, tournaments, combs in trees) always seemed to give the "reversed" pair, as
+  the coordinator suspected: the first levels of a self-similar structure can be simulated deep inside it. Way out: a tree norm
+  that is NOT self-similar. Iterated norm V_s = (V_{s0}+V_{s1})/2 + eta_l |V_{s0}-V_{s1}|/2 at level l, with sum eta_l = infinity but
+  sum eta_l^2 < infinity (Kakutani dichotomy). Random leaves: the law of large numbers makes the average of n random normalized
+  leaves have norm about prod_{l <= c log n} (1+eta_l)^{-1} -> 0. Far from the root the space is almost an L^1 space
+  (||f+g|| >= (1 - 4 (sum_{l>m} eta_l^2)^{1/2}) (||f||+||g||) for f, g >= 0), so Bourgain's Riesz products still work for the
+  sum of the X_L if each new factor has mean zero over the first m_j levels, m_j -> infinity.
+- 07:27 Proof of both halves on paper. Numerical sanity checks of Lemmas 1, 2, 4: checks/sanity.py, checks/sanity.out (all consistent).
+- 07:32 Literature check: OpenAlex lists of works citing Bourgain 1981 (36) and Talagrand 1983 (52), titles read; three web searches;
+  local copies of the Palomar and Hexagon registries. Nothing on the question. Castillo-Gonzalez 1994 is still the last source
+  that states it as open. Contreras-Diaz 1996 read: L_inf(mu,X) versus l_inf(X), the question is not mentioned.
+- 07:35 First version of CONSTRUCTOR.md.
+- 07:38-07:50 Every step re-derived while rewriting. No mathematical error found; notation cleaned (one letter had two meanings in
+  several places), remarks reduced to what is proved or marked as a sketch, Fact B proved in an appendix (5.7). Three more web searches:
+  nothing. New script checks/sanity2.py for Lemma 5 and one step of the construction in Section 5.5: all inequalities hold with room.
+  NOTE.md written.
+
+On the coordinator's five observations:
+1. (random pairs, one side uniform, the other in the mean) is right and is what Section 3 of CONSTRUCTOR.md uses.
+2. (random signs alone give no asymmetry) is consistent with what I saw; not used.
+3. (Talagrand's space) see 07:00. The mechanism is the same, the space itself does not work.
+4. (transitive subsets, lexicographic powers, growth dichotomy) The combs of Lemma 1 play the role of the transitive subsets. A growth
+   dichotomy for all block sequences is not needed, because the X_L are not self-similar.
+5. (Schreier-type sequences) not used.
