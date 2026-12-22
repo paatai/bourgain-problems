@@ -304,6 +304,15 @@ P185 blind bc-6e5518ed: ERROR at 15:57, reason unknown (wait for the notice). Fu
 - P306: reconstruction of the stronger form running (bc-3dbaf12d, 22:45).
 - Lists: coord/todo.txt (last block), coord/final_report_draft.md.
 
+### State 20:25 UTC (22 Dec), last stretch: only gates and papers
+All verdicts up to 20:13 UTC are forwarded. Still coming: paper on tori of full dimension (P218, readers bc-ad943327,
+bc-e60f42e4, bc-987df316: final 22:30), second paper for P181/P178 (all dimensions; auditors 22:15), P185 second paper
+(readers 22:15) and the paper on almost every frequency (two audits; the first one is positive, the second one 22:45),
+P128 with sparse sets (writer 21:45/23:30), P035 note (version 3, blind 22:45), P003 paper with the sentences on Lean (21:15),
+P306 stronger form (blind 22:45), P003 CPCP blind, P128 S_3 blind (22:45). Record scripts, tested in a copy
+(/home/ubuntu/work/coord/testcopy.sh): gates_p218F.py, gates_p185b.py, gates_p035b.py, gates_ext.py; list in coord/todo.txt.
+Assembly 02:30 UTC, final report about 04:00 UTC.
+
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
 - Applied in the wrap-up (verdicts produced inside the window): P277 and P281 (Sarnak; rank-one) and P092 (all-d
