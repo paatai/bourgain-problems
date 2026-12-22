@@ -962,3 +962,8 @@
   2012, Theorem 2.4); the question stays open. Note on the complete continuity property: complete text valid, four
   changes in the Provenance and one remark. Paper on the growth of Sobolev norms (P151): no error, five recommended
   changes. The fixes went to the writers.
+- 2026-12-22 10:15 PT: P151 (growth of Sobolev norms on the circle): first verdict on the theorem for all
+  real-analytic nonlinearities without cubic term (order q >= 2, sigma > 3, time of order eps^(-2q)): valid with minor
+  fixes, the proof is correct. For q >= 3 growth in norms of small positive order is known (Carles and Gassot 2025;
+  Christ, Colliander and Tao 2003) and has to be credited. The paper will have one theorem for all q if the blind
+  reconstruction succeeds. The recorded question of P151 is not answered.
