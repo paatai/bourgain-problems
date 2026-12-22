@@ -1,0 +1,20 @@
+R =  2: best constant 1.0000 (optimal);  without G >= 0: 1.0000 (optimal);  3(R-1)/(R+1) = 1.0000
+R =  3: best constant 1.5000 (optimal);  without G >= 0: 1.4999 (optimal);  3(R-1)/(R+1) = 1.5000
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-analysis/p089-riesz-raikov/audit/a3_sdp.py:16: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  pr.solve(solver=cp.CLARABEL)
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-analysis/p089-riesz-raikov/audit/a3_sdp.py:21: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  pr2.solve(solver=cp.CLARABEL)
+R =  4: best constant 1.7999 (optimal_inaccurate);  without G >= 0: 1.7998 (optimal_inaccurate);  3(R-1)/(R+1) = 1.8000
+R =  5: best constant 1.9997 (optimal_inaccurate);  without G >= 0: 1.9998 (optimal_inaccurate);  3(R-1)/(R+1) = 2.0000
+R =  6: best constant 2.1426 (optimal_inaccurate);  without G >= 0: 2.1426 (optimal_inaccurate);  3(R-1)/(R+1) = 2.1429
+R =  7: best constant 2.2496 (optimal_inaccurate);  without G >= 0: 2.2497 (optimal_inaccurate);  3(R-1)/(R+1) = 2.2500
+R =  8: best constant 2.3330 (optimal_inaccurate);  without G >= 0: 2.3331 (optimal_inaccurate);  3(R-1)/(R+1) = 2.3333
+R =  9: best constant 2.3996 (optimal_inaccurate);  without G >= 0: 2.3995 (optimal_inaccurate);  3(R-1)/(R+1) = 2.4000
+R = 12: best constant 2.5381 (optimal_inaccurate);  without G >= 0: 2.5377 (optimal_inaccurate);  3(R-1)/(R+1) = 2.5385
+R = 16: best constant 2.6465 (optimal_inaccurate);  without G >= 0: 2.6458 (optimal_inaccurate);  3(R-1)/(R+1) = 2.6471
+R = 24: best constant 2.7592 (optimal_inaccurate);  without G >= 0: 2.7588 (optimal_inaccurate);  3(R-1)/(R+1) = 2.7600
+R = 32: best constant 2.8173 (optimal_inaccurate);  without G >= 0: 2.8170 (optimal_inaccurate);  3(R-1)/(R+1) = 2.8182
+
+real	0m2.423s
+user	0m2.480s
+sys	0m0.338s

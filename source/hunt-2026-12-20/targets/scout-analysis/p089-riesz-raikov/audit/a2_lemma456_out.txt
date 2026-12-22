@@ -1,0 +1,29 @@
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-analysis/p089-riesz-raikov/audit/a2_lemma456.py:91: RuntimeWarning: overflow encountered in scalar multiply
+  cth = sum(np.exp(-np.pi * (th ** (2 * n) - 1)) for n in range(1, 4000))
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-analysis/p089-riesz-raikov/audit/a2_lemma456.py:91: RuntimeWarning: overflow encountered in scalar power
+  cth = sum(np.exp(-np.pi * (th ** (2 * n) - 1)) for n in range(1, 4000))
+C_1 = 1.08643481121  (< 1.09: True )  (20 C_1)^(1/2) = 4.6614  320*C_1 = 347.659
+Lemma 4: chains checked for L = 1..300, failures: 0
+Lemma 4: worst ratio lhs/rhs on random orthogonal tails: 1.0
+Lemma 5: count of near pairs <= N(1+2log(2K)/log theta): violations 0
+Lemma 5: max of 2K exp(-pi K^2), K >= 1: 0.0864278365275445
+Lemma 5: min |k th^n - l th^(n+d)|/(K th^n) over far pairs: 1.003148697539069
+Lemma 5: worst ratio lhs/rhs of (9) with the constant of the proof: 0.0905
+Lemma 6: log K_i = 2^(2^(i-1)): [2, 4, 16, 256, 65536]
+         K_i^(1/2) >= K_(i-1), i = 2..9: True
+Lemma 6(a): failures 0 ; ratio of the weights of || ||_dot^2 and || ||_*^2 lies in [0.94817, 2.2728]
+Lemma 6(b): min of 2(1-S(u)) on u > 2 pi: 1.7432509008540307  max over all u: 2.4344672546415747
+            sup over |k| <= K^(1/2) of 2(1-S(2pi k/K)) K/(4 pi^2): 0.33333267536172373
+Lemma 6(b): worst ratio in 'tail of |f| <= 2.5 tail of f + 25/K': 0.1335
+Sum_i i/K_i = 0.1719668986196052   Sum_i i N_i^(-1/2) = 1.2032012953422964
+Abel summation: max of lhs - rhs (must be <= 0): 7.105427357601002e-15
+log log log K_i = (i-1)log2 + loglog2 >= i/2 from i = 6
+Theorem 2: M = 16, J = 5, (1+ceil(log2(J+1)))/loglog M = 3.922
+Theorem 2: M = 100, J = 7, (1+ceil(log2(J+1)))/loglog M = 2.619
+Theorem 2: M = 1e+06, J = 20, (1+ceil(log2(J+1)))/loglog M = 2.285
+Theorem 2: M = 1e+30, J = 100, (1+ceil(log2(J+1)))/loglog M = 1.889
+Theorem 2: M = 1e+300, J = 997, (1+ceil(log2(J+1)))/loglog M = 1.683
+
+real	0m9.966s
+user	0m8.133s
+sys	0m1.535s

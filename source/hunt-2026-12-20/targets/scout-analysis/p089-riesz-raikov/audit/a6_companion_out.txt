@@ -1,0 +1,11 @@
+(a) f = e(nx), theta = pi, J = 6: search n with n*xi^k close to 1/2 mod 1 for k = j+1 and close to 0 for the other k <= J
+    flip at k = 3: n = 16553212, distance 0.0329, |m_{k-1}-m_k|^2 = 3.7036, m_{k-1}^2-m_k^2 = 0.0064, ratio 580.7
+    flip at k = 5: n = 8816883, distance 0.0356, |m_{k-1}-m_k|^2 = 3.6357, m_{k-1}^2-m_k^2 = 0.0038, ratio 956.7
+(b) A_N f for random f with nonnegative coefficients: greedy covering number of {A_N f : 1 <= N <= 4096} in L^2(w)
+    theta = 3.1416: variance drop with constant 1 for all N <= 2048: ok; covering numbers {0.5: 4, 0.25: 7, 0.125: 15, 0.0625: 29}
+    theta = 1.5000: variance drop with constant 1 for all N <= 2048: ok; covering numbers {0.5: 4, 0.25: 8, 0.125: 16, 0.0625: 33}
+    theta = 1.1000: variance drop with constant 1 for all N <= 2048: ok; covering numbers {0.5: 4, 0.25: 8, 0.125: 17, 0.0625: 32}
+
+real	0m50.618s
+user	0m33.975s
+sys	0m15.206s
