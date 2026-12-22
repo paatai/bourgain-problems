@@ -571,3 +571,16 @@
 - 2026-12-21 23:09 PT: P371: coordinator read CONSTRUCTOR2.md, Sections 4-5 (tree construction, Rademacher-Sidon
   bound, colour-following path): correct. Two more constructors started: P003 (bc-9d9157ef) and P047 (bc-c3c86e7b),
   both until 19:00 UTC.
+- 2026-12-21 23:22 PT: Results of the last two hours. P022: hostile audit VALID, so both gates are passed (the answer
+  to Bourgain's question on alpha(n) for H^infinity is no); paper being written. P370, P371, P026: blind
+  reconstructions RECONSTRUCTED. P217: blind reconstruction RECONSTRUCTED for subgroups of SL(2,C); for GL(n,C) with
+  semisimple closure it is conditional on arXiv:2608.00755. P045, P060, P067: second readers confirm that the
+  literature settles them; disks yellow, README rendered. First round of sheet texts (25 sheets) committed.
+- 2026-12-21 23:22 PT: New claims. P110: balls B_n are sums of equal segments at the optimal rate without logarithm
+  for every n >= 3 (new for n = 3, 4), by the cells of Bourgain and Lindenstrauss and the partial colouring lemma of
+  Lovett and Meka; file targets/ball-equal-segments/CONSTRUCTOR.md; I checked Steps 0-3 line by line and found no
+  error; audit (bc-32995e25) and blind reconstruction (bc-443574ec) started. P244: the remainder that Bourgain,
+  Kontorovich and Sarnak call natural holds with characters, found by two workers independently; write-up started
+  (bc-b4920ece). The worker X4 (sources of the unclear problems) shows an error status since about 07:18 UTC; nobody
+  continues its scope until the reason is known. Second round of sheet texts started (bc-ecd440fa list A, bc-842f5ea0
+  list B).

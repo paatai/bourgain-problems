@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-21 22:05 PT (extension running).
+Last updated: 2026-12-21 23:35 PT (extension running).
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
@@ -32,98 +32,56 @@ Do not use, finish or commit that folder. Nobody audits this preprint, the coord
 the sheet may use only targets/sign-converse/AUDIT.md (our Theorem K). The final report must say that this check was
 stopped and that the preprint's claim is unchecked by us.
 
-### Workers (model claude-opus-5-6, max effort; updated 21 Dec 22:05 PT)
-FINISHED
-- P372 hostile audit  bc-ad048b5b -> targets/rs-tensor/AUDIT.md: Thm 1 VALID WITH MINOR FIXES (F1, F3, F4), Thm 5 VALID
-  (F2 wording). Blind Thm 1 bc-d6cdeb88 -> BLIND-thm1.md RECONSTRUCTED. Blind Thm 5 bc-1d6fc657 -> BLIND-thm5.md
-  RECONSTRUCTED. => both gates passed. Open: priority/credit vs L. Eriksson AIRR ARR-2026-7PS6KN0T34826TC6 (15 Dec).
-- P371 audit bc-8deab0d7 -> targets/strong-elton/AUDIT.md: Thm 1 (L_1 case) VALID WITH MINOR FIXES; modest special case.
-- P028 audit of OUR claims (first task of bc-03cf74b8, finished 05:43 UTC, before its second task was stopped)
-  -> targets/sign-converse/AUDIT.md: Thm K VALID (Key Lemma KL is false); Thms 1, 3 valid with
-  attribution fixes. Sheet sentence in AUDIT.md 7; the 16-page note must be corrected too.
-- P225 second reader bc-b4e36dd8 -> lit-checks/P225.md: CONFIRMED-PARTIAL.
-- P161 reader + audit bc-88ba0a54 -> lit-checks/P161.md: CONFIRMED-SOLVED (claimed; audited by this project) => YELLOW.
-- P256 -> lit-checks/P256.md: CONFIRMED-PARTIAL (reader finished P256 before it was stopped).
-- P022 blind bc-b504fc0a -> targets/h-infinity-alpha/BLIND.md: RECONSTRUCTED (two proofs; also: log n is the right order
-  for this example). Audit bc-40a630ae still running.
-- P371 general case bc-0484b80f -> targets/strong-elton/CONSTRUCTOR2.md: SOLVED CLAIM (negative for every gamma < 1).
-  The coordinator checked Sections 4 and 5 (Theorems 1 and 1C) line by line (07:00 UTC): correct.
-- P010 audit bc-ceff18eb -> targets/ti-l1-complemented/AUDIT.md (06:30 UTC): VALID WITH MINOR FIXES, but Theorems 1 and 8 are
-  known and the rest are short corollaries of known results. Decision: NO half disk, P010 stays red; sheet text only
-  (AUDIT.md 6.3 lists what the literature record misses).
-- P370 audit bc-69071bb6 -> targets/ons-p370/AUDIT-eriksson.md (06:33 UTC): L. Eriksson, AIRR ARR-2026-2BW50K12FP9PRBJT
-  (15 Dec 2026, AI-developed, unrefereed): VALID WITH MINOR FIXES (editorial). It answers P370 as asked, negatively. The Lean
-  files cover only a finite combinatorial core, not the theorem: do not call it formally verified.
-- P026 constructor bc-663f6f6b -> targets/min-norm-lifting/CONSTRUCTOR.md (06:30 UTC): SOLVED CLAIM, answer YES up to an
-  absolute constant. The coordinator checked every step of Sections 1-6 (06:40 UTC): no error found.
-RUNNING
-- P371 audit (general case)     bc-64eaeadc-5826-5e79-816d-c26c7e507efa -> targets/strong-elton/AUDIT2.md
-- X2 forward citations A    bc-57d933c0-345e-5dd2-82af-d0d806846bd1 -> lit/X2.md; asked to write the P210 claim to
-  targets/bb-bounded-primitives/CONSTRUCTOR.md and to clarify P024 (Bourgain, Publ. Math. Orsay 83-01, exp. 3).
-- X4 unclear-problem sources bc-274ded1c-d75f-5a00-b447-535a78002aa7 -> lit/X4.md
-- P022 audit                bc-40a630ae-5225-5642-8bf6-e3d28059c958 -> targets/h-infinity-alpha/AUDIT.md
-- P026 audit                    bc-c4e16545-4bbf-5cea-97f1-38188bf929d3 -> targets/min-norm-lifting/AUDIT.md
-- P026 blind (cloud)            bc-d13fa541-4f5d-55a6-92f2-631ef13812ba -> BLIND.md in its final message (statements: the
-  one-sided inequality with the cone R_+^n, and Bourgain's question itself)
-- P027 constructor          bc-ac320e5b-82db-5d5b-bf22-59c2616a4e96 -> targets/disc-algebra-extension/
-- P014 constructor          bc-20a67136-e7d2-54db-8bd9-8cd8196860c9 -> targets/dpp-duals/ (until 19:00 UTC)
-- P046 constructor          bc-3eb38af1-f9df-5493-987f-9f089ef147b1 -> targets/tridisc-multipliers/ (until 19:00 UTC)
-- P035 constructor          bc-f5708174-847c-5a96-8712-d4f8ce90cd18 -> targets/dpp-biduals/ (until 19:00 UTC)
-- P003 constructor          bc-9d9157ef-d827-5775-88f2-e99d01d0b2b7 -> targets/basis-rnp/ (until 19:00 UTC; PCP case first)
-- P047 constructor          bc-c3c86e7b-5f13-5c94-a114-2d4d9519659b -> targets/bidisc-cotype/ (until 19:00 UTC)
-- P032 constructor          bc-538e1b06-446b-5883-a4b5-48a6a21bd372 -> targets/u-dual-gt/
-- Scout analysis            bc-33dbd3cc-59ac-515c-ae9a-57f23596e3ae -> targets/scout-analysis/
-- P371 blind (cloud)        bc-6970bde5-ecf4-5415-a3cc-6edc20769c4f -> BLIND.md in its final message (statement: every
-  gamma < 1, M, beta: unit vectors in l_inf^N with RS(gamma), no partition into M beta-good sets)
-- P370 blind (cloud)        bc-493fb768-5833-596d-a4ea-c86236a1b94b -> BLIND.md in its final message (statement: a
-  uniformly bounded psi_2 orthonormal system that is not a finite union of Sidon systems)
-- Second reader P045 P060 P067  bc-1687419f-cbc2-5d47-859f-a373a92b4a29 -> lit-checks/P045.md, P060.md, P067.md
-- Second reader P162 P423       bc-346fe84e-732a-5c3a-80c3-26fd20fddef4 -> lit-checks/P162.md, P423.md
-- P217 write-up (tau)           bc-97e14527-4650-5259-b865-c951def135ca -> targets/llr-tau/CONSTRUCTOR.md (by 14:00 UTC)
-- P257 write-up (E^{3/2})       bc-4c17a8f8-dd26-5a1a-a7b2-2212d31ce3db -> targets/nodal-curvature/CONSTRUCTOR.md (14:00)
-- P210 audit                    bc-cb58da79-c651-5f47-9d8e-bfb0ced35f25 -> targets/bb-bounded-primitives/AUDIT.md
-- P210 blind, non-integer s     bc-a99e7468-9fe8-5113-a42a-eda7c864a8d0 (cloud) -> BLIND.md in its final message
-- P210 blind, integer s         bc-3816e8cc-08a2-5354-9d55-1b85316bd49b (cloud) -> BLIND.md in its final message
-- P217 blind (cloud)            bc-a0c40739-c238-5ee8-9e0e-23a9fe9eda1e -> BLIND.md in its final message (parts A, B)
-- P257 blind (cloud)            bc-989c760a-3d9b-5972-a4d2-ae0ac9556467 -> BLIND.md in its final message
-- P372 paper                bc-028f6eb7-294d-5332-92ce-7f4def06b66d -> papers/p372-tensor-powers-rademacher-sidon.tex/.pdf
-  (fixes F1-F4; leaves the line "% ERIKSSON: to be completed by the coordinator" in the credit section)
-- Sheet text updates        bc-ecd440fa-0d59-5ca6-93c1-509610b38a88 -> problems/*/problem.tex, problems.yaml (texts and
-  OPEN -> PARTIALLY SOLVED labels only, no disk change), change table SHEET_UPDATES.md. Not in its list (coordinator
-  does them): P246, P256, P286, P287, P363, P370, P371, P372, P368, P369, P024, P161, P210, P022.
+### Workers (model claude-opus-5-6, max effort; updated 22 Dec 07:35 UTC)
+RESULTS SO FAR (see Queue for what is still missing for each)
+- P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
+  passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).
+- P026 (minimum-norm lifting): constructor + coordinator check + blind RECONSTRUCTED (targets/min-norm-lifting/BLIND.md);
+  audit bc-c4e16545 running.
+- P371 (Bourgain-Lewko Problem 10.5, every gamma < 1): constructor (CONSTRUCTOR2.md) + coordinator check + blind
+  RECONSTRUCTED (BLIND.md); audit bc-64eaeadc running (AUDIT2.md). L_1 case: AUDIT.md.
+- P210 (Bourgain-Brezis Open Problem 2): claim complete, coordinator check done; audit bc-cb58da79 and blinds bc-a99e7468
+  (non-integer s), bc-3816e8cc (integer s) running.
+- P110 (equal segments, n = 3, 4): own claim, targets/ball-equal-segments/CONSTRUCTOR.md (from lit/X2.md); coordinator checked
+  Steps 0-3; audit bc-32995e25 (AUDIT.md) and blind bc-443574ec (cloud) running since 07:21 UTC.
+- P217 ((tau) for Gamma < SL(2,C)): blind RECONSTRUCTED for (A), and for (B) conditional on arXiv:2608.00755
+  (targets/llr-tau/BLIND.md); write-up bc-97e14527 running (14:00 UTC), then audit.
+- P257 (E^{3/2} for curvature of nodal lines): write-up bc-4c17a8f8 (14:00 UTC) and blind bc-989c760a running, then audit.
+- P244 (sector counts with the Lax-Phillips remainder): found by X2's helper and by X4 independently; write-up bc-b4920ece ->
+  targets/sector-remainder/CONSTRUCTOR.md (14:00 UTC), then audit. Disk: half.
+- P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
+- P370: audit of Eriksson's preprint VALID WITH MINOR FIXES, blind RECONSTRUCTED (targets/ons-p370/) => YELLOW.
+- P161: CONFIRMED-SOLVED (claimed; audited) => YELLOW. P045, P060, P067: yellow, applied (e26777d).
+- P010: red, text only. P028: our Theorem K valid (closes a route), disk unchanged.
+RUNNING, OTHERS
+- Constructors until 19:00 UTC: P047 bc-c3c86e7b (bidisc-cotype), P003 bc-9d9157ef (basis-rnp), P035 bc-f5708174 (dpp-biduals),
+  P046 bc-3eb38af1 (tridisc-multipliers), P014 bc-20a67136 (dpp-duals). Until 20:00: P027 bc-ac320e5b (disc-algebra-extension),
+  P032 bc-538e1b06 (u-dual-gt), analysis scout bc-33dbd3cc (scout-analysis; now on P291).
+- Second reader P162, P423: bc-346fe84e. X2 forward citations A: bc-57d933c0 (lit/X2.md, nearly complete).
+- Sheet texts, second round: list A bc-ecd440fa -> SHEET_UPDATES_2A.md; list B bc-842f5ea0 -> SHEET_UPDATES_2B.md. Rules in
+  /home/ubuntu/work/coord/sheet_round2_common.md. Both until 18:00 UTC.
+STOPPED OR UNCLEAR
+- X4 (bc-274ded1c, sources of the UNCLEAR problems): status ERROR since about 07:18 UTC, no notice yet. Until the notice is read:
+  nobody works on its scope. If it says usage policy: closed for good; the finished entries of lit/X4.md may be used as they
+  are (P121 appendix saved as lit/refs/X4/p121/appendix_A.md).
 
 ### Queue
-- P372 at assembly: YELLOW, see below; then P368 (note part) and P369 texts (F6 of the audit). Priority: Eriksson, AIRR ARR-2026-7PS6KN0T34826TC6 v1 (15 Dec 2026) proves both statements with better constants,
-  six days before ours. Theorem and proof read at the source by the coordinator; X5's interim message (before it was stopped) reported no gap. Paper writer told to present ours as a
-  second, independent proof. Disk: YELLOW (literature solution, credit Eriksson; independent proof by this project
-  audited and blind-reconstructed). No comparison of the two proofs (closed with X5); credit facts only.
-- P370: audit finished, blind running. P371: audit of CONSTRUCTOR2.md (bc-64eaeadc) and blind (bc-6970bde5) running;
-  credit Eriksson's tree construction (his P370 preprint) and say that he cites a companion manuscript that we could not find.
-- P210: targets/bb-bounded-primitives/CONSTRUCTOR.md is complete (06:22 UTC): all 0 < s < n, both readings of W^{s,p},
-  R^n, torus, Lipschitz domains; self-contained for integer s too. The coordinator checked Parts I and II line by line
-  (06:35 UTC): no error found. Audit and two blinds running. If they pass: GREEN (paper needed; credit Dai et al.,
-  Arsenio, Long-Zou). Journal page of the question is 297, not 291.
-- P217: after the write-up, hostile audit (same VM). The coordinator checked the SL(2,C) argument: correct given
-  Breuillard-Gamburd Cor. 1.1. Disk: half if (A) passes both gates; the general case is conditional on arXiv:2608.00755.
-- P257: after the write-up, hostile audit. The disk is already half; the text improves from exp(C sqrt E) to E^{3/2}.
-- P045, P060, P067, P162, P423: yellow if the second reader confirms.
+- When a gate result arrives: update this file, LOG.md, commit, backup. When both gates of P026, P371, P210, P110 have passed:
+  paper in papers/ (sentence "generated using Grok Bot using Grok Build", "Curated by Paata Ivanisvili"), then green at assembly.
+  Credits: P371 Eriksson's tree construction (his P370 preprint; he cites a companion manuscript that we could not find);
+  P210 Dai et al., Arsenio, Long-Zou, journal page of the question 297; P110 Bourgain-Lindenstrauss cells, Lovett-Meka.
+- P372, P370, P368 => yellow at assembly. P368: Problem 10.2 is Pisier's theorem; its only open part (the "Note added") is P372.
+  P369 stays half; tell the owner that green is his call. P370: do not call it formally verified; correct "What remains".
+- P026 sheet: the question is at the end of Section 4, p. 40; status UNCLEAR -> SOLVED (by the hunt).
+- P161 yellow. P162, P423 yellow if the second reader confirms.
 - P130: lead only (arXiv:2610.22072v4, 20 Dec); overlaps with the stopped sweep X1, so no second reader, no status change.
-- X2 text updates (NEW PARTIAL and SHEET ERROR entries of lit/X2.md): a helper applies them when X2.md is complete.
-- P022: if audit and blind pass: green.
-- P368: YELLOW together with P372. Its Problem 10.2 is Pisier's theorem (psi_2: 2-fold tensor Sidon); its only open part, the
-  "Note added" (does Rademacher-Sidon give 2- or 3-fold tensor Sidon?), is P372: 3-fold yes, 2-fold no. Same credits as P372.
-- P369: stays half. Update its text ("Open: whether RS systems have Sidon two- or three-fold tensors" is now settled by P372).
-  Final report: tell the owner that Problem 10.3 as stated is answered by us (both gates passed on 5 Dec) and that the main
-  open point behind the half disk is now settled, so green is his call. Do not change the disk.
-- P370: YELLOW (literature solution, audited by this project), SOLVED (claimed), negative; credit L. Eriksson. Correct the sheet's
-  "What remains" (for characters psi_2 already implies Sidon; quasi-independent decomposition is P023).
-- P026: if audit and blind pass: GREEN (paper needed). Sheet: the question is at the end of Section 4, p. 40, not Section 3;
-  status UNCLEAR -> SOLVED (by the hunt). Before calling it new: two Handbook chapters (Kislyakov; Gamelin-Kislyakov).
-- P010: red; correct the sheet from AUDIT.md 6.3 (Dor 1975 as quoted by Bourgain p. 133; Orsay 81-08 exp. 6 Thm IV.1 and
-  Lefevre-Li 2001; Host-Mela-Parreau 1986; Speckhofer arXiv:2609.16735; problem restated as open in 1981 and 1989).
-- P371 (L_1 case): text only; P028 sheet + note correction (KL false).
-- P161 yellow; P225, P256 sheet text (P225 OPEN -> PARTIALLY SOLVED if the label rule allows).
-- Assembly backlog (sheet text only): see "Assembly notes" and "Sheet updates to make at assembly" below.
+- P035 sheet: the "Grothendieck property" item should read E_n^{**}, answer negative for n >= 2 (X2.md); wait for the constructor.
+- P337 our_progress text and recorded_results entry: given to bc-ecd440fa.
+- Own unaudited deductions in lit/X2.md (P280(c), P041, P069, P163(e), P213, P178/P181) and X4.md (P121(b), P140): leads only.
+- AIRR record with the claim of P110: mention it in the final report ("not evaluated"), nothing else.
+- Papers of the 5-day hunt cited on P028 (16 pages) and P181 (22 pages) are not in papers/; the sheets carry the corrections.
+- Final report: stopped scopes, including X4 if its notice says so; Eriksson's claim on P028 is unchecked by us; earlier
+  Eriksson results (P008, P009, P017, P025, P077, P088, P159, P367) are green in project_status.yaml, hunt literature is yellow.
 
 ## Window 1 closing state (Mon 21 Dec 20:15 PT; kept for reference)
 - The hunt is over. All workers are idle; nothing was launched after the deadline. Heartbeat timer unsubscribed.
