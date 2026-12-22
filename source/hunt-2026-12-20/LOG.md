@@ -1240,3 +1240,12 @@
   appendix) and P371. P128 (part on S_3), P181/P178 and the five P218 papers had been read before. No error was found,
   and no statement or proof was changed. One sentence in the Provenance of each of these fifteen papers says so; the
   numbers of pages are unchanged. This is a further check by the coordinator and does not change the gates.
+- 2026-12-22 14:53 PT: The coordinating agent read five more papers completely in printed form and derived every step
+  again, except for quoted theorems: P311/P263 (18 pages), P168 (22 pages), P047 (27 pages, with the section on
+  strips), the paper of P185 on the edges of the spectrum (15 pages) and P151 (31 pages, with the section on the
+  polynomial bound for the time). No error was found and nothing was changed. The table in Section 8 of the P185 paper
+  was computed again with an independent program (frequencies p/q + sqrt(2)*10^(-k)/q^2), and all 24 entries agree to
+  within 0.001. The numbers on the resonant system in Section 7 and in the Provenance of the P151 paper were computed
+  again with an independent program (J = 50, 100, 200, 400 and eta = 1/(2J), 4/J, 16/J, 32/J), and they agree. This is
+  a further check and does not change the gates: P311/P263 (Theorems A to D), P047 and P185 stay "audit only", and
+  P151 stays a remark.
