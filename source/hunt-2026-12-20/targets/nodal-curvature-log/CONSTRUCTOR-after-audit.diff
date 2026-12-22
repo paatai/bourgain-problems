@@ -1,0 +1,30 @@
+--- CONSTRUCTOR.md.version5
++++ CONSTRUCTOR.md
+@@ -2,14 +2,16 @@
+ 
+ Curated by Paata Ivanisvili
+ 
+-**Status: SOLVED-CLAIM, not audited, not reconstructed.** Written by an AI worker (Grok Build), 22 December 2026. Numerics are sanity checks only and are not used in the proof.
++**Status: proved, checked by AI agents only; no human has checked it.** `AUDIT.md` (final, 12:49 UTC): VALID WITH MINOR FIXES, no gap. `BLIND.md`: RECONSTRUCTED, with a different proof, for Theorem 1, the bound \(K_\varphi\le C_ME\) of Theorem 2, and Theorem 3 for harmonic functions. The bound for inscribed polygons (Lemma 14), Theorem 3 with \(V\ne0\), Proposition 13 and the example in 9.3 passed the audit only. Written by an AI worker (Grok Build), 22 December 2026. Numerics are sanity checks only and are not used in the proof.
++
++**Changed after the audited version 5** (11:40 UTC, sha256 `2a19b6213f3ec892975cec623b9cb39eb2d4cb906a6cfda4551db8dc9648e579`): the status line above, this paragraph, and one side remark, which stands in item 2 of the next list and in the last lines of section 8 before the corollary. For the supremum (1.14) the formula "integral of \(|k_g|\) plus exterior angles" is false in general, not only if the curvature of \(M\) is positive; a closed geodesic on a flat torus is an example, too. No statement and no proof was changed. `CONSTRUCTOR-after-audit.diff` is the exact difference. The credits that the audit asks for are in the paper (`papers/p257-total-curvature-nodal-lines-linear-bound.pdf`, 1.3 and 1.4): Donnelly and Fefferman 1990, Corollary 3.4, for \(S_\varphi\le C_ME\), and Zelditch's manuscript of 2017, Section 13.2, for the relation between the curvature of nodal lines and Dong's function.
+ 
+ The target of this folder was \(K_\varphi\le C_M\,E\log(2+E)\). The local bound \(C(1+N)\log(2+N)\) that was asked for is proved (Theorem 3). It comes in a sharper form, with the number of critical points inside the logarithmic term, and a global argument (section 6) then removes the logarithm. The final bound is \(K_\varphi\le C_M\,E\), the estimate of Bourgain and Rudnick for the torus.
+ 
+ **Changes since 09:45** (for the auditor, who has the version of 09:45). No step of the proof of Theorems 1, 2, 3 and Proposition 13 was changed. The differences are:
+ 
+ 1. Section 0, after Theorem 1: a remark on the lower bound for \(\mathcal H^1(Z)\). Not used.
+-2. *Correction of a side statement (found by the auditor).* The version of 09:45 said that the polygonal version of the total curvature is at most \(K_\varphi+\pi S_\varphi\). This is right for the limit (1.15) of Bourgain and Rudnick and false for the supremum (1.14) where the curvature of \(M\) is positive. The bound \(\le C_ME\) is true for both. It is now proved for both in Lemma 14 at the end of section 8, and the last sentence of Theorem 2 is changed.
++2. *Correction of a side statement (found by the auditor).* The version of 09:45 said that the polygonal version of the total curvature is at most \(K_\varphi+\pi S_\varphi\). This is right for the limit (1.15) of Bourgain and Rudnick and false in general for the supremum (1.14). The bound \(\le C_ME\) is true for both. It is now proved for both in Lemma 14 at the end of section 8, and the last sentence of Theorem 2 is changed.
+ 3. Sections 0 and 8: remarks on \(C^\infty\) metrics (length bounds of Logunov and Malinnikova, and of a recent unrefereed manuscript). Not used.
+ 4. Section 8: a corollary at the end, \(|\{\nu>s\}|\le Cs^{-3/2}\). Not used.
+ 5. New sections 10 (numerical tests), 11 (hostile reading) and 12 (sources, what is new, doubts).
+@@ -563,7 +565,7 @@
+ \[
+ \sum_iK(P_i)\le C\big(K_\varphi+S_\varphi+\mathcal H^1(Z)\big)\le CE .
+ \]
+-This is the bound for both definitions. (For the limit (1.15) there is an exact formula, \(\int|k_g|\) plus the exterior angles: M. Castrillón López, V. Fernández Mateos, J. Muñoz Masqué, *Total curvature of curves in Riemannian manifolds*, Differential Geom. Appl. 28 (2010), 140–147, Corollary 3.6. For the supremum (1.14) this formula is false if the curvature of \(M\) is positive. Their example is a small circle on the round sphere.) ∎
++This is the bound for both definitions. (For the limit (1.15) there is an exact formula, \(\int|k_g|\) plus the exterior angles: M. Castrillón López, V. Fernández Mateos, J. Muñoz Masqué, *Total curvature of curves in Riemannian manifolds*, Differential Geom. Appl. 28 (2010), 140–147, Corollary 3.6. For the supremum (1.14) this formula is false in general. Their example is a small circle on the round sphere. Another example is a closed geodesic on a flat torus: there \(\int|k_g|=0\), but an inscribed triangle with vertices close to each other runs forward and back, so two of its exterior angles are \(\pi\).) ∎
+ 
+ **Corollary (tail of the number of critical points; not used).** If \(M\) is real-analytic, then in every chart \(|\{z_0\in D_{5/4}:\nu(z_0)>s\}|\le C\,s^{-3/2}\) for all \(s\ge1\). By Lemma 8 the same holds for \(n(z_0)\) in place of \(\nu(z_0)\), on the set where \(Z\cap D(z_0,r)\ne\emptyset\).
+ 

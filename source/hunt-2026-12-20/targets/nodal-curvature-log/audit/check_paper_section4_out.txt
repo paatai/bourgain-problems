@@ -1,0 +1,5 @@
+points 526459, of them 163468 in B
+1. (3.8): on G min |W|^2/S = 0.9901 (>= .75), min 1 + Re Y' = 0.5419 (>= .5);  on B max |W|^2/S = 2.0000 (<= 2), max S/Q = 100.00 (<= 100)
+2. (4.7): max of rho (right - left)/(1 + rho|grad s|) = 4.5e-05  (<= 0 up to the error of the difference quotients, about 1e-4; equality is possible)
+3. (4.8): max of rho (left - right)/(1 + rho|grad s|) = -1.1e-06;  on B alone -0.50
+4. max |grad chi|/sqrt S = 8.456 (<= 10)   5. max |grad rho| = 1.8538 (<= 2)   6. min Q(z')/Q(z) = 0.748 (>= .25), rho(z')/rho(z) in [0.691, 1.306]

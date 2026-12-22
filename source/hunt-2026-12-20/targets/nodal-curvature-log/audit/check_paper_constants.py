@@ -1,0 +1,47 @@
+"""All explicit numbers in the proofs of the paper (papers/p257-total-curvature-nodal-lines-linear-bound.tex), recomputed.  AI-generated (Grok Build).
+Each line: place, claimed inequality, computed values, OK or FAIL."""
+import numpy as np
+from math import pi, log, sqrt, sin, cos, asin
+bad = 0
+def c(place, text, ok, *v):
+    global bad; bad += not ok; print("%-14s %-66s %s  %s" % (place, text, " ".join("%.5g" % x for x in v), "OK" if ok else "FAIL"))
+d = 1/100; x = np.geomspace(1e-6, 1e6, 8001); lam = np.where(x <= 1, x, 2 - 1/x)
+c("2.2", "|z_0 + r zeta| < 2 + 12/120 = 2.1;  |grad V| <= 2 B_1 eps/400 <= 1", 2 + 12/120 <= 2.1 and 1/400 <= 1, 2 + 12/120)
+c("Lemma 6", "36/400 = .09, 1/.91 < 1.1, .09/.91 < .1", 36/400 <= .09 and 1/.91 < 1.1 and .09/.91 < .1, 36/400, 1/.91, .09/.91)
+c("Lemma 7", "|x_* - zeta_j| <= 3, D(x_*, 6) in D_7, |z - zeta_j| >= 5 on dD_7", 1 + 2 <= 3 and 1 + 6 <= 7 and 7 - 2 >= 5, 3, 7, 5)
+c("Lemma 9", "lam(x) <= 2 min(1,x) <= 4x/(1+x)", bool((lam <= 2*np.minimum(1, x) + 1e-15).all() and (2*np.minimum(1, x) <= 4*x/(1 + x) + 1e-15).all()), (lam/np.minimum(1, x)).max())
+g = np.gradient(lam, x); c("Lemma 9", "x lam'(x) = min(x, 1/x) (difference quotient, relative error)", bool(np.abs(x*g/np.minimum(x, 1/x) - 1)[2:-2].max() < 2e-2), np.abs(x*g/np.minimum(x, 1/x) - 1)[2:-2].max())
+c("Lemma 9", "(2n + 3.5H)/2 <= n + 2H; 3.5 >= 1.5 + 2; pi (9/4) 2 = 9 pi/2", 3.5/2 <= 2 and 3.5 >= 1.5 + 2, 1.75)
+c("Lemma 10(a)", "1/(1-d) <= 2, 4d/(1-3d) <= 5d", 1/(1 - d) <= 2 and 4*d/(1 - 3*d) <= 5*d, 1/(1 - d), 4/(1 - 3*d))
+c("Lemma 10(a)", "|delta_1| <= 7d: H + 5dA + H;  |delta_2| <= 10d: H + 8dS + H", 1 + 5 + 1 <= 7 and 1 + 8 + 1 <= 10, 7, 10)
+c("Lemma 10(a)", ".93^2 >= .86 >= .75, asin(.1) + 2 asin(.07) < pi/2", .93**2 >= .86 >= .75 and asin(.1) + 2*asin(.07) < pi/2, .93**2, asin(.1) + 2*asin(.07))
+c("Lemma 10(b)", "2/.93 <= 3", 2/.93 <= 3, 2/.93)
+c("Lemma 11(b)", "2/cos(1/2) <= 3, cos(1/2) > .87, 1 - 2/8 = 3/4", 2/cos(.5) <= 3 and cos(.5) > .87, cos(.5), 2/cos(.5))
+c("Lemma 11(c)", "(4/5)^4 (3/4) >= 1/4", .8**4*.75 >= .25, .8**4*.75)
+c("Lemma 11(d)", "(1/4)(16/15) <= 1, 17/16 <= 2, 5/4 + 1/32 <= 11/8", 4/15 <= 1 and 17/16 <= 2 and 5/4 + 1/32 <= 11/8, 4/15, 17/16)
+c("4.3", "4 (2 sqrt(1/2) + 2 (1/2)) <= 10", 4*(2*sqrt(.5) + 1) <= 10, 4*(2*sqrt(.5) + 1))
+c("(4.8)", "1 + |Y'| <= 5, 5 pi <= 16, 11/2 <= 16", 5*pi <= 16 and 5.5 <= 16, 5*pi)
+c("(4.9)", "2m <= 4(m-1) for m >= 2;  (pi/2) 4n = 2 pi n;  (pi/2) 8 = 4 pi", all(2*m <= 4*(m - 1) for m in range(2, 1000)), 2*pi, 4*pi)
+c("4.5(iii)", "1 + 2/sqrt 3 <= 2.2, 2.2/8 <= 1/2", 1 + 2/sqrt(3) <= 2.2 and 2.2/8 <= .5, 1 + 2/sqrt(3), 2.2/8)
+c("4.5(iv)", "2*2 + 2 = 6, 6*100 = 600", True, 6, 600)
+r = np.linspace(0, 2, 81); t = np.exp(2j*pi*np.arange(720)/720); z = r[:, None, None]*t[None, :, None]; m = max(np.abs(7*(z[:, :, 0] - s)/(49 - s*z[:, :, 0])).max() for s in r)
+c("Lemma 13", "max |7(z-s)/(49-sz)| on |z|,|s| <= 2 is 28/53, log(53/28) > 1/2", abs(m - 28/53) < 1e-9 and log(53/28) > .5, m, 28/53, log(53/28))
+from scipy.integrate import quad
+f = lambda a: quad(lambda s: log(14/abs(s - a)), 1, 2, points=[a] if 1 < a < 2 else None)[0]; aa = np.linspace(0, 7, 281); v = max(f(a) for a in aa)
+c("Lemma 13", "sup_a int_1^2 log(14/|t-a|) dt = log 14 + 1 + log 2 <= 2 pi", v <= log(14) + 1 + log(2) + 1e-6 and v/2/pi <= 1, v, log(14) + 1 + log(2), v/2/pi)
+r5 = np.linspace(0, 5, 101); z1 = np.linspace(0, 1, 41)[:, None]*t[None, :]; m = max(np.abs(7*(z1 - s)/(49 - s*z1)).max() for s in r5)
+c("Lemma 14", "max on |x_1| <= 1, |zeta| <= 5 is 7/9;  |zeta|/|49 - conj(zeta) z| <= 5/44", abs(m - 7/9) < 1e-9 and max(s/(49 - s) for s in r5) <= 5/44 + 1e-15, m, 7/9, max(s/(49 - s) for s in r5))
+rr, w = np.polynomial.legendre.leggauss(400); rr = 3.5*(rr + 1); w = 3.5*w; th = np.exp(2j*pi*(np.arange(2000) + .5)/2000)
+G = lambda z: (np.log(np.abs((49 - np.conj(rr[:, None]*th)*z)/(7*(z - rr[:, None]*th)))).mean(1)*2*pi*rr*w).sum()/2/pi
+e = max(abs(G(z) - (49 - abs(z)**2)/4) for z in (0.3, 1.7 + .4j, 4 - 2j)); c("Lemma 14", "(1/2pi) int_{D_7} G(z,.) dA = (49 - |z|^2)/4 (quadrature)", e < 2e-2, e)
+c("Lemma 15", "7/120 < 1/16, 5/4 + 5/16 < 7/4 < 5/2", 7/120 < 1/16 and 5/4 + 5/16 < 7/4, 7/120, 5/4 + 5/16)
+c("Lemma 15", "log(2 + 2^{k+1}) <= k + 2 for k >= 1", all(log(2 + 2.0**(k + 1)) <= k + 2 for k in range(1, 900)), log(6))
+c("Lemma 16", "sqrt(1 + t^2) <= 1 + t, t = (1+x)/(1-x), 1 + t = 2/(1-x)", True, 2)
+c("Lemma 17", "b = 8/R <= 4/5, a = 1/(2R) < b, (|zeta|: 11)", 8/10 <= .8, .8)
+c("7.1", "11/120 < 1/2, 2 + 1/2 = 5/2", 11/120 < .5, 11/120)
+c("8.1", "int |sin 2a| - .05 > 3;  .01 + 1.01*.02/.99 <= .05;  .02/.99 <= .03", 4 - .1*pi > 3 and .01 + 1.01*.02/.99 <= .05 and .02/.99 <= .03, 4 - .1*pi, .01 + 1.01*.02/.99)
+c("8.1", "Borel-Caratheodory factor at |z| = 1/2 in D_1: 2r/(R-r) = 2", 2*.5/.5 == 2, 2)
+c("8.2", "(a-1)(a-2)/a^2 >= 2/9 for a >= 3;  4 pi/9 > 1", min((a - 1)*(a - 2)/a**2 for a in range(3, 5000)) >= 2/9 - 1e-15 and 4*pi/9 > 1, 2/9, 4*pi/9)
+def cross(a): return sum(1 for j in range(2*a) for k in range(2*(a - 1)) if abs(sin((a - 1)*pi*j/a)*sin(a*pi*k/(a - 1))) > 1e-9)
+c("8.2", "number of crossings with second function != 0 is 4(a-1)(a-2)", all(cross(a) == 4*(a - 1)*(a - 2) for a in range(2, 30)), cross(3), cross(10))
+print("failed:", bad)

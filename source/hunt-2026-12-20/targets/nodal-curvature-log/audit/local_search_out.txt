@@ -1,0 +1,39 @@
+A. optimisation, degree m = number of factors
+m= 2  max K/(1+N+n log(2+n)) = 0.6029   K=3.141 L=3.114 N=3.11 n=1  K/N=1.010  (24 s)
+m= 3  max K/(1+N+n log(2+n)) = 0.8090   K=7.890 L=5.711 N=5.98 n=2  K/N=1.319  (61 s)
+m= 4  max K/(1+N+n log(2+n)) = 0.8192   K=10.769 L=5.260 N=7.32 n=3  K/N=1.472  (107 s)
+m= 5  max K/(1+N+n log(2+n)) = 0.7514   K=16.575 L=8.325 N=13.89 n=4  K/N=1.193  (166 s)
+m= 6  max K/(1+N+n log(2+n)) = 0.7603   K=19.180 L=9.676 N=14.50 n=5  K/N=1.323  (218 s)
+m= 8  max K/(1+N+n log(2+n)) = 0.8284   K=27.082 L=12.541 N=16.31 n=7  K/N=1.660  (291 s)
+B. families
+nested clusters 1/12               m=   2 lam=     0  n=   1 N=    4.05  mean K=     2.81 max K=     2.91  max ratio=0.4724  L/(1+N)=0.617  K/(N log(2+N))=0.398
+nested clusters 1/12               m=   4 lam=     0  n=   3 N=    8.05  mean K=    11.12 max K=    11.58  max ratio=0.8346  L/(1+N)=0.729  K/(N log(2+N))=0.623
+nested clusters 1/12               m=   8 lam=     0  n=   7 N=   15.95  mean K=    30.05 max K=    32.35  max ratio=1.0006  L/(1+N)=0.741  K/(N log(2+N))=0.702
+nested clusters 1/12               m=  16 lam=     0  n=  15 N=   31.84  mean K=    80.62 max K=    84.18  max ratio=1.1173  L/(1+N)=0.758  K/(N log(2+N))=0.751
+nested clusters 1/12               m=  32 lam=     0  n=  31 N=   63.63  mean K=   193.17 max K=   194.19  max ratio=1.1223  L/(1+N)=0.764  K/(N log(2+N))=0.729
+nested clusters 1/12               m=  64 lam=     0  n=  63 N=  127.27  mean K=   476.51 max K=   489.80  max ratio=1.2519  L/(1+N)=0.772  K/(N log(2+N))=0.792
+nested triples 1/8                 m=   3 lam=     0  n=   2 N=    6.23  mean K=     6.13 max K=     6.27  max ratio=0.6264  L/(1+N)=0.730  K/(N log(2+N))=0.477
+nested triples 1/8                 m=   9 lam=     0  n=   8 N=   18.48  mean K=    31.74 max K=    32.52  max ratio=0.8580  L/(1+N)=0.652  K/(N log(2+N))=0.583
+nested triples 1/8                 m=  27 lam=     0  n=  26 N=   55.37  mean K=   136.49 max K=   140.23  max ratio=0.9805  L/(1+N)=0.667  K/(N log(2+N))=0.625
+nested triples 1/8                 m=  81 lam=     0  n=  80 N=  166.08  mean K=   521.80 max K=   522.40  max ratio=1.0053  L/(1+N)=0.663  K/(N log(2+N))=0.614
+grid in a field (Prop. 13)         m=   4 lam=     8  n=   4 N=   64.34  mean K=    15.18 max K=    15.57  max ratio=0.2148  L/(1+N)=0.147  K/(N log(2+N))=0.058
+grid in a field (Prop. 13)         m=   4 lam=    32  n=   4 N=  232.30  mean K=    22.18 max K=    22.53  max ratio=0.0937  L/(1+N)=0.140  K/(N log(2+N))=0.018
+grid in a field (Prop. 13)         m=  16 lam=    32  n=  16 N=  257.21  mean K=    76.11 max K=    77.37  max ratio=0.2541  L/(1+N)=0.141  K/(N log(2+N))=0.054
+grid in a field (Prop. 13)         m=  16 lam=   128  n=  16 N=  929.18  mean K=   100.85 max K=   101.68  max ratio=0.1041  L/(1+N)=0.137  K/(N log(2+N))=0.016
+grid in a field (Prop. 13)         m=  36 lam=    72  n=  36 N=  578.72  mean K=   188.98 max K=   189.66  max ratio=0.2669  L/(1+N)=0.139  K/(N log(2+N))=0.051
+grid in a field (Prop. 13)         m=  36 lam=   288  n=  36 N= 2090.72  mean K=   243.66 max K=   245.07  max ratio=0.1103  L/(1+N)=0.138  K/(N log(2+N))=0.015
+grid in a field (Prop. 13)         m=  64 lam=   128  n=  64 N= 1028.77  mean K=   362.35 max K=   363.29  max ratio=0.2799  L/(1+N)=0.138  K/(N log(2+N))=0.051
+random in D_1                      m=  10 lam=     0  n=   9 N=   18.88  mean K=    30.24 max K=    30.55  max ratio=0.7367  L/(1+N)=0.501  K/(N log(2+N))=0.532
+random in D_1                      m=  20 lam=     0  n=  19 N=   40.15  mean K=    65.91 max K=    66.50  max ratio=0.6718  L/(1+N)=0.475  K/(N log(2+N))=0.443
+random in D_1                      m=  40 lam=     0  n=  39 N=   74.82  mean K=   143.74 max K=   145.47  max ratio=0.6593  L/(1+N)=0.399  K/(N log(2+N))=0.448
+random in D_1                      m=  80 lam=     0  n=  79 N=  155.92  mean K=   321.91 max K=   326.09  max ratio=0.6469  L/(1+N)=0.337  K/(N log(2+N))=0.413
+random in D_1, field 3m            m=  10 lam=    30  n=  10 N=  232.07  mean K=    46.02 max K=    48.40  max ratio=0.1876  L/(1+N)=0.131  K/(N log(2+N))=0.038
+random in D_1, field 3m            m=  20 lam=    60  n=  20 N=  461.64  mean K=   100.24 max K=   100.91  max ratio=0.1924  L/(1+N)=0.131  K/(N log(2+N))=0.036
+random in D_1, field 3m            m=  40 lam=   120  n=  40 N=  924.33  mean K=   228.16 max K=   232.24  max ratio=0.2161  L/(1+N)=0.129  K/(N log(2+N))=0.037
+random in D_1, field 3m            m=  80 lam=   240  n=  80 N= 1841.26  mean K=   493.45 max K=   495.61  max ratio=0.2258  L/(1+N)=0.136  K/(N log(2+N))=0.036
+z^m - a                            m=   4 lam=     0  n=   3 N=    8.31  mean K=     9.21 max K=     9.38  max ratio=0.6635  L/(1+N)=0.652  K/(N log(2+N))=0.484
+z^m - a                            m=   8 lam=     0  n=   7 N=   16.63  mean K=    21.95 max K=    21.97  max ratio=0.6654  L/(1+N)=0.534  K/(N log(2+N))=0.451
+z^m - a                            m=  16 lam=     0  n=  15 N=   33.27  mean K=    47.12 max K=    47.12  max ratio=0.6138  L/(1+N)=0.515  K/(N log(2+N))=0.398
+z^m - a                            m=  32 lam=     0  n=  31 N=   66.54  mean K=    97.39 max K=    97.39  max ratio=0.5536  L/(1+N)=0.513  K/(N log(2+N))=0.346
+z^m - a                            m=  64 lam=     0  n=  63 N=  133.08  mean K=   197.92 max K=   197.92  max ratio=0.4985  L/(1+N)=0.483  K/(N log(2+N))=0.303
+298 s

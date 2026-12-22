@@ -2974,7 +2974,18 @@ problems:
   paper: Bourgain–Rudnick, Ann. Henri Poincare 12 (2011)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature K_phi <= exp(C_M sqrt(E)), with C_M depending on the surface only through the Donnelly-Fefferman constants (effective, not computed), which answers the weaker question of Bourgain and Rudnick (any explicit bound); also K_phi <= 2 pi l(l-1) on the round sphere, explicit bounds on flat tori of any lattice and flat Klein bottles, and bounds of order sqrt(E) for separable eigenfunctions; the reduction on tori of revolution passed a hostile audit but was not reconstructed blind; the bound K_phi << E and any polynomial bound remain open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact
+    real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature
+    K_phi <= C_M E, for all three definitions of total curvature in the source; this is the stronger
+    form of the question, the order E is attained on the flat torus, and C_M depends only on the
+    surface and is not computed. For smooth metrics K_phi <= C_M (E + sqrt(E) L) with L the length of
+    the nodal set. In one disc of radius about E^(-1/2) with doubling exponent N the bound is C (1+N)
+    log(2+N); in this local bound the logarithm is necessary, already for harmonic functions. The two
+    definitions with polygons, the local bound for equations with a potential, the necessity of the
+    logarithm and the example on the torus passed the audit only. No human expert has checked the
+    proof. Earlier: explicit bounds on the round sphere (2 pi l(l-1)), flat tori and flat Klein
+    bottles, and order sqrt(E) for separable eigenfunctions. Open: C_M E for all smooth metrics,
+    explicit constants, lower bounds'
   slug: total-curvature-nodal-sets-real-analytic-surface
   pdf: problems/p257-total-curvature-nodal-sets-real-analytic-surface/problem.pdf
   solution: ''

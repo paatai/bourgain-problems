@@ -77,15 +77,15 @@ def grid(n):
     return z[np.abs(z) < 1]
 
 def fam_field():                     # grid of critical points in a strong field e^{lam z}
-    for n in (4, 9, 16, 25, 49, 100, 196):
+    for n in (4, 9, 16, 25):
         for mult in (1., 3., 8.):
-            if mult * n > 900: continue
+            if mult * n > 32: continue           # the level needs a relative precision e^{-2 lam}
             z = grid(n)
             for _ in range(3 if n < 60 else 1):
                 yield len(z), z, mult * n, 2 * math.pi * rng.random(), rdisc(1, .9)[0]
 
 FAM = dict(uniform=fam_uniform, geom=fam_geom, multi=fam_multi, tree=fam_tree, sing=fam_sing, lac=fam_lac, field=fam_field)
-QUAD = {"geom", "multi", "tree"}
+QUAD = {"geom", "multi", "field"}           # the others run in long double
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FAM)
