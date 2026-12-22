@@ -167,3 +167,10 @@ Working notes on A (not yet a proof):
 - 17:33-17:43 Step 24: second line-by-line reading of PCP-PARTIAL-3.md, no error found; first reduction for (Q).
 - 17:44 List of excluded candidates completed in PCP-NOTES.md.
 - All frozen files unchanged (hashes in NOTE.md).
+
+## 22 Dec 2026, 17:44-18:20 UTC
+
+- 17:44-17:49 Step 25 of `PCP-NOTES.md` (thinning lemma FF1, flat relations FF2-FF4).
+- 17:50-18:12 Steps 26-28: (GG) (Q) is probably false; (HH) i.i.d. samples of strongly null families are unconditional up to an l_1-error for n <= (log 1/eps)^B (sketch, not a claim); (JJ) two-level l_1-amalgam with missing middle points: at one point all null families are bad.
+- 18:12 message of the coordinator (labelled 18:30): audit of `PCP-PARTIAL-3.md` finished (VALID WITH MINOR FIXES). Orders: corrected version, verdict on Theorem 4* and part E, closing report before 20:00.
+- 18:13-18:20 read `AUDIT-PCP-3.md`, `audit-PCP-3/REMARKS.md`, `audit-PCP-3/READING.md`; compared with the extract of Bossard-Lopez and with the thesis of Soler Arias (statement of Teorema 2.4). Wrote `PCP-PARTIAL-3-v2.md` (frozen version 1 not changed). Verdict on Theorem 4* and part E: correct.

@@ -5,7 +5,7 @@ These are by-products. The report `../AUDIT-PCP-3.md` does not depend on them. N
 
 ## A. A question of López Pérez and Soler Arias on basic subsequences: the answer is no
 
-*Question* (Extracta Math. 26 (2011), 317-325, Remark 2, p. 324; also in the introduction of the thesis of Soler Arias, 2012): "In relation with this problem we consider interesting to know if every sequence {x_n} in a Banach space X such that 0 ∈ [weak closure of {x_n}] and 0 ∉ [norm closure of {x_n}] has a basic subsequence {y_n} such that 0 ∈ [weak closure of {y_n}]." ("This problem" is the PCP version of P003.)
+*Question* (Extracta Math. 26 (2011), 317-325, Remark 2, p. 324; also in the thesis of Soler Arias, Granada 2012, introduction and p. 53): "In relation with this problem we consider interesting to know if every sequence {x_n} in a Banach space X such that 0 ∈ [weak closure of {x_n}] and 0 ∉ [norm closure of {x_n}] has a basic subsequence {y_n} such that 0 ∈ [weak closure of {y_n}]." ("This problem" is the PCP version of P003.)
 
 *Example.* X = l_1 and {x_n} = {e_i - e_j : i < j}, in any order.
 
@@ -18,6 +18,9 @@ A basic sequence is linearly independent. So no basic subsequence has 0 in its w
 ## B. "Is it possible to construct a basic subtree?" Not in general
 
 *Question* (same place): if X fails the PCP, then there is a topologically weakly null tree in S_X without boundedly complete branches; "The question then is if it is possible to construct a basic subtree from this tree." "Topologically weakly null" means: for every node, 0 is in the weak closure of the set of its children.
+The thesis (p. 52) asks more precisely: does every seminormalized topologically weakly null tree have a *full* subtree that is basic (in some order) and still topologically weakly null? Definition 2.14 there: a subtree is full if each of its branches is a branch of the given tree. So the children of a node in a full subtree are children of this node in the given tree. The thesis says that a positive answer would solve the PCP version of P003.
+
+*Simple example.* In l_1 let the children of every node be the vectors e_i - e_j, i < j. By A this tree has no such full subtree. But its sums along branches are not bounded. The next example has bounded sums, as the trees that come from the failure of the PCP.
 
 *Example.* X = L_1[0,1] ⊕_1 l_1, which is isometric to a subspace of L_1. Let r_1, r_2, ... be the Rademacher functions. Let y_∅ = (1,0). Suppose that y_A = (f_A,s_A) is given for a node A of level n, with f_A >= 0, ∫f_A = 1, and f_A depends only on r_1,...,r_N. Put p_i = (f_A r_i/2, 2^{-n}e_i) for i > N. The children of A belong to the pairs i < j with i > N: x_{A,(i,j)} = p_i - p_j and y_{A,(i,j)} = y_A + p_i - p_j.
 
@@ -25,8 +28,8 @@ A basic sequence is linearly independent. So no basic subsequence has 0 in its w
 - ||p_i - p_j|| = 1/2 + 2^{1-n}. So the tree (x_A) is seminormalized, and all its partial sums along branches are bounded. So no branch is boundedly complete.
 - 2^{-n} Σ|a_i| <= ||Σ a_i p_i|| <= (1/2 + 2^{-n}) Σ|a_i|. So (p_i) is equivalent to the basis of l_1. By A, 0 is in the weak closure of the children of every node, but not in the weak closure of any linearly independent set of children of one node.
 
-So no subtree is both topologically weakly null and a basic sequence (in any order). ∎
-The space X has a Schauder basis, so this is no counterexample to the PCP problem. It shows only that one must change the vectors or add new ones, as Lemma H does. Passing to a subtree is not enough.
+So no full subtree is both topologically weakly null and a basic sequence (in any order). ∎
+The space X has a Schauder basis, so this is no counterexample to the PCP problem. It shows only that one must change the vectors or add new ones, as Lemma H does. Passing to a full subtree is not enough. (Subtrees that skip levels are not treated here.)
 
 ## C. The PCP is characterized by the game of López Pérez and Soler Arias
 

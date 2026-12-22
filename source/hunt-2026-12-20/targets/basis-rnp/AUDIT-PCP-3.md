@@ -6,7 +6,7 @@ STATE: final.
 
 ## 0. Short result
 
-**Verdict: VALID WITH MINOR FIXES.** I read all proofs twice line by line and found no gap. The fixes are about credits and wording. No formula changes.
+**Verdict: VALID WITH MINOR FIXES.** I read all proofs several times line by line, the last time after this report was written. I found no gap. The fixes are about credits and wording. No formula changes.
 
 The three most serious issues:
 
@@ -124,7 +124,7 @@ The text contains no computations. I wrote my own exact tests: `audit-PCP-3/chec
 
 ### 6.1 Corollary 5 is known
 
-G. López Pérez and J. A. Soler Arias, Israel J. Math. 191 (2012), 347–361, **Theorem 2.4**. I know the paper only from the abstract and the review Zbl 1258.46006. The full proof is in the thesis of Soler Arias (Granada 2012, hdl 10481/21726), Teorema 2.4, which I read. Statement (translated):
+G. López Pérez and J. A. Soler Arias, Israel J. Math. 191 (2012), 347–361, **Theorem 2.4**. I know the paper only from the abstract and the review Zbl 1258.46006 (saved in `audit-B/refs/zbmath_reviews_basis.txt`). The review states the theorem, with the number 2.4 and with the basic sequence. The full proof is in the thesis of Soler Arias (Granada 2012, hdl 10481/21726), Teorema 2.4, which I read. Statement (translated):
 
 > Let C be a nonempty closed bounded subset of a Banach space X that contains no sequence equivalent to the usual basis of ℓ_1. Then C fails the PCP if and only if there is a seminormalized weakly null tree (x_A), A∈ℕ^{<ω}, in X such that all sums Σ_{B≤A} x_B are in C. Moreover, the tree can be chosen to be a seminormalized basic sequence for some rearrangement.
 
@@ -136,8 +136,9 @@ For spaces without ℓ_1 this is Theorem IV.6 of Ghoussoub and Maurey (J. Funct.
 
 Let y∈A and let U be a weak neighbourhood of y with weak interior U_0. The set A' = {x∈A∩U_0 : ‖x−y‖ > δ/2} is δ-bad (as in the text). If A' contained no ℓ_1-sequence, then X would have a subspace with a basis that fails the PCP. So X would not be a counterexample.
 
-### 6.3 Other works that must be mentioned
+### 6.3 Other works
 
+- **J. Bourgain**, *Dentability and finite-dimensional decompositions*, Studia Math. 67 (1980), 135–148 (source of the problem; I read a scan). It constructs subspaces with a finite-dimensional decomposition: all new vectors of a step lie in one finite-codimensional subspace, without an order inside the step. It has no game, no k-null families, no bound for the dimension of a step and no ℓ_1-sequences. It contains none of the results of the text.
 - **R. Deville, É. Matheron**, *Infinite games, Banach space geometry and the eikonal equation*, Proc. London Math. Soc. 95 (2007), 49–68, Theorem 3.9: X has the PCP iff, in a bounded set with nonempty interior, the player who chooses finite-codimensional affine subspaces has a winning strategy against the player who chooses points (the first of them wins if the points form a Cauchy sequence). This is the closest earlier use of games for the PCP. The game 𝔾_C is different: it has the target "k-null family", announced dimensions and no points.
 - **E. Odell, T. Schlumprecht**, *Trees and branches in Banach spaces*, Trans. Amer. Math. Soc. 354 (2002), 4085–4108, and **E. Odell, T. Schlumprecht, A. Zsák**, *A new infinite game in Banach spaces with applications* (arXiv:0706.0651, 2007): games with moves in cof(X); in the second one integers are announced, too, but by the player who chooses the subspaces.
 - **S. Dutta, V. P. Fonf**, Israel J. Math. 167 (2008), 27–48, and **López Pérez, Soler Arias**, Extracta Math. 26 (2011), 317–325, and Proc. Amer. Math. Soc. 140 (2012), 4243–4245: characterizations of the PCP by trees.
@@ -157,7 +158,7 @@ This is mine (AI) and **not audited**.
 
 *Proof.* For y∈A let S_0(y) = {x∈A : ‖x−y‖ > δ/2}, and let A_0 be the set of the y∈A that are not the weak limit of a sequence in S_0(y).
 
-*Step 1: A_0 is weakly dense in A.* Suppose that A' = A∩U is not empty and A_0∩U = ∅ for a weakly open U. Then every y∈A' is the weak limit of a sequence in A'∩S_0(y). Construct nodes t one after the other, with points y_t∈A' and x_t∈X, x_root = y_root ≠ 0, so that every node t gets children (t,1), (t,2), …. In step n take the new child (t,j) as follows. The vectors constructed so far span a finite-dimensional space; take finitely many functionals φ∈B_{X*} that norm it up to the factor 1+2^{−n}. Take a late term z of the sequence that belongs to y_t, such that z−y_t = v+r with φ(v) = 0 for these φ and ‖r‖ < 2^{−n−6}min(δ,1). Let y_{(t,j)} = z, x_{(t,j)} = x_t+v. The vectors v, together with x_root ≠ 0, form a basic sequence. For fixed t we have v → 0 weakly when j → ∞ (choose the terms later and later), and ‖v‖ ≥ δ/4. By (F4) the closed span of the vectors v and x_root fails the PCP. So X is not a counterexample.
+*Step 1: A_0 is weakly dense in A.* Suppose that A' = A∩U is not empty and A_0∩U = ∅ for a weakly open U. Then every y∈A' is the weak limit of a sequence in A'∩S_0(y). Construct nodes t one after the other, with points y_t∈A' and x_t∈X, x_root = y_root ≠ 0, so that every node t gets children (t,1), (t,2), …. In step n take the new child (t,j) as follows. The vectors constructed so far span a finite-dimensional space; take finitely many functionals φ∈B_{X*} that norm it up to the factor 1+2^{−n}. Take a late term z of the sequence that belongs to y_t, such that z−y_t = v+r with φ(v) = 0 for these φ and ‖r‖ < 2^{−n−6}min(δ,1). Let y_{(t,j)} = z, x_{(t,j)} = x_t+v. The vectors v, together with x_root ≠ 0, form a basic sequence. For fixed t we have v → 0 weakly when j → ∞ (choose the terms later and later), and ‖v‖ ≥ δ/4. The errors r add up to less than min(δ,1)/64 along every branch, so ‖x_t−y_t‖ < 1/64 and the set {x_t} is bounded. By (F4), used for {x_t} and δ/4, the closed span of the vectors v and x_root fails the PCP. So X is not a counterexample.
 
 *Step 2.* Let y∈A_0. Suppose that no c exists. Then for every n there is a weak neighbourhood U_n of y such that no sequence in S_0(y)∩U_n satisfies the estimate with c = 1/n. We may assume U_1 ⊃ U_2 ⊃ …. By (F3) and (F1) there are finite n-null sets W_n ⊂ {w∈D_A(y) : y+w∈U_n}. Let D = ⋃W_n. Then 0 is in the weak closure of D.
 D contains no ℓ_1-sequence: let (d_l) in D satisfy ‖Σa_ld_l‖ ≥ cΣ|a_l|, and let n ≥ 1/c. The d_l are different from each other, and W_1∪…∪W_{n−1} is finite. So for large l we have y+d_l∈S_0(y)∩U_n, and these points contradict the choice of U_n.
@@ -221,10 +222,15 @@ Old: "If B is a bounded set, δ' > 0," New: "If B is a nonempty bounded set, δ'
 
 **O6. End of Theorem 6.** Possible addition (mine, not audited, proof in `REMARKS.md`, part E): "For separable X that fails the PCP the following are equivalent: X has a subspace with a Schauder basis that fails the PCP; the ordinal index σ of Bossard and López is unbounded in ω_1 on the subspaces of X with a Schauder basis."
 
+**O7. Section 7, Remark 1, last part.** The reference "Bourgain (1980)" is not clear, because the source of the problem is also from 1980.
+Old: "The boundedness argument is in the style of Bourgain (1980)."
+New (if this paper is meant): "The boundedness argument is in the style of Bourgain, On separable Banach spaces, universal for all separable reflexive spaces, Proc. Amer. Math. Soc. 79 (1980), 241-246."
+
 ## 10. What I could not check
 
 - Ghoussoub–Maurey 1985 and 1988, Bourgain's notes of 1979, Bourgain–Rosenthal 1980 (*Geometrical implications*) and the memoir of Ghoussoub, Godefroy, Maurey and Schachermayer (Mem. Amer. Math. Soc. 378) are not accessible from here. I know their results from quotations in Rosenthal (1988), Girardi–Johnson (1995), López–Mena (1997), Bossard–López (1998) and the thesis of 2012. So it is possible that Ghoussoub and Maurey already state the version for sets.
 - The paper of López Pérez and Soler Arias (2012) itself: only abstract and review. The statement and proof are from the thesis.
+- Bourgain's other paper of 1980 (Proc. Amer. Math. Soc. 79, 241–246), which the author probably means in Remark 1 ("in the style of Bourgain (1980)"): not read, see O7.
 - Gale–Stewart 1953, Elton 1983, Pajor 1985, Theorem 4.12 of Ledoux–Talagrand, Dor 1975 and Section 31 of Kechris: textbook facts, not reread in the original. The statement of Elton–Pajor was compared with two later sources.
 
 ## 11. Independence
@@ -232,18 +238,19 @@ Old: "If B is a bounded set, δ' > 0," New: "If B is a nonempty bounded set, δ'
 - I audited `PCP-PARTIAL-2.md` before (Lemma H, Theorems Q and Q'). Its sha256 is still `950f9df6…`. I used Lemma H and the remark after it as proved there.
 - I found the direct proof of Corollary 5 (Step 1 above) before I read the thesis. Then I saw that it is the known proof.
 - I did not read the notes of the writer (`PCP-NOTES.md`, `PAPER-NOTES.md`, `SHEET-TEXT.md`) before this verdict. I read only the present sheet P003 and lines 100–146 and 640–650, 815–830 of the paper P003, for the recommendation in Section 8.
+- While I wrote this report, two files appeared that are not mine: `PCP-PARTIAL-3-v2.md` (18:15 UTC) and `audit-PCP-3/READING.md` (18:02 UTC). I saw only their names. I did not open them before this verdict. The verdict is about the version `104e32df…`.
 - I did not change the audited file.
 
 ## 12. Verdict
 
-**VALID WITH MINOR FIXES** (R1, R2, R3 required; O1–O6 optional). The PCP version of P003 stays open.
+**VALID WITH MINOR FIXES** (R1, R2, R3 required; O1–O7 optional). The PCP version of P003 stays open.
 
 ## Appendix. By-products of this audit (not audited)
 
-Proofs in `audit-PCP-3/REMARKS.md`. They are not needed for the verdict. Parts A–C answer questions that López Pérez and Soler Arias asked in Extracta Math. 26 (2011), Remarks 1 and 2, in connection with the PCP version of P003.
+Proofs in `audit-PCP-3/REMARKS.md`. They are not needed for the verdict. Parts A–C answer questions that López Pérez and Soler Arias asked in connection with the PCP version of P003 (Extracta Math. 26 (2011), Remarks 1 and 2; thesis of Soler Arias, p. 52–53).
 
 - **A.** "Does every sequence with 0 in its weak closure, but not in its norm closure, have a basic subsequence with 0 in its weak closure?" No: {e_i−e_j : i<j} in ℓ_1.
-- **B.** "Can one construct a basic subtree?" Not in general: there is a topologically weakly null tree in L_1 ⊕_1 ℓ_1 with bounded sums for which no such subtree is a basic sequence. So it is not enough to pass to a subtree; one must change the vectors, as Lemma H does.
+- **B.** "Does every seminormalized topologically weakly null tree have a full subtree that is basic and still topologically weakly null?" (Full: every branch of the subtree is a branch of the tree.) No. There is an example in ℓ_1, and one with bounded sums along the branches in L_1 ⊕_1 ℓ_1. So it is not enough to pass to a full subtree; one must change the vectors, as Lemma H does.
 - **C.** The PCP of an arbitrary Banach space is characterized by their game: player I can force a boundedly complete basic sequence iff X has the PCP. (Method of Deville and Matheron.)
 - **D.** The hypothesis of Proposition 8 is not empty (graphs of large girth and chromatic number), and c_k ≤ 1/k.
 - **E.** Equivalence of the PCP question for a separable X with a statement on the index of Bossard and López.
