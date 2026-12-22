@@ -2650,10 +2650,11 @@ problems:
     p >= 1, every real lambda and almost every V there are arbitrarily small solutions that are almost
     periodic in time with infinitely many rationally independent frequencies and localized in space,
     uniformly in time, and no arithmetic information on the eigenvalues is needed (only localization
-    for small abs(eps)); also a Diophantine bound for all finite sets of eigenvalues in the localized
-    regime, and from it almost-periodic solutions for fixed V with the amplitudes as parameters (this
-    bound was audited, not reconstructed); tori of full dimension (Bourgain 2006), larger hopping and
-    typical data stay open'
+    for small abs(eps)); the excited sites can have a lower density of at least 1 - C abs(eps)^(1/8)
+    (audited twice, two independent reconstructions); also a Diophantine bound for all finite sets of
+    eigenvalues in the localized regime (audited, not reconstructed), and from it almost-periodic
+    solutions for fixed V with the amplitudes as parameters, for d = 1 and every eps != 0, too; not
+    answered: tori of full dimension (Bourgain 2006), larger hopping for d >= 2, typical data'
   slug: almost-periodic-solutions-nonlinear-random-schro
   pdf: problems/p218-almost-periodic-solutions-nonlinear-random-schro/problem.pdf
   solution: ''
