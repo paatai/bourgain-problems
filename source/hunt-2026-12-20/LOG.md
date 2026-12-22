@@ -713,3 +713,11 @@
   (valid with minor fixes, no gap); the stronger theorems replace the audited weaker ones when the writer is done.
   P217: the writer prepares the changes that the audit of Theorems A and B asks for; the referee of the whole paper
   still reads.
+- 2026-12-22 03:28 PT: P301 recorded as a half disk (gates_i.py, 8b587d3) after the auditor confirmed all repairs.
+  Papers final and committed: P302 (11 pages) and P284 on Anderson and Poisson models (13 pages); both read completely
+  by the coordinator, no objection. P412 paper (16 pages) read completely by the coordinator, no objection; the
+  referee still works. New constructor for P318 (nodal domains of the random wave, upper bounds from calibrations of
+  the geodesic curvature; the idea and first numerics are the coordinator's). New partial claim on P032 (operators
+  from the space U of uniformly convergent Taylor series into cotype 2 spaces; the question on the Grothendieck
+  property stays open): read by the coordinator, audit bc-0ff3b166 (18:00) and blind bc-95fcc046 (21:30) started. The
+  independent attempt at P257 (bc-e57598cd) had ended with an error at 08:18 UTC; it is left as it is.

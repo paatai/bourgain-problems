@@ -59,23 +59,26 @@ scout (bc-9b5a5122): its search over P350 and the remaining dynamics and decoupl
 it had finished and what passed an audit (P408, remark only) may be used; (2) the blind reconstruction of P217's general theorem
 (bc-2fa9219a): there will be no blind of the general theorem; the earlier blinds of A and B-conditional are not extended to it.
 
+Added 22 Dec 11:20 UTC: the independent second attempt at the linear bound of P257 (E log E; bc-e57598cd) ended with an ERROR at about 08:18 UTC
+after 11 messages; the reason is not visible. It is treated like a stop: not relaunched, nobody continues it. The blind reconstruction of the full
+bound (bc-2b651b8e) is a different worker, was started later and is not affected. The final report lists it.
+
 How results are recorded since 09:20 UTC: as soon as both gates are passed, with /home/ubuntu/work/coord/gates.py (project_status.yaml,
 recorded_results.yaml, OUR in scripts/target_pages.py), coord/sheetlib.py (sheet, problems.yaml, pdflatex) and coord/status_note.py; then
-scripts/render_readme.py. Examples: coord/gates_a.py to gates_l.py (safe to run again). Yellow changes only at assembly
-(coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 39 partial.
+scripts/render_readme.py. Examples: coord/gates_a.py to gates_m.py (safe to run again). Yellow changes only at assembly
+(coord/assembly_yellow.py). README now: 259 sheets, 168 solved; project_status: 36 solved, 40 partial.
 
-### Results (updated 22 Dec 11:10 UTC)
+### Results (updated 22 Dec 11:35 UTC)
 GREEN, recorded: P014 (paper p014, 10 pages, final and committed 04e5a36; complete Lean proof in targets/dpp-duals/lean, a7329d7; my own rebuild
   with leanchecker and nanoda ended with EXIT 0 at 10:44 UTC, /home/ubuntu/work/lean-p014-check), P022, P026, P210 (credit line: integer s Dai et al.; the auditor advises against a
   plain "solved by this project"), P371 (credit Eriksson and Pisier; yellow is the alternative to name), P334 (x -> Kx, all non-constant
   trigonometric polynomials; model (1.2) has counterexamples; paper p334, 17 pages, read by the coordinator), P306 (round spheres, literal reading; paper p306, 13 pages,
   with stronger theorems that the auditor still reads: P306/AUDIT-PAPER.md).
-HALF, recorded: P302, P049, P412, P413, P284 (two results), P069 (two results), P291 (label "passed hostile audit", no blind).
+HALF, recorded: P301 (11:22 UTC, gates_i.py, 8b587d3), P302, P049, P412, P413, P284 (two results), P069 (two results), P291 (label "passed hostile audit", no blind).
   P411 recorded without a disk. P003 (Theorem A: no finite cotype; audit and blind of 11:00 UTC; gates_k.py p003a). Theorem B of the same file
   (spaces that fail the CPCP; read by the coordinator, no gap) has its own gates: audit bc-414f103e (basis-rnp/AUDIT-B.md, 17:30), blind bc-e1fe9dc3
   (21:30; save as basis-rnp/BLIND-B.md); when both pass: gates_k.py p003b, still a half disk.
-GATES PASSED, NOT RECORDED YET: P301 (bounded potentials in W^{s,1}; audit and blind passed; proof text repaired 10:43 UTC, the auditor
-  bc-d8bf68b0 checks the repairs, section 'Check of the repairs' in P301/AUDIT.md; then run coord/gates_i.py, half); P257 with E^{3/2} (both gates;
+GATES PASSED, NOT RECORDED YET: P257 with E^{3/2} (both gates;
   waits for the full bound K <= C E: if that passes, GREEN, else half); P185 (DONE 11:05 UTC: blind passed; sheet has the remark and
   the corrected evidence list, Krueger arXiv:1206.1362 is no longer evidence; recorded without a disk, status OPEN); P408 (remark after "What remains" on the sheet, 10:45 UTC; no disk, nothing more to do).
 P217 (Long-Lubotzky-Reid): audits: C done (VALID WITH MINOR FIXES), A/B running (bc-098b8315, AUDIT-AB.md, 16:30), whole paper by a fresh
@@ -95,6 +98,7 @@ P010: red, text only. P028: our Theorem K closes a route, disk unchanged. P293, 
 | P128 (uniqueness sets) | scout-analysis/p128-uniqueness-sets/ | bc-03334141 (17:00) | bc-d0bf85e0 (21:30) |
 | P003 A (basis and RNP) | basis-rnp/ | DONE, valid | DONE, reconstructed; recorded |
 | P003 B (failure of the CPCP) | basis-rnp/ | bc-414f103e (AUDIT-B.md, 17:30) | bc-e1fe9dc3 (21:30) |
+| P032 (operators from U with a spread Pietsch measure; question itself open) | u-dual-gt/ | bc-0ff3b166 (AUDIT.md, 18:00) | bc-95fcc046 (21:30) |
 | P218 (eigenvalues of random operators) | scout-dispersive/P218/ | bc-1a622f39 (17:00) | bc-66dfa9b4 (21:30) |
 | P046 (tridisc) | tridisc-multipliers/ | DONE: valid, but no answer to (a), (b) | DONE, reconstructed; recorded as a REMARK without a disk (gates_l.py, 11:20 UTC) |
 | P185 (skew shift) | scout-schroedinger/P185-skewshift-lyapunov/ | done | done; recorded without a disk |
@@ -102,14 +106,15 @@ Save finished cloud blinds with `python3 /home/ubuntu/work/coord/save_blinds.py 
 workers: `python3 /home/ubuntu/work/coord/sent.py RUNDIR HH:MM MAXCHARS [ids]`; RUNDIR comes from the cursor-cloud tool batch-fetch-details.
 
 ### Papers and referees
-P014 (final); P334 bc-57d933c0 (final, 13:00; then model (1.2) until 18:30); P306 bc-4c17a8f8 (report P306/AUDIT-PAPER.md: valid with minor fixes, the stronger
-theorems stay; the writer makes the final version, 12:45, and proposes the new sheet text); P412 bc-2752e8b6, 16 pages (referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md, 15:30); P302 bc-46bc7427, 10 pages
-(referee's report applied by the writer since 11:06, final 12:30); P284 bc-0d8956dc: random potentials, 13 pages (report AUDIT-PAPER.md, 8 fixes,
-applied by the writer since 11:06, final 13:00) and a second paper on almost every sampling function, 11 pages, with a new combination of the two
-proofs (checked by bc-84aa6dd5, AUDIT-PAPER-2.md, 14:30); P217 bc-97e14527 (AUDIT-AB.md done: both theorems valid, required fixes in its Section 6.2;
-referee of the whole paper bc-6b6ea4f0, 17:30); P110 (final). New papers: P027 bc-ac320e5b (14:30); P141 bc-d3fbfe4e and P257 bc-4deca9f5 (first version
-15:30, final 18:30); P003 bc-9d9157ef (first version 17:30, final 19:00).
-When a paper is final: title and page count on the sheets (P302, P412 line 105, P413 line 90 say "No paper was written"), commit it.
+P014, P110, P302 (11 pages, bca74af) and P284 on random potentials (13 pages, c8df1c4) are final and committed. P334 bc-57d933c0 (read by the
+coordinator; final 13:00; then model (1.2) until 18:30). P306 bc-4c17a8f8 (referee: valid with minor fixes; the writer makes the final version, 12:45, and
+proposes the new sheet text). P412 bc-2752e8b6 (16 pages, read completely by the coordinator, no objection; referee bc-c8f34a73, P412-fiks/AUDIT-PAPER.md,
+15:30; then AI sentence in the abstract and Provenance). P284, second paper on almost every sampling function bc-0d8956dc (11 pages, read by the coordinator;
+AUDIT-PAPER-2.md by bc-84aa6dd5, 14:30; then the bold GATE mark goes). P217 bc-97e14527 (AUDIT-AB.md done: both theorems valid, required fixes in
+its Section 6.2; next version in llr-tau/next/, 14:00; referee of the whole paper bc-6b6ea4f0, 17:30). New papers: P027 bc-ac320e5b (14:30); P141
+bc-d3fbfe4e and P257 bc-4deca9f5 (first version 15:30, final 18:30); P003 bc-9d9157ef (first version 17:30, final 19:00).
+When a paper is final: title and page count on the sheets (coord/gates_m.py, done for P302; P412 line 105, P413 line 90 say "No paper was written"),
+commit it.
 
 ### Constructors still running (stop 20:00 UTC; last new claims 18:30 UTC)
 P206 bc-0fbaaef0 and independently bc-be96cef3; P303 bc-853bf223; P257 bc-4deca9f5 (Sections 10 to 12); P047 bc-c3c86e7b (bidisc-cotype);
@@ -118,7 +123,9 @@ fixes, then P089), Schroedinger bc-6629abf8 (P185, P284 fixes, then P192, P311),
 bc-346fe84e. P027: constructor bc-ac320e5b writes the paper papers/p027-disc-algebra-operators-into-b-l2 (since 10:46, due 14:30); the coordinator
 read the proof line by line and found no gap. New since 10:58 UTC (claims until 18:30, stop 19:30): P191 bc-d872b007 (targets/nekhoroshev-all-data/:
 instability of some small analytic data for NLS on the circle, so "most" cannot be replaced by "all") and P168 bc-99c63902
-(targets/riesz-bounded-decomposition/: geometric criterion for the weak form, Besov scale, weak versus strong form).
+(targets/riesz-bounded-decomposition/: geometric criterion for the weak form, Besov scale, weak versus strong form). P318 bc-bf002b73 (since 11:20,
+targets/random-wave-count/: upper bounds for the number of nodal domains of the random wave from calibrations of the geodesic curvature; the
+coordinator's numerics are in coord/p318/; first version 15:00, claims until 18:30).
 Sheet helper A (bc-ecd440fa): 24 sheets done (754571b); second task since 10:39: internal numbers and file names on about 75 sheets, due 16:00. Do NOT commit or use: targets/sector-remainder/, sphere-parallels/audit/,
 sign-converse/audit-eriksson/, short-deductions/audit/d2_check.py, the audit folder of the P293 text.
 
