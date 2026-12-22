@@ -230,9 +230,11 @@ Commit rule: only /home/ubuntu/work/commit.sh, never plain `git commit` and neve
 - P003, PCP version: partial result basis-rnp/PCP-PARTIAL.md in audit (bc-414f103e, 16:30); if valid, a short last section of the paper, prepared outside papers/ (bc-8e64abef, 18:30).
 - P047: comparison of the paper with the audited text by bc-5d40ea46 (16:30). P168: the same by bc-ca8eea7f (16:15).
 
-### Interim report 15:50 UTC (22 Dec)
+### Interim report 15:48 UTC (22 Dec)
 - Recorded and committed since 15:30: P218 blind of Theorem A (c016d1a; both gates of Theorem A are passed, the record is made about 18:00 after the referee's report on the paper),
   P168 last corrections (b0a66ce), P311 and P263 half disks (bf66740).
+- P218 RECORDED GREEN for small hopping at 15:48 UTC (6832c41; script coord/gates_p218.py). AUDIT6.md (d = 1, every eps != 0) is final: valid, conditional on the bound (P4). Credit to correct in
+  all P218 papers: the published version of Liu and Wang (CMP 405, 2024) has Theorem 7.1 in every dimension; ordered from the three writers.
 - New claims, checks ordered: P128 Part 2 (p128-s3/PART2.md, sha 64b11ec3...; Theorem C: E in S_3 iff |E| = 0 and inf D_E > 0; read completely by the coordinator, no error found): audit
   bc-03334141 (AUDIT-PART2.md, 17:45 / 19:15), blinds bc-78c9244a (one-line hint) and bc-6b0cfa25 (no hint), 21:15. P185 (P185-skewshift-lyapunov/CONSTRUCTOR-2-edges.md, bc-6629abf8: positive
   exponent for all energies |E| >= 2 + omega, almost every frequency, arbitrarily small couplings): audit bc-ce29b9c8 (AUDIT-2-edges.md, 17:45 / 19:00), blind bc-6e5518ed (one-line hint, 21:15).
