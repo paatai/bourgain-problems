@@ -774,3 +774,7 @@
   nonlinear random Schroedinger equation at fixed small hopping (for almost every potential, amplitudes as parameters)
   arrived; two audits and two blind reconstructions started. P263: a theorem on the density of states at all scales
   above exp(-lambda^(-1/12)) arrived; it was read by the coordinator (no gap), audit and blind reconstruction started.
+- 2026-12-22 07:35 PT: P218, Theorem A (almost-periodic solutions of the random NLS for small hopping): the blind
+  without hint has RECONSTRUCTED (a)-(d) for all p >= 1 (BLIND6-B.md, 7 parts, 15:28 UTC). Read completely by the
+  coordinator, no gap found. With the two hostile audits (AUDIT5.md, AUDIT5B.md) both gates are passed. Theorem B
+  (finitely many frequencies) stays audit only. Record as green after the referee report on the paper.

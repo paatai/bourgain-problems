@@ -9,6 +9,8 @@ AI-generated audit, unrefereed, 22 December 2026.
   `328102ed9daf73ca8a10c7298c9a60a0cd59e4e4c06800f934b6f9df334deeb5`, 13:20 UTC); see Section 12. Copies are in `audit/`. Section 10 compares the versions.
 - **Audited file 2, the paper:** `papers/p168-bounded-riesz-decompositions.tex` (913 lines, SHA-256
   `37168841f4aa14d62ed64995d535a3be9e979bb17968e13cf83add762c2c7a3e`, 14:04 UTC); see Section 13. Copy: `audit/p168_paper_v1.tex`.
+  The **final version** (915 lines, SHA-256 `76733c347af25a70a1e0bdf8c0591f4dda0039401b1e591fe5f0e53a2883433a`, 15:14 UTC) is this file plus R1-R7;
+  see Section 15, which also has two corrections for the sheet. Copy: `audit/p168_paper_final.tex`.
 - **Section 14** says which statements passed both gates and which only this audit.
 - **Question:** `problems/p168-which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x/problem.tex`.
 - **My files:** scripts and outputs in `audit/`. Downloads are in `audit/refs/`, which git ignores.
@@ -43,7 +45,8 @@ Q_α and for the main estimate of Theorem F I have separate arguments (Section 4
 | Theorem G (version 4b) | **VALID** | Not found |
 | CONSTRUCTOR.md as a whole, versions 3 to 4b | **VALID WITH MINOR FIXES** | The 14 fixes (Section 7) concern novelty, credit and wording. No proof changes |
 | CONSTRUCTOR.md, **version 5** | **VALID** | All 14 fixes are entered (Section 12). No fix is open |
-| **The paper** (Section 13) | **VALID WITH MINOR FIXES** | All proofs are VALID. The 7 changes R1-R7 concern credit and wording |
+| The paper of 14:04 UTC (Section 13) | **VALID WITH MINOR FIXES** | All proofs are VALID. The 7 changes R1-R7 concern credit and wording |
+| **The paper, final version** of 15:14 UTC (Section 15) | **VALID** | R1-R7 are entered, nothing else changed. No fix is open |
 
 **The three most serious issues** (in versions 3 to 4b; all three are corrected in version 5)
 
@@ -865,7 +868,7 @@ Spector-Stockdale-Stolyarov, Lemma 1.14; Zhang, Theorem 1.1 and Section 2; Arsé
 
 - The label of the paper is fair. It says "We do not characterize these spaces in general" in the abstract, and Section 1.6 says what is open. The author line, the AI sentence in the abstract and the Provenance have the form of the other papers of this project.
 - The accepted public sentence of Section 9 stays unchanged. The paper proves all of it.
-- `SHEET-TEXT.md` (SHA-256 `c82c87bb...`) and `NOTE.md` (`77215395...`): I read both. They agree with this audit and with the list of forbidden sentences. **Two corrections** in SHEET-TEXT.md, part (d), because the two lines there do not name all statements that passed the audit only:
+- `SHEET-TEXT.md` (SHA-256 `c82c87bb...`) and `NOTE.md` (`77215395...`): I read both. They agree with this audit and with the list of forbidden sentences, except for two lines in (a) and (b) that I found only later (Section 15, S1 and S2). **Two corrections** in SHEET-TEXT.md, part (d), because the two lines there do not name all statements that passed the audit only:
   1. `project_status.yaml`. Old: `(the F scale and the torus passed the audit only)`. New: `(the F scale, the torus, and the missing strong form of B^{1/p}_{p,1} for p > d passed the audit only)`.
   2. `our_progress`. Old: `The F scale, the rearrangement-invariant spaces and the torus passed the audit only.` New: `The F scale, the rearrangement-invariant spaces, the torus, and the missing strong property of B^{1/p}_{p,1} for p > d passed the audit only.`
 - With R1-R7 the paper has 22 pages. Then "21 pages" in SHEET-TEXT.md (Section 0, item 3, and part (a)) must be changed too.
@@ -895,3 +898,84 @@ Spector-Stockdale-Stolyarov, Lemma 1.14; Zhang, Theorem 1.1 and Section 2; Arsé
 | Not in the paper, only in CONSTRUCTOR.md: Theorems A, A′, E, G, the examples of Section 3, and Theorem B for q < 1 | Theorem A is known in substance |
 
 So the accepted public sentence (Section 9) contains two parts that passed only the audit: everything on F^s_{p,q} (with F^1_{1,q}), and that B^{1/p}_{p,1} has no strong property for p > d. "AI-generated and AI-audited" in that sentence is right for all parts. "Blind reconstruction" may be said only for the first table.
+
+## 15. Final comparison (22 December 2026, 15:20-15:45 UTC)
+
+**The final paper is VALID. No fix is open.** The sheet and SHEET-TEXT.md need two small corrections in the text about sources (S1, S2). No theorem, no label and no public sentence changes.
+
+| File | SHA-256 | Result |
+|---|---|---|
+| `papers/p168-bounded-riesz-decompositions.tex` | `76733c34...` | Byte for byte equal to `audit/p168_paper_v1.tex` plus R1-R7 of 13.3. Nothing else differs |
+| `papers/p168-bounded-riesz-decompositions.pdf` | `cb44da65...` | Built from this .tex: my own build has the same 476669 bytes, except for the two dates and the file ID. 22 pages, no warning |
+| `SHEET-TEXT.md` | `cec714c0...` | Both corrections of 13.7 are entered, with "and for p = 1" added. This agrees with Section 14. "22 pages" in (a) and Section 0, items 2 and 3, are right. Open: S1, S2 |
+| `problems/p168-*/problem.tex` | `ec4fe066...` | "Evidence", "What remains" and "Our progress" are word for word the parts (b), (c), (a) of SHEET-TEXT.md. `problem.pdf` has the same text |
+| `project_status.yaml`, `problems.yaml`, `recorded_results.yaml`, `README.md`, `scripts/target_pages.py` | | The texts for P168 are those of part (d) |
+
+Script: `audit/final_compare.py`, output `audit/final_compare.out` (first four rows). I also read R1-R7 once more in their places in the PDF.
+
+**Hostile reading of the three sections of the sheet.** I compared each sentence with the paper, with Section 14 and with the sources.
+
+- "Our progress": the definitions, Theorems 1-3, the example Q_α, the list of new results, the open questions and the last paragraph on the gates are right. One credit is incomplete (S2).
+- "What remains": right.
+- "Evidence": right, except for the first words of item 5 (S1).
+
+I missed S1 and S2 when I read SHEET-TEXT.md at 14:50 UTC (13.7).
+
+**S1. Required. A wrong description of a source.** Sheet l. 84, SHEET-TEXT.md l. 59. Theorems 2.2 and 2.5 of Cohen-DeVore-Tadmor are not proved by a construction. They are in their Section 2, "Theory". The proof is
+duality and a test on sets of finite perimeter, (2.2) there, with the isoperimetric inequality and with the boxing inequality. The constructions in their Sections 3 and 4 are for other data, for example L^d; Section 4.4 takes the existence as a hypothesis. Old:
+
+```text
+\item Weak form, constructive proofs: A. Cohen, R. DeVore, E. Tadmor, in:
+```
+
+New:
+
+```text
+\item Weak form for larger spaces, by duality and a test on sets of finite perimeter: A. Cohen, R. DeVore, E. Tadmor, in:
+```
+
+**S2. Required. Credit.** Sheet l. 118, SHEET-TEXT.md l. 41. The weak form for Ẇ^1L^{d,∞}, and so for all Ẇ^1E in BMO, was known before 2024 in a dual form (Van Schaftingen 2010, and his survey, the text after Open Problem 3.2). Item 4 of "Evidence" and the
+paper (1.4) say so. Old:
+
+```text
+and the weak form to Cohen, DeVore and Tadmor.
+```
+
+New:
+
+```text
+and the weak form to Van Schaftingen (in a dual form) and to Cohen, DeVore and Tadmor.
+```
+
+**S3. Recommended.** Sheet l. 82, SHEET-TEXT.md l. 57. Liu and Xiao call their theorem "a resolution of the Bourgain-Brezis problem". The paper says this, the sheet does not. Old:
+
+```text
+This is the largest \(X\) for the weak form; it is not a direct test.
+```
+
+New:
+
+```text
+This is the largest \(X\) for the weak form. The authors regard this as a solution of the question; it is not a direct test for a given \(X\).
+```
+
+**S4. Recommended.** Sheet l. 104, SHEET-TEXT.md l. 27. Bourgain and Brezis ask for the strong form only if the Riesz transforms are bounded on X. For Theorem 1(b) the sheet does not say that this holds. It holds for all these spaces (paper, after Lemma 7). Old:
+
+```text
+For \(s=d/p\) these are the classical homogeneous spaces of critical smoothness.
+```
+
+New:
+
+```text
+For \(s=d/p\) these are the classical homogeneous spaces of critical smoothness. The Riesz transforms are bounded on all these spaces.
+```
+
+Each old text occurs exactly once in both files. With S1-S4 the sheet compiles as before (5 pages, no new warning).
+Optional: in "What remains", "We know of no characterization of the admissible \(X\) in the literature" instead of "In the literature there is no characterization of the admissible \(X\)", because nobody has searched all the papers that cite Bourgain-Brezis.
+
+**Two statements in "Evidence" that are not proved in the paper.** I derived them; both are right.
+
+- Item 10, "These spaces need not contain W^{1,d}". For X = W^{1,d} they never contain it. Otherwise K(t,f) ≤ Ct^θ‖f‖ for all f ∈ W^{1,d}. For large t this gives f = g+h with ‖g‖_∞ ≤ C_t‖f‖ and ‖h‖ ≤ ½‖f‖. Repeat this with h, and so on: f is bounded, a contradiction.
+- Item 11, X = H^{1/2}(T^d) ∩ 𝒲. By duality the strong form for X means ‖u‖_{H^{1/2}+W^{1,1}} ≤ C‖∇u‖_{H^{−1/2}+L^1} for mean-zero u, and Zhang's Theorem 1.1 excludes this. X is not invariant under the Riesz transforms: otherwise each Y ∈ L^∞ ∩ H^{1/2} with mean value 0 is
+  −ΣR_j(R_jY) ∈ X ⊂ 𝒲. But Y = h(x_1), h(t) = Σ_{k≥2} sin(kt)/(k log k), is bounded and in H^{1/2}, and its conjugate function is unbounded; so Y ∉ 𝒲 by item 2.
