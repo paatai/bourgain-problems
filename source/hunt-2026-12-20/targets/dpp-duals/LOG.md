@@ -49,3 +49,22 @@ On the coordinator's five observations:
   (5.5, 5.6).
 - 09:05 FIRST HALF COMPLETE: theorem dunfordPettis_sum (L n -> inf): the l_inf-sum of the X (L n) has the DPP. No sorry; axioms: propext,
   Classical.choice, Quot.sound. No error found in CONSTRUCTOR.md.
+- 09:08-09:12 SECOND HALF COMPLETE: Duals.lean, theorem not_dunfordPettis_duals. Lemma 1 by a direct induction over the tree, Lemma 2
+  by counting collisions of the first m digits. Main.lean: theorem1, negativeAnswer. No sorry; axioms: propext, Classical.choice,
+  Quot.sound.
+- 09:18 Sanity.lean: tests of the definitions (norm of the sum, dual norm, dimension, X_1 and X_2 written out, weak topology; the line has
+  the property, l_2 does not).
+- 09:26-09:31 Kernel replay with leanchecker (one module per call; with two or more modules in one call the tool crashes, also for two
+  Mathlib modules). Independent checker nanoda: 38339 declarations, no errors.
+- 09:31 Message of the coordinator: audit (AUDIT.md) and blind reconstruction (BLIND.md) passed. Read AUDIT.md and the
+  first lemmas of BLIND.md, Section 1, as suggested; its shorter argument for the duals was not needed any more, because the second
+  half was already finished.
+- 09:33 Sanity.lean: the norm of X L is the norm of the sheet (norm_eq_sheet).
+- 09:35-09:38 Complex scalars, not requested, but the sheet claims them: StatementComplex.lean, Complex.lean (theorem1C, negativeAnswerC),
+  deduced from the real case as in 6.1. Same axioms.
+- 09:38-09:48 verify.sh: rebuild from scratch, leanchecker for all 12 files, nanoda for the four theorems (39013 declarations): all passed.
+  README.md with the build instructions and the comparison with the sheet.
+- 09:48-09:52 lake build with lakefile.toml, tested in a sandbox without network and without write access to the Mathlib folder: completed
+  successfully. After that only comments in Main.lean and the README were changed; verify.sh was run once more (verify.log).
+- CONSTRUCTOR.md was not changed (md5 5984a03b8126b2e5d69a96835dd2fb59, the audited version). Its status line is therefore out of date.
+  The formalization found no error in it.
