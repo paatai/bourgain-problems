@@ -1257,3 +1257,11 @@
   papers), P069 (iterated projection bodies), P191 (both papers), P217, P110, P372, and the paper on the
   Dunford-Pettis property that is linked as a remark at P035. No error was found and nothing was changed. This is a
   further check and does not change the gates.
+- 2026-12-22 15:38 PT: P128: the coordinating agent has now read the other sections of the paper, too (Sections 1, 5
+  to 8 and 12 to 14, and Sections 2 to 4 and 9 once more), and derived every step again, except for quoted theorems.
+  In Section 13 the statements about the printed text of Vymenets's paper were not compared with the source in this
+  reading, and the claims (2) and (3), for which the paper gives only the idea of the proof, were checked only as far
+  as the idea is given. No error was found and nothing was changed. This is a further check and does not change the
+  gates. With this, the coordinating agent has read the proofs in all 44 papers that are new or changed against main.
+  Correction to the entry of 13:41 PT: in the final paper the part on S_3 is in Sections 2 to 4 and 9 to 11, not 8 to
+  10.
