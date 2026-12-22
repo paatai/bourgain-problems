@@ -4,14 +4,16 @@
 
 | Text | sha256 | Verdict |
 |---|---|---|
-| **version 2 of the build folder `p185b`** (tex, 21 pages, written 20:22), copy `audit-paper-bulk/v3/` | `e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423` | **this report** |
+| **final version** (tex, 22 pages, written 21:13), copy `audit-paper-bulk/v4/` | `5ec08a5a11ff58454db1c789c1998730f7f9aef2f852d44a8f88f1abc50d60a4` | **VALID, no further fix (Section 10)** |
+| its pdf | `afb982bf0bc86e12ebe082f13a3d4417ebaf7371a1f673208267885223244f66` | same text |
+| version 2 of the build folder `p185b` (tex, 21 pages, written 20:22), copy `v3/` | `e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423` | VALID WITH MINOR FIXES (Sections 1 to 9) |
 | its pdf | `57f0e9462596a87f4ba4e58fb5fb70646db65bcdc1b1ff57a3fa961aec959f06` | same text |
 | version 1 of `p185b` (20:05), copy `v2/` | `35a9d917746b3572d89ea3119724311820954d0c8d299be32b4d8d418da59028` | replaced |
 | installed version `papers/p185-lyapunov-exponent-skew-shift-bulk.tex` (19:37), copy `p185-bulk_frozen-1937.tex` | `4ceac902e35f7d4468af36a71e0af6c5c7ea5f891b6bffbf1e4ee56bd7db593c` | replaced; my first answer (20:12) was about this text |
 
-Line numbers (l.) are those of version 2 (`e64cec7e...`). The first version of this report (20:12, sha256 `550d8541...`) is replaced by this one. Its texts C1 to C3, L1 to L3 and K1 to K3 are in version 2, correctly.
+In Sections 1 to 9 line numbers (l.) are those of version 2 (`e64cec7e...`), and the verdicts are about version 2. All fixes that are asked for there are in the final version. The first version of this report (20:12, sha256 `550d8541...`) is replaced by this one. Its texts C1 to C3, L1 to L3 and K1 to K3 are in version 2, correctly.
 
-## 1. Verdict
+## 1. Verdict on version 2
 
 **The paper outside of Sections 1.4, 4 and 5: VALID WITH MINOR FIXES. I found no gap and no error in a proof.** All required fixes concern sentences about the expected behavior, about the literature, about Table 1 and about the checks. The paper does not solve the problem of the sheet, and it says so.
 
@@ -478,4 +480,48 @@ Crossref confirms the bibliographic data of all journal articles, and the publis
 
 ## 9. Log
 
-19:57 task. 20:12 first answer (Corollary 16, Corollary 2, l. 122). 20:27 version 1 of the build folder, 20:36 version 2 fixed as the text that counts. 20:36 to 20:54 changed sentences, second derivation of Section 7, constants of Sections 4 and 5, test of (5.4), Table 1, literature, replacement texts. One mistake of my own: the first text K1 said that "a lower bound for eps_0 in terms of q" would be enough for almost every alpha; it is not (S2).
+19:57 task. 20:12 first answer (Corollary 16, Corollary 2, l. 122). 20:27 version 1 of the build folder, 20:36 version 2 fixed as the text that counts. 20:36 to 20:54 changed sentences, second derivation of Section 7, constants of Sections 4 and 5, test of (5.4), Table 1, literature, replacement texts. One mistake of my own: the first text K1 said that "a lower bound for eps_0 in terms of q" would be enough for almost every alpha; it is not (S2). 21:14 to 21:20 final version (Section 10).
+
+## 10. Final version
+
+Tex `5ec08a5a11ff58454db1c789c1998730f7f9aef2f852d44a8f88f1abc50d60a4`, pdf `afb982bf0bc86e12ebe082f13a3d4417ebaf7371a1f673208267885223244f66`, 22 pages, written 21:13, copy in `audit-paper-bulk/v4/`. I compared it with version 2 (`e64cec7e...`). Line numbers in this section are those of the final version.
+
+**Final verdict: VALID for everything outside of Sections 1.4, 4, 5 and l. 808. All changes are right, and no further fix is needed.** I also checked the changed lines of the other auditor (l. 126, 128, 796, 808). They are right too.
+
+**What did not change** (`cmp_final.py`, output `v4/compare_v2_final.txt`)
+
+- The two texts differ in 21 places. These are exactly the places in the `CHANGES.md` of the writer.
+- Sections 2 to 7 are the same letter by letter (l. 169 to 779; in version 2 l. 167 to 777). No statement, proof or displayed formula was changed.
+- All 85 labels have the same numbers. I looked at every place that the later paper [LU] cites by number (Sections 1.5, 2.1, 2.4, 4, 5; Lemmas 4, 5, 6; (2.3), (2.6), (3.3), (3.4); Theorems 1 and 3; Corollary 2(c)). All these numbers are right.
+- I compiled the tex. There is no undefined reference and no overfull line, and the text of the writer's pdf is the text of my pdf.
+- R1, R3 to R6, R8, S1, S3, S4, S6, S7 are in the text word by word. R2 has the new ending. S2 has a new last sentence on [LU], and three sentences on [LU] follow after S3. S5 says "this paper" in place of "we". R7 is replaced by the text of `AUDIT-6-sharper.md`, Section 8.8. S8 has another order of words.
+
+**Every change**
+
+| Line | Change | Result |
+|---|---|---|
+| 46 (abstract) | R1; "In this paper we obtain no lower bound ... (a later paper treats special intervals of couplings for almost every alpha)" | right. [LU], corollary: for almost every alpha there are intervals [lambda_k, lambda_k/mu] with lambda_k -> 0 |
+| 62 | R2 with the ending "fails according to the unrefereed companion paper [SG]" | right. It is Corollary (a) of [SG]: almost every alpha, arbitrarily small lambda, a gap near -2 |
+| 66 | R3 | right |
+| 78 | S7 | right |
+| 84 | S1 | right |
+| 102 | S2, and "a version of this kind, with a larger error, is proved in the later paper [LU]" | right. In Theorem 1 of [LU] the condition is q^2 abs(alpha - p/q) <= eta_0 with eta_0 independent of q, and the error is C_0 (log A)/A. It holds for a class of fractions; l. 158 says so |
+| 105 | S4 | right |
+| 123 | change of the writer: "As far as Theorem 3 says, all energies in (-2,2) with L(E) > 0 could lie in gaps of the spectrum" | right and necessary. Without the first words the sentence would contradict [LU] for some couplings |
+| 126 | S6 | right |
+| 128 | "f has no real zeros, but it can be very small at real points" | right. (4.6) with tau = 0 gives abs(f) >= 1 - abs(kappa_1) > 0 on the real line |
+| 139 | R4, R4b | right |
+| 143 | R5 | right |
+| 149, 150 | new paragraph of the writer on Shamis and Spencer | right. I read the introduction and the proof of their Theorem 2 (TeX source of arXiv:1407.6433). Large coupling, Thouless formula, bounds for the density of states, lower bound outside of a small set of energies. The abstract calls the d-dimensional skew shift "the prime example" |
+| 153 | R6 | right |
+| 156 | S5, now "this paper gives no lower bound for L at single energies in [-2,2]" | right |
+| 158 | S3, and three sentences on [LU] | right: larger error, explicit class of fractions, special intervals of couplings that tend to 0, all other small couplings stay open |
+| 796 | Table 1, 1.722 -> 1.721 | right: 2 cos(0.17 pi) = 1.72148. The other eleven energies in Table 1 are right too |
+| 808 | text of `AUDIT-6-sharper.md`, Section 8.8, word by word | right. My three values are quoted correctly. Two own tests: with the random numbers of the program the phases of the 60 cells lie on an arc of 0.153 of the circle (`orbit60.txt`); the next term of (5.4) is at most 1.05 s^(-1/2) for 15 <= s <= 120, so it is smaller than the second bound 1.5 s^(-1/2) (`next_term.txt`) |
+| 828 (Provenance) | R8, R8b | right |
+| 858 | R4c | right |
+| 866 | new entry [LU] | right. Title, date and file name agree with the tex in `build/p185u/` |
+| 868 | new entry [SG] | right |
+| 870 | new entry [ShSp15] | right (Crossref: Comm. Math. Phys. 338 (2015), no. 2, 705-720) |
+
+**For the publication (no change of the text).** The bibliography names the file `papers/p185-lyapunov-exponent-skew-shift-almost-every-frequency.pdf`. This file is not in `papers/` yet. It has to be there when this version is published.

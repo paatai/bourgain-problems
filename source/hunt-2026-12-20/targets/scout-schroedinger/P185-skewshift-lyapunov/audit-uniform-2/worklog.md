@@ -32,3 +32,8 @@ All times are true `date -u` times of the machine, 22 December 2026.
 - 20:50 Report proofread, numbers compared with the output files, status set to FINAL.
 - 20:50 Final verdict sent to the coordinator. Comparison of the printed paper started.
 - 20:50-21:04 Paper v1 read completely, Sections 1 to 11; compared with 6255fc04, with [D] and with the companion paper (statements that are cited). Sources of two credits opened: Fiedler, Jurkat, Koerner (Theorem 6) and Cellarosi, Selk (abstract, introduction, Section 9).
+- 21:05 u12_collapse.py for s = 4.13, u13_paper_outlier.py (the case 8/13).
+- 21:07 PAPER-V1-CHECK.md, first form. 21:08 Every OLD text occurs exactly once in version 1 and in [LB].
+- 21:08-21:12 Statements compared once more with Theorem U, Lemma 5.1, Corollary V. Working copies of the paper of 21:07 (3c299914), 21:09 (078e11e6) and 21:11:43 (d65c6849) compared with version 1. u14_dos_scan.py, u15 (rerun of the author's test_cell_uniform.py), u16_chi0.py.
+- 21:13 State of 21:12:41 (7d7107a0) compared: one sentence more (25/32), confirmed with u3_lyap (u17). PAPER-V1-CHECK.md final.
+- 21:14 Result of the comparison (verdict, OLD/NEW texts, sentence for the Provenance) sent to the coordinator.

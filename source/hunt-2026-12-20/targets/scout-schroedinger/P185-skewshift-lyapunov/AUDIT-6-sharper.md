@@ -8,15 +8,18 @@
 | `paper-bulk/part3.tex` (reductions, interaction picture, Gauss sums, resonances); copy `audit-explicit/part3_frozen.tex` | `4cec875ec7aa529cc19fc02a06c9ce4f8d620ca5bf991e2711e94e3cf876b7e7` | same mathematics as the audited text, right |
 | `paper-bulk/part4.tex` (one-cell lemma, Landau–Zener lemma); copy `audit-explicit/part4_frozen.tex` | `ffe8519aecac848f2680ffc0bc08cce4eb94222e01a53727d89b6cafd75ee911` | same mathematics as the audited text, right |
 | Complete paper `p185-lyapunov-exponent-skew-shift-bulk.tex`, version 1 (20:05); copy `audit-explicit/sharper/paper_35a9/` | `35a9d917746b3572d89ea3119724311820954d0c8d299be32b4d8d418da59028` | **VALID WITH MINOR FIXES** (F6 to F10) |
-| **Complete paper, version 2 (20:22), the version that counts**; copy `audit-explicit/sharper/paper_e64c/` | `e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423` | **VALID WITH MINOR FIXES** (F8, F9, F10, all in the section on computations; F6 and F7 are done) |
+| Complete paper, version 2 (20:22); copy `audit-explicit/sharper/paper_e64c/` | `e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423` | **VALID WITH MINOR FIXES** (F8, F9, F10, all in the section on computations; F6 and F7 are done) |
+| **Complete paper, final version (21:14)**; copy `audit-explicit/sharper/paper_final/` | `5ec08a5a11ff58454db1c789c1998730f7f9aef2f852d44a8f88f1abc50d60a4` | **VALID.** All fixes F1 to F10 are in the text (Section 12) |
 
 The audited text is `audit-bulk/CONSTRUCTOR-4-bulk_frozen.md` (sha256 `799255cb68085375335ff09be7ed2bb4f21d3ffa1facf3f43a954406521e21b9`). Two auditors have declared it valid.
 
 At 19:40 the writer added the other parts of the paper in `paper-bulk/build/`. I read the parts that state or use the new theorem: `part0.tex` (abstract), `part1.tex`, `part2.tex`, `part6.tex`, `part9_template.tex`, `prov_sharp1.txt`. Copies are in `audit-explicit/sharper/build_frozen/`, hashes in `audit-explicit/sharper/hashes_build.txt`. The files `part4_build.tex` and `part5_build.tex` differed from the audited files only in one line break and three headings (compared with `diff`).
 
-**State of this report: final.** The first verdict (Sections 1 to 7) was sent at 20:02. After that the writer put the fixes into the text and built the complete paper. **Section 8 is the final verdict on the complete paper**, with the answers to the four questions of the coordinator and to his four extra places. The texts for the writer are F9 in Section 8.7 and the text for line 806 in Section 8.8. In Section 9 I checked the printed proofs of Theorem `thm:mean` and Corollary `cor:dos`. The verdict did not change.
+**State of this report: final.** The first verdict (Sections 1 to 7) was sent at 20:02. After that the writer put the fixes into the text and built the complete paper. Section 8 is the verdict on version 2 of the complete paper, with the answers to the four questions of the coordinator and to his four extra places. The texts for the writer are F9 in Section 8.7 and the text for line 806 in Section 8.8. **Section 12 is the final verdict, on the final version of the paper.** In Section 9 I checked the printed proofs of Theorem `thm:mean` and Corollary `cor:dos`. The verdict did not change.
 
 ## 1. Verdict: VALID WITH MINOR FIXES
+
+(This is the verdict on the audited text and on versions 1 and 2 of the paper. The final version contains all fixes. Its verdict is VALID, see Section 12.)
 
 The theorem is right as stated:
 
@@ -28,9 +31,9 @@ I derived every step of `part5.tex` again by hand. I found no gap and no wrong c
 
 (State of the final verdict.)
 
-1. **\(\varepsilon_0\) is not computed, and it is extremely small, even smaller than in Theorem D′.** The matrix of one cell has a norm of about \(e^{s^2/4}\), and the proof needs it with the absolute error \(\frac1{100}e^{-s_1^2/16}\), where \(s_1=A_1/(2\sin\frac{\pi\rho}{2q})\). All computations are far away from this range of \(\varepsilon\). They are not tests of the theorem. In Table 1 some deviations for \(A=70\) are even larger than the bound of the theorem, because \(\varepsilon=10^{-8}\) is not small enough. The text has to say this (fix F8).
+1. **\(\varepsilon_0\) is not computed, and it is extremely small, even smaller than in Theorem D′.** The matrix of one cell has a norm of about \(e^{s^2/4}\), and the proof needs it with the absolute error \(\frac1{100}e^{-s_1^2/16}\), where \(s_1=A_1/(2\sin\frac{\pi\rho}{2q})\). All computations are far away from this range of \(\varepsilon\). They are not tests of the theorem. In Table 1 some deviations for \(A=70\) are even larger than the bound of the theorem, because \(\varepsilon=10^{-8}\) is not small enough. The text has to say this (fix F8). The final version says it.
 2. **Status.** Sections 4 and 5 of the paper were written by one AI agent and checked by one other AI agent (me). There is no independent reconstruction and no human check. The proof that the power \(A^{-5/2}\) is optimal is my own argument, so I am not an independent referee of it; the writer has checked it. I am also the agent that audited Theorem 3 and Theorem D′. The Provenance of the paper says this, as far as it concerns the paper.
-3. **Table 1 of the paper (computations, not part of the proofs).** One entry (\(\frac01\), \(A=70\), \(E=1.414\)) comes from an orbit that is not typical. It is \(613.06\), and the right value is about \(612.4\) (F10). One last digit is wrong (F9).
+3. **Table 1 of the paper (computations, not part of the proofs).** One entry (\(\frac01\), \(A=70\), \(E=1.414\)) comes from an orbit that is not typical. It is \(613.06\), and the right value is about \(612.4\) (F10). One last digit is wrong (F9). In the final version the text explains the entry, and the digit is corrected.
 
 (At the time of the first verdict the second issue was Remark `rem:next`: one sentence referred to the wrong bounds, and its last sentence was not proved. Fix F1 has repaired this.)
 
@@ -269,14 +272,15 @@ They were checked in a further hostile audit by another AI agent, which found th
 
 The same holds for `prov_fallback1.txt`, if the fallback is used.
 
-## 8. The complete paper: final verdict
+## 8. The complete paper, version 2
 
 | Version | sha256 of the tex file | Frozen copy in `audit-explicit/sharper/` |
 |---|---|---|
 | Version 1 (20:05, 21 pages) | `35a9d917746b3572d89ea3119724311820954d0c8d299be32b4d8d418da59028` | `paper_35a9/` |
-| **Version 2 (20:22, 21 pages). This is the version that counts** | `e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423` | `paper_e64c/` |
+| **Version 2 (20:22, 21 pages). This section is about it** | `e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423` | `paper_e64c/` |
+| Final version (21:14, 22 pages), see Section 12 | `5ec08a5a11ff58454db1c789c1998730f7f9aef2f852d44a8f88f1abc50d60a4` | `paper_final/` |
 
-(Between them the folder contained for one minute the state `a92ca098…`. It is version 2 without F6 and F7; copy `paper_a92c/`.)
+(Between versions 1 and 2 the folder contained for one minute the state `a92ca098…`. It is version 2 without F6 and F7; copy `paper_a92c/`.)
 
 **Verdict for version 2: VALID WITH MINOR FIXES.** Theorem 1, Corollary 2, Remark 10 and their proofs are right. Three small fixes remain: F8, F9 and F10 (Sections 8.7 and 8.8). All of them are in Section 8 of the paper (floating point computations), which is not part of the proofs. I also agree with those points of the other reader that touch my part (Section 8.8), for example with R1 in the abstract. No formula, no constant of a theorem and no step of a proof has to be changed. The verdict for version 1 is the same, with F6 and F7 in addition.
 
@@ -375,7 +379,7 @@ All entries agree with the raw outputs of the writer, except one rounding (F9). 
 
 *Weaker effect.* In the rows \(\frac01\), \(E=1.782\) the phases of the cells are close to only eight values. There the model gives a shift of about one standard error, and no fix is needed.
 
-**The table against the bound of the theorem.** The paper prints the bounds \(\frac3{2\sqrt s}\) and \(0.0008\) directly above the table. For \(A=70\) five deviations of the writer are larger than \(\frac3{2\sqrt s}\) (\(\frac01\) with \(1.414\); \(\frac12\) with \(1.721\) and \(1.176\); \(\frac13\) with \(1.580\); \(\frac25\) with \(1.541\)), and two quotients differ from \(1\) by more than \(34A^{-5/2}\) (\(\frac01\) with \(1.414\) and \(\frac25\) with \(1.541\)). My run confirms three of the five deviations and the second quotient. With \(\varepsilon=10^{-9}\) in place of \(10^{-8}\) these three become \(+.11\,(.04)\) for \(\frac25\) (before \(-.77\)), \(+.20\,(.04)\) for \(\frac13\) (before \(+.40\)) and \(+.09\,(.04)\) for \(\frac12\) (before \(+.29\)). The bounds are \(.20\), \(.20\) and \(.18\) (`y13_smaller_eps.txt`). So the deviations become smaller with \(\varepsilon\), as the writer expects. They do not contradict the theorem, because \(\varepsilon_0\) is much smaller than \(10^{-8}\). But the text must say that some entries are outside of the bound. This is fix F8.
+**The table against the bound of the theorem.** The paper prints the bounds \(\frac3{2\sqrt s}\) and \(0.0008\) directly above the table. For \(A=70\) five deviations of the writer are larger than \(\frac3{2\sqrt s}\) (\(\frac01\) with \(1.414\); \(\frac12\) with \(1.721\) and \(1.176\); \(\frac13\) with \(1.580\); \(\frac25\) with \(1.541\)), and two quotients differ from \(1\) by more than \(34A^{-5/2}\) (\(\frac01\) with \(1.414\) and \(\frac25\) with \(1.541\)). My run confirms three of the five deviations and the second quotient. With \(\varepsilon=10^{-9}\) in place of \(10^{-8}\) these three become \(+.11\,(.04)\) for \(\frac25\) (before \(-.77\)), \(+.20\,(.04)\) for \(\frac13\) (before \(+.40\)) and \(+.09\,(.04)\) for \(\frac12\) (before \(+.29\)). The bounds are \(.20\), \(.20\) and \(.18\) (`y13_smaller_eps.txt`). With \(\varepsilon=10^{-10}\) the case \(\frac25\) gives \(+.03\,(.06)\) (`y19_eps10.txt`). So the deviations become smaller with \(\varepsilon\), as the writer expects. They do not contradict the theorem, because \(\varepsilon_0\) is much smaller than \(10^{-8}\). But the text must say that some entries are outside of the bound. This is fix F8.
 
 **Better values.** `y15_tex.txt` contains all lines of Table 1 with my values (64 starting points each) in LaTeX form, and the six values of Table 2, if the writer wants them. They are not needed. My standard errors contain only the variation with \(y\). In the first line of Table 2 (\(q=1\), \(E=0\)) one also sees a small variation with \(x\) (\(8.79\) to \(8.94\)).
 
@@ -406,7 +410,7 @@ All entries agree with the raw outputs of the writer, except one rounding (F9). 
 
 ### 8.7 Fixes for the paper
 
-**Still to do in version 2: F8, F9, F10.** All three are in Section 8 of the paper. For line 806 the text in Section 8.8 is better, because it also contains the fix R7 of the other reader. The text for F8 and F10 given here is a shorter form, for the case that R7 is not used.
+**Still to do in version 2: F8, F9, F10.** (Done in the final version.) All three are in Section 8 of the paper. For line 806 the text in Section 8.8 is better, because it also contains the fix R7 of the other reader. The text for F8 and F10 given here is a shorter form, for the case that R7 is not used.
 
 **F8 and F10 (needed). Section 8 of the paper, end of line 806.** F8: the paper prints the bounds of the theorem directly above Table 1, and a reader who compares them with the columns for \(A=70\) finds entries outside of the bounds. The text must say this and give the reason. F10: one entry is not a mean value. I propose to leave the table as it is (it is the true output of the program) and to say this in the text. Another way is to replace the entry.
 
@@ -455,13 +459,13 @@ We use \eqref{eq:next}, where $\delta'$ is a small multiple of $s^{-1/2}$. So fo
 **Side remarks, no fix of version 2.**
 
 - `CHANGES.md`, Section 4 (what Sections 4 and 5 use about the cells): the determinant \(1\) of the exact cell matrices is used too, in the proof of (4.12). This matters only if another paper quotes that list.
-- The installed paper `papers/p185-lyapunov-exponent-skew-shift-bulk.tex` (`4ceac902…`, version with Theorem D′) still has the old sentence of F2 in line 127. It disappears when version 2 is installed.
+- The installed paper `papers/p185-lyapunov-exponent-skew-shift-bulk.tex` (`4ceac902…`, version with Theorem D′) still has the old sentence of F2 in line 127. It disappears when the final version is installed.
 
 ### 8.8 The list of the other reader
 
 After my own verdict was complete (21:00) I read the list `audit-paper-bulk/fixes_e64c.md` (R1 to R8, S1 to S8) of the other reader. I compared only the points that touch my part.
 
-- **R7 (line 806) is the same finding as F8.** We found it independently, and our numbers agree. His value for \(\frac01\), \(E=1.414\) is \(612.47\,(.05)\), mine is \(612.44\,(.03)\). He writes that the deviation in the table "seems to be statistical". The exact reason is the orbit (F10).
+- **R7 (line 806) is the same finding as F8.** We found it independently, and our numbers agree. His value for \(\frac01\), \(E=1.414\) is \(612.47\,(.05)\), mine is \(612.44\,(.03)\). He writes that the deviation in the table "seems to be statistical". The exact reason is the orbit (F10). For the quotient \(0.9989\) my values are \(752.96\,(.07)\), \(753.84\,(.04)\) and \(753.76\,(.06)\) for \(\varepsilon=10^{-8},10^{-9},10^{-10}\). They agree with his.
 - R7 and my text for F8 and F10 change the same line. **Take the following text for the whole line 806. It replaces R7, F8 and F10.**
 
 ```latex
@@ -511,9 +515,52 @@ Remark~\ref{rem:soft}, the statement of Corollary~\ref{cor:dos} and the idea of 
 
 - The bibliography and the statements on the literature in Sections 1.1 and 1.5 of the paper; whether the results are new. Exceptions: the constant at \(E=0\) in line 66 and the sentence on Sadel and Schulz-Baldes in line 147. These two I checked at the source.
 - The printed text of the fallback (`part5b_1.tex` to `part5b_3.tex`). I audited Theorem D′ in the version of `AUDIT-4-bulk-A.md`.
-- Any statement that is uniform in \(q\) (`CONSTRUCTOR-5-uniform.md`). Other auditors work on it. If a text about it is put into this paper, then the abstract ("no lower bound … for a typical fixed \(\alpha\)"), Section 1.6 (i) and the lines after Corollary 2 have to agree with it.
-- Versions of the paper later than `e64cec7e…`.
+- Any statement that is uniform in \(q\) (`CONSTRUCTOR-5-uniform.md`). Other auditors work on it. The final version mentions such a result (abstract, lines 102 and 158). These sentences agree with the statements of the later paper, see Section 12. I did not check its proofs.
+- Versions of the paper later than `5ec08a5a…`.
 
 ## 11. Files
 
-Folder `audit-explicit/sharper/`: `y1_constants` (all constants, interval arithmetic), `y2_heights` (adversarial test of the lemma on three heights), `y3_bessel` (Bessel lemma), `y4_onecell` (one cell with worst errors, 130 digits), `y5_beta` (drift, Landau–Zener phase), `y6_next`, `y8_small` (next term on the original operator), `y7_author_rows` (next term against the writer's measured rows), `y9_growth_model` (Lemma growth on the model), `y10_optimal` (size of the series), `y11_tables` (Tables 1 and 2 with my own program; outputs `_a` for \(A=30\), `_b` for \(A=70\)), `y12_compare` (text comparison), `y13_smaller_eps` (\(A=70\), \(\varepsilon=10^{-9}\)), `y14_orbits` (phases of the cells on the writer's orbits), `y15_table_values` (better values for the tables; outputs `y15_run70`, `y15_run30`, `y15_tex`), `y16_center` (constant at \(E=0\)), `y17_new_orbit` (writer's program with other starting points), `y18_apply_fixes` (applies F8 to F10 to a copy of version 2 and compiles it), `y20_combined` (the same with the list of the other reader); each with `.py` and `.txt`. `y19_eps10.txt` is one run of `x5_operator` with \(\varepsilon=10^{-10}\); its first line gives the parameters. `y11_tables_a_badx.txt` is a first attempt with \(x=.2718\). There \(\frac1\varepsilon\) is an integer and for \(q=1\) all cells of a run have the same phase, so it is not a mean value; I kept it only for the record. Frozen copies: `build_frozen/` (19:40), `build_frozen_2002/`, `build_frozen_2006/`, `num_frozen/`, `paper_35a9/`, `paper_a92c/`, `paper_e64c/`, `../part3_frozen.tex`, `../part4_frozen.tex`, `../part5_frozen.tex`; hashes in `hashes_*.txt`. The operator program is `../x5_operator.c`.
+Folder `audit-explicit/sharper/`: `y1_constants` (all constants, interval arithmetic), `y2_heights` (adversarial test of the lemma on three heights), `y3_bessel` (Bessel lemma), `y4_onecell` (one cell with worst errors, 130 digits), `y5_beta` (drift, Landau–Zener phase), `y6_next`, `y8_small` (next term on the original operator), `y7_author_rows` (next term against the writer's measured rows), `y9_growth_model` (Lemma growth on the model), `y10_optimal` (size of the series), `y11_tables` (Tables 1 and 2 with my own program; outputs `_a` for \(A=30\), `_b` for \(A=70\)), `y12_compare` (text comparison), `y13_smaller_eps` (\(A=70\), \(\varepsilon=10^{-9}\)), `y14_orbits` (phases of the cells on the writer's orbits), `y15_table_values` (better values for the tables; outputs `y15_run70`, `y15_run30`, `y15_tex`), `y16_center` (constant at \(E=0\)), `y17_new_orbit` (writer's program with other starting points), `y18_apply_fixes` (applies F8 to F10 to a copy of version 2 and compiles it), `y20_combined` (the same with the list of the other reader), `y21_final` (all changes of the final version, section by section), `y22_build_final` (own compilation of the final version, labels, citations, tables, minimum of \(|f|\) on the real line); each with `.py` and `.txt`. `y19_eps10.txt` is one run of `x5_operator` with \(\varepsilon=10^{-10}\); its first line gives the parameters. `y11_tables_a_badx.txt` is a first attempt with \(x=.2718\). There \(\frac1\varepsilon\) is an integer and for \(q=1\) all cells of a run have the same phase, so it is not a mean value; I kept it only for the record. Frozen copies: `build_frozen/` (19:40), `build_frozen_2002/`, `build_frozen_2006/`, `num_frozen/`, `paper_35a9/`, `paper_a92c/`, `paper_e64c/`, `paper_final/`, `../part3_frozen.tex`, `../part4_frozen.tex`, `../part5_frozen.tex`; hashes in `hashes_*.txt`. The operator program is `../x5_operator.c`.
+
+## 12. Final version
+
+Written at 21:18 UTC. The writer finished the final version at 21:14. Files in `/home/ubuntu/work/build/p185b/`, copy in `audit-explicit/sharper/paper_final/`:
+
+| File | sha256 |
+|---|---|
+| `p185-lyapunov-exponent-skew-shift-bulk.tex` | `5ec08a5a11ff58454db1c789c1998730f7f9aef2f852d44a8f88f1abc50d60a4` |
+| `p185-lyapunov-exponent-skew-shift-bulk.pdf` (22 pages) | `afb982bf0bc86e12ebe082f13a3d4417ebaf7371a1f673208267885223244f66` |
+| `CHANGES.md` | `f99af97e1bf8d4b590e20fcedbd3857b30e39f77978eca340a0d560d192c7582` |
+
+**Final verdict: VALID.** All fixes F1 to F10 are in the text. I found no new error. The verdict is about the abstract, Theorem 1, Corollary 2, Theorem 3, Corollary 16, Remark 10, their proofs and Section 8. The label stays "audited, not independently reconstructed". No human has checked the proofs. The three most serious issues of Section 1 stay as they are; the third one is now explained in the text of the paper.
+
+**How I compared.** A program listed every changed place against version 2 and against version 2 with all accepted fixes (`y21_final.txt`). Against version 2 there are 19 changed places. All of them are in the table of `CHANGES.md`. Sections 2 to 7 are the same letter by letter, so also Sections 4 and 5. I read all changed lines.
+
+**The changed lines of the abstract and of Sections 1.4 and 8** (line numbers of the final version):
+
+| Line | Change | Result |
+|---|---|---|
+| 46, abstract | "For irrational \(\alpha\) it is open …" (R1) | right |
+| 46, abstract | "In this paper we obtain no lower bound … (a later paper treats special intervals of couplings for almost every \(\alpha\))" | right, see [LU] below |
+| 126, Section 1.4 | the norm is \(e^{s^2/8}\) up to a bounded factor (S6) | right, the factor is between \(1\) and \(2\) |
+| 128, Section 1.4 | new: "\(f\) has no real zeros, but it can be very small at real points" | right. For real \(z\) the number \(\zeta(z)\) is real, so \(\lvert f\rvert\ge1-\lvert\kappa_1\rvert=\lvert a\rvert^{-2}>0\). This value is attained: for \(\tau=0\) the angle \(\theta\) in (4.6) changes by \(-4\pi\) in one period, so it meets \(\pi+2\pi\mathbb Z\). Numbers in `y22_build_final.txt` |
+| 796, Table 1 | F9 | right, no other entry of the tables was changed |
+| 808, after Table 1 | the text of Section 8.8, word for word | right. A program counted two quotients and five deviations in the printed table. The three values for \(0.9989\) agree with the raw output of the other reader (`audit-paper-bulk/t1_eps.txt`) and with my values |
+
+**Other changed lines that touch the theorems or this audit:**
+
+| Line | Change | Result |
+|---|---|---|
+| 78 | "For fixed \(\frac pq\) and \(\kappa\) the power \(A^{-5/2}\) cannot be improved" (S7) | right, this is what the end of Remark 10 proves |
+| 84 | \(0<m<2q\) (S1) | right |
+| 102 | for almost every \(\alpha\) one needs \(\sum_qq\,\varepsilon_0(q)=\infty\) | right, by the lemma of Borel and Cantelli |
+| 102, 158 | sentences on the later paper [LU] | right. I compared them with its text (`7d7107a0…`, 21:12). Its Theorem 1 has the condition \(\lvert\alpha-\frac pq\rvert\le\eta_0q^{-2}\) with \(\eta_0\) independent of \(q\), for fractions from an explicit class, and the error \(C_0\frac{\log A}A\). Its Corollary 2 is about almost every \(\alpha\) and intervals of couplings that tend to \(0\). I did not check its proofs |
+| 105, 156 | "in \((-2,2)\)", "in \([-2,2]\)", "this paper gives" | right |
+| 123 | "As far as Theorem 3 says, all energies …" | right. The addition is needed, because by [LU] there are such couplings with \(L>0\) on a part of the spectrum |
+| 828, Provenance | R8, R8b | right. The sentences about my part are right |
+
+Lines 62, 66, 139, 143, 149, 153 and the bibliography are about the literature. I read them, but they are not part of my audit. Two facts I can confirm: line 149 agrees with the introduction of Shamis and Spencer, which I read for `AUDIT-3-average.md`, and the sentence on the gaps in line 62 agrees with the abstract of `papers/p192-skew-shift-spectral-gaps.tex`.
+
+**Build** (`y22_build_final.txt`): my own compilation gives 22 pages, no error, no undefined reference, no overfull box. The text of the delivered PDF is the same as the text of my PDF. All 85 labels have the same numbers as in version 2. Every citation has an entry, and every entry is cited.
+
+**For the installation (not an error of the paper):** line 866 names the file `papers/p185-lyapunov-exponent-skew-shift-almost-every-frequency.pdf`. At 21:15 this file was not in `papers/`. So the two papers should be installed together. The folder `papers/` still contains the old version `4ceac902…` of the present paper.

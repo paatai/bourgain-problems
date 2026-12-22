@@ -2270,15 +2270,27 @@ problems:
   paper: Bourgain, Discrete Contin. Dyn. Syst. 10 (2004)
   status: OPEN
   status_label: OPEN
-  our_progress: 'partial progress (passed one hostile audit, not reconstructed independently): for
-    almost every frequency there are arbitrarily small couplings for which the Lyapunov exponent is
-    positive on a non-empty part of the spectrum, namely for all |E| >= 2 + omega with some omega > 0,
-    without exceptional energies; nothing for energies with |E| < 2 + omega, which contain the bulk of
-    the spectrum, nothing for all small couplings, nothing on localization. Also (verified earlier):
-    at E = 0 no positive lower bound can depend on lambda alone. The question stays open'
+  our_progress: 'partial progress (passed hostile audits, not reconstructed independently), only for
+    special couplings: (1) for frequencies alpha near a fraction p/q (depending on q) and couplings
+    lambda = A sqrt(q abs(alpha-p/q)), 30 <= A <= A_1, the Lyapunov exponent is positive and close to
+    lambda^2/(4(4-E^2)) at every energy in [-2,2] outside of small explicit intervals around the
+    points 2cos(pi m/2q); (2) for almost every frequency there are arbitrarily small couplings for
+    which it is positive at all energies abs(E) >= 2 + omega, where a small non-empty part of the
+    spectrum lies; (3) for almost every frequency there are special intervals of couplings that tend
+    to 0 for which the exponent is positive and close to lambda^2/(4(4-E^2)) at all energies in [-2,2]
+    outside of a finite union of intervals of small total length, and the energies outside of this
+    union carry most of the density of states. No lower bound for the exponent at single energies
+    inside (-2,2) for all small couplings with a fixed frequency, none at small couplings for
+    frequencies all of whose partial quotients are small (such as the golden mean), none at E = 0, no
+    result on localization. Also (verified earlier): at E = 0 no positive lower bound can depend on
+    lambda alone. The question stays open.'
   slug: skew-shift-positive-lyapunov-exponent-localizati
   pdf: problems/p185-skew-shift-positive-lyapunov-exponent-localizati/problem.pdf
   solution: ''
+  papers:
+  - papers/p185-lyapunov-exponent-skew-shift-bulk.pdf
+  - papers/p185-lyapunov-exponent-skew-shift-almost-every-frequency.pdf
+  - papers/p185-lyapunov-exponent-skew-shift-edges.pdf
 - id: P186
   title: Localization under Gevrey regularity
   area: Partial differential equations and mathematical physics

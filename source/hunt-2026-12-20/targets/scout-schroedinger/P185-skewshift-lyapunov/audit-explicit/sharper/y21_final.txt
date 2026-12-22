@@ -1,0 +1,283 @@
+final      5ec08a5a11ff58454db1c789c1998730f7f9aef2f852d44a8f88f1abc50d60a4 paper_final/p185-lyapunov-exponent-skew-shift-bulk.tex
+version 2  e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423 paper_e64c/p185-lyapunov-exponent-skew-shift-bulk.tex
+expected   949432a89395176752270b68a2d121b4cc1edd58d6e6bbf7beafaadb21bcc66f /tmp/rot/expected.tex
+
+================ (a) final version against version 2
+
+-- place 1, section abstract; lines 46-46 of v2, 46-46 of final
+   context: ...Schr\"odinger operator $H$ on $\ell^2(\Z)$ with potential $\lambda\cos(2\pi(y+nx+\frac{n(n-1)}2\alpha))$.
+     v2: {It}
+     final: {For irrational $\alpha$ it}
+   context: ...nothing about any single point of the spectrum.
+     v2: {We}
+     final: {In this paper we}
+   context: ...for a typical fixed $\alpha$ and arbitrarily small
+     v2: {couplings,}
+     final: {couplings (a later paper treats special intervals of couplings for almost every $\alpha$),}
+
+-- place 2, section sec:intro / subsec:question; lines 62-62 of v2, 62-62 of final
+   context: ...be the Lyapunov exponent. It is expected that
+     v2: {}
+     final: {for typical $\alpha$ and every $\lambda\ne0$ the operator}
+   context: ...$\alpha$ and every $\lambda\ne0$ the operator $H$ behaves
+     v2: {}
+     final: {in many respects}
+   context: ...respects like a Schr\"odinger operator with a random
+     v2: {potential for every $\lambda\ne0$}
+     final: {potential; see \cite[p.~38]{Bo02a}, \cite[p.~80]{Bo04}}
+   context: ...with a random potential; see \cite[p.~38]{Bo02a}, \cite[p.~80]{Bo04} and
+     v2: {irrational $\alpha$.}
+     final: {\cite[p.~114]{Bo05}.}
+   context: ...should be positive for all $\lambda>0$ and all
+     v2: {$E$; see \cite[p.~80]{Bo04}, \cite[p.~114]{Bo05}}
+     final: {$E$. This is in the list of expected properties in \cite[p.~114]{Bo05}, for Diophantine $\alpha$,}
+   context: ...expected properties in \cite[p.~114]{Bo05}, for Diophantine $\alpha$, and
+     v2: {\cite[Conjecture~1.1]{HLS}.}
+     final: {it is \cite[Conjecture~1.1]{HLS}, for irrational $\alpha$. (Another item of this list, that the spectrum has no gaps, fails according to the unrefereed companion paper \cite{SG}: for almost every $\alpha$ there are arbitrarily small $\lambda>0$ for which there is a gap near $-2$.)}
+
+-- place 3, section sec:intro / subsec:question; lines 66-66 of v2, 66-66 of final
+   context: ...regions in which a Bragg condition is satisfied.
+     v2: {These papers}
+     final: {As far as we have seen, \cite{GF}, \cite{BrF} and \cite{Th}}
+   context: ...have seen, \cite{GF}, \cite{BrF} and \cite{Th} contain no
+     v2: {theorem.}
+     final: {rigorous proof.}
+
+-- place 4, section sec:intro / subsec:results; lines 78-78 of v2, 78-78 of final
+   context: ...
+     v2: {The}
+     final: {For fixed $\frac pq$ and $\kappa$ the}
+   context: ...fixed $\frac pq$ and $\kappa$ the power $A^{-5/2}$
+     v2: {is optimal,}
+     final: {cannot be improved,}
+   context: ...$\kappa$ the power $A^{-5/2}$ cannot be improved, see
+     v2: {}
+     final: {the end of}
+
+-- place 5, section sec:intro / subsec:results; lines 84-84 of v2, 84-84 of final
+   context: ...that the formula fails at the points $2\cos\frac{\pi
+     v2: {m}{2q}$,}
+     final: {m}{2q}$ with $0<m<2q$,}
+
+-- place 6, section sec:intro / subsec:results; lines 102-102 of v2, 102-102 of final
+   context: ...almost every $\alpha$ one would need Theorem~\ref{thm:main} with
+     v2: {a lower bound}
+     final: {numbers $\eps_0(q)$}
+   context: ...one would need Theorem~\ref{thm:main} with numbers $\eps_0(q)$ for
+     v2: {$\eps_0$ in terms of $q$,}
+     final: {}
+   context: ...would need Theorem~\ref{thm:main} with numbers $\eps_0(q)$ for which
+     v2: {we}
+     final: {$\sum_qq\,\eps_0(q)$ diverges, roughly $\eps_0(q)\ge q^{-2}$. We}
+   context: ...diverges, roughly $\eps_0(q)\ge q^{-2}$. We do not have
+     v2: {}
+     final: {this}
+   context: ...q^{-2}$. We do not have this in this
+     v2: {paper.}
+     final: {paper; a version of this kind, with a larger error, is proved in the later paper \cite{LU}.}
+
+-- place 7, section sec:intro / subsec:mean-intro; lines 105-105 of v2, 105-105 of final
+   context: ...have no lower bound for $L$ at single
+     v2: {energies.}
+     final: {energies in $(-2,2)$.}
+
+-- place 8, section sec:intro / subsec:mean-intro; lines 123-123 of v2, 123-123 of final
+   context: ...nothing about any single point of the spectrum.
+     v2: {All}
+     final: {As far as Theorem~\ref{thm:mean} says, all}
+
+-- place 9, section sec:intro / subsec:idea; lines 126-128 of v2, 126-128 of final
+   context: ...form of the system of Landau and Zener.
+     v2: {Its}
+     final: {The norm of its}
+   context: ...and Zener. The norm of its solution operator
+     v2: {has the norm $e^{s^2/8}(1+o(1))$}
+     final: {is $e^{s^2/8}$}
+   context: ...function $f$, see \eqref{eq:f} and \eqref{eq:modf}, and $f$
+     v2: {}
+     final: {has no real zeros, but it}
+
+-- place 10, section sec:intro / subsec:known; lines 139-139 of v2, 139-139 of final
+   context: ...of a set of measure at most $\tau$.
+     v2: {}
+     final: {If $\alpha$ also satisfies a Diophantine condition, then this set can be chosen as a finite union of intervals \cite[Theorem~1.2]{Kr10}; he remarks that he cannot ensure that there is spectrum outside of it.}
+   context: ...for \emph{most} energies and special frequencies is not
+     v2: {new.}
+     final: {new, and neither is positivity outside of finitely many intervals of energies.}
+
+-- place 11, section sec:intro / subsec:known; lines 143-143 of v2, 143-143 of final
+   context: ...\emph{Energies near $\pm2$ and beyond.} Bourgain
+     v2: {\cite{Bo02a} and}
+     final: {\cite[Theorem~2]{Bo02a} proved that for every $\lambda>0$ there is a set of frequencies of positive measure for which the operator with the potential $\lambda\cos(2\pi\frac{n(n-1)}2\alpha)$ has some point spectrum whose closure has positive measure.}
+   context: ...point spectrum whose closure has positive measure. Wang
+     v2: {\cite{Wa26} treat energies near the upper edge of the spectrum}
+     final: {\cite[Theorem~1.1]{Wa26} states,}
+   context: ...measure. Wang \cite[Theorem~1.1]{Wa26} states, for every $\lambda>0$ and
+     v2: {special sets}
+     final: {a set}
+   context: ...states, for every $\lambda>0$ and a set of
+     v2: {frequencies.}
+     final: {frequencies of positive measure, a positive lower bound for $L(E)$ on a short interval with the upper end $2+\lambda$, outside of a small exceptional set; he writes that this extends results of \cite{Bo02a}.}
+
+-- place 12, section sec:intro / subsec:known; lines - of v2, 149-149 of final
+   context: ...
+     v2: {}
+     final: {\emph{Means and the Thouless formula.} At large coupling Shamis and Spencer \cite{ShSp} derive from the Thouless formula and from bounds for the density of states a lower bound for $L$ outside of a small set of energies, for a large family of ergodic potentials; their main example is the $d$-dimensional skew-shift. The proof of Theorem~\ref{thm:mean} also uses this formula, but at small coupling and for means.}
+
+-- place 13, section sec:intro / subsec:known; lines 151-151 of v2, 153-153 of final
+   context: ...far as we know: the proof that $L$
+     v2: {is positive, with}
+     final: {has}
+   context: ...the proof that $L$ has the predicted value,
+     v2: {}
+     final: {up to a relative error of $34A^{-5/2}$,}
+   context: ...a relative error of $34A^{-5/2}$, at every energy
+     v2: {}
+     final: {in $[-2,2]$ outside}
+   context: ...$34A^{-5/2}$, at every energy in $[-2,2]$ outside of
+     v2: {a non-empty part of the spectrum inside $(-2,2)$ at small coupling,}
+     final: {$2q+1$ explicit intervals,}
+   context: ...outside of $2q+1$ explicit intervals, in the regime
+     v2: {$\alpha-\frac pq\asymp\frac{\lambda^2}q$}
+     final: {$|\alpha-\frac pq|\asymp\frac{\lambda^2}q$}
+   context: ...the regime $|\alpha-\frac pq|\asymp\frac{\lambda^2}q$ for every fraction $\frac
+     v2: {pq$;}
+     final: {pq$, where for irrational $\alpha$ and small $\lambda$ these energies carry a positive part of the density of states;}
+   context: ...logarithms and an upper bound at every energy.
+     v2: {}
+     final: {(Positivity alone, outside of finitely many intervals that are not explicit, is stated in \cite[Theorem~1.2]{Kr10} for small Diophantine $\alpha$.)}
+
+-- place 14, section sec:intro / subsec:open; lines 154-156 of v2, 156-158 of final
+   context: ...stays open. In the cases (i) to (iii)
+     v2: {we have}
+     final: {this paper gives}
+   context: ...gives no lower bound for $L$ at single
+     v2: {energies,}
+     final: {energies in $[-2,2]$,}
+   context: ...for $L$ at single energies in $[-2,2]$, and
+     v2: {we have}
+     final: {it has}
+   context: ...typical $\alpha$ and arbitrarily small $\lambda$. For this
+     v2: {one needs}
+     final: {it would be enough to have}
+   context: ...so our $\eps_0$ is much smaller than $q^{-2}$.
+     v2: {}
+     final: {In the later paper \cite{LU} such a version is proved, with a larger error and for fractions $\frac pq$ from an explicit class. For almost every $\alpha$ it applies to special intervals of couplings that tend to $0$. For the other small couplings the question stays open.}
+
+-- place 15, section sec:num; lines 794-794 of v2, 796-796 of final
+   context: ...$1/2$ &
+     v2: {1.722}
+     final: {1.721}
+
+-- place 16, section sec:num; lines 806-806 of v2, 808-808 of final
+   context: ...from $\frac{s^2}4$ are larger than the standard error.
+     v2: {}
+     final: {For $A=70$ two of the quotients ($1.0009$ and $0.9989$) are outside of the first bound, and five of the twelve deviations are larger than the second one. This does not contradict Theorem~\ref{thm:main}, because the number $\eps_0$ of our proof is much smaller than $10^{-8}$.}
+   context: ...our proof is much smaller than $10^{-8}$. We
+     v2: {expect two}
+     final: {see three}
+   context: ...which oscillates with $\eps$, remains for $\eps\to0$, see
+     v2: {\eqref{eq:next}.}
+     final: {\eqref{eq:next}; it is always smaller than the second bound.}
+   context: ...second bound. Second, $\eps$ is not small enough.
+     v2: {For example,}
+     final: {In the case with the quotient $0.9989$ another program gave $752.93\ (0.13)$, $753.77\ (0.05)$ and $753.71\ (0.12)$ for $\eps=10^{-8}$, $10^{-9}$ and $10^{-10}$; the predicted value is $753.74$. Also,}
+   context: ...in the last two lines of the table.
+     v2: {}
+     final: {Third, one orbit is not typical. In the case with the quotient $1.0009$ we have $q=1$, and the phase $z_K$ changes by almost the same angle from each cell to the next. For the starting point of this computation the angle is very small, and the phases of all $60$ cells lie on an arc of about $15$ percent of the circle. So this orbit does not give the mean over $(x,y)$. With $64$ other starting points we found $612.44\ (0.03)$ and the quotient $0.9999$.}
+
+-- place 17, section \section*{Provenance}; lines 826-826 of v2, 828-828 of final
+   context: ...audit by another AI agent, which found them
+     v2: {valid.}
+     final: {valid with minor corrections.}
+   context: ...It also checked the printed proof of Corollary~\ref{cor:dos}.
+     v2: {The proofs of Corollaries~\ref{cor:main} and~\ref{cor:dos} were checked by another}
+     final: {Another}
+   context: ...the printed proof of Corollary~\ref{cor:dos}. Another AI agent
+     v2: {}
+     final: {read the complete paper}
+   context: ...read the complete paper in a further hostile
+     v2: {audit, which}
+     final: {audit. It}
+   context: ...paper in a further hostile audit. It found
+     v2: {them valid. This other agent}
+     final: {no error in the proofs, and its corrections of the text are included. It}
+   context: ...that the set $\cG$ of Corollary~\ref{cor:main} has measure
+     v2: {$0$.}
+     final: {$0$, and it tested \eqref{eq:next} numerically.}
+
+-- place 18, section bibliography; lines 856-856 of v2, 858-858 of final
+   context: ...2010, not published. We read the introduction and
+     v2: {Section~3,}
+     final: {Sections~3 and~5,}
+
+-- place 19, section bibliography; lines - of v2, 866-870 of final
+   context: ...
+     v2: {}
+     final: {\bibitem[LU]{LU} \emph{The Lyapunov exponent of the skew-shift Schr\"odinger operator at small coupling: almost every frequency}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; file \texttt{papers/p185-lyapunov-exponent-skew-shift-almost-every-frequency.pdf} in the repository that contains this paper. It uses the present paper and is not used here. \bibitem[SG]{SG} \emph{Spectral gaps of the skew-shift Schr\"odinger operator at small coupling}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; in the repository that contains this paper, file \texttt{papers/p192-skew-shift-spectral-gaps.pdf}. \bibitem[ShSp15]{ShSp} M.~Shamis and T.~Spencer, \emph{Bounds on the Lyapunov exponent via crude estimates on the density of states}, Comm. Math. Phys. \textbf{338} (2015), no.~2, 705--720; arXiv:1407.6433. We read the introduction in the arXiv version.}
+
+19 changed places; by section: {'abstract': 1, 'sec:intro / subsec:question': 2, 'sec:intro / subsec:results': 3, 'sec:intro / subsec:mean-intro': 2, 'sec:intro / subsec:idea': 1, 'sec:intro / subsec:known': 4, 'sec:intro / subsec:open': 1, 'sec:num': 2, '\\section*{Provenance}': 1, 'bibliography': 2}
+
+================ (b) final version against version 2 with all accepted fixes
+
+-- place 1, section abstract; lines 46-46 of expected, 46-46 of final
+   context: ...nothing about any single point of the spectrum.
+     expected: {We}
+     final: {In this paper we}
+   context: ...for a typical fixed $\alpha$ and arbitrarily small
+     expected: {couplings,}
+     final: {couplings (a later paper treats special intervals of couplings for almost every $\alpha$),}
+
+-- place 2, section sec:intro / subsec:question; lines 62-62 of expected, 62-62 of final
+   context: ...this list, that the spectrum has no gaps,
+     expected: {is false as stated:}
+     final: {fails according to the unrefereed companion paper \cite{SG}:}
+   context: ...$\lambda>0$ for which there is a gap near
+     expected: {$-2$ \cite{SG}.)}
+     final: {$-2$.)}
+
+-- place 3, section sec:intro / subsec:results; lines 102-102 of expected, 102-102 of final
+   context: ...q^{-2}$. We do not have this in this
+     expected: {paper.}
+     final: {paper; a version of this kind, with a larger error, is proved in the later paper \cite{LU}.}
+
+-- place 4, section sec:intro / subsec:mean-intro; lines 123-123 of expected, 123-123 of final
+   context: ...nothing about any single point of the spectrum.
+     expected: {All}
+     final: {As far as Theorem~\ref{thm:mean} says, all}
+
+-- place 5, section sec:intro / subsec:idea; lines 128-128 of expected, 128-128 of final
+   context: ...function $f$, see \eqref{eq:f} and \eqref{eq:modf}, and $f$
+     expected: {}
+     final: {has no real zeros, but it}
+
+-- place 6, section sec:intro / subsec:known; lines - of expected, 149-149 of final
+   context: ...
+     expected: {}
+     final: {\emph{Means and the Thouless formula.} At large coupling Shamis and Spencer \cite{ShSp} derive from the Thouless formula and from bounds for the density of states a lower bound for $L$ outside of a small set of energies, for a large family of ergodic potentials; their main example is the $d$-dimensional skew-shift. The proof of Theorem~\ref{thm:mean} also uses this formula, but at small coupling and for means.}
+
+-- place 7, section sec:intro / subsec:open; lines 154-156 of expected, 156-158 of final
+   context: ...stays open. In the cases (i) to (iii)
+     expected: {we have}
+     final: {this paper gives}
+   context: ...for $L$ at single energies in $[-2,2]$, and
+     expected: {we have}
+     final: {it has}
+   context: ...so our $\eps_0$ is much smaller than $q^{-2}$.
+     expected: {}
+     final: {In the later paper \cite{LU} such a version is proved, with a larger error and for fractions $\frac pq$ from an explicit class. For almost every $\alpha$ it applies to special intervals of couplings that tend to $0$. For the other small couplings the question stays open.}
+
+-- place 8, section bibliography; lines - of expected, 866-870 of final
+   context: ...
+     expected: {}
+     final: {\bibitem[LU]{LU} \emph{The Lyapunov exponent of the skew-shift Schr\"odinger operator at small coupling: almost every frequency}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; file \texttt{papers/p185-lyapunov-exponent-skew-shift-almost-every-frequency.pdf} in the repository that contains this paper. It uses the present paper and is not used here. \bibitem[SG]{SG} \emph{Spectral gaps of the skew-shift Schr\"odinger operator at small coupling}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; in the repository that contains this paper, file \texttt{papers/p192-skew-shift-spectral-gaps.pdf}. \bibitem[ShSp15]{ShSp} M.~Shamis and T.~Spencer, \emph{Bounds on the Lyapunov exponent via crude estimates on the density of states}, Comm. Math. Phys. \textbf{338} (2015), no.~2, 705--720; arXiv:1407.6433. We read the introduction in the arXiv version.}
+
+-- place 9, section bibliography; lines 866-866 of expected, - of final
+   context: ...
+     expected: {\bibitem[SG]{SG} \emph{Spectral gaps of the skew-shift Schr\"odinger operator at small coupling}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; file \texttt{papers/p192-skew-shift-spectral-gaps.pdf} in the repository that contains this paper.}
+     final: {}
+
+9 changed places; by section: {'abstract': 1, 'sec:intro / subsec:question': 1, 'sec:intro / subsec:results': 1, 'sec:intro / subsec:mean-intro': 1, 'sec:intro / subsec:idea': 1, 'sec:intro / subsec:known': 1, 'sec:intro / subsec:open': 1, 'bibliography': 2}
+
+================ (c) sections without any change against version 2
+title, after abstract, sec:intro, sec:intro / \subsection{Organization}, sec:prep, sec:prep / subsec:red, sec:prep / subsec:complex, sec:prep / subsec:interaction, sec:prep / subsec:gauss, sec:prep / subsec:resonances, sec:cell, sec:height, sec:height / subsec:choice, sec:height / subsec:f, sec:height / subsec:mean, sec:height / subsec:growth, sec:proof, sec:cor, sec:mean, sec:mean / \subsection{Weyl's inequality}, sec:mean / \subsection{A rotating frame}, sec:mean / \subsection{Complex energies}, sec:mean / \subsection{Real energies}, sec:mean / \subsection{The density of states at sma
