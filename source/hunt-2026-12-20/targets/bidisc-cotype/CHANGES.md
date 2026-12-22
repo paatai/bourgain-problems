@@ -100,3 +100,10 @@ Old and new texts: draft/CHANGES-V2-FINAL.md.
 
 Found by the auditor (AUDIT.md, Section 7.8), checked by me in the text of the paper: Bourgain, Trans. Amer. Math. Soc. 286 (1984), Proposition 4.4, pp. 327-328, with proof. Proposition 9 of the paper of 1985 states it again without proof.
 The estimate of ||Phi Q alpha||_1 is in the proof of Proposition 5.4 of the paper of 1984. The note itself is not changed, because AUDIT.md quotes its checksum.
+
+## Result of the comparison (AUDIT-CONSTRUCTOR-2.md, Section 13, 17:50 UTC)
+
+- draft/p047-v2-final.tex (584f2c16...) and .pdf (5943ec5f...): VALID, no correction. These two files are in papers/ (file times 18:25 UTC). The fallback draft/p047-corrected-3 was not used.
+- SHEET-TEXT-2.md: W2 has the new text that the audit asks for (abs(...) in place of |...|, because the script for the README replaces "|" by "/"). W1 has the same change, as it was entered. W3 is new: the same text in scripts/target_pages.py.
+  New sum: fa2fedfac9ba51876353e61d4386db0b425f81e7473060e2c2f5620e61251870. The compared file (2ed0c75b...) is audit/final-1750/SHEET-TEXT-2.md.
+- NOTE.md: addendum with two corrections. The text before it is not changed.

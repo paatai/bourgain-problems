@@ -1,9 +1,11 @@
 # P047: replacements for the sheet and the status files that belong to the version of the paper with the section on strips
 
-Written 22 December 2026. **Use this file only together with `draft/p047-v2-final.tex` (27 pages), after the auditor has compared that version.**
+Written 22 December 2026. **Status: entered by the coordinator on 22 December 2026, 18:25 UTC, together with the paper of 27 pages (`draft/p047-v2-final.tex`). Do not enter it again.**
 
-Base: the files as they are installed now (paper with 18 pages; S1-S6, Y1, Y2 of `draft/SHEET-CHANGES.md` are entered). Every old text below occurs exactly once in its file. Z1-Z8 are for `problems/p047-cotype-finite-cotype-d2/problem.tex`, W1 is for `project_status.yaml`, W2 is for `problems.yaml`. The replacements do not overlap, so the order does not matter.
-Tested on scratch copies: the sheet has 5 pages and no overfull boxes; both YAML files parse. `recorded_results.yaml`, the title and the keywords need no change. `README.md` repeats the texts of the two YAML files and has to be generated again.
+After the comparison (AUDIT-CONSTRUCTOR-2.md, Section 13.5) W2 was changed and W3 was added, because the script for the README replaces "|" by "/". W1 is given as it was entered, also with abs(...). The file that the auditor compared is `audit/final-1750/SHEET-TEXT-2.md`.
+
+Base: the files as they were installed before 18:25 UTC (paper with 18 pages; S1-S6, Y1, Y2 of `draft/SHEET-CHANGES.md` are entered). Every old text below occurred exactly once in its file. Z1-Z8 are for `problems/p047-cotype-finite-cotype-d2/problem.tex`, W1 is for `project_status.yaml`, W2 is for `problems.yaml`, W3 is for `scripts/target_pages.py`. The replacements do not overlap, so the order does not matter.
+Tested on scratch copies: the sheet has 5 pages and no overfull boxes; both YAML files parse. `recorded_results.yaml`, the title and the keywords need no change. `README.md` repeats the texts of the two YAML files and was generated again.
 
 What the addition says, limits first: it does not answer either question of Bourgain. It concerns a special class of functionals (all carried by one strip), and for this class the constant does not depend on the width of the strip.
 
@@ -140,7 +142,7 @@ it follows from an inequality of Bourgain (1985); 22 December 2026,
 New:
 
 ```yaml
-it follows from an inequality of Bourgain (1984). For the special class of functionals given by functions F_j that all vanish outside the strip |x-y| < delta and satisfy |F_j| <= K ||f_j||/delta the cotype 2 inequality holds with the constant C(1+log K), which does not depend on delta (added later, audited separately); 22 December 2026,
+it follows from an inequality of Bourgain (1984). For the special class of functionals given by functions F_j that all vanish outside the strip abs(x-y) < delta and satisfy abs(F_j) <= K ||f_j||/delta the cotype 2 inequality holds with the constant C(1+log K), which does not depend on delta (added later, audited separately); 22 December 2026,
 ```
 
 ## W2 (problems.yaml)
@@ -155,6 +157,20 @@ New:
 
 ```yaml
     for n tensors, κ > 0, it follows from an inequality of Bourgain (1984). For the special class of functionals
-    given by functions F_j that all vanish outside the strip |x-y| < δ and satisfy |F_j| ≤ K‖f_j‖/δ the cotype 2
+    given by functions F_j that all vanish outside the strip abs(x-y) < δ and satisfy abs(F_j) ≤ K‖f_j‖/δ the cotype 2
     inequality holds with the constant C(1+log K), which does not depend on δ (added later, audited separately)'
+```
+
+## W3 (scripts/target_pages.py)
+
+Old:
+
+```python
+(Bourgain, 1984 and 1985)",
+```
+
+New:
+
+```python
+(Bourgain, 1984 and 1985). With an additional factor C_κ n^κ for n tensors, κ > 0, it follows from an inequality of Bourgain (1984). For the special class of functionals given by functions F_j that all vanish outside the strip abs(x-y) < δ and satisfy abs(F_j) ≤ K‖f_j‖/δ the cotype 2 inequality holds with the constant C(1+log K), which does not depend on δ (added later, audited separately)",
 ```

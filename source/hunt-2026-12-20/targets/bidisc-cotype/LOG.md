@@ -263,3 +263,11 @@ Remark: (a) would follow if for every common density w the class |F_j|<=K||f_j||
 - Stronger Proposition 8: checked completely; numerical sanity checks of the identity (7.21) and of P_rho*|phi| <= 3|phi| passed.
 - Second proof of Corollary 4.1 (audit/STRIPS-SECOND-PROOF.md): steps (S1)-(S7) checked completely, correct. Recommendation: keep the present proof.
 - To do: read the result of the comparison (18:30 UTC), enter what is asked for in the draft files, report by 19:15 UTC. The coordinator installs.
+
+## Notes S (22 December 2026, 18:31-18:40 UTC): end of the work on P047
+
+- The comparison is finished (17:50 UTC): VALID for exactly draft/p047-v2-final. No correction of the paper.
+- Installed (file times 18:25:54-56 UTC, not by me): paper, sheet, project_status.yaml, problems.yaml, scripts/target_pages.py, README.md.
+- Checked by me: papers/p047-*.tex and .pdf have the audited sums; the installed sheet is identical with my tested copy, compiles without overfull boxes, and its PDF has the same text; all blocks Z1-Z8, W1-W3 occur exactly once; problems.yaml and scripts/target_pages.py have the same text for P047; both YAML files parse; the credit "Bourgain (1985)" for the inequality with n^kappa is gone everywhere.
+- SHEET-TEXT-2.md, NOTE.md, CHANGES.md brought in line with this. CONSTRUCTOR.md and CONSTRUCTOR-2.md are not changed.
+- Verdict of the hunt: PARTIAL-CLAIM. Both questions (cotype 2, finite cotype) stay open. Nothing is left to do.

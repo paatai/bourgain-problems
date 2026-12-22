@@ -26,3 +26,12 @@ See `CONSTRUCTOR.md` (PARTIAL-CLAIM): the cotype-2 inequality for functionals of
 
 ## Files
 `CONSTRUCTOR.md` (statements and proofs), `LOG.md` (dated log, including failed attempts and unproved observations), `num/` (numerical experiments, not used in proofs), `refs/` (downloads).
+
+## Addendum (22 December 2026, 18:35 UTC): corrections to this note
+
+The text above is from the first part of the work (13:20 UTC). Two points are outdated.
+
+1. **Obstacle 1.** In the model case $v=\delta^{-1}1_{|x-y|<\delta}$ the loss $\log(1/\delta)$ is not real: for functionals that are all carried by one strip the cotype 2 inequality holds with the constant $C(1+\log K)$, which does not depend on $\delta$ (`CONSTRUCTOR-2.md` and the paper, Corollary 4.1). The fixed weight is also not the only cause of the logarithm in the method: the projection in $x$ alone loses $c\log(1/\delta)$, for every admissible outer function (paper, Proposition 8). The proof for strips changes both. Couplings of $x$ and $y$ on many scales stay open: each dyadic scale costs at most a constant (Lemma 7), and we have no way to sum these without loss.
+2. **Known results.** The inequality for product measures in Bourgain (1985), Proposition 9, has its first source, with proof, in Bourgain, Trans. AMS 286 (1984), Proposition 4.4. It gives the inequality for $n$ elementary tensors with an additional factor $C_\kappa n^\kappa$, $\kappa>0$, and hence the cotype $q$ inequality for elementary tensors for every $q>2$ (`NOTE-BOURGAIN-P9.md`).
+
+Final form of all statements: `papers/p047-cotype-dual-bidisc-algebra.pdf` (27 pages). Label: audited, not independently reconstructed. Both questions of Bourgain stay open.
