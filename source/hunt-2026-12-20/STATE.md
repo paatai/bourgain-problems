@@ -34,23 +34,40 @@ stopped and that the preprint's claim is unchecked by us.
 Added 22 Dec 07:27 UTC: X4 (sources and precise formulations of the UNCLEAR problems; bc-274ded1c), stopped at about 07:18 UTC; lit/X4.md
 is partial (P387, P422 missing). The final report must list it.
 
-### Workers (model claude-opus-5-6, max effort; updated 22 Dec 07:26 UTC)
+Added 22 Dec 08:28 UTC: two more workers were stopped under the usage policy: (1) the batch audit of X2's short deductions
+(bc-fd73a109); D1 (P291) and D8 (P035) were finished and may be used, D2 (P280), D3 (P041), D4 (P163), D5 (P190), D6 (P069, X2's
+deduction) are closed: no audit, no half disks from them; a turn started by an older queued message was stopped by the coordinator;
+(2) the write-up of P244 (bc-b4920ece); targets/sector-remainder/ is unfinished: do not use, finish, audit or commit; P244 keeps its
+disk. Two sub-helpers of X2 also ended with an error of unknown cause (c8 = bc-accbe6bb: older sources of P338, P341, P344, P350, P355,
+P376, P382, P385, P399, P400, P402, P406, P407, P408, P411, P412, P413, P423, P426, P429; b04 = bc-fe159a4b: recent citations of 13
+problems); treated as stopped: these searches stay undone (say so in the final report). b09's finished note may be used.
+
+### Workers (model claude-opus-5-6, max effort; updated 22 Dec 08:34 UTC)
 RESULTS SO FAR (see Queue for what is still missing for each)
 - P022 (H^infinity, alpha(n) unbounded): audit VALID (targets/h-infinity-alpha/AUDIT.md), blind RECONSTRUCTED => both gates
   passed => GREEN; paper being written by bc-028f6eb7 (papers/p022-h-infinity-grothendieck-alpha.*).
-- P026 (minimum-norm lifting): constructor + coordinator check + blind RECONSTRUCTED (targets/min-norm-lifting/BLIND.md);
-  audit bc-c4e16545 running.
-- P371 (Bourgain-Lewko Problem 10.5, every gamma < 1): constructor (CONSTRUCTOR2.md) + coordinator check + blind
-  RECONSTRUCTED (BLIND.md); audit bc-64eaeadc running (AUDIT2.md). L_1 case: AUDIT.md.
-- P210 (Bourgain-Brezis Open Problem 2): coordinator check done; audit VALID (07:25 UTC, targets/bb-bounded-primitives/AUDIT.md;
-  eight fixes on credit; the new case also follows from arXiv:2608.07845 by traces from dimension n+1); blinds bc-a99e7468
-  (non-integer s), bc-3816e8cc (integer s) running; paper being written by bc-600cca34 (papers/p210-*; then P371).
-- Short deductions of X2 (P291 square tori, P280 rate, P041 unconditional, P163 growth, P190 KP-II, P069, P213): one batch audit
-  bc-fd73a109 -> targets/short-deductions/AUDIT.md (18:00 UTC). Valid and relevant ones: half disks at assembly.
+- P026 (minimum-norm lifting): audit VALID WITH MINOR FIXES outside the proofs (f4a043d), blind RECONSTRUCTED => both gates passed
+  => GREEN; paper being written by bc-028f6eb7 (papers/p026-*, 14:00 UTC).
+- P022: paper done (1257fdc). P210: both blinds RECONSTRUCTED (263ace0), paper done => GREEN with the exact credit line (integer s:
+  Dai et al.; ours: non-integer s, 2 < p <= n-l). Tell the owner that the auditor advises against a plain "solved by this project".
+- P371 (Bourgain-Lewko Problem 10.5, every gamma < 1): audit VALID WITH MINOR FIXES (credit, citations; Lean check), blind
+  RECONSTRUCTED => GREEN with credit to L. Eriksson (construction; he announces the theorem by title, no public proof) and Pisier; name
+  yellow as the alternative in the final report. Rule: yellow if a complete public solution existed before ours (P372, P370, P110),
+  else green. Paper being written by bc-600cca34 (papers/p371-*, 14:00 UTC).
+- P217 (Long-Lubotzky-Reid conjecture): SOLVED-CLAIM for all n from refereed inputs (targets/llr-tau/CONSTRUCTOR.md, Theorem C; Theorem A
+  for SL(2,C)). Audits: bc-098b8315 (AUDIT-AB.md, A, B, literature, 16:30), bc-38a065be (AUDIT-C.md, 18:00); blind of the general
+  theorem bc-2fa9219a (cloud, 21:00; A and B-conditional were reconstructed before). Paper by the constructor bc-97e14527
+  (papers/p217-*, first version 15:00). Both gates => GREEN (credit: Avni-Gelander Theorem 1.5(3) for the main step of C).
+- P014 (Dunford-Pettis property of l_infinity-sums and duals): SOLVED-CLAIM, answer NO (targets/dpp-duals/CONSTRUCTOR.md). Audit
+  bc-48e1edd8 (AUDIT.md, 16:30), blind bc-bae0a448 (cloud, 19:30); the constructor bc-20a67136 formalizes in Lean (dpp-duals/lean,
+  interim 14:00, end 19:30). Both gates => GREEN; paper then.
+- P306 (random wave model realized by explicit eigenfunctions beyond flat tori): SOLVED-CLAIM of the dispersive scout for all round
+  spheres (scout-dispersive/P306/: sums of N(l) zonal harmonics; nodal count). Audit bc-b4001605 (P306/AUDIT.md, 16:30), blind bc-c78f1c3f
+  (cloud, 19:30). Both gates => GREEN.
+- P069 (projection bodies): PARTIAL-CLAIM of the analysis scout (scout-analysis/p069-projection-bodies/): Weil's equivalence fails
+  for general bodies, n >= 3. Audit bc-7e8ecc47 (17:00) => half disk. Not the same as X2's stopped deduction D6.
 - P110 (equal segments, n = 3, 4): own claim, targets/ball-equal-segments/CONSTRUCTOR.md (from lit/X2.md); coordinator checked
   Steps 0-3; audit bc-32995e25 (AUDIT.md) and blind bc-443574ec (cloud) running since 07:21 UTC.
-- P217 ((tau) for Gamma < SL(2,C)): blind RECONSTRUCTED for (A), and for (B) conditional on arXiv:2608.00755
-  (targets/llr-tau/BLIND.md); write-up bc-97e14527 running (14:00 UTC), then audit.
 - P257 (E^{3/2} for curvature of nodal lines): blind RECONSTRUCTED (07:29 UTC, targets/nodal-curvature/BLIND.md); write-up bc-4c17a8f8
   running (14:00 UTC), then audit.
 - P257, second step (started 08:20 UTC): K(disc) <= C N log N would give K_phi <= C E log E. Coordinator's plan in
@@ -73,15 +90,14 @@ RESULTS SO FAR (see Queue for what is still missing for each)
   after the gates: at least half (equal phases theta_1 = theta_2 stay open). P413, P411: half at most, depends on the audit's wording.
 - P293 (Bourgain-Demeter kernel): dynamics scout, targets/scout-dynamics/p293-kloosterman-kernel/: rigorous only for n = 1, 2 and
   an exact formula; strong numerical evidence that the conjecture fails for n = 1 mod 4, lambda a square. No audit yet (scout goes on).
-- P244 (sector counts with the Lax-Phillips remainder): found by X2's helper and by X4 independently; write-up bc-b4920ece ->
-  targets/sector-remainder/CONSTRUCTOR.md (14:00 UTC), then audit. Disk: half.
+- P244: closed (write-up stopped by the platform, see above).
 - P372: audit VALID WITH MINOR FIXES, blinds RECONSTRUCTED, paper done (papers/p372-*). Eriksson has priority => YELLOW.
 - P370: audit of Eriksson's preprint VALID WITH MINOR FIXES, blind RECONSTRUCTED (targets/ons-p370/) => YELLOW.
 - P161: CONFIRMED-SOLVED (claimed; audited) => YELLOW. P045, P060, P067: yellow, applied (e26777d).
 - P010: red, text only. P028: our Theorem K valid (closes a route), disk unchanged.
 RUNNING, OTHERS
 - Constructors until 19:00 UTC: P047 bc-c3c86e7b (bidisc-cotype), P003 bc-9d9157ef (basis-rnp), P035 bc-f5708174 (dpp-biduals),
-  P046 bc-3eb38af1 (tridisc-multipliers), P014 bc-20a67136 (dpp-duals). Until 20:00: P027 bc-ac320e5b (disc-algebra-extension),
+  P046 bc-3eb38af1 (tridisc-multipliers). Until 20:00: P027 bc-ac320e5b (disc-algebra-extension),
   P032 bc-538e1b06 (u-dual-gt), analysis scout bc-33dbd3cc (scout-analysis; now on P291).
 - New scouts since 07:26 UTC (until 19:30 UTC; common text /home/ubuntu/work/coord/scout_common.md): dispersive PDE bc-a040bc91
   (targets/scout-dispersive), Schroedinger operators bc-6629abf8 (scout-schroedinger), dynamics and decoupling bc-9b5a5122

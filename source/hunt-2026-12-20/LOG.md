@@ -619,3 +619,14 @@
   lambda^{-(3n-4)/(5n-4)+kappa} (arXiv:2104.13274 with the loss removal of 2508.05573); the title of 2104.13274 is
   "Bounds for spectral projectors on tori". P291: best-known lines corrected in the same way. P257, second step:
   constructor (this VM) and an independent attempt from the statement only (cloud) started at 08:20 UTC.
+- 2026-12-22 00:33 PT: 08:45 UTC. Gates: P210 both blinds RECONSTRUCTED; P371 audit VALID WITH MINOR FIXES (Lean check
+  of the main theorem), blind done before; P026 audit VALID WITH MINOR FIXES, blind done before. So P022, P026, P210
+  and P371 have passed both gates. Papers on P022 and P210 finished; P026 and P371 being written. New full claims:
+  P217 (Long-Lubotzky-Reid conjecture for all n, from refereed inputs) and P014 (Bourgain 1981: the Dunford-Pettis
+  property of an l_infinity-sum of finite dimensional spaces does not pass to the sum of the duals). Audits and blind
+  reconstructions started. New partial claim P069 (Weil's equivalence fails for general convex bodies), audit started.
+  Stopped by the platform under the usage policy: the batch audit of X2's short deductions (after D1 and D8) and the
+  write-up of P244. Both left stopped, scopes closed. X2's sub-helpers c8 and b04 ended with an error of unknown
+  cause; treated as stopped. D8 (P035, bidual of C^1 is not a Grothendieck space): valid but not new (Hamad's note of
+  15 December and a Lean-checked public record of 19 to 21 December); goes to the literature part of the sheet. Sheet
+  helper A finished list A (32 sheets).
