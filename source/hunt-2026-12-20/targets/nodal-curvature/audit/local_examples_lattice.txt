@@ -1,0 +1,25 @@
+# P = e^{i beta} e^{-i n z} prod (z - b_j), b_j on a lattice with about n/(4 A^2) * pi points in |z| < 1/2 (spacing A n^{-1/2}); beta = 0.3 and the mean over beta
+lattice A=1.0, n=25, 20 zeros in |z|<1/2                   N=  43.93  K=   67.16 (coarser mesh    67.27)  length=  9.16  len/N=0.208  K/N= 1.529  K/(N log N)= 0.404  K/N^2=0.0348
+      mean over beta: K = 69.88,  K/N = 1.591,  K per zero = 3.494,  (4/pi) log(n d) = 2.049
+lattice A=1.0, n=50, 39 zeros in |z|<1/2                   N=  86.58  K=  159.15 (coarser mesh   158.47)  length= 18.42  len/N=0.213  K/N= 1.838  K/(N log N)= 0.412  K/N^2=0.0212
+      mean over beta: K = 162.58,  K/N = 1.878,  K per zero = 4.169,  (4/pi) log(n d) = 2.490
+lattice A=1.0, n=100, 80 zeros in |z|<1/2                  N= 170.61  K=  357.44 (coarser mesh   356.62)  length= 35.30  len/N=0.207  K/N= 2.095  K/(N log N)= 0.408  K/N^2=0.0123
+      mean over beta: K = 358.28,  K/N = 2.100,  K per zero = 4.479,  (4/pi) log(n d) = 2.932
+lattice A=1.0, n=200, 158 zeros in |z|<1/2                 N= 340.15  K=  784.11 (coarser mesh   784.14)  length= 68.47  len/N=0.201  K/N= 2.305  K/(N log N)= 0.395  K/N^2=0.0068
+      mean over beta: K = 779.96,  K/N = 2.293,  K per zero = 4.936,  (4/pi) log(n d) = 3.373
+lattice A=1.0, n=400, 315 zeros in |z|<1/2                 N= 679.11  K= 1719.67 (coarser mesh  1711.17)  length=137.92  len/N=0.203  K/N= 2.532  K/(N log N)= 0.388  K/N^2=0.0037
+      mean over beta: K = 1656.69,  K/N = 2.440,  K per zero = 5.259,  (4/pi) log(n d) = 3.814
+lattice A=2.0, n=25, 4 zeros in |z|<1/2                    N=  25.09  K=   16.53 (coarser mesh    16.52)  length=  6.30  len/N=0.251  K/N= 0.659  K/(N log N)= 0.205  K/N^2=0.0263
+      mean over beta: K = 18.18,  K/N = 0.725,  K per zero = 4.545,  (4/pi) log(n d) = 2.932
+lattice A=2.0, n=50, 9 zeros in |z|<1/2                    N=  50.91  K=   46.85 (coarser mesh    46.83)  length= 13.65  len/N=0.268  K/N= 0.920  K/(N log N)= 0.234  K/N^2=0.0181
+      mean over beta: K = 45.31,  K/N = 0.890,  K per zero = 5.034,  (4/pi) log(n d) = 3.373
+lattice A=2.0, n=100, 20 zeros in |z|<1/2                  N= 100.20  K=   96.71 (coarser mesh    96.48)  length= 25.08  len/N=0.250  K/N= 0.965  K/(N log N)= 0.209  K/N^2=0.0096
+      mean over beta: K = 97.77,  K/N = 0.976,  K per zero = 4.888,  (4/pi) log(n d) = 3.814
+lattice A=2.0, n=200, 39 zeros in |z|<1/2                  N= 199.07  K=  218.40 (coarser mesh   217.64)  length= 51.98  len/N=0.261  K/N= 1.097  K/(N log N)= 0.207  K/N^2=0.0055
+      mean over beta: K = 216.20,  K/N = 1.086,  K per zero = 5.544,  (4/pi) log(n d) = 4.256
+lattice A=2.0, n=400, 80 zeros in |z|<1/2                  N= 395.63  K=  476.54 (coarser mesh   473.58)  length=102.37  len/N=0.259  K/N= 1.204  K/(N log N)= 0.201  K/N^2=0.0030
+      mean over beta: K = 466.09,  K/N = 1.178,  K per zero = 5.826,  (4/pi) log(n d) = 4.697
+
+real	9m0.264s
+user	6m42.781s
+sys	1m53.428s

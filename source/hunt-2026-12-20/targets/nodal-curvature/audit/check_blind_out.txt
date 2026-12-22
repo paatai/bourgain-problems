@@ -1,0 +1,7 @@
+1. Green function: sup of the quotient = 2.985 at |a| = 0.923, arg = 0.00   (allowed: 14; BLIND.md: 2.99)
+   Poisson kernel: sup of the quotient = 2.3944, exact -2 + 4 log 3 = 2.3944   (allowed: 6; BLIND.md: 2.39)
+2. max of (2/pi)K(x) - 1 - log 1/(1-x) on [0,1): 0.000e+00 (must be <= 0)
+   2(1+log(11/4)) = 4.0232 < 14 log(4/3) = 4.0275 ;  0.36/0.91 = 0.3956 < 1/2 ;  2(2+2 log 2)... half bidisc: 3.3863 <= 3.4
+3. nested clusters n=2: following the curves, 6 values of beta: 3.13 3.14 3.14 3.14 3.14 3.13   mean 3.14   coarea mean 3.14
+3. nested clusters n=4: following the curves, 6 values of beta: 10.51 10.83 11.49 11.73 10.97 10.56   mean 11.01   coarea mean 11.04
+3. nested clusters n=8: following the curves, 6 values of beta: 30.29 31.07 32.73 33.36 31.41 30.41   mean 31.55   coarea mean 31.61

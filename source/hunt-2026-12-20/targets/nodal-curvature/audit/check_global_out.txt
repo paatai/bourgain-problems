@@ -1,0 +1,19 @@
+Legendre test: 1.1102230246251565e-16 1.3322676295501878e-15
+sphere zonal l=4: K = 15.094, exact 15.094; wrong sign gives 15.094
+sphere zonal l=8: K = 30.988, exact 30.988; wrong sign gives 30.988
+sphere zonal l=16: K = 62.926, exact 62.926; wrong sign gives 62.926
+sphere Re(x+iy)^4: K = 1.37e-13 (exact 0); wrong sign gives 2.22e-13; length 25.033, exact 25.133
+sphere Re(x+iy)^8: K = 1.30e-12 (exact 0); wrong sign gives 1.67e-12; length 50.166, exact 50.265
+sphere Re(x+iy)^16: K = 1.23e-11 (exact 0); wrong sign gives 1.40e-11; length 100.431, exact 100.531
+sphere P_l + sectoral, l=8: K = 99.08, K/E = 1.376; wrong sign 109.14
+sphere P_l + sectoral, l=16: K = 257.36, K/E = 0.946; wrong sign 265.38
+sphere P_l + sectoral, l=32: K = 692.36, K/E = 0.656; wrong sign 699.75
+sphere random l=3 (60 samples): mean K = 15.27 +- 0.24, exact mean 15.49; wrong sign 26.91; mean length 15.33, exact 15.39; max K/E = 1.495
+sphere random l=6 (40 samples): mean K = 58.08 +- 0.86, exact mean 57.97; wrong sign 74.83; mean length 28.79, exact 28.79; max K/E = 1.588
+sphere random l=10 (30 samples): mean K = 156.56 +- 1.68, exact mean 154.14; wrong sign 178.28; mean length 46.58, exact 46.60; max K/E = 1.561
+sphere random l=16 (12 samples): mean K = 387.95 +- 4.40, exact mean 383.25; wrong sign 413.58; mean length 73.28, exact 73.27; max K/E = 1.502
+sphere random l=32 (3 samples): mean K = 1450.14 +- 33.12, exact mean 1491.99; wrong sign 1483.70; mean length 144.13, exact 144.38; max K/E = 1.442
+torus E=5: mean K = 22.95 +- 0.64, Gaussian mean 22.10 (mu(4) = -0.280), max K/E = 5.362, bound 8 pi = 25.13
+torus E=25: mean K = 111.80 +- 3.04, Gaussian mean 110.70 (mu(4) = -0.229), max K/E = 5.078, bound 8 pi = 25.13
+torus E=65: mean K = 272.69 +- 11.55, Gaussian mean 288.08 (mu(4) = 0.197), max K/E = 4.745, bound 8 pi = 25.13
+torus E=325: mean K = 1461.63 +- 13.26, Gaussian mean 1441.58 (mu(4) = 0.161), max K/E = 4.636, bound 8 pi = 25.13

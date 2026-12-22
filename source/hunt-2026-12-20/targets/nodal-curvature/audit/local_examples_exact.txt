@@ -1,0 +1,11 @@
+# closed forms: z^n + c^n has K = 2(n-1) arccos((2c)^n); 1 + exp(Lz) has K = L * |{y: ...}|
+z^5 + 0.45^5   [exact K = 7.51]                            N=   4.96  K=    7.51 (coarser mesh     7.52)  length=  1.05  len/N=0.211  K/N= 1.515  K/(N log N)= 0.946  K/N^2=0.3054
+z^10 + 0.45^10   [exact K = 21.86]                         N=   8.98  K=   21.88 (coarser mesh    21.85)  length=  1.61  len/N=0.179  K/N= 2.436  K/(N log N)= 1.110  K/N^2=0.2712
+z^20 + 0.45^20   [exact K = 55.06]                         N=  16.97  K=   55.06 (coarser mesh    54.92)  length=  2.62  len/N=0.155  K/N= 3.245  K/(N log N)= 1.146  K/N^2=0.1912
+z^40 + 0.45^40   [exact K = 121.37]                        N=  32.94  K=  121.39 (coarser mesh   121.58)  length=  4.63  len/N=0.141  K/N= 3.685  K/(N log N)= 1.054  K/N^2=0.1119
+z^80 + 0.45^80   [exact K = 248.15]                        N=  64.88  K=  247.68 (coarser mesh   249.15)  length=  8.63  len/N=0.133  K/N= 3.817  K/(N log N)= 0.915  K/N^2=0.0588
+1 + exp(10z)   [exact K = 6.00]                            N=   8.42  K=    6.00 (coarser mesh     6.00)  length=  1.63  len/N=0.193  K/N= 0.712  K/(N log N)= 0.334  K/N^2=0.0846
+1 + exp(20z)   [exact K = 10.57]                           N=  15.99  K=   10.56 (coarser mesh    10.57)  length=  2.76  len/N=0.172  K/N= 0.661  K/(N log N)= 0.238  K/N^2=0.0413
+1 + exp(40z)   [exact K = 18.85]                           N=  31.00  K=   18.86 (coarser mesh    18.87)  length=  5.14  len/N=0.166  K/N= 0.608  K/(N log N)= 0.177  K/N^2=0.0196
+1 + exp(80z)   [exact K = 39.15]                           N=  61.00  K=   39.20 (coarser mesh    39.26)  length= 10.24  len/N=0.168  K/N= 0.643  K/(N log N)= 0.156  K/N^2=0.0105
+1 + exp(160z)   [exact K = 81.41]                          N= 121.00  K=   81.62 (coarser mesh    81.99)  length= 20.20  len/N=0.167  K/N= 0.675  K/(N log N)= 0.141  K/N^2=0.0056
