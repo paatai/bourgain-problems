@@ -7,6 +7,10 @@ Read before the first verdict: `ccp/frozen/PCP-PARTIAL-2-frozen-1543.md` (sha256
 
 **BLIND-A.md (second complete proof, K = 25): VALID (16:50 UTC). Section 9. Recommended as the main proof of the note.**
 
+**The complete note `second.tex`: VALID (18:05 UTC). Section 10. One text must be changed before printing: the Provenance.**
+
+**BLIND-B.md (third complete proof, no one-line hint, K = 530): VALID (18:05 UTC). Section 11. "Independently discovered without a hint" must not be used (11.5).**
+
 [GJ95] = M. Girardi, W. B. Johnson, *The complete continuity property and finite dimensional decompositions*, Canad. Math. Bull. 38 (1995), 207–214. I read the published version (Cambridge PDF, sha256 2d341c47…9ccd, `audit/refs/gj_published.pdf`), the final version on Girardi's page, and the older arXiv version math/9302204. "The note" = `NOTE-CCP-frozen-1614.md`. "The text" = Section 2 of `PCP-PARTIAL-2-frozen-1543.md`.
 
 ## 1. Claim as stated
@@ -148,12 +152,12 @@ I read the sheet `problems/p003-rnp-pcp-determined-subspaces-schauder-basis/prob
 
 The CCP is weaker than the RNP and the PCP (RNP ⇒ PCP ⇒ CCP). So the Corollary gives nothing for spaces that have the CCP and fail the RNP or the PCP. For the RNP it adds nothing to Theorem 1 of the sheet. The PCP question stays open.
 
-**Label:** answers a published question of Girardi and Johnson (1995). AI-generated. Passed one hostile audit (this report) and one blind reconstruction (BLIND-A: another AI agent, statements and one line of hint for Theorem R, no hint for the Corollary). Not checked by a human. Unpublished. No earlier proof found. In the words of the project: **verified (passed hostile audit and blind reconstruction with a one-line hint)**. The PCP question of the sheet stays open.
+**Label:** answers a published question of Girardi and Johnson (1995). AI-generated. Passed one hostile audit (this report) and two blind reconstructions by other AI agents (BLIND-A: statements and one line of hint for Theorem R; BLIND-B: statements without this hint; both requests named the standard tools, see 10.3 and 11.5). Not checked by a human. Unpublished. No earlier proof found. In the words of the project: **verified (passed hostile audit and blind reconstruction)**; the long form is in 11.6. The PCP question of the sheet stays open.
 **Place:** separate short note. On the sheet P003 at most two sentences, in "What stays open", in place of the sentence quoted above. It is a neighbour of P003 and not a partial answer.
 
 Sentences that I accept:
 
-> Girardi and Johnson (Canad. Math. Bull. 38 (1995), p. 207) asked the same question for the complete continuity property (CCP). For the CCP the answer is yes: every Banach space that fails the CCP has a closed subspace with a Schauder basis that fails the CCP. (AI-generated proof; it passed a hostile audit and a blind reconstruction with a one-line hint, both by AI agents; not checked by a human; we found no earlier proof.)
+> Girardi and Johnson (Canad. Math. Bull. 38 (1995), p. 207) asked the same question for the complete continuity property (CCP). For the CCP the answer is yes: every Banach space that fails the CCP has a closed subspace with a Schauder basis that fails the CCP. (AI-generated proof; it passed a hostile audit and two blind reconstructions by AI agents; not checked by a human; we found no earlier proof.)
 
 > The proof shows that every infinite-dimensional Banach space has the property (\*\*-K) of Girardi and Johnson with K = 25.
 
@@ -162,7 +166,7 @@ Sentences that must not be used:
 - "This solves P003", "This solves the PCP version", or "This is a partial answer to Bourgain's question". (Failing the CCP is a stronger hypothesis than failing the RNP, and the conclusion is about the CCP.)
 - "Every Banach space has local basis structure", or "has (\*-K)". This is false (Szarek).
 - "K = 257" or "K = 2001" next to a proof that gives 25 (Section 8, fix 1).
-- "Independently discovered" for Theorem R. The hint gave the idea. "Reconstructed with a one-line hint" is right.
+- "Independently discovered", also not "without a hint". For BLIND-A the hint gave the idea. BLIND-B had the statement and the names of the main tools (11.5). "Proved again from the statement alone, without the hint" is right for BLIND-B, together with the sentence on the tools.
 - "New" or "first" without "as far as we found". "Proved" without the label.
 - "Girardi and Johnson conjectured" (they did not).
 
@@ -181,13 +185,13 @@ Minor fixes, none in a proof:
 7. Only if Step C of the frozen note is printed: say why η ≤ 1/2 (δ < 1/5, α_n ≤ 1), and that G_0 = {0} is allowed. With BLIND-A this point disappears.
 8. The remark that Theorem Q' of `PCP-PARTIAL-2.md` follows from Theorem R is correct (choose V ⊂ X' with the (K,n_0)-local basis property before the null family). It is a side remark and not part of the claim.
 
-**What was not checked:** no human has read the proof. BLIND-A had a hint for Theorem R. MathSciNet, Casazza's chapter and the full texts of Pujara 1975, Wessel 1987 and Mankiewicz–Nielsen 1990 were not available.
+**What was not checked:** no human has read the proof. BLIND-A had a hint for Theorem R, and the requests to both blind workers named the main tools. MathSciNet, Casazza's chapter and the full texts of Pujara 1975, Wessel 1987 and Mankiewicz–Nielsen 1990 were not available.
 
 **Files read after the first verdict:** the sheet, `SHEET-TEXT.md`, `AUDIT-PCP-2.md` (Sections 0–3, 8, 9), `audit-PCP/P2-local-basis-property.md`, `checks-C/check_haar_lemma.py`, `BLIND-A.md`, and the project rules on labels. They changed no point of Section 3.
 
 ## 9. The blind proof BLIND-A.md
 
-Text: `ccp/BLIND-A.md`, sha256 90e833d99f9eea03204f76cc4947dcacc3f83797421e1b2b94ce4c15ca0a51bc (checked), 379 lines. Checked line by line on 22 December, 16:40–16:50 UTC. By its header the author (an AI agent) saw only the two statements and one line of hint. The hint is only for Statement 1.
+Text: `ccp/BLIND-A.md`, sha256 90e833d99f9eea03204f76cc4947dcacc3f83797421e1b2b94ce4c15ca0a51bc (checked), 379 lines. Checked line by line on 22 December, 16:40–16:50 UTC. By its header the author (an AI agent) saw only the two statements and one line of hint. The hint is only for Statement 1. (Correction, 18:05 UTC: the request to this agent also named the main tools, see 10.3 and 11.7.)
 
 **VERDICT ON BLIND-A: VALID. Every step is correct, for real and complex scalars. No gap, no error, no wrong constant. Theorem R holds with K = 25, and the basis of Y has constant ≤ 52.**
 
@@ -245,7 +249,7 @@ The remarks in its Section 1 and Section 4 are heuristics. I found nothing wrong
 
 Both forms have the same reason: the Hilbert weight must grow relative to the weight of the copies of F by a fixed factor per level (2^{1/4} there, w/√2 here).
 
-**Independence.** For Theorem R the idea is the same, because the hint gave it. All details were found again. So BLIND-A confirms the theorem, but it is not an independent discovery of the idea. For the Corollary there was no hint, and the proof is really different in Steps B and C.
+**Independence.** For Theorem R the idea is the same, because the hint gave it. All details were found again. So BLIND-A confirms the theorem, but it is not an independent discovery of the idea. For the Corollary there was no hint except the name of Liapounoff's theorem in the request (11.7), and the proof is really different in Steps B and C.
 
 ### 9.4 Recommendation
 
@@ -268,16 +272,183 @@ Step 8 can be avoided. Put e'_ij = e_ij − N^{−1}Σ_{i'}e_{i'j} and u_ij = U(
 
 So E = E_1 and K = 24, without P, R and S_0.
 
-After I had written these lines I opened the draft of the note. Its new Section 2 (`/home/ubuntu/work/build/p003ccp/newsec2.tex`, 16:44 UTC, sha256 316feb544024…) contains the same change (Φf = Λf + δS(f − ∫f)), found by its writer. So the change has been found twice. I read that file line by line: correct, for every F ⊂ Z that C-embeds in all finite-codimensional subspaces it gives F ⊂ G ⊂ Z with bc(G) ≤ 24C. Checked there: (2√2/3)^r ≤ 1/(600CD) is exactly what ‖Λ(1_Qx)‖ ≤ δ|x| needs; the five pieces give (16+3C)(1+η)³; δ|f|_2 ≤ (2.01 + 0.0101)‖Φf‖; 19(1+η)⁴C + 2.01·2.03 < 24C. **This form is the best one for a reader.** With C ≤ 25/24 it gives K = 25. (The comparison of the complete note comes later.)
+After I had written these lines I opened the draft of the note. Its new Section 2 (`/home/ubuntu/work/build/p003ccp/newsec2.tex`, 16:44 UTC, sha256 316feb544024…) contains the same change (Φf = Λf + δS(f − ∫f)), found by its writer. So the change has been found twice. I read that file line by line: correct, for every F ⊂ Z that C-embeds in all finite-codimensional subspaces it gives F ⊂ G ⊂ Z with bc(G) ≤ 24C. Checked there: (2√2/3)^r ≤ 1/(600CD) is exactly what ‖Λ(1_Qx)‖ ≤ δ|x| needs; the five pieces give (16+3C)(1+η)³; δ|f|_2 ≤ (2.01 + 0.0101)‖Φf‖; 19(1+η)⁴C + 2.01·2.03 < 24C. **This form is the best one for a reader.** With C ≤ 25/24 it gives K = 25. (The complete note: Section 10.)
 
-## 10. The complete note, version `second.tex` (check in progress)
+## 10. The complete note, version `second.tex`
 
-Text: `/home/ubuntu/work/build/p003ccp/versions/second.tex`, sha256 b2587dfdfd4f2d145bacc1f23e7d33a583a91f4ab43f75d98430e74685390b01 (checked).
+Text: `/home/ubuntu/work/build/p003ccp/versions/second.tex`, sha256 b2587dfdfd4f2d145bacc1f23e7d33a583a91f4ab43f75d98430e74685390b01 (checked), 460 lines, 12 pages, build log without warnings. All numbers of formulas and sections in this part are those of the note. η = 1/100.
 
-**Interim result (17:50 UTC): Sections 2 to 5 are correct, line by line. No gap found.** Section 2 is the file `newsec2.tex` of 9.6 with two letters renamed (token comparison). Still open: some quotations, Provenance.
+**VERDICT ON THE NOTE (18:05 UTC): VALID. All proofs are complete and correct, for real and complex scalars. No gap, no wrong constant. All quotations that I could check are right; 10.2 names the few that I could not check. One text must be changed before printing: the Provenance (10.3, point 1). It is incomplete about what the blind workers saw.**
 
-## 11. BLIND-B.md (check in progress)
+I read the complete proofs (Sections 2 to 5) three times, and everything else once or twice. The change since 9.6: Section 2 is `newsec2.tex` with two letters renamed (s → t, q → g; compared token by token: 20 changes, nothing else). The three changes in `first-second.diff` (sentence on Wessel, consistency of Θ, number of elements in Remark 7) are right.
 
-Text: `ccp/BLIND-B.md`, sha256 8053a3384f9eb9711c5b2ee9f572dfb2564e2ef5e8c88b4869ad0fabee8863b1 (checked).
+### 10.1 Line by line
 
-**Interim result (17:50 UTC): complete and correct, K = 530, dim E < 2n^5.** Details follow.
+73. **(2.1).** OK. With N = 2^r and δ = (ND)^{−1/2}/100 it is the same as 6C(2/3)^r D^{1/2} ≤ δ.
+74. **2.1, (2.2)–(2.4).** OK. (2.2) stays true for subsequences (put x_k = 0 at the omitted indices). (2.3): difference of two partial sums. (2.4): by (2.3) the error η/(2+2η)·max‖x_k‖ is at most ην_s(x). Ramsey for sets of 2m elements, with finitely many colours by Arzelà–Ascoli.
+75. **2.2, (N1), (N2).** OK. L = P+2, so all indices of u_q increase with i, and each block has the pattern −x_i, +x_i, as in u. The mean value telescopes. P → ∞ with fixed x_i. The step from subsets A to θ_i ∈ [0,1] is convexity. The step to θ_0 costs ‖x_0‖ ≤ (1+η)‖u‖; so 2(1+η)².
+76. **(N3).** OK. (N2) is used twice with θ_0 = 0 (positive and negative parts), then (2.4) with zero vectors at further indices. No permutation is used: both index sequences increase.
+77. **2.3, 2.4.** OK. Coefficients: y_0 and y_I for I in the chain, (2.8), and the five terms 2, 3C, 4, 6, 4 (in units (1+η)³‖u‖). For fixed d both I_i and I_{i+d} (or I_{i−d}) have increasing numbers. 2+3C+4+6+4 ≤ 19C.
+78. **2.5.** OK. 2^{−r}(1 + 6C(4/3)^r − 6C) ≤ 6C(2/3)^r, because 6C ≥ 1.
+79. **2.6, the Hilbert part for f − ∫f.** OK. Φ(constant x) = x, so F ⊂ G ⊂ Z. (2.12) needs that Γ norms Λ(𝓔). The estimate ‖x_0‖ ≤ (1+η)‖Φf‖ needs that the range of S lies in ker Γ_0; this is true because Γ ⊃ Γ_0 is demanded. δ|f|_2 ≤ (2.01 + 0.0101)‖Φf‖ = 2.0201‖Φf‖ ≤ 2.03‖Φf‖. So Φ is injective.
+80. **2.7.** OK. |y| ≤ |f(Q)| and |Rf|_2 ≤ |f|_2, because (Q,l) ↦ 1_Qe_l is orthonormal for |·|_2. Rf − y_0 is the orthogonal projection of Rf. 19(1.01)⁴C + 2.01·2.03 ≤ 19.78C + 4.09 ≤ 23.87C < 24C.
+81. **Lemma 6.** OK, and this is the shortest form of the compactness step. A(W) is monotone, and V has the smallest possible number of classes. So A(V∩W) = A(V) for every W. F′ lies in V∩W ⊂ W. The finite union exists because log d is a metric on a compact space.
+82. **Proof of Theorem 1.** OK. V is chosen before F and depends on X, n, Z only. Proposition 5 is used with V in place of Z, so G ⊂ V. 24·26/25 = 24.96 < 25.
+83. **4.1.** OK. Complex case: real or imaginary part, with c/2 in place of c. ‖f_t − g_t‖ ≤ c/4 by uniform integrability, ‖g‖ ≤ c/4 by weak lower semicontinuity, so ‖T b_t‖ ≥ (c/2)/(2M) = 2ϱ with ϱ = c/(8M). 2ϱ ≤ ‖Tb_t‖ ≤ 1.
+84. **4.2, extreme points in place of Liapounoff.** OK. b_t′ exists because the images of the b_t tend to 0 in a finite-dimensional space. ‖Tf‖ ≥ 1.5ϱ/(1+ϱ/2) ≥ 1.2ϱ. 𝒞 contains f, is convex and weak\* compact (a and all g are in L_1). v has ∫va = ‖Tf‖ exactly. If |v| < 1 on a set of positive measure, a function w ≠ 0 on B satisfies finitely many linear conditions, and v ± w ∈ 𝒞. The functions in 𝒢 may be taken real, because v is real. The proof of Lindenstrauss (1966) has the same structure, so "variant" is right.
+85. **4.3.** OK. Order: Γ, then n and 2^{n−1}, then V_n, then z_i\*, then v_n, then G_n. T(v_n1_A) lies exactly in V_n. If the span is smaller, it is enlarged inside V_n (dim V_n = ∞).
+86. **4.4.** OK. 1.01·(1+50) = 51.51 < 52. G_0 = {0} is no problem.
+87. **4.5.** OK. Θ is well defined (now said in the text), isometric on dyadic step functions, and Θρ_n = v_n. TΘ maps into Y because Y is closed.
+88. **5.1, proof of Theorem 3(b).** OK. diam ≥ 3κ gives a point at distance ≥ κ from x. Finite families: (B_{X\*})^k is compact, and (i) holds for all w in a weak neighbourhood of 0. ε_n ≤ κ/4, so ‖w′‖ ≥ κ − ε_n ≥ κ/2. Σε_i ≤ 1/2, so Y_0 is bounded. n > n_0 gives (y,x) ∈ 𝒩_{n−1}. Here Theorem 3(a) is used **after** V_n and F_n are chosen; this is the reason for its stronger hypothesis. 1.01·(1+48C) ≤ 49.49C.
+89. **Remark 7.** OK with the **number of elements**. (With the dimension of span W it would need a linear choice of the w′. The writer has seen this himself.) d_n is known before V_n; F_n is enlarged inside V_n to dimension d_n.
+90. **Corollary 4 (a).** OK. n unknowns, rD equations, n > rD. The map x ↦ U(t_1x,…,t_nx) is a C-embedding because ‖t‖_p = 1. Also for p = ∞.
+91. **(b), real scalars.** OK, C = 2λ.
+92. **(b), complex scalars.** OK. Upper bound 2λ. Σ_j|β_ij| ≤ ‖f_i‖·2λ. q = 1/(8λ): the expected double sum is ≤ 2λq²n = qn/4, so at most qn/2 bad indices in the mean, and at least n/(16λ) elements remain. The term β_ii does no harm, because |1 − iβ_ii| ≥ 1. Lower bound ½max|t_j|.
+93. **(c).** OK, C = 2C_1C_2. X is not reflexive because it fails the PCP.
+94. **ℓ_2(X).** OK in both directions. ℓ_2^n(ℓ_2(X)) = ℓ_2(X), so p = 2, C = 1. Converse: U_0 is weakly open (P_m is weakly continuous, the norm is weakly lower semicontinuous), the tails are < ε, and the diameter is ≤ 3ε.
+95. **Remark 10.** OK. For the least r in (2.1): N ≤ 2(600CD)^{11.78} ≤ 2(600CD)^{12}.
+
+**Attacks that failed:** V dependent on F; a constant that depends on n, m, r or on the basis of F; a complex multiplier; a permutation of the copies; G not inside Z; a circular choice Γ – S – δ (δ depends on N and D only); loss of the exact condition ∫va = ∫fa at the extreme point; T(v_n1_A) only near V_n.
+
+### 10.2 Quotations
+
+| Source | Result |
+|---|---|
+| [GJ95], published text | Right: question p. 207 word for word; definitions p. 211; "We do not know any example …" p. 211 word for word; (\*-K) for spaces without cotype and for lattices pp. 211–212; Cor. 3 p. 211; Cor. 4 p. 212; Prop. 5 and Rosenthal's exposition p. 213; Szarek's spaces p. 211; real scalars (Lemma 2, p. 210); the stronger property of the vectors (Theorem 1(1), p. 208). |
+| arXiv:math/9302204 | Right: it has neither (\*\*-K) nor this Cor. 4. Its own Cor. 4 is only for spaces that fail cotype. |
+| Theorem of Wessel | Right as quoted in [GJ95, p. 207]. Petrakis (p. 713) gives the exact form: a δ-tree whose nodes form a basic sequence. |
+| [Pet96, Theorem 7] | Right. |
+| [Sz87], Prop. 5.5, Cor. 5.6 | Right (page images of pp. 93–94). |
+| [MOP05, p. 176] | The sentence on the RNP and the PCP in L_1 is there, with the names of Bourgain and Rosenthal. The page number comes from the project notes. |
+| [ASW10, Section 7] | Right: "for any norm on R^N (or C^N)". Its Section 8 says that the proofs of [FLM77] carry over to the complex case. |
+| [MMT95] | Right: compactness in 1.4.4, stabilization in 1.6.4 (arXiv version). |
+| [Li66] | Right: J. Math. Mech. 15 (1966), no. 6, 971–972; proof by an extreme point. |
+| [RNP26, Section 1.6] | Right: "What stays open", with the conditions on a counterexample. |
+| [KP62] | By the attribution in [MOP05]. Not opened. |
+| [MP76, Théorème 1.1] | **Not opened by me:** the two servers show a check against automatic readers, and I did not go around it. Auditors C2 and D of the main paper have read it (`AUDIT-D.md` l. 333, `AUDIT-C2.md` l. 293): real scalars. The note uses it only for real scalars, which is right. |
+| [Pe71], [JRZ71] | Not opened. The note says so for [JRZ71]. |
+| Hint in the Provenance | Word for word as in the request. |
+
+The other entries of the bibliography agree with Crossref.
+
+### 10.3 Changes before printing
+
+**1. Provenance (must).** The note says that the third worker "saw only the statements … and this hint". But the request to this worker also said: "You may consult textbooks and classical papers for standard facts (Ramsey's theorem, Dvoretzky's theorem, compactness of the Banach-Mazur space, Haar functions, Liapounoff's theorem, and so on)." These are the main tools of the proof. The request to the fourth worker (BLIND-B) has the same sentence. A reader must know this. Exact text:
+
+(a) In the sentence on the third worker replace "this worker saw only the statements" by "this worker was given the statements".
+
+(b) After "Sections 2 and 4 are based on it." insert:
+
+```latex
+A fourth worker was given the same statements, but not this hint. This worker found a complete proof of both theorems, too, with the constant $530$ in place of $25$. It is close to the first proof and is not printed here. The requests to the third and to the fourth worker also mentioned Ramsey's theorem, Dvoretzky's theorem, the compactness of the Banach--Mazur space, Haar functions and Liapounoff's theorem as examples of standard facts that may be used. The proof in this paper uses the same tools (in Section~\ref{subsec:pm} a variant of Liapounoff's theorem).
+```
+
+(c) In place of the two sentences after the GATE comment ("The text of Sections … has been checked only by the worker who wrote it. No proof has been found without a hint so far.") put:
+
+```latex
+The same auditor then read the proof of the fourth worker and the complete text of this paper, and found no error and no gap in the proofs.
+```
+
+This sentence is true for `second.tex` with the changes of this list. If a proof is changed after that, I have to read the change first.
+
+**2. Remark 9.** "So Theorem 3(a) does not hold for all Banach spaces" → "So the conclusion of Theorem 3(a) does not hold for all Banach spaces." (Theorem 3(a) itself has a hypothesis and is true.)
+
+Optional:
+
+**3.** Section 2.4: "Indeed, either I and I_i are disjoint, or I ⊂ I_i". The third case I ⊋ I_i cannot happen: then t would be in the interior of I, and I would be in the chain. Half a sentence is enough.
+**4.** Remark 8: "all infinite-dimensional Banach spaces".
+**5.** Remark 10, two facts that the proofs give and the note does not say (both are checked). I recommend them, because they answer the natural question on the size of G:
+
+```latex
+The map $\Phi f\mapsto\int_0^1f$ is a projection of $G$ onto $F$, and its norm is at most $1+\eta$. The proof that was found first gives a larger constant, but the smaller dimension $\dim G<2D^5$ (for $D\ge2$).
+```
+
+The first follows from (1.1) for Γ_0. The second: in the first proof (Lemma H) dim(F+G) = D·2^h with the least h such that 2^{h/4} ≥ D. BLIND-B has the same number. See 10.4 for more.
+**6.** Section 1.3: "we have not seen [MP76]": still true for the writer and for me. "Other workers of this project have read the theorem" could be added.
+**7.** The letter r has three meanings (depth in Section 2, number of classes in Lemma 6, number of functionals in 5.2). Harmless.
+**8.** Provenance: "All workers use the same AI system. So their errors may be correlated." By the file headers both blind workers are Claude Opus 5.6, and so am I; I do not know it for the others. The first sentence of the Provenance names one system. I recommend this addition.
+
+Everything else in the Provenance is right: two audits of the first proof of the main step (`AUDIT-PCP-2.md` and this report), one of Theorem 3 (`AUDIT-PCP-2.md`), one of Theorems 1 and 2 (this report), and Theorem 1 was noticed by the auditor of the PCP text (`AUDIT-PCP-2.md`, Section 8).
+
+### 10.4 The dimension of G (my own remark; optional; nobody else has checked it)
+
+The note has dim G ≤ 2D(600CD)^{12}. The same proof gives much less, with two changes:
+
+- **John's ellipsoid in place of the Auerbach basis:** a Euclidean norm with ‖x‖ ≤ |x| ≤ D^{1/2}‖x‖ on F, and e_1,…,e_D orthonormal for it. Then (2.11) needs D^{1/2} in place of D in (2.1). Nothing else changes. dim G ≤ 2(600C)^{12}D^7.
+- **Weight w in place of 3/2**, √2 < w < 2 (and 2/w in place of 4/3). The constant 19C becomes A = 2 + Cw/(w−1) + 2/(2−w) + 2w/(2−w) + 2/(w−1), and (2.1) becomes (w/√2)^r ≥ 200CwD^{1/2}/(2−w). Then bc(G) ≤ 1.01⁴A + 4.09.
+
+| w (C = 1) | bc(G) ≤ | dim G, Auerbach basis | dim G, John |
+|---|---|---|---|
+| 3/2 | 23.9 | D^12.77 | D^6.88 |
+| 8/5 | 26.0 | D^6.62 | D^3.81 |
+| 2^{3/4} | 29.4 | D^5 | D^3 |
+| 7/4 | 34.3 | D^4.25 | D^2.63 |
+
+So with w = 2^{3/4}: bc(G) ≤ 30C and dim G ≤ 2(1058C)⁴D³. Checked by hand and in exact arithmetic (`audit/check_weights.py` → `audit/check_weights_out.txt`: w = 3/2, 5/3, 37/22, 7/4 and r ≤ 5; 134148 entries, 0 violations).
+
+**Lower bound.** F is (1+η)-complemented in G. By [Sz87, Prop. 5.2, p. 92] there is for every D a real D-dimensional F such that dim G·λ·bc(G) ≥ c(D/(1+ln D))^{3/2} whenever F is λ-complemented in G. Take X = ℓ_2(F); there C = 1 is possible. So the exponent cannot be less than 3/2 for spaces G of this kind.
+
+Text for a remark, if the writer wants it (he must check it himself first):
+
+> *Remark.* The map Φf ↦ ∫f is a projection of G onto F of norm at most 1+η. The dimension of G can be made smaller if the constant may be larger. Replace the weight 3/2 by w ∈ (√2, 2), and the Auerbach basis in Section 2.6 by an orthonormal basis for a Euclidean norm with ‖x‖ ≤ |x| ≤ D^{1/2}‖x‖ (John's theorem). The proof works if (w/√2)^r ≥ 200CwD^{1/2}/(2−w). For w = 2^{3/4} it gives bc(G) ≤ 30C and dim G ≤ 2(1058C)^4D^3. On the other hand, by [Sz87, Proposition 5.2] there are real spaces F for which every space G with a basis that contains F as a complemented subspace has dimension at least c(D/(1+ln D))^{3/2}, where c > 0 depends only on bc(G) and on the norm of the projection.
+
+### 10.5 Programs
+
+The writer's `check_exact.py`, run again, gives the same output. For r = 6, 7 it compares only the entries on the chain. My `audit/check_blindA_exact.py` compares the complete matrix for all r ≤ 7. So the sentence "A small program confirmed the formulas and the bounds in Section 2.4 for all r ≤ 7 in exact arithmetic" is right.
+
+## 11. BLIND-B.md
+
+Text: `ccp/BLIND-B.md`, sha256 8053a3384f9eb9711c5b2ee9f572dfb2564e2ef5e8c88b4869ad0fabee8863b1 (checked). Read line by line.
+
+**VERDICT ON BLIND-B (18:05 UTC): VALID and complete. Both statements, real and complex scalars, all details. K = 530, dim E < 2n⁵ for n ≥ 2, F is 2-complemented in E, and the basis of Y has constant ≤ 4K+2 = 2122.**
+
+### 11.1 Line by line
+
+96. **(S1)–(S7).** OK. (S7) is used for real multipliers only.
+97. **3.1, choice of V.** OK. The closures D(W) are directed downwards and compact, so finitely many are enough. (3.1): d(F,C) < √2 and d(C,F′) < √2.
+98. **3.2, pairs (A_k, B_k)** (a copy of F and a copy of ℓ_2^n for every k). OK. The constants of (3.3) and (3.4) have product ≤ e^{1/2} < 2.
+99. **Lemma 1** (Ramsey, then differences). OK. L = 4q, c = 1/(4(1+2L)), finite nets, factor 2 in (3.5). Mean value over R = 32q shifts, gaps of length R+1. The error e/R has norm ≤ ‖v‖, because ‖e‖ ≤ 32q‖v‖. This gives the factor 3 for subsets with x_0, and 5 without x_0. So a finite mean value replaces the limit P → ∞ of the note.
+100. **3.4, definition of E.** OK. S is the least integer with 2^{S/4} ≥ n, so 2^S < 2n⁴. Φ is injective, F ⊂ E ⊂ V, and Φ(f) ↦ ∫f has norm ≤ 2.
+101. **3.5, formulas (3.6)–(3.11).** OK by hand, and exactly for S ≤ 6 (11.2).
+102. **3.5, 3.6, estimates (3.12)–(3.16), (i)–(iv).** OK. 14.4 + 5 + 279.5 + 226.9 = 525.8 ≤ 530. The dangerous middle term is not estimated level by level but with the subset property; so no factor log n is hidden.
+103. **4.1, Lemma 2.** OK. Liapounoff is applied to finitely many real functions, for one chosen functional. ‖Tr‖ ≥ δ/2 because (3/5)δ > δ/2.
+104. **4.2–4.5.** OK. Order of the choices as in the note. Product of the constants ≤ e^{1/3}. The isometry j is as in BLIND-A.
+
+### 11.2 Computation
+
+`audit/check_blindB.py` → `audit/check_blindB_out.txt`: (3.9)–(3.11) and the bound (3.10) for all S ≤ 6 in exact arithmetic, 5460 linear forms, 0 differences. All numerical constants of 3.2–3.6 and Section 4: true. Its remark that better parameters bring K below 100 is right (the limit of the same computation is 74.3).
+
+### 11.3 Is it another idea?
+
+**No.** For Statement 1 it is the idea of our first proof (Lemma H), found again: the same Haar functions normalized in L_2, the same Hilbert weights n^{−1/2}2^{r/4}, the same depth 2^{S/4} ≥ n, the same use of Ramsey's theorem. Differences in detail: a separate Hilbertian copy B_I for every Haar function (we had one Hilbert space for all), and finite averages with nets in place of limits. Statement 2 has the same proof as in BLIND-A (one function for all cells, Liapounoff).
+
+### 11.4 What it has and the note does not have
+
+- **An explicit small dimension:** dim E < 2n⁵. The note has the exponent 13. Our first proof gives the same number 2D⁵, but did not say it. The form of 10.4 gives D⁵ or D³. So the bound is not a new idea, but it should be mentioned (10.3, point 5).
+- **F is complemented in E.** True in the note, too, with 1+η in place of 2, but not said there (10.3, point 5).
+- **A good explanation why V must be far out.** Let P be a partial sum projection of E = F ⊕ W with P_11 ≈ λI. Then P² = P gives P_12P_21 ≈ λ(1−λ)I. In a long chain of partial sums λ goes from 0 to 1 in small steps, so somewhere it is near 1/2. There F factors through W. This is impossible if W is a Hilbert space and F is far from Hilbert spaces, but possible if W contains copies of F. One or two sentences of this kind would help the reader in Section 1.4. It is a heuristic and must be called so.
+
+**Recommendation:** keep the proof of the note as the only printed proof (constant 25, general C, shorter). Do not print BLIND-B. Mention it in the Provenance with the text of 10.3.
+
+### 11.5 "Independently discovered without a hint"
+
+**This sentence must not be used**, not for the theorems and not for the proof:
+
+1. The **statement** was given to the worker. That far-out subspaces of a fixed dimension have uniformly good superspaces is itself a main part of the discovery.
+2. The request **named the main tools** (10.3, point 1). It also said: "Statement 1 speaks only about subspaces F of a fixed dimension far out in X".
+3. The blind workers and this auditor are the same language model, and the first proof comes from the same system. Agreement of such workers is weaker evidence than agreement of independent people.
+
+What may be said is: **"proved again from the statement alone, without the hint"**, together with the sentence on the tools. The exact text is in 10.3.
+
+Otherwise the reconstruction was clean, by the logs of the two workers on this machine: each got one message only, the request; no later hint; no use of the web, of git or of the repository. BLIND-B was written between 16:18 and 16:45 UTC.
+
+### 11.6 Label after this check
+
+- Project: **verified (passed hostile audit and blind reconstruction)**. The long form is: one hostile audit of all statements; two blind reconstructions, one with a one-line hint and one without it; both requests named the standard tools; not checked by a human.
+- Sheet P003, in brackets after the statement: "(AI-generated proof; it passed a hostile audit and two blind reconstructions by AI agents; not checked by a human; we found no earlier proof.)"
+- `SENTENCES.md` of the writer is right. Its shorter bracket ("AI proof, checked by AI auditors, not by a human; we found no earlier proof") may also be used.
+- **For the coordinator, the main paper [RNP26] has the same point.** Its Provenance says of the two workers who proved Theorem 2: "One of them had no hint" (and Section 1.5, l. 139: "found without a hint"). But the statement that both workers received (copied word for word in `basis-rnp/BLIND-B.md` l. 22 and `BLIND-B2.md` l. 21) has a list "Known facts around it that you may use without proof": Bourgain's theorem on finite-dimensional decompositions, Rosenthal's ℓ_1 theorem and the theorem of Bourgain, Fremlin and Talagrand, James' distortion theorem, and the theorem of Pełczyński and of Johnson, Rosenthal and Zippin. It also says where the difficulty is. Step C of the printed proof uses Rosenthal and Bourgain–Fremlin–Talagrand. I propose to add there: "The requests to these two workers also listed known facts that may be used, among them Rosenthal's $\ell_1$ theorem, the theorem of Bourgain, Fremlin and Talagrand, and James' distortion theorem." In `BLIND-C.md` (Theorem 1) the statement has only definitions. I have not seen the full requests. This is outside my task; you decide.
+
+### 11.7 Correction of my earlier report
+
+In Sections 7 and 9 (16:50 UTC) I wrote that BLIND-A saw "only the statements and one line of hint", and that it had no hint for the Corollary. This was taken from the header of the file. I had not read the request. It is not complete: the request named the tools, and Liapounoff's theorem is one of the tools for the Corollary. I have corrected these passages. The mathematical verdicts do not change.

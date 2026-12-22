@@ -9,7 +9,7 @@ Date: 22 December 2026. I am an AI. I had no part in this text. I have not seen 
 2. **Corollary 5 is not new.** It is contained in Theorem 2.4 of G. López-Pérez and J. A. Soler Arias, *The point of continuity property in Banach spaces not containing l_1*, Israel J. Math. 191 (2012), 347-361. Theorem 4 (i) follows from it in one line. So the text must give this credit, and neither the note nor the sheet may present Corollary 5 as ours. Details in Section 4.
 3. **Recommendation.** No new theorem from this text for the CCP note and for the sheet. One sentence with the credit is useful in both (Section 5).
 4. The proofs can be shortened. With Theorem 1 and Proposition 5 of the CCP note Lemma 7 is almost trivial, and the constants 4000 C and 2 + 16000 C become 25 C and 52 C (Section 3).
-5. **By-product (mine, new as far as I know, not checked by others).** A question that López-Pérez and Soler Arias asked because a positive answer would solve the PCP problem has a negative answer. The example is the set of all e_i - e_j in l_1; the proof has five lines (Section 6).
+5. **By-product (mine, new as far as I know, not checked by others).** A question that López-Pérez and Soler Arias asked because a positive answer would solve the PCP problem has a negative answer. The example is the set of all e_i - e_j in l_1. The proof is short and elementary (Section 6).
 
 ## 2. Statement by statement
 
@@ -47,7 +47,7 @@ I used these quoted theorems without proof: Gale-Stewart, Rosenthal and Dor, Bou
 
 **(b) Theorem 4 (ii) without the game.** It follows from Theorem Q' of `PCP-PARTIAL-2.md` (Remark 7 of the note) and Proposition 8. The game is needed only for the stronger form of Corollary 3 (a) (dimension in place of number) and for 3 (b), (c) at the same points y.
 
-**(c) Corollary 5 and a form of Corollary 3 (b) without the game and without Lemma H, with basis constant 1 + ε.** Suppose that every y in A lies in the smallest set S_y that contains {x in A : ‖x-y‖ > δ/2} and is closed under weak limits of sequences. Then y is the root of a well-founded tree in which every node that is not an end node is the weak limit of the sequence of its children, and the end nodes are points x of A with ‖x-y‖ > δ/2. Continue at every end node with its own tree. Now treat all pairs (node, m) one after the other. The difference between a child and its parent is taken so far out in the weakly null sequence that it is, up to a small error, in the common kernel of finitely many functionals that norm the span of the vectors that are already chosen. The perturbed differences form a basic sequence with constant 1 + ε, and the set of the perturbed points that belong to A has only large relatively weakly open subsets. So their closed span fails the PCP. If A contains no sequence equivalent to the basis of l_1, then one step is enough (the weak closure is reached by sequences), and this is the proof of López-Pérez and Soler Arias.
+**(c) Corollary 5 and a form of Corollary 3 (b) without the game and without Lemma H, with basis constant 1 + ε.** Suppose that every y in A lies in the smallest set S_y that contains {x in A : ‖x-y‖ > δ/2} and is closed under weak limits of sequences. Then y is the root of a well-founded tree in which every node that is not an end node is the weak limit of the sequence of its children, and the end nodes are points x of A with ‖x-y‖ > δ/2. Continue at every end node with its own tree. Now treat all pairs (node, m) one after the other. The difference between a child and its parent is taken so far out in the weakly null sequence that it is, up to a small error, in the common kernel of finitely many functionals that norm the span of the vectors that are already chosen. The perturbed differences form a basic sequence with constant 1 + ε. Let B be the set of the perturbed versions of those points of the tree that belong to A. Every nonempty relatively weakly open subset of B has diameter at least δ/4. So the closed span of the basic sequence fails the PCP. If A contains no sequence equivalent to the basis of l_1, then one step is enough (the weak closure is reached by sequences), and this is the proof of López-Pérez and Soler Arias.
 So in a counterexample, for every bad set A the points y of A that are not in S_y are weakly dense in A.
 
 ## 4. What is known
@@ -55,7 +55,7 @@ So in a counterexample, for every bad set A the points y of A that are not in S_
 **Corollary 5.** Theorem 2.4 of López-Pérez and Soler Arias (2012): let C be a closed bounded subset of a Banach space X that contains no sequence equivalent to the basis of l_1. Then C fails the PCP if and only if there is a seminormalized weakly null tree (x_A), A in ℕ^{<ω}, such that all sums of x_B over B <= A lie in C. Moreover the tree can be chosen such that it is a basic sequence in some order.
 *Corollary 5 follows.* Let A be δ-bad without such a sequence, and let C be the norm closure of A. C contains no such sequence either (perturb it into A), and C fails the PCP. The closed span Y of the tree has a basis. It contains the bounded set of all the sums. By the first part of the theorem, used in Y, the space Y fails the PCP.
 *Theorem 4 (i) follows* by using this for the bad set A' in its proof. The part of Corollary 5 on operators T : Z -> X follows as in the text.
-*Sources.* I read the theorem with its proof in the thesis of Soler Arias (Granada 2012, Theorem 2.4, pages 26-29; local copy `audit-B/refs/soler_thesis2012.txt`). It uses a local form of the theorem of Rosenthal and of Bourgain, Fremlin and Talagrand (Proposition 1.6 there): if a bounded set A contains no sequence equivalent to the basis of l_1, then every point of its weak closure is the weak limit of a sequence in A. The review of the Israel J. Math. paper (zbMATH, shown in the MaRDI portal, item Q1760383) states the same theorem, with the basic tree. The paper itself was not open to me (Springer shows a bot check; I did not go around it).
+*Sources.* I read the theorem with its proof in the thesis of Soler Arias (Granada 2012, Theorem 2.4, pages 26-30; local copy `audit-B/refs/soler_thesis2012.txt`). It uses a local form of the theorem of Rosenthal and of Bourgain, Fremlin and Talagrand (Proposition 1.6 there): if a bounded set A contains no sequence equivalent to the basis of l_1, then every point of its weak closure is the weak limit of a sequence in A. The review of the Israel J. Math. paper (by M. Petrakis for zbMATH, shown in the MaRDI portal, item Q1760383) states the same theorem with the same number 2.4 and with the basic tree. The paper itself was not open to me (Springer shows a bot check; I did not go around it).
 
 **X without l_1.** Ghoussoub and Maurey, *G_δ-embeddings in Hilbert space II*, J. Funct. Anal. 78 (1988), Theorem IV.6. Not seen; quoted by López and Mena, Rocky Mountain J. Math. 27 (1997), p. 1183, and in the thesis (introduction and p. 3).
 
@@ -76,21 +76,40 @@ So in a counterexample, for every bad set A the points y of A that are not in S_
 
 ## 6. By-product: a question of López-Pérez and Soler Arias has a negative answer
 
-**The question.** A tree (x_A) in X is *topologically weakly null* if 0 is in the weak closure of {x_{(A,n)} : n in ℕ} for every A. A space fails the PCP if and only if it contains a seminormalized topologically weakly null tree for which the sums along the branches are uniformly bounded (Extracta Math. 2011, Theorems 2.2 and 2.3). A *full subtree* is a subtree all of whose branches are branches of the given tree. The authors ask (Extracta Math. 2011, Remark 2; thesis, pages xii and 52-53; Studia Math. 219 (2013), after Lemma 2.9 of arXiv:1309.3862):
+**The question.** A tree (x_A), A in ℕ^{<ω}, in X is *topologically weakly null* if 0 is in the weak closure of {x_{(A,n)} : n in ℕ} for every A. A space fails the PCP if and only if it contains a seminormalized topologically weakly null tree for which the sums along the branches are uniformly bounded (Extracta Math. 2011, Theorems 2.2 and 2.3). In a *full subtree* one keeps the root and, step by step, infinitely many children of every node that is kept; so all its branches are branches of the given tree. The authors ask (Extracta Math. 2011, Remark 2; thesis, pages xii and 52-53; Studia Math. 219 (2013), after Lemma 2.9 of arXiv:1309.3862):
 
 (Q1) Does every seminormalized topologically weakly null tree have a full subtree that is a basic sequence in some order and is still topologically weakly null?
 (Q2) Let (x_n) be a sequence that has 0 in its weak closure but not in its norm closure. Is there a basic subsequence that has 0 in its weak closure?
 
-A positive answer to (Q1) would give a positive answer to the PCP problem.
+They note that a positive answer to (Q1) would give a positive answer to the PCP problem.
 
-**Example 1 (both answers are negative).** Let (e_i) be the unit vector basis of l_1, and let (x_n) be an enumeration of the vectors e_i - e_j, i < j. Then ‖x_n‖ = 2.
+**Example 1 (the answer to (Q2) is no).** Let (e_i) be the unit vector basis of l_1, and let (x_n) be an enumeration of the vectors e_i - e_j, i < j. Then ‖x_n‖ = 2.
 *0 is in the weak closure.* Let f_1,...,f_k in l_∞ and β > 0. The vectors (f_1(e_i),...,f_k(e_i)), i in ℕ, form a bounded sequence in a k-dimensional space. So there are i < j with abs(f_l(e_i - e_j)) < β for all l.
 *No linearly independent subset has 0 in its weak closure.* Let M be a linearly independent set of vectors x_n. The corresponding pairs {i,j} are the edges of a graph on ℕ. This graph has no cycle, because the sum of the vectors along a cycle, with suitable signs, is 0. So its vertices can be coloured with two colours such that the ends of every edge have different colours. Let f in l_∞ be 1 on the first colour and -1 on the second one. Then abs(f(x)) = 2 for all x in M.
-A basic subsequence, in any order, is linearly independent. This answers (Q2). For (Q1) take x_∅ = e_1 and x_{(A,n)} = x_n for all A and n. ∎
+A basic sequence is linearly independent, in every order. ∎
 
-In Example 1 the sums along the branches are not bounded; l_1 has the PCP. The next example shows that bounded sums do not help.
+**Example 2 (the answer to (Q1) is no, also for trees with bounded sums along the branches).** Let (u_B) be the unit vector basis of c_0, indexed by the finite sequences B of natural numbers. In l_1 ⊕ c_0 with the maximum norm let
+z_{A,i} = (2^{-|A|} e_i, u_{(A,i)}) for A in ℕ^{<ω}, i in ℕ, where |A| is the length of A.
+Let n -> (i_n,j_n) be an enumeration of the pairs i < j. Let x_∅ = (0,u_∅) and x_{(A,n)} = z_{A,i_n} - z_{A,j_n}.
+- All norms lie in [1,2].
+- The sums along the branches have norm at most 4: the l_1-parts have the norms 2, 1, 1/2, ..., and the c_0-parts have disjoint supports.
+- The tree is topologically weakly null: for fixed A the sequence (z_{A,i})_i is bounded, and the first argument in Example 1 applies.
+- So the bounded set of all sums along initial parts of the branches fails the PCP.
+- Let a full subtree be a basic sequence in some order. The children of the root that belong to it are linearly independent, and they are differences z_{∅,i} - z_{∅,j}. As in Example 1, the pairs {i,j} form a graph without cycles. Let f be the functional (±1) on l_1 from Example 1, extended by 0 to c_0. Then abs(f(x)) = 2 for all these children. So the subtree is not topologically weakly null. ∎
 
-**Example 2.** Let (u_A) be the unit vector basis of c_0, indexed by the finite sequences A of natural numbers. In l_1 ⊕ c_0 with the maximum norm let x_∅ = (0,u_∅) and x_{(A,n)} = (2^{-|A|} x_n, u_{(A,n)}), where |A| is the length of A and x_n in l_1 is as in Example 1. This tree is seminormalized and topologically weakly null (u_{(A,n)} -> 0 weakly for n -> ∞, and the first argument above can be used for the pairs that remain after finitely many pairs have been removed), and all sums along branches have norm at most 4. So the set of these sums fails the PCP. *But no full subtree is topologically weakly null and basic in some order.*
+*Remarks.* (1) Example 2 is no counterexample to the PCP problem, because l_1 ⊕ c_0 has a basis. It shows that one cannot solve the problem by thinning out a given tree. One has to add vectors (as in Lemma H and in the CCP note) or to choose another bad set. (2) Example 2 was checked by a small program in exact arithmetic (norms, sums, relations along cycles, the functional). (3) A web search, a search on arXiv and a search in our local references gave no earlier answer to (Q1) and (Q2). This is not a complete literature search; we have no access to MathSciNet. (4) The appendix gives a quantitative version for trees that are linearly independent. It is not needed here.
+
+*Possible use.* Example 1 fits as a short remark (about ten lines) into the CCP note, because it explains why the PCP question is not solved by passing to subsequences. Label at the moment: checked only by me.
+
+## 7. What I did not check
+
+- The proof of Lemma H (I rely on `AUDIT-PCP-2.md`; for the simplification in Section 3 (a) I rely on my own line-by-line check of the CCP note).
+- The original papers of Ghoussoub and Maurey (1988), López-Pérez and Soler Arias (Israel J. Math. 2012) and Bourgain (1979): not accessible, known from the sources named above.
+- Whether the necessary conditions can hold together, that is, whether they contain a contradiction.
+
+## Appendix. A quantitative version of the examples (not needed above)
+
+In Examples 1 and 2 the vectors are linearly dependent. The following lemma shows that this is not essential: small independent parts do not help.
 
 **Lemma (orders of the edges of a graph).** Let G be a finite graph with chromatic number χ >= 3 and λ in (0,1]. For an edge e with ends i, j (in a fixed order) let d_e = e_i - e_j in l_1(V), and let z_e = (λ d_e, u_e) in l_1(V) ⊕_∞ l_∞(E). Then for every order of the edges the basis constant of (z_e) is at least λ(χ-2)/2.
 
@@ -100,14 +119,6 @@ In Example 1 the sums along the branches are not bounded; l_1 has the PCP. The n
 (4) In a connected graph every set of vertices with an even number of elements is the set of the vertices of odd degree of some set of edges. So there are J_1 in {e_1,...,e_s} and J_2 in {e_{s+1},...,e_m} for which N is the set of the vertices of odd degree. In J = J_1 ∪ J_2 all degrees are even, so J is a disjoint union of cycles. We orient these cycles and get signs a_e (e in J) with sum_{e in J} a_e d_e = 0. At every v in N the coordinate of sum_{e in J_1} a_e d_e is a sum of an odd number of signs, so it is not 0. Hence ‖sum_{e in J_1} a_e d_e‖ >= #N >= #T_s/2.
 (5) So sum_{e in J} a_e z_e has norm 1, and one of its partial sums has norm at least λ #T_s/2. Use (2). ∎
 
-*Proof for Example 2.* Suppose that a full subtree is topologically weakly null and basic in some order, with constant K. Consider the children of the root. They are the vectors (x_n, u_{(n)}) with n in some infinite set, and the vectors x_n belong to the edges of a graph G' on ℕ. If G' had a colouring with q colours, then the q indicator functions f_c of the colours would satisfy max_c abs(f_c(x_n)) = 1 for all these n, and 0 would not be in the weak closure. So G' has no finite colouring. By the theorem of de Bruijn and Erdős it has finite subgraphs with arbitrarily large chromatic number χ, and the Lemma gives K >= (χ-2)/2 for all of them. This is a contradiction. ∎
+*Consequence.* In Example 2 one may take x_{(A,n)} = (2^{-|A|}(e_{i_n} - e_{j_n}), u_{(A,n)}). This tree is linearly independent and has the same properties: if the children of the root in a full subtree have 0 in their weak closure, then their pairs form a graph that has no colouring with finitely many colours (otherwise the indicator functions of the colours are finitely many functionals, and one of them has modulus 1 at every child). By the theorem of de Bruijn and Erdős this graph has finite subgraphs with arbitrarily large chromatic number χ, and by the Lemma the basis constant is at least (χ-2)/2 for all of them.
 
-*Remarks.* (1) The estimates allow small perturbations: if ‖z'_e - z_e‖ are small with a small sum, the basis constant is still large. (2) Example 2 is no counterexample to the PCP problem: the space has a basis. It shows that one cannot solve the problem by thinning out a given tree. One has to add vectors (as in Lemma H and in the CCP note) or to choose another bad set. (3) I checked the Lemma with integers on complete graphs with up to 11 vertices, on the Mycielski graphs with chromatic number 3 to 6, and on random graphs: for random orders and all s the program constructs N, J_1, J_2 and the signs and confirms (3)-(5); step (2) was confirmed for 400 random graphs. (4) One web search and a search in our local references gave no earlier answer to (Q1) and (Q2). This is not a complete literature search.
-
-*Possible use.* Example 1 fits as a short remark (about eight lines) into Section 5 or 6 of the CCP note, because it explains why the PCP question is not solved by passing to subsequences. Label at the moment: checked only by me.
-
-## 7. What I did not check
-
-- The proof of Lemma H (I rely on `AUDIT-PCP-2.md`; for the simplification in Section 3 (a) I rely on my own line-by-line check of the CCP note).
-- The original papers of Ghoussoub and Maurey (1988), López-Pérez and Soler Arias (Israel J. Math. 2012) and Bourgain (1979): not accessible, known from the sources named above.
-- Whether the necessary conditions can hold together, that is, whether they contain a contradiction.
+*Check by computer.* With integers, on complete graphs with up to 11 vertices, on the Mycielski graphs with chromatic number 3 to 6, and on random graphs: for random orders and all s the program constructs N, J_1, J_2 and the signs and confirms (3)-(5). Step (2) was confirmed for about 400 random graphs with up to 9 vertices.
