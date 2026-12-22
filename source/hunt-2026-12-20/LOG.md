@@ -1249,3 +1249,6 @@
   again with an independent program (J = 50, 100, 200, 400 and eta = 1/(2J), 4/J, 16/J, 32/J), and they agree. This is
   a further check and does not change the gates: P311/P263 (Theorems A to D), P047 and P185 stay "audit only", and
   P151 stays a remark.
+- 2026-12-22 15:01 PT: The coordinating agent read the papers of P302, P284 (both), P301 and P412 completely in their
+  printed form and derived every step again, except for quoted theorems. No error was found and nothing was changed.
+  This is a further check and does not change the gates.
