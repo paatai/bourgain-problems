@@ -116,6 +116,9 @@ RESULTS SO FAR (see Queue for what is still missing for each)
 - P302 (Lipschitz dependence of the propagator on L^p potentials, tori; targets/scout-dispersive/P302/): Lipschitz for all p > d/2
   iff Bourgain's eigenfunction conjecture; fails at p = d/2 for d = 3 and even d. Audit VALID WITH MINOR FIXES, blind RECONSTRUCTED
   for Theorems 1-3 (c099f49). => half disk; the public sentence is in AUDIT.md, Section 7. Theorem 3(b) is the same fact as P291.
+- Papers started 09:24 UTC: P302 bc-46bc7427 (papers/p302-propagator-rough-potentials-tori, 13:30), P412 bc-2752e8b6
+  (papers/p412-two-interacting-quasiperiodic-particles, 15:30; part 2 can be removed if its gates fail). When they are final: replace
+  "No paper was written" on the sheets P302, P412 (and P413) by title and page count, render the README, commit.
 - P284 (continuity of the integrated density of states, every d >= 2, for alloy-type potentials with any single-site law and for
   Poisson potentials): new claim of the Schroedinger scout (targets/scout-schroedinger/P284-ids-high-dimension/). Coordinator read it
   completely, no error. Audit bc-e10be2d9 (AUDIT.md, 19:00), blind bc-715337b6 (cloud, 22:00), paper bc-0d8956dc (papers/p284-*,
