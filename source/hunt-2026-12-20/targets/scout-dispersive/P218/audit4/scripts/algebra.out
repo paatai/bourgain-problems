@@ -1,0 +1,10 @@
+A0 {th,y} = 1
+A1 max |{N,F}+P_K-Nh-Er| at random points = 2.0349653305535396e-177
+A2 A_k, C_k symmetric: ok
+B  Taylor formula of Step 5: coefficients agree to order 7
+C1 formula (2.6) and binom^2 <= (p+1)! binom: ok for p = 1,2,3
+C2 p=1: d_nd_mZ_1 = 2 lam T_nm, d_n^2 Z_1 = lam T_nn: ok
+D  psi(0)^{-2} = 1+F(E): violations 1 of 1800;  G(x,y) = -eps G(x,x) sum_e G_{Lam minus x}(x+e,y): ok
+   (double precision; see lemma1_identity.py for the check with 60 digits)
+ALL OK
+exit 0

@@ -1,0 +1,12 @@
+Part A: Lemma 2 with (i)-(iii) satisfied
+  Z/2 x SL(2,37), (i,j)=(1,0), t=5: |Q|=101232, d=18 >= 4Pi^2=16: True; norms 0.2000, 0.8913; V=0.89165 <= exp(-kappa/4B)=0.99277: True  [4s]
+  Z/2 x SL(2,37), (i,j)=(0,1), t=2: |Q|=101232, d=18 >= 4Pi^2=16: True; norms 0.2000, 0.9302; V=0.94949 <= exp(-kappa/4B)=0.99536: True  [2s]
+  Z/2 x SL(2,37), (i,j)=(1,1), t=1: |Q|=101232, d=18 >= 4Pi^2=16: True; norms 0.6000, 0.9658; V=0.97348 <= exp(-kappa/4B)=0.99772: True  [1s]
+  Z/2 x SL(2,41), (i,j)=(1,1), t=3: |Q|=137760, d=20 >= 4Pi^2=16: True; norms 0.6000, 0.9060; V=0.91003 <= exp(-kappa/4B)=0.99370: True  [2s]
+  Z/3 x SL(2,73), (i,j)=(1,0), t=5: |Q|=1166832, d=36 >= 4Pi^2=36: True; norms 0.4000, 0.9061; V=0.90610 <= exp(-kappa/4B)=0.99349: True  [112s]
+  Z/3 x SL(2,73), (i,j)=(1,1), t=2: |Q|=1166832, d=36 >= 4Pi^2=36: True; norms 0.2000, 0.9490; V=0.94896 <= exp(-kappa/4B)=0.99645: True  [89s]
+all assertions passed
+
+real	3m30.372s
+user	0m39.278s
+sys	0m5.498s

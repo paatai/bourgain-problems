@@ -1,0 +1,40 @@
+# first version (no removal of the current common phase, no projection): nan by accumulated rounding errors, see the comment in b8_endtoend.cpp
+q=3 nu=1 sigma=40 A=2: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = -nan; mean of M_j^2 = -nan (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = -nan >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: -nan (needed 2); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -nan, defects of the laws (2.8) / eta^2 nan, |z_last|^2/eta^2 -nan, |a_spectator|-1 = -nan
+q=3 nu=2 sigma=40 A=2: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = -nan; mean of M_j^2 = -nan (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = -nan >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: -nan (needed 2); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -nan, defects of the laws (2.8) / eta^2 nan, |z_last|^2/eta^2 -nan, |a_spectator|-1 = -nan
+q=4 nu=1 sigma=40 A=2: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = 6.762; mean of M_j^2 = 51.2176 (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = 4.584e+70 >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: 2.141e+35 (needed 2); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -3.2e-08, defects of the laws (2.8) / eta^2 2.6e-02, |z_last|^2/eta^2 7.8e-60, |a_spectator|-1 = -1.1e-13
+q=3 nu=1 sigma=40 A=1000: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = -nan; mean of M_j^2 = -nan (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = -nan >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: -nan (needed 1000); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -nan, defects of the laws (2.8) / eta^2 nan, |z_last|^2/eta^2 -nan, |a_spectator|-1 = -nan
+# comparison of followed links with the full chain, and time step
+q=3 nu=1 J=300 links followed 300 eta=0.5/J tau=7.5 gamma=64680: sum j|z_j|^2/eta^2 = 11.7520801100, mass defect -1.7e-09, |z_last|^2/eta^2 = 0.0e+00, largest correction/eta^2 5.4e-09
+q=3 nu=1 J=300 links followed 60 eta=0.5/J tau=7.5 gamma=64680: sum j|z_j|^2/eta^2 = 11.7520801100, mass defect -1.7e-09, |z_last|^2/eta^2 = 2.4e-60, largest correction/eta^2 4.6e-09
+q=3 nu=2 J=300 links followed 60 eta=0.5/J tau=7.5 gamma=129480: sum j|z_j|^2/eta^2 = 11.7475842442, mass defect -1.7e-09, |z_last|^2/eta^2 = 2.4e-60, largest correction/eta^2 4.1e-08
+q=4 nu=1 J=200 links followed 200 eta=0.5/J tau=5 gamma=257546940: sum j|z_j|^2/eta^2 = 7.5198836711, mass defect -1.1e-09, |z_last|^2/eta^2 = 0.0e+00, largest correction/eta^2 4.6e-10
+q=4 nu=1 J=200 links followed 50 eta=0.5/J tau=5 gamma=257546940: sum j|z_j|^2/eta^2 = 7.5198836711, mass defect -1.1e-09, |z_last|^2/eta^2 = 3.3e-60, largest correction/eta^2 4.6e-10
+q=3 nu=1 J=5760 links followed 60 eta=0.5/J tau=7.5 gamma=1244040: sum j|z_j|^2/eta^2 = 11.7535713169, mass defect -1.7e-09, |z_last|^2/eta^2 = 2.4e-60, largest correction/eta^2 4.9e-05
+q=3 nu=1 J=5760 links followed 60 eta=0.5/J tau=7.5 gamma=1244040: sum j|z_j|^2/eta^2 = 11.7535714351, mass defect -5.7e-11, |z_last|^2/eta^2 = 2.4e-60, largest correction/eta^2 2.6e-05
+# final version
+q=3 nu=1 sigma=40 A=2: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = 6.762; mean of M_j^2 = 51.2121 (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = 4.584e+70 >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: 2.141e+35 (needed 2); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -3.2e-08, largest correction of a low modulus in one step / eta^2 1.3e-03, |z_last|^2/eta^2 7.8e-60, |a_spectator|-1 = 0.0e+00
+q=3 nu=2 sigma=40 A=2: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = 6.758; mean of M_j^2 = 51.1829 (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = 4.587e+70 >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: 2.142e+35 (needed 2); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -3.6e-08, largest correction of a low modulus in one step / eta^2 1.0e-02, |z_last|^2/eta^2 7.8e-60, |a_spectator|-1 = 0.0e+00
+q=4 nu=1 sigma=40 A=2: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = 6.762; mean of M_j^2 = 51.2176 (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = 4.584e+70 >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: 2.141e+35 (needed 2); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -3.2e-08, largest correction of a low modulus in one step / eta^2 5.5e-04, |z_last|^2/eta^2 7.8e-60, |a_spectator|-1 = 0.0e+00
+q=3 nu=1 sigma=40 A=1000: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = 6.762; mean of M_j^2 = 51.2121 (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = 4.584e+70 >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: 2.141e+35 (needed 1000); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -3.2e-08, largest correction of a low modulus in one step / eta^2 1.3e-03, |z_last|^2/eta^2 7.8e-60, |a_spectator|-1 = 0.0e+00
+q=5 nu=1 sigma=40 A=2: N=2 R=3 J=5760 eta=0.5/J, (4.2): log lhs -22.68 <= log rhs -18.70, (1.7) ok, links followed 400, tau_*=144
+  X(t*)/(J eta^2/160) = 6.763; mean of M_j^2 = 51.2195 (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = 4.584e+70 >= (1+N)^sigma = 1.216e+19; growth factor of the H^sigma norm for k->infinity, base point: 2.141e+35 (needed 2); sum of low modes at t=0 (base point) 1.0e-26 eta^2
+  mass defect -3.2e-08, largest correction of a low modulus in one step / eta^2 2.9e-04, |z_last|^2/eta^2 7.8e-60, |a_spectator|-1 = 0.0e+00
+q=3 nu=1 sigma=20 A=2: N=2 R=5 J=16000 eta=0.5/J, (4.2): log lhs -25.87 <= log rhs -20.75, (1.7) ok, links followed 950, tau_*=400
+  X(t*)/(J eta^2/160) = 6.779; mean of M_j^2 = 52.8189 (bound 1+N = 3); (4.3): sum M_j^(2sigma)|z_j|^2/eta^2 = 2.56e+35 >= (1+N)^sigma = 3.487e+09; growth factor of the H^sigma norm for k->infinity, base point: 5.059e+17 (needed 2); sum of low modes at t=0 (base point) 3.5e-15 eta^2
+  mass defect -9.5e-08, largest correction of a low modulus in one step / eta^2 1.2e-01, |z_last|^2/eta^2 1.7e-56, |a_spectator|-1 = 0.0e+00

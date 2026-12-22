@@ -1,0 +1,26 @@
+accuracy of Hilb's formula against scipy eval_legendre, times l^{1/2} (amplitude of P_l is l^{-1/2}):
+  l=300  max error * l^(1/2) = 2.1e-04
+  l=1000  max error * l^(1/2) = 6.3e-05
+  l=5000  max error * l^(1/2) = 1.3e-05
+
+few poles in bad position: sup over 5 tests of |emp - prop5|; se = standard error; (last column: |prop5 - Gauss|, not small, N is small)
+  equal pair, delta = 0.05               whole sphere                         l=10^3..10^6: 0.0327 0.0254 0.0043 0.0025  se 0.0013  prop5-Gauss 0.259
+  equal pair, delta = 0.05               band |x_3|<0.05 (the great circle)   l=10^3..10^6: 0.3871 0.5583 0.0436 0.0218  se 0.0013  prop5-Gauss 0.275
+  antipodal pair, delta = 0.05           whole sphere                         l=10^3..10^6: 0.0336 0.0256 0.0033 0.0025  se 0.0013  prop5-Gauss 0.257
+  antipodal pair, delta = 0.05           band |x_3|<0.05 (the great circle)   l=10^3..10^6: 0.3866 0.5571 0.0462 0.0230  se 0.0013  prop5-Gauss 0.274
+  3 poles on a great circle 0, 0.1, 1.1  whole sphere                         l=10^3..10^6: 0.0124 0.0023 0.0029 0.0023  se 0.0013  prop5-Gauss 0.172
+  3 poles on a great circle 0, 0.1, 1.1  band |x_3|<0.05 (the great circle)   l=10^3..10^6: 0.3015 0.0467 0.0341 0.0078  se 0.0014  prop5-Gauss 0.200
+  3 poles on a great circle, 60 deg      whole sphere                         l=10^3..10^6: 0.0165 0.0038 0.0027 0.0044  se 0.0013  prop5-Gauss 0.057
+  3 poles on a great circle, 60 deg      band |x_3|<0.05 (the great circle)   l=10^3..10^6: 0.2607 0.0836 0.0257 0.0087  se 0.0012  prop5-Gauss 0.238
+  orthogonal frame                       whole sphere                         l=10^3..10^6: 0.0230 0.0091 0.0032 0.0021  se 0.0013  prop5-Gauss 0.042
+  orthogonal frame                       band |x_3|<0.05 (the great circle)   l=10^3..10^6: 0.1877 0.0492 0.0164 0.0036  se 0.0013  prop5-Gauss 0.160
+  5 poles on a great circle              whole sphere                         l=10^3..10^6: 0.0038 0.0027 0.0014 0.0025  se 0.0013  prop5-Gauss 0.067
+  5 poles on a great circle              band |x_3|<0.05 (the great circle)   l=10^3..10^6: 0.0604 0.0125 0.0071 0.0049  se 0.0013  prop5-Gauss 0.252
+
+Corollary 3 with N = 100, cap r = 0.15 about (.6,-.5,.3): is the deviation systematic?
+  l =     1000: 0.0901 (se 0.0012)   prop5-Gauss 0.0443
+  l =    10000: 0.0057 (se 0.0013)   prop5-Gauss 0.0443
+  l =   100000: 0.0084 (se 0.0013)   prop5-Gauss 0.0443
+  l =  1000000: 0.0040 (se 0.0013)   prop5-Gauss 0.0443
+  l = 10000000: 0.0030 (se 0.0013)   prop5-Gauss 0.0443
+total 70 s

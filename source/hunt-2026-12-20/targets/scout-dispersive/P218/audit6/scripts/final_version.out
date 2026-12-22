@@ -1,0 +1,146 @@
+(1) sums
+    cb08af3a1369af4660a7f92080032653f4ec79ce528d342509b61856f223053f source/hunt-2026-12-20/targets/scout-dispersive/P218/audit6/paper/paper-printed-1609.tex
+    a1f51a8a10d1ed5d291ba7bd25e7646a598d8e85291861e399b67662b300b750 source/hunt-2026-12-20/targets/scout-dispersive/P218/audit6/paper/paper-printed-1637.tex
+    a1f51a8a10d1ed5d291ba7bd25e7646a598d8e85291861e399b67662b300b750 papers/p218-almost-periodic-solutions-random-nls.tex
+    82949e67bd0e352521437ad51f0d6c78ee538e4f936e2f5b841c300106bdd7ad papers/p218-almost-periodic-solutions-random-nls.pdf
+    51c2f46360307b505d13bc776a558d662d7b07deee5a57b6653888e90e160531 source/hunt-2026-12-20/targets/scout-dispersive/P218/PAPER-VERSION-AMPLITUDE.txt
+    frozen copy = file in papers/: True
+
+(2) places that differ: 22
+
+  1. old lines 1-1, new lines 1-1
+     old: [GATE: this]
+     new: [This]
+
+  2. old lines 4-4, new lines 4-4
+     old: [\usepackage[hmargin=1in,vmargin=0.9in]{geometry}]
+     new: [\usepackage[hmargin=1in,vmargin=0.88in]{geometry}]
+
+  3. old lines 50-50, new lines 50-54
+     old: [GATE: numbers in]
+     new: [\withDtrue:]
+     old: [(to be synchronized)]
+     new: [[CP3] (positive density of excited modes) is mentioned. % \withDfalse: the mention disappears; nothing else in this paper depends on it. \newif\ifwithD \withDtrue \newcommand{\CPex}{\ifwithD\cite{CP2,CP3}\else\cite{CP2}\fi}]
+
+  4. old lines 96-96, new lines 100-100
+     old: [dimension.]
+     new: [dimension.\ifwithD{} In a third companion paper \cite{CP3} the method of \cite{CP2} is extended: for small $|\eps|$ and almost every $V$ there are almost-periodic solutions in which a set of modes of positive density is excited. These tori are not of full dimension either.\fi]
+
+  5. old lines 163-163, new lines 167-167
+     old: [not.]
+     new: [not.\ifwithD{} In the companion paper \cite{CP3} a similar theorem is proved by another method.\fi{}]
+
+  6. old lines 172-172, new lines 176-176
+     old: [\cite[Theorem~1.2]{BGR24}]
+     new: [\cite[Theorem~1.2 and Corollary~1.5]{BGR24}]
+
+  7. old lines 176-176, new lines 180-180
+     old: [\cite{CP2},]
+     new: [\CPex,]
+     old: [\cite{CP2}.]
+     new: [\CPex.]
+
+  8. old lines 179-180, new lines 183-183
+     old: [% GATE: title and content of [CP2] (to be synchronized)]
+     new: []
+     old: [was found independently and]
+     new: []
+     old: []
+     new: [two proofs were found independently of each other: by two AI agents that worked at the same time and did not see each other's proof. (Both agents had received the same list of estimates for the eigenvalues and eigenfunctions of $H$ and the same short sketch of a strategy with the amplitudes as parameters; the proof in \cite{CP2} does not follow this sketch.) The]
+     old: []
+     new: [in \cite{CP2}]
+
+  9. old lines 190-190, new lines 193-192
+     old: [% GATE: number and wording of this theorem in the companion paper (to be synchronized)]
+     new: []
+
+  10. old lines 199-199, new lines 201-201
+     old: []
+     new: [By \cite[Theorem~3(i)]{CP1} one can take $\tau_r=d(4r+5)+1$. (The proofs of Theorems~3 and~5 there do not use each other, but they share several lemmas.)]
+
+  11. old lines 205-205, new lines 207-207
+     old: []
+     new: [a theorem of Simon, see]
+
+  12. old lines 236-236, new lines 238-238
+     old: []
+     new: [(It is enough to do this for a sequence of numbers $\mu_1$ that tends to $\mu$.)]
+
+  13. old lines 295-295, new lines 297-297
+     old: [a]
+     new: [the]
+     old: [$x$]
+     new: [$0$]
+     old: []
+     new: [measurable: up to a null set it says that]
+     old: []
+     new: [largest atom of $\mu_0$ is at least $1-\gamma$, the map $V\mapsto\mu_0$ is weakly continuous, and the size of the largest atom is upper semicontinuous for weak convergence. The event for a site $x$ is its]
+     old: [$x$ of the event for $x=0$.]
+     new: [$x$.]
+     old: []
+     new: [(along the cubes $\{|x|\le N\}$)]
+
+  14. old lines 923-923, new lines 925-924
+     old: [% GATE: the whole Section 10 (arbitrary disorder) depends on a separate audit.]
+     new: []
+
+  15. old lines 959-959, new lines 960-960
+     old: [$\eps$.]
+     new: [$\eps$ (modes near the ends of the intervals were not counted).]
+
+  16. old lines 1047-1047, new lines 1048-1048
+     old: [(There is a second proof, which was found independently and]
+     new: [(Two other proofs are mentioned in the section Provenance. One of them]
+
+  17. old lines 1088-1088, new lines 1089-1089
+     old: []
+     new: [(Both conditions describe a resonance with the outside. For the first one we continue $u$ by the equation to the sites $N-1,\dots,1,0$. Then $(1-c_Nm_+)u(N)=a_Nu(0)$, as in \eqref{eq:match}. So $1-c_Nm_+=0$ if and only if $u(0)=0$, that is, if $E$ is an eigenvalue of the operator on the half-line $\{1,2,\dots\}$.)]
+
+  18. old lines 1135-1136, new lines 1136-1136
+     old: [% GATE: the present text has not been audited; only the version on which it is based.]
+     new: []
+     old: [an]
+     new: []
+     old: [version]
+     new: [versions]
+     old: []
+     new: [The present text was then read as a whole by one of the auditors, who found no gap; this is not a further independent check.]
+
+  19. old lines 1140-1140, new lines 1140-1139
+     old: [% GATE: Section 10: audit final (VALID WITH MINOR FIXES), two independent proofs of both steps. Open: referee report on the printed text.]
+     new: []
+
+  20. old lines 1143-1143, new lines 1142-1142
+     old: [it,]
+     new: [it in the sense explained above,]
+     old: []
+     new: [(The proof of \cite[Theorem~3]{CP1}, which gives the value of $\tau_r$ mentioned after Theorem~A, goes back to an agent that had audited the proof of Theorem~5 there. So it is not an independent check.)]
+     old: [\cite{CP2}, but]
+     new: [\cite{CP2}. The proof there was audited twice, and two further agents proved the theorem again; one of them saw only the statement, the other one also a hint of one line. But]
+
+  21. old lines 1163-1163, new lines 1162-1161
+     old: [% GATE: titles of the two companion papers (to be synchronized)]
+     new: []
+
+  22. old lines 1168-1167, new lines 1166-1169
+     old: []
+     new: [\ifwithD \bibitem[CP3]{CP3} \emph{Almost-periodic solutions of the nonlinear random Schr\"odinger equation with a positive density of excited modes}, curated by P.~Ivanisvili, December 2026. Companion paper, generated by AI, not refereed. \fi]
+
+    numbered statements: 20 20 ; identical: True
+
+(3) companion on the eigenvalues
+    424d00b21ce1b92391212bec9bc6c1b6a0a929e656d021b9d97a46d73fdc3e7d 
+    bf9d1e5124c5416f6cd618605ad7676c27f04a588fe1894734fbc2d14bbddd08
+    numbered statements: 28 28 ; identical: True
+    text from Section 2 to the section Provenance identical: True (96988 characters)
+    (D) identical: True (174 characters)
+    (L) identical: True (288 characters)
+    (P1) to (P3) identical: True (669 characters)
+    sentence with tau_r identical: True (252 characters)
+    tau_r = d(4r+5)+1 is there: True
+    order of the quoted statements in the common counter: [('theorem', 3, 'thm:linear'), ('theorem', 5, 'thm:infinite'), ('proposition', 6, 'prop:good')]
+
+(4) titles of the companions: bibliography of the final version against the files in papers/
+    [CP1] bf9d1e5124c5416f6cd618605ad7676c27f04a588fe1894734fbc2d14bbddd08  same title: True
+    [CP2] 687fe780aa6c46782bdbb3ac776a3ee0fb36c19c3601936ab95a27ff0396106e  same title: True
+    [CP3] 223a17c6fea85401b924bb10ae7d0909ecc658ee8fa5d8b986b1797c703e22b4  same title: True

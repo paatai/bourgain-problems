@@ -1,0 +1,13 @@
+q=3 lam=0 mu=1 rho=0.3 del=+0.00000 eta=0.0001: max|u_N|/eta=1.4215 at t=22.5; predicted quarter period 22.4, prediction at that time 1.0000; rel. drift of |u_0|^2 6.5e-05
+q=3 lam=0 mu=1 rho=0.2 del=+0.00000 eta=0.0001: max|u_N|/eta=1.0278 at t=255.0; predicted quarter period 255.7, prediction at that time 1.0000; rel. drift of |u_0|^2 1.2e-06
+q=3 lam=0 mu=1 rho=0.15 del=+0.00000 eta=0.0001: max|u_N|/eta=1.0038 at t=1436.5; predicted quarter period 1436.5, prediction at that time 1.0000; rel. drift of |u_0|^2 9.3e-07
+# lam=2, mu=0.05, rho=0.25: scan of the amplitude rho(1+del) of the mode 4 (tuning), eta=1e-3
+q=3 lam=2 mu=0.05 rho=0.25 del=-0.03000 eta=0.001: max|u_N|/eta=0.2013 at t=296.9; predicted quarter period 1340.4, prediction at that time 0.3410; rel. drift of |u_0|^2 6.3e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=-0.01500 eta=0.001: max|u_N|/eta=0.3084 at t=440.1; predicted quarter period 1340.4, prediction at that time 0.4932; rel. drift of |u_0|^2 6.2e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=-0.00750 eta=0.001: max|u_N|/eta=0.4113 at t=1745.0; predicted quarter period 1340.4, prediction at that time 0.8897; rel. drift of |u_0|^2 6.2e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=+0.00000 eta=0.001: max|u_N|/eta=0.5904 at t=821.1; predicted quarter period 1340.4, prediction at that time 0.8205; rel. drift of |u_0|^2 6.0e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=+0.00750 eta=0.001: max|u_N|/eta=0.8835 at t=1219.9; predicted quarter period 1340.4, prediction at that time 0.9900; rel. drift of |u_0|^2 6.2e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=+0.01500 eta=0.001: max|u_N|/eta=0.9626 at t=1311.4; predicted quarter period 1340.4, prediction at that time 0.9994; rel. drift of |u_0|^2 6.5e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=+0.02250 eta=0.001: max|u_N|/eta=0.6748 at t=905.1; predicted quarter period 1340.4, prediction at that time 0.8727; rel. drift of |u_0|^2 6.2e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=+0.03000 eta=0.001: max|u_N|/eta=0.4685 at t=620.0; predicted quarter period 1340.4, prediction at that time 0.6643; rel. drift of |u_0|^2 6.5e-04
+q=3 lam=2 mu=0.05 rho=0.25 del=+0.04500 eta=0.001: max|u_N|/eta=0.2804 at t=364.5; predicted quarter period 1340.4, prediction at that time 0.4142; rel. drift of |u_0|^2 6.5e-04

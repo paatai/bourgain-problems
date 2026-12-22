@@ -1,0 +1,426 @@
+====================================================================================================
+Paper, abstract to Section 2: 132 sentences, 74 not literally in the combined version
+====================================================================================================
+LOST  \begin{abstract} Let $K\ge2$ be an integer and let $f$ be a non-constant real trigonometric polynomial on the circle.
+   closest (0.72): \subsection{Results}\label{subsec:results} \label{thm:main} Let $K\ge2$ be an integer and let $f$ be a non-constant real trigonometric polynomial on $\T$.
+
+LOST  We prove that the Lyapunov exponent of the discrete Schr\"odinger operators with potential $V_x(j)=\lambda f(K^jx)$ is positive for every coupling $\lambda\ne0$ and every energy $E\in\R$, and that for each $\lambda_1>0$ it has a positive lower bound that is uniform in $E\in\R$ and $|\lambda|\ge\lambda_1$.
+   closest (0.24): However, for given $A$ and $f$ a zero with $\lambda\ne0$ is possible only at two values of the coupling, $\lambda=\pm1/|c|$, where $c$ is the coefficient of $f$ at the extreme frequency in the expanding direction, and only under further conditions on $f$ and $A$, which fail for generic coefficients.
+
+LOST  The proof gives no explicit bound, and the bound cannot be uniform in the degree of $f$.
+   closest (0.73): The lower bounds are not explicit, and for $x\mapsto Kx$ they cannot be uniform in the degree of $f$.
+
+LOST  For general real-analytic $f$ the statement is false, by an example of Bjerkl\"ov.
+   closest (0.72): For general real-analytic $f$ positivity at every energy is false in both models, by a formula of Bjerkl\"ov.
+
+LOST  Avila, Damanik and Zhang (2023) had proved positivity outside a discrete set of energies, for all couplings.
+   closest (0.28): We consider a fixed map, for example the doubling map $x\mapsto2x$ or Arnold's cat map, and arbitrary couplings.
+
+LOST  For trigonometric polynomials we remove the exceptional energies, also in the intermediate range of couplings, which according to Bourgain and Bourgain-Chang (2015) was not reached by the methods of that time.
+   closest (0.16): By the great Picard theorem, a function that is meromorphic in a punctured neighbourhood of a point and does not extend meromorphically to the point takes all values in $\PC$, with at most two exceptions, infinitely often in this neighbourhood.
+
+LOST  For the second model of their paper, given by hyperbolic automorphisms of the torus $\T^2$, the analogous statement is false already for trigonometric polynomials: for every hyperbolic $A\in SL_2(\Z)$ we give an explicit non-constant real trigonometric polynomial $f$ on $\T^2$ such that the Lyapunov exponent for $V_x(j)=f(A^jx)$ vanishes at the energy $E=0$.
+   closest (0.38): For small coupling $\lambda\ne0$, positivity of the Lyapunov exponents was established in [C-S] using the Figotin-Pastur perturbative method. [\dots] At the other end, if we assume for instance $f$ a non-constant trigonometric polynomial and $|\lambda|>\lambda_f$, M.~Herman subharmonicity technique applies to prove positivity of the exponents (and hence Anderson localization using the arguments fr
+
+LOST  For the proof of the first theorem we show that a zero of the exponent, or energies along which it tends to zero, would produce an invariant section of the projective cocycle.
+   closest (0.35): \textbf{[GATE for Theorem~3: insert here the results of the hostile audit and of the blind reconstruction, which are not finished yet.]} The paper is unrefereed, and no human has checked it.
+
+LOST  Because the map is expanding, this section extends to a meromorphic function on $\C$.
+   closest (0.17): Also, in (c) the bound on the degree is not needed if $\cF$ is compact in the maximum norm.
+
+LOST  The extension is a rational function of $e^{2\pi ix}$ or $e^{\pi ix}$, and a count of zeros and poles, followed by a descent, shows that no such function exists.
+   closest (0.32): If one then splits all functions according to exponents modulo $K$, it follows that everything is a function of $q^K$, and the argument can be repeated for ever.
+
+LOST  \end{abstract} \maketitle \section{Introduction}\label{sec:intro} \noindent\emph{Scope.} The positive result of this paper, Theorem~\ref{thm:main}, concerns the model \eqref{eq:model1} below.
+   closest (0.66): \end{abstract} \maketitle \section{Introduction}\label{sec:intro} \noindent\emph{Scope.} All three theorems are about trigonometric polynomials $f$.
+
+LOST  It holds for every integer $K\ge2$ and every non-constant real trigonometric polynomial $f$, and hence for every coupling $\lambda\ne0$.
+   closest (0.50): In the model $x\mapsto Kx$ the exponent is positive at every energy, for every integer $K\ge2$, every $f$ and every coupling $\lambda\ne0$ (Theorem~\ref{thm:main}).
+
+LOST  It gives no explicit lower bound, and the lower bound cannot be uniform in the degree of $f$.
+   closest (0.56): The lower bounds are not explicit, and for $x\mapsto Kx$ they cannot be uniform in the degree of $f$.
+
+LOST  For general real-analytic $f$ the statement is false (Bjerkl\"ov; see \eqref{eq:bjerk}).
+   closest (0.60): For general real-analytic $f$ positivity at every energy is false in both models (Section~\ref{subsec:examples}).
+
+LOST  For hyperbolic toral automorphisms, the model \eqref{eq:model2}, it is false already for trigonometric polynomials (Theorem~\ref{thm:toral}).
+   closest (0.26): At this place we use Lemma~\ref{lem:algebra} in the first model and Proposition~\ref{prop:algebra} in the second one.
+
+LOST  \subsection{The question}\label{subsec:question} Bourgain and Bourgain-Chang \cite[Section~1]{BBC15} consider two model cases of discrete Schr\"odinger operators $H_x=\Delta+V_x$, $(\Delta u)(j)=u(j+1)+u(j-1)$, with potentials generated by a strongly mixing map:
+   closest (0.26): Remark~\ref{rem:perturbation} is due to the auditor, and so is the observation that a potential for which $u(j)=\eps^jU(A^jx)$ as in \eqref{eq:criterion} is a solution must have a leading coefficient of modulus $1$.
+
+LOST  The basic quantity is the Lyapunov exponent.
+   closest (0.43): It is the natural extension of $T$.
+
+LOST  Let $T$ be the map $x\mapsto Kx$ or $x\mapsto Ax$ and let $v=\lambda f$.
+   closest (0.82): Let $T$ be the map $x\mapsto Kx$ or $x\mapsto Ax$.
+
+LOST  The equation $u(j+1)+u(j-1)+v(T^jx)u(j)=Eu(j)$ has the transfer matrices \begin{equation}\label{eq:cocycle} M_n(x)=A_E(T^{n-1}x)\cdots A_E(Tx)A_E(x),\qquad A_E(x)=\begin{pmatrix}E-v(x)&-1\\1&0\end{pmatrix}, \end{equation} which map $(u(0),u(-1))$ to $(u(n),u(n-1))$, and the Lyapunov exponent at the energy $E\in\R$ is \begin{equation}\label{eq:L} L(E)=\lim_{n\to\infty}\frac1n\int\log\|M_n(x)\|\,dx=\inf_{n\ge1}\frac1n\int\log\|M_n(x)\|\,dx\ \ge0 .
+   closest (0.93): The equation $H_xu=Eu$ has the transfer matrices \begin{equation}\label{eq:cocycle} M_n(x)=S(T^{n-1}x)\cdots S(Tx)S(x),\qquad S(x)=\begin{pmatrix}E-\lambda f(x)&-1\\1&0\end{pmatrix}, \end{equation} which map $(u(0),u(-1))$ to $(u(n),u(n-1))$, and the Lyapunov exponent at the energy $E\in\R$ is \begin{equation}\label{eq:L} L_\lambda(E)=\lim_{n\to\infty}\frac1n\int\log\|M_n(x)\|\,dx=\inf_{n\ge1}\fra
+
+LOST  \subsection{Results}\label{subsec:results} In the first model the exponent of a trigonometric polynomial is always positive.
+   closest (0.26): \end{lemma} In our application a second proof is possible, which uses the dynamics and only textbook theorems; see Appendix~\ref{sec:second}.
+
+LOST  Let $L_\lambda(E)$ be the Lyapunov exponent for the potential $V_x(j)=\lambda f(K^jx)$. [(a)] $L_\lambda(E)>0$ for every $\lambda\in\R\setminus\{0\}$ and every $E\in\R$. [(b)] $\inf\{L_\lambda(E):\ |\lambda|\ge\lambda_1,\ E\in\R\}>0$ for every $\lambda_1>0$. [(c)] More generally, let $L_g(E)$ be the exponent for the potential $g(K^jx)$.
+   closest (0.85): For the potentials \eqref{eq:model1} the following holds. [(a)] $L_\lambda(E)>0$ for every $\lambda\in\R\setminus\{0\}$ and every $E\in\R$. [(b)] $\inf\{L_\lambda(E):\ |\lambda|\ge\lambda_1,\ E\in\R\}>0$ for every $\lambda_1>0$. [(c)] More generally, let $L_g(E)$ be the exponent for the potential $g(K^jx)$.
+
+LOST  For example, for the doubling map and $f(x)=\cos2\pi x$ the exponent is positive at every energy, no matter how small $\lambda\ne0$ is.
+   closest (0.87): \emph{Functions without zeros.} For the doubling map and $f(x)=\cos2\pi x$ the exponent is positive at every energy, no matter how small $\lambda\ne0$ is.
+
+LOST  For the second model the corresponding statement is false.
+   closest (0.42): For trigonometric polynomials the answer is as follows.
+
+LOST  Let $U_m$ denote the Chebyshev polynomials of the second kind, defined for all integers $m$ by $U_m(\cos s)=\sin((m+1)s)/\sin s$; so $U_{-1}=0$ and $U_{-m-2}=-U_m$.
+   closest (0.30): For $s\in I_1$ the function $g_i(s,\cdot)$ differs on $I$ from its Taylor polynomial of degree less than $k$ at most by $2C_1(\delta/\delta_1)^k$.
+
+LOST  \label{thm:toral} Let $A\in SL_2(\Z)$ be hyperbolic, with trace $t$.
+   closest (0.29): \emph{Step 2: $E^s$ is holomorphic along unstable leaves.} Let $R\in\N$.
+
+LOST  There is a non-constant real trigonometric polynomial $f$ on $\T^2$ such that the Lyapunov exponent for the potential $V_x(j)=f(A^jx)$ is zero at the energy $E=0$.
+   closest (0.39): We study the Lyapunov exponent $L_\lambda(E)$ of the discrete Schr\"odinger operators with the potentials $\lambda f(T^jx)$ in the two model cases of Bourgain and Bourgain-Chang (2015).
+
+LOST  For example, let $w\in\Z^2$ be a non-zero row vector and let $\theta_n=2\pi wA^nx$.
+   closest (0.81): Let $t$ be the trace of $A$, let $w\in\Z^2$ be a non-zero row vector and let $\theta_n=2\pi wA^nx$.
+
+LOST  Then \begin{equation}\label{eq:ftoral} f(x)=U_{t-2}\Bigl(\cos\frac{\theta_0+\theta_1}2\Bigr)\,U_t\Bigl(\cos\frac{\theta_0-\theta_1}2\Bigr)-1 \end{equation} is such a trigonometric polynomial, and so is $-f$.
+   closest (0.89): Then \begin{equation}\label{eq:ftoral} f(x)=\cU_{t-2}\Bigl(\cos\frac{\theta_0+\theta_1}2\Bigr)\,\cU_t\Bigl(\cos\frac{\theta_0-\theta_1}2\Bigr)-1 \end{equation} is a non-constant real trigonometric polynomial on $\T^2$ with $L_1(0)=0$, and so is $-f$.
+
+LOST  Theorem~\ref{thm:toral} shows that the statement of Theorem~\ref{thm:main} does not carry over to the model \eqref{eq:model2}.
+   closest (0.42): After this round Lemma~\ref{lem:growth}, the present proof of Lemma~\ref{lem:continuation} and Remark~\ref{rem:perturbation} were inserted.
+
+LOST  In the model \eqref{eq:model1}, the restriction to trigonometric polynomials cannot be dropped either.
+   closest (0.28): Lemma~\ref{lem:growth} and the present proof of Lemma~\ref{lem:continuation} are taken from the blind reconstruction.
+
+LOST  Bjerkl\"ov \cite[Section~1]{Bj20} observed that $L(0)=0$ for the potential $V_x(j)=f(T^jx)$ if $f=e^{\vphi\circ T}+e^{-\vphi}$ and $\vphi$ is bounded and measurable with $\int\vphi=0$.
+   closest (0.29): The reason is again an explicit solution: $u(j)=(-1)^j\exp(\vphi(Tx)+\dots+\vphi(T^jx))$ solves the equation at $E=0$, and $\frac1j\log|u(j)|\to\int\vphi=0$ by the ergodic theorem.
+
+LOST  So for real-analytic functions $f$ the statement of Theorem~\ref{thm:main} is false, and Theorem~\ref{thm:main} answers the question for trigonometric polynomials only.
+   closest (0.29): We found no earlier source for the analytic part: the extension of the section to $\C$ or $\C^2$, its rationality, and the algebra in Sections~\ref{sec:algebra} and~\ref{sec:frequencies}.
+
+LOST  \subsection{What was known, and what is new}\label{subsec:known} \emph{Large coupling.} For trigonometric polynomials and large $|\lambda|$, positivity at all energies follows from Herman's subharmonicity argument \cite{Her83}; that it works for the doubling map is pointed out in \cite[Section~4]{Dam07} (with credit to Bjerkl\"ov), \cite[Section~1]{BBC15} and \cite[Section~1]{Bj20}.
+   closest (0.25): For small coupling $\lambda\ne0$, positivity of the Lyapunov exponents was established in [C-S] using the Figotin-Pastur perturbative method. [\dots] At the other end, if we assume for instance $f$ a non-constant trigonometric polynomial and $|\lambda|>\lambda_f$, M.~Herman subharmonicity technique applies to prove positivity of the exponents (and hence Anderson localization using the arguments fr
+
+LOST  We recall it in Section~\ref{subsec:herman}: it suffices that $|\lambda c|>1$, where $c$ is the leading coefficient of $f$.
+   closest (0.40): If $L(a_n)>0$, let $m_n$ be the measure from Section~\ref{subsec:stable}, which is given by the stable directions.
+
+LOST  For $f(x)=\cos2\pi x$ in the model \eqref{eq:model1} we have $D(s)=\frac12$ for all $s$.
+   closest (0.27): These are meromorphic functions (or $\equiv\infty$), and $Z_1(x)\ne Z_2(x)$ for every $x$.
+
+LOST  So for the cosine and small $|\lambda|$ the statement of Theorem~\ref{thm:main}(a) was essentially known.
+   closest (0.69): So for these functions and small $|\lambda|$ positivity at all energies was essentially known.
+
+LOST  \emph{What is new.} As far as we know, Theorem~\ref{thm:main} is new for every $K$ and every $f$ outside the ranges just described, that is, apart from large $|\lambda|$, from strong expansion, from small $|\lambda|$ under a condition on the spectral density, and from the computer-assisted result for the cosine; and trigonometric polynomials with a zero of the exponent over hyperbolic toral automorphisms were not known.
+   closest (0.90): \emph{What is new.} As far as we know, Theorem~\ref{thm:main} is new for every $K$ and every $f$ outside the ranges just described, that is, apart from large $|\lambda|$, from strong expansion, from small $|\lambda|$ under a condition on the spectral density, and from the computer-assisted result for the cosine; trigonometric polynomials with a zero of the exponent over hyperbolic toral automorphi
+
+LOST  We found no earlier source for the analytic part: the extension of the section to the whole complex plane, its rationality, and the algebraic Lemma~\ref{lem:algebra}.
+   closest (0.78): We found no earlier source for the analytic part: the extension of the section to $\C$ or $\C^2$, its rationality, and the algebra in Sections~\ref{sec:algebra} and~\ref{sec:frequencies}.
+
+LOST  \subsection{Idea of the proof of Theorem~\ref{thm:main}}\label{subsec:idea} The matrices $A_E(x)$ act on the projective line; in the coordinate $z=v_1/v_2$ the action is $z\mapsto E-f(x)-1/z$.
+   closest (0.84): \subsection{Idea of the proofs}\label{subsec:idea} \emph{Theorem~\ref{thm:main}.} The matrices $S(x)$ act on the projective line; in the coordinate $z=v_1/v_2$ the action is $z\mapsto E-\lambda f(x)-1/z$.
+
+LOST  Suppose that $L(E)=0$.
+   closest (0.91): Suppose that $L(f)>0$.
+
+LOST  For the uniform bound we need to exclude that $L(E_n)\to0$ while $L(E_0)>0$ at the limit energy.
+   closest (0.90): For the uniform bound we need to exclude that $L_\lambda(E_n)\to0$ while $L_\lambda(E)>0$ at the limit energy $E$.
+
+LOST  In the toral case, \eqref{eq:Zintro} is replaced by $Z(Ax)=E-f(x)-1/Z(x)$, and for some $f$ this equation does have non-constant solutions that are rational functions of $e^{2\pi ix_1}$ and $e^{2\pi ix_2}$, such as $Z(x)=u(x)/u(A^{-1}x)$ with $u=\cos\theta_0-\cos\theta_1$; see Remark~\ref{rem:noanalogue}.
+   closest (0.65): \emph{Theorem~\ref{thm:toral}.} In the model \eqref{eq:model2}, the equation \eqref{eq:Zintro} is replaced by $Z(Ax)=E-\lambda f(x)-1/Z(x)$, and for some $f$ this equation does have non-constant solutions that are rational functions of $e(x_1)$ and $e(x_2)$.
+
+LOST  \subsection{What is not covered}\label{subsec:notcovered} \emph{Toral automorphisms.} Theorem~\ref{thm:toral} gives examples.
+   closest (0.41): \end{abstract} \maketitle \section{Introduction}\label{sec:intro} \noindent\emph{Scope.} All three theorems are about trigonometric polynomials $f$.
+
+LOST  For which trigonometric polynomials $f$ and which couplings $\lambda$ the exponent has a zero in the model \eqref{eq:model2} is not decided here.
+   closest (0.36): \emph{Functions without zeros.} For the doubling map and $f(x)=\cos2\pi x$ the exponent is positive at every energy, no matter how small $\lambda\ne0$ is.
+
+LOST  See also Remark~\ref{rem:border}.
+   closest (0.51): It does not use Lemma~\ref{lem:cross}.
+
+LOST  \emph{More general functions in the model \eqref{eq:model1}.} See Remark~\ref{rem:entire} for what the proof gives for entire functions.
+   closest (0.79): \emph{More general functions $f$.} See Remarks~\ref{rem:entire} and~\ref{rem:checks} for what the proofs give for entire functions.
+
+LOST  \emph{Explicit constants.} The proof of (b) and (c) is by compactness and gives no lower bound.
+   closest (0.60): \emph{Explicit lower bounds.} The proofs of the uniform bounds are by compactness.
+
+LOST  In non-rigorous numerical experiments the infimum can be very small: for $K=2$ and $f(x)=\frac12(\cos2\pi x+\cos4\pi x)$ we found the value $L\approx2\cdot10^{-4}$ near $E=-0.23$.
+   closest (0.82): The infimum can be very small: in non-rigorous numerical experiments for $K=2$ and $f(x)=\frac12(\cos2\pi x+\cos4\pi x)$ we found the value $L_1\approx2\cdot10^{-4}$ near $E=-0.23$.
+
+LOST  We did not check whether such arguments apply in the range of Theorem~\ref{thm:main}, and we make no claim about localization.
+   closest (0.35): Theorem~\ref{thm:main} has no restriction on $\lambda\ne0$ and does not use a computer, but it gives no explicit bound.
+
+LOST  \section{Notation}\label{sec:notation} In Sections~\ref{sec:notation}--\ref{sec:uniform} we consider the first model.
+   closest (0.37): \end{abstract} \maketitle \section{Introduction}\label{sec:intro} \noindent\emph{Scope.} All three theorems are about trigonometric polynomials $f$.
+
+LOST  We put $e(x)=e^{2\pi ix}$ and $Tx=Kx$ on $\T$, and we identify $\T$ with $[0,1)$.
+   closest (0.39): The map of the model is denoted by $T$, so $Tx=Kx$ on $\T$ or $Tx=Ax$ on $\T^2$.
+
+LOST  The coupling constant is included in $f$:
+   closest (0.48): This is clear for a constant function.
+
+LOST  \[ f(x)=\sum_{|k|\le d}c_k\,e(kx),\qquad c_{-k}=\overline{c_k},\quad d\ge1,\quad c_d\ne0 .
+   closest (0.68): For a non-constant real trigonometric polynomial $a$ on $\T$ we write \[ a(x)=\sum_{|k|\le d}a_k\,e(kx),\qquad a_{-k}=\overline{a_k},\quad d\ge1,\quad a_d\ne0 .
+
+LOST  \] For fixed $E\in\R$ we write $a=E-f$ and $A(x)=\begin{pmatrix}a(x)&-1\\1&0\end{pmatrix}$.
+   closest (0.45): \] For $A=\begin{pmatrix}2&1\\3&2\end{pmatrix}$ and $w=(1,0)$ this is $g(x)=4\cos(2\pi x_1)\cos(2\pi x_2)$.
+
+LOST  Both are entire functions of $x\in\C$ with period $1$, and $\det A=1$.
+   closest (0.25): By convexity and lower semicontinuity, $\cE(m)=0$ for the measure $m$ of Step~1.
+
+LOST  For $x\in\C$ let $M_n(x)=A(K^{n-1}x)\cdots A(Kx)A(x)$ and $M_0=I$.
+   closest (0.42): If $x\in[0,1)$, then $x_{-n}\in[0,1)$ and $G_n(x)=M_n(x_{-n})$.
+
+LOST  So \[ A(x)\cdot z=a(x)-\frac1z .
+   closest (0.63): So \begin{equation}\label{eq:action} S(x)\cdot z=a(x)-\frac1z .
+
+LOST  \] For $v\in\PR$ let $\hat v$ be a unit vector in the line $v$, and let $\sigma(x,v)=\log|A(x)\hat v|$.
+   closest (0.39): If there is exactly one point $p\in\PR$ with $\nu(\{p\})\ge\frac12$, let $Q_\nu(v)=\det(v,\hat p)^2$.
+
+LOST  With $\Lambda=\max_{x\in\R}\|A(x)\|=\max_{x\in\R}\|A(x)^{-1}\|$ we have $|\sigma|\le\log\Lambda$.
+   closest (0.26): Then $m$ is $F$-invariant, $\frac1{n_i}\sum_{j<n_i}m^{(j)}\to m$ weakly, and $m_x=\int\mh_{(x,\omega)}\,d\beta(\omega)$.
+
+LOST  Let $\Xh=[0,1)\times\Omega$ with the measure $\Leb\times\beta$.
+   closest (0.48): Let $\mh$ be the measure on $\Xh\times\PR$ with fibre measures $\mh_{(x,\omega)}=m_x$.
+
+LOST  The map $S(x,\omega)=(x_{-1},\sh\omega)$ is, up to null sets, a bijection of $\Xh$ which preserves the measure, and $S^n(x,\omega)=(x_{-n},\sh^n\omega)$.
+   closest (0.74): \] Up to null sets this is a bijection of $\Xh$ which preserves the measure, and $\Th^{-n}(x,\omega)=(x_{-n},\sh^n\omega)$ for $n\ge0$.
+
+LOST  Its inverse \[ \Th(y,\eta)=\bigl(Ky-\lfloor Ky\rfloor,(\lfloor Ky\rfloor,\eta_1,\eta_2,\dots)\bigr) \] is the natural extension of $T$.
+   closest (0.58): Let $\Xh=[0,1)\times\Omega$ with the measure $\Leb\times\beta$, and let \[ \Th(x,\omega)=\bigl(Kx-\lfloor Kx\rfloor,(\lfloor Kx\rfloor,\omega_1,\omega_2,\dots)\bigr).
+
+LOST  \emph{Measures.} Every probability measure $m$ on $\T\times\PR$ with first marginal $\Leb$ has a disintegration into probability measures $m_x$ on $\PR$, which are called fibre measures; similarly over $\Xh$.
+   closest (0.82): Every probability measure $m$ on $X\times\PR$ whose first marginal is the measure of $X$ has a disintegration into probability measures $m_x$ on $\PR$, which are called fibre measures.
+
+LOST  The terms ``almost every'' and ``a.e.'' refer to $\Leb$, $\beta$ or $\Leb\times\beta$.
+   closest (0.66): The terms ``almost every'' and ``a.e.'' refer to the measure of $X$, or to Lebesgue measure on $\R$, $\R^2$ or $\C$.
+
+====================================================================================================
+Paper, Section 8 and Provenance: 40 sentences, 15 not literally in the combined version
+====================================================================================================
+LOST  (We use the numbers of the journal version.) If one accepts this principle, then Lemmas~\ref{lem:sstate}--\ref{lem:ustate} can be shortened.
+   closest (0.85): (We use the numbers of the journal version.) If one accepts this principle, then Lemmas~\ref{lem:sstate}--\ref{lem:ustate} and the proof of Proposition~\ref{prop:measure} can be shortened.
+
+LOST  We gave a complete proof, because for the maps \eqref{eq:model1} it is short.
+   closest (0.75): We gave complete proofs, because for our maps they are short.
+
+LOST  (We use the numbers of the version arXiv:1612.09361v1.) They prove that a cocycle of class $C^{1+\eps}$ over an expanding map which has no continuous invariant section, in the sense of their Theorem~B, is a point of continuity of the exponent.
+   closest (0.85): Viana and Yang prove that a cocycle of class $C^{1+\eps}$ over an expanding map which has no continuous invariant section, in the sense of their Theorem~B, is a point of continuity of the exponent.
+
+LOST  At this place we use Lemma~\ref{lem:algebra}.
+   closest (0.61): We combine this with Lemma~\ref{lem:sstate}.
+
+LOST  \emph{The large coupling bound} \eqref{eq:herman} is Herman's \cite{Her83}, as explained in Section~\ref{subsec:known}.
+   closest (0.88): \emph{The large coupling bounds} \eqref{eq:herman} and Lemma~\ref{lem:herman} are Herman's \cite{Her83}, as explained in Section~\ref{subsec:known}.
+
+LOST  \emph{What we did not find in the literature} is the extension of the invariant section to an entire object in Lemmas~\ref{lem:holonomy} and~\ref{lem:continuation}, its rationality (Proposition~\ref{prop:nosection}), the algebraic Lemma~\ref{lem:algebra}, and the examples of Section~\ref{sec:toral}. [Where the hypothesis on $f$ is used]\label{rem:entire} The assumption that $f$ is a trigonometric polynomial is needed in Section~\ref{sec:section}, for the growth estimate \eqref{eq:growthW} and for Lemma~\ref{lem:algebra}, and in Section~\ref{subsec:herman}.
+   closest (0.62): \emph{What we did not find in the literature} is the extension of the invariant section to an entire or meromorphic object (Lemmas~\ref{lem:holonomy} and~\ref{lem:continuation}, and Step~1 of the proof of Proposition~\ref{prop:rational}), its rationality (Propositions~\ref{prop:nosection} and~\ref{prop:rational}), the algebra in Lemma~\ref{lem:algebra} and Proposition~\ref{prop:algebra}, the examp
+
+LOST  They passed a hostile audit by a second AI worker (valid with minor corrections, which are included here) and a blind reconstruction by a third one.
+   closest (0.36): In a second round the auditor checked these places, and everything that depends on them, line by line and found no error.
+
+LOST  \emph{The audit} covers the final text.
+   closest (0.75): The audit covers the final text of that paper.
+
+LOST  Remark~\ref{rem:perturbation} and the last observation in Remark~\ref{rem:border} (the leading coefficient must have modulus $1$) are due to the auditor.
+   closest (0.24): If $L(a_n)=0$, let $m_n$ be the invariant measure from Sections~\ref{subsec:measure} and~\ref{subsec:sstate}; these sections work for every continuous potential.
+
+====================================================================================================
+Toral, abstract to Section 2: 102 sentences, 52 not literally in the combined version
+====================================================================================================
+LOST  \begin{document} \title[P334, model (1.2)]{P334, model (1.2): over a toral automorphism the Lyapunov exponent of a trigonometric polynomial can vanish only at the end of Herman's range} \date{22 December 2026} \maketitle \noindent\emph{Status.} Own deduction of worker X2, 22 December 2026.
+   closest (0.19): \subsection{The question}\label{subsec:question} If the values of the potential were independent random variables, then $L(E)>0$ for all $E$ by a theorem of Furstenberg, and one expects a similar behaviour for potentials generated by strongly mixing maps; see \cite{DK05} and \cite[Section~1.1]{Zh24}.
+
+LOST  AI-generated (Grok Bot using Grok Build).
+   closest (0.73): The proofs were generated using Grok Bot using Grok Build.
+
+LOST  Not audited, not refereed, not checked by a human.
+   closest (0.22): These three parts can be read independently of each other.
+
+LOST  The proof uses no computer and gives no explicit constant.
+   closest (0.35): In our situation the proof is short, and we give it completely.
+
+LOST  ``The paper'' means our paper on P334 in the folder \texttt{papers} (17 pages, final version of 22 December 2026).
+   closest (0.29): The examples for odd trace in Remark~\ref{rem:other}(2) were not part of the blind reconstruction; they passed the audit only.
+
+LOST  Its Theorems~1 and~2 are not used in the proofs below.
+   closest (0.32): The two proofs are independent of each other.
+
+LOST  Sections~\ref{sec:not}--\ref{sec:unif} are written so that they can be added to the paper as one new part.
+   closest (0.30): At this place we use Lemma~\ref{lem:algebra} in the first model and Proposition~\ref{prop:algebra} in the second one.
+
+LOST  \section{The question and the result}\label{sec:result} \subsection{The question} Model (1.2) of Bourgain and Bourgain-Chang \cite[Section~1]{BBC15} is \[ H_x=\Delta+V_x,\qquad V_x(j)=\lambda f(A^jx),\qquad x\in\T^2=\R^2/\Z^2,\quad A\in SL_2(\Z)\ \text{hyperbolic}, \] with a non-constant real function $f$ and $\lambda\in\R$.
+   closest (0.46): \begin{align} V_x(j)&=\lambda f(K^jx),& &x\in\T=\R/\Z,\quad K\in\Z,\ K\ge2;\label{eq:model1}\\ V_x(j)&=\lambda f(A^jx),& &x\in\T^2=\R^2/\Z^2,\quad A\in SL_2(\Z)\ \text{hyperbolic}.\label{eq:model2} \end{align} Here $\lambda\in\R$ is the coupling constant and $f$ is a non-constant real function, at least of class $C^1$.
+
+LOST  Let $L_\lambda(E)$ be the Lyapunov exponent at the energy $E\in\R$.
+   closest (0.21): The rotation invariant probability measure on $\PR$ is denoted by $\vartheta$.
+
+LOST  For trigonometric polynomials $f$ Herman's method gives $L_\lambda(E)>0$ for all $E$ if $|\lambda|$ is large, and Theorem~2 of \cite{BBC15} gives this if $A$ is sufficiently mixing, depending on $f$ and $\lambda$.
+   closest (0.63): The theorems of \cite{BBC15} give $L_\lambda(E)>0$ for all $E$ if $K$ is large enough, respectively if $A$ is sufficiently expanding, where the condition depends on $f$ and $\lambda$.
+
+LOST  Theorem~2 of the paper says that for every $A$ there is a trigonometric polynomial $f$ with $L_1(0)=0$.
+   closest (0.57): For a hyperbolic automorphism $A\in SL_2(\Z)$ of the torus $\T^2$ this is false: for every $A$ there is an $f$ with $L_1(0)=0$.
+
+LOST  Section~1.5 of the paper says:
+   closest (0.27): \emph{Step 1: local extension.
+
+LOST  ``For which trigonometric polynomials $f$ and which couplings $\lambda$ the exponent has a zero in the model (1.2) is not decided here.'' \subsection{The result} Let $\mu$ and $\mu^{-1}$ be the eigenvalues of $A$, $|\mu|>1$, let $\sigma\in\{1,-1\}$ be the sign of $\mu$, which is also the sign of $\tr A$, and let $v^u,v^s\in\R^2$ be eigenvectors, $Av^u=\mu v^u$, $Av^s=\mu^{-1}v^s$.
+   closest (0.22): By Section~\ref{subsec:common} there is a sequence $n_i\to\infty$ such that the measures $\frac1{n_i}\sum_{j<n_i}\mh^{(j)}$ converge to a measure $\mh$ in the following sense: the integrals converge for every bounded function $\Phi(x,\omega,v)$ that is measurable in $(x,\omega)$ and continuous in $v$.
+
+LOST  Let \[ f(x)=\sum_{k\in\Z^2}c_k\,e(k\cdot x),\qquad e(t)=e^{2\pi it},\quad c_{-k}=\overline{c_k}, \] be a non-constant real trigonometric polynomial on $\T^2$.
+   closest (0.90): Let $f(x)=\sum_{k\in\Z^2}c_k\,e(k\cdot x)$, where $e(t)=e^{2\pi it}$ and $c_{-k}=\overline{c_k}$, be a non-constant real trigonometric polynomial on $\T^2$.
+
+LOST  \setcounter{theorem}{2} \label{thm:three} Let $A\in SL_2(\Z)$ be hyperbolic and let $f$ be a non-constant real trigonometric polynomial on $\T^2$. [(a)] $L_\lambda(E)>0$ for every $E\in\R$ and every $\lambda\in\R$ different from $0$ and $\pm1/|c_{k_u}|$. [(b)] If $L_\lambda(E)=0$ for some $\lambda\ne0$ and some $E\in\R$, then \begin{equation}\label{eq:border} |\lambda c_{k_u}|=|\lambda c_{k_s}|=1,\qquad |k_u\cdot v^s|\le|\mu|^{-1}\,k_s\cdot v^s,\qquad |k_s\cdot v^u|\le|\mu|^{-1}\,k_u\cdot v^u , \end{equation} and at least one of the vectors $k_s-k_u$, $k_s+k_u$ lies in the lattice $\Z^2(A-\sigma I)$, which has index $|\tr A|-2$ in $\Z^2$.
+   closest (0.87): For the potentials \eqref{eq:model2} the following holds. [(a)] $L_\lambda(E)>0$ for every $E\in\R$ and every $\lambda\in\R$ different from $0$ and $\pm1/|c_{k_u}|$. [(b)] If $L_\lambda(E)=0$ for some $\lambda\ne0$ and some $E\in\R$, then \begin{equation}\label{eq:border} |\lambda c_{k_u}|=|\lambda c_{k_s}|=1,\qquad |k_u\cdot v^s|\le|\mu|^{-1}\,k_s\cdot v^s,\qquad |k_s\cdot v^u|\le|\mu|^{-1}\,k_u\
+
+LOST  Equation \eqref{eq:criterion} says that $u(j)=\eps^jU(A^jx)$ is a bounded solution of the equation $H_xu=Eu$.
+   closest (0.38): \end{split} \end{equation} So the exponent for the potential $v(A^jx)$ is zero at the energy $E=1$.
+
+LOST  In the example of Theorem~2 of the paper we have $\lambda=1$, $E=0$, $\eps=-1$ and $U=\cos\theta_0-\cos\theta_1$.
+   closest (0.21): Hence $\bar\partial g_0=\bar\partial g_1$ with a smooth $\Z^2$-periodic function $g_1$, and $g=g_0-g_1$ has the required properties.
+
+LOST  \subsection{What is settled and what is not} For trigonometric polynomials the question of positivity at every energy is settled in model (1.2) for all couplings except the two values $\lambda=\pm1/|c_{k_u}|$.
+   closest (0.43): \subsection{What is not settled}\label{subsec:notsettled} \emph{The two exceptional couplings.} We do not have a list of all $A$ and $f$ for which the exponent has a zero at $\lambda=\pm1/|c_{k_u}|$.
+
+LOST  So below that range positivity always holds, with a lower bound that is uniform in $E$.
+   closest (0.33): This is an identity between trigonometric polynomials, and therefore it also holds where $\sin s\sin r=0$.
+
+LOST  At the two exceptional couplings positivity can fail (Theorem~2 of the paper: for every $A$ there is an $f$ with a zero there), and it can hold (Corollary~\ref{cor:cosine}).
+   closest (0.28): \] The function $a$ is not constant (its degree may be smaller than the degrees of the $a_n$, which does no harm), so Proposition~\ref{prop:nosection} applies to $a$.
+
+LOST  For given $f$ and $A$ this is decided by a finite computation.
+   closest (0.68): For given $A$ and $f$ this is a finite computation, by Theorem~\ref{thm:three}(c).
+
+LOST  In particular, for all $\lambda\ne0$ the set of zeros is finite, and it is empty for all but at most two values of $\lambda$; compare the question in \cite[Section~1.1]{ADZ23} when this set is discrete, finite or empty.
+   closest (0.33): A point of $\Sigma$ is not an essential singularity of $\Phi$, because otherwise $\Phi$ would take almost all values infinitely often near this point, by Picard's great theorem, and the area would be infinite.
+
+LOST  Not settled: explicit lower bounds (part (d) is proved by compactness), a list of all $f$ that have a zero at the exceptional couplings, more general functions $f$ (if $f$ is only the restriction of an entire function, then a zero can occur also in other cases, by Bjerkl\"ov's formula; see Section~\ref{sec:checks}), and localization.
+   closest (0.24): \section{Credit and further remarks}\label{sec:credit} \emph{Invariant sections from a zero of the exponent.} The principle behind Sections~\ref{sec:positive} and~\ref{sec:measure} is that a zero of the exponent forces the invariant measures of the projective cocycle to be invariant under stable and unstable holonomies.
+
+LOST  \subsection{Idea of the proof} Suppose that $L_\lambda(E)=0$.
+   closest (0.54): \begin{proposition}\label{prop:measure} Suppose that $L(a)=0$.
+
+LOST  For (d) we show that if $L(a_n)\to0$ and $L(a)>0$ for the limit $a$, then both Oseledets directions of $a$ are rational; one of them gives $|a_s|=e^{L(a)}$, $|a_u|=e^{-L(a)}$ for the extreme coefficients of $a$, and the other one gives the opposite (Section~\ref{sec:unif}).
+   closest (0.74): For (d) we show that if the exponents of $a_n=E_n-\lambda_nf$ tend to $0$ and the exponent $L_0$ of the limit $a=E-\lambda f$ is positive, then both Oseledets directions of $a$ are rational; one of them gives $|\lambda c_{k_s}|=e^{L_0}$, $|\lambda c_{k_u}|=e^{-L_0}$, and the other one gives the opposite (Section~\ref{sec:unif}).
+
+LOST  \section{Notation, and Herman's bound}\label{sec:not} Since $|\tr A|\ge3$, the number $(\tr A)^2-4$ is not a square and $\mu$ is irrational.
+   closest (0.34): \subsection{Results}\label{subsec:results} \label{thm:main} Let $K\ge2$ be an integer and let $f$ be a non-constant real trigonometric polynomial on $\T$.
+
+LOST  Let $a$ be a real trigonometric polynomial on $\T^2$ and \begin{gather*} S(x)=\begin{pmatrix}a(x)&-1\\1&0\end{pmatrix},\\ M_n(x)=S(A^{n-1}x)\cdots S(Ax)S(x),\qquad M_{-n}(x)=M_n(A^{-n}x)^{-1}\qquad(n\ge0).
+   closest (0.34): \end{equation} Then there are $c\in\C\setminus\{0\}$ and an exponential polynomial $U\not\equiv0$ with \begin{equation}\label{eq:star} a(x)U(x)=c^{-1}U(Ax)+c\,U(A^{-1}x) .
+
+LOST  \end{gather*} Then $M_{n+m}(x)=M_n(A^mx)M_m(x)$ for $n,m\in\Z$.
+   closest (0.88): Then $M_{n+m}(x)=M_n(A^mx)M_m(x)$ for $n,m\in\Z$.
+
+LOST  \end{equation} We write $L(a)=\lim_n\frac1n\int_{\T^2}\log\|M_n(x)\|\,dx=\inf_n\frac1n\int\log\|M_n\|\,dx\ge0$.
+   closest (0.45): \] By convexity $\cE\bigl(\frac1n\sum_{j<n}m^{(j)}\bigr)\le\frac2n\int\log\|M_n\|\,dx$, and the right-hand side tends to $2L(a)=0$.
+
+LOST  Let $F(x,v)=(Ax,S(x)\cdot v)$ on $\T^2\times\PR$, where a line spanned by $(v_1,v_2)$ is identified with $z=v_1/v_2$, so that \begin{equation}\label{eq:action} S(x)\cdot z=a(x)-\frac1z .
+   closest (0.42): There are no meromorphic functions $Z_1,Z_2$ on $\C$ with period $2$ such that \begin{equation}\label{eq:Zsystem} Z_2(Kx)=S(x)\cdot Z_1(x),\qquad Z_1(Kx)=S(x)\cdot Z_2(x)\qquad(x\in\C).
+
+LOST  \end{equation} For $v\in\PR$ let $\hat v$ be a unit vector in the line $v$.
+   closest (0.89): For $v\in\PR$ let $\hat v$ be a unit vector in the line $v$.
+
+LOST  Let $\theta$ be the rotation invariant probability measure on $\PR$.
+   closest (0.70): The rotation invariant probability measure on $\PR$ is denoted by $\vartheta$.
+
+LOST  For $g\in SL_2(\R)$ the density of $g_*\theta$ with respect to $\theta$ at the point $g\cdot v$ is $|g\hat v|^2$.
+   closest (0.30): For every $R\ge1$ there is a constant $C_R$ such that the following holds for each $a\in\mathcal A$ with $L(a)>0$.
+
+LOST  It follows that \begin{equation}\label{eq:entropy} D(g_*\nu|\theta)=D(\nu|\theta)+2\int\log|g\hat v|\,d\nu(v)\qquad\text{if }D(\nu|\theta)<\infty .
+   closest (0.82): By \eqref{eq:density} \begin{equation}\label{eq:entropy} D(g_*\nu|\vartheta)=D(\nu|\vartheta)+2\int\log|g\hat v|\,d\nu(v)\qquad\text{if }g\in SL_2(\R),\ D(\nu|\vartheta)<\infty .
+
+LOST  ``Almost every'' refers to Lebesgue measure on $\T^2$, $\R^2$, $\R$ or $\C$.
+   closest (0.69): The terms ``almost every'' and ``a.e.'' refer to the measure of $X$, or to Lebesgue measure on $\R$, $\R^2$ or $\C$.
+
+====================================================================================================
+Toral, Sections 10 and 11: 37 sentences, 32 not literally in the combined version
+====================================================================================================
+LOST  \section{Consistency checks}\label{sec:checks} \emph{Cases with a zero.} (1) In the examples of Theorem~2 of the paper all non-constant coefficients are $1$, and the zero is at $|\lambda|=1$.
+   closest (0.30): \subsection{What is not settled}\label{subsec:notsettled} \emph{The two exceptional couplings.} We do not have a list of all $A$ and $f$ for which the exponent has a zero at $\lambda=\pm1/|c_{k_u}|$.
+
+LOST  (2) For Bjerkl\"ov's functions $f=e^{\phi\circ A}+e^{-\phi}$ with a non-zero real trigonometric polynomial $\phi$ of mean value $0$ we have $L_1(0)=0$, and the section is $z=-e^\phi$.
+   closest (0.51): \label{thm:toral} For every hyperbolic $A\in SL_2(\Z)$ there is a non-constant real trigonometric polynomial $f$ on $\T^2$ such that $L_1(0)=0$ for the potentials \eqref{eq:model2}.
+
+LOST  Here Section~\ref{sec:algebra} fails, because $w_u=0$.
+   closest (0.84): Here Section~\ref{sec:frequencies} fails, because $d_u=0$.
+
+LOST  (4) Complex functions: $a=c^{-1}e(k(A-I)\cdot x)+c\,e(k(A^{-1}-I)\cdot x)$ satisfies \eqref{eq:star} with $U=e(k\cdot x)$ for every $c$.
+   closest (0.76): For $c\ne0$ and $k\in\Z^2\setminus\{0\}$ the function $a(x)=c^{-1}e(k(A-I)\cdot x)+c\,e(k(A^{-1}-I)\cdot x)$ satisfies \eqref{eq:star} with $U(x)=e(k\cdot x)$.
+
+LOST  (5) If $\tr A<0$, then the number $\lambda c_{k_u}$ in (b) need not be real.
+   closest (0.86): (4) If $\tr A<0$, then the number $\lambda c_{k_u}$ in Theorem~\ref{thm:three}(b) need not be real.
+
+LOST  Let $A=-\begin{pmatrix}2&1\\1&1\end{pmatrix}$, let $f$ be the function of Theorem~2 of the paper for this $A$ and $w=(1,0)$, and let $\alpha=\frac15(-2,1)^T$.
+   closest (0.90): Let $A=-\begin{pmatrix}2&1\\1&1\end{pmatrix}$, let $f$ be the function \eqref{eq:ftoral} for this $A$ and $w=(1,0)$, and let $\alpha=\frac15(-2,1)^T$.
+
+LOST  \emph{Exact check of the conditions in \textup{(b)}} (script \texttt{check\_conditions.py}, integer arithmetic, except for the comparison of the numbers $k\cdot v$).
+   closest (0.26): \emph{Functions without zeros.} For the doubling map and $f(x)=\cos2\pi x$ the exponent is positive at every energy, no matter how small $\lambda\ne0$ is.
+
+LOST  For the potentials of Theorem~2 and Remark~15 of the paper, 2500 pairs $(A,w)$ with $3\le|\tr A|\le9$, all conditions in (b) are satisfied.
+   closest (0.17): For toral automorphisms that are sufficiently mixing, depending on $f$ and $\lambda$, positivity at all energies is proved in \cite[Theorem~2]{BBC15}.
+
+LOST  They are restrictive: of about 4000 random potentials with coefficients $1$ and $|k_i|\le4$ they admit $895$ for the cat map, $179$ for $A=\begin{pmatrix}2&1\\3&2\end{pmatrix}$ and $8$ for $A=\begin{pmatrix}3&1\\5&2\end{pmatrix}$.
+   closest (0.19): The auditor also checked the identity in Proposition~\ref{prop:identity} in exact arithmetic, at random points over a finite field, for $1494$ pairs $(A,w)$, among them $719$ with negative trace.
+
+LOST  \emph{Numerical experiments} (double precision matrices, exact orbits modulo the prime $2^{61}-1$, $4\cdot10^6$ steps, grid of energies with step $0.01$; script \texttt{lt.c}; no part of the proof).
+   closest (0.26): The product of the $(1,1)$ entries of the $n$ matrices contributes the exponent $d(1+K+\dots+K^{n-1})$ with the coefficient $a_d^n$, and all other contributions to this entry have smaller exponents only.
+
+LOST  Cat map, $\lambda v$ with $v=2[\cos2\pi x_1+\cos2\pi x_2+\cos2\pi(2x_1+x_2)+\cos2\pi(3x_1+2x_2)]$: the minimum of $L$ is $0.127$, $0.098$, $0.000008$, $0.118$, $0.181$ for $\lambda=0.9,0.95,1,1.05,1.1$.
+   closest (0.28): The infimum can be very small: in non-rigorous numerical experiments for $K=2$ and $f(x)=\frac12(\cos2\pi x+\cos4\pi x)$ we found the value $L_1\approx2\cdot10^{-4}$ near $E=-0.23$.
+
+LOST  The finite computation of Section~\ref{subsec:finite} (script \texttt{zeros.py}, floating point) gives $E=1$ as the only zero for $\lambda=1$.
+   closest (0.33): \emph{Functions without zeros.} For the doubling map and $f(x)=\cos2\pi x$ the exponent is positive at every energy, no matter how small $\lambda\ne0$ is.
+
+LOST  Cat map, $c\cos2\pi x_1$ with $c=0.5,1,1.5,2,2.5$: the minima are $0.015$, $0.055$, $0.109$, $0.206$, $0.339$.
+   closest (0.31): \] Let $x\in[0,1)$, $\omega\in\Omega$, $R>0$ and $t\in\C$ with $|t|\le R$, and write $n=lN+r$ with $0\le r<N$.
+
+LOST  The coupling at the end of Herman's range is $c=2$, and by Corollary~\ref{cor:cosine} there is no zero. $A=\begin{pmatrix}2&1\\3&2\end{pmatrix}$ and $\lambda[2\cos2\pi(2x_1+x_2)+2\cos2\pi(x_1-x_2)]$: the two inequalities in \eqref{eq:border} hold, but neither $k_s-k_u$ nor $k_s+k_u$ is in the lattice $\Z^2(A-I)=\{(l_1,l_2):l_1+l_2\text{ even}\}$.
+   closest (0.22): \end{equation} \begin{proposition}\label{prop:identity} Let $f$ be defined by \eqref{eq:ftoral}. [(i)] $f$ is a non-constant real trigonometric polynomial on $\T^2$. [(ii)] For every $x\in\T^2$ the sequence $u_n=\cos\theta_n-\cos\theta_{n+1}$ satisfies \[ u_{n+1}+u_{n-1}=f(A^nx)\,u_n\qquad(n\in\Z).
+
+LOST  The minima are $0.313$, $0.368$, $0.423$ for $\lambda=0.9,1,1.1$.
+   closest (0.21): \textbf{405} (2024), no.~10, article~231; arXiv:1610.02137.
+
+LOST  For comparison, the minima for $\lambda\cdot4\cos2\pi x_1\cos2\pi x_2$ are $0.057$, $0.000004$, $0.141$. 300 random potentials with coefficients $\pm1$, for five matrices $A$, all of them with $\lambda=1$ and with all conditions in (b) satisfied (script \texttt{test\_dichotomy.py}, $10^6$ steps).
+   closest (0.28): \emph{The cosine.} For $K=2$ and $f(x)=\cos2\pi x$, positivity at all energies was proved earlier in this project for $|\lambda|\ge0.1125$, with explicit lower bounds, by a computer-assisted proof \cite{Cos26} that carries out the finite-scale scheme of \cite{BBC15}.
+
+LOST  For $14$ of them the finite computation gives a zero, and the minimum of $L$ is at most $0.000015$.
+   closest (0.38): Everything else works for a non-constant entire function $f$ with period $1$ that is real on $\R$.
+
+LOST  For the other $286$ it gives no zero, and the minimum is at least $0.26$.
+   closest (0.38): By Fubini's theorem, for a.e.\ $\omega$ there is at least one such $x\in[0,1)$.
+
+LOST  Cat map, all potentials with at most four cosines, coefficients of $e(\pm k\cdot x)$ equal to $1$ or $-1$ and $|k_1|,|k_2|\le3$: the finite computation finds a zero exactly for eight of them.
+   closest (0.24): If one then splits all functions according to exponents modulo $K$, it follows that everything is a function of $q^K$, and the argument can be repeated for ever.
+
+LOST  Up to the sign they are the examples of Theorem~2 of the paper with $w=(1,0),(0,1),(1,-1),(1,-2)$.
+   closest (0.35): As in the proof of Theorem~\ref{thm:toral}, the exponent for the potential $g(A^jx)$ vanishes at $E=0$.
+
+LOST  For $-A$ in place of $A$, that is, with $\sigma=-1$, the computation gives the same eight potentials.
+   closest (0.32): Then $k\mapsto kA-2\kappa$ is a permutation of $\Xi$, and some power of it is the identity on $\Xi$.
+
+LOST  This must be so, because these functions are even, and $f((-A)^jx)=f(A^jx)$ if $f$ is even.
+   closest (0.33): This is a convex function of $b$, and it is even, because $V_j(\bar x)=\overline{V_j(x)}$.
+
+LOST  \section{What is used from the literature, and credit}\label{sec:cred} The following results are used without proof: the theorem of Jarnicki and Pflug \cite[Theorem~1.3]{JP03} (we have read the arXiv version v2; it names Sakai, Kazaryan and Shiffman for the case $M=\varnothing$;
+   closest (0.75): \emph{Results used without proof for Theorem~\ref{thm:three}.} These are the theorem of Jarnicki and Pflug \cite[Theorem~1.3]{JP03} (we have read the arXiv version v2; it names Sakai, Kazaryan and Shiffman for the case $M=\varnothing$;
+
+LOST  The principle in Proposition~\ref{prop:measure} is known; see the remark before it.
+   closest (0.21): \section*{Provenance} The proofs were generated using Grok Bot using Grok Build (December 2026).
+
+LOST  In \cite[Section~7]{ADZ23} the theory is applied to hyperbolic toral automorphisms, and it is proved that for every non-constant H\"older continuous $f$ the zeros of $L$ form a discrete set.
+   closest (0.29): \] The function $a$ is not constant (its degree may be smaller than the degrees of the $a_n$, which does no harm), so Proposition~\ref{prop:nosection} applies to $a$.
+
+LOST  The use of limits of measures carried by Oseledets directions in Section~\ref{sec:unif} follows Viana and Yang \cite{VY19}.
+   closest (0.27): \end{lemma} In our application a second proof is possible, which uses the dynamics and only textbook theorems; see Appendix~\ref{sec:second}.
+
+LOST  Lemma~\ref{lem:herman} is Herman's bound.
+   closest (0.46): It does not use Lemma~\ref{lem:cross}.
+
+LOST  That a rational section would force $L(E)=|\log|\lambda c_{k_u}||$ was observed independently in the audit of the paper (Section~9.2 of \texttt{AUDIT.md}), where it is said that the existence of such a section ``is not proved''.
+   closest (0.30): Remark~\ref{rem:perturbation} is due to the auditor, and so is the observation that a potential for which $u(j)=\eps^jU(A^jx)$ as in \eqref{eq:criterion} is a solution must have a leading coefficient of modulus $1$.
+
+LOST  As far as we know, the following is new: the meromorphic extension of the invariant section by means of a theorem on separately meromorphic functions, its rationality (Proposition~\ref{prop:rational}), the algebra of Section~\ref{sec:algebra}, and Theorem~\ref{thm:three}.
+   closest (0.22): Some steps differ from ours: an invariant quadratic form takes the place of the conformal barycenter, winding numbers take the place of Jensen's formula and Picard's theorem, and divisibility of Laurent polynomials takes the place of the count of zeros and poles.
+
+LOST  The search of the literature (22 December 2026) was not exhaustive.
+   closest (0.26): These three parts can be read independently of each other.
+

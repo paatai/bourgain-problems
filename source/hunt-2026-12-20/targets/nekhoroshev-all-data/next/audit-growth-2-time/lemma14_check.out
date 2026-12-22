@@ -1,0 +1,10 @@
+Part A: (2.10), 6 random cases, last one with 3717 relations (0 with l+l'=2, l != l'): largest relative error 1.1e-17
+Part B: J, nu, K, kind of error: sum|z_j|^2/eta^2 - 1  (allowed 1e-6);  sum j|z_j|^2/(J eta^2)  (needed 1/200 = 0.005)
+  400 1 0e+00 -        -6.54e-12  0.12484
+  400 1 1e+00 random   -6.51e-12  0.12484
+  400 1 1e+00 adverse  -6.53e-12  0.12484
+  400 1 1e+04 adverse  -5.33e-10  0.12484
+  400 1 1e+08 random   -1.02e-07  0.12484
+  400 1 1e+08 adverse  -5.07e-06  0.12484
+  400 1 1e+09 adverse  -5.31e-05  0.12483
+  400 2 1e+00 adverse  -6.45e-12  0.12484

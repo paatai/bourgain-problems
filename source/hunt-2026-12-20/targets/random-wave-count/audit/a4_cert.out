@@ -1,0 +1,9 @@
+max error of numpy arctan on 6000 random arguments: 1.11e-16
+n =    50: A in [0.270000865, 0.272881696]   A/sqrt2 in [0.190919442, 0.192956498]   4 pi c_LS <= 0.192956498   (Taylor bound used on 97.24% of the cells, 0 s)
+n =   100: A in [0.271247818, 0.271576203]   A/sqrt2 in [0.191801172, 0.192033375]   4 pi c_LS <= 0.192033375   (Taylor bound used on 99.11% of the cells, 1 s)
+n =   200: A in [0.271389516, 0.271433482]   A/sqrt2 in [0.191901367, 0.191932456]   4 pi c_LS <= 0.191932456   (Taylor bound used on 99.69% of the cells, 4 s)
+n =   400: A in [0.271408808, 0.271414879]   A/sqrt2 in [0.191915009, 0.191919301]   4 pi c_LS <= 0.191919301   (Taylor bound used on 99.91% of the cells, 17 s)
+
+real	0m22.368s
+user	0m6.484s
+sys	0m0.973s

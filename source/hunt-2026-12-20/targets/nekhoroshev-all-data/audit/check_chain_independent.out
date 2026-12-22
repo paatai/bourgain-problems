@@ -1,0 +1,33 @@
+Part 1: identities
+  J=1 signs=0  (K1): 243 choices, 93 identities, conclusion fails for 0
+  J=1 signs=0  (K2): 162 choices, identities: case (0) 30, case (+) 2 (expected 2), case (-) 2 (expected 2), others 0
+  J=1 signs=1  (K1): 7776 choices, 996 identities, conclusion fails for 0
+  J=1 signs=1  (K2): 2592 choices, identities: case (0) 132, case (+) 2 (expected 2), case (-) 2 (expected 2), others 0
+  J=2 signs=0  (K1): 3125 choices, 545 identities, conclusion fails for 0
+  J=2 signs=0  (K2): 1875 choices, identities: case (0) 135, case (+) 4 (expected 4), case (-) 4 (expected 4), others 0
+  J=2 signs=1  (K1): 100000 choices, 5140 identities, conclusion fails for 0
+  J=2 signs=1  (K2): 30000 choices, identities: case (0) 570, case (+) 4 (expected 4), case (-) 4 (expected 4), others 0
+  J=3 signs=0  (K1): 16807 choices, 1645 identities, conclusion fails for 0
+  J=3 signs=0  (K2): 9604 choices, identities: case (0) 364, case (+) 6 (expected 6), case (-) 6 (expected 6), others 0
+  J=3 signs=1  (K1): 537824 choices, 14756 identities, conclusion fails for 0
+  J=3 signs=1  (K2): 153664 choices, identities: case (0) 1512, case (+) 6 (expected 6), case (-) 6 (expected 6), others 0
+  J=4 signs=0  (K1): 59049 choices, 3681 identities, conclusion fails for 0
+  J=4 signs=0  (K2): 32805 choices, identities: case (0) 765, case (+) 8 (expected 8), case (-) 8 (expected 8), others 0
+Part 2: rational points near xi_j = 1 + r M_{j-1}
+  periodic, s=1, J=1: region ok True, common denominator 1504, |X|=3, M_J=1.1496; (K1) solutions 18, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  periodic, s=1, J=2: region ok True, common denominator 80202024, |X|=5, M_J=1.2867; (K1) solutions 75, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  periodic, s=1, J=3: region ok True, common denominator 4493660490, |X|=7, M_J=1.4160; (K1) solutions 196, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  periodic, s=1, J=4: region ok True, common denominator 6667179182951040, |X|=9, M_J=1.5318; (K1) solutions 405, bad 0; (K2) up 24 down 24 (expected 24 each), other bad 0
+  odd/even, s=1, J=1: region ok True, common denominator 30680, |X|=6, M_J=1.1530; (K1) solutions 126, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  odd/even, s=1, J=2: region ok True, common denominator 1590680, |X|=10, M_J=1.2914; (K1) solutions 550, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  odd/even, s=1, J=3: region ok True, common denominator 115876119168, |X|=14, M_J=1.4129; (K1) solutions 1470, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  periodic, s=1/2, J=1: region ok True, common denominator 57405, |X|=3, M_J=1.0471; (K1) solutions 18, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  periodic, s=1/2, J=2: region ok True, common denominator 179360, |X|=5, M_J=1.0925; (K1) solutions 75, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  periodic, s=1/2, J=3: region ok True, common denominator 1942710304200, |X|=7, M_J=1.1375; (K1) solutions 196, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  periodic, s=1/2, J=4: region ok True, common denominator 4895706944142801600, |X|=9, M_J=1.1802; (K1) solutions 405, bad 0; (K2) up 24 down 24 (expected 24 each), other bad 0
+  odd/even, s=1/2, J=1: region ok True, common denominator 1675366, |X|=6, M_J=1.0478; (K1) solutions 126, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  odd/even, s=1/2, J=2: region ok True, common denominator 7613275750, |X|=10, M_J=1.0928; (K1) solutions 550, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  odd/even, s=1/2, J=3: region ok True, common denominator 148427996008032, |X|=14, M_J=1.1371; (K1) solutions 1470, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  the constructor's simulated chain:
+  periodic, xi=(3,4): region ok False, common denominator 72, |X|=5, M_J=1.2639; (K1) solutions 75, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+done

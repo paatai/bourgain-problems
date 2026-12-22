@@ -1,0 +1,24 @@
+== 1. character sums N_p(k) = sum_{l in F_p^d, |l|^2=0} e(k.l/p), d even, |k|^2=0 mod p
+5 4 cone size 145 formula 145 character sums ok: True lower bound (N-1)/p^{d/2} = 0.76
+13 4 cone size 2353 formula 2353 character sums ok: True lower bound (N-1)/p^{d/2} = 0.9171597633136095
+5 6 cone size 3225 formula 3225 character sums ok: True lower bound (N-1)/p^{d/2} = 0.792
+== 2. densities: #{k mod p^2: |k|^2=0 mod p^2} for d=3 is p^4+p^3-p^2; #{k mod p:|k|^2=0} for d=4 is p^3+p^2-p
+3 True True
+5 True True
+7 True True
+11 True True
+== 3. averaging lemma of Section 1: T^1, E=1, W>=0; error of e^{-itL}h versus e^{-itca}h, times m^2
+2 0.4309995377086371
+4 0.39796433837040107
+8 0.31931268562232706
+16 0.3828103090388281
+32 0.4068759630280019
+64 0.40124206793102773
+== 4. d=6, q_c=3: values of f_lambda at 2 pi l/p for |l|^2=0 mod p, p | lambda (exact theta coefficients)
+5 165 r_6 = 299520 ratio f(l/p)/f(0) = 0.027777777777777776 cone average = 0.031007751937984496
+5 170 r_6 = 452400 ratio f(l/p)/f(0) = 0.029509283819628647 cone average = 0.031007751937984496
+5 185 r_6 = 427440 ratio f(l/p)/f(0) = 0.03132603406326033 cone average = 0.031007751937984496
+5 205 r_6 = 524784 ratio f(l/p)/f(0) = 0.03150629592365622 cone average = 0.031007751937984496
+13 143 r_6 = 408000 ratio f(l/p)/f(0) = 0.0069544621375800105 cone average = 0.005432322317790856
+13 221 r_6 = 591600 ratio f(l/p)/f(0) = -0.0010385696144808894 cone average = 0.005432322317790856
+13 247 r_6 = 1224000 ratio f(l/p)/f(0) = 0.0028183133934672486 cone average = 0.005432322317790856

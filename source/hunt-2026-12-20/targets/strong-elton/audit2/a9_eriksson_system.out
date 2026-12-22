@@ -1,0 +1,10 @@
+s=1 r=2 h=1 B=2: n=7, 256 points; P(H_w) = 1/2 and sup norm 1 for every w, |S_i| <= B; RS average >= p|l|_1 for 33 vectors, smallest ratio 73/88 = 0.8295 at [3, 1, -6, -2, -2, -1, -7]; Lemma 3 on all 128 colourings
+s=2 r=2 h=1 B=2: n=7, 384 points; P(H_w) = 2/3 and sup norm 1 for every w, |S_i| <= B; RS average >= p|l|_1 for 33 vectors, smallest ratio 27/32 = 0.8438 at [6, -3, -6, -4, 7, 5, -9]; Lemma 3 on all 128 colourings
+s=3 r=2 h=1 B=3: n=7, 512 points; P(H_w) = 3/4 and sup norm 1 for every w, |S_i| <= B; RS average >= p|l|_1 for 33 vectors, smallest ratio 1 = 1.0000 at [1, 1, 1, 1, 1, 1, 1]; Lemma 3 on all 128 colourings
+s=1 r=1 h=6 B=3: n=7, 256 points; P(H_w) = 1/2 and sup norm 1 for every w, |S_i| <= B; RS average >= p|l|_1 for 33 vectors, smallest ratio 193/224 = 0.8616 at [1, 1, 1, 1, 1, 1, 1]; Lemma 3 on all 1 colourings
+s=2 r=1 h=6 B=4: n=7, 384 points; P(H_w) = 2/3 and sup norm 1 for every w, |S_i| <= B; RS average >= p|l|_1 for 33 vectors, smallest ratio 211/224 = 0.9420 at [1, 1, 1, 1, 1, 1, 1]; Lemma 3 on all 1 colourings
+ALL ASSERTIONS HOLD
+
+real	0m1.488s
+user	0m1.278s
+sys	0m0.000s

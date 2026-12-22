@@ -1,0 +1,28 @@
+q=2 J=1 L: predicted {6: 5, 0: 75}, brute force {0: 75, 6: 5}  OK
+q=2 J=1 L u -L: predicted {6: 10, 0: 550}, brute force {0: 550, 6: 10}  OK
+q=2 J=2 L: predicted {6: 10, 0: 405}, brute force {0: 405, 6: 10}  OK
+q=2 J=2 L u -L: predicted {6: 20, 0: 3078}, brute force {0: 3078, 6: 20}  OK
+q=2 J=3 L u -L: predicted {6: 30, 0: 9126}, brute force {0: 9126, 6: 30}  OK
+q=3 J=1 L: predicted {6: 30, 0: 175}, brute force {0: 175, 6: 30}  OK
+q=3 J=1 L u -L: predicted {6: 130, 0: 2200}, brute force {0: 2200, 6: 130}  OK
+q=3 J=2 L: predicted {6: 116, 0: 1485}, brute force {0: 1485, 6: 116}  OK
+q=3 J=2 L u -L: predicted {6: 484, 0: 20520}, brute force {0: 20520, 6: 484}  OK
+q=3 J=3 L: predicted {6: 258, 0: 5915}, brute force {0: 5915, 6: 258}  OK
+q=4 J=1 L: predicted {6: 100, 0: 350}, brute force {0: 350, 6: 100}  OK
+q=4 J=1 L u -L: predicted {6: 850, 0: 7150}, brute force {0: 7150, 6: 850}  OK
+q=4 J=2 L: predicted {10: 8, 6: 684, 0: 4455}, brute force {0: 4455, 6: 684, 10: 8}  OK
+q=4 J=2 L u -L: predicted {10: 16, 6: 5652, 0: 107730}, brute force {0: 107730, 6: 5652, 10: 16}  OK
+q=3 J=3 L u -L: predicted {6: 1062, 0: 85176}, brute force {0: 85176, 6: 1062}  OK
+q=4 J=3 L: predicted {10: 16, 6: 2184, 0: 23660}, brute force {0: 23660, 6: 2184, 10: 16}  OK
+q=4 J=3 L u -L: predicted {10: 32, 6: 17862, 0: 617526}, brute force {0: 617526, 6: 17862, 10: 32}  OK
+q=5 J=1 L: predicted {12: 5, 6: 250, 0: 630}, brute force {0: 630, 6: 250, 12: 5}  OK
+q=5 J=1 L u -L: predicted {12: 30, 6: 3850, 0: 20020}, brute force {0: 20020, 6: 3850, 12: 30}  OK
+q=5 J=2 L: predicted {12: 19, 10: 82, 6: 2820, 0: 11583}, brute force {0: 11583, 6: 2820, 10: 82, 12: 19}  OK
+q=5 J=2 L u -L: predicted {12: 118, 10: 344, 6: 44004, 0: 474012}, brute force {0: 474012, 6: 44004, 10: 344, 12: 118}  OK
+q=6 J=1 L: predicted {12: 30, 6: 525, 0: 1050}, brute force {0: 1050, 6: 525, 12: 30}  OK
+q=6 J=1 L u -L: predicted {12: 350, 6: 13750, 0: 50050}, brute force {0: 50050, 6: 13750, 12: 350}  OK
+q=6 J=2 L: predicted {12: 206, 10: 450, 6: 9240, 0: 27027}, brute force {0: 27027, 6: 9240, 10: 450, 12: 206}  OK
+q=3 J=4 L: predicted {6: 456, 0: 16473}, brute force {0: 16473, 6: 456}  OK
+q=3 J=5 L: predicted {6: 710, 0: 37191}, brute force {0: 37191, 6: 710}  OK
+q=1 J=3 L u -L: predicted {0: 676}, brute force {0: 676}  OK
+lines that differ: 0

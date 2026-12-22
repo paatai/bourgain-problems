@@ -1,0 +1,31 @@
+(A) symbolic, one step with free M: a+b, (1.2), (1.3): True
+(A) Lemma 3 reduction: double poles True , remainder formula True
+(A) Lemma 3 case p,p' != 0: factorisation True ; L=p(P+g)=pM: True
+(A) (1.3), (1.4) at 240 random rational points, J=1..12: True
+(B) (1.5) for 240 random (point, c), J=1..8: True
+(C) J= 1: rank{1,a,b,g}=4, rank of squares=4, expected 4; rank of all 4J+1 functions f: 4, of squares: 4 (so the space of relations has dimension J=1)
+(C) J= 2: rank{1,a,b,g}=7, rank of squares=7, expected 7; rank of all 4J+1 functions f: 7, of squares: 7 (so the space of relations has dimension J=2)
+(C) J= 3: rank{1,a,b,g}=10, rank of squares=10, expected 10; rank of all 4J+1 functions f: 10, of squares: 10 (so the space of relations has dimension J=3)
+(C) J= 5: rank{1,a,b,g}=16, rank of squares=16, expected 16; rank of all 4J+1 functions f: 16, of squares: 16 (so the space of relations has dimension J=5)
+(C) J= 8: rank{1,a,b,g}=25, rank of squares=25, expected 25; rank of all 4J+1 functions f: 25, of squares: 25 (so the space of relations has dimension J=8)
+(C) J=12: rank{1,a,b,g}=37, rank of squares=37, expected 37; rank of all 4J+1 functions f: 37, of squares: 37 (so the space of relations has dimension J=12)
+(D) J=1: minimum of sum|c| = 6, attained by 2 vectors s (expected 6 and 2J=2)
+(D) J=2: minimum of sum|c| = 6, attained by 4 vectors s (expected 6 and 2J=4)
+(D) J=3: minimum of sum|c| = 6, attained by 6 vectors s (expected 6 and 2J=6)
+(D) J=4: minimum of sum|c| = 6, attained by 8 vectors s (expected 6 and 2J=8)
+(D) J=5: minimum of sum|c| = 6, attained by 10 vectors s (expected 6 and 2J=10)
+(D) J=1: 3652 integer vectors with 1<=l1<=6 tested, 2 satisfy (1.6):
+       {('M', 0): 1, ('M', 1): -1, ('a', 1): 1, ('b', 1): 1, ('g', 1): -2}
+       {('M', 0): -1, ('M', 1): 1, ('a', 1): -1, ('b', 1): -1, ('g', 1): 2}
+(D) J=2: 75516 integer vectors with 1<=l1<=6 tested, 4 satisfy (1.6):
+       {('M', 0): 1, ('M', 1): -1, ('a', 1): 1, ('b', 1): 1, ('g', 1): -2}
+       {('M', 0): -1, ('M', 1): 1, ('a', 1): -1, ('b', 1): -1, ('g', 1): 2}
+       {('M', 1): 1, ('M', 2): -1, ('a', 2): 1, ('b', 2): 1, ('g', 2): -2}
+       {('M', 1): -1, ('M', 2): 1, ('a', 2): -1, ('b', 2): -1, ('g', 2): 2}
+(E) base point J=5 R=1: all identities True, M_J=2.834462, M_J^2=8.034174 >= 1+J/R^2=6.000000
+(E) base point J=5 R=3: all identities True, M_J=1.374621, M_J^2=1.889584 >= 1+J/R^2=1.555556
+(E) base point J=10 R=4: all identities True, M_J=1.432666, M_J^2=2.052532 >= 1+J/R^2=1.625000
+
+real	0m1.522s
+user	0m1.470s
+sys	0m0.052s

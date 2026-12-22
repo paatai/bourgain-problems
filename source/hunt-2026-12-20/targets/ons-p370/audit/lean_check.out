@@ -1,0 +1,12 @@
+9d621901ace548f8505166ef0b153a2ff1b33a6f807a0e8f32ee4de919cf2693  P370.lean
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+imports: ['Init']
+forbidden tokens (sorry/admit/axiom/native_decide/unsafe/implemented_by/extern/opaque): []
+57 theorems
+info: toolchain not updated; already up-to-date
+✔ [2/4] Built P370 (2.8s)
+Build completed successfully (4 jobs).
+57 theorems audited; union of axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+leanchecker: module replay OK
+leanchecker --fresh: kernel replay OK
+DONE exit=0

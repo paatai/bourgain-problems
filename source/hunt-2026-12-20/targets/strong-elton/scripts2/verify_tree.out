@@ -1,0 +1,52 @@
+verify_tree.py: exact checks for CONSTRUCTOR2.md (integers and fractions only)
+--- real tree M=2 h=1 B=2 D=2  (B^2=4 vs depth D=2; RS bound 1-D/B^2 = 1/2)
+    n = |V| = 7 unit vectors
+    (L1) max over V+ and all patterns of |S_i(w)| = 2 <= B = 2: ok
+    (L2) every x_w takes the value 1 somewhere (gate open for some pattern): ok
+    (L3) E|S(w)|^2 = sum_(v<w) P(open_v) <= |w| and P(open_w) >= 1-|w|/B^2 for all w in V+: ok; min_(w in V) P(open_w) = 1/2 >= 1-D/B^2 = 1/2
+    (L4) for all 8 colour sequences (hence all colourings of V): a monochromatic L of size h+1=2 with |sum_L X_w| <= B=2 pointwise: ok; flat ratio B/(h+1) = 1
+    (RS) l=[1, 1, 1, 1, 1, 1, 1] (|l|_1 = 7): E_r||sum l_w r_w x_w||_inf = 6 >= sum|l_w|P(open_w) = 6 >= (1-D/B^2)|l|_1 = 7/2: ok
+    (RS) l=[3, -1, 2, 0, -5, 1, 1] (|l|_1 = 13): E_r||sum l_w r_w x_w||_inf = 25/2 >= sum|l_w|P(open_w) = 25/2 >= (1-D/B^2)|l|_1 = 13/2: ok
+    (RS) l=[1, 2, 3, 4, 5, 6, 7] (|l|_1 = 28): E_r||sum l_w r_w x_w||_inf = 25 >= sum|l_w|P(open_w) = 45/2 >= (1-D/B^2)|l|_1 = 14: ok
+    (RS) l=[0, 0, 0, 1, -1, 1, -1] (|l|_1 = 4): E_r||sum l_w r_w x_w||_inf = 4 >= sum|l_w|P(open_w) = 3 >= (1-D/B^2)|l|_1 = 2: ok
+--- real tree M=1 h=6 B=3 D=6  (B^2=9 vs depth D=6; RS bound 1-D/B^2 = 1/3)
+    n = |V| = 7 unit vectors
+    (L1) max over V+ and all patterns of |S_i(w)| = 3 <= B = 3: ok
+    (L2) every x_w takes the value 1 somewhere (gate open for some pattern): ok
+    (L3) E|S(w)|^2 = sum_(v<w) P(open_v) <= |w| and P(open_w) >= 1-|w|/B^2 for all w in V+: ok; min_(w in V) P(open_w) = 9/16 >= 1-D/B^2 = 1/3
+    (L4) for all 1 colour sequences (hence all colourings of V): a monochromatic L of size h+1=7 with |sum_L X_w| <= B=3 pointwise: ok; flat ratio B/(h+1) = 3/7
+    (RS) l=[1, 1, 1, 1, 1, 1, 1] (|l|_1 = 7): E_r||sum l_w r_w x_w||_inf = 6 >= sum|l_w|P(open_w) = 45/8 >= (1-D/B^2)|l|_1 = 7/3: ok
+    (RS) l=[-2, -3, 0, -3, 3, 3, 3] (|l|_1 = 17): E_r||sum l_w r_w x_w||_inf = 33/2 >= sum|l_w|P(open_w) = 103/8 >= (1-D/B^2)|l|_1 = 17/3: ok
+    (RS) l=[2, -1, -3, 3, -4, 2, 2] (|l|_1 = 17): E_r||sum l_w r_w x_w||_inf = 63/4 >= sum|l_w|P(open_w) = 27/2 >= (1-D/B^2)|l|_1 = 17/3: ok
+    (RS) l=[-4, 3, 0, -1, -3, 1, -4] (|l|_1 = 16): E_r||sum l_w r_w x_w||_inf = 63/4 >= sum|l_w|P(open_w) = 205/16 >= (1-D/B^2)|l|_1 = 16/3: ok
+--- real tree M=2 h=2 B=3 D=4  (B^2=9 vs depth D=4; RS bound 1-D/B^2 = 5/9)
+    n = |V| = 31 unit vectors
+    (L1) max over V+ and all patterns of |S_i(w)| = 3 <= B = 3: ok
+    (L2) every x_w takes the value 1 somewhere (gate open for some pattern): ok
+    (L3) E|S(w)|^2 = sum_(v<w) P(open_v) <= |w| and P(open_w) >= 1-|w|/B^2 for all w in V+: ok; min_(w in V) P(open_w) = 3/4 >= 1-D/B^2 = 5/9
+    (L4) for all 32 colour sequences (hence all colourings of V): a monochromatic L of size h+1=3 with |sum_L X_w| <= B=3 pointwise: ok; flat ratio B/(h+1) = 1
+--- real tree M=3 h=2 B=3 D=6  (B^2=9 vs depth D=6; RS bound 1-D/B^2 = 1/3)
+    n = |V| = 1093 unit vectors
+    (L1) max over V+ and all patterns of |S_i(w)| = 3 <= B = 3: ok
+    (L2) every x_w takes the value 1 somewhere (gate open for some pattern): ok
+    (L3) E|S(w)|^2 = sum_(v<w) P(open_v) <= |w| and P(open_w) >= 1-|w|/B^2 for all w in V+: ok; min_(w in V) P(open_w) = 9/16 >= 1-D/B^2 = 1/3
+    (L4) for all 2187 colour sequences (hence all colourings of V): a monochromatic L of size h+1=3 with |sum_L X_w| <= B=3 pointwise: ok; flat ratio B/(h+1) = 1
+--- real tree M=2 h=3 B=3 D=6  (B^2=9 vs depth D=6; RS bound 1-D/B^2 = 1/3)
+    n = |V| = 127 unit vectors
+    (L1) max over V+ and all patterns of |S_i(w)| = 3 <= B = 3: ok
+    (L2) every x_w takes the value 1 somewhere (gate open for some pattern): ok
+    (L3) E|S(w)|^2 = sum_(v<w) P(open_v) <= |w| and P(open_w) >= 1-|w|/B^2 for all w in V+: ok; min_(w in V) P(open_w) = 9/16 >= 1-D/B^2 = 1/3
+    (L4) for all 128 colour sequences (hence all colourings of V): a monochromatic L of size h+1=4 with |sum_L X_w| <= B=3 pointwise: ok; flat ratio B/(h+1) = 3/4
+--- complex tree (K=4) M=2 h=1 B=2 D=2
+    (L1c) max |S_i(w)|^2 over V+ and all patterns = 5 < (B+1)^2 = 9: ok
+    (L3c) E|S(w)|^2 = sum_(v<w) P(open_v) <= |w| under the uniform law on mu_4: ok
+    (L4c) all 8 colour sequences: monochromatic L of size h+1 with |sum_L X_w| < B+1: ok
+--- complex tree (K=4) M=2 h=2 B=3 D=4
+    (L1c) max |S_i(w)|^2 over V+ and all patterns = 13 < (B+1)^2 = 16: ok
+    (L3c) E|S(w)|^2 = sum_(v<w) P(open_v) <= |w| under the uniform law on mu_4: ok
+    (L4c) all 32 colour sequences: monochromatic L of size h+1 with |sum_L X_w| < B+1: ok
+--- explicit parameters (real case, Section 5)
+    gamma=1/2, M=2, beta=1/4: s=2, h=256, B=32, depth D=512; RS constant >= 1-D/B^2 = 1/2 >= gamma; bad flat sum B=32 < beta(h+1) = 257/4; number of vectors n = sum_(d<=D) M^d (= 2^513-1 over 1 when M>=2)
+    gamma=9/10, M=2, beta=1/2: s=10, h=320, B=80, depth D=640; RS constant >= 1-D/B^2 = 9/10 >= gamma; bad flat sum B=80 < beta(h+1) = 321/2; number of vectors n = sum_(d<=D) M^d (= 2^641-1 over 1 when M>=2)
+    gamma=99/100, M=5, beta=1/10: s=100, h=200000, B=10000, depth D=1000000; RS constant >= 1-D/B^2 = 99/100 >= gamma; bad flat sum B=10000 < beta(h+1) = 200001/10; number of vectors n = sum_(d<=D) M^d (= 5^1000001-1 over 4 when M>=2)
+ALL CHECKS PASSED

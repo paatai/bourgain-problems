@@ -1,0 +1,78 @@
+\C         uses [52, 89, 147]  Paper: newcommand {\mathbb{C}} | Toral: newcommand {\mathbb{C}} | combined: newcommand {\mathbb{C}}
+\EE        uses [0, 12, 12]  Paper: - | Toral: newcommand {\mathbb{E}} | combined: newcommand {\mathbb{E}}
+\Fh        uses [5, 0, 5]  Paper: newcommand {\widehat{F}} | Toral: - | combined: newcommand {\widehat{F}}
+\Hh        uses [0, 14, 14]  Paper: - | Toral: newcommand {\widehat{H}} | combined: newcommand {\widehat{H}}
+\Hol       uses [0, 4, 4]  Paper: - | Toral: DeclareMathOperator {Hol} | combined: DeclareMathOperator {Hol}
+\IM        uses [0, 10, 10]  Paper: - | Toral: DeclareMathOperator {Im} | combined: DeclareMathOperator {Im}
+\Leb       uses [12, 16, 23]  Paper: DeclareMathOperator {Leb} | Toral: DeclareMathOperator {Leb} | combined: DeclareMathOperator {Leb}
+\N         uses [2, 2, 4]  Paper: newcommand {\mathbb{N}} | Toral: newcommand {\mathbb{N}} | combined: newcommand {\mathbb{N}}
+\PC        uses [6, 14, 20]  Paper: newcommand {\mathbb{P}^1(\C)} | Toral: newcommand {\mathbb{P}^1(\C)} | combined: newcommand {\mathbb{P}^1(\C)}
+\PNC       uses [0, 6, 6]  Paper: - | Toral: newcommand {\mathbb{P}^N(\C)} | combined: newcommand {\mathbb{P}^N(\C)}
+\PNR       uses [0, 2, 2]  Paper: - | Toral: newcommand {\mathbb{P}^N(\R)} | combined: newcommand {\mathbb{P}^N(\R)}
+\PR        uses [20, 18, 37]  Paper: newcommand {\mathbb{P}^1(\R)} | Toral: newcommand {\mathbb{P}^1(\R)} | combined: newcommand {\mathbb{P}^1(\R)}
+\Q         uses [0, 6, 6]  Paper: - | Toral: newcommand {\mathbb{Q}} | combined: newcommand {\mathbb{Q}}
+\R         uses [39, 102, 129]  Paper: newcommand {\mathbb{R}} | Toral: newcommand {\mathbb{R}} | combined: newcommand {\mathbb{R}}
+\RE        uses [0, 10, 10]  Paper: - | Toral: DeclareMathOperator {Re} | combined: DeclareMathOperator {Re}
+\Sh        uses [0, 22, 22]  Paper: - | Toral: newcommand {\widehat{S}} | combined: newcommand {\widehat{S}}
+\T         uses [29, 44, 77]  Paper: newcommand {\mathbb{T}} | Toral: newcommand {\mathbb{T}} | combined: newcommand {\mathbb{T}}
+\Th        uses [6, 0, 16]  Paper: newcommand {\widehat{T}} | Toral: - | combined: newcommand {\widehat{T}}
+\Xh        uses [9, 0, 6]  Paper: newcommand {\widehat{X}} | Toral: - | combined: newcommand {\widehat{X}}
+\Z         uses [17, 53, 70]  Paper: newcommand {\mathbb{Z}} | Toral: newcommand {\mathbb{Z}} | combined: newcommand {\mathbb{Z}}
+\area      uses [0, 14, 14]  Paper: - | Toral: DeclareMathOperator {area} | combined: DeclareMathOperator {area}
+\cB        uses [0, 25, 25]  Paper: - | Toral: newcommand {\mathcal{B}} | combined: newcommand {\mathcal{B}}
+\cE        uses [0, 6, 13]  Paper: - | Toral: newcommand {\mathcal{E}} | combined: newcommand {\mathcal{E}}
+\cF        uses [8, 0, 10]  Paper: newcommand {\mathcal{F}} | Toral: - | combined: newcommand {\mathcal{F}}
+\cJ        uses [0, 18, 18]  Paper: - | Toral: newcommand {\mathcal{J}} | combined: newcommand {\mathcal{J}}
+\cK        uses [0, 5, 5]  Paper: - | Toral: newcommand {\mathcal{K}} | combined: newcommand {\mathcal{K}}
+\cL        uses [0, 5, 5]  Paper: - | Toral: newcommand {\mathcal{L}} | combined: newcommand {\mathcal{L}}
+\cO        uses [0, 0, 14]  Paper: - | Toral: - | combined: newcommand {\mathcal{O}}
+\cT        uses [0, 0, 6]  Paper: - | Toral: - | combined: newcommand {\mathcal{T}}
+\cU        uses [0, 0, 24]  Paper: - | Toral: - | combined: newcommand {\mathcal{U}}
+\dist      uses [0, 5, 5]  Paper: - | Toral: DeclareMathOperator {dist} | combined: DeclareMathOperator {dist}
+\eps       uses [13, 33, 47]  Paper: newcommand {\varepsilon} | Toral: newcommand {\varepsilon} | combined: newcommand {\varepsilon}
+\mh        uses [21, 19, 40]  Paper: newcommand {\widehat{m}} | Toral: newcommand {\widehat{m}} | combined: newcommand {\widehat{m}}
+\ord       uses [4, 0, 4]  Paper: DeclareMathOperator {ord} | Toral: - | combined: DeclareMathOperator {ord}
+\sgn       uses [0, 0, 0]  Paper: - | Toral: DeclareMathOperator {sgn} | combined: -
+\sh        uses [7, 0, 6]  Paper: newcommand {\varsigma} | Toral: - | combined: newcommand {\varsigma}
+\tr        uses [0, 10, 10]  Paper: DeclareMathOperator {tr} | Toral: DeclareMathOperator {tr} | combined: DeclareMathOperator {tr}
+\vphi      uses [8, 6, 18]  Paper: newcommand {\varphi} | Toral: newcommand {\varphi} | combined: newcommand {\varphi}
+\zh        uses [10, 0, 10]  Paper: newcommand {\hat\zeta} | Toral: - | combined: newcommand {\hat\zeta}
+macros: 39  problems: 0
+
+Paper
+  \documentclass[11pt]{amsart}
+  \usepackage{amssymb}
+  \usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+  \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+  \newtheorem{theorem}{Theorem}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{lemma}[theorem]{Lemma}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Remark}
+  \numberwithin{equation}{section}
+
+Toral
+  \documentclass[11pt]{amsart}
+  \usepackage{amssymb}
+  \usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+  \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+  \newtheorem{theorem}{Theorem}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newtheorem{lemma}[theorem]{Lemma}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Remark}
+  \numberwithin{equation}{section}
+
+combined
+  \documentclass[11pt]{amsart}
+  \usepackage{amssymb}
+  \usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+  \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+  \newtheorem{theorem}{Theorem}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newtheorem{lemma}[theorem]{Lemma}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Remark}
+  \numberwithin{equation}{section}

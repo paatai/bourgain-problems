@@ -1,0 +1,11 @@
+1536 cases, 0 violations; least margins (divided by L): eta/rho^q -2.56e-15, rho^(2q+1)/eta 1.72e+00, ||Z0|| 0.00e+00, time 3.19e-12, growth 1.61e+00
+7.5: (q+1)L_0^2 < 1 for r = 2q, q = 2..11: ok (it is (q+1)/(4q^2))
+sigma=1.01: min f(x)+f(y)-f(x+y) = 1.01 (must be >= 0); f(2n)-f(n) at n=10^1..10^243: 0.591 0.713 0.722 0.73 0.738 0.746
+sigma=1.5: min f(x)+f(y)-f(x+y) = 1.837 (must be >= 0); f(2n)-f(n) at n=10^1..10^243: 1.35 2.79 4.77 8.22 14.2 24.6
+sigma=2: min f(x)+f(y)-f(x+y) = 4 (must be >= 0); f(2n)-f(n) at n=10^1..10^243: 2.8 10 29.2 86.7 259 776
+sigma=3: min f(x)+f(y)-f(x+y) = 27 (must be >= 0); f(2n)-f(n) at n=10^1..10^243: 10.8 108 923 8.13e+03 7.26e+04 6.52e+05
+sigma=6: min f(x)+f(y)-f(x+y) = 4.666e+04 (must be >= 0); f(2n)-f(n) at n=10^1..10^243: 1.15e+03 7.77e+04 1.73e+07 3.97e+09 9.47e+11 2.29e+14
+
+real	0m0.473s
+user	0m0.224s
+sys	0m0.013s

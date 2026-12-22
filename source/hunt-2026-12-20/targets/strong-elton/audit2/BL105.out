@@ -1,0 +1,12 @@
+$ lean -version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lean BL105.lean   (LEAN_PATH = a complete Mathlib build for Lean 4.36.0)
+'BL105.tree_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL105.not_strongElton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL105.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL105.strongElton_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL105.complex_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL105.corollary2_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+$ leanchecker BL105   (replays every declaration of the module in the kernel; no output = accepted)
+exit code 0

@@ -1,0 +1,50 @@
+all-equal (S = {1...1}): n=10 |S u -S|=2 blocks=10 shattered sets=10 bound=38 ok
+random density ~0.9: n=10 |S u -S|=1020 blocks=1 shattered sets=2 bound=2 ok
+random density ~0.6: n=10 |S u -S|=864 blocks=1 shattered sets=2 bound=2 ok
+random density ~0.3: n=10 |S u -S|=534 blocks=1 shattered sets=2 bound=2 ok
+random density ~0.1: n=10 |S u -S|=196 blocks=3 shattered sets=4 bound=10 ok
+random density ~0.02: n=10 |S u -S|=34 blocks=6 shattered sets=7 bound=18 ok
+random density ~0.005: n=10 |S u -S|=8 blocks=10 shattered sets=10 bound=30 ok
+slab |sum s_i| <= 2: n=10 |S u -S|=672 blocks=1 shattered sets=2 bound=2 ok
+pair duplicates: n=10 |S u -S|=32 blocks=6 shattered sets=6 bound=22 ok
+parity on 4 coords and weight <= 1 on 3 coords: n=10 |S u -S|=512 blocks=3 shattered sets=3 bound=6 ok
+junta trial 0: n=10 |S u -S|=712 blocks=1 shattered sets=2 bound=2 ok
+junta trial 1: n=10 |S u -S|=422 blocks=2 shattered sets=3 bound=6 ok
+junta trial 2: n=10 |S u -S|=236 blocks=3 shattered sets=4 bound=10 ok
+junta trial 3: n=10 |S u -S|=266 blocks=3 shattered sets=4 bound=6 ok
+junta trial 4: n=10 |S u -S|=364 blocks=3 shattered sets=3 bound=6 ok
+junta trial 5: n=10 |S u -S|=368 blocks=3 shattered sets=3 bound=6 ok
+junta trial 6: n=10 |S u -S|=376 blocks=2 shattered sets=3 bound=6 ok
+junta trial 7: n=10 |S u -S|=756 blocks=1 shattered sets=2 bound=2 ok
+junta trial 8: n=10 |S u -S|=302 blocks=2 shattered sets=3 bound=6 ok
+junta trial 9: n=10 |S u -S|=248 blocks=3 shattered sets=4 bound=10 ok
+junta trial 10: n=10 |S u -S|=482 blocks=3 shattered sets=3 bound=6 ok
+junta trial 11: n=10 |S u -S|=392 blocks=2 shattered sets=3 bound=6 ok
+junta trial 12: n=10 |S u -S|=356 blocks=3 shattered sets=3 bound=6 ok
+junta trial 13: n=10 |S u -S|=80 blocks=7 shattered sets=7 bound=14 ok
+junta trial 14: n=10 |S u -S|=340 blocks=2 shattered sets=3 bound=6 ok
+junta trial 15: n=10 |S u -S|=360 blocks=2 shattered sets=3 bound=6 ok
+junta trial 16: n=10 |S u -S|=590 blocks=1 shattered sets=2 bound=2 ok
+junta trial 17: n=10 |S u -S|=340 blocks=2 shattered sets=3 bound=6 ok
+junta trial 18: n=10 |S u -S|=508 blocks=2 shattered sets=3 bound=6 ok
+junta trial 19: n=10 |S u -S|=414 blocks=3 shattered sets=3 bound=6 ok
+junta trial 20: n=10 |S u -S|=458 blocks=2 shattered sets=3 bound=6 ok
+junta trial 21: n=10 |S u -S|=708 blocks=1 shattered sets=2 bound=2 ok
+junta trial 22: n=10 |S u -S|=266 blocks=3 shattered sets=3 bound=6 ok
+junta trial 23: n=10 |S u -S|=192 blocks=3 shattered sets=4 bound=10 ok
+junta trial 24: n=10 |S u -S|=720 blocks=1 shattered sets=2 bound=2 ok
+junta trial 25: n=10 |S u -S|=20 blocks=9 shattered sets=9 bound=22 ok
+junta trial 26: n=10 |S u -S|=752 blocks=1 shattered sets=2 bound=2 ok
+junta trial 27: n=10 |S u -S|=352 blocks=2 shattered sets=3 bound=6 ok
+junta trial 28: n=10 |S u -S|=232 blocks=4 shattered sets=5 bound=10 ok
+junta trial 29: n=10 |S u -S|=246 blocks=3 shattered sets=4 bound=10 ok
+junta trial 30: n=10 |S u -S|=290 blocks=2 shattered sets=3 bound=6 ok
+junta trial 31: n=10 |S u -S|=346 blocks=3 shattered sets=3 bound=6 ok
+junta trial 32: n=10 |S u -S|=700 blocks=1 shattered sets=2 bound=2 ok
+junta trial 33: n=10 |S u -S|=358 blocks=3 shattered sets=3 bound=6 ok
+junta trial 34: n=10 |S u -S|=320 blocks=2 shattered sets=3 bound=6 ok
+junta trial 35: n=10 |S u -S|=522 blocks=1 shattered sets=2 bound=2 ok
+junta trial 36: n=10 |S u -S|=456 blocks=3 shattered sets=4 bound=6 ok
+junta trial 37: n=10 |S u -S|=190 blocks=4 shattered sets=5 bound=10 ok
+junta trial 38: n=10 |S u -S|=338 blocks=2 shattered sets=3 bound=6 ok
+junta trial 39: n=10 |S u -S|=672 blocks=1 shattered sets=2 bound=2 ok

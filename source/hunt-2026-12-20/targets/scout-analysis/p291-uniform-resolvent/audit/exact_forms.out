@@ -1,0 +1,78 @@
+
+x^2+y^2+z^2: n=3, D=8
+   s=3: N_s=9 ok; N_(s^2)=99 ok
+   s=5: N_s=25 ok; N_(s^2)=725 ok
+   s=7: N_s=49 ok; N_(s^2)=2695 ok
+   s=11: N_s=121 ok
+   s=13: N_s=169 ok
+
+A3 (x^2+y^2+z^2+xy+yz): n=3, D=4
+   s=3: N_s=9 ok; N_(s^2)=99 ok
+   s=5: N_s=25 ok; N_(s^2)=725 ok
+   s=7: N_s=49 ok; N_(s^2)=2695 ok
+   s=11: N_s=121 ok
+   s=13: N_s=169 ok
+
+x^2+2y^2+5z^2+xz: n=3, D=76
+   s=3: N_s=9 ok; N_(s^2)=99 ok
+   s=5: N_s=25 ok; N_(s^2)=725 ok
+   s=7: N_s=49 ok; N_(s^2)=2695 ok
+   s=11: N_s=121 ok
+   s=13: N_s=169 ok
+
+4 squares: n=4, D=16
+   s=3: chi=+1  N_s=33  formula ok; Lambda = 1.24538; Lemma 5 inequality ok
+   s=5: chi=+1  N_s=145  formula ok; Lambda = 1.19023; Lemma 5 inequality ok
+   s=7: chi=+1  N_s=385  formula ok; Lambda = 1.15269; Lemma 5 inequality ok
+   s=11: chi=+1  N_s=1441  formula ok; Lambda = 1.10882; Lemma 5 inequality ok
+
+x^2+xy+y^2+z^2+zw+w^2: n=4, D=9
+   s=3: divides 2D, skipped
+   s=5: chi=+1  N_s=145  formula ok; Lambda = 1.19023; Lemma 5 inequality ok
+   s=7: chi=+1  N_s=385  formula ok; Lambda = 1.15269; Lemma 5 inequality ok
+   s=11: chi=+1  N_s=1441  formula ok; Lambda = 1.10882; Lemma 5 inequality ok
+
+x^2+y^2+z^2+2w^2: n=4, D=32
+   s=3: chi=-1  N_s=21  formula ok; Lambda = 0.83707; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=5: chi=-1  N_s=105  formula ok; Lambda = 0.89671; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=7: chi=+1  N_s=385  formula ok; Lambda = 1.15269; Lemma 5 inequality ok
+   s=11: chi=-1  N_s=1221  formula ok; Lambda = 0.95354; Lemma 5 inequality not claimed (n = 4, chi = -1)
+
+x^2+y^2+z^2+3w^2: n=4, D=48
+   s=3: divides 2D, skipped
+   s=5: chi=-1  N_s=105  formula ok; Lambda = 0.89671; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=7: chi=-1  N_s=301  formula ok; Lambda = 0.92636; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=11: chi=+1  N_s=1441  formula ok; Lambda = 1.10882; Lemma 5 inequality ok
+
+x^2+xy+y^2+z^2+zw+2w^2+yz: n=4, D=13
+   s=3: chi=+1  N_s=33  formula ok; Lambda = 1.24538; Lemma 5 inequality ok
+   s=5: chi=-1  N_s=105  formula ok; Lambda = 0.89671; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=7: chi=-1  N_s=301  formula ok; Lambda = 0.92636; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=11: chi=-1  N_s=1221  formula ok; Lambda = 0.95354; Lemma 5 inequality not claimed (n = 4, chi = -1)
+
+A4: n=4, D=5
+   s=3: chi=-1  N_s=21  formula ok; Lambda = 0.83707; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=5: divides 2D, skipped
+   s=7: chi=-1  N_s=301  formula ok; Lambda = 0.92636; Lemma 5 inequality not claimed (n = 4, chi = -1)
+   s=11: chi=+1  N_s=1441  formula ok; Lambda = 1.10882; Lemma 5 inequality ok
+
+6 squares: n=6, D=64
+   s=3: chi=-1  N_s=225  formula ok; Lambda = 1.01454; Lemma 5 inequality ok
+   s=5: chi=+1  N_s=3225  formula ok; Lambda = 1.10096; Lemma 5 inequality ok
+
+(x^2+xy+y^2)^{+3}: n=6, D=27
+   s=3: divides 2D, skipped
+   s=5: chi=-1  N_s=3025  formula ok; Lambda = 1.04170; Lemma 5 inequality ok
+
+E6: n=6, D=3
+   s=3: divides 2D, skipped
+   s=5: chi=-1  N_s=3025  formula ok; Lambda = 1.04170; Lemma 5 inequality ok
+
+Pointwise S_15(l) = S_3(l) S_5(l), with S_15(l) = c_0 - c_3 - c_5 + c_1, c_t = #{b in C_15 : l.b = t mod 15};
+all l in (Z/15)^3 for n = 3, 5000 random l for n = 4:
+   x^2+y^2+z^2: 3375 vectors l, ok
+   x^2+2y^2+5z^2+xz: 3375 vectors l, ok
+   4 squares: 5000 vectors l, ok
+   x^2+y^2+z^2+3w^2: 5000 vectors l, ok
+
+ALL CHECKS PASSED

@@ -1,0 +1,46 @@
+Part A: reduction by averaging
+  p=2 N=2: 7 sets, max |full LP - reduced exact LP| = 0.00e+00
+  p=2 N=3: 15 sets, max |full LP - reduced exact LP| = 0.00e+00
+  p=2 N=4: 31 sets, max |full LP - reduced exact LP| = 0.00e+00
+  p=2 N=5: 63 sets, max |full LP - reduced exact LP| = 1.78e-15
+  p=2 N=6: 127 sets, max |full LP - reduced exact LP| = 4.44e-15
+  p=3 N=2: 7 sets, max |full LP - reduced exact LP| = 4.44e-16
+  p=3 N=3: 15 sets, max |full LP - reduced exact LP| = 1.78e-15
+  p=5 N=2: 7 sets, max |full LP - reduced exact LP| = 8.88e-16
+Part B: all level sets, p=2
+  N=2: 7 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1
+  N=3: 15 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1
+  N=4: 31 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2
+  N=5: 63 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2
+  N=6: 127 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2, 3: 17/8
+  N=7: 255 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2, 3: 17/8
+  N=8: 511 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2, 3: 17/8, 4: 89/32
+  N=9: 1023 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2, 3: 17/8, 4: 89/32
+  N=10: 2047 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2, 3: 17/8, 4: 89/32, 5: 441/128
+  N=11: 4095 sets, qc >= switches/4 holds for all; min qc by number of switches: 0: 1, 1: 1, 2: 3/2, 3: 17/8, 4: 89/32, 5: 441/128
+      switches=0: minimum 1.0000 at E=(), eps=1
+      switches=1: minimum 1.0000 at E=(1,), eps=0
+      switches=2: minimum 1.5000 at E=(1, 3), eps=1
+      switches=3: minimum 2.1250 at E=(1, 3, 5), eps=1
+      switches=4: minimum 2.7812 at E=(1, 3, 5, 7), eps=1
+      switches=5: minimum 3.4453 at E=(1, 3, 5, 7, 9), eps=1
+Part C: families
+  p=2 even levels        N=4,8,16,32: 1.7500  3.1094  5.7778  11.1111
+  p=2 odd levels         N=4,8,16,32: 1.7500  3.1094  5.7778  11.1111
+  p=2 squares            N=4,8,16,32: 1.8750  1.8750  3.8318  4.8298
+  p=2 all but squares    N=4,8,16,32: 1.5000  2.6719  3.6947  5.6930
+  p=2 n >= 5 (cofinite)  N=4,8,16,32: 0.0000  1.8750  1.9995  2.0000
+  p=2 all but {3,7}      N=4,8,16,32: 2.1250  3.1328  3.6698  3.6719
+  p=3 even levels        N=4,8,16,32: 2.3704  4.3749  8.3750  16.3750
+  p=3 odd levels         N=4,8,16,32: 2.3704  4.3749  8.3750  16.3750
+  p=3 squares            N=4,8,16,32: 2.5679  2.5679  5.2220  6.5552
+  p=3 all but squares    N=4,8,16,32: 1.7778  3.1678  4.5051  7.1716
+  p=3 n >= 5 (cofinite)  N=4,8,16,32: 0.0000  1.9753  2.0000  2.0000
+  p=3 all but {3,7}      N=4,8,16,32: 2.7160  4.0335  4.4837  4.4838
+  p=5 even levels        N=4,8,16,32: 2.9440  5.6111  10.9444  21.6111
+  p=5 odd levels         N=4,8,16,32: 2.9440  5.6111  10.9444  21.6111
+  p=5 squares            N=4,8,16,32: 3.1488  3.1488  6.3467  7.9467
+  p=5 all but squares    N=4,8,16,32: 1.9200  3.5334  5.1338  8.3338
+  p=5 n >= 5 (cofinite)  N=4,8,16,32: 0.0000  1.9968  2.0000  2.0000
+  p=5 all but {3,7}      N=4,8,16,32: 3.2128  4.8051  5.1257  5.1257
+DONE

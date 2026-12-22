@@ -1,0 +1,6 @@
+A  max |{N,F}+R-[R]| / max|F| = 1.6183817945874356e-15    reality / imaginary coefficients: 8.675701270716267e-15
+B  d=1: good 40, not good 0; |O^T O-1|=2.2e-16, |O^T H O - diag(E,H'+M)|=2.2e-16, |H phi-E phi|=3.4e-21; constants in |f|, |M|, |v-E|: 1.2e+02 6.5e+03 0.29
+B  d=2: good 40, not good 0; |O^T O-1|=2.2e-16, |O^T H O - diag(E,H'+M)|=1.1e-16, |H phi-E phi|=1.1e-16; constants in |f|, |M|, |v-E|: 34 1.9e+03 0.086
+C  scales, n_m, r_m, rho_m, exponent of (E3), strip widths for d=1..6, m=1..60, Theorems A and B (b=1,2,5): True
+D  d=1, kappa_0=400, L=40: log10(rho_1) <= -23924
+D  d=1, kappa_0=400, L=1000: log10(rho_1) <= -44800

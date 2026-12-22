@@ -1,0 +1,10 @@
+Partitions without monochromatic bad set (bad: h+1 vertices whose sum has sup norm <= bound)
+M=2 h=1 B=2 (n=7), all 21 sets of size 2: 21 are bad. 2-colouring avoiding them: none (UNSAT), as (b) says; control with 3 colours: none; control with bound B-1: 0 sets, found
+M=2 h=2 B=2 (n=31), all 4495 sets of size 3: 160 are bad. 2-colouring avoiding them: none (UNSAT), as (b) says; control with 3 colours: found; control with bound B-1: 0 sets, found
+M=2 h=2 B=3 (n=31), all 4495 sets of size 3: 4495 are bad. 2-colouring avoiding them: none (UNSAT), as (b) says; control with 3 colours: none; control with bound B-1: 0 sets, found
+M=2 h=3 B=2 (n=127), 1672 chains of size 4: 444 are bad (ratio <= 1/2). 2-colouring avoiding them: none (UNSAT), as (b) says; control with 3 colours: found
+M=2 h=3 B=3 (n=127), 1672 chains of size 4: 128 are bad (ratio <= 3/4). 2-colouring avoiding them: none (UNSAT), as (b) says; control with 3 colours: found
+M=2 h=4 B=3 (n=511), 23536 chains of size 5: 1772 are bad (ratio <= 3/5). 2-colouring avoiding them: none (UNSAT), as (b) says; control with 3 colours: found
+M=3 h=2 B=2 (n=1093), 13941 chains of size 3: 2193 are bad (ratio <= 2/3). 3-colouring avoiding them: none (UNSAT), as (b) says; control with 4 colours: found
+M=3 h=2 B=3 (n=1093), 13941 chains of size 3: 13941 are bad (ratio <= 1). 3-colouring avoiding them: none (UNSAT), as (b) says; control with 4 colours: found
+M=4 h=1 B=3 (n=341), 1252 chains of size 2: 1252 are bad (ratio <= 3/2). 4-colouring avoiding them: none (UNSAT), as (b) says; control with 5 colours: found

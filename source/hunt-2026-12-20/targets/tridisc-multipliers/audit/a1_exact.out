@@ -1,0 +1,21 @@
+1. exponents of Lemma 2: failures 0 of 20000
+   Theorem B: 1/p = theta + (1-theta)/q for p=4/3, q=2, theta=1/2: True
+   powers after averaging: 2/3 1/3 -> S exponent 1/3 L exponent 2/3 -> S <= C L^ 2
+2. c=1: |Lambda|=6960 |Sigma|=103776 overlap=0; not covered by 'Lambda, Sigma, <=1 nonzero coordinate': 6768 (first (0, 1, 2)); not covered by 'Lambda, Sigma, coordinate planes': 0
+2. c=1/2: |Lambda|=102840 |Sigma|=11352 overlap=0; not covered by 'Lambda, Sigma, <=1 nonzero coordinate': 3312 (first (0, 1, 3)); not covered by 'Lambda, Sigma, coordinate planes': 0
+2. c=1/3: |Lambda|=112644 |Sigma|=2700 overlap=0; not covered by 'Lambda, Sigma, <=1 nonzero coordinate': 2160 (first (0, 1, 4)); not covered by 'Lambda, Sigma, coordinate planes': 0
+2. c=1/10: |Lambda|=116952 |Sigma|=0 overlap=0; not covered by 'Lambda, Sigma, <=1 nonzero coordinate': 552 (first (0, 1, 11)); not covered by 'Lambda, Sigma, coordinate planes': 0
+3. Lemma 1 (iii): failures 0 ; (I-T12)(I-T13)(I-T23)=0 and the telescoping sum = 1 on Lambda_c: failures 0
+4. c=1/2, cube [1,100]^3: |Sigma_c|/R^3 = 0.11400   (limit c^3 = 0.12500)
+4. c=1/2, cube [1,1000]^3: |Sigma_c|/R^3 = 0.12388   (limit c^3 = 0.12500)
+4. c=1/2, cube [1,4000]^3: |Sigma_c|/R^3 = 0.12472   (limit c^3 = 0.12500)
+4. c=1/3, cube [1,100]^3: |Sigma_c|/R^3 = 0.03069   (limit c^3 = 0.03704)
+4. c=1/3, cube [1,1000]^3: |Sigma_c|/R^3 = 0.03637   (limit c^3 = 0.03704)
+4. c=1/3, cube [1,4000]^3: |Sigma_c|/R^3 = 0.03687   (limit c^3 = 0.03704)
+   dyadic cube [0,20]^3, c=1/2: share of the boxes that can meet Lambda_c = 0.3722
+   dyadic cube [0,100]^3, c=1/2: share of the boxes that can meet Lambda_c = 0.0866
+   dyadic cube [0,1000]^3, c=1/2: share of the boxes that can meet Lambda_c = 0.0090
+
+real	0m6.039s
+user	0m5.645s
+sys	0m0.004s

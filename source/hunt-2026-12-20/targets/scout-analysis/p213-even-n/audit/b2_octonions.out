@@ -1,0 +1,31 @@
+== 1. n = 6, all 28^2 = 784 coordinate pairs
+     55 pairs: indefinite q, signature (2, 2) , span 8 , ranks of the singular elements found (4, 5)
+     617 pairs: indefinite q, signature (2, 2) , span 8 , ranks of the singular elements found (5,)
+     112 pairs: semidefinite q, signature (2, 0) , span 6 , ranks of the singular elements found (4,)
+ok   (S) if and only if q is indefinite; if q is semidefinite all ranks found are even; an element of rank 5 is found if and only if q is indefinite
+ok   112 pairs are not spanned, as in KILLER.md 1.7
+== 2. n = 5, all 56^2 = 3136 coordinate pairs
+     440 pairs: span 7 , ranks found (2, 4)
+     8 pairs: span 7 , ranks found (4,)
+     147 pairs: span 8 , ranks found (2, 3, 4)
+     919 pairs: span 8 , ranks found (3, 4)
+     1622 pairs: span 8 , ranks found (4,)
+ok   not spanned: det = +-|c|^2 c_k g, g semidefinite, g != 0 on c_k = 0, rank 4 in Sigma_V, all ranks on Sigma_V even; every pair has an element of rank 4
+ok   448 pairs are not spanned, as in KILLER.md 1.7
+== 3. (N) and one element of corank 3 or 5: an element of rank n-1 is found as well
+ok   n=4, corank 3: rank 3 occurs, V is spanned
+ok   n=6, corank 3: rank 5 occurs, V is spanned
+ok   n=6, corank 5: rank 5 occurs, V is spanned
+== 4. NOTE.md, Theorem B, odd n: V_0 + R M, M of odd rank < n, V_0 not spanned
+ok   n=3 (Im H): before span 3 of 4; with M of rank 1: spanned
+ok   n=5 (octonions, I = J = {0,..,4}): before span 7 of 8; with M of rank 1: spanned
+ok   n=5 (octonions, I = J = {0,..,4}): before span 7 of 8; with M of rank 3: spanned
+ok   n=7 (Im O): before span 7 of 8; with M of rank 1: spanned
+ok   n=7 (Im O): before span 7 of 8; with M of rank 3: spanned
+ok   n=7 (Im O): before span 7 of 8; with M of rank 5: spanned
+
+ALL CHECKS PASSED
+
+real	2m9.790s
+user	0m40.476s
+sys	0m0.008s

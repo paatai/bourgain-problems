@@ -1,0 +1,30 @@
+Part A: properties of the frequencies and formula for RS_l by brute force
+  J=1 theta=+1: relative error of the formula 3.7e-16; integers DD*D_0^2 that are squares: 948 (trivial 936, other 12; chain expected 12J=12)
+  J=1 theta=-1: relative error of the formula 8.1e-16; integers DD*D_0^2 that are squares: 948 (trivial 936, other 12; chain expected 12J=12)
+  J=2 theta=+1: relative error of the formula 9.7e-16; integers DD*D_0^2 that are squares: 5590 (trivial 5566, other 24; chain expected 12J=24)
+  J=2 theta=-1: relative error of the formula 8.9e-16; integers DD*D_0^2 that are squares: 5590 (trivial 5566, other 24; chain expected 12J=24)
+  J=3 theta=+1: relative error of the formula 1.8e-15; integers DD*D_0^2 that are squares: 16932 (trivial 16896, other 36; chain expected 12J=36)
+  J=3 theta=-1: relative error of the formula 1.1e-15; integers DD*D_0^2 that are squares: 16932 (trivial 16896, other 36; chain expected 12J=36)
+Part B: (4.1), (4.3), (4.4) against the derivative along -i RS
+  g=+1 J=4: (4.1) 2e-13 7e-14, (4.3) 7e-13, (4.4) 5e-09 (relative errors)
+  g=+1 J=25: (4.1) 2e-12 4e-12, (4.3) 3e-11, (4.4) 3e-08 (relative errors)
+  g=-2 J=4: (4.1) 1e-13 3e-13, (4.3) 2e-13, (4.4) 3e-09 (relative errors)
+  g=-2 J=25: (4.1) 7e-12 6e-12, (4.3) 1e-10, (4.4) 7e-08 (relative errors)
+Part C: Lemma V at t_1=J/(52|g|): sum_{j>=J/12}|b_j|^2/mu (needed 0.1), P/(mu J) (needed 0.21), min V/mu (needed 0.46), |b_J|^2 J^3/mu (allowed 3)
+  g=+1 J=20 eps=1e+00*mu/(100J^8): 0.977  0.349  0.502  5.3e-07
+  g=+1 J=20 eps=1e+08*mu/(100J^8): 0.977  0.349  0.502  5.3e-07
+  g=-2 J=40 eps=1e+00*mu/(100J^8): 0.983  0.350  0.502  1.9e-15
+  g=-2 J=40 eps=1e+08*mu/(100J^8): 0.983  0.350  0.502  4.7e-15
+  g=+1 J=80 eps=1e+08*mu/(100J^8): 0.993  0.351  0.502  1.4e-19
+  g=+1 J=160 eps=1e+10*mu/(100J^8): 0.991  0.352  0.502  4.3e-20
+Part D: choice of the parameters in Section 2, c_2=1e-12, C_1=1e40: log10 of T/(A^b delta^-4) must stay bounded; slope; b
+  sigma=3.2    36129.0   36006.9   36006.8   36006.8   36006.8  slope 4450.00  b 4450.00
+  sigma=3.5    17581.1   17520.7   17520.7   17520.7   17520.7  slope 1948.00  b 1948.00
+  sigma=4      11737.5   11696.3   11696.2   11696.2   11696.2  slope 1114.00  b 1114.00
+  sigma=6      11999.2    9219.6    9218.8    9218.8    9218.8  slope 558.00  b 558.00
+  sigma=20     39908.2   36657.0   26904.9   19307.1   19307.1  slope 329.06  b 329.06
+  violated inequalities: 0
+
+real	0m11.019s
+user	0m6.433s
+sys	0m0.028s

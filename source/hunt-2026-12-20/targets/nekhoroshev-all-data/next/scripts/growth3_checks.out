@@ -1,0 +1,33 @@
+OK    A q=2 J=1 symmetric=False: 20 random points, 1600 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=2 J=2 symmetric=False: 10 random points, 4150 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=2 J=1 symmetric=True: 10 random points, 5600 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=2 J=2 symmetric=True: 3 random points, 9294 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=3 J=1 symmetric=False: 20 random points, 4100 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=3 J=2 symmetric=False: 6 random points, 9606 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=3 J=1 symmetric=True: 3 random points, 6990 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=4 J=1 symmetric=False: 10 random points, 4500 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    A q=4 J=2 symmetric=False: 2 random points, 10294 relations  (C1) exceptions 0, (C2) exceptions 0
+OK    B q=2 J=1: averages against the sum over all relations  relative difference 3.5e-16, outside 0.0
+OK    B q=2 J=2: averages against the sum over all relations  relative difference 5.6e-16, outside 0.0
+OK    B q=3 J=1: averages against the sum over all relations  relative difference 5.8e-16, outside 0.0
+OK    B q=3 J=2: averages against the sum over all relations  relative difference 7.4e-16, outside 0.0
+OK    B q=4 J=1: averages against the sum over all relations  relative difference 3.8e-16, outside 0.0
+OK    B q=4 J=2: averages against the sum over all relations  relative difference 7.2e-16, outside 0.0
+OK    L q=2 J=1: laws for the sum over all relations  mass of the high modes 1.2e-16, low modes 4.8e-17; largest single change 2.9e-02
+OK    L q=2 J=2: laws for the sum over all relations  mass of the high modes 7.1e-17, low modes 8.2e-17; largest single change 3.8e-03
+OK    L q=3 J=1: laws for the sum over all relations  mass of the high modes 1.2e-16, low modes 2.3e-16; largest single change 2.9e-02
+OK    L q=3 J=2: laws for the sum over all relations  mass of the high modes 1.0e-16, low modes 1.6e-16; largest single change 1.4e-02
+OK    L q=4 J=1: laws for the sum over all relations  mass of the high modes 9.7e-17, low modes 1.2e-16; largest single change 2.1e-02
+OK    L q=4 J=2: laws for the sum over all relations  mass of the high modes 3.9e-16, low modes 8.9e-16; largest single change 1.1e-01
+OK    L q=2 J=40: laws for the averages  mass of the high modes 4.8e-17, low modes 1.0e-16; largest single change 2.0e-05
+OK    L q=3 J=20: laws for the averages  mass of the high modes 9.6e-18, low modes 5.4e-17; largest single change 1.1e-03
+OK    L q=4 J=20: laws for the averages  mass of the high modes 2.2e-17, low modes 7.6e-17; largest single change 8.9e-04
+OK    S q=3 J=20 steps=250: mass of the high modes, relative change  -2.503e-03, predicted from the damping of RK4 -2.492e-03
+OK    S q=3 J=20 steps=500: mass of the high modes, relative change  -7.898e-05, predicted from the damping of RK4 -7.787e-05, ratio to the previous step size 31.7 (order five: 32)
+OK    S q=3 J=20 steps=1000: mass of the high modes, relative change  -2.474e-06, predicted from the damping of RK4 -2.433e-06, ratio to the previous step size 31.9 (order five: 32)
+OK    C q=2 J=40: mean of j at t = (1,2,3,4,5) J/(40 gamma)  [0.858, 2.477, 4.146, 5.83, 7.52], bound J/160 = 0.25, gamma = 6, mass of the high modes (relative) -1.0e-13, low modes 1.1e-14, steps 1600
+OK    C q=3 J=20: mean of j at t = (1,2,3,4,5) J/(40 gamma)  [0.24, 0.858, 1.65, 2.477, 3.308], bound J/160 = 0.125, gamma = 4200, mass of the high modes (relative) -5.3e-14, low modes 7.3e-15, steps 800
+OK    C q=3 J=40: mean of j at t = (1,2,3,4,5) J/(40 gamma)  [0.858, 2.477, 4.146, 5.83, 7.52], bound J/160 = 0.25, gamma = 8520, mass of the high modes (relative) -9.9e-14, low modes 1.2e-14, steps 1600
+OK    C q=4 J=20: mean of j at t = (1,2,3,4,5) J/(40 gamma)  [0.24, 0.858, 1.65, 2.477, 3.308], bound J/160 = 0.125, gamma = 2.429e+06, mass of the high modes (relative) -5.2e-14, low modes 7.3e-15, steps 800
+OK    C q=4 J=40: mean of j at t = (1,2,3,4,5) J/(40 gamma)  [0.858, 2.477, 4.146, 5.83, 7.52], bound J/160 = 0.25, gamma = 1.004e+07, mass of the high modes (relative) -1.0e-13, low modes 1.2e-14, steps 1600
+ALL OK

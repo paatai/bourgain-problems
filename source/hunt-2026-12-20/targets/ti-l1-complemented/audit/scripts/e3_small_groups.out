@@ -1,0 +1,16 @@
+  H=(2,): 2 sets; min qc over non-cosets = none (all cosets)
+  H=(3,): 4 sets; min qc over non-cosets = 1.3333 at [(0,), (1,)]
+  H=(4,): 8 sets; min qc over non-cosets = 1.2071 at [(0,), (1,)]
+  H=(2, 2): 8 sets; min qc over non-cosets = 1.5000 at [(0, 0), (0, 1), (1, 0)]
+  H=(5,): 16 sets; min qc over non-cosets = 1.2939 at [(0,), (3,)]
+  H=(6,): 32 sets; min qc over non-cosets = 1.2440 at [(0,), (1,)]
+  H=(7,): 64 sets; min qc over non-cosets = 1.2830 at [(0,), (4,)]
+  H=(8,): 128 sets; min qc over non-cosets = 1.2071 at [(0,), (6,)]
+  H=(2, 4): 128 sets; min qc over non-cosets = 1.2071 at [(0, 0), (0, 3)]
+  H=(2, 2, 2): 128 sets; min qc over non-cosets = 1.5000 at [(0, 0, 0), (0, 0, 1), (0, 1, 0)]
+  H=(9,): 256 sets; min qc over non-cosets = 1.2789 at [(0,), (8,)]
+  H=(3, 3): 256 sets; min qc over non-cosets = 1.3333 at [(0, 0), (1, 1)]
+  smallest qc over all non-cosets, |H| <= 9: 1.2071 (proved lower bound 1+1/18 = 1.0556)
+  multiplicativity: 48 random products, max |qc(AxB)/(qc(A)qc(B)) - 1| = 6.66e-14 (polygon error up to 4.3e-03); theta(AxB) <= theta(A) theta(B) in all of them
+  Examples 2.3: (Z/2)^2, A={00,01,10}: theta=2.0000, qc=1.5000;  Z/3, A={0,1}: theta in [1.5000,1.5032], qc in [1.3333,1.3362]
+DONE

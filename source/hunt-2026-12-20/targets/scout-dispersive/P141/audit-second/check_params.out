@@ -1,0 +1,103 @@
+max over nu of: P1 margin (<=0 wanted), log#K/L, log(kappa)/L (<=-1/5 wanted), log(1/alpha)/L, log Theta/L
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=3e+01: P1 +2.03e+304 at nu=3.0e+03, log#K/L 11.5 at nu=2.5e+02, log kappa/L +2.03e+304, log(1/alpha)/L 11.5, logTheta/L 1.0e+304 fails
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=3e+02: P1 +2.03e+304 at nu=5.5e+03, log#K/L 2.44 at nu=4.9e+03, log kappa/L +2.03e+304, log(1/alpha)/L 2.44, logTheta/L 1.0e+304 fails
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=3e+03: P1 +1.4 at nu=4.9e+04, log#K/L 0.734 at nu=4.9e+04, log kappa/L +1.2, log(1/alpha)/L 0.734, logTheta/L 0.0e+00 fails
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+04: P1 +0.401 at nu=1.6e+05, log#K/L 0.4 at nu=1.6e+05, log kappa/L +0.201, log(1/alpha)/L 0.4, logTheta/L 0.0e+00 fails
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=3e+04: P1 -0.05 at nu=0.0e+00, log#K/L 0.231 at nu=4.9e+05, log kappa/L -0.25, log(1/alpha)/L 0.231, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+05: P1 -0.05 at nu=0.0e+00, log#K/L 0.126 at nu=1.6e+06, log kappa/L -0.25, log(1/alpha)/L 0.126, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=3e+05: P1 -0.05 at nu=0.0e+00, log#K/L 0.0729 at nu=4.9e+06, log kappa/L -0.25, log(1/alpha)/L 0.0729, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+06: P1 -0.05 at nu=0.0e+00, log#K/L 0.0399 at nu=1.6e+07, log kappa/L -0.25, log(1/alpha)/L 0.0399, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+08: P1 -0.05 at nu=0.0e+00, log#K/L 0.00399 at nu=1.6e+09, log kappa/L -0.25, log(1/alpha)/L 0.00399, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+10: P1 -0.05 at nu=0.0e+00, log#K/L 0.000399 at nu=1.6e+11, log kappa/L -0.25, log(1/alpha)/L 0.000399, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=3e+10: P1 -0.05 at nu=0.0e+00, log#K/L 0.00023 at nu=4.9e+11, log kappa/L -0.25, log(1/alpha)/L 0.00023, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+11: P1 -0.05 at nu=0.0e+00, log#K/L 0.000126 at nu=1.6e+12, log kappa/L -0.25, log(1/alpha)/L 0.000126, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+12: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-05 at nu=1.6e+13, log kappa/L -0.25, log(1/alpha)/L 3.99e-05, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+15: P1 -0.05 at nu=0.0e+00, log#K/L 1.26e-06 at nu=1.6e+16, log kappa/L -0.25, log(1/alpha)/L 1.26e-06, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+20: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-09 at nu=1.6e+21, log kappa/L -0.25, log(1/alpha)/L 3.99e-09, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+26: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-12 at nu=1.7e+27, log kappa/L -0.25, log(1/alpha)/L 3.99e-12, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=  0 log L0=1e+30: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-14 at nu=1.6e+31, log kappa/L -0.25, log(1/alpha)/L 3.99e-14, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=3e+01: P1 +2.03e+304 at nu=3.0e+03, log#K/L 11.5 at nu=2.5e+02, log kappa/L +2.03e+304, log(1/alpha)/L 11.5, logTheta/L 1.0e+304 fails
+d=1 gamma=3.0 eta=0.25 m=100 log L0=3e+02: P1 +2.03e+304 at nu=5.5e+03, log#K/L 2.44 at nu=4.9e+03, log kappa/L +2.03e+304, log(1/alpha)/L 2.44, logTheta/L 1.0e+304 fails
+d=1 gamma=3.0 eta=0.25 m=100 log L0=3e+03: P1 +1.4 at nu=4.9e+04, log#K/L 0.734 at nu=4.9e+04, log kappa/L +1.2, log(1/alpha)/L 0.734, logTheta/L 0.0e+00 fails
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+04: P1 +0.401 at nu=1.6e+05, log#K/L 0.4 at nu=1.6e+05, log kappa/L +0.201, log(1/alpha)/L 0.4, logTheta/L 0.0e+00 fails
+d=1 gamma=3.0 eta=0.25 m=100 log L0=3e+04: P1 -0.05 at nu=0.0e+00, log#K/L 0.231 at nu=4.9e+05, log kappa/L -0.25, log(1/alpha)/L 0.231, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+05: P1 -0.05 at nu=0.0e+00, log#K/L 0.126 at nu=1.6e+06, log kappa/L -0.25, log(1/alpha)/L 0.126, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=3e+05: P1 -0.05 at nu=0.0e+00, log#K/L 0.0729 at nu=4.9e+06, log kappa/L -0.25, log(1/alpha)/L 0.0729, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+06: P1 -0.05 at nu=0.0e+00, log#K/L 0.0399 at nu=1.6e+07, log kappa/L -0.25, log(1/alpha)/L 0.0399, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+08: P1 -0.05 at nu=0.0e+00, log#K/L 0.00399 at nu=1.6e+09, log kappa/L -0.25, log(1/alpha)/L 0.00399, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+10: P1 -0.05 at nu=0.0e+00, log#K/L 0.000399 at nu=1.6e+11, log kappa/L -0.25, log(1/alpha)/L 0.000399, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=3e+10: P1 -0.05 at nu=0.0e+00, log#K/L 0.00023 at nu=4.9e+11, log kappa/L -0.25, log(1/alpha)/L 0.00023, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+11: P1 -0.05 at nu=0.0e+00, log#K/L 0.000126 at nu=1.6e+12, log kappa/L -0.25, log(1/alpha)/L 0.000126, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+12: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-05 at nu=1.6e+13, log kappa/L -0.25, log(1/alpha)/L 3.99e-05, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+15: P1 -0.05 at nu=0.0e+00, log#K/L 1.26e-06 at nu=1.6e+16, log kappa/L -0.25, log(1/alpha)/L 1.26e-06, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+20: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-09 at nu=1.6e+21, log kappa/L -0.25, log(1/alpha)/L 3.99e-09, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+26: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-12 at nu=1.7e+27, log kappa/L -0.25, log(1/alpha)/L 3.99e-12, logTheta/L 0.0e+00 OK
+d=1 gamma=3.0 eta=0.25 m=100 log L0=1e+30: P1 -0.05 at nu=0.0e+00, log#K/L 3.99e-14 at nu=1.6e+31, log kappa/L -0.25, log(1/alpha)/L 3.99e-14, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=3e+01: P1 +2.03e+304 at nu=1.7e+02, log#K/L 270 at nu=2.9e+02, log kappa/L +2.03e+304, log(1/alpha)/L 270, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=3e+02: P1 +2.03e+304 at nu=2.6e+02, log#K/L 63.8 at nu=3.8e+03, log kappa/L +2.03e+304, log(1/alpha)/L 63.8, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=3e+03: P1 +2.03e+304 at nu=1.6e+03, log#K/L 19.4 at nu=4.9e+04, log kappa/L +2.03e+304, log(1/alpha)/L 19.4, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+04: P1 +2.03e+304 at nu=6.8e+03, log#K/L 10.6 at nu=1.6e+05, log kappa/L +2.03e+304, log(1/alpha)/L 10.6, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=3e+04: P1 +2.03e+304 at nu=3.0e+04, log#K/L 6.11 at nu=4.9e+05, log kappa/L +2.03e+304, log(1/alpha)/L 6.11, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+05: P1 +2.03e+304 at nu=1.7e+05, log#K/L 3.34 at nu=1.6e+06, log kappa/L +2.03e+304, log(1/alpha)/L 3.34, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=3e+05: P1 +2.03e+304 at nu=9.0e+05, log#K/L 1.93 at nu=4.9e+06, log kappa/L +2.03e+304, log(1/alpha)/L 1.93, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+06: P1 +2.03e+304 at nu=9.8e+06, log#K/L 1.06 at nu=1.6e+07, log kappa/L +2.03e+304, log(1/alpha)/L 1.06, logTheta/L 1.0e+304 fails
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+08: P1 -0.05 at nu=0.0e+00, log#K/L 0.106 at nu=1.6e+09, log kappa/L -0.25, log(1/alpha)/L 0.106, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+10: P1 -0.05 at nu=0.0e+00, log#K/L 0.0106 at nu=1.6e+11, log kappa/L -0.25, log(1/alpha)/L 0.0106, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=3e+10: P1 -0.05 at nu=0.0e+00, log#K/L 0.0061 at nu=4.9e+11, log kappa/L -0.25, log(1/alpha)/L 0.0061, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+11: P1 -0.05 at nu=0.0e+00, log#K/L 0.00334 at nu=1.6e+12, log kappa/L -0.25, log(1/alpha)/L 0.00334, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+12: P1 -0.05 at nu=0.0e+00, log#K/L 0.00106 at nu=1.6e+13, log kappa/L -0.25, log(1/alpha)/L 0.00106, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+15: P1 -0.05 at nu=0.0e+00, log#K/L 3.34e-05 at nu=1.6e+16, log kappa/L -0.25, log(1/alpha)/L 3.34e-05, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+20: P1 -0.05 at nu=0.0e+00, log#K/L 1.06e-07 at nu=1.6e+21, log kappa/L -0.25, log(1/alpha)/L 1.06e-07, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+26: P1 -0.05 at nu=0.0e+00, log#K/L 1.06e-10 at nu=1.7e+27, log kappa/L -0.25, log(1/alpha)/L 1.06e-10, logTheta/L 0.0e+00 OK
+d=3 gamma=3.0 eta=0.01 m=  4 log L0=1e+30: P1 -0.05 at nu=0.0e+00, log#K/L 1.06e-12 at nu=1.6e+31, log kappa/L -0.25, log(1/alpha)/L 1.06e-12, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=3e+01: P1 +4.44e+04 at nu=2.4e+02, log#K/L 2.2 at nu=1.4e+02, log kappa/L +4.44e+04, log(1/alpha)/L 2.2, logTheta/L 2.2e+04 fails
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=3e+02: P1 -0.05 at nu=0.0e+00, log#K/L 0.0759 at nu=3.1e+03, log kappa/L -0.25, log(1/alpha)/L 0.0759, logTheta/L 1.2e-113 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=3e+03: P1 -0.05 at nu=0.0e+00, log#K/L 0.00655 at nu=3.3e+04, log kappa/L -0.25, log(1/alpha)/L 0.00655, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+04: P1 -0.05 at nu=0.0e+00, log#K/L 0.00194 at nu=1.1e+05, log kappa/L -0.25, log(1/alpha)/L 0.00194, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=3e+04: P1 -0.05 at nu=0.0e+00, log#K/L 0.000645 at nu=3.3e+05, log kappa/L -0.25, log(1/alpha)/L 0.000645, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+05: P1 -0.05 at nu=0.0e+00, log#K/L 0.000193 at nu=1.1e+06, log kappa/L -0.25, log(1/alpha)/L 0.000193, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=3e+05: P1 -0.05 at nu=0.0e+00, log#K/L 6.44e-05 at nu=3.3e+06, log kappa/L -0.25, log(1/alpha)/L 6.44e-05, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+06: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-05 at nu=1.1e+07, log kappa/L -0.25, log(1/alpha)/L 1.93e-05, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+08: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-07 at nu=1.1e+09, log kappa/L -0.25, log(1/alpha)/L 1.93e-07, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+10: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-09 at nu=1.1e+11, log kappa/L -0.25, log(1/alpha)/L 1.93e-09, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=3e+10: P1 -0.05 at nu=0.0e+00, log#K/L 6.44e-10 at nu=3.3e+11, log kappa/L -0.25, log(1/alpha)/L 6.44e-10, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+11: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-10 at nu=1.1e+12, log kappa/L -0.25, log(1/alpha)/L 1.93e-10, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+12: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-11 at nu=1.1e+13, log kappa/L -0.25, log(1/alpha)/L 1.93e-11, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+15: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-14 at nu=1.1e+16, log kappa/L -0.25, log(1/alpha)/L 1.93e-14, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+20: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-19 at nu=1.1e+21, log kappa/L -0.25, log(1/alpha)/L 1.93e-19, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+26: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-25 at nu=1.1e+27, log kappa/L -0.25, log(1/alpha)/L 1.93e-25, logTheta/L 0.0e+00 OK
+d=1 gamma=4.0 eta=0.25 m=  2 log L0=1e+30: P1 -0.05 at nu=0.0e+00, log#K/L 1.93e-29 at nu=1.1e+31, log kappa/L -0.25, log(1/alpha)/L 1.93e-29, logTheta/L 0.0e+00 OK
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=3e+01: P1 +2.03e+304 at nu=5.9e+01, log#K/L 252 at nu=5.3e+02, log kappa/L +2.03e+304, log(1/alpha)/L 252, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=3e+02: P1 +2.03e+304 at nu=8.7e+01, log#K/L 123 at nu=7.5e+03, log kappa/L +2.03e+304, log(1/alpha)/L 123, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=3e+03: P1 +2.03e+304 at nu=4.3e+02, log#K/L 67.9 at nu=8.2e+04, log kappa/L +2.03e+304, log(1/alpha)/L 67.9, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+04: P1 +2.03e+304 at nu=1.6e+03, log#K/L 50.2 at nu=2.7e+05, log kappa/L +2.03e+304, log(1/alpha)/L 50.2, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=3e+04: P1 +2.03e+304 at nu=5.6e+03, log#K/L 38.1 at nu=8.2e+05, log kappa/L +2.03e+304, log(1/alpha)/L 38.1, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+05: P1 +2.03e+304 at nu=2.3e+04, log#K/L 28.2 at nu=2.7e+06, log kappa/L +2.03e+304, log(1/alpha)/L 28.2, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=3e+05: P1 +2.03e+304 at nu=8.8e+04, log#K/L 21.4 at nu=8.2e+06, log kappa/L +2.03e+304, log(1/alpha)/L 21.4, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+06: P1 +2.03e+304 at nu=3.8e+05, log#K/L 15.9 at nu=2.7e+07, log kappa/L +2.03e+304, log(1/alpha)/L 15.9, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+08: P1 +2.03e+304 at nu=1.1e+08, log#K/L 5.01 at nu=2.7e+09, log kappa/L +2.03e+304, log(1/alpha)/L 5.01, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+10: P1 +2.03e+304 at nu=4.6e+10, log#K/L 1.59 at nu=2.7e+11, log kappa/L +2.03e+304, log(1/alpha)/L 1.59, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=3e+10: P1 +2.03e+304 at nu=2.5e+11, log#K/L 1.2 at nu=8.2e+11, log kappa/L +2.03e+304, log(1/alpha)/L 1.2, logTheta/L 1.0e+304 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+11: P1 +1.88 at nu=2.7e+12, log#K/L 0.892 at nu=2.7e+12, log kappa/L +1.68, log(1/alpha)/L 0.892, logTheta/L 0.0e+00 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+12: P1 +0.704 at nu=2.7e+13, log#K/L 0.501 at nu=2.7e+13, log kappa/L +0.504, log(1/alpha)/L 0.501, logTheta/L 0.0e+00 fails
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+15: P1 -0.05 at nu=0.0e+00, log#K/L 0.0892 at nu=2.7e+16, log kappa/L -0.25, log(1/alpha)/L 0.0892, logTheta/L 0.0e+00 OK
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+20: P1 -0.05 at nu=0.0e+00, log#K/L 0.00501 at nu=2.8e+21, log kappa/L -0.25, log(1/alpha)/L 0.00501, logTheta/L 0.0e+00 OK
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+26: P1 -0.05 at nu=0.0e+00, log#K/L 0.000159 at nu=2.7e+27, log kappa/L -0.25, log(1/alpha)/L 0.000159, logTheta/L 0.0e+00 OK
+d=2 gamma=2.5 eta=0.25 m=  2 log L0=1e+30: P1 -0.05 at nu=0.0e+00, log#K/L 1.59e-05 at nu=2.7e+31, log kappa/L -0.25, log(1/alpha)/L 1.59e-05, logTheta/L 0.0e+00 OK
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=3e+01: P1 +2.03e+304 at nu=3.3e+01, log#K/L 202 at nu=1.1e+03, log kappa/L +2.03e+304, log(1/alpha)/L 202, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=3e+02: P1 +2.03e+304 at nu=4.7e+01, log#K/L 150 at nu=1.5e+04, log kappa/L +2.03e+304, log(1/alpha)/L 150, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=3e+03: P1 +2.03e+304 at nu=2.0e+02, log#K/L 118 at nu=1.7e+05, log kappa/L +2.03e+304, log(1/alpha)/L 118, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+04: P1 +2.03e+304 at nu=6.4e+02, log#K/L 105 at nu=6.0e+05, log kappa/L +2.03e+304, log(1/alpha)/L 105, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=3e+04: P1 +2.03e+304 at nu=2.0e+03, log#K/L 93.8 at nu=1.8e+06, log kappa/L +2.03e+304, log(1/alpha)/L 93.8, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+05: P1 +2.03e+304 at nu=7.4e+03, log#K/L 83.1 at nu=6.0e+06, log kappa/L +2.03e+304, log(1/alpha)/L 83.1, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=3e+05: P1 +2.03e+304 at nu=2.4e+04, log#K/L 74.5 at nu=1.8e+07, log kappa/L +2.03e+304, log(1/alpha)/L 74.5, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+06: P1 +2.03e+304 at nu=9.1e+04, log#K/L 66 at nu=6.0e+07, log kappa/L +2.03e+304, log(1/alpha)/L 66, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+08: P1 +2.03e+304 at nu=1.4e+07, log#K/L 41.7 at nu=6.0e+09, log kappa/L +2.03e+304, log(1/alpha)/L 41.7, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+10: P1 +2.03e+304 at nu=2.1e+09, log#K/L 26.3 at nu=6.0e+11, log kappa/L +2.03e+304, log(1/alpha)/L 26.3, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=3e+10: P1 +2.03e+304 at nu=7.2e+09, log#K/L 23.5 at nu=1.8e+12, log kappa/L +2.03e+304, log(1/alpha)/L 23.5, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+11: P1 +2.03e+304 at nu=2.7e+10, log#K/L 20.9 at nu=6.0e+12, log kappa/L +2.03e+304, log(1/alpha)/L 20.9, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+12: P1 +2.03e+304 at nu=3.3e+11, log#K/L 16.6 at nu=6.0e+13, log kappa/L +2.03e+304, log(1/alpha)/L 16.6, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+15: P1 +2.03e+304 at nu=6.7e+14, log#K/L 8.31 at nu=6.0e+16, log kappa/L +2.03e+304, log(1/alpha)/L 8.31, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+20: P1 +2.03e+304 at nu=2.5e+20, log#K/L 2.63 at nu=6.0e+21, log kappa/L +2.03e+304, log(1/alpha)/L 2.63, logTheta/L 1.0e+304 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+26: P1 +1.18 at nu=6.0e+27, log#K/L 0.66 at nu=6.0e+27, log kappa/L +0.981, log(1/alpha)/L 0.66, logTheta/L 0.0e+00 fails
+d=1 gamma=2.2 eta=0.25 m=  2 log L0=1e+30: P1 -0.0115 at nu=6.0e+31, log#K/L 0.263 at nu=6.0e+31, log kappa/L -0.212, log(1/alpha)/L 0.263, logTheta/L 0.0e+00 OK

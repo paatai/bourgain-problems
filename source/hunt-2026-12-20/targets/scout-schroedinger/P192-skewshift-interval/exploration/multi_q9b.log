@@ -1,0 +1,45 @@
+trial 0 stage gaps [np.float64(-0.0105), np.float64(-0.0239), np.float64(-0.0293)] gap -0.0293 edges [-8.1765 -8.2058] norm 16.39 t 11 c [-0.0, 8.023, 10.421, -0.828, 7.726, -2.384, 3.729, -2.311, 1.833, -1.958, 0.496, -1.273, -0.203, -0.656, -0.731, 0.248, -0.486, 0.141, 0.053]
+trial 3 stage gaps [np.float64(-0.0037), np.float64(-0.0254), np.float64(-0.0254)] gap -0.02542 edges [-4.9577 -4.9831] norm 10.341 t 33 c [-0.0, 1.994, -7.502, -4.448, -2.188, -1.495, 3.078, 2.218, 0.998, 0.634, -1.533, -1.002, -0.413, -0.183, 0.612, 0.366, 0.072, 0.046, -0.118]
+trial 4 stage gaps [np.float64(-0.0043), np.float64(-0.0187), np.float64(-0.0226)] gap -0.02256 edges [-5.4192 -5.4418] norm 9.067 t 44 c [-0.0, -0.21, -7.959, -3.722, 0.949, 1.28, 1.254, 0.006, -0.728, -0.2, 0.37, 0.215, -0.139, -0.171, -0.169, -0.15, 0.009, -0.027, 0.056]
+trial 8 stage gaps [np.float64(-0.0076), np.float64(-0.0246), np.float64(-0.0222)] gap -0.02218 edges [-6.8746 -6.8968] norm 12.49 t 78 c [0.0, 0.84, -10.668, -5.589, -0.65, -0.162, 2.449, 1.206, 0.314, 0.662, -0.816, -0.6, -0.714, -0.372, 0.336, 0.149, 0.051, -0.011, -0.037]
+trial 10 stage gaps [np.float64(-0.0274), np.float64(-0.0162), np.float64(-0.0209)] gap -0.0209 edges [-4.8315 -4.8524] norm 10.012 t 89 c [0.0, 7.086, -2.636, 3.903, -3.089, 1.389, -3.126, -0.365, -2.072, -0.811, -0.891, -0.691, -0.321, -0.361, -0.017, -0.055, 0.03, -0.003, -0.018]
+trial 19 stage gaps [np.float64(-0.0078), np.float64(-0.0188), np.float64(-0.0179)] gap -0.01793 edges [-7.6762 -7.6942] norm 14.664 t 172 c [-0.0, 11.666, -3.381, 5.344, -4.439, 1.034, -3.635, -0.65, -1.867, -0.788, -0.519, -0.347, -0.035, -0.074, 0.096, -0.063, 0.139, -0.038, 0.064]
+Traceback (most recent call last):
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P192-skewshift-interval/multi.py", line 30, in <module>
+    c=opt(pr,c,[10,50,250],80)
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P192-skewshift-interval/multi.py", line 16, in opt
+    r=minimize(pr.obj,c,args=(beta,),jac=True,method='L-BFGS-B',options=dict(maxiter=it));c=r.x
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 784, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_lbfgsb_py.py", line 420, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+           ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 412, in fun_and_grad
+    self._update_fun()
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/_lib/_util.py", line 544, in __call__
+    fx = self.f(np.copy(x), *self.args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 80, in __call__
+    self._compute_if_needed(x, *args)
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 74, in _compute_if_needed
+    fg = self.fun(x, *args)
+         ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P192-skewshift-interval/opt_gap.py", line 53, in obj
+    o=s.edges(c)
+      ^^^^^^^^^^
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P192-skewshift-interval/opt_gap.py", line 46, in edges
+    w,U=np.linalg.eigh(H)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 1654, in eigh
+object address  : 0x7f8c469a8340
+object refcount : 3
+object type     : 0xa36620
+object type name: KeyboardInterrupt
+object repr     : KeyboardInterrupt()
+lost sys.stderr

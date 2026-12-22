@@ -1,0 +1,17 @@
+(1) chain rule along the level line, symbolic
+  g' : difference to the formula 0
+  a' : difference to the formula 0
+  b' : difference to the formula 0
+  c' : difference to the formula 0
+  d' : difference to the formula 0
+  k  : difference to -a/g         0
+  A_2 = 2*a + 2*I*b,  A_3 = 4*c + 4*I*d + I*g,  A_4 = 8*a + 4*I*b + 8*e + 8*I*h
+(2) comparison with the author's program
+  author's W against 2w(M0,P0,R0) at 200000 random points: max differences 8.3e-17 8.3e-17 2.3e-17  (max of |entries| 0.17 0.20 0.03)
+  author's norm N4 / integral - 1: min 9.7e-13, max 7.2e-08   (must be >= 0 up to rounding, and small)
+(3) quadrature (not rigorous)
+  phi = 0:  0.225079079   exact 1/(sqrt2 pi) = 0.225079079
+  nodes  24 x  24 x  16 x  48:  N/n <= 0.173497769   c_LS <= 0.0138065138   [0 s]
+  nodes  36 x  36 x  24 x  72:  N/n <= 0.173497308   c_LS <= 0.0138064771   [1 s]
+  nodes  52 x  52 x  36 x 104:  N/n <= 0.173497317   c_LS <= 0.0138064778   [4 s]
+  nodes  72 x  72 x  48 x 144:  N/n <= 0.173497320   c_LS <= 0.0138064780   [13 s]

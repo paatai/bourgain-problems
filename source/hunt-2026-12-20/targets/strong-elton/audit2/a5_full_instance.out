@@ -1,0 +1,32 @@
+M=2 h=3 B=2 D=6: n=127 vectors, 255 words visited, energy identity violations: 0
+  min over ALL words of P(G_w=1) = 8/2^6 = 0.125000  (Markov bound 1-D/B^2 = -0.500000)
+  so (a) holds with gamma = 0.125000, and for every 2-colouring some class contains h+1 = 4 vectors whose
+  sum has sup norm <= 2, i.e. ratio <= 0.500000
+
+real	0m0.010s
+user	0m0.002s
+sys	0m0.000s
+M=2 h=8 B=4 D=16: n=131071 vectors, 262143 words visited, energy identity violations: 0
+  min over ALL words of P(G_w=1) = 22288/2^16 = 0.340088  (Markov bound 1-D/B^2 = 0.000000)
+  so (a) holds with gamma = 0.340088, and for every 2-colouring some class contains h+1 = 9 vectors whose
+  sum has sup norm <= 4, i.e. ratio <= 0.444444
+
+real	0m0.274s
+user	0m0.045s
+sys	0m0.000s
+M=2 h=10 B=5 D=20: n=2097151 vectors, 4194303 words visited, energy identity violations: 0
+  min over ALL words of P(G_w=1) = 248750/2^19 = 0.474453  (Markov bound 1-D/B^2 = 0.200000)
+  so (a) holds with gamma = 0.474453, and for every 2-colouring some class contains h+1 = 11 vectors whose
+  sum has sup norm <= 5, i.e. ratio <= 0.454545
+
+real	0m5.981s
+user	0m1.006s
+sys	0m0.000s
+M=2 h=12 B=6 D=24: n=33554431 vectors, 67108863 words visited, energy identity violations: 0
+  min over ALL words of P(G_w=1) = 9080956/2^24 = 0.541267  (Markov bound 1-D/B^2 = 0.333333)
+  so (a) holds with gamma = 0.541267, and for every 2-colouring some class contains h+1 = 13 vectors whose
+  sum has sup norm <= 6, i.e. ratio <= 0.461538
+
+real	1m29.918s
+user	0m21.513s
+sys	0m0.012s

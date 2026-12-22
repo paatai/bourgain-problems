@@ -1,0 +1,12 @@
+
+(b) limit T -> infinity (closed formula with Gamma(i nu)): relative error as eps -> 0; maximum over 8 random (x,y,K)
+ q=1 p=0 A=4 s=2.472 varrho=0.300 tau=0.0: q^2 eps = 1e-3..1e-6: 0.68297  0.12508  0.06351  0.01593   last ratio 3.99
+ q=1 p=0 A=4 s=2.472 varrho=0.300 tau=0.5: q^2 eps = 1e-3..1e-6: 1.25867  0.09478  0.03319  0.00942   last ratio 3.52
+ q=2 p=1 A=4 s=2.103 varrho=0.200 tau=0.0: q^2 eps = 1e-3..1e-6: 1.39488  0.16792  0.02651  0.01024   last ratio 2.59
+ q=2 p=1 A=4 s=2.103 varrho=0.200 tau=0.5: q^2 eps = 1e-3..1e-6: 0.63190  0.13066  0.04614  0.01191   last ratio 3.87
+ q=3 p=1 A=5 s=2.545 varrho=0.320 tau=0.0: q^2 eps = 1e-3..1e-6: 0.58433  0.28991  0.03051  0.01064   last ratio 2.87
+ q=3 p=1 A=5 s=2.545 varrho=0.320 tau=0.5: q^2 eps = 1e-3..1e-6: 0.49590  0.16023  0.04241  0.00984   last ratio 4.31
+ q=5 p=2 A=5 s=2.542 varrho=0.210 tau=0.0: q^2 eps = 1e-3..1e-6: 1.09803  0.55427  0.08156  0.01830   last ratio 4.46
+ q=5 p=2 A=5 s=2.542 varrho=0.210 tau=0.5: q^2 eps = 1e-3..1e-6: 0.60199  0.15289  0.04019  0.01635   last ratio 2.46
+ q=5 p=3 A=3 s=15.939 varrho=0.150 tau=0.0: q^2 eps = 1e-3..1e-6: 1.19812  51.86819  4.48678  4.85064   last ratio 0.92
+ q=5 p=3 A=3 s=15.939 varrho=0.150 tau=0.5: q^2 eps = 1e-3..1e-6: 1.01744  1.00725  41.14580  0.77842   last ratio 52.86

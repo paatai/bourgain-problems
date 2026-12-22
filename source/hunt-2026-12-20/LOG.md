@@ -1276,3 +1276,17 @@
   P049 (for these two there is no separate paper) and derived every step again, except for quoted theorems: no error.
   The proof for P413 is in the P412 paper. So among the 34 new green and half disks only the proof for P291 was not
   read in this pass. This is a further check and does not change the gates.
+- 2026-12-22 15:57 PT: Outputs of programs added; one sentence in `GROWTH-3.md` corrected. (1) `.gitignore` leaves out
+  `*.out` and `*.log`, and the helper for the commits skips such files. So outputs that the reports cite were missing
+  in git. 555 text files (1.6 MB) are now added: outputs of scripts and runs of this hunt. Not added: copies of texts
+  of other authors, frozen copies, build folders. Some outputs show first runs that failed. The reports say so:
+  `GROWTH-3.md` (Section 6), `AUDIT-GROWTH-3.md` (5.2 and the paragraph on (4.2)), `AUDIT-GROWTH-2.md` (list of
+  files), and for the Lean proof for P003 `basis-rnp/audit-D/lean-t1/evidence/nanoda-refusal-explained.txt` (an object
+  file was out of date; the final clean run is accepted). (2) `nekhoroshev-all-data/next/GROWTH-3.md`, Section 6, said
+  that the run for q = 4, J = 40 had been stopped and that its values were those of the auditor. This was wrong:
+  `scripts/growth3_checks.out` contains the complete run. All five rows agree with those of the auditor, and the
+  conserved quantities change by at most 1.0e-13. The auditor had asked for this correction in his final report. No
+  proof and no paper is concerned. (3) Other corrections that the auditors had asked for at the same time were looked
+  up and are in the files: P003 (what the agent of `BLIND-C.md` was given), P128 ("What remains", and the wording for
+  the second proof of Theorem 7(a)), P185 (the value at E = 0, credits), P178/P181 (minimizers only, credits), P218
+  (no sentence on a superposition of all modes).

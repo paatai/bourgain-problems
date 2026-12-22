@@ -1,0 +1,11 @@
+M=12.0 grid=48x48 V=zero    KK=disc of radius 0.4: N_H(E0=20.0)= 245   j(eps), eps=1..1e-10: [1, 4, 5, 8, 8, 8, 8, 8, 8, 8, 8]
+M=12.0 grid=48x48 V=zero    KK=disc of radius 1.5: N_H(E0=20.0)= 245   j(eps), eps=1..1e-10: [11, 16, 18, 19, 19, 19, 19, 19, 19, 19, 19]
+M=12.0 grid=48x48 V=random  KK=disc of radius 0.4: N_H(E0=20.0)= 248   j(eps), eps=1..1e-10: [1, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+M=12.0 grid=48x48 V=random  KK=disc of radius 1.5: N_H(E0=20.0)= 247   j(eps), eps=1..1e-10: [11, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17]
+M=12.0 grid=48x48 V=valley  KK=disc of radius 0.4: N_H(E0=30.0)= 125   j(eps), eps=1..1e-10: [0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2]
+M=12.0 grid=48x48 V=valley  KK=disc of radius 1.5: N_H(E0=30.0)= 125   j(eps), eps=1..1e-10: [0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2]
+time 26s
+
+real	0m26.851s
+user	0m11.537s
+sys	0m1.738s

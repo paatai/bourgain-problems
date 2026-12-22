@@ -1,0 +1,51 @@
+ok    (1.2) sums
+ok    (1.2) squares
+ok    (1.4) M_r
+ok    (1.4) alpha_r
+ok    (1.4) beta_r
+ok    (1.4) P_r = t(t+u)
+ok    Jacobian 2t(t+u)/(M0 u^2)
+ok    E_0 = E_1+E_2-2E_3
+ok    E_1E_2 = 2E_1E_3+2E_2E_3-3E_3^2
+ok    E_1,E_2,E_3 basis
+ok    E_1^2,E_2^2,E_3^2,E_1E_3,E_2E_3 independent
+ok    two different E_j are independent
+      solutions of (1.8) with pi, pi_1, pi', pi_1' in {0,1} (pi, pi', pi''; pi_1, pi_1', pi_1''):
+        (0, 0, 0, 0, 1, 0) 0 E2
+        (0, 0, 0, 1, 0, 0) 0 E1
+        (0, 0, 0, 1, 1, -2) 0 E0
+        (0, 0, 1, 0, 1, 0) E3 E2
+        (0, 0, 1, 1, 0, 0) E3 E1
+        (0, 0, 1, 1, 1, -2) E3 E0
+        (0, 1, 0, 0, 0, 0) E2 0
+        (0, 1, 0, 0, 0, 1) E2 E3
+        (0, 1, 0, 0, 1, 0) E2 E2
+        (0, 1, 0, 1, 0, 0) E2 E1
+        (0, 1, 0, 1, 1, -2) E2 E0
+        (1, 0, 0, 0, 0, 0) E1 0
+        (1, 0, 0, 0, 0, 1) E1 E3
+        (1, 0, 0, 0, 1, 0) E1 E2
+        (1, 0, 0, 1, 0, 0) E1 E1
+        (1, 0, 0, 1, 1, -2) E1 E0
+        (1, 1, -2, 0, 0, 0) E0 0
+        (1, 1, -2, 0, 0, 1) E0 E3
+        (1, 1, -2, 0, 1, 0) E0 E2
+        (1, 1, -2, 1, 0, 0) E0 E1
+        (1, 1, -2, 1, 1, -2) E0 E0
+        families that need the integrality of p'': ['(0, 0, sqrt(-4*q3**2 + 4*q3 + 1)/2 + 1/2, 0, 0, q3)', '(0, 0, 1/2 - sqrt(-4*q3**2 + 4*q3 + 1)/2, 0, 0, q3)']
+        family (0, 0, sqrt(-4*q3**2 + 4*q3 + 1)/2 + 1/2, 0, 0, q3) integer p'': [(0, 0, 0), (1, 1, 0), (2, 1, 1)]
+        family (0, 0, 1/2 - sqrt(-4*q3**2 + 4*q3 + 1)/2, 0, 0, q3) integer p'': [(0, 0, 0), (1, 1, 0), (2, 1, 1)]
+ok    all quadratic parts are in {0,E0,E1,E2,E3} (isolated solutions)
+ok    (vii) F = -4(y-x)u^2 + (y-x)(y+3x-4m)
+ok    (vi) E_1, E_2, E_3 are products of two non-proportional linear forms
+ok    (b) coefficient of M0^2 is 4 - kappa^2 for all 16 sign patterns
+ok    (b) kappa=2: coefficient of M0 is 8(ph3-ph0), degree 1
+ok    (b) kappa=0: F-(n-n')^2 = -4(f0-f1)(f0-f2)
+ok    h''' = N/(8F^(5/2))
+      degree of F = 1: degree of N = 0 (bound 3l-3 = 0), leading coefficient 3*c1**3
+      degree of F = 2: degree of N = 1 (bound 3l-3 = 3), leading coefficient -6*c2*(4*c0*c2 - c1**2)
+      degree of F = 3: degree of N = 6 (bound 3l-3 = 6), leading coefficient -3*c3**3
+      degree of F = 4: degree of N = 6 (bound 3l-3 = 9), leading coefficient -3*(8*c1*c4**2 - 4*c2*c3*c4 + c3**3)
+ok    64c4^3 F = W^2 + 8c4 N1 v + N0
+ok    l=2: F = c2(v+c1/2c2)^2-(c1^2-4c0c2)/4c2
+ok    formula for dGamma_r/dtau

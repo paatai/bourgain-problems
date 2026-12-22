@@ -1,0 +1,10 @@
+min over m<=200000 of 5m*||m sqrt3|| = 1.3397459621556136
+5N*sep: [np.float64(6.46), np.float64(9.69), np.float64(12.63), np.float64(18.33), np.float64(16.75), np.float64(7.86), np.float64(10.05), np.float64(11.34), np.float64(7.18), np.float64(12.52)]
+5N/2*min|t_i-t_j|: [np.float64(2.68), np.float64(4.02), np.float64(1.79), np.float64(3.59), np.float64(2.89), np.float64(2.58), np.float64(2.07), np.float64(1.85), np.float64(1.49), np.float64(2.98)]
+5N*min|t_i+t_j|: [np.float64(3.92), np.float64(2.15), np.float64(3.59), np.float64(1.92), np.float64(1.55), np.float64(3.77), np.float64(3.03), np.float64(3.7), np.float64(2.98)]
+rho=1.0 k=(1, -1): sigma(|V|<=kappa)*rho/kappa for kappa=.1,.01,.001: [np.float64(0.381), np.float64(0.38), np.float64(0.39)]  min|V|=0.0000
+rho=1.0 k=(2, 1): sigma(|V|<=kappa)*rho/kappa for kappa=.1,.01,.001: [np.float64(0.0), np.float64(0.0), np.float64(0.0)]  min|V|=1.0000
+rho=0.1 k=(1, -1): sigma(|V|<=kappa)*rho/kappa for kappa=.1,.01,.001: [np.float64(0.637), np.float64(0.499), np.float64(0.501)]  min|V|=0.0000
+rho=0.1 k=(2, 1): sigma(|V|<=kappa)*rho/kappa for kappa=.1,.01,.001: [np.float64(0.0), np.float64(0.0), np.float64(0.0)]  min|V|=1.0000
+rho=0.01 k=(1, -1): sigma(|V|<=kappa)*rho/kappa for kappa=.1,.01,.001: [np.float64(0.1), np.float64(0.636), np.float64(0.5)]  min|V|=0.0000
+rho=0.01 k=(2, 1): sigma(|V|<=kappa)*rho/kappa for kappa=.1,.01,.001: [np.float64(0.0), np.float64(0.0), np.float64(0.0)]  min|V|=1.0073

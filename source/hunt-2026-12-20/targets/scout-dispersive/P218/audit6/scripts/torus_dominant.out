@@ -1,0 +1,13 @@
+p=1: hopping 0.2, 9 sites, 336 of 4000 samples have >= 3 dominant modes with max psi^2 < 0.94; chosen S: centres [2, 5, 3], max psi_s^2 = [0.9, 0.916, 0.894], first divisors >= 0.134
+   delta=0.08: omega-E = [0.00588082 0.00929434 0.00729743], dZ_1 = [0.00587129 0.00927524 0.00730705], difference 1.91e-05 = 4.66e-01 delta^4; modes outside S 2.1e-04 = 0.416 delta^3; residual 2.5e-17
+      direct integration (NLS): max difference at t = [200. 400.] is ['2.2e-12', '5.1e-12']
+   delta=0.04: omega-E = [0.00146842 0.00232001 0.00182616], dZ_1 = [0.00146782 0.00231881 0.00182676], difference 1.20e-06 = 4.67e-01 delta^4; modes outside S 2.7e-05 = 0.419 delta^3; residual 1.2e-17
+   delta=0.02: omega-E = [0.00036699 0.00057978 0.00045665], dZ_1 = [0.00036696 0.0005797  0.00045669], difference 7.48e-08 = 4.68e-01 delta^4; modes outside S 3.4e-06 = 0.420 delta^3; residual 6.0e-18
+   (2.2), Z_1, eta = 1, S' = one or more modes, terms n, m not in S only: minimum/(p lam tau_j) = 0.551  (the terms s in S need the distance |x_s-x_j| large, which 9 sites do not have)
+p=2: hopping 0.2, 9 sites, 547 of 4000 samples have >= 3 dominant modes with max psi^2 < 0.94; chosen S: centres [6, 5, 3], max psi_s^2 = [0.905, 0.879, 0.931], first divisors >= 0.098
+   delta=0.3: omega-E = [0.01176522 0.02054846 0.01148548], dZ_1 = [0.0117665  0.02052916 0.0114183 ], difference 6.72e-05 = 1.02e+00 delta^8; modes outside S 2.7e-03 = 1.117 delta^5; residual 2.1e-11
+      direct integration (NLS): max difference at t = [200. 400.] is ['7.1e-12', '2.0e-11']
+   delta=0.2: omega-E = [0.00232419 0.00405577 0.00225813], dZ_1 = [0.00232425 0.00405514 0.00225547], difference 2.66e-06 = 1.04e+00 delta^8; modes outside S 3.6e-04 = 1.139 delta^5; residual 3.8e-14
+   delta=0.14: omega-E = [0.00055805 0.00097367 0.00054169], dZ_1 = [0.00055805 0.00097364 0.00054154], difference 1.54e-07 = 1.04e+00 delta^8; modes outside S 6.1e-05 = 1.143 delta^5; residual 1.2e-16
+   (2.2), Z_1, eta = 1, S' = one or more modes, terms n, m not in S only: minimum/(p lam tau_j) = 0.846  (the terms s in S need the distance |x_s-x_j| large, which 9 sites do not have)
+Tue Dec 22 03:45:25 PM UTC 2026

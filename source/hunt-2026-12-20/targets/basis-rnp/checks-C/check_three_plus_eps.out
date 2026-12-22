@@ -1,0 +1,15 @@
+random N=3 J=2 eta=0.5 e=0.1: constant >= 2.7393   bound 3.60
+random N=3 J=2 eta=0.5 e=0.02: constant >= 2.1559   bound 3.12
+random N=3 J=2 eta=0.05 e=0.1: constant >= 2.2146   bound 3.60
+random N=3 J=2 eta=0.05 e=0.02: constant >= 2.2233   bound 3.12
+random N=4 J=2 eta=0.5 e=0.1: constant >= 2.8319   bound 3.60
+random N=4 J=2 eta=0.5 e=0.02: constant >= 2.1937   bound 3.12
+random N=4 J=2 eta=0.05 e=0.1: constant >= 2.4287   bound 3.60
+random N=4 J=2 eta=0.05 e=0.02: constant >= 2.2651   bound 3.12
+worst  N=10 eta=0.1 e=0.1: constant >= 2.9400   bound 3.60
+worst  N=20 eta=0.1 e=0.1: constant >= 2.4672   bound 3.60
+worst  N=30 eta=0.05 e=0.05: constant >= 2.7792   bound 3.30
+
+real	0m43.848s
+user	0m42.453s
+sys	0m1.307s

@@ -1,0 +1,103 @@
+=== seed 20261222
+A. Lemma 4 (lower 2-estimate)
+  ok    one step, exact grid: F_eta(1,x)^2 >= (1+eta)^2(1+x^2)/4   min ratio 1.000000
+  ok    sum_t w_t(f)^2 <= ||f||^2, exact, 1500 functions, L <= 6   max ratio 1.000000 (1 for a single leaf)
+  ok    dual norm: recursion = linear program (L <= 3)   max error 5.3e-15
+  ok    ||sum b_t w_t|| <= |b|_2, 4000 vectors, L <= 12   max ratio 1.000000
+  ok    dual one-step proof: (1+eta)^2 <= 2, so (x+y)^2 <= (2/(1+eta))^2 (x^2+y^2)
+B. Lemma 5 and Proposition 6
+  ok    P(t_1..t_N pairwise different in T_2N) >= 1-N^2 4^-N >= 1/2, N <= 60, exact   min P = 0.9375
+  ok    E||(1/n) sum y_{t_i}|| <= (1+2^m n^(-1/2))/Pi_m, exact, all m <= L   max ratio 0.6787
+        L= 6 n=4^3: mean norm 0.6351, bound at the best m 1.0000
+        L= 8 n=4^4: mean norm 0.5763, bound at the best m 0.8889
+        L=10 n=4^5: mean norm 0.5381, bound at the best m 0.8000
+        L=12 n=4^6: mean norm 0.5073, bound at the best m 0.7385
+        L=14 n=4^7: mean norm 0.4844, bound at the best m 0.6950
+        L=16 n=4^8: mean norm 0.4658, bound at the best m 0.6564
+  ok    the same by simulation, L <= 16, n <= 4^8   max ratio 0.7097
+  ok    (3.2): average over Omega_N <= 2 * average over independent leaves   N=2: 0.8495 <= 2*0.8589; N=3: 0.8269 <= 2*0.8305
+        (4/Pi_m < 1 only for m >= 173, that is n >= 4^173: the statement is asymptotic, as it should be)
+C. Lemma 7, (4.4), Lemma 8
+  ok    identity (4.3) and every line of the proof of (4.2), exact, 3000 points
+  ok    (4.2): worst constant found is below 64/27 = 2.370 < 3   found 0.9930 at (eta, delta, (a0,a1,b0,b1)) = (0.005, 0.015, array([0.0842, 0.4158, 0.4158, 0.0842]))
+  ok    delta_0 = pi/sqrt(24) < 1   0.64127
+  ok    Lemma 7, adversarial climbing, L = 9   loss/delta_m: 0:0.200/0.641 1:0.117/0.402 2:0.090/0.314 3:0.071/0.266 4:0.057/0.235 5:0.049/0.213 6:0.044/0.196 7:0.030/0.182 8:0.027/0.171
+  ok    V_s(f+g) >= prod(1-3eta_l^2/delta) Phi(V_s f, V_s g), 3000 trees, all nodes   min ratio 1.00000; for (1-delta_m): 1.16462
+  ok    (4.4) for partitions into k <= 8 pieces, 3000 trees   min ratio 1.18238
+  ok    Lemma 8, 6000 trees   5818 cases, max of V_s(theta(1+f))/V_s(theta) for m=0..3: 1.388<=4.575 1.220<=2.342 1.153<=1.916 1.117<=1.726
+  ok    Lemma 8 by climbing, L = 8, m = 0   max growth 1.443 (theta = 1: 1.400), allowed 4.575
+D. Section 7: the whole induction step on explicit trees
+  ok    weights 1/(4l): ell_I, K_n, f^(j+1), (7.5), (a), identity in (b), counts   max ||K|| 1.0158, max growth in (a) 1.0552, steps with (7.3) literally true: 0
+  ok    weights 1/(400 l), (7.3) holds: ell_I, K_n, f^(j+1), (7.5), (a), identity in (b), counts   max ||K|| 1.0000, max growth in (a) 1.0006, steps with (7.3) literally true: 60
+  ok    climbing for (a) and ||K_n|| with k pieces in [s]   m=0,k=2: (a) 1.250<=35.55, K 1.133<=7.77; m=0,k=4: (a) 1.268<=276.29, K 1.191<=60.39; m=1,k=3: (a) 1.140<=10.93, K 1.085<=4.67; m=2,k=4: (a) 1.094<=8.66, K 1.069<=4.52
+  ok    prod(1+2^(-k-1)) <= e^(1/2) <= 2   1.5895
+  ok    constants: rho - eps - 3eps - 6eps = rho/2; rho/16C * 2C = rho/8 < rho/4
+E. Lemma 12 (counting) and Lemma 11 (constant 9/16)
+  ok    nu(union) >= sum nu(N_p) - sum nu(N_p & N_q), 4000 random cases
+  ok    counting claim against sets that avoid each other as far as possible
+  ok    E|sum c_k e_k| >= max |c_k|
+  ok    sum_{j>=2} 3^-j = 1/6, 1/4 + 1/6 = 5/12 < 1/2
+  ok    Lemma 11 on trees of depth 15, m_j = [1, 3, 6, 10], prod(1-delta) = 0.921   min ratio to 9/16: 1.366
+F. Section 7, first step with the true weights and the true m
+        j = 0, d_0 = 1: smallest admissible m = 46, delta_m = 0.0733
+  ok    trees of depth 55, pieces [s] with |s| = 46: (a) with 1+2^-2 and ||K|| <= 2, 200 cases   max growth 1.0011, max ||K xi||/||xi|| 1.0000
+        (then d_1 >= 2.885e+15: the next m is of size d_1^2; only the independence of n matters)
+G. The abstract does not say from which end the levels are counted; does it matter?
+        L= 8, n=4^4: mean norm 0.5771 (l counted from the root), 0.6597 (l counted from the leaves)
+        L=12, n=4^4: mean norm 0.5666 (l counted from the root), 0.7815 (l counted from the leaves)
+        L=16, n=4^4: mean norm 0.5665 (l counted from the root), 0.8579 (l counted from the leaves)
+        L=20, n=4^4: mean norm 0.5666 (l counted from the root), 0.8949 (l counted from the leaves)
+  ok    the two readings give different norms; only the first one has small averages for L -> infinity
+ALL CHECKS PASSED
+=== seed 7
+A. Lemma 4 (lower 2-estimate)
+  ok    one step, exact grid: F_eta(1,x)^2 >= (1+eta)^2(1+x^2)/4   min ratio 1.000000
+  ok    sum_t w_t(f)^2 <= ||f||^2, exact, 1500 functions, L <= 6   max ratio 1.000000 (1 for a single leaf)
+  ok    dual norm: recursion = linear program (L <= 3)   max error 8.9e-15
+  ok    ||sum b_t w_t|| <= |b|_2, 4000 vectors, L <= 12   max ratio 1.000000
+  ok    dual one-step proof: (1+eta)^2 <= 2, so (x+y)^2 <= (2/(1+eta))^2 (x^2+y^2)
+B. Lemma 5 and Proposition 6
+  ok    P(t_1..t_N pairwise different in T_2N) >= 1-N^2 4^-N >= 1/2, N <= 60, exact   min P = 0.9375
+  ok    E||(1/n) sum y_{t_i}|| <= (1+2^m n^(-1/2))/Pi_m, exact, all m <= L   max ratio 0.6787
+        L= 6 n=4^3: mean norm 0.6351, bound at the best m 1.0000
+        L= 8 n=4^4: mean norm 0.5786, bound at the best m 0.8889
+        L=10 n=4^5: mean norm 0.5386, bound at the best m 0.8000
+        L=12 n=4^6: mean norm 0.5076, bound at the best m 0.7385
+        L=14 n=4^7: mean norm 0.4847, bound at the best m 0.6950
+        L=16 n=4^8: mean norm 0.4658, bound at the best m 0.6564
+  ok    the same by simulation, L <= 16, n <= 4^8   max ratio 0.7096
+  ok    (3.2): average over Omega_N <= 2 * average over independent leaves   N=2: 0.8495 <= 2*0.8589; N=3: 0.8269 <= 2*0.8305
+        (4/Pi_m < 1 only for m >= 173, that is n >= 4^173: the statement is asymptotic, as it should be)
+C. Lemma 7, (4.4), Lemma 8
+  ok    identity (4.3) and every line of the proof of (4.2), exact, 3000 points
+  ok    (4.2): worst constant found is below 64/27 = 2.370 < 3   found 0.9930 at (eta, delta, (a0,a1,b0,b1)) = (0.005, 0.015, array([0.4158, 0.0842, 0.0842, 0.4158]))
+  ok    delta_0 = pi/sqrt(24) < 1   0.64127
+  ok    Lemma 7, adversarial climbing, L = 9   loss/delta_m: 0:0.201/0.641 1:0.118/0.402 2:0.086/0.314 3:0.072/0.266 4:0.060/0.235 5:0.049/0.213 6:0.044/0.196 7:0.030/0.182 8:0.027/0.171
+  ok    V_s(f+g) >= prod(1-3eta_l^2/delta) Phi(V_s f, V_s g), 3000 trees, all nodes   min ratio 1.00000; for (1-delta_m): 1.16576
+  ok    (4.4) for partitions into k <= 8 pieces, 3000 trees   min ratio 1.18238
+  ok    Lemma 8, 6000 trees   5830 cases, max of V_s(theta(1+f))/V_s(theta) for m=0..3: 1.402<=4.575 1.219<=2.342 1.157<=1.916 1.119<=1.726
+  ok    Lemma 8 by climbing, L = 8, m = 0   max growth 1.446 (theta = 1: 1.400), allowed 4.575
+D. Section 7: the whole induction step on explicit trees
+  ok    weights 1/(4l): ell_I, K_n, f^(j+1), (7.5), (a), identity in (b), counts   max ||K|| 1.0073, max growth in (a) 1.0518, steps with (7.3) literally true: 0
+  ok    weights 1/(400 l), (7.3) holds: ell_I, K_n, f^(j+1), (7.5), (a), identity in (b), counts   max ||K|| 1.0000, max growth in (a) 1.0007, steps with (7.3) literally true: 60
+  ok    climbing for (a) and ||K_n|| with k pieces in [s]   m=0,k=2: (a) 1.268<=35.55, K 1.152<=7.77; m=0,k=4: (a) 1.250<=276.29, K 1.159<=60.39; m=1,k=3: (a) 1.135<=10.93, K 1.138<=4.67; m=2,k=4: (a) 1.094<=8.66, K 1.072<=4.52
+  ok    prod(1+2^(-k-1)) <= e^(1/2) <= 2   1.5895
+  ok    constants: rho - eps - 3eps - 6eps = rho/2; rho/16C * 2C = rho/8 < rho/4
+E. Lemma 12 (counting) and Lemma 11 (constant 9/16)
+  ok    nu(union) >= sum nu(N_p) - sum nu(N_p & N_q), 4000 random cases
+  ok    counting claim against sets that avoid each other as far as possible
+  ok    E|sum c_k e_k| >= max |c_k|
+  ok    sum_{j>=2} 3^-j = 1/6, 1/4 + 1/6 = 5/12 < 1/2
+  ok    Lemma 11 on trees of depth 15, m_j = [1, 3, 6, 10], prod(1-delta) = 0.921   min ratio to 9/16: 1.374
+F. Section 7, first step with the true weights and the true m
+        j = 0, d_0 = 1: smallest admissible m = 46, delta_m = 0.0733
+  ok    trees of depth 55, pieces [s] with |s| = 46: (a) with 1+2^-2 and ||K|| <= 2, 200 cases   max growth 1.0013, max ||K xi||/||xi|| 1.0000
+        (then d_1 >= 2.885e+15: the next m is of size d_1^2; only the independence of n matters)
+G. The abstract does not say from which end the levels are counted; does it matter?
+        L= 8, n=4^4: mean norm 0.5789 (l counted from the root), 0.6559 (l counted from the leaves)
+        L=12, n=4^4: mean norm 0.5671 (l counted from the root), 0.7818 (l counted from the leaves)
+        L=16, n=4^4: mean norm 0.5672 (l counted from the root), 0.8580 (l counted from the leaves)
+        L=20, n=4^4: mean norm 0.5654 (l counted from the root), 0.8946 (l counted from the leaves)
+  ok    the two readings give different norms; only the first one has small averages for L -> infinity
+ALL CHECKS PASSED
+done

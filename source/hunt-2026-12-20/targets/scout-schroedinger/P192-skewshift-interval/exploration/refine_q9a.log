@@ -1,0 +1,37 @@
+start gap (np.float64(-0.4177363974615669), np.float64(-2.5552455283178337), np.float64(-2.9729819257794006))
+trial 0 gap -0.01922 edges [-2.5562 -2.5755] norm 3.634 t 4 c [0.0, -3.034, -0.264, 1.442, 0.756, -0.918, -0.544, 0.216, 0.247, -0.004, -0.164, 0.047, 0.1]
+trial 1 gap -0.01318 edges [-2.0995 -2.1126] norm 2.433 t 8 c [0.0, -2.095, -0.17, 0.884, 0.455, -0.567, -0.273, 0.143, 0.215, -0.142, -0.125, 0.114, 0.068]
+trial 13 gap -0.01279 edges [-2.1031 -2.1159] norm 2.442 t 59 c [-0.0, -2.101, -0.176, 0.885, 0.459, -0.565, -0.28, 0.142, 0.221, -0.142, -0.131, 0.114, 0.071]
+Traceback (most recent call last):
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P192-skewshift-interval/refine.py", line 20, in <module>
+    r=minimize(pr.obj,c,args=(beta,),jac=True,method='L-BFGS-B',options=dict(maxiter=60));c=r.x
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 784, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_lbfgsb_py.py", line 420, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+           ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 412, in fun_and_grad
+    self._update_fun()
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/_lib/_util.py", line 544, in __call__
+    fx = self.f(np.copy(x), *self.args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 80, in __call__
+    self._compute_if_needed(x, *args)
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 74, in _compute_if_needed
+    fg = self.fun(x, *args)
+         ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P192-skewshift-interval/opt_gap.py", line 53, in obj
+    o=s.edges(c)
+      ^^^^^^^^^^
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P192-skewshift-interval/opt_gap.py", line 46, in edges
+    w,U=np.linalg.eigh(H)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 1654, in eigh
+    w, vt = gufunc(a, signature=signature)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

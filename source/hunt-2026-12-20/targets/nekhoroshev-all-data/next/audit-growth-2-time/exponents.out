@@ -1,0 +1,29 @@
+sigma, A: N, log10 R, log10 J, log10 M_*, log10 T (first term, second term), all checks
+sigma=3.5  A=1e0   N=3.0 R~1e25.4 J~1e53.5 M*~1e4466.3 T~max(1e62365, 1e21358) all true
+sigma=3.5  A=1e1   N=5.0 R~1e26.8 J~1e56.6 M*~1e4717.5 T~max(1e65873, 1e22566) all true slope 3507.56
+sigma=3.5  A=1e3   N=18.0 R~1e30.4 J~1e64.4 M*~1e5347.7 T~max(1e74671, 1e25594) all true slope 4399.22
+sigma=3.5  A=1e10  N=1755.0 R~1e43.3 J~1e92.3 M*~1e7601.1 T~max(1e106136, 1e36426) all true slope 4495.03
+sigma=3.5  A=1e40  N=6.5405e+11 R~1e99.0 J~1e212.3 M*~1e17312.5 T~max(1e241735, 1e83106) all true slope 4519.95
+sigma=3.5  A=1e160 N=1.2628e+46 R~1e321.9 J~1e692.3 M*~1e56158.2 T~max(1e784135, 1e269826) all true slope 4520.00
+   b = 648 sigma/(sigma-3) = 4536.0;  log10 of T A^-b for A=1: 62365
+sigma=4    A=1e0   N=3.0 R~1e13.6 J~1e30.1 M*~1e2565.8 T~max(1e40961, 1e12231) all true
+sigma=4    A=1e1   N=5.0 R~1e14.4 J~1e31.8 M*~1e2709.3 T~max(1e43250, 1e12921) all true slope 2289.89
+sigma=4    A=1e3   N=14.0 R~1e16.0 J~1e35.4 M*~1e2998.5 T~max(1e47867, 1e14313) all true slope 2308.46
+sigma=4    A=1e10  N=753.0 R~1e22.0 J~1e49.3 M*~1e4118.2 T~max(1e65741, 1e19698) all true slope 2553.37
+sigma=4    A=1e40  N=2.3784e+10 R~1e48.3 J~1e109.2 M*~1e8970.4 T~max(1e143196, 1e43037) all true slope 2581.82
+sigma=4    A=1e160 N=2.3784e+40 R~1e153.3 J~1e349.2 M*~1e28380.4 T~max(1e453036, 1e136397) all true slope 2582.00
+   b = 648 sigma/(sigma-3) = 2592.0;  log10 of T A^-b for A=1: 40961
+sigma=6    A=1e0   N=3.0 R~1e5.8 J~1e14.4 M*~1e1298.8 T~max(1e31128, 1e6149) all true
+sigma=6    A=1e1   N=4.0 R~1e6.0 J~1e14.9 M*~1e1339.1 T~max(1e32094, 1e6343) all true slope 966.38
+sigma=6    A=1e3   N=8.0 R~1e6.4 J~1e16.1 M*~1e1436.3 T~max(1e34423, 1e6812) all true slope 1164.50
+sigma=6    A=1e10  N=105.0 R~1e8.1 J~1e20.6 M*~1e1797.4 T~max(1e43077, 1e8551) all true slope 1236.17
+sigma=6    A=1e40  N=1.042e+7 R~1e15.6 J~1e40.6 M*~1e3411.4 T~max(1e81751, 1e16326) all true slope 1289.14
+sigma=6    A=1e160 N=1.042e+27 R~1e45.6 J~1e120.6 M*~1e9871.4 T~max(1e236551, 1e47446) all true slope 1290.00
+   b = 648 sigma/(sigma-3) = 1296.0;  log10 of T A^-b for A=1: 31128
+sigma=20   A=1e0   N=3.0 R~1e2.6 J~1e8.0 M*~1e777.1 T~max(1e62163, 1e3661) all true
+sigma=20   A=1e1   N=3.0 R~1e2.6 J~1e8.0 M*~1e777.1 T~max(1e62163, 1e3661) all true slope 0.00
+sigma=20   A=1e3   N=3.0 R~1e2.6 J~1e8.0 M*~1e777.1 T~max(1e62163, 1e3661) all true slope 0.00
+sigma=20   A=1e10  N=7.0 R~1e2.8 J~1e8.8 M*~1e846.8 T~max(1e67737, 1e3997) all true slope 796.29
+sigma=20   A=1e40  N=208.0 R~1e3.8 J~1e12.3 M*~1e1126.1 T~max(1e90064, 1e5345) all true slope 744.25
+sigma=20   A=1e160 N=2.0705e+8 R~1e7.9 J~1e26.4 M*~1e2263.2 T~max(1e180994, 1e10835) all true slope 757.75
+   b = 648 sigma/(sigma-3) = 762.35294;  log10 of T A^-b for A=1: 62163

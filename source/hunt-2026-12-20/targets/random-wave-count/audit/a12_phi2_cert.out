@@ -1,0 +1,12 @@
+relative error of atan2 on 3000 random arguments: 1.1e-16 (margin used: 1e-13)
+nodes [48, 48, 32, 96], boxes [24, 24, 16, 48], phi = 0:  trapezoidal 0.2248732, midpoint 0.2251821, second derivatives (/12) ['0.000336', '0.000213', '0.000103', '0.000000']
+   bound for N/n in [0.2248556, 0.2255261],   c_LS <= 0.0179468     [2 + 1 + 6 s]
+relative error of atan2 on 3000 random arguments: 1.1e-16 (margin used: 1e-13)
+nodes [48, 48, 32, 96], boxes [24, 24, 16, 48], phi = phi_2:  trapezoidal 0.1733555, midpoint 0.1735696, second derivatives (/12) ['0.001934', '0.001581', '0.002970', '0.001193']
+   bound for N/n in [0.1697307, 0.1810332],   c_LS <= 0.01440617     [3 + 2 + 16 s]
+relative error of atan2 on 3000 random arguments: 1.1e-16 (margin used: 1e-13)
+nodes [96, 96, 64, 192], boxes [48, 48, 32, 96], phi = phi_2:  trapezoidal 0.1734625, midpoint 0.1735148, second derivatives (/12) ['0.000205', '0.000153', '0.000272', '0.000115']
+   bound for N/n in [0.1731423, 0.1742075],   c_LS <= 0.01386299     [30 + 27 + 236 s]
+relative error of atan2 on 3000 random arguments: 1.1e-16 (margin used: 1e-13)
+nodes [128, 128, 96, 256], boxes [64, 64, 48, 128], phi = phi_2:  trapezoidal 0.1734778, midpoint 0.1735071, second derivatives (/12) ['0.000089', '0.000064', '0.000087', '0.000049']
+   bound for N/n in [0.173363, 0.173766],   c_LS <= 0.01382786     [99 + 93 + 816 s]

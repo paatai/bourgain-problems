@@ -1,0 +1,15 @@
+1. (2.3) for q<=40, all p, r, j: 394857 cases, largest error 4.3e-14
+2. best height in [1/4,1/2]:  s, tau, min|f_1|, -log(min)/(s log s), zeros of f_1 in 1/4<Im z<1/2
+   s=  2.0 tau=0.250 min|f_1|=2.223e-01  1.085   zeros 1
+   s=  4.0 tau=0.366 min|f_1|=1.254e+00  -0.041   zeros 0
+   s=  8.0 tau=0.500 min|f_1|=8.474e-01  0.010   zeros 0
+   s= 16.0 tau=0.392 min|f_1|=6.723e-01  0.009   zeros 2
+   s= 32.0 tau=0.396 min|f_1|=1.331e+00  -0.003   zeros 2
+3. exact cells (q=3, p=1), 60 consecutive cells at the best height, start (1,0):
+   A=6.0 s=3.054 tau=0.284: smallest cone ratio 0.368 (needed 0.1), ||T v||/(|a|^2 |l_+ v| |f_1|) between 1.4658 and 2.2203 (theory: ||e|| between 1 and 2, up to small errors)
+   A=9.0 s=4.581 tau=0.252: smallest cone ratio 0.395 (needed 0.1), ||T v||/(|a|^2 |l_+ v| |f_1|) between 1.5747 and 1.6761 (theory: ||e|| between 1 and 2, up to small errors)
+   A=12.0 s=6.108 tau=0.250: smallest cone ratio 0.405 (needed 0.1), ||T v||/(|a|^2 |l_+ v| |f_1|) between 1.5288 and 1.7147 (theory: ||e|| between 1 and 2, up to small errors)
+
+real	0m12.537s
+user	0m12.103s
+sys	0m0.422s

@@ -1,0 +1,7 @@
+1500 random trees, L <= 11, all inequalities hold (floating point)
+optimality of Q, max relative error            : 3.0e-15
+Lemma 5, max (V(h)-E_Q h)/(beta_m V(theta))     : 0.073 (must be <= 1)
+small members, max V(theta 1_I)/(2 beta_m V)    : 0.003 (must be <= 1); small 5, big 91934
+(5.6), max ||K u||/||u||                        : 1.088 (must be <= 2)
+(5.8), max |E_Q[theta f 1_I]|/mu(I)             : 3.2e-16 (must be 0)
+step (b), max gain/(2^(j+1) d_j beta_m V(theta)): 0.028 (must be <= 1)

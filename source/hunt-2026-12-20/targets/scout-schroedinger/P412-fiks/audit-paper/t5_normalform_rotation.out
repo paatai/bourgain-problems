@@ -1,0 +1,15 @@
+(3.12), eps=c3*zeta1 with c3=.2:  sup|A^_zeta - R_theta(zeta)| / (zeta1+eps*zeta1^-.5) must stay bounded
+ zeta1=0.100000 s=1.27e-03: ratios 3.21, 2.25, 2.21; max|det-1|=2e-15; rho(zeta1), rho(zeta1/4)=0.12107,0.06004; theta=0.11842,0.05921; |rho-theta|/zeta1^.5=0.0084; |rho(I1)|/zeta1^.5=0.1930
+ zeta1=0.050000 s=6.37e-04: ratios 2.81, 2.23, 2.47; max|det-1|=2e-15; rho(zeta1), rho(zeta1/4)=0.08498,0.04215; theta=0.08373,0.04187; |rho-theta|/zeta1^.5=0.0056; |rho(I1)|/zeta1^.5=0.1916
+ zeta1=0.025000 s=3.18e-04: ratios 2.51, 2.28, 2.78; max|det-1|=1e-15; rho(zeta1), rho(zeta1/4)=0.05963,0.02970; theta=0.05921,0.02960; |rho-theta|/zeta1^.5=0.0027; |rho(I1)|/zeta1^.5=0.1893
+ zeta1=0.012500 s=1.59e-04: ratios 2.30, 2.39, 3.10; max|det-1|=2e-15; rho(zeta1), rho(zeta1/4)=0.04201,0.02097; theta=0.04187,0.02093; |rho-theta|/zeta1^.5=0.0013; |rho(I1)|/zeta1^.5=0.1883
+ zeta1=0.006250 s=7.96e-05: ratios 2.18, 2.53, 3.42; max|det-1|=1e-15; rho(zeta1), rho(zeta1/4)=0.02966,0.01481; theta=0.02960,0.01480; |rho-theta|/zeta1^.5=0.0007; |rho(I1)|/zeta1^.5=0.1877
+ zeta1=0.003125 s=3.98e-05: ratios 2.13, 2.68, 3.70; max|det-1|=1e-15; rho(zeta1), rho(zeta1/4)=0.02095,0.01047; theta=0.02093,0.01047; |rho-theta|/zeta1^.5=0.0003; |rho(I1)|/zeta1^.5=0.1875
+(d) 2*rho(zeta) against the eigenvalue count of the original operator in a strip of 6000 sites (error about 1/6000=1.7e-4)
+ s=0.0 zeta=0.05: 2 rho=0.16979   count=0.16983   difference -4.2e-05
+ s=0.0 zeta=0.2: 2 rho=0.35460   count=0.35467   difference -6.7e-05
+ s=0.0005 zeta=0.02: 2 rho=0.10663   count=0.10667   difference -3.9e-05
+ s=0.002 zeta=0.05: 2 rho=0.17146   count=0.17150   difference -3.6e-05
+ s=0.002 zeta=0.2: 2 rho=0.36041   count=0.36050   difference -9.3e-05
+ s=0.005 zeta=0.1: 2 rho=0.25395   count=0.25400   difference -5.1e-05
+ s=0.005 zeta=0.3: 2 rho=0.44255   count=0.44250   difference +4.6e-05

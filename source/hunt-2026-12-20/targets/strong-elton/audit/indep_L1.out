@@ -1,0 +1,29 @@
+[1] Lemmas A+B: 2880 random integer systems, exact certificate alpha_lo >= gamma_hi^2 missing in 0; max gamma_hi^2/alpha_lo = 1.000000
+    key estimate of Section 5, exact: 14400 instances, violations 0
+    hill climbing (40 runs): largest gamma_hi^2/alpha_lo = 0.917197 at X = [[10, 0, 0], [0, -7, 0], [-1, 0, -12], [-1, 0, 1]]
+[2] explicit examples
+  K_3 = C_3                    n= 3  gamma=1/2      (LP 0.500000)  alpha=1/2    (LP 0.500000)  alpha>=gamma^2: True  min #classes that are gamma^2/4-good: 2  bound ceil(8/gamma^2)=32
+  K_4                          n= 6  gamma=1/2      (LP 0.500000)  alpha=1/3    (LP 0.333333)  alpha>=gamma^2: True  min #classes that are gamma^2/4-good: 2  bound ceil(8/gamma^2)=32
+  C_5                          n= 5  gamma=1/2      (LP 0.500000)  alpha=1/2    (LP 0.500000)  alpha>=gamma^2: True  min #classes that are gamma^2/4-good: 2  bound ceil(8/gamma^2)=32
+  4 copies of one vector       n= 4  gamma=3/8      (LP 0.375000)  alpha=1/4    (LP 0.250000)  alpha>=gamma^2: True  min #classes that are gamma^2/4-good: 4  bound ceil(8/gamma^2)=57
+  sunflower (e_0+e_i)/2, i<=5  n= 5  gamma=11/16    (LP 0.687500)  alpha=3/5    (LP 0.600000)  alpha>=gamma^2: True  min #classes that are gamma^2/4-good: 1  bound ceil(8/gamma^2)=17
+  Fano lines, 1_L/3            n= 7  gamma=1/2      (LP 0.500000)  alpha=1/3    (LP 0.333333)  alpha>=gamma^2: True  min #classes that are gamma^2/4-good: 1  bound ceil(8/gamma^2)=32
+[3] Lemma C: 1280 random stochastic matrices, exact Perron vector and exact local search: own-class out-weight <= 2/t always; max (load)/(2/t) = 0.8871
+[4] Prop 3: gamma(K_(d+1)) = E|S_d|/d >= 1/sqrt(3d) and >= 1/sqrt(2d) exactly for d < 400: True
+  d=  1: gamma=1.000000, 1/sqrt(3d)=0.577350; K_(d+1) needs   1 parts, parts*gamma^2=1.0000; d copies of one vector need   1 parts, parts*gamma^2=1.0000
+  d=  2: gamma=0.500000, 1/sqrt(3d)=0.408248; K_(d+1) needs   2 parts, parts*gamma^2=0.5000; d copies of one vector need   2 parts, parts*gamma^2=0.5000
+  d=  3: gamma=0.500000, 1/sqrt(3d)=0.333333; K_(d+1) needs   2 parts, parts*gamma^2=0.5000; d copies of one vector need   3 parts, parts*gamma^2=0.7500
+  d=  4: gamma=0.375000, 1/sqrt(3d)=0.288675; K_(d+1) needs   3 parts, parts*gamma^2=0.4219; d copies of one vector need   4 parts, parts*gamma^2=0.5625
+  d=  5: gamma=0.375000, 1/sqrt(3d)=0.258199; K_(d+1) needs   3 parts, parts*gamma^2=0.4219; d copies of one vector need   5 parts, parts*gamma^2=0.7031
+  d=  9: gamma=0.273438, 1/sqrt(3d)=0.192450; K_(d+1) needs   5 parts, parts*gamma^2=0.3738; d copies of one vector need   9 parts, parts*gamma^2=0.6729
+  d= 25: gamma=0.161180, 1/sqrt(3d)=0.115470; K_(d+1) needs  13 parts, parts*gamma^2=0.3377; d copies of one vector need  25 parts, parts*gamma^2=0.6495
+  d= 99: gamma=0.080393, 1/sqrt(3d)=0.058026; K_(d+1) needs  50 parts, parts*gamma^2=0.3232; d copies of one vector need  99 parts, parts*gamma^2=0.6398
+  d=399: gamma=0.039969, 1/sqrt(3d)=0.028904; K_(d+1) needs 200 parts, parts*gamma^2=0.3195; d copies of one vector need 399 parts, parts*gamma^2=0.6374
+  K_3: LP 0.500000000, exact upper bound 1/2, E|S_2|/2 = 1/2
+  K_4: LP 0.500000000, exact upper bound 1/2, E|S_3|/3 = 1/2
+  K_5: LP 0.375000000, exact upper bound 3/8, E|S_4|/4 = 3/8
+[5] Prop 4: E|sum eps c| <= max(p,q), 4000 random integer vectors, exact: violations 0; complex version 2E|sum eps c| <= |sum c| + sum|c|: largest (lhs - rhs) = 1.33e-15
+
+real	0m10.470s
+user	0m54.183s
+sys	0m1.339s

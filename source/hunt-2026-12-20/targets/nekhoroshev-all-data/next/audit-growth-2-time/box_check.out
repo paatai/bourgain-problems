@@ -1,0 +1,40 @@
+Part 1. The real box: L = 10^66 J^38 (R^2+J).  (1.10), H <= L^3, F <= H^2, the counting inequalities.
+J=    1 R=3: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 2.350 (3 allowed); max F/H^2 = 0.618; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+J=    2 R=3: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 2.130 (3 allowed); max F/H^2 = 0.614; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+J=    4 R=3: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 2.018 (3 allowed); max F/H^2 = 0.600; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+J=   10 R=3: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 1.990 (3 allowed); max F/H^2 = 0.568; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+J=   50 R=4: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 1.985 (3 allowed); max F/H^2 = 0.506; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+J=  400 R=3: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 1.993 (3 allowed); max F/H^2 = 0.531; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+J= 2000 R=5: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 1.998 (3 allowed); max F/H^2 = 0.545; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+J= 5940 R=3: (1.10) True; largest |alpha|,|beta|,|g| in units sqrt(Theta)M*/R: 1.999 (3 allowed); max F/H^2 = 0.550; |B1| <= box/4: True; |B2| <= box/2: True; H <= L^3: True; M* formula: True
+Part 2. (C1), (C2), (C3) at random points of the real box (complete enumeration).
+J=1 R=3 signed: 20 points, digits of M*: 137, violations (C1),(C2),(C3): [(0, 0, 0)]; 0 s
+J=2 R=3 signed: 10 points, digits of M*: 161, violations (C1),(C2),(C3): [(0, 0, 0)]; 1 s
+J=3 R=3 signed: 3 points, digits of M*: 175, violations (C1),(C2),(C3): [(0, 0, 0)]; 1 s
+J=4 R=3 unsigned: 4 points, digits of M*: 185, violations (C1),(C2),(C3): [(0, 0, 0)]; 0 s
+J=5 R=4 unsigned: 2 points, digits of M*: 193, violations (C1),(C2),(C3): [(0, 0, 0)]; 0 s
+Part 3. Rate of failures in small boxes of the same shape (R=3).  "bad" = point with a violation.
+J=1 signed   L=     2: of 400 points: (C1) fails 99, (C2) fails 110, (C3) fails 250, values not different 0
+J=1 signed   L=     5: of 400 points: (C1) fails 31, (C2) fails 21, (C3) fails 124, values not different 0
+J=1 signed   L=    10: of 400 points: (C1) fails 14, (C2) fails 4, (C3) fails 49, values not different 0
+J=1 signed   L=    30: of 400 points: (C1) fails 7, (C2) fails 0, (C3) fails 17, values not different 0
+J=1 signed   L=   100: of 400 points: (C1) fails 1, (C2) fails 0, (C3) fails 3, values not different 0
+J=1 signed   L=   300: of 400 points: (C1) fails 1, (C2) fails 0, (C3) fails 4, values not different 0
+J=1 signed   L=  1000: of 400 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0
+J=1 signed   L= 10000: of 400 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0
+J=2 unsigned L=     2: of 300 points: (C1) fails 71, (C2) fails 0, (C3) fails 257, values not different 0
+J=2 unsigned L=     5: of 300 points: (C1) fails 20, (C2) fails 0, (C3) fails 108, values not different 0
+J=2 unsigned L=    10: of 300 points: (C1) fails 8, (C2) fails 0, (C3) fails 52, values not different 0
+J=2 unsigned L=    30: of 300 points: (C1) fails 3, (C2) fails 0, (C3) fails 31, values not different 0
+J=2 unsigned L=   100: of 300 points: (C1) fails 0, (C2) fails 0, (C3) fails 7, values not different 0
+J=2 unsigned L=   300: of 300 points: (C1) fails 1, (C2) fails 0, (C3) fails 2, values not different 0
+J=2 unsigned L=  1000: of 300 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0
+J=2 unsigned L= 10000: of 300 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0
+J=2 signed   L=     2: of 60 points: (C1) fails 18, (C2) fails 22, (C3) fails 59, values not different 0
+J=2 signed   L=     5: of 60 points: (C1) fails 4, (C2) fails 1, (C3) fails 34, values not different 0
+J=2 signed   L=    10: of 60 points: (C1) fails 1, (C2) fails 1, (C3) fails 23, values not different 0
+J=2 signed   L=    30: of 60 points: (C1) fails 3, (C2) fails 0, (C3) fails 8, values not different 0
+J=2 signed   L=   100: of 60 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0
+J=2 signed   L=   300: of 60 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0
+J=2 signed   L=  1000: of 60 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0
+J=2 signed   L= 10000: of 60 points: (C1) fails 0, (C2) fails 0, (C3) fails 0, values not different 0

@@ -1,0 +1,13 @@
+# pure power |u|^6 u, one link; expected err/rho = O(rho^6)
+q=3 mu=1.0 mu2=0.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.35: T=21.76, sup_t err/rho = 6.236e-02, sup | |U_m|/rho-|a_m| | = 1.13e-03; |z_J/eta|^2 max: PDE 0.9998 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.241 (20.241); mass drift -7.66e-12
+q=3 mu=1.0 mu2=0.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.3: T=54.87, sup_t err/rho = 2.425e-02, sup | |U_m|/rho-|a_m| | = 4.49e-04; |z_J/eta|^2 max: PDE 0.9998 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.241 (20.241); mass drift -3.76e-13
+q=3 mu=1.0 mu2=0.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.25: T=163.8, sup_t err/rho = 8.136e-03, sup | |U_m|/rho-|a_m| | = 1.50e-04; |z_J/eta|^2 max: PDE 0.9998 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.241 (20.241); mass drift -8.74e-12
+q=3 mu=1.0 mu2=0.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.2: T=625, sup_t err/rho = 2.148e-03, sup | |U_m|/rho-|a_m| | = 3.94e-05; |z_J/eta|^2 max: PDE 0.9998 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.241 (20.241); mass drift -1.05e-10
+  orders: [6.13, 5.99, 5.97]
+# focusing sign
+q=3 mu=-1.0 mu2=0.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.25: T=163.8, sup_t err/rho = 8.135e-03, sup | |U_m|/rho-|a_m| | = 1.51e-04; |z_J/eta|^2 max: PDE 0.9998 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.241 (20.241); mass drift -8.65e-12
+# with a term |u|^8 u; expected err/rho = O(rho^2)
+q=3 mu=1.0 mu2=1.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.3: T=54.87, sup_t err/rho = 6.218e+00, sup | |U_m|/rho-|a_m| | = 9.82e-02; |z_J/eta|^2 max: PDE 0.9999 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.242 (20.241); mass drift -1.73e-13
+q=3 mu=1.0 mu2=1.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.25: T=163.8, sup_t err/rho = 6.250e+00, sup | |U_m|/rho-|a_m| | = 9.69e-02; |z_J/eta|^2 max: PDE 0.9998 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.241 (20.241); mass drift -8.55e-12
+q=3 mu=1.0 mu2=1.0 k=1 modes [25, 34, -15, 18, -3] eta=0.1 rho=0.2: T=625, sup_t err/rho = 5.936e+00, sup | |U_m|/rho-|a_m| | = 9.89e-02; |z_J/eta|^2 max: PDE 0.9999 resonant 0.9998; growth of H^s s=6: 3.654 (3.654), s=10: 20.242 (20.241); mass drift -1.04e-10
+  orders: [-0.03, 0.23]
