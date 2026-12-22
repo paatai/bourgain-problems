@@ -4004,15 +4004,19 @@ problems:
   paper: Bourgain–Bourgain-Chang, arXiv:1312.6164 (2013)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): for the model V(j) =
-    lambda f(K^j x) with any integer K >= 2 and any non-constant real trigonometric polynomial f the
-    Lyapunov exponent is positive at every real energy for every lambda != 0, uniformly in E and in
-    abs(lambda) >= lambda_1 > 0 (no explicit constant); this covers the cosine over the doubling map
-    at every coupling. For general real-analytic f the statement is false (Bjerklov), and for
-    hyperbolic toral automorphisms it is false already for trigonometric polynomials (explicit example
-    over every such map). Earlier: explicit constants for the cosine for abs(lambda) >= 0.1125
-    (computer-assisted), inf_E L >= 0.02066 for abs(lambda) >= 1 and >= 0.00199 for 0.4 <= abs(lambda)
-    <= 1'
+  our_progress: 'verified (passed hostile audit and blind reconstruction; AI-generated proof, not
+    checked by a human): positivity of the Lyapunov exponent at every real energy for non-constant
+    real trigonometric polynomials f, in both models of the source. For V(j) = lambda f(K^j x) with
+    any integer K >= 2 it holds for every lambda != 0, uniformly in E and in abs(lambda) >= lambda_1 >
+    0 (no explicit constant); this covers the cosine over the doubling map at every coupling. For V(j)
+    = lambda f(A^j x) with A in SL_2(Z) hyperbolic it holds for every lambda != 0 except possibly
+    lambda = +-1/abs(c), where c is the coefficient of f at the extreme frequency in the expanding
+    direction, uniformly on closed sets of couplings without 0 and these two values. At these two
+    values a zero occurs for some f over every such A; for given f this can be decided by linear
+    algebra, and for generic coefficients there is none (the last two statements passed the audit
+    only). For general real-analytic f positivity at every energy can fail in both models (Bjerklov).
+    Earlier: explicit constants for the cosine for abs(lambda) >= 0.1125 (computer-assisted), inf_E L
+    >= 0.02066 for abs(lambda) >= 1 and >= 0.00199 for 0.4 <= abs(lambda) <= 1'
   slug: positive-lyapunov-exponents-intermediate-couplin
   pdf: problems/p334-positive-lyapunov-exponents-intermediate-couplin/problem.pdf
   solution: ''

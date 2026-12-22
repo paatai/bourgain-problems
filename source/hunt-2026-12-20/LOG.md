@@ -967,3 +967,9 @@
   fixes, the proof is correct. For q >= 3 growth in norms of small positive order is known (Carles and Gassot 2025;
   Christ, Colliander and Tao 2003) and has to be credited. The paper will have one theorem for all q if the blind
   reconstruction succeeds. The recorded question of P151 is not answered.
+- 2026-12-22 10:25 PT: P334: theorem on hyperbolic toral automorphisms added to the paper (35 pages, combined version,
+  compared by the auditor) and to the sheet. For every non-constant real trigonometric polynomial the exponent is
+  positive at every energy for every non-zero coupling with at most two exceptional values, which are given by one
+  coefficient of the polynomial. Gates: audit and blind reconstruction for Theorems 1, 2 and 3; Corollary 4 and the
+  computation of the exceptional energies passed the audit only. P032: one clause of the abstract corrected as the
+  auditor asked (finite-dimensional complemented subspaces).
