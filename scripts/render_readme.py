@@ -345,6 +345,10 @@ def main() -> None:
             + ". They are Bourgain's 1993 $L^1$ question and its parent rank-one question."
         )
     lines.append("")
+    lines.append("## Lean formalization")
+    lines.append("")
+    lines.append("See [Left to Solve](LEFT_TO_SOLVE.md) for proposed problems and links to existing Lean statements.")
+    lines.append("")
     lines.append("## How to contribute")
     lines.append("")
     lines.append(
