@@ -1325,3 +1325,6 @@
   also corrected a remark). `ATTEMPTS.md`: the list of sources that were not read completely for P181 and P178 is
   corrected by the author of the papers. `scout-schroedinger/FINAL-REPORT.md`, idea 2: "on a part of the spectrum",
   not "on the spectrum".
+- 2026-12-22 16:26 PT: P192, paper and sheet: the attempt of an independent reconstruction "was stopped by the
+  platform before it gave a result", not "by a platform error". The other papers and sheets already use this wording.
+  No other change.
