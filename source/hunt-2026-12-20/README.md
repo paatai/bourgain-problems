@@ -14,7 +14,7 @@ already resolved.
 - Any new PDF says that the proof was generated using Grok Bot using Grok Build. Earlier item-specific attribution
   exceptions stay unchanged.
 - No chasing of explicit constants and no constant-only improvements.
-- No company email anywhere. Commits: Paata Ivanishvili <ivanishvili.paata@gmail.com>, no Co-authored-by trailers.
+- No email address in any file. Commits: author Paata Ivanishvili, no Co-authored-by trailers.
 - README intro stays "A public collection of open problems found in Bourgain's papers, assembled by Grok Bot".
 - Pull requests #3 and #4 (artnoage) are left as they are.
 - Work goes on a new branch with a pull request; nothing is merged into main.
