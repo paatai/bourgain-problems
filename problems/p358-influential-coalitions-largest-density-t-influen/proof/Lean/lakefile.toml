@@ -1,0 +1,178 @@
+name = "p358"
+version = "1.0.0"
+defaultTargets = ["RateWideTheorem", "VotingChecks"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "RatePacking"
+
+[[lean_lib]]
+name = "RateSingleton"
+
+[[lean_lib]]
+name = "Influence"
+
+[[lean_lib]]
+name = "Disjoint"
+
+[[lean_lib]]
+name = "Quotas"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Prediction"
+
+[[lean_lib]]
+name = "RateReduction"
+
+[[lean_lib]]
+name = "RateGap"
+
+[[lean_lib]]
+name = "RateStability"
+
+[[lean_lib]]
+name = "RateHarper"
+
+[[lean_lib]]
+name = "RateCurve"
+
+[[lean_lib]]
+name = "RateRusso"
+
+[[lean_lib]]
+name = "RateSharp"
+
+[[lean_lib]]
+name = "RateReserve"
+
+[[lean_lib]]
+name = "RateAnalyticLogSobolev"
+
+[[lean_lib]]
+name = "RateBoost"
+
+[[lean_lib]]
+name = "RateAnalyticBounds"
+
+[[lean_lib]]
+name = "RateSparseEntropy"
+
+[[lean_lib]]
+name = "RateSparseScales"
+
+[[lean_lib]]
+name = "RateSparseDyadic"
+
+[[lean_lib]]
+name = "RateSparseHidden"
+
+[[lean_lib]]
+name = "RateSparseMasks"
+
+[[lean_lib]]
+name = "RateSparseGain"
+
+[[lean_lib]]
+name = "RateSparseJoint"
+
+[[lean_lib]]
+name = "RateSparseSign"
+
+[[lean_lib]]
+name = "RateSparseTestDefs"
+
+[[lean_lib]]
+name = "RateSparseTest"
+
+[[lean_lib]]
+name = "RateSparseBiasCore"
+
+[[lean_lib]]
+name = "RateSparseTruncDefs"
+
+[[lean_lib]]
+name = "RateSparseBiasMask"
+
+[[lean_lib]]
+name = "RateSparseBiasProjection"
+
+[[lean_lib]]
+name = "RateSparseBias"
+
+[[lean_lib]]
+name = "RateSparseLimitParams"
+
+[[lean_lib]]
+name = "RateErasureBit"
+
+[[lean_lib]]
+name = "RateSparseErasure"
+
+[[lean_lib]]
+name = "RateSparseCore"
+
+[[lean_lib]]
+name = "RateSparsePool"
+
+[[lean_lib]]
+name = "RateSparseCells"
+
+[[lean_lib]]
+name = "RateSparseLimit"
+
+[[lean_lib]]
+name = "RateSparseTrunc"
+
+[[lean_lib]]
+name = "RateSparseRareCore"
+
+[[lean_lib]]
+name = "RateSparseRare"
+
+[[lean_lib]]
+name = "RateSparseMean"
+
+[[lean_lib]]
+name = "RateSparseOffer"
+
+[[lean_lib]]
+name = "RateSparseConclusion"
+
+[[lean_lib]]
+name = "RateSparseGeneral"
+
+[[lean_lib]]
+name = "P358"
+
+[[lean_lib]]
+name = "RateWideParams"
+
+[[lean_lib]]
+name = "RateWideGain"
+
+[[lean_lib]]
+name = "RateWideBudget"
+
+[[lean_lib]]
+name = "RateWideProject"
+
+[[lean_lib]]
+name = "RateWideLocal"
+
+[[lean_lib]]
+name = "RateWideTheorem"
+
+[[lean_lib]]
+name = "VotingChecks"

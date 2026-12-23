@@ -1,0 +1,592 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Small coalitions and projections of subsets of the Boolean cube}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KL}[2]{D_{\rm KL}(#1\Vert #2)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\textheight}{562pt}
+\setlength{\topmargin}{\dimexpr(\paperheight-\textheight)/2-1in-\headheight-\headsep\relax}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\title{Small coalitions and projections of subsets of the Boolean cube}
+\begin{document}
+\begin{abstract}
+Let $A$ be a subset of the Boolean cube of measure at least $n^{-C}$,
+$C$ an arbitrary constant. It is shown that on deleting $o(n)$
+coordinates, the projection of $A$ has measure $1-o(1)$. This answers
+a question of Bourgain, Kahn and Kalai. A more precise result is given
+for sets of smaller measure.
+\end{abstract}
+\maketitle
+\ifdefined\externalfolios
+  \pagestyle{empty}\thispagestyle{empty}
+\else
+  \pagestyle{plain}\thispagestyle{plain}
+\fi
+
+\section{Introduction}
+
+Denote by $\mu$ the normalized counting measure on
+$\Omega_n=\{-1,1\}^n$. Put $[n]=\{1,\ldots,n\}$ and $f=1_A$,
+$A\subset\Omega_n$. Following
+\cite{BKK}, we let, for $S\subset [n]$,
+\begin{equation}\label{proj}
+ J_S^+(f)=\mu\{x:\, f(y)=1\text{ for some }y,\ y_i=x_i\ (i\notin S)\}.
+\end{equation}
+Thus $J_S^+(f)$ is the measure of the projection of $A$ on $[n]\setminus S$
+and $I_S^+(f)=J_S^+(f)-\mu(A)$ the influence of $S$ towards one
+(cf. \cite{BL}). The set $S$ is fixed, the choice of $y_S$ being
+allowed to depend on $x_{[n]\setminus S}$.
+
+\begin{thm}\label{main}
+Assume $\mu(A)\ge n^{-C}$, $C>0$ fixed. Then there is a set
+$S\subset[n]$, $|S|=o(n)$, such that
+\begin{equation}\label{mainproj}
+                         J_S^+(f)=1-o(1).
+\end{equation}
+\end{thm}
+
+For $\mu(A)>n^{-C}$, it was shown in \cite[Theorem 1.3]{BKK} that
+one may obtain $J_S^+(f)>.9$ with $|S|\le(\frac12-\gamma)n$,
+$\gamma=\gamma(C)>0$.
+The question was raised if, for some $C$, there could be examples
+of small density as above for which no set of $\lfloor n/10\rfloor$
+variables has
+influence bounded away from $0$. Clearly by \eqref{mainproj}, assuming
+$\mu(A)\le\frac12$, the maximum of $I_S^+(f)$ over such sets is at
+least $\frac12-o(1)$. For a related problem on general finite alphabets
+where one may choose the value to be forced, see \cite{CG}.
+
+We prove the following quantitative version.
+\begin{thm}\label{wide}
+Let $0<\alpha,\eps<1$ and
+\begin{equation}\label{deltachoice}
+ 0<\delta<\min\left(1,\frac1{100}\log\frac1{1-\alpha}\right).
+\end{equation}
+If $n$ is sufficiently large and
+\begin{equation}\label{widedens}
+                  \mu(A)\ge e^{-(\log n)^{1+\delta}},
+\end{equation}
+there is a set $S$, $|S|=\lfloor\alpha n\rfloor$, satisfying
+$J_S^+(f)>1-\eps$.
+\end{thm}
+
+All logarithms are natural. To deduce Theorem \ref{main}, minimize
+$\max(|S|/n,1-J_S^+(f))$ and apply Theorem \ref{wide} with $\alpha,\eps$
+arbitrarily small.
+
+In particular, given $0<\alpha,\lambda<\frac12$, the largest
+$t\in(0,\frac12)$ for which $\mu(A)=t$ and
+\[
+               I_S^+(f)<\lambda\qquad (|S|\le\alpha n)
+\]
+is less than $e^{-(\log n)^{1+\delta}}$ for $n$ sufficiently large and
+$\delta$ as in
+\eqref{deltachoice}. Take indeed $\eps=\frac12-\lambda$.
+This relates to Question 2.1 of \cite{BKK}, where the possibility
+$t>n^{-C}$ was left open. There is still a considerable gap with
+the construction in \cite[Theorem 1.2]{BKK}.
+
+Write $p=\mu(A)>0$, $N=\log n$, $D=\log(1/p)$ and
+\begin{equation}\label{B}
+ B=\sum_i\left(\frac{J_{\{i\}}^+(f)}p-1\right)
+   =\frac1{2p}\sum_i I_i(f)
+\end{equation}
+where $I_i(f)$ denotes the probability of changing the value of
+$f$ by changing the $i$-th coordinate. Recall that the argument of
+\cite{KKL} permits, as long as $p\le1-\eps$, to increase $\log p$
+by at least $c\eps N/n$ on projecting out a suitable coordinate
+(see \S\ref{last}). At $p=n^{-C}$ this gives a bound of order $n$
+for the number of coordinates to be deleted.
+
+Observe that even for $D\sim N$ one may have $B=O(N)$, as is seen by
+taking for $A$ a subcube of codimension $\lfloor N/\log 2\rfloor$. In this example,
+however, deleting only two of the coordinates defining the subcube
+increases the measure by a factor $4$. We have the following estimate.
+
+\begin{prop}\label{local}
+Assume, for some fixed $c>0$,
+\begin{equation}\label{Drange}
+                        cN\le D\le N^2
+\end{equation}
+and
+\begin{equation}\label{small}
+          J_T^+(f)\le ep\quad\text{for all } |T|\le\sqrt n .
+\end{equation}
+Then for $n$ sufficiently large
+\begin{equation}\label{bigB}
+                        B\ge\tfrac1{60}D\log N .
+\end{equation}
+\end{prop}
+
+For Theorem \ref{main} any factor tending to infinity in
+\eqref{bigB} would do. We indicate how the factor $\log N$ enters.
+Restrict $x$ to $A$ and prescribe all but a random set of coordinates
+of density $h=2^{-j}$. There are two contributions to the deficiency
+of the entropy of the remaining coordinates. One comes from their
+individual distributions, the other from their dependence. The latter,
+divided by $h$, is summable in $j$ with bound $O(B)$. To deal with the
+first contribution we would like to include the coordinates with
+appreciable bias in a set $T$ as in \eqref{small}. The difficulty is
+that these coordinates depend on the prescribed values.
+
+One uses here two independent restrictions of the \emph{same}
+$x\in A$. This permits us to specify $T$ by a few indices belonging
+both to a list depending on $x$ alone and one depending only on the
+prescribed coordinates and their values. The distinction between
+these two lists is important in the estimate of \S\ref{lists}.
+
+\section{Two estimates on restrictions}\label{est}
+
+Let $\nu=p^{-1}f\mu$. If $M\subset[n]$, denote $x_{M^c}$ by
+$x'$ and let
+\begin{equation}\label{res}
+ R(M)=|M|\log 2-H_\nu(x_M\mid x').
+\end{equation}
+Thus $R(M)$ is the average, for $x\in A$, of the logarithm of the
+reciprocal of the density of $A$ in the subcube obtained by fixing
+$x'$. In particular $R(\emptyset)=0$, $R([n])=D$. Since for $i\in M$
+\begin{equation}\label{incr}
+ R(M)-R(M\setminus\{i\})=\log2-H_\nu(x_i\mid x'),
+\end{equation}
+this difference decreases on enlarging $M$. Write
+\begin{equation}\label{dep}
+ g(M)=R(M)-\sum_{i\in M}[R(M)-R(M\setminus\{i\})].
+\end{equation}
+If $V$ is the distribution of $x_M$ for given $x'$ and $Q$ the product
+of its one-dimensional marginals, it follows from \eqref{incr} that
+\[
+ g(M)=\E_{x'}\KL{V}{Q},\qquad
+ \KL{V}{Q}=\sum_z V(z)\log\frac{V(z)}{Q(z)}
+\]
+where $x'$ has the marginal distribution induced by $\nu$. Throughout,
+a term of weight zero is omitted.
+
+Denote $h_j=2^{-j}$ and $M_j$ a random subset of $[n]$ obtained by
+taking the coordinates independently with probability $h_j$. All
+choices of the sets $M_j$ are independent of $x$. Put
+\begin{equation}\label{U}
+              U_j=2^j\E R(M_j),\qquad \Delta_j=\E g(M_j).
+\end{equation}
+We claim that
+\begin{equation}\label{first}
+ 2^j\Delta_j\le2(U_j-U_{j-1})\quad(j\ge1),\qquad
+ U_0=D,\quad U_j\le(\log2)B .
+\end{equation}
+
+Indeed, fixing $M$, let $T$ range over the subsets of $M$ with
+uniform distribution. By \eqref{incr}
+\[
+ R(M)-R(T)\le\sum_{i\in M}[R(T\cup\{i\})-R(T)] .
+\]
+On averaging, the $i$-th term on the right may be replaced by
+$R(T)-R(T\setminus\{i\})$, as is seen on interchanging the sets
+with and without $i$. Hence
+\[
+                 R(M)+\E_T g(T)\le2\E_T R(T).
+\]
+Taking $M=M_{j-1}$, $T$ has the distribution of $M_j$, giving the
+first inequality in \eqref{first}. Also
+$R(M)\le\sum_{i\in M}R(\{i\})$. Since a one-dimensional section
+through a point of $A$ consists of one or two points, one has
+\[
+ R(\{i\})=(\log2)\,\nu\{x:\,x^{\oplus i}\notin A\}
+          =(\log2)\frac{I_i(f)}{2p}
+\]
+with $x^{\oplus i}$ obtained by changing the sign of $x_i$.
+This proves \eqref{first}.
+
+Next define for all $i$, including $i\notin M$,
+\begin{equation}\label{bias}
+ u_i(M,x)=\E_\nu[x_i\mid x_{[n]\setminus(M\cup\{i\})}],
+ \qquad F_j=\sum_i\E_{M_j,\nu}u_i(M_j,x)^2 .
+\end{equation}
+On empty sections put $u_i=0$. By conditional expectation
+\begin{equation}\label{abs}
+ \sum_i\E_\nu|u_i(M,x)|
+ \le\sum_i\E_\nu|u_i(\emptyset,x)|=B,\qquad 0\le F_j\le B .
+\end{equation}
+
+Fix $j\ge1$, $h=h_j$, $M=M_j$ and write $u_i=u_i(M,x)$,
+$\bar u_i(x)=\E_M u_i(M,x)$. Our second estimate is
+\begin{equation}\label{second}
+ \E_{M,\nu}\sum_{i\in M}(u_i-\bar u_i)^2\le2h(F_j-F_{j-1}).
+\end{equation}
+Take $M'$ an independent copy of $M$ and denote by $u_i',u_i''$
+the quantities \eqref{bias} for $M',M\cup M'$ respectively.
+Since $x$ is the same in both restrictions,
+\begin{align*}
+ \E(u_i-\bar u_i)^2
+ &=\tfrac12\E(u_i-u_i')^2\\
+ &\le2\E(u_i-u_i'')^2=2(\E u_i^2-\E (u_i'')^2).
+\end{align*}
+The last equality follows by conditioning for fixed $M,M'$.
+The set $M\cup M'$ is obtained with probability $2h-h^2\le h_{j-1}$
+per coordinate. Thus $\sum_i\E (u_i'')^2\ge F_{j-1}$, by enlarging
+this set to one of density $h_{j-1}$ using additional independent
+choices, and applying conditional expectation. Finally in \eqref{bias}
+the membership of $i$ in $M$ is immaterial. This gives the factor
+$h$ in \eqref{second} and also, by \eqref{abs},
+\begin{equation}\label{lone}
+                   \E_{M,\nu}\sum_{i\in M}|u_i|\le h B .
+\end{equation}
+
+\section{Proof of Proposition \ref{local}}\label{lists}
+
+Let $0\le h\le1$ and form $M$ by taking the coordinates
+independently with probability $h$. Write $Y=(M,x')$ and
+\[
+ K_h g(Y)=\E_\mu[g\mid Y],\qquad r=\frac h{2-h}.
+\]
+In integrals involving $M$, $\mu$ and $\nu$ are understood to include
+the distribution of $M$. We use the inequality
+\begin{equation}\label{hc}
+ \E_\mu(K_hg)^2\le(\E_\mu|g|^{2-h})^{1+r}.
+\end{equation}
+This is the usual hypercontractive inequality on the cube
+(cf. \cite[Ch.~9]{OD}). Indeed, the l.h.s. is
+$\sum_{E\subset[n]}(1-h)^{|E|}|\widehat g(E)|^2$, since for fixed
+$M$ only the Walsh functions with $E\cap M=\emptyset$ are retained.
+Alternatively, in one dimension we may take $g$ with values $1\pm x$,
+$0\le x\le1$, replacing $g$ by $|g|$ and normalizing. Writing
+$q=2-h$, we have
+\[
+ \left(\tfrac12\big[(1+x)^q+(1-x)^q\big]\right)^{2/q}
+ \ge \left(1+\tfrac12 q(q-1)x^2\right)^{2/q}
+ \ge 1+(1-h)x^2
+\]
+where the first inequality follows by differentiating twice the
+expression inside the parentheses, using convexity of $t^{q-2}$.
+This gives \eqref{hc} for one coordinate. The general estimate follows
+by iteration, interchanging the inner $L^q$ and outer $L^2$ norms by
+Minkowski's inequality, since $q\le2$.
+
+Take now $j\ge1$, $h=2^{-j}$, $M=M_j$ as in \S\ref{est}.
+The point of the next lemma is that the set $T$ in \eqref{small}
+may be chosen after $x,M$ are known, provided it can be specified
+in two ways at small cost.
+
+Let $\cA=\cA(x)$, $\cC=\cC(Y)$ be two sets of indices, with
+$|\cA|,|\cC|\le K$. Fix $k\ge1$ and denote
+\[
+ \cL(E)=\{s\subset E:\ |s|\le k\},\qquad m=(K+1)^k .
+\]
+Thus $|\cL(\cA)|,|\cL(\cC)|\le m$, by listing the elements in order
+and completing to length $k$ with zeros. Here $\subset$ allows
+equality. With each $s\subset[n]$, $|s|\le k$, associate a
+\emph{fixed} set $T_s$ of at most $\sqrt n$ indices. Define
+\begin{equation}\label{gs}
+ \begin{split}
+ g_s(x)&=f(x)\,1_{[s\subset\cA(x)]},\qquad
+ G_s=\E_\mu[g_s\mid Y,x_{T_s}],\\
+ c_s&=\sum_{i\in M\setminus T_s}u_i^2 .
+ \end{split}
+\end{equation}
+We also introduce an extra index $*$, putting
+\begin{equation}\label{extra}
+         a=r(D-1),\qquad G_*=e^{-a},\qquad c_*=a .
+\end{equation}
+
+\begin{lem}\label{choice}
+Assume \eqref{small}. Let $\sigma=\sigma(M,x)$ be any choice of
+an element of $\cL(\cA\cap\cC)\cup\{*\}$. Then
+\begin{equation}\label{price}
+         a\le3\log(m+1)+2\Delta_j+\E_\nu c_\sigma .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Fix $s\ne *$ and prescribe $x_{T_s}$. Applying \eqref{hc} on the
+remaining variables, we get
+\begin{align}
+ \E_\mu G_s^2
+ &\le \E_{x_{T_s}}\big(\E_\mu[g_s\mid x_{T_s}]\big)^{1+r}
+ \notag\\
+ &\le (ep)^r\E_\mu g_s=e^{-a}\E_\mu g_s .                         \label{gs2}
+\end{align}
+Indeed, for each assignment of the variables in $T_s$, the inner
+expectation is at most $J_{T_s}^+(f)$. Note that in defining $G_s$
+we do not condition on $\sigma=s$. Since $f1_{[\sigma=s]}\le g_s$
+and $\E_\mu g_sG_s=\E_\mu G_s^2$, it follows from \eqref{gs2} that
+\[
+ \E_\nu G_\sigma\le e^{-a}+p^{-1}\sum_{s\ne *}\E_\mu G_s^2
+ \le e^{-a}(1+\E_\nu|\cL(\cA)|)\le (m+1)e^{-a}.
+\]
+Consequently
+\begin{equation}\label{lower}
+                  \E_\nu(-\log G_\sigma)\ge a-\log(m+1).
+\end{equation}
+Here $G_\sigma>0$ on $A$, since for $\sigma=s\ne *$ the point
+$x$ itself belongs to the section in \eqref{gs}.
+
+Denote by $P$ the distribution of $(M,x)$ under $\nu$. Retain the
+distribution of $Y$ and replace, conditionally on $Y$, the distribution
+of $x_M$ by the product of its marginals. Denoting the resulting
+measure by $P'$, we have, by \eqref{dep}, \eqref{U},
+\begin{equation}\label{joint}
+                         \KL P{P'}=\Delta_j .
+\end{equation}
+Put $W_*=1$ and for $s\ne *$
+\begin{equation}\label{test}
+ W_s=1_{[s\subset\cC(Y)]}\,g_s(x)\,G_s^{-1/2}\,e^{-c_s/2}
+\end{equation}
+with value $0$ if $G_s=0$. Given $Y,x_{T_s}$, the density of $P'$
+in the remaining variables $z_i$, $i\in M\setminus T_s$, with respect
+to normalized counting measure, equals
+\[
+       \prod_{i\in M\setminus T_s}(1+u_i z_i)
+\]
+and its $L^2$-norm squared is $\prod_{i\in M\setminus T_s}(1+u_i^2)
+\le e^{c_s}$. Thus by Cauchy--Schwarz
+\[
+ \E_{P'}[g_s\mid Y,x_{T_s}]\le G_s^{1/2}e^{c_s/2}.
+\]
+Since $c_s$ depends only on $Y$, substitution in \eqref{test} gives
+\begin{equation}\label{upper}
+ \E_{P'}W_\sigma\le1+\sum_{s\ne *}\E_{P'}W_s
+                \le1+\E_{P'}|\cL(\cC)|\le m+1 .
+\end{equation}
+Since $P\ll P'$ and $2\log W_\sigma=-\log G_\sigma-c_\sigma$ on
+$\supp P$, also for $\sigma=*$, we obtain from \eqref{joint} and
+\eqref{upper}
+\begin{align*}
+ \tfrac12\E_\nu(-\log G_\sigma-c_\sigma)-\Delta_j
+ &=\E_P\log\left(W_\sigma\,\frac{P'}P\right)\\
+ &\le\log\E_{P'}W_\sigma\le\log(m+1).
+\end{align*}
+Together with \eqref{lower} this proves \eqref{price}.
+\end{proof}
+
+It remains to specify $\cA,\cC$, the sets $T_s$ and the choice of
+$\sigma$. For $\eta>0$ let
+\begin{equation}\label{listsdef}
+ \cA=\{i:\,|\bar u_i(x)|\ge\eta/2\},\qquad
+ \cC=\{i\in M:\,|u_i(M,x)|\ge\eta\}.
+\end{equation}
+Replace either set by $\emptyset$ if its cardinality exceeds $K$.
+By \eqref{abs} and \eqref{lone} this occurs on a set of $\nu$-measure
+at most
+\begin{equation}\label{cut}
+                    \frac{(2+h)B}{\eta K}\le\frac{3B}{\eta K}.
+\end{equation}
+
+Let $0<\tau<1$, $K/\tau\le\sqrt n$ and set
+\begin{equation}\label{assoc}
+ \pi_s=\nu\{x:\,s\subset\cA(x)\},\qquad
+ T_s=\{i:\,\pi_{s\cup\{i\}}>\tau\pi_s\}.
+\end{equation}
+Then $|T_s|\le K/\tau$, since
+$\sum_i\pi_{s\cup\{i\}}\le K\pi_s$. For $x\in A$ take
+$s\in\cL(\cA\cap\cC)$ of maximal cardinality subject to
+\begin{equation}\label{anchor}
+                         \pi_s\le\tau^{|s|}.
+\end{equation}
+The empty set is admissible. Since $\pi_s>0$, $s\subset T_s$.
+Hence if $|s|<k$ necessarily
+\begin{equation}\label{coverage}
+                        \cA\cap\cC\subset T_s ,
+\end{equation}
+as otherwise adjoining to $s$ an element of $(\cA\cap\cC)\setminus
+T_s$ would preserve \eqref{anchor}.
+
+Estimate the measure of the set where $\cA,\cC$ contain a common
+$s$, $|s|\le k$, $\pi_s\le\tau^k$. Denote by $\sum'$ the summation over
+these last two conditions and put $d_s(Y)=1_{[s\subset\cC(Y)]}$.
+By Cauchy--Schwarz and \eqref{hc} this measure is at most
+\begin{align}
+ p^{-1}\sum_s'\E_\mu[(K_hg_s)d_s]
+ &\le p^{-1}\left(\sum_s'(p\pi_s)^{1+r}\right)^{1/2}
+           \left(\sum_s'\E_\mu d_s\right)^{1/2}\notag\\
+ &\le m\left(\tau^{kr}e^D\right)^{1/2}=\zeta ,                   \label{rare}
+\end{align}
+using $\sum'\pi_s\le m$ and $\sum'd_s\le m$. We used here the
+bound on $|\cC|$ also for sections disjoint from $A$.
+
+Except on the sets estimated in \eqref{cut} and \eqref{rare}, take
+$\sigma=s$ as in \eqref{anchor}, with ties settled in some fixed order.
+Then \eqref{coverage} holds. Take $\sigma=*$ on the exceptional sets
+and outside $A$. For $i\in M\setminus T_s$ in the first case, either
+$|u_i|<\eta$ or $|\bar u_i|<\eta/2$ and $|u_i|\ge\eta$, so that
+\[
+ u_i^2\le\eta|u_i|+4(u_i-\bar u_i)^2 .
+\]
+Hence by \eqref{second}, \eqref{lone} and since $D\ge1$ for large $n$,
+\begin{equation}\label{omitted}
+ \E_\nu c_\sigma\le h\eta B+8h(F_j-F_{j-1})
+                     +a\left(\frac{3B}{\eta K}+\zeta\right).
+\end{equation}
+
+Assume $B\le N^3$, as otherwise \eqref{bigB} is immediate. Take
+\begin{equation}\label{scales}
+  1\le j\le J=\left\lfloor\tfrac12\log N\right\rfloor,\quad h=2^{-j}.
+\end{equation}
+On each of these scales put
+\begin{equation}\label{parameters}
+ \eta=\frac c{100N^2},\quad K=\lceil N^6\rceil,\quad
+ \tau=e^{-N/4},\quad k=\left\lceil\frac{16(D+N)}{Nh}\right\rceil .
+\end{equation}
+Certainly $K/\tau\le\sqrt n$ for large $n$. As
+$Nh^2\ge N^{1-\log 2}$, \eqref{Drange} implies uniformly in $j$
+\[
+ \frac{\log(m+1)}{hD}\ll_c\frac{\log N}{Nh^2}=o(1).
+\]
+Also $krN/4\ge2(D+N)$, hence $\zeta\le me^{-D/2-N}=o(1)$.
+Since $3B/(\eta K)\le300/(cN)$ and $\eta B\le D/100$, we get
+\begin{equation}\label{errors}
+  3\log(m+1)+h\eta B+a\left(\frac{3B}{\eta K}+\zeta\right)
+                      \le\tfrac18 hD .
+\end{equation}
+Recalling that $h(D-1)/2\le a\le hD$, substitution of
+\eqref{omitted}, \eqref{errors} in \eqref{price} gives by \eqref{first}
+\[
+ \tfrac12(D-1)\le \tfrac18D+4(U_j-U_{j-1})+8(F_j-F_{j-1}).
+\]
+Summing over \eqref{scales} and using \eqref{abs}, \eqref{first},
+\begin{equation}\label{sum}
+       J\left(\tfrac38D-\tfrac12\right)\le(4\log 2+8)B .
+\end{equation}
+Since $3/(16(4\log 2+8))>1/60$, this proves \eqref{bigB}.
+
+\section{Proof of Theorem \ref{wide}}\label{last}
+
+For $S\subset[n]$, let $f^S(x)=1$ if the condition in \eqref{proj}
+is satisfied, $0$ otherwise. We consider $f^S$ again as a function
+on $\Omega_n$. Thus $\E_\mu f^S=J_S^+(f)$ and
+$(f^S)^T=f^{S\cup T}$. Write $D_S=\log(1/J_S^+(f))$.
+
+Fix $\alpha,\delta,\eps$ as in the statement. In view of
+\eqref{deltachoice}, take
+\begin{equation}\label{left}
+                1-\alpha<\ell<e^{-100\delta}
+\end{equation}
+and $c>0$ sufficiently small depending on $\ell+\alpha-1$ and
+$\eps$. Let
+\[
+                 a_0=\tfrac1{100}cN,\qquad d=\tfrac1{100}\log N
+\]
+and take $S\subsetneq[n]$ minimizing
+\begin{equation}\label{minim}
+                     \frac{a_0+D_S}{(1-|S|/n)^d}.
+\end{equation}
+The comparison with $\emptyset$ will give a bound on $|S|$, while
+comparison with larger sets will permit us to apply Proposition \ref{local}.
+Putting $m_0=n-|S|$, we obtain from \eqref{widedens}, \eqref{minim}
+\[
+ \left(\frac n{m_0}\right)^d\le1+\frac{D}{a_0}
+ \le1+\frac{100}cN^\delta<\ell^{-d}.
+\]
+Here the last inequality follows from \eqref{left}. Hence
+\begin{equation}\label{remain}
+                       |S|\le(1-\ell)n.
+\end{equation}
+
+Next compare in \eqref{minim} $S$ and $S\cup T$. Denoting
+$q=|T\setminus S|$, we have
+\begin{equation}\label{ratio}
+ \log\frac{J_T^+(f^S)}{J_S^+(f)}
+ \le(a_0+D_S)\left[1-\left(1-\frac q{m_0}\right)^d\right]
+ \le\frac{dq}{m_0}(a_0+D_S)
+\end{equation}
+since $d\ge1$. For $q=m_0$ the first inequality is trivial.
+Since $D_S\le D\le N^2$, the r.h.s. of \eqref{ratio} is $o(1)$
+for $q\le\sqrt n$. On the other hand applying \eqref{ratio} to the
+singletons outside $S$, we obtain
+\begin{equation}\label{costB}
+ B(f^S)\le m_0\left[\exp\left(\frac d{m_0}(a_0+D_S)\right)-1\right]
+          \le\tfrac32 d(a_0+D_S).
+\end{equation}
+If $D_S\ge cN$, Proposition \ref{local} applied to $f^S$ would
+give
+\[
+ \tfrac1{60}D_S\log N\le B(f^S)
+ \le\tfrac{3}{200}\left(1+\tfrac1{100}\right)D_S\log N ,
+\]
+a contradiction. We proved therefore
+\begin{equation}\label{subpower}
+                        J_S^+(f)>n^{-c}.
+\end{equation}
+
+For completeness we recall the remaining argument (cf. \cite{KKL}). Let $g$ be
+Boolean of mean $u$, $0<u\le1-\eps$, $I_*=\max_i I_i(g)$. If
+$I_*<1$, one has
+\begin{equation}\label{kkl}
+                 u(1-u)\le\frac{\sum_i I_i(g)}{2\log(1/I_*)}.
+\end{equation}
+Indeed, prescribe the coordinates in random order, assigning them
+independent uniform times in $[0,1]$. Thus, given the time $t$ of
+the $i$-th coordinate, each of the others has already been prescribed
+with probability $t$, independently. The conditional expectations
+of $g$ have orthogonal martingale differences. When the $i$-th
+coordinate is prescribed at time $t$ the increment is, up to sign,
+$\frac12 K_{1-t}(g_+-g_-)$, where $g_\pm$ are the two sections in
+that coordinate. By \eqref{hc} its contribution to the variance
+is at most
+\[
+ \tfrac14\int_0^1 I_i(g)^{2/(1+t)}\,dt
+ \le\tfrac14 I_i(g)\int_0^1 I_*^{(1-t)/2}\,dt
+ \le\frac{I_i(g)}{2\log(1/I_*)}
+\]
+and \eqref{kkl} follows on summation.
+
+For $I_*<n^{-1/2}$, \eqref{kkl} implies
+$I_*/(2u)\ge\eps N/(2n)$, which holds also for $I_*\ge n^{-1/2}$.
+Projecting out a coordinate of maximal influence, $\log u$ increases
+therefore by at least $\eps N/(4n)$, since $I_*/(2u)\le1$.
+Starting with $f^S$, by \eqref{subpower} we need at most
+$1+4cn/\eps$ more coordinates. Taking $4c/\eps<\ell+\alpha-1$,
+\eqref{remain} gives the assertion, on enlarging the set if
+necessary.\hfill$\square$
+
+\medskip
+\noindent{\it Remark.} Theorems \ref{main}, \ref{wide} and
+Proposition \ref{local} have been formalized in Lean 4. In place of
+\eqref{kkl} the formal proof uses monotone compression and a previously
+formalized estimate on the total influence. The two arguments give the
+same conclusion.
+
+\medskip
+\noindent{\it Acknowledgement.} The question was brought to our attention
+by entry P358 of P.~Ivanisvili's collection of problems of J.~Bourgain.
+AI systems were used in finding the argument, formalizing the proofs
+and preparing the manuscript.
+
+\begin{thebibliography}{B-K-K}
+\bibitem[B-L]{BL}
+M.~Ben-Or, N.~Linial, Collective coin flipping, in
+{\it Randomness and Computation}, Adv. Comput. Res. {\bf 5},
+JAI Press, 1989, 91--115.
+
+\bibitem[B-K-K]{BKK}
+J.~Bourgain, J.~Kahn, G.~Kalai,
+\href{https://doi.org/10.4086/toc.2024.v020a004}{Influential coalitions for Boolean functions I: Constructions},
+Theory of Computing {\bf 20} (2024), No.~4, 1--13.
+See also \href{https://arxiv.org/abs/1409.3033}{arXiv:1409.3033}.
+
+\bibitem[C-G]{CG}
+E.~Chattopadhyay, M.~Gurumukhani,
+\href{https://arxiv.org/abs/2609.16401}{A resolution of Friedgut's conjecture on influential coalitions},
+arXiv:2609.16401 (2026).
+
+\bibitem[K-K-L]{KKL}
+J.~Kahn, G.~Kalai, N.~Linial,
+\href{https://doi.org/10.1109/SFCS.1988.21923}{The influence of variables on Boolean functions},
+Proc. 29th IEEE Symp. Foundations of Computer Science, 1988, 68--80.
+
+\bibitem[O]{OD}
+R.~O'Donnell, \href{https://arxiv.org/abs/2105.10386}{Analysis of Boolean Functions},
+Cambridge Univ. Press, 2014, revised online edition, 2021.
+\end{thebibliography}
+\end{document}

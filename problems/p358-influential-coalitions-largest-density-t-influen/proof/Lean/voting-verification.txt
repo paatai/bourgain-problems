@@ -1,0 +1,202 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ae4344c42f42614f1b69973d5aa85232cd5fc4d567bf8479c63a85a30383ddb0 RatePacking.lean
+a408482b5a5c921c595971ff970de5f8340b186d1e06628310fca47ad0522824 RateSingleton.lean
+a8f3cb654fc1fbb4c78410cd2ac6a02ebb29994d2b919ac373ba8fb606647d16 Influence.lean
+4a7345abb5d7bbb1c53f496e187e639ea105488fcd52e2fe8f683a347772de6d Disjoint.lean
+f96d8626066ed5ed658a4c7c52b4766a7b10dd743be9cc06bc5d4ccaa1adc8b7 Quotas.lean
+1b22c47ffdb6bc8b2560b459e07bef3b14c7848b52d0f71b6d555db619729f00 Separation.lean
+8c549f8def0e4e46336298fbf6626803375d6640983682d84008ca2d368a2b9d Prediction.lean
+13af2bc727d77634a398c7f3139225cbc6ba8f8740f48a1efef4365c5c755073 RateReduction.lean
+b8ab73e0cec52d5d1a0744a1e996aaf908d52c5d5c0a0bf04c3f035283da2d91 RateGap.lean
+1706da32bd2967f4b106f2edfeaad08d3a1e5ddcf44ff08164fa211a27e7b3de RateStability.lean
+9498e41fc41c086792ef4d2e33634ae9e11797aa6a06bf68f5250a508c6b2bb8 RateHarper.lean
+c2185f8538e7d4bb563809215191cf1ae7fc1b5a47291cf1f046b493ded732f6 RateCurve.lean
+ff69344a22bd286690c83c33116b90594c4dd69148d29ac717334c9ffd2a46ea RateRusso.lean
+f26a798d716679c3e44270edec18091e64b496bc66284d03adecdd02a72596e1 RateSharp.lean
+00e1d12d459fce35085eeb31db865731318c56eeac522b9e246d13ac4c1cafe4 RateReserve.lean
+1ba8b52c9461ba5397765ab772e5f6b80e51d8f0d9b314753a30b78c5a53718d RateAnalyticLogSobolev.lean
+91a34ca5f12fbb9d2d43d1b8da663ba10dd4a972ef822a94dbb95a7023544d15 RateBoost.lean
+7374a24d14593d317080bef65059a0cbb546ba1f86cfd740e0b9523f1e741a48 RateAnalyticBounds.lean
+5a2b61f2dcabf083f47d20d0cab93abc69c8b907e23750d70f9d1dcfe80be8a9 RateSparseEntropy.lean
+83e96965ec2b78b911a369faf86938c61a70266f6ed5c0b84c936989f8d93156 RateSparseScales.lean
+39b2a08c60e8a5cc9b4c10673bb5c0e228f741642806f33181f2b7a2078f5756 RateSparseDyadic.lean
+f4bd2999c1c6800d311972e44007fd30051e5c4baf16ca11ea9734d76bfc8007 RateSparseHidden.lean
+3b06322672f271caae0cb36e701f739b99930785bfb552dc32219b5373ae55d6 RateSparseMasks.lean
+7e1dc16e23891831a6b600011be9a554ba35d80e11f36d1400709b01279bc757 RateSparseGain.lean
+63486b32d2f10ec7656ce7595a517fb4abfad07d8300def6bd268ccf38053a41 RateSparseJoint.lean
+be2299b1cdcf250dc518d211a357bed573a6b44fb4fce6bfa3c1db977e3442e6 RateSparseSign.lean
+328e54f69046b1013e4359aacfffd8698246134fd067f38996ee44dddc4c0d1b RateSparseTestDefs.lean
+1bec575028ba6cc4fc5c540b536ee73b5bb3f8a03a885dfa7bf9fe39dc728cf6 RateSparseTest.lean
+7f6024dd0e8672cc595d194208aff6fa21974a242139179c7a7c02bd5929ba6b RateSparseBiasCore.lean
+1d9b2e4fa69e935c9c2a1853d71e7e7846d9ecb2f293861ddcaae49371e61cc8 RateSparseTruncDefs.lean
+7986ffd009c3deacfaa0456067a69e2a807f7b9ff66ce7504ac1f78149260bdd RateSparseBiasMask.lean
+171959ccb45d7ff983cb787c45a56c98f337782c205bc31fdfa78035f6ef9549 RateSparseBiasProjection.lean
+8d6f009a6dd11edce22aac5b5c672f33d70163c040d1ad7fb9ad1ade697d1ffb RateSparseBias.lean
+2a925daa4fa0a769c6968c16a5fb63c6000852c13701122445fd34fda8af1406 RateSparseLimitParams.lean
+6279bc6511e009e21a6dd3038310f2f1cc354351180d0bd53c5bbeb95df7854f RateErasureBit.lean
+093775423466a4ae50e069edbd1849affb1b548fb7be742e8b1e38bc82b3351c RateSparseErasure.lean
+0f30ea89c7f8d30b60eba6e071d6552d5449838d59f1674bb02bb67fa0beb0d0 RateSparseCore.lean
+e594eb14d40609d9c78c9d5f0fb5f3fdac32553deb5bec2a232e4d03e5a1421c RateSparsePool.lean
+fc2e9dffbc2d6fbbbe95ec6ef57fc7e660931ee71ad4791ac10f76b27a7fbe7b RateSparseCells.lean
+c790b730e2e8919be40e8960ed88a69cdb01a2ea314ca8d8af81bf268a2dce20 RateSparseLimit.lean
+36f0aae8b0e698d5212ed975c1070d879607c849c5dfda1b60ae57ad86231840 RateSparseTrunc.lean
+91ea4539f33cfb27767a97da4d3e71c133668e67b492ee70fd9779f1bd815dd6 RateSparseRareCore.lean
+2016b071a9aca502669c01513f224d3b7642ee21b9d49cf59405e87c9c6bfca1 RateSparseRare.lean
+caa37b3e7598af5dd9eac0fe0dc425046e996e224ee8894e72520cbb34998aae RateSparseMean.lean
+19c473bbf58fe58843f08b5ea877bc3b0999bd00fe80d7c34619ab4d35cdc05f RateSparseOffer.lean
+c6eb0ffecfdeefe36e6feb104d00f8f6f0a95bca45327a7ff3d501c6eb9ef6a1 RateSparseConclusion.lean
+1de0df7d4b57a74b747c7246e44085f4e1538a83654fc757aac19e600f9ca372 RateSparseGeneral.lean
+251000e137dd8d2e6a21c6f4258fd566940f29d94079e66258c33ec458ad75cf P358.lean
+c7fe7d0188520cf67083cb57ae6f5de39c9306d1ce037686b122d1c2e5fc6240 RateWideParams.lean
+db0b48f4bf4a04863e61fc004edc583b95188d4911a2ca55659e4c947c96f939 RateWideGain.lean
+8ff72fd01cbd8e8f09d5214a69b77d00eb41e94793a524231f4b12538ab4db45 RateWideBudget.lean
+d877ca74349d1869550a264bb3c07fca189b513473bee2cc2787e039cac5f8b7 RateWideProject.lean
+dec7b372fd05f622aa51e5ef1448ad4adebc001af879d487db2629f643006cad RateWideLocal.lean
+83941bf64bf81c7c20fe0a00dfd8833f93cf56920700995f540662880cc566f3 RateWideTheorem.lean
+e0c5322093942f392ace4af1865b565b8c5a706a50d474086dc962d69c34e418 VotingChecks.lean
+Strict compilation passed.
+def OMA.S_bourgain_p358.cubeProb : {n : ℕ} → ((Fin n → Bool) → Prop) → ℝ :=
+fun {n} P => ↑(Finset.filter P Finset.univ).card / 2 ^ n
+def OMA.S_bourgain_p358.expectation : {n : ℕ} → ((Fin n → Bool) → Bool) → ℝ :=
+fun {n} f => OMA.S_bourgain_p358.cubeProb fun x => f x = true
+def OMA.S_bourgain_p358.Iplus : {n : ℕ} → ((Fin n → Bool) → Bool) → Finset (Fin n) → ℝ :=
+fun {n} f S =>
+  (OMA.S_bourgain_p358.cubeProb fun x => ∃ y, f y = true ∧ ∀ i ∉ S, x i = y i) - OMA.S_bourgain_p358.expectation f
+def OMA.S_bourgain_p358.LowDensityNoInfluentialCoalition : Prop :=
+∃ β,
+  0 < β ∧
+    ∃ f N₀,
+      (∀ (n : ℕ),
+          N₀ ≤ n → ↑n ^ (-β) < OMA.S_bourgain_p358.expectation (f n) ∧ OMA.S_bourgain_p358.expectation (f n) ≤ 1 / 2) ∧
+        ∀ (c : ℝ),
+          0 < c →
+            ∃ Nc, ∀ (n : ℕ), Nc ≤ n → ∀ (S : Finset (Fin n)), S.card = n / 10 → OMA.S_bourgain_p358.Iplus (f n) S < c
+def OMA.S_bourgain_p358.NoInfluentialCoalition : {n : ℕ} → ((Fin n → Bool) → Bool) → ℝ → ℝ → Prop :=
+fun {n} f α δ => ∀ (S : Finset (Fin n)), ↑S.card ≤ (1 / 2 - δ) * ↑n → OMA.S_bourgain_p358.Iplus f S < α
+def OMA.S_bourgain_p358.OptimalDensityPolynomialPossibility : Prop :=
+∀ (α δ : ℝ),
+  0 < α →
+    0 < δ →
+      δ < 1 / 2 →
+        ∃ β,
+          0 < β ∧
+            ∃ N₀,
+              ∀ (n : ℕ),
+                N₀ ≤ n →
+                  ∃ f,
+                    ↑n ^ (-β) < OMA.S_bourgain_p358.expectation f ∧
+                      OMA.S_bourgain_p358.expectation f < 1 / 2 ∧ OMA.S_bourgain_p358.NoInfluentialCoalition f α δ
+def P358.force : {n : ℕ} → ((Fin n → Bool) → Bool) → Finset (Fin n) → ℝ :=
+fun {n} f S => OMA.S_bourgain_p358.cubeProb fun x => ∃ y, f y = true ∧ ∀ i ∉ S, x i = y i
+P358.Wide.local_gain (c : ℝ) (hc : 0 < c) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (P : P358.V n → Prop),
+      0 < P358.prob P →
+        c * Real.log ↑n ≤ Real.log (1 / P358.prob P) →
+          Real.log (1 / P358.prob P) ≤ Real.log ↑n ^ 2 →
+            (∀ (T : Finset (Fin n)), ↑T.card ≤ √↑n → P358.prob (P358.Winner P T) / P358.prob P ≤ Real.exp 1) →
+              Real.log (1 / P358.prob P) * Real.log (Real.log ↑n) / 60 ≤ P358.Rate.gainSum P
+P358.Wide.superpolynomial {α δ ε : ℝ} (ha : 0 < α) (ha' : α < 1) (hd : 0 < δ)
+  (hd' : δ < min 1 (Real.log (1 / (1 - α)) / 100)) (he : 0 < ε) (he' : ε < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (f : (Fin n → Bool) → Bool),
+      Real.exp (-Real.log ↑n ^ (1 + δ)) ≤ OMA.S_bourgain_p358.expectation f →
+        ∃ S, S.card = ⌊α * ↑n⌋₊ ∧ 1 - ε < P358.force f S
+P358.Wide.tenth {ε : ℝ} (he : 0 < ε) (he' : ε < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (f : (Fin n → Bool) → Bool),
+      Real.exp (-Real.log ↑n ^ (1 + 1 / 2000)) ≤ OMA.S_bourgain_p358.expectation f →
+        ∃ S, S.card = n / 10 ∧ 1 - ε < P358.force f S
+P358.Wide.density_ceiling {α ρ δ : ℝ} (ha : 0 < α) (ha' : α < 1 / 2) (hr : 0 < ρ) (hr' : ρ < 1 / 2) (hd : 0 < δ)
+  (hd' : δ < min 1 (Real.log (1 / (1 - (1 / 2 - ρ))) / 100)) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (f : (Fin n → Bool) → Bool),
+      OMA.S_bourgain_p358.expectation f ≤ 1 / 2 →
+        OMA.S_bourgain_p358.NoInfluentialCoalition f α ρ →
+          OMA.S_bourgain_p358.expectation f < Real.exp (-Real.log ↑n ^ (1 + δ))
+P358.polynomial_coalitions {α β ε : ℝ} (hα : 0 < α) (hα' : α < 1) (hβ : 0 < β) (hε : 0 < ε) (hε' : ε < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (f : (Fin n → Bool) → Bool),
+      ↑n ^ (-β) ≤ OMA.S_bourgain_p358.expectation f → ∃ S, S.card = ⌊α * ↑n⌋₊ ∧ 1 - ε < P358.force f S
+P358.sublinear_coalitions {β : ℝ} (hβ : 0 < β) (f : (n : ℕ) → (Fin n → Bool) → Bool)
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ (-β) ≤ OMA.S_bourgain_p358.expectation (f n)) :
+  ∃ S,
+    Filter.Tendsto (fun n => ↑(S n).card / ↑n) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun n => P358.force (f n) (S n)) Filter.atTop (nhds 1)
+P358.density_upper {α δ β : ℝ} (hα : 0 < α) (hα' : α < 1 / 2) (hδ : 0 < δ) (hδ' : δ < 1 / 2) (hβ : 0 < β) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (f : (Fin n → Bool) → Bool),
+      ↑n ^ (-β) ≤ OMA.S_bourgain_p358.expectation f →
+        OMA.S_bourgain_p358.expectation f ≤ 1 / 2 → ¬OMA.S_bourgain_p358.NoInfluentialCoalition f α δ
+P358.one_tenth : ¬OMA.S_bourgain_p358.LowDensityNoInfluentialCoalition
+P358.no_polynomial_possibility : ¬OMA.S_bourgain_p358.OptimalDensityPolynomialPossibility
+'P358.SparseLimit.ballot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.SparseLimit.no_low_density_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.polynomial_coalitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.sublinear_coalitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.one_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.density_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.no_polynomial_possibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubmittedCoalition.negative_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubmittedDensity.negative_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.Wide.local_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.Wide.superpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.Wide.tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P358.Wide.density_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom checks passed.
+replaying RatePacking
+replaying RateSingleton
+replaying RateReduction
+replaying Disjoint
+replaying Separation
+replaying Prediction
+replaying Quotas
+replaying Influence
+replaying RateGap
+replaying RateStability
+replaying RateHarper
+replaying RateCurve
+replaying RateSharp
+replaying RateRusso
+replaying RateReserve
+replaying RateAnalyticLogSobolev
+replaying RateBoost
+replaying RateSparseEntropy
+replaying RateAnalyticBounds
+replaying RateSparseDyadic
+replaying RateSparseScales
+replaying RateSparseHidden
+replaying RateSparseMasks
+replaying RateSparseGain
+replaying RateSparseJoint
+replaying RateSparseSign
+replaying RateSparseTestDefs
+replaying RateSparseTruncDefs
+replaying RateSparseBiasCore
+replaying RateSparseTest
+replaying RateSparseBiasMask
+replaying RateSparseBiasProjection
+replaying RateSparseBias
+replaying RateSparseLimitParams
+replaying RateErasureBit
+replaying RateSparseCore
+replaying RateSparsePool
+replaying RateSparseCells
+replaying RateSparseErasure
+replaying RateSparseLimit
+replaying RateSparseTrunc
+replaying RateSparseRareCore
+replaying RateSparseRare
+replaying RateSparseConclusion
+replaying RateSparseMean
+replaying RateSparseGeneral
+replaying RateSparseOffer
+replaying P358
+replaying RateWideGain
+replaying RateWideParams
+replaying RateWideBudget
+replaying RateWideLocal
+replaying RateWideProject
+replaying RateWideTheorem
+replaying VotingChecks
+Kernel replay passed for RatePacking, RateSingleton, Influence, Disjoint, Quotas, Separation, Prediction, RateReduction, RateGap, RateStability, RateHarper, RateCurve, RateRusso, RateSharp, RateReserve, RateAnalyticLogSobolev, RateBoost, RateAnalyticBounds, RateSparseEntropy, RateSparseScales, RateSparseDyadic, RateSparseHidden, RateSparseMasks, RateSparseGain, RateSparseJoint, RateSparseSign, RateSparseTestDefs, RateSparseTest, RateSparseBiasCore, RateSparseTruncDefs, RateSparseBiasMask, RateSparseBiasProjection, RateSparseBias, RateSparseLimitParams, RateErasureBit, RateSparseErasure, RateSparseCore, RateSparsePool, RateSparseCells, RateSparseLimit, RateSparseTrunc, RateSparseRareCore, RateSparseRare, RateSparseMean, RateSparseOffer, RateSparseConclusion, RateSparseGeneral, P358, RateWideParams, RateWideGain, RateWideBudget, RateWideProject, RateWideLocal, RateWideTheorem, VotingChecks.
