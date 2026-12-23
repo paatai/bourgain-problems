@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316, P061, P277, P281, P092 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column) and P045, P060, P067, P110, P161, P162, P368, P370, P372, P423 (22 December, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -531,12 +531,12 @@ problems:
   area: Harmonic analysis
   year: 1985
   paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
-  status: UNCLEAR
-  status_label: UNCLEAR
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
   slug: weights-admitting-bidisc-projection
   pdf: problems/p045-weights-admitting-bidisc-projection/problem.pdf
-  solution: ''
+  solution: 'for log Δ₁ in L¹ such a projection exists if and only if log Δ₁ is in BMO: S. V. Kislyakov, ''Bourgain''s analytic projection revisited'', Proc. Amer. Math. Soc. 126 (1998), 3307–3314, Theorem 2; the necessity is Corollary 2.2 of S. V. Kisliakov and Q. Xu, Trans. Amer. Math. Soc. 343 (1994), 1–34. If the integral of log Δ₁ is −∞, then H^p(Δ₁) = L^p(Δ₁) and the identity works'
 - id: P046
   title: ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection
   area: Harmonic analysis
@@ -698,12 +698,12 @@ problems:
   area: Operator theory
   year: 1987
   paper: Bourgain–Tzafriri, Israel J. Math. 57 (1987)
-  status: UNCLEAR
-  status_label: UNCLEAR (formulation-dependent)
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (Casazza–Pfander formulation)
+  our_progress: ''
   slug: infinite-dimensional-restricted-invertibility
   pdf: problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf
-  solution: ''
+  solution: 'positive answer to Problem 10.3 of P. G. Casazza and G. E. Pfander, ''Infinite dimensional restricted invertibility'', arXiv:0905.0656, by a short deduction of ours from refereed theorems (our check): taking one index from each block of about C‖L‖² consecutive integers gives, for every bounded L on ℓ₂ with ‖Le_i‖ = 1 for all i, a set J of uniform density at least A/‖L‖² with ‖Lx‖² ≥ B‖x‖² for all x supported on J, where A, B > 0 are universal (M. Bownik and I. Londner, Israel J. Math. 233 (2019), 113–131, Theorem 3.6 and Lemma 3.7); one can take A = cε² and B = 1 − ε for every 0 < ε < 1 (M. Bownik, Proc. London Math. Soc. 133 (2026), e70235, Corollary 4.8). The wording of the question in the 1987 paper was not accessible; the match is with Problem 10.3'
 - id: P061
   title: Mahler conjecture / reverse Santaló constant
   area: Convex and metric geometry
@@ -777,12 +777,12 @@ problems:
   area: Convex and metric geometry
   year: 1988
   paper: Bourgain et al., LNM 1317 (1988)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (part claimed)
+  our_progress: ''
   slug: milman-s-averaged-norm-euclidean-up-log-n
   pdf: problems/p067-milman-s-averaged-norm-euclidean-up-log-n/problem.pdf
-  solution: ''
+  solution: 'positive answer: for every symmetric convex body K in R^n, every number of vectors and every t, Milman''s averaged norm of t lies between c and C(log n)² times the Euclidean norm of t, by A. Giannopoulos, M. Pafis and N. Tziotziou, Bull. Hellenic Math. Soc. 69 (2025), 89–188, Theorem 10.15. Its bound for M(K) is from the unrefereed preprint P. Bizeul, B. Klartag, arXiv:2510.20511; the lower bound is due to E. Gluskin and V. Milman (2004). The single factor log n of Milman''s wording follows by applying Theorem 1.2 of P. Bizeul, Adv. Math. 507 (2026), 111388, twice (short deduction of ours, see our check)'
 - id: P068
   title: stability exponent for projection bodies / zonoids
   area: Convex and metric geometry
@@ -1068,13 +1068,12 @@ problems:
   area: Geometric measure theory
   year: 1991
   paper: Bourgain, GAFA 1 (1991)
-  status: OPEN
-  status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): (5,2)-Besicovitch sets have
-    positive measure; d >= 6 open'
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
   slug: besicovitch-52
   pdf: problems/p092-besicovitch-52/problem.pdf
-  solution: ''
+  solution: 'Solved (claimed): every (d,2)-Besicovitch set has positive Lebesgue measure, for every d >= 3. R. Oberlin, Math. Res. Lett. 14 (2007), Proposition 3.1 with k = 2 and p = d - 1, together with his limiting and rescaling remark, reduces this to the Kakeya maximal bound in R^(d-1), which has a machine-checked but AI-generated and unrefereed Lean proof: M. Lewko, github.com/mrklwk/kakeya-sharp (KakeyaPalomar.sharpMaximalBound, Palomar PALOMAR-2026-11-15-000001; rebuilt from source by this project, standard axioms only), and openai/math family 079 (kakeya_maximal). The implication is also stated by Bell, Fleissner-Kates and Keleti, arXiv:2610.37419 v2. The case d = 5 had been proved by this project without these inputs, through a new Kakeya maximal estimate in R^4 (hostile audit and blind reconstruction; see the project record and the former project sheet).'
 - id: P093
   title: Nikodym sets and the radial multiplier fact
   area: Geometric measure theory
@@ -1275,12 +1274,12 @@ problems:
   area: Convex and metric geometry
   year: 1993
   paper: Bourgain–Lindenstrauss, Discrete Comput. Geom. 9 (1993)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (dims 3, 4 open)
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
   slug: equal-length-segments-log-factor
   pdf: problems/p110-equal-length-segments-log-factor/problem.pdf
-  solution: ''
+  solution: 'Solved (claimed): for every n ≥ 3 the ball in R^n is within Hausdorff distance ε of a sum of at most c(n)ε^{−2(n−1)/(n+2)} segments of equal length, so the logarithm is not needed. For n ≥ 5: J. Matoušek, Acta Math. 177 (1996), 55–73. For n = 3 and 4: L. Eriksson, AIRR working paper ARR-2026-6KNZRVKT3Z8TM96W, version 1, 17 December 2026 (unrefereed, not evaluated by this project), and, independently, a proof found by this project on 22 December 2026 without knowledge of that paper, which passed our audit and blind reconstruction (paper). For general zonoids in R^3 equal lengths cannot give Siegel''s rate N^{−5/4} (same paper, our check)'
 - id: P111
   title: Large eigenfunctions generic under integrable perturbations of flat T^2
   area: Partial differential equations and mathematical physics
@@ -1848,28 +1847,23 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2002
   paper: Bourgain–Brezis, C. R. Math. Acad. Sci. Paris 334 (2002)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
   slug: direct-proof-dual-div-estimate-d
   pdf: problems/p161-direct-proof-dual-div-estimate-d/problem.pdf
-  solution: ''
+  solution: 'Solved (claimed): X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, arXiv:2608.07845v1 (2026, unrefereed, AI-assisted), prove (8) on R^d for every d ≥ 2 directly, without solving div u = f: display (7.4) with p = n = d and ℓ = d−1, from the graph estimate (1.4) and Theorem 4.1. This project audited the proof and wrote out the passage to the torus (our check)'
 - id: P162
-  title: Log growth for smooth potentials random in time
+  title: Subpower growth for smooth potentials random in time
   area: Partial differential equations and mathematical physics
   year: 2002
   paper: Bourgain, PNAS 99 (2002)
-  status: OPEN
-  status_label: OPEN
-  our_progress: 'claimed by Lluis Eriksson (2026), checked against this sheet, no fatal gap found; partial progress: a stationary random potential with finite range of dependence, two spatial modes and uniform bounds on every derivative (time derivatives of order q up to exp(C q^p), outside every Gevrey class) has, almost surely, log_2 of the H^s norm at time 2^k equal to (s+o(1))(k/2)^(1/sigma), for any chosen sigma > 1, so no polylogarithmic bound holds for the whole C^infinity random class, while the t^eps bound is kept; log growth for analytic or Gevrey potentials random in time, or for a natural random law, remains open'
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
   slug: log-growth-smooth-potentials-random-time
   pdf: problems/p162-log-growth-smooth-potentials-random-time/problem.pdf
-  solution: ''
-  links:
-  - - Eriksson's paper (AIRR)
-    - https://airr.science/papers/ARR-2026-6MZSAQCGGX813TVM/
-  - - Lean files and proof (GitHub)
-    - https://github.com/lluiseriksson/bourgain-problems-lean/tree/main/P162
+  solution: 'yes, by the theorem to which the remark is attached: J. Bourgain, J. Anal. Math. 77 (1999), 315–348, Proposition 1; a complete proof in every dimension is J.-M. Delort, IMRN 2010, 2305–2328, Theorem 1.1. For every smooth real potential on the torus with all derivatives bounded in space and time, the H^s norm of the solution grows at most like t^ε, for every s and every ε > 0. Nothing else is assumed about the time dependence, so the bound holds for almost every realization of a random potential of this kind. Logarithmic growth, which the remark does not mention, holds for analytic potentials in dimension 1 (W.-M. Wang, Comm. PDE 33 (2008)) and for Gevrey potentials, analytic ones included, in every dimension (D. Fang and Q. Zhang, J. Dynam. Differential Equations 24 (2012), Theorem 1), and fails for some smooth stationary random potentials outside every Gevrey class (L. Eriksson, AIRR 2026, claimed, unrefereed). Details: our check'
 - id: P163
   title: '"Nonlinear analogues?"'
   area: Partial differential equations and mathematical physics
@@ -3155,12 +3149,12 @@ problems:
   area: Ergodic theory
   year: 2011
   paper: Bourgain–Sarnak–Ziegler, Dev. Math. 28 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
   slug: sarnak-s-moebius-disjointness-conjecture
   pdf: problems/p277-sarnak-s-moebius-disjointness-conjecture/problem.pdf
-  solution: ''
+  solution: 'Solved (claimed): Sarnak''s conjecture holds, that is, every zero-entropy continuous map of a compact metric space is Mobius disjoint. Chowla''s conjecture for mu and lambda has an unconditional Lean proof: Vojdanovski''s Dirichlet-GRH argument (hexagon:2612.02033 v2) composed with the Alpoge-Claude Lean proof of GRH for Dirichlet L-functions, in Lean Pool at commit 9504d6a (OrdinaryChowla.affineRealCutoff; rebuilt from source by this project on a fresh machine, standard axioms only, every module re-checked by the Lean kernel) and in Palomar PALOMAR-2026-12-19-000126; Chowla''s conjecture implies Sarnak''s by El Abdalaoui, Kulaga-Przymus, Lemanczyk and de la Rue, DCDS 37 (2017), Theorem 4.10 (arXiv:1410.1673), with the standard reduction from continuous maps to homeomorphisms. AI-produced and unrefereed; no human has verified the Chowla proof.'
 - id: P278
   title: Do all mildly mixing rank-one transformations have minimal self-joinings?
   area: Ergodic theory
@@ -3199,12 +3193,12 @@ problems:
   area: Ergodic theory
   year: 2011
   paper: Bourgain, J. Anal. Math. 120 (2013)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
   slug: moebius-orthogonality-general-rank-one-maps
   pdf: problems/p281-moebius-orthogonality-general-rank-one-maps/problem.pdf
-  solution: ''
+  solution: 'Solved (claimed), as a corollary of P277: every rank-one transformation has a zero-entropy topological model (Bourgain''s one-sided symbolic model has at most (h_m + 1)^2 words of length h_m, and every uniquely ergodic model has zero entropy), so Sarnak''s conjecture, claimed through the Lean proofs of Chowla''s conjecture in Lean Pool at commit 9504d6a and Palomar PALOMAR-2026-12-19-000126 together with El Abdalaoui, Kulaga-Przymus, Lemanczyk and de la Rue, DCDS 37 (2017), Theorem 4.10 (arXiv:1410.1673), gives Mobius orthogonality for every rank-one map, the mixing ones of Ornstein type included. AI-produced and unrefereed; no rank-one-specific proof is known.'
 - id: P282
   title: Raise the Walsh-level cutoff n^{2/3}
   area: Combinatorics, Boolean analysis, and theoretical computer science
@@ -4183,12 +4177,12 @@ problems:
   area: Harmonic analysis
   year: 2015
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (part claimed)
+  our_progress: ''
   slug: tensor-powers-rademacher-sidon-systems
   pdf: problems/p368-tensor-powers-rademacher-sidon-systems/problem.pdf
-  solution: ''
+  solution: 'the two-fold tensor of a uniformly bounded ψ₂ orthonormal system is Sidon: G. Pisier, Math. Res. Lett. 24 (2017), 893–932, Theorem 1.1. For Rademacher–Sidon systems (the note added in the source) the four-fold tensor is Sidon by the same paper; the three-fold tensor is Sidon and the two-fold tensor need not be, by L. Eriksson, AIRR working paper ARR-2026-7PS6KN0T34826TC6, 15 December 2026 (claimed, unrefereed), with a second proof by this project (see P372)'
 - id: P369
   title: 'E2-Ave: reverse of (radMaj) (BL Problem 10.3)'
   area: Harmonic analysis
@@ -4206,12 +4200,12 @@ problems:
   area: Harmonic analysis
   year: 2015
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
   slug: uniformly-bounded-orthonormal-system-finite-unio
   pdf: problems/p370-uniformly-bounded-orthonormal-system-finite-unio/problem.pdf
-  solution: ''
+  solution: 'Solved (claimed), negative answer: L. Eriksson, AIRR working paper ARR-2026-2BW50K12FP9PRBJT, version 1, 15 December 2026 (unrefereed, AI-developed), Theorem 1, constructs a real orthonormal system bounded by √2 and ψ₂ with constant at most 4/√3 that is not a finite union of Sidon systems. This project audited the proof (our audit) and proved the statement a second time from the statement alone (blind reconstruction). The Lean files of the author cover only a finite combinatorial core, not the theorem'
 - id: P371
   title: E2-StrongElton partition problem (BL Problem 10.5)
   area: Combinatorics, Boolean analysis, and theoretical computer science
@@ -4228,12 +4222,12 @@ problems:
   area: Harmonic analysis
   year: 2015
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
   slug: rademacher-sidon-implies-fold-tensor-sidon
   pdf: problems/p372-rademacher-sidon-implies-fold-tensor-sidon/problem.pdf
-  solution: ''
+  solution: 'Solved (claimed): the three-fold tensor of a Rademacher–Sidon system is Sidon, the two-fold tensor need not be. L. Eriksson, AIRR working paper ARR-2026-7PS6KN0T34826TC6, version 1, 15 December 2026 (unrefereed). This project found a second proof independently on 21 December 2026, with weaker constants; it passed our audit and blind reconstruction (paper)'
 - id: P373
   title: First-spacing estimate for the unperturbed cone
   area: Number theory
@@ -4796,12 +4790,12 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2019
   paper: Bourgain–Li, Commun. Math. Phys. 372 (2019)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
+  status: SOLVED
+  status_label: SOLVED (claimed; negative, dimension 2)
+  our_progress: ''
   slug: euler-l-non-continuity-l-p-vorticity-well-posedn
   pdf: problems/p423-euler-l-non-continuity-l-p-vorticity-well-posedn/problem.pdf
-  solution: ''
+  solution: 'negative in dimension 2 (claimed): H. Choi, arXiv:2610.37653v1, Theorem 1.1 (with a proof in Lean, which this project compiled and checked), and independently T. Y. Hou, X. Qin, P. Song and W. Zhang, arXiv:2610.40553v1, Theorem 1.2, construct two different unforced Euler flows on R² with the same compactly supported initial vorticity in L^p, for every finite p. By short deductions of ours (our check; AI-generated, not checked by a human), the solution operator on smooth finite-energy data has no continuous extension to L²(R²) (from the same papers; also proved in Lean) or to L²(T^d), d ≥ 2 (from a manuscript of Tao Tao and Haiqi Zhang). All these sources are unrefereed. For finite-energy flows on R^d, d ≥ 3, the L² question is still open'
 - id: P424
   title: 'Bourgain–Demeter–Kemp Conjecture 9: ℓ⁴ decoupling for arbitrary real-analytic surfaces in R³'
   area: Harmonic analysis
