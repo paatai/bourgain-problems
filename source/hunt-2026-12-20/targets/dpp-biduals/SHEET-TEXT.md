@@ -14,4 +14,4 @@ We did not find the examples in the literature (limited search); the closest res
 But the DPP of \(L_1[0,1]/Y\) and of \(\mathcal F(V)\) themselves can also be derived from Bourgain's work of 1984 in the form given by S. Saccone (``Tight uniform algebras'', Math. Sci. Res. Inst. Publ. 33 (1998), 135--154, Theorem 2.9); we do not see how to get the DPP of their duals in this way.
 The method works for martingales with scalar values and one time parameter; for \(d\ge2\) it gives only a weaker statement for the ball, and no case of the question is decided.
 The proofs are in the note ``A betting argument for the Dunford--Pettis property'' (22 December 2026), where the statements on \(L_1[0,1]/Y\) and on \(\mathcal F(V)\) are Theorems 1 and 2; they are AI-generated and unrefereed, and no human has checked them.
-The proof passed a hostile audit, and another AI agent that saw only the statements and a paragraph with the main ideas proved the two theorems again.
+The proof passed a hostile audit, and another AI agent, which was given the statements, a paragraph with the main ideas and a list of points to be checked, but not the proof, proved the two theorems again.

@@ -547,3 +547,6 @@ Even if this works it is only the tree model with vector values; for Lip(R^d) th
   Version 3 is kept in old/v3.tex and old/v3.pdf.
 - OPEN, decision of the coordinator: N20 (auditor, wording of line 678). The task of the second agent also contained a list of points to be checked, so "saw only ... one paragraph" is not quite exact; and the auditor has read both reconstructions. I recommend N20. It is not entered, because the coordinator wants his sentence word for word. Ready: final/other-read-N20/ (tex 5e85d03b..., identical with the auditor's file; pdf aedc205b...). The auditor proposes the corresponding change for the last sentence of the second remark in SHEET-TEXT.md: "... another AI agent that was given the statements and the main ideas, but not the proof, proved the two theorems again."
 - I have not opened BLIND-NOTE.md or BLIND-BETTING.md; what I know of them is from the coordinator and from AUDIT-NOTE.md.
+
+## Later (note of the coordinator, 22 December 2026)
+- N20 was entered. The paper in `papers/` is the variant other-read-N20 (tex 5e85d03b...). The sheet and SHEET-TEXT.md have the corresponding sentence.

@@ -1312,3 +1312,9 @@
   policy. So it is a closed scope, and there is no further attempt. `ATTEMPTS.md`, `STATE.md` and the head of the
   unfinished notes now say this. The other requests in the messages of 12:08 to 12:22 PT (papers for P181, P185, P035,
   P128, P218, P003) were compared with the installed files: all are entered.
+- 2026-12-22 16:21 PT: Sheets P181 and P178: the last paragraph now says "In dimension three the proofs are in the
+  paper ...", because the statements in every dimension are in the second paper. No mathematical change, page numbers
+  unchanged. Working files repaired: `basis-rnp/PAPER-NOTES.md` is replaced by its last version; a note of the
+  coordinator in `p128-u-cantor/AUDIT-SPARSE.md` says that row 8 is wrong for Remark 64(iv) (the paper is right); the
+  sentence on the second proof in `dpp-biduals/SHEET-TEXT.md` is the one of the sheet; `P218/SHA256-PAPERS.txt` is
+  deleted, because it had the checksums of older versions.

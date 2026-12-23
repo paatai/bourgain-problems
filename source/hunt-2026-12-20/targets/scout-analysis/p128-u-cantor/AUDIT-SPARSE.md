@@ -272,6 +272,8 @@ All my fixes from I.6 and II.6 that concern the printed parts are in the text (l
 
 I looked at the pages 44–51 of the PDF: numbers of formulas and theorems are right, there is no unresolved reference and no formula that runs into the margin.
 
+**Note of the coordinator (22 December 2026).** Row 8 is wrong for Remark 64(iv) in the text that was read here: for k_i = i³ and β > 3 the sum of the P_k is finite, so E ∉ U by Carleson's theorem. The other auditor found this (`AUDIT.md`, Section 13). The remark is corrected in the paper in `papers/`.
+
 ## III.4 What is no longer used from the audited files
 
 From BLIND-GH-2: (A1) and Lemma 3 inside the proof of the theorem (Lemma 3 is now Proposition 61(b), without errors). From BLIND-F-1: condition (S), Section 4.1 (the sequences s_i, λ_i for ΣR_i < ∞), Claim 3 and Theorem 2(b) with (7.1)–(7.7). From II.5: Lemma R. Nothing in the printed proofs refers to these parts.
