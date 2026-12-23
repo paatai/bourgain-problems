@@ -111,7 +111,7 @@ state at that time. The final state is in the tables here and in the section "Pr
 | P022 | alpha(n) in "H^infinity is a Grothendieck space" is unbounded | 1 | 1 | | `h-infinity-alpha/` |
 | P026 | The minimum-norm lifting preserves Rademacher means | 1 | 1 | | `min-norm-lifting/` |
 | P027 | Operators from the disc algebra into B(l^2) without a bounded extension | 2 | 1 | | `disc-algebra-extension/` |
-| P032 | U* is not a Grothendieck space and has no finite cotype | 2 | 2 (one with a hint of one line) | Corollary 2(iv): checked by two agents, not in the reconstructions | `u-dual-gt/` |
+| P032 | U* does not have the Grothendieck property (some bounded operator from U* to l^2 is not absolutely summing) and has no finite cotype | 2 | 2 (one with a hint of one line) | Corollary 2(iv): checked by two agents, not in the reconstructions | `u-dual-gt/` |
 | P141 | Invariant tori of positive Gibbs measure (random multiplier, smoothed nonlinearity) | 2 | 1 | Level sets, low temperature: audits only | `scout-dispersive/P141/` |
 | P178 | L^1 bound for the Jacobians of Ginzburg-Landau minimizers, all boundary data (Open Problem 1 of Bourgain, Brezis, Mironescu) | 2 | 2 (one from the statement, known facts, the two bounds of P181 as given facts and a list of points to check; one with one more sentence that outlines our proof) | | `scout-dispersive/P178/` |
 | P181 | H^1 bound for the modulus of the minimizers (Open Problem 4) | 2 | 2 for each of the two main estimates (same remark) | | `scout-dispersive/P181/` |

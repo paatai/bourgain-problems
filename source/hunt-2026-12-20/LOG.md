@@ -1341,3 +1341,7 @@
   had said the opposite. Now recorded in `ATTEMPTS.md` ("Scopes that the platform stopped") and in `STATE.md`. The
   results, audits and reconstructions do not depend on these texts. In the same place: 28 agents of the extension were
   stopped (counted from the notices); two agents that overlapped with stopped work for a few minutes are named.
+- 2026-12-22 18:42 PT: Correction in `ATTEMPTS.md` and in the text of pull request #9: for P032 they said that U* "is
+  not a Grothendieck space". That is a different property (weak* null sequences), for which the answer is trivial. The
+  theorem is that some bounded operator from U* to l^2 is not absolutely summing. The sheet, the paper and the README
+  had it right. The other lines of the tables were compared with `project_status.yaml`; they agree.
