@@ -1290,3 +1290,12 @@
   up and are in the files: P003 (what the agent of `BLIND-C.md` was given), P128 ("What remains", and the wording for
   the second proof of Theorem 7(a)), P185 (the value at E = 0, credits), P178/P181 (minimizers only, credits), P218
   (no sentence on a superposition of all modes).
+- 2026-12-22 16:04 PT: Second delayed batch of messages of the auditors (written at noon) compared with the installed
+  papers: every requested correction is there. The bibliographic data that the author of the paper on full-dimensional
+  tori (P218) had written from memory were compared with Crossref; they are right. In the abstracts of two P185 papers
+  (almost every frequency; bulk) the prediction of Griniasty and Fishman is now stated for generic frequencies, as in
+  the introductions. The sources of four papers (P218: full tori, random NLS amplitudes, small hopping; P181: modulus
+  and Jacobian) contained switches for parts whose checks were still open when the text was written. All switches had
+  been on since the checks were finished. They are removed, together with the alternative texts, and the text macro
+  for the Provenance section is written out in both P181 papers. The PDFs do not change: all pages of the old and the
+  new version were compared pixel by pixel. All 44 papers were compiled again and agree with the installed PDFs.

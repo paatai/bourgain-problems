@@ -4,16 +4,7 @@
 \usepackage{booktabs}
 \usepackage[hmargin=1in,vmargin=0.9in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
-% Switches. \ifH: dimension one and every eps (Appendix A). \ifG: all powers and analytic nonlinearities
-% (Section 10). \ifI: other rates of decay (Section 11). Each part can be removed by \Hfalse, \Gfalse, \Ifalse.
-\newif\ifH \Htrue
-\newif\ifG \Gtrue
-\newif\ifI \Itrue
-\ifG
 \hypersetup{pdftitle={Almost-periodic solutions with a full set of frequencies for the nonlinear random Schroedinger equation on the lattice},pdfauthor={Curated by Paata Ivanisvili}}
-\else
-\hypersetup{pdftitle={Almost-periodic solutions with a full set of frequencies for the cubic random Schroedinger equation on the lattice},pdfauthor={Curated by Paata Ivanisvili}}
-\fi
 
 \newtheorem{mainthm}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -84,11 +75,7 @@
 
 \begin{document}
 
-\ifG
 \title[A full set of frequencies]{Almost-periodic solutions with a full set of frequencies\\ for the nonlinear random Schr\"odinger equation\\ on the lattice}
-\else
-\title[A full set of frequencies]{Almost-periodic solutions with a full set of frequencies\\ for the cubic random Schr\"odinger equation\\ on the lattice}
-\fi
 
 \author{Curated by Paata Ivanisvili}
 
@@ -99,13 +86,9 @@
 \keywords{nonlinear random Schr\"odinger equation, almost-periodic solutions, invariant tori of full dimension, KAM theory, Birkhoff normal form, Anderson localization}
 
 \begin{abstract}
-\ifG
 We consider the equation $i\,\partial_tu=(\eps\Delta+V)u+f(|u|^2)u$ on $\Z^d$, $d\ge1$, with $\eps\ne0$ and a random potential $V$ with independent values that have uniformly bounded densities and uniformly bounded supports. The function $f$ is real analytic near $0$ and not constant, and without loss of generality $f(0)=0$; the main example is the cubic equation, $f(t)=\lambda t$ with $\lambda\ne0$.
-\else
-We consider the equation $i\,\partial_tu=(\eps\Delta+V)u+\lambda|u|^2u$ on $\Z^d$, $d\ge1$, with real $\eps\ne0$ and $\lambda\ne0$ and a random potential $V$ with independent values that have uniformly bounded densities and uniformly bounded supports.
-\fi
 We prove that for almost every $V$ there are invariant tori of full dimension, on which every solution is almost periodic in time: every eigenfunction of $H=\eps\Delta+V$ has its own frequency and a positive action, and the frequencies are rationally independent and close to the eigenvalues of~$H$.
-\ifH This holds for every $\eps\ne0$ if $d=1$, and for small $|\eps|$ if $d\ge2$. In general it \else This holds for small $|\eps|$. In general it \fi is sufficient that the eigenfunctions of $H$ in finite cubes and rings are exponentially localized in the mean. The solutions are extremely small, and they are localized in space, uniformly in time; for a given $\alpha\in(0,1)$ the logarithm of the action of a mode at a large distance $|x|$ from the origin is of the order of $-|x|^\alpha$.\ifI{} Slower and faster decay is possible, too: up to constants in the exponents from $\exp(-(\log|x|)^\kappa)$ with $\kappa>2$ to $\exp(-c|x|)$ with a small $c>0$.\fi{} In 2006 Bourgain asked for almost-periodic solutions of such equations ``on a full set of frequencies''. \ifH For the first of his two models, the cubic equation in dimension one, they exist by our theorem for every $\eps\ne0$ and almost every~$V$. \else For the first of his two models, the cubic equation in dimension one, they exist by our theorem for small $|\eps|$ and almost every~$V$. \fi We do not treat his second model, which has general interactions of finite range. Nothing is said about typical initial values. The proof is a KAM iteration in growing rings. For every small divisor the necessary twist comes either from one value of $V$ or from one amplitude. Before the modes of a new ring are opened, a Birkhoff normal form of a fixed order is constructed around the torus of the stage before. The proof depends on a Diophantine estimate for the eigenvalues of finite volume operators that is proved in a companion paper, which is unrefereed, too. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+This holds for every $\eps\ne0$ if $d=1$, and for small $|\eps|$ if $d\ge2$. In general it is sufficient that the eigenfunctions of $H$ in finite cubes and rings are exponentially localized in the mean. The solutions are extremely small, and they are localized in space, uniformly in time; for a given $\alpha\in(0,1)$ the logarithm of the action of a mode at a large distance $|x|$ from the origin is of the order of $-|x|^\alpha$. Slower and faster decay is possible, too: up to constants in the exponents from $\exp(-(\log|x|)^\kappa)$ with $\kappa>2$ to $\exp(-c|x|)$ with a small $c>0$. In 2006 Bourgain asked for almost-periodic solutions of such equations ``on a full set of frequencies''. For the first of his two models, the cubic equation in dimension one, they exist by our theorem for every $\eps\ne0$ and almost every~$V$. We do not treat his second model, which has general interactions of finite range. Nothing is said about typical initial values. The proof is a KAM iteration in growing rings. For every small divisor the necessary twist comes either from one value of $V$ or from one amplitude. Before the modes of a new ring are opened, a Birkhoff normal form of a fixed order is constructed around the torus of the stage before. The proof depends on a Diophantine estimate for the eigenvalues of finite volume operators that is proved in a companion paper, which is unrefereed, too. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
 \end{abstract}
 
 \maketitle
@@ -132,7 +115,7 @@ Suppose $\varepsilon\ne0$ in (1.1) and (1.2). Construct\\
 \end{quote}
 The last words mean tori of full dimension; a few lines before he writes ``invariant tori of full dimension (i.e., almost periodic solutions on the full set of frequencies)''. Bourgain and Wang \cite{BW08} constructed quasi-periodic solutions for small $\eps$ and a small nonlinearity. They remark that their method, ``as it stands, does not yet extend to a construction of almost-periodic solutions'', and that for such a construction ``we will need more information on the spectrum of the linear operator $H=\epsilon\Delta+V$'' \cite[p.~7]{BW08}.
 
-In this paper we construct invariant tori of full dimension for almost every $V$, \ifH for $d=1$ and every $\eps\ne0$ and for $d\ge2$ and small $|\eps|$\else in every dimension $d$ and for small $|\eps|$\fi.
+In this paper we construct invariant tori of full dimension for almost every $V$, for $d=1$ and every $\eps\ne0$ and for $d\ge2$ and small $|\eps|$.
 
 \subsection{The localization hypothesis}\label{subsec:hyp}
 We need that the eigenfunctions of $H$ in finite boxes are localized. For $\La\subset\Z^d$ let $H_\La$ be the restriction of $H$ to $\ell^2(\La)$. A \emph{cube} is a set $\{x\in\Z^d:|x|_\infty\le R\}$, and a \emph{ring} is a set $\{x\in\Z^d:R<|x|_\infty\le R'\}$, where $R<R'$ are non-negative integers. Our hypothesis is the following property of $\eps$ and of the laws of the $V_x$.
@@ -145,16 +128,14 @@ We need that the eigenfunctions of $H$ in finite boxes are localized. For $\La\s
 \emph{where $(\psi_n)$ is an orthonormal basis of real eigenvectors of $H_\La$.} (The eigenvalues are almost surely simple; so the $\psi_n$ are unique up to their signs.)
 
 \begin{proposition}\label{prop:loc}
-Let $V$ be as in \eqref{eq:V}. The hypothesis \textup{(Loc)} is satisfied in the following case\ifH s\fi:
+Let $V$ be as in \eqref{eq:V}. The hypothesis \textup{(Loc)} is satisfied in the following cases:
 \begin{itemize}
 \item[(a)] $d\ge1$ and $0<32\,d^2D_0|\eps|<1$;
-\ifH
 \item[(b)] $d=1$ and $\eps\ne0$ is arbitrary.
-\fi
 \end{itemize}
 \end{proposition}
 
-Such bounds are well known: see Aizenman and Molchanov \cite{AM93} for~(a)\ifH{} and, for identically distributed $V_x$, Kunz and Souillard, Minami and others for~(b) (Section~\ref{subsec:dimoneref})\fi. We include proofs, in Section~\ref{subsec:loc} \ifH and Appendix~\ref{sec:dimone}, \fi because we need the bounds uniformly for finite sets and for $V_x$ that are not identically distributed. If $V_x$ is uniformly distributed on $[-1,1]$, then the condition in~(a) is $|\eps|<1/(16d^2)$; it is not optimal. For $d\ge2$ and larger $|\eps|$ the property (Loc) is not known; it concerns all eigenfunctions, also those in the middle of the spectrum. For $d=2$ one expects that it is true for every $\eps\ne0$, and for $d\ge3$ and large $|\eps|$ that it is false.
+Such bounds are well known: see Aizenman and Molchanov \cite{AM93} for~(a) and, for identically distributed $V_x$, Kunz and Souillard, Minami and others for~(b) (Section~\ref{subsec:dimoneref}). We include proofs, in Section~\ref{subsec:loc} and Appendix~\ref{sec:dimone}, because we need the bounds uniformly for finite sets and for $V_x$ that are not identically distributed. If $V_x$ is uniformly distributed on $[-1,1]$, then the condition in~(a) is $|\eps|<1/(16d^2)$; it is not optimal. For $d\ge2$ and larger $|\eps|$ the property (Loc) is not known; it concerns all eigenfunctions, also those in the middle of the spectrum. For $d=2$ one expects that it is true for every $\eps\ne0$, and for $d\ge3$ and large $|\eps|$ that it is false.
 
 \subsection{The main result}\label{subsec:result}
 Let $\T=\R/2\pi\Z$. For a countable set $S$ let $\T^S$ be the torus with the product topology, and for $k\in\Z^S$ with finite support let $k\cdot\omega=\sum_{n\in S}k_n\omega_n$. Let $\ang{f,g}=\sum_x\overline{f(x)}g(x)$ and $\norm f=\ang{f,f}^{1/2}$.
@@ -191,18 +172,14 @@ With $S_m=S^{(1)}\cup\dots\cup S^{(m)}$ we have $|S_m\setminus S^\flat|\le CR_m^
 
 In words: if $\lambda=0$, then for all positive numbers $\rho_n$ with $\sum_n\rho_n<\infty$ the torus $\{\sum_nc_n\vphi_n:|c_n|^2=\rho_n\text{ for all }n\}$ is invariant. For $\lambda\ne0$ and for most $\rho$ in the product of the intervals $[\rho_n^0,2\rho_n^0]$, $\rho_n^0=\exp(-R_m^\alpha)$ for $n\in S^{(m)}$, this torus persists, slightly deformed and with slightly shifted frequencies. There are one independent frequency and one positive action for every eigenfunction of $H$. So the tori $U(\T^S)$ have full dimension.
 
-\ifH
 \begin{corollary}\label{cor:bourgain}
 Let $d=1$, let $V$ be as in \eqref{eq:V}, and let $\eps\ne0$ and $\lambda\ne0$ be arbitrary. For almost every $V$ the equation \eqref{eq:nls} has almost-periodic solutions on a full set of frequencies, with the properties \textup{(a)--(g)} and with arbitrarily small norm. In dimensions $d\ge2$ this is true if $0<32\,d^2D_0|\eps|<1$ and $\lambda\ne0$.
 \end{corollary}
 
 For random potentials as in \eqref{eq:V} this is a positive answer to the last part of Bourgain's problem for his equation (1.1). (The survey says only that $V$ is ``a random potential''.)
-\else
-By Proposition~\ref{prop:loc} the theorem can be applied if $0<32\,d^2D_0|\eps|<1$. In this case, and for random potentials as in \eqref{eq:V}, it is a positive answer to the last part of Bourgain's problem for his equation (1.1).
-\fi
 It does not treat his systems (1.2) with more general interactions; the proof uses that the nonlinearity is local, that is, that the value $u_x$ is multiplied by a function of $|u_x|^2$. Potentials with discrete laws, for example Bernoulli potentials, are not covered either, because we need bounded densities. We add some comments on what the theorem says and what it does not say.
 
-(1) \emph{Small actions.} All actions $\rho_n$ are smaller than $2\exp(-L^\alpha)$, where $L$ depends on $V$ and is extremely large. Let $n\in S^\flat$, and let $x$ be a maximum point of $|\vphi_n|$ as in (g) with $m\ge2$. Then $n\in S^{(m)}$, because for $n\in S^\flat\cap S^{(q)}$ the function $\vphi_n$ is close to a function that vanishes outside $\{x:R_{q-1}<|x|_\infty\le R_q\}$, or outside $\{x:|x|_\infty\le R_1\}$ if $q=1$ (see \eqref{eq:phipsi}). So $\exp(-A^\alpha|x|_\infty^\alpha)\le\rho_n\le2\exp(-|x|_\infty^\alpha)$. The exponent $\alpha$ can be chosen arbitrarily in $(0,1)$\ifI{} (for other rates see Theorem~\ref{thm:I})\fi, but the constant $A$ is large: our proof needs $A^\alpha\ge10^7$. The numbers have no physical meaning. For $\alpha=\frac12$, for example, the proof needs $A\ge10^{14}$ and a first cube of a side of more than $10^{42}$, and then $|u_x(t)|$ is smaller than $10^{-10^{20}}$ for all $x$ and~$t$. If the rate $\mu_*$ in (Loc) is small, then the solutions are even smaller. This is the case if $32\,d^2D_0|\eps|$ is close to~$1$\ifH, and also in dimension one: for $V_x$ uniformly distributed on $[-1,1]$ and $\eps=1$ our proof gives a rate of only about $10^{-7}$\fi.
+(1) \emph{Small actions.} All actions $\rho_n$ are smaller than $2\exp(-L^\alpha)$, where $L$ depends on $V$ and is extremely large. Let $n\in S^\flat$, and let $x$ be a maximum point of $|\vphi_n|$ as in (g) with $m\ge2$. Then $n\in S^{(m)}$, because for $n\in S^\flat\cap S^{(q)}$ the function $\vphi_n$ is close to a function that vanishes outside $\{x:R_{q-1}<|x|_\infty\le R_q\}$, or outside $\{x:|x|_\infty\le R_1\}$ if $q=1$ (see \eqref{eq:phipsi}). So $\exp(-A^\alpha|x|_\infty^\alpha)\le\rho_n\le2\exp(-|x|_\infty^\alpha)$. The exponent $\alpha$ can be chosen arbitrarily in $(0,1)$ (for other rates see Theorem~\ref{thm:I}), but the constant $A$ is large: our proof needs $A^\alpha\ge10^7$. The numbers have no physical meaning. For $\alpha=\frac12$, for example, the proof needs $A\ge10^{14}$ and a first cube of a side of more than $10^{42}$, and then $|u_x(t)|$ is smaller than $10^{-10^{20}}$ for all $x$ and~$t$. If the rate $\mu_*$ in (Loc) is small, then the solutions are even smaller. This is the case if $32\,d^2D_0|\eps|$ is close to~$1$, and also in dimension one: for $V_x$ uniformly distributed on $[-1,1]$ and $\eps=1$ our proof gives a rate of only about $10^{-7}$.
 
 (2) \emph{Existence only.} The theorem says that such solutions exist, for most actions in the sense of the set~$\cT$. It says nothing about typical initial values, about sets of positive measure in the phase space, or about stability.
 
@@ -210,12 +187,11 @@ It does not treat his systems (1.2) with more general interactions; the proof us
 
 (4) \emph{Quantifiers.} The numbers $\eps,\lambda,\alpha$ are fixed, and the set of potentials of measure zero that the proof excludes depends on them. We do not claim that one set of measure zero is sufficient for all $\eps\ne0$. The basis $(\vphi_n)$ is only a numbering of the eigenfunctions of $H$; it depends on $V$, $\alpha$ and $L$, but not on $\lambda$ and $\tau$. The set $\cT$, the vector $\omega$ and the map $U$ depend on all these data. The constants $C$ in (e) and (g) depend on $d,D_0,V_*,\eps,\lambda,\alpha$ and on the constants in (Loc).
 
-(5) \emph{Scaling.} No smallness of $\lambda$ is assumed; the solutions are small instead. This is the same thing: if $u$ solves \eqref{eq:nls} and $c>0$, then $c^{-1}u$ solves \eqref{eq:nls} with $\delta=\lambda c^2$ in the place of $\lambda$. With $c^2=\exp(-R_1^\alpha)$ one gets solutions whose actions in the first cube are in $[1,2]$. In this form the theorem is a statement about \eqref{eq:nls} with a small coefficient $\delta$.\ifG{} For the nonlinear term $\lambda|u|^{2p}u$ in Theorem~\ref{thm:G} one gets in the same way the coefficient $\delta=\lambda c^{2p}$.\fi
+(5) \emph{Scaling.} No smallness of $\lambda$ is assumed; the solutions are small instead. This is the same thing: if $u$ solves \eqref{eq:nls} and $c>0$, then $c^{-1}u$ solves \eqref{eq:nls} with $\delta=\lambda c^2$ in the place of $\lambda$. With $c^2=\exp(-R_1^\alpha)$ one gets solutions whose actions in the first cube are in $[1,2]$. In this form the theorem is a statement about \eqref{eq:nls} with a small coefficient $\delta$. For the nonlinear term $\lambda|u|^{2p}u$ in Theorem~\ref{thm:G} one gets in the same way the coefficient $\delta=\lambda c^{2p}$.
 
 (6) \emph{One quoted theorem.} The proof is complete except for one estimate, \eqref{eq:P5} below, which is proved in the companion paper \cite{CP1}. It holds for every $\eps\ne0$. The paper \cite{CP1} is unrefereed, too. The proof of this estimate was audited twice by AI agents, the second time by the agent that had found it; in contrast to the other parts of the proof it was not found again by an independent agent. So all theorems of this paper depend on a theorem that has passed only one of the two kinds of checks that are described in the section ``Provenance'' at the end.
 
-\ifG
-\subsection{Other nonlinearities\texorpdfstring{\ifI{} and other rates of decay\fi}{}}\label{subsec:other}
+\subsection{Other nonlinearities\texorpdfstring{ and other rates of decay}{}}\label{subsec:other}
 The cubic term can be replaced by $f(|u_x|^2)u_x$ with any real analytic function $f$ that is not constant.
 
 \begin{mainthm}\label{thm:G}
@@ -227,7 +203,6 @@ in the place of \eqref{eq:nls}, with an integer $A$ that depends only on $\alpha
 \end{mainthm}
 
 \noindent For $f(t)=\lambda t^p$ this is the equation of Bourgain and Wang \cite[(1.1)]{BW08}, with the nonlinear term $\lambda|u|^{2p}u$; the remarks on almost-periodic solutions that we quoted in Section~\ref{subsec:question} concern this equation. If $f(0)\ne0$, then the theorem can be applied to $f-f(0)$ and the potential $V+f(0)$: the bound $D_0$, the eigenfunctions of $H$ and (Loc) do not change, in (b) the eigenvalue $\mu_n$ is replaced by $\mu_n+f(0)$, and $V_*$ is replaced by $V_*+|f(0)|$. So all functions $f$ are covered that are real analytic near $0$ and not constant. The solutions are so small that $f$ is needed only near $0$. How large $L$ has to be, the constants $C$ in (e) and (g), and the excluded set of potentials of measure zero depend now also on $f$. The proof of Theorem~\ref{thm:F} is given in Sections~\ref{sec:linear}--\ref{sec:eigen}, that of Theorem~\ref{thm:G} in Section~\ref{sec:powers}.
-\ifI
 
 The actions in Theorems~\ref{thm:F} and~\ref{thm:G} decay like $\exp(-|x|^\alpha)$. The next theorem shows that they can also decay much more slowly, or exponentially.
 
@@ -241,11 +216,9 @@ In both cases $\sup_\theta\norm{U(\theta)}$ can be made arbitrarily small.
 \end{mainthm}
 
 \noindent In case (i) all eigenfunctions of $H$ are excited with actions that decay more slowly than every stretched exponential; the functions $U(\theta)$ decay still faster than every power of $1/|x|$. In case (ii) the solutions are exponentially localized in space, uniformly in time. The rate $c$ is extremely small; our proof gives a number below $10^{-19}$. Numbers $\kappa\le2$ in (i) and actions that decay like a power of $1/|x_n|$ are not reached by our proof; see Section~\ref{subsec:limits}. Theorem~\ref{thm:I} is proved in Section~\ref{sec:rates}.
-\fi
-\fi
 
 \subsection{What was known}\label{subsec:known}
-\emph{Tori of full dimension without hopping.} If the linear part is diagonal and its frequencies are parameters, then tori of full dimension are known, also with actions that decay more slowly than in Theorem~\ref{thm:F}. For $\eps=0$ and a small anharmonic coupling of finite range Fr\"ohlich, Spencer and Wayne \cite{FSW86} constructed such tori, see \cite[Theorem~1.1]{Bo06} for $d=1$ and \cite[(1.5)]{Yu12}. P\"oschel \cite[Section~3]{Po90} weakened their condition on the decay of the actions, up to $\exp(-(\log|j|)^{1+\delta})$, $\delta>0$, see \cite[p.~184, problem~(a)]{Bo06}. Both papers admit general interactions of finite or short range and not only local terms; in this respect they are more general than the present paper. In \cite{Po90} the coupling of neighbours must be $O(|I|^a)$ with some $a>1$, where $I$ stands for the actions; a hopping term corresponds to the excluded case $a=1$. For the nonlinear Schr\"odinger equation on the circle with a Fourier multiplier as parameter, tori of full dimension were obtained by Bourgain \cite{Bo05}, by Cong, Liu, Shi and Yuan \cite{CLSY18}, by Biasco, Massetti and Procesi \cite{BMP21} and, with actions like $\exp(-(\log|n|)^\sigma)$, $\sigma>2$, by Cong \cite{Co24}, and for the cubic equation on the torus of any dimension $d\ge1$ by Cong, Wu and Wu \cite{CWW21}\ifI; Theorem~\ref{thm:I}(i) gives a law of this kind for \eqref{eq:nls}\fi. For actions that decay like a power of $1/|n|$ see Tong and Li \cite{TL26}: for the quintic equation on the circle such tori persist for almost every multiplier, but not for every one; an earlier result of these authors on lattices of weakly coupled oscillators is described there. Conditions on small divisors with products over all modes, as in \eqref{eq:varpi}, were introduced by Bourgain in \cite{Bo05}; see \cite[(1.8)]{CLSY18}. Bottini and Corsi \cite{BoC26} prove a KAM theorem with a quantitative twist condition for perturbations of integrable systems on $\Z$ in action-angle variables; there, too, every degree of freedom moves, and no linear operator is given in advance. Bernier and Procesi \cite{BP26} treat equations on the circle without external parameters. In the related work of Bernier, Gr\'ebert and Robert \cite{BGR25} one mode is opened after the other, a Birkhoff normal form is made before each opening and a KAM theorem is applied after it, as here; the opened modes form a sparse set.
+\emph{Tori of full dimension without hopping.} If the linear part is diagonal and its frequencies are parameters, then tori of full dimension are known, also with actions that decay more slowly than in Theorem~\ref{thm:F}. For $\eps=0$ and a small anharmonic coupling of finite range Fr\"ohlich, Spencer and Wayne \cite{FSW86} constructed such tori, see \cite[Theorem~1.1]{Bo06} for $d=1$ and \cite[(1.5)]{Yu12}. P\"oschel \cite[Section~3]{Po90} weakened their condition on the decay of the actions, up to $\exp(-(\log|j|)^{1+\delta})$, $\delta>0$, see \cite[p.~184, problem~(a)]{Bo06}. Both papers admit general interactions of finite or short range and not only local terms; in this respect they are more general than the present paper. In \cite{Po90} the coupling of neighbours must be $O(|I|^a)$ with some $a>1$, where $I$ stands for the actions; a hopping term corresponds to the excluded case $a=1$. For the nonlinear Schr\"odinger equation on the circle with a Fourier multiplier as parameter, tori of full dimension were obtained by Bourgain \cite{Bo05}, by Cong, Liu, Shi and Yuan \cite{CLSY18}, by Biasco, Massetti and Procesi \cite{BMP21} and, with actions like $\exp(-(\log|n|)^\sigma)$, $\sigma>2$, by Cong \cite{Co24}, and for the cubic equation on the torus of any dimension $d\ge1$ by Cong, Wu and Wu \cite{CWW21}; Theorem~\ref{thm:I}(i) gives a law of this kind for \eqref{eq:nls}. For actions that decay like a power of $1/|n|$ see Tong and Li \cite{TL26}: for the quintic equation on the circle such tori persist for almost every multiplier, but not for every one; an earlier result of these authors on lattices of weakly coupled oscillators is described there. Conditions on small divisors with products over all modes, as in \eqref{eq:varpi}, were introduced by Bourgain in \cite{Bo05}; see \cite[(1.8)]{CLSY18}. Bottini and Corsi \cite{BoC26} prove a KAM theorem with a quantitative twist condition for perturbations of integrable systems on $\Z$ in action-angle variables; there, too, every degree of freedom moves, and no linear operator is given in advance. Bernier and Procesi \cite{BP26} treat equations on the circle without external parameters. In the related work of Bernier, Gr\'ebert and Robert \cite{BGR25} one mode is opened after the other, a Birkhoff normal form is made before each opening and a KAM theorem is applied after it, as here; the opened modes form a sparse set.
 
 \emph{Bourgain's paper of 1996.} In \cite[Section~6]{Bo96} Bourgain constructs almost-periodic solutions of a nonlinear wave equation on an interval with a typical potential $V$, with a full set of frequencies and amplitudes that decrease sufficiently fast. The parameters are the square roots of the eigenvalues of $-\partial_x^2+V$, whose asymptotic behaviour is known, ``by variation of the potential''. According to \cite[p.~7]{BW08} this ``was made possible by the precise knowledge of the spectrum of the linear operator and the fact that the perturbation is quartic''. So a full set of frequencies for a typical potential is not a new phenomenon as such. For \eqref{eq:nls} the spectrum of $H$ is bounded, the eigenvalues are dense in a union of intervals if the $V_x$ are identically distributed, and nothing explicit is known about them.
 
@@ -257,7 +230,7 @@ For infinitely many frequencies with $\eps\ne0$ we found no theorem in the liter
 
 With these reservations Theorem~\ref{thm:F} is new as far as we know. Before anyone claims priority for it, a person should read \cite{FSW86} (mainly Sections~1,~2 and~4.2) and \cite{CLZZ26}.
 
-\emph{What we have read.} Several sources were read only in part: of \cite{BGR25}, \cite{BMP21}, \cite{BoC26}, \cite{BW08}, \cite{CLSY18}, \cite{Co24}, \cite{CWW21}, \cite{JKA10} and \cite{TL26} the introductions, of \cite{Au22} Section~3.1, of \cite{Bo06} the pages on this problem, of \cite{Bo96} the summary and parts of Section~6, of \cite{LW24} the introduction and Section~7, of \cite{Po90} Sections~1 to~3, and of \cite{Yu12} Section~1. Of \cite{BP26}, \cite{CDZZ26}, \cite{CLZZ26}, \cite{FSW86}, \cite{GSW26} and \cite{Wa90} we read the abstracts and the first two pages. The papers \cite{AM93}, \cite{Bo05}\ifG, \cite{GSW23} and \cite{Py69} \else{} and \cite{GSW23} \fi are known to us only from their abstracts or from other papers.\ifG{} Of \cite{XYQ97} and \cite{Ro03} we used only the lemmas that are quoted.\fi
+\emph{What we have read.} Several sources were read only in part: of \cite{BGR25}, \cite{BMP21}, \cite{BoC26}, \cite{BW08}, \cite{CLSY18}, \cite{Co24}, \cite{CWW21}, \cite{JKA10} and \cite{TL26} the introductions, of \cite{Au22} Section~3.1, of \cite{Bo06} the pages on this problem, of \cite{Bo96} the summary and parts of Section~6, of \cite{LW24} the introduction and Section~7, of \cite{Po90} Sections~1 to~3, and of \cite{Yu12} Section~1. Of \cite{BP26}, \cite{CDZZ26}, \cite{CLZZ26}, \cite{FSW86}, \cite{GSW26} and \cite{Wa90} we read the abstracts and the first two pages. The papers \cite{AM93}, \cite{Bo05}, \cite{GSW23} and \cite{Py69} are known to us only from their abstracts or from other papers. Of \cite{XYQ97} and \cite{Ro03} we used only the lemmas that are quoted.
 
 \subsection{Ideas of the proof}\label{subsec:ideas}
 The lattice is divided into the rings $B_m=\{R_{m-1}<|x|_\infty\le R_m\}$ (and $B_1=\{|x|_\infty\le R_1\}$). In stage $m$ the modes of the ring $B_m$ are \emph{opened}: they are described by angles $\theta_n$ and actions $\rho_n+y_n$, where $\rho_n$ is of the size $\vr_m=\exp(-R_m^\alpha)$. Then a fixed number of KAM steps in the box $|x|_\infty\le R_m$ follows. The parameters are $V$ and the numbers $\tau_n=\rho_n/\vr_m\in[1,2]$. The scales are chosen such that powers of $R_m$ (numbers of modes, inverse gaps between eigenvalues) are negligible in comparison with $1/\vr_m$, and boundary effects like $e^{-\ell_m}$ are smaller than all powers of $\vr_m$ and $\vr_{m+1}$.
@@ -270,7 +243,7 @@ If the action $I_{n_0}$ moves, then $k\cdot\omega$ moves with the speed
 \begin{equation}\label{eq:alt}
 \lambda\Bigl(2\sum_nk_nT_{nn_0}-k_{n_0}T_{n_0n_0}\Bigr)=\lambda\Bigl(2\sum_x\psi_{n_0}(x)^2K_x-k_{n_0}T_{n_0n_0}\Bigr),
 \end{equation}
-and $T_{n_0n_0}$ is not small by the Cauchy--Schwarz inequality. If all $|K_x|$ are small, then the second term dominates. So for every $k\ne0$ there is a twist, either in one $V_x$ or in one amplitude (Proposition~\ref{prop:twist}).\ifG{} For a nonlinearity of order $p$ the quantity $k\cdot\omega$ is up to small errors a polynomial of degree $p$ in the amplitude $I_{n_0}$, and if all $|K_x|$ are small, then its leading coefficient is not small (Section~\ref{subsec:identityp}). So $|k\cdot\omega|<\delta$ holds only for values of $I_{n_0}$ in a set of a measure of the order of $\delta^{1/p}$.\fi
+and $T_{n_0n_0}$ is not small by the Cauchy--Schwarz inequality. If all $|K_x|$ are small, then the second term dominates. So for every $k\ne0$ there is a twist, either in one $V_x$ or in one amplitude (Proposition~\ref{prop:twist}). For a nonlinearity of order $p$ the quantity $k\cdot\omega$ is up to small errors a polynomial of degree $p$ in the amplitude $I_{n_0}$, and if all $|K_x|$ are small, then its leading coefficient is not small (Section~\ref{subsec:identityp}). So $|k\cdot\omega|<\delta$ holds only for values of $I_{n_0}$ in a set of a measure of the order of $\delta^{1/p}$.
 
 (2) \emph{A normal form around the torus of the stage before.} The twist in an amplitude is only of the size $\vr_m$ of the actions. So the perturbation must be much smaller than $\vr_m$ before the KAM steps of stage $m$ begin. In stage $m+1$ we therefore construct first a Birkhoff normal form of the fixed order $2602$ in the old angles and all new modes, around the torus of stage~$m$. The small divisors are $k\cdot\omega+\bj\cdot\Om$ with $|\bj|\le2602$. For $k\ne0$ they are controlled by the alternative in~(1), and the loss is a fixed power of $1/\vr_m$. This is paid for with a large ratio $A$ of the radii: $\vr_{m+1}=\vr_m^{A^\alpha}$ is smaller than any fixed power of $\vr_m$ that occurs. For $k=0$ the divisors are integer combinations of at most $2602$ eigenvalues of $H$ in two neighbouring rings, and by \cite{CP1} they are at least $R_{m+1}^{-C}$. This is all the arithmetic information on the spectrum of $H$ that is needed.
 
@@ -285,7 +258,7 @@ and $T_{n_0n_0}$ is not small by the Cauchy--Schwarz inequality. If all $|K_x|$ 
 \subsection{Companion papers and plan of the paper}\label{subsec:companion}
 Four other papers of this collection treat related questions. The paper \cite{CP1} proves lower bounds for integer combinations of the eigenvalues of $H$; one of its theorems is used here, see \eqref{eq:P5}. Almost-periodic solutions in which a sparse set of modes is excited are constructed in \cite{CP3} for small $|\eps|$ and in \cite{CP2} with the amplitudes as parameters. In \cite{CP4} a set of modes of positive density is excited. Its general scheme (rings, products $\varpi_k$, wide strips, the variation of one parameter) is also the scheme of the present paper. But all steps are given here in full, and \cite{CP2}, \cite{CP3} and \cite{CP4} are not used. All these papers were generated by AI and are not refereed.
 
-Section~\ref{sec:linear} contains the facts about $H$ in finite sets and the table of the constants, and Section~\ref{sec:ham} the norms, flows and one KAM step. The induction hypothesis is formulated in Section~\ref{sec:induction}. The passage from stage $m$ to stage $m+1$ is carried out in Sections~\ref{sec:nf} (normal form) and~\ref{sec:open} (opening of the new modes and KAM steps). In Section~\ref{sec:twist} the measure of the excluded parameters is estimated. The limit $m\to\infty$ is treated in Section~\ref{sec:limit}, and the eigenfunctions of $H$ on $\Z^d$ in Section~\ref{sec:eigen}, where the proof of Theorem~\ref{thm:F} is completed.\ifG{} Section~\ref{sec:powers} contains the proof of Theorem~\ref{thm:G}.\fi\ifI{} Other rates of decay are treated in Section~\ref{sec:rates}.\fi\ifH{} In Appendix~\ref{sec:dimone} the hypothesis (Loc) is proved for $d=1$.\fi
+Section~\ref{sec:linear} contains the facts about $H$ in finite sets and the table of the constants, and Section~\ref{sec:ham} the norms, flows and one KAM step. The induction hypothesis is formulated in Section~\ref{sec:induction}. The passage from stage $m$ to stage $m+1$ is carried out in Sections~\ref{sec:nf} (normal form) and~\ref{sec:open} (opening of the new modes and KAM steps). In Section~\ref{sec:twist} the measure of the excluded parameters is estimated. The limit $m\to\infty$ is treated in Section~\ref{sec:limit}, and the eigenfunctions of $H$ on $\Z^d$ in Section~\ref{sec:eigen}, where the proof of Theorem~\ref{thm:F} is completed. Section~\ref{sec:powers} contains the proof of Theorem~\ref{thm:G}. Other rates of decay are treated in Section~\ref{sec:rates}. In Appendix~\ref{sec:dimone} the hypothesis (Loc) is proved for $d=1$.
 
 \section{The linear operator}\label{sec:linear}
 
@@ -1188,7 +1161,7 @@ Let $\Pi$ be the set of all parameters $(V,\tau)$ with $V\in\cC$ for which this 
 \begin{equation}\label{eq:phi}
 \phi=k\cdot\omega+\bj\cdot\Om,\qquad K_x=\sum_{n\in S_m}k_n\psi_n(x)^2+\sum_{n\in\cX}\bj_n\psi_n(x)^2 .
 \end{equation}
-$K_x$ is a function of $V\in\cC$, and $\phi$ is a function on $\Pi$. The next proposition uses that the equation is cubic.\ifG{} For other nonlinearities it is replaced by Proposition~\ref{prop:twistp}.\fi
+$K_x$ is a function of $V\in\cC$, and $\phi$ is a function on $\Pi$. The next proposition uses that the equation is cubic. For other nonlinearities it is replaced by Proposition~\ref{prop:twistp}.
 
 \begin{proposition}\label{prop:twist}
 Let $L\ge L_0$. Let $k_*=\max_n|k_n|$, let $n_0$ be the first index with $|k_{n_0}|=k_*$ in a fixed order of $\cU$, and let $q=q(n_0)$; so $1\le q\le m$. Then one of the following two statements is true.
@@ -1460,7 +1433,6 @@ R_{q-1}-3\ell_{q-1}<|x|_\infty<R_{q-1}+3\ell_q .
 \end{equation}
 If \eqref{eq:nearshell} is not true and $x\in\hB_q$, then $|x-x_a|\ge\ell_{q-1}$ for all those $a\in\cY_q$ for which $x$ and $x_a$ are in the same ring, and so $|\psi_n(x)|\le R_q^Ce^{-4\nu\ell_{q-1}}$ by \eqref{eq:psiloc}. If $x\notin\hB_q$, then $\psi_n(x)=0$. In both cases $|\vphi_n(x)|\le2e^{-\nu\ell_{q-1}}$. But $\max|\vphi_n|\ge\max|\psi_n|-e^{-\nu\ell_{q-1}}\ge|\hB_q|^{-1/2}-e^{-\nu\ell_{q-1}}$ is larger. This proves \eqref{eq:nearshell}. Now let $x$ be as in the last statement of (g), for some $m\ge1$. If $m\le q-1$, then $|x|_\infty\le R_m-3\ell_m\le R_{q-1}-3\ell_{q-1}$. If $m\ge q$, then $|x|_\infty\ge R_{m-1}+3\ell_m\ge R_{q-1}+3\ell_q$. Both contradict \eqref{eq:nearshell}. So $n\in S^\flat$. This completes the proof of Theorem~\ref{thm:F}. \qed
 
-\ifG
 \section{Other nonlinearities}\label{sec:powers}
 
 In this section we prove Theorem~\ref{thm:G}. Let $f$ be as in this theorem and put
@@ -1925,9 +1897,7 @@ In Section~\ref{subsec:domains}(i) we have $\sum_j\tn{F_j}\le\sum_j\hat e_j^{0.9
 \sum_{D=3}^{2J+2}\tn{\chi_D}_{s',r_*,1}\le2p\,\vr_m^{\beta_3/4}\,r_*+2\Bigl(\frac{r_*}{r_{\fin}}\Bigr)^{2p}\le\vr_m^{120}\,\vr_{m+1}^{1/2}=\mathsf c_{m+1},
 \]
 because $\beta_3/4\ge150$. All other estimates in Section~\ref{sec:limit} depend only on these two bounds. In the proof of the rational independence the lower bound is now $\vr_m^{p+2}\varpi_k^{-p}-2|k|\vr_{m+1}^{0.9}$, which is positive for large $m$. In Section~\ref{subsec:equation} the vector field is $X_\cH(u)_x=-i\bigl((Hu)_x+f(|u_x|^2)u_x\bigr)$. It is defined and Lipschitz continuous on a ball of $\ell^2(\Z^d)$ around $0$ that contains all functions $U_m(\theta)$ and $U(\theta)$, and $\vr_{m+1}^{2000}$ is replaced by $\vr_{m+1}^{4\beta_3}$. Section~\ref{sec:eigen} concerns only the linear operator and the properties of $U$ that are stated in Proposition~\ref{prop:limit}. So it does not change. This completes the proof of Theorem~\ref{thm:G}. \qed
-\fi
 
-\ifI
 \section{Other rates of decay}\label{sec:rates}
 
 In this section we prove Theorem~\ref{thm:I}. In the proofs of Theorems~\ref{thm:F} and~\ref{thm:G} the special form of the numbers $R_m$, $\ell_m$ and $\vr_m$ was used only in a few inequalities. We collect these inequalities in the conditions (S1)--(S5), check that they are sufficient, and satisfy them with other scales.
@@ -2046,37 +2016,25 @@ This proves (ii) with $c=c_0/3$ and $c'=\nu\eta$. In (g) we get $|S_m\setminus S
 (1) \emph{The condition $\kappa>2$} comes from (S5). Suppose that $\Theta_m=(\log R_m)^\kappa$ and that (S2) and (S5) are true. We take $k_n=1$ for all $n\in S^{(q)}$ and $k_n=0$ for the other $n$. If $\sigma_n^{(m)}\le\log R_q$ for $n\in S^{(q)}$, then $\log\cL_m\ge cR_q^d\log R_q$ with some $c>0$. By (S2) this is much larger than $\Theta_m\le A_1^{m-q}(\log R_q)^\kappa$, as long as $m-q\le c'\log R_q$ with a small $c'>0$. So for all these $m$ we must have $b_{m-q+1}(\log R_q)^\kappa\ge10\log R_q$. Hence $b_j\ge10(\log R_q)^{1-\kappa}$ for $1\le j\le c'\log R_q$ and all $q$. Since $\log R_{q+1}\le C\log R_q$ by (S2), this gives $b_j\ge c\,j^{1-\kappa}$ for all large $j$, and for $\kappa\le2$ the sum in (S5) diverges. For actions that decay like a power of $1/|x_n|$, that is $\Theta_m=C\log R_m$, already (S3) is false. Condition (S5) rests on a crude count: we admit all integer vectors $k$ on the modes of a ring, and we do not use that also inside a ring only modes near each other interact. So the condition $\kappa>2$ is not a limit of the method. The agent that proved Theorem~\ref{thm:I} again (see ``Provenance'') obtained (i), together with (a)--(e), for every $\kappa>1$, and even $\rho_n\ge\exp\bigl(-C\log|x_n|_\infty\log\log|x_n|_\infty\bigr)$ with a large constant~$C$. It uses norms with an additional factor $e^{\gamma w}$, where $w$ is the length of a shortest tree that connects the modes of a term; then in each step one unit of $|k|$ on a ring of radius $R$ costs only $C\log\log R$ instead of $C\log R$. One further AI agent audited this proof and found no gap. It is not contained in this paper. If the linear part is diagonal and its frequencies are independent parameters, then smaller exponents were known before: according to the introduction of \cite{Co24} P\"oschel \cite{Po90} obtained all $\kappa>1$ for a coupling of nearest neighbours, and all $\kappa>2$ for more general short range couplings.
 
 (2) \emph{Faster decay.} By (S4) and (S1) $\Theta_m\le R_m$. So actions that decay faster than exponentially are not covered. The boundary terms, which are of the order of $e^{-\nu\ell_m}$, would not be small in comparison with such actions.
-\fi
 
 \section{Remarks}\label{sec:remarks}
 
-(1) \emph{The size of $\eps$.} About $\eps\ne0$ we use only the hypothesis (Loc) and the estimate \eqref{eq:P5}, which holds for every $\eps\ne0$. \ifH For $d=1$ (Loc) is always true. \else The hypothesis (Loc) is verified here only for small $|\eps|$. For $d=1$ and every $\eps\ne0$ the eigenfunctions are exponentially localized, too, and we expect that (Loc) holds; but we do not claim it. \fi For $d\ge2$ we know (Loc) only for small $|\eps|$, namely for $32\,d^2D_0|\eps|<1$. If (Loc) is proved for other values of $\eps$, then the theorems of this paper are true for them, too. A bound like \eqref{eq:Loc} only for eigenvalues in a part of the spectrum, for example near the edges, is not sufficient for our proof, because all modes are opened.
+(1) \emph{The size of $\eps$.} About $\eps\ne0$ we use only the hypothesis (Loc) and the estimate \eqref{eq:P5}, which holds for every $\eps\ne0$. For $d=1$ (Loc) is always true. For $d\ge2$ we know (Loc) only for small $|\eps|$, namely for $32\,d^2D_0|\eps|<1$. If (Loc) is proved for other values of $\eps$, then the theorems of this paper are true for them, too. A bound like \eqref{eq:Loc} only for eigenvalues in a part of the spectrum, for example near the edges, is not sufficient for our proof, because all modes are opened.
 
-(2) \emph{Interactions between different sites.} The proof uses that the nonlinear term is a sum of functions of $|u_x|^2$ over the sites $x$. By this the twist in an amplitude is a combination of the speeds $K_x$ and of one term of a definite size; see \ifG\eqref{eq:identity} and \eqref{eq:identityp}\else\eqref{eq:identity}\fi. For the more general gauge invariant interactions of finite range in Bourgain's systems (1.2) the averaged quartic term is again a quadratic form in the actions, but we have no replacement for this identity.
-\ifG\else For $|u|^{2p}u$ with $p\ge2$ the averaged term is a polynomial of degree $p+1$ in the actions, and the alternative in Proposition~\ref{prop:twist} has to be changed. This is not done here.\fi
+(2) \emph{Interactions between different sites.} The proof uses that the nonlinear term is a sum of functions of $|u_x|^2$ over the sites $x$. By this the twist in an amplitude is a combination of the speeds $K_x$ and of one term of a definite size; see \eqref{eq:identity} and \eqref{eq:identityp}. For the more general gauge invariant interactions of finite range in Bourgain's systems (1.2) the averaged quartic term is again a quadratic form in the actions, but we have no replacement for this identity.
 
-(3) \emph{Constants.} The numbers $J=1300$ and $10^7$ in the proof of Theorem~\ref{thm:F} are far from optimal\ifG, and so are the larger numbers in Section~\ref{subsec:constp}. For $p=2$, for example, we have $J=24000$ there, and the proof needs $A^\alpha>1.5\cdot10^{10}$\fi. In \eqref{eq:P5} only the form of the right side matters, a power of $|\La|$ times a positive power of $\eta$. We have not tried to find reasonable values, and no value of $\eps$, $\lambda$ or of the actions in this paper has a physical meaning.
-\ifI\else
-
-(4) \emph{Other rates of decay.} The special form of the scales $R_m$, $\ell_m$ and $\vr_m$ is used only in a few inequalities, mainly in \eqref{eq:scales}, \eqref{eq:negl} and Lemma~\ref{lem:prod}. So other rates of decay of the actions seem to be possible, but we do not pursue this.
-\fi
+(3) \emph{Constants.} The numbers $J=1300$ and $10^7$ in the proof of Theorem~\ref{thm:F} are far from optimal, and so are the larger numbers in Section~\ref{subsec:constp}. For $p=2$, for example, we have $J=24000$ there, and the proof needs $A^\alpha>1.5\cdot10^{10}$. In \eqref{eq:P5} only the form of the right side matters, a power of $|\La|$ times a positive power of $\eta$. We have not tried to find reasonable values, and no value of $\eps$, $\lambda$ or of the actions in this paper has a physical meaning.
 
 \section*{Provenance}
-The proofs were generated using Grok Bot using Grok Build. They were found by one AI agent, which had found the proof of \cite{CP4} before. A second AI agent, which coordinated the work, read the proofs of \ifG Theorems~\ref{thm:F} and~\ref{thm:G} \else Theorem~\ref{thm:F} \fi completely and found no error. Then there were two kinds of checks: audits, that is, complete checks by agents whose task was to find errors, and new proofs by agents that had not seen the proof.
+The proofs were generated using Grok Bot using Grok Build. They were found by one AI agent, which had found the proof of \cite{CP4} before. A second AI agent, which coordinated the work, read the proofs of Theorems~\ref{thm:F} and~\ref{thm:G} completely and found no error. Then there were two kinds of checks: audits, that is, complete checks by agents whose task was to find errors, and new proofs by agents that had not seen the proof.
 
 \emph{Theorem~\ref{thm:F} for small $|\eps|$.} Two further AI agents audited the proof independently of each other. Both found it valid; their small corrections are entered here. Then the theorem was proved again, three times, by AI agents that had received only the statement and the facts about $H$ that the first version of the proof quoted; two of them had received one sentence of hint in addition, and one of these two also one line of hint for an earlier, weaker theorem. The proof without a hint uses, like ours, a Birkhoff normal form around the torus of the stage before and a bounded number of KAM steps in each stage, with $A^\alpha\ge1000$. The second proof solves in each stage one equation for the torus and one for the reducibility of the linearized equation by contractions, without a Birkhoff normal form and with $A^\alpha\ge200$. The third proof does not follow the hint. It opens all modes at the beginning and uses a normal form of order four and then one KAM step for each ring; its rings are thin, with a ratio of the radii of $1.01^{1/\alpha}$. Since the actions of neighbouring rings are then not very different, it gives an estimate as in (g) for all modes, with an error of $\frac1{500}\rho_n^{1/2}$ (not audited).
 
-\ifH
 \emph{The hypothesis \textup{(Loc)} in the place of small $|\eps|$, and Appendix~\ref{sec:dimone}.} This part was audited by one AI agent, who found it valid with small corrections. Lemma~\ref{lem:dimone} was also proved again by an AI agent that had received only its statement. The explicit condition in Proposition~\ref{prop:loc}(a) was found by the auditing agent, and the other agent proved it again from the statement, with the same constants.
-\fi
 
-\ifG
 \emph{Theorem~\ref{thm:G}.} The proof was audited by the same two AI agents as the proof of Theorem~\ref{thm:F}, again independently of each other. Both found it valid with small corrections, which are entered here. The theorem was also proved by two further agents that saw the statement and the facts on the linear operator, but not the proof; one of them had a hint of a few lines, the other had none, but had proved Theorem~\ref{thm:F} before. The proof without a hint uses the $p$-th derivative of $k\cdot\omega$ in one amplitude and a normal form around the torus of the stage before, with $A^\alpha\ge1000p^2$. The other proof, which does not follow the hint, uses one normal form of fixed order for all modes together and then one KAM step for each of many thin rings. For this paper the list of changes to the proof of Theorem~\ref{thm:F}, of which the first version of our proof consisted, was replaced by complete proofs.
-\fi
 
-\ifI
 \emph{Theorem~\ref{thm:I}.} The proof was audited by one AI agent, who found it valid with small corrections, relative to Theorems~\ref{thm:F} and~\ref{thm:G}. The corrections are entered here. The theorem was also proved again by another agent, which had received the statement and a list of three places that are critical in every proof of this kind; it used its own proof of Theorem~\ref{thm:G}, with thin rings. For this paper the conditions on the scales were checked again at all places where they are used; condition (S4) was simplified, and the widths $\ell_m$ in case (i) were changed.
-\fi
 
 \emph{This text.} A further AI agent wrote this paper. It checked every step and every constant again and found no gap. It gave the proof the present form, and it added or changed the following parts. The first version of the proof quoted three more facts about the eigenvalues and eigenfunctions of $H$ on $\Z^d$ from \cite{CP1}. Here they are replaced by the elementary argument in Section~\ref{subsec:eigen}. For this purpose the conditions on the cubes $\La_m$ were added to the definition of good potentials. Statement~(f) of Theorem~\ref{thm:F}, which was known before in a weaker form, the bound for the error and the last two statements in (g), the first statement in Lemma~\ref{lem:flow}(a) and the calculations in the proofs of Lemmas~\ref{lem:mono} and~\ref{lem:open} were added or written out in more detail.
 
@@ -2088,7 +2046,6 @@ The proofs were generated using Grok Bot using Grok Build. They were found by on
 All agents use one AI model, so common errors are possible. No human has checked the proofs.
 
 
-\ifH
 \appendix
 
 \section{Localization in dimension one}\label{sec:dimone}
@@ -2180,7 +2137,6 @@ Let $\La=[a,b]$ and let $x<y$ be in $\La$. We use Lemma~\ref{lem:ef}. The operat
 \E\sum_n|\psi_n(x)|^{3/2}|\psi_n(y)|^{1/2}\le D_0\,|I|\,C\,e^{-\mu_0(y-x-1)}\le C\,e^{-\mu_0|x-y|} .
 \]
 By reflection the same is true for $x>y$. As at the end of the proof of Proposition~\ref{prop:loc}(a), the Cauchy--Schwarz inequality gives \eqref{eq:Loc} with $\mu_*=\mu_0$. For $x=y$ the sum in \eqref{eq:Loc} is equal to $1$. \qed
-\fi
 \begin{thebibliography}{CWW21}
 
 \bibitem[AM93]{AM93} M.~Aizenman and S.~Molchanov, \emph{Localization at large disorder and at extreme energies: an elementary derivation}, Comm. Math. Phys. \textbf{157} (1993), 245--278.
@@ -2221,54 +2177,40 @@ By reflection the same is true for $x>y$. As at the end of the proof of Proposit
 
 \bibitem[CWW21]{CWW21} H.~Cong, X.~Wu and Y.~Wu, \emph{The existence of full dimensional tori for $d$-dimensional nonlinear Schr\"odinger equation}, arXiv:2106.13160, 2021. Preprint.
 
-\ifH
 \bibitem[Da11]{Da11} D.~Damanik, \emph{A short course on one-dimensional random Schr\"odinger operators}, arXiv:1107.1094, 2011.
 
 \bibitem[DG16]{DG16} D.~Damanik and A.~Gorodetski, \emph{An extension of the Kunz--Souillard approach to localization in one dimension and applications to almost-periodic Schr\"odinger operators}, Adv. Math. \textbf{297} (2016), 149--173; arXiv:1510.07349.
-\fi
 
 \bibitem[FSW86]{FSW86} J.~Fr\"ohlich, T.~Spencer and C.~E.~Wayne, \emph{Localization in disordered, nonlinear dynamical systems}, J. Stat. Phys. \textbf{42} (1986), 247--274.
 
-\ifH
 \bibitem[GK25]{GK25} A.~Gorodetski and V.~Kleptsyn, \emph{Non-stationary Anderson localization}, Comm. Amer. Math. Soc. \textbf{5} (2025), 81--143; arXiv:2403.15970.
-\fi
 
 \bibitem[GSW23]{GSW23} J.~Geng, Y.~Sun and W.-M.~Wang, \emph{Quasiperiodic solutions to nonlinear random Schr\"odinger equations at fixed potential realizations}, J. Math. Phys. \textbf{64} (2023), Paper No.~032701.
 
 \bibitem[GSW26]{GSW26} J.~Geng, Y.~Sun and W.-M.~Wang, \emph{KAM theorem for discrete nonlinear random equations at fixed potential realizations}, Potential Anal. \textbf{65} (2026), Paper No.~5, doi:10.1007/s11118-026-10279-8.
 
-\ifH
 \bibitem[HSS10]{HSS10} E.~Hamza, R.~Sims and G.~Stolz, \emph{A note on fractional moments for the one-dimensional continuum Anderson model}, J. Math. Anal. Appl. \textbf{365} (2010), 435--446; arXiv:0907.4771.
-\fi
 
 \bibitem[JKA10]{JKA10} M.~Johansson, G.~Kopidakis and S.~Aubry, \emph{KAM tori in 1D random discrete nonlinear Schr\"odinger model?}, Europhys. Lett. EPL \textbf{91} (2010), 50001; arXiv:1007.1912.
 
-\ifH
 \bibitem[KS80]{KS80} H.~Kunz and B.~Souillard, \emph{Sur le spectre des op\'erateurs aux diff\'erences finies al\'eatoires}, Comm. Math. Phys. \textbf{78} (1980/81), 201--246.
-\fi
 
 \bibitem[LW24]{LW24} W.~Liu and W.-M.~Wang, \emph{Nonlinear Anderson localized states at arbitrary disorder}, Comm. Math. Phys. \textbf{405} (2024), Paper No.~272; arXiv:2201.00173 (preprint of 2022, only $d=1$). We used the accepted manuscript of the published version, \url{https://par.nsf.gov/servlets/purl/10580475}.
 
-\ifH
 \bibitem[Mi96]{Mi96} N.~Minami, \emph{Local fluctuation of the spectrum of a multidimensional Anderson tight binding model}, Comm. Math. Phys. \textbf{177} (1996), 709--725.
-\fi
 
 \bibitem[P\"o90]{Po90} J.~P\"oschel, \emph{Small divisors with spatial structure in infinite dimensional Hamiltonian systems}, Comm. Math. Phys. \textbf{127} (1990), 351--393.
 
-\ifG
 \bibitem[Py69]{Py69} A.~S.~Pyartli, \emph{Diophantine approximations on submanifolds of Euclidean space}, Funct. Anal. Appl. \textbf{3} (1969), 303--306.
 
 \bibitem[Ro03]{Ro03} K.~Rogers, \emph{Sharp van der Corput estimates and minimal divided differences}, arXiv:math/0311013, 2003.
-\fi
 
 \bibitem[TL26]{TL26} Z.~Tong and Y.~Li, \emph{What is the fate of full-dimensional tori with polynomial decay in nonlinear Schr\"odinger equations?}, arXiv:2610.22072v4, 2026. Preprint.
 
 \enlargethispage{2\baselineskip}
 \bibitem[Wa90]{Wa90} C.~E.~Wayne, \emph{Periodic and quasi-periodic solutions of nonlinear wave equations via KAM theory}, Comm. Math. Phys. \textbf{127} (1990), 479--528.
 
-\ifG
 \bibitem[XYQ97]{XYQ97} J.~Xu, J.~You and Q.~Qiu, \emph{Invariant tori for nearly integrable Hamiltonian systems with degeneracy}, Math. Z. \textbf{226} (1997), 375--387.
-\fi
 
 \bibitem[Yu12]{Yu12} X.~Yuan, \emph{KAM theorems and open problems for infinite-dimensional Hamiltonian with short range}, Sci. China Math. \textbf{57} (2014), 1479--1486; arXiv:1212.4559. The page numbers are those of the preprint.
 
