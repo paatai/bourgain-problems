@@ -105,7 +105,12 @@ Pointer in the status table: status\_early.md (BKK, ToC 20 (2024)).
 
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: claimed by Vaios Laschos, checked against this sheet, no fatal gap found; partial progress.}
+
+Vaios Laschos contributed a manuscript, ``Small coalitions and projections of subsets of the Boolean cube'', and a Lean~4 development, in \path{problems/p358-influential-coalitions-largest-density-t-influen/proof/} (pull request \#7). The one-tenth question in Section 1 of Bourgain--Kahn--Kalai has a negative answer. For every fixed $C>0$, every set of ballots of density at least $n^{-C}$ has a fixed coalition $S$ of $o(n)$ voters with $J^+_S$ tending to $1$; if the density is at most $1/2$, enlarging the coalition to $\lfloor n/10\rfloor$ voters gives positive influence at least $1/2-o(1)$. For Question 2.1 the polynomial range is ruled out: for a fixed coalition fraction and a fixed influence cap, both strictly between $0$ and $1/2$, the density is less than $\exp(-(\log n)^{1+\delta})$ for some $\delta>0$ and all large $n$. The optimal density in Question 2.1 remains open.
+
+The manuscript was checked line by line, and the Lean development was rebuilt; the kernel replay passed and the audited statements use only the standard axioms.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}
