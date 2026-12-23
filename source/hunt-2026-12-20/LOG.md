@@ -1328,3 +1328,8 @@
 - 2026-12-22 16:26 PT: P192, paper and sheet: the attempt of an independent reconstruction "was stopped by the
   platform before it gave a result", not "by a platform error". The other papers and sheets already use this wording.
   No other change.
+- 2026-12-22 18:30 PT: Assembly. All 44 new or changed papers and all 173 changed sheets were compiled again from
+  their sources; the text of every PDF agrees with the installed one. The README is the output of
+  `scripts/render_readme.py`. Disks: 45 green, 45 half, 175 yellow; the P231 disk is the one of `main`. No email
+  address in any file. A test merge into `main` has no conflict. The branch `cursor/bourgain-hunt-dec21-6e80` is
+  pushed now, and a new pull request is opened. Pull request #8 is still open, so its branch is the base.

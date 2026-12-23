@@ -1,6 +1,6 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-22 16:08 PT. All attacks, audits and reconstructions of the hunt and of its extension
+Last updated: 2026-12-22 18:32 PT. All attacks, audits and reconstructions of the hunt and of its extension
 are finished. No worker is running.
 
 - Final record: `ATTEMPTS.md`, part "Extension". Log: `LOG.md`.
