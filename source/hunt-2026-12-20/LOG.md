@@ -1333,3 +1333,5 @@
   `scripts/render_readme.py`. Disks: 45 green, 45 half, 175 yellow; the P231 disk is the one of `main`. No email
   address in any file. A test merge into `main` has no conflict. The branch `cursor/bourgain-hunt-dec21-6e80` is
   pushed now, and a new pull request is opened. Pull request #8 is still open, so its branch is the base.
+- 2026-12-22 18:31 PT: Pull request #9 is open (base: the branch of #8); not merged. `ATTEMPTS.md`: the sources for
+  the yellow disks are cited in the README, not on sheets.

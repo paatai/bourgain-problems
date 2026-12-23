@@ -183,7 +183,7 @@ to green.
 - P213 (even n), `scout-analysis/p213-even-n/`: audited and reconstructed; the disk did not change.
 
 ## Yellow by literature (10)
-P045, P060, P067, P110, P161, P162, P368, P370, P372, P423. The sources were read at the places that are cited on the sheets.
+P045, P060, P067, P110, P161, P162, P368, P370, P372, P423. The sources were read at the places that are cited in the README.
 P277, P281 and P092 came with the first window. For P110 and P372 own proofs exist in the repository
 (`ball-equal-segments/`, `rs-tensor/`).
 
