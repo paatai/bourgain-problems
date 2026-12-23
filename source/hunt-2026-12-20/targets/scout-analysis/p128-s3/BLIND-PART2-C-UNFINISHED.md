@@ -1,6 +1,6 @@
 <!-- Notes of an unfinished blind reconstruction: P128, characterization of the class S_3 (third attempt).
 Written by an AI agent (Claude Opus 5.6, Grok Build cloud agent bc-28a57655-417c-5b45-afb0-ef01d7903f57) that saw only the statement, four known facts and one sentence of hint, not our proof.
-The agent stopped with a technical error at 20:20 UTC, 22 December 2026, before it could write a proof. Joined from its working file by the coordinator without changes.
+The platform stopped the agent under its usage policy at 20:20 UTC, 22 December 2026, before it could write a proof. Joined from its working file by the coordinator without changes.
 STATE: direction "only if": short complete argument (Note 1). Direction "if": a plan and several proved steps (Notes 3, 4); the sum over the scales of small porosity is open (Note 5).
 This is NOT a reconstruction of the theorem. No human has checked this text. -->
 

@@ -327,7 +327,7 @@ Assembly 02:30 UTC, final report about 04:00 UTC.
 ### State 20:45 UTC (22 Dec)
 Done since 20:25: literature assembly (P110, P161, P162, P368, P370, P372, P423 yellow; 45 green, 45 half, 175 yellow, 252 sheets;
 commit e71820d) with dated notes in OPEN_STATUS.md; second proof of the P035 theorems read completely; P306 stronger form
-reconstructed without a hint; third P128 S_3 reconstruction ended with a technical error (S_3 stays audit only, no further attempt);
+reconstructed without a hint; third P128 S_3 reconstruction stopped by the platform (S_3 stays audit only, no further attempt);
 new P128 section on sparse large steps read completely, no error. Running: P306 paper audit (bc-dbfedff0, 22:10), second paper for
 P181/P178 version 3 (two auditors compare, 21:45), P035 note version 3 (bc-414f103e, 21:45), P185 second paper version 2 (22:15),
 P185 almost every frequency (second audit 22:45, paper 21:30/23:30), P128 with sparse sets (two auditors 22:30, paper 23:30),

@@ -1307,3 +1307,8 @@
 - 2026-12-22 16:13 PT: ATTEMPTS.md: new list of the statements in the working files that only their author has checked
   (P191 for odd and even data; notes on P003 for the point of continuity property; a sketch on P217). They are not
   used in the papers or on the sheets.
+- 2026-12-22 16:17 PT: P128: correction to the entry of 12:43 PT. The third attempt to reconstruct the
+  characterization of the class S_3 did not end with a technical error; the platform stopped the agent under its usage
+  policy. So it is a closed scope, and there is no further attempt. `ATTEMPTS.md`, `STATE.md` and the head of the
+  unfinished notes now say this. The other requests in the messages of 12:08 to 12:22 PT (papers for P181, P185, P035,
+  P128, P218, P003) were compared with the installed files: all are entered.

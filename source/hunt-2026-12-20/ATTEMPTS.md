@@ -150,7 +150,7 @@ more general interactions and typical initial data are not treated.
 | P049 | The covering estimate of Stein and Stromberg with the weak type constant | audit and reconstruction | `scout-analysis/p049-covering-estimate/` |
 | P069 | Projection bodies: Weil's equivalence fails for general bodies; bodies of revolution | 1 audit and 1 reconstruction for each of the two parts. The classification was proved earlier in the repository paatai/nazarov-problems | `scout-analysis/p069-projection-bodies/` |
 | P089 | Riesz-Raikov averages for every theta > 1 under a triple-logarithmic condition | 1 audit; one reconstruction was only partial, a second one was stopped by the platform | `scout-analysis/p089-riesz-raikov/` |
-| P128 | (a) Characterization of the class S_3 | 1 audit; three attempts of a reconstruction ended with a technical error | `scout-analysis/p128-s3/` |
+| P128 | (a) Characterization of the class S_3 | 1 audit; no reconstruction (two attempts ended with a technical error, the third one was stopped by the platform) | `scout-analysis/p128-s3/` |
 | P128 | (b) Countable sets and homeomorphisms | 1 audit, 1 reconstruction | `scout-analysis/p128-uniqueness-sets/` |
 | P128 | (c) Symmetric Cantor sets in U, b < 1 | 1 audit; a second proof by an agent that had the statement, three facts and one sentence of hint; the second proof was audited, too | `scout-analysis/p128-u-cantor/` |
 | P128 | (d) Sparse large ratios (Theorems F, G, H) | 2 audits; each theorem proved again twice, in its main case (some with a hint) | `scout-analysis/p128-u-cantor/` |
@@ -212,7 +212,7 @@ not given to other agents.
 - Audits or second readings: P246, P286 and P287, P256 (finished note only) and P363, P293, Eriksson's preprint on P028,
   and the batch `short-deductions/` except for P291 and P035 (P280, P041, P163, P190 are closed).
 - Reconstructions: P291, P217 (general case), P192, P218 (eigenvalue bound), P311 and P263 (Theorems A to D), P047, P089 (the
-  second one), P185.
+  second one), P128 (characterization of S_3, the third one), P185.
 - The write-up of P244, the constructor for P046, three helpers of the sweep X2.
 - Two agents that repaired sheets. The first one finished 87 sheets. It left undone: the raw transcriptions on P136, P150,
   P162, P178, P179, P256, P286, P288, P293, P296, P321, P332, P402; some overfull lines and TeX commands printed as text;
