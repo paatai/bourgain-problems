@@ -97,6 +97,8 @@ The part above describes the first window and keeps the verdicts of that time. S
   repeated. This agent uses the same AI model as the others, and its reading is not counted in the tables.
 
 Folders are relative to `targets/`. File names like `AUDIT*.md` and `BLIND*.md` in these folders contain the reports.
+The working files were kept as they were written: a status line at the top of a file, such as "not audited yet", gives the
+state at that time. The final state is in the tables here and in the section "Provenance" of each paper.
 
 ## New green disks (16)
 

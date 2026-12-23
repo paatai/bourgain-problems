@@ -1299,3 +1299,8 @@
   been on since the checks were finished. They are removed, together with the alternative texts, and the text macro
   for the Provenance section is written out in both P181 papers. The PDFs do not change: all pages of the old and the
   new version were compared pixel by pixel. All 44 papers were compiled again and agree with the installed PDFs.
+- 2026-12-22 16:09 PT: Check of older messages of the workers against the installed files: every correction that they
+  ask for is in the papers and on the sheets. The working file on P049 still said "not audited yet"; it has been
+  audited and reconstructed since the morning, and its status line now says so. The files README.md, STATE.md and
+  ATTEMPTS.md now explain that the other status lines in the working files give the state at the time when they were
+  written.

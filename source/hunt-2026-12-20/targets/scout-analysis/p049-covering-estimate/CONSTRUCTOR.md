@@ -1,6 +1,7 @@
 # P049 — The Stein–Strömberg covering estimate holds with the weak (1,1) constant in place of n log n
 
-**Status of this file: CLAIM. Not audited yet, not reconstructed yet.**
+**Status of this file: audited (`AUDIT.md`: valid with minor fixes) and reconstructed (`BLIND.md`) on 22 December 2026.
+The corrections are listed at the end, in "Corrections after the audit".**
 Author: scout-analysis (AI agent), 22 December 2026. Verdict claimed: PARTIAL-CLAIM
 (Euclidean balls: the hoped-for improvement is true; general convex bodies: the improvement of the covering
 estimate is equivalent to the improvement of the weak type (1,1) inequality, which stays open).

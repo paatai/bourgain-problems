@@ -1,6 +1,17 @@
 # STATE (resume file; keep current)
 
-Last updated: 2026-12-22 02:45 PT (extension running).
+Last updated: 2026-12-22 16:08 PT. All attacks, audits and reconstructions of the hunt and of its extension
+are finished. No worker is running.
+
+- Final record: `ATTEMPTS.md`, part "Extension". Log: `LOG.md`.
+- The extension is on the branch `cursor/bourgain-hunt-dec21-6e80`, in a pull request of its own that is not merged. The
+  open points for Paata Ivanisvili are listed there.
+- Do not take up again: the stopped scopes (listed in `ATTEMPTS.md`), the disk of P231, and pull requests #3, #4, #6, #7.
+
+Everything below is the resume file of the two windows as it was written at the time. Many entries are superseded: for
+example, P003, P010, P178 and P181 became green later, and P185 got a half disk.
+
+## Older state: 22 December 2026, 02:45 PT (extension running)
 
 Window 1: Sun 20 Dec 2026 19:05 PT -> Mon 21 Dec 2026 19:05 PT. EXTENSION (ordered by Paata Ivanisvili, Mon 21 Dec
 20:04 PT): until Tue 22 Dec 2026 about 20:05 PT (04:05 UTC Dec 23). See EXTENSION.md for the rules and timetable.
